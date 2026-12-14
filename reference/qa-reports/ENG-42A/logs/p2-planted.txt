@@ -1,0 +1,15 @@
+# ENG-42A P2 planted faults on leafRow.test.ts, tree at bf52c73fb + the P2 toy, Sat Dec 12 19:28:55 EST 2026
+## plant 1: the wider gap 300 (a double jump crosses it)
+not ok 2 - normal: a step-off, a wider one, a real gap: each by its own move
+not ok 4 - easy: a step-off, a wider one, a real gap: each by its own move
+# pass 3
+# fail 2
+## plant 2: hollows 150 deep (a jump out forward)
+not ok 1 - normal: the leaf toy passes the level check with the leaf, and fails without it
+not ok 3 - easy: the leaf toy passes the level check with the leaf, and fails without it
+not ok 5 - every hollow is soft: under its gap, deeper than a double jump up to the far side, a climb back up its near wall
+# pass 2
+# fail 3
+## restored
+# pass 5
+# fail 0

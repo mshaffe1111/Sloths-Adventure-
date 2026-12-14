@@ -298,6 +298,53 @@ export const SFX: Record<string, Fx> = {
 
 
 
+  /**
+   * THE HORN FAR ABOVE (ENG-41A P4; World 4: the first sound of the General, no words): a war horn a long way off, heard from the bottom
+   * of a gorge. A low brass call (a held note, then a step up a fourth, held and let die) through a dark filter, quiet and soaked in the
+   * far reverb, with a slow swell and a little wobble, so it reads as somebody, far away, and never as a hazard's cue.
+   */
+  horn(core) {
+    const t = core.ctx.currentTime;
+    const d = out(core, 0.85);
+    const call = [
+      { at: 0, f: 98, len: 1.25 },
+      { at: 1.15, f: 130.8, len: 1.7 },
+    ];
+    for (const n of call) {
+      const t0 = t + n.at;
+      for (const [type, det, peak] of [['sawtooth', -6, 0.055], ['sawtooth', 7, 0.045], ['square', 0, 0.02]] as const) {
+        const os = core.ctx.createOscillator();
+        os.type = type;
+        os.frequency.setValueAtTime(n.f * 0.985, t0);
+        os.frequency.linearRampToValueAtTime(n.f, t0 + 0.18);
+        os.detune.value = det;
+        const vib = core.ctx.createOscillator();
+        vib.frequency.value = 4.6;
+        const vg = core.ctx.createGain();
+        vg.gain.value = n.f * 0.006;
+        vib.connect(vg);
+        vg.connect(os.frequency);
+        const lp = core.ctx.createBiquadFilter();
+        lp.type = 'lowpass';
+        lp.frequency.setValueAtTime(380, t0);
+        lp.frequency.linearRampToValueAtTime(720, t0 + 0.35);
+        lp.frequency.exponentialRampToValueAtTime(420, t0 + n.len);
+        lp.Q.value = 1.2;
+        const g = core.ctx.createGain();
+        envelope(g.gain, t0, { a: 0.22, peak, d: 0.3, sustain: peak * 0.8, hold: n.len - 0.5, r: 0.55 });
+        os.connect(lp);
+        lp.connect(g);
+        g.connect(d);
+        os.start(t0);
+        vib.start(t0);
+        os.stop(t0 + n.len + 0.7);
+        vib.stop(t0 + n.len + 0.7);
+      }
+    }
+    // (the air of the gorge between him and it)
+    noise(core, { t, type: 'bandpass', f0: 520, q: 0.6, peak: 0.03, dec: 3.0, attack: 0.6, dst: d, pink: true });
+  },
+
   /** low health: two soft heartbeats */
   heartbeat(core) {
     const t = core.ctx.currentTime;

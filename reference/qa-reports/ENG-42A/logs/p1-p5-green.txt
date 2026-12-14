@@ -1,0 +1,21 @@
+# ENG-42A P1 + P5 featherRow.test.ts GREEN (the feather; the falls panels in the stage), Sat Dec 12 19:41:33 EST 2026
+ok 1 - it drifts down the leaf's line, rocking both ways, and lands still where he will land, for good
+ok 2 - scenery only: the ground is the same with the feather or without it, and the level check is too
+ok 3 - the builder's check: a landing on no floor, a let-go too low, or let go past its start does not lay
+ok 4 - normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+# normal: let go at 0.30 s; panels [{"id":"falls.feather","x":1719,"lying":true},{"id":"falls.sovereign","x":2234,"lying":true}]; he ended at 2405, 760
+ok 5 - easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+# easy: let go at 0.30 s; panels [{"id":"falls.feather","x":1719,"lying":true},{"id":"falls.sovereign","x":2234,"lying":true}]; he ended at 2405, 760
+ok 6 - no line a stage panel plays is also said in any scene the game plays
+ok 7 - a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+ok 8 - the panels are the act card lines, in its order, with the pictures it gave them
+ok 9 - the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+ok 10 - the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1155.632517

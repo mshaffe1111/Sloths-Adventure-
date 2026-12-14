@@ -1,0 +1,52 @@
+# ENG-42A P9/P10/P11 AFTER at faedab4b0, clean worktree, its own port (5301; the before run's dev server had stayed up on 5197 and served the first after shots: discarded), Sat Dec 12 20:34:36 EST 2026
+BUILT upright {"stage":"4-2","easy":false,"roots":0,"animals":0,"width":35851}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-2-normal-near-upright.jpg {"x":1000,"y":580,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-2-normal-climb-upright.jpg {"x":1122,"y":329,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-2","easy":false,"roots":0,"animals":0,"width":35851}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-2-normal-near-sideways.jpg {"x":1000,"y":580,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-2-normal-climb-sideways.jpg {"x":1122,"y":329,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT after 4-2 0
+BUILT upright {"stage":"4-3","easy":false,"roots":0,"animals":0,"width":31680}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-3-normal-left-upright.jpg {"x":2700,"y":9449,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-3-normal-fall-upright.jpg {"x":3137,"y":9788,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-3","easy":false,"roots":0,"animals":0,"width":31680}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-3-normal-left-sideways.jpg {"x":2700,"y":9449,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-3-normal-fall-sideways.jpg {"x":3137,"y":9788,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT after 4-3 0
+BUILT upright {"stage":"4-84","easy":false,"roots":0,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-84-normal-panel-upright.jpg {"x":1880,"y":760,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-84-normal-sovereign-upright.jpg {"x":2300,"y":760,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-84-normal-fall-upright.jpg {"x":2700,"y":760,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-84","easy":false,"roots":0,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-84-normal-panel-sideways.jpg {"x":1880,"y":760,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-84-normal-sovereign-sideways.jpg {"x":2300,"y":760,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-84-normal-fall-sideways.jpg {"x":2700,"y":760,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT after 4-84 0
+BUILT upright {"stage":"4-85","easy":false,"roots":0,"animals":0,"width":4400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-85-normal-start-upright.jpg {"x":400,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-85-normal-show-upright.jpg {"x":1320,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-85-normal-hollowA-upright.jpg {"x":1530,"y":1010,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-85","easy":false,"roots":0,"animals":0,"width":4400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-85-normal-start-sideways.jpg {"x":400,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-85-normal-show-sideways.jpg {"x":1320,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-85-normal-hollowA-sideways.jpg {"x":1530,"y":1010,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT after 4-85 0
+BUILT upright {"stage":"4-86","easy":false,"roots":0,"animals":0,"width":2800}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-86-normal-lip-upright.jpg {"x":1060,"y":800,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-86-normal-basin-upright.jpg {"x":1250,"y":1050,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-42A/stills/after-faedab4b0/4-86-normal-high-upright.jpg {"x":1600,"y":420,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: Target page, context or browser has been closed
+Call log:
+[2m  - navigating to "http://127.0.0.1:5301/?lessons=off", waiting until "load"[22m
+
+    at /tmp/claude-0/s/789909318773/scratchpad/wt-head4/tools/direct/shoot.mjs:37:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:5301/?lessons=off", waiting until "load"'
+  ]
+}
+
+Node.js v22.23.5

@@ -1,0 +1,8 @@
+ENG-41A validateStage on each toy, both settings, head d32bfbce8
+4-81 normal: validateStage []
+4-81 easy: validateStage []
+4-82 normal: validateStage []
+4-82 easy: validateStage []
+4-83 normal: validateStage []
+4-83 easy: validateStage []
+EXIT 0

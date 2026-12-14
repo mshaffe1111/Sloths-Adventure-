@@ -54,6 +54,9 @@ export interface DotLight {
   door: boolean;
   /** she carries the light (dotLamp.ts, pieces/lampPiece.ts): the glowworm rides on her back */
   lamp?: boolean;
+  /** she holds his claw (clawHold.ts, pieces/clawPiece.ts): drawn on the stage at his paw, so the guide draws no body of hers (her
+   *  words still come from her place) */
+  held?: boolean;
 }
 
 export const DOT_LIGHT = {

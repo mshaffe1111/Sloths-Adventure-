@@ -1,0 +1,46 @@
+{
+ "gorge-face": {
+  "file": [
+   661,
+   1321
+  ],
+  "world": [
+   512,
+   1024
+  ],
+  "note": "opaque; tiles left-right AND top-bottom (ends cross-faded); graded toward w4-mid rock (60% saturation, 72% brightness); take b-face2-s37"
+ },
+ "gorge-face-b": {
+  "file": [
+   661,
+   1321
+  ],
+  "world": [
+   512,
+   1024
+  ],
+  "note": "the same, take b-face2-s11 (a second tile to break the repeat)"
+ },
+ "ledge-lip": {
+  "file": [
+   1476,
+   280
+  ],
+  "world": [
+   738,
+   140
+  ],
+  "note": "keyed; the cut ledge seen from the side, broken front edge at the RIGHT, dark underside = the creep ceiling; take a-lip-s11; mirror for a left-facing break"
+ },
+ "mist-band": {
+  "file": [
+   1321,
+   384
+  ],
+  "world": [
+   1100,
+   320
+  ],
+  "note": "white, alpha from brightness; tiles left-right; dense at its bottom: fill solid white below it for the long white nothing; take a-mist-s37"
+ }
+}

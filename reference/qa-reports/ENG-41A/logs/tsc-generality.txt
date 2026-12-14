@@ -1,0 +1,5 @@
+ENG-41A tsc + generalitycheck, head 4730957dc
+tsc EXIT 0
+generality check: 103 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+generality EXIT 0

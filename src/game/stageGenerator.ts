@@ -128,6 +128,23 @@ export interface GeneratedStage {
   zones?: import('./zones.ts').Zone[];
   /** DOT CARRIES THE LIGHT in these stretches (world x; dotLamp.ts, pieces/lampPiece.ts; laid from a beat's row, direct/lay.ts Beat.lamp) */
   lamp?: Array<{ x0: number; x1: number }>;
+  /** THE IN-STAGE STORY PANELS (stagePanel.ts; laid from a beat's row, direct/lay.ts Beat.panels): at each spot play holds once while its
+   *  lines show (storyStage.ts, by id) */
+  panels?: import('./stagePanel.ts').PanelSpot[];
+  /** DOT ON HIS CLAW (clawHold.ts, pieces/clawPiece.ts; laid from beat rows, direct/lay.ts Beat.claw and Beat.tug) */
+  claw?: import('./clawHold.ts').ClawRow;
+  /** THE HORN FAR ABOVE at these x (pieces/hornPiece.ts; laid from beat rows, direct/lay.ts Beat.horns): heard once a visit as he passes */
+  horns?: number[];
+  /** 4-1's PAINTED GORGE (gorgeArt.ts, pieces/gorgePiece.ts; laid from beat rows, direct/lay.ts Beat.face, Beat.lips, Beat.mist) */
+  gorge?: import('./pieces/gorgePiece.ts').GorgeRow;
+  /** World 4's painted falls, art only, and its spray columns (pieces/fallsPiece.ts; direct/lay.ts Beat.cascades, Beat.sprays): a spray is
+   *  also laid as warm air (proto.w4.updrafts and `updrafts`, the same objects) */
+  cascades?: import('./pieces/fallsPiece.ts').FallsBox[];
+  sprays?: import('./pieces/fallsPiece.ts').FallsBox[];
+  /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts; direct/lay.ts Beat.shows): she flies to where he will land and back, once a visit */
+  shows?: import('./pieces/showPiece.ts').ShowSpot[];
+  /** THE DRIFTING FEATHER (pieces/featherPiece.ts; direct/lay.ts Beat.feathers): drifts down the leaf's line, lies on the landing for good */
+  feathers?: import('./pieces/featherPiece.ts').FeatherRow[];
   /** World 8 Normal's swing and glide gaps (gen2 heartFalls): a fall there costs a heart and sets him back on the ledge he left; a
    *  `soft` one (a level block gap, World 1's double gaps) sets him back with nothing lost */
   /** `y` (a hollow with a hurt floor, gen2 WorldManifest.hurtFloor): the floor's top, the hurt line; his feet reaching it inside the zone is

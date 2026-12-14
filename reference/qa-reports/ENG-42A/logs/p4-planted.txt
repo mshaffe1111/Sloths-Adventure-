@@ -1,0 +1,6 @@
+# ENG-42A P4 planted: the chimes left out of the stage (proto.w4 without chimes), Sat Dec 12 19:34:37 EST 2026
+not ok 1 - the lane is a wind zone and its chime listens to it
+not ok 4 - normal: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+not ok 5 - easy: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+# pass 2
+# fail 3

@@ -33,6 +33,14 @@ import { LIANA_TOY, lianaToyLayout } from './direct/lianaHarness.ts';
 import { BEAD_TOY, beadToyLayout } from './direct/beadHarness.ts';
 import { PANGOLIN_TOY, pangolinToyLayout } from './direct/pangolinHarness.ts';
 import { SALAMANDER_TOY, salamanderToyLayout } from './direct/salamanderHarness.ts';
+import { PANEL_TOY, panelToyLayout } from './direct/panelHarness.ts';
+import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
+import { HORN_TOY, hornToyLayout } from './direct/hornHarness.ts';
+import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
+import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
+import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
+import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
+import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
 
 export const THREAD_FIXTURE_ID = '3-96';
@@ -234,11 +242,11 @@ function devBuild(): boolean {
 
 /** a toy's config: 3-2's (a hand-made World 3 stage), renamed, in no world's list */
 export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig {
-  return { ...generateAllLevels().find((l) => l.id === '3-2')!, id, miniIndex: 9, unlocked: true, ...toyOf(id)?.cfg } as LevelConfig;
+  return { ...generateAllLevels().find((l) => l.id === (toyOf(id)?.from ?? '3-2'))!, id, miniIndex: 9, unlocked: true, ...toyOf(id)?.cfg } as LevelConfig;
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false } }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -256,6 +264,16 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   beads: { id: BEAD_TOY, layout: beadToyLayout },
   pangolin: { id: PANGOLIN_TOY, layout: pangolinToyLayout },
   salamander: { id: SALAMANDER_TOY, layout: salamanderToyLayout },
+  // (World 4's toys, ENG-41A: on 4-1's config, its world's look)
+  panels: { id: PANEL_TOY, layout: panelToyLayout, from: '4-1', cfg: { asides: false } },
+  claw: { id: CLAW_TOY, layout: clawToyLayout, from: '4-1', cfg: { asides: false } },
+  horn: { id: HORN_TOY, layout: hornToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-2's toys, ENG-42A: on 4-1's config too)
+  leaf: { id: LEAF_TOY, layout: leafToyLayout, from: '4-1', cfg: { asides: false } },
+  spray: { id: SPRAY_TOY, layout: sprayToyLayout, from: '4-1', cfg: { asides: false } },
+  gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
+  feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
+  back: { id: BACK_TOY, layout: backToyLayout, from: '4-1', cfg: { asides: false } },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },
   // (the want kit's toys, ENG-39A: the bat that wants company, the cub's endure arena; no asides, their own pieces only)
   bat: { id: WANT_BAT_TOY, layout: batToyLayout, cfg: { asides: false } },

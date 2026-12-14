@@ -34,6 +34,15 @@ import { railEnds, railFaults, railY } from '../predators/rail.ts';
 import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStrip } from '../hush.ts';
 import { FIND_BY_ID } from '../finds.ts';
 import { lampFaults } from '../lampCheck.ts';
+import { panelFaults, type PanelSpot } from '../stagePanel.ts';
+import { STAGE_PANELS } from '../storyStage.ts';
+import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
+import { clawFaults, type ClawRow } from '../clawHold.ts';
+import type { GorgeRow } from '../pieces/gorgePiece.ts';
+import type { FallsBox } from '../pieces/fallsPiece.ts';
+import type { ShowSpot } from '../pieces/showPiece.ts';
+import type { FeatherRow } from '../pieces/featherPiece.ts';
+import { GORGE_ART } from '../gorgeArt.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { leadFaults, type LeadRow } from '../lead.ts';
 import { beadFaults } from '../beadCheck.ts';
@@ -208,6 +217,60 @@ export interface Beat {
   /** DOT CARRIES THE LIGHT from x0 (to x1, default the world's end): a glowworm rides on her back and her light follows him (dotLamp.ts,
    *  pieces/lampPiece.ts); every hazard in it glows on its own or is in her full light 200 px before he reaches it (lampCheck.ts) */
   lamp?: { x0: number; x1?: number };
+  /** STORY PANELS (stagePanel.ts, ENG-41A): at `x`, standing on the floor at `floor` (or holding a climb there, his feet at `floor`), play
+   *  holds once while the panel's lines show (storyStage.ts STAGE_PANELS, by `id`). Checked (panelFaults): a panel that exists, laid once,
+   *  on firm ground or a climb, with no foe's way or falling rock near it */
+  panels?: Array<{ id: string; x: number; floor: number }>;
+  /**
+   * FALLING ROCKS (World 4's loose rock, rockfall.ts RockDrop; drawn with its shadow and grit, w4Grit.ts drawRockFx; ENG-41A P5): a drop
+   * point at `x` lets go of a rock from `top` (default ROCK_ROW.top over the floor: high above) onto the floor at `floor`, every `every` s,
+   * its shadow on the face (grit trickling, `air`: no ground under it) `warn` s first, `offset` s into its cycle. `say`: Dot's line when
+   * the first one warns near him (w4Play.ts rockTip; the level's words). Checked: its cycle fits (rockFits), a floor under it (not
+   * `air`), and its column clear: no shelf between `top` and its floor across it (a shelf over the column is an OVERHANG, the shelter he
+   * waits under, and a rock never falls there)
+   */
+  /** DOT ON HIS CLAW from x0 (to x1, default the world's end): she hangs on to his front claw (clawHold.ts, pieces/clawPiece.ts) */
+  claw?: { x0: number; x1?: number };
+  /** THE HORN FAR ABOVE (pieces/hornPiece.ts, ENG-41A P4): heard once a visit as he passes each x. No words, no hazard, no hold */
+  horns?: Array<{ x: number }>;
+  /** THE GORGE FACE (gorgeArt.ts 'face', ENG-41A): painted cliff rock tiled over x0..x1 from `top` down to `bottom` (default the world's
+   *  foot), behind the ground and every platform. Checked: inside the world */
+  face?: { x0: number; x1: number; top: number; bottom?: number };
+  /** THE CUT LEDGE's LIP (gorgeArt.ts 'lip'): art only, drawn GORGE_ART.lip big with its left at `x` and its top at `y` (its dark underside
+   *  the creep's ceiling); `flip`: its break at the left. On 4-1 EVERY overhang and ledge break is drawn with it, never the kit's floating
+   *  plank (the lead, 12-12). Checked: inside the world, a width cropped, never stretched */
+  lips?: Array<{ x: number; y: number; /** drawn this wide, cropped keeping its break (default the whole lip) */ w?: number; flip?: true }>;
+  /** THE WHITE MIST (gorgeArt.ts 'mist'): its band from `top`, across x0..x1, solid white under it to the world's foot, drawn over the
+   *  platforms and him (it hides what lies in it). Checked: inside the world */
+  mist?: { x0: number; x1: number; top: number };
+  /** SKY-TALL FALLS (pieces/fallsPiece.ts, ENG-42A; w4FallsArt.ts, falls.webp): painted falling water across x0..x1 from `top` (0 or
+   *  under: from the sky) down to where it lands at `floor`, BEHIND the ground and every platform. Art only: it pushes nothing and folds
+   *  no leaf. Checked: inside the world, top over floor */
+  cascades?: Array<{ x0: number; x1: number; top: number; floor: number }>;
+  /** A SPRAY LIFT (pieces/fallsPiece.ts, ENG-42A P3): spray rising off a fall's foot across x0..x1 from its `floor` up to `top`, laid as
+   *  World 4's warm air (w4Play.ts Updraft): an open leaf in it is lifted to its top (engine.ts glideLift, a whole glide back), and the
+   *  level check rides it (levelCheck.ts drafts: in from any ledge over its foot, out onto any ledge under its top). Drawn as the falls
+   *  set's rising plume over the warm air's glow. Checked (sprayFaults): a floor under it, nothing solid in its column, its top over
+   *  SPRAY_MIN of rise */
+  sprays?: Array<{ x0: number; x1: number; top: number; floor: number }>;
+  /** A GUST LANE and its CHIMES (World 4's wind, zones.ts 'wind', windPush; the chimes w4Kit.ts chimeLean, w4Play.ts; ENG-42A P4): wind
+   *  blowing `dir` across x0..x1 over the floor at `floor`, on its own cycle (`period` s, `warn` s of the chimes swinging and ringing first,
+   *  then `active` s of gust; defaults GUST), and a chime post at each x of `chimes` on that floor, swinging before every gust and leaning
+   *  with it. Checked (gustFaults): at least one chime, each on a floor and at or before the lane in the wind's way, the cycle with a warn
+   *  and a quiet spell */
+  /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts, ENG-42A P7): the first time he stands at `x` on its `floor` (each visit), she flies
+   *  across to where he will land (`to`: x, and its floor), hovers there, and flies back. No words, no hold. Checked (showFaults): both
+   *  ends on a floor, the landing in view of him (SHOW_REACH) */
+  shows?: ShowSpot[];
+  /** THE DRIFTING FEATHER (pieces/featherPiece.ts, ENG-42A P1): as he passes `x` it lets go high over the near edge (`from`) and drifts
+   *  down along the leaf's line to its landing (`to`: x, and that floor), where it lies for good. Scenery: no hit box, no words. Checked
+   *  (featherFaults): the landing on a floor, `from` inside the world and well over the landing, and let go before he reaches `from` */
+  feathers?: FeatherRow[];
+  gusts?: Array<{ x0: number; x1: number; floor: number; dir: 1 | -1; chimes: number[]; force?: number; period?: number; warn?: number; active?: number; offset?: number }>;
+  /** THE TUG: at `x` (the first loose rock), the first time he gets there, she pulls his claw toward `toward` (the overhang's middle),
+   *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
+  tug?: { x: number; toward: number };
+  rocks?: Array<{ x: number; floor: number; top?: number; every: number; warn: number; offset?: number; air?: true; say?: string }>;
   /**
    * SEARCH FERNS (fernPiece.ts, ENG-36F): ferns that all look alike. `holds` 'thing': one of the stage's things in it (a hidden relic,
    * crouched for, counted by the relic_hunt goal; `thing` its name on its card), and it GLINTS while a light is on it; 'wrong': nothing,
@@ -318,6 +381,14 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const backdrops: Backdrop[] = [];
   const riverDoors: RiverDoor[] = [];
   const lamp: Array<{ x0: number; x1: number }> = [];
+  const panels: PanelSpot[] = [];
+  const rocks: RockDrop[] = [];
+  const claw: ClawRow = { stretches: [], tugs: [] };
+  const horns: number[] = [];
+  const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
+  const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [];
+  const chimes: Array<{ x: number; y: number; zone: number }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
+  let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
   const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
@@ -373,6 +444,16 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const d of b.drips ?? []) pods.push(dripPod(d, pods.length + 1));
     for (const c of b.caps ?? []) { const q = capPlatform(c, pid++); platforms.push(q); caps.push(q); }
     for (const d of b.backdrops ?? []) backdrops.push({ ...d });
+    for (const c of b.cascades ?? []) cascades.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
+    for (const g of b.gusts ?? []) {
+      const z = { kind: 'wind' as const, x0: g.x0, x1: g.x1, top: g.floor - GUST.up, bottom: g.floor + GUST.down, baseY: g.floor, dir: g.dir, period: g.period ?? GUST.period, warn: g.warn ?? GUST.warn, active: g.active ?? GUST.active, force: g.force ?? GUST.force, offset: g.offset ?? 0 };
+      zones.push(z as Zone);
+      gustRows.push({ zone: z, chimes: g.chimes, beat: b.name });
+      for (const x of g.chimes) chimes.push({ x, y: g.floor, zone: zones.length - 1 });
+    }
+    for (const f of b.feathers ?? []) feathers.push({ x: f.x, from: { ...f.from }, to: { ...f.to } });
+    for (const w of b.shows ?? []) shows.push({ x: w.x, floor: w.floor, to: { ...w.to } });
+    for (const c of b.sprays ?? []) sprays.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
     for (const d of b.riverDoors ?? []) riverDoors.push({ ...d });
     for (const { putBack, ...l } of b.ledges ?? []) { ledges.push({ ...l }); checked.push({ ...l, ...(putBack ? { putBack } : {}) }); }
     for (const z of b.spores ?? []) {
@@ -461,6 +542,17 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const q of b.beads ?? []) beadRows.push({ ...q, beat: b.name });
     for (const c of b.curtains ?? []) { curtains.push({ x: c.x, y: c.floor }); bushes.push({ x: c.x - HUSH.curtain.w / 2, w: HUSH.curtain.w, y: c.floor, kind: 'curtain' }); }
     if (b.lamp) lamp.push({ x0: b.lamp.x0, x1: b.lamp.x1 ?? L.width });
+    for (const q of b.panels ?? []) panels.push({ id: q.id, x: q.x, y: q.floor });
+    if (b.claw) claw.stretches.push({ x0: b.claw.x0, x1: b.claw.x1 ?? L.width });
+    if (b.tug) claw.tugs.push({ x: b.tug.x, toward: b.tug.toward });
+    for (const h of b.horns ?? []) horns.push(h.x);
+    if (b.face) gorge.faces.push({ x0: b.face.x0, x1: b.face.x1, top: b.face.top, bottom: b.face.bottom ?? L.height });
+    for (const q of b.lips ?? []) gorge.lips.push({ x: q.x, y: q.y, ...(q.w !== undefined ? { w: q.w } : {}), ...(q.flip ? { flip: true } : {}) });
+    if (b.mist) gorge.mists.push({ x0: b.mist.x0, x1: b.mist.x1, top: b.mist.top, bottom: L.height });
+    for (const q of b.rocks ?? []) {
+      rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
+      rockTip ??= q.say;
+    }
     for (const h of b.hearts ?? []) pick({ type: 'heart', x: h.x, y: h.floor - HEART_UP });
     // (a fern that holds a thing is a hidden relic, as the old builder's (protoStage.ts thingFern): its search, find and count are the
     //  engine's; the fern row keeps what the fern itself does: fernPiece.ts)
@@ -544,6 +636,30 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (Dot's light: no blind jump, lampCheck.ts; both settings' lamps, the smaller on its own setting)
   const blind = lampFaults({ lamp, platforms, zones, enemies, width: L.width }, easy);
   if (blind.length) throw new Error(`direct level ${config.id}: ${blind.join('; ')}`);
+  // (4-1's painted gorge: each piece inside the world, gorgeFaults)
+  const badGorge = gorgeFaults(gorge, { width: L.width, height: L.height }, platforms);
+  if (badGorge.length) throw new Error(`direct level ${config.id}: ${badGorge.join('; ')}`);
+  // (the falls and the spray lifts: inside the world, a spray on a floor with its column clear, sprayFaults)
+  const badFalls = sprayFaults(cascades, sprays, platforms, { width: L.width, height: L.height });
+  if (badFalls.length) throw new Error(`direct level ${config.id}: ${badFalls.join('; ')}`);
+  // (the feathers: each lands on a floor, from high over it, let go before he gets there, featherFaults)
+  const badFeathers = featherFaults(feathers, platforms, { width: L.width, height: L.height });
+  if (badFeathers.length) throw new Error(`direct level ${config.id}: ${badFeathers.join('; ')}`);
+  // (Dot's shows: both ends on a floor, the landing in view, showFaults)
+  const badShows = showFaults(shows, platforms);
+  if (badShows.length) throw new Error(`direct level ${config.id}: ${badShows.join('; ')}`);
+  // (the gusts: each shown first by its chimes, on a floor, with a warn and a quiet spell, gustFaults)
+  const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms).map((f) => `gust in beat '${g.beat}': ${f}`));
+  if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);
+  // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
+  const badRocks = rockRowFaults(rocks, platforms);
+  if (badRocks.length) throw new Error(`direct level ${config.id}: ${badRocks.join('; ')}`);
+  // (Dot on his claw: each tug at the first loose rock, toward an overhang, clawFaults)
+  const badClaw = claw.stretches.length || claw.tugs.length ? clawFaults(claw, { platforms, rocks }) : [];
+  if (badClaw.length) throw new Error(`direct level ${config.id}: ${badClaw.join('; ')}`);
+  // (the story panels: each where play may hold, panelFaults)
+  const badPanels = panelFaults(panels, { platforms, vines, enemies, rocks, known: new Set(Object.keys(STAGE_PANELS)) });
+  if (badPanels.length) throw new Error(`direct level ${config.id}: ${badPanels.join('; ')}`);
   const border: Border | undefined = L.border ? { x: L.border.x, dir: L.border.dir ?? 1 } : undefined;
   const hushed = hushFaults({ lanterns, leaves, curtains, border }, platforms, L.width);
   if (hushed.length) throw new Error(`direct level ${config.id}: ${hushed.join('; ')}`);
@@ -593,10 +709,13 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     const bad = friendsFaults(f, { platforms, zones, wants: wantRows.map((w) => ({ id: w.id, ...(w.opens ? { opens: { x: w.opens.x } } : {}) })), spawnX: L.spawn.x, width: L.width }, f.beat);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
+  const updrafts = sprays.map((u) => ({ x0: u.x0, x1: u.x1, top: u.top, bottom: u.bottom }));
   const proto = {
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),
+    ...(rocks.length || sprays.length || chimes.length ? { w4: { ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}) } } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {
@@ -604,7 +723,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
@@ -804,4 +923,129 @@ function fernRooms(
   const loose = ferns.find((f) => f.doorRow && !f.door);
   if (loose) throw new Error(`direct level ${id}: search fern in beat '${loose.beat}': a door fern with no hollow ${FERN_DOOR.gap} px past it`);
   return { rooms, hollows };
+}
+
+/** a falling rock row's defaults (direct/lay.ts Beat.rocks): it lets go this far over its floor (px) when no `top` is given */
+export const ROCK_ROW = { top: 460 } as const;
+
+/** the builder's check on the falling rocks: why each is refused (empty when all are fine) */
+export function rockRowFaults(rocks: readonly RockDrop[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>): string[] {
+  const out: string[] = [];
+  for (const r of rocks) {
+    const at = `falling rock at x ${r.x}`;
+    if (!rockFits(r)) out.push(`${at}: its cycle (${r.every} s) leaves no room for the warning, the fall and the shatter (rockFits)`);
+    if (r.top >= r.land) out.push(`${at}: it lets go at y ${r.top}, not over its floor at y ${r.land}`);
+    const on = platforms.some((p) => p.x <= r.x - ROCK.radius && p.x + p.width >= r.x + ROCK.radius && Math.abs(p.y - r.land) < 2);
+    if (!r.air && !on) out.push(`${at}: no floor under it at y ${r.land}`);
+    const shelf = platforms.find((p) => p.y > r.top + 2 && p.y < r.land - 2 && p.x < r.x + ROCK.radius && p.x + p.width > r.x - ROCK.radius);
+    if (shelf) out.push(`${at}: a shelf (x ${Math.round(shelf.x)}..${Math.round(shelf.x + shelf.width)}, y ${Math.round(shelf.y)}) is over its column: an overhang is shelter, a rock never falls under it`);
+  }
+  return out;
+}
+
+/** a lip's ROOT END (the end away from its break) sits in rock: a solid within this far of it across, standing from at most `top` px
+ *  under the lip's top to at least `foot` px over its underside (the lead, 12-12: "the level line lays each lip with its root end against
+ *  rock at its height", never floating in air) */
+export const LIP_ROOT = { across: 12, top: 24, foot: 24 } as const;
+
+/** the builder's check on 4-1's painted gorge: every piece inside the world (a face box, a lip's box, a mist band's span), and each lip's
+ *  root end in rock at its height (`platforms` given) */
+export function gorgeFaults(g: GorgeRow, world: { width: number; height: number }, platforms?: ReadonlyArray<{ x: number; y: number; width: number; height: number; type?: string }>): string[] {
+  const out: string[] = [];
+  const inside = (x0: number, x1: number, y0: number, y1: number) => x0 >= 0 && x1 <= world.width && y0 >= 0 && y1 <= world.height && x1 > x0 && y1 > y0;
+  for (const f of g.faces) if (!inside(f.x0, f.x1, f.top, f.bottom)) out.push(`gorge face ${f.x0}..${f.x1}, ${f.top}..${f.bottom}: not inside the world`);
+  for (const l of g.lips) {
+    const w = l.w ?? GORGE_ART.lip.w;
+    if (!(w > 0 && w <= GORGE_ART.lip.w)) out.push(`ledge lip at x ${l.x}: width ${w} (1..${GORGE_ART.lip.w}: a lip is cropped, never stretched)`);
+    else if (!inside(l.x, l.x + w, l.y, l.y + GORGE_ART.lip.h)) out.push(`ledge lip at x ${l.x}, y ${l.y}: not inside the world`);
+    else if (platforms) {
+      // (its break is at the picture's right: the root end is its left, or its right when mirrored)
+      const root = l.flip ? l.x + w : l.x;
+      const held = platforms.some((p) => p.type !== 'fragile' && root >= p.x - LIP_ROOT.across && root <= p.x + p.width + LIP_ROOT.across
+        && p.y <= l.y + LIP_ROOT.top && p.y + p.height >= l.y + GORGE_ART.lip.h - LIP_ROOT.foot);
+      if (!held) out.push(`ledge lip at x ${l.x}, y ${l.y}: its root end (x ${Math.round(root)}) floats: lay it against rock at its height (a solid from y ${Math.round(l.y + LIP_ROOT.top)} or over down to y ${Math.round(l.y + GORGE_ART.lip.h - LIP_ROOT.foot)} or under)`);
+    }
+  }
+  for (const m of g.mists) if (!inside(m.x0, m.x1, m.top, m.bottom)) out.push(`mist ${m.x0}..${m.x1} from y ${m.top}: not inside the world`);
+  return out;
+}
+
+/** a spray lift rises at least this far over its floor (px): past a double jump up (physics.ts reachJump), or it is no lift */
+export const SPRAY_MIN = 220;
+/**
+ * the falls' and spray lifts' faults, in words (none: they may be laid): each inside the world with its top over its floor; a spray stands
+ * on a floor laid under its whole width, at least SPRAY_MIN tall, with nothing solid in its column (a shelf over the spray would stop the
+ * rise the engine and the check both count on)
+ */
+export function sprayFaults(cascades: readonly FallsBox[], sprays: readonly FallsBox[], platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; type?: string }>, world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  const inside = (b: FallsBox, what: string) => {
+    if (b.x0 < 0 || b.x1 > world.width || b.x1 <= b.x0 || b.bottom > world.height || !(b.top < b.bottom)) out.push(`the ${what} at x ${b.x0}..${b.x1} is outside the world or upside down`);
+  };
+  for (const c of cascades) inside(c, 'falls');
+  for (const s of sprays) {
+    inside(s, 'spray');
+    const at = `the spray at x ${s.x0}..${s.x1}`;
+    if (s.bottom - s.top < SPRAY_MIN) out.push(`${at} rises ${s.bottom - s.top} px, under ${SPRAY_MIN} (no lift)`);
+    if (!platforms.some((p) => p.type !== 'fragile' && p.x <= s.x0 && p.x + p.width >= s.x1 && Math.abs(p.y - s.bottom) < 1)) out.push(`${at} stands on no floor at y ${s.bottom}`);
+    const shut = platforms.find((p) => p.x < s.x1 && p.x + p.width > s.x0 && p.y < s.bottom - 1 && p.y + p.height > s.top);
+    if (shut) out.push(`${at}: a solid at x ${shut.x} y ${shut.y} stands in its column`);
+  }
+  return out;
+}
+
+/** a gust lane's defaults (World 4's kit, protoStage.ts gustZone): its cycle (s), its push (px/s, zones.ts windPush), and its box over its
+ *  floor (px up, px down) */
+export const GUST = { period: 6.4, warn: 1.4, active: 2.2, force: 120, up: 560, down: 40 } as const;
+/** a chime stands at most this far before its lane, in the wind's way (px: in view as the gust comes) */
+export const CHIME_BEFORE = 400;
+/** a gust lane's faults, in words (none: it may be laid): shown first by a chime (the chimes swing before every gust: the first gust is
+ *  taught by them), each chime on a floor at its x and in the lane or just before it in the wind's way, and a cycle with a warn and a
+ *  quiet spell between gusts */
+export function gustFaults(z: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>, xs: readonly number[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>): string[] {
+  const out: string[] = [];
+  const at = `the lane at x ${z.x0}..${z.x1}`;
+  if (!(z.x1 > z.x0)) out.push(`${at} is empty`);
+  if (!xs.length) out.push(`${at} has no chime: the chimes swing first, before any gust`);
+  if (!(z.warn >= 1)) out.push(`${at}: its warn ${z.warn} s is under 1 s (the chimes have no time to swing first)`);
+  if (!(z.period - z.warn - z.active >= 1)) out.push(`${at}: no quiet spell between gusts (period ${z.period}, warn ${z.warn}, active ${z.active})`);
+  for (const x of xs) {
+    if (!platforms.some((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - z.baseY) < 1)) out.push(`${at}: the chime at x ${x} is on no floor at y ${z.baseY}`);
+    const lo = z.dir > 0 ? z.x0 - CHIME_BEFORE : z.x0, hi = z.dir > 0 ? z.x1 : z.x1 + CHIME_BEFORE;
+    if (x < lo || x > hi) out.push(`${at}: the chime at x ${x} is not in the lane or just before it in the wind's way`);
+  }
+  return out;
+}
+
+/** Dot flies at most this far across to show a landing (px: about a sideways screen, so where she hovers is in view of him) */
+export const SHOW_REACH = 900;
+/** Dot's shows' faults, in words (none: they may be laid): where he stands and where he will land each on a floor at its x, the landing
+ *  within SHOW_REACH of him */
+export function showFaults(shows: readonly ShowSpot[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>): string[] {
+  const on = (x: number, y: number) => platforms.some((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - y) < 1);
+  const out: string[] = [];
+  for (const s of shows) {
+    const at = `Dot's show at x ${s.x}`;
+    if (!on(s.x, s.floor)) out.push(`${at}: he stands on no floor at y ${s.floor}`);
+    if (!on(s.to.x, s.to.floor)) out.push(`${at}: its landing (x ${s.to.x}) is on no floor at y ${s.to.floor}`);
+    if (Math.abs(s.to.x - s.x) > SHOW_REACH) out.push(`${at}: its landing is ${Math.abs(s.to.x - s.x)} px off, over ${SHOW_REACH} (out of his view)`);
+  }
+  return out;
+}
+
+/** a feather lets go at least this high over its landing (px: it drifts down, it never drops) */
+export const FEATHER_HIGH = 200;
+/** the feathers' faults, in words (none: they may be laid): the landing on a floor at its x, `from` inside the world and at least
+ *  FEATHER_HIGH over the landing, and let go (x) at or before `from` the way he comes (it is falling as he arrives) */
+export function featherFaults(rows: readonly FeatherRow[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>, world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  for (const f of rows) {
+    const at = `the feather landing at x ${f.to.x}`;
+    if (!platforms.some((p) => p.x <= f.to.x && p.x + p.width >= f.to.x && Math.abs(p.y - f.to.floor) < 1)) out.push(`${at} lands on no floor at y ${f.to.floor}`);
+    if (f.from.x < 0 || f.from.x > world.width || f.from.y < 0) out.push(`${at} lets go outside the world`);
+    if (!(f.to.floor - f.from.y >= FEATHER_HIGH)) out.push(`${at} lets go only ${f.to.floor - f.from.y} px over it, under ${FEATHER_HIGH}`);
+    const way = Math.sign(f.to.x - f.from.x) || 1;
+    if ((f.from.x - f.x) * way < 0) out.push(`${at} is let go at x ${f.x}, past where it starts (x ${f.from.x}): he never sees it fall`);
+  }
+  return out;
 }

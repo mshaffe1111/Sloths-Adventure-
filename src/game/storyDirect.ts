@@ -18,7 +18,7 @@ import type { SceneActor, StoryCue, StoryPanel, StoryScene } from './story.ts';
 import type { Cam, CameraMove } from './storyShots.ts';
 import { typeMs } from '../audio/voiceLine.ts';
 import { CEL_CAST } from './storyCels.ts';
-import { PLATES } from './plateData.ts';
+import { PLATES, withWorldPlate } from './plateData.ts';
 
 export type Enter = 'dip' | 'soft' | 'cut';
 export type Shot = 'authored' | 'single' | 'push' | 'slowPush' | 'reveal' | 'drift' | 'still';
@@ -330,4 +330,23 @@ export function directScene(panels: StoryPanel[]): Direction[] {
 export function strayOverrides(all: StoryPanel[]): string[] {
   const keys = all.map(key);
   return OVERRIDES.map(([k]) => k).filter((k) => !keys.some((x) => x.startsWith(k)));
+}
+
+/** upright, a wide shot is brought a little closer (the cast fills the tall screen rather than the canopy above them), never past MAX */
+export const UPRIGHT_ZOOM = { k: 1.22, max: 1.4 } as const;
+
+/**
+ * a picture as the story player shows it (StoryPlayer, and the in-stage story panel's card, StagePanel.tsx: one composition, never two):
+ * on its world's painted plate where it has one (plateData.ts withWorldPlate; sideways only where the plate allows it), through its
+ * direction's camera unless the scene moves its own, and upright brought a little closer
+ */
+export function directedScene(scene: StoryScene, dir: Pick<Direction, 'camera'>, wide: boolean): StoryScene {
+  const base = withWorldPlate(scene, wide);
+  const s = dir.camera ? { ...base, camera: dir.camera } : base;
+  if (wide) return s;
+  // (only a wide shot is brought in, and no further than UPRIGHT_ZOOM.max: a shot already close, brought in again, cut the one not
+  // speaking down to a sliver at the screen's edge)
+  const up = (z: number) => Math.max(z, Math.min(z * UPRIGHT_ZOOM.k, UPRIGHT_ZOOM.max));
+  const cam = s.camera;
+  return cam ? { ...s, camera: { ...cam, from: { ...cam.from, zoom: up(cam.from.zoom) }, to: { ...cam.to, zoom: up(cam.to.zoom) } } } : { ...s, zoom: up(s.zoom ?? 1) };
 }

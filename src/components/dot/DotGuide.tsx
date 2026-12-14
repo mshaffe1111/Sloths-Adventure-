@@ -1212,7 +1212,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const vis = run.state !== 'away';
       // perched, with her painted poses loaded: the posed painting stands in for the sprite
       const perched = run.state === 'there' && p?.mode === 'perch' && perchArtReady();
-      dotOn = toggle(dotRef.current, 'on', vis && !perched, dotOn);
+      // (she holds his claw: the stage draws her at his paw, pieces/clawPiece.ts; here no second Dot)
+      dotOn = toggle(dotRef.current, 'on', vis && !perched && !v.light?.held, dotOn);
       if (run.state === 'flying' && p) {
         const u = Math.min(1, (now - run.flyT0) / FLY_MS);
         const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
