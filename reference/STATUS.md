@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -252,3 +252,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   shapes, + touched/lock/drawcheck/accept); it stopped the superseded a352cc8b3/eba45cbb1 runs (accept on the final head only). RULED:
   job 8's bar, then 8b, hard stop 9:30 PM; DIRECT-39 merged a70ceb641 (875f2c93e, tests 85/85, REPORTED), re-shoots once when 8b +
   ENG-BAT land or 9:35 PM (hard stop 10:30 PM). ENG-FALL2's next step read (castBots, 3-1 added). M3 now ~10:30 PM; "push" Matt's morning.
+- 8:11 PM ENG-CAM39 job 8b(i) code a9f320002: the calmed bat was not in GuideView.wants at all (wantKeepOuts skipped calmed wants); now
+  wantArt.ts calmedLineUp (the calmed line's read time, shared with 7b's camera) puts it back while its line is up; dotGuidePerch.ts
+  hoverSpot/choosePerch keep Dot off a want's box. dotGuidePlace 15/16 -> 16/16, wantLines 9/10 -> 10/10 (REPORTED); the lead READ the
+  diff. Sent to DIRECT-39 to merge (no re-shoot yet); ENG-BAT told wantArt.ts/stepWants moved under it.
