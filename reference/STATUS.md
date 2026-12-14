@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -178,3 +178,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   accepted, 4-1's art and the feather painted; DIRECT-41 starts once 3-9 is in release; 4-1 tomorrow, not tonight; the risks named (no bot
   patience skill, the 4-3 wall check, 4-6's bot times). Job 11 (t-eng-route39 f49a2ddc3) diff READ: wantTime.ts is imported only by
   tools/inspect/eraRoll.ts (git grep), so the game build is unchanged; its touched set running (ENG-CAM39).
+- 2:33 PM: 4th CANDIDATE RED, READ by the lead: CI 49367300156 'gates / gates' 151930357366, coveragecheck 'FAIL (a) creature:pangolinMum: no
+  entry in reference/design/meter-coverage.json' (ENG-39B 9492d6972 added the creature without it; nobody ran coveragecheck on the level
+  branch). JOB 11b to ENG-CAM39: the entry on t-eng-route39 after f49a2ddc3, coveragecheck + knowncheck + table readers + tsc, 20 min.
+  REL told: 4 reds, 3 fixes, none in game code; keep collecting, no re-freeze until the lead's hashes. The level line's own checks must
+  include the CI gates job (coveragecheck) as well as the all-stage sweeps: the one change after 3-9.
