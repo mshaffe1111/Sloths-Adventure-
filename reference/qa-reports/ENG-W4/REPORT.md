@@ -49,3 +49,24 @@ the 75 min budget (hard stop 120 min, 4:41 PM; the overrun was told to the lead 
   duplicates by tree stopped my own third run when I put it in the first run's tree).
 </content>
 </invoke>
+
+## After the lead's 5:21 PM ruling (job 1 not accepted: one touched log in accept form; no inherited reds)
+- 4fe501db5 **1c**, 40facce95 **1b**, 208c1022f **1d**, each with its RED and GREEN logs (logs/1b-*, 1c-*, 1d-*; stills pics-1b, pics-1c).
+  - 1c: SkillLearned.tsx drew the old SVG banner beside its h2 in .clr-ribbon, whose CSS lays only the carved-log plaque; it now uses
+    ClrRibbon. skillCardRibbon.test.ts RED on the old card, GREEN. Stills from the card alone on tools/inspect/skillcard's page.
+  - 1b: the fill started 2 px over the band's picture foot; the band fades out from its row ~304/384, so rock showed and then a hard
+    edge. gorgeArt.ts reads the band's last dense row and its colour from the picture (mistFootOf); the fill starts there in that colour.
+    tools/inspect/mistFoot.mjs on the tall toy 4-88 reads the real game's pixels: RED old (rock 28-62 under bodies 172-232, every column,
+    both ways), GREEN (5/5 upright, 17/17 sideways). Rough spot named: under the band the fill is the band's own foot grey-blue, a shade
+    darker than its puffs; it reads as depth, with no seam.
+  - 1d: toy 4-80 (direct/liftHarness.ts) lays liftRoom's room number for number; its way on climbs from the room's top and makes a hard
+    hop whose misses land back on the top (4-1's shape, traced). Seam: lay.ts DirectLevel.rooms / withRooms (a toy's own kit rooms; no
+    level sets it). Planted RED on the toy (KID seed 1 "at 14 s from y 640 (its top 640)"), GREEN firstTimerBot.test.ts 12/12. The
+    first two toy shapes did not catch the plant; said to the lead before it was called done.
+- 2b566cb93: t-eng-route39 34f8b6955 merged (no conflicts) + zones.test.ts's reader learns gusts -> 'wind' (RED without, 21/21 with).
+  Its commit message lost a phrase to shell backticks; pushed, so left, not force-pushed.
+- 21b2a1648: cherry-pick of ENG-CI 639143f1f (mixer/stumps and mixer/support were red on main db2b3351a already; ENG-CI's fix never
+  reached the W4 line): 2/5 red -> 5/5 (logs/mixer-red-green.txt).
+- ae51d398c: release-0.10.11 e0b7ba89a merged (the lead's call 5:34 PM): 12 conflicts, each merged 3-way against this line's own 3-9
+  state (b0b5e3613 + 34f8b6955 + the pick) with none left; outside the W4 line's own files the head equals e0b7ba89a exactly.
+- Found, not mine: tools/validate/validate.test.ts tests 40-43 (route / beats) are red on e0b7ba89a too (outside the touched list).
