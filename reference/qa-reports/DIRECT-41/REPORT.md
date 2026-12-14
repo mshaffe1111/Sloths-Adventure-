@@ -61,8 +61,8 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
 - The lip joints (the cut ledge's chunks, both overhangs): a lip's root end shows a hard vertical cut and a dark rectangle. Open until
   ENG-CAM39 job 13's caps are merged (the lead's painted lip-root knuckle; nothing in my data).
 - Sideways, the overhang's slab top sits behind the progress bar; its underside and lower edge show (the camera job).
-- The mist band's own ends are straight cuts (11c sideways: where the creep's band starts at the first ledge's block): a feathered band end
-  is a gorgePiece change (named to the lead, 5:44 PM).
+- The mist band's own ends are straight cuts (11c sideways: where the creep's band starts at the first ledge's block): open until 13b
+  (ENG-CAM39: feathered band ends; my data does not move the band).
 - Dot's card on shelter 1's roof sideways (the lead's note: the cam41 head fixes it).
 - The crumbling plank ends in a straight cut in the air (the engine's crumble look; no lip can root in a fragile shelf).
 - The creep's lip body sits ~70 px over the root (the lip picture is opaque in its top ~75 of 140 px).
