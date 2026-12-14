@@ -1,0 +1,129 @@
+# pagebot-cards PB_MOMENTS on dd636c7a6
+{"stage":"3-9","bot":"adult","setting":"normal","orient":"sideways","wall":185,"end":"shrine","g":174.8,"x":23416,"exitX":23450,"lost":[],"hits":2,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":13,"pageErrors":0,"consoleErrors":0,"err":"","plats":[18,18],"endText":"STAGE CLEARED! Stage 3-9 · Everyone Who Hurried Normal NEW MEDALS Green thumb! TIME 2:53 SCORE 5,550 BEST New! PETALS 27/27 FOES 0 HITS TAKEN 2 Meeca's trail: C"}
+  SAID ?s x?,?: MOMENTS undefined CUB undefined
+  SAID 0.5s x160,1070: MOMENTS  CUB want/lie/14880,836/r0
+  SAID 2.7s x574: DotEverybody's going the other way.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1522: Dot+1Everybody's going the other way.Tap here when you've read it. I'll wait!
+  SAID 7.5s x1919: PokeyMore room for us.
+  SAID 7.5s x1919,1070: MOMENTS  CUB tell/lie/14880,836/r0
+  SAID 9.2s x2379: Pokey+1More room for us.
+  SAID 9.2s x2379,1070: MOMENTS  CUB want/lie/14880,836/r0
+  SAID 11.4s x2987,1070: MOMENTS  CUB tell/lie/14880,836/r0
+  SAID 12.7s x3337: DotThat bat's all on its own. I think it wants company.
+  SAID 12.7s x3337,1070: MOMENTS  CUB want/lie/14880,836/r0
+  SAID 14.3s x3796: Dot+2That bat's all on its own. I think it wants company.
+  SAID 15.4s x3805,999: MOMENTS  CUB tell/lie/14880,836/r0
+  SAID 16.5s x3811: DotLook! It's copying you.
+  SAID 16.5s x3811,1021: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB want/lie/14880,836/r0
+  SAID 18.1s x4257: Dot+2Look! It's copying you.
+  SAID 19.8s x4718,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB tell/lie/14880,836/r0
+  SAID 20.3s x4865,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB want/lie/14880,836/r0
+  SAID 22.3s x5409: DotFlick up by the post to grab on.
+  SAID 23.9s x5831: Dot+1Flick up by the post to grab on.
+  SAID 23.9s x5831,1034: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB tell/lie/14880,836/r0
+  SAID 24.4s x5932,1010: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB want/lie/14880,836/r0
+  SAID 25.5s x6070: DotA flag! Fall, and you start again here.
+  SAID 27.6s x6338,890: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB tell/lie/14880,836/r0
+  SAID 28.7s x6128,898: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB want/lie/14880,836/r0
+  SAID 31.5s x5792,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB tell/lie/14880,836/r0
+  SAID 32.6s x5792,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB want/lie/14880,836/r0
+  SAID 35.9s x5342,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB tell/lie/14880,836/r0
+  SAID 37s x5138,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat CUB want/lie/14880,836/r0
+  SAID 38.6s x4845,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB want/lie/14880,836/r0
+  SAID 39.7s x5130,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB tell/lie/14880,836/r0
+  SAID 40.8s x5425,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB want/lie/14880,836/r0
+  SAID 43.8s x6072,950: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB tell/lie/14880,836/r0
+  SAID 44.9s x6250,890: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB want/lie/14880,836/r0
+  SAID 48.1s x6898,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB tell/lie/14880,836/r0
+  SAID 49.2s x7211,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB want/lie/14880,836/r0
+  SAID 52s x7891: DotSleepy spores puff out here.
+  SAID 52s x7891,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB tell/lie/14880,836/r0
+  SAID 53.5s x8044,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB want/lie/14880,836/r0
+  SAID 56.2s x8371,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB tell/lie/14880,836/r0
+  SAID 57.1s x8416,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB want/lie/14880,836/r0
+  SAID 60.2s x8814,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB tell/lie/14880,836/r0
+  SAID 61.2s x8857,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB want/lie/14880,836/r0
+  SAID 64.4s x9266,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB tell/lie/14880,836/r0
+  SAID 65.5s x9345,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum CUB want/lie/14880,836/r0
+  SAID 67.7s x9662,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander CUB want/lie/14880,836/r0
+  SAID 68.3s x9809,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander CUB tell/lie/14880,836/r0
+  SAID 69.4s x10122,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander CUB want/lie/14880,836/r0
+  SAID 71.9s x10399: DotTap to punch it when it's close.
+  SAID 75.2s x10781: Dot+1Tap to punch it when it's close.
+  SAID 76.3s x10784,1026: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander CUB tell/lie/14880,836/r0
+  SAID 77.5s x10982,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander CUB want/lie/14880,836/r0
+  SAID 80s x11292: DotCan we hurry? Just a little?
+  SAID 81.6s x11292: Dot+1Can we hurry? Just a little?
+  SAID 84.8s x11602,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,836/r0
+  SAID 85.9s x11902,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,836/r0
+  SAID 86.5s x12059: PokeyThey're hurrying enough for all of us.
+  SAID 88.8s x12695,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,836/r0
+  SAID 89.8s x12989,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,836/r0
+  SAID 92.6s x13745,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,836/r0
+  SAID 93.7s x14058,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,836/r0
+  SAID 95.3s x14509: DotIt's scared of us. Let's show it we're not scary.
+  SAID 96.9s x14700: Dot+1It's scared of us. Let's show it we're not scary.
+  SAID 96.9s x14700,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,999/r0
+  SAID 97.4s x14700,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,1046/r0
+  SAID 98s x14700,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,1041/r0
+  SAID 98.5s x14700,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,1004/r0
+  SAID 99.1s x14700,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,962/r0
+  SAID 100.1s x14700: DotFlick up into the trunk to grab it.
+  SAID 100.1s x14700,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,897/r0
+  SAID 101.9s x14761,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,836/r0
+  SAID 102.4s x14645,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,1046/r0
+  SAID 103.5s x14576: DotSlide your thumb up to climb.
+  SAID 103.5s x14576,848: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,1032/r0
+  SAID 105.1s x14786: Dot+1Slide your thumb up to climb.
+  SAID 105.1s x14786,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,920/r0
+  SAID 105.7s x14741,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,883/r1
+  SAID 106.2s x14603,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,848/r1
+  SAID 106.7s x14488,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,836/r1
+  SAID 108.7s x14739: DotFlick up to hop up or over.
+  SAID 110.3s x14581,844: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,1023/r1
+  SAID 110.9s x14705: Dot+1Flick up to hop up or over.
+  SAID 110.9s x14705,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,985/r1
+  SAID 111.4s x14786,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,950/r1
+  SAID 111.9s x14786,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,913/r1
+  SAID 112.5s x14732,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,873/r2
+  SAID 113s x14585,863: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,836/r2
+  SAID 114.5s x14751,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,836/r2
+  SAID 115.6s x14725,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,929/r2
+  SAID 116.2s x14576,1055: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,1046/r2
+  SAID 117.2s x14603,850: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,1018/r2
+  SAID 117.9s x14784,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,969/r2
+  SAID 118.4s x14786,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,929/r2
+  SAID 118.9s x14786,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,894/r3
+  SAID 119.5s x14640: DotSlide your thumb down to climb down.
+  SAID 119.5s x14640,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,855/r3
+  SAID 121s x14686,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,836/r3
+  SAID 122.1s x14741,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,836/r3
+  SAID 122.6s x14640,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,1046/r3
+  SAID 123.7s x14569,844: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,1030/r3
+  SAID 124.2s x14434,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,995/r3
+  SAID 124.7s x14555,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,957/r3
+  SAID 125.3s x14576,953: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,918/r3
+  SAID 125.9s x14608,858: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB tell/lie/14880,878/r3
+  SAID 126.4s x14751,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,841/r3
+  SAID 127s x14786,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done CUB want/lie/14880,836/r3
+  SAID 128s x14786: DotPokey. He's wearing one. He's only little.
+  SAID 128s x14786,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done,want:cub:calm,want:cub:lie,want:jaguarCub CUB calm/lie/14880,836/r4
+  SAID 129.2s x14789: Dot+1Pokey. He's wearing one. He's only little.
+  SAID 129.5s x14791: Dot+2Pokey. He's wearing one. He's only little.
+  SAID 129.5s x14791,860: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done,want:cub:calm,want:cub:lie,want:jaguarCub,want:cub:collar CUB calm/collar/14880,836/r4
+  SAID 131.3s x15284,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done,want:cub:calm,want:cub:lie,want:jaguarCub,want:cub:collar,want:cub:go CUB calm/go/14915,1046/r4
+  SAID 132.3s x15368: PokeyMeeca said be kind to them.
+  SAID 132.3s x15368,986: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done,want:cub:calm,want:cub:lie,want:jaguarCub,want:cub:collar,want:cub:go CUB calm/go/15055,1046/r4
+  SAID 133.9s x15368: Pokey+1Meeca said be kind to them.
+  SAID 133.9s x15368,918: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done,want:cub:calm,want:cub:lie,want:jaguarCub,want:cub:collar,want:cub:go CUB calm/go/15300,1046/r4
+  SAID 134.3s x15370,994: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done,want:cub:calm,want:cub:lie,want:jaguarCub,want:cub:collar,want:cub:go,want:cub:lift CUB calm/lift/15357,1046/r4
+  SAID 136.8s x16051,1070: MOMENTS want:bat:calm,want:bat:done,want:fruitBat,want:mum:calm,want:mum:done,want:pangolinMum,want:sal:calm,want:sal:done,want:blindSalamander,want:sal2:calm,want:sal2:done,want:cub:calm,want:cub:lie,want:jaguarCub,want:cub:collar,want:cub:go,want:cub:lift,want:cub:beside,want:cub:done CUB calm/done/15365,1046/r4
+  SAID 137.4s x16207: DotSlide your thumb down to climb down.
+  SAID 139.1s x16667: Dot+1Slide your thumb down to climb down.
+  SAID 145.6s x18343: DotThey came back. For us!
+  SAID 147.4s x18431: Dot+1They came back. For us!
+  SAID 159.2s x19542: PokeySlow is how I notice who needs me.
+  SAID 167s x21697: DotThey're all running from where we're going.
+  SAID 171.8s x23011: Dot+1They're all running from where we're going.
+  SAID 173s x23324: Pokey+1Then somebody should go.
+  SAID 174.8s x23416: DotReach the shrine to finish the stage.
