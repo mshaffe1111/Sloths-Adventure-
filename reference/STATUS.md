@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -57,8 +57,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   seeds 1-12 both, castcmp; worse than base = STOP (budget 1 h 30, hard stop 2 h 30). For 4-1's release (the next push).
 - ENG-W4 session_01FhBbYLYCDMv8FSpUYk35ms (NEW, Opus high, engine): GO 2:39 PM on job 1, World 4's base t-eng-w4base from b0b5e3613 + 4ac040af3
   + 87b913b61 (budget 1 h 15, hard stop 2 h); job 2 the painted feather after the lead's GO. Brief briefs-1214/eng-w4.txt.
-- DIRECT-41 session_01FhBbYN56cQhum1mkrxKsbi (NEW, Opus high, level): READ AND PLAN from 2:39 PM on 4ac040af3; checkpoint (a) then WAIT;
-  lays on ENG-W4's accepted hash (budget 2 h from GO). Brief briefs-1214/direct41.txt.
+- DIRECT-41 session_01FhBbYN56cQhum1mkrxKsbi (NEW, Opus high, level): plan (a) ACCEPTED, GO 2:46 PM (2 h clock): lays and tunes on a LOCAL
+  branch from 4ac040af3 now; t-direct-41 from ENG-W4's accepted hash; every bar run on t-direct-41. Brief briefs-1214/direct41.txt.
 - Idle, done: ENG-BAT (job 7 accepted 881e5fc87), ENG-LIP (15b77e5b4), ENG-CI, ENG-39A/B/C, ENG-41A, ENG-42A (archive after 3-9 ships).
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
@@ -218,3 +218,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   the shrine 174.4 s, 0 errors, the same #8 line late (972 px sideways); the lead LOOKED at its contact sheet (12 frames + the clear card):
   cards readable, nothing cut off. ENG-W4 and DIRECT-41 just started (nothing to open yet). Lane look 3 armed trig_01ELLSo3ptjzLk5QdQri4SVi
   for 3:15 PM.
+- 2:46 PM: DIRECT-41 plan (a) READ by the lead: 9,400 x 4,200; spawn on the soft ledge at V1's foot (no vine spawn: accepted); pitch 1 rocks
+  A 1000 (warn 2.4) B 1700 C 2120, overhang 1180-1360 at 300 up drawn with the lip; the creep 1,290 px root over a pit with a catch
+  floor + vine back; hops 120 px with catches 100 down, one crumble; the master 4 climbs of 240, rocks on 4 s and 6 s, horn 6600; top
+  panels 7850/8350, exit 9100; flags 640/2600/4000/5600/7600; Easy 5 rocks, warn and cycle +1 s, shallower catches, flags by panels.
+  GO with conditions: no edge a straight cut in the air; rock A's lesson in one upright screen; the teach line read before A's first warning.
