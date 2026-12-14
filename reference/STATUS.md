@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -50,11 +50,12 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
   Job 5 2d39bee2b read; job 6 ce4a92363 + 6b a352cc8b3 checks finishing. JOB 7 (7:55 PM): 7a a line that stepped aside is dropped once
   he has walked past the spot it was up at; 7b a calmed want stays framed ACROSS while its calmed card is up; 7c measure "A flag!" late.
-  JOB 8 (8:04 PM): a lesson about a thing with a place carries its x as pastX (dropped 500 px past it). Hard stop 8:45 PM.
+  JOB 8 code a70ceb641 (lessons carry their thing's x), its bar by ~8:45 PM; then JOB 8b (Dot's perch clear of the want her line is
+  about; measure the "Can we hurry?" restarts). Hard stop 9:30 PM.
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 from main db2b3351a. GO 4:30 PM (briefs-1213/rel-1213.txt):
   M1 + M2 + steps 1-2, then waits for M3; hard stop 4 h 30 from the M3 hash.
 - DIRECT-39 session_01FhBbYN71TgqnXyt77syozg, t-direct-39: FINAL so far be7da629a (code dd636c7a6 = ce4a92363 merged). Waits for 6b's
-  hash -> 27f4722f9 (a352cc8b3 merged): 2 frames FAIL (below). Re-shooting on eba45cbb1 (job 7); then job 8's hash, one more re-shoot. Hard stop 10:00 PM.
+  hash -> 27f4722f9 (a352cc8b3 merged): 2 frames FAIL (below). 875f2c93e (a70ceb641 merged; tests 85/85, REPORTED). ONE re-shoot when 8b's and ENG-BAT's hashes land, or 9:35 PM. Hard stop 10:30 PM.
 - ENG-LIP session_01FhBbYKKyE1FMitiLisDBsv: DONE, accepted at 15b77e5b4; archive once DIRECT-39 has merged it.
 - Done: ENG-42A (session_01FhBbYMe4xUYAfnjANuEBM7), accepted at 4ac040af3 (ships only with the 4-2 level); ENG-39A (session_01FhBbYMpNLUQkqpa2hY6UDG), accepted at 21724b52a; ENG-41A (session_01FhBbYLH1fYPpb2uhVMekXj),
   accepted at 66498fe03 (ships only with 4-1); ENG-CI (session_01FhBbYMM7VRpWuy81ehCR19), accepted at 9649a7bfd (rides 3-9's
@@ -247,3 +248,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   the vine, gap at the edge, checkpoint at the flag, water at the river's start ...); engine onLesson(id, x) -> App LessonFeed.x ->
   DotGuide sets the line's pastX; lessons with no one place unchanged. dotTeach 8/9 -> 9/9 (REPORTED); the lead READ the diff. Sent to
   DIRECT-39 to merge (no re-shoot yet). Base-vs-fix lesson lists (3-9 + the first flag stage, both shapes) running. Lane look 9 armed 8:38 PM.
+- 8:09 PM LANE LOOK 8 (the trigger). ENG-CAM39 said at once that 8b will not fit by 8:45 PM (job 8's bar: 1-1 and 3-9, base vs fix, both
+  shapes, + touched/lock/drawcheck/accept); it stopped the superseded a352cc8b3/eba45cbb1 runs (accept on the final head only). RULED:
+  job 8's bar, then 8b, hard stop 9:30 PM; DIRECT-39 merged a70ceb641 (875f2c93e, tests 85/85, REPORTED), re-shoots once when 8b +
+  ENG-BAT land or 9:35 PM (hard stop 10:30 PM). ENG-FALL2's next step read (castBots, 3-1 added). M3 now ~10:30 PM; "push" Matt's morning.
