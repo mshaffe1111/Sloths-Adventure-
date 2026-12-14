@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -223,3 +223,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   floor + vine back; hops 120 px with catches 100 down, one crumble; the master 4 climbs of 240, rocks on 4 s and 6 s, horn 6600; top
   panels 7850/8350, exit 9100; flags 640/2600/4000/5600/7600; Easy 5 rocks, warn and cycle +1 s, shallower catches, flags by panels.
   GO with conditions: no edge a straight cut in the air; rock A's lesson in one upright screen; the teach line read before A's first warning.
+- 2:50 PM: REL REPORTED: CI test (1) green 860/862 (2 inherited todos: R-165.312 roost boa, the boulder wall check), page play 3 kid Easy upright
+  to the shrine 170.2 s, 0 errors, same #8 line; #10 CI test (6) stageSheets.test:148 'foe:pangolinMum' (3-9's preload row from
+  DIRECT-39 27b20a1c5; she draws from w39Art, not SPRITES) -> DIRECT-39 job 5 (the row out + PROVE w39Art is preloaded, else STOP: engine).
+  CI 49367300156 ENDED failure. Totals: CI 8, trace 1, castBots 1. REL told to list its carry candidates.
