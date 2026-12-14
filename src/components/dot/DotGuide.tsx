@@ -6,7 +6,7 @@ import type { LevelConfig } from '../../game/types.ts';
 import type { GameEngine, LostLine } from '../../game/engine.ts';
 import type { CoachStep } from '../../game/touchCoach.ts';
 import type { ControlStyle } from '../../game/controlPrefs.ts';
-import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from '../../game/lessons.ts';
+import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, type LessonId } from '../../game/lessons.ts';
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
@@ -1115,6 +1115,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.movesMarked.add(m);
           markMoveDone(m);
         }
+      }
+      // (a lesson the queue dropped before it was ever shown (he went past its thing, its move done, its moment gone) was not taught:
+      //  the engine is told, and the next thing of its kind teaches it; one shown on this phone stays taught. ENG-CAM39 job 8)
+      for (const l of run.queue.takeDropped()) {
+        const id = lessonOfLine(l);
+        if (id && !lessonsSeen().has(id)) latest.current.engine()?.lessonUntaught(id);
       }
       for (const ev of run.queue.drain()) {
         if (ev.type === 'start') {

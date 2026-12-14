@@ -578,6 +578,15 @@ export class GuideQueue {
     this.begin(line, now, 0);
   }
 
+  /** the lines the queue's own rules dropped before they were ever said (tick), since the last takeDropped */
+  private dropped: GuideLine[] = [];
+  /** take the lines dropped unseen since the last call (DotGuide: a lesson among them is handed back to the engine as untaught) */
+  takeDropped(): GuideLine[] {
+    const d = this.dropped;
+    this.dropped = [];
+    return d;
+  }
+
   /** drop the waiting lines that match (the line up stays) */
   dropWaiting(match: (l: GuideLine) => boolean): void {
     this.waiting = this.waiting.filter((w) => !match(w.line));
@@ -632,6 +641,7 @@ export class GuideQueue {
     // had been double jumping)
     // (the next step of a lesson still comes, in its place)
     const skipped: GuideLine[] = [];
+    const before = this.waiting;
     this.waiting = this.waiting.filter((w) => {
       // (a tip whose thing he has done already is not said, nor anything after it)
       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;
@@ -668,6 +678,9 @@ export class GuideQueue {
       }
       return env.moveCount(m) <= w.base;
     });
+    // (a line the rules above took out that was never said: handed to the guide as dropped unseen (takeDropped): a lesson among them
+    //  is not taught, and the engine may teach it at the next thing of its kind. ENG-CAM39 job 8: 'taught' means SHOWN)
+    if (this.waiting.length < before.length) for (const w of before) if (!this.waiting.includes(w) && !this.saidAt.has(w.line.key)) this.dropped.push(w.line);
     for (const n of skipped) this.push(n, now);
     // (calm: a lesson that came while the line up was still new comes in once that line has had its minimum time, DOT-6)
     if (this.cur && this.calm) {
