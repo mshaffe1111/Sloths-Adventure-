@@ -17,6 +17,7 @@ import { drawKitArt } from './puzzleArt.ts';
 import { drawThread, type ThreadShow } from './threadArt.ts';
 import { threadWorms, type Thread } from './thread.ts';
 import type { WantPlay, WantRun } from './wantPlay.ts';
+import { readMs } from './dotGuide.ts';
 
 /** the bloom: how far it reaches round the creature (px), how long it takes to come in (s) */
 const BLOOM = { r: 70, in: 0.8 } as const;
@@ -241,6 +242,15 @@ function pointSpot(r: WantRun, t: number): { x: number; y: number } | null {
   return r.row.hook ? { x: (r.row.hook.x0 + r.row.hook.x1) / 2, y: r.row.floor - r.row.hook.up } : r.row.seat ? { x: (r.row.seat.x0 + r.row.seat.x1) / 2, y: r.row.seat.y - 30 } : null;
 }
 
+/**
+ * Is a calmed want's own calmed line up now? The engine cannot see the card: for that line's read time after the calm (dotGuide.ts
+ * readMs). The camera frames it across then (engine.ts stepWants, job 7b), and her card and Dot keep off it (wantKeepOuts, job 8b)
+ */
+export function calmedLineUp(r: Pick<WantRun, 's' | 'calmAt' | 'row'>, t: number): boolean {
+  const calmed = r.row.say?.calmed;
+  return r.s.phase === 'calm' && !!calmed && r.calmAt >= 0 && t - r.calmAt < readMs(calmed) / 1000;
+}
+
 /** the hook's root is drawn about this far either side of its line (px; the answer's box keeps it whole) */
 const HOOK_HALF = 12;
 
@@ -257,7 +267,12 @@ export function wantKeepOuts(w: WantPlay, t: number, out: Array<{ x0: number; x1
     n++;
   };
   for (const r of w.runs) {
-    if (r.s.phase === 'calm') continue;
+    // (a calmed want too, while its own calmed line is up: her card and Dot herself are about it, job 8b; calmedLineUp)
+    if (r.s.phase === 'calm') {
+      const c = calmedLineUp(r, t) ? wantBox(r) : null;
+      if (c) put(c.x0, c.x1, c.y0, c.y1);
+      continue;
+    }
     const b = wantBox(r);
     if (b) put(b.x0, b.x1, b.y0, b.y1);
     const k = pointSpot(r, t);

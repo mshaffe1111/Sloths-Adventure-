@@ -68,7 +68,7 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
+import { lessonPickedAt, cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
@@ -138,8 +138,7 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
-import { readMs } from './dotGuide.ts';
-import { drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
+import { calmedLineUp, drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
 import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { drawPangolinMum } from './pangolinArt.ts';
@@ -363,7 +362,8 @@ export interface GameEngineCallbacks {
   /** the first-stage lesson moved to a new step (or ended): the app shows or clears the hint */
   onCoach?: (step: CoachStep) => void;
   /** a first-time lesson is due: Dot says it as one of her lines, in play (DotGuide.tsx; the stage does not stop for it) */
-  onLesson?: (id: LessonId) => void;
+  /** `x`: where the thing it is about stands (world), when it has one place (lessons.ts lessonPickedAt): her line's place, GuideLine.pastX */
+  onLesson?: (id: LessonId, x?: number) => void;
   /** 1-1's help offer holds the stage (true) or has let go of it (false): the app lets the phone sleep behind it */
   onHelpOffer?: (up: boolean) => void;
   onBossUpdate?: (info: { name: string; hp: number; maxHp: number; phase: number; hits?: number; color?: string; entering?: boolean } | null) => void;
@@ -1047,7 +1047,7 @@ export class GameEngine {
   private lessonLast: LessonId | null = null;
   private lessonSeen: Set<LessonId> | null = null;
   /** a lesson that came due while stopping was not safe (mid-air, mid-swing, a foe at hand): it opens once he is safe (cardSafe) */
-  private lessonWaiting: { id: LessonId; at: number } | null = null;
+  private lessonWaiting: { id: LessonId; at: number; x?: number } | null = null;
   /** finds picked up while stopping was not safe: the reader opens once he is (the same rule as the lesson cards) */
   private findsWaiting: string[] = [];
   private coyoteTimer: number = 0;
@@ -5241,8 +5241,7 @@ export class GameEngine {
     //  a box wider than the view keeps HIS end), the HUD rule as ever. Job 7b: upright, 3-9's "Look! It's copying you." showed with the
     //  bat off the left edge: he had dropped off the hook and walked on, the view leading him)
     for (const run of this.wants!.runs) {
-      const calmed = run.row.say?.calmed;
-      const said = run.s.phase === 'calm' && !!calmed && run.calmAt >= 0 && this.gameTime - run.calmAt < readMs(calmed) / 1000;
+      const said = calmedLineUp(run, this.gameTime);
       if (run.s.phase === 'calm' && !said) continue;
       const b = wantBox(run);
       if (!b || !nearAcross(p.x, b)) continue;
@@ -7864,6 +7863,8 @@ export class GameEngine {
     // grabbing, pumping and letting go are all needed the moment he jumps for it (QA, 1-6, 2026-10-26: a gap card just before the vine
     // left the swing's lesson waiting until after his first let-go)
     const id = picked === 'swing' ? picked : this.lessonWaiting?.id ?? picked;
+    // (where the thing it is about stands: the picked one's, or the waiting one's as it was picked; lessons.ts lessonPickedAt)
+    const thingX = id === picked && !(picked !== 'swing' && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
     // (nor is a danger's lesson held back by the breather after a harmless one: the petals' lesson at 2.6 s held the gap's back for six
     // seconds, past the first gap of 1-8 and 2-2's first river, QA 2026-10-28)
     if (!id || (quiet && id !== 'swing' && !(this.lessonLast && HARMLESS_LESSONS.has(this.lessonLast) && !HARMLESS_LESSONS.has(id)))) return;
@@ -7871,7 +7872,7 @@ export class GameEngine {
     // The swing's lesson may also come on the vine: a liana keeps swinging with no thumb, and a lesson that waited for him to land came
     // only after his first let-go, when grabbing, pumping and letting go had all been needed already (QA, 1-6, 2026-10-26)
     if (!this.safeToStop(id === 'swing')) {
-      this.lessonWaiting ??= { id, at: this.gameTime };
+      this.lessonWaiting ??= { id, at: this.gameTime, ...(thingX !== undefined ? { x: thingX } : {}) };
       return;
     }
     this.lessonWaiting = null;
@@ -7881,7 +7882,7 @@ export class GameEngine {
     this.lessonQuietUntil = this.gameTime + 6;
     this.lessonAt = this.gameTime;
     this.lessonLast = id;
-    this.callbacks.onLesson?.(id);
+    this.callbacks.onLesson?.(id, thingX);
   }
 
   /** what Dot's guide needs to see, filled into `out` in place (nothing is allocated: it runs every frame) */

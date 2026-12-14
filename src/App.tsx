@@ -916,7 +916,7 @@ export default function App() {
           onBossUpdate: (info) => setBossInfo((prev) => info ?? (prev ? { ...prev, hp: 0, entering: false } : null)),
           onCinematic: (on) => setCinematic(on),
           onCoach: (st) => setCoachStep(st),
-          onLesson: (id) => setLesson((l) => ({ id, n: (l?.n ?? 0) + 1 })),
+          onLesson: (id, x) => setLesson((l) => ({ id, n: (l?.n ?? 0) + 1, ...(x !== undefined ? { x } : {}) })),
           onHelpOffer: (on) => setHelpOffer(on),
           onFind: (id) => {
             // a new note, book or keepsake: kept at the touch, however the run then ends. One already in the Library just gives its line

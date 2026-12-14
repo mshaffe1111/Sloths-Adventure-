@@ -133,3 +133,35 @@ test("no fight lesson is about an animal laid under a want (Enemy.kitWant), calm
   assert.equal(pickLesson(scene('cub'), new Set()), null, 'nor the first foe lesson');
   assert.equal(pickLesson(scene(), new Set(['foe'])), 'tough', 'a bare jaguar: its lesson as before');
 });
+
+test('job 8: a lesson about a thing with a place carries its x (the flag); queued behind a story line, he walks 1,000 px past the flag: never said; still near it: said', async () => {
+  const lessons = (await import('./lessons.ts')) as unknown as { lessonPickedAt?: () => number | undefined; pickLesson: typeof pickLesson; lessonDotLine: typeof lessonDotLine };
+  const { thingBehind } = await import('./dotBehind.ts');
+  const { GuideQueue: Q } = await import('./dotGuide.ts');
+  const flag = 2200;
+  const scene: LessonScene = {
+    px: flag + 60, py: 1070, view: { x0: flag - 400, x1: flag + 800, y0: 600, y1: 1200 },
+    enemies: [], collectibles: [], vines: [], platforms: [], checkpoints: [{ x: flag, y: 1070, reached: true }], rivers: [],
+  };
+  assert.equal(lessons.pickLesson(scene, new Set()), 'checkpoint');
+  assert.equal(typeof lessons.lessonPickedAt, 'function', 'lessons.ts says where the picked lesson\'s thing stands (lessonPickedAt)');
+  assert.equal(lessons.lessonPickedAt!(), flag, 'the flag\'s x');
+  for (const walked of [1000, 0]) {
+    const q = new Q(true);
+    q.readDone = true;
+    const story: GuideLine = { key: 'engine:More room for us.', text: 'More room for us. And more, and more, and more, and more, and more.', kind: 'story', who: 'Pokey', source: 'story', laid: true, waitMs: 30000 };
+    const l = { ...lessons.lessonDotLine('checkpoint')!, pastX: lessons.lessonPickedAt!() };
+    q.push(story, 0);
+    let t = 0;
+    for (; t < 20000 && !q.cur; t += 100) q.tick(t, { danger: false, moveCount: () => 0 });
+    q.push(l, t + 100);
+    const view = { px: flag + 60, pw: 56, travel: 'right' as const };
+    let said = false;
+    for (let u = t + 200; u < t + 60000; u += 100) {
+      view.px = flag + 60 + Math.min(walked, ((u - t - 200) / 1000) * 280);
+      const sh = q.tick(u, { danger: false, moveCount: () => 0, behind: (g: GuideLine) => g.pastX !== undefined && thingBehind(g.pastX, view) });
+      if (sh?.line.key === l.key || q.cur?.line.key === l.key) said = true;
+    }
+    assert.equal(said, walked === 0, walked ? 'walked 1,000 px past the flag: never said' : 'still near the flag: said');
+  }
+});

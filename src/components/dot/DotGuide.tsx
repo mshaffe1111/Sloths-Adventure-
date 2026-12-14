@@ -108,6 +108,9 @@ export interface GuideFeed {
 export interface LessonFeed {
   id: LessonId;
   n: number;
+  /** where the thing it is about stands (world x; engine.ts onLesson): her line's place, GuideLine.pastX, so it is dropped once he is
+   *  well past it (dotBehind.ts), never said late (ENG-CAM39 job 8) */
+  x?: number;
 }
 export interface DotGuideProps {
   level: LevelConfig;
@@ -619,7 +622,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     // (already on the vine or the trunk: the lesson starts after its "grab it" step)
     if (!lesson || lesson.n <= run.lastLesson) return;
     run.lastLesson = lesson.n;
-    const l = lessonDotLine(lesson.id, undefined, run.view.swinging || run.view.climbing || run.view.hanging);
+    const l0 = lessonDotLine(lesson.id, undefined, run.view.swinging || run.view.climbing || run.view.hanging);
+    const l = l0 && lesson.x !== undefined && l0.pastX === undefined ? { ...l0, pastX: lesson.x } : l0;
     // (Dot's while she is with him; his own thought while she is away, World 7 above all)
     if (l) run.say(lessonSaidBy(l, run.dot));
   }, [lesson?.n, run]); // eslint-disable-line react-hooks/exhaustive-deps

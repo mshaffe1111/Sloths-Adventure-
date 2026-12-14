@@ -310,3 +310,19 @@ test("her card keeps off a want's drawn box and the answer she points at (ENG-CA
   (v as unknown as { wants: Rect[] }).wants = [];
   assert.equal(dangerRects(v, []).length, 0);
 });
+
+test("job 8b: Dot herself keeps off a want's drawn box (the calmed bat her line is about): her hover spot moves off it, him and his punch still clear", () => {
+  for (const f of [1, -1] as const) {
+    const v = view(844, 390, 400, f);
+    const at = hoverSpot(v);
+    // (the bat right where she would hover: world = screen at zoom 1, camera 0,0)
+    (v as unknown as { wants: Rect[] }).wants = [{ x0: at.x - 60, x1: at.x + 60, y0: at.y - 50, y1: at.y + 40 }];
+    const s = hoverSpot(v);
+    const b = (v as unknown as { wants: Rect[] }).wants[0];
+    assert.ok(!overlaps(spotBox(s), b), `facing ${f}: off the bat (${Math.round(s.x)}, ${Math.round(s.y)}) vs ${JSON.stringify(b)}`);
+    const p = pokeyRect(v, 0);
+    assert.ok(!overlaps(spotBox(s), p), `facing ${f}: not on him`);
+    const reach = { x0: f > 0 ? p.x1 : p.x0 - PUNCH_REACH, y0: p.y0, x1: f > 0 ? p.x1 + PUNCH_REACH : p.x0, y1: p.y1 };
+    assert.ok(!overlaps(spotBox(s), reach), `facing ${f}: not in his punch`);
+  }
+});

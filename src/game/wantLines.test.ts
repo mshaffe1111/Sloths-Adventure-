@@ -107,6 +107,18 @@ test("job 7a, in this order: a move tip up on the bough, the want calmed, he lea
   }
 });
 
+test("job 8b: a calmed want's box is kept clear (her card, Dot) while its own calmed line is up, its read time after the calm; then not", async () => {
+  const { wantKeepOuts } = await import('./wantArt.ts');
+  const { readMs } = await import('./dotGuide.ts');
+  const CALMED = "Look! It's copying you.";
+  const run = { row: { id: 'bat', kind: 'fruitBat', x: 3900, floor: 1070, hook: { x0: 3720, x1: 3800, up: 160 }, say: { calmed: CALMED } }, def: FRUIT_BAT, s: { phase: 'calm' }, calmAt: 16.5, pointAt: -1, part: 'done' };
+  const w = { runs: [run] } as never;
+  assert.equal(wantKeepOuts(w, 16.6, []).length, 1, 'just calmed: the bat is kept clear');
+  assert.equal(wantKeepOuts(w, 16.5 + readMs(CALMED) / 1000 + 0.1, []).length, 0, 'its line read: not any more');
+  const quiet = { runs: [{ ...run, row: { ...run.row, say: undefined } }] } as never;
+  assert.equal(wantKeepOuts(quiet, 16.6, []).length, 0, 'a calmed want with no calmed line: nothing');
+});
+
 test('a calmed want with no calmed line of its own: its lines are done, nothing else is said', () => {
   const q = new GuideQueue(true);
   const teach = line('Her baby is up there.', ['mum']);
