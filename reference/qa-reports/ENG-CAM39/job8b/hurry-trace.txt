@@ -1,0 +1,17 @@
+events 91 queues ['1', '2', 'engine']
+  q 2 g 74.63 x 10761 start  #8 lesson:foe:0 | Tap to punch it when it's close.
+  q 1 g 74.63 x 10761 start  #7 lesson:foe:0 | Tap to punch it when it's close.
+  q engine g 80.4 x 11252 send who,laid #None Can we hurry? Just a little? | 
+  q 1 g 80.4 x 11252 end cut #7 lesson:foe:0 | Tap to punch it when it's close.
+  q 1 g 80.4 x 11252 start  #8 engine:Can we hurry? Just a little? | Can we hurry? Just a little?
+  q 2 g 81.57 x 11334 end cap #8 lesson:foe:0 | Tap to punch it when it's close.
+  q 2 g 84.6 x 11696 start  #9 lesson:heart:0 | Hurt? Grab a heart to heal.
+  q engine g 85.7 x 12000 send who,laid #None They're hurrying enough for all of us. | 
+  q 1 g 85.7 x 12000 end read #8 engine:Can we hurry? Just a little? | Can we hurry? Just a little?
+  q 1 g 86.33 x 12175 start  #9 engine:They're hurrying enough for all of us. | They're hurrying enough for all of us.
+  q 2 g 89.13 x 12949 end read #9 lesson:heart:0 | Hurt? Grab a heart to heal.
+  q 1 g 94.03 x 14303 end read #9 engine:They're hurrying enough for all of us. | They're hurrying enough for all of us.
+  q 2 g 135.27 x 15590 start  #14 engine:say.3-9.hurry | Can we hurry? Just a little?
+  q 2 g 139.77 x 16833 end read #14 engine:say.3-9.hurry | Can we hurry? Just a little?
+
+[exited with code 0]

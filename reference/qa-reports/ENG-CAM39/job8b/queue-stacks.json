@@ -1,0 +1,25 @@
+{
+ "1": {
+  "stack": [
+   "at dg.GuideQueue.drain (<anonymous>:90:164)",
+   "at tick (/src/components/dot/DotGuide.tsx:1094:31)"
+  ],
+  "runs": [
+   "__dotRun",
+   "__dotGuide"
+  ]
+ },
+ "2": {
+  "stack": [
+   "at dg.GuideQueue.drain (<anonymous>:90:164)",
+   "at DotShadow.tick (/tools/inspect/firsttimer.ts:1266:31)",
+   "at step (<anonymous>:65:17)",
+   "at em.GameEngine.update (<anonymous>:81:17)",
+   "at GameEngine.loop (/src/game/engine.ts:1155:12)"
+  ],
+  "runs": [
+   "__dotRun",
+   "__dotGuide"
+  ]
+ }
+}
