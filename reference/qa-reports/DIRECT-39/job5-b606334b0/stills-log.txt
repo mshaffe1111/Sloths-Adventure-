@@ -1,0 +1,33 @@
+shot 00-card-upright.jpg {"px":160,"py":1070,"hanging":false,"wants":"bat:want mum:want sal:want sal2:want cub:want","leads":"sal:wait@7650 sal2:wait@10000","cast":"mum:rest@5650 pangolinMum:rest@10450 cub:rest@14880","chimney":"away,away,away"}
+shot p08600-upright.jpg {"px":8480,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:wait@10000","cast":"mum:rest@5890 pangolinMum:rest@10450 cub:rest@14880","chimney":"away,away,away"}
+shot p10200-upright.jpg {"px":10080,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:follow@10000","cast":"mum:rest@6190 pangolinMum:act@10678 cub:rest@14880","chimney":"away,away,away"}
+shot p11350-upright.jpg {"px":11230,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@6430 pangolinMum:act@10966 cub:rest@14880","chimney":"away,away,away"}
+shot p14200-upright.jpg {"px":14080,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@6730 pangolinMum:rest@11200 cub:rest@14880","chimney":"away,away,away"}
+shot p15700-upright.jpg {"px":15580,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@6970 pangolinMum:rest@11200 cub:rest@14880","chimney":"away,away,away"}
+shot p18300-upright.jpg {"px":18180,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[lift] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@7187 pangolinMum:rest@11200 cub:rest@14880","chimney":"away,away,away"}
+shot x19250-ledge-upright.jpg {"px":19200,"py":820,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[done] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@7195 pangolinMum:rest@11200 cub:rest@14880","chimney":"landed,landed,coming"}
+shot x19250-landing-upright.jpg {"px":19210,"py":820,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[done] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@7195 pangolinMum:rest@11200 cub:rest@14880","chimney":"landed,landed,landed"}
+shot 00-card-sideways.jpg {"px":160,"py":1070,"hanging":false,"wants":"bat:want mum:want sal:want sal2:want cub:want","leads":"sal:wait@7650 sal2:wait@10000","cast":"mum:rest@5650 pangolinMum:rest@10450 cub:rest@14880","chimney":"away,away,away"}
+shot p08600-sideways.jpg {"px":8480,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:wait@10000","cast":"mum:rest@5890 pangolinMum:rest@10450 cub:rest@14880","chimney":"away,away,away"}
+shot p10200-sideways.jpg {"px":10080,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:follow@10000","cast":"mum:rest@6190 pangolinMum:act@10678 cub:rest@14880","chimney":"away,away,away"}
+shot p11350-sideways.jpg {"px":11230,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@6430 pangolinMum:act@10966 cub:rest@14880","chimney":"away,away,away"}
+shot p14200-sideways.jpg {"px":14080,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@6730 pangolinMum:rest@11200 cub:rest@14880","chimney":"away,away,away"}
+shot p15700-sideways.jpg {"px":15580,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[go] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@6970 pangolinMum:rest@11200 cub:rest@14880","chimney":"away,away,away"}
+shot p18300-sideways.jpg {"px":18180,"py":1070,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[lift] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@7187 pangolinMum:rest@11200 cub:rest@14880","chimney":"away,away,away"}
+shot x19250-ledge-sideways.jpg {"px":19200,"py":820,"hanging":false,"wants":"bat:calm(open)[lie] mum:calm(open)[done] sal:calm(open)[lie] sal2:calm(open)[lie] cub:calm(open)[go]","leads":"sal:wait@7650 sal2:back@10000","cast":"mum:rest@7195 pangolinMum:rest@11200 cub:rest@14880","chimney":"landed,landed,coming"}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: window.__engine is not a function
+    at eval (eval at evaluate (:311:30), <anonymous>:2:24)
+    at UtilityScript.evaluate (<anonymous>:313:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at read (/home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-39/shoot39job5.mjs:60:36)
+    at state (/home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-39/shoot39job5.mjs:73:25)
+    at shot (/home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-39/shoot39job5.mjs:100:69)
+    at async file:///home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-39/shoot39job5.mjs:131:5 {
+  log: []
+}
+
+Node.js v22.23.5
