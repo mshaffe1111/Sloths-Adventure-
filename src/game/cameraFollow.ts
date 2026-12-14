@@ -559,6 +559,37 @@ export const WANT_NEAR = 640;
 /** is this box near him across (WANT_NEAR)? */
 export const nearAcross = (px: number, b: Box): boolean => Math.max(b.x0 - px, px - b.x1, 0) <= WANT_NEAR;
 
+/**
+ * A SHELTER FROM FALLING ROCKS (ENG-CAM39 job 12, the lead's ruling (c) 12-14). A shelf over the floor he stands on, on a stage with a rock
+ * drop near it, is an OVERHANG: the roof he waits under (direct/lay.ts Beat.rocks: a rock never falls under a shelf). Sideways the slab sat
+ * partly behind the HUD band (4-1: "get under the ledge", and the ledge was not on the screen). The box the view frames (engine.ts, the
+ * frame rule: under the band, widened as the frame rule widens, eased) while he is under one, or comes to one with a rock's column
+ * between: the overhang's whole underside and its drawn lip (SHELTER.lip over the shelf's top) and all of him. null where there is none.
+ *   `up`   a shelf counts as an overhang when its underside is over his head and at most this far over his feet (px): the highest a shelf
+ *          stands over a floor and still shares a sideways view with him (a widened frame, at most GIANT_FRAME's cap). 4-1 lays them 240
+ *          over his floor, the claw toy 300
+ *   `lip`  the gorge lip's picture rises this far over the shelf's top (direct/lay.ts lips: 12 over it), and a little more
+ */
+export const SHELTER = { up: 360, lip: 16 } as const;
+export function shelterFrame(plats: ReadonlyArray<{ x: number; y: number; width: number; height: number; broken?: boolean }>, rocks: ReadonlyArray<{ x: number }>, px: number, py: number, reach: number): Box | null {
+  if (!rocks.length) return null;
+  let best: { x0: number; x1: number; y: number; d: number } | null = null;
+  for (const q of plats) {
+    if (q.broken) continue;
+    const under = py - (q.y + q.height);
+    if (under < HERO_HEAD || py - q.y > SHELTER.up) continue;
+    const x0 = q.x, x1 = q.x + q.width;
+    const d = Math.max(x0 - px, px - x1, 0);
+    if (d > reach) continue;
+    // (under it: a rock falls within the reach of it; coming to it: a rock's column lies between him and it)
+    const ok = d === 0
+      ? rocks.some((r) => Math.max(x0 - r.x, r.x - x1, 0) <= reach)
+      : rocks.some((r) => (px < x0 ? r.x > px && r.x < x0 : r.x < px && r.x > x1));
+    if (ok && (!best || d < best.d)) best = { x0, x1, y: q.y, d };
+  }
+  return best ? { x0: Math.min(best.x0, px - 30), x1: Math.max(best.x1, px + 30), y0: best.y - SHELTER.lip, y1: py + 12 } : null;
+}
+
 /** the clear view sideways on a screen `cssH` px tall: its top (the HUD band) and its foot (where his feet are kept above), px of world */
 export function sideClear(cssH: number): { top: number; foot: number } {
   const zoom = Math.max(ZOOM_RANGE.min, Math.min(ZOOM_RANGE.max, cssH / WORLD_VIEW_H));
