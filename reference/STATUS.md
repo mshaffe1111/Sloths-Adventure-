@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 7:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -44,7 +44,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: DONE, jobs 5 + 6 ACCEPTED at ee47a6465 (5:24 PM; branch tip eb01924ed, reference/ only after).
-- ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf, Opus high, t-eng-fall cfbacc3c8. GO 4:08 PM (briefs-1213/eng-fall2.txt). Budget 3 h, hard stop 8:08 PM.
+- ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: STOPPED (idle), code head 87b913b61, tip e9d499ee9. Left: castBots base db2b3351a vs head
+  on 1-1, 3-1, 4-1, 4-6 seeds 1-12 both settings (3-1 ADDED by the lead: its layout moves too), then acceptance by hand; in 4-1's release prep.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
   Job 5 2d39bee2b + job 6 ce4a92363 checks running; JOB 6b (7:40 PM): a waiting move tip is dropped once he has passed its spot
   (passTips' rule on the queue). Hard stop 8:15 PM.
@@ -203,3 +204,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - 7:43 PM ENG-CAM39 job 5 logs at 2d39bee2b READ by the lead: touched 193 files EXIT 0 (not-ok only the 4-3 boulder TODOs), tsc 0, generality
   PASS, lock 102/102 vs db2b3351a, drawcheck 3-9 PASS (scratch f0a0bf53c). accept.ts FAILs at it only because jobs 6/6b sit after it;
   the lead runs accept.ts on the final tip a352cc8b3 (covers jobs 1-6b) when its logs land (~8:15 PM).
+- 7:44 PM ENG-FALL2 STOPPED (its report at 7:43 PM). The lead READ: lock vs db2b3351a `lock: 98/102 stages unchanged`, moved 1-1, 3-1, 4-1,
+  4-6 only (REPORT: by design, = 5292ced97's); accept.ts `FAIL ... # fail 1` on the inherited stumps red (the base's, by design; ENG-CI
+  fixes it on main). castBots NOT run: the EXACT NEXT STEP at the top of ENG-FALL/REPORT.md lists 1-1, 4-1, 4-6; the lead ADDS 3-1 (its
+  platforms, zones and vines move). Runs in 4-1's release prep, not tonight (3-9 first; the lane is past its 3 h budget).
