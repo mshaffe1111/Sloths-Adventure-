@@ -306,6 +306,27 @@ class GuideRun {
   linesHold = (): boolean => this.queue.ownPending(this.clock);
   /** the thing a line is about (GuideLine.pastX) is behind him, the way the stage travels (dotBehind.ts; ENG-DQ) */
   behind = (l: GuideLine): boolean => l.pastX !== undefined && thingBehind(l.pastX, this.view);
+  /** since when (her clock, ms) each want a line is about has been out of the camera's view (engine.ts wantInView) */
+  private readonly wantOutSince = new Map<string, number>();
+  /** the engine, for wantInView (DotGuide sets it each frame) */
+  engineNow: (() => { wantInView(id: string): boolean } | null) | null = null;
+  /** (job 10) every want this line is about has been out of the view WANT_AWAY_MS: the line is over (TickEnv.away) */
+  away = (l: GuideLine): boolean => {
+    if (!l.about?.length) return false;
+    const e = this.engineNow?.();
+    if (!e) return false;
+    let out = true;
+    for (const id of l.about) {
+      if (e.wantInView(id)) {
+        this.wantOutSince.delete(id);
+        out = false;
+        continue;
+      }
+      if (!this.wantOutSince.has(id)) this.wantOutSince.set(id, this.clock);
+      if (this.clock - this.wantOutSince.get(id)! < WANT_AWAY_MS) out = false;
+    }
+    return out;
+  };
   /** when she last landed (ms of play): she says her line from then */
   landedAt = 0;
   lastBx = 16;
@@ -469,6 +490,8 @@ function deathCause(v: GuideView, at: { x: number; y: number; foe: boolean }, fe
   return 'fall';
 }
 /** a move tip about one of these is over once none of them is in view (dotGuide.ts CALM.goneMs) */
+/** how long (ms) the want a line is about must be out of the camera's view before the line is over (job 10: within about 1 s) */
+const WANT_AWAY_MS = 1000;
 const GONE_TOPICS = new Set<TopicId>(['trunk', 'vine', 'rope', 'log', 'foe']);
 const MOVE_IDS: MoveId[] = ['run', 'jump', 'double', 'grab', 'climb', 'leap', 'glide', 'punch', 'kick', 'crouch', 'push', 'bounce'];
 /** the goals with a count to fill */
@@ -1106,7 +1129,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.queue.push(l, run.clock);
       }
       run.wasReveal = v.reveal;
-      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, behind: run.behind, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined };
+      run.engineNow = latest.current.engine;
+      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, behind: run.behind, away: run.away, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined };
       run.queue.tick(run.clock, run.lastEnv);
       // (a line up its minimum time is heard: its tip, its lesson and its thing are kept, DOT-1)
       run.dotSay.keep(run.clock);
@@ -1453,7 +1477,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         // (and never on a want's animal or the answer she points at (job 9a): placed clear, a view that then moves (job 7b's frame,
         //  his run) can carry one under it: it is placed again, over the whole safe area, the want boxes in its law)
         const onWant = cardOnWant(v, bx, by, run.bw, run.bh);
-        if ((onWant || cardOnHim(v, bx, by, run.bw, run.bh)) && now - run.awayAt > 500) {
+        // (job 10: a card whose want has left the view never moves: it is over, so it ends instead (the moves seen sideways were it being
+        //  placed again off him as the view came back to him after the bat's frame))
+        const subjectGone = !!cur.line.about?.length && cur.line.about.every((id) => !(latest.current.engine()?.wantInView(id) ?? true));
+        if (subjectGone && (onWant || cardOnHim(v, bx, by, run.bw, run.bh))) run.queue.clear((l) => l.key === cur.line.key, run.clock, true);
+        else if ((onWant || cardOnHim(v, bx, by, run.bw, run.bh)) && now - run.awayAt > 500) {
           run.awayAt = now;
           const far = onWant ? safeNow() : awayHalf(v, safeNow(), pr);
           hardNow();

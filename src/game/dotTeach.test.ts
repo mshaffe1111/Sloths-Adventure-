@@ -237,3 +237,18 @@ test("job 9b, in this order: hanging on the root, the rope lesson is not picked 
   // (3) the next rope teaches it
   assert.equal(pickLesson(at(20900, false, left), new Set()), 'rope', 'at the next rope: taught');
 });
+
+test("job 9b: a rope lesson card that comes up as he grabs the rope ends at once and, up under its minimum time, is handed back unseen", () => {
+  const q = new GuideQueue(true) as GuideQueue & { takeDropped?: () => GuideLine[] };
+  q.readDone = true;
+  const rope = lessonDotLine('rope')!;
+  q.push(rope, 0);
+  let t = 0;
+  for (; t < 20000 && !q.cur; t += 100) q.tick(t, { danger: false, moveCount: () => 0 });
+  assert.equal(q.cur?.line.key, rope.key, 'up');
+  // (he grabs the root 300 ms later: the lesson is stale)
+  q.tick(t + 300, { danger: false, moveCount: () => 0, stale: (l: GuideLine) => l.key === rope.key });
+  assert.notEqual(q.cur?.line.key, rope.key, 'it ends at once');
+  assert.equal(typeof q.takeDropped, 'function');
+  assert.ok(q.takeDropped!().some((l) => l.key === rope.key), 'up under its minimum time: handed back unseen');
+});

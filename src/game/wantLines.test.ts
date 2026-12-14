@@ -123,6 +123,25 @@ test("job 8b: a calmed want's box is kept clear (her card, Dot) while its own ca
   assert.equal(wantKeepOuts(quiet, 16.6, []).length, 0, 'a calmed want with no calmed line: nothing');
 });
 
+test("job 10: a line about a want ends once the want is out of view (env.away); under its minimum time it goes as dropped unseen; in view it stays", () => {
+  for (const away of [true, false]) {
+    for (const upMs of [600, 3000]) {
+      const q = new GuideQueue(true) as GuideQueue & { takeDropped?: () => GuideLine[] };
+      q.readDone = true;
+      const calmed = line("Look! It's copying you.", ['bat']);
+      q.closeAbout('bat', calmed, 1000, 3834);
+      assert.equal(q.cur?.line.key, calmed.key);
+      // (the bat leaves the view; the guide's away rule says so once it has been out ~1 s)
+      const env = { ...ENV, away: (l: GuideLine) => away && !!l.about?.includes('bat') };
+      q.tick(1000 + upMs, env);
+      const up = q.cur?.line.key === calmed.key;
+      assert.equal(up, !away, `${away ? 'bat out of view' : 'bat in view'}, up ${upMs} ms: ${up ? 'still up' : 'ended'}`);
+      const dropped = (q.takeDropped?.() ?? []).some((l) => l.key === calmed.key);
+      assert.equal(dropped, away && upMs < 1500, `dropped unseen: ${dropped}`);
+    }
+  }
+});
+
 test('a calmed want with no calmed line of its own: its lines are done, nothing else is said', () => {
   const q = new GuideQueue(true);
   const teach = line('Her baby is up there.', ['mum']);

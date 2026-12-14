@@ -268,6 +268,8 @@ export interface Showing {
 export interface TickEnv {
   /** Pokey is in danger: an animal at hand, falling, hurt */
   danger: boolean;
+  /** (job 10) the want a line is about (GuideLine.about) has been out of the camera's view a moment: the line is over */
+  away?(l: GuideLine): boolean;
   /** how many times a move has been done in this run of the stage */
   moveCount(m: MoveId): number;
   /** he is swinging on a liana: a tip about a gap in the ground waits (heldBack) */
@@ -650,6 +652,8 @@ export class GuideQueue {
       if (this.calm && w.line.kind === 'danger' && (this.heard.get(norm(w.line.text))?.n ?? 0) >= this.repeatWarn) return false;
       // (nor a warning that says what another said a moment ago, in other words: SAME_TIP's watcher calls)
       if (this.calm && w.line.kind === 'danger' && SAME_TIP.get(w.line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs)) return false;
+      // (job 10: a line about a want that has left the view is over, waiting too)
+      if (w.line.about?.length && env.away?.(w.line)) return false;
       // (ENG-DQ: a general tip about a thing behind him is old news, waiting or cut short: dropped, with its next steps)
       if (general(w.line) && env.behind?.(w.line)) return false;
       if (this.calm && !isUrgent(w.line)) {
@@ -689,6 +693,25 @@ export class GuideQueue {
         this.waiting.splice(this.waiting.indexOf(w), 1);
         this.push(w.line, now);
       }
+    }
+    // (a line about a want whose want has left the view (env.away, about 1 s out) ends; up less than its minimum time it was not seen:
+    //  dropped unseen. Job 10: 3-9's 'Look! It's copying you.' stayed up ~12 s while he walked 2,500 px on, the bat off screen)
+    if (this.cur && this.cur.line.about?.length && env.away?.(this.cur.line)) {
+      const c = this.cur;
+      this.events.push({ type: 'end', show: c, why: 'cleared' });
+      if (now - c.startedAt < GUIDE.minShowMs) this.dropped.push(c.line);
+      this.cur = null;
+      this.endedAt = now;
+    }
+    // (a lesson card up whose move he is now doing (env.stale: the rope's as he grabs it) ends at once; up less than its minimum time it
+    //  was not seen: handed to the guide as dropped unseen, untaught (takeDropped). Job 9b: 3-9's 'Flick up by the post to grab on.'
+    //  came up as he grabbed the root and stayed 2.5 s while he hung)
+    if (this.cur && this.cur.line.source === 'lesson' && env.stale?.(this.cur.line)) {
+      const c = this.cur;
+      this.events.push({ type: 'end', show: c, why: 'cleared' });
+      if (now - c.startedAt < GUIDE.minShowMs) this.dropped.push(c.line);
+      this.cur = null;
+      this.endedAt = now;
     }
     // (ENG-DQ: the level's own line comes in over a general card that has had its minimum time)
     if (this.ownCutIn(now, env)) return this.cur;

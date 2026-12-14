@@ -1057,6 +1057,18 @@ export class GameEngine {
    * more, so the next thing of its kind teaches it. Never one still waiting here to be sent. ENG-CAM39 job 8 ('taught' means SHOWN):
    * 3-9's rope lesson, sent at the bat's hook and dropped 500 px on, was never taught at the real rope
    */
+  /**
+   * Is the want with this id in the camera's view now (its drawn box, wantArt.ts wantBox, touching the view)? An id no want has, or a
+   * want with nothing drawn at its post, is never 'out': nothing to end. Dot's guide ends a line about a want once it is out (job 10)
+   */
+  wantInView(id: string): boolean {
+    const run = this.wants?.runs.find((q) => q.row.id === id);
+    const b = run ? wantBox(run) : null;
+    if (!b) return true;
+    const c = this.camera;
+    return b.x1 >= c.x && b.x0 <= c.x + c.viewportWidth && b.y1 >= c.y && b.y0 <= c.y + c.viewportHeight;
+  }
+
   lessonUntaught(id: LessonId): void {
     if (this.lessonWaiting?.id === id) return;
     this.lessonSeen?.delete(id);
