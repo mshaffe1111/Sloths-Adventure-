@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -43,8 +43,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   4-2's pieces (the feather a stand-in); the accept tool. 12-12's helpers cost $373.68 + HF ~$2.76 est.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: job 7 ACCEPTED at 881e5fc87 (8:28 PM; t-eng-cub-calm, tip 84db2fe6f logs only). Owes one number
-  line: the forced case's homing path (x, y vs the trunk and the post). Idle after.
+- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: job 7 ACCEPTED at 881e5fc87 (8:28 PM; t-eng-cub-calm, tip 84db2fe6f logs only). Homing path read:
+  straight up the trunk. DONE, idle (it merged a9f320002 as 481ad1d73, not needed: DIRECT-39 holds both).
 - ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: STOPPED (idle), code head 87b913b61, tip e9d499ee9. Left: castBots base db2b3351a vs head
   on 1-1, 3-1, 4-1, 4-6 seeds 1-12 both settings (3-1 ADDED by the lead: its layout moves too), then acceptance by hand; in 4-1's release prep.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
@@ -274,3 +274,6 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - 8:28 PM ENG-BAT job 7 ACCEPTED at 881e5fc87: the lead RAN accept.ts: `accept: PASS ENG-BAT engine head 881e5fc87: touched
   logs/j7/touched-eba-881e5fc87... (6 files, # tests 60 # pass 60 # fail 0); lock ... (lock: 102/102 stages unchanged)`. drawcheck 3-9
   PASS both on the merge d2a3de5a7, castBots 3-9 1-12 every line 12/12 both (REPORTED). The homing path's numbers still owed (asked).
+- 8:29 PM ENG-BAT homing path (3-80 toy, a real act): calmed at x 1760 y 695.3, home (1760, 560) in 1.93 s, x 1760 at every sample:
+  straight up its trunk (READ by the lead). It also merged a9f320002 into its branch (481ad1d73: not needed, DIRECT-39 holds both;
+  told to stop the re-runs and go idle; no rewrite). Lanes now: ENG-CAM39 (8b(ii), hard stop 9:30 PM), DIRECT-39 (waits), REL-1213 (waits).
