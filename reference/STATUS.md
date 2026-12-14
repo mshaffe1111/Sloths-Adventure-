@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 3:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -246,3 +246,10 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   first 4-1 stills: the mist band's foot (gorgePiece.ts:80: bare rock between the band and the fill, the fill's hard grey top) and the
   leaf skill card's 'NEW SKILL!' header over its ribbon -> ENG-W4 jobs 1b and 1c after job 1. DIRECT-41 bases on job 1's hash, merges
   1b/1c before its final stills. Its own fixes: rock A's overhang closer (one upright screen), band tops equal, rock stills re-shot.
+- 3:16 PM: LANE LOOK 3. DIRECT-39 job 5 b606334b0 diff OPENED (level39.ts +15 -9: six single petals 8600-18300; his collar reply on
+  want:cub:beside floor 15800; a glow pool at 19215 under the lit rim) and its stills LOOKED AT (x19250 landing and ledge both ways:
+  lit, Pokey clear; petals 14200/15700: single petals on open ground). REPORTED on its branch: castBots 1-40 both 40/40 every line,
+  0 dark.unlit, 0 rescues; traces BAR PASS both shapes (reply lag 269/177); drawcheck 3-9 PASS; lock 101/102 only 3-9. ENG-W4 job 1:
+  both merges pushed (e8a379844, 764d498af), the lay.ts merge kept both sides (CHECKED in the merge diff); its bar running. FOUND by the
+  lead: ENG-42A's Beat.gusts pushes a 'wind' zone that 11c's new lay.ts-held test will catch at merge (3): ENG-W4 told to teach the
+  reader gusts->'wind' in that merge (test only). Lane look 4 armed for 3:46 PM.
