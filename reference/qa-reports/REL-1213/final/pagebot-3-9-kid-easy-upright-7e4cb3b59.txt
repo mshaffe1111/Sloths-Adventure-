@@ -1,0 +1,2 @@
+# pagebot 3-9-kid-easy-upright on 7e4cb3b59921ec4aff8d2823cc6415c7ebf5643b (vite dev, DIRECT-39/trace/pagebot.mjs: DIRECT-36's with taps on, fresh save)
+Mon Dec 14 14:43:46 EST 2026
