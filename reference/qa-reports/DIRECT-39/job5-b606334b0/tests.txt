@@ -1,0 +1,36 @@
+# on b606334b0
+== directLevel39
+# pass 10
+# fail 0
+== petals
+# pass 3
+# fail 0
+== rollGuard
+not ok 27 - 3-9: every sampled roll is long enough and passes the level check
+    + actual - expected
+  name: 'AssertionError'
+  expected:
+  actual:
+# pass 35
+# fail 1
+== groundwork
+# pass 5
+# fail 0
+== thread
+# pass 18
+# fail 0
+== ringKillsCounted
+not ok 1 - 3-9: the ring's animals he beats are in the stage's count of predators beaten
+  name: 'AssertionError'
+  expected: true
+# pass 1
+# fail 1
+== coveragecheck
+meter coverage: 19 built stages (1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-9 3-1), 34 pieces used, 5 known gaps
+  FAIL (a) creature:pangolinMum: in the code, no entry in reference/design/meter-coverage.json
+coveragecheck: FAIL (1)
+== registrycheck 3-9
+registrycheck: FAIL
+  3-9 sheets: its builds draw sheets its preload list (stageSheets.ts) lacks: foe:pangolinMum (seed 1 normal), foe:pangolinMum (seed 1 easy)
+== tsc
+TSC-OK

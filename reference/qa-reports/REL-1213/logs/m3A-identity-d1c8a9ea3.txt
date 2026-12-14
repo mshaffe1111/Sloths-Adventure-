@@ -1,0 +1,26 @@
+# M3 ruling A identity on d1c8a9ea32d24aeb285d711d875d9f5e6559ab21 (Mon Dec 14 13:49:42 EST 2026)
+tree 610356eee0a26db8d9c550b8445ad4c15f269054 parent 59ad5f335422eb1dc4c691db38d18551712268fd
+git diff --quiet 87b31440c d1c8a9ea32d24aeb285d711d875d9f5e6559ab21 -- . ':!reference/qa-reports/ENG-39A/pics' ':!reference/qa-reports/ENG-39B/pics' EXIT 0
+ 32 files changed, 40 insertions(+)
+== size scan on A (A/M vs 59ad5f335, over 1 MiB, outside public/)
+  M 7475946 reference/art/CATALOG-MASTER.csv
+  M 1831310 src/game/art/inventory/cast.json
+  (end)
+== tree of A vs 7d034fe98 (what the candidate adds or leaves out)
+ 79 files changed, 1985 insertions(+), 170 deletions(-)
+     39 A
+     30 D
+     10 M
+.github/workflows/candidate.yml
+.github/workflows/deploy.yml
+src/game/ciTests.known.json
+src/game/mixer/stumps.test.ts
+src/game/mixer/support.test.ts
+src/game/mixer/support.ts
+src/game/w4Grit.ts
+src/game/w4GritFrames.test.ts
+tools/inspect/w4GritScan.ts
+tools/validate/play.ts
+tools/validate/validate.test.ts
+tools/validate/world1.test.ts
+EXIT 0

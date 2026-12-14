@@ -1,0 +1,25 @@
+# tools/inspect/routeWalls.test.ts on db2b3351a Sat Dec 12 18:26:30 EST 2026
+TAP version 13
+# Subtest: a 60 px wall standing on a floor is hopped onto, never walked through
+ok 1 - a 60 px wall standing on a floor is hopped onto, never walked through
+  ---
+  duration_ms: 276.033223
+  type: 'test'
+  ...
+# Subtest: a 40 px stump on a floor is walked through, as the game lets him
+ok 2 - a 40 px stump on a floor is walked through, as the game lets him
+  ---
+  duration_ms: 159.772422
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 2
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 708.387623
+# seconds 1
+EXIT 0

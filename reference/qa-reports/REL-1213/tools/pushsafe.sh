@@ -1,0 +1,6 @@
+#!/bin/bash
+# Push release-0.10.11. Before the freeze the HEAD commit's message MUST carry [skip ci] (GitHub reads only that; `-o ci.skip` is ignored).
+cd /home/user/Sloths-Adventure- || exit 2
+msg=$(git log -1 --format=%B)
+if [ "$1" != "--freeze" ] && ! grep -qF '[skip ci]' <<<"$msg"; then echo "REFUSED: HEAD $(git rev-parse --short HEAD) has no [skip ci]"; exit 1; fi
+for i in 1 2 3 4; do git push -u origin release-0.10.11 && exit 0; sleep $((2**i)); done; exit 1
