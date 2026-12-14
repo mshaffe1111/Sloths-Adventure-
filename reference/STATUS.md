@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 8:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
@@ -43,8 +43,8 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   4-2's pieces (the feather a stand-in); the accept tool. 12-12's helpers cost $373.68 + HF ~$2.76 est.
 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: RE-OPENED 8:07 PM: job 7, a calmed want body never lies off its floor (the cub calmed mid-climb
-  lay on the slab face, upright); new branch t-eng-cub-calm from eba45cbb1. Budget 45 min, hard stop 9:00 PM. (Jobs 5 + 6 accepted at ee47a6465.)
+- ENG-BAT session_01FhBbYN2cnt2tBmqV6xi9Dj: job 7 ACCEPTED at 881e5fc87 (8:28 PM; t-eng-cub-calm, tip 84db2fe6f logs only). Owes one number
+  line: the forced case's homing path (x, y vs the trunk and the post). Idle after.
 - ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: STOPPED (idle), code head 87b913b61, tip e9d499ee9. Left: castBots base db2b3351a vs head
   on 1-1, 3-1, 4-1, 4-6 seeds 1-12 both settings (3-1 ADDED by the lead: its layout moves too), then acceptance by hand; in 4-1's release prep.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high, t-eng-cam39. Accepted: job 1 35045c1b2, job 2 4352103bc, jobs 4+4b 6993f9743.
@@ -271,3 +271,6 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
   881e5fc87 (REPORTED): touched vs eba45cbb1 6 files 60/60; castBots 3-9 1-12 base 4f7a65ba2 vs +fix: every line 12/12 both, 0 under the
   floor, medians +1-3 s; real page: the cub calmed on its post this run (lie/collar at y 836 on the bough, go/lift/done at 1046), so the
   mid-climb case stands on the unit test only (its own note). Lock + drawcheck + accept.ts (base eba45cbb1) by 9:00 PM.
+- 8:28 PM ENG-BAT job 7 ACCEPTED at 881e5fc87: the lead RAN accept.ts: `accept: PASS ENG-BAT engine head 881e5fc87: touched
+  logs/j7/touched-eba-881e5fc87... (6 files, # tests 60 # pass 60 # fail 0); lock ... (lock: 102/102 stages unchanged)`. drawcheck 3-9
+  PASS both on the merge d2a3de5a7, castBots 3-9 1-12 every line 12/12 both (REPORTED). The homing path's numbers still owed (asked).
