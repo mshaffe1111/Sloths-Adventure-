@@ -1,0 +1,712 @@
+# realReach 16 rolls, stage 4-4, tree base at ae51d398c, started 6:32 PM
+TAP version 13
+# Subtest: 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 1 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 456957.14495
+  type: 'test'
+  location: '/tmp/claude-0/s/679261336304/scratchpad/wt-base/src/game/w4RealReach.test.ts:27:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 149: the shrine is never reached',
+    +   'seed 149: flower #187 at (27903, 372) is never picked up',
+    +   'seed 149: seed #190 at (28948, 343) is never picked up',
+    +   'seed 149: flower #191 at (29077, 503) is never picked up',
+    +   'seed 149: flower #192 at (29681, 429) is never picked up',
+    +   'seed 149: flower #194 at (29856, 391) is never picked up',
+    +   'seed 149: flower #197 at (30124, 380) is never picked up',
+    +   'seed 149: flower #198 at (30215, 380) is never picked up',
+    +   'seed 149: flower #200 at (30398, 443) is never picked up',
+    +   'seed 149: flower #202 at (30585, 405) is never picked up',
+    +   'seed 149: flower #203 at (30678, 443) is never picked up',
+    +   'seed 149: flower #204 at (31671, 435) is never picked up',
+    +   'seed 149: flower #206 at (31850, 397) is never picked up',
+    +   'seed 149: flower #208 at (32035, 413) is never picked up',
+    +   'seed 149: flower #209 at (32137, 375) is never picked up',
+    +   'seed 149: flower #210 at (32240, 375) is never picked up',
+    +   'seed 149: flower #211 at (32342, 413) is never picked up',
+    +   'seed 149: flower #212 at (32766, 429) is never picked up',
+    +   'seed 149: flower #214 at (32938, 391) is never picked up',
+    +   'seed 149: flower #216 at (33113, 410) is never picked up',
+    +   'seed 149: flower #218 at (33292, 372) is never picked up',
+    +   'seed 149: flower #219 at (33382, 410) is never picked up',
+    +   'seed 149: flower #221 at (33550, 363) is never picked up',
+    +   'seed 149: flower #223 at (33714, 401) is never picked up',
+    +   'seed 149: flower #225 at (33893, 385) is never picked up',
+    +   'seed 149: flower #227 at (34077, 423) is never picked up',
+    +   'seed 149: flower #228 at (34376, 465) is never picked up',
+    +   'seed 149: flower #229 at (34470, 430) is never picked up',
+    +   'seed 149: flower #230 at (34564, 465) is never picked up',
+    +   'seed 149: flower #231 at (35407, 501) is never picked up',
+    +   'seed 149: heart #238 at (32498, 520) is never picked up',
+    +   'seed 149: stranded at p1.0 (x 20..354, y 580)',
+    +   'seed 149: stranded at p2.1 (x 366..475, y 544)',
+    +   'seed 149: stranded at p3.2 (x 486..710, y 580)',
+    +   'seed 149: stranded at p4.3 (x 718..827, y 536)',
+    +   'seed 149: stranded at p5.4 (x 837..1086, y 580)',
+    +   'seed 149: stranded at p10.5 (x 1131..1488, y 580)',
+    +   'seed 149: stranded at l1',
+    +   'seed 149: stranded at p13.6 (x 1504..1812, y 710)',
+    +   'seed 149: stranded at l2',
+    +   'seed 149: stranded at p14.7 (x 1827..2152, y 680)',
+    +   'seed 149: stranded at p15.8 (x 2162..2222, y 625)',
+    +   'seed 149: stranded at p16.9 (x 2233..2437, y 580)',
+    +   'seed 149: stranded at p19.10 (x 2450..2545, y 710)',
+    +   'seed 149: stranded at p20.11 (x 2553..2615, y 655)',
+    +   'seed 149: stranded at p21.12 (x 2626..3134, y 580)',
+    +   'seed 149: stranded at p24.13 (x 3147..3478, y 710)',
+    +   'seed 149: stranded at l3',
+    +   'seed 149: stranded at p25.14 (x 3491..3836, y 680)',
+    +   'seed 149: stranded at l4',
+    +   'seed 149: stranded at p27.15 (x 3922..4252, y 580)',
+    +   'seed 149: stranded at p26.16 (x 3852..3906, y 625)',
+    +   'seed 149: stranded at p30.17 (x 4266..4589, y 710)',
+    +   'seed 149: stranded at l5',
+    +   'seed 149: stranded at p31.18 (x 4602..4927, y 680)',
+    +   'seed 149: stranded at l6',
+    +   'seed 149: stranded at p32.19 (x 4937..4997, y 625)',
+    +   'seed 149: stranded at p33.20 (x 5009..5237, y 580)',
+    +   'seed 149: stranded at p37.21 (x 5379..5439, y 655)',
+    +   'seed 149: stranded at p36.22 (x 5253..5369, y 710)',
+    +   'seed 149: stranded at p38.23 (x 5455..6061, y 580)',
+    +   'seed 149: stranded at l8',
+    +   'seed 149: stranded at p39.24 (x 6841..7133, y 580)',
+    +   'seed 149: stranded at p42.25 (x 7148..7248, y 710)',
+    +   'seed 149: stranded at p43.26 (x 7257..7318, y 655)',
+    +   'seed 149: stranded at l12',
+    +   'seed 149: stranded at p48.29 (x 9130..9224, y 710)',
+    +   'seed 149: stranded at p49.30 (x 9234..9294, y 655)',
+    +   'seed 149: stranded at p50.31 (x 9303..9816, y 580)',
+    +   'seed 149: stranded at l15',
+    +   'seed 149: stranded at p51.32 (x 10923..11152, y 580)',
+    +   'seed 149: stranded at p54.33 (x 11165..11265, y 710)',
+    +   'seed 149: stranded at p55.34 (x 11276..11335, y 655)',
+    +   'seed 149: stranded at p59.38 (x 15695..15915, y 580)',
+    +   'seed 149: stranded at p62.39 (x 15930..16030, y 710)',
+    +   'seed 149: stranded at p63.40 (x 16038..16100, y 655)',
+    +   'seed 149: stranded at l25',
+    +   'seed 149: stranded at p65.42 (x 17720..17976, y 580)',
+    +   'seed 149: stranded at p68.43 (x 17987..18104, y 710)',
+    +   'seed 149: stranded at p69.44 (x 18112..18174, y 655)',
+    +   'seed 149: stranded at l29',
+    +   'seed 149: stranded at p74.47 (x 20253..20351, y 710)',
+    +   'seed 149: stranded at p75.48 (x 20361..20421, y 655)',
+    +   'seed 149: stranded at p76.49 (x 20429..20943, y 580)',
+    +   'seed 149: stranded at p77.50 (x 22026..22595, y 580)',
+    +   'seed 149: stranded at p80.51 (x 22612..22721, y 710)',
+    +   'seed 149: stranded at p81.52 (x 22737..22791, y 655)',
+    +   'seed 149: stranded at p82.53 (x 22807..23303, y 580)',
+    +   'seed 149: stranded at l35',
+    +   'seed 149: stranded at p83.54 (x 24413..24623, y 580)',
+    +   'seed 149: stranded at p86.55 (x 24639..24750, y 710)',
+    +   'seed 149: stranded at p87.56 (x 24759..24820, y 655)',
+    +   'seed 149: stranded at p88.57 (x 24835..25358, y 580)',
+    +   'seed 149: stranded at l38',
+    +   'seed 149: stranded at p92.59 (x 26694..26791, y 710)',
+    +   'seed 149: stranded at p93.60 (x 26801..26861, y 655)',
+    +   'seed 149: stranded at p94.61 (x 26876..27381, y 580)',
+    +   'seed 149: stranded at p26.62 (x 3845..3906, y 625)',
+    +   'seed 149: stranded at p9.63 (x 1095..1117, y 655)',
+    +   'seed 149: stranded at p83.65 (x 24410..24630, y 580)',
+    +   'seed 334: the shrine is never reached',
+    +   'seed 334: flower #124 at (19137, 355) is never picked up',
+    +   'seed 334: flower #125 at (19241, 355) is never picked up',
+    +   'seed 334: flower #127 at (19442, 415) is never picked up',
+    +   'seed 334: flower #129 at (19622, 377) is never picked up',
+    +   'seed 334: flower #131 at (19805, 385) is never picked up',
+    +   'seed 334: flower #132 at (19900, 347) is never picked up',
+    +   'seed 334: flower #133 at (19995, 347) is never picked up',
+    +   'seed 334: flower #134 at (20090, 385) is never picked up',
+    +   'seed 334: flower #135 at (20462, 465) is never picked up',
+    +   'seed 334: flower #136 at (20555, 430) is never picked up',
+    +   'seed 334: flower #137 at (20648, 465) is never picked up',
+    +   'seed 334: flower #138 at (21214, 420) is never picked up',
+    +   'seed 334: flower #140 at (21395, 382) is never picked up',
+    +   'seed 334: flower #142 at (21576, 411) is never picked up',
+    +   'seed 334: flower #144 at (21756, 373) is never picked up',
+    +   'seed 334: flower #146 at (21939, 395) is never picked up',
+    +   'seed 334: flower #148 at (22128, 357) is never picked up',
+    +   'seed 334: flower #149 at (22223, 395) is never picked up',
+    +   'seed 334: flower #150 at (22802, 465) is never picked up',
+    +   'seed 334: flower #151 at (22897, 430) is never picked up',
+    +   'seed 334: flower #152 at (22991, 465) is never picked up',
+    +   'seed 334: flower #153 at (23548, 409) is never picked up',
+    +   'seed 334: flower #154 at (23635, 371) is never picked up',
+    +   'seed 334: flower #155 at (23722, 371) is never picked up',
+    +   'seed 334: flower #157 at (23896, 419) is never picked up',
+    +   'seed 334: flower #159 at (24073, 381) is never picked up',
+    +   'seed 334: flower #162 at (24340, 400) is never picked up',
+    +   'seed 334: flower #163 at (24428, 400) is never picked up',
+    +   'seed 334: flower #164 at (24517, 438) is never picked up',
+    +   'seed 334: flower #165 at (24817, 465) is never picked up',
+    +   'seed 334: flower #166 at (24912, 430) is never picked up',
+    +   'seed 334: flower #167 at (25007, 465) is never picked up',
+    +   'seed 334: flower #168 at (25568, 406) is never picked up',
+    +   'seed 334: flower #169 at (25656, 368) is never picked up',
+    +   'seed 334: flower #170 at (25745, 368) is never picked up',
+    +   'seed 334: flower #172 at (25923, 410) is never picked up',
+    +   'seed 334: flower #174 at (26103, 372) is never picked up',
+    +   'seed 334: flower #177 at (26381, 392) is never picked up',
+    +   'seed 334: flower #178 at (26476, 392) is never picked up',
+    +   'seed 334: flower #179 at (26571, 430) is never picked up',
+    +   'seed 334: flower #180 at (26881, 465) is never picked up',
+    +   'seed 334: flower #181 at (26974, 430) is never picked up',
+    +   'seed 334: flower #182 at (27068, 465) is never picked up',
+    +   'seed 334: flower #183 at (27631, 437) is never picked up',
+    +   'seed 334: flower #185 at (27806, 399) is never picked up',
+    +   'seed 334: flower #187 at (27982, 415) is never picked up',
+    +   'seed 334: flower #189 at (28163, 377) is never picked up',
+    +   'seed 334: flower #191 at (28346, 428) is never picked up',
+    +   'seed 334: flower #193 at (28536, 390) is never picked up',
+    +   'seed 334: flower #194 at (28631, 428) is never picked up',
+    +   'seed 334: seed #195 at (29471, 345) is never picked up',
+    +   'seed 334: flower #196 at (29590, 511) is never picked up',
+    +   'seed 334: flower #197 at (30230, 396) is never picked up',
+    +   'seed 334: flower #199 at (30411, 358) is never picked up',
+    +   'seed 334: flower #201 at (30590, 396) is never picked up',
+    +   'seed 334: flower #203 at (30766, 358) is never picked up',
+    +   'seed 334: flower #204 at (30854, 396) is never picked up',
+    +   'seed 334: flower #206 at (31013, 379) is never picked up',
+    +   'seed 334: flower #208 at (31166, 417) is never picked up',
+    +   'seed 334: flower #210 at (31345, 389) is never picked up',
+    +   'seed 334: flower #212 at (31532, 427) is never picked up',
+    +   'seed 334: flower #213 at (31975, 412) is never picked up',
+    +   'seed 334: flower #215 at (32144, 374) is never picked up',
+    +   'seed 334: flower #218 at (32402, 364) is never picked up',
+    +   'seed 334: flower #219 at (32490, 364) is never picked up',
+    +   'seed 334: flower #221 at (32660, 430) is never picked up',
+    +   'seed 334: flower #223 at (32813, 392) is never picked up',
+    +   'seed 334: flower #225 at (32973, 410) is never picked up',
+    +   'seed 334: flower #228 at (33241, 410) is never picked up',
+    +   'seed 334: flower #229 at (33558, 465) is never picked up',
+    +   'seed 334: flower #230 at (33650, 430) is never picked up',
+    +   'seed 334: flower #231 at (33743, 465) is never picked up',
+    +   'seed 334: flower #232 at (34622, 502) is never picked up',
+    +   'seed 334: heart #237 at (23260, 520) is never picked up',
+    +   'seed 334: heart #238 at (27331, 520) is never picked up',
+    +   'seed 334: heart #239 at (33402, 520) is never picked up',
+    +   'seed 334: stranded at p1.0 (x 20..362, y 580)',
+    +   'seed 334: stranded at p2.1 (x 371..480, y 540)',
+    +   'seed 334: stranded at p3.2 (x 490..706, y 580)',
+    +   'seed 334: stranded at p4.3 (x 719..818, y 545)',
+    +   'seed 334: stranded at p5.4 (x 829..997, y 580)',
+    +   'seed 334: stranded at p6.5 (x 1011..1110, y 542)',
+    +   'seed 334: stranded at p6.6 (x 1007..1117, y 542)',
+    +   'seed 334: stranded at p7.7 (x 1126..1467, y 580)',
+    +   'seed 334: stranded at l1',
+    +   'seed 334: stranded at p10.8 (x 1483..1799, y 710)',
+    +   'seed 334: stranded at l2',
+    +   'seed 334: stranded at p11.9 (x 1814..2126, y 680)',
+    +   'seed 334: stranded at p12.10 (x 2138..2196, y 625)',
+    +   'seed 334: stranded at p13.11 (x 2206..2439, y 580)',
+    +   'seed 334: stranded at p16.12 (x 2454..2556, y 710)',
+    +   'seed 334: stranded at p17.13 (x 2567..2626, y 655)',
+    +   'seed 334: stranded at p18.14 (x 2635..3159, y 580)',
+    +   'seed 334: stranded at l3',
+    +   'seed 334: stranded at p21.15 (x 3173..3490, y 710)',
+    +   'seed 334: stranded at p22.16 (x 3505..3820, y 680)',
+    +   'seed 334: stranded at l4',
+    +   'seed 334: stranded at p23.17 (x 3828..3890, y 625)',
+    +   'seed 334: stranded at p24.18 (x 3905..4244, y 580)',
+    +   'seed 334: stranded at p27.19 (x 4254..4561, y 710)',
+    +   'seed 334: stranded at l5',
+    +   'seed 334: stranded at p28.20 (x 4574..4915, y 680)',
+    +   'seed 334: stranded at l6',
+    +   'seed 334: stranded at p30.21 (x 4997..5244, y 580)',
+    +   'seed 334: stranded at p29.22 (x 4931..4985, y 625)',
+    +   'seed 334: stranded at p33.23 (x 5258..5369, y 710)',
+    +   'seed 334: stranded at p34.24 (x 5379..5439, y 655)',
+    +   'seed 334: stranded at p35.25 (x 5447..6108, y 580)',
+    +   'seed 334: stranded at l8',
+    +   'seed 334: stranded at p36.26 (x 6926..7228, y 580)',
+    +   'seed 334: stranded at p39.27 (x 7242..7351, y 710)',
+    +   'seed 334: stranded at p40.28 (x 7361..7421, y 655)',
+    +   'seed 334: stranded at p41.29 (x 7435..7958, y 580)',
+    +   'seed 334: stranded at l12',
+    +   'seed 334: stranded at p42.30 (x 9086..9324, y 580)',
+    +   'seed 334: stranded at p45.31 (x 9336..9438, y 710)',
+    +   'seed 334: stranded at p46.32 (x 9448..9508, y 655)',
+    +   'seed 334: stranded at p47.33 (x 9516..10058, y 580)',
+    +   'seed 334: stranded at l15',
+    +   'seed 334: stranded at p51.35 (x 11347..11444, y 710)',
+    +   'seed 334: stranded at p52.36 (x 11453..11514, y 655)',
+    +   'seed 334: stranded at p55.39 (x 13917..14155, y 580)',
+    +   'seed 334: stranded at p58.40 (x 14167..14271, y 710)',
+    +   'seed 334: stranded at p59.41 (x 14281..14341, y 655)',
+    +   'seed 334: stranded at p60.42 (x 14356..14861, y 580)',
+    +   'seed 334: stranded at l25',
+    +   'seed 334: stranded at p62.44 (x 17873..18074, y 580)',
+    +   'seed 334: stranded at p66.45 (x 18198..18259, y 655)',
+    +   'seed 334: stranded at p67.46 (x 18274..18927, y 580)',
+    +   'seed 334: stranded at p65.47 (x 18082..18189, y 710)',
+    +   'seed 334: stranded at p29.48 (x 4925..4985, y 625)',
+    +   'seed 408: the shrine is never reached',
+    +   'seed 408: flower #79 at (15246, 368) is never picked up',
+    +   'seed 408: flower #81 at (15430, 397) is never picked up',
+    +   'seed 408: flower #83 at (15611, 359) is never picked up',
+    +   'seed 408: flower #84 at (15702, 397) is never picked up',
+    +   'seed 408: flower #85 at (16851, 401) is never picked up',
+    +   'seed 408: flower #86 at (16950, 363) is never picked up',
+    +   'seed 408: flower #87 at (17049, 363) is never picked up',
+    +   'seed 408: flower #89 at (17243, 405) is never picked up',
+    +   'seed 408: flower #91 at (17423, 367) is never picked up',
+    +   'seed 408: flower #93 at (17603, 417) is never picked up',
+    +   'seed 408: flower #95 at (17784, 379) is never picked up',
+    +   'seed 408: flower #96 at (17874, 417) is never picked up',
+    +   'seed 408: flower #97 at (18264, 509) is never picked up',
+    +   'seed 408: flower #98 at (18849, 441) is never picked up',
+    +   'seed 408: flower #100 at (19030, 403) is never picked up',
+    +   'seed 408: flower #101 at (19121, 441) is never picked up',
+    +   'seed 408: flower #103 at (19298, 356) is never picked up',
+    +   'seed 408: flower #104 at (19387, 356) is never picked up',
+    +   'seed 408: flower #106 at (19564, 419) is never picked up',
+    +   'seed 408: flower #109 at (19830, 419) is never picked up',
+    +   'seed 408: flower #110 at (21252, 400) is never picked up',
+    +   'seed 408: flower #111 at (21351, 362) is never picked up',
+    +   'seed 408: flower #112 at (21450, 362) is never picked up',
+    +   'seed 408: flower #114 at (21647, 415) is never picked up',
+    +   'seed 408: flower #116 at (21843, 377) is never picked up',
+    +   'seed 408: flower #117 at (21941, 415) is never picked up',
+    +   'seed 408: flower #118 at (22641, 405) is never picked up',
+    +   'seed 408: flower #119 at (22735, 367) is never picked up',
+    +   'seed 408: flower #120 at (22830, 367) is never picked up',
+    +   'seed 408: flower #122 at (23019, 406) is never picked up',
+    +   'seed 408: flower #124 at (23205, 368) is never picked up',
+    +   'seed 408: flower #125 at (23298, 406) is never picked up',
+    +   'seed 408: flower #126 at (23717, 511) is never picked up',
+    +   'seed 408: flower #127 at (24503, 399) is never picked up',
+    +   'seed 408: flower #129 at (24705, 361) is never picked up',
+    +   'seed 408: flower #131 at (24908, 388) is never picked up',
+    +   'seed 408: flower #132 at (25011, 350) is never picked up',
+    +   'seed 408: flower #133 at (25113, 350) is never picked up',
+    +   'seed 408: flower #134 at (25216, 388) is never picked up',
+    +   'seed 408: flower #135 at (25621, 507) is never picked up',
+    +   'seed 408: seed #136 at (26582, 341) is never picked up',
+    +   'seed 408: flower #137 at (26704, 505) is never picked up',
+    +   'seed 408: flower #138 at (27540, 396) is never picked up',
+    +   'seed 408: flower #139 at (27642, 358) is never picked up',
+    +   'seed 408: flower #140 at (27745, 358) is never picked up',
+    +   'seed 408: flower #142 at (27949, 387) is never picked up',
+    +   'seed 408: flower #144 at (28151, 349) is never picked up',
+    +   'seed 408: flower #145 at (28252, 387) is never picked up',
+    +   'seed 408: flower #146 at (28598, 509) is never picked up',
+    +   'seed 408: flower #147 at (29376, 414) is never picked up',
+    +   'seed 408: flower #149 at (29579, 376) is never picked up',
+    +   'seed 408: flower #151 at (29783, 385) is never picked up',
+    +   'seed 408: flower #152 at (29888, 347) is never picked up',
+    +   'seed 408: flower #153 at (29992, 347) is never picked up',
+    +   'seed 408: flower #154 at (30096, 385) is never picked up',
+    +   'seed 408: flower #155 at (30489, 508) is never picked up',
+    +   'seed 408: heart #160 at (20766, 520) is never picked up',
+    +   'seed 408: heart #161 at (24019, 520) is never picked up',
+    +   'seed 408: heart #162 at (30796, 520) is never picked up',
+    +   'seed 408: flower #163 at (31517, 540) is never picked up',
+    +   'seed 408: flower #164 at (31682, 540) is never picked up',
+    +   'seed 408: flower #165 at (20653, 540) is never picked up',
+    +   'seed 408: flower #170 at (16292, 540) is never picked up',
+    +   'seed 408: flower #175 at (25827, 540) is never picked up',
+    +   'seed 408: stranded at p1.0 (x 20..383, y 580)',
+    +   'seed 408: stranded at p2.1 (x 392..501, y 535)',
+    +   'seed 408: stranded at p3.2 (x 508..738, y 580)',
+    +   'seed 408: stranded at p7.3 (x 747..773, y 655)',
+    +   'seed 408: stranded at p8.4 (x 781..984, y 580)',
+    +   'seed 408: stranded at p9.5 (x 994..1098, y 536)',
+    +   'seed 408: stranded at p10.6 (x 1114..1481, y 580)',
+    +   'seed 408: stranded at l1',
+    +   'seed 408: stranded at p13.7 (x 1495..1812, y 710)',
+    +   'seed 408: stranded at l2',
+    +   'seed 408: stranded at p14.8 (x 1820..2155, y 680)',
+    +   'seed 408: stranded at p15.9 (x 2166..2225, y 625)',
+    +   'seed 408: stranded at p16.10 (x 2235..2441, y 580)',
+    +   'seed 408: stranded at p17.11 (x 2452..2555, y 536)',
+    +   'seed 408: stranded at p18.12 (x 2567..3027, y 580)',
+    +   'seed 408: stranded at p21.13 (x 3043..3365, y 710)',
+    +   'seed 408: stranded at l3',
+    +   'seed 408: stranded at p22.14 (x 3378..3704, y 680)',
+    +   'seed 408: stranded at l4',
+    +   'seed 408: stranded at p24.15 (x 3786..4107, y 580)',
+    +   'seed 408: stranded at p23.16 (x 3713..3774, y 625)',
+    +   'seed 408: stranded at p27.17 (x 4120..4434, y 710)',
+    +   'seed 408: stranded at l5',
+    +   'seed 408: stranded at p28.18 (x 4443..4792, y 680)',
+    +   'seed 408: stranded at l6',
+    +   'seed 408: stranded at p30.19 (x 4874..5122, y 580)',
+    +   'seed 408: stranded at p31.20 (x 5133..5236, y 544)',
+    +   'seed 408: stranded at p29.21 (x 4807..4862, y 625)',
+    +   'seed 408: stranded at l8',
+    +   'seed 408: stranded at p34.24 (x 6955..7064, y 537)',
+    +   'seed 408: stranded at l12',
+    +   'seed 408: stranded at p40.26 (x 8795..8827, y 655)',
+    +   'seed 408: stranded at p36.28 (x 8516..8781, y 580)',
+    +   'seed 408: stranded at p43.30 (x 10529..10632, y 541)',
+    +   'seed 408: stranded at l14',
+    +   'seed 408: stranded at l13',
+    +   'seed 408: stranded at p45.32 (x 12050..12352, y 580)',
+    +   'seed 408: stranded at p49.33 (x 12365..12399, y 655)',
+    +   'seed 408: stranded at l17'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 149: the shrine is never reached'
+    1: 'seed 149: flower #187 at (27903, 372) is never picked up'
+    2: 'seed 149: seed #190 at (28948, 343) is never picked up'
+    3: 'seed 149: flower #191 at (29077, 503) is never picked up'
+    4: 'seed 149: flower #192 at (29681, 429) is never picked up'
+    5: 'seed 149: flower #194 at (29856, 391) is never picked up'
+    6: 'seed 149: flower #197 at (30124, 380) is never picked up'
+    7: 'seed 149: flower #198 at (30215, 380) is never picked up'
+    8: 'seed 149: flower #200 at (30398, 443) is never picked up'
+    9: 'seed 149: flower #202 at (30585, 405) is never picked up'
+    10: 'seed 149: flower #203 at (30678, 443) is never picked up'
+    11: 'seed 149: flower #204 at (31671, 435) is never picked up'
+    12: 'seed 149: flower #206 at (31850, 397) is never picked up'
+    13: 'seed 149: flower #208 at (32035, 413) is never picked up'
+    14: 'seed 149: flower #209 at (32137, 375) is never picked up'
+    15: 'seed 149: flower #210 at (32240, 375) is never picked up'
+    16: 'seed 149: flower #211 at (32342, 413) is never picked up'
+    17: 'seed 149: flower #212 at (32766, 429) is never picked up'
+    18: 'seed 149: flower #214 at (32938, 391) is never picked up'
+    19: 'seed 149: flower #216 at (33113, 410) is never picked up'
+    20: 'seed 149: flower #218 at (33292, 372) is never picked up'
+    21: 'seed 149: flower #219 at (33382, 410) is never picked up'
+    22: 'seed 149: flower #221 at (33550, 363) is never picked up'
+    23: 'seed 149: flower #223 at (33714, 401) is never picked up'
+    24: 'seed 149: flower #225 at (33893, 385) is never picked up'
+    25: 'seed 149: flower #227 at (34077, 423) is never picked up'
+    26: 'seed 149: flower #228 at (34376, 465) is never picked up'
+    27: 'seed 149: flower #229 at (34470, 430) is never picked up'
+    28: 'seed 149: flower #230 at (34564, 465) is never picked up'
+    29: 'seed 149: flower #231 at (35407, 501) is never picked up'
+    30: 'seed 149: heart #238 at (32498, 520) is never picked up'
+    31: 'seed 149: stranded at p1.0 (x 20..354, y 580)'
+    32: 'seed 149: stranded at p2.1 (x 366..475, y 544)'
+    33: 'seed 149: stranded at p3.2 (x 486..710, y 580)'
+    34: 'seed 149: stranded at p4.3 (x 718..827, y 536)'
+    35: 'seed 149: stranded at p5.4 (x 837..1086, y 580)'
+    36: 'seed 149: stranded at p10.5 (x 1131..1488, y 580)'
+    37: 'seed 149: stranded at l1'
+    38: 'seed 149: stranded at p13.6 (x 1504..1812, y 710)'
+    39: 'seed 149: stranded at l2'
+    40: 'seed 149: stranded at p14.7 (x 1827..2152, y 680)'
+    41: 'seed 149: stranded at p15.8 (x 2162..2222, y 625)'
+    42: 'seed 149: stranded at p16.9 (x 2233..2437, y 580)'
+    43: 'seed 149: stranded at p19.10 (x 2450..2545, y 710)'
+    44: 'seed 149: stranded at p20.11 (x 2553..2615, y 655)'
+    45: 'seed 149: stranded at p21.12 (x 2626..3134, y 580)'
+    46: 'seed 149: stranded at p24.13 (x 3147..3478, y 710)'
+    47: 'seed 149: stranded at l3'
+    48: 'seed 149: stranded at p25.14 (x 3491..3836, y 680)'
+    49: 'seed 149: stranded at l4'
+    50: 'seed 149: stranded at p27.15 (x 3922..4252, y 580)'
+    51: 'seed 149: stranded at p26.16 (x 3852..3906, y 625)'
+    52: 'seed 149: stranded at p30.17 (x 4266..4589, y 710)'
+    53: 'seed 149: stranded at l5'
+    54: 'seed 149: stranded at p31.18 (x 4602..4927, y 680)'
+    55: 'seed 149: stranded at l6'
+    56: 'seed 149: stranded at p32.19 (x 4937..4997, y 625)'
+    57: 'seed 149: stranded at p33.20 (x 5009..5237, y 580)'
+    58: 'seed 149: stranded at p37.21 (x 5379..5439, y 655)'
+    59: 'seed 149: stranded at p36.22 (x 5253..5369, y 710)'
+    60: 'seed 149: stranded at p38.23 (x 5455..6061, y 580)'
+    61: 'seed 149: stranded at l8'
+    62: 'seed 149: stranded at p39.24 (x 6841..7133, y 580)'
+    63: 'seed 149: stranded at p42.25 (x 7148..7248, y 710)'
+    64: 'seed 149: stranded at p43.26 (x 7257..7318, y 655)'
+    65: 'seed 149: stranded at l12'
+    66: 'seed 149: stranded at p48.29 (x 9130..9224, y 710)'
+    67: 'seed 149: stranded at p49.30 (x 9234..9294, y 655)'
+    68: 'seed 149: stranded at p50.31 (x 9303..9816, y 580)'
+    69: 'seed 149: stranded at l15'
+    70: 'seed 149: stranded at p51.32 (x 10923..11152, y 580)'
+    71: 'seed 149: stranded at p54.33 (x 11165..11265, y 710)'
+    72: 'seed 149: stranded at p55.34 (x 11276..11335, y 655)'
+    73: 'seed 149: stranded at p59.38 (x 15695..15915, y 580)'
+    74: 'seed 149: stranded at p62.39 (x 15930..16030, y 710)'
+    75: 'seed 149: stranded at p63.40 (x 16038..16100, y 655)'
+    76: 'seed 149: stranded at l25'
+    77: 'seed 149: stranded at p65.42 (x 17720..17976, y 580)'
+    78: 'seed 149: stranded at p68.43 (x 17987..18104, y 710)'
+    79: 'seed 149: stranded at p69.44 (x 18112..18174, y 655)'
+    80: 'seed 149: stranded at l29'
+    81: 'seed 149: stranded at p74.47 (x 20253..20351, y 710)'
+    82: 'seed 149: stranded at p75.48 (x 20361..20421, y 655)'
+    83: 'seed 149: stranded at p76.49 (x 20429..20943, y 580)'
+    84: 'seed 149: stranded at p77.50 (x 22026..22595, y 580)'
+    85: 'seed 149: stranded at p80.51 (x 22612..22721, y 710)'
+    86: 'seed 149: stranded at p81.52 (x 22737..22791, y 655)'
+    87: 'seed 149: stranded at p82.53 (x 22807..23303, y 580)'
+    88: 'seed 149: stranded at l35'
+    89: 'seed 149: stranded at p83.54 (x 24413..24623, y 580)'
+    90: 'seed 149: stranded at p86.55 (x 24639..24750, y 710)'
+    91: 'seed 149: stranded at p87.56 (x 24759..24820, y 655)'
+    92: 'seed 149: stranded at p88.57 (x 24835..25358, y 580)'
+    93: 'seed 149: stranded at l38'
+    94: 'seed 149: stranded at p92.59 (x 26694..26791, y 710)'
+    95: 'seed 149: stranded at p93.60 (x 26801..26861, y 655)'
+    96: 'seed 149: stranded at p94.61 (x 26876..27381, y 580)'
+    97: 'seed 149: stranded at p26.62 (x 3845..3906, y 625)'
+    98: 'seed 149: stranded at p9.63 (x 1095..1117, y 655)'
+    99: 'seed 149: stranded at p83.65 (x 24410..24630, y 580)'
+    100: 'seed 334: the shrine is never reached'
+    101: 'seed 334: flower #124 at (19137, 355) is never picked up'
+    102: 'seed 334: flower #125 at (19241, 355) is never picked up'
+    103: 'seed 334: flower #127 at (19442, 415) is never picked up'
+    104: 'seed 334: flower #129 at (19622, 377) is never picked up'
+    105: 'seed 334: flower #131 at (19805, 385) is never picked up'
+    106: 'seed 334: flower #132 at (19900, 347) is never picked up'
+    107: 'seed 334: flower #133 at (19995, 347) is never picked up'
+    108: 'seed 334: flower #134 at (20090, 385) is never picked up'
+    109: 'seed 334: flower #135 at (20462, 465) is never picked up'
+    110: 'seed 334: flower #136 at (20555, 430) is never picked up'
+    111: 'seed 334: flower #137 at (20648, 465) is never picked up'
+    112: 'seed 334: flower #138 at (21214, 420) is never picked up'
+    113: 'seed 334: flower #140 at (21395, 382) is never picked up'
+    114: 'seed 334: flower #142 at (21576, 411) is never picked up'
+    115: 'seed 334: flower #144 at (21756, 373) is never picked up'
+    116: 'seed 334: flower #146 at (21939, 395) is never picked up'
+    117: 'seed 334: flower #148 at (22128, 357) is never picked up'
+    118: 'seed 334: flower #149 at (22223, 395) is never picked up'
+    119: 'seed 334: flower #150 at (22802, 465) is never picked up'
+    120: 'seed 334: flower #151 at (22897, 430) is never picked up'
+    121: 'seed 334: flower #152 at (22991, 465) is never picked up'
+    122: 'seed 334: flower #153 at (23548, 409) is never picked up'
+    123: 'seed 334: flower #154 at (23635, 371) is never picked up'
+    124: 'seed 334: flower #155 at (23722, 371) is never picked up'
+    125: 'seed 334: flower #157 at (23896, 419) is never picked up'
+    126: 'seed 334: flower #159 at (24073, 381) is never picked up'
+    127: 'seed 334: flower #162 at (24340, 400) is never picked up'
+    128: 'seed 334: flower #163 at (24428, 400) is never picked up'
+    129: 'seed 334: flower #164 at (24517, 438) is never picked up'
+    130: 'seed 334: flower #165 at (24817, 465) is never picked up'
+    131: 'seed 334: flower #166 at (24912, 430) is never picked up'
+    132: 'seed 334: flower #167 at (25007, 465) is never picked up'
+    133: 'seed 334: flower #168 at (25568, 406) is never picked up'
+    134: 'seed 334: flower #169 at (25656, 368) is never picked up'
+    135: 'seed 334: flower #170 at (25745, 368) is never picked up'
+    136: 'seed 334: flower #172 at (25923, 410) is never picked up'
+    137: 'seed 334: flower #174 at (26103, 372) is never picked up'
+    138: 'seed 334: flower #177 at (26381, 392) is never picked up'
+    139: 'seed 334: flower #178 at (26476, 392) is never picked up'
+    140: 'seed 334: flower #179 at (26571, 430) is never picked up'
+    141: 'seed 334: flower #180 at (26881, 465) is never picked up'
+    142: 'seed 334: flower #181 at (26974, 430) is never picked up'
+    143: 'seed 334: flower #182 at (27068, 465) is never picked up'
+    144: 'seed 334: flower #183 at (27631, 437) is never picked up'
+    145: 'seed 334: flower #185 at (27806, 399) is never picked up'
+    146: 'seed 334: flower #187 at (27982, 415) is never picked up'
+    147: 'seed 334: flower #189 at (28163, 377) is never picked up'
+    148: 'seed 334: flower #191 at (28346, 428) is never picked up'
+    149: 'seed 334: flower #193 at (28536, 390) is never picked up'
+    150: 'seed 334: flower #194 at (28631, 428) is never picked up'
+    151: 'seed 334: seed #195 at (29471, 345) is never picked up'
+    152: 'seed 334: flower #196 at (29590, 511) is never picked up'
+    153: 'seed 334: flower #197 at (30230, 396) is never picked up'
+    154: 'seed 334: flower #199 at (30411, 358) is never picked up'
+    155: 'seed 334: flower #201 at (30590, 396) is never picked up'
+    156: 'seed 334: flower #203 at (30766, 358) is never picked up'
+    157: 'seed 334: flower #204 at (30854, 396) is never picked up'
+    158: 'seed 334: flower #206 at (31013, 379) is never picked up'
+    159: 'seed 334: flower #208 at (31166, 417) is never picked up'
+    160: 'seed 334: flower #210 at (31345, 389) is never picked up'
+    161: 'seed 334: flower #212 at (31532, 427) is never picked up'
+    162: 'seed 334: flower #213 at (31975, 412) is never picked up'
+    163: 'seed 334: flower #215 at (32144, 374) is never picked up'
+    164: 'seed 334: flower #218 at (32402, 364) is never picked up'
+    165: 'seed 334: flower #219 at (32490, 364) is never picked up'
+    166: 'seed 334: flower #221 at (32660, 430) is never picked up'
+    167: 'seed 334: flower #223 at (32813, 392) is never picked up'
+    168: 'seed 334: flower #225 at (32973, 410) is never picked up'
+    169: 'seed 334: flower #228 at (33241, 410) is never picked up'
+    170: 'seed 334: flower #229 at (33558, 465) is never picked up'
+    171: 'seed 334: flower #230 at (33650, 430) is never picked up'
+    172: 'seed 334: flower #231 at (33743, 465) is never picked up'
+    173: 'seed 334: flower #232 at (34622, 502) is never picked up'
+    174: 'seed 334: heart #237 at (23260, 520) is never picked up'
+    175: 'seed 334: heart #238 at (27331, 520) is never picked up'
+    176: 'seed 334: heart #239 at (33402, 520) is never picked up'
+    177: 'seed 334: stranded at p1.0 (x 20..362, y 580)'
+    178: 'seed 334: stranded at p2.1 (x 371..480, y 540)'
+    179: 'seed 334: stranded at p3.2 (x 490..706, y 580)'
+    180: 'seed 334: stranded at p4.3 (x 719..818, y 545)'
+    181: 'seed 334: stranded at p5.4 (x 829..997, y 580)'
+    182: 'seed 334: stranded at p6.5 (x 1011..1110, y 542)'
+    183: 'seed 334: stranded at p6.6 (x 1007..1117, y 542)'
+    184: 'seed 334: stranded at p7.7 (x 1126..1467, y 580)'
+    185: 'seed 334: stranded at l1'
+    186: 'seed 334: stranded at p10.8 (x 1483..1799, y 710)'
+    187: 'seed 334: stranded at l2'
+    188: 'seed 334: stranded at p11.9 (x 1814..2126, y 680)'
+    189: 'seed 334: stranded at p12.10 (x 2138..2196, y 625)'
+    190: 'seed 334: stranded at p13.11 (x 2206..2439, y 580)'
+    191: 'seed 334: stranded at p16.12 (x 2454..2556, y 710)'
+    192: 'seed 334: stranded at p17.13 (x 2567..2626, y 655)'
+    193: 'seed 334: stranded at p18.14 (x 2635..3159, y 580)'
+    194: 'seed 334: stranded at l3'
+    195: 'seed 334: stranded at p21.15 (x 3173..3490, y 710)'
+    196: 'seed 334: stranded at p22.16 (x 3505..3820, y 680)'
+    197: 'seed 334: stranded at l4'
+    198: 'seed 334: stranded at p23.17 (x 3828..3890, y 625)'
+    199: 'seed 334: stranded at p24.18 (x 3905..4244, y 580)'
+    200: 'seed 334: stranded at p27.19 (x 4254..4561, y 710)'
+    201: 'seed 334: stranded at l5'
+    202: 'seed 334: stranded at p28.20 (x 4574..4915, y 680)'
+    203: 'seed 334: stranded at l6'
+    204: 'seed 334: stranded at p30.21 (x 4997..5244, y 580)'
+    205: 'seed 334: stranded at p29.22 (x 4931..4985, y 625)'
+    206: 'seed 334: stranded at p33.23 (x 5258..5369, y 710)'
+    207: 'seed 334: stranded at p34.24 (x 5379..5439, y 655)'
+    208: 'seed 334: stranded at p35.25 (x 5447..6108, y 580)'
+    209: 'seed 334: stranded at l8'
+    210: 'seed 334: stranded at p36.26 (x 6926..7228, y 580)'
+    211: 'seed 334: stranded at p39.27 (x 7242..7351, y 710)'
+    212: 'seed 334: stranded at p40.28 (x 7361..7421, y 655)'
+    213: 'seed 334: stranded at p41.29 (x 7435..7958, y 580)'
+    214: 'seed 334: stranded at l12'
+    215: 'seed 334: stranded at p42.30 (x 9086..9324, y 580)'
+    216: 'seed 334: stranded at p45.31 (x 9336..9438, y 710)'
+    217: 'seed 334: stranded at p46.32 (x 9448..9508, y 655)'
+    218: 'seed 334: stranded at p47.33 (x 9516..10058, y 580)'
+    219: 'seed 334: stranded at l15'
+    220: 'seed 334: stranded at p51.35 (x 11347..11444, y 710)'
+    221: 'seed 334: stranded at p52.36 (x 11453..11514, y 655)'
+    222: 'seed 334: stranded at p55.39 (x 13917..14155, y 580)'
+    223: 'seed 334: stranded at p58.40 (x 14167..14271, y 710)'
+    224: 'seed 334: stranded at p59.41 (x 14281..14341, y 655)'
+    225: 'seed 334: stranded at p60.42 (x 14356..14861, y 580)'
+    226: 'seed 334: stranded at l25'
+    227: 'seed 334: stranded at p62.44 (x 17873..18074, y 580)'
+    228: 'seed 334: stranded at p66.45 (x 18198..18259, y 655)'
+    229: 'seed 334: stranded at p67.46 (x 18274..18927, y 580)'
+    230: 'seed 334: stranded at p65.47 (x 18082..18189, y 710)'
+    231: 'seed 334: stranded at p29.48 (x 4925..4985, y 625)'
+    232: 'seed 408: the shrine is never reached'
+    233: 'seed 408: flower #79 at (15246, 368) is never picked up'
+    234: 'seed 408: flower #81 at (15430, 397) is never picked up'
+    235: 'seed 408: flower #83 at (15611, 359) is never picked up'
+    236: 'seed 408: flower #84 at (15702, 397) is never picked up'
+    237: 'seed 408: flower #85 at (16851, 401) is never picked up'
+    238: 'seed 408: flower #86 at (16950, 363) is never picked up'
+    239: 'seed 408: flower #87 at (17049, 363) is never picked up'
+    240: 'seed 408: flower #89 at (17243, 405) is never picked up'
+    241: 'seed 408: flower #91 at (17423, 367) is never picked up'
+    242: 'seed 408: flower #93 at (17603, 417) is never picked up'
+    243: 'seed 408: flower #95 at (17784, 379) is never picked up'
+    244: 'seed 408: flower #96 at (17874, 417) is never picked up'
+    245: 'seed 408: flower #97 at (18264, 509) is never picked up'
+    246: 'seed 408: flower #98 at (18849, 441) is never picked up'
+    247: 'seed 408: flower #100 at (19030, 403) is never picked up'
+    248: 'seed 408: flower #101 at (19121, 441) is never picked up'
+    249: 'seed 408: flower #103 at (19298, 356) is never picked up'
+    250: 'seed 408: flower #104 at (19387, 356) is never picked up'
+    251: 'seed 408: flower #106 at (19564, 419) is never picked up'
+    252: 'seed 408: flower #109 at (19830, 419) is never picked up'
+    253: 'seed 408: flower #110 at (21252, 400) is never picked up'
+    254: 'seed 408: flower #111 at (21351, 362) is never picked up'
+    255: 'seed 408: flower #112 at (21450, 362) is never picked up'
+    256: 'seed 408: flower #114 at (21647, 415) is never picked up'
+    257: 'seed 408: flower #116 at (21843, 377) is never picked up'
+    258: 'seed 408: flower #117 at (21941, 415) is never picked up'
+    259: 'seed 408: flower #118 at (22641, 405) is never picked up'
+    260: 'seed 408: flower #119 at (22735, 367) is never picked up'
+    261: 'seed 408: flower #120 at (22830, 367) is never picked up'
+    262: 'seed 408: flower #122 at (23019, 406) is never picked up'
+    263: 'seed 408: flower #124 at (23205, 368) is never picked up'
+    264: 'seed 408: flower #125 at (23298, 406) is never picked up'
+    265: 'seed 408: flower #126 at (23717, 511) is never picked up'
+    266: 'seed 408: flower #127 at (24503, 399) is never picked up'
+    267: 'seed 408: flower #129 at (24705, 361) is never picked up'
+    268: 'seed 408: flower #131 at (24908, 388) is never picked up'
+    269: 'seed 408: flower #132 at (25011, 350) is never picked up'
+    270: 'seed 408: flower #133 at (25113, 350) is never picked up'
+    271: 'seed 408: flower #134 at (25216, 388) is never picked up'
+    272: 'seed 408: flower #135 at (25621, 507) is never picked up'
+    273: 'seed 408: seed #136 at (26582, 341) is never picked up'
+    274: 'seed 408: flower #137 at (26704, 505) is never picked up'
+    275: 'seed 408: flower #138 at (27540, 396) is never picked up'
+    276: 'seed 408: flower #139 at (27642, 358) is never picked up'
+    277: 'seed 408: flower #140 at (27745, 358) is never picked up'
+    278: 'seed 408: flower #142 at (27949, 387) is never picked up'
+    279: 'seed 408: flower #144 at (28151, 349) is never picked up'
+    280: 'seed 408: flower #145 at (28252, 387) is never picked up'
+    281: 'seed 408: flower #146 at (28598, 509) is never picked up'
+    282: 'seed 408: flower #147 at (29376, 414) is never picked up'
+    283: 'seed 408: flower #149 at (29579, 376) is never picked up'
+    284: 'seed 408: flower #151 at (29783, 385) is never picked up'
+    285: 'seed 408: flower #152 at (29888, 347) is never picked up'
+    286: 'seed 408: flower #153 at (29992, 347) is never picked up'
+    287: 'seed 408: flower #154 at (30096, 385) is never picked up'
+    288: 'seed 408: flower #155 at (30489, 508) is never picked up'
+    289: 'seed 408: heart #160 at (20766, 520) is never picked up'
+    290: 'seed 408: heart #161 at (24019, 520) is never picked up'
+    291: 'seed 408: heart #162 at (30796, 520) is never picked up'
+    292: 'seed 408: flower #163 at (31517, 540) is never picked up'
+    293: 'seed 408: flower #164 at (31682, 540) is never picked up'
+    294: 'seed 408: flower #165 at (20653, 540) is never picked up'
+    295: 'seed 408: flower #170 at (16292, 540) is never picked up'
+    296: 'seed 408: flower #175 at (25827, 540) is never picked up'
+    297: 'seed 408: stranded at p1.0 (x 20..383, y 580)'
+    298: 'seed 408: stranded at p2.1 (x 392..501, y 535)'
+    299: 'seed 408: stranded at p3.2 (x 508..738, y 580)'
+    300: 'seed 408: stranded at p7.3 (x 747..773, y 655)'
+    301: 'seed 408: stranded at p8.4 (x 781..984, y 580)'
+    302: 'seed 408: stranded at p9.5 (x 994..1098, y 536)'
+    303: 'seed 408: stranded at p10.6 (x 1114..1481, y 580)'
+    304: 'seed 408: stranded at l1'
+    305: 'seed 408: stranded at p13.7 (x 1495..1812, y 710)'
+    306: 'seed 408: stranded at l2'
+    307: 'seed 408: stranded at p14.8 (x 1820..2155, y 680)'
+    308: 'seed 408: stranded at p15.9 (x 2166..2225, y 625)'
+    309: 'seed 408: stranded at p16.10 (x 2235..2441, y 580)'
+    310: 'seed 408: stranded at p17.11 (x 2452..2555, y 536)'
+    311: 'seed 408: stranded at p18.12 (x 2567..3027, y 580)'
+    312: 'seed 408: stranded at p21.13 (x 3043..3365, y 710)'
+    313: 'seed 408: stranded at l3'
+    314: 'seed 408: stranded at p22.14 (x 3378..3704, y 680)'
+    315: 'seed 408: stranded at l4'
+    316: 'seed 408: stranded at p24.15 (x 3786..4107, y 580)'
+    317: 'seed 408: stranded at p23.16 (x 3713..3774, y 625)'
+    318: 'seed 408: stranded at p27.17 (x 4120..4434, y 710)'
+    319: 'seed 408: stranded at l5'
+    320: 'seed 408: stranded at p28.18 (x 4443..4792, y 680)'
+    321: 'seed 408: stranded at l6'
+    322: 'seed 408: stranded at p30.19 (x 4874..5122, y 580)'
+    323: 'seed 408: stranded at p31.20 (x 5133..5236, y 544)'
+    324: 'seed 408: stranded at p29.21 (x 4807..4862, y 625)'
+    325: 'seed 408: stranded at l8'
+    326: 'seed 408: stranded at p34.24 (x 6955..7064, y 537)'
+    327: 'seed 408: stranded at l12'
+    328: 'seed 408: stranded at p40.26 (x 8795..8827, y 655)'
+    329: 'seed 408: stranded at p36.28 (x 8516..8781, y 580)'
+    330: 'seed 408: stranded at p43.30 (x 10529..10632, y 541)'
+    331: 'seed 408: stranded at l14'
+    332: 'seed 408: stranded at l13'
+    333: 'seed 408: stranded at p45.32 (x 12050..12352, y 580)'
+    334: 'seed 408: stranded at p49.33 (x 12365..12399, y 655)'
+    335: 'seed 408: stranded at l17'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/679261336304/scratchpad/wt-base/src/game/w4RealReach.test.ts:47:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 458211.947232
+EXIT 1
+# ended 6:40 PM

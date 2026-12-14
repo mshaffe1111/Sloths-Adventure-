@@ -1,0 +1,4 @@
+drawcheck on HEAD dbdb6daaf99a1e48dc3ee97a3623c9a454ee5db6: DRAWCHECK_SCENARIOS=4-30,4-31,4-32,4-33 (the four toys), clean worktree, 6:55 PM ET (counts only, PERF_TIME_FRAMES=0: beside the touched runner, which cannot change a count)
+draw check: 4-30, 4-31, 4-32, 4-33 at q0, upright and sideways, 4 spots each
+[port 23:58:28] 4-30 port 109s 4 spots, 32 counted frames, 74 sites 
+[land 23:58:40] 4-30 land 117s 4 spots, 32 counted frames, 74 sites 
