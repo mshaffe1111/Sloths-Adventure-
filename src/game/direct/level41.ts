@@ -63,8 +63,6 @@ const HOPS: ReadonlyArray<{ w: number; up: number; climb?: true }> = [
 const HOP_GAP = 120;
 /** the hop ledges a flag stands on (each stretch between flags under FLAG_SPAN): the first run's middle, the crack ledge, the second run's middle */
 const HOP_FLAGS = [4, HOPS.findIndex((h) => h.climb), HOPS.findIndex((h) => h.climb) + 3, HOPS.findIndex((h) => h.climb) + 6] as const;
-/** the white's top this far under the hops' lowest catch */
-const MIST_UNDER = 20;
 /** the master: its ledges (each a climb of RISE.master), how wide, and the rocks on each as [dx from its left end, every]: the 4 s rhythm
  *  and the 6 s rhythm. The overhang stands on the half-way ledge (`over`: dx of its shelf), a rock either side of it */
 const MASTER_LEDGES: ReadonlyArray<{ w: number; rocks: ReadonlyArray<readonly [number, number]>; over?: number }> = [
@@ -116,8 +114,8 @@ const hopLedges: Ledge[] = [];
   for (const h of HOPS) { const gap = h.climb ? 0 : HOP_GAP; y -= h.up; hopLedges.push({ x0: x + gap, x1: x + gap + h.w, y }); x += gap + h.w; }
 }
 const HOP_END = hopLedges[hopLedges.length - 1];
-/** the white under the hops: under the first run's catches (the second run's stand over it, on its crack's ledge) */
-const HOP_LOW_MIST = Y.r2 + 100 + MIST_UNDER;
+/** the white under the hops: level with the creep pit's, so the two bands meet with no edge */
+const HOP_LOW_MIST = Y.r2 + 100;
 /** the crumble: its gap past the last hop ledge, its shelf in it (80 from each side), then the master's foot ledge at that height */
 const CRUMBLE_GAP: readonly [number, number] = [HOP_END.x1, HOP_END.x1 + 300];
 const CRUMBLE: readonly [number, number] = [CRUMBLE_GAP[0] + 80, CRUMBLE_GAP[1] - 80];
@@ -134,9 +132,9 @@ export const X = {
   width: TOP_X + 1800, spawn: 360, exit: TOP_X + 1500,
   /** 1: the soft ledge's end (the cliff up to the teach ledge), the vine 24 before it; the hang panel on the vine, a step up */
   cliff1: V1 + 24, v1: V1, hangFeet: Y.low - HANG_PANEL_UP,
-  /** 2: the first loose rock (A), the tug 190 short of it, the overhang a step past it (210..390 on: 4-82's), its chunk; the teach ledge's
-   *  end (the first crack climb) */
-  rockA: ROCK_A, tug: ROCK_A - 190, over1: [ROCK_A + 210, ROCK_A + 390] as const, r1End: R1_END,
+  /** 2: the first loose rock (A), the tug 150 short of it, the overhang a step past it (100..280 on: close enough that the rock's shadow,
+   *  the overhang and Pokey under it share one upright screen), its chunk; the teach ledge's end (the first crack climb) */
+  rockA: ROCK_A, tug: ROCK_A - 150, over1: [ROCK_A + 100, ROCK_A + 280] as const, r1End: R1_END,
   /** 3: the first ledge (from the last crack climb to the cut ledge's broken end); its panel */
   r2: R2_X, ledgePanel: PIT[0] - 420,
   /** 4: the creep's pit; the far ledge's end */
@@ -181,10 +179,11 @@ function chunk(mid: number, top: number, left: number, right: number): { floors:
   };
 }
 /** an OVERHANG: the thin shelf (300 over `floor`: out of every jump's reach) x0..x1 and its chunk at x1, lipped over the whole shelf
- *  (110 past its open end) and a little past the chunk */
-function overhang(x0: number, x1: number, floor: number): { floors: Floor[]; lips: NonNullable<Beat['lips']> } {
+ *  (`past` beyond its open end: the painted break starts about 110 inside the picture; never over a rock's column) and a little past the
+ *  chunk */
+function overhang(x0: number, x1: number, floor: number, past = 110): { floors: Floor[]; lips: NonNullable<Beat['lips']> } {
   const y = floor - 300;
-  const c = chunk(x1 + 30, y - 12, x1 + 30 - x0 + 110, 120);
+  const c = chunk(x1 + 30, y - 12, x1 + 30 - x0 + past, 120);
   return { floors: [{ x0, x1, y, thin: 30, style: 'moss_stone' }, ...c.floors], lips: c.lips };
 }
 /** a climb up to a ledge: its vine 24 before the ledge's face, from the ledge's top down to the floor under it */
@@ -203,7 +202,8 @@ function layout(s: Setting): DirectLayout {
   const reach = ROOT.over + LIP_CLEAR + 30;
   const left = chunk(p0 - reach, lipTop, 260, Math.round(half + reach - 20));
   const right = chunk(p1 + reach, lipTop, Math.round(half + reach - 20), 260);
-  const over1 = overhang(X.over1[0], X.over1[1], Y.r1);
+  // (the first overhang's lip stops 18 px short of rock A's column)
+  const over1 = overhang(X.over1[0], X.over1[1], Y.r1, X.over1[0] - X.rockA - 22 - 18);
   const mh = masterLedges[HALF];
   const over2 = overhang(MASTER.over[0], MASTER.over[1], mh.y);
   const hop = CATCH.hop[s], crumbleDown = CATCH.crumble[s], creepDown = CATCH.creep[s];

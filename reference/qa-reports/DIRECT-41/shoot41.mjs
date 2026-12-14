@@ -72,7 +72,7 @@ try {
       const where = () => read(() => {
         const e = window.__engine(); const p = e.player;
         const panel = document.querySelector('[class*="panel" i]')?.textContent?.slice(0, 80) ?? null;
-        return { px: Math.round(p.x), py: Math.round(p.y), climbing: !!p.climbing, hanging: !!p.hanging, held: e.panelHolding, hearts: e.player.hp ?? null, panel };
+        return { cam: [Math.round(e.camera.x), Math.round(e.camera.y), e.camera.viewportWidth, e.camera.viewportHeight], px: Math.round(p.x), py: Math.round(p.y), climbing: !!p.climbing, hanging: !!p.hanging, held: e.panelHolding, hearts: e.player.hp ?? null, panel };
       });
       const shot = async (name) => {
         const file = path.join(outDir, `${name}-${orient.id}${setting === 'easy' ? '-easy' : ''}.png`);
@@ -121,8 +121,11 @@ try {
       await shot('06-rock-landed');
       // the crack climbs (a rest ledge with its rock)
       const c1 = L.LEDGES.cracks[1];
-      await stand(c1.x0 + 60, c1.y, 1200);
-      await shot('07-crack-ledge-rock');
+      const r1 = Math.round((c1.x0 + c1.x1) / 2);
+      await stand(c1.x0 + 60, c1.y, 600);
+      await waitPhase(r1, 'warn');
+      await step(500);
+      await shot('07-crack-ledge-rock-warning');
       // 3 the first ledge: its panel
       await stand(L.X.ledgePanel - 160, L.Y.r2, 800);
       await walk('ArrowRight', () => !!window.__engine().panelHolding, 30);
@@ -142,7 +145,7 @@ try {
       await step(300);
       await shot('09-creep-under-lip');
       // the lips' break, mid-creep
-      await read(() => { const e = window.__engine(); const p = e.player; const r = e.ropes.find((q) => q.look === 'root'); p.x = (r.x1 + r.x2) / 2 || p.x; });
+      await read((mx) => { const e = window.__engine(); e.player.x = mx; }, (L.X.pit[0] + L.X.pit[1]) / 2);
       await step(400);
       await shot('10-creep-broken-lip');
       // 4 the creep's catch ledge, and the stair back
@@ -164,7 +167,8 @@ try {
       await shot('15-master-overhang');
       const m1 = L.LEDGES.master[0];
       await stand(m1.x0 + 40, m1.y, 600);
-      await step(1800);
+      await waitPhase(m1.x0 + 150, 'warn');
+      await step(300);
       await shot('16-master-two-rocks');
       // 7 the top: its panels
       await stand(L.TOP.panel - 200, L.Y.top, 800);
