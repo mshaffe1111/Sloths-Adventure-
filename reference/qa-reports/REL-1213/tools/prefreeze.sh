@@ -5,7 +5,7 @@ S=/tmp/claude-0/s/045477364771/scratchpad/rel; R=/home/user/Sloths-Adventure-/re
 cd /home/user/Sloths-Adventure- || exit 2
 M=$(git rev-parse HEAD); m=${M:0:9}
 run() { local name=$1; shift; { echo "# $name on $M"; TZ=America/New_York date; "$@"; echo "EXIT $?"; TZ=America/New_York date; } > $R/$name-$m.txt 2>&1; }
-F="src/game/stageSheets.test.ts src/game/petals.test.ts src/game/zones.test.ts src/game/ringKillsCounted.test.ts src/game/directLevel39.test.ts src/game/groundwork.test.ts src/game/thread.test.ts src/game/rollGuard.test.ts src/game/wantTime.test.ts"
+F="src/game/stageSheets.test.ts src/game/petals.test.ts src/game/zones.test.ts src/game/ringKillsCounted.test.ts src/game/directLevel39.test.ts src/game/groundwork.test.ts src/game/thread.test.ts src/game/rollGuard.test.ts src/game/wantTime.test.ts src/game/gen2/worlds/w2Arc23.test.ts src/game/pacerBehindBanks.test.ts src/game/safeRiverPreload.test.ts src/game/sheetWarm.test.ts src/game/spriteSheets.test.ts src/game/stageManifest.test.ts src/game/weatherDrift.test.ts tools/engine/registrycheck.test.ts"
 for f in $F; do git cat-file -e HEAD:$f 2>/dev/null || echo "MISSING $f" >> $R/quick-missing-$m.txt; done
 run quick npx tsx --test $(for f in $F; do [ -f $f ] && echo $f; done)
 run coverage npx tsx tools/difficulty/coveragecheck.ts
