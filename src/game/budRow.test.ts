@@ -4,7 +4,8 @@
  *     sinks under him, and at the top it stays;
  *   - in the REAL engine, both settings: the face is too tall for any jump; the bud lifts him level with the high floor; the shrine is held
  *     shut by the great bud (Dot says why, its own words), which opens while he stands before it, in under 4 s on Normal, and he is in;
- *   - the builder's check refuses a great bud with no words, a great bud that lifts, and one far from the shrine.
+ *   - the builder's check refuses a great bud with no words, a great bud that lifts, and one far from the shrine;
+ *   - planted: the pad's `rises` field off (lift.ts pickFloor), the pad lifts without him.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -48,6 +49,25 @@ test('the builder\'s check: a great bud with no words, one that lifts, or one fa
   assert.throws(tryRow((L) => { L.beats[2].patience![0].rise = 100; }), /only opens/);
   assert.throws(tryRow((L) => { L.beats[2].patience![0].x0 -= 600; L.beats[2].patience![0].x1 -= 600; }), /just before the shrine/);
   assert.throws(tryRow((L) => { L.beats[1].patience![0].floor -= 100; L.beats[1].patience![0].rise = 0; }), /no floor/);
+});
+
+test('planted: a pad without its `rises` field (lift.ts pickFloor) rises without him: he is left on the ground it grew from', () => {
+  DIRECT_LEVELS[BUD_TOY] = { id: BUD_TOY, layouts: [{ normal: budToyLayout('normal'), easy: budToyLayout('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(BUD_TOY), () => {
+      const r = new RealPlay(BUD_TOY, 1);
+      const pad = r.platforms.find((q) => q.art === 'bud' && q.x === T.pad0)!;
+      assert.equal(pad.rises, true, 'the laid pad rises');
+      delete pad.rises;
+      for (let i = 0; i < 30 * 20 && r.p.x < T.pad0 + 50; i++) r.frame({ right: true });
+      // (it lifts until its top is out of his reach, PATIENCE.reach, and stops: he is no longer on its spot)
+      for (let i = 0; i < 30 * 8; i++) r.frame({});
+      assert.ok(pad.y < T.low - 20, `the pad lifted (${pad.y})`);
+      assert.ok(Math.abs(r.p.y - T.low) < 2, `he stayed on the ground (${r.p.y}): the field is what carries him`);
+    });
+  } finally {
+    delete DIRECT_LEVELS[BUD_TOY];
+  }
 });
 
 for (const s of ['normal', 'easy'] as const) {

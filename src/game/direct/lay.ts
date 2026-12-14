@@ -1123,7 +1123,7 @@ export function layPatience(id: string, rows: ReadonlyArray<PatienceRow & { beat
       });
       return { kind: 'mist', ...base, hides } as PatienceSpot;
     }
-    const pad = { id: nextId(), x: r.x0, y: r.floor, width: r.x1 - r.x0, height: BUD_PAD.h, type: 'solid', style: 'branch', art: 'bud' } as Platform;
+    const pad = { id: nextId(), x: r.x0, y: r.floor, width: r.x1 - r.x0, height: BUD_PAD.h, type: 'solid', style: 'branch', art: 'bud', ...(r.rise ? { rises: true } : {}) } as Platform;
     platforms.push(pad);
     return {
       kind: 'bud', ...base, platformId: pad.id, ...(r.rise ? { rise: r.rise } : {}), ...(r.exit ? { exit: true } : {}),
