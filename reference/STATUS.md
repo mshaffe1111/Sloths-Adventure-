@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 2:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -163,3 +163,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   hashes; its 4 h 30 restarts from the fix hash. If the fixes are test/tool only, its local game results may carry by an identity
   diff (the lead rules). 3-9's "push" estimate -> ~6:30-8:30 PM; Matt told. The ONE change after this level (RULES: how it gets
   better): a level's own checks must include the all-stage sweep tests (rollGuard, groundwork, thread...) on the LEVEL branch.
+- 2:15 PM DIRECT-39 FIX b0b5e3613 on t-direct-39 (one commit, test files only; the lead READ the diff, +6 -2): thread.test LAYS
+  '3-9': { eyes: true } (the hall mouth's eye pair); groundwork >= 3 with the 3-3 precedent's why (3-9's plan row 'sprint' since
+  27b20a1c5, no count; counted hand stages now 2-8, 4-8, 4-9). tsc, thread 18/18, groundwork 5/5, directLevel39 10/10 (REPORTED).
+  GATING ANSWER (DIRECT-39, code lines): each of the 5 wants opens a SOLID 330 px wall across the only path (level39.ts:128, 142, 152,
+  160, 167, 184; lay.ts:419-424); no exit lock. Sent to ENG-CAM39: the beats gate, so job 11 is the generic route-model fix.
