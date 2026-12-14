@@ -4,3 +4,9 @@ Mon Dec 14 14:32:45 EST 2026
 3-9 normal Tips: no engine, or the stage's last giant is no closing
 3-9 normal Skip tips: no engine, or the stage's last giant is no closing
 3-9 easy its default (Help): no engine, or the stage's last giant is no closing
+3-9 easy Tips: no engine, or the stage's last giant is no closing
+3-9 easy Skip tips: no engine, or the stage's last giant is no closing
+
+FAIL: 6 fault(s)
+EXIT 1
+Mon Dec 14 14:36:29 EST 2026
