@@ -138,8 +138,7 @@ import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
-import { readMs } from './dotGuide.ts';
-import { drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
+import { calmedLineUp, drawWantBody, drawWantsBack, drawWantsFront, wantBox, wantKeepOuts } from './wantArt.ts';
 import { warmCubArt } from './cubArt.ts';
 import { drawRailEyes, drawRailHunter, drawRailPulse, railLights, railArtReady } from './railArt.ts';
 import { drawPangolinMum } from './pangolinArt.ts';
@@ -5242,8 +5241,7 @@ export class GameEngine {
     //  a box wider than the view keeps HIS end), the HUD rule as ever. Job 7b: upright, 3-9's "Look! It's copying you." showed with the
     //  bat off the left edge: he had dropped off the hook and walked on, the view leading him)
     for (const run of this.wants!.runs) {
-      const calmed = run.row.say?.calmed;
-      const said = run.s.phase === 'calm' && !!calmed && run.calmAt >= 0 && this.gameTime - run.calmAt < readMs(calmed) / 1000;
+      const said = calmedLineUp(run, this.gameTime);
       if (run.s.phase === 'calm' && !said) continue;
       const b = wantBox(run);
       if (!b || !nearAcross(p.x, b)) continue;
