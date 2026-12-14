@@ -1,9 +1,11 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sun 12-13, updated 9:34 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces): `reference/archive/status/2026-12-12.md`.
 
 ## Matt's rulings (standing)
+- TONIGHT'S STOP (Matt, Sun 12-13 9:33 PM: "Lets stop at 1030p"): every lane stops by 10:20 PM with its work pushed and an EXACT NEXT
+  STEP; nothing runs overnight (no lane is left unwatched); REL-1213 gets M3 tomorrow at the day's start.
 - NO TUNNEL VISION (Matt 11-18; restated 12-11 10:06-10:08 PM): design choices come from FRESH helpers who decide for themselves. The lead
   gives them the story and the rules, NEVER a game, a pair to choose from or his own picks. Three helpers argue, then write the directions;
   Matt and the lead take only the best parts. Matt 10:15 PM: "make sure they use the list" (PLATFORMER-100-MATT.md).
@@ -27,7 +29,7 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - Matt's test link EnK5 holds the same code as live (CHECKED by diff 12-11).
 
 ## Today, Sun 12-13 (Matt "Start" 4:02 PM): what reaches Matt, and by when
-- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" in Matt's MORNING, Mon 12-14 (moved 7:55 PM for job 7) (moved from 9-10 PM at
+- 3-9 "Everyone Who Hurried" (World 3's last level), ready for Matt's "push" MONDAY 12-14, about 4-5 h after the day's start (Matt 9:33 PM: "Lets stop at 1030p"; the release's full set runs watched, tomorrow) (moved 7:55 PM for job 7) (moved from 9-10 PM at
   4:35 PM for the cub/bat framing, from 10:30-11 at 6:20 PM for two Dot cards, from 11:30 at 7:00 PM for the fight lesson at the cub):
   1. ENG-BAT: jobs 5 + 6 (t-eng-bat-56 ee47a6465, on ENG-LIP's accepted 15b77e5b4 + e9ad5b76e) checked and accepted, ~6 PM.
   2. DIRECT-39: DONE at de2589f1e (merged ee47a6465 as 10d8d2fe1; castBots 3-9 40 seeds both settings 360/360, drawcheck PASS both
@@ -336,3 +338,6 @@ Yesterday in full (3-9's pieces, ENG-LIP, ENG-BAT, 3-9 laid; 4-1 and 4-2 pieces)
 - 9:26 PM ENG-CAM39: the 1-1 lesson check had not run because the page bot CRASHES on 1-1 (firsttimer.ts:8310, process.env without its guard;
   a harness bug, base and fix alike; the earlier timeout: 1-1's prologue). Patched in its scratch only; 1-1 upright base vs fix rerunning,
   report by 11 PM. Carried to Next item 3 (the bot guard, the shadow's keys, the long untapped card).
+- 9:34 PM MATT: "Lets stop at 1030p". RULED: ENG-CAM39 and DIRECT-39 hard stop 10:20 PM (push + EXACT NEXT STEP; no new code after);
+  REL-1213 told: no M3 tonight, idle, M3 at tomorrow's start. 3-9's "push" moves to Monday, ~4-5 h after the start (REL's full set
+  2.5-4.5 h, the lead's play, the link). Wrap-up reminder armed 10:21 PM. Matt told.
