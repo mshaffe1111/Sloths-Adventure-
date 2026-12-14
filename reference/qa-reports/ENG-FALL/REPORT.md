@@ -36,7 +36,7 @@ Start 4:09 PM ET (date). Opus 5.5, high. Logs: `logs/1213/`.
 
 Learned: a planted test pinned to a roll loses its case whenever a lay rule moves that roll; find the roll by property with a probe on the toy
 the test plays (seamscanToy.mts), and read the unplanted run's stuck list, not only the test's own bar (roll 29's rescue passes the bar).
-Hours: 4:09 PM to 7:44 PM ET (date), against 3 h; the touched set took 2 h 23 min of it, the lock 2 x ~13 min. Cost: get_session gives none.
+Hours: 4:09 PM to 7:42 PM ET (date), against 3 h; the touched set took 2 h 23 min of it, the lock 2 x ~13 min. Cost: get_session gives none.
 
 ## 12-12 EXACT NEXT STEP (ENG-TOOLS stopped on the lead's ruling (B), 10:09 PM ET; steps 1-4 and 6 DONE 12-13 above, step 5 is the next step)
 Code head **5292ced978231581ab7490f471be4749937c6ba1** is NOT accepted: one red of its own is left, and castBots has not run on it.
