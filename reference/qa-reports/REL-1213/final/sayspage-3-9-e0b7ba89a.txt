@@ -1,2 +1,4 @@
 # sayspage-3-9 on e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2
 Mon Dec 14 16:46:44 EST 2026
+3-9 normal its default (Tips): no engine, or the stage's last giant is no closing
+3-9 normal Skip tips: no engine, or the stage's last giant is no closing
