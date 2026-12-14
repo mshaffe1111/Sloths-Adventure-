@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -34,7 +34,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   later half (first said 5:30-7:30 PM at 1:38 PM; moved 2:13 PM). REL's first full run on 7e4cb3b59 (CI 49367300156) ended red with
   ten reds, one list. All ten are fixed on two branches; the last (#6, the ring count) went green at 3:48 PM (REPORTED).
   1. ENG-CAM39: final accept logs on t-eng-route39 (34f8b6955 + logs only) -> the lead's accept.ts (--base 7d034fe98).
-  2. DIRECT-39 final 303b8e1ed: its whole unit suite log (`# unit 303b8e1ed...`) -> the lead's accept.ts (--base b0b5e3613).
+  2. DIRECT-39 final 303b8e1ed: accepted BY HAND on the release CI's whole unit suite (deploy.yml's 6 test shards on e0b7ba89a,
+     which holds its level files byte-for-byte), once every shard is green. At 303b8e1ed alone the suite holds route39-only fixes, so it
+     can't end `# fail 0`.
   3. REL-1213 FROZEN 4:16 PM: release-0.10.11 e0b7ba89a (M4 974b23dfb = DIRECT-39's final, M5 = route39 to 5f75e81d8), CI candidate
      run 49394878716 (CHECKED: queued, head_sha e0b7ba89a). Its local re-run list is running now (~1 h 30). The PR head must
      equal e0b7ba89a outside reference/ (REL's report commits on top are [skip ci]); the lead checks that diff before the PR.
@@ -357,3 +359,10 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   0 rescues, 0 under 120 s, 0 dark.unlit (#7 GREEN; vs freeze 1 only the two unlit rows differ), castBots 2-1 + 2-7 216/216 row-for-row
   identical to freeze 1; validate+world1 41/50, the same 9 known fails as freeze 1 (validate.test is not in CI; carried under Next 4,
   ENG-ROUTE); BASE_PATH build + chunkcheck PASS; build:store PASS. Running: clipcheck, sayspage, then step 8 (test link + page plays).
+- 4:51 PM: DIRECT-39's whole-suite run 1 (3:18-4:48 PM) hit its own 90 min cap at test 3074 (exit 124): a CUT, not a pass (REPORTED; 0
+  real reds to there, the TODO R-165.312 only). Its run 2 (4 h cap) STOPPED by the lead: at 303b8e1ed alone the suite cannot end green
+  (rollGuard 3-9, ringKillsCounted, stageSheets, the registry test are fixed on route39 only), so accept.ts would refuse it after ~2.5 h
+  by design. RULED: DIRECT-39 is accepted BY HAND on release CI 49394878716's whole unit suite (deploy.yml's 6 test shards on e0b7ba89a,
+  which holds its level files byte-for-byte, CHECKED 4:18 PM) when all shards are green; logged that way, as ENG-FALL was by hand.
+  CARRIED tool item: accept.ts cannot pass a level whose own reds are fixed on an engine lane (accept such a level on the combined head).
+  REL 4:48 PM REPORTED: CI 21/21 success so far (test 6 991/992 + 1 TODO, the 4-3 boulder; #10 GREEN); clipcheck PASS (83 known).
