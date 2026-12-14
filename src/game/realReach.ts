@@ -729,7 +729,7 @@ export class RealReach {
     const open = t.kind !== 'c' && this.stillOpen(t);
     let i = 0;
     for (const m of this.moves(a, t).filter((q) => !this.opts.single || q.dbl === undefined).slice(0, limit)) {
-      this.prepareTime(a, t);
+      this.prepareTime(a, t, m);
       const f0 = this.frames;
       const r = this.run(a, m, t);
       if (r.died) this.deaths.add(a.key);
@@ -750,12 +750,17 @@ export class RealReach {
   }
 
   /** the moment to move: a calm spell in any wind nearby, the eaglets asleep (a player can wait for these) */
-  private prepareTime(a: Anchor, target?: Target) {
+  private prepareTime(a: Anchor, target?: Target, m?: MoveSpec) {
     const sim = this.sim;
     const x = a.kind === 'p' ? (a.a! + a.b!) / 2 : a.x ?? sim.p.x;
+    // (a surging fall counts when the move goes through its water: from where he sets off, by his take-off and his aim, to the target,
+    //  his body's half either side; without a move, any within 900 px. Two surges side by side half a beat apart are never quiet together,
+    //  and a player climbs one in its own quiet spell and waits on the dry ledge between: 4-3's last terraces)
+    const span = m && target ? [m.start, m.takeoff ?? undefined, m.aim, target.x0, target.x1].filter((v): v is number => typeof v === 'number') : [];
+    const crosses = (w: { x: number; width: number }) => (span.length ? w.x < Math.max(...span) + 19 && w.x + w.width > Math.min(...span) - 19 : Math.abs(w.x - x) < 900);
     const zones = (sim.stage.zones ?? []).filter((z) => z.kind === 'wind' && z.x0 < x + 1200 && z.x1 > x - 1200);
     const nests: Array<{ x: number; every: number; offset: number }> = sim.w4?.w4?.nests?.filter((n: { x: number }) => Math.abs(n.x - x) < 900) ?? [];
-    const surges: Array<{ surge: { pour: number; ease: number; quiet: number; offset: number } }> = (sim.w4?.w4?.falls ?? []).filter((w: { surge?: unknown; plug?: unknown; x: number }) => w.surge && !w.plug && Math.abs(w.x - x) < 900);
+    const surges: Array<{ surge: { pour: number; ease: number; quiet: number; offset: number } }> = (sim.w4?.w4?.falls ?? []).filter((w: { surge?: unknown; plug?: unknown; x: number; width: number }) => w.surge && !w.plug && crosses(w));
     // World 5's closing orchids near where the move starts or ends (w5Kit orchidAt: open, then closing, still a ledge)
     const ax0 = a.kind === 'p' ? a.a! : x, ax1 = a.kind === 'p' ? a.b! : x;
     const near = (ox: number) => (ox > ax0 - 420 && ox < ax1 + 420) || (!!target && ox > target.x0 - 300 && ox < target.x1 + 300);

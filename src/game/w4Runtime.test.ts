@@ -389,7 +389,8 @@ test('the flags (World 4): a flag further on replaces the last one, an earlier o
   }
 });
 
-test('walking along the floor under a boulder never moves it, and it is no wall down there', { todo: 'the engine\'s wall check has no bottom: every block 50+ tall is a wall all the way down, so walking under a boulder on a ledge above pushes it (4-3, 4-8) — for the boulder fixer' }, () => {
+// (the wall check's bottom: physics.ts blockBeside, engine.ts's side pass; planted out, the boulder moves 2478 -> 2656: ENG-43A)
+test('walking along the floor under a boulder never moves it, and it is no wall down there', () => {
   const sim = new RealPlay('4-3', 1);
   const b = sim.platforms.find((q) => q.push && sim.platforms.some((f) => f !== q && f.y > q.y + q.height + 48 && f.x < q.x && f.x + f.width > q.x + q.width))!;
   const floor = sim.platforms.filter((f) => f !== b && f.y > b.y + b.height + 48 && f.x < b.x && f.x + f.width > b.x + b.width).sort((p, q) => p.y - q.y)[0];
