@@ -1,0 +1,13 @@
+# lines trace 3-9-adult-normal-upright on e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2
+ok          400 -> x601    lag   201 @   2.6s  Dot    Everybody's going the other way.
+ok         1350 -> x1458   lag   108 @   5.7s  Pokey  More room for us.
+ok         3300 -> x3577   lag   277 @  13.4s  Dot    That bat's all on its own. I think it wa
+ok        11250 -> x11292  lag    42 @  80.0s  Dot    Can we hurry? Just a little?
+ok        12000 -> x12280  lag   280 @  87.1s  Pokey  They're hurrying enough for all of us.
+ok        14300 -> x14527  lag   227 @  95.2s  Dot    It's scared of us. Let's show it we're n
+ok        15800 -> x16069  lag   269 @ 136.7s  Pokey  Meeca said be kind to them.
+ok        18300 -> x18343  lag    43 @ 145.9s  Dot    They came back. For us!
+ok        21600 -> x21661  lag    61 @ 166.8s  Dot    They're all running from where we're goi
+ok        22950 -> x23306  lag   356 @ 172.8s  Pokey  Then somebody should go.
+BAR PASS
+EXIT 0
