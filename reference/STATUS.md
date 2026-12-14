@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:01 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -298,3 +298,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   1b DONE (mist fill from the band's last dense row; tools/inspect/mistFoot.mjs on new toy 4-88 reads real pixels: RED on the old piece
   (rock 28-62 vs band 175-230), GREEN both ways); 1d IN PROGRESS: toy 4-80 re-hosts the lift-room case GREEN, but the planted fault is
   not yet red on the toy. Told: not done until it is.
+- 4:02 PM: DIRECT-41 t-direct-41 PUSHED f4a889968 = 764d498af + its 7 commits (one registry-line conflict, both kept; tsc clean: REPORTED).
+  Done locally: directLevel41 11/11, castBots 1-10 both 90/90, min 113.4 s, paint/coverage/knowncheck PASS, lines trace PASS adult N up
+  119.8 s, kid E side 115.1 s, 0 lives. Running on the base: the full unit suite and castBots 1-40 both. NEW END ACCEPTED: the bar ~5:00 PM,
+  the final after 1b-1d ~5:45 PM (about 3 h against 2 h; the cause is the base's long check and the camera job), the camera stills
+  ~15 min after the camera hash. Upright final now.
