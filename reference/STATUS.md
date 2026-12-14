@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -49,7 +49,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
 ## Lanes (at most 4 active; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK, Opus high: GO 1:38 PM, step 1 above on 6d5cf7b7a (budget 45 min). Jobs 1-10 done 12-13
   (archive); 61f9fbdac's checks green 12-13 (REPORTED); job 10 page PASS CHECKED 12-13.
-- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: GO 1:38 PM, step 3 above (budget 1 h, hard stop 1 h 30).
+- DIRECT-39 session_01FhBbYN71TgqnXyt77syozg: DONE (pass 4 PASS CHECKED, 3ef394dd2). Was: GO 1:38 PM, step 3 above (budget 1 h, hard stop 1 h 30).
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5, Opus xhigh, release-0.10.11 at 59ad5f335 (M1 ENG-CI + M2 w4grit in): told 1:38 PM to be ready;
   M3 hash from the lead.
 - ENG-FALL2 session_01FhBbYMVUnX8FWC2Fy6npdf: GO 1:38 PM, its step 5 only: castBots base db2b3351a vs head 87b913b61 on 1-1, 3-1, 4-1, 4-6,
@@ -120,3 +120,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   but 6 seeds WORSE (4-1 middle N 8, 11 stranded; 4-6 adult E 1, kid E 8, kid N 12, middle N 3 out of time at 1200 s from ~920-1053 s)
   and others better. RULED: not accepted, not called noise: classify each worse seed SLOT / ELSEWHERE / CLOCK and say what moved in
   4-1 and 4-6 (45 min). The lead's play of 3-9 on 7d034fe98 (pagebot, adult N upright + kid E sideways) running, port 5199.
+- 1:54 PM DIRECT-39 PASS 4 FINAL on 7d034fe98 (head 3ef394dd2, reports only; diff src/tools empty): tsc, directLevel39 10/10, drawcheck
+  PASS both, castBots 1-12 both every line 12/12, 108/108 shrine, 0 rescues, min 157.3 s, 21 lines per shape as pass 3 (REPORTED). The
+  lead LOOKED at the frames (CHECKED): the bat card up with the bat in view; gone ~1 s after the bat leaves (upright gone by 21.0 s,
+  sideways after 20.5 s); no jumps; he hangs on the root with no card both shapes; the collar card covers neither cub nor Pokey both.
+  DIRECT-39 DONE, idle. REL-1213 step 4 (WHATS_NEW 0.10.11 "Everyone wants something", 3 lines) APPROVED by the lead (its pushback on a
+  looks line taken: a player cannot see it).
