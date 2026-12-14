@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 4:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -340,3 +340,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   is the way on); the catch ledge and its stair stay. REPORTED on 874686450: castBots 1-40 both 360/360, 0 rescues, child E 8 passes,
   adult min 112.9 s. CURB ACCEPTED on two conditions shown in stills: it is a PAINTED catalog piece (named), and it reads as the ledge's
   broken end, not a box set on top.
+- 4:28 PM: ENG-CAM39 job 12 checkpoint t-eng-cam41 497352194: diff OPENED (engine.ts +15: shelterFrame joined to camFrame sideways, keyed on
+  proto.w4.rocks; cameraFollow.ts +31; shelterCamera.test). REPORTED: test base 0/4 -> 4/4, plant 0/4; tsc, generality; touched 45 files
+  257/257. 4-1's two shelters (240 up) found in a scratch merge. Asked: try the rule in both shapes; if upright frames are identical, drop the
+  sideways-only gate (one rule, no shape test). Running: lock, camera trace (1-1, 3-9, 4-82, 4-83 both ways), drawcheck, 4-1 stills.
