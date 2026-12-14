@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 1:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -114,3 +114,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   leaves them out with STILLS-OFF-MAIN.md naming their commits (8c62fb354 on t-eng-39b, 2d8f12b76); identical to 87b31440c outside
   those two folders (REPORTED, proof owed in its report). DIRECT-39 pass 4 running on 7d034fe98. The lead's worktree at 7d034fe98
   checking out (for the play and Matt's link).
+- 1:50 PM REL-1213 M3 MERGED: release-0.10.11 = d1c8a9ea3 (tree 610356eee; identity vs 87b31440c outside the two pics folders
+  EXIT 0; size scan 0 added over 1 MiB; REPORTED); step 3 + lock --intended 3-9 running. ENG-FALL2 STOP (castBots base db2b3351a vs
+  87b913b61, 432 runs each, t-eng-fall 160ff0ef3 logs/1214): 1-1 and 3-1 equal; 4-1 89 -> 94 of 96 to the shrine overall, 4-6 51 -> 51,
+  but 6 seeds WORSE (4-1 middle N 8, 11 stranded; 4-6 adult E 1, kid E 8, kid N 12, middle N 3 out of time at 1200 s from ~920-1053 s)
+  and others better. RULED: not accepted, not called noise: classify each worse seed SLOT / ELSEWHERE / CLOCK and say what moved in
+  4-1 and 4-6 (45 min). The lead's play of 3-9 on 7d034fe98 (pagebot, adult N upright + kid E sideways) running, port 5199.
