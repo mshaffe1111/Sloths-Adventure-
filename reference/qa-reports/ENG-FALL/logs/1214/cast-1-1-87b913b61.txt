@@ -1,0 +1,18 @@
+# castBots 1-1 head 87b913b61 seeds 1-12 both settings every bot --par 4, start Mon Dec 14 13:39:40 EST 2026
+castBots 1-1, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 9/12; under the floor 0; time median 153.2 s (min 150.9); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 1,7,11)
+kid    easy   PASS 11/12; under the floor 0; time median 151.8 s (min 147.2); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 11)
+adult  normal PASS 11/12; under the floor 0; time median 147.8 s (min 143.2); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 11)
+adult  easy   PASS 11/12; under the floor 0; time median 147.2 s (min 144.2); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 11)
+child  normal PASS 11/12; under the floor 0; time median 402.2 s (min 383.8); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 1)
+child  easy   PASS 12/12; under the floor 0; time median 289.7 s (min 274.4); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 12/12; under the floor 0; time median 206.1 s (min 193.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 0; time median 193.8 s (min 180.9); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 12/12; under the floor 0; time median 169.5 s (min 161.6); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+# end Mon Dec 14 13:40:21 EST 2026
+EXIT 0
