@@ -1,0 +1,59 @@
+DIRECT-42: 4-2 "FIRST GLIDE" (THE FALLS), THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Matt 12-14: more than one level at a time ("Lets start working
+on more than just 1 at a time."; 6:15 PM "Let push harder"): 4-1 (DIRECT-41) and 4-3's pieces (ENG-43A) run beside you on the same base.
+Touch only 4-2's files and rows.
+
+BASE: branch t-direct-42 (check it is free) from ENG-W4's ACCEPTED job 2 head of t-eng-w4base (World 4's base + the painted feather and
+its glow). The lead sends that hash (40 characters) with the GO. UNTIL THEN, READ AND PLAN ONLY on t-eng-w4base 1b7549d6a. Later the lead
+sends ENG-CAM39's accepted card-law head (job 15: Dot's card never covers the story panel or the drifting feather): merge it when told.
+A merge conflict or a red that is not your data: STOP, tell the lead.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/art/hf42/README.md (the feather). The design: FETCH_HEAD's
+reference/design/v2/w4-mix.md, "Rulings across the world" and "4-2 The Falls: Wonder Boy III" (Matt's pick). On t-eng-42a:
+reference/qa-reports/ENG-42A/REPORT.md (its pieces P1-P11, Rough, Learned). On your base: direct/lay.ts (Beat.feathers, sprays, cascades,
+gusts, shows, panels; featherFaults, sprayFaults, gustFaults, showFaults), storyStage.ts ('falls.feather', 'falls.sovereign'), the toys
+4-84 to 4-89 (featherHarness, leafHarness, sprayHarness, gustHarness, backHarness), and level39.ts (or t-direct-41's level41.ts) for how
+a direct level is written.
+
+THE LEVEL ("the one where you walk past the gaps you can't cross, a feather shows you how, and then every gap you walked past is a way
+across"): the low path along sky-tall falls; three gaps above, too wide for any jump, each with a soft ledge under it; a plain rock fence
+keeps him from the edge and later turns out to be the launch. The feather lets go as he passes (LAY THE LET-GO WHERE BOTH SHAPES SEE IT:
+ENG-W4's toy let it go behind the HUD's timer board sideways) and lands across a gap; the falls panels there. The leaf taught over moss
+hollows: a step-off, a wider one, then a real gap over moss. The first gust, a tailwind, on flat moss: the chimes swing first, no gap yet.
+The low road ends at rock; a vine up; the way on is back, left, along the high path over the same gaps, now doors: Dot flies the first gap
+ahead of him once (Beat.shows). The grown-up's route (optional): spray at a fall's foot lifts a held leaf to the highest ledge: the
+keepsake, half a pink ribbon with a knot still tied in it. Out along the top of the falls to the exit; flags before the last gap and the
+exit. About 2:20 quick. EASY (never harder in any number): narrower gaps on the way back, wider landings, a heart by every flag.
+Danger is the drop, never a life lost for learning: under every taught gap lies soft ground he climbs out of (backOutStep).
+UPRIGHT and SIDEWAYS: the gap, its landing and him in one screen at every taught gap.
+
+THE WORDS (the lead's, under Matt's hand-over; verbatim; held in ONE place each and in directLevel42.test.ts):
+ the panels: 'falls.feather' and 'falls.sovereign' as storyStage.ts holds them; never retype them; lay them by id, where he is safe.
+ the first step-off over a moss hollow, Dot: "I've got you."
+ the leaf's teach: the kit's own leaf lesson, on screen at least 1 s before the first step-off (ENG-42A Learned). Invent no new line.
+ the stage row: stagePlan.ts world 4 row 2 KEEPS name 'First Glide' and its line 'Open your leaf and drift across the falls to the
+ shrine.'; its kind as a direct level needs (3-9 became 'sprint'). The old 4-2's hint rows go dead as 3-8's and 3-9's did; none may show.
+DATA MOVES THAT GO WITH THIS LEVEL (ENG-42A, the lead's ruling): skills.ts glide requiredFromStage '4-7' -> '4-2' (moves 4-3 and 4-6:
+name them in the lock) and the keepsake's move (moves 4-3). If the half-ribbon keepsake has no painted art in the catalog, STOP on that
+beat and tell the lead (the lead paints); build the rest.
+
+THE JOB (data only): src/game/direct/level42.ts, its line in direct/registry.ts (DIRECT-41 adds LEVEL_41 beside it on its own branch: the
+release unions the two lines), directLevel42.test.ts, the rows above. An engine or piece fault STOPS you: one line to the lead with the
+log; never patch it in the level.
+CHECKPOINTS (evidence each): (a) 20 min: the plan (each beat with x and y ranges; the three gaps' widths both settings; the fence; the
+feather's let-go and landing; every panel's spot; the hollows; the gust; the vine; the show; the spray route; each flag and heart) and
+WAIT FOR GO; (b) the whole level playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus). Your FIRST full run, right after it is laid: the whole unit suite in the background (every red read) AND,
+by name: rollGuard.test.ts, groundwork.test.ts, thread.test.ts, storyNoTwice, `npx tsx tools/difficulty/coveragecheck.ts`,
+`node tools/perf/knowncheck.mjs`, registrycheck. Then: tsc; layDirect's checks clean on 4-2 both settings (featherFaults, sprayFaults,
+gustFaults, showFaults, panelFaults); directLevel42.test.ts green; castBots 4-2 seeds 1-40 both settings: every tier to the exit, NO RUN
+UNDER 2:00 (4-1 met this floor at 115.8 s on a trace tonight: check it early, not last), quick median >= 2:20, 0 strands, rescues named;
+seedlist --check both settings; paintcheck on 4-2 (--known: the old 4-2's ids your level fixed come OFF); the lock vs your base: ONLY
+4-2 moved, plus 4-3 and 4-6 from the data moves (named); drawcheck 4-2 ALONE both ways; the lines trace on 4-2 (LEAD-1209/says.mts +
+trace.py, lessons off, a fresh save): every line ok; stills of every beat from the real game, 390x844 and 844x390 (the fence; the
+feather letting go, drifting, landing; both panels; each hollow and Dot's line; the gust's chimes; the vine; the show; each gap on the
+way back; the spray route and the keepsake; the exit). Look at each; say plainly what looks rough.
+BUDGET 2 h from GO, hard stop 4 h. This may run overnight: if you stop, push, and write the exact next step at the top of your REPORT.
+Not yours: the words (the lead), the art (the lead), any engine piece (the engine line), the release (REL).
