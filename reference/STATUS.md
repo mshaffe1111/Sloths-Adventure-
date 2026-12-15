@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:00 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:01 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -103,3 +103,9 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   ENG-WIND job 2 table (REPORTED): castBots 4-2 seeds 1-12 with the press rule alone 108 -> 60 passes, rescues 0 -> 58 (kid/adult worst);
   20+ leaf-opening stages found so far. RULED: (a)+(b) together vs the scan's base rows, seeds 1-2, every leaf stage; any mover alone at
   1-12 and stop before committing; 4-2 1-40.
+- 12:01 AM ENG-CAM39 job 17 dwell in (8a21a3b3f, REPORTED): REST_LAND.dwell 0.4 s from landing; real-engine test (0.25 s stop: no look,
+  zoom < 0.01; 1 s: look at 0.40 s); plant red; swingCam per A, (2) at mid ledge 3 (facing back still has the bough 620 px off, in
+  reach): ACCEPTED, the old assert word for word. Camera tests 243/243; re-takes as approved. Gates running.
+  DIRECT-42 (REPORTED, fa6a8a678): castBots 4-2 1-40 both 359/360, 0 under 2:00, least 143.4 s, 1 rescue (kid N s9 x 6920, way back);
+  a skip found and closed (spray basin 180 over the low road; now 240+). RULED the spray door A: kept, one ~500 px stretch of far shelf
+  out of the sideways view, named; the room-above camera item covers it later. HOLD re-sent (its message crossed mine).
