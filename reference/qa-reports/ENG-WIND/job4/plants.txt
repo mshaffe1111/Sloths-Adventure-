@@ -1,0 +1,14 @@
+=== plant 1: 4-2's laid warm-air line removed (level42.ts:366)
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-2: nothing says "warm air" before the first of warm air at (7810, 1680) (met 18919 px along his way)'
+# pass 0
+# fail 1
+=== plant 2: the kit's w4.chime line removed (w4Play.ts:425)
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-2: nothing says "chime|wind" before the first of chimes at (5950, 2100) (met 4803 px along his way)'
+# pass 0
+# fail 1
+=== reverted: level42.ts and w4Play.ts identical to HEAD
+# pass 1
+# fail 0
+EXIT 0

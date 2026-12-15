@@ -1,0 +1,6 @@
+RED on 69bd86ee5 (t-direct-42 69bd86ee5): w4Runtime.test.ts's 'Dot explains each World 4 piece' alone
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-2: nothing says "warm air" before the first of warm air at (420, 1045)'
+# pass 0
+# fail 1
+EXIT
