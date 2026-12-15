@@ -120,3 +120,23 @@ test('off the way over it reads only a ride: on the petal shelf with no ride no 
     delete DIRECT_LEVELS[SHADE_TOY];
   }
 });
+
+// The page bot runs firsttimer.ts in a browser, where there is no `process`: every read of process.env is behind a typeof guard (the
+// lead 12-15: DIRECT-43's real-page run on 4-3 died at 68 s, "process is not defined", on the unguarded FT_BROKEN read in the "fell back
+// down" stall). Run with `process` taken away, a run that reaches that stall (the still toy 4-32, child Normal seed 2) plays to its end
+test('the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end', () => {
+  DIRECT_LEVELS[STILL_TOY] = { id: STILL_TOY, layouts: [{ normal: stillToyLayout('normal'), easy: stillToyLayout('easy') }] };
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'process')!;
+  let r: ReturnType<typeof firstTimer> | null = null, err: unknown = null;
+  try {
+    withFixtureConfig(threadFixtureLevel(STILL_TOY), () => {
+      Object.defineProperty(globalThis, 'process', { value: undefined, configurable: true, writable: true });
+      try { r = firstTimer(STILL_TOY, 2, CAST_BOTS.child.normal!, { cap: 1200, dotSetting: true }); } catch (e) { err = e; } finally { Object.defineProperty(globalThis, 'process', saved); }
+    });
+  } finally {
+    Object.defineProperty(globalThis, 'process', saved);
+    delete DIRECT_LEVELS[STILL_TOY];
+  }
+  assert.equal(err, null, `it threw: ${String((err as Error | null)?.message ?? err)}`);
+  assert.ok(r && (r as { stuck: Array<{ what: string }> }).stuck.some((q) => /fell back down/.test(q.what)), 'the run reached the fall-back stall');
+});
