@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:10 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:13 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -51,8 +51,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Lanes (at most 4 working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
 - REL-41 session_01FhBbYLwFoFiM2gX3qnyKJR (release, xhigh): 4-1's two CI reds (title word; job 18's test), local batches, re-freeze; hard stop 1:30 PM.
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 18 + 19 ACCEPTED; job 20 the boulder's drawn place vs its box (t-eng-wall43
-  from c80536218, 1 h 30).
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 18 + 19 ACCEPTED, 20 closed (no fault); job 21 sideways room above
+  (t-eng-cam42up from c80536218, plan first, 2 h, hard stop 2:50 PM; lands after 4-2).
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 2's traces (4-2's 4 rescues, 4-7 and 8-6, hopJudged) -> the lead rules -> commit.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh): plan ACCEPTED 10:58 AM; job 2 the build on t-eng-route2 from 0597afad6, hard stop 4:00 PM; lands after 4-1 + 4-2 ship.
 - HOLDING: DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2) until job 2 is accepted; then it merges 17 + 2 and runs its checks once.
@@ -219,3 +219,6 @@ Briefs: reference/handoffs/briefs-1215/.
   unchanged)" (realReach.ts move order; 4-3 out of OPEN; the boulder todo a plain test; targets LOST 0, REPORTED). Both FRAMED stills
   LOOKED: approved. JOB 20 sent: the boulder is DRAWN ~150 px left of its box (its finding), an engine draw fix before 4-3; base
   c80536218, 1 h 30. ENG-WIND: 12/16 chunks, only validate 40-43 red, identical on base; lock 102/102 (REPORTED).
+- 11:13 AM JOB 20 CLOSED, NO FAULT: ENG-CAM39's "drawn 150 px left" was its own measuring error (two frames); the lead LOOKED at the
+  box-overlay still: the rock sits on its box (drawBoulder w4Play.ts:1129). No code changed. JOB 21 sent: sideways room above when a
+  shelf over him is out of reach (t-eng-cam42up from c80536218, plan first, 2 h); lands after 4-2 ships.
