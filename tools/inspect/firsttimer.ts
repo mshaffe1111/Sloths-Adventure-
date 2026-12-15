@@ -113,6 +113,9 @@ import { flowerLeft, flowerOpen, moonFlowers, type Flower } from '../../src/game
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
 import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../src/game/zones.ts';
 import { HAND_REACH, ropeSpeed } from '../../src/game/rope.ts';
+import { winchPhase, type Winch } from '../../src/game/pieces/winchPiece.ts';
+import { LINE_HOP } from '../../src/game/lineReach.ts';
+import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 
@@ -326,6 +329,10 @@ const HUM_CLIMB_NEAR = 240;
  *  does not wait it out (padRead).
  *  Off: the plants (tools/inspect/barBots.test.ts) */
 export const BAR_SKILL = { dripWait: true, inStep: true };
+/** the soldiers' lines (linePlan, ENG-44A): a hop from one line to the next takes about this long (s), and a broken end's let-go flies
+ *  about this long on the gust (s: lineReach.ts's held hop with the leaf, 360 px at the gust's push); a hanging line this near a line's
+ *  end (px, its anchor) is the next hold */
+export const SOLDIER = { hop: 0.7, flight: 1.0, swingReach: 420, margin: 3 } as const;
 export const LINE_SKILL = { waitTail: true, fetch: true, leadLine: true, keepRoad: true, hopBack: true, fetchClock: true, noLineGo: true };
 /** the edge-press jumps KEEP-THE-ROAD changed (a ledge of the other road in reach, not taken): the proof it touches no shipped stage */
 export const ROAD_TRIPS = { n: 0 };
@@ -3146,6 +3153,8 @@ export class FirstTimerRun {
   private pastLiana(p: PlayerState): Pt | null {
     const own = this.sim.vines.find((q) => q.id === p.swingVineId);
     if (!own) return this.prog.target(p);
+    // (a soldiers' hanging line is a hold on the chain of lines: the route's rope points ahead are his, as on a taut line, 4-4)
+    if (own.line) return this.prog.target({ x: p.x, y: p.y, hanging: true });
     const reach = (own.bottomY - own.topY) * Math.sin(Math.max(vineAmp(own), 0.1)) + 40;
     const on = (q: Pt) => Math.abs(q.x - own.x) <= reach && q.y <= own.bottomY + 60 && q.y >= own.topY - 40;
     const pts = this.prog.pts;
@@ -4229,7 +4238,9 @@ export class FirstTimerRun {
       // (on a court that keeps a drum (the stage's tempo, tempo.ts): the liana and the river are one clock, so a forward end whose let-go
       //  misses the logs misses on every bar, and he hung there to a rescue (the tempo toy, middle Easy, ENG-29d). After a whole swing
       //  he presses on the drum's ONE, as its beat teaches (2-9.md "let go on ONE"), his thumb's lag ahead of it, when that press lands)
-      const one = !!own && !!(this.sim.stage as { tempo?: unknown }).tempo && this.swingT > vinePeriod(own) && this.onOne(own);
+      // (never on a soldiers' hanging line, 4-4: its stage keeps a tempo only because every liana swings the bar; the ONE came at the back of
+      //  its swing and he let go back the way he came, ENG-44A's lines toy)
+      const one = !!own && !own.line && !!(this.sim.stage as { tempo?: unknown }).tempo && this.swingT > vinePeriod(own) && this.onOne(own);
       if (!this.pending && !wait && ((this.swingT > 1 && a * fdir > LET_GO_AT && om * fdir > 0) || one || (late && !(SKILLS.dropOnLog && own && this.overLogs(own))) || this.swingT > 14)) {
         this.swingT = 0;
         this.letGoAt = t;
@@ -4263,6 +4274,10 @@ export class FirstTimerRun {
       // (caught a rope his way does not take yet (a hop down the steps under 2-2's rope, before the spur's stone): he drops off it (down,
       // the engine's let-go), as a person drops off a rope he grabbed by mistake; hanging on, he shimmied to and fro under the way out
       // until rescued, and a jump off it caught it again: FIX-22)
+      // (on a soldiers' line, 4-4: a horn ahead or a broken end has him hold still, or go, linePlan)
+      const ln = this.linePlan(fdir);
+      if (ln === 'hold') { this.ropeStill = 0; return {}; }
+      if (ln === 'go') { this.ropeStill = 0; return this.decide(fdir, 'single', true, side(fdir)); }
       const along = this.prog.pts.slice(this.prog.cur, this.prog.cur + 6).some((q) => q.rope);
       if (!along) return { down: true };
       this.ropeStill = Math.abs(this.moveX) < 0.5 ? this.ropeStill + DT : 0;
@@ -5957,6 +5972,75 @@ export class FirstTimerRun {
    * behind), he takes his thumb off in the dark (still on a rope wakes nothing) until no such animal watches it; then, his reaction later
    * (stopReact), he creeps on. Already in the light he creeps on (stopping there is the worst place). Its data only: no stage, kind or x.
    */
+  /**
+   * ON A SOLDIERS' LINE (Rope.look 'line', 4-4 "Both Hands"; ENG-44A P6): his two line skills, read only while he hangs from a line, so no
+   * other stage can move. Its data only: no stage, kind or x.
+   *   - THE HORN: the next line his way is on a winch (pieces/winchPiece.ts): he creeps to his own line's end (it never jerks) and holds
+   *     still there (hanging is his rest) while the next one warns or jerks, going only when its calm will outlast his reaction, the hop
+   *     and that line's whole length ('hold' until then);
+   *   - THE SWING: at his line's end, a hanging line (a swing liana) next his way: he holds still until a hop pressed now (his thumb's
+   *     lag, pressIn) meets it where the engine catches it (canGrabSwing on the vines' clock; the hop off a line flown as the engine's:
+   *     lineReach.ts LINE_HOP, airStep), then goes;
+   *   - THE CHIMES: at his line's BROKEN end his way (Rope.broken), he holds still until the gust behind him (a wind lane over that end,
+   *     blowing his way) is at full strength with SOLDIER.flight s still to blow after his reaction, then lets go ('go': the jump, held,
+   *     the leaf carrying him); short of the end he creeps on (null).
+   * null: neither (the rope's own way, below).
+   */
+  private linePlan(fdir: -1 | 1): 'hold' | 'go' | null {
+    const e = this.e as unknown as { ropes: Rope[]; ropeId: number; currentStage: { winches?: Winch[]; zones?: Zone[] }; gameTime: number };
+    const p = this.sim.p;
+    const rope = p.hanging ? e.ropes.find((r) => r.id === e.ropeId) : undefined;
+    if (!rope || rope.look !== 'line') return null;
+    const t = e.gameTime, react = this.who.stopReact;
+    const end = fdir > 0 ? rope.x1 : rope.x0, left = Math.max(0, (end - p.x) * fdir);
+    const next = e.ropes.filter((r) => r !== rope && r.look === 'line' && (fdir > 0 ? r.x0 >= end - 40 : r.x1 <= end + 40) && Math.abs(r.y - rope.y) < 120)
+      .sort((a, b) => (fdir > 0 ? a.x0 - b.x0 : b.x1 - a.x1))[0];
+    const w = next && (e.currentStage.winches ?? []).find((q) => q.rope === next.id);
+    if (w) {
+      // (his own line never jerks: he creeps to its end, then goes only when the next line's calm will outlast his reaction, the hop and
+      //  that line's whole length at its creep)
+      if (left > 12) return null;
+      const need = react + SOLDIER.hop + (next.x1 - next.x0) / ropeSpeed(next);
+      const { phase, since } = winchPhase(w, t);
+      const calmLeft = phase === 'calm' ? w.period - w.warn - w.jerk - since : 0;
+      return calmLeft < need ? 'hold' : 'go';
+    }
+    // (the next hold his way: a hanging line nearer than the next taut line is the one he hops for)
+    const v = this.sim.vines.filter((q) => q.isSwingingVine && (q.x - end) * fdir > 0 && Math.abs(q.x - end) < SOLDIER.swingReach)
+      .sort((a, b) => Math.abs(a.x - end) - Math.abs(b.x - end))[0];
+    const swingFirst = !!v && (!next || Math.abs(v.x - end) < Math.abs((fdir > 0 ? next.x0 : next.x1) - end));
+    if (left <= 12 && swingFirst && v) {
+      {
+        // (the press in the middle of the swing's window, as a person times it: a hop pressed SOLDIER.margin frames earlier or later
+        //  catches it too. Pressed on the window's first frame the adult's thumb came late and fell past it, ENG-44A's lines toy)
+        const t0 = (this.e as unknown as { vineClock: number }).vineClock + pressIn(this.who.thumb[0]);
+        const meets = (dt: number) => {
+          const b = { x: p.x, y: p.y, vx: fdir * LINE_HOP.vx, vy: -PHYS.jumpV * LINE_HOP.up };
+          for (let i = 1; i < 45; i++) {
+            airStep(b, DT, fdir, true);
+            if (canGrabSwing(b.x, b.y, v, t0 + dt + i * DT)) return true;
+            if (b.y > p.y + 200) return false;
+          }
+          return false;
+        };
+        return [-SOLDIER.margin, 0, SOLDIER.margin].every((k) => meets(k * DT)) ? 'go' : 'hold';
+      }
+    }
+    if (rope.broken === (fdir > 0 ? 'right' : 'left')) {
+      if (left > 12) return null;
+      const lane = (e.currentStage.zones ?? []).find((z) => z.kind === 'wind' && z.dir === fdir && end >= z.x0 && end <= z.x1 && rope.y >= z.top && rope.y <= z.bottom);
+      if (!lane) return null;
+      const st = zoneState(lane, t + react);
+      const go = st.phase === 'active' && st.strength > 0.99 && zoneState(lane, t + react + SOLDIER.flight).phase === 'active';
+      // (the long let-go is flown with the leaf, as lay.ts brokenFaults flies it: a broken line is laid only where everyone who reaches the
+      //  stage has learned it, skills.ts skillHeldAt. A first-timer there has had it since its own stage, whether or not Dot named it
+      //  on this run)
+      if (go && skillHeldAt('glide', missionOf(this.sim.stage.config.id))) this.learned.add('glide');
+      return go ? 'go' : 'hold';
+    }
+    return null;
+  }
+
   private rootPlan(fdir: -1 | 1): Pad | null {
     const c = this.e.cast as { members: Array<{ def: PredatorDef; s: RootWatcher }> } | null;
     const p = this.sim.p, t = this.t;
@@ -8358,7 +8442,9 @@ export class FirstTimerRun {
   /** after a frame: landings, progress, stuck spots, game over */
   private after() {
     const sim = this.sim, p = sim.p, e = this.e, t = this.t;
-    let more = this.prog.step(p);
+    // (on a soldiers' hanging line he still holds a line: the route's rope points along the chain are his to follow, 4-4, ENG-44A)
+    const onLine = p.isVineSwinging && !!sim.vines.find((q) => q.id === p.swingVineId)?.line;
+    let more = this.prog.step(onLine ? { x: p.x, y: p.y, hanging: true } : p);
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
     // landings: did the jump get him on?
     const held = p.climbing || p.isVineSwinging || p.hanging;

@@ -73,8 +73,9 @@ export function linesToyLayout(_setting: Setting): DirectLayout {
 export const HORN_LINE_ROW = {
   width: 2900, height: 1100, floor: 700, spawn: 140, flag: 300, ledge: 800,
   a: { x0: 700, x1: 1260, y: 554 },
-  b: { x0: 1350, x1: 1960, y: 554 },
-  far: 1880, exit: 2700, mistTop: 820,
+  /** (B is short enough to cross in Easy's calm: 450 px at 120 px/s is 3.75 s, the calm 5.7 s on Easy, 5.85 on Normal) */
+  b: { x0: 1350, x1: 1800, y: 554 },
+  far: 1720, exit: 2500, mistTop: 820,
   /** the winch on B: every 3 bars (8.55 s Normal, 9.9 s Easy), the horn 1.5 s (3 s on Easy), the jerk 1.2 s, a bar into the cycle */
   winch: { every: 3, warn: 1.5, jerk: 1.2, shift: 1 },
 } as const;
