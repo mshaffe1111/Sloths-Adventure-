@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -58,12 +58,11 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
-- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2). FREEZE 2 6f4d441e9 pushed 4:31 PM after 49638616680 ended
-  (30/31, the one red = the ruled coveragecheck pin; never cancelled); its Candidate 49652434550 running. On freeze 2 (REPORTED): rolled short
-  units 428/427/0, coveragecheck PASS, drawcheck 4-2 PASS. FOUND: (1) 4-2's warm-air line never reached the CARD in 4 page plays (Normal:
-  laid without `teach: true`, dropped as chatter on Tips, dotGuideHelp.ts:142; Easy: not traced) -> RULED (b): DIRECT-42 fixes + traces,
-  FREEZE 3 by hash pushed only after 49652434550 completes, page plays must show the line on the card. (2) the sideways card: the BOT's
-  matchMedia override, not the game (ENG-CARD 5:01 PM); the PR-BODY line comes out; pagebot42 restores the real matchMedia (harness only).
+- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2). FREEZE 2 6f4d441e9 GREEN: candidate 49652434550 completed
+  success 31/31 (REPORTED with the runs API; the lead saw 30/31 + 1 running at 5:22 PM, 0 red); suite 5,734, 0 fail. The fixed harness
+  (real matchMedia) on freeze 2, adult N sideways: SHRINE 145.4 s, the clear card short, buttons on screen. FREEZE 3 GO 5:26 PM = DIRECT-42's
+  9c211a6da by hash (pushed without [skip ci]), then local set + 4 page plays (one with the story card untapped). The gust line it missed =
+  the zone fallback; it checks the chime line in each play. Hard stop moved to 7:45 PM (freeze 3's CI ~52 min). 4-2 ready ~8-8:30 PM.
 - DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): WOKEN 4:55 PM for the warm line: `teach: true` + pin + plant on t-direct-42-warm from
   6f4d441e9; trace Easy's miss on the page with every card tapped (an engine fault = STOP and report); hard stop 6:00 PM.
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 8 head 2b8e9f964 on t-eng-bot43b (= 9ae9d8889 + dc8402434 + db01706c3 + the
@@ -84,13 +83,11 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): ACCEPTED at 3d07379e7 (CHECKED: lead's accept.ts FAIL only on `# fail 4` = validate.test
   40-43, the same four names as on base ae51d398c, `# pass 39 # fail 4`; lock 102/102; nothing outside reference/ after the head).
   REPORTED: touched 3798/3790/4/4 todo, drawcheck 4-70..4-74 PASS, bots 540/540, page bot 4/4, generality PASS. ~5 h 10, $75+. STOPPED.
-- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): NEW (brief briefs-1215/direct44.txt): 4-4 'Both Hands' on 3d07379e7, t-direct-44,
-  plan first; story in a box 'hands.rest' (P "Hanging IS resting. Every sloth knows that." D "Then rest fast. The storm won't wait.");
-  teach lines (teach: true): "Soldiers' ropes! Grab on. Tap once to let go." / "Hear a horn? Hang still till the rope settles."; first horn
-  "Somebody's on the other end of that."; row 'Both Hands' / 'No ground below. Just the soldiers' ropes, and the storm.' 2 h, hard stop 4 h.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): DONE. Find, settle, mist row, pad, the integration head d3f0aa8e8 and the TOYS head
-  5008aae64 all ACCEPTED by the lead's accept.ts (toys: PASS 96 files 861/861/0, lock 102/102; toy 4-35 holds the thief, kept: retiring it
-  orphans 3 packed props poses -> the props repack, carried). Archive after DIRECT-43's merge proves clean.
+- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 'Both Hands' on 3d07379e7, t-direct-44. PLAN GO 5:26 PM (9 beats, 14 taut
+  lines + 2 hanging + 2 horn + 1 broken; ~12,300 px). RULED: three small hung decks D1-D3 for the flags (the soldiers' decks; the design's
+  'second flag on a post-top' = D3); Dot landing on the chime posts and 'both hands a beat too long': no piece, named, not built; panel plate
+  = World 4's storm mood with rain. Checkpoint (b): laid + castBots s1-2 + beat stills. Hard stop 9:15 PM.
+- ENG-43A: DONE and ARCHIVED 5:25 PM (~$113 this session; all its heads accepted, worktrees clean, every branch pushed).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' (head 2c4763b7f). Fern line x 620 + mist line x 6100, both
   `teach: true`, both SEEN on the real card (REPORTED); #14 judges Tips, DIRECT levels only (ACCEPTED). Lock 99/102 intended. ORDER: merge
   d3f0aa8e8 now (GO 5:19 PM); then the toys head (re-point #3/#4/#5/#7 to toy 4-35); then ENG-WIND job 8's range + job 6 (6fae6bce3,
@@ -98,12 +95,10 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS (engine, high): NEW 5:22 PM in ENG-43A's freed slot (brief briefs-1215/eng-must.txt): a must line
   is never held back (4-3: the great bud's shrine-door line waits behind Dot's untapped molting card; dotGuide.ts:175's own rule). Base
   5008aae64, t-eng-must; checkpoint (a) the cause first; 1 h 30, hard stop 3 h.
-- ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): NEW 4:52 PM. CORRECTION 5:02 PM: the sideways card fault is NOT the game's.
-  Our page bot breaks the page it plays in: tools/inspect/firsttimer.ts:360-363 replaces window.matchMedia (only pointer:coarse true;
-  dotPace.ts:27-28 answers true for all), and the pagebots import it into the live page, so useShortScreen/useUpright read false.
-  CHECKED by the lead in the code; ENG-CARD's probe without the import: buttons at 293-339, on screen. Job now: the bot keeps the real
-  matchMedia (only coarse forced), a test red on base, clipcheck judges the card after a real clear, plus a list of every src
-  matchMedia reader (which UI the page plays saw wrongly). Base 6f4d441e9, t-eng-card; 1 h 30.
+- ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): checkpoint (b) ACCEPTED as described (t-eng-card 676c0f9b2): one helper
+  src/game/phonePointer.ts forces only pointer:coarse (4 hand overrides in tools/ replaced); phonePointer.test RED 3 on base, GREEN 5/5,
+  2 plants red, a scan that fails on any new hand override; clipcheck's new 'real clear' step (its plant caught). (c) running: lock, touched,
+  clipcheck, stills. Then the lead's accept --base 6f4d441e9.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: Dot tangled (3 frames, HF; the sandbox now asks for an approval each time: ask Matt); World 4's thin shelf painting;
@@ -364,3 +359,6 @@ Briefs: reference/handoffs/briefs-1215/.
   Asked: DIRECT-42 one play on 9c211a6da, kid Easy, story card UNTAPPED (dotGuide.ts:307: a stage teach comes in over a wayside line);
   a miss goes to ENG-MUST. REL-42's missing gust line = the zone FALLBACK (dotTips.ts:215, skipped where the stage taught it): it checks
   the chime line (w4Play.ts:425) in each play; neither = STOP. CI 49652434550 30/31 success, 1 running (CHECKED 5:22 PM).
+- 5:25 PM REL-42 FREEZE 2 GREEN (31/31, REPORTED) -> FREEZE 3 GO with 9c211a6da; its stop moved to 7:45 PM. DIRECT-44 plan GO (three rulings).
+  ENG-CARD (b) accepted. ENG-WIND 8b = db01706c3 already on job 8's line; the vine rule reverted, resume step pushed (704cd83c4). ENG-43A
+  ARCHIVED. Weekly limit resets Wed 2:00 AM ET (ENG-43A's session record; status allowed_warning).
