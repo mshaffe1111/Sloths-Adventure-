@@ -7606,6 +7606,10 @@ export class GameEngine {
         landX = v.x - this.camera.targetX;
         landY = v.y - this.camera.targetY;
       }
+    } else {
+      // (no landing look here: no at-rest frame either, and the dwell starts again when it is back)
+      this.camLandRest = false;
+      this.camStill = 0;
     }
     // (the shift that shows the landing eases in and out, never all at once: a turn on a stone between two gaps, or a turn on a swing,
     // swapped the landing from one side to the other and the view jumped 130-200 px in a frame, QA 2026-10-28 `camjump`; a landing
@@ -7763,6 +7767,9 @@ export class GameEngine {
   private camLand: Box | null = null;
   /** the landing shown is the at-rest one (REST_LAND): upright, him and its near part are framed (restFrame) */
   private camLandRest = false;
+  /** how long he has stood still on `camStillOn` (s): the at-rest look waits REST_LAND.dwell */
+  private camStill = 0;
+  private camStillOn = -1;
   private camLandKeep = 0;
   /**
    * The landing the view should show as well as him. A stage that runs along a set path (4-7 down the cliff: w4.route) shows the next
@@ -7784,9 +7791,11 @@ export class GameEngine {
       // (upright, the WHOLE perch, so the swing camera widens and leads to show where it ends: cameraFollow.ts SWING_CAM)
       this.camLand = landingAhead(sv.x, this.camFacing, hang, this.platforms, this.vines.filter((v) => v !== sv), this.viewCssH > this.viewCssW);
       this.camLandKeep = 1.2;
+      this.camStill = 0;
       return this.camLand;
     }
     if (p.climbing || p.hanging) {
+      this.camStill = 0;
       this.camLand = null;
       return null;
     }
@@ -7796,6 +7805,7 @@ export class GameEngine {
     const mcRoute = this.mc?.route;
     const route = this.proto?.w4?.route ?? (mcRoute && ledge && mcRoute.indexOf(ledge.id) >= 0 && mcRoute.indexOf(ledge.id) + 1 < mcRoute.length ? mcRoute : undefined);
     if (route && ledge) {
+      this.camStill = 0;
       const i = route.indexOf(ledge.id);
       const next = i >= 0 && i + 1 < route.length ? this.platforms.find((q) => q.id === route[i + 1]) : undefined;
       if (!next) return null;
@@ -7815,13 +7825,18 @@ export class GameEngine {
     }
     if (p.grounded && ledge && Math.abs(p.y - ledge.y) < 4) {
       // (at rest on the edge, the near part of the landing and the air over it: cameraFollow.ts REST_LAND; not on a tower stage, whose
-      //  view is its climb's, towerLead)
-      const rest = Math.abs(p.vx) < REST_LAND.still && !(this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower;
+      //  view is its climb's, towerLead.
+      //  It waits REST_LAND.dwell of standing still on this ledge, so a short stop at the edge between hops moves nothing)
+      const still = Math.abs(p.vx) < REST_LAND.still;
+      this.camStill = still && this.camStillOn === ledge.id ? this.camStill + dt : still ? dt : 0;
+      this.camStillOn = ledge.id;
+      const rest = this.camStill >= REST_LAND.dwell && !(this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower;
       this.camLand = landingAhead(p.x, p.facing, ledge, this.platforms, this.vines, false, rest);
       this.camLandRest = rest && !!this.camLand;
       this.camLandKeep = 1.2;
     } else if (!p.grounded) {
       this.camLandRest = false;
+      this.camStill = 0;
       this.camLandKeep -= dt;
       if (this.camLandKeep <= 0) this.camLand = null;
     }

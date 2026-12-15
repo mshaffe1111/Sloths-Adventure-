@@ -385,7 +385,12 @@ export const landingBox = (x: number, y: number, facing: number): Box =>
  * Upright, where the narrow view cannot hold him and the landing, he and its first `frame` px are framed (restFrame): the view widens
  * for them as for a piece's frame (bossCamera.ts frameWide: eased, never past GIANT_FRAME.max).
  */
-export const REST_LAND = { into: 200, over: 130, under: 40, still: 30, frame: 100 } as const;
+export const REST_LAND = {
+  into: 200, over: 130, under: 40, still: 30, frame: 100,
+  /** seconds he stands still (|vx| < `still`) on that ledge before the look starts: a short stop at the edge (land, then hop on) moves
+   *  nothing, or the view would pump out and back on every hop (lead, job 17); leaving it eases back as before */
+  dwell: 0.4,
+} as const;
 /** the landing's near part shown at rest: from its near edge at `a` (its far end `end`), facing `facing`, its top at y */
 export function restLandingBox(a: number, end: number, y: number, facing: number): Box {
   const f = facing < 0 ? -1 : 1;
