@@ -64,8 +64,8 @@ export const FENCE_DROP = 190;
  *  passes under its shelf, and with 120 the kid flew past the catch's end onto the high path) */
 export const CATCH = 220;
 export const CATCH_PAST = 400;
-/** a spray door's basin reaches this far on under the far shelf (a kid who crossed the spray without its lift slid 500 under it) */
-export const BASIN_PAST = 600;
+/** a spray door's basin reaches this far on under the far shelf (600 drew 14 bots into jumping at it from the shelves round it: castBots r5) */
+export const BASIN_PAST = 400;
 /** a spray door's basin this far under its near side (4-86: 250), its spray's top this far over its far side (4-86: 140), the spray
  *  `sprayIn` short of the near wall (the vine there, `vineIn` in) */
 export const BASIN = { deep: 250, over: 140, vineIn: 24, sprayIn: 50 } as const;
