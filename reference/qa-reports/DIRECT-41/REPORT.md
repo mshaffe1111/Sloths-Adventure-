@@ -95,6 +95,6 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
 - Run the suite as deploy.yml's shards, each its own log: a container restart killed a 60-minute single run with nothing to resume.
 
 ## End
-- END: 11:15 PM ET (from `date`): the final's checks all in. GO 2:46 PM, 8 h 29 m on the clock; the level's data was done and green at
+- END: 11:13 PM ET (from `date`): the final's checks all in. GO 2:46 PM, 8 h 27 m on the clock; the level's data was done and green at
   4:23 PM (1 h 37 m), the petals at 10:23 PM; the rest is the base and engine merges and their re-runs (see the header).
-- Cost (get_session, 11:15 PM): $48.78.
+- Cost (get_session, 11:13 PM): $48.78.
