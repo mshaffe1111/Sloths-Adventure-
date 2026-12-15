@@ -16,4 +16,9 @@ Drawing contract (for the engine):
 - the slit's two frames share one box; cross-fade closed -> held as he holds it open.
 - the edge rope is hf44 `rope-taut` (16 world thick, tiles); the anchor is hf44 `peg`.
 
-Still to paint (HF, character frames): Dot tangled (3 frames at her knot size) and, if wanted, a perched Dot for scouting.
+Dot tangled (PLAN.md item 5): `dot-tangled-1..3.webp`, COMPOSED by `dot45.py` from Dot's own painted frames (dot-atlas.webp `flinch`,
+`yelp`, `flinch`) and the net's painted rope (hf44 `rope-taut` + `rope-frayed`, wet): a torn strand over her near wing (from behind her
+body, its frayed tip above the wing) and one over her feet (from behind her tail, its tip hanging); tug, squawk, tug the other way.
+Comic, never hurt-looking (no strand over her face or eye). Frames at the atlas's density (draw at her flying scale), body centre
+(86, 74). `cut/check-dot45.jpg`: the three at 4x and at her in-game size over the taut net. The lead LOOKED at both rows. Run:
+`python3 reference/art/hf45/dot45.py reference/art/hf45/cut`. A perched Dot for scouting: not made (the atlas's `perch` serves).

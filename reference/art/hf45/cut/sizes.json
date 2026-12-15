@@ -100,5 +100,32 @@
   ],
   "kind": "keyed",
   "note": "where the net is tied to rock: 4-4's peg"
+ },
+ "dot-tangled-1": {
+  "file": [
+   176,
+   150
+  ],
+  "atlas_density": true,
+  "kind": "frame",
+  "note": "Dot tangled, frame 1 of 3 (loop 1-2-3-2, ~0.18 s a frame): at dot-atlas.webp's own density, so draw it at exactly her flying frame's scale (her fly0 is 131 x 92 here); her body centre at (86, 74) of the file, beak to the left (f -1, as the atlas). A torn strand of the net's rope crosses her near wing and loops a foot. Tug: eyes squeezed, leaning back."
+ },
+ "dot-tangled-2": {
+  "file": [
+   176,
+   150
+  ],
+  "atlas_density": true,
+  "kind": "frame",
+  "note": "Dot tangled, frame 2 of 3 (loop 1-2-3-2, ~0.18 s a frame): at dot-atlas.webp's own density, so draw it at exactly her flying frame's scale (her fly0 is 131 x 92 here); her body centre at (86, 74) of the file, beak to the left (f -1, as the atlas). A torn strand of the net's rope crosses her near wing and loops a foot. Squawk: beak open."
+ },
+ "dot-tangled-3": {
+  "file": [
+   176,
+   150
+  ],
+  "atlas_density": true,
+  "kind": "frame",
+  "note": "Dot tangled, frame 3 of 3 (loop 1-2-3-2, ~0.18 s a frame): at dot-atlas.webp's own density, so draw it at exactly her flying frame's scale (her fly0 is 131 x 92 here); her body centre at (86, 74) of the file, beak to the left (f -1, as the atlas). A torn strand of the net's rope crosses her near wing and loops a foot. Tug the other way: leaning forward."
  }
 }

@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:30 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -76,7 +76,7 @@ Briefs: reference/handoffs/briefs-1215/.
   4-50 b/c stills. RULED: Pokey keeps his trunk-climb clip on the mesh; KNOT_TEACH unchanged, 4-5's net-knot teach + Dot's caught cue are
   the LEVEL's lines (the piece gives a snag-moment line slot). THE NET SET LANDED (dcc078261, reference/art/hf45/cut: taut tile, 3 hole
   patches, slit closed/held, the tied-up bundle; edge rope + peg = hf44's), composed by the lead from World 4's painted rope; wire after
-  7 (the bots). Dot tangled: NOT READY (the lead paints her, HF). Budget to 7:20 PM, hard stop 9:20 PM.
+  7 (the bots). Dot tangled: DONE (the lead, 5:33 PM: hf45/cut/dot-tangled-1..3, composed from her painted frames + the net's rope; no HF). Budget to 7:20 PM, hard stop 9:20 PM.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
@@ -101,7 +101,7 @@ Briefs: reference/handoffs/briefs-1215/.
   clipcheck, stills. Then the lead's accept --base 6f4d441e9.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
-- The lead carries: Dot tangled (3 frames, HF; the sandbox now asks for an approval each time: ask Matt); World 4's thin shelf painting;
+- The lead carries: World 4's thin shelf painting (HF: the sandbox asks for an approval each time: ask Matt);
   3-8's dark shrine at its exit. 4-5's NET SET DONE (dcc078261, no HF spend).
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
@@ -369,3 +369,6 @@ Briefs: reference/handoffs/briefs-1215/.
   (797e6a23d, code-drawn net): 4-54 c shows TWO hummingbirds and Pokey over the caught Dot, both before its fix 3f5bb7524 -> the retake
   with the painted net set must show one Dot, him beside her. DIRECT-44 plan pushed (a0597eea5). DIRECT-43 unit suite running (bc5da5511).
   REL-42 REPORT pushed (c6f5a8a0d). t-eng-must not pushed yet. Next look re-armed (trig_01FxETPLuCYcVHLHZUgBD9Zp, ~6:01 PM).
+- 5:33 PM DOT TANGLED DONE (the lead; reference/art/hf45/dot45.py -> cut/dot-tangled-1..3.webp, 176x150 at the atlas's density): her own painted
+  flinch / yelp / flinch with a torn strand of the net's painted rope over her near wing and one over her feet; the first take crossed
+  her face (read as hurt) and the second read as a perch: both redone. LOOKED at 4x and at her in-game size over the taut net. $0 HF.
