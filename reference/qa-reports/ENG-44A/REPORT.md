@@ -1,6 +1,9 @@
 # ENG-44A: 4-4 "Both Hands"'s pieces. Branch t-eng-44a, base ae51d398c (World 4's shared base)
 
-**NEXT STEP (if I stop):** see the bottom line of this page; the bar's state is in the proof table.
+**FINAL CODE HEAD: 3d07379e7** (nothing outside reference/ changes after it). **NEXT STEP (if I stop):** read logs/touched.txt's
+counts lines into the proof table's touched row; everything else on the bar is in.
+
+**Hours and cost (get_session, 4:35 PM ET):** session from 12:00 PM ET, about 4 h 35 m; $75.39 so far (output 439k tokens).
 
 **State, plainly:** all five pieces are built, each on its toy row (4-70 .. 4-74), each with a test RED on the base and GREEN after, and a
 plant that bites. The level check flies the lines (the lead's ruling 1). The bots cross every toy (P6), the route by option A (the lead
@@ -115,7 +118,20 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
   full gust for many cycles. The storm toy sets its offset; a level with swings in a gust needs the same care.
 - The toys play on 4-1's config, a climb: a "further" flag is a higher one, so a deck under the spawn's floor needs flagsMet.
 
+## Lessons applied (reference/LESSONS.md)
+- Show first / the still review is pass/fail (LESSONS 51, 84): every fix judged on its stills before it was called done; the tiled
+  shaft's seam was caught on my own zoomed still (5712d6c01) and fixed before the lead saw it.
+- A still is labelled by what the game built (85): each still's file names the setting and orientation the shooter printed back.
+- Every gate on the final head: a code change after a run made every run stale; each was stopped by its PID and re-run on the new head
+  (45394bc13 -> 5712d6c01 -> cc98fce66 -> 3d07379e7), the stale logs kept under their own hash.
+
 ## Learned
+- A rule written for one stage's words ("lane has chimes") reaches every stage that shares the piece: scan the shipped stages for who
+  else matches BEFORE building (logs/chimed-stages.txt found five shipped stages), and pin the stages that must not change with a test.
+- A plant written as a text match goes stale when the line it targets changes: the dot-line plant "did not apply" after ruling B; a
+  plant script must fail loudly (it did: DID NOT APPLY), never pass silently.
+- Cutting a painting (the chime's arm, the post's foot) needs the painting's own rows measured first (the puff from row 300/312, the
+  iron band to 218, the upright to x 56): guesses show as seams.
 - A line over the white has no ledge, so every rope rule that reads "where he last stood" (ownJump, the walk-off) is wrong there; look
   for those first when a hold has nothing under it.
 - Fly the check against the real engine before trusting it: lineReach agreed with the engine on 24 of 24 hops, and that is what let the
