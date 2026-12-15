@@ -11,7 +11,7 @@
  */
 import type { PieceKind, PieceHost, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { FEATHER_ART, featherPic, warmFeatherArt } from '../featherArt.ts';
+import { FEATHER_ART, FEATHER_HALO, featherHalo, featherPic, warmFeatherArt } from '../featherArt.ts';
 
 /** a feather: where he lets it go (x), where it lets go from (over the near edge, high), and where it lands (x, and that floor) */
 export interface FeatherRow { x: number; from: { x: number; y: number }; to: { x: number; floor: number } }
@@ -70,14 +70,15 @@ class FeatherPiece implements StagePiece {
     const pic = featherPic();
     if (!pic) return;
     const v = host.view, vx0 = v.x - FEATHER.w, vx1 = v.x + v.w / v.zoom + FEATHER.w;
-    const { w, h } = FEATHER_ART;
+    const { w, h } = FEATHER_ART, glow = featherHalo(), gw = w * FEATHER_HALO.scale, gh = h * FEATHER_HALO.scale;
     for (let i = 0; i < this.rows.length; i++) {
       const d = featherAt(this.rows[i], host.t - this.at[i]);
       if (!d || d.x < vx0 || d.x > vx1) continue;
-      // (the painting at its world size about its middle, turned to its tilt)
+      // (the painting at its world size about its middle, turned to its tilt; its soft warm halo under it, featherArt.ts FEATHER_HALO)
       ctx.save();
       ctx.translate(d.x, d.y);
       ctx.rotate(d.rot);
+      if (glow) ctx.drawImage(glow, -gw / 2, -gh / 2, gw, gh);
       ctx.drawImage(pic, -w / 2, -h / 2, w, h);
       ctx.restore();
     }
