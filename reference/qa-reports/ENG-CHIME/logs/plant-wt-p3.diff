@@ -1,0 +1,13 @@
+diff --git a/src/game/dotLines.ts b/src/game/dotLines.ts
+index 4c2c0b0a1..3af411102 100644
+--- a/src/game/dotLines.ts
++++ b/src/game/dotLines.ts
+@@ -314,7 +314,7 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
+     // (a line that names its thing is that thing's teach (GuideLine.named): Tips says it only while the thing is new (dotGuideHelp.ts
+     // helpAllows), so whichever line about it comes first teaches it. A kit's tip so named is a first-time teach for its beat: it waits
+     // as a teach line does and skips Tips' busy cap. ENG-CHIME: 4-2's chime tip waited out the cap, 9 s as information, and was dropped)
+-    ...(named ? { named: true as const, ...(o.teach ? {} : { waitMs: TEACH_WAIT_MS, soon: true }) } : {}),
++    ...(named ? { named: true as const,  } : {}),
+     // (the control test's lines are the test itself: each is said, every run, and none is dropped for a move he made before it came.
+     // Seed 7920 said nothing for 24 s: "Run to the flowers" and "Turn around" went because he was already running at 2.5 s)
+     // (only while the control test runs: a stage's own words can match a test row, "Flick up onto the mushroom to bounce" in 1-3)

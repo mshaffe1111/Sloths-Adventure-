@@ -1,0 +1,21 @@
+# page play 4-4 adult normal upright (Tips, generated World 4 with chimed gusts; its own chime rows are reminders) on 2d383f4c4 Tue Dec 15 18:27:45 EST 2026
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"upright","wall":254,"end":"stranded","g":226.6,"x":34355,"exitX":35611.114777975716,"lost":[{"t":30.2,"x":6299,"y":751,"reason":"water"},{"t":33.2,"x":6378,"y":760,"reason":"water"},{"t":36.2,"x":6396,"y":768,"reason":"water"},{"t":38.9,"x":6394,"y":768,"reason":"water"},{"t":68.3,"x":10069,"y":751,"reason":"water"},{"t":70.5,"x":10181,"y":751,"reason":"water"},{"t":73.8,"x":10421,"y":751,"reason":"water"},{"t":76,"x":10179,"y":751,"reason":"water"},{"t":79.6,"x":10435,"y":767,"reason":"water"},{"t":86,"x":12220,"y":751,"reason":"water"},{"t":96.3,"x":14271,"y":751,"reason":"water"},{"t":98.9,"x":14307,"y":760,"reason":"water"},{"t":124.5,"x":19153,"y":751,"reason":"water"},{"t":126.8,"x":19292,"y":768,"reason":"water"},{"t":129.2,"x":19283,"y":766,"reason":"water"},{"t":131.6,"x":19173,"y":766,"reason":"water"},{"t":156.3,"x":28120,"y":768,"reason":"water"},{"t":158.4,"x":27875,"y":751,"reason":"water"},{"t":162.1,"x":28133,"y":774,"reason":"water"},{"t":175.3,"x":31596,"y":769,"reason":"water"},{"t":187.2,"x":32692,"y":751,"reason":"water"},{"t":198.6,"x":32712,"y":751,"reason":"water"},{"t":200.4,"x":30613,"y":751,"reason":"water"}],"hits":0,"rescues":7,"rescueWhy":[{"t":38.9,"x":5660,"y":580,"stuck":"{\"x\":6404,\"y\":592,\"t\":38.9,\"dur\":0,\"what\":\"set down here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":4},{"t":53.9,"x":6949,"y":579,"stuck":"{\"x\":6949,\"y\":580,\"t\":45,\"dur\":8.9,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":4},{"t":79.6,"x":9674,"y":580,"stuck":"{\"x\":10430,\"y\":572,\"t\":79.6,\"dur\":0,\"what\":\"set down here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":9},{"t":131.6,"x":18740,"y":580,"stuck":"{\"x\":19288,\"y\":580,\"t\":131.6,\"dur\":0,\"what\":\"set down here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":16},{"t":162.1,"x":27379,"y":580,"stuck":"{\"x\":28138,\"y\":580,\"t\":162.1,\"dur\":0,\"what\":\"set down here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":19},{"t":200.4,"x":30218,"y":580,"stuck":"{\"x\":32702,\"y\":579,\"t\":200.4,\"dur\":0,\"what\":\"set down here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":23},{"t":226.5,"x":34355,"y":580,"stuck":"{\"x\":34355,\"y\":580,\"t\":206.5,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":23}],"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[121,121],"endText":"TUCKERED OUT! Stage 4-4 · Crosswind Out of lives Slow and steady took a tumble. Slow and steady goes again. SCORE 5,400 TIME 3:07 PETALS 34/160 Your stars and f"}
+  SAID 4.2s x962: DotFlick up to hop up or over.Skip tips
+  SAID 5.3s x1263: Dot+2Flick up to hop up or over.Skip tips
+  SAID 5.8s x1411: Dot+3Flick up to hop up or over.Skip tips
+  SAID 7.4s x1812: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 7.9s x1965: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 9.1s x2209: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 12.7s x2651: DotGusts blow on a beat. Watch the leaves.
+  SAID 14.3s x3061: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 14.8s x3208: DotFlick up into the vine to grab it.
+  SAID 15.4s x3364: Dot+1Flick up into the vine to grab it.
+  SAID 17.5s x3839: DotFlick up as you swing forward to leap.
+  SAID 18.6s x3552: Dot+1Flick up as you swing forward to leap.
+  SAID 21.1s x4295: Dot+2Flick up as you swing forward to leap.
+  SAID 22.2s x4593: Dot+1Flick up as you swing forward to leap.
+  SAID 24.3s x4970: DotGusts blow on a beat. Watch the leaves.
+  SAID 28s x5673: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 28.5s x5820: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 30s x6244: Dot+1Gusts blow on a beat. Watch the leaves.
+EXIT 0

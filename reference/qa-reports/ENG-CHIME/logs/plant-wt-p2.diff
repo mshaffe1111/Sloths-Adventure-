@@ -1,0 +1,26 @@
+diff --git a/src/game/dotGuideHelp.ts b/src/game/dotGuideHelp.ts
+index b8d4e716e..8798cc1cf 100644
+--- a/src/game/dotGuideHelp.ts
++++ b/src/game/dotGuideHelp.ts
+@@ -122,7 +122,7 @@ export function helpAllows(l: TipsLine, help: DotHelp, seen: ReadonlySet<string>
+   // stage on a device. It was dropped on Tips as chatter, so Normal never taught 1-3's trap: D12 on the real page, 11-12)
+   // (one whose data names the thing it teaches (GuideLine.named) is that thing's teach: on Tips only while the thing is new, so a thing is
+   // taught once per save by whichever line about it comes first. ENG-CHIME: 4-2's gust row and the kit's chime tip were both said)
+-  if (l.stageTeach) return !(help !== 'teach' && l.named && !!l.mech && seen.has(`mech:${l.mech}`));
++  if (l.stageTeach) return true;
+   // (the shrine opening: the other half of why an exit is locked, on Tips too)
+   if (l.key === 'goal:done') return true;
+   // (a puzzle's move itself is only ever for Help, and only after struggle)
+diff --git a/src/game/dotSay.ts b/src/game/dotSay.ts
+index 6ea257f05..f50709f96 100644
+--- a/src/game/dotSay.ts
++++ b/src/game/dotSay.ts
+@@ -54,7 +54,7 @@ export class DotSay {
+     // any setting: the thing is taught once, by whichever came first. ENG-CHIME: 4-2's kit chime tip came 0.4 s after the level's row)
+     if (l.named && !isUrgent(l)) {
+       const t = thingOf(l);
+-      if (t && this.queue.holds((w) => thingOf(w) === t)) return false;
++      
+     }
+     // (Tips: not a stage tip for a move already done in an earlier stage)
+     if (this.help !== 'teach' && this.queue.calm && knownMoveTip(l, this.movesBefore)) return false;

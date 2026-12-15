@@ -1,0 +1,26 @@
+# page play 4-2 kid easy upright (Help) on 2d383f4c4 Tue Dec 15 18:23:15 EST 2026
+{"stage":"4-2","bot":"kid","setting":"easy","orient":"upright","wall":213,"end":"shrine","g":200.8,"x":32193,"exitX":32232.328459745273,"lost":[],"hits":0,"rescues":3,"rescueWhy":[{"t":70.4,"x":11004,"y":655,"stuck":"{\"x\":11007,\"y\":655,\"t\":50.4,\"dur\":20,\"what\":\"a 75 px waist-high step ahead\",\"step\":75,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":124.4,"x":19391,"y":580,"stuck":"{\"x\":19464,\"y\":580,\"t\":104.4,\"dur\":20,\"what\":\"the way on is 130 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":181.5,"x":26886,"y":580,"stuck":"{\"x\":27022,\"y\":580,\"t\":161.5,\"dur\":20,\"what\":\"the way on is 130 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":8,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[275,275],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:20 SCORE 9,350 BEST New! PETALS 44/110 HIT"}
+  SAID 3s x618: The leaf is bigger than he is. He steps off anyway.
+  SAID 4.9s x1077: DotFlick up into the trunk to grab it.Skip tips
+  SAID 6s x1401: Dot+2Flick up into the trunk to grab it.Skip tips
+  SAID 9.5s x1916: DotFlick up, keep your thumb on the glass.
+  SAID 10.4s x1990: Dot+1Flick up, keep your thumb on the glass.
+  SAID 12s x2374: Dot+2Flick up, keep your thumb on the glass.
+  SAID 12.6s x2540: Dot+3Flick up, keep your thumb on the glass.
+  SAID 13.6s x2624: Dot+4Flick up, keep your thumb on the glass.
+  SAID 16.3s x2954: DotFlick up to hop up or over.
+  SAID 17.5s x3265: Dot+3Flick up to hop up or over.
+  SAID 19.7s x3832: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 20.3s x3997: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 21.9s x4501: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 22.4s x4651: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 25.2s x4889: DotA flag! Fall, and you start again here.
+  SAID 25.9s x4752: Dot+1A flag! Fall, and you start again here.
+  SAID 39s x8359: The leaf is bigger than he is. He steps off anyway.
+  SAID 41.4s x8958: +1The leaf is bigger than he is. He steps off anyway.
+  SAID 47.1s x10361: DotChimes swinging at you? That's a headwind.
+  SAID 62s x11018: DotThis way, Pokey! Try over here.
+  SAID 70.9s x11416: DotSomething shiny out there... too far, for now.
+  SAID 144.2s x23347: FIND CARD closed
+  SAID 199.7s x32027: DotReach the shrine to finish the stage.
+EXIT 0

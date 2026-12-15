@@ -1,0 +1,13 @@
+diff --git a/src/game/dotLines.ts b/src/game/dotLines.ts
+index 4c2c0b0a1..a4facd440 100644
+--- a/src/game/dotLines.ts
++++ b/src/game/dotLines.ts
+@@ -269,7 +269,7 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
+   // (a line whose data names the thing it teaches (StageHint.thing, a kit's tip: engine.ts GuideOpts.thing) is that thing's teach, whatever
+   //  its words: no FIRST_OF entry per level. ENG-CHIME: 4-2's gust row named nothing, so the kit's chime tip after it was a first time too)
+   const named = !room && !!o.thing && !o.lock && !o.warn && !o.boss && !o.flight;
+-  const mech = room?.mech ?? (named ? o.thing : undefined) ?? firstOf(id || text) ?? PUZZLE_STEPS[id]?.mech ?? (o.boss && !o.flight ? `boss:${id || text}` : undefined);
++  const mech = room?.mech ?? firstOf(id || text) ?? PUZZLE_STEPS[id]?.mech ?? (o.boss && !o.flight ? `boss:${id || text}` : undefined);
+   if (room) {
+     // (a room's lines are about its pieces: she perches by the one that matters now, or by the log a line names)
+     topic = topicOf(said) === 'log' ? 'log' : 'puzzle';

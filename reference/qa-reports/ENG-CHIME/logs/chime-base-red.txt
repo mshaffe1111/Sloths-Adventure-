@@ -1,0 +1,102 @@
+# chime-base-red at 5008aae6453e9d44f63b6c3920771a517f111a15 Tue Dec 15 18:15:02 EST 2026
+TAP version 13
+# Subtest: Tips: a level's gust row that names the chimes teaches them; the kit's chime tip after it says nothing (4-2's double line)
+ok 1 - Tips: a level's gust row that names the chimes teaches them; the kit's chime tip after it says nothing (4-2's double line)
+  ---
+  duration_ms: 926.584365
+  type: 'test'
+  ...
+# Subtest: Tips: the kit's chime tip comes first when the level's row is laid after the first chime; the row then says nothing
+not ok 2 - Tips: the kit's chime tip comes first when the level's row is laid after the first chime; the row then says nothing
+  ---
+  duration_ms: 440.648853
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/wt-base/src/game/chimeOnce.test.ts:100:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the chimes said 3 times: 11.6s x2222 engine:Gusts blow on a beat. Watch the leaves. | 17.7s x3326 engine:w4.chime | 18.1s x3392 engine:Hear the chimes? A gust is coming. Ride it! | 24.7s x4592 engine:w4.chime
+    
+    3 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/wt-base/src/game/chimeOnce.test.ts:104:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: Tips: with no chime row and two cards started in the 30 s before the first chime, the kit's tip still reaches the card, once
+not ok 3 - Tips: with no chime row and two cards started in the 30 s before the first chime, the kit's tip still reaches the card, once
+  ---
+  duration_ms: 338.527079
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/wt-base/src/game/chimeOnce.test.ts:108:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the kit's chime tip reached the card 0 times: 2.5s x590 engine:Look up, Pokey. The cliffs go on and on. | 9.1s x1784 engine:Keep low and keep going.
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/wt-base/src/game/chimeOnce.test.ts:118:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: Help: with the level's chime row said, no second chime line inside the first gust's warning (nor after it in this stage)
+ok 4 - Help: with the level's chime row said, no second chime line inside the first gust's warning (nor after it in this stage)
+  ---
+  duration_ms: 331.143367
+  type: 'test'
+  ...
+# Subtest: Help: the kit's chime tip said first, the level's row after it in the same stage says nothing (once a stage on Help)
+not ok 5 - Help: the kit's chime tip said first, the level's row after it in the same stage says nothing (once a stage on Help)
+  ---
+  duration_ms: 353.241404
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/wt-base/src/game/chimeOnce.test.ts:130:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the chimes said 2 times on Help: 2.5s x590 engine:hint.4-9.aerie | 11.6s x2222 engine:Gusts blow on a beat. Watch the leaves. | 17.7s x3326 engine:w4.chime | 18.1s x3392 engine:Hear the chimes? A gust is coming. Ride it! | 24.7s x4592 engine:hint.4-9.guards
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/wt-base/src/game/chimeOnce.test.ts:134:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3588.524706
+EXIT 1

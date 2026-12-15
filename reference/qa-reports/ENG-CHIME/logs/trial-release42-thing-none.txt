@@ -1,0 +1,18 @@
+# trial (local, never pushed): release-0.10.13 437d81643 + ENG-CHIME fceb5ddfe/2d383f4c4 cherry-picked (w4Play.ts interface conflict resolved: release has no say/keep), 4-2 gust row band removed for the walker, THING=none; Tue Dec 15 18:24:11 EST 2026
+ROW 5500 5950 -
+CALL 0.5s x1252 QUEUED teach/-/stageTeach engine:hint.4-2.leaf: Your leaf! Flick up, then keep your thumb on the glass as you fall
+START 2.5s x1600  engine:hint.4-2.leaf
+END 8.0s x2596 tapped engine:hint.4-2.leaf
+CALL 13.9s x3652 QUEUED story/-/ engine:I've got you.: I've got you.
+START 13.9s x3652  engine:I've got you.
+END 17.9s x4378 tapped engine:I've got you.
+CALL 22.0s x5110 QUEUED teach/chimes/ engine:w4.chime: Hear the chimes? The wind is coming, and they swing the way it blows
+START 22.0s x5110  engine:w4.chime
+CALL 24.1s x5500 QUEUED teach/-/stageTeach engine:hint.4-2.gust: Hear the chimes? A gust is coming. Ride it!
+END 24.2s x5500 cut engine:w4.chime
+START 24.2s x5500  engine:hint.4-2.gust
+CALL 24.5s x5572 QUEUED info/gusts/ engine:Gusts blow on a beat. Watch the leaves.: Gusts blow on a beat. Watch the leaves.
+END 30.2s x6586 tapped engine:hint.4-2.gust
+START 30.8s x6700  engine:w4.chime
+DROPPED-UNSEEN 33.6s x7192 engine:Gusts blow on a beat. Watch the leaves.
+END 34.8s x7420 tapped engine:w4.chime
