@@ -1,0 +1,21 @@
+REL-1213: re-freeze 0.10.11 (3-9) with the pup fix, and prove it again. Release (Opus 5.5 xhigh). One page.
+
+Why. Matt played 3-9 on his link (10:14 PM) and could not find the pangolin mum's pup for 10 minutes. ENG-CAM39 job 16 fixes it in the
+engine (a want's thing glows until picked up; an edge marker points at it while off screen; the pup drawn 0.31 of Pokey):
+ACCEPTED by the lead's accept.ts: "accept: PASS ENG-CAM39 engine head 97199bd24: touched job16/touched-97199bd24.txt (55 files,
+# tests 359 # pass 359 # fail 0); lock job16/lock-97199bd24.txt (lock: 102/102 stages unchanged)". Code: edgeMarker.ts (new),
+engine.ts, pangolinArt.ts, puzzlePlay.ts, w39Art.ts, wantThing.test.ts. Based on e0b7ba89a (your freeze 2).
+
+Do.
+1. On release-0.10.11 (now bb9a3f011): `git merge --no-ff 97199bd24` (by hash, from t-eng-pup), one commit naming it; tsc 0.
+   `git diff e0b7ba89a HEAD -- . ':!reference'` must equal `git diff e0b7ba89a 97199bd24 -- . ':!reference'`. That head is FREEZE 3.
+2. Push: the candidate CI runs on it (as freeze 2's did). Never dispatch deploy.yml. Report the run id and head_sha to the lead.
+3. The same full set you ran on freeze 2 (your REPORT.md), on freeze 3, chunked, each run to its own log, first line naming the head:
+   castBots 3-9 (and every stage a want's `gives` row lives on), the page measures, drawcheck 3-9, clipcheck, vite build +
+   chunkcheck, build:store, Play Store section 6, sayspage as before (CANNOT RUN stays named), the test page + pagebot on 3-9.
+   Do not publish the test page: the lead publishes Matt's link after he plays it.
+4. REPORT.md and PR-BODY.md: freeze 3, the pup fix in one plain line (What's New unchanged: it is part of 3-9). PR-BODY's head line
+   names freeze 3. The PR waits on Matt's "push"; you never open it.
+Checkpoints to the lead: freeze 3 pushed (head + run id); every 30 minutes one line; green or red with every red named.
+Clock: freeze 3 within 20 minutes; the set within 2 h 30. df -h first; at most 2 worktrees; no foreground wait over 4 minutes.
+Not yours: the engine (a red that is the engine's goes to the lead), 4-1's release (REL-41 cuts from your freeze 3).
