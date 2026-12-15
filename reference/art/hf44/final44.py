@@ -14,8 +14,23 @@ picks = dict(a.split('=', 1) for a in sys.argv[4:])
 os.makedirs(OUT, exist_ok=True)
 BOLT_KEEP = {'bolt-s11': 0.70, 'bolt-s23': 0.78, 'bolt-s37': 0.72}
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cut44 import key_black, crop  # noqa: E402  (cut44 runs its main loop on import only with argv; guarded below)
+
+
+def key_black(im):
+    """as cut44.py: alpha from brightness on black, colour un-premultiplied"""
+    a = np.asarray(im.convert('RGB')).astype(np.float32)
+    alpha = np.clip((a.max(-1) - 18.0) / (200.0 - 18.0), 0, 1) ** 0.85
+    c = np.clip(a / np.maximum(alpha, 1e-3)[..., None], 0, 255)
+    return Image.fromarray(np.dstack([c, alpha * 255]).astype(np.uint8), 'RGBA')
+
+
+def crop(im, pad=2):
+    bb = im.getchannel('A').point(lambda v: 255 if v > 10 else 0).getbbox()
+    if not bb:
+        return im
+    x0, y0, x1, y1 = bb
+    return im.crop((max(0, x0 - pad), max(0, y0 - pad), min(im.width, x1 + pad), min(im.height, y1 + pad)))
+
 
 kept = []
 for name, take in picks.items():
