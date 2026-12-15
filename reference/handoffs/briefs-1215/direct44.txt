@@ -3,7 +3,7 @@ session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from
 READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Other levels run beside you (4-2's release, 4-3's level,
 4-5's pieces). Touch only 4-4's files and rows. Every push carries [skip ci]. Never type a hash: paste it from git's own output.
 
-BASE: ENG-44A's accepted code head 3d07379e7d (t-eng-44a; all five 4-4 pieces and their twelve paintings wired), on World 4's shared
+BASE: ENG-44A's accepted code head 3d07379e74898c71ac44899d49bccab1a75a75f7 (t-eng-44a; all five 4-4 pieces and their twelve paintings wired), on World 4's shared
 base ae51d398c. BRANCH t-direct-44 (checked free 12-15). The release unions it later (REL-44), as 4-3's does. A merge conflict or a red
 that is not your data: STOP, tell the lead.
 
