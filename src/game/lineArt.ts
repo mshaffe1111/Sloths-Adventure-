@@ -38,11 +38,11 @@ export const LINE_FIT = { cleat: 38, wheel: 48, knot: 9, frayBack: 40 } as const
  *  picture (gorgeArt.ts 'mist', w4-41/mist-band.webp, drawn 320 tall) is clear at its top and 30% cloud only 95 world px down (measured
  *  from its alpha, row by row: 5% at 72, 30% at 95, 50% at 113). 24 px left the foot in clear air on the stills (ENG-44A, 19efbf31b) */
 export const MIST_SINK = 95;
-/** A POST ON GROUND (Rope.stand0/stand1): the post picture's own painted mist puff begins `mist` of the way down it (measured: its
- *  rows go pale blue-white from 300 of 400), and its clean shaft runs `shaft` (rows 224..296). On a ledge the post is drawn as painted
- *  down to the puff, the clean shaft carried on under the grass line, and all of it clipped `sink` px under that line: no puff on ground
- *  (the lead, 12-15 3:46 PM: "like a splash where there's no water") */
-export const POST_GROUND = { mist: 0.75, shaft: [0.56, 0.74], sink: 4 } as const;
+/** A POST ON GROUND (Rope.stand0/stand1): on a ledge the post is drawn as painted down to just under its lower iron band (`cut`: the
+ *  band ends at row 218 of 400, measured), then ONE piece of its clean shaft (`shaft`: rows 224..288, before its own mist tints from 300)
+ *  stretched down past the grass line, all of it clipped `sink` px under that line: no puff on ground (the lead, 12-15 3:46 PM: "like a
+ *  splash where there's no water"). The band's edge hides the one joint (tiling the shaft showed a seam at each repeat, ENG-44A stills) */
+export const POST_GROUND = { cut: 0.555, shaft: [0.56, 0.72], sink: 4 } as const;
 /** where a post on a line at `y` ends (world px): its painted mist foot (drawTautLine draws it from y - cleat, LINE_ART.post.h tall) */
 export const postFoot = (y: number): number => y - LINE_FIT.cleat + LINE_ART.post.h;
 
@@ -113,10 +113,9 @@ function drawPostOnGround(ctx: CanvasRenderingContext2D, post: HTMLImageElement,
   ctx.beginPath();
   ctx.rect(x - P.w / 2, top, P.w, bottom - top);
   ctx.clip();
-  const upper = P.h * G.mist;
-  ctx.drawImage(post, 0, 0, iw, ih * G.mist, x - P.w / 2, top, P.w, upper);
-  const s0 = ih * G.shaft[0], sh = ih * (G.shaft[1] - G.shaft[0]), wh = P.h * (G.shaft[1] - G.shaft[0]);
-  for (let yy = top + upper; yy < bottom; yy += wh) ctx.drawImage(post, 0, s0, iw, sh, x - P.w / 2, yy, P.w, wh);
+  const upper = Math.min(P.h * G.cut, bottom - top);
+  ctx.drawImage(post, 0, 0, iw, ih * (upper / P.h), x - P.w / 2, top, P.w, upper);
+  if (top + upper < bottom) ctx.drawImage(post, 0, ih * G.shaft[0], iw, ih * (G.shaft[1] - G.shaft[0]), x - P.w / 2, top + upper, P.w, bottom - top - upper);
   ctx.restore();
 }
 
