@@ -84,3 +84,23 @@ test("a floor a laid lip's picture covers is the lip's rock (no bank of earth, n
   assert.equal(paintedBank({ ...rock, art: 'lipRock' } as never), false, 'the lip\'s rock is no bank of earth (the ground painter and its pit finder skip it)');
   assert.equal(paintedBank({ ...rock } as never), true, 'as a plain floor it was one');
 });
+
+test("a lip's underside fades out toward its root end too (no crop line under the cap), along an uneven, smooth edge; its face is as painted", async () => {
+  const { LIP_ROOT_END, lipRootAlpha, lipRootRun } = await import('./gorgeArt.ts');
+  const L = GORGE_ART.lip;
+  const runs: number[] = [];
+  let worst = 0;
+  for (let y = LIP_ROOT_END.from + LIP_ROOT_END.ramp; y < L.h; y++) {
+    assert.equal(lipRootAlpha(0, y), 0, `row ${y}: gone at the root end (the crop)`);
+    assert.equal(lipRootAlpha(LIP_ROOT_END.reach, y), 1, `row ${y}: whole by LIP_ROOT_END.reach`);
+    for (let dx = 0; dx < LIP_ROOT_END.reach; dx++) worst = Math.max(worst, Math.abs(lipRootAlpha(dx + 1, y) - lipRootAlpha(dx, y)));
+    runs.push(lipRootRun(y));
+  }
+  for (let y = 0; y < LIP_ROOT_END.from; y++) assert.equal(lipRootAlpha(0, y), 1, `row ${y}: the lip's face and top are as painted, at the root end too`);
+  // (the phase-in: no row-to-row step over 0.1 at the root end, so the underside's fade has no horizontal edge where it starts)
+  let phase = 0;
+  for (let y = 1; y < L.h; y++) phase = Math.max(phase, Math.abs(lipRootAlpha(0, y) - lipRootAlpha(0, y - 1)));
+  assert.ok(worst <= 0.06, `the steepest column-to-column step is ${worst.toFixed(3)} (a crop edge is 1.0)`);
+  assert.ok(phase <= 0.1, `the fade phases in down the lip: ${phase.toFixed(3)} a row at most`);
+  assert.ok(Math.max(...runs) - Math.min(...runs) >= 20, `the edge is uneven: its run ranges ${Math.round(Math.min(...runs))}..${Math.round(Math.max(...runs))} px`);
+});

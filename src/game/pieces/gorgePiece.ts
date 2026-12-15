@@ -59,21 +59,23 @@ class GorgePiece implements StagePiece {
     } else if (layer === 'world') {
       const pic = gorgePic('lip');
       if (!pic) return;
-      // (its underside faded out above the picture's bottom edge, gorgeArt.ts lipFaded: the painting's dark wedge ended in a ruler line)
-      const lp: CanvasImageSource = lipFaded() ?? pic;
       const L = GORGE_ART.lip;
       for (const l of this.row.lips) {
         const W = Math.min(L.w, l.w ?? L.w);
         if (l.x + W < vx0 || l.x > vx1 || l.y + L.h < vy0 || l.y > vy1) continue;
         // (the picture's break is at its RIGHT: a short lip keeps that end, the right W of it)
-        const sw = (pic.naturalWidth * W) / L.w, sx = pic.naturalWidth - sw;
+        // (its underside faded out up from the bottom edge and toward its root end, gorgeArt.ts lipFaded: cut, the painting's dark wedge
+        //  ended in a ruler line, and under the cap in a straight vertical one at the crop; the bake is this width's crop)
+        const lp = lipFaded(W);
+        const sw = lp ? lp.width : (pic.naturalWidth * W) / L.w, sx = lp ? 0 : pic.naturalWidth - sw;
+        const src: CanvasImageSource = lp ?? pic;
         if (l.flip) {
           ctx.save();
           ctx.translate(l.x + W, l.y);
           ctx.scale(-1, 1);
-          ctx.drawImage(lp, sx, 0, sw, pic.naturalHeight, 0, 0, W, L.h);
+          ctx.drawImage(src, sx, 0, sw, pic.naturalHeight, 0, 0, W, L.h);
           ctx.restore();
-        } else ctx.drawImage(lp, sx, 0, sw, pic.naturalHeight, l.x, l.y, W, L.h);
+        } else ctx.drawImage(src, sx, 0, sw, pic.naturalHeight, l.x, l.y, W, L.h);
       }
       // (over each bare root, its cap: its centre on the end, LIP_CAP.mid under the lip's top, mirrored with its lip)
       const cap = gorgePic('root');
