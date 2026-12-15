@@ -1,0 +1,105 @@
+  jump in place t 0.0 y 0 -> 10193 x 203
+t 0 x 203 y 10193 best 10193 rescues 0
+t 5 x 903 y 9603 best 9601 rescues 0
+t 10 x 1970 y 9305 best 9303 rescues 0
+t 15 x 2675 y 9266 best 9266 rescues 0
+t 20 x 2246 y 9017 best 9011 rescues 0
+t 25 x 1937 y 8564 best 8525 rescues 0
+t 30 x 940 y 8306 best 8306 rescues 0
+  FALL t 31.1-32.8 from (967, 8152) to y 9621: 1469 px
+t 35 x 1158 y 9621 best 8132 rescues 0
+t 40 x 2195 y 9313 best 8132 rescues 0
+t 45 x 2672 y 9070 best 8132 rescues 0
+t 50 x 2143 y 8854 best 8132 rescues 0
+t 55 x 1450 y 9013 best 8132 rescues 0
+  FALL t 54.6-56.0 from (1266, 8616) to y 9621: 1005 px
+t 60 x 2028 y 9309 best 8132 rescues 0
+t 65 x 2675 y 9327 best 8132 rescues 0
+t 70 x 2298 y 9019 best 8132 rescues 0
+t 75 x 2070 y 8564 best 8132 rescues 0
+t 80 x 1058 y 8395 best 8132 rescues 0
+  FALL t 82.3-84.0 from (967, 8152) to y 9621: 1469 px
+t 85 x 1156 y 9621 best 8132 rescues 0
+t 91 x 2130 y 9313 best 8132 rescues 0
+t 96 x 2650 y 9013 best 8132 rescues 0
+t 101 x 2143 y 8668 best 8132 rescues 0
+t 106 x 1062 y 8385 best 8132 rescues 0
+  FALL t 107.5-109.2 from (967, 8152) to y 9621: 1469 px
+t 111 x 1142 y 9621 best 8132 rescues 0
+t 116 x 2132 y 9313 best 8132 rescues 0
+t 121 x 2672 y 9070 best 8132 rescues 0
+t 126 x 2143 y 8766 best 8132 rescues 0
+t 131 x 1682 y 8509 best 8132 rescues 0
+t 136 x 766 y 8430 best 8132 rescues 0
+  FALL t 135.4-137.1 from (967, 8152) to y 9621: 1469 px
+t 141 x 1159 y 9621 best 8132 rescues 0
+t 146 x 2360 y 9307 best 8132 rescues 0
+t 151 x 2394 y 9022 best 8132 rescues 0
+t 156 x 2103 y 8688 best 8132 rescues 0
+t 161 x 1184 y 8468 best 8132 rescues 0
+t 166 x 399 y 7787 best 7785 rescues 0
+t 171 x 1049 y 7750 best 7746 rescues 0
+t 176 x 1937 y 7392 best 7392 rescues 0
+t 181 x 2392 y 7081 best 7074 rescues 0
+t 186 x 1772 y 6928 best 6928 rescues 0
+  FALL t 186.7-187.5 from (1699, 6867) to y 7482: 615 px
+t 191 x 2495 y 7409 best 6847 rescues 0
+t 196 x 2122 y 7083 best 6847 rescues 0
+  FALL t 199.4-200.2 from (1699, 6867) to y 7482: 615 px
+t 201 x 1979 y 7405 best 6847 rescues 0
+t 206 x 2426 y 7079 best 6847 rescues 0
+t 211 x 1772 y 7089 best 6847 rescues 0
+t 216 x 1180 y 6640 best 6640 rescues 0
+t 221 x 1477 y 6493 best 6473 rescues 0
+t 226 x 2407 y 5944 best 5781 rescues 0
+t 231 x 2459 y 5779 best 5779 rescues 0
+t 236 x 2502 y 5444 best 5425 rescues 0
+t 242 x 2477 y 5088 best 5077 rescues 0
+t 247 x 2198 y 4732 best 4732 rescues 0
+t 252 x 1316 y 4381 best 4361 rescues 0
+t 257 x 717 y 4381 best 4361 rescues 0
+t 262 x 609 y 4085 best 4065 rescues 0
+t 267 x 1085 y 3422 best 3422 rescues 0
+t 272 x 20 y 5822 best 3420 rescues 0
+  FALL t 268.6-276.2 from (20, 3625) to y 10193: 6568 px
+t 277 x 20 y 10098 best 3420 rescues 0
+t 282 x 20 y 10066 best 3420 rescues 0
+t 287 x 640 y 10142 best 3420 rescues 0
+t 292 x 1141 y 9621 best 3420 rescues 0
+t 297 x 2130 y 9313 best 3420 rescues 0
+t 302 x 2672 y 9070 best 3420 rescues 0
+t 307 x 2143 y 8846 best 3420 rescues 0
+t 312 x 1507 y 8425 best 3420 rescues 0
+t 317 x 511 y 8025 best 3420 rescues 0
+t 322 x 851 y 7757 best 3420 rescues 0
+t 327 x 1520 y 7536 best 3420 rescues 0
+t 332 x 2495 y 7291 best 3420 rescues 0
+t 337 x 2058 y 7079 best 3420 rescues 0
+t 342 x 1180 y 6768 best 3420 rescues 0
+t 347 x 1471 y 6493 best 3420 rescues 0
+t 352 x 2413 y 5569 best 3420 rescues 0
+t 357 x 2091 y 5509 best 3420 rescues 0
+  FALL t 356.0-357.7 from (1795, 5092) to y 6493: 1401 px
+t 362 x 2224 y 6064 best 3420 rescues 0
+t 367 x 2377 y 5354 best 3420 rescues 0
+t 372 x 2426 y 5030 best 3420 rescues 0
+t 377 x 1887 y 4687 best 3420 rescues 0
+t 382 x 1180 y 4381 best 3420 rescues 0
+t 387 x 525 y 4085 best 3420 rescues 0
+t 392 x 1018 y 3723 best 3420 rescues 0
+t 397 x 1447 y 3302 best 3302 rescues 0
+t 402 x 1469 y 3375 best 3274 rescues 0
+t 407 x 1530 y 3365 best 3274 rescues 0
+t 412 x 1808 y 2831 best 2831 rescues 0
+t 417 x 2301 y 2640 best 2629 rescues 0
+t 422 x 3034 y 2375 best 2375 rescues 0
+t 427 x 2377 y 2340 best 2336 rescues 0
+t 432 x 1538 y 2395 best 2189 rescues 0
+t 437 x 890 y 2344 best 2189 rescues 0
+t 442 x 192 y 2219 best 2189 rescues 0
+t 447 x 336 y 1811 best 1720 rescues 0
+t 452 x 772 y 1543 best 1543 rescues 0
+t 457 x 1034 y 994 best 994 rescues 0
+t 462 x 1098 y 700 best 671 rescues 0
+END 4-6 expert normal s1: end shrine time 465 rescues 0 best 380
+EXIT 0

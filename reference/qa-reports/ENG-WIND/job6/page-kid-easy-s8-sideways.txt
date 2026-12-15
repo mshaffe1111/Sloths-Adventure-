@@ -1,0 +1,30 @@
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":460,"end":"shrine","g":452.8,"x":1638,"exitX":1670,"lost":[],"hits":0,"rescues":7,"rescueWhy":[{"t":69.2,"x":2487,"y":7261,"stuck":"{\"x\":2329,\"y\":7481,\"t\":49.2,\"dur\":20,\"what\":\"the puzzle \\\"pinwheel-lift\\\"\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":106.3,"x":2987,"y":9986,"stuck":"{\"x\":2787,\"y\":5426,\"t\":106.3,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":115.4,"x":2787,"y":5305,"stuck":"{\"x\":2787,\"y\":5316,\"t\":106.3,\"dur\":9.1,\"what\":\"the puzzle \\\"pinwheel-lift\\\"\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":321.7,"x":1462,"y":4408,"stuck":"{\"x\":1400,\"y\":4038,\"t\":321.7,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":336.4,"x":2514,"y":3745,"stuck":"{\"x\":1944,\"y\":3571,\"t\":336.4,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":404.6,"x":327,"y":2136,"stuck":"{\"x\":659,\"y\":1949,\"t\":404.6,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":447.6,"x":1199,"y":1268,"stuck":"{\"x\":979,\"y\":1008,\"t\":447.6,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[128,128],"endText":"STAGE CLEARED! Stage 4-6 · Above the Mist Easy NEW MEDALS Not a scratch! TIME 7:33 SCORE 16,850 BEST New! PETALS 71/84 FOES 0 HITS TAKEN 0 Meeca's trail: Old Or"}
+  SAID 3s x640: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3.5s x640: Dot+2One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 5s x850: DotFlick up into the trunk to grab it.Skip tips
+  SAID 5.5s x850: Dot+3Flick up into the trunk to grab it.Skip tips
+  SAID 7.5s x1141: DotSlide your thumb up to climb.
+  SAID 8.5s x1141: Dot+3Slide your thumb up to climb.
+  SAID 9.1s x1141: Dot+4Slide your thumb up to climb.
+  SAID 10.6s x1909: Dot+3Slide your thumb up to climb.
+  SAID 11.1s x1973: Dot+2Slide your thumb up to climb.
+  SAID 16.8s x2689: DotSlide your thumb to creep along.
+  SAID 17.3s x2659: Dot+1Slide your thumb to creep along.
+  SAID 22.9s x2122: DotSlide your thumb down to climb down.
+  SAID 29s x1365: Dot+1Slide your thumb down to climb down.
+  SAID 31.1s x1264: DotSlide your thumb down to climb down.
+  SAID 35.6s x550: Dot+1Slide your thumb down to climb down.
+  SAID 39.7s x980: DotFlick up to hop up or over.
+  SAID 45.6s x1831: Dot+1Flick up to hop up or over.
+  SAID 46.6s x1955: DotA flag! Fall, and you start again here.
+  SAID 57.3s x2366: Dot+1A flag! Fall, and you start again here.
+  SAID 64.4s x2422: DotThis way, Pokey! Try over here.
+  SAID 73.7s x2285: DotThe lift needs winding. No wind in here.
+  SAID 77.2s x2986: DotThick mist! Stand still and it shows the ledges. Remember them.
+  SAID 105.4s x3180: DotBack on the ground! Follow the petals left to the trunk.
+  SAID 122.3s x2075: Dot+1Back on the ground! Follow the petals left to the trunk.
+  SAID 127.9s x2040: DotShh! One's waking. Lift your thumb and freeze.
+  SAID 184.7s x1063: DotWhoa! Lift your thumb while they look.
+  SAID 339.7s x1566: DotFlick up by the post to grab on.
+  SAID 452.3s x1509: DotReach the shrine to finish the stage.
+EXIT 0

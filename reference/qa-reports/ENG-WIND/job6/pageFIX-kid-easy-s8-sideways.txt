@@ -1,0 +1,34 @@
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":327,"end":"shrine","g":319.3,"x":1638,"exitX":1670,"lost":[],"hits":2,"rescues":7,"rescueWhy":[{"t":68.6,"x":2487,"y":7261,"stuck":"{\"x\":2329,\"y\":7481,\"t\":48.6,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":120.6,"x":2987,"y":9986,"stuck":"{\"x\":2787,\"y\":5580,\"t\":120.6,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":166.2,"x":1464,"y":4408,"stuck":"{\"x\":1423,\"y\":4038,\"t\":166.2,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":179,"x":2215,"y":3745,"stuck":"{\"x\":1944,\"y\":3640,\"t\":179,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":211,"x":2229,"y":3745,"stuck":"{\"x\":1789,\"y\":3318,\"t\":211,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":258.4,"x":446,"y":2136,"stuck":"{\"x\":659,\"y\":1949,\"t\":258.4,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":313.8,"x":1191,"y":1268,"stuck":"{\"x\":979,\"y\":960,\"t\":313.8,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[128,128],"endText":"STAGE CLEARED! Stage 4-6 · Above the Mist Easy NEW MEDALS Combo king! TIME 5:19 SCORE 15,650 BEST New! PETALS 65/84 FOES 0 HITS TAKEN 2 Meeca's trail: Old Order"}
+  SAID 3s x640: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3.5s x640: Dot+2One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 4.5s x850: Dot+3One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 5s x850: DotSlide your thumb up to climb.Skip tips
+  SAID 5.5s x850: Dot+3Slide your thumb up to climb.Skip tips
+  SAID 9.1s x1141: Dot+4Slide your thumb up to climb.Skip tips
+  SAID 9.6s x1810: Dot+2Slide your thumb up to climb.Skip tips
+  SAID 10.6s x1981: DotThe lift needs winding. No wind in here.
+  SAID 11.1s x2041: Dot+2The lift needs winding. No wind in here.
+  SAID 14.2s x2456: DotFlick up by the post to grab on.
+  SAID 14.8s x2603: Dot+1Flick up by the post to grab on.
+  SAID 16.8s x2657: DotSlide your thumb to creep along.
+  SAID 20.8s x2158: DotFlick up to hop up or over.
+  SAID 28.6s x1347: DotSlide your thumb down to climb down.
+  SAID 47s x2067: DotA flag! Fall, and you start again here.
+  SAID 57.3s x2487: Dot+1A flag! Fall, and you start again here.
+  SAID 64.9s x2421: DotThis way, Pokey! Try over here.
+  SAID 76.6s x3005: DotThick mist! Stand still and it shows the ledges. Remember them.
+  SAID 119.7s x3180: DotBack on the ground! Follow the petals left to the trunk.
+  SAID 124.8s x2435: Dot+1Back on the ground! Follow the petals left to the trunk.
+  SAID 127.9s x1695: DotOuch! Lift your thumb before the shadow.
+  SAID 128.4s x1695: Dot+1Ouch! Lift your thumb before the shadow.
+  SAID 129.9s x1365: Dot+3Ouch! Lift your thumb before the shadow.
+  SAID 133s x695: Dot+4Ouch! Lift your thumb before the shadow.
+  SAID 134.5s x875: DotShh! One's waking. Lift your thumb and freeze.
+  SAID 135s x954: Dot+3Shh! One's waking. Lift your thumb and freeze.
+  SAID 138.6s x1118: Dot+2Shh! One's waking. Lift your thumb and freeze.
+  SAID 140.6s x1014: Dot+1Shh! One's waking. Lift your thumb and freeze.
+  SAID 142.2s x1406: DotShh! One's waking. Lift your thumb and freeze.
+  SAID 145.2s x964: Dot+1Shh! One's waking. Lift your thumb and freeze.
+  SAID 152.4s x1166: DotHurt? Grab a heart to heal.
+  SAID 318.8s x1583: DotReach the shrine to finish the stage.
+EXIT 0

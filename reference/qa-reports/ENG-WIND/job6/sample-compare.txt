@@ -1,0 +1,11 @@
+tier            | base 8da6aa4cb: shrine / out of time, time median, rescues | fix (monkey-patch = fix-draft.diff): shrine / out of time, time median, rescues
+kid normal      | 2/4, 1200 s, 24                    | 6/0, 414 s, 48
+kid easy        | 3/3, 1028 s, 26                    | 6/0, 383 s, 44
+adult normal    | 2/4, 1200 s, 31                    | 6/0, 407 s, 51
+adult easy      | 4/2, 659 s, 41                     | 6/0, 412 s, 54
+child normal    | 3/3, 1078 s, 13                    | 6/0, 382 s, 16
+child easy      | 5/1, 648 s, 14                     | 6/0, 328 s, 17
+middle normal   | 4/2, 855 s, 4                      | 6/0, 185 s, 2
+middle easy     | 6/0, 326 s, 3                      | 6/0, 202 s, 3
+expert normal   | 3/3, 920 s, 3                      | 6/0, 202 s, 1
+ALL 54 runs: base out of time 22, shrine 32; fix out of time 0, shrine 54

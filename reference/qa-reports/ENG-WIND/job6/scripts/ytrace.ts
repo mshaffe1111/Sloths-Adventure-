@@ -1,0 +1,21 @@
+// ENG-WIND job 6: one castBots run (castRun's own call); every 5 s his place and best height; every fall of 300+ px (from, to, time)
+//   npx tsx ytrace.ts <stage> <bot> <setting> <seed>
+import './src/game/headlessDom.ts';
+import { firstTimer } from './tools/inspect/firsttimer.ts';
+import { CAST_BOTS } from './tools/inspect/castBots.ts';
+const [stage, bot, setting, seedA] = process.argv.slice(2);
+const who = (CAST_BOTS as any)[bot][setting];
+let best = Infinity, lastT = -5, top = Infinity, topT = 0, lastY = 0;
+const r = firstTimer(stage, Number(seedA), who, {
+  cap: 1200, dotSetting: true,
+  onFrame: (sim: any, run: any) => {
+    const p = sim.p;
+    if (Math.abs(p.y - lastY) > 400) console.log(`  jump in place t ${run.t.toFixed(1)} y ${Math.round(lastY)} -> ${Math.round(p.y)} x ${Math.round(p.x)}`);
+    lastY = p.y;
+    if (p.y < best) best = p.y;
+    if (p.grounded || p.climbing) { if (p.y - top > 300) console.log(`  FALL t ${topT.toFixed(1)}-${run.t.toFixed(1)} from (${Math.round(p.x)}, ${Math.round(top)}) to y ${Math.round(p.y)}: ${Math.round(p.y - top)} px`); top = p.y; topT = run.t; }
+    else if (p.y < top) { top = p.y; topT = run.t; }
+    if (run.t - lastT >= 5) { lastT = run.t; console.log(`t ${run.t.toFixed(0)} x ${Math.round(p.x)} y ${Math.round(p.y)} best ${Math.round(best)} rescues ${run.rescues ?? ''}`); }
+  },
+});
+console.log(`END ${stage} ${bot} ${setting} s${seedA}: end ${r.end} time ${Math.round(r.time)} rescues ${r.rescues} best ${Math.round(best)}`);

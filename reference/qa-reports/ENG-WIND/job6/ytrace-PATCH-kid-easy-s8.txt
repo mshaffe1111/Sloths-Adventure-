@@ -1,0 +1,254 @@
+  jump in place t 0.0 y 0 -> 9986 x 203
+t 0 x 203 y 9986 best 9986 rescues 0
+t 5 x 931 y 9386 best 9366 rescues 0
+t 10 x 2009 y 9074 best 9067 rescues 0
+t 15 x 2662 y 8891 best 8891 rescues 0
+t 20 x 2158 y 8698 best 8698 rescues 0
+  FALL t 22.3-23.0 from (1828, 8367) to y 8849: 482 px
+t 25 x 1837 y 8402 best 8367 rescues 0
+t 30 x 1198 y 7959 best 7953 rescues 0
+t 35 x 550 y 7770 best 7770 rescues 0
+t 40 x 1210 y 7695 best 7691 rescues 0
+t 45 x 1959 y 7433 best 7422 rescues 0
+t 50 x 2329 y 7398 best 7195 rescues 0
+t 55 x 2395 y 7243 best 7195 rescues 0
+t 60 x 2459 y 7215 best 7195 rescues 0
+t 65 x 2487 y 7201 best 7195 rescues 0
+t 70 x 2020 y 6853 best 6833 rescues 1
+t 75 x 3012 y 6373 best 6373 rescues 1
+t 80 x 2725 y 6285 best 6188 rescues 1
+t 85 x 2749 y 6285 best 6188 rescues 1
+t 91 x 2772 y 6285 best 6188 rescues 1
+t 96 x 2772 y 6285 best 6188 rescues 1
+t 101 x 2795 y 6285 best 6188 rescues 1
+t 106 x 2819 y 6285 best 6188 rescues 1
+t 111 x 2861 y 6285 best 6188 rescues 1
+t 116 x 2850 y 6285 best 6188 rescues 1
+t 121 x 2850 y 6285 best 6188 rescues 1
+t 126 x 2850 y 6285 best 6188 rescues 1
+t 131 x 2839 y 6285 best 6116 rescues 1
+t 136 x 2694 y 6143 best 6103 rescues 1
+t 141 x 2846 y 6072 best 6057 rescues 1
+t 146 x 2811 y 6072 best 6057 rescues 1
+t 151 x 2811 y 6072 best 6042 rescues 1
+t 156 x 2811 y 6072 best 6042 rescues 1
+t 161 x 2774 y 5950 best 5950 rescues 1
+t 166 x 2695 y 6072 best 5919 rescues 1
+t 171 x 2719 y 6072 best 5919 rescues 1
+t 176 x 2742 y 6072 best 5919 rescues 1
+t 181 x 2776 y 6072 best 5919 rescues 1
+t 186 x 2787 y 6072 best 5919 rescues 1
+t 191 x 2787 y 6072 best 5919 rescues 1
+t 196 x 2822 y 6072 best 5919 rescues 1
+t 201 x 2822 y 6072 best 5919 rescues 1
+t 206 x 2822 y 6072 best 5919 rescues 1
+t 211 x 2822 y 6072 best 5919 rescues 1
+t 216 x 2824 y 6053 best 5919 rescues 1
+t 221 x 2808 y 6072 best 5919 rescues 1
+t 226 x 2896 y 6072 best 5906 rescues 1
+t 231 x 2796 y 6072 best 5906 rescues 1
+t 236 x 2796 y 6072 best 5906 rescues 1
+t 242 x 2796 y 6072 best 5906 rescues 1
+t 247 x 2701 y 6072 best 5906 rescues 1
+t 252 x 2711 y 6072 best 5906 rescues 1
+t 257 x 2711 y 6072 best 5906 rescues 1
+t 262 x 2746 y 6072 best 5906 rescues 1
+t 267 x 2757 y 6072 best 5906 rescues 1
+t 272 x 2780 y 6072 best 5906 rescues 1
+t 277 x 2822 y 6072 best 5906 rescues 1
+t 282 x 2899 y 6072 best 5906 rescues 1
+t 287 x 2899 y 6072 best 5906 rescues 1
+t 292 x 2828 y 6072 best 5906 rescues 1
+t 297 x 2804 y 6072 best 5906 rescues 1
+t 302 x 2720 y 6072 best 5906 rescues 1
+t 307 x 2730 y 6072 best 5906 rescues 1
+t 312 x 2754 y 6072 best 5906 rescues 1
+t 317 x 2754 y 6072 best 5906 rescues 1
+t 322 x 2777 y 6072 best 5906 rescues 1
+t 327 x 2812 y 6072 best 5906 rescues 1
+t 332 x 2812 y 6072 best 5906 rescues 1
+t 337 x 2812 y 6072 best 5906 rescues 1
+t 342 x 2812 y 6072 best 5906 rescues 1
+t 347 x 2812 y 6072 best 5906 rescues 1
+t 352 x 2817 y 6072 best 5906 rescues 1
+t 357 x 2721 y 6072 best 5906 rescues 1
+t 362 x 2745 y 6072 best 5906 rescues 1
+t 367 x 2745 y 6072 best 5906 rescues 1
+t 372 x 2768 y 6072 best 5906 rescues 1
+t 377 x 2803 y 6072 best 5906 rescues 1
+t 382 x 2803 y 6072 best 5906 rescues 1
+t 387 x 2887 y 6072 best 5906 rescues 1
+t 392 x 2810 y 6072 best 5906 rescues 1
+t 397 x 2808 y 6072 best 5906 rescues 1
+t 402 x 2808 y 6072 best 5906 rescues 1
+t 407 x 2724 y 6072 best 5906 rescues 1
+t 412 x 2747 y 6072 best 5906 rescues 1
+t 417 x 2770 y 6072 best 5906 rescues 1
+t 422 x 2770 y 6072 best 5906 rescues 1
+t 427 x 2794 y 6072 best 5906 rescues 1
+t 432 x 2817 y 6072 best 5906 rescues 1
+t 437 x 2912 y 6072 best 5906 rescues 1
+t 442 x 2815 y 6072 best 5906 rescues 1
+t 447 x 2815 y 6072 best 5906 rescues 1
+t 452 x 2815 y 6072 best 5906 rescues 1
+t 457 x 2712 y 6072 best 5906 rescues 1
+t 462 x 2735 y 6072 best 5906 rescues 1
+t 467 x 2758 y 6072 best 5906 rescues 1
+t 472 x 2769 y 6072 best 5906 rescues 1
+t 477 x 2803 y 6072 best 5906 rescues 1
+t 482 x 2803 y 6072 best 5906 rescues 1
+t 487 x 2815 y 6072 best 5906 rescues 1
+t 492 x 2815 y 6072 best 5906 rescues 1
+t 497 x 2731 y 6072 best 5906 rescues 1
+t 502 x 2731 y 6072 best 5906 rescues 1
+t 507 x 2741 y 6072 best 5906 rescues 1
+t 512 x 2784 y 6072 best 5906 rescues 1
+t 517 x 2807 y 6072 best 5906 rescues 1
+t 522 x 2902 y 6072 best 5906 rescues 1
+t 527 x 2802 y 6072 best 5906 rescues 1
+t 532 x 2794 y 6072 best 5906 rescues 1
+t 537 x 2794 y 6072 best 5906 rescues 1
+t 542 x 2709 y 6072 best 5906 rescues 1
+t 547 x 2744 y 6072 best 5906 rescues 1
+t 552 x 2755 y 6072 best 5906 rescues 1
+t 557 x 2757 y 6072 best 5906 rescues 1
+t 562 x 2778 y 6072 best 5906 rescues 1
+t 567 x 2801 y 6072 best 5906 rescues 1
+t 572 x 2889 y 5885 best 5862 rescues 1
+  FALL t 572.2-576.7 from (3180, 5845) to y 9986: 4141 px
+t 577 x 3177 y 9986 best 5845 rescues 1
+  jump in place t 577.8 y 9986 -> 5712 x 2807
+t 582 x 2787 y 5712 best 5712 rescues 2
+t 587 x 2702 y 5712 best 5682 rescues 2
+t 592 x 2713 y 5712 best 5682 rescues 2
+t 597 x 2736 y 5712 best 5682 rescues 2
+t 602 x 2747 y 5712 best 5682 rescues 2
+t 607 x 2747 y 5712 best 5682 rescues 2
+t 612 x 2757 y 5712 best 5682 rescues 2
+t 617 x 2781 y 5712 best 5682 rescues 2
+t 622 x 2781 y 5712 best 5682 rescues 2
+t 627 x 2781 y 5712 best 5682 rescues 2
+t 632 x 2781 y 5712 best 5682 rescues 2
+t 637 x 2858 y 5712 best 5682 rescues 2
+t 642 x 2797 y 5712 best 5682 rescues 2
+t 648 x 2797 y 5712 best 5682 rescues 2
+t 653 x 2720 y 5712 best 5682 rescues 2
+t 658 x 2731 y 5712 best 5682 rescues 2
+t 663 x 2731 y 5712 best 5682 rescues 2
+t 668 x 2754 y 5712 best 5682 rescues 2
+t 673 x 2777 y 5712 best 5682 rescues 2
+t 678 x 2777 y 5712 best 5682 rescues 2
+t 683 x 2777 y 5712 best 5682 rescues 2
+t 688 x 2916 y 5551 best 5547 rescues 2
+t 693 x 2772 y 5712 best 5547 rescues 2
+t 698 x 2667 y 5712 best 5528 rescues 2
+t 703 x 2691 y 5712 best 5528 rescues 2
+t 708 x 2691 y 5712 best 5528 rescues 2
+t 713 x 2714 y 5712 best 5528 rescues 2
+t 718 x 2725 y 5712 best 5528 rescues 2
+t 723 x 2735 y 5712 best 5528 rescues 2
+t 728 x 2759 y 5712 best 5528 rescues 2
+t 733 x 2782 y 5712 best 5528 rescues 2
+t 738 x 2782 y 5712 best 5528 rescues 2
+t 743 x 2774 y 5712 best 5528 rescues 2
+t 748 x 2649 y 5712 best 5528 rescues 2
+t 753 x 2649 y 5712 best 5528 rescues 2
+t 758 x 2673 y 5712 best 5528 rescues 2
+t 763 x 2707 y 5712 best 5528 rescues 2
+t 768 x 2749 y 5712 best 5528 rescues 2
+t 773 x 2773 y 5712 best 5528 rescues 2
+t 778 x 2897 y 5540 best 5528 rescues 2
+  FALL t 778.8-779.4 from (2938, 5712) to y 6072: 360 px
+t 783 x 2812 y 6072 best 5528 rescues 2
+t 788 x 2812 y 6072 best 5528 rescues 2
+t 793 x 2717 y 6072 best 5528 rescues 2
+t 798 x 2740 y 6072 best 5528 rescues 2
+t 804 x 2740 y 6072 best 5528 rescues 2
+t 809 x 2783 y 6072 best 5528 rescues 2
+t 814 x 2793 y 6072 best 5528 rescues 2
+t 819 x 2804 y 6072 best 5528 rescues 2
+t 824 x 2867 y 6072 best 5528 rescues 2
+t 829 x 2804 y 6072 best 5528 rescues 2
+t 834 x 2709 y 6072 best 5528 rescues 2
+t 839 x 2720 y 6072 best 5528 rescues 2
+t 844 x 2743 y 6072 best 5528 rescues 2
+t 849 x 2754 y 6072 best 5528 rescues 2
+t 854 x 2754 y 6072 best 5528 rescues 2
+t 859 x 2777 y 6072 best 5528 rescues 2
+t 864 x 2819 y 6072 best 5528 rescues 2
+t 869 x 2904 y 6072 best 5528 rescues 2
+t 874 x 2814 y 6072 best 5528 rescues 2
+t 879 x 2814 y 6072 best 5528 rescues 2
+t 884 x 2814 y 6072 best 5528 rescues 2
+t 889 x 3180 y 8035 best 5528 rescues 2
+  FALL t 886.6-891.2 from (3180, 5848) to y 9986: 4138 px
+  jump in place t 891.2 y 9986 -> 5316 x 2498
+t 894 x 2092 y 5009 best 4989 rescues 3
+t 899 x 1609 y 4705 best 4685 rescues 3
+t 904 x 844 y 4705 best 4685 rescues 3
+t 909 x 1169 y 4408 best 4388 rescues 3
+t 914 x 1180 y 4311 best 4311 rescues 3
+t 919 x 1188 y 4408 best 4195 rescues 3
+t 924 x 1188 y 4408 best 4195 rescues 3
+t 929 x 1444 y 4408 best 4195 rescues 3
+t 934 x 1447 y 4408 best 4195 rescues 3
+t 939 x 1232 y 4408 best 4195 rescues 3
+t 944 x 1186 y 4408 best 4195 rescues 3
+t 949 x 854 y 4404 best 4195 rescues 3
+t 955 x 1133 y 4408 best 4195 rescues 3
+t 960 x 1449 y 4408 best 4195 rescues 3
+  jump in place t 964.1 y 4408 -> 3745 x 1469
+t 965 x 1341 y 3691 best 3660 rescues 4
+  FALL t 964.4-965.0 from (1221, 3660) to y 4038: 378 px
+  FALL t 966.1-966.7 from (752, 3963) to y 4408: 445 px
+t 970 x 1292 y 4408 best 3660 rescues 4
+t 975 x 1292 y 4408 best 3660 rescues 4
+t 980 x 1288 y 4408 best 3660 rescues 4
+t 985 x 1096 y 4344 best 3660 rescues 4
+  jump in place t 988.4 y 4408 -> 3745 x 1659
+t 990 x 1991 y 3694 best 3660 rescues 5
+t 995 x 1590 y 3745 best 3594 rescues 5
+t 1000 x 1546 y 3745 best 3565 rescues 5
+t 1005 x 1979 y 3745 best 3565 rescues 5
+t 1010 x 2196 y 3623 best 3562 rescues 5
+t 1015 x 1760 y 3745 best 3562 rescues 5
+t 1020 x 1596 y 3745 best 3562 rescues 5
+t 1025 x 1789 y 3076 best 3076 rescues 6
+t 1030 x 1103 y 2916 best 2916 rescues 6
+t 1035 x 466 y 3016 best 2882 rescues 6
+t 1040 x 991 y 2680 best 2670 rescues 6
+t 1045 x 1762 y 2729 best 2579 rescues 6
+t 1050 x 2012 y 2436 best 2416 rescues 6
+t 1055 x 1301 y 2436 best 2295 rescues 6
+t 1060 x 757 y 2136 best 2116 rescues 6
+t 1065 x 604 y 2072 best 1899 rescues 6
+t 1070 x 362 y 2136 best 1899 rescues 6
+  FALL t 1072.0-1072.7 from (917, 1951) to y 2436: 485 px
+t 1075 x 518 y 1995 best 1899 rescues 6
+t 1080 x 764 y 1419 best 1419 rescues 7
+t 1085 x 917 y 1339 best 1135 rescues 7
+  FALL t 1087.5-1088.3 from (592, 1163) to y 1646: 483 px
+t 1090 x 771 y 1321 best 1135 rescues 7
+t 1095 x 1255 y 1339 best 1106 rescues 7
+  FALL t 1097.2-1097.9 from (583, 1178) to y 1646: 468 px
+t 1100 x 872 y 1339 best 1106 rescues 7
+t 1106 x 1070 y 1254 best 1106 rescues 7
+  FALL t 1108.7-1109.5 from (1370, 748) to y 1283: 535 px
+t 1111 x 1177 y 1268 best 748 rescues 8
+t 1116 x 1033 y 1122 best 748 rescues 8
+  jump in place t 1116.7 y 1268 -> 400 x 1287
+  FALL t 1117.1-1117.8 from (1007, 315) to y 700: 385 px
+  FALL t 1118.8-1120.1 from (421, 606) to y 1646: 1040 px
+t 1121 x 301 y 1646 best 315 rescues 9
+t 1126 x 20 y 5858 best 315 rescues 9
+  FALL t 1121.0-1130.0 from (20, 1590) to y 9986: 8396 px
+  jump in place t 1130.1 y 9986 -> 400 x 1477
+t 1131 x 1306 y 400 best 315 rescues 10
+  FALL t 1131.3-1132.0 from (947, 253) to y 700: 447 px
+  FALL t 1133.2-1134.6 from (338, 547) to y 1646: 1099 px
+t 1136 x 141 y 1805 best 253 rescues 10
+t 1141 x 20 y 6587 best 253 rescues 10
+  FALL t 1135.3-1144.4 from (20, 1590) to y 9986: 8396 px
+  jump in place t 1144.4 y 9986 -> 400 x 1667
+END 4-6 kid easy s8: end shrine time 1144 rescues 11 best 253
+EXIT 0

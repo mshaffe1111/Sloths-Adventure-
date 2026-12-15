@@ -1,0 +1,29 @@
+kid normal s4: end shrine time 339 rescues 6 lives 0 patch 11
+kid normal s5: end shrine time 231 rescues 5 lives 0 patch 11
+kid normal s6: end shrine time 372 rescues 8 lives 0 patch 11
+kid easy s4: end shrine time 254 rescues 5 lives 0 patch 11
+kid easy s5: end shrine time 400 rescues 9 lives 0 patch 11
+kid easy s6: end shrine time 412 rescues 8 lives 0 patch 11
+adult normal s4: end shrine time 231 rescues 8 lives 0 patch 11
+adult normal s5: end shrine time 244 rescues 7 lives 0 patch 11
+adult normal s6: end shrine time 397 rescues 11 lives 0 patch 11
+adult easy s4: end shrine time 182 rescues 6 lives 0 patch 11
+adult easy s5: end shrine time 202 rescues 6 lives 0 patch 11
+adult easy s6: end shrine time 329 rescues 10 lives 0 patch 11
+child normal s4: end shrine time 137 rescues 1 lives 0 patch 11
+child normal s5: end shrine time 336 rescues 3 lives 0 patch 11
+child normal s6: end shrine time 328 rescues 3 lives 0 patch 11
+child easy s4: end shrine time 345 rescues 3 lives 0 patch 11
+child easy s5: end shrine time 246 rescues 4 lives 0 patch 11
+child easy s6: end shrine time 326 rescues 2 lives 0 patch 11
+middle normal s4: end shrine time 187 rescues 1 lives 0 patch 11
+middle normal s5: end shrine time 217 rescues 0 lives 0 patch 11
+middle normal s6: end shrine time 179 rescues 0 lives 0 patch 11
+middle easy s4: end shrine time 148 rescues 1 lives 0 patch 11
+middle easy s5: end shrine time 195 rescues 1 lives 0 patch 11
+middle easy s6: end shrine time 209 rescues 0 lives 0 patch 11
+expert normal s4: end shrine time 110 rescues 1 lives 0 patch 11
+expert normal s5: end shrine time 175 rescues 0 lives 0 patch 11
+expert normal s6: end shrine time 171 rescues 0 lives 0 patch 11
+DONE
+EXIT 0

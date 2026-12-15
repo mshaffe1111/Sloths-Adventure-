@@ -1,0 +1,31 @@
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"upright","wall":510,"end":"shrine","g":501.6,"x":1632,"exitX":1670,"lost":[],"hits":1,"rescues":9,"rescueWhy":[{"t":68.7,"x":2487,"y":7261,"stuck":"{\"x\":2329,\"y\":7481,\"t\":48.7,\"dur\":20,\"what\":\"the puzzle \\\"pinwheel-lift\\\"\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":105.8,"x":2987,"y":9986,"stuck":"{\"x\":2787,\"y\":5426,\"t\":105.8,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":114.9,"x":2787,"y":5305,"stuck":"{\"x\":2787,\"y\":5316,\"t\":105.8,\"dur\":9.1,\"what\":\"the puzzle \\\"pinwheel-lift\\\"\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":382.6,"x":1391,"y":4408,"stuck":"{\"x\":1446,\"y\":4038,\"t\":382.6,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":399.4,"x":2251,"y":3745,"stuck":"{\"x\":1944,\"y\":3571,\"t\":399.4,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":453.8,"x":378,"y":2136,"stuck":"{\"x\":659,\"y\":1973,\"t\":453.8,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":460.9,"x":418,"y":2136,"stuck":"{\"x\":764,\"y\":1646,\"t\":460.9,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":478.9,"x":1072,"y":1242,"stuck":"{\"x\":1153,\"y\":1268,\"t\":467.8,\"dur\":11.1,\"what\":\"the puzzle \\\"pinwheel-lift\\\", a drop of 71 px ahead\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":499.4,"x":334,"y":2136,"stuck":"{\"x\":1290,\"y\":700,\"t\":499.4,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[128,128],"endText":"STAGE CLEARED! Stage 4-6 · Above the Mist Easy NEW MEDALS Combo king! A chain of 9 hits. Pokey surprised himself. TIME 8:21 SCORE 15,400 BEST New! PETALS 64/84 "}
+  SAID 2.5s x640: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3.5s x640: Dot+2One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 4.5s x850: Dot+3One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 5.6s x850: DotSlide your thumb up to climb.Skip tips
+  SAID 6.1s x986: Dot+2Slide your thumb up to climb.Skip tips
+  SAID 9.6s x1810: DotGusts blow on a beat. Watch the leaves.
+  SAID 10.2s x1917: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 10.7s x1977: DotGusts blow on a beat. Watch the leaves.
+  SAID 16.3s x2689: DotSlide your thumb to creep along.
+  SAID 22.9s x2086: DotSlide your thumb down to climb down.
+  SAID 37.1s x703: Dot+1Slide your thumb down to climb down.
+  SAID 39.7s x1032: DotFlick up to hop up or over.
+  SAID 46.3s x1979: DotA flag! Fall, and you start again here.
+  SAID 57.1s x2421: Dot+1A flag! Fall, and you start again here.
+  SAID 64.2s x2367: DotThis way, Pokey! Try over here.
+  SAID 73.4s x2285: DotThe lift needs winding. No wind in here.
+  SAID 77s x2931: DotThick mist! Stand still and it shows the ledges. Remember them.
+  SAID 105.1s x3180: DotBack on the ground! Follow the petals left to the trunk.
+  SAID 119s x2398: Dot+1Back on the ground! Follow the petals left to the trunk.
+  SAID 122s x2078: Dot+2Back on the ground! Follow the petals left to the trunk.
+  SAID 127.1s x2055: DotShh! One's waking. Lift your thumb and freeze.
+  SAID 128.1s x2055: Dot+1Shh! One's waking. Lift your thumb and freeze.
+  SAID 133.8s x2032: DotShh! One's waking. Lift your thumb and freeze.
+  SAID 374s x695: DotOuch! Lift your thumb before the shadow.
+  SAID 375.5s x904: Dot+1Ouch! Lift your thumb before the shadow.
+  SAID 376s x818: Dot+2Ouch! Lift your thumb before the shadow.
+  SAID 380.6s x1405: DotHurt? Grab a heart to heal.
+  SAID 381.1s x1267: Dot+1Hurt? Grab a heart to heal.
+  SAID 501.1s x1539: DotReach the shrine to finish the stage.
+EXIT 0

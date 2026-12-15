@@ -1,0 +1,21 @@
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"upright","wall":329,"end":"shrine","g":321.3,"x":1638,"exitX":1670,"lost":[],"hits":0,"rescues":5,"rescueWhy":[{"t":68.7,"x":2487,"y":7261,"stuck":"{\"x\":2329,\"y\":7481,\"t\":48.7,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":166.3,"x":1433,"y":4408,"stuck":"{\"x\":1400,\"y\":4038,\"t\":166.3,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":197.2,"x":2308,"y":3745,"stuck":"{\"x\":1944,\"y\":3571,\"t\":197.2,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":266.3,"x":338,"y":2136,"stuck":"{\"x\":659,\"y\":1949,\"t\":266.3,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":314.4,"x":1193,"y":1268,"stuck":"{\"x\":979,\"y\":1008,\"t\":314.4,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[128,128],"endText":"STAGE CLEARED! Stage 4-6 · Above the Mist Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 5:21 SCORE 18,350 BEST New! PETALS 71/84 "}
+  SAID 3.1s x640: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3.6s x640: Dot+2One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 4.6s x850: Dot+3One of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 5.1s x850: DotSlide your thumb up to climb.Skip tips
+  SAID 5.6s x850: Dot+3Slide your thumb up to climb.Skip tips
+  SAID 10.7s x1977: DotThe lift needs winding. No wind in here.
+  SAID 11.2s x2037: Dot+1The lift needs winding. No wind in here.
+  SAID 16.3s x2689: DotSlide your thumb to creep along.
+  SAID 22.9s x2095: DotSlide your thumb down to climb down.
+  SAID 37.2s x703: Dot+1Slide your thumb down to climb down.
+  SAID 39.7s x1032: DotFlick up to hop up or over.
+  SAID 46.4s x1979: DotA flag! Fall, and you start again here.
+  SAID 57s x2403: Dot+1A flag! Fall, and you start again here.
+  SAID 64.2s x2367: DotThis way, Pokey! Try over here.
+  SAID 77s x2940: DotThick mist! Stand still and it shows the ledges. Remember them.
+  SAID 112.2s x1246: DotWhoa! Lift your thumb while they look.
+  SAID 112.7s x1211: Dot+1Whoa! Lift your thumb while they look.
+  SAID 124.5s x717: DotWhoa! Lift your thumb while they look.
+  SAID 320.3s x1491: DotReach the shrine to finish the stage.
+EXIT 0

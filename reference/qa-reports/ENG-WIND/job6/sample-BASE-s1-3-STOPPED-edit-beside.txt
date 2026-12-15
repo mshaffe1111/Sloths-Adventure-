@@ -1,0 +1,29 @@
+kid normal s1: end time time 1200 rescues 2 lives 0 patch 00
+kid normal s2: end time time 1200 rescues 5 lives 0 patch 00
+kid normal s3: end time time 1200 rescues 1 lives 0 patch 00
+kid easy s1: end time time 1200 rescues 1 lives 0 patch 00
+kid easy s2: end time time 1200 rescues 5 lives 0 patch 00
+kid easy s3: end time time 1200 rescues 1 lives 0 patch 00
+adult normal s1: end time time 1200 rescues 4 lives 0 patch 00
+adult normal s2: end time time 1200 rescues 6 lives 0 patch 00
+adult normal s3: end time time 1200 rescues 3 lives 0 patch 00
+adult easy s1: end time time 1200 rescues 2 lives 0 patch 00
+adult easy s2: end shrine time 848 rescues 10 lives 0 patch 00
+adult easy s3: end time time 1200 rescues 4 lives 0 patch 00
+child normal s1: end time time 1200 rescues 3 lives 0 patch 00
+child normal s2: end time time 1200 rescues 3 lives 0 patch 00
+child normal s3: end time time 1200 rescues 2 lives 0 patch 00
+child easy s1: end shrine time 839 rescues 2 lives 0 patch 00
+child easy s2: end shrine time 996 rescues 2 lives 0 patch 00
+child easy s3: end time time 1200 rescues 4 lives 0 patch 00
+middle normal s1: end time time 1200 rescues 1 lives 3 patch 00
+middle normal s2: end time time 1200 rescues 0 lives 0 patch 00
+middle normal s3: end shrine time 877 rescues 2 lives 2 patch 00
+middle easy s1: end shrine time 375 rescues 1 lives 0 patch 00
+middle easy s2: end shrine time 661 rescues 0 lives 0 patch 00
+middle easy s3: end shrine time 396 rescues 0 lives 0 patch 00
+expert normal s1: end time time 1200 rescues 1 lives 2 patch 00
+expert normal s2: end time time 1200 rescues 0 lives 0 patch 00
+expert normal s3: end time time 1200 rescues 0 lives 1 patch 00
+DONE
+EXIT 0
