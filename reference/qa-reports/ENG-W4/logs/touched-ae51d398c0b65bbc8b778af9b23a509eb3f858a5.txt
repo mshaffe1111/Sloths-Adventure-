@@ -1,0 +1,602 @@
+# touched ae51d398c0b65bbc8b778af9b23a509eb3f858a5 base b0b5e36132a3d123bbfa587b2f9a8da03d11b8d8
+# file src/components/ctestSurvey.test.ts
+# file src/components/keepAwake.test.ts
+# file src/components/skillCardRibbon.test.ts
+# file src/game/art/invDress.test.ts
+# file src/game/art/inventory.test.ts
+# file src/game/artCutin.test.ts
+# file src/game/artDress.test.ts
+# file src/game/ascentFair.test.ts
+# file src/game/audioDeadPaths.test.ts
+# file src/game/audioFocus.test.ts
+# file src/game/audioScreen.test.ts
+# file src/game/audioStoryStorm.test.ts
+# file src/game/bankCull.test.ts
+# file src/game/barRows.test.ts
+# file src/game/beadCamera.test.ts
+# file src/game/beadCheck.test.ts
+# file src/game/beadHall.test.ts
+# file src/game/bossAI.test.ts
+# file src/game/boughSpans.test.ts
+# file src/game/buildAhead.test.ts
+# file src/game/camRepick.test.ts
+# file src/game/cameraBounce.test.ts
+# file src/game/cameraFollow.test.ts
+# file src/game/cameraLead.test.ts
+# file src/game/cameraTurn.test.ts
+# file src/game/cameraWall.test.ts
+# file src/game/castFreeze.test.ts
+# file src/game/chaseCamera.test.ts
+# file src/game/chaseFixtureStage.test.ts
+# file src/game/chasePiece.test.ts
+# file src/game/chaseTip.test.ts
+# file src/game/chunkGate.test.ts
+# file src/game/clawPitch.test.ts
+# file src/game/climbDownLesson.test.ts
+# file src/game/climbTime.test.ts
+# file src/game/climbTop.test.ts
+# file src/game/ctestCoach.test.ts
+# file src/game/ctestCourseGone.test.ts
+# file src/game/dangerRim.test.ts
+# file src/game/deepRiverLid.test.ts
+# file src/game/dipWayOut.test.ts
+# file src/game/directLevel32.test.ts
+# file src/game/directLevel33.test.ts
+# file src/game/directLevel34.test.ts
+# file src/game/directLevel35.test.ts
+# file src/game/directLevel36.test.ts
+# file src/game/directLevel37.test.ts
+# file src/game/directLevel38.test.ts
+# file src/game/directLevel39.test.ts
+# file src/game/dotCoachMarked.test.ts
+# file src/game/dotFlightStage.test.ts
+# file src/game/dotLamp.test.ts
+# file src/game/dotLight.test.ts
+# file src/game/dotLightClock.test.ts
+# file src/game/dotLightRung.test.ts
+# file src/game/dotOnTimeEngine.test.ts
+# file src/game/dotShow.test.ts
+# file src/game/dotStuckHelp.test.ts
+# file src/game/dotTeach.test.ts
+# file src/game/dotTips.test.ts
+# file src/game/dressLookalike.test.ts
+# file src/game/drumDouble.test.ts
+# file src/game/drumEngine.test.ts
+# file src/game/eagleGlance.test.ts
+# file src/game/easyMode.test.ts
+# file src/game/eyes.test.ts
+# file src/game/fallsBots.test.ts
+# file src/game/featherRow.test.ts
+# file src/game/feelPairRoom.test.ts
+# file src/game/fernBots.test.ts
+# file src/game/fernLamp.test.ts
+# file src/game/fernPiece.test.ts
+# file src/game/findWords.test.ts
+# file src/game/finds.test.ts
+# file src/game/findsPlaced.test.ts
+# file src/game/firstTimerBot.test.ts
+# file src/game/flagSpan.test.ts
+# file src/game/flightSetting.test.ts
+# file src/game/flowerReach.test.ts
+# file src/game/footing.test.ts
+# file src/game/forgive.test.ts
+# file src/game/friendsCamera.test.ts
+# file src/game/friendsRow.test.ts
+# file src/game/frogLine.test.ts
+# file src/game/gaitDark.test.ts
+# file src/game/gaitFollowCam.test.ts
+# file src/game/gaitKeep.test.ts
+# file src/game/gaitNose.test.ts
+# file src/game/gaitRest.test.ts
+# file src/game/gaitRow.test.ts
+# file src/game/gaitTime.test.ts
+# file src/game/gen2/askRefusal.test.ts
+# file src/game/gen2/bargeRow.test.ts
+# file src/game/gen2/block.test.ts
+# file src/game/gen2/bounceAlone.test.ts
+# file src/game/gen2/brickSlots.test.ts
+# file src/game/gen2/briefPick.test.ts
+# file src/game/gen2/briefPickups.test.ts
+# file src/game/gen2/briefPits.test.ts
+# file src/game/gen2/builtOnArcs.test.ts
+# file src/game/gen2/catchStyles.test.ts
+# file src/game/gen2/chainMount.test.ts
+# file src/game/gen2/chaseLay.test.ts
+# file src/game/gen2/climbHoles.test.ts
+# file src/game/gen2/columnDressLay.test.ts
+# file src/game/gen2/comboNeeds.test.ts
+# file src/game/gen2/countSet.test.ts
+# file src/game/gen2/creak.test.ts
+# file src/game/gen2/curate.test.ts
+# file src/game/gen2/dark.test.ts
+# file src/game/gen2/darkBots.test.ts
+# file src/game/gen2/darkHarness.test.ts
+# file src/game/gen2/dealLetters.test.ts
+# file src/game/gen2/designedCage.test.ts
+# file src/game/gen2/doubleTaught.test.ts
+# file src/game/gen2/dyPx.test.ts
+# file src/game/gen2/easyRouted.test.ts
+# file src/game/gen2/easyTwin.test.ts
+# file src/game/gen2/entryJoin.test.ts
+# file src/game/gen2/feel.test.ts
+# file src/game/gen2/findSpot.test.ts
+# file src/game/gen2/firstMet.test.ts
+# file src/game/gen2/flagClear.test.ts
+# file src/game/gen2/flags11.test.ts
+# file src/game/gen2/floodLay.test.ts
+# file src/game/gen2/floorRoll.test.ts
+# file src/game/gen2/flown12.test.ts
+# file src/game/gen2/game.test.ts
+# file src/game/gen2/gapPx.test.ts
+# file src/game/gen2/gen2Pits.test.ts
+# file src/game/gen2/generality.test.ts
+# file src/game/gen2/glowStops.test.ts
+# file src/game/gen2/graph.test.ts
+# file src/game/gen2/hazardAsks.test.ts
+# file src/game/gen2/hopRocks.test.ts
+# file src/game/gen2/hudRoute.test.ts
+# file src/game/gen2/hurtFloor.test.ts
+# file src/game/gen2/judgedDrop.test.ts
+# file src/game/gen2/judgedTable.test.ts
+# file src/game/gen2/landingRepair.test.ts
+# file src/game/gen2/legs.test.ts
+# file src/game/gen2/legsHome.test.ts
+# file src/game/gen2/legsLay.test.ts
+# file src/game/gen2/length.test.ts
+# file src/game/gen2/lianaRiver.test.ts
+# file src/game/gen2/listedWheelSheet.test.ts
+# file src/game/gen2/lureBots.test.ts
+# file src/game/gen2/lureLay.test.ts
+# file src/game/gen2/lureRow.test.ts
+# file src/game/gen2/mirror.test.ts
+# file src/game/gen2/moonBots.test.ts
+# file src/game/gen2/moonLay.test.ts
+# file src/game/gen2/nodeAsks.test.ts
+# file src/game/gen2/nodeClock.test.ts
+# file src/game/gen2/nodeDials.test.ts
+# file src/game/gen2/nodeMix.test.ts
+# file src/game/gen2/noiseRow.test.ts
+# file src/game/gen2/oneMargin.test.ts
+# file src/game/gen2/pacerLay.test.ts
+# file src/game/gen2/padSection.test.ts
+# file src/game/gen2/petalArcs.test.ts
+# file src/game/gen2/petalGoalTopUp.test.ts
+# file src/game/gen2/pipeline.test.ts
+# file src/game/gen2/pitJoin.test.ts
+# file src/game/gen2/pitJoinWall.test.ts
+# file src/game/gen2/postLay.test.ts
+# file src/game/gen2/postedGuard.test.ts
+# file src/game/gen2/promises11.test.ts
+# file src/game/gen2/proven.test.ts
+# file src/game/gen2/refuseNotThrow.test.ts
+# file src/game/gen2/required.test.ts
+# file src/game/gen2/rideLay.test.ts
+# file src/game/gen2/riverLeft.test.ts
+# file src/game/gen2/riverSection.test.ts
+# file src/game/gen2/rollLay.test.ts
+# file src/game/gen2/rolledFlags.test.ts
+# file src/game/gen2/rootBots.test.ts
+# file src/game/gen2/rootLay.test.ts
+# file src/game/gen2/rootRow.test.ts
+# file src/game/gen2/seedFind.test.ts
+# file src/game/gen2/seedList.test.ts
+# file src/game/gen2/seedListChunk.test.ts
+# file src/game/gen2/seedListLoad.test.ts
+# file src/game/gen2/seeds.test.ts
+# file src/game/gen2/snapRow.test.ts
+# file src/game/gen2/softDip.test.ts
+# file src/game/gen2/softFalls11.test.ts
+# file src/game/gen2/sporeBots.test.ts
+# file src/game/gen2/stage11gen2.test.ts
+# file src/game/gen2/standIn31.test.ts
+# file src/game/gen2/stillFork.test.ts
+# file src/game/gen2/stillLay.test.ts
+# file src/game/gen2/teachSpoken.test.ts
+# file src/game/gen2/teachTips.test.ts
+# file src/game/gen2/tempo.test.ts
+# file src/game/gen2/tempoToy.test.ts
+# file src/game/gen2/tips.test.ts
+# file src/game/gen2/tower.test.ts
+# file src/game/gen2/towerBand.test.ts
+# file src/game/gen2/towerBedEnds.test.ts
+# file src/game/gen2/towerBeds.test.ts
+# file src/game/gen2/towerBots.test.ts
+# file src/game/gen2/towerCatchWater.test.ts
+# file src/game/gen2/towerCrack.test.ts
+# file src/game/gen2/towerDrop.test.ts
+# file src/game/gen2/towerFoot.test.ts
+# file src/game/gen2/towerMend.test.ts
+# file src/game/gen2/towerWallNormal.test.ts
+# file src/game/gen2/towerWallOn.test.ts
+# file src/game/gen2/towerWaterReads.test.ts
+# file src/game/gen2/v19.test.ts
+# file src/game/gen2/variety.test.ts
+# file src/game/gen2/verdicts.test.ts
+# file src/game/gen2/versionRelay.test.ts
+# file src/game/gen2/w2Cast.test.ts
+# file src/game/gen2/w3HazardAsks.test.ts
+# file src/game/gen2/w5Arena.test.ts
+# file src/game/gen2/w6Game.test.ts
+# file src/game/gen2/w6Rooms.test.ts
+# file src/game/gen2/w6Swim.test.ts
+# file src/game/gen2/w6Swing.test.ts
+# file src/game/gen2/w6SwingRoute.test.ts
+# file src/game/gen2/w7Game.test.ts
+# file src/game/gen2/w7Rooms.test.ts
+# file src/game/gen2/w7Swing.test.ts
+# file src/game/gen2/w7SwingRoute.test.ts
+# file src/game/gen2/w8Game.test.ts
+# file src/game/gen2/w8Heart.test.ts
+# file src/game/gen2/w8Rooms.test.ts
+# file src/game/gen2/w8Swing.test.ts
+# file src/game/gen2/walkedPath.test.ts
+# file src/game/gen2/waterWarnRouted.test.ts
+# file src/game/gen2/wheel.test.ts
+# file src/game/gen2/worldVerdicts.test.ts
+# file src/game/gen2/worlds/w1.relay.test.ts
+# file src/game/gen2/worlds/w1.test.ts
+# file src/game/gen2/worlds/w1Arc14.test.ts
+# file src/game/gen2/worlds/w1Arc15.test.ts
+# file src/game/gen2/worlds/w1Arc16.test.ts
+# file src/game/gen2/worlds/w1Arc17.test.ts
+# file src/game/gen2/worlds/w1Arc18.test.ts
+# file src/game/gen2/worlds/w1Arc19.test.ts
+# file src/game/gen2/worlds/w1Chain.test.ts
+# file src/game/gen2/worlds/w1ForwardEnd.test.ts
+# file src/game/gen2/worlds/w1Swing.test.ts
+# file src/game/gen2/worlds/w2.test.ts
+# file src/game/gen2/worlds/w2Arc21.test.ts
+# file src/game/gen2/worlds/w2Arc22.test.ts
+# file src/game/gen2/worlds/w2Arc23.test.ts
+# file src/game/gen2/worlds/w2Arc24.test.ts
+# file src/game/gen2/worlds/w2Arc25.test.ts
+# file src/game/gen2/worlds/w2Arc26.test.ts
+# file src/game/gen2/worlds/w2Arc27.test.ts
+# file src/game/gen2/worlds/w2Arc29.test.ts
+# file src/game/gen2/worlds/w2DryGap.test.ts
+# file src/game/gen2/worlds/w3.test.ts
+# file src/game/gen2/worlds/w3Dark31.test.ts
+# file src/game/gen2/worlds/w3HurtShelf.test.ts
+# file src/game/gen2/worlds/w3Level.test.ts
+# file src/game/gen2/worlds/w3LevelBricks.test.ts
+# file src/game/gen2/worlds/w3Lure.test.ts
+# file src/game/gen2/worlds/w3Noise.test.ts
+# file src/game/gen2/worlds/w3Puff31.test.ts
+# file src/game/gen2/worlds/w3Root.test.ts
+# file src/game/gen2/worlds/w3Shelves.test.ts
+# file src/game/gen2/worlds/w3Sig31.test.ts
+# file src/game/gen2/worlds/w3Sig31t.test.ts
+# file src/game/gen2/worlds/w3Sig31v.test.ts
+# file src/game/gen2/worlds/w3Sig31w.test.ts
+# file src/game/gen2/worlds/w3StartDecor.test.ts
+# file src/game/gen2/worlds/w3Teach31.test.ts
+# file src/game/gen2/worlds/w3Teach32.test.ts
+# file src/game/gen2/worlds/w3ThornGaps31.test.ts
+# file src/game/gen2/worlds/w3Thorns.test.ts
+# file src/game/gen2/worlds/w3Tower.test.ts
+# file src/game/gen2/worlds/w5.test.ts
+# file src/game/gen2/worlds/w6.test.ts
+# file src/game/gen2/worlds/w7.test.ts
+# file src/game/gen2/worlds/w8.test.ts
+# file src/game/gen2/worlds/w8Fair.test.ts
+# file src/game/gen2/yield.test.ts
+# file src/game/ghostPress.test.ts
+# file src/game/giantBoss.test.ts
+# file src/game/glideStages.test.ts
+# file src/game/goalDone.test.ts
+# file src/game/goalsEasy.test.ts
+# file src/game/goalsGathers.test.ts
+# file src/game/gorgeArt.test.ts
+# file src/game/groundSeams.test.ts
+# file src/game/groundStack.test.ts
+# file src/game/groundwork.test.ts
+# file src/game/gustRow.test.ts
+# file src/game/harpy.test.ts
+# file src/game/helpOfferCard.test.ts
+# file src/game/helpRungFlight.test.ts
+# file src/game/hornRow.test.ts
+# file src/game/hum.test.ts
+# file src/game/humArt.test.ts
+# file src/game/humJoin.test.ts
+# file src/game/humMusic.test.ts
+# file src/game/humPoint.test.ts
+# file src/game/humReplay.test.ts
+# file src/game/humSound.test.ts
+# file src/game/hunted.test.ts
+# file src/game/hush.test.ts
+# file src/game/jumpTrails.test.ts
+# file src/game/layoutMemory.test.ts
+# file src/game/lead.test.ts
+# file src/game/leafRow.test.ts
+# file src/game/ledgeSteady.test.ts
+# file src/game/lessonResume.test.ts
+# file src/game/letGoCue.test.ts
+# file src/game/levelCheckRoof.test.ts
+# file src/game/levelWalls.test.ts
+# file src/game/levels.test.ts
+# file src/game/liftRide.test.ts
+# file src/game/lipWalkOff.test.ts
+# file src/game/logKnock.test.ts
+# file src/game/loopSay.test.ts
+# file src/game/loopToy.test.ts
+# file src/game/lostWatch.test.ts
+# file src/game/medalStats.test.ts
+# file src/game/meecaStage.test.ts
+# file src/game/mixer/propSupport.test.ts
+# file src/game/mixer/stumps.test.ts
+# file src/game/mixer/support.test.ts
+# file src/game/modeKeptByRun.test.ts
+# file src/game/movesJournal.test.ts
+# file src/game/pacerBehindBanks.test.ts
+# file src/game/pangolinLane.test.ts
+# file src/game/passLines.test.ts
+# file src/game/pauseWhileLoading.test.ts
+# file src/game/pebbleRow.test.ts
+# file src/game/perchBody.test.ts
+# file src/game/perchFooting.test.ts
+# file src/game/perchVine.test.ts
+# file src/game/petalFill.test.ts
+# file src/game/petals.test.ts
+# file src/game/phraseCheck.test.ts
+# file src/game/pickups.test.ts
+# file src/game/pieceHook.test.ts
+# file src/game/pitPocket.test.ts
+# file src/game/plainWalk.test.ts
+# file src/game/platformPlan.test.ts
+# file src/game/playerText.test.ts
+# file src/game/pupCarry.test.ts
+# file src/game/puzzleCamera.test.ts
+# file src/game/puzzleCheck.test.ts
+# file src/game/puzzleGateWall.test.ts
+# file src/game/puzzleKit2.test.ts
+# file src/game/qaW123.test.ts
+# file src/game/quotaReach.test.ts
+# file src/game/raceEnd.test.ts
+# file src/game/railFlight.test.ts
+# file src/game/railHunter.test.ts
+# file src/game/reachMemo.test.ts
+# file src/game/realPlay.test.ts
+# file src/game/recipes.test.ts
+# file src/game/recorderMoments.test.ts
+# file src/game/requiredMove.test.ts
+# file src/game/ringKillsCounted.test.ts
+# file src/game/river.test.ts
+# file src/game/riverDoor.test.ts
+# file src/game/riverRaft.test.ts
+# file src/game/rockClimb.test.ts
+# file src/game/rockLooks.test.ts
+# file src/game/rollGuard.test.ts
+# file src/game/rolling.test.ts
+# file src/game/runnerLiana.test.ts
+# file src/game/safeRiverPreload.test.ts
+# file src/game/safeStart.test.ts
+# file src/game/sectionTrack.test.ts
+# file src/game/settingDials.test.ts
+# file src/game/shaftHall.test.ts
+# file src/game/sheetWarm.test.ts
+# file src/game/skills.test.ts
+# file src/game/snakeCam.test.ts
+# file src/game/softFall11.test.ts
+# file src/game/sovereign.test.ts
+# file src/game/sovereignEngine.test.ts
+# file src/game/sprayRow.test.ts
+# file src/game/spriteSheets.test.ts
+# file src/game/stage11.test.ts
+# file src/game/stage19.test.ts
+# file src/game/stageManifest.test.ts
+# file src/game/stagePanel.test.ts
+# file src/game/stagePlanGoals.test.ts
+# file src/game/stageQuality.test.ts
+# file src/game/stageSheets.test.ts
+# file src/game/stageStart.test.ts
+# file src/game/story.test.ts
+# file src/game/storyChecks.test.ts
+# file src/game/storyDirect.test.ts
+# file src/game/storyNoTwice.test.ts
+# file src/game/storyStyle.test.ts
+# file src/game/storyTip.test.ts
+# file src/game/swingCam.test.ts
+# file src/game/swingClearance.test.ts
+# file src/game/tempoResume.test.ts
+# file src/game/thread.test.ts
+# file src/game/tipBand.test.ts
+# file src/game/towerGround.test.ts
+# file src/game/vineField.test.ts
+# file src/game/vineSelfSwing.test.ts
+# file src/game/vineSnake.test.ts
+# file src/game/w1Clue.test.ts
+# file src/game/w1CutArt.test.ts
+# file src/game/w1NewArt.test.ts
+# file src/game/w1Overhang.test.ts
+# file src/game/w1Pits.test.ts
+# file src/game/w2Puzzles.test.ts
+# file src/game/w2Stages.test.ts
+# file src/game/w3Puzzles.test.ts
+# file src/game/w3Stages.test.ts
+# file src/game/w4Catch.test.ts
+# file src/game/w4FallsSeam.test.ts
+# file src/game/w4GritFrames.test.ts
+# file src/game/w4LongDrop.test.ts
+# file src/game/w4Normal.test.ts
+# file src/game/w4Puzzles.test.ts
+# file src/game/w4RealReach.test.ts
+# file src/game/w4Runtime.test.ts
+# file src/game/w4Stage43.test.ts
+# file src/game/w4Stage44.test.ts
+# file src/game/w4Stage45.test.ts
+# file src/game/w4Stage46.test.ts
+# file src/game/w4Stage48.test.ts
+# file src/game/w4Stage49.test.ts
+# file src/game/w4Stages.test.ts
+# file src/game/w4Water.test.ts
+# file src/game/w5Fair.test.ts
+# file src/game/w5Lips.test.ts
+# file src/game/w5Order.test.ts
+# file src/game/w5Play.test.ts
+# file src/game/w5QA5.test.ts
+# file src/game/w5QA6.test.ts
+# file src/game/w5RealReach.test.ts
+# file src/game/w5SpiderView.test.ts
+# file src/game/w5Stage54.test.ts
+# file src/game/w5Stage55.test.ts
+# file src/game/w5Stages.test.ts
+# file src/game/w5Sway.test.ts
+# file src/game/w5Teach.test.ts
+# file src/game/w6Stages.test.ts
+# file src/game/w6WheelArt.test.ts
+# file src/game/walkUnder.test.ts
+# file src/game/walkUnderSlot.test.ts
+# file src/game/wantCalmHome.test.ts
+# file src/game/wantCamera.test.ts
+# file src/game/wantLines.test.ts
+# file src/game/wantRow.test.ts
+# file src/game/wantTime.test.ts
+# file src/game/wantTries.test.ts
+# file src/game/watcher.test.ts
+# file src/game/whatsNew.test.ts
+# file src/game/writtenKeys.test.ts
+# file src/game/zones.test.ts
+# file tools/difficulty/lianaChannel.test.ts
+# file tools/difficulty/score.test.ts
+# file tools/difficulty/wheelChannel.test.ts
+# file tools/engine/finishProbe.test.ts
+# file tools/engine/library.test.ts
+# file tools/engine/library13.test.ts
+# file tools/engine/libstage.test.ts
+# file tools/engine/paintFall.test.ts
+# file tools/engine/paintcheck.test.ts
+# file tools/engine/registrycheck.test.ts
+# file tools/engine/seedlist.test.ts
+# file tools/engine/sideWall.test.ts
+# file tools/engine/storyTipScan.test.ts
+# file tools/engine/teachFirstScan.test.ts
+# file tools/inspect/barBots.test.ts
+# file tools/inspect/boaBots.test.ts
+# file tools/inspect/cageBot.test.ts
+# file tools/inspect/castBots.test.ts
+# file tools/inspect/chaseBots.test.ts
+# file tools/inspect/clip.test.ts
+# file tools/inspect/clockRide.test.ts
+# file tools/inspect/firsttimer.test.ts
+# file tools/inspect/gaitBare.test.ts
+# file tools/inspect/gaitBots.test.ts
+# file tools/inspect/gaitLearn.test.ts
+# file tools/inspect/hopJudged.test.ts
+# file tools/inspect/letGoBeat.test.ts
+# file tools/inspect/lianaRide.test.ts
+# file tools/inspect/lineBot.test.ts
+# file tools/inspect/pacerRespawn.test.ts
+# file tools/inspect/padRide.test.ts
+# file tools/inspect/pitClimb.test.ts
+# file tools/inspect/plainBots.test.ts
+# file tools/inspect/rescueWait.test.ts
+# file tools/inspect/riverRide.test.ts
+# file tools/inspect/routeWalls.test.ts
+# file tools/inspect/rowWheels.test.ts
+# file tools/inspect/snapRide.test.ts
+# file tools/inspect/snapperBonk.test.ts
+# file tools/inspect/snapperTaught.test.ts
+# file tools/inspect/tierBots.test.ts
+# file tools/inspect/travelBots.test.ts
+# file tools/inspect/wheelBoard.test.ts
+# file tools/inspect/wheelRide.test.ts
+# file tools/inspect/wheelStepOff.test.ts
+# file tools/validate/validate.test.ts
+# file tools/validate/world1.test.ts
+TAP version 13
+# Subtest: ctest survey: every World 1 section has plain words (or is marked walking-only), and the table names no section that is gone
+ok 1 - ctest survey: every World 1 section has plain words (or is marked walking-only), and the table names no section that is gone
+  ---
+  duration_ms: 1.441206
+  type: 'test'
+  ...
+# Subtest: ctest survey: the words are plain (no ids, no codes) and short enough for one chip
+ok 2 - ctest survey: the words are plain (no ids, no codes) and short enough for one chip
+  ---
+  duration_ms: 0.222124
+  type: 'test'
+  ...
+# Subtest: ctest survey: a run's stretches become its choices in order, each once; unknown gen2 ids never show; the old course passes through
+ok 3 - ctest survey: a run's stretches become its choices in order, each once; unknown gen2 ids never show; the old course passes through
+  ---
+  duration_ms: 0.28761
+  type: 'test'
+  ...
+# Subtest: ctest survey: real gen2 1-1 runs (proven seeds, both settings) list at least four of their own stretches, all in plain words
+ok 4 - ctest survey: real gen2 1-1 runs (proven seeds, both settings) list at least four of their own stretches, all in plain words
+  ---
+  duration_ms: 583.908478
+  type: 'test'
+  ...
+# Subtest: ctest survey: only what the log cannot tell, the three required first, no hand, held or age
+ok 5 - ctest survey: only what the log cannot tell, the three required first, no hand, held or age
+  ---
+  duration_ms: 0.492375
+  type: 'test'
+  ...
+# Subtest: ctest survey: Send waits for the three required answers, and only those
+ok 6 - ctest survey: Send waits for the three required answers, and only those
+  ---
+  duration_ms: 0.112942
+  type: 'test'
+  ...
+# Subtest: ctest survey: the front page shows the moves of the stage picked (every World 1 stage has a page; 1-5's creaky limbs, 1-4's climb and 1-3's traps kept), each a real pose of Pokey's sheet
+ok 7 - ctest survey: the front page shows the moves of the stage picked (every World 1 stage has a page; 1-5's creaky limbs, 1-4's climb and 1-3's traps kept), each a real pose of Pokey's sheet
+  ---
+  duration_ms: 1.013704
+  type: 'test'
+  ...
+# Subtest: ctest survey: the row keeps the old keys in their old shape, adds the new ones, and leaves a skipped one out
+ok 8 - ctest survey: the row keeps the old keys in their old shape, adds the new ones, and leaves a skipped one out
+  ---
+  duration_ms: 0.23727
+  type: 'test'
+  ...
+# Subtest: the notes hold 600 (looked wrong) and 1000 (anything else) characters, cut there, and a fullest row still fits a sheet cell
+ok 9 - the notes hold 600 (looked wrong) and 1000 (anything else) characters, cut there, and a fullest row still fits a sheet cell
+  ---
+  duration_ms: 0.809262
+  type: 'test'
+  ...
+# Subtest: a key typed into a text box is the text, never the game (the notes ate P, R and Space: Matt 11-06)
+ok 10 - a key typed into a text box is the text, never the game (the notes ate P, R and Space: Matt 11-06)
+  ---
+  duration_ms: 436.283427
+  type: 'test'
+  ...
+# Subtest: 1-3's chips are the story keeper's words (11-12; trimmed to six, KEEPER-PICK 11-21: the awake snakes one chip, the punch one chip)
+ok 11 - 1-3's chips are the story keeper's words (11-12; trimmed to six, KEEPER-PICK 11-21: the awake snakes one chip, the punch one chip)
+  ---
+  duration_ms: 0.522832
+  type: 'test'
+  ...
+# Subtest: C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+ok 12 - C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+  ---
+  duration_ms: 0.630223
+  type: 'test'
+  ...
+# Subtest: C-12: App.tsx keeps the screen on by that rule
+ok 13 - C-12: App.tsx keeps the screen on by that rule
+  ---
+  duration_ms: 0.477631
+  type: 'test'
+  ...
+# Subtest: C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+ok 14 - C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+  ---
+  duration_ms: 357.593284
+  type: 'test'
+  ...
+# Subtest: every skill card heads with the result cards' one ribbon, ClrRibbon: a single carved-log h2, nothing drawn beside it
+ok 15 - every skill card heads with the result cards' one ribbon, ClrRibbon: a single carved-log h2, nothing drawn beside it
+  ---
+  duration_ms: 8.933883
+  type: 'test'
+  ...
+# Subtest: the words stay "NEW SKILL!"
+ok 16 - the words stay "NEW SKILL!"
+  ---
+  duration_ms: 2.2284
+  type: 'test'
+  ...
