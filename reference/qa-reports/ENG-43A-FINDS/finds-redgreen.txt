@@ -1,0 +1,116 @@
+RED/GREEN, 5:44 PM ET. The head 7a063ebb3761's tests against the real 4-3: DIRECT-43's head a4db1ed2 (t-direct-43: the hand-made 4-3, whose leaf gives World 4's note, with d3f0aa8e8 and 5008aae64 merged in), in a clean worktree.
+
+== A. RED: DIRECT-43's head a4db1ed2 as it is (the old tests count find collectibles only)
+ok 1 - every find is well formed
+ok 2 - finds never share a stage with a boss or the Thorn Gate
+not ok 3 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+ok 4 - random layouts still place the find almost every time and stay beatable
+ok 5 - what has been found is read back safely
+ok 6 - the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+not ok 7 - every find stage places exactly one find on every layout, in all ten worlds
+# tests 7
+# pass 5
+# fail 2
++   '4-3 normal layout 1: 0 finds',
++   '4-3 normal layout 2: 0 finds',
++   '4-3 normal layout 3: 0 finds',
++   '4-3 normal layout 4: 0 finds',
++   '4-3 normal layout 5: 0 finds',
++   '4-3 normal layout 6: 0 finds',
++   '4-3 normal layout 7: 0 finds',
++   '4-3 normal layout 8: 0 finds'
+
+== B. GREEN: a4db1ed2 with the head 7a063ebb3761 merged in (git merge --no-commit, clean), the two files whole + patienceFind + findHints
+Automatic merge went well; stopped before committing as requested
+ 4 files changed, 48 insertions(+), 10 deletions(-)
+ok 1 - find hints: every find has its own hint, no two alike
+ok 2 - find hints: short (under 12 words, so two or three lines on a card), and no filler
+ok 3 - every find is well formed
+ok 4 - finds never share a stage with a boss or the Thorn Gate
+ok 5 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+ok 6 - random layouts still place the find almost every time and stay beatable
+ok 7 - a stage's finds come from every source the engine lays one: a find to touch, and a patience spot that gives one (stageFinds)
+ok 8 - what has been found is read back safely
+ok 9 - the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+ok 10 - every find stage places exactly one find on every layout, in all ten worlds
+ok 11 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 12 - the stage generator never places a find a spot gives (addFinds): one, never two
+ok 13 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 14 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 14
+# pass 14
+# fail 0
+
+== plant (on B): stageFinds skips patience spots (finds.ts: the spots line removed)
+ 1 file changed, 1 deletion(-)
+ok 1 - every find is well formed
+ok 2 - finds never share a stage with a boss or the Thorn Gate
+not ok 3 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+ok 4 - random layouts still place the find almost every time and stay beatable
+not ok 5 - a stage's finds come from every source the engine lays one: a find to touch, and a patience spot that gives one (stageFinds)
+ok 6 - what has been found is read back safely
+ok 7 - the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+not ok 8 - every find stage places exactly one find on every layout, in all ten worlds
+ok 9 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+not ok 10 - the stage generator never places a find a spot gives (addFinds): one, never two
+ok 11 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 12 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 12
+# pass 8
+# fail 4
+# Subtest: a stage's finds come from every source the engine lays one: a find to touch, and a patience spot that gives one (stageFinds)
++   '4-3 normal layout 1: 0 finds',
++   '4-3 normal layout 2: 0 finds',
++   '4-3 normal layout 3: 0 finds',
++   '4-3 normal layout 4: 0 finds',
++   '4-3 normal layout 5: 0 finds',
++   '4-3 normal layout 6: 0 finds',
++   '4-3 normal layout 7: 0 finds',
+put back: 0 files changed
+
+== C. the base 5008aae64 with the head's two test files copied in
+not ok 1 - src/game/finds.test.ts
+not ok 2 - src/game/findsPlaced.test.ts
+# tests 2
+# pass 0
+# fail 2
+# SyntaxError: The requested module './finds.ts' does not provide an export named 'stageFinds'
+# import { BONUS_FIND, FINDS, FIND_BY_ID, FIND_STAGE, FIND_STAGE_IN, allFound, findForStage, findStage, parseFinds, stageFinds, withFind, type FindKind } from './finds.ts';
+# import { findForStage, stageFinds } from './finds.ts';
+
+== D. GREEN: the head 7a063ebb3761 itself, the two files whole + patienceFind + findHints
+ok 1 - find hints: every find has its own hint, no two alike
+ok 2 - find hints: short (under 12 words, so two or three lines on a card), and no filler
+ok 3 - every find is well formed
+ok 4 - finds never share a stage with a boss or the Thorn Gate
+ok 5 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+ok 6 - random layouts still place the find almost every time and stay beatable
+ok 7 - a stage's finds come from every source the engine lays one: a find to touch, and a patience spot that gives one (stageFinds)
+ok 8 - what has been found is read back safely
+ok 9 - the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+ok 10 - every find stage places exactly one find on every layout, in all ten worlds
+ok 11 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 12 - the stage generator never places a find a spot gives (addFinds): one, never two
+ok 13 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 14 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 14
+# pass 14
+# fail 0
+
+== plant (on D): the same, stageFinds skips patience spots
+ 1 file changed, 1 deletion(-)
+ok 1 - every find is well formed
+ok 2 - finds never share a stage with a boss or the Thorn Gate
+ok 3 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+ok 4 - random layouts still place the find almost every time and stay beatable
+not ok 5 - a stage's finds come from every source the engine lays one: a find to touch, and a patience spot that gives one (stageFinds)
+ok 6 - what has been found is read back safely
+ok 7 - the bonus token opens only when all 30 are found, and is never stored or hidden in a stage
+ok 8 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+not ok 9 - the stage generator never places a find a spot gives (addFinds): one, never two
+ok 10 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 11 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 11
+# pass 9
+# fail 2
+put back: 0 files changed; ended 5:55 PM ET
