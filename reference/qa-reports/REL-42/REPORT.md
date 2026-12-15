@@ -77,7 +77,7 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
 | Play Store §6 diff scan a8cc5b746..6341276d1 -- src | 47 files, 1,852 lines added; fetch, XHR, beacon, socket, http(s), wake lock, visibility, back/history, indexedDB, localStorage, AudioContext, navigator: 0 hits each | 1-7 by the diff and the checks; 4 and 8 NOT RUN (no phone) |
 | test link build + smoke (freeze 1; freeze 2 changes no app file) | "test link: 430 files (limit 480, 50 free; largest file 7.8 MB, limit 13)"; "no dist-published (a fresh machine): the map lists every file and removes none"; "smoke: OK" | EXIT 0 x2; NOT published (the lead publishes) |
 | page plays (vite dev at freeze 1, REL-41's pagebot41.mjs; fresh saves: `?autostart=1&level=4-2&layout=1`, only sloth_difficulty and World 3's story flag stored; the help setting a new player gets: Tips on Normal, Help on Easy) | 4-2 adult N upright SHRINE 145.3 s (lost 0, hits 0, rescues 0); adult N sideways 145.4 s (0, 0, 0); kid E upright 146.1 s (0, 0, 0); middle E sideways 188.3 s (0, 0, 0); each 0 page errors, 0 console errors | SHRINE x4 |
-| timecheck --range origin/main..HEAD (this report's commit) | @@TIMECHECK@@ | @@TIMECHECKR@@ |
+| timecheck --range origin/main..HEAD (this report's commit) | "time-stamp check over origin/main..HEAD: 48 commits, 8 files, 672 lines they wrote, 49 stamps" / "PASS" (on `4526207e9`; `logs/timecheck-branch.txt`; re-run on the final commit) | EXIT 0 |
 
 ## Found, not shipped as a fault (the lead's rulings, reached me 3:07 PM by `date`)
 - **4-2's warm-air line never reached Dot's card on the real page** (hint.4-2.warm, the lead's words "Warm air off the spray! Glide into it and up
