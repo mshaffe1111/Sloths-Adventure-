@@ -14,7 +14,7 @@
  */
 import type { Platform } from './types.ts';
 import { GROUND_FRAMES, type GroundSheet } from './groundAtlasData.ts';
-import { END_H, LIP_W, endSolid, fillSrc, groundSheetImage, lipSrc, soilCells, SOIL_TILE, LIP_INSET } from './groundPaint.ts';
+import { END_H, LIP_W, fillSrc, groundSheetImage, lipSrc, soilCells, SOIL_TILE, LIP_INSET } from './groundPaint.ts';
 import { lookHash } from './artRoll.ts';
 import { bakeSprite, blit } from './platformSprites.ts';
 import { canvasLost } from './canvasLost.ts';
@@ -46,10 +46,10 @@ function cornerOf(img: HTMLImageElement, e: End, w: number): HTMLCanvasElement |
     c.width = e.w;
     c.height = rows;
     const g = c.getContext('2d')!;
-    // (the solid piece where there is one: the rock laid solid in from its face, groundPaint.ts endSolid)
-    const src = endSolid(img, e, w);
-    if (src) g.drawImage(src, 0, 0, e.w, rows, 0, 0, e.w, rows);
-    else g.drawImage(img, e.x, e.y, e.w, rows, 0, 0, e.w, rows);
+    // (the piece as painted, its own alpha: groundPaint.ts endSolid raises the alpha in from the face on every row, and over the moss's
+    //  top rows, where only blade tips are painted, that laid the sheet's dark clear pixels as a black bar over the shelf's end; the soil
+    //  body under the corner stands for the rock endSolid would have filled in)
+    g.drawImage(img, e.x, e.y, e.w, rows, 0, 0, e.w, rows);
     g.globalCompositeOperation = 'destination-in';
     const gr = g.createLinearGradient(0, rows - CORNER_FADE * k, 0, rows);
     gr.addColorStop(0, 'rgba(0,0,0,1)');
