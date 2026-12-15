@@ -1,0 +1,24 @@
+# drawcheck 4-1 and 3-9 on scratch 8b1f3d43e = 497352194 + t-direct-41 d724a7860 (never pushed)
+draw check: 4-1, 3-9 at q0, upright and sideways, 4 spots each
+[land 21:50:15] 4-1 land 41s 4 spots, 32 counted frames, 90 sites 
+[port 21:50:16] 4-1 port 41s 4 spots, 33 counted frames, 72 sites 
+[land 21:50:55] 3-9 land 40s 4 spots, 34 counted frames, 126 sites 
+[port 21:50:57] 3-9 port 41s 4 spots, 33 counted frames, 133 sites 
+
+✓ 4-1 port
+✓ 3-9 port
+✓ 4-1 land
+  note shrunkOver2_5x 4.00 at spot 3 (x 21416) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 3-9 land
+  note shrunkOver2_5x 5.44 at spot 0 (x 2925) (reported; fails over 32)
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.79/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.74/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/batArt.ts:185 (drawBatSweep) 0.65/frame  | ctx.drawImage(glow, EYE.x * FLY_K - GLOW.r, EYE.y * FLY_K - GLOW.r, GLOW.r * 2, GLOW.r * 2
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (102 s; raw results in /tmp/drawcheck-aEqXxP)
+EXIT 0

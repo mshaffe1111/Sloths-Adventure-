@@ -1,0 +1,5 @@
+# ENG-42A P7 planted: the shows left off the stage (lay.ts), Sat Dec 12 19:37:58 EST 2026
+not ok 3 - normal: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+not ok 4 - easy: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+# pass 2
+# fail 2

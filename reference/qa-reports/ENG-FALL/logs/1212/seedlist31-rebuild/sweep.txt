@@ -1,0 +1,5 @@
+# seedlist 3-1 sweep for 2 new seeds from 293 on 2858ab8552e608278d8e569fbe1caf5e7f5e25fa, Sat Dec 12 17:55:17 EST 2026
+seedlist 3-1 worker 0/1: 2 kept of 2 tried, 37 s -> /tmp/claude-0/s/210670570626/scratchpad/sl31/new.json
+  the finish probe (R-165.662): 0 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 2 of 2 kept (normal), 2 of 2 (easy)
+  yield, graph w3-31-arc: 2 kept of 2 fresh seeds tried (100%)
+EXIT 0

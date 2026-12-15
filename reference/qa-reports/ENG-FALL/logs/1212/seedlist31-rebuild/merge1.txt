@@ -1,0 +1,4 @@
+# seedlist 3-1 --merge c1.json --in-order --part on 2858ab8552e608278d8e569fbe1caf5e7f5e25fa, Sat Dec 12 17:55:01 EST 2026
+seedlist 3-1 worker : 25 kept of 25 tried, 650 s -> /tmp/claude-0/s/210670570626/scratchpad/sl31/p1.json
+  the finish probe (R-165.662): 0 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 25 of 25 kept (normal), 25 of 25 (easy)
+EXIT 0

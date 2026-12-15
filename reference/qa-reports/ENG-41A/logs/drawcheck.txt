@@ -1,0 +1,24 @@
+ENG-41A drawcheck on the toys 4-81,4-82,4-83 (DRAWCHECK_SCENARIOS), head 4730957dc, clean worktree
+draw check: 4-81, 4-82, 4-83 at q0, upright and sideways, 4 spots each
+[port 21:40:31] 4-81 port 40s 4 spots, 32 counted frames, 67 sites 
+[land 21:40:32] 4-81 land 41s 4 spots, 32 counted frames, 85 sites 
+[port 21:41:11] 4-82 port 40s 4 spots, 32 counted frames, 94 sites 
+[land 21:41:29] 4-82 land 58s 4 spots, 32 counted frames, 92 sites 
+[port 21:41:48] 4-83 port 37s 4 spots, 32 counted frames, 59 sites 
+[land 21:42:08] 4-83 land 39s 4 spots, 32 counted frames, 79 sites 
+
+✓ 4-81 port
+✓ 4-82 port
+✓ 4-83 port
+✓ 4-81 land
+  note shrunkOver2_5x 1.00 at spot 1 (x 1030) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-82 land
+✓ 4-83 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 1200) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 6 of 6 asked (scenario x orientation)
+
+PASS (154 s; raw results in /tmp/drawcheck-foBhvq)
+EXIT 0

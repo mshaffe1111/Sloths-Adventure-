@@ -1,0 +1,12 @@
+# ENG-42A P7 dotShow.test.ts GREEN, Sat Dec 12 19:37:59 EST 2026
+ok 1 - her flight: out from his head to over the landing, a moment there, and back to him; then she is with him
+ok 2 - the builder's check: a landing on no floor, or out of his view, does not lay
+ok 3 - normal: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+ok 4 - easy: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+ok 5 - normal: the leaf toy passes the level check with the leaf, and fails without it
+ok 6 - normal: a step-off, a wider one, a real gap: each by its own move
+ok 7 - easy: the leaf toy passes the level check with the leaf, and fails without it
+ok 8 - easy: a step-off, a wider one, a real gap: each by its own move
+ok 9 - every hollow is soft: under its gap, deeper than a double jump up to the far side, a climb back up its near wall
+# pass 9
+# fail 0

@@ -1,0 +1,8 @@
+# ENG-42A P10 planted (cross-fade version): INNER_SPREAD 0 (the bodies' inner spray edges inside the fall), Sat Dec 12 20:38:29 EST 2026
+not ok 1 - a fall 340 px wide: no spray edge inside it, its outer edges as painted
+not ok 2 - a fall 300 px wide: no spray edge inside it, its outer edges as painted
+not ok 3 - a fall 520 px wide: no spray edge inside it, its outer edges as painted
+not ok 4 - a fall 900 px wide: no spray edge inside it, its outer edges as painted
+not ok 5 - a fall 160 px wide: no spray edge inside it, its outer edges as painted
+# pass 0
+# fail 5

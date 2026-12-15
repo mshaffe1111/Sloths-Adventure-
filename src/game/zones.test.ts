@@ -79,16 +79,19 @@ test('stages teach in order: first a harmless zone on open ground, then gaps, th
 /** a built-directly level's zone rows (direct/lay.ts Beat): the row, and the kind of zone lay.ts lays from it. A level declares the kinds
  *  its own beats lay, nothing else (ENG-CAM39 job 11c, 12-14: the reader counted only `dark`, so 3-9's spore puffs, beat 4's own data,
  *  read as undeclared). The test under this one holds this list to lay.ts itself, so a new zone row cannot be missed here */
-const DIRECT_ZONE_ROWS: Readonly<Record<string, string>> = { spores: 'spore', dark: 'dark' };
+const DIRECT_ZONE_ROWS: Readonly<Record<string, string>> = { gusts: 'wind', spores: 'spore', dark: 'dark' };
 
 test("the direct levels' zone rows are every zone lay.ts lays, by row", () => {
   const src = readFileSync(new URL('./direct/lay.ts', import.meta.url), 'utf8');
-  // (each `for (const x of b.<row> ?? [])` loop whose body pushes a zone of `kind: '<kind>'`, before the next such loop)
+  // (each `for (const x of b.<row> ?? [])` loop whose body pushes a zone, before the next such loop: of `kind: '<kind>'` written in the
+  //  push, or, where the zone is built first and pushed by name (4-2's gusts: `const z = { kind: 'wind' as const, ... }; zones.push(z)`),
+  //  of the `kind: '<kind>' as const` the body builds)
   const laid: Record<string, string> = {};
   const loops = [...src.matchAll(/for \(const \w+ of b\.(\w+) \?\? \[\]\)/g)];
   loops.forEach((m, i) => {
     const body = src.slice(m.index!, loops[i + 1]?.index ?? src.length);
-    const z = /zones\.push\(\{\s*kind: '(\w+)'/.exec(body);
+    if (!/zones\.push\(/.test(body)) return;
+    const z = /zones\.push\(\{\s*kind: '(\w+)'/.exec(body) ?? /kind: '(\w+)' as const/.exec(body);
     if (z) laid[m[1]] = z[1];
   });
   assert.equal(Object.keys(laid).length, (src.match(/zones\.push\(/g) ?? []).length, 'every zones.push in lay.ts is inside a beat row loop');

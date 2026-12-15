@@ -1,0 +1,35 @@
+ENG-41A P3/P4/P5 planted faults, each on b3a09b7e0 in a clean worktree, one at a time (a RED is the fault caught)
+== PLANT P3 she tugs every time (src/game/clawPitch.test.ts)
+not ok 2 - P3: his claw's place by what he does; the tug once, toward the overhang, never moving him
+not ok 5 - normal: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+not ok 7 - easy: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+# pass 4
+# fail 3
+== PLANT P3 the guide draws a second Dot (held not set) (src/game/clawPitch.test.ts)
+not ok 5 - normal: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+not ok 7 - easy: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+# pass 5
+# fail 2
+== PLANT P3 the check lets a tug toward no overhang through (src/game/clawPitch.test.ts)
+not ok 2 - P3: his claw's place by what he does; the tug once, toward the overhang, never moving him
+# pass 6
+# fail 1
+== PLANT P5 the rock check misses an overhang (src/game/clawPitch.test.ts)
+not ok 1 - P5: the rock row's check refuses a cycle with no room, no floor under it, and a column under an overhang (planted)
+# pass 6
+# fail 1
+== PLANT P5 no rock row reaches the engine (src/game/clawPitch.test.ts)
+not ok 4 - normal: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+not ok 6 - easy: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+# pass 5
+# fail 2
+== PLANT P5 a crumbled shelf stays broken on a set-back (src/game/clawPitch.test.ts)
+not ok 4 - normal: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+not ok 6 - easy: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+# pass 5
+# fail 2
+== PLANT P4 the horn sounds again on a re-cross (src/game/hornRow.test.ts)
+not ok 2 - normal: the horn sounds once as he passes it; never before, never again (a re-cross, a respawn); no words, no hurt
+not ok 3 - easy: the horn sounds once as he passes it; never before, never again (a re-cross, a respawn); no words, no hurt
+# pass 1
+# fail 2

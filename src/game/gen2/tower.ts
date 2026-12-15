@@ -16,6 +16,7 @@ import { Landings, LAND_IN, CAP_SIDE, CATCH_DROP, LAND_SIDE, MANTLE, WALL_HALF }
 import { LAND_FLIGHTS } from './landFlights.data.ts';
 import type { FlightPath } from './landFlights.ts';
 import { isWaterFloor } from './wheelLay.ts';
+import { SLOT as BAND_SLOT, walkUnder } from '../walkBand.ts';
 
 /** which way a graph is laid (MissionGraph.flow) */
 export type Flow = 'right' | 'up' | 'down' | 'legs';
@@ -871,9 +872,16 @@ function layCatches(cover: boolean, flow: 'up' | 'down', platforms: readonly Pla
   //  near-level pieces is one he can neither fall through nor read as an end: the kid and the adult went to and fro over a 42 px gap
   //  between a catch and the vine-foot storey 6 px over it for 20 s until rescued, the top rescue cause of the drafted 3-1 lay
   //  (slots of 40-60 px 26 -> 107 on 48 rolls, ENG-DOWNBOT box 10))
+  //  Nor (ENG-TOOLS 12-12) does a catch's end meet other wood's end (or lie within the crack he walks across of it) in the WALK-UNDER BAND (walkBand.ts walkUnder), either way round:
+  //  walking along the lower of the two into the side of the higher, he neither walks up onto it nor meets a wall, passes under it and
+  //  falls (3-1's down tower laid a 180 px catch with its bottom flush with a stair stone's top beside it: layouts 17-40, rollGuard's roll
+  //  217225; mending it after the lay instead cascaded along the storey's boughs and closed the way down, seed 87 Easy)
   const slotted = (x0: number, x1: number, y: number, but: ReadonlyArray<Platform>) => flow === 'down' && solid(but).some((q) => {
     const gap = Math.max(q.x - x1, x0 - (q.x + q.width));
-    return Math.abs(q.y - y) <= SLOT.step && gap > SLOT.walk && gap < SLOT.clear;
+    if (Math.abs(q.y - y) <= SLOT.step && gap > SLOT.walk && gap < SLOT.clear) return true;
+    // (meets: the ends within the gap he walks straight across, SLOT.walk, measured in RealPlay; a crack is no break in the floor)
+    const meets = (q.x >= x1 - BAND_SLOT.joint && q.x - x1 <= BAND_SLOT.walk) || (q.x + q.width <= x0 + BAND_SLOT.joint && x0 - (q.x + q.width) <= BAND_SLOT.walk);
+    return meets && (walkUnder({ y, height: 24, type: 'solid' }, q.y) || walkUnder(q, y));
   });
   /** laid fairly: the storey it is of (storeyAt), or -1 when it is in the way, climbs a storey, lies by a gate or in a kept-out box,
    *  or (going down) runs a catch on past its storey or lies in his hop's room (hopRooms: a lid over a dip's lip, a roof over a vine's

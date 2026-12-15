@@ -1,0 +1,22 @@
+the mixer two ALONE: before (2b566cb93, as merged) and after (the cherry-pick of ENG-CI 639143f1f) Mon Dec 14 22:26:53 UTC 2026
+## before, 2b566cb93:
+not ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+  error: 'no log on a stump was laid: the test reads nothing'
+ok 2 - every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+ok 3 - every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+ok 4 - every engine-built stage stands up: 16 layouts, Normal and Easy
+not ok 5 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+# tests 5
+# pass 3
+# fail 2
+## after, working tree:
+ok 1 - a log on a stump is thin and its stump meets its underside (conditions 1)
+ok 2 - every trunk stands on the first ground under it, inside that surface's drawn body, and Normal's are drawn as laid (condition 2)
+ok 3 - every soft pit has a way out, every layout (condition 4: the vault-pit rule on 16 layouts)
+ok 4 - every engine-built stage stands up: 16 layouts, Normal and Easy
+ok 5 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted)
+# tests 5
+# pass 5
+# fail 0
+## e0b7ba89a (the release, green in CI): validate.test.ts reds 40-43 there too; on 2b566cb93 the same 4 plus 16 (chase), which this pick fixes: logs/mixer-green.txt

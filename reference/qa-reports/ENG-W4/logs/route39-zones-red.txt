@@ -1,0 +1,6 @@
+zones.test.ts on the route39 merge WITHOUT the gusts reader (as 34f8b6955 has it) Mon Dec 14 22:20:35 UTC 2026
+not ok 1 - the direct levels' zone rows are every zone lay.ts lays, by row
+  error: |-
+    every zones.push in lay.ts is inside a beat row loop
+# pass 0
+# fail 1

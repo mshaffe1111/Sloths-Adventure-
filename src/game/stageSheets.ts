@@ -127,7 +127,8 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  5), the pup and the salamanders draw from w39Art.ts's pictures ('w39': no sprite sheet), and its parades, chimney and hall mouth
   //  from friendsArt.ts's ('friends'); ENG-CAM39 job 11e: neither was preloaded, so the code stand-ins could show at the spawn)
   '3-9': ['foe:jaguar', 'w39', 'friends'],
-  '4-1': ['foe:goldsnake', 'props2'],
+  // (4-1 the direct level, direct/level41.ts: no animal, no bush; its gorge, lips, caps, mist, rocks, claw and panels draw from their own
+  //  pictures, asked for by their pieces (gorgeArt.ts, w4Grit.ts, clawPiece.ts, StagePanel). The old 4-1's snake and bushes are gone)
   '4-5': ['foe:eagle', 'props2'],
   '4-6': ['foe:goldsnake', 'props2'],
   '5-1': ['foe:spider'],

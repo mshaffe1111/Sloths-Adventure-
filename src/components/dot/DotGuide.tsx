@@ -41,6 +41,7 @@ import {
   placeBubble,
   cardOnHim,
   cardOnWant,
+  wantRects,
   popupRects,
   weakSpotRect,
   cornerBubble,
@@ -285,6 +286,8 @@ class GuideRun {
   soft: Rect[] = [];
   /** the pickups on screen (dotGuidePerch.ts pickupRects): kept clear when another spot is free */
   pick: Rect[] = [];
+  /** what the card is about (dotGuidePerch.ts wantRects: the wants, the shelter's roof): covered last of all the law (job 12c) */
+  must: Rect[] = [];
   touching = 0;
   coachWas: CoachStep = null;
   goalDone = false;
@@ -938,6 +941,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       softAhead(v, run.soft, mv);
       run.pick.length = 0;
       pickupRects(v, run.pick);
+      run.must.length = 0;
+      wantRects(v, run.must);
       run.hard.length = 0;
       run.hard.push(pokeyRect(v, POKEY_ROOM));
       safeNow();
@@ -1000,7 +1005,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const order = p.mode === 'perch' ? (['above', 'left', 'right', 'below'] as const) : hoverOrder(v);
       hardNow(p);
       // (Pokey himself, never under it while anywhere else is free: QA v200 upright)
-      p.bub = placeBubble(spot.x, my, run.bw, run.bh, safe, rects, order, frame ? frame.w / 2 + 6 : 28, run.hard, frame ? frame.h / 2 : 18, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick);
+      p.bub = placeBubble(spot.x, my, run.bw, run.bh, safe, rects, order, frame ? frame.w / 2 + 6 : 28, run.hard, frame ? frame.h / 2 : 18, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
       // (once it is up, it moves and she stays: flying off her perch took it down and put it up again elsewhere, a blink in the reading,
       // 8-2 sideways as he walked up to the rope post)
       if (p.mode === 'perch' && (p.bub.cost ?? 0) > 0 && !moving) {
@@ -1212,7 +1217,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const vis = run.state !== 'away';
       // perched, with her painted poses loaded: the posed painting stands in for the sprite
       const perched = run.state === 'there' && p?.mode === 'perch' && perchArtReady();
-      dotOn = toggle(dotRef.current, 'on', vis && !perched, dotOn);
+      // (she holds his claw: the stage draws her at his paw, pieces/clawPiece.ts; here no second Dot)
+      dotOn = toggle(dotRef.current, 'on', vis && !perched && !v.light?.held, dotOn);
       if (run.state === 'flying' && p) {
         const u = Math.min(1, (now - run.flyT0) / FLY_MS);
         const k = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2;
@@ -1450,7 +1456,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const order: Parameters<typeof placeBubble>[6] = held ? ['below', side, 'above'] : ['above', side, 'below'];
         // (held, the bubble hangs from his feet: measured from his head, every spot under him lies on him)
         const ay = held ? pokeyRect(v, 0).y1 - 10 : p.sy;
-        p.bub = placeBubble(p.sx, ay, run.bw, run.bh, safe, rects, order, 26, run.hard, 26, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick);
+        p.bub = placeBubble(p.sx, ay, run.bw, run.bh, safe, rects, order, 26, run.hard, 26, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
         p.bubHeld = held;
         p.bubAt = now;
       }
@@ -1485,7 +1491,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.awayAt = now;
           const far = onWant ? safeNow() : awayHalf(v, safeNow(), pr);
           hardNow();
-          const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick);
+          const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick, run.must);
           // (its new place: it glides there from the next frame, ENG-36K)
           if (p.mode === 'perch') {
             p.bubDx = nb.x - run.dsx;

@@ -1,0 +1,2 @@
+slotcheck: 3264 builds (layouts 1-16, both settings) in 843 s; 0 slots found, 0 listed; 0 new, 0 fixed-still-listed
+EXIT 0

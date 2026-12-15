@@ -3,7 +3,7 @@
  * The stage loader (stageGenerator.ts generateStage, which the game and every tool build through) asks here first for a stage id.
  * An id that is not listed gets exactly the stage it got before (registry.test.ts). The next direct level is one more line.
  */
-import { layDirect, type DirectLevel, type Setting } from './lay.ts';
+import { layDirect, withRooms, type DirectLevel, type Setting } from './lay.ts';
 import { LEVEL_32 } from './level32.ts';
 import { LEVEL_33 } from './level33.ts';
 import { LEVEL_34 } from './level34.ts';
@@ -12,6 +12,7 @@ import { LEVEL_36 } from './level36.ts';
 import { LEVEL_37 } from './level37.ts';
 import { LEVEL_38 } from './level38.ts';
 import { LEVEL_39 } from './level39.ts';
+import { LEVEL_41 } from './level41.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
 
@@ -24,11 +25,15 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_37.id]: LEVEL_37,
   [LEVEL_38.id]: LEVEL_38,
   [LEVEL_39.id]: LEVEL_39,
+  [LEVEL_41.id]: LEVEL_41,
 };
 
 /** a direct level's stage for this setting, or undefined when the id is not a direct level (a world's secret stage never is) */
 export function directStage(config: LevelConfig, setting: Setting, levels: Record<string, DirectLevel> = DIRECT_LEVELS): GeneratedStage | undefined {
   const level = config.secret ? undefined : levels[config.id];
   // (one layout today; whether a level gets more is Matt's open decision, and nothing here picks between them yet)
-  return level ? layDirect(config, level.layouts[0][setting], setting) : undefined;
+  if (!level) return undefined;
+  const st = layDirect(config, level.layouts[0][setting], setting);
+  // (a toy's own kit rooms, after its rows': lay.ts DirectLevel.rooms)
+  return level.rooms ? withRooms(st, level.rooms) : st;
 }

@@ -1,0 +1,30 @@
+the watcher that stopped the SECOND (tail) runner's children for its 31 tools/inspect files (the third runner ran those in wt-head3): tailkill2.sh, by PID, wt-head2 only
+tail runner parent 16852
+22:06:57 killed tail-runner child 27428 for tools/inspect/barBots.test.ts
+22:06:59 killed tail-runner child 27469 for tools/inspect/boaBots.test.ts
+22:07:02 killed tail-runner child 27516 for tools/inspect/cageBot.test.ts
+22:07:04 killed tail-runner child 27567 for tools/inspect/castBots.test.ts
+22:07:06 killed tail-runner child 27622 for tools/inspect/chaseBots.test.ts
+22:07:08 killed tail-runner child 27684 for tools/inspect/clockRide.test.ts
+22:07:10 killed tail-runner child 27727 for tools/inspect/firsttimer.test.ts
+22:07:12 killed tail-runner child 27771 for tools/inspect/gaitBare.test.ts
+22:07:14 killed tail-runner child 27814 for tools/inspect/gaitBots.test.ts
+22:07:16 killed tail-runner child 27855 for tools/inspect/gaitLearn.test.ts
+22:07:18 killed tail-runner child 27895 for tools/inspect/hopJudged.test.ts
+22:07:20 killed tail-runner child 27936 for tools/inspect/letGoBeat.test.ts
+22:07:22 killed tail-runner child 27977 for tools/inspect/lianaRide.test.ts
+22:07:24 killed tail-runner child 28018 for tools/inspect/lineBot.test.ts
+22:07:26 killed tail-runner child 28072 for tools/inspect/pacerRespawn.test.ts
+22:07:28 killed tail-runner child 28117 for tools/inspect/padRide.test.ts
+22:07:30 killed tail-runner child 28160 for tools/inspect/pitClimb.test.ts
+22:07:32 killed tail-runner child 28201 for tools/inspect/plainBots.test.ts
+22:07:34 killed tail-runner child 28260 for tools/inspect/riverRide.test.ts
+22:07:36 killed tail-runner child 28320 for tools/inspect/rowWheels.test.ts
+22:07:38 killed tail-runner child 28363 for tools/inspect/snapRide.test.ts
+22:07:40 killed tail-runner child 28406 for tools/inspect/snapperBonk.test.ts
+22:07:42 killed tail-runner child 28449 for tools/inspect/snapperTaught.test.ts
+22:07:45 killed tail-runner child 28490 for tools/inspect/tierBots.test.ts
+22:07:47 killed tail-runner child 28541 for tools/inspect/travelBots.test.ts
+22:07:49 killed tail-runner child 28582 for tools/inspect/wheelBoard.test.ts
+22:07:51 killed tail-runner child 28626 for tools/inspect/wheelRide.test.ts
+22:07:53 killed tail-runner child 28685 for tools/inspect/wheelStepOff.test.ts
