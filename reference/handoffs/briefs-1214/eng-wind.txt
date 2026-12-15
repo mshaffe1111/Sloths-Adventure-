@@ -19,6 +19,11 @@ Do.
   Head- vs tailwind then follows from that direction and z.dir; a real headwind keeps today's double-jump rule exactly.
 - "Under" = the footing he crosses the lane on (the surfaces at the lane's floor band he walks or lands on), not every platform in
   the box. Pick the band from numbers the check already uses (jump height); name them.
+- ADDED 10:45 PM (DIRECT-42's stills, LOOKED by the lead): a gust lane's push box is always GUST.up = 560 px over its floor (lay.ts:464,
+  GUST lay.ts:1014), so a high path can't sit over a low gust lane in view: on 4-2's low road the doors above are never on screen,
+  upright or sideways, and the level's promise (walk past the doors you can't reach yet) is lost. A gust row takes its own `up`
+  (default GUST.up, as period/warn/active/force already do). The level check then also asks that a lane's box holds the flight it
+  is for (the arc over its gap, as he crosses it), so a short `up` can never quietly leave a gust doing nothing. RED/GREEN on the toy.
 - Plan first: 10 lines to the lead (send_message) before code: what reads the direction, the "under" band, what can move. Then build.
 
 Base 0597afad6f94d733f03b954278a4275145790a49 (DIRECT-42's base). Branch t-eng-wind (checked free). DIRECT-42 merges your head.
@@ -32,5 +37,5 @@ Bar.
   The lock vs 0597afad6's record: 102/102 unchanged.
 - tsc 0; the touched set chunked, each chunk its own log, appended verbatim; df -h before long runs; at most 2 worktrees.
   Known reds: validate.test.ts 40-43 (and world1.test.ts 45-49 on the W4 base) are inherited and off CI: show them identical on base.
-Budget 1 h 15, stop 2 h. Report the code head for `accept --kind engine --base 0597afad6`.
+Budget 2 h, stop 2 h 45 (from 10:37 PM; the box height added 10:45 PM). Report the code head for `accept --kind engine --base 0597afad6`.
 Not yours: 4-2's rows (DIRECT-42), the route checker (ENG-ROUTE plans it; tell it nothing, the lead does), the art, the camera.
