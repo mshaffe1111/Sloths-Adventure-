@@ -5,8 +5,10 @@
  *                                  the pad, never a halo behind his head, as its foot at the pad's middle drew it, 12-15 stills), CLOSED,
  *                                  then OPEN as he waits: the two cross-fade as it opens; dimmed in shade (it will not open now)
  *   - 'budStalk'                   the stalk under a lifted pad, from the pad down to where it grew: stretched in y, its foot under the pad
- *   - 'greatClosed' / 'greatOpen'  the great bud, two Pokeys tall, standing over the shrine's way, cross-fading open (the shrine opens with it)
- *   - 'leafClosed' / 'leafOpen'    Meeca's broad leaf beside him, ROLLED on its curled stalk, then OPEN with her folded note tied on it
+ *   - 'greatClosed' / 'greatOpen'  the great bud, two Pokeys tall, standing over the shrine's way, cross-fading open; the shrine opens with
+ *                                  it, and the bloom gives way to the shrine's light (W4Play.drawOverShrine)
+ *   - 'leafClosed' / 'leafOpen'    Meeca's broad leaf beside him, ROLLED on its curled stalk, then OPEN with her folded note tied on it: the
+ *                                  two shapes differ, so it swaps across the middle of its opening ('swap'), never two leaves at once
  * Each is drawn from its own picture at its world size (sizes.json "world"; the files are 2x), never a shape, never a tint, looked up by
  * its inventory id (`BUD_ART[k].inv`, the catalog row), its stem's foot (`foot`, measured on the cut) on the spot it grows from, so a closed
  * and an open picture line up as they cross-fade. A stage that holds a bud asks for them before its first frame (stageManifest.ts 'w4-43',
@@ -40,28 +42,39 @@ export const LEAF_BESIDE = 40;
 /** how far in from its pad's far end (x1, the face it lifts him up) the small bud's foot stands (world px): beside him, not behind him */
 export const BUD_IN = 10;
 
-/** a spot's look: its closed and open pictures, where it stands, and how far it sways in the air (radians, about its foot) */
+/**
+ * a spot's look: its closed and open pictures, where it stands, how far it sways (radians, about its foot), and how the two pictures
+ * blend as it opens (budFade): 'over' for a closed and an open picture of one shape on one foot, 'swap' for two shapes (the leaf)
+ */
 const LOOKS = {
-  bud: { closed: 'budClosed', open: 'budOpen', at: 'pad', sway: 0.035 },
-  great: { closed: 'greatClosed', open: 'greatOpen', at: 'far', sway: 0.015 },
-  leaf: { closed: 'leafClosed', open: 'leafOpen', at: 'beside', sway: 0.025 },
+  bud: { closed: 'budClosed', open: 'budOpen', at: 'pad', sway: 0.035, blend: 'over' },
+  great: { closed: 'greatClosed', open: 'greatOpen', at: 'far', sway: 0.015, blend: 'over' },
+  leaf: { closed: 'leafClosed', open: 'leafOpen', at: 'beside', sway: 0.025, blend: 'swap' },
 } as const;
+export type BudBlend = 'over' | 'swap';
 
 /**
  * What a bud spot draws in its state (pure: the tests read it): its closed and open pictures and how far it has opened (`fade`, 0 closed
  * .. 1 open), where it stands (on its pad's middle, at the stand's far end over the shrine's way, or beside the stand), its sway, and
  * whether its stalk shows (a pad lifted off the ground it grew from)
  */
-export function budLook(s: PatienceSpot, st: PatienceState): { closed: BudPiece; open: BudPiece; fade: number; at: 'pad' | 'far' | 'beside'; sway: number; stalk: boolean } {
+export function budLook(s: PatienceSpot, st: PatienceState): { closed: BudPiece; open: BudPiece; fade: number; at: 'pad' | 'far' | 'beside'; sway: number; blend: BudBlend; stalk: boolean } {
   const l = LOOKS[s.look ?? 'bud'];
-  return { closed: l.closed, open: l.open, fade: Math.max(0, Math.min(1, st.level)), at: l.at, sway: l.sway, stalk: (s.look ?? 'bud') === 'bud' && st.lift > 0 };
+  return { closed: l.closed, open: l.open, fade: Math.max(0, Math.min(1, st.level)), at: l.at, sway: l.sway, blend: l.blend, stalk: (s.look ?? 'bud') === 'bud' && st.lift > 0 };
 }
 
 /**
- * The cross-fade, closed to open as it opens: the open picture comes in over the closed one in the first half, the closed one goes out
- * under it in the second, so the bud is never see-through on the way (each alpha 0..1; 0 is not drawn)
+ * The cross-fade, closed to open as it opens (each alpha 0..1; 0 is not drawn). 'over': the open picture comes in over the closed one in
+ * the first half, the closed one goes out under it in the second, so a bud is never see-through on the way. 'swap' (two shapes): the
+ * closed one goes out as the open one comes in, across the middle 30% only, so there are never two whole leaves at once
  */
-export const budFade = (fade: number): { closed: number; open: number } => ({ closed: Math.min(1, 2 * (1 - fade)), open: Math.min(1, 2 * fade) });
+export const budFade = (fade: number, blend: BudBlend = 'over'): { closed: number; open: number } => {
+  if (blend === 'swap') {
+    const k = Math.max(0, Math.min(1, (fade - 0.35) / 0.3));
+    return { closed: 1 - k, open: k };
+  }
+  return { closed: Math.min(1, 2 * (1 - fade)), open: Math.min(1, 2 * fade) };
+};
 
 const pics: Partial<Record<BudPiece, HTMLImageElement>> = {};
 let started = false;

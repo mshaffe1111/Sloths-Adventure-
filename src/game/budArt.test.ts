@@ -7,7 +7,8 @@
  *     and no code shape but the pad;
  *   - World 4's keepsake is the knotted half ribbon, its pickup and its card in the build (World 9's thread keeps the first ribbon);
  *   - a stage that holds a bud asks for the paintings before its first frame (stageManifest.ts 'w4-43', stagePreload.ts); one without never does;
- *   - the great bud holding the shrine shut is drawn over the shrine's door (W4Play.drawOverShrine, after the door), behind it once open.
+ *   - the great bud holding the shrine shut is drawn over the shrine's door (W4Play.drawOverShrine, after the door), never behind it; open,
+ *     it gives way to the shrine's light.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -52,14 +53,17 @@ test('every spot cross-fades its closed painting to its open one as it opens, ne
   const spot = (o: Partial<PatienceSpot>): PatienceSpot => ({ kind: 'bud', x0: 0, x1: 120, y: 900, fill: 2, platformId: 1, ...o });
   const st = (level: number, lift = 0) => ({ ...newPatience(), level, lift });
   const bud = spot({ rise: 240 });
-  assert.deepEqual(budLook(bud, st(0)), { closed: 'budClosed', open: 'budOpen', fade: 0, at: 'pad', sway: 0.035, stalk: false });
-  assert.deepEqual(budLook(bud, st(1, 80)), { closed: 'budClosed', open: 'budOpen', fade: 1, at: 'pad', sway: 0.035, stalk: true }, 'lifting: its stalk is painted');
+  assert.deepEqual(budLook(bud, st(0)), { closed: 'budClosed', open: 'budOpen', fade: 0, at: 'pad', sway: 0.035, blend: 'over', stalk: false });
+  assert.deepEqual(budLook(bud, st(1, 80)), { closed: 'budClosed', open: 'budOpen', fade: 1, at: 'pad', sway: 0.035, blend: 'over', stalk: true }, 'lifting: its stalk is painted');
   const great = spot({ exit: true, look: 'great', say: 'x' });
-  assert.deepEqual(budLook(great, st(0.5)), { closed: 'greatClosed', open: 'greatOpen', fade: 0.5, at: 'far', sway: 0.015, stalk: false });
+  assert.deepEqual(budLook(great, st(0.5)), { closed: 'greatClosed', open: 'greatOpen', fade: 0.5, at: 'far', sway: 0.015, blend: 'over', stalk: false });
   const leaf = spot({ look: 'leaf', say: 'x' });
-  assert.deepEqual(budLook(leaf, st(0.4)), { closed: 'leafClosed', open: 'leafOpen', fade: 0.4, at: 'beside', sway: 0.025, stalk: false });
+  assert.deepEqual(budLook(leaf, st(0.4)), { closed: 'leafClosed', open: 'leafOpen', fade: 0.4, at: 'beside', sway: 0.025, blend: 'swap', stalk: false });
   // (the open one comes in over the closed one in the first half, the closed one goes out under it in the second: both whole at the middle)
-  assert.deepEqual([0, 0.25, 0.5, 0.75, 1].map(budFade), [{ closed: 1, open: 0 }, { closed: 1, open: 0.5 }, { closed: 1, open: 1 }, { closed: 0.5, open: 1 }, { closed: 0, open: 1 }]);
+  assert.deepEqual([0, 0.25, 0.5, 0.75, 1].map((f) => budFade(f)), [{ closed: 1, open: 0 }, { closed: 1, open: 0.5 }, { closed: 1, open: 1 }, { closed: 0.5, open: 1 }, { closed: 0, open: 1 }]);
+  // (the leaf's two shapes swap across the middle 30%: never two whole leaves at once)
+  const swap = [0, 0.35, 0.5, 0.65, 1].map((f) => budFade(f, 'swap')).map((a) => ({ closed: +a.closed.toFixed(3), open: +a.open.toFixed(3) }));
+  assert.deepEqual(swap, [{ closed: 1, open: 0 }, { closed: 1, open: 0 }, { closed: 0.5, open: 0.5 }, { closed: 0, open: 1 }, { closed: 0, open: 1 }]);
   for (const k of Object.keys(BUD_ART) as BudPiece[]) assert.ok(BUD_ART[k].foot > 0 && BUD_ART[k].foot < 2 * BUD_ART[k].w, `${k}: its foot is on its picture`);
   // (closed and open cut at the same scale on the same foot: the lead's spec-43e, measured on the cuts)
   assert.equal(BUD_ART.budOpen.foot, BUD_ART.budClosed.foot, 'the bud: open and closed stand on the same foot');
@@ -126,7 +130,7 @@ test('a stage that holds a bud asks for the paintings before its first frame; a 
   }
 });
 
-test("the great bud holding the shrine shut stands over its door, under Pokey; open, it goes back behind the door and frames it", () => {
+test("the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light", () => {
   class Img { onload: (() => void) | null = null; decoding = ''; private u = ''; get src() { return this.u; } set src(v: string) { this.u = v; this.onload?.(); } }
   (globalThis as { Image?: unknown }).Image = Img;
   let calls: string[] = [];
@@ -142,9 +146,9 @@ test("the great bud holding the shrine shut stands over its door, under Pokey; o
   w.spot(0).level = 0.6;
   assert.deepEqual([back(), over()], [[], ['great-closed.webp', 'great-open.webp']], 'opening: still over the door');
   w.spot(0).level = 1;
-  assert.deepEqual([back(), over(5)], [['great-open.webp'], ['great-open.webp']], 'just open (the shrine opens with it): behind the door, and over it still');
-  assert.deepEqual(over(5.5), ['great-open.webp'], 'settling back behind the door: never gone in a frame');
-  assert.deepEqual([back(), over(6)], [['great-open.webp'], []], 'settled: behind the door alone, framing it');
+  assert.deepEqual([back(), over(5)], [[], ['great-open.webp']], 'just open (the shrine opens with it): over the door still, never behind it');
+  assert.deepEqual(over(5.5), ['great-open.webp'], 'giving way: never gone in a frame');
+  assert.deepEqual([back(), over(6)], [[], []], "given way to the shrine's light: no petal left beside the door");
   assert.equal(w.exitShut(), null);
   delete (globalThis as { Image?: unknown }).Image;
 });

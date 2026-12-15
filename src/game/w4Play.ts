@@ -605,8 +605,8 @@ export class W4Play {
     for (const r of w4.rocks ?? []) if (near(r.x)) drawRockFx(ctx, r, t);
     (w4.patience ?? []).forEach((s, i) => {
       if (s.kind === 'frond' && near(s.x1)) drawFrond(ctx, s, this.patience[i], platforms);
-      // (a great bud holding the shrine shut is drawn over the shrine's door instead: drawOverShrine)
-      if (s.kind === 'bud' && near((s.x0 + s.x1) / 2) && !this.holdsShrine(i)) drawBud(ctx, s, this.patience[i], this.shaded(i), t);
+      // (a great bud at the shrine is drawn over the shrine's door instead: drawOverShrine)
+      if (s.kind === 'bud' && !s.exit && near((s.x0 + s.x1) / 2)) drawBud(ctx, s, this.patience[i], this.shaded(i), t);
     });
     for (const v of this.vines) if (v.rope && near(v.x)) drawCliffVine(ctx, v, t);
     (w4.knots ?? []).forEach((k, i) => near(k.x) && drawKnot(ctx, k, this.knots[i], t));
@@ -841,13 +841,14 @@ export class W4Play {
     return !!s && s.kind === 'bud' && !!s.exit && budOpen(this.patience[i] ?? newPatience()) < 1;
   }
 
-  /** when each shrine bud was first seen open (game seconds; drawOverShrine): its copy over the door settles out from then */
+  /** when each shrine bud was first seen open (game seconds; drawOverShrine): its bloom gives way from then */
   private openAt: Array<number | undefined> = [];
 
   /**
    * Over the shrine's door and under Pokey (engine.ts draws it right after the door): a great bud holding the shrine shut stands in its
-   * way, closed and opening. Open, the shrine opens with it, and the bloom settles back behind the door (drawBack draws it there) over
-   * SHRINE_SETTLE seconds, the open way glowing through where it stood (never gone in a frame)
+   * way, closed and opening. Open, the shrine opens with it, and the bloom gives way to the shrine's light over SHRINE_SETTLE seconds,
+   * the open way glowing through where it stood (never gone in a frame). It is never drawn behind the door: a bloom wider than the door
+   * left a petal over his head there (12-15 stills)
    */
   drawOverShrine(ctx: CanvasRenderingContext2D, t: number) {
     const v = this.view;
@@ -1309,13 +1310,13 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
   ctx.restore();
 }
 
-/** how long an opened shrine bud's bloom takes to settle back behind the door (s): W4Play.drawOverShrine */
+/** how long an opened shrine bud's bloom takes to give way to the shrine's light (s): W4Play.drawOverShrine */
 const SHRINE_SETTLE = 0.9;
 
 /**
  * A bud (patience.ts) as painted (budArt.ts): its pad (the leaf he stands on, as high as it has lifted), the stalk under a lifted pad down
  * to where it grew, and the bud on it, cross-fading from closed to open as he waits; the great bud standing over the shrine's way, opening
- * the same way; Meeca's broad leaf beside him, rolled, cross-fading to open with her note on it. Each sways a little about its foot. In
+ * the same way; Meeca's broad leaf beside him, rolled, swapping to open with her note on it. Each sways a little about its foot. In
  * shade, one that has not opened is drawn dimmer: it will not open now. The pad is code-drawn: there is no painting of it
  */
 export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, shade: boolean, t: number) {
@@ -1342,7 +1343,7 @@ export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: Pati
   // the bud itself: closed, cross-fading to open (budFade), its foot on the pad near its far end, at the stand's far end, or beside it
   const x = look.at === 'pad' ? s.x1 - BUD_IN : look.at === 'far' ? s.x1 : s.x1 + LEAF_BESIDE;
   const rot = Math.sin(t * 1.3 + x * 0.01) * look.sway;
-  const f = budFade(look.fade);
+  const f = budFade(look.fade, look.blend);
   if (f.closed > 0) drawBudArt(ctx, look.closed, x, y + 2, { rot, alpha: f.closed * dim });
   if (f.open > 0) drawBudArt(ctx, look.open, x, y + 2, { rot, alpha: f.open * dim });
 }
