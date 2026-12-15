@@ -62,6 +62,11 @@ export interface PatienceRow {
   id: string; kind: 'frond' | 'bud' | 'mist'; x0: number; x1: number; floor: number; fill: number;
   span?: number; dir?: 1 | -1; rise?: number; exit?: true; look?: 'bud' | 'great' | 'leaf'; say?: string;
   hides?: Array<{ x0: number; x1: number; y: number }>; shades?: string[];
+  /** a mist spot's BAND (patience.ts PatienceSpot.area): one bank of mist drawn over everything in it, so the hidden ledges are not given
+   *  away by a puff over each; `x0`/`x1` keep it to one stretch (fading out past its ends). Unset: a puff over each hidden ledge */
+  area?: { top: number; bottom: number; x0?: number; x1?: number };
+  /** a mist spot's view: where the camera drifts while he stands on it (the middle of the way it shows), so the whole way fits */
+  view?: { x: number; y: number };
 }
 
 /** (petals in a row stand 150+ px apart: petals.ts ROW_GAP, the game's rule against solid rows) */
@@ -1121,7 +1126,7 @@ export function layPatience(id: string, rows: ReadonlyArray<PatienceRow & { beat
         platforms.push(pl);
         return pl.id;
       });
-      return { kind: 'mist', ...base, hides } as PatienceSpot;
+      return { kind: 'mist', ...base, hides, ...(r.area ? { area: { ...r.area } } : {}), ...(r.view ? { view: { ...r.view } } : {}) } as PatienceSpot;
     }
     const pad = { id: nextId(), x: r.x0, y: r.floor, width: r.x1 - r.x0, height: BUD_PAD.h, type: 'solid', style: 'branch', art: 'bud', ...(r.rise ? { rises: true } : {}) } as Platform;
     platforms.push(pad);
@@ -1169,6 +1174,20 @@ export function patienceFaults(rows: ReadonlyArray<PatienceRow & { beat?: string
       if (r.look === 'leaf' && (rise || !r.say?.trim())) say("a leaf only opens (rise 0), and it needs Meeca's note (say)");
     }
     if (r.kind === 'mist' && !(r.hides ?? []).length) say('a mist spot hides at least one ledge');
+    if ((r.area || r.view) && r.kind !== 'mist') say('only a mist spot has a band (area) or a view');
+    if (r.kind === 'mist' && r.area) {
+      const a = r.area;
+      if (!(a.top < a.bottom)) say(`its band's top ${a.top} is not over its bottom ${a.bottom}`);
+      if (a.top < 0 || a.bottom > L.height) say(`its band ${a.top}..${a.bottom} is not inside the world`);
+      if ((a.x0 === undefined) !== (a.x1 === undefined)) say("its band's stretch needs both ends (x0 and x1), or neither");
+      else if (a.x0 !== undefined && !(a.x0 < a.x1!)) say(`its band's stretch ${a.x0}..${a.x1} is empty`);
+      // (the band is what hides the ledges: each hidden ledge's top in it, and under its stretch when it has one)
+      for (const h of r.hides ?? []) {
+        const inY = h.y >= a.top && h.y <= a.bottom, inX = a.x0 === undefined || (h.x0 >= a.x0 && h.x1 <= a.x1!);
+        if (!(inY && inX)) say(`its band does not cover the hidden ledge ${h.x0}..${h.x1} at y ${h.y}: a ledge out of the mist is seen before it is settled`);
+      }
+    }
+    if (r.kind === 'mist' && r.view && (r.view.x < 0 || r.view.x > L.width || r.view.y < 0 || r.view.y > L.height)) say(`its view ${r.view.x},${r.view.y} is not inside the world`);
   }
   for (const r of rows) for (const n of r.shades ?? []) if (!ids.has(n) || n === r.id) out.push(`patience spot '${r.id}': it shades '${n}', ${n === r.id ? 'itself' : 'no spot of this level'}`);
   return out;

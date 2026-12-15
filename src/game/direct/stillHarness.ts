@@ -5,7 +5,8 @@
  *
  *   A 'the frond'      a gap no jump crosses: a curled frond at its edge unrolls the bridge
  *   B 'the bud'        a face no jump climbs: a bud at its foot lifts him up it
- *   C 'the mist'       a gap with ledges hidden in the mist: standing on the spot settles it, and they show
+ *   C 'the mist'       a gap with ledges hidden in ONE band of mist over it (its row's area: lay.ts PatienceRow.area): standing on the spot
+ *                      settles it, and they show
  *   D 'the great bud'  the shrine is held shut until the great bud before it opens
  *
  * Read by stillRow.test.ts (every bot, both settings; the skill planted off: RED).
@@ -22,6 +23,8 @@ export const STILL_ROW = {
   pad0: 1880, face: 2000,
   /** the mist: its stand, the end of the high floor, its two hidden ledges, the far floor */
   mist0: 2800, end: 3000, hid: [3060, 3320] as const, hidW: 180, far: 3580,
+  /** its band (lay.ts PatienceRow.area): this far over and under the hidden ledges' tops, and this far in from the gap's ends */
+  band: { over: 150, under: 100, in: 40 },
   shut: 'The big bud is closed over the way. Maybe if we wait with it?',
 } as const;
 
@@ -45,7 +48,11 @@ export function stillToyLayout(setting: Setting): DirectLayout {
       {
         name: 'C the mist', x0: T.face, x1: T.far,
         floors: [{ x0: T.face, x1: T.end, y: T.high, style: 'moss_stone' }, { x0: T.end, x1: T.far, y: T.low + 300, style: 'moss_stone' }],
-        patience: [{ id: 'mist', kind: 'mist', x0: T.mist0, x1: T.mist0 + 120, floor: T.high, fill: easy ? 1.5 : 2.5, hides: T.hid.map((x) => ({ x0: x, x1: x + T.hidW, y: T.high })) }],
+        // (one band of mist over the gap, as 4-3 lays it: a puff over each hidden ledge would give them away; lay.ts PatienceRow.area)
+        patience: [{
+          id: 'mist', kind: 'mist', x0: T.mist0, x1: T.mist0 + 120, floor: T.high, fill: easy ? 1.5 : 2.5, hides: T.hid.map((x) => ({ x0: x, x1: x + T.hidW, y: T.high })),
+          area: { top: T.high - T.band.over, bottom: T.high + T.band.under, x0: T.end + T.band.in, x1: T.far - T.band.in }, view: { x: (T.end + T.far) / 2, y: T.high },
+        }],
         // (a slip lands on the floor under the ledges; a vine from the first hidden ledge climbs back up to it)
         climbs: [{ x: T.hid[0] + T.hidW / 2, top: T.high, bottom: T.low + 300 }],
       },
