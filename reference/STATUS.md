@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:22 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:26 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -56,7 +56,7 @@ Briefs: reference/handoffs/briefs-1215/.
   (4-2's way-back spray door); truth on the real page first; hard stop 2:00 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 18 + 19 ACCEPTED, 20 closed (no fault); job 21 sideways room above
   (t-eng-cam42up from c80536218, plan first, 2 h, hard stop 2:50 PM; lands after 4-2).
-- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): GO 11:24 AM on jobs 17 + 2 (both accepted); checks once; hard stop 4:24 PM. Then REL-42.
+- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): GO 11:24 AM on jobs 17 + 2 + 3 (job 3 provisional); checks once; hard stop 4:45 PM. Then REL-42.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh): plan ACCEPTED 10:58 AM; job 2 the build on t-eng-route2 from 0597afad6, hard stop 4:00 PM; lands after 4-1 + 4-2 ship.
 - Idle, done: REL-1213 (3-9; archive after the deploy), ENG-43A (art waits: ENG-43A-art --base 2640f6e8c), DIRECT-41, ENG-W4, ENG-FALL2,
   ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39A/B/C, ENG-41A.
@@ -246,3 +246,8 @@ Briefs: reference/handoffs/briefs-1215/.
   + hold lift him there on the REAL page driver? yes -> the bot flicks inside a lift whatever the depth (test + plant, castBots 4-2,
   leaf stages), accept --base 7275bc1c8; no -> the door is the level's fault, DIRECT-42 changes it. DIRECT-42 runs its unit suite
   meanwhile, holds the rest. REL-41 HOLDS (drafts done) until #88 merges. Working: ENG-WIND, ENG-CAM39, ENG-ROUTE, DIRECT-42 (suite).
+- 11:26 AM ENG-WIND JOB 3: STEP 1 YES (REPORTED: on the game's own InputEngine a phone's flick + hold at the way-back spray door lifts
+  him to the far shelf, Normal + Easy; one late air flick on Normal misses, fair). The bot was at fault: code head 422016f6c (the lead
+  READ the diff: inLift() one helper with liftHold, the leaf's flick inside a lift whatever the depth; stepToy test 16 + plant). 4-2
+  s1-40 both on b3bd26dec + fix: 360/360, 0 rescues (the lead OPENED the summary). Gates running (touched 57 files). DIRECT-42 merges
+  422016f6c provisionally and resumes steps 2-4 + 6; its hard stop now 4:45 PM.
