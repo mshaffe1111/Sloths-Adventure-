@@ -1,2 +1,42 @@
 # ENG-44A drawcheck on the toys 4-70,4-71,4-72,4-73,4-74 (DRAWCHECK_SCENARIOS), head 14e4f2638, clean worktree, Tue Dec 15 13:24:42 EST 2026
 draw check: 4-70, 4-71, 4-72, 4-73, 4-74 at q0, upright and sideways, 4 spots each
+[land 18:25:53] 4-70 land 48s 4 spots, 32 counted frames, 87 sites 
+[port 18:25:54] 4-70 port 49s 4 spots, 32 counted frames, 82 sites 
+[land 18:26:38] 4-71 land 45s 4 spots, 32 counted frames, 91 sites 
+[port 18:26:42] 4-71 port 48s 4 spots, 32 counted frames, 91 sites 
+[land 18:27:26] 4-72 land 48s 4 spots, 34 counted frames, 100 sites 
+[port 18:27:30] 4-72 port 48s 4 spots, 31 counted frames, 82 sites 
+[land 18:28:10] 4-73 land 44s 4 spots, 32 counted frames, 100 sites 
+[port 18:28:15] 4-73 port 46s 4 spots, 32 counted frames, 99 sites 
+[land 18:28:54] 4-74 land 44s 4 spots, 32 counted frames, 96 sites 
+[port 18:28:58] 4-74 port 43s 4 spots, 32 counted frames, 93 sites 
+
+✓ 4-70 port
+✓ 4-71 port
+✓ 4-72 port
+✓ 4-73 port
+✓ 4-74 port
+✓ 4-70 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-71 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 400) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-72 land
+  note shrunkOver2_5x 6.11 at spot 3 (x 2890) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 1.85/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-73 land
+  note shrunkOver2_5x 7.63 at spot 0 (x 430) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 2.16/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 0.06/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+✓ 4-74 land
+  note shrunkOver2_5x 2.00 at spot 1 (x 1220) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+
+played 10 of 10 asked (scenario x orientation)
+
+PASS (257 s; raw results in /tmp/drawcheck-ppBqHU)
+EXIT 0
