@@ -1,0 +1,52 @@
+ENG-44A: 4-4 "BOTH HANDS"'S ENGINE PIECES, PLAN FIRST. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`. READ YOUR MESSAGE QUEUE after every checkpoint
+and before every long run. Why now: Matt 12-15 11:37 AM, "I'm going to let you manage how many lanes we have... we still have 25% to use
+today." 4-1 ships today, 4-2 tonight, 4-3's pieces are built and its art is being painted; 4-4's pieces must be READY (RULES flow step 1)
+before its level starts, so they are planned and built now, beside the others, on the shared base.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief, and reference/design/v2/w4-mix.md section "4-4 Both Hands" (lines 99-120) plus "What World 4 needs".
+Rater 1's 4-4 sketch (reference/design/v2/w4-sketches/rater-1/) only if a picture settles a question.
+
+BASE: ae51d398c0b65bbc8b778af9b23a509eb3f858a5 (t-eng-w4base: World 4's shared base, as ENG-43A used).
+BRANCH: t-eng-44a (new; check it is free). Never force-push. Do not touch what the running lanes own: the camera (cameraFollow.ts:
+ENG-CAM39), the bots' leaf/lift rules (realPlay.ts jumpHold/liftHold, firsttimer.ts pad(): ENG-WIND), the route model
+(tools/inspect/route.ts and the validators: ENG-ROUTE), patience.ts (ENG-43A). If a piece NEEDS one of those, say so in the plan; the lead
+decides. A conflict found later means STOP and tell the lead.
+
+THE PIECES 4-4 needs (from the mix; confirm each in the code first with file:line: what exists today, what is new):
+ 1. THE SOLDIERS' LINES: taut lines (hand-over-hand shimmy is his rest) and hanging lines he swings on (the catch automatic, one tap lets
+    go). Say what the engine already has (liana swing, rails, boughs, the knot-pulley room) and what 4-4 can REUSE as is. Variety comes from
+    more pieces, never rerolling the same ones; reuse what is already proven.
+ 2. THE HORN (new, all three raters): on a horn the line AHEAD jerks and sags (they are working a winch); holding still on your own line
+    through it is safe; moving onto the jerking line is not. The cue reads SIDEWAYS too: a horn call (audio.ts playHorn exists) and Dot's
+    look up. Easy: the horn warns twice as long. Taught first on a line with a rest after it.
+ 3. THE STORM ON LINES: the chimes swing before each gust (4-2's chimes and gusts exist); letting go with the wind behind carries him
+    further, into it falls short; holding still on a line through a gust is safe (today's rule: wind pushes him only in the air).
+    Confirm today's engine already gives this, or name what is missing.
+ 4. THE HUNG PLATFORM: a soldiers' platform hung under a rope (a rest with a flag, a heart, Dot beside him). Reuse or new: say which.
+ 5. THE BROKEN LINE: a line that ends short; the only way on is a long let-go with the gust behind. Easy: a shorter gap and a catch line
+    under each long gap.
+ 6. THE BOTS: every piece lands with its bot skill (castBots and the page bot, tools/inspect/firsttimer.ts): swing and let go, shimmy,
+    wait out a horn on his own line, read the chimes for a let-go. Proven on a toy row with each piece, both shapes, every bot.
+ Toys: one toy row per new piece, played in the real game (as 4-1's, 4-2's and 4-3's pieces have).
+
+STEP 1, THE PLAN ONLY (no code): by 1:00 PM ET message the lead: for each piece, what exists (file:line), what is new, the test that is RED
+on the base, the plant, the toy, the bot skill, the risks, and the ART LIST with sizes against Pokey's 89 px (the soldiers' lines, posts,
+pegs and pulleys; the storm sky with lightning; the hung platform; anything else a new piece draws), so the lead can paint it while you
+build. The lead rules on the plan, then says GO.
+
+THE BAR, after GO (the accept form; the lead runs tools/team/accept.ts t-eng-44a <code hash> --kind engine --lane ENG-44A --base ae51d398c):
+- each piece: confirm in code; a test RED on the base and GREEN after; a plant that proves the test bites; no stage id, world number, seed
+  or x in engine code (tools/engine/generalitycheck.ts); reach changes proven by real flight, Easy and Normal.
+- ONE touched run on the code head: first line `# touched <hash> base ae51d398c...`, `# file` lines for touched.ts's whole list, ending
+  `# fail 0` (an inherited red is named with its identical base counts line). ONE runner, in the background, no watcher that kills
+  children. Logs under reference/qa-reports/ENG-44A/.
+- ONE lock run (tools/engine/lockall.ts) on that head vs ae51d398c: `lock: N/M stages unchanged`, every mover named (none expected).
+- tsc 0; drawcheck on each toy both ways; stills of each toy from the real game at 390x844 and 844x390; look at each and say plainly
+  what looks rough. Until a painting lands a piece is NOT ready: say so, never ship a stand-in.
+- Nothing outside reference/ changes after the code hash.
+
+CHECKPOINTS (message the lead each time, with counts lines): (a) 1:00 PM the plan. (b) each piece green with its plant. (c) the bots on
+the toys. (d) art wired. (e) the accept-form logs. BUDGET 3 h from GO, hard stop 5 h from GO. If you stop, push, and write the exact next
+step at the top of your REPORT. Not yours: 4-4's level (a direct helper builds it after your accept), its words (the lead), the art (the lead).
