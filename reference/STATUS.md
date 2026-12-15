@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -66,10 +66,10 @@ Briefs: reference/handoffs/briefs-1215/.
   matchMedia override, not the game (ENG-CARD 5:01 PM); the PR-BODY line comes out; pagebot42 restores the real matchMedia (harness only).
 - DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): WOKEN 4:55 PM for the warm line: `teach: true` + pin + plant on t-direct-42-warm from
   6f4d441e9; trace Easy's miss on the page with every card tapped (an engine fault = STOP and report); hard stop 6:00 PM.
-- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 8 CLEAN (REPORTED 4:30 PM): code head dc8402434 on t-eng-bot43b = 9ae9d8889 + one
-  follow-up (two gates: OFF_REANCHOR 120 px; RIDE_REANCHOR_S 30 s, only the wood a bud's ride set him on), each with a test row red on
-  9ae9d8889 and a plant; rows 594: 9 moved, 0 worse, 8 better (all 4-3); 4-3 s1-2 27 -> 3 rescues. Touched + lock running; accept --base
-  59994ee60 ~5:20 PM. Cherry-pick 9ae9d8889 + dc8402434 together. Then job 8b. Hard stop 6:30 PM.
+- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 8 head 2b8e9f964 on t-eng-bot43b (= 9ae9d8889 + dc8402434 + db01706c3 + the
+  stillSpot rows on toy 4-36); gates running, then the lead's accept --base 59994ee60; DIRECT-43 cherry-picks the range with job 6. 8b RULED
+  (a): the process guard only; the vine rule HELD (VINE_BACK 10 still +1 on 6-6 kid N, 6-8 adult E, 8-5 adult N, noVineUp-confirmed) ->
+  traced next session; 4-3 keeps 3 bot rescues (kid E s1, expert s1), named. Hard stop 6:30 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): checkpoint (b) DONE (REPORTED): pieces 1-6 green with plants (head 9fb5437c1,
@@ -88,9 +88,9 @@ Briefs: reference/handoffs/briefs-1215/.
   plan first; story in a box 'hands.rest' (P "Hanging IS resting. Every sloth knows that." D "Then rest fast. The storm won't wait.");
   teach lines (teach: true): "Soldiers' ropes! Grab on. Tap once to let go." / "Hear a horn? Hang still till the rope settles."; first horn
   "Somebody's on the other end of that."; row 'Both Hands' / 'No ground below. Just the soldiers' ropes, and the storm.' 2 h, hard stop 4 h.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): find, settle, mist row, pad ACCEPTED; INTEGRATION HEAD ACCEPTED (lead's accept.ts PASS
-  d3f0aa8e8 --base 419951bf1: 212 files 1698/1697/0 + chaseBots' old todo, lock 102/102) -> DIRECT-43 merges it by hash. TOYS 5008aae64
-  (t-eng-43a-toys, base d3f0aa8e8; the thief kept on toy 4-35): lock running, then its accept and mine. Hard stop 6:30 PM.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): DONE. Find, settle, mist row, pad, the integration head d3f0aa8e8 and the TOYS head
+  5008aae64 all ACCEPTED by the lead's accept.ts (toys: PASS 96 files 861/861/0, lock 102/102; toy 4-35 holds the thief, kept: retiring it
+  orphans 3 packed props poses -> the props repack, carried). Archive after DIRECT-43's merge proves clean.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' (head 2c4763b7f). Fern line x 620 + mist line x 6100, both
   `teach: true`, both SEEN on the real card (REPORTED); #14 judges Tips, DIRECT levels only (ACCEPTED). Lock 99/102 intended. ORDER: merge
   d3f0aa8e8 now (GO 5:19 PM); then the toys head (re-point #3/#4/#5/#7 to toy 4-35); then ENG-WIND job 8's range + job 6 (6fae6bce3,
@@ -352,3 +352,6 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:15 PM ENG-44A ACCEPTED by hand at 3d07379e7 (4 inherited validate reds, names CHECKED identical on base). DIRECT-44 STARTED (4-4 level, its words in the brief). ENG-WIND stillSpot rows on toy 4-36 (2b8e9f964), gates ~5:55 PM. ENG-43A toys 4-35 (5008aae64; the thief kept on the toy: retiring it orphans 3 packed props poses, a repack job, carried); integration head ~5:40 PM. ENG-45A (c) bots 135/135, page 90/90; the double Dot fixed for every knot.
 - 5:19 PM ENG-43A-ALL ACCEPTED (lead's accept.ts, CHECKED): "accept: PASS ENG-43A-ALL engine head d3f0aa8e8: touched touched-d3f0aa8e8.txt
   (212 files, # tests 1698 # pass 1697 # fail 0); lock lock-d3f0aa8e8.txt (lock: 102/102 stages unchanged)". DIRECT-43 told to merge it by hash.
+- 5:20 PM ENG-43A-TOYS ACCEPTED (lead's accept.ts, CHECKED): "accept: PASS ENG-43A-TOYS engine head 5008aae64: touched touched-5008aae64.txt
+  (96 files, # tests 861 # pass 861 # fail 0); lock lock-5008aae64.txt (lock: 102/102 stages unchanged)". DIRECT-43 merges 5008aae64 (carries
+  d3f0aa8e8). ENG-43A done. ENG-WIND 8b RULED (a): process guard only, vine rule held to next session (3 rows still +1 rescue).
