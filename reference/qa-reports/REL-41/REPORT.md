@@ -8,13 +8,13 @@ Every commit after it is report-only, [skip ci] (CHECKED: the branch's runs list
 **0.10.11 is merged (PR #87, `a0fed2e2a`, 10:03 AM ET 12-15)**; its deploy's timecheck red is fixed by PR #88 (`edcbe8724`, below).
 
 **Clock** (all from `date`): cut 11:20 PM 12-14; M1 11:21; freeze 1 12:05 AM 12-15; the night stop (Matt) 12:45 AM: 1 h 24 used; resumed
-9:46 AM; title 9:47; the local set 9:48-10:41 AM; freeze 2 10:27; the page plays 10:49-11:07; held for #88 11:33-11:39 (the lead: the clock paused); main merged 11:38; test link + smoke 11:38-11:39. About 3 h 10 of the 5 h used.
+9:46 AM; title 9:47; the local set 9:48-10:41 AM; freeze 2 10:27; the page plays 10:49-11:07; held for #88 11:23-11:38 by `date` (the lead: the clock paused); main merged 11:38; test link + smoke 11:38-11:39. About 3 h 10 of the 5 h used.
 
 ## Freeze 1's two reds (CI 49468104602 on `7b9eff36f`: FAILURE, 29 of 31 jobs green; every job log in `ci-49468104602/`)
 | # | Where | The line | Fix (the lead's ruling) | On freeze 2 |
 |---|---|---|---|---|
 | a | test (2), src/game/playerText.test.ts:220 | "player text: What's New items: differ only in a number or name": the title 'Out of the gorge' is the stage's name, masked like 0.9.9's 'Down to the river' | the lead's words: title 'Up out of the mist' (`eb918b9fa`, whatsNew.ts line 25 only); playerText + whatsNew "# tests 86 # pass 86 # fail 0" | test (2) success, "# fail 0" |
-| b | gates / rolled (4), tools/inspect/rescueWait.test.ts:16 | "Cannot read properties of null (reading 'rooms')": it pinned the OLD 4-1's seed-10 knot-pulley room; the hand-made 4-1 lays none | ENG-CAM39 job 18 `e4909c3c5` (accepted 10:29 AM: touched 1/1, lock 102/102), merged `--no-ff` = freeze 2; rescueWait on 16c682c73 "# tests 1 # pass 1 # fail 0" | rolled (4) success |
+| b | gates / rolled (4), tools/inspect/rescueWait.test.ts:16 | "Cannot read properties of null (reading 'rooms')": it pinned the OLD 4-1's seed-10 knot-pulley room; the hand-made 4-1 lays none | ENG-CAM39 job 18 `e4909c3c5` (accepted, the lead's message received 10:27 AM by `date`: touched 1/1, lock 102/102), merged `--no-ff` = freeze 2; rescueWait on 16c682c73 "# tests 1 # pass 1 # fail 0" | rolled (4) success |
 
 **Why my local set and DIRECT-41's touched set missed them (CHECKED by the workflows and the logs):** (a) needs 0.10.12's What's New entry,
 which only the release adds (DIRECT-41's branch had none); I ran whatsNew.test alone (4/4), and the cross-release "differ only in a name"
@@ -76,7 +76,7 @@ x536-617, the climb tips, "A flag! Fall, and you start again here.", "Shaky bran
 each play ends on the NEW SKILL! card (Leaf Glide), its sign on the carved log (sideways the card drops its footnote by design: index.css:583,
 on main since 10-19).
 
-## Found, not shipped as a fault (the lead's rulings, 9:59 AM and 11:20 AM ET)
+## Found, not shipped as a fault (the lead's rulings; his messages reached me at 9:58 AM and 11:14 AM ET by `date`)
 - **4-6, castBots s1-12, main db2b3351a vs the candidate:** out of time 51 / 52 (the stage's 1200 s cap; ENG-FALL's s1-40 read it "about
   even" the same way). Shrine -> out of time on the candidate: adult Easy s1 (fall-backs at x782, x1668, x2403), kid Easy s8 and kid Normal
   s12 (the pinwheel-lift puzzle at x2320-2706 and fall-backs). Out of time -> shrine: child Easy and middle Easy (one each). Rescues per tier
@@ -88,7 +88,7 @@ on main since 10-19).
   (stuck x447 at 7.9 s, the same rescue, 47.4 s); 1-1 Normal layout 1 is identical in the lock (ENG-FALL moved layouts 3, 4, 11, 14 only).
   The live game's own (`final/pagebot-1-1-adult-normal-upright-eb918b9fa.txt`, `-main-a0fed2e2a.txt`).
 
-## 0.10.11's deploy (the lead's urgent job, 10:50 AM)
+## 0.10.11's deploy (the lead's urgent job; his message reached me at 10:41 AM ET by `date`)
 Deploy run 49570793192 on main `a0fed2e2a` failed gates at timecheck ("REL-1213/REPORT.md:3 "12:45 AM" is 21:49 after its commit"). Branch
 `fix-0.10.11-stamp` from `a0fed2e2a`: ONE commit `edcbe87246c3a8cbd7d1174f9651de4a3330dd62`, that line only; `timecheck --range
 a0fed2e2a..HEAD` and plain: "1 commits, 1 files, 1 lines they wrote, 2 stamps" / "PASS" both. The lead opened PR #88; Matt merges.
@@ -104,6 +104,6 @@ in-stage panels low and to the side clear of the climb, the horn panel, the NEW 
 - My first launch of the page batch ran an `rm -rf` of a scratch folder; the safety check stopped it (nothing removed); new folder per attempt since.
 - The batch's own log commits read "on the freeze eb918b9fa": eb918b9fa is the title head, not a freeze.
 - I froze freeze 1 before 3-1's local seed-list check ended (told the lead at once); CI's seedlists passed it.
-- I pushed `fix-0.10.11-stamp`, a branch outside release-0.10.12, on the lead's explicit order (10:50 AM).
+- I pushed `fix-0.10.11-stamp`, a branch outside release-0.10.12, on the lead's explicit order (received 10:41 AM by `date`).
 Read: RULES.md, cards/release.md, methods/release.md (steps 0-6b), methods/gates.md, STAGE-RULES.md:84, REL-1213's REPORT.md and PR-BODY.md,
 the day brief briefs-1215/rel-41-day.txt.
