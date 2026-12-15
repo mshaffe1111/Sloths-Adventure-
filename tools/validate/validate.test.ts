@@ -13,7 +13,8 @@ import { cosine, deadWalks, fromStage, grams, moveOf, moveString, pacing, paceFl
 import { branchOutrunWith, cameraOn, chaseOutrunWith, eagleOutrunWith, towardShrine } from './play.ts';
 import { hazardsScore, newScore, newThatCounts } from './score.ts';
 import { artKey, lookAlike, lookOf } from './look.ts';
-import { findRoute } from '../inspect/route.ts';
+import { fallZones, findRoute, humpClear, merged } from '../inspect/route.ts';
+import { HANG } from '../../src/game/gen2/tower.ts';
 import { gatedFlags, judgeAgainst, keyOf, measure, truerBeside } from './funcheck.ts';
 import { movesAlike } from './evaluate.ts';
 import { fallBites, FALL_BITE_PX, pairsMet, waitAt, WAIT_MIN } from './mechanics.ts';
@@ -532,12 +533,14 @@ test('miss cost: a vine snake (G) bites a grab of its liana, a heart: a setback,
 });
 
 // ---- the route takes only the ways the game allows (the lead's ruling, 2026-11-04: 1-2's route fell through its bough, past the trunk
-// at its end, and skipped 20 s of play) ----
+// at its end, and skipped 20 s of play; ENG-ROUTE 12-15, restated on the engine's own rules: reference/qa-reports/ENG-ROUTE/PLAN.md) ----
 const branch = (x0: number, x1: number, y: number, id: number, more: Partial<Platform> = {}): Platform => ({ id, x: x0, y, width: x1 - x0, height: 24, type: 'solid', style: 'branch', ...more } as Platform);
 const onTop = (r: RealPlay, y: number) => Object.assign(r.stage as Stage & Record<string, any>, { spawnY: y });
+const segsOf = (segs: ReadonlyArray<{ kind: string; x0: number; y0: number; x1: number; y1: number }>) => segs.map((g) => `${g.kind} ${Math.round(g.x0)},${g.y0}->${Math.round(g.x1)},${g.y1}`).join(' | ');
 
 test('route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end', () => {
-  // (a branch over the floor, a trunk at its right end: the only way down is off its left end)
+  // (there is no dropping through a piece: engine.ts onFloor (3211-3233) catches his feet on every unbroken piece they cross; only a
+  // climb down a trunk passes one. A branch over the floor, a trunk at its right end: the only way down is off its left end)
   const r = bare([floor(0, 2400, 1), branch(100, 1400, 380, 2), { ...floor(1400, 1490, 3, 0), height: 420, style: 'moss_stone' }], 2200);
   onTop(r, 380);
   const route = findRoute(r.stage as Stage);
@@ -546,28 +549,80 @@ test('route: down onto ground right under his own, he walks off an open end, nev
   for (const g of down) assert.ok(g.x0 <= 110, `down at x ${g.x0}: through the branch or past the trunk, not off its open left end`);
 });
 
-test('route: a jump down past ground in between lands on that ground first', () => {
-  // (a ledge high up, the floor beyond a gap, and a ledge in between under the way down: he comes down onto the middle one)
+test('route: a jump down past ground in between never lands under it: on it, or past its far end', () => {
+  // (a ledge high up, the floor beyond a gap, and a ledge in between under the way down. The first top his feet cross catches him
+  // (engine.ts onFloor). FLOWN on the InputEngine, 30 fps (reference/specs/sims/probe41.ts; reference/qa-reports/ENG-ROUTE/
+  // flight41-normal.txt and flight41-easy.txt): a held jump from the ledge's last 60 px clears the middle ledge and lands on the floor at
+  // x 825-880; a walk-off or a hop lands on the middle ledge. Nothing comes down on the floor under it, x 640-760, his footing either side)
   const r = bare([branch(100, 600, 280, 1), branch(640, 760, 430, 2), floor(700, 2400, 3)], 2200);
   onTop(r, 280);
-  const route = findRoute(r.stage as Stage);
-  assert.ok(route.segs.some((g) => g.y1 === 430), `the middle ledge is on the way: ${route.segs.map((g) => `${g.kind} ${Math.round(g.x0)},${g.y0}->${Math.round(g.x1)},${g.y1}`).join(' | ')}`);
+  const segs = findRoute(r.stage as Stage).segs;
+  const foot = HANG.fall;
+  const under = segs.filter((g) => g.y1 === G && g.y0 < 430 && g.x1 > 640 - foot && g.x1 < 760 + foot);
+  assert.equal(under.length, 0, `down under the middle ledge: ${segsOf(segs)}`);
+  assert.ok(segs.some((g) => g.y1 === 430) || segs.some((g) => g.y1 === G && g.y0 < 430 && g.x1 >= 760 + foot - 1), `on the middle ledge or past it: ${segsOf(segs)}`);
 });
 
-test('route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down', () => {
-  // (a branch over the floor, its right end inside a fall zone 150 px deep and 200 px over the floor: the way down is its left end)
-  const r = bare([floor(0, 2400, 1), branch(100, 800, 380, 2)], 2200);
+test("route: a drop deeper than the stage's deep fall is a fall, never the way down", () => {
+  // (the game's own rule: past `deepFall` under the ground he last stood on is a fall into the mist, w4Play.ts:256-258, and the level
+  // check joins no deeper drop, levelCheck.ts:725. A branch 200 px over the floor; its right end, the nearer way to the shrine, is a
+  // straight 200 px drop; at its left end a step 100 px down, then 100 px more. With a 150 px deep fall the way down is the step)
+  const r = bare([floor(0, 2400, 1), branch(100, 800, 380, 2), branch(20, 160, 480, 3)], 2200);
   onTop(r, 380);
-  (r.stage as Stage & Record<string, any>).spawnX = 700;
-  (r.stage as Stage & Record<string, any>).fallZones = [{ x0: 600, x1: 1000, depth: 150 }];
-  const down = findRoute(r.stage as Stage).segs.filter((g) => g.y1 > g.y0 + 40);
-  for (const g of down) assert.ok(g.x0 <= 110, `down at x ${g.x0}, inside the fall zone`);
-  // (and without the zone the right end, the nearer way to the shrine, is taken: the fixture shows the zone is what moved it)
-  delete (r.stage as Stage & Record<string, any>).fallZones;
-  assert.ok(findRoute(r.stage as Stage).segs.some((g) => g.y1 > g.y0 + 40 && g.x0 >= 790), 'without the zone, off the right end');
+  const st = r.stage as Stage & Record<string, any>;
+  st.spawnX = 700;
+  st.deepFall = 150;
+  const route = findRoute(st);
+  assert.notEqual(route.traced, 'failed', 'it gets to the shrine');
+  for (const g of route.segs) assert.ok(g.y1 - g.y0 < 150, `a ${g.y1 - g.y0} px fall is the way down: ${segsOf(route.segs)}`);
+  // (and with no deep fall the right end, the nearer way, is taken, stepped off at its end: the deep fall is what moved it)
+  delete st.deepFall;
+  const plain = findRoute(st).segs;
+  assert.ok(plain.some((g) => g.y1 - g.y0 >= 190 && g.x0 >= 790), `with no deep fall, off the right end: ${segsOf(plain)}`);
+});
+
+test('route: a body block across the way that his best jump cannot clear is landed on, never passed through', () => {
+  // (engine.ts: a solid piece 50 px or taller is a wall, and onFloor catches him on its top. 2-2 layout 1 at x 5890-6810: a log 51 px
+  // over the floor he runs on and 260 px across, the floor beyond 3 px lower. FLOWN (reference/specs/sims/probeBlock.ts,
+  // reference/qa-reports/ENG-ROUTE/probeBlock.txt): 0 of 133 single and double jumps on each setting get past it; the check links the two
+  // floors on reach, so the route glided straight through the log. A hump his arc does clear (probeHump.txt) is still jumped)
+  const log = (w: number): Platform => ({ id: 22, x: 6230, y: 560, width: w, height: 190, type: 'solid', style: 'log' } as Platform);
+  const way = (w: number) => {
+    const r = bare([floor(5600, 6230, 20, 611), log(w), floor(6230 + w, 8000, 23, 614)], 7800);
+    Object.assign(r.stage as Stage & Record<string, any>, { spawnX: 5700, spawnY: 611, exitTotemY: 614 });
+    (r.stage as Stage & Record<string, any>).collectibles[0].y = 614;
+    return findRoute(r.stage as Stage).segs;
+  };
+  const wide = way(260);
+  const through = wide.filter((g) => Math.min(g.y0, g.y1) > 560 && Math.min(g.x0, g.x1) <= 6231 && Math.max(g.x0, g.x1) >= 6489);
+  assert.equal(through.length, 0, `through the 260 px log: ${segsOf(wide)}`);
+  assert.ok(wide.some((g) => g.y1 === 560), `on the log: ${segsOf(wide)}`);
+  // (the rule's own numbers against the flights: never "no" where a flight got over)
+  assert.ok(humpClear(51) < 260 && humpClear(51) >= 200, `51 px: ${humpClear(51)}`);
+  assert.ok(humpClear(80) < 260 && humpClear(80) >= 200, `80 px: ${humpClear(80)}`);
+  assert.ok(humpClear(120) < 200 && humpClear(120) >= 100, `120 px: ${humpClear(120)}`);
+  assert.ok(humpClear(20) >= 260, `20 px: ${humpClear(20)}`);
+});
+
+test('route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)', () => {
+  assert.deepEqual(merged([[30, 40], [0, 10], [5, 20], [40, 45], [50, 60]]), [[0, 20], [30, 45], [50, 60]]);
+  // (a tall climb of ledges stepping left and right, each a wall's height over the next: the sweep off the top ledge reaches the
+  // bottom, and every landing is a short list of spans. Unmerged, the widening made copies that each cut split: 4-6, a laid climb,
+  // overflowed the stack in push(...zone))
+  const ps: Platform[] = [floor(0, 3000, 1, 4000)];
+  for (let i = 0; i < 30; i++) ps.push({ ...floor(i % 2 ? 900 : 300, i % 2 ? 1500 : 1100, 10 + i, 3900 - i * 120), height: 60 } as Platform);
+  const r = bare(ps, 2800);
+  Object.assign(r.stage as Stage & Record<string, any>, { spawnX: 1000, spawnY: 3900 - 29 * 120, exitTotemY: 4000 });
+  (r.stage as Stage & Record<string, any>).collectibles[0].y = 4000;
+  const top = ps[ps.length - 1];
+  const lands = fallZones(r.stage as Stage, ps, top);
+  for (const [p, z] of lands) for (const way of [z.L, z.R]) assert.deepEqual(way, merged(way), `piece ${p.id}: spans overlap`);
+  assert.ok([...lands.values()].every((z) => z.L.length + z.R.length <= 8), 'a short list of spans per piece');
 });
 
 test('beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked', () => {
+  // (engine.ts:3272: fragile wood holds crumbleAfter ?? creak ?? 1.1 s from his first frame on it and breaks at 3411; a run is
+  // PHYS.maxRun, 285 px/s)
   const rot = (creak: number) => {
     const r = bare([floor(100, 600, 1), { ...floor(600, 760, 2), height: 24, type: 'fragile', style: 'branch', creak } as Platform, floor(760, 2200, 3)], 2000);
     return fromStage('fixture', 1, 'normal', r, r.stage as Stage).steps.filter((s) => /rotten wood/.test(s.what)).length;

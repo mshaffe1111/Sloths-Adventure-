@@ -111,6 +111,19 @@ const catches = (p: Platform) => p.type === 'solid' && !p.broken && !p.push && !
 const FALL_BODY = { h: 48, half: 16 };
 
 type Span = [number, number];
+/**
+ * Spans that touch or overlap, as one span each, in order. The sweep widens every span as he falls (by what the reach gains over the
+ * depth), and two that came to overlap were kept as two: each later cut split both copies, so on a tall climb the list doubled storey by
+ * storey until `push(...zone)` overflowed the stack (4-6, a laid climb, ENG-ROUTE 12-15). The x a fall can land at is their union; this
+ * keeps it as few spans as it has pieces.
+ */
+export const merged = (S: readonly Span[]): Span[] =>
+  [...S].sort((p, q) => p[0] - q[0]).reduce((o: Span[], [a, b]) => {
+    const l = o[o.length - 1];
+    if (l && a <= l[1]) l[1] = Math.max(l[1], b);
+    else o.push([a, b]);
+    return o;
+  }, []);
 const cut = (S: Span[], x0: number, x1: number): Span[] => {
   const out: Span[] = [];
   for (const [a, b] of S) {
@@ -229,6 +242,7 @@ function sweep(stage: Stage, plats: readonly Platform[], wood: readonly Platform
         return [Math.max(lo, na), Math.min(hi, nb)];
       }).filter(([a, b]) => b >= a);
       for (const [x0, x1] of shut) S = cut(S, x0, x1);
+      S = merged(S);
       at = to;
     }
     const row = under.slice(i, j);
@@ -252,8 +266,28 @@ const still = (p: Platform) => (p.type === 'solid' || p.type === 'fragile' || p.
 const FALL_MIN = 8;
 /** a ledge this far under a climbing vine's foot, or less, he steps onto from it (the check's own line, levelCheck.ts) */
 const VINE_STEP = 25;
-/** each ledge's falls on the stage the route is being traced on (findRoute fills it; move reads where a fall takes off and lands) */
-const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
+/**
+ * Each stage's falls while its route is traced, on EVERY stage (ENG-ROUTE 12-15: the engine has no dropping through a piece anywhere,
+ * engine.ts onFloor 3211-3233: every unbroken piece catches his feet as they cross its top; only a climb down a trunk passes, 3216).
+ * findRoute opens it; move asks for a ledge's falls the first time the search leaves that ledge, so a ledge it never reaches costs nothing.
+ */
+interface Falls { plats: readonly Platform[]; of: Map<Platform, Lands>; vines: Map<Vine, Map<Platform, Span[]>> }
+const FALLS = new WeakMap<Stage, Falls>();
+/** the stages laid as a way DOWN (gen2 tower flow 'down'): there a fall is priced at his fall cap and a hop's own fall is added (fallSec);
+ *  every other stage keeps the clock its routes were read on (section 5 of reference/qa-reports/ENG-ROUTE/PLAN.md: the time model's job) */
+const DOWN = new WeakSet<Stage>();
+const landsOf = (stage: Stage, A: Platform): Lands => {
+  const f = FALLS.get(stage)!;
+  let l = f.of.get(A);
+  if (!l) f.of.set(A, (l = fallZones(stage, f.plats, A)));
+  return l;
+};
+const vineLandsOf = (stage: Stage, v: Vine): Map<Platform, Span[]> => {
+  const f = FALLS.get(stage)!;
+  let l = f.vines.get(v);
+  if (!l) f.vines.set(v, (l = vineZones(stage, f.plats, v)));
+  return l;
+};
 
 /**
  * `steps`: the route steps onto a hump, down a stair and into a shallow dip instead of jumping over them (stepBetween). The meter asks for it
@@ -284,39 +318,18 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
   for (const v of stage.vines) if (!isLiana(v)) nodes.set(`v${v.id}`, { key: `v${v.id}`, kind: 'climb', vine: v });
   (stage.updrafts ?? []).forEach((u, i) => nodes.set(`u${i}`, { key: `u${i}`, kind: 'draft', draft: u }));
   if (g) for (const [a, set] of g.adj) for (const b of set) addEdge(a, b, 'graph');
-  // A stage laid as a tower that travels DOWN (gen2 tower.ts, flow 'down'). There every way on is a link down, and the check's links
-  // down are no map of it: read as moves they took the route through every storey (fallZones). So (1) a link DOWN is a move only where
-  // the fall lands, the first wood under him; (2) the stage's own laid way is the order he comes down in: its corners (towerRoute.ts:
-  // each leg's entry and exit, each turn's foot, the way the bots fly to the shrine and the lay's own verdicts prove) are stops; and
-  // (3) a fall is priced at his fall cap (fallSec). With (1) alone the route found a way of its own, a leap off a vine's top 460 px
-  // over the far end of the next ledge, at the very end of the check's reach: a move no flight has proven, so never credited. Every
-  // other stage keeps the check's links and the clock its routes were read on (ENG-ROUTE-a's REPORT.md: what would move, measured).
+  // The check's links down are no map of the moves (fallZones): read as moves they dropped him through the ledge he stood on (1-2's
+  // bough, 1-1's layouts 21 times), past ground in between, and down a tower through every storey. So on EVERY stage a link DOWN onto
+  // still wood is a move only where the fall lands, the first wood under him (move asks landsOf, and a leap off a climbing vine
+  // vineLandsOf, the first time the search leaves that ledge or vine). On a stage laid as a tower that travels DOWN (gen2 tower.ts, flow
+  // 'down') also (2) the stage's own laid way is the order he comes down in: its corners (towerRoute.ts: each leg's entry and exit, each
+  // turn's foot, the way the bots fly to the shrine and the lay's own verdicts prove) are stops; and (3) a fall is priced at his fall cap
+  // (fallSec, DOWN). Every other stage keeps the clock its routes were read on.
   FALLS.delete(stage);
+  DOWN.delete(stage);
   const laid = g && (stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down' ? towerCorners(stage as never, { x: stage.spawnX, y: stage.spawnY }) : null;
-  if (g && laid) {
-    const falls = new Map<Platform, Lands>();
-    FALLS.set(stage, falls);
-    for (const [a, list] of edges) {
-      const A = nodes.get(a)?.plat;
-      if (!A || !still(A) || !list.some((ed) => (nodes.get(ed.to)?.plat?.y ?? -Infinity) > A.y + FALL_MIN)) continue;
-      const lands = fallZones(stage, plats, A);
-      falls.set(A, lands);
-      edges.set(a, list.filter((ed) => {
-        const B = nodes.get(ed.to)?.plat;
-        return !B || ed.kind !== 'graph' || !(B.y > A.y + FALL_MIN) || !still(B) || lands.has(B);
-      }));
-    }
-    // (and a leap off a climbing vine onto wood under its foot: vineZones)
-    for (const [a, list] of edges) {
-      const v = nodes.get(a)?.kind === 'climb' ? nodes.get(a)!.vine! : undefined;
-      if (!v || !list.some((ed) => (nodes.get(ed.to)?.plat?.y ?? -Infinity) > v.bottomY + VINE_STEP)) continue;
-      const lands = vineZones(stage, plats, v);
-      edges.set(a, list.filter((ed) => {
-        const B = nodes.get(ed.to)?.plat;
-        return !B || ed.kind !== 'graph' || !(B.y > v.bottomY + VINE_STEP) || !still(B) || lands.has(B);
-      }));
-    }
-  }
+  if (g) FALLS.set(stage, { plats, of: new Map(), vines: new Map() });
+  if (g && laid) DOWN.add(stage);
   // (a jump between two banks over a block he can stand on is not the way: he hops onto a raised block, steps down a stair, or drops into
   // a shallow dip and hops out, whenever that is no harder than the jump. The check links the banks over it, rightly (the block is low
   // enough to clear), so the route dropped the block and the inspector called the space under the jump a pit: 1-2's 53 px hump read as
@@ -630,6 +643,41 @@ export function walkAlong(stage: Stage, plat: Platform | undefined, x0: number, 
   return out;
 }
 
+/** a piece that carries him (a drifting log, a moving ledge, a lift, a wheel's bucket): where it is when he lands is the clock's to say */
+const isRide = (p: Platform) => p.type === 'drift' || p.type === 'moving' || !!p.lift || !!p.wheel;
+/**
+ * How far across a hump `h` px over his take-off his best jump stays above its top: the double jump's arc (physics.ts reachJump, the
+ * closed form the check reaches by) read as a parabola, where the way up crosses `h` as far before the level landing as the way down
+ * crosses it after: 2 * reachJump(h) - reachJump(0). Negative past the double's rise: he cannot get over it at all.
+ * FLOWN (probeHump.txt, InputEngine, 30 fps, single and double presses from every take-off over 300 px, both settings): it never says
+ * "no" where a flight got over. h 20: 295 px (flights got over up to 260); h 51: 257 (over at 200, never at 260); h 80: 221 (over at 200,
+ * never at 260); h 120: 183 (over at 100, never at 130). It says "yes" to some it cannot (120 px high, 130-183 across): those the route
+ * still jumps, as it did; a flown table would close them.
+ */
+export function humpClear(h: number): number {
+  const r = reachJump(h, true);
+  return r < 0 ? -Infinity : 2 * r - reachJump(0, true);
+}
+/**
+ * The body block between a take-off at `tx` on A and a landing at `lx` on B that he comes down ON instead (engine.ts: a solid piece 50 px
+ * or taller is a wall, and onFloor catches his feet on its top), or null: a solid block, not pushed, standing in the way at his height
+ * (its body reaches down to within his height of the lower end), its top more than a step (16 px) over BOTH ends, across more of the way
+ * than his best arc clears at that height (humpClear). A liana hung over the way is the swing's, not this rule's.
+ */
+export function overBlock(stage: Stage, A: Platform, B: Platform, tx: number, lx: number): Platform | null {
+  const lo = Math.min(tx, lx), hi = Math.max(tx, lx);
+  if (hi - lo < 2) return null;
+  if (stage.vines.some((v) => isLiana(v) && v.x > lo - 120 && v.x < hi + 120)) return null;
+  for (const q of stage.platforms) {
+    if (q === A || q === B || q.broken || q.push || q.type !== 'solid' || q.height < 50) continue;
+    const across = Math.min(hi, q.x + q.width) - Math.max(lo, q.x);
+    if (across <= 0) continue;
+    if (!(q.y < Math.min(A.y, B.y) - 16) || q.y + q.height <= Math.max(A.y, B.y) - FALL_BODY.h) continue;
+    if (across > humpClear(A.y - q.y)) return q;
+  }
+  return null;
+}
+
 interface At { x: number; y: number }
 interface Step { segs: Seg[]; at: At; cost: number }
 
@@ -654,8 +702,11 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
     // own floor, at once, with none of it walked: the toy tower's 12 floors read 10.6 s. Where he stood is kept wherever the fall can
     // land there (a ledge's end over the next one: the same walk, the same time), so no other drop moves)
     let walkOff = false;
-    const down = FALLS.has(stage);
-    const zones = kind === 'graph' && B.y > A.y + FALL_MIN && !(bx0 >= ax1) && !(bx1 <= ax0) ? FALLS.get(stage)?.get(A)?.get(B) : undefined;
+    // (a link down: onto still wood it is a move only where a fall off A lands, the first wood under him, engine.ts onFloor 3233)
+    const falling = kind === 'graph' && B.y > A.y + FALL_MIN && FALLS.has(stage) && still(A);
+    const lands = falling ? landsOf(stage, A).get(B) : undefined;
+    if (falling && still(B) && !lands) return null;
+    const zones = falling && !(bx0 >= ax1) && !(bx1 <= ax0) ? lands : undefined;
     if (zones && ![...zones.L, ...zones.R].some(([z0, z1]) => lx >= z0 - 2 && lx <= z1 + 2)) {
       let best: { tx: number; lx: number; d: number } | undefined;
       for (const [end, zs] of [[ax0, zones.L], [ax1, zones.R]] as Array<[number, Span[]]>) for (const [z0, z1] of zs) {
@@ -664,6 +715,23 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
       }
       if (best) { tx = best.tx; lx = best.lx; walkOff = Math.abs(lx - tx) <= HANG.fall + 1; }
     }
+    // (a link down to a piece BESIDE A: he lands where the fall off that end can, never under ground in between (on it, or past its far
+    // end: test 41, flown on the InputEngine, flight41.txt: a held jump from A's last 60 px clears the middle ledge and lands 825-880, a
+    // walk-off lands on it). Its near end was taken as the landing, under a ledge in between. A landing held only by the footing past A's
+    // end (HANG.fall) is a step off that end, as the overlap above reads it)
+    if (lands && still(B) && (bx0 >= ax1 || bx1 <= ax0)) {
+      const zs = bx0 >= ax1 ? lands.R : lands.L;
+      if (zs.length && !zs.some(([z0, z1]) => lx >= z0 - 2 && lx <= z1 + 2)) {
+        let near = lx, d = Infinity;
+        for (const [z0, z1] of zs) { const c = clamp(lx, z0, z1); if (Math.abs(c - lx) < d) { d = Math.abs(c - lx); near = c; } }
+        lx = near;
+        walkOff = Math.abs(lx - tx) <= HANG.fall + 1;
+      }
+    }
+    // (a body block across the way, higher than both ends, wider than his best arc stays over its top: he comes down ON it, never past
+    // it. Flown, probeHump.txt / probeBlock.txt: 2-2's log, 51 px over the floor and 260 px across, was passed by 0 of 133 single and
+    // double jumps on each setting; the check links the two floors on reach, so the route went straight through the log)
+    if ((kind === 'graph' || kind === 'presumed') && A.type !== 'bouncy' && !isRide(A) && !isRide(B) && overBlock(stage, A, B, tx, lx)) return null;
     walkTo(tx, A.y);
     const gap = Math.abs(lx - tx);
     const rise = A.y - B.y;
@@ -689,14 +757,14 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
     let dt = gap / RUN;
     // (on a way down: a hop's own time brings him down its own rise; a landing deeper than that he falls the rest of the way. A hop
     // 347 px down a tower's storey cost what a hop along a floor does)
-    if (k === 'hop') dt += TIME.hopSec * K + (down ? fallSec(-rise) - fallSec(Math.min(Math.max(0, -rise), JUMP_RISE)) : 0);
+    if (k === 'hop') dt += TIME.hopSec * K + (DOWN.has(stage) ? fallSec(-rise) - fallSec(Math.min(Math.max(0, -rise), JUMP_RISE)) : 0);
     else if (k === 'jump' || k === 'glide' || k === 'presumed') dt += 0.5 + Math.max(0, -rise) / 900;
     else if (k === 'bounce') dt += TIME.bounceExtra;
     else if (k === 'timedHop') dt += 0.4;
     else if (k === 'lift') dt += Math.abs(rise) / 120 + TIME.movingExtra;
     else if (k === 'swing') dt = gap / SWING_PACE + 1.2;
     else if (k === 'rope') dt = gap / (overRope ? ropeSpeed(overRope) : ROPE_SPEED) + TIME.ropeOverhead * K;
-    else if (k === 'drop') dt += fallSec(-rise, down);
+    else if (k === 'drop') dt += fallSec(-rise, DOWN.has(stage));
     else if (k === 'wheel') {
       // (the wait for a bucket at the jetty, half a bucket's period on average, then the ride from the foot over to the street: half a turn)
       const w = stageWheels(stage.platforms).find((q) => q.lay?.jetty === A.id);
@@ -718,6 +786,8 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
   }
   if (a.kind === 'climb' && b.kind === 'plat') {
     const v = a.vine!, B = b.plat!;
+    // (a leap off a climbing vine onto still wood under its foot: a move only where it lands, the first wood under him, vineZones)
+    if (kind === 'graph' && B.y > v.bottomY + VINE_STEP && still(B) && FALLS.has(stage) && !vineLandsOf(stage, v).has(B)) return null;
     const lx = clamp(v.x, ...ext(B));
     // (a block standing between the trunk and that ledge at the ledge's height, a trunk's own wall: he climbs to its top, walks across
     // and drops down the far side; traced straight across, the route ran through the wall at its foot and the first-timer bot, told the
@@ -731,12 +801,12 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
       segs.push({ kind: 'climb', x0: at.x, y0: at.y, x1: v.x, y1: top, dt: climb / CLIMB + TIME.climbOverhead * K, plat: wall[0] });
       segs.push({ kind: 'walk', x0: v.x, y0: top, x1: far, y1: top, dt: Math.abs(far - v.x) / RUN, plat: wall[0] });
       const ex = lx > v.x ? Math.max(far + 4, lx) : Math.min(far - 4, lx);
-      segs.push({ kind: 'drop', x0: far, y0: top, x1: ex, y1: B.y, dt: Math.abs(ex - far) / RUN + fallSec(B.y - top, FALLS.has(stage)), plat: B, from: wall[0] });
+      segs.push({ kind: 'drop', x0: far, y0: top, x1: ex, y1: B.y, dt: Math.abs(ex - far) / RUN + fallSec(B.y - top, DOWN.has(stage)), plat: B, from: wall[0] });
       return { segs, at: { x: ex, y: B.y }, cost: sum(segs) };
     }
     const climb = Math.abs(at.y - clamp(B.y, v.topY, v.bottomY));
     // (on a way down, a ledge under the vine's foot he falls to: the leap off brings him down a jump's rise, as a hop does; deeper he falls)
-    const under = Math.max(0, B.y - v.bottomY), fall = FALLS.has(stage) ? fallSec(under) - fallSec(Math.min(under, JUMP_RISE)) : 0;
+    const under = Math.max(0, B.y - v.bottomY), fall = DOWN.has(stage) ? fallSec(under) - fallSec(Math.min(under, JUMP_RISE)) : 0;
     segs.push({ kind: 'climb', x0: at.x, y0: at.y, x1: lx, y1: B.y, dt: climb / CLIMB + TIME.climbOverhead * K + Math.abs(lx - v.x) / RUN + fall, plat: B });
     return { segs, at: { x: lx, y: B.y }, cost: sum(segs) };
   }

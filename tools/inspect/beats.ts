@@ -126,6 +126,7 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
   // ---- moves ----
   let t = 0;
   let prevFragile = false;
+  let lastRot: Seg['plat'] = undefined;
   for (let si = 0; si < route.segs.length; si++) {
     const s = route.segs[si];
     // a move keeps him busy while it lasts; a climb only for its first 2.5 s (a long plain climb past that is quiet)
@@ -152,6 +153,15 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
       case 'logCatch': raw.push({ ...at, letter: 'V', what: 'jump off a riding log up to a liana' }); break;
       case 'draft': raw.push({ ...at, letter: 'V', what: 'ride the warm air' }); break;
       default: break;
+    }
+    // (walked onto rotten wood that goes before a run gets across it: no one walks it, it is a hop over it. The engine's own hold,
+    // engine.ts:3272 (crumbleAfter ?? creak ?? 1.1 s from his first frame on it; it breaks at 3411), against its width at a run
+    // (PHYS.maxRun). One that holds a run is walked)
+    const before = route.segs[si - 1], rot = s.plat;
+    if (s.kind === 'walk' && before?.kind === 'walk' && before.plat !== rot && before.plat?.type !== 'fragile' && rot?.type === 'fragile' && rot !== lastRot
+      && (rot.crumbleAfter ?? rot.creak ?? 1.1) < rot.width / RUN) {
+      raw.push({ ...at, fam: 'move:hop', letter: 'h', what: 'small hop over rotten wood' });
+      lastRot = rot;
     }
     t += s.dt;
     const fragile = !!s.plat && s.plat.type === 'fragile' && s.kind !== 'walk';

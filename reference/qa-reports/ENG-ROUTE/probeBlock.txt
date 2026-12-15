@@ -1,0 +1,34 @@
+# ENG-ROUTE job 2: 2-2 layout 1's log flown, 11:04 AM ET (base 0597afad6; the engine only, no route code)
+normal: 133 flights (press at x 6050..6230 every 10 px; single, or a second press 4..14 frames on)
+  single lands 22: 17
+  single lands none/20: 2
+  double+4 lands 22: 17
+  double+4 lands none/20: 2
+  double+6 lands 22: 17
+  double+6 lands none/20: 2
+  double+8 lands 22: 17
+  double+8 lands none/20: 2
+  double+10 lands 22: 17
+  double+10 lands none/20: 2
+  double+12 lands 22: 17
+  double+12 lands none/20: 2
+  double+14 lands 22: 17
+  double+14 lands none/20: 2
+  PAST the block onto 23: 0 of 133
+easy: 133 flights (press at x 6050..6230 every 10 px; single, or a second press 4..14 frames on)
+  single lands 22: 17
+  single lands none/20: 2
+  double+4 lands 22: 17
+  double+4 lands none/20: 2
+  double+6 lands 22: 17
+  double+6 lands none/20: 2
+  double+8 lands 22: 17
+  double+8 lands none/20: 2
+  double+10 lands 22: 17
+  double+10 lands none/20: 2
+  double+12 lands 22: 17
+  double+12 lands none/20: 2
+  double+14 lands 22: 17
+  double+14 lands none/20: 2
+  PAST the block onto 23: 0 of 133
+EXIT 0
