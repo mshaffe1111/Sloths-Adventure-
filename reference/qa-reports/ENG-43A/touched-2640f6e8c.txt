@@ -436,3 +436,177 @@
 # touched.ts ae51d398c0b65bbc8b778af9b23a509eb3f858a5..HEAD: 15 changed source files (budHarness, lay, noteHarness, shadeHarness, stillHarness, engine, levelCheck, lift, patience, puzzleCheck, realReach, threadFixtureStage, types, w4Play, firsttimer)
 # 434 test files
 TAP version 13
+# Subtest: the guardian card answers Back
+ok 1 - the guardian card answers Back
+  ---
+  duration_ms: 465.508024
+  type: 'test'
+  ...
+# Subtest: every screen of the game has a Back owner that handles Back
+ok 2 - every screen of the game has a Back owner that handles Back
+  ---
+  duration_ms: 513.260037
+  type: 'test'
+  ...
+# Subtest: a fern-things stage: every slot is empty (one plain hollow) before a find, and names nothing
+ok 3 - a fern-things stage: every slot is empty (one plain hollow) before a find, and names nothing
+  ---
+  duration_ms: 1.508462
+  type: 'test'
+  ...
+# Subtest: a fern-things stage: the slots fill in find order with the things found, the chip's own ids
+ok 4 - a fern-things stage: the slots fill in find order with the things found, the chip's own ids
+  ---
+  duration_ms: 0.475045
+  type: 'test'
+  ...
+# Subtest: 3-2 and every World 3 hunt without fern things: the slots are exactly as before (relicArt by slot)
+ok 5 - 3-2 and every World 3 hunt without fern things: the slots are exactly as before (relicArt by slot)
+  ---
+  duration_ms: 0.36836
+  type: 'test'
+  ...
+# Subtest: a thing in a search fern: drawCollectible paints nothing (no keepsake, no idol; its fern and its find draw it)
+ok 6 - a thing in a search fern: drawCollectible paints nothing (no keepsake, no idol; its fern and its find draw it)
+  ---
+  duration_ms: 1.790715
+  type: 'test'
+  ...
+# Subtest: every objective type has a glyph that exists and a one-word label
+ok 7 - every objective type has a glyph that exists and a one-word label
+  ---
+  duration_ms: 1.017852
+  type: 'test'
+  ...
+# Subtest: the nine stage types each read as their own glyph; the boss lair is the crest glyph
+ok 8 - the nine stage types each read as their own glyph; the boss lair is the crest glyph
+  ---
+  duration_ms: 0.195243
+  type: 'test'
+  ...
+# Subtest: an unknown stage type still gets a glyph
+ok 9 - an unknown stage type still gets a glyph
+  ---
+  duration_ms: 0.131532
+  type: 'test'
+  ...
+# Subtest: the icon set has the full list the menus, badges and stage types ask for
+ok 10 - the icon set has the full list the menus, badges and stage types ask for
+  ---
+  duration_ms: 0.11835
+  type: 'test'
+  ...
+# Subtest: every world has a painted crest of its own guardian, framed inside its sheet
+ok 11 - every world has a painted crest of its own guardian, framed inside its sheet
+  ---
+  duration_ms: 1.551163
+  type: 'test'
+  ...
+# Subtest: the secret guardian has a crest too, and nothing unknown does
+ok 12 - the secret guardian has a crest too, and nothing unknown does
+  ---
+  duration_ms: 1.087984
+  type: 'test'
+  ...
+# Subtest: story speakers that are guardians map to their crest
+ok 13 - story speakers that are guardians map to their crest
+  ---
+  duration_ms: 0.21581
+  type: 'test'
+  ...
+# Subtest: every badge draws as an icon of the set, and the Thorn Heart badge is the thorn heart
+ok 14 - every badge draws as an icon of the set, and the Thorn Heart badge is the thorn heart
+  ---
+  duration_ms: 0.202037
+  type: 'test'
+  ...
+# Subtest: who stands beside a name in a story: Pokey a face, guardians a crest, the rest an icon
+ok 15 - who stands beside a name in a story: Pokey a face, guardians a crest, the rest an icon
+  ---
+  duration_ms: 0.969249
+  type: 'test'
+  ...
+# Subtest: control hints are cut into words and arrows
+ok 16 - control hints are cut into words and arrows
+  ---
+  duration_ms: 0.81405
+  type: 'test'
+  ...
+# Subtest: C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+ok 17 - C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+  ---
+  duration_ms: 0.716744
+  type: 'test'
+  ...
+# Subtest: C-12: App.tsx keeps the screen on by that rule
+ok 18 - C-12: App.tsx keeps the screen on by that rule
+  ---
+  duration_ms: 0.574343
+  type: 'test'
+  ...
+# Subtest: C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+ok 19 - C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+  ---
+  duration_ms: 550.676414
+  type: 'test'
+  ...
+# Subtest: Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+ok 20 - Matt's freeze: Menu → Satchel → watch a memory → Back → Back keeps the paused stage (the Library moved into the satchel)
+  ---
+  duration_ms: 0.895457
+  type: 'test'
+  ...
+# Subtest: a memory from the title or the map, or after a guardian falls, still frees the stage
+ok 21 - a memory from the title or the map, or after a guardian falls, still frees the stage
+  ---
+  duration_ms: 0.278024
+  type: 'test'
+  ...
+# Subtest: Resume with the stage let go of starts it again instead of freezing
+ok 22 - Resume with the stage let go of starts it again instead of freezing
+  ---
+  duration_ms: 0.117051
+  type: 'test'
+  ...
+# Subtest: every piece of the puzzle kit atlas is drawn somewhere in the game
+ok 23 - every piece of the puzzle kit atlas is drawn somewhere in the game
+  ---
+  duration_ms: 1811.762566
+  type: 'test'
+  ...
+# Subtest: the dressing adds pictures only: platforms, pickups, enemies and rooms are the same as without it
+ok 24 - the dressing adds pictures only: platforms, pickups, enemies and rooms are the same as without it
+  ---
+  duration_ms: 8605.40618
+  type: 'test'
+  ...
+# Subtest: 3-7's hollows: the three ferns of each are one kind (only Dot's stones tell them apart), and the rolls use all of Matt's
+ok 25 - 3-7's hollows: the three ferns of each are one kind (only Dot's stones tell them apart), and the rolls use all of Matt's
+  ---
+  duration_ms: 2488.779736
+  type: 'test'
+  ...
+# Subtest: World 3 floor sets and World 4 bridges: never the same set in two stages in a row
+ok 26 - World 3 floor sets and World 4 bridges: never the same set in two stages in a row
+  ---
+  duration_ms: 3253.775013
+  type: 'test'
+  ...
+# Subtest: World 1's rooms: a petal bundle for every room
+ok 27 - World 1's rooms: a petal bundle for every room
+  ---
+  duration_ms: 0.340857
+  type: 'test'
+  ...
+# Subtest: the dressing sheets: every piece is in a set, every set piece is on the sheet
+ok 28 - the dressing sheets: every piece is in a set, every set piece is on the sheet
+  ---
+  duration_ms: 0.876258
+  type: 'test'
+  ...
+# Subtest: Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+ok 29 - Worlds 1 and 5: their stages wear dressing sets, two stages in a row never the same bank set, and only pictures are added
+  ---
+  duration_ms: 845.212076
+  type: 'test'
+  ...

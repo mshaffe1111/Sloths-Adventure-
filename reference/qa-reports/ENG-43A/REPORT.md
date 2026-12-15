@@ -1,9 +1,14 @@
 # ENG-43A: 4-3 "Not in a Hurry"'s engine pieces (code head 2640f6e8c, base ae51d398c)
 
-**EXACT NEXT STEP (if this session has stopped):** read the accept-form logs here (`touched-2640f6e8c.txt`, `lock-head-2640f6e8c.txt`).
-Name any red that is also red on ae51d398c as inherited, with its base counts line. Then start ENG-43A-art once the lead's paintings are in
-`reference/art/hf43/cut/`: put each painting in `src/assets/w4-43/`, add its catalog row, draw it in `w4Play.ts drawBud`, which is a
-CODE STAND-IN today, and run that job's own touched list with `--base 2640f6e8c`.
+**EXACT NEXT STEP (if this session has stopped):**
+1. If `touched-2640f6e8c.txt` has no `EXIT` line, its run died. Run it again in a clean worktree at 2640f6e8c:
+   `npx tsx --test --test-concurrency=3 $(npx tsx tools/team/touched.ts ae51d398c | grep -v '^#')`, logged with the same first line and
+   `# file` lines.
+2. Name any red that is also red on ae51d398c as inherited, with its base counts line.
+3. Then ENG-43A-art, once the lead's paintings are in `reference/art/hf43/cut/`:
+   - put each painting in `src/assets/w4-43/` and add its catalog row;
+   - draw it in `w4Play.ts drawBud`, a CODE STAND-IN today;
+   - run that job's own touched list with `--base 2640f6e8c`.
 
 Brief: `reference/handoffs/briefs-1214/eng-43a.txt`. The lead ruled at 6:29 PM and 6:56 PM ET: piece 1 is a tool fix plus both todos
 removed, with no engine change. The lead accepts the logic as ENG-43A, and the art is its own job. Status is in the table and runs below.
@@ -53,7 +58,7 @@ All runs are in clean worktrees unless the row says otherwise.
 | piece 1 (ii): 4-3, 16 rolls | base `# pass 0 # fail 0 # todo 1` (9 rolls fail: 1,38,149,223,297,408,482,519,556), head `# pass 1 # fail 0` | rr16-base-4-3.txt, rr16-head-4-3.txt |
 | piece 1 (ii): other W4 stages, 16 rolls | 4-1, 4-2, 4-5, 4-6, 4-7: `# pass 1 # fail 0`, base and head; 4-8: `# pass 1 # fail 0`, base and head; 4-4: `# fail 1` on both, the same 336 problems word for word, INHERITED. Head runs on dec929206 (realReach.ts unchanged since) | rr16-*.txt, rr16-4-4-inherited.txt |
 | piece 1 (iii): the plant | the todo flag is removed and the test text is unchanged. With blockBeside's bottom removed: `not ok 1 - walking along the floor under a boulder ...` `the boulder above moved` | plants-2640f6e8c.txt |
-| touched set (434 files) | PENDING | touched-2640f6e8c.txt |
+| touched set (434 files) | PENDING: restarted at 7:44 PM ET after a container restart killed the first run at 823 results, 0 not ok (touched-2640f6e8c-LOST.txt) | touched-2640f6e8c.txt |
 | lock vs ae51d398c (one run on the head, --check the base's record; first line names 2640f6e8c6b7...) | `lock: wrote 3264 builds of 102 stages` `lock: 102/102 stages unchanged` EXIT 0. No mover: 4-3 and 4-8 did not move either, since piece 1 has no engine change. The base record: `lock: wrote 3264 builds of 102 stages` EXIT 0 | lock-head-2640f6e8c.txt, lock-base-ae51d398c.txt |
 | tsc | `TSC 0` (in my tree; the touched worktree builds the same head) | - |
 | generality | `generality check: 103 engine files ..., 26 literals, 26 known` `PASS` | - |
