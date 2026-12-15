@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 1:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 1:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -46,29 +46,28 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Today, Tue 12-15: what reaches Matt, and by when
 1. 3-9 (0.10.11): LIVE (above).
-2. 4-1 (0.10.12): READY. REL-41 done: head 2651116277 (code = freeze 2, CHECKED), CI 49576203929 success 31/31, timecheck over
-   origin/main..head PASS (CHECKED, the lead, 1:38 PM run). The lead played it on the real page (adult Normal upright 120.7 s, kid Easy
-   sideways 117.5 s, both to the SHRINE, 0 lost, 0 hits, 0 rescues, 0 page/console errors: CHECKED). Matt 1:36 PM: "good to go". PR #89
-   OPEN (not a draft, head 2651116, CHECKED); Matt merges; then the lead checks the deploy + APK.
-3. 4-2 (First Glide): DIRECT-42 merges ENG-WIND job 4 (b087b51c5) and job 5 when accepted; its checks once; hard stop 4:45 PM; then
-   REL-42 (must re-prove the live 4-3 and 4-6). Release tonight.
-4. 4-3: six of eight paintings KEPT and committed (6aeafabc4, reference/art/hf43/cut/); ENG-43A GO on wiring them (t-eng-43a-art from
-   2640f6e8c, hard stop 4:15 PM). The open bud and open great bud re-paint as image edits (spec-43e). Then DIRECT-43 builds 4-3.
-5. 4-4: ENG-44A builds its pieces (P1-P5 green with plants); its paintings (spec-44a, 27 takes) ride the same HF run as spec-43e.
-6. HF: no GPU free since 1:18 PM (rtx-pro-6000 waited 20 min, terminated unstarted). Now waiting on a100-large 6b218964 and h200 6b21898a;
-   the first to start runs both specs, the other is terminated at once.
+2. 4-1 (0.10.12): MERGED by Matt (PR #89, 1:50 PM, main a8cc5b746). APK v0.10.12-57 on Releases (CHECKED, run 49619867823 success).
+   Site: Publish run 49619867974 QUEUED at 1:59 PM (0.10.11's took ~1 h 30 from merge to gh-pages): check gh-pages, then archive REL-41.
+3. 4-2 (First Glide): DIRECT-42 DONE, final head 5678caf35 (unit suite 5,716 / 5,708 / 5 red all fixed / 3 TODO; castBots 4-2 360/360;
+   REPORTED). REL-42 session_01FhBbYPDPhuzMVtqirXprpP (xhigh) STARTED ~1:54 PM on 0.10.13 from main a8cc5b746 (brief briefs-1215/rel-42.txt;
+   4-2 by squash from base 575099f29: 2 conflicts, registry.ts + w4Runtime.test.ts). Release tonight.
+4. 4-3: ALL EIGHT paintings in (6aeafabc4 six; 3e4dc3321 bud-open + great-open, cut at the closed scale for a cross-fade); ENG-43A
+   wiring all eight (hard stop 4:15 PM). Then DIRECT-43 builds 4-3 (ENG-CAM39 job 24 (1) proves 4-3's real reach on 16 rolls first).
+5. 4-4: ENG-44A's pieces green; its 12 paintings in (3e4dc3321, reference/art/hf44/cut/: no hand-loop, it read as a noose; a stopper knot);
+   ENG-44A wires them (hard stop 5:40 PM).
+6. HF: h200 6b21898a ran 1:41-1:58 PM (~$1.45 ESTIMATED), terminated; the rtx and a100 requests never started. Balance ~$18.27 ESTIMATED.
 
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
-- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): job 4 merged (199178fd2); job 5 22026f463 merging now; shard 12's reds were its own,
-  fixed (two flags x 3100 / x 13250, water line at 2600, #317 judged before the leaf); castBots 360/360 at the flags head (REPORTED);
-  head 8da6aa4cb; shard 6 left; hard stop 4:45 PM. Then REL-42.
+- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2) from main a8cc5b746; M1's diff list first (the lead's word).
+- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): DONE 1:51 PM, final 5678caf35 ($64.81); idle, answers REL-42's questions.
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): jobs 3, 4, 5 ACCEPTED (3: accept PASS 422016f6c, 57 files 624/625; 4 and 5 by
   reading: 5 = 22026f463, skills.ts lastStageBefore, no literal stage). Job 6, 4-6's pacing (plan first by 2:45 PM: stage, bots or time
   model, from a real page play of a stuck seed), t-eng-46pace from 8da6aa4cb; hard stop 4:45 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 21 + 22 ACCEPTED (21: PASS 1c59a01d3, 48 files 269/269; 22: PASS a5db1a0e1,
-  55 files 306/306, lock 102/102; both land after 4-2). Job 23, the wall check with no bottom (a boulder on a ledge is a wall on the floor
-  below; the two todos), before 4-3: plan by 2:30 PM, t-eng-wall from a5db1a0e1; hard stop 4:30 PM.
+  55 files 306/306, lock 102/102; both land after 4-2). 'Job 23' was job 19 (c80536218, accepted; the wall check's bottom has been on main
+  since c5018680a; the todos' wording is stale and they leave main with job 19). Job 24: (1) w4RealReach on 16 rolls of 4-3 at a5db1a0e1;
+  (2) the flags drawn under 3-7's river picture (t-eng-flags37 from a5db1a0e1); hard stop 4:30 PM.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh): t-eng-route2 ea5305c06+; 1-1's seeds dropped + tierBots re-recorded
   together (565dac5a2 + pins ea5305c06); seedlist 1-1 PASS 139; 3-1's list --check owed; hard stop 4:00 PM; lands after 4-1 + 4-2 ship.
   1-6 (4 seeds) and 1-7 (5 seeds) are level jobs after it lands.
@@ -285,3 +284,8 @@ Briefs: reference/handoffs/briefs-1215/.
   check's bottom (before 4-3); ENG-WIND job 6 4-6's pacing. ENG-44A: Dot's tilted gasp KEPT at the horn (I looked: upright beak points up).
   ENG-ROUTE: 3-1's --check FAIL on 5 of 102 seeds -> a level job with 1-6, 1-7. HF h200 6b21898a RUNNING since ~1:41 PM (a100 request
   terminated unstarted); spec-44a then spec-43e. REL-1213 archived.
+- 1:59 PM MATT MERGED PR #89 (1:50 PM; main a8cc5b746); APK v0.10.12-57 on Releases (CHECKED); Publish queued. Matt 1:45-1:50 PM: "I'm not
+  getting the link" / "send me the link": my mid-turn text did not reach him; the PR link went by phone push and in the final message.
+  LESSON: a link Matt needs goes in the LAST message of the turn (and a push), never only mid-turn. DIRECT-42 DONE 5678caf35 -> REL-42
+  STARTED. ENG-CAM39 'job 23' = job 19 (stale todo text) -> job 24. HF h200: 4-4's 12 + 4-3's 2 open buds kept (3e4dc3321), sandbox
+  terminated 1:58 PM; ENG-44A and ENG-43A told to wire them.
