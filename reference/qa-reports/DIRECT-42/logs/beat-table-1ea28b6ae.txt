@@ -1,0 +1,28 @@
+adult times [148.2, 147.7, 235.2, 147.8, 148]
+child seed 4 time 454.5 misses {'hollow@12000': 1}
+child seed 1 time 426.3 misses {'hollow@12100': 1}
+child seed 5 time 444.5 misses {'hollow@12100': 1}
+child seed 2 time 451.7 misses {'hollow@10000': 1, 'hollow@12100': 1}
+child seed 6 time 454.7 misses {'hollow@12100': 1}
+child seed 3 time 419 misses {'hollow@12000': 1}
+child times [454.5, 426.3, 444.5, 451.7, 454.7, 419]
+beat                                adult N  child N
+1 low path (spawn..step-off)            5.6     19.8
+2 feather, step-off, panels            21.2     31.6
+3 hollows 2-3                           7.4     17.0
+4a gust 1                              10.2     34.3
+4b gust 2 + hollow 4                    6.6     19.0
+4c hollow 5 + gust 3                    8.2     23.6
+5 the vine up                           3.8      3.6
+6a fence + gap A                        3.8      7.6
+6b H1 shelf (5.2k)                     18.8     66.7
+6c gap B                                1.4      1.4
+6d H2 shelf (5.5k)                     20.0     71.6
+6e gap C + H3                           6.4     11.1
+8a kids vine                            1.8      1.6
+8b top to door 1 (2.4k)                 8.4     30.2
+8c door 1..2                            7.2     21.3
+8d door 2..3 + top gust                 8.4     24.4
+8e door 3..4                            8.0     24.4
+8f door 4..last gap                     7.2     22.5
+8g last gap..exit (1.8k)                7.8     22.0
