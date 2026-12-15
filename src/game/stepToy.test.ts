@@ -12,6 +12,7 @@ import { jumpHold, RealPlay, withFixtureConfig } from './realPlay.ts';
 import { STEP_TOY, stepGap, stepToyLayout } from './direct/stepHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { SPRAY_ROW, SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 
 // (the toy as the bots play it: tools/inspect/fallsBots.ts's way)
 DIRECT_LEVELS[STEP_TOY] = { id: STEP_TOY, layouts: [{ normal: stepToyLayout('normal'), easy: stepToyLayout('easy') }] };
@@ -103,5 +104,21 @@ test("the leaf flick, rule 2: mid-hop with his own second flick still to come, t
     const out = b.pad();
     assert.equal(!!out.press, true, 'the leaf flick comes now');
     assert.equal(b.jump?.pressed2, true, 'and it is his second flick: not pressed again');
+  });
+});
+
+// and inside a lift (a spray or warm air) the flick comes whatever the depth: the lift carries the leaf up, and a lift can stand over a
+// shallow basin (4-2's way-back spray door, 60 over its basin: ENG-WIND job 3). On the spray toy (4-86), low in its spray, 50 over its basin
+DIRECT_LEVELS[SPRAY_TOY] = { id: SPRAY_TOY, layouts: [{ normal: sprayToyLayout('normal'), easy: sprayToyLayout('easy') }] };
+test('the leaf flick, in a lift: low in the spray, 50 px over its basin (no real drop under him), he flicks so the spray can lift the leaf', () => {
+  const T = SPRAY_ROW;
+  withFixtureConfig(threadFixtureLevel(SPRAY_TOY), () => {
+    const b = new FirstTimerRun(SPRAY_TOY, 1, { ...FT_KID, setting: 'normal' }) as unknown as Bot;
+    b.learned.add('glide');
+    for (let f = 0; f < 150; f++) b.sim.frame({});
+    b.sim.fly((T.basin0 + T.sprayIn + T.basin1) / 2, T.basin - 50, 0, 300, 1);
+    const out = b.pad();
+    assert.equal(!!out.jump, true, 'he wants the leaf');
+    assert.equal(!!out.press, true, 'a flick inside the spray, 50 px over the basin');
   });
 });

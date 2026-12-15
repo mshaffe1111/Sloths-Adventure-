@@ -7945,7 +7945,9 @@ export class FirstTimerRun {
     // (only over a real drop (overDeep): no thumb flicks for a leaf over a floor he is about to land on, and a flick just off a vine or a
     //  ledge is spent as his jump. Mid-hop, with his own second flick still to come, the leaf's flick IS that second flick (on the glass a
     //  hold before it opens nothing): it comes now and is not pressed again. 4-2's four new rescues, ENG-WIND j2 day: flicks spent there)
-    if (this.leafWant && out.jump && !out.press && !this.jumpOn && this.overDeep()) {
+    // (inside a lift (a spray or warm air), whatever the depth: the leaf is how it carries him up, and a lift can stand over a shallow
+    //  basin: 4-2's way-back spray door, 60 over its basin, every bot rescued there, ENG-WIND job 3)
+    if (this.leafWant && out.jump && !out.press && !this.jumpOn && (this.overDeep() || this.inLift())) {
       out.press = true;
       if (this.jump && this.jump.kind === 'double' && !this.jump.pressed2) this.jump.pressed2 = true;
     }
@@ -8032,11 +8034,17 @@ export class FirstTimerRun {
     return !!(this.e as unknown as { glide?: { on?: boolean } }).glide?.on;
   }
 
+  /** he is inside a lift now (World 4's spray and mist updrafts, w4Play.ts inUpdraft), as liftHold reads it */
+  private inLift(): boolean {
+    const p = this.sim.p;
+    const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
+    return !!w4?.inUpdraft?.(p.x, p.y - 32);
+  }
+
   private liftHold(out: Pad): void {
     const p = this.sim.p;
     const e = this.e as unknown as { skills?: { has: (k: string) => boolean } };
-    const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
-    if (!this.learned.has('glide') || !e.skills?.has('glide') || p.grounded || p.climbing || !w4?.inUpdraft?.(p.x, p.y - 32)) return;
+    if (!this.learned.has('glide') || !e.skills?.has('glide') || p.grounded || p.climbing || !this.inLift()) return;
     out.jump = this.leafWant = true;
     // (still rising: whatever floor his steer makes for is still over him; let the lift carry him clear of it first)
     if (p.vy < -LIFT_STEADY && (out.left || out.right)) {
