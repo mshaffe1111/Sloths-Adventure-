@@ -1,6 +1,6 @@
 # REL-42: the 0.10.13 candidate (4-2 "First Glide", World 4's second level on the new maker)
 
-**NEXT STEP (REL-42, then the lead):** DRAFT (4:40 PM ET): freeze 2 `6f4d441e9` is pushed and its candidate run 49652434550 is running; two findings wait on the lead's ruling (the warm-air line; the sideways clear card, pre-existing). This page is final when the run ends.
+**NEXT STEP (REL-42, then the lead):** DRAFT (4:36 PM ET): freeze 2 `6f4d441e9` is pushed and its candidate run 49652434550 is running; two findings wait on the lead's ruling (the warm-air line; the sideways clear card, pre-existing). This page is final when the run ends.
 
 **FROZEN HEAD (freeze 2): `6f4d441e9e0bf1f0058bc5964bce5ac08dd597df`** on `release-0.10.13`, pushed 4:31:33 PM ET 12-15 (from `date`), no [skip ci].
 Its candidate run: **49652434550 (head_sha 6f4d441e9, push; RUNNING as this draft is written)**. Freeze 1 `6341276d14190c68eb352b2d1ab0b46e0d6e983b` (pushed 3:22:15 PM after main's publish 49619867974
