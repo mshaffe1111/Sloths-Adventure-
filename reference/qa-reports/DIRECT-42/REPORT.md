@@ -1,15 +1,26 @@
 # DIRECT-42: 4-2 "First Glide" (The Falls), the whole level as data
 
-STATE (12-15, 12:10 PM ET): the lead's GO of 11:24 AM (steps 1-6) worked through, and the words he ruled at 11:57 AM are laid. The
-unit suite is running in full on 4f268c084 (two halves of 12 shards, logs/unit-shard*.txt, logs/unit.txt). The warm-air line came after
-that head, so its readers were re-run at 69bd86ee5 (below). ONE KNOWN RED, WAITING ON ENG-WIND JOB 4 (test-only, lands on this branch
-before REL-42; the lead, 12:40 PM): w4Runtime.test.ts:326 #448, both halves (a loop's met order; the kit's guide lines not read as hints).
-ENG-WIND job 3 ACCEPTED at 422016f6c (the lead's accept.ts): the provisional merge stands. The chimes pushback accepted. NEXT STEP (if I stop): read logs/unit.txt; any red that is mine, fix and re-run; message the
-lead the final head for REL-42. ENG-CAM 15b merges at the final (the lead's word).
-Cost: $53.17 at 11:59 AM 12-15 (get_session usage.cost_usd). Clock today: from 11:40 AM (the lead's restart), hard stop 4:45 PM.
-Not run here: timecheck and roadmapcheck (this is a shallow clone; CI runs them with the full history).
+DONE (12-15, 1:50 PM ET): the lead's GO of 11:24 AM (steps 1-6) worked through, every red of the unit suite owned and closed.
+FINAL HEAD for REL-42: the commit that carries this REPORT on t-direct-42 (src = 81ee221ef: ENG-WIND jobs 1-5 and ENG-CAM39 jobs 15, 17
+merged by hash). ENG-CAM 15b merges at the final (the lead's word). No known red of 4-2's.
+Cost: $64.81 at 1:50 PM 12-15 (get_session usage.cost_usd). Clock today: 11:40 AM to 1:50 PM (the lead's restart; hard stop 4:45 PM).
+Not run here: timecheck and roadmapcheck (a shallow clone; CI runs them with the full history).
 
-## Today, 12-15 (the lead's GO 11:24 AM; 11:31 AM run E first; 11:40 AM: the bot at fault, merge 422016f6c provisionally)
+## Final counts (each log's first line names its head)
+- UNIT SUITE, all 12 shards, on 4f268c084 (logs/unit.txt): 5,716 tests, 5,708 pass, 5 red, 3 TODO (all marked before me: 4-3's and
+  w4Runtime's boulder wall, R-165.312's flag placer). The 5 reds, each owned and closed, re-run GREEN on the final head:
+  shard 1 w4Runtime #448 (ENG-WIND job 4, merged b087b51c5: the test reads a loop's met order; w4Runtime whole 15/16, 1 TODO);
+  shard 8 meecaStage "5-M's trails" (ENG-WIND job 5, merged 22026f463: the check asks skills.ts for the stage before the glide);
+  shard 10 skills.test #393 (MINE: the glide data move; guaranteed at 32, not 31); shard 12 levels.test #314 (MINE: two flags, x 3100
+  and 13250; the water line at the world's foot) and #317 (MINE: the wide-swing check judges its stage as before the leaf).
+  skills + meecaStage + levels whole at 81ee221ef: 32/32 (logs/job5-tests.txt).
+- FINAL CHECKS at 652a2517a (src 81ee221ef; logs/final-checks.txt): tsc 0; directLevel42 + rollGuard + groundwork + thread +
+  storyNoTwice + w4Runtime + petals 100/101, 0 fail, 1 TODO (the boulder wall); paintcheck 4-2 PASS (32 builds); knowncheck,
+  generalitycheck, artcheck PASS. drawcheck 4-2 alone, both shapes: PASS (logs/drawcheck42-final.txt).
+- castBots 4-2 seeds 1-40 both settings at the flags head e9c9f7f6f (src = 5cdea68a3; jobs 4-5 are test and 5-M only): 360/360, 0
+  rescues, 0 strands, 0 under 2:00, least 143.4 s (logs/castbots.txt).
+
+## Today, 12-15 (in order) (the lead's GO 11:24 AM; 11:31 AM run E first; 11:40 AM: the bot at fault, merge 422016f6c provisionally)
 - MERGED by hash, --no-ff: 8a21a3b3f (ENG-CAM39 job 17), 7275bc1c8 (ENG-WIND job 2), 422016f6c (ENG-WIND job 3, PROVISIONAL: if its
   acceptance changes code, I re-run what it touches). tsc EXIT 0 after each.
 - castBots 4-2 seeds 1-40 both settings at 696e114c3: 360/360, 0 rescues, 0 strands, 0 under 2:00, least 143.4 s
@@ -133,6 +144,12 @@ keepsake (21, 22); the top vine and each top door (23-30); the top's first gust 
 - A thin shelf lets a short glide pass UNDER the far side: every catch must run on under the far shelf (400 here); 600 drew bots in.
 - Bots step off a raised edge without jumping: a launch from a fence needs the far side ~2x its drop lower (0.45 px/px sink).
 - Rescues move between seeds with any change (retry chaos): judge rescues by cause, not by seed.
+- A loop breaks every check that reads x as the order he meets things (stageTime, w4Runtime's teach test, petal and flag spacing): list
+  them at the plan, and lay flags, petals and lines per pass from the start. Here the petals and two flags came late, from the suite.
+- Moving a skill's required stage moves every literal 'a stage before the skill' (tests at mini 6, meecaCheckStage's 4-6, levels.test's
+  '< 37'): grep for the old mission number and stage id at the move, not after the suite finds them one by one.
+- A test that stops at its first assertion hides the next fault (levels.test: the flag gaps hid the missing water line).
+- MY MISS: I gave the lead a time without reading the clock ('11:58', it was 11:51). Every time from `date`, every message.
 - MY MISS: my commit trailers carried the lead's session id, not mine (session_01FhBbYNK6jbaVcPEQ5J4yxb); pushed, not rewritten.
 
 ## Lines trace run 2 (after the ~700 move; trace/run2, at ccabcb0c5, lessons off, fresh save)
