@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:34 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -485,3 +485,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   job15b/touched-abd765d62.txt (31 files, # tests 297 # pass 297 # fail 0); lock job15b/lock-abd765d62.txt (lock: 102/102 stages
   unchanged)". drawcheck 4-84 both ways PASS (REPORTED). JOB 17 GO (the resting camera at a gap's edge), base abd765d62 on t-eng-cam41,
   budget 1 h 15, hard stop 2 h from 11:34 PM.
+- 11:42 PM REL-1213 on FREEZE 3 d0d425734. CI 49460573502 CHECKED by the lead: 5 jobs done, all success (gates, paintcheck 0+2, seedplan,
+  test 2+4); drawcheck, slotcheck, paintcheck 1, tests 1/3/5/6 running; rolledplan + 7 seedlist shards queued. REL's local (REPORTED):
+  drawcheck all 48/48 PASS; drawcheck 3-9 PASS; castBots 3-9 s1-40 360/360, 0 rescues, 0 under 120, row for row identical to freeze 2;
+  2-1 + 2-7 216/216 identical; validate+world1 41/50, the known 9; BASE_PATH build + chunkcheck PASS; build:store PASS. Running: clipcheck,
+  sayspage, registrycheck, lock, then the test link smoke + job 16's page measures.
