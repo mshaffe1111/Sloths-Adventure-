@@ -1,0 +1,34 @@
+ENG-ROUTE: THE ROUTE MODEL TAKES ONLY THE WAYS THE GAME ALLOWS (validate.test.ts 40-43), PLAN FIRST. Engine line, Opus 5.5 xhigh.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date`.
+READ: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/methods/gates.md. Then only what you need of: tools/inspect/route.ts, tools/validate/ (core.ts, validate.test.ts 539-580,
+beats), tools/difficulty/score.ts, abd5a588b (11-05, engine-mixer: "the route takes only the ways the game allows"; NEVER merged),
+reference/qa-reports/ENG-ROUTE-a/REPORT.md on t-eng-route (12-04: the route model fell through wood; scoped to down towers then).
+
+WHY NOW: validate.test.ts 40-43 have NEVER passed on main (CHECKED 12-12: they hold abd5a588b's route rules, never merged). The file is
+on src/game/ciTests.known.json, so CI skips it, but every engine accept whose touched set reaches it carries 4 reds. Today they forced
+the lead to accept THREE engine heads by hand (ENG-CAM39 job 14, ENG-W4 job 1, ENG-43A job 1). The four, verbatim in the file:
+  40 route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+  41 route: a jump down past ground in between lands on that ground first
+  42 route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+  43 beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+route.ts draws moves the game cannot make (a drop through his own branch, a jump through a ledge). No src/ game code imports route.ts
+(CHECKED 12-12), but the meter (tools/difficulty/score.ts), the fun validator (tools/validate/core.ts), the bots' planning,
+teachFirstScan, the cp jump tools and two gen2 tests do. Fixing it MOVES their numbers: seed lists, calibration, rollGuard, bot plans.
+
+TONIGHT IS THE PLAN ONLY (no code pushed but measurements). 4-1 releases tonight and 4-2 is being built on proven lists: nothing of
+yours may move them before they ship. BASE for reading and measuring: 0597afad6f94d733f03b954278a4275145790a49 (World 4's base + the
+feather). Branch t-eng-route2 (check it is free; t-eng-route and t-eng-route39 are taken). Measure in a scratch worktree only.
+THE PLAN (one page, reference/qa-reports/ENG-ROUTE/PLAN.md on t-eng-route2), each with file:line:
+ 1. Each of the 4 rules: where route.ts / beats breaks it today, the smallest generic change that makes it hold, and why it is the
+    game's own rule (cite the engine's physics: walk-off, fall zones, fragile creak), not a guess.
+ 2. WHAT IT MOVES, measured, not guessed: in a scratch with your trial change, every reader above re-run on every stage with a seed
+    list or a calibration row: which stages' lists, meter scores, rollGuard rows and bot plans change, by how much. Name every stage
+    that is LIVE (worlds 1-3, the World 4 old levels) and every stage in flight (4-1, 4-2) separately.
+ 3. HOW IT LANDS without re-proving a level in flight: the order (after 4-1's and 4-2's releases?), what is rebuilt once (lists,
+    calibration), the full set that proves it, and its clock. Then validate.test.ts comes OFF the known list and INTO CI's lines.
+ 4. Risks, and what you would NOT change.
+CHECKPOINTS: (a) 30 min: the 4 causes with file:line; (b) the PLAN with the moved-numbers table; then STOP and wait for the lead.
+CLOCK: plan 1 h 30, hard stop 2 h 30. Containers restart about hourly tonight: chunk long runs, each to its own log; push every
+finished log at once; df first; at most 2 worktrees. If you stop, write the exact next step at the top of PLAN.md and push.
+Not yours: any level's data, any stage's seed list (until the plan is ruled), the release.
