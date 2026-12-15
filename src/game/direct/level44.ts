@@ -80,8 +80,10 @@ export const TEMPO_44: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.8
 /** the winches: every 3 bars, the horn 1.5 s (3 s on Easy), the jerk 1.2 s (the horn toy's, 4-71) */
 export const WINCH = { every: 3, warn: 1.5, jerk: 1.2 } as const;
 
-/** the works' ledge, the spawn, the teach line, where Dot says the ropes line */
-export const WORKS = { ledge: 900, spawn: 140, teach: 300, say: 240 } as const;
+/** the works' ledge, the spawn, the teach line, where Dot says the ropes line: past the opening seconds (her card waits for the stage's
+ *  intro card; with the line at 240 the real page showed it at x 600-740, on or past the teach line), a read before the teach line. L1
+ *  starts `l1` short of the ledge's end, over it (he jumps up to it) */
+export const WORKS = { ledge: 1460, spawn: 140, teach: 860, say: 760, l1: 120 } as const;
 
 /**
  * THE SMALL DECKS (the lead's ruling 1, 12-15 5:26 PM, and its numbers 5:52 PM): levels.test.ts needs a flag under every 2,300 px, and over
@@ -130,7 +132,7 @@ function geometry(setting: Setting) {
   // 1 the works
   const teach = at(WORKS.teach, LEN.teach, { foot: Y.floor });
   // 2 off the edge: L1 starts over the ledge's end (he jumps up to it), the hanging line, L2
-  const l1 = at(780, LEN.l1, { foot: Y.floor });
+  const l1 = at(WORKS.ledge - WORKS.l1, LEN.l1, { foot: Y.floor });
   const h1 = l1.x1 + GAP.swing;
   const l2 = at(h1 + GAP.swing, LEN.l2);
   // 3 both hands
