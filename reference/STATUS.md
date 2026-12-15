@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -300,3 +300,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:08 PM The lead painted 4-3's bud pad (pad-s11, f9c366d3c; ~$2.10 ESTIMATED; balance ~$16.17). The HF sandbox's terminate/status calls hung on an unanswered approval prompt three times (the worker restarted each time); its 25-min limit ends it, NOT CHECKED. Rulings: REL-42 lock moves intended, 4-6 ships, What's New approved; ENG-44A deck A; ENG-CAM39 A + note; ENG-WIND job 7 step 1 only. Accepted by the lead's own accept.ts: ENG-CAM39 job 24, ENG-WIND job 6, ENG-43A-art. main's Publish 49619867974 (4-1's website): 26/31 jobs done at 3:06 PM, site still 11:36 AM's build.
 - 3:12 PM ENG-WIND job 7 step 1: the lead LOOKED at job7/seam-sheet.png (4-6 s1's live seam, shelf bottom 2/6/12/18/24 px over his feet, both ways; physics drops him at every rise 15-76 Normal, 21-76 Easy, ENG-FALL's probe): SLOT.level = 12 (under 12 px the two grass tops read as one ground; from 12 the shelf reads as a ledge to hop). Steps 2-4 next session.
 - 3:15 PM ENG-WIND starts job 7 steps 2-4 today (SLOT.level 12, t-eng-slot12, stop 5:45 PM; budget allows). DIRECT-43 started (plan only until GO); the lead wrote 4-3's two panel lines.
+- 3:18 PM ENG-WIND job 7: SLOT.level 12 also catches gen2 TEMPLATE stairs (1-1 x4 at 5-8 px so far, 3-1, ...): real walk-off seams, no known-list growth. Ruled (c): the scan's list into job7/SLOTS.md, WIP 151a38a1f, the gen2 fix + ONE 1-1 recalibration AFTER ENG-ROUTE lands (both touch 1-1's seeds and tierBots). ENG-CAM39 job 25: the cause was the falls' surge timing, not the search budget; MOMENTS retries (tools only) accepted as the approach.
