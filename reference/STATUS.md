@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:33 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -92,6 +92,9 @@ Briefs: reference/handoffs/briefs-1215/.
   `teach: true`, both SEEN on the real card (REPORTED); #14 judges Tips, DIRECT levels only (ACCEPTED). Lock 99/102 intended. ORDER: merge
   d3f0aa8e8 now (GO 5:19 PM); then the toys head (re-point #3/#4/#5/#7 to toy 4-35); then ENG-WIND job 8's range + job 6 (6fae6bce3,
   db2960184) after its accept; then castBots 1-40, seedlist, lines trace, lock, stills.
+- ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj (engine, high): NEW 5:36 PM (brief briefs-1215/eng-shelf.txt): World 4's thin shelves (a
+  code slab: grey plank + fringe) drawn from World 4's own PAINTED ground sheet (w4.webp's three lip strips + the bank end's corner), no
+  new painting, World 4 only. Base 5008aae64, t-eng-shelf; checkpoint (a) with one shelf drawn for the lead's look, then go; 1 h 30.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS (engine, high): NEW 5:22 PM in ENG-43A's freed slot (brief briefs-1215/eng-must.txt): a must line
   is never held back (4-3: the great bud's shrine-door line waits behind Dot's untapped molting card; dotGuide.ts:175's own rule). Base
   5008aae64, t-eng-must; checkpoint (a) the cause first; 1 h 30, hard stop 3 h.
@@ -101,7 +104,7 @@ Briefs: reference/handoffs/briefs-1215/.
   clipcheck, stills. Then the lead's accept --base 6f4d441e9.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
-- The lead carries: World 4's thin shelf painting (HF: the sandbox asks for an approval each time: ask Matt);
+- The lead carries: (World 4's thin shelf: no painting needed, the ground sheet's lips serve -> ENG-SHELF);
   3-8's dark shrine at its exit. 4-5's NET SET DONE (dcc078261, no HF spend).
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
@@ -372,3 +375,5 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:33 PM DOT TANGLED DONE (the lead; reference/art/hf45/dot45.py -> cut/dot-tangled-1..3.webp, 176x150 at the atlas's density): her own painted
   flinch / yelp / flinch with a torn strand of the net's painted rope over her near wing and one over her feet; the first take crossed
   her face (read as hurt) and the second read as a perch: both redone. LOOKED at 4x and at her in-game size over the taut net. $0 HF.
+- 5:36 PM ENG-SHELF STARTED (nine lanes): the lead LOOKED at w4.webp's lips + end (mossy teal rock, hanging roots): a thin shelf can be
+  that rock, so the carried "thin shelf painting" becomes an engine draw job with no HF spend.
