@@ -152,6 +152,32 @@ export const MASTER = {
 /** 7: the top's panels (two at one spot, then the horn's) */
 export const TOP = { flag: TOP_X + 100, panel: TOP_X + 350, horn: TOP_X + 850 } as const;
 
+/**
+ * THE PETALS (petals.test 'spread out', Matt 10-30: no stretch over two screens without one; pickupCheck: no rows, no clumps, at most
+ * PER_SCREEN to a screen): twos and threes on the ledges, 170 apart, clear of every rock's column, flag, heart and panel, and along the
+ * creep's root. [x of the first, how many]; each stands on the ledge under its x (ledgeY)
+ */
+const ROOT_PETALS = 4;
+export const PETALS: ReadonlyArray<readonly [number, number]> = [
+  [760, 2], [1250, 2],
+  ...[0, 2, 4, 6].map((i) => [crackLedges[i].x0 + 80, 2] as const),
+  [R2_X + 260, 2],
+  [FAR_END - 140, 1],
+  ...[2, 5, 8, 11, 14, 16].map((i) => [hopLedges[i].x0 + 60, 2] as const),
+  [FOOT.x0 + 300, 1],
+  ...[0, 1, 3, 6, 7].map((i) => [masterLedges[i].x0 + 250, 1] as const),
+  [masterLedges[HALF].x0 + MASTER_LEDGES[HALF].over! + 90, 1],
+  [TOP_X + 550, 2], [TOP_X + 1050, 2],
+];
+/** the top of the ledge he walks at x (the way's own ledges, never a catch in a gap) */
+export function ledgeY(x: number): number {
+  const ways: Ledge[] = [{ x0: 0, x1: X.cliff1, y: Y.low }, { x0: X.cliff1, x1: R1_END, y: Y.r1 }, ...crackLedges, { x0: R2_X, x1: PIT[0], y: Y.r2 },
+    { x0: PIT[1], x1: FAR_END, y: Y.r2 }, ...hopLedges, FOOT, ...masterLedges, { x0: TOP_X, x1: TOP_X + 1800, y: Y.top }];
+  const l = ways.find((w) => x >= w.x0 && x < w.x1);
+  if (!l) throw new Error(`4-1: no ledge under the petal at x ${x}`);
+  return l.y;
+}
+
 /** the root of the creep (170 over the ledge's line on both: the child's short hop missed 180 and 190 from the edge; 160 over each ledge, room to stand under it and hop straight up) and the catch ledges' depths */
 const ROOT = { over: 160, up: { normal: 170, easy: 170 } } as const;
 const CATCH = { hop: { normal: 100, easy: 80 }, crumble: { normal: 120, easy: 100 }, creep: { normal: 230, easy: 210 } } as const;
@@ -244,9 +270,7 @@ function layout(s: Setting): DirectLayout {
       prev = l;
     }
   }
-  return {
-    width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.low }, exit: { x: X.exit, floor: Y.top },
-    beats: [
+  const beats: Beat[] = [
       {
         name: '1 the hang', x0: 0, x1: X.cliff1,
         floors: [ground(0, X.cliff1, Y.low)],
@@ -279,7 +303,7 @@ function layout(s: Setting): DirectLayout {
       },
       {
         name: '4 pitch 2, the creep', x0: p0, x1: FAR_END,
-        roots: [{ x0: p0 - ROOT.over, x1: p1 + ROOT.over, floor: Y.r2, up: rootUp, required: true, bare: true }],
+        roots: [{ x0: p0 - ROOT.over, x1: p1 + ROOT.over, floor: Y.r2, up: rootUp, required: true, bare: true, petals: ROOT_PETALS }],
         // (the catch ledge in the white under the whole pit, out of a double jump's reach of the far side; two steps against the near
         //  face: the stair back to the near lip)
         floors: [
@@ -317,8 +341,13 @@ function layout(s: Setting): DirectLayout {
         panels: [{ id: 'cost.top', x: TOP.panel, floor: Y.top }, { id: 'cost.sorry', x: TOP.panel, floor: Y.top }, { id: 'cost.horn', x: TOP.horn, floor: Y.top }],
         flags: flags.top, hearts: hearts(flags.top),
       },
-    ],
-  };
+  ];
+  // (the petals, each in the beat its x is in, on the ledge under it)
+  for (const [x, n] of PETALS) {
+    const b = beats.find((q) => x >= q.x0 && x < q.x1)!;
+    (b.petals ??= []).push({ x, floor: ledgeY(x), n, apart: 170 });
+  }
+  return { width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.low }, exit: { x: X.exit, floor: Y.top }, beats };
 }
 
 export const LEVEL_41: DirectLevel = { id: '4-1', layouts: [{ normal: layout('normal'), easy: layout('easy') }] };
