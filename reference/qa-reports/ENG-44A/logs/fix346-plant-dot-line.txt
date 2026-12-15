@@ -1,4 +1,4 @@
-# PLANT dot-line on 5712d6c01:  1 file changed, 1 insertion(+), 1 deletion(-), Tue Dec 15 15:48:18 EST 2026
+# PLANT dot-line on cc98fce66:  1 file changed, 1 insertion(+), 1 deletion(-), Tue Dec 15 15:54:51 EST 2026
 -        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z);
 +        const chimed = false;
 not ok 1 - Dot's line for a gust lane: its chimes' line where the lane has chimes, the leaves' line where it has none

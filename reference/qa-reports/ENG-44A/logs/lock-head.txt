@@ -1,2 +1,1 @@
-# ENG-44A lock, code 5712d6c01, vs the base record (lock-base-ae51d398c.json), clean worktree, Tue Dec 15 15:48:13 EST 2026
-1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-8 2-9 2-10 
+# ENG-44A lock, code cc98fce66, vs the base record (lock-base-ae51d398c.json), clean worktree, Tue Dec 15 15:54:49 EST 2026

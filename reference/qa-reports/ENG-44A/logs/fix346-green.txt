@@ -1,4 +1,4 @@
-# GREEN on 5712d6c01, clean worktree, Tue Dec 15 15:48:21 EST 2026
+# GREEN on cc98fce66, clean worktree, Tue Dec 15 15:54:54 EST 2026
 ok 1 - every painting is an inventory row, its file in the build, sized against Pokey as it is drawn
 ok 2 - a soldiers' line lays its own painted rope and posts, a broken end its frayed end: no stand-in
 ok 3 - the hanging line, the hung deck and the storm draw their paintings; the engine draws no liana or platform look for them
