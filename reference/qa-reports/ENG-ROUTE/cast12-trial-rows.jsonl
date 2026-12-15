@@ -1,0 +1,6 @@
+{"bot":"kid","setting":"normal","stage":"1-2","seed":1,"end":"shrine","pass":true,"time":128.5,"goal":{"got":70,"need":42},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"kid","setting":"normal","stage":"1-2","seed":2,"end":"shrine","pass":true,"time":130.1,"goal":{"got":71,"need":43},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"kid","setting":"normal","stage":"1-2","seed":3,"end":"shrine","pass":true,"time":127.7,"goal":{"got":70,"need":48},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"expert","setting":"normal","stage":"1-2","seed":1,"end":"shrine","pass":true,"time":144.1,"goal":{"got":69,"need":42},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"expert","setting":"normal","stage":"1-2","seed":2,"end":"shrine","pass":true,"time":145.8,"goal":{"got":68,"need":43},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"expert","setting":"normal","stage":"1-2","seed":3,"end":"shrine","pass":true,"time":139.2,"goal":{"got":66,"need":48},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}

@@ -251,3 +251,11 @@ for (const id of ids) for (const set of ['normal', 'easy'] as const) {
     console.log(JSON.stringify({ id, set, laid: playedOnly(st), typ: r1(t.total), typWalk: r1(t.walk), typSpecial: r1(t.special), typFight: r1(t.fight), fast: r1(f.total), slow: r1(s.total), px: pr ? Math.round(pr.px) : null, span: Math.round(st.exitTotemX - st.spawnX), quick: r1(q.time), quickTr: q.route.traced, bot: r1(bot.segs.reduce((a: number, g: any) => a + g.dt, 0)), botTr: bot.traced }));
   } catch (e) { console.log(JSON.stringify({ id, set, error: String((e as Error).message).slice(0, 160) })); }
 }
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { withGoals } from '../../../src/game/goals.ts';
+import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
+setDifficulty('normal');
+const st = new RealPlay('4-6', 1).stage as any;
+for (const t of [false, true]) { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; try { const R = pickRoute(st.config.objectiveType, withGoals({ ...st }) as never); console.log(t ? 'trial' : 'base', 'quick', R.quick.time.toFixed(1), R.quick.route.traced); } catch (e) { console.log(t ? 'trial' : 'base', 'ERROR', String((e as Error).stack).split('\n').slice(0, 12).join(' || ')); } }

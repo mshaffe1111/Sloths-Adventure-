@@ -1,0 +1,11 @@
+# ENG-ROUTE trial-b (the span merge) on 2e68dc509, under load, 10:43 AM ET
+1-1: findRoute median 24 ms base, 104 ms trial (x4.41); 154 pieces
+1-6: findRoute median 73 ms base, 286 ms trial (x3.89); 216 pieces
+2-5: findRoute median 17 ms base, 22 ms trial (x1.31); 127 pieces
+3-1: findRoute median 62 ms base, 68 ms trial (x1.11); 178 pieces
+3-6: findRoute median 11 ms base, 37 ms trial (x3.40); 78 pieces
+4-3: findRoute median 45 ms base, 39 ms trial (x0.87); 97 pieces
+4-6: findRoute median 121 ms base, 153 ms trial (x1.27); 134 pieces
+EXIT 0
+base quick 199.6 check
+trial quick 199.6 check
