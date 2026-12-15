@@ -26,10 +26,11 @@ import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
 import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
-import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsClear, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP } from './zones.ts';
+import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsClear, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP, ZONE_BODY_UP } from './zones.ts';
 import {
   PHYS,
   SAFE,
+  JUMP_RISE,
   WALL_H,
   blockBeside,
   SIM_DTS,
@@ -435,12 +436,21 @@ function flightLandings(a: Platform, v: Vine, dir: 1 | -1, pack: LandingPack, wa
 
 // ---- Graph -----------------------------------------------------------------
 
+/** how the check read one gust lane: the footing he crosses it on (platform ids, west to east) and, for each gap in it, the way he crosses
+ *  it (travel 1 east, -1 west) from the hops each lip lies from the spawn on the check's own graph (a tie or an unreached lip: east) */
+export interface WindLaneRead {
+  x0: number; x1: number; dir: 1 | -1; footing: number[];
+  gaps: Array<{ west: number; east: number; gap: number; hopsWest?: number; hopsEast?: number; travel: 1 | -1; tie: boolean }>;
+}
+
 /** how the check treats a stage's falls and boulders (World 4) */
 export interface CheckOptions {
   /** boulders to leave where they stand (platform ids): otherwise the check rolls a fall's boulder into its slot once he can get behind it */
   frozen?: ReadonlySet<number>;
   /** handed the graph the check walked last (its pieces of ground, its links, what was reached), for tests that ask more of it */
   inspect?: (g: CheckGraph) => void;
+  /** handed how the check read each gust lane (its footing, and each gap's way across), for tests and reports that ask (ENG-WIND) */
+  windLanes?: (lanes: WindLaneRead[]) => void;
   /**
    * walls that stand where they are (a puzzle room's shut gates, puzzleCheck.ts): like pouring water, no ground under one is somewhere to
    * stand and no jump or climb crosses it. Given, the stage's puzzle rooms are not checked again (this is one of their layouts).
@@ -727,6 +737,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const ropesCount = skillGuaranteedAt('shimmy', mission);
   const drafts = allowGlide ? stage.updrafts ?? [] : [];
   let seen = new Set<string>();
+  let startKey = '';
   let firstWalk = true;
 
   /**
@@ -1037,6 +1048,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // 4. walk the graph
     const start = plats.find((p) => stage.spawnX >= ext(p)[0] - 4 && stage.spawnX <= ext(p)[1] + 4 && Math.abs(p.y - stage.spawnY) < 6);
     if (!start) return false;
+    startKey = pid(start);
     seen = new Set<string>([pid(start)]);
     const q = [pid(start)];
     while (q.length) {
@@ -1231,6 +1243,17 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   // the stage's bead rooms and where each one's bead can light (beadCheck.ts beadLight), worked out once, only when a dark gap asks
   let beadMemo: BeadRoomLight[] | null = null;
   const beadRooms = () => (beadMemo ??= opts.beads ? opts.beads() : beadRoomsOf(stage));
+  // how many hops each piece lies from the spawn on the graph the walk went over last (a breadth-first pass over the same links: the walk
+  // itself is depth-first and keeps no order), worked out once, only when a gust lane asks which way he crosses one of its gaps
+  let hopsMemo: Map<string, number> | null = null;
+  const hops = () => {
+    if (hopsMemo) return hopsMemo;
+    const h = new Map<string, number>([[startKey, 0]]);
+    const q = [startKey];
+    for (let i = 0; i < q.length; i++) for (const m of adj.get(q[i]) ?? []) if (!h.has(m)) { h.set(m, h.get(q[i])! + 1); q.push(m); }
+    return (hopsMemo = h);
+  };
+  const windRead: WindLaneRead[] = [];
 
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
@@ -1298,21 +1321,44 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       if (c.x > z.x0 && c.x < z.x1 && c.y > z.top && c.y < z.bottom) errors.push(`a checkpoint flag stands inside the ${at}`);
     }
     // every gap the zone covers: a plain jump must cross it, and a headwind must still leave the double jump a way over
+    // (a gust lane's footing is the ground at its floor he crosses it on: a piece more than a double jump's rise (SAFE.rise2) over the
+    // lane's floor is no stepping stone of his there (4-2's way back: the top's catch 510 over the floor inside the lane's box), ENG-WIND)
     const under = plats
-      .filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0 && p.y > z.top && p.y < z.bottom + 20)
+      .filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0 && p.y > z.top && p.y < z.bottom + 20 && (z.kind !== 'wind' || p.y >= z.baseY - SAFE.rise2))
       .sort((a, b) => a.x - b.x);
+    const read: WindLaneRead | undefined = z.kind === 'wind' ? { x0: z.x0, x1: z.x1, dir: z.dir, footing: under.map((p) => p.id), gaps: [] } : undefined;
     let reach = under.length ? under[0].x + under[0].width : 0;
     for (let i = 1; i < under.length && z.kind !== 'crumble' && z.kind !== 'dark'; i++) {
       const gap = under[i].x - reach;
       reach = Math.max(reach, under[i].x + under[i].width);
       if (gap <= 24) continue;
+      // (which way he crosses it: from the lip he reaches first, the one fewer hops from the spawn on the check's own graph; a tie or a lip
+      // never reached reads east, as play runs. A lane he crosses going west (a loop's way back) is a tailwind for him at dir -1, ENG-WIND)
+      const a = under[i - 1], b = under[i];
+      const ha = z.kind === 'wind' ? hops().get(pid(a)) : undefined, hb = z.kind === 'wind' ? hops().get(pid(b)) : undefined;
+      const travel: 1 | -1 = ha !== undefined && hb !== undefined && hb < ha ? -1 : 1;
+      const [from, to] = travel === 1 ? [a, b] : [b, a];
+      read?.gaps.push({ west: a.id, east: b.id, gap: Math.round(gap), hopsWest: ha, hopsEast: hb, travel, tie: ha !== undefined && ha === hb });
       // (a tailwind over a glide gap, World 8's night gusts: from the stage the glide is guaranteed, the gust can only carry a forward
       // glide further, so the gap is the glide's to cross, not a plain jump's)
-      const glideGap = z.kind === 'wind' && z.dir === 1 && allowGlide && gap <= reachGlide(under[i - 1].y - under[i].y, true);
+      const glideGap = z.kind === 'wind' && z.dir === travel && allowGlide && gap <= reachGlide(from.y - to.y, true);
       if (gap > SAFE.gap1 && !glideGap) errors.push(`${at}: a ${Math.round(gap)}px gap is wider than a plain jump`);
-      if (z.kind === 'wind' && z.dir === -1 && gap + z.force * 0.7 > SAFE.gap2) errors.push(`${at}: a headwind of ${z.force} makes the ${Math.round(gap)}px gap too far even for a double jump`);
+      if (z.kind === 'wind' && z.dir === -travel && gap + z.force * 0.7 > SAFE.gap2) errors.push(`${at}: a headwind of ${z.force} makes the ${Math.round(gap)}px gap too far even for a double jump`);
+    }
+    // the box holds the flight it is for: the gust acts at his body (ZONE_BODY_UP over his feet), so from each gap's takeoff lip (or, with
+    // no gap, the lane's floor) the box must hold that point from the takeoff to the top of a plain jump (JUMP_RISE); a box shorter than
+    // that lets go of him mid-jump and the gust does nothing for the flight it is laid for (a row's own `up`, direct/lay.ts, ENG-WIND)
+    if (read) {
+      const lips = read.gaps.length ? read.gaps.map((g) => byId.get(g.travel === 1 ? g.west : g.east)!.y) : [z.baseY];
+      for (const y of [...new Set(lips)]) {
+        const peak = y - ZONE_BODY_UP - JUMP_RISE;
+        if (z.top > peak + 0.5) errors.push(`${at}: its box stops ${Math.round(z.top - peak)}px under the top of his jump from the footing at y=${Math.round(y)}, the gust would let go of him mid-jump`);
+        if (z.bottom < y - ZONE_BODY_UP) errors.push(`${at}: its box ends over his body as he stands at y=${Math.round(y)}, the gust never reaches him there`);
+      }
+      windRead.push(read);
     }
   }
+  opts.windLanes?.(windRead);
 
   // nothing floats below the water
   for (const p of plats) {
