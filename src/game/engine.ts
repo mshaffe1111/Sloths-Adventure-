@@ -539,7 +539,7 @@ const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
 export interface LostLine { key: string; at?: { x: number; y: number } }
 
@@ -3705,7 +3705,11 @@ export class GameEngine {
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
         if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story, h.about ? { about: h.about } : undefined);
-        else this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined);
+        else {
+          // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
+          const o: GuideOpts | undefined = h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined;
+          this.guide(said, TIP_SAY_S, h.thing ? { ...o, thing: h.thing } : o);
+        }
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
         // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
         // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first
@@ -10704,10 +10708,12 @@ export class GameEngine {
         p.vx = dir * 240;
         this.camera.trauma = Math.min(1, this.camera.trauma + 0.3);
       },
-      tip: (key, text, seconds) => {
+      // (a kit tip that names the thing it teaches (the chimes) is that thing's first-time teach: said once per save on Tips, whichever of it,
+      //  a stage's row naming the same thing or a zone's fallback comes first; it does not wait out Tips' busy cap, ENG-CHIME)
+      tip: (key, text, seconds, thing) => {
         if (tipHeard(id, key)) return;
         markTipHeard(id, key);
-        this.guide(text, seconds);
+        this.guide(text, seconds, thing ? { thing } : undefined);
       },
       // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
       // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)

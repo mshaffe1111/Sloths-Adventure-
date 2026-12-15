@@ -103,7 +103,7 @@ export function knownMoveTip(l: Pick<GuideLine, 'kind' | 'move' | 'thing' | 'sou
 }
 
 /** the skill that says a Tips line has been taught (seen once, it is not said again on Tips) */
-type TipsLine = Pick<GuideLine, 'kind'> & Partial<Pick<GuideLine, 'skill' | 'mech' | 'step' | 'key' | 'move' | 'thing' | 'source' | 'stageTeach'>>;
+type TipsLine = Pick<GuideLine, 'kind'> & Partial<Pick<GuideLine, 'skill' | 'mech' | 'step' | 'key' | 'move' | 'thing' | 'source' | 'stageTeach' | 'named'>>;
 export function tipsSkill(l: TipsLine): string | undefined {
   if (l.mech) return `mech:${l.mech}`;
   return l.skill;
@@ -120,7 +120,9 @@ export function helpAllows(l: TipsLine, help: DotHelp, seen: ReadonlySet<string>
   if (help === 'quiet') return false;
   // (a stage's own teach line, StageHint.teach: the lesson of its beat, on Tips (Normal's default) as on Help; the engine says it once a
   // stage on a device. It was dropped on Tips as chatter, so Normal never taught 1-3's trap: D12 on the real page, 11-12)
-  if (l.stageTeach) return true;
+  // (one whose data names the thing it teaches (GuideLine.named) is that thing's teach: on Tips only while the thing is new, so a thing is
+  // taught once per save by whichever line about it comes first. ENG-CHIME: 4-2's gust row and the kit's chime tip were both said)
+  if (l.stageTeach) return !(help !== 'teach' && l.named && !!l.mech && seen.has(`mech:${l.mech}`));
   // (the shrine opening: the other half of why an exit is locked, on Tips too)
   if (l.key === 'goal:done') return true;
   // (a puzzle's move itself is only ever for Help, and only after struggle)

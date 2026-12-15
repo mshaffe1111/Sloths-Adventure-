@@ -85,6 +85,9 @@ export interface GuideLine {
   counted?: boolean;
   /** the thing it introduces for the first time (dotTips.ts FIRST_OF): "Tips" says it once per save */
   mech?: string;
+  /** its data NAMES that thing (StageHint.thing, a kit's tip: engine.ts GuideOpts.thing): it is the thing's teach, and Tips says it only
+   *  while the thing is new, a stage's own teach line too (dotGuideHelp.ts helpAllows; ENG-CHIME) */
+  named?: true;
   /** a puzzle's line (dotTips.ts): 'name' names the problem, 'nudge' points at the piece after struggle, 'move' says the move (Help
    *  only), 'event' is one of its moments (the log lands, the gate opens) */
   step?: 'name' | 'nudge' | 'move' | 'event';
@@ -424,6 +427,11 @@ export class GuideQueue {
   has(key: string, text?: string): boolean {
     const same = (l: GuideLine) => l.key === key || (text !== undefined && sameWords(l.text, text));
     return (!!this.cur && same(this.cur.line)) || this.waiting.some((w) => same(w.line));
+  }
+
+  /** a line that matches is up or waiting */
+  holds(match: (l: GuideLine) => boolean): boolean {
+    return (!!this.cur && match(this.cur.line)) || this.waiting.some((w) => match(w.line));
   }
 
   get size(): number {
