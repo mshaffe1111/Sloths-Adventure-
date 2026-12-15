@@ -1,0 +1,14 @@
+# rolled-short-units on 6341276d14190c68eb352b2d1ab0b46e0d6e983b (the freeze; wt-main)
+Tue Dec 15 15:54:21 EST 2026
+not ok 10 - on real stages: a stage with an unpriced piece is refused (4-2's wind), never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+  error: |-
+# tests 428
+# suites 0
+# pass 426
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 272304.006404
+EXIT 1
+Tue Dec 15 15:58:54 EST 2026
