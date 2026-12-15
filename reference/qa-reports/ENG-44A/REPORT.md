@@ -96,13 +96,15 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
   upright (4-71-*-warnA-upright.jpg).
 - ROUGH, named (option A's trade): the posts beside the hung deck stand in clear air, since the band stays under the deck
   (4-74-*-deck-*.jpg); the deck itself reads clear.
-- ROUGH, named, for the lead's call at (e): the teach line's posts on grass show the post picture's own painted mist puff at the foot,
-  where there is no band (stills-art/4-70-normal-teach-sideways.jpg, -upright.jpg; Easy the same).
+- FIXED (the lead's 3:46 PM (2)): the teach line's posts on grass stand on the grass, no puff (stills-fix346/4-70-*-teach-*.jpg,
+  4-70-*-start-*.jpg, Normal and Easy, both ways). My first cut tiled the shaft and showed a seam at each repeat (5712d6c01's still);
+  one stretched piece under the iron band at cc98fce66 has none.
+- FIXED (3): the chime hangs from its post's top on its own crossbar, no upright (stills-fix346/4-72-*-chime-*.jpg). Named: in the
+  Normal sideways frame the swinging line's knot happens to cross the arm (the moment, not the layout).
+- FIXED (4): Dot says "When the chimes ring, a gust is coming. Hold tight!" on the storm toy (4-72-*-chime-*.jpg).
 - ROUGH, named: the frayed end is small and sits behind his paw while he hangs at it (4-73 broken).
 - ROUGH, named: upright, the storm sky's distant cliff tops show low in the frame behind the mist. The lead judges it at (e) from
   look-mist/4-70-normal-lineA-upright.jpg; no code.
-- 4-72: the chime's own frame stands on the soldiers' post (a post on a post).
-- 4-72: Dot's existing gust line "Gusts blow on a beat. Watch the leaves." does not fit chimes (the words are the lead's).
 - The stills tool pins him 70 px under a rope (HANG_DROP is 86): he hangs a little high in the stills, not in play.
 
 ## Found, not mine
