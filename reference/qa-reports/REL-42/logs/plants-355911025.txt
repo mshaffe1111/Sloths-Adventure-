@@ -1,0 +1,29 @@
+head: 3559110250916f58c39ff6e958cd9fac072f742e (M1, worktree wt-main)
+Tue Dec 15 19:06:37 UTC 2026
+== P0 baseline (no plant)
+# pass 1
+# fail 0
+== P1 main's side: 4-1's teach line banded 3000 px above any floor
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-1: nothing says "rock" before the first of rocks at (1816, 5800)'
+# pass 0
+# fail 1
+== P2 t-direct-42's side: 4-2's warm line beforeX west of its x
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+# pass 0
+# fail 1
+== P3 t-direct-42's side: 4-2's warm line banded 3000 px above its shelf
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-2: nothing says "warm air" before the first of warm air at (7810, 1680) (met 18919 px along his way)'
+# pass 0
+# fail 1
+== P4 t-direct-42's route side: 4-2's warm line says nothing of warm air
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-2: nothing says "warm air" before the first of warm air at (7810, 1680) (met 18919 px along his way)'
+# pass 0
+# fail 1
+== P5 baseline again
+# pass 1
+# fail 0
+Tue Dec 15 19:07:00 UTC 2026
+EXIT 0
