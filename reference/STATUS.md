@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 4:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 4:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -77,21 +77,21 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
-- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): checkpoint (e) on 45394bc13 (page bot 10/10 shrine, bots 540/540, REPORTED). The lead
-  LOOKED: upright sky KEPT (far cliff tops read as a horizon); teach-line posts on grass show a white puff at each foot: FIX (a ground
-  post sinks its painted foot under the grass line, clipped); a chime on a post hangs from its top, no frame of its own; Dot's chime
-  line (the lead): "When the chimes ring, a gust is coming. Hold tight!". Named rough accepted: band-top spray, small frayed end, deck
-  posts in clear air. Hard stop 5:40 PM (a 5:00 PM word if it won't fit).
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art ACCEPTED (38e7b6f0d). ENG-43A-pad ACCEPTED (f57c53649, 10 files 114/114,
-  lock 102/102; looked). Order now: (1) shade commit (pushed 419951bf1, not yet accepted); (2) NEW FAULT, the bud SETTLE: a done bud
-  stays up for good, so a walk back off the risen pad is a dead end (4-3 rooms 3 + 7, the 4-32 toy; found by DIRECT-43) -> an empty
-  done pad settles back to its floor (never under him) + patienceLocks walks back after every ride (a check in code); ~1 h;
-  (3) the mist row (PatienceRow area/view); (4) the find's report (ac9fc3317). Hard stop 6:30 PM; a 5:30 PM word if (3)+(4) won't fit.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' at t-direct-43 a6df18687. STOPPED on a BOT fault
-  (castBots s1-2 both: every run to the shrine, 1-4 rescues each: (A) room 6's bonus bud lifts him off the route, (B) room 7 after
-  a fall he turns back; REPORTED, traced) -> ENG-WIND job 8; NO workaround (both change the design). Meanwhile: suite, room-7 fall
-  proof, stills, pad merge. Rulings: mist puffs until ENG-43A's mist row; POOL DROPPED (carried piece); climbTime.test:47 becomes the
-  exact list of W3-4 laid climbs (stricter), or the row becomes 'ascent' if 4-3 is a climb.
+- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): code head 3d07379e7 = the post-foot fix (cc98fce66) + the chime line ruling B (Dot's
+  chime line only where a chimed gust lane crosses the soldiers' lines; 4-2's lanes and every shipped stage keep the leaves' line, pinned).
+  The lead LOOKED at stills-fix346 (0054c22b4): 4-72 sideways the chime on its own crossbar, Dot's line up on a crossing lane; 4-70
+  upright the teach post's foot under the grass, no puff. Good. Its touched/lock/bots running on 3d07379e7; then accept --base ae51d398c.
+  Hard stop 5:40 PM.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): art, pad, shade, settle, mist row ACCEPTED. The find t-eng-43a-find2 8f0e4c1f0 (on
+  a20a39071): touched chunks 2 of 4 green so far (REPORTED), then accept --base a20a39071. The integration head t-eng-43a-all d3f0aa8e8
+  (find2 + settle --no-ff, merged clean, REPORTED) queued behind it: touched 212 files + lock, accept --base 419951bf1; then DIRECT-43
+  merges that one head. Hard stop 6:30 PM.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' at t-direct-43 c8f6bed0e. The 11 test files naming
+  4-3 (REPORTED): 7 green, 4 red, each pinning the OLD 4-3 by id. RULED 4:20 PM: badges:164, stageSheets:22/:75 (+ stageSheets.ts
+  drops '4-3', data) and w4Runtime #3/#4/#5/#7/#16 re-found BY PROPERTY, each asserting it found a stage, each named in the REPORT.
+  w4Runtime #14 (Dot explains each piece before he meets it: no 'fern' before 4-3's first frond) = a RULE CLASH with room 1's "Dot says
+  nothing": the check stands (Matt's teach rule). Dot in room 1, before x 980, on safe ground (the lead's words): "A curled fern! Ferns
+  open for a sloth who waits." Holds for job 8 (ENG-WIND) and t-eng-43a-all; then castBots 1-40, seedlist, lines trace, lock.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: 4-5's net set painting (tonight, HF; ~$6 above the reserve); World 4's thin shelf painting; 3-8's dark shrine at its exit.
@@ -334,3 +334,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 4:03 PM ENG-WIND job 8 head 9ae9d8889 REJECTED by its own step 4 (REPORTED): 109 of 594 leaf-stage rows worse (4-6 expert 366 -> 1016 s), stillRow red: the route's slant over a bud's lift read as a let-down. Gate added (off the way only past 120 px); re-running rows + 4-3; a follow-up commit only if clean. Its own check caught it before mine: the row step works.
 - 4:08 PM ENG-45A plan READ and GO (see Lanes).
 - 4:13 PM REL-42 FREEZE 2 = 6f4d441e9 (REPORTED; diff outside reference/ = coveragecheck.test.ts only; by property, 6 external plants RED), held LOCAL until candidate 49638616680 ends (candidate.yml cancel-in-progress would cancel it on a push). That run: 20 success, 1 failure = rolled (5), the same test. On the freeze (stands for freeze 2): smoke OK; 4-2 page plays x4 SHRINE 145-188 s, 0 lost/hits/rescues/errors.
+- 4:16 PM RULED DIRECT-43's four red test files (Lanes). Lane look: REL-42 pushed logs only ([skip ci], 4a651cfcd = 6341276d1 outside reference/, CHECKED); candidate 49638616680 21 success, 1 failure (rolled 5, the ruled test), 9 running (CHECKED). ENG-44A stills LOOKED (good). ENG-43A integration head d3f0aa8e8 queued. ENG-45A building (net touch test). ENG-WIND job 8 follow-up still running (no new head).
