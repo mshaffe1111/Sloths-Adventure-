@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:29 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:41 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -36,8 +36,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   published 12:30 AM by the lead (9 changed + index.html, 9 removed, 429 files; smoke OK; build.py --published run). Before it: e0b7ba89a (1797286808-d46f).
 
 ## Today, Tue 12-15: what reaches Matt, and by when
-1. 3-9 (0.10.11): MERGED by Matt 10:03 AM (a0fed2e2a); APK v0.10.11-55 on Releases (CHECKED); the site's publish run going; then
-   the live title. Matt's link is already this exact build.
+1. 3-9 (0.10.11): MERGED by Matt 10:03 AM (a0fed2e2a); APK v0.10.11-55 on Releases (CHECKED). The SITE did NOT publish: timecheck
+   red on a report line. Fix branch fix-0.10.11-stamp (REL-41) -> small PR -> Matt merges -> the deploy reruns (~35 min).
 2. 4-1 (0.10.12), REL-41: FREEZE 2 16c682c73 (the title 'Up out of the mist' + job 18's test); CI 49576203929 running; local set
    mostly green (REPORTED). Ready for "push" when CI ends green and the page plays are in (early afternoon).
 3. 4-2 (First Glide): DIRECT-42 holds for ENG-WIND job 2 (the bots' leaf press) and ENG-CAM39 job 17 (the resting camera at a gap); then
@@ -194,3 +194,12 @@ Briefs: reference/handoffs/briefs-1215/.
   rescueWait.test.ts only, so the local batches on eb918b9fa stand as ruled); CI candidate 49576203929 on 16c682c73 queued (CHECKED).
   REPORTED on eb918b9fa: drawcheck 48/48 PASS, build + chunkcheck PASS, build:store PASS, clipcheck PASS (83 known); next registry,
   lock, test page, five page plays.
+- 10:41 AM BAD NEWS, CHECKED (log read): 0.10.11's deploy run 49570793192 on a0fed2e2a FAILED gates at timecheck: "✗
+  reference/qa-reports/REL-1213/REPORT.md:3 "12:45 AM" is 21:49 after its commit 05777522 (12:23:11 AM ET 12-15)" (the line said
+  "STOPPED 12:45 AM" at 12:23). publish needs [test, gates]: the SITE STAYS 0.10.10; the APK v0.10.11-55 is out. CAUSE: CI ran on
+  d0d425734; the PR head's [skip ci] report commits never met timecheck, and the lead checked the diff outside reference/ only. FIX:
+  REL-41 makes fix-0.10.11-stamp from main (that line only), the lead opens a small PR, Matt merges. CHECK IN CODE (carried, ENG-CI):
+  gates run on a PR to main, so the exact PR head with its report commits meets timecheck. Until then the lead runs
+  `node tools/timecheck.mjs --range main..<PR head>` before every release PR. ENG-WIND: two w4Runtime tests held Jump with no press
+  (ruled: they begin with a flick; acceptance by hand). ENG-ROUTE plan logs pushed (e841477ab). ENG-CAM39 job 19: targets table
+  13 stages LOST 0, 4-3 reaches the shrine (c80536218, REPORTED).
