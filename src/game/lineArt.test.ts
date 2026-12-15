@@ -114,3 +114,16 @@ test('in the real engine a hanging line is in neither of the engine\'s liana lis
     });
   } finally { delete DIRECT_LEVELS[LINES_TOY]; }
 });
+
+test('on every toy a post\'s painted mist foot sinks into the mist band: the band\'s top is no lower than the post foot + 4 px over it', async () => {
+  const { TOYS_44 } = await import('../../tools/inspect/toys44.ts');
+  const { LINE_FIT } = await import('./lineArt.ts');
+  for (const [id, lay] of TOYS_44) for (const s of ['normal', 'easy'] as const) {
+    const st = layDirect(threadFixtureLevel(id), lay(s), s) as ReturnType<typeof layDirect> & { gorge?: { mists: Array<{ x0: number; x1: number; top: number }> } };
+    const posts = (st.ropes ?? []).filter((r) => r.look === 'line').flatMap((r) => [...(r.broken === 'left' ? [] : [{ x: r.x0, y: r.y }]), ...(r.broken === 'right' ? [] : [{ x: r.x1, y: r.y }])]);
+    for (const m of st.gorge?.mists ?? []) for (const p of posts.filter((q) => q.x >= m.x0 && q.x <= m.x1)) {
+      const foot = p.y - LINE_FIT.cleat + LINE_ART.post.h;
+      assert.ok(m.top <= foot + 4, `${id} ${s}: the band's top ${m.top} is under the post at x ${p.x} (its foot ${foot})`);
+    }
+  }
+});

@@ -12,3 +12,23 @@ shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-n
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineB-sideways.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-far-sideways.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
 EXIT 4-70 normal 0
+BUILT upright {"stage":"4-71","easy":false,"roots":2,"animals":0,"width":2900}
+warnA phase warn yes
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-71-normal-warnA-upright.jpg {"x":1200,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+jerkB phase jerk yes
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-71-normal-jerkB-upright.jpg {"x":1550,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: Target page, context or browser has been closed
+Call log:
+[2m  - navigating to "http://127.0.0.1:5198/?lessons=off", waiting until "load"[22m
+
+    at /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/tools/hornshoot.mjs:39:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:5198/?lessons=off", waiting until "load"'
+  ]
+}
+
+Node.js v22.23.5

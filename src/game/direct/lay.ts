@@ -27,6 +27,7 @@ import type { ListeningLedge } from '../phrase.ts';
 import { tempoBar, type TempoSpec } from '../tempo.ts';
 import type { Winch } from '../pieces/winchPiece.ts';
 import { lineHop, type HopTargets } from '../lineReach.ts';
+import { MIST_SINK, postFoot } from '../lineArt.ts';
 import { missionOf, skillHeldAt } from '../skills.ts';
 import type { PodColumn } from '../podfall.ts';
 import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts';
@@ -793,6 +794,12 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (Dot's shows: both ends on a floor, the landing in view, showFaults)
   const badShows = showFaults(shows, platforms);
   if (badShows.length) throw new Error(`direct level ${config.id}: ${badShows.join('; ')}`);
+  // (a soldiers' post's painted mist foot always sinks into the mist band under it: a band's top is never lower than the highest post
+  //  foot over it, less MIST_SINK, whatever the level asked: the post piece's own default, the lead's ruling 12-15, lineArt.ts postFoot)
+  for (const m of gorge.mists) {
+    const feet = lineRows.flatMap((l) => [...(l.broken === 'left' ? [] : [l.x0]), ...(l.broken === 'right' ? [] : [l.x1])].filter((x) => x >= m.x0 && x <= m.x1).map(() => postFoot(l.y) - MIST_SINK));
+    if (feet.length) m.top = Math.min(m.top, ...feet);
+  }
   // (the soldiers' taut lines: long enough, in the world, lineFaults)
   const badTaut = lineFaults(lineRows, { width: L.width, height: L.height });
   if (badTaut.length) throw new Error(`direct level ${config.id}: ${badTaut.join('; ')}`);
