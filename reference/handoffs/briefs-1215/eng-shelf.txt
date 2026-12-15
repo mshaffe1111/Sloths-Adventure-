@@ -1,0 +1,33 @@
+ENG-SHELF: WORLD 4'S THIN SHELVES FROM WORLD 4'S OWN PAINTED ROCK. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+Read reference/RULES.md, reference/cards/engine.md and this brief. Nothing else unless named here.
+
+THE FAULT (the lead LOOKED 12-14 10:41 PM at DIRECT-42's stills and 12-15 at DIRECT-43's): World 4's thin shelves (the 40-thin moss_stone
+ledges) are a code-drawn slab: a flat blue-grey plank with a dark grass fringe. It reads as a placeholder next to World 4's painted banks.
+Evidence: origin/t-direct-42 reference/qa-reports/DIRECT-42/stills/4-2-normal-15-back-3-plain-*.jpg and -08-hollow3-*.jpg (the way back's
+and the top's shelves); origin/t-direct-43 reference/qa-reports/DIRECT-43/stills/4-3-normal-24-r6-shelf-*.jpg (the order room's shelf).
+The painter today is a code slab (thin looks in platformArt.ts; thinArt.ts:454 drawStone is one; find which look(s) World 4's shelves take).
+
+THE ART ALREADY EXISTS (no new painting): World 4's ground sheet src/assets/ground/w4.webp (groundAtlasData.ts GROUND_FRAMES[4]) holds
+three painted LIP strips (1024 x 160 each, mossy teal rock with hanging roots, `surf` = the share of its height where his feet go; they
+run on from each other, as groundPaint.ts draws them) and a painted bank END (384 x 576; its top corner is the lip turning down).
+GOAL: in World 4 only, every thin shelf is drawn from that sheet: the lip strips along its length (run on from each other, picked as
+the banks pick them, so no two shelves repeat in step), his feet on the lip's `surf` line exactly where the collision top is today, and
+its two ends cut from the bank end's top corner (mirrored for the left end) and faded under, so a shelf reads as a slab of the same rock
+as the banks. Collision, positions and every other world: UNCHANGED. Cached like today's sprites (platformSprites spriteFor), one
+drawImage a shelf a frame; no new frame cost (PERFORMANCE-RULES).
+CHECKPOINT (a) FIRST, before any code: which look(s) draw World 4's thin shelves (file:line), how the lip's surf maps to the collision
+top, and whether a shelf narrower than an end pair (2 x the corner) needs a short form; a still of ONE shelf drawn your way by a
+throwaway script over 4-3's order room, at Pokey's scale, for the lead to look at. Then the lead says go.
+A CHECK IN CODE: a test RED on the base, GREEN on your head (a World 4 thin shelf's sprite is drawn from the ground sheet; a World 1
+one is not), plus a plant. Say in your REPORT, as a list only, which other worlds' thin looks are code slabs too (not built here).
+
+BASE 5008aae6453e9d44f63b6c3920771a517f111a15 (the 4-3 line; DIRECT-43 and REL-43 take it from there). BRANCH t-eng-shelf (checked free
+12-15). Push every commit with [skip ci].
+THE BAR: tsc 0; the whole test file of everything you change; ONE touched run on the code head (tools/team/touched.ts's list, first line
+`# touched <hash> base 5008aae64...`, ending `# fail 0`); lock 102/102 (a draw fix moves no stage); drawcheck PASS on World 4's stages
+and on one stage of World 1 and World 3 (unchanged there); stills base/head of the three evidence spots above, 844x390 and 390x844,
+LOOKED AT by you. The page bot keeps the real matchMedia (force only pointer:coarse).
+Acceptance: `npx tsx tools/team/accept.ts t-eng-shelf <hash> --kind engine --lane ENG-SHELF --base 5008aae64`.
+BUDGET 1 h 30 (hard stop 3 h). CHECKPOINTS (message the lead each time, with counts lines): (a) as above; (b) the draw + the test
+red/green + plant; (c) touched + lock + drawcheck + stills, the head.
+NOT YOURS: any stage's layout; the ground sheet's files (read them, never change them); other worlds' looks; the release branches.
