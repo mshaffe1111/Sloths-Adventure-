@@ -1,0 +1,10 @@
+=== plant (pouring water): no flick, the hold with no press
+not ok 1 - pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+# pass 0
+# fail 1
+=== plant (warm air): no flick, the hold with no press
+not ok 1 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+# pass 0
+# fail 1
+=== reverted: identical to HEAD
+EXIT 0
