@@ -1,0 +1,54 @@
+# lipRootCap.test.ts + gorgeArt.test.ts at job 13 fix
+TAP version 13
+# Subtest: each piece is drawn at the world size the cut gives, and its file is in the build
+ok 1 - each piece is drawn at the world size the cut gives, and its file is in the build
+  ---
+  duration_ms: 1.099117
+  type: 'test'
+  ...
+# Subtest: the check refuses a face, a lip or a mist outside the world (planted)
+ok 2 - the check refuses a face, a lip or a mist outside the world (planted)
+  ---
+  duration_ms: 4.381279
+  type: 'test'
+  ...
+# Subtest: a lip's root end sits in rock at its height, never floating (planted)
+ok 3 - a lip's root end sits in rock at its height, never floating (planted)
+  ---
+  duration_ms: 0.759788
+  type: 'test'
+  ...
+# Subtest: the toys lay the gorge, the lip just over the creep's root, and the engine runs it on its three layers
+ok 4 - the toys lay the gorge, the lip just over the creep's root, and the engine runs it on its three layers
+  ---
+  duration_ms: 4.825775
+  type: 'test'
+  ...
+# Subtest: a floating lip gets its cap at its root; back-to-back lips one cap at their joint; a root a face holds none
+ok 5 - a floating lip gets its cap at its root; back-to-back lips one cap at their joint; a root a face holds none
+  ---
+  duration_ms: 1.193633
+  type: 'test'
+  ...
+# Subtest: the claw toy (4-82) as laid: every lip root sits in the rock mass, so no cap
+ok 6 - the claw toy (4-82) as laid: every lip root sits in the rock mass, so no cap
+  ---
+  duration_ms: 136.204506
+  type: 'test'
+  ...
+# Subtest: the World 4 piece draws the cap over each bare root, once at a joint, at its size, and lays nothing
+ok 7 - the World 4 piece draws the cap over each bare root, once at a joint, at its size, and lays nothing
+  ---
+  duration_ms: 2.179451
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 387.985363
+EXIT 0

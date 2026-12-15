@@ -367,6 +367,12 @@ export function placeBubble(
   soft: readonly Rect[] = [],
   /** the pickups on screen (pickupRects): kept clear when another spot is free (8e4 each, under the floor and the soft way ahead) */
   pick: readonly Rect[] = [],
+  /**
+   * what the card is ABOUT (wantRects: a wanting animal, the answer she points at, the shelter's roof): covering it costs more than any
+   * other law keep-out, so where the law fills the screen the card covers the way ahead before the thing it names (ENG-CAM39 job 12c:
+   * 4-1 sideways under its first shelter, every spot cost ~1e6 and a corner of the roof was the cheapest). Below the HUD's never-cover
+   */
+  must: readonly Rect[] = [],
 ): BubblePlace {
   const r = safe.rect;
   const gap = Math.max(34, me + 12);
@@ -414,6 +420,7 @@ export function placeBubble(
     for (const a of hard) cost += overlap(box, a) * 12;
     for (const k of safe.never ?? []) if (overlap(box, k) > 0) cost += 1e7 + overlap(box, k) * 100;
     for (const a of law) if (overlap(box, a) > 0) cost += 1e6 + overlap(box, a) * 100;
+    for (const a of must) if (overlap(box, a) > 0) cost += 5e6 + overlap(box, a) * 100;
     for (const a of soft) if (overlap(box, a) > 0) cost += 3e5 + overlap(box, a) * 50;
     for (const a of pick) if (overlap(box, a) > 0) cost += 8e4 + overlap(box, a) * 20;
     // (with the law in force: behind him, or the band under the HUD, before the ground under his feet, where the thumbs are and the
