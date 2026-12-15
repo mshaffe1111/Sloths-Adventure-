@@ -68,7 +68,15 @@ export const CATCH_PAST = 400;
 export const BASIN_PAST = 400;
 /** a spray door's basin this far under its near side (4-86: 250), its spray's top this far over its far side (4-86: 140), the spray
  *  `sprayIn` short of the near wall (the vine there, `vineIn` in) */
-export const BASIN = { deep: 250, over: 140, vineIn: 24, sprayIn: 50 } as const;
+export const BASIN = { deep: 250, over: 140, vineIn: 24, sprayIn: 50, /** on the way back: shallow, so it stays out of a jump from the low road under it */ backDeep: 60 } as const;
+/** THE WAY BACK IN VIEW (the lead's ruling 12-14: the doors above are seen from the low road, out of his reach from it): each shelf
+ *  `over` above the low road under it (the highest walk there), never under `min` (a double jump's flown climb, 214, and a margin), a
+ *  step within a shelf at most `step` (the door kinds keep their own drops) */
+export const WAY = { over: 300, min: 240, step: 100 } as const;
+/** a low gust lane's box stops this far under the shelf over it, and never under LANE_UP_MIN tall (ENG-WIND: the check asks it to hold
+ *  his jump from the lane's footing) */
+export const LANE_CLEAR = 40;
+export const LANE_UP_MIN = 138;
 /** a gust door's lane: from this far before the near edge to this far past the far edge (the run-up and the landing), its chime this far
  *  before the lane (in the wind's way) */
 export const LANE = { before: 300, past: 100, chime: 40 } as const;
@@ -82,7 +90,7 @@ export interface Door { kind: DoorKind; x0: number; w: number; /** its soft grou
  * of the top stands at least 240 over whatever is under it (out of a double jump's flown climb, 214), the high path 600 over the low road
  * (out of every low gust lane's push: GUST.up 560). The keepsake's ledge is the highest
  */
-export const Y = { low: 1980, h0: 1100, top0: 560, keep: 300, basin: 1630, height: 2600 } as const;
+export const Y = { low: 1980, top0: 560, keep: 300, height: 2600 } as const;
 
 /** where each piece stands (x, Normal; Easy moves only what EASY names) */
 export const X = {
@@ -145,18 +153,52 @@ export function hollows42(s: Setting): Array<{ x0: number; x1: number; near: num
 }
 
 /** a door as laid: its kind, its edges (x0 < x1), the near and far floors (near: the side he comes from), the way he crosses it */
-export interface LaidDoor { kind: DoorKind; x0: number; x1: number; near: number; far: number; dir: 1 | -1; past?: number }
+export interface LaidDoor { kind: DoorKind; x0: number; x1: number; near: number; far: number; dir: 1 | -1; past?: number; basin?: number }
 const farOf = (kind: DoorKind, near: number) => (kind === 'spray' ? near - SPRAY_UP : kind === 'fence' ? near - X.fence.h + FENCE_DROP : near + STEP);
-/** the way back's doors as laid on a setting (east to west): Easy moves each west shelf's east end east (the landing wider) */
-export function back42(s: Setting): LaidDoor[] {
-  let near: number = Y.h0;
-  return X.back.map((d) => {
+/** the low road's walks (not the hollows' floors), as laid on Normal (Easy's hollows only end a little sooner) */
+function lowWalks(): Array<{ x0: number; x1: number; y: number }> {
+  const H = hollows42('normal');
+  return [{ x0: X.column[1], x1: H[0].x0, y: Y.low }, ...H.map((h, i) => ({ x0: h.x1, x1: i + 1 < H.length ? H[i + 1].x0 : X.rock, y: h.far }))];
+}
+/** the highest walk of the low road under x0..x1 (y) */
+export function lowUnder(x0: number, x1: number): number {
+  return Math.min(...lowWalks().filter((w) => w.x0 < x1 && w.x1 > x0).map((w) => w.y));
+}
+/** the way back as laid on a setting: its doors (east to west; Easy moves each west shelf's east end east, the landing wider), its
+ *  shelves (each set WAY.over above the low road under it, a step mid-shelf where the door's drop and the low road's rise part), H0
+ *  (the vine top's shelf: the fence stands on it) and the west end's height */
+export function backPlan(s: Setting): { doors: LaidDoor[]; shelves: Floor[]; h0: number; west: number } {
+  // (each shelf's span: west of door i, from the next door's east edge, or the column, to door i's west edge (Normal's))
+  const spanOf = (i: number) => [i + 1 < X.back.length ? X.back[i + 1].x0 + X.back[i + 1].w : X.column[1], X.back[i].x0] as const;
+  const lowOf = (i: number) => lowUnder(...spanOf(i));
+  // (a door's drop, near to far: the shelf before it stands high enough that its far side is still WAY.min over the low road)
+  const drop = (k: DoorKind) => farOf(k, 0);
+  const h0 = Math.min(lowUnder(X.back[0].x0 + X.back[0].w, X.rock) - WAY.over, lowOf(0) - WAY.min - drop('fence'));
+  const doors: LaidDoor[] = [], shelves: Floor[] = [];
+  let near = h0;
+  X.back.forEach((d, i) => {
     const e = s === 'easy' ? EASY[d.kind === 'plain' ? 'backPlain' : d.kind] : 0;
     const far = farOf(d.kind, near);
-    const out: LaidDoor = { kind: d.kind, x0: d.x0 + e, x1: d.x0 + d.w, near, far, dir: -1 };
-    near = far;
-    return out;
+    doors.push({ kind: d.kind, x0: d.x0 + e, x1: d.x0 + d.w, near, far, dir: -1, ...(d.kind === 'spray' ? { basin: BASIN.backDeep } : {}) });
+    const [xw, xe0] = spanOf(i), xe = xe0 + e;
+    const low = lowOf(i);
+    const next = X.back[i + 1];
+    // (its west half: WAY.over over the low road, never under WAY.min, and high enough for the next door's drop to land WAY.min over it)
+    const cap = Math.min(low - WAY.min, next ? lowOf(i + 1) - WAY.min - drop(next.kind) : Infinity);
+    const west = Math.min(Math.max(far - WAY.step, Math.min(far + WAY.step, low - WAY.over)), cap);
+    if (Math.abs(west - far) < 1) shelves.push(shelf(xw, xe, far));
+    else {
+      // (the higher half reaches down to the lower one's foot: a step, never a slot under a shelf)
+      const mid = Math.round((xw + xe) / 2), rise = Math.abs(west - far);
+      shelves.push({ ...shelf(mid, xe, far), ...(far < west ? { thin: THIN + rise } : {}) }, { ...shelf(xw, mid, west), ...(west < far ? { thin: THIN + rise } : {}) });
+    }
+    near = west;
   });
+  return { doors, shelves, h0, west: near };
+}
+/** the way back's doors as laid on a setting (east to west) */
+export function back42(s: Setting): LaidDoor[] {
+  return backPlan(s).doors;
 }
 /** the top's doors as laid on a setting (west to east): Easy moves each east shelf's west end west (the landing wider) */
 export function top42(s: Setting): LaidDoor[] {
@@ -175,7 +217,7 @@ export function softUnder(d: LaidDoor): { x0: number; x1: number; y: number } {
   //  basin as wide as the gap, down to the low road)
   const past = d.past ?? (d.kind === 'spray' ? BASIN_PAST : CATCH_PAST);
   const [x0, x1] = d.dir > 0 ? [d.x0, d.x1 + past] : [d.x0 - past, d.x1];
-  return { x0, x1, y: d.kind === 'spray' ? d.near + BASIN.deep : d.far + CATCH };
+  return { x0, x1, y: d.kind === 'spray' ? d.near + (d.basin ?? BASIN.deep) : d.far + CATCH };
 }
 
 type Rows = Required<Pick<Beat, 'floors' | 'climbs' | 'sprays' | 'cascades' | 'gusts'>>;
@@ -192,8 +234,8 @@ function doorRows(d: LaidDoor, onTop: boolean): Rows {
   if (d.kind === 'spray') {
     // (the spray from the far wall to BASIN.sprayIn short of the near wall, clear of the vine; a sky-tall fall over the basin)
     const [s0, s1] = d.dir > 0 ? [d.x0 + BASIN.sprayIn, d.x1] : [d.x0, d.x1 - BASIN.sprayIn];
-    rows.sprays.push({ x0: s0, x1: s1, top: d.far - BASIN.over, floor: d.near + BASIN.deep });
-    rows.cascades.push({ x0: d.x0 - 20, x1: d.x1 + 20, top: 0, floor: d.near + BASIN.deep });
+    rows.sprays.push({ x0: s0, x1: s1, top: d.far - BASIN.over, floor: d.near + (d.basin ?? BASIN.deep) });
+    rows.cascades.push({ x0: d.x0 - 20, x1: d.x1 + 20, top: 0, floor: d.near + (d.basin ?? BASIN.deep) });
   }
   if (d.kind === 'gust') {
     const lane: [number, number] = d.dir > 0 ? [d.x0 - LANE.before, d.x1 + LANE.past] : [d.x0 - LANE.past, d.x1 + LANE.before];
@@ -209,30 +251,43 @@ const merge = (rs: Rows[]): Rows => ({
 function layout(s: Setting): DirectLayout {
   const easy = s === 'easy';
   const H = hollows42(s);
-  const B = back42(s);
+  const P = backPlan(s);
+  const B = P.doors;
   const T = top42(s);
   const N = { H: hollows42('normal'), B: back42('normal'), T: top42('normal') };
   const [h1, h2, h3, h4, h5] = H;
   const [g1, g2, g3] = X.gusts;
-  const fenceTop = Y.h0 - X.fence.h;
+  const fenceTop = P.h0 - X.fence.h;
   const A = B[0];
-  const westBack = B.at(-1)!.far;
+  const westBack = P.west;
+  /** the way back's walk at x (the top of the shelf under it) */
+  const backAt = (x: number) => P.shelves.find((q) => q.x0 <= x && q.x1 >= x)!.y;
+  const basinY = westBack + BASIN.deep;
   const topEnd = T.at(-1)!.far;
   // (the flags, in the order he meets them, each where Normal's stands (Easy has every Normal flag) and clear of every gust lane; Easy: a
   //  heart by every flag, Normal: one at the vine top, one at the top's start)
   const flags = {
     low: [f(1500, Y.low), f(X.sovereign + 300, h1.far), f(N.H[1].x1 + 200, h2.far), f(g1.lane[1] + 200, h2.far), f(N.H[2].x1 + 300, h3.far), f(g2.lane[1] + 200, h4.far), f(N.H[4].x1 + 300, h5.far), f(g3.lane[1] + 200, h5.far)],
-    vineTop: [f(X.rock - 400, Y.h0)],
+    vineTop: [f(X.rock - 400, P.h0)],
     // (one on each shelf of the way back, a little west of the door before it, past any gust lane there)
-    back: N.B.slice(0, -1).map((d, i) => f(N.B[i + 1].x1 + (N.B[i + 1].kind === 'gust' ? LANE.before + 300 : 400), d.far)),
+    back: N.B.slice(0, -1).map((_, i) => { const x = N.B[i + 1].x1 + (N.B[i + 1].kind === 'gust' ? LANE.before + 300 : 400); return f(x, backAt(x)); }),
     top: [f(X.topVine + 300, Y.top0), ...N.T.slice(0, -1).map((d, i) => f(d.x1 + (d.kind === 'gust' ? LANE.past + 200 : 300), T[i].far)), f(N.T.at(-1)!.x0 - LANE.before - 150, T.at(-1)!.near), f(N.T.at(-1)!.x1 + 400, topEnd), f(X.exit - 250, topEnd)],
   };
   const hearts = (q: Array<{ x: number; floor: number }>, normal = false) => (easy || normal ? q.map((h) => ({ x: h.x + 60, floor: h.floor })) : []);
   const hollowFloor = (h: (typeof H)[number]): Floor => ground(h.x0, h.x1, h.hollow);
   const hollowVine = (h: (typeof H)[number]) => ({ x: h.x0 + HOLLOW.vineIn, top: h.near, bottom: h.hollow });
   const lowGust = (g: { chime: number; lane: readonly [number, number] }, floor: number) => ({ x0: g.lane[0], x1: g.lane[1], floor, dir: 1 as const, chimes: [g.chime] });
+  // (a low lane's box stops LANE_CLEAR short of the way back's shelf over it (ENG-WIND's own `up`): its push never reaches him up there)
+  const overLane = (x0: number, x1: number, floor: number) => {
+    const over = [...P.shelves, shelf(A.x1, X.rock, P.h0)].filter((q) => q.x0 < x1 && q.x1 > x0 && q.y < floor);
+    return over.length ? Math.max(LANE_UP_MIN, floor - Math.max(...over.map((q) => q.y)) - LANE_CLEAR) : undefined;
+  };
+  const lowLane = (g: { chime: number; lane: readonly [number, number] }, floor: number) => {
+    const up = overLane(g.lane[0], g.lane[1], floor);
+    return { ...lowGust(g, floor), ...(up !== undefined ? { up } : {}) };
+  };
   // (the way back's shelves: each from the next door's east edge (or the column) to its own door's west edge, at its own door's far side)
-  const backShelves: Floor[] = B.map((d, i) => shelf(i + 1 < B.length ? B[i + 1].x1 : X.column[1], d.x0, d.far));
+  const backShelves: Floor[] = P.shelves;
   const topShelves: Floor[] = [shelf(X.topVine + 24, T[0].x0, Y.top0), ...T.map((d, i) => shelf(d.x1, i + 1 < T.length ? T[i + 1].x0 : X.width, d.far))];
   const backRows = merge(B.map((d) => doorRows(d, false)));
   const topRows = merge(T.map((d) => doorRows(d, true)));
@@ -262,22 +317,22 @@ function layout(s: Setting): DirectLayout {
           ground(h4.x1, h5.x0, h4.far), hollowFloor(h5), ground(h5.x1, X.rock, h5.far),
         ],
         climbs: [hollowVine(h2), hollowVine(h3), hollowVine(h4), hollowVine(h5)],
-        gusts: [lowGust(g1, h2.far), lowGust(g2, h3.far), lowGust(g3, h5.far)],
+        gusts: [lowLane(g1, h2.far), lowLane(g2, h3.far), lowLane(g3, h5.far)],
         flags: flags.low.slice(2), hearts: hearts(flags.low.slice(2)),
       },
       {
         name: '1d the vine up and the fence', x0: X.rock, x1: X.width,
         floors: [
-          ground(X.rock, X.width, Y.h0),
+          ground(X.rock, X.width, P.h0),
           // (the fence: a plain waist-high rock wall at gap A's east lip, standing on H0)
           { x0: A.x1, x1: A.x1 + X.fence.w, y: fenceTop, style: 'moss_stone', thin: X.fence.h },
         ],
-        climbs: [{ x: X.vine, top: Y.h0, bottom: h5.far }],
+        climbs: [{ x: X.vine, top: P.h0, bottom: h5.far }],
         flags: flags.vineTop, hearts: hearts(flags.vineTop, true),
       },
       {
         name: '2 the way back', x0: X.column[1], x1: X.rock,
-        floors: [shelf(A.x1, X.rock, Y.h0), ...backShelves, ...backRows.floors],
+        floors: [shelf(A.x1, X.rock, P.h0), ...backShelves, ...backRows.floors],
         climbs: backRows.climbs, sprays: backRows.sprays, cascades: backRows.cascades, gusts: backRows.gusts,
         // (Dot flies gap A ahead of him once, from the fence's top to where he will land)
         shows: [{ x: A.x1 + X.fence.w / 2, floor: fenceTop, to: { x: A.x0 - X.showLand, floor: A.far } }],
@@ -285,16 +340,16 @@ function layout(s: Setting): DirectLayout {
       },
       {
         name: '3 the spray (the grown-up\'s route)', x0: 0, x1: X.column[1],
-        floors: [ground(X.keepRock[0], X.keepRock[1], Y.keep), ground(X.basin[0], X.basin[1], Y.basin), ground(X.column[0], X.column[1], westBack)],
-        climbs: [{ x: X.basinVine, top: westBack, bottom: Y.basin }],
-        cascades: [{ x0: X.fall[0], x1: X.fall[1], top: 0, floor: Y.basin }],
-        sprays: [{ x0: X.spray[0], x1: X.spray[1], top: Y.keep - BASIN.over, floor: Y.basin }],
+        floors: [ground(X.keepRock[0], X.keepRock[1], Y.keep), ground(X.basin[0], X.basin[1], basinY), ground(X.column[0], X.column[1], westBack)],
+        climbs: [{ x: X.basinVine, top: westBack, bottom: basinY }],
+        cascades: [{ x0: X.fall[0], x1: X.fall[1], top: 0, floor: basinY }],
+        sprays: [{ x0: X.spray[0], x1: X.spray[1], top: Y.keep - BASIN.over, floor: basinY }],
         finds: [{ id: 'w4_keepsake', x: X.keepsake, floor: Y.keep }],
       },
       {
         name: '4 the top', x0: X.topVine, x1: X.width,
         floors: [...topShelves, ...topRows.floors],
-        climbs: [{ x: X.topVine, top: Y.top0, bottom: westBack }, ...topRows.climbs],
+        climbs: [{ x: X.topVine, top: Y.top0, bottom: backAt(X.topVine) }, ...topRows.climbs],
         sprays: topRows.sprays, cascades: topRows.cascades,
         gusts: [...topRows.gusts, lowGust(X.rockGust, topEnd)],
         flags: flags.top, hearts: hearts(flags.top, true).filter((_, i) => easy || i === 0),

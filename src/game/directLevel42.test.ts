@@ -17,7 +17,7 @@ import { STAGE_PANELS } from './storyStage.ts';
 import { typedSecs, PANEL } from './stagePanel.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, featherFaults, sprayFaults, showFaults, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { CATCH, EASY, FENCE_DROP, HOLLOW, LEVEL_42, LINES_42, LINE_IDS_42, PANEL_IDS_42, SHELF_MAX, SPRAY_UP, STEP, X, Y, back42, hollows42, softUnder, top42, type LaidDoor } from './direct/level42.ts';
+import { CATCH, EASY, FENCE_DROP, HOLLOW, LEVEL_42, LINES_42, LINE_IDS_42, PANEL_IDS_42, SHELF_MAX, SPRAY_UP, STEP, WAY, X, Y, back42, backPlan, lowUnder, hollows42, softUnder, top42, type LaidDoor } from './direct/level42.ts';
 import { LEAF_TEACH } from './direct/leafHarness.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
@@ -168,7 +168,7 @@ test('the fence: a waist-high wall on the vine top\'s shelf at the fence door\'s
     const A = back42(s)[0];
     const st = generateStage(cfg(), s);
     const fence = st.platforms.find((p) => p.x === A.x1 && p.width === X.fence.w);
-    assert.ok(fence && fence.y === Y.h0 - X.fence.h && fence.height === X.fence.h, `${s}: the fence stands on H0 at the door's east lip`);
+    assert.ok(fence && fence.y === backPlan(s).h0 - X.fence.h && fence.height === X.fence.h, `${s}: the fence stands on H0 at the door's east lip`);
     const shows = all(s, 'shows');
     assert.equal(shows.length, 1, `${s}: one show`);
     assert.ok(shows[0].x >= A.x1 && shows[0].x <= A.x1 + X.fence.w && shows[0].to.x < A.x0 && shows[0].to.floor === A.far, `${s}: from the fence, across its door`);
@@ -179,8 +179,13 @@ test('the fence: a waist-high wall on the vine top\'s shelf at the fence door\'s
 test('a miss is soft: the low road under the way back (and no climb up from it but the rock\'s); a catch or basin under every top door and spray door, reaching on under the far shelf, with a climb back', () => {
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s);
-    const lowest = Math.max(...back42(s).map((d) => d.far));
-    assert.ok(Y.low - lowest >= 600, `${s}: the way back ${Y.low - lowest} px over the low road (out of every low gust's push)`);
+    // (the way back in view from the low road, out of his reach from it: each shelf WAY.min..WAY.over+WAY.step over the walk under it)
+    for (const q of backPlan(s).shelves) {
+      const over = lowUnder(q.x0, q.x1) - q.y;
+      assert.ok(over >= WAY.min && over <= WAY.over + WAY.step, `${s}: the way back's shelf at ${q.x0}..${q.x1} is ${over} px over the low road`);
+    }
+    // (no low gust lane's box reaches a shelf over it)
+    for (const g of all(s, 'gusts').filter((q) => q.floor >= Y.low)) for (const q of backPlan(s).shelves.filter((r) => r.x0 < g.x1 && r.x1 > g.x0)) assert.ok(g.floor - (g.up ?? 560) > q.y, `${s}: the low lane at ${g.x0} reaches the shelf at ${q.x0}`);
     const up = st.vines.filter((v) => v.bottomY >= Y.low && v.topY < Y.low - 300);
     assert.deepEqual(up.map((v) => v.x), [X.vine], `${s}: the only climb from the low road up is at the rock`);
     for (const d of [...top42(s), ...back42(s).filter((q) => q.kind === 'spray')]) {
@@ -219,7 +224,7 @@ test('the spray doors and the grown-up\'s route: each spray stands on its basin,
     for (const d of [...back42(s), ...top42(s)].filter((q) => q.kind === 'spray')) assert.ok(sprays.some((p) => p.top < d.far && p.x0 < d.x1 && p.x1 > d.x0), `${s}: the spray at ${d.x0} rises past the shelf it lifts him to`);
     assert.ok(Math.min(...st.platforms.map((p) => p.y)) === Y.keep, `${s}: the keepsake's ledge is the highest`);
     assert.deepEqual(all(s, 'finds').map((f) => [f.id, f.floor]), [['w4_keepsake', Y.keep]]);
-    assert.ok(st.vines.some((v) => v.x === X.basinVine && v.bottomY === Y.basin), `${s}: the vine out of the keepsake's basin`);
+    assert.ok(st.vines.some((v) => v.x === X.basinVine && v.topY === backPlan(s).west), `${s}: the vine out of the keepsake's basin`);
   }
   assert.equal(findStage(4, 'keepsake'), 2, "World 4's keepsake is on 4-2");
   assert.equal(findStage(4, 'note'), 3, "World 4's note moved to 4-3 (the lead's ruling 12-14)");

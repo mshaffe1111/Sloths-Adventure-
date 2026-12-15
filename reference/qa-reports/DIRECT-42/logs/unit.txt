@@ -6,3 +6,36 @@
 # cancelled 0
 # EXIT 1 10:35 PM
 not ok 81 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+=== shard 2
+# unit shard 2/12 on af757349d, started 10:35 PM
+# tests 407
+# pass 406
+# fail 1
+# cancelled 0
+# EXIT 1 11:06 PM
+not ok 275 - no stage before 4-7 needs the leaf
+=== shard 3
+# unit shard 3/12 on af757349d, started 11:06 PM
+# tests 450
+# pass 447
+# fail 3
+# cancelled 0
+# EXIT 1 11:10 PM
+not ok 110 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+not ok 322 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+not ok 403 - 4-6 is hand-built, and is judged without the leaf (4-7 is the first stage that needs it)
+=== shard 4
+# unit shard 4/12 on af757349d, started 11:10 PM
+# tests 497
+# pass 496
+# fail 1
+# cancelled 0
+# EXIT 1 11:39 PM
+not ok 484 - only the stages that hide a fern (a keepsake in 5, or 3 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+=== shard 5
+# unit shard 5/12 on af757349d, started 11:39 PM
+# tests 498
+# pass 498
+# fail 0
+# cancelled 0
+# EXIT 0 11:44 PM
