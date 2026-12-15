@@ -1,1 +1,6 @@
-PLANT dot-line DID NOT APPLY
+# PLANT dot-line on 3d07379e7 (no lane is chimed; the chain's pattern was cc98fce66's line, re-run by hand in the main tree, restored after):  1 file changed, 1 insertion(+), 1 deletion(-), Tue Dec 15 16:04:45 EST 2026
+-        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z) && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
++        const chimed = false && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
+not ok 1 - Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+# pass 0
+# fail 1
