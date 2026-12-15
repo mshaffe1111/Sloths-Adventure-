@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 6:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 6:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -70,8 +70,8 @@ Briefs: reference/handoffs/briefs-1215/.
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): new code head 3c85b64b1: one Dot at every knot (vine/rope too), the snag
   moment knot:<id>:caught/free, the painted net set wired (stand-ins deleted). The lead LOOKED at 4-50/4-52/4-54 stills: the mesh reads as
-  a thin even grid, not rope -> THE LEAD re-composes net-taut + patches (thicker cords, knots; same names, sizes, 32-world cell); the cell
-  measures ~4 per Pokey on screen vs 2.8 in the contract -> it measures the drawn cell. RULED: no new Pokey pose; he holds the slit from its
+  a thin even grid, not rope (the lead LOOKED at the wrong head's stills,
+  51dd83784's stand-in grid; on 715891d1c the painted net reads as rope: the re-compose WITHDRAWN). It measures the drawn cell in world. RULED: no new Pokey pose; he holds the slit from its
   edge. No code ring on a painted net. rope-taut/peg copies: kept in w4-45, the release merge drops them. Budget 8:15 PM, hard stop 9:20 PM.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
@@ -418,3 +418,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 6:51 PM 4-6's art IN (932831b34; HF-SPEND logged, sandbox CANCELED CHECKED). Rulings: ENG-MUST (B) + trace path; DIRECT-43 #9/#6;
   DIRECT-44 (A); ENG-45A (net re-compose by the lead, scale number, slit held from its edge). ENG-44B GO. ENG-43A-FINDS ACCEPTED (CHECKED).
   4-2: timecheck PASS, played by the lead (SHRINE 145 s), PUBLISHED to EnK5 (1797378646-f906): READY FOR "push".
+- 6:53 PM CORRECTION (the lead's miss): ENG-45A's net judged from the stand-in stills; on 715891d1c the painted net reads as rope; re-compose withdrawn, told.
