@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:34 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -78,10 +78,11 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): art wired; mist band sinks the post feet (MIST_SINK 95, the picture's cloud depth);
   a hung deck keeps a clear rest (option A, 45394bc13, the lead's word); storm sky skips the world's strips (drawcheck PASS all ten).
   Checkpoint (e) on 45394bc13 running. Hard stop 5:40 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art ACCEPTED (38e7b6f0d). ENG-43A-pad ACCEPTED (lead's accept.ts PASS f57c53649,
-  10 files 114/114, lock 102/102; looked: feet on the pad top, stalk under its middle). Order now: (1) the pad dims WITH its bud in shade
-  (draw-only, 20 min); (2) NEW: the mist row (PatienceRow area/view through layPatience, so a direct level lays the toy's one band, not a
-  puff per ledge; t-eng-43a-mistrow, 45 min); (3) the find's report (ac9fc3317, checks running). Hard stop 6:00 PM.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art ACCEPTED (38e7b6f0d). ENG-43A-pad ACCEPTED (f57c53649, 10 files 114/114,
+  lock 102/102; looked). Order now: (1) shade commit (pushed 419951bf1, not yet accepted); (2) NEW FAULT, the bud SETTLE: a done bud
+  stays up for good, so a walk back off the risen pad is a dead end (4-3 rooms 3 + 7, the 4-32 toy; found by DIRECT-43) -> an empty
+  done pad settles back to its floor (never under him) + patienceLocks walks back after every ride (a check in code); ~1 h;
+  (3) the mist row (PatienceRow area/view); (4) the find's report (ac9fc3317). Hard stop 6:30 PM; a 5:30 PM word if (3)+(4) won't fit.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' at t-direct-43 a6df18687. STOPPED on a BOT fault
   (castBots s1-2 both: every run to the shrine, 1-4 rescues each: (A) room 6's bonus bud lifts him off the route, (B) room 7 after
   a fall he turns back; REPORTED, traced) -> ENG-WIND job 8; NO workaround (both change the design). Meanwhile: suite, room-7 fall
@@ -313,3 +314,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:29 PM ENG-43A-find code ac9fc3317 (t-eng-43a-find; REPORTED patienceFind.test 4/4; touched/lock/plants running, report ~4:30 PM). Ruled: w4_note's home is already 4-3 on the release line (6341276d1 finds.ts:48 note: 3), no finds.ts change in the piece; re-run its tests over that finds.ts; no say==note-text rule. DIRECT-43 sent the contract (planning only) and told the new hint turns directLevel42.test.ts:239 red: move that pin into 4-3's test with the new words.
 - 3:31 PM DIRECT-43 laid 4-3 (8c1da565e, REPORTED) and named three kit gaps: the mist band (-> ENG-43A's mist row; the lead LOOKED at the 4-32 toy: one band), the rest pool (DROPPED from 4-3, carried piece), the note find (in hand). Room 7's way back by vine removed (bots stranded at the broken crumble); proof of no dead end after a fall asked.
 - 3:34 PM DIRECT-43 STOP (REPORTED, traced): castBots 4-3 s1-2 reach the shrine with 1-4 rescues each; two bot causes (off-route after a bonus ride; turning back after a fall). RULED: the engine line (ENG-WIND job 8), no level workaround; climbTime's >= 3 floor NOT lowered: replaced by the exact list (stricter).
+- 3:36 PM DIRECT-43 found a DEAD END in the bud piece (REPORTED, traced in patience.ts): a done bud stays up, so stepping back off the risen pad leaves him with no way up (Restart only); 4-3 rooms 3 + 7 and the 4-32 toy. RULED (a) the engine: an empty done pad settles back + patienceLocks walks back after a ride (ENG-43A, ahead of the mist row); (b) a block in the air in the level REFUSED. 4-3 is not a climb (420 up over 15,700 across): 'sprint' stays, climbTime gets the exact list.
