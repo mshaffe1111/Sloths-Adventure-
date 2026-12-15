@@ -3,7 +3,7 @@
 **NEXT STEP (REL-41, then the lead):** __NEXT__
 
 **FROZEN HEAD (freeze 2): `16c682c73432d762297cdfdae24fbe884f97b0e4`** on `release-0.10.12`, pushed 10:27:55 AM ET 12-15 (from `date`), no
-[skip ci]. Its candidate run: **49576203929** (head_sha 16c682c73, CHECKED via the runs API): __CI2__
+[skip ci]. Its candidate run: **49576203929** (head_sha 16c682c73, CHECKED via the runs API): **completed success, 31 of 31 jobs** (15:28:00Z-16:19:40Z; test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7; every log in `ci-49576203929/`).
 Every commit after it is report-only, [skip ci] (CHECKED: the branch's runs list holds no run after 49576203929)__MAINMERGE__.
 **0.10.11 is merged (PR #87, `a0fed2e2a`, 10:03 AM ET 12-15)**; its deploy's timecheck red is fixed by PR #88 (`edcbe8724`, below).
 
@@ -13,8 +13,8 @@ Every commit after it is report-only, [skip ci] (CHECKED: the branch's runs list
 ## Freeze 1's two reds (CI 49468104602 on `7b9eff36f`: FAILURE, 29 of 31 jobs green; every job log in `ci-49468104602/`)
 | # | Where | The line | Fix (the lead's ruling) | On freeze 2 |
 |---|---|---|---|---|
-| a | test (2), src/game/playerText.test.ts:220 | "player text: What's New items: differ only in a number or name": the title 'Out of the gorge' is the stage's name, masked like 0.9.9's 'Down to the river' | the lead's words: title 'Up out of the mist' (`eb918b9fa`, whatsNew.ts line 25 only); playerText + whatsNew "# tests 86 # pass 86 # fail 0" | __A__ |
-| b | gates / rolled (4), tools/inspect/rescueWait.test.ts:16 | "Cannot read properties of null (reading 'rooms')": it pinned the OLD 4-1's seed-10 knot-pulley room; the hand-made 4-1 lays none | ENG-CAM39 job 18 `e4909c3c5` (accepted 10:29 AM: touched 1/1, lock 102/102), merged `--no-ff` = freeze 2; rescueWait on 16c682c73 "# tests 1 # pass 1 # fail 0" | __B__ |
+| a | test (2), src/game/playerText.test.ts:220 | "player text: What's New items: differ only in a number or name": the title 'Out of the gorge' is the stage's name, masked like 0.9.9's 'Down to the river' | the lead's words: title 'Up out of the mist' (`eb918b9fa`, whatsNew.ts line 25 only); playerText + whatsNew "# tests 86 # pass 86 # fail 0" | test (2) success, "# fail 0" |
+| b | gates / rolled (4), tools/inspect/rescueWait.test.ts:16 | "Cannot read properties of null (reading 'rooms')": it pinned the OLD 4-1's seed-10 knot-pulley room; the hand-made 4-1 lays none | ENG-CAM39 job 18 `e4909c3c5` (accepted 10:29 AM: touched 1/1, lock 102/102), merged `--no-ff` = freeze 2; rescueWait on 16c682c73 "# tests 1 # pass 1 # fail 0" | rolled (4) success |
 
 **Why my local set and DIRECT-41's touched set missed them (CHECKED by the workflows and the logs):** (a) needs 0.10.12's What's New entry,
 which only the release adds (DIRECT-41's branch had none); I ran whatsNew.test alone (4/4), and the cross-release "differ only in a name"
@@ -41,8 +41,8 @@ release-0.10.11 FREEZE 3 `d0d425734` (= PR #87's tree outside reference/) ->
 ## The check table (on the title head `eb918b9fa` = freeze 2's code but rescueWait.test.ts, unless named; every log's first line names its head)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate 49576203929 (freeze 2) | __CI2ROW__ | __CI2RES__ |
-| CI suite by name vs REL-1213's 5,574 | __NAMEDIFF__ | __NAMERES__ |
+| CI candidate 49576203929 (freeze 2) | "completed success", 31 of 31 jobs; gates job: tsc; "art check: 1095 images"; "chunkcheck: PASS"; knowncheck; "generality check: ... 26 literals, 26 known"; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck; clipcheck; kbdcheck; rolled 1-10 (rescueWait in rolled 4), seedlists 1-7 (every listed stage, 3-1 included), paintcheck 0-2, drawcheck, slotcheck | success |
+| CI suite by name vs REL-1213's 5,574 | "# tests" 891 / 963 / 1028 / 983 / 945 / 874 = **5,684**, "# fail 0" each, 3 todo (R-165.312 roost boa; the two boulder wall-check todos, as REL-1213). vs REL-1213's 5,574: **+114 / -4**, all 118 located in a test file this release changed (`final/namediff-located-16c682c73.txt`: directLevel41 11, stagePanel 9, fallsBots 8, shelterCamera 8, clawPitch 7, sprayRow 7, ...); the 4 removed are renames in firstTimerBot, darkBots, w4Puzzles, w4Runtime (the lift and frond tests moved to their toys) | every name located |
 | tsc after M1, M2, freeze 1, freeze 2 | 2ac88b9aa, 2372c48dd, 7b9eff36f, 16c682c73 | EXIT 0 each |
 | registrycheck (7c02ac6b0; eb918b9fa) | "PASS (18 stages ...; 9 hand-made levels' sheets: 3-2, ..., 3-9, 4-1; 18 lists checked in CI; 172 s / 206 s)" | EXIT 0 x2 |
 | lock vs e0b7ba89a's own record (built here, 3264 builds) --intended 4-1,1-1,3-1,4-6 (7b9eff36f; eb918b9fa) | "lock: 98/102 stages unchanged" both; 1-1 8 builds (platforms, collectibles, proto.dress; layouts 3, 4, 11, 14), 3-1 19, 4-6 18, 4-1 32; 3-9 IDENTICAL | EXIT 0 x2 |
