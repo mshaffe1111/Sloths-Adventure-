@@ -1,8 +1,12 @@
 # ENG-CAM39 job 17: at rest on a gap's edge, he can see where he will land
 
+## STOPPED 12:45 AM (Matt: "call it a night at 12:45")
+Every gate done before the stop (finished 12:29 AM ET); nothing stopped mid-run. Code head **8a21a3b3f** for `accept --kind engine --base abd765d62`.
+To resume: nothing left in job 17; next is the lead's accept.
+
 Branch t-eng-cam41. Code head **8a21a3b3f**, accept vs base **abd765d62** (job 15b, accepted). Brief
 reference/handoffs/briefs-1214/eng-cam42-j17.txt (the lead's). Started ~11:38 PM ET; pictures to the lead 11:48 PM (approved, 1.54x kept);
-the dwell asked 11:46 PM and built 11:53 PM; report written 12:10 AM ET.
+the dwell asked 11:46 PM and built 11:53 PM; report written 12:10 AM ET, finished 12:29 AM ET.
 
 ## What it does
 Standing still near the end of a ledge, facing a gap, the view is asked for the landing's **near part and the air over it**
@@ -29,7 +33,7 @@ fence door needs 1.54x). Sideways the view already holds it, so only the aim mov
 | tsc / generalitycheck | 0 / PASS (tsc-generality.txt) |
 | touched vs abd765d62, chunked (4 chunks, 46 files) | 264 pass, 0 fail, every chunk EXIT 0 (touched-8a21a3b3f.txt) |
 | lock vs the record on abd765d62 | lock: 102/102 stages unchanged, EXIT 0 (lock-8a21a3b3f.txt, lock-record-abd765d62.txt; the "gen2 gained verdicts" note is the same as on 15b's accepted lock) |
-| drawcheck 2-2 and 1-3, both ways | PENDING |
+| drawcheck 2-2 and 1-3, both ways (the stages the tests touch; 4-2 is not on main) | PASS, EXIT 0, 4 of 4 played: 2-2 land 146 sites, port 129; 1-3 both pass; only the usual shrunkOver2_5x notes (art, reported, under the 32 limit) (drawcheck-2-2-1-3.txt) |
 
 ### The swing test (the lead's option A)
 swingCam.test.ts stood him on a 120 px perch 70 px from its lip, facing a ledge 560 px across (inside landingAhead's reach 760), so at 2 s
