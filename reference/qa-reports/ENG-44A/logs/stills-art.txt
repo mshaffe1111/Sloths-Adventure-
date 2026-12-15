@@ -57,3 +57,6 @@ shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-e
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-easy-lineB-sideways.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-easy-far-sideways.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
 EXIT 4-70 easy 0
+BUILT upright {"stage":"4-71","easy":true,"roots":2,"animals":0,"width":2900}
+warnA phase warn yes
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-71-easy-warnA-upright.jpg {"x":1200,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
