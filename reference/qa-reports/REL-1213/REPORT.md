@@ -1,6 +1,6 @@
 # REL-1213: the 0.10.11 candidate (3-9 "Everyone Who Hurried", World 3's last level)
 
-## STOPPED 12:45 AM (Matt 12:07 AM: "call it a night at 12:45"); the set ENDED 12:21 AM, before the stop
+## STOPPED at the night stop (Matt 12:07 AM: "call it a night at 12:45"); the set ENDED 12:21 AM, before the stop
 - **Done, on freeze 3 `d0d425734`, every check of the set (counts below):** drawcheck 48 ALONE, drawcheck 3-9, castBots 3-9 / 2-1 / 2-7,
   validate + world1, BASE_PATH build + chunkcheck, build:store, clipcheck, sayspage (CANNOT RUN, named), registrycheck, the lock, the test
   link + smoke, job 16's page measures, the 4 page plays + traces + stills, Play Store §6. All GREEN; nothing was stopped or cut.
