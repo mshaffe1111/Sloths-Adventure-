@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:57 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -125,6 +125,8 @@ Briefs: reference/handoffs/briefs-1215/.
    page when 1-1's opening falls back from a jump 3 times (ENG-CAM39 12-13; patched in its scratch only); the bot's Dot shadow keys laid
    lines by id while the game keys them by words, so its 'said' list misleads (12-13); a card stays up ~3x its read time untapped and
    lessons wait behind it (3-9's bat card ~10 s).
+   A must line (the locked exit's) waits behind an untapped wayside tap card (4-3: Dot's molting card at 'near' holds the great bud's
+   line until tapped; DIRECT-43 12-15): the rule says a must line is never held back.
 5. Small/old: EVERY WORLD's soil fills do not tile top to bottom (ENG-CAM39 14b 12-14: groundPaint.ts:93 soilCells, 600-unit rows; the fills in src/assets/ground/w<N>.webp; row-join step ~6-13 vs ~1 inside a tile, W1-W5; faint at phone size): an art-file job (make each fill tile vertically), no code feather; the bots walk off 7-7 block 105's right lip 6+ times without a jump (child N 7, ENG-LIP 12-12); the bots' set-down and fall-back loops on
    4-2 middle N 4, 4-5 kid N 2, 6-3 adult N 2, 6-7 adult N 3, 9-5 child N 2 and 8 (on ENG-LIP's head; life respawns and short nudges); walkBand.ts: 3-1 Normal steps up 15, not STEP_WALK's 14, Easy 20; the band rule is 1 px strict on Normal and
    refuses walkable joints on Easy (ENG-TOOLS 12-12); the dev page's 1-1 played after another world's stage builds a stand-in layout (seed 9652), not its listed seed
@@ -323,3 +325,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:48 PM ENG-WIND job 8 fix (REPORTED, t-eng-bot43b 9ae9d8889 on base 59994ee60 = a6df18687 + job 6; firsttimer.ts + offWay.test.ts): three rules (step off a ride's shelf toward the way; re-anchor to the bud after a fall; a still spot's aim drops after a fall), each with a toy + plant; offWay.test RED 2/2 -> GREEN; castBots 4-3 s1-2 both rescues 27 -> 3, rooms 6-7 0. The 3 left (mist room catch floor) traced next, findings only; then rows vs base, touched + lock, accept.
 - 3:54 PM DIRECT-43 words done at e92f75109 (REPORTED). Dot's molting line at 'half' landed x 8,150, 350 px before Meeca's leaf: moved to 'near' (~13,400, clear floor; stills to confirm). Job 15/15b cherry-pick conflicts (engine.ts, featherPiece.ts): skipped; the panel-with-the-note check goes to REL-43's union (the lead). REL-42 (REPORTED 3:53 PM): fast gates, build+chunkcheck, build:store, clipcheck PASS on the freeze; drawcheck running; Candidate 5 success / 11 running / 15 queued, 0 red.
 - 3:56 PM ENG-43A-SETTLE ACCEPTED (lead's accept.ts PASS 7f97dfa55: 18 files 192/192, lock 102/102; LOOKED at 4-30-settle-settling: pad, stalk and open bloom lower as one): an empty risen pad settles after 0.8 s at 60 px/s; patienceLocks walks back off both ends of every risen pad. Mist row a20a39071 checks done (REPORTED touched 584/0, lock 102/102), report ~10 min; find2 run started. ONE integration head t-eng-43a-all (find2 + settle) after both are accepted; DIRECT-43 merges that one.
+- 3:57 PM ENG-43A-MISTROW ACCEPTED (lead's accept.ts PASS a20a39071: 65 files 584/584, lock 102/102; LOOKED at 4-32 mist-ledges: one haze over the gap). Dot's molting line at 'near' (b485634a5): room 1 silent, clear of the crumble room; untapped it holds the great bud's line -> a carried engine item (Next 4).
