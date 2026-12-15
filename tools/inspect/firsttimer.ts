@@ -8115,7 +8115,9 @@ export class FirstTimerRun {
     const tgt = this.prog.target(p);
     const dir = tgt ? (tgt.x > p.x + 16 ? 1 : tgt.x < p.x - 16 ? -1 : 0) : 1;
     if (dir && this.herLineAt(ds, p.x + dir * DIVE_SKILL.look, p.y)) return {};
-    // (her wake: a column whose top is far over him, standing just past his floor's end, or he is down at its foot)
+    // (her wake: a column whose top is far over him, standing just past his floor's end, or he is down at its foot; two dives may share
+    //  one column: he goes on whichever blows long enough, and waits while none does)
+    let wait: Pad | null = null;
     for (let i = 0; i < ds.rows.length; i++) {
       const w = ds.rows[i].wake;
       if (w.top > p.y - 150) continue;
@@ -8130,23 +8132,23 @@ export class FirstTimerRun {
       const ph = ds.phase(i), need = (p.y - w.top) / GLIDE.liftMax + DIVE_SKILL.spare;
       const left = ph.phase === 'wake' ? w.time * (1 - ph.u) : 0;
       const mid = (w.x0 + w.x1) / 2, into = mid > p.x ? 1 : -1;
+      if (left >= need) return { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
       // (at its foot, out of her lane, he stands under it: a step toward its middle, never into her line)
-      if (left < need) return atFoot && Math.abs(mid - p.x) > (w.x1 - w.x0) / 2 - 20 && !this.herLineAt(ds, p.x + into * 30, p.y) ? side(into) : {};
-      return { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
+      wait ??= atFoot && Math.abs(mid - p.x) > (w.x1 - w.x0) / 2 - 20 && !this.herLineAt(ds, p.x + into * 30, p.y) ? side(into) : {};
     }
-    return null;
+    return wait;
   }
 
   /**
-   * In a wake: RIDE (keep over the column's middle as it lifts him and leans with a gust; once the rise is spent his steer stands) and LET GO EARLY (a line told or diving crosses his column over him, DIVE_SKILL.over at most, with the way on over that line:
-   * the wake would carry him into her: he lets go of the leaf and drops out, foldUntil)
+   * In a wake: RIDE (keep over the column's middle as it lifts him and leans with a gust; once the rise is spent his steer stands) and LET GO EARLY
+   * (a line told or diving crosses his column over him, DIVE_SKILL.over at most, and the wake rises past it: it would carry him into her:
+   * he lets go of the leaf and drops out, foldUntil)
    */
   private wakeSteer(out: Pad): void {
     const ds = this.diveSight(), p = this.sim.p;
     if (!ds || p.grounded || p.climbing) return;
     const i = ds.rows.findIndex((_d, k) => ds.phase(k).phase === 'wake' && ds.lifts(p.x, p.y - 32));
     if (i < 0) return;
-    const tgt = this.prog.target(p);
     for (let j = 0; j < ds.rows.length; j++) {
       const ph = ds.phase(j).phase;
       if (ph !== 'tell' && ph !== 'dive') continue;
@@ -8156,7 +8158,8 @@ export class FirstTimerRun {
         const b = diveBody(d, u);
         if (Math.abs(b.x - p.x) <= d.width / 2 + p.width && b.y < p.y - p.height && b.y > p.y - DIVE_SKILL.over) cross = Math.max(cross, b.y);
       }
-      if (cross > -Infinity && (!tgt || tgt.y < cross)) {
+      // (the wake rises past her line: it would carry him into her)
+      if (cross > -Infinity && ds.rows[i].wake.top < cross) {
         if (this.t >= this.foldUntil) this.letGos++;
         this.foldUntil = this.t + DIVE_SKILL.fold;
         out.jump = false;
