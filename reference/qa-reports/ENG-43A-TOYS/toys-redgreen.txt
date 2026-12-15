@@ -1,0 +1,60 @@
+RED/GREEN, 5:17 PM ET. fallsToy.test.ts (the head's, 5008aae6453e9d44f63b6c3920771a517f111a15) on the base d3f0aa8e8c8f8a8d2689b4a7285bf148356a6a1b in a clean worktree, then on the head.
+
+== A. the base (no falls toy), the head's test file copied in
+#     throw new ERR_MODULE_NOT_FOUND(
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/679261336304/scratchpad/wt-find/src/game/direct/fallsHarness.ts' imported from /tmp/claude-0/s/679261336304/scratchpad/wt-find/src/game/fallsToy.test.ts
+#   code: 'ERR_MODULE_NOT_FOUND',
+not ok 1 - src/game/fallsToy.test.ts
+# tests 1
+# pass 0
+# fail 1
+
+== B. the head 5008aae6453e9d44f63b6c3920771a517f111a15
+ok 1 - the falls toy lays: its three falls (the pouring one first) and its pool, and the level check passes it, both settings
+ok 2 - a plugged fall (the falls toy): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 3 - pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 4 - a surging fall (the falls toy) pours and goes quiet on its own beat, in the running game
+ok 5 - the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+# tests 5
+# pass 5
+# fail 0
+
+== plant 1: the registry lays a toy without its World 4 falls pieces (registry.ts: DirectLevel.w4 not applied)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - the falls toy lays: its three falls (the pouring one first) and its pool, and the level check passes it, both settings
+not ok 2 - a plugged fall (the falls toy): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+not ok 3 - pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+not ok 4 - a surging fall (the falls toy) pours and goes quiet on its own beat, in the running game
+not ok 5 - the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+# tests 5
+# pass 1
+# fail 4
+
+== plant 2: the pouring fall no longer first (fallsHarness.ts: the falls in the order plug, surge, pouring)
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+ValueError: substring not found
+PLANT NOT APPLIED
+ok 1 - the falls toy lays: its three falls (the pouring one first) and its pool, and the level check passes it, both settings
+ok 2 - a plugged fall (the falls toy): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 3 - pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 4 - a surging fall (the falls toy) pours and goes quiet on its own beat, in the running game
+ok 5 - the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+# tests 5
+# pass 5
+# fail 0
+put back: 0 files changed; ended 5:17 PM ET
+
+== plant 2, again at 5:17 PM ET (the first try's search text did not match, its guard printed PLANT NOT APPLIED and it ran unplanted; fixed to look for the falls list's own closing ];): the pouring fall no longer first (fallsHarness.ts: the falls in the order plug, surge, pouring)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-    { id: 1, x: T.pour.x, width: T.pour.w, top: T.pour.top, bottom: T.floor },
++    { id: 1, x: T.pour.x, width: T.pour.w, top: T.pour.top, bottom: T.floor },
+not ok 1 - the falls toy lays: its three falls (the pouring one first) and its pool, and the level check passes it, both settings
+ok 2 - a plugged fall (the falls toy): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+not ok 3 - pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 4 - a surging fall (the falls toy) pours and goes quiet on its own beat, in the running game
+ok 5 - the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+# tests 5
+# pass 3
+# fail 2
+put back: 0 files changed; ended 5:17 PM ET
