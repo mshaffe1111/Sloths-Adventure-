@@ -552,6 +552,14 @@ export interface FirstTimer {
    *  toy only): his middle past his wood's end and the engine still standing him on it, the steer drops, he is turned back and walks to
    *  and fro at the lip */
   noLipEnd?: boolean;
+  /** PLANT (ENG-WIND job 8): off the way (on wood the route never crosses, over it, after a ride or a fall), no way down off his wood's
+   *  end toward the way: he paces under the way's x, as before (the shade toy 4-31's petal shelf) */
+  noOffWayDown?: boolean;
+  /** PLANT (ENG-WIND job 8): off the way and under it (a fall onto wood the route never crosses), no heading for his wood's way up (a
+   *  bud): he walks back into the face under the way's point, as before (the crumble toy 4-38) */
+  noOffWayUp?: boolean;
+  /** PLANT (ENG-WIND job 8): a still spot's aim is kept when a fall takes him off its height: he stands under it until its time runs out */
+  noAimLetDown?: boolean;
   /** with the way on straight under his run and never coming out past it, no end of the run picked (darkBots.test's roll 15 toy only):
    *  he stands over it turning, by a side wall, until stranded */
   noOpenEnd?: boolean;
@@ -790,6 +798,8 @@ export class Progress {
    *  ground's outbound points lie beside its return points, and the nearer one pulled him back out to the stone: a middle bot hopped
    *  stone to pad and back for 20 s, 2-2 Easy seed 12, FIX-22). Kept through a respawn */
   private pinFloor = 0;
+  /** a way on set for this frame by the run, over the route's (the run's re-anchor off the way: FirstTimerRun.offWayUp, ENG-WIND job 8) */
+  via: Pt | null = null;
   constructor(readonly pts: Pt[]) {}
   /** the furthest point he may be followed to: up to the next pin he has not stood at */
   private cap(i: number): number {
@@ -913,6 +923,7 @@ export class Progress {
   }
   /** the point he heads for: the first one ahead that is more than `far` px from him */
   target(p: Pt & { hanging?: boolean }, far = 90): Pt | null {
+    if (this.via) return this.via;
     if (!this.pts.length) return null;
     for (let i = this.cur; i < this.pts.length; i++) {
       const q = this.pts[i];
@@ -2322,6 +2333,10 @@ export class FirstTimerRun {
   private visited = new Set<number>();
   private puzzleWait: { until: number; room: number } | null = null;
   private stillSpot: { until: number } | null = null;
+  /** off the way and under it, the way to his wood's way up he last chose standing (offWayUp), kept through a hop */
+  private upHold: { x: number; y: number; t: number } | null = null;
+  /** this frame's way off his wood is downEnd's off-the-way end (a step off it, never a jump) */
+  private offWayDown = false;
   /** when he last stood at a still spot: only a line put up after it teaches 'still' again (takeIn re-reads the last lines each frame) */
   private stillUsedAt = -Infinity;
   rescues = 0;
@@ -2963,10 +2978,34 @@ export class FirstTimerRun {
     return null;
   }
 
+  /** OFF THE WAY, UNDER IT (ENG-WIND job 8, the lead 12-15: castBots re-plans on a let-down, for every level): a fall (or a ride) has set
+   *  him on wood the way never crosses, the way on above him. Read only by the route's point, the way on was back up the face he fell
+   *  from ('the way on is 260 px up') and he walked into it until rescued, every tier (4-3's room 7: off the crumbling shelf, 330 px short
+   *  of bud r7b; the crumble toy). His way up is on his own wood: a bud (patience 'bud', which lifts the floor he stands on), the
+   *  nearest: its x (null on the way, or with no bud on his wood). Standing at it, the bud's own wait (stillPlan) takes it from there.
+   *  (Buds only: a climbing vine read the same way sent him up trunks off the way on 4-3's x 7,200-7,900, new rescues, step 3) */
+  private offWayUp(p: { x: number; y: number }): number | null {
+    if (this.who.noOffWayUp) return null;
+    const feet = this.sim.platforms.filter((q) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - p.y) <= 4);
+    const under = feet.filter((q) => p.x >= q.x - 24 && p.x <= q.x + q.width + 24);
+    if (!under.length) return null;
+    let lo = Math.min(...under.map((q) => q.x)), hi = Math.max(...under.map((q) => q.x + q.width));
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const q of feet) if (q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) { lo = Math.min(lo, q.x); hi = Math.max(hi, q.x + q.width); grew = true; }
+    }
+    const pts = this.prog.pts;
+    if (pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8)) return null;
+    const ups: number[] = [];
+    for (const s of (this.e.proto?.w4?.patience ?? []) as PatienceSpot[]) if (s.kind === 'bud' && Math.abs(s.y - p.y) < 26 && s.x1 >= lo && s.x0 <= hi) ups.push((s.x0 + s.x1) / 2);
+    if (!ups.length) return null;
+    return ups.reduce((m, x) => (Math.abs(x - p.x) < Math.abs(m - p.x) ? x : m));
+  }
+
   /** a way DOWN (gen2.tower.flow 'down', ENG-W3a): which way to step off, -1 or 1: toward the first point of the way on that lies under
    *  him (the route drops off a ledge's end there, towerRoute.ts dropTo). 0 on any other stage, or when it is straight under him */
   private downEnd(p: { x: number; y: number }): -1 | 0 | 1 {
-    if ((this.sim.stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow !== 'down') return 0;
+    const tower = (this.sim.stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down';
     const pts = this.prog.pts;
     // (the run of wood he stands on: the way on under it is no way off it. On wood that lies over the way on (a catch run on over the
     //  storey under it) the first point under him was straight under, and he stood there turning until rescued: he walks off the end
@@ -2980,6 +3019,15 @@ export class FirstTimerRun {
       grew = false;
       for (const q of feet) if (q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) { lo = Math.min(lo, q.x); hi = Math.max(hi, q.x + q.width); grew = true; }
     }
+    // (OFF THE WAY, any stage (ENG-WIND job 8, the lead 12-15: 4-3's room 6, castBots re-plans on a let-down): a ride or a fall has set him
+    //  on wood the way never crosses, over it (a bud's lift to a petal shelf the route goes under). The way on lies below, and its x lay
+    //  under his wood, so he paced to and fro under that x and never walked off an end: rescued, every tier (the shade toy 4-31). Off
+    //  the way, his wood's end toward the way is his way down, as on a down tower. Wood the way runs along is left as it was)
+    this.offWayDown = false;
+    if (!tower && (this.who.noOffWayDown || !under.length || pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8))) return 0;
+    // (and at that end he steps off, as down a tower (the edge's `drops`): a jump off a petal shelf 260 px up carried him past the floor
+    //  under it into the gap beyond, 4-3 child Easy 2's room 6, a rescue)
+    if (!tower) this.offWayDown = true;
     // (a climb vine down from his wood's height is a way off it too: read as under his wood, he went for the far end of wall-to-wall
     //  wood and stood turning over the bottom storey, 'the way on is 93 px down')
     const downVines = this.sim.vines.filter((v) => v.vineType === 'tree_climb' && !v.off && Math.abs(v.topY - p.y) <= 20 && v.bottomY > p.y + 40);
@@ -3759,6 +3807,13 @@ export class FirstTimerRun {
     const w4 = this.sim.w4 as unknown as { spot(i: number): PatienceState; spotFull(i: number): boolean; shaded(i: number): boolean } | null;
     if (!spots?.length || !w4) return null;
     let a = this.stillAim;
+    // (a let-down (ENG-WIND job 8): the spot he aimed at is no longer at his height (he fell off its shelf as it crumbled: 4-3's room 7,
+    //  the frond on the crumbling shelf), so its wait is over; a bud's own lift keeps him at its height (spotY), so a ride is not one.
+    //  Kept, he stood on the floor under it until its time ran out, 11 s, the child on the crumble toy)
+    if (a && !this.who.noAimLetDown && p.grounded && Math.abs(spotY(spots[a.i], w4.spot(a.i)) - p.y) > 26) {
+      this.stillAim = null;
+      a = null;
+    }
     if (a && (w4.spotFull(a.i) || w4.shaded(a.i) || t > a.until)) {
       this.stillDone.add(a.i);
       this.stillAim = null;
@@ -3908,6 +3963,21 @@ export class FirstTimerRun {
     this.floodRoad(p);
     // (the friends' chimney: what has come, and what he has used of it, FTRun.friends)
     this.friendsSeen();
+    // (RE-ANCHORED off the way, under it (ENG-WIND job 8, the lead 12-15: castBots re-plans on a let-down, every level): a fall set him on
+    //  wood the way never crosses, the way on a storey over him. Every reader of the way on (the steer, each jump, the stall's words)
+    //  took the route's point overhead: back up the face he fell from, 'the way on is 260 px up', until rescued (4-3's room 7; the
+    //  crumble toy). Until a lift takes him off that wood, the way on is his wood's way up (offWayUp: a bud), kept
+    //  through a hop (1.5 s), as the way on was before)
+    this.prog.via = null;
+    this.offWayDown = false;
+    if (!p.isVineSwinging) {
+      if (p.grounded) {
+        const raw = this.prog.target(p);
+        const lift = raw && raw.y < p.y - 40 ? this.offWayUp(p) : null;
+        this.upHold = lift !== null ? { x: lift, y: p.y, t } : null;
+      } else if (this.upHold && t - this.upHold.t >= 1.5) this.upHold = null;
+      if (this.upHold) this.prog.via = { x: this.upHold.x, y: this.upHold.y };
+    }
     const tgt = p.isVineSwinging ? this.pastLiana(p) : this.prog.target(p);
     if (p.isVineSwinging && p.swingVineId != null) this.swungOn = p.swingVineId;
     if (this.dropOff && ((p.grounded && e.standingOnId !== this.dropOff.id) || t - this.dropOff.t > 6)) this.dropOff = null;
@@ -3960,7 +4030,9 @@ export class FirstTimerRun {
       if (end) dir = end;
     }
     // (fallen into a pit the way on cannot be reached from: back up its stair the way he came, pitWayBack)
-    const back = this.pitWayBack(tgt);
+    // (not off the way with a way up on his own wood (offWayUp): the lower storey he fell to read as a pit, and its way back sent him
+    //  back to the face he fell from, to and fro under the way, the child on the crumble toy)
+    const back = this.prog.via ? 0 : this.pitWayBack(tgt);
     if (back !== 0) dir = back;
     // (turned back for an animal he passed: its way, not the route's)
     const prey = this.hunt ? (e.enemies as Array<{ id: number; x: number }>).find((m) => m.id === this.hunt!.id) : undefined;
@@ -4796,7 +4868,7 @@ export class FirstTimerRun {
         //  gap (a catch is there for a miss; jumped onto, it left him a storey off the way, dithering, ENG-W3a's drafted 3-1). A run keeps
         //  the jump, as above)
         const wayDown = (this.sim.stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down';
-        const drops = on && on.y > p.y + 50 && (!across || wayDown) && !pit;
+        const drops = on && on.y > p.y + 50 && (!across || wayDown || this.offWayDown) && (!pit || this.offWayDown);
         // (KEEP-THE-ROAD's STEP-OFF: dropping where the other road's ledge is in reach, he goes at a stand, never at a run: Pokey is 44 px
         //  wide, so at a run a 60 px level gap is 16 px of air and he came down on the porch, ENG-28e. Slowed under 30 px/s, he steps off)
         if (drops && this.otherRoad && Math.abs(p.vx) > 30 && this.sim.platforms.some((q) => ledge(q) && kept(q))) return {};
