@@ -39,8 +39,10 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
 - Fixed for the new 4-1 (approved): stageSheets.ts 4-1's preload row (the old snake and bushes out); w4Runtime.test.ts:323 honours a
   hint's height band as engine.ts:3695 does.
 - RED with the new 4-1 until the engine line (the lead's rulings): w4Runtime.test.ts:54 the frond (ENG-43A job 2, t-eng-frond41);
-  stageQuality.test.ts:83 and :246 (modelStage times a direct climb by an ascent chain it has none of: ENG-43A job 3); w4Puzzles.test.ts:83
-  the old 4-1's knot-pulley lift (named to the lead 10:20 PM, same class as the frond).
+  stageQuality.test.ts:83 and :246 (modelStage times a direct climb by an ascent chain it has none of: ENG-43A job 3).
+- Replaced (the lead's ruling, 10:20 PM, read 11:14 PM): w4Puzzles.test.ts:83, the old 4-1's knot-pulley lift, now on its toy LIFT_TOY '4-80'
+  (direct/liftHarness.ts, ENG-W4 1d), every assert kept, one added (the ledge up there is LIFT_ROW's top): RED on '4-1' (old test:
+  "Cannot read properties of null (reading 'rooms')"), GREEN on '4-80'; w4Puzzles.test.ts whole 5/5 (logs/lift-test-*.txt, file-w4Puzzles.txt).
 - The lip joints: (ii) overlap, (i) 190 mass, (iv) tall column all tried in stills (joint/): none reads as one rock: (iii) the lead
   painted a lip-root knuckle; ENG-CAM39 job 13 draws it over every bare lip root from the lips I already lay (nothing laid by me).
 
@@ -56,7 +58,7 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
   1: 932 / 930 / 1 / 1; 2: 977 / 973 / 2 / 2; 3: 1000 / 999 / 1 / 0; 4: 1011 / 1009 / 2 / 0; 5: 886 / 885 / 1 / 0; 6: 868 / 866 / 2 / 0.
   The 9 fails: the 4 replaced + 2 fixed above (each changed file re-run whole after: w4RealReach 8 tests 7 pass 0 fail 1 todo;
   walkUnderSlot 7/7; stageSheets 9/9; w4Runtime 16 tests 14 pass 1 fail (the frond) 1 todo), the petals (fixed: b503da277), and the
-  engine-line reds above (the frond, stageQuality x2, the lift). (An earlier full run on dea185fcf was killed at 3,080 results, 0 fails,
+  engine-line reds above (the frond, stageQuality x2), and the lift (moved to its toy: 5/5). (An earlier full run on dea185fcf was killed at 3,080 results, 0 fails,
   by a container restart at ~8:12 PM.)
 - Lines trace (pagebot + trace.py, lessons off, fresh save) on dea185fcf: adult Normal upright SHRINE 120.1 s, kid Easy sideways SHRINE
   115.8 s, each 0 lives, 0 hits, 0 rescues, 0 page errors: the teach line laid at 400, on screen at x 536: BAR PASS both.
