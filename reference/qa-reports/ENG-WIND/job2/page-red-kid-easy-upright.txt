@@ -1,0 +1,15 @@
+RED: realPlay.ts + firsttimer.ts as at HEAD (964987e89's code), the toy kept; a fresh vite
+{"stage":"4-79","bot":"kid","setting":"easy","orient":"upright","wall":42,"end":"shrine","g":31.3,"x":2666,"exitX":2700,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":27.6,"x":1558,"y":747,"stuck":"{\"x\":1458,\"y\":650,\"t\":7.6,\"dur\":20,\"what\":\"a drop of 360 px ahead, the way on is 72 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[4,4],"endText":"STAGE CLEARED! Stage 4-79 · First Glide Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:31 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN "}
+  SAID 2.9s x491: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 6.1s x1375: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 12.8s x1598: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 15.1s x1530: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 16.1s x1435: DotFlick up into the trunk to grab it.
+  SAID 19.9s x1530: DotSlide your thumb up to climb.
+  SAID 20.9s x1425: Dot+1Slide your thumb up to climb.
+  SAID 22s x1391: Dot+2Slide your thumb up to climb.
+  SAID 25.4s x1530: DotFlick up to hop up or over.
+  SAID 25.9s x1441: Dot+1Flick up to hop up or over.
+  SAID 28.1s x1959: Dot+2Flick up to hop up or over.
+  SAID 30.2s x2481: Dot+1Flick up to hop up or over.
+EXIT 0

@@ -1,0 +1,8 @@
+t-direct-42 f501d8fe9: 4-2's low gust lanes and the lowest piece over each
+normal low lane 5990-7280 floor 2100 up 560: lowest piece over it #19 5290-6420@1260 -> delta 840; up range clean [138, 840], edge 869
+normal low lane 8990-10270 floor 2160 up 560: lowest piece over it #17 8210-9470@1360 -> delta 800; up range clean [138, 800], edge 829
+normal low lane 12090-13380 floor 2280 up 560: lowest piece over it #15 11390-12630@1240 -> delta 1040; up range clean [138, 1040], edge 1069
+easy low lane 5990-7280 floor 2100 up 560: lowest piece over it #19 5290-6460@1260 -> delta 840; up range clean [138, 840], edge 869
+easy low lane 8990-10270 floor 2160 up 560: lowest piece over it #17 8210-9510@1360 -> delta 800; up range clean [138, 800], edge 829
+easy low lane 12090-13380 floor 2280 up 560: lowest piece over it #15 11390-12645@1240 -> delta 1040; up range clean [138, 1040], edge 1069
+EXIT 0

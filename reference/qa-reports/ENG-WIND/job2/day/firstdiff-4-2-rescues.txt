@@ -1,0 +1,90 @@
+4-2, base (t-direct-42 bd8db408b + 964987e89 = f2c08d442) vs (a)+(b) as patched at d2b7a7137: the first frame each run's place differs, and the run's rescue. Every frame: pad sent | held = input jumpHeld, leaf = glide.on, jl = jumps left
+[child normal s1] first POSITION diff at line 4299
+[child normal s1] BASE t 132.57 x 14206 y 1088 g0 vx 160 vy -190 jl 2 on -1 | pad {"up":true} | held 0 leaf 0
+[child normal s1] AB   t 132.57 x 14206 y 1088 g0 vx 160 vy -190 jl 2 on -1 | pad {"up":true} | held 0 leaf 0
+[child normal s1] BASE t 132.60 x 14208 y 1084 g0 vx 73 vy -127 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] AB   t 132.60 x 14208 y 1084 g0 vx 73 vy -127 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] BASE t 132.63 x 14208 y 1082 g0 vx -13 vy -63 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] AB   t 132.63 x 14208 y 1082 g0 vx -13 vy -63 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] BASE t 132.67 x 14206 y 1082 g0 vx -70 vy 0 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] AB   t 132.67 x 14206 y 1082 g0 vx -70 vy 0 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] BASE t 132.70 x 14201 y 1084 g0 vx -127 vy 83 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] AB   t 132.70 x 14201 y 1084 g0 vx -127 vy 83 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] BASE t 132.73 x 14195 y 1090 g0 vx -183 vy 167 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] AB   t 132.73 x 14195 y 1090 g0 vx -183 vy 167 jl 2 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] BASE t 132.77 x 14187 y 1094 g0 vx -240 vy 125 jl 2 on -1 | pad {"left":true,"jump":true} | held 1 leaf 1
+[child normal s1] AB   t 132.77 x 14187 y 1074 g0 vx -240 vy -477 jl 0 on -1 | pad {"left":true,"jump":true,"press":true} | held 1 leaf 0
+[child normal s1] BASE t 132.80 x 14178 y 1098 g0 vx -285 vy 125 jl 2 on -1 | pad {"left":true,"jump":true} | held 1 leaf 1
+[child normal s1] AB   t 132.80 x 14178 y 1069 g0 vx -285 vy -167 jl 0 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] BASE t 132.83 x 14169 y 1100 g1 vx -268 vy 0 jl 2 on 14 | pad {"left":true,"jump":true} | held 1 leaf 1
+[child normal s1] AB   t 132.83 x 14169 y 1065 g0 vx -268 vy -103 jl 0 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] BASE t 132.87 x 14159 y 1100 g1 vx -285 vy 0 jl 2 on 14 | pad {"left":true} | held 0 leaf 0
+[child normal s1] AB   t 132.87 x 14159 y 1064 g0 vx -285 vy -40 jl 0 on -1 | pad {"left":true} | held 0 leaf 0
+[child normal s1] ['=== RESCUE at t 776.57 x 5933 y 740 stuck {"x":9524,"y":420,"t":776.6,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'END 4-2 child normal s1: end shrine time 1090 rescues 1']
+[child normal s22] first POSITION diff at line 2565
+[child normal s22] BASE t 74.77 x 7781 y 2100 g1 vx 0 vy 0 jl 2 on 5 | pad {} | held 0 leaf 0
+[child normal s22] AB   t 74.77 x 7781 y 2100 g1 vx 0 vy 0 jl 2 on 5 | pad {} | held 0 leaf 0
+[child normal s22] BASE t 74.80 x 7784 y 2081 g0 vx 87 vy -577 jl 1 on -1 | pad {"right":true,"press":true,"jump":true} | held 1 leaf 0
+[child normal s22] AB   t 74.80 x 7784 y 2081 g0 vx 87 vy -577 jl 1 on -1 | pad {"right":true,"press":true,"jump":true} | held 1 leaf 0
+[child normal s22] BASE t 74.83 x 7788 y 2064 g0 vx 143 vy -513 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] AB   t 74.83 x 7788 y 2064 g0 vx 143 vy -513 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] BASE t 74.87 x 7795 y 2049 g0 vx 200 vy -450 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] AB   t 74.87 x 7795 y 2049 g0 vx 200 vy -450 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] BASE t 74.90 x 7804 y 2043 g0 vx 257 vy -167 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s22] AB   t 74.90 x 7804 y 2043 g0 vx 257 vy -167 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s22] BASE t 74.93 x 7813 y 2040 g0 vx 285 vy -103 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s22] AB   t 74.93 x 7813 y 2040 g0 vx 285 vy -103 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s22] BASE t 74.97 x 7822 y 2038 g0 vx 268 vy -40 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] AB   t 74.97 x 7822 y 2023 g0 vx 268 vy -486 jl 0 on -1 | pad {"right":true,"jump":true,"press":true} | held 1 leaf 0
+[child normal s22] BASE t 75.00 x 7832 y 2039 g0 vx 285 vy 6 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] AB   t 75.00 x 7832 y 2009 g0 vx 285 vy -423 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] BASE t 75.03 x 7840 y 2041 g0 vx 268 vy 66 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] AB   t 75.03 x 7840 y 1997 g0 vx 268 vy -360 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] BASE t 75.07 x 7850 y 2045 g0 vx 285 vy 126 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] AB   t 75.07 x 7850 y 1987 g0 vx 285 vy -296 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s22] ['=== RESCUE at t 335.90 x 11812 y 760 stuck {"x":12057,"y":537,"t":335.9,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'END 4-2 child normal s22: end shrine time 383 rescues 1']
+[child normal s35] first POSITION diff at line 1476
+[child normal s35] BASE t 38.47 x 4878 y 2004 g0 vx 143 vy -513 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] AB   t 38.47 x 4878 y 2004 g0 vx 143 vy -513 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] BASE t 38.50 x 4885 y 1989 g0 vx 200 vy -450 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] AB   t 38.50 x 4885 y 1989 g0 vx 200 vy -450 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] BASE t 38.53 x 4894 y 1983 g0 vx 257 vy -167 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s35] AB   t 38.53 x 4894 y 1983 g0 vx 257 vy -167 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s35] BASE t 38.57 x 4903 y 1980 g0 vx 285 vy -103 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s35] AB   t 38.57 x 4903 y 1980 g0 vx 285 vy -103 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s35] BASE t 38.60 x 4912 y 1978 g0 vx 268 vy -40 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s35] AB   t 38.60 x 4912 y 1978 g0 vx 268 vy -40 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s35] BASE t 38.63 x 4922 y 1979 g0 vx 285 vy 23 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s35] AB   t 38.63 x 4922 y 1979 g0 vx 285 vy 23 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[child normal s35] BASE t 38.67 x 4930 y 1982 g0 vx 268 vy 83 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] AB   t 38.67 x 4930 y 1963 g0 vx 268 vy -477 jl 0 on -1 | pad {"right":true,"jump":true,"press":true} | held 1 leaf 0
+[child normal s35] BASE t 38.70 x 4940 y 1987 g0 vx 285 vy 143 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] AB   t 38.70 x 4940 y 1949 g0 vx 285 vy -413 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] BASE t 38.73 x 4949 y 1991 g0 vx 268 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[child normal s35] AB   t 38.73 x 4949 y 1938 g0 vx 268 vy -350 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] BASE t 38.77 x 4958 y 1975 g0 vx 285 vy -477 jl 0 on -1 | pad {"right":true,"press":true,"jump":true} | held 1 leaf 0
+[child normal s35] AB   t 38.77 x 4958 y 1928 g0 vx 285 vy -287 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[child normal s35] ['=== RESCUE at t 651.23 x 7415 y 800 stuck {"x":12629,"y":540,"t":651.2,"dur":0,"what":"fell back down from here 8 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'END 4-2 child normal s35: end shrine time 686 rescues 1']
+[middle easy s5] first POSITION diff at line 786
+[middle easy s5] BASE t 15.47 x 4570 y 1966 g0 vx 268 vy 23 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] AB   t 15.47 x 4570 y 1966 g0 vx 268 vy 23 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] BASE t 15.50 x 4580 y 1970 g0 vx 285 vy 107 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] AB   t 15.50 x 4580 y 1970 g0 vx 285 vy 107 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] BASE t 15.53 x 4589 y 1976 g0 vx 268 vy 190 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] AB   t 15.53 x 4589 y 1976 g0 vx 268 vy 190 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] BASE t 15.57 x 4598 y 1985 g0 vx 285 vy 273 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] AB   t 15.57 x 4598 y 1985 g0 vx 285 vy 273 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] BASE t 15.60 x 4607 y 1997 g0 vx 268 vy 357 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] AB   t 15.60 x 4607 y 1997 g0 vx 268 vy 357 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] BASE t 15.63 x 4617 y 2012 g0 vx 285 vy 440 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] AB   t 15.63 x 4617 y 2012 g0 vx 285 vy 440 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] BASE t 15.67 x 4626 y 2025 g0 vx 268 vy 383 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[middle easy s5] AB   t 15.67 x 4626 y 1994 g0 vx 268 vy -541 jl 0 on -1 | pad {"right":true,"jump":true,"press":true} | held 1 leaf 0
+[middle easy s5] BASE t 15.70 x 4635 y 2035 g0 vx 285 vy 327 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[middle easy s5] AB   t 15.70 x 4635 y 1988 g0 vx 285 vy -167 jl 0 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] BASE t 15.73 x 4644 y 2040 g1 vx 268 vy 0 jl 2 on 3 | pad {"right":true,"jump":true} | held 1 leaf 1
+[middle easy s5] AB   t 15.73 x 4644 y 1985 g0 vx 268 vy -103 jl 0 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] BASE t 15.77 x 4653 y 2040 g1 vx 285 vy 0 jl 2 on 3 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] AB   t 15.77 x 4653 y 1983 g0 vx 285 vy -40 jl 0 on -1 | pad {"right":true} | held 0 leaf 0
+[middle easy s5] ['=== RESCUE at t 155.60 x 5861 y 740 stuck {"x":5911,"y":740,"t":135.6,"dur":20,"what":"the way on is 520 px down","step":null,"dip":null,"puzzle":false,"rescued":false}', 'END 4-2 middle easy s5: end shrine time 233 rescues 1']
+EXIT 0

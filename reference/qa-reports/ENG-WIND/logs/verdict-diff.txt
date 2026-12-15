@@ -1,0 +1,13 @@
+# before/after verdict diff: base 0597afad6 (verdicts-base-wN) vs head 854ce2464 (verdicts-after-wN), npx tsx tools/engine/verdictdump.ts --layouts 16 --worlds N
+W1: COUNTS builds=320 stages=10 windLanes=0 buildsWithErrors=16 diffLines=0
+W2: COUNTS builds=320 stages=10 windLanes=0 buildsWithErrors=0 diffLines=0
+W3: COUNTS builds=320 stages=10 windLanes=0 buildsWithErrors=0 diffLines=0
+W4: COUNTS builds=352 stages=11 windLanes=1922 buildsWithErrors=64 diffLines=0
+W5: COUNTS builds=352 stages=11 windLanes=0 buildsWithErrors=32 diffLines=0
+W6: COUNTS builds=320 stages=10 windLanes=0 buildsWithErrors=0 diffLines=0
+W7: COUNTS builds=320 stages=10 windLanes=0 buildsWithErrors=0 diffLines=0
+W8: COUNTS builds=320 stages=10 windLanes=432 buildsWithErrors=32 diffLines=0
+W9: COUNTS builds=320 stages=10 windLanes=0 buildsWithErrors=0 diffLines=0
+W10: COUNTS builds=320 stages=10 windLanes=0 buildsWithErrors=0 diffLines=0
+TOTAL builds=3264 differingLines=0 throws=0
+EXIT 0

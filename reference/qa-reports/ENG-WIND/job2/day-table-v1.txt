@@ -1,0 +1,4 @@
+stage  rows pass base pass a+b rescues base rescues a+b leaf runs base leaf runs a+b  moved rows
+4-7     108         0        0          563        1066            108           108  kid normal s1: shrine/r3
+8-6     108        78       50           41         158            108           108  kid normal s2: PASS/r0 -
+TOTAL rows 216: pass 78 -> 50; rescues 604 -> 1224; stages with a moved row: 2 (4-7, 8-6)
