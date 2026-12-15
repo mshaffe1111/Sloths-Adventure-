@@ -57,7 +57,13 @@ guard). Old 4-2's three paintcheck known ids off the list.
   stages unchanged`; moved ONLY 4-2 (the level), 4-3 (platforms: the leaf required from 4-2, the keepsake/note swap) and 4-6 (platforms,
   catches, dress, kitDecor: the leaf required from 4-2). EXIT 1 only because those three are not passed as --intended.
 - Unit suite at af757349d (12 shards): (pending: logs/unit.txt).
-- Lines trace (LEAD-1209 pagebot + trace.py, lessons off, fresh save; trace/run1): (pending).
+- Lines trace (LEAD-1209 pagebot + trace.py, lessons off, fresh save; trace/run1, at 7f9ab4133): adult Normal upright SHRINE, 183 s
+  on screen, 0 hits, 0 rescues, 0 page errors. trace.py BAR FAIL (1): the leaf lesson "MISSING" is a match artifact (the game shows
+  the kit's row hint.4-2.leaf in its touch wording "Flick up, keep your thumb on the glass." at x 1628, laid 1250); ROUGH: "I've got
+  you." fires at x 3452, AFTER the step-off (3100-3360): the lesson card holds her next line (proposed: the step-off, feather and
+  panels ~700 east; the lead's word pending). Kid Easy sideways: NOT FINISHED, a TOOL fault: firsttimer.ts:8444 reads process.env
+  unguarded and threw in the page at a 3-fall rescue at x 12962 (low road, third gust's lane), 98 s; reported to the lead.
+  The story's wayside line way.4-2 plays at x 8157 (the story's call).
 
 ## Stills (stills/, Normal, 390x844 and 844x390 at 2x; I looked at every one)
 The lesson; the feather letting go, drifting, landing (02-1..6); the step-off; both panels with him beside the feather (04, 05); the
