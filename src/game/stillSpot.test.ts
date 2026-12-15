@@ -1,0 +1,115 @@
+// The first-timer bot and the pieces it reads by place (tools/inspect/firsttimer.ts nearPuzzle): a still spot, a puzzle room and Dot's
+// knot are read at HIS height, never by x alone (ENG-WIND job 6, the lead 12-15). 4-6 is a climb: its top mist columns stand straight above
+// its nest ledges 3000 px below, and read by x alone the bot stood 6 s at a time on a nest ledge under a mist column (expert Normal seed 1:
+// 50 s at x 1120 to 1088 on the y 4381 ledge), and REL-41's kid stops on 4-6's floor read "the puzzle pinwheel-lift" 540 px under its
+// room. And a still spot's 'still' is used up where he stands for it (stillSpot): takeIn re-reads Dot's last lines every frame, so the
+// same line taught it again the next frame and at a real mist column he stood for good (kid Easy seed 8: the 1200 s cap).
+// Places are found on the stage as built (4-6, seeds 1 and 8), never written in.
+import './headlessDom.ts';
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { FirstTimerRun, FT_EXPERT } from '../../tools/inspect/firsttimer.ts';
+import type { Platform } from './types.ts';
+
+type Spot = { kind: string; x0: number; x1: number; y: number };
+type Knot = { x: number; y: number; x0: number; x1: number; ground: number };
+type Room = { box: { x0: number; x1: number; y0: number; y1: number } };
+type Bot = {
+  sim: { platforms: Platform[]; p: { x: number; y: number; grounded: boolean }; stand(x: number, y: number): void; frame(p?: object): void;
+    e: { proto?: { w4?: { patience?: Spot[]; knots?: Knot[] } }; kit?: { rooms: Room[] } | null } };
+  readonly t: number;
+  learned: Set<string>;
+  stillSpot: { until: number } | null;
+  dot: { shown: Array<{ key: string; text: string; kind: string; source: string; t0: number; t1: number | null; move?: string }> };
+  pad(): object;
+  describe(dir: -1 | 1): { what: string; puzzle: boolean };
+};
+const STILL_LINE = 'Thick mist! Stand still and it shows the ledges. Remember them.';
+
+const botOn = (id: string, seed: number): Bot => {
+  const b = new FirstTimerRun(id, seed, FT_EXPERT) as unknown as Bot;
+  // (past the stage's first moments, when he takes nothing in yet)
+  for (let f = 0; f < 150; f++) b.sim.frame({});
+  return b;
+};
+const floors = (b: Bot) => b.sim.platforms.filter((q) => q.type === 'solid' && q.height === 24 && q.width >= 120);
+/** a floor `minBelow` px or more under a thing spanning x0..x1 at height y, overlapping it 80 px or more: where he stands, at its middle */
+function under(b: Bot, x0: number, x1: number, y: number, minBelow: number): { x: number; y: number } | null {
+  for (const q of floors(b)) {
+    const lo = Math.max(q.x, x0) + 20, hi = Math.min(q.x + q.width, x1) - 20;
+    if (q.y - y >= minBelow && hi - lo >= 40) return { x: (lo + hi) / 2, y: q.y };
+  }
+  return null;
+}
+/** a still spot's own ledge, at its middle */
+function onSpot(b: Bot, s: Spot): { x: number; y: number } | null {
+  const x = (s.x0 + s.x1) / 2;
+  const q = floors(b).find((f) => Math.abs(f.y - s.y) <= 2 && f.x <= x && f.x + f.width >= x);
+  return q ? { x, y: q.y } : null;
+}
+const standAt = (b: Bot, at: { x: number; y: number }) => {
+  b.sim.stand(at.x, at.y);
+  b.sim.frame({});
+};
+const mists = (b: Bot) => (b.sim.e.proto?.w4?.patience ?? []).filter((s) => s.kind === 'mist');
+
+test("a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge), does not stop him; on its own ledge it does", () => {
+  const b = botOn('4-6', 1);
+  let pair: { s: Spot; at: { x: number; y: number } } | null = null;
+  for (const s of mists(b)) {
+    const at = under(b, s.x0, s.x1, s.y, 2000);
+    if (at) { pair = { s, at }; break; }
+  }
+  assert.ok(pair, '4-6 seed 1 has a mist column straight above a ledge 2000 px or more below it');
+  standAt(b, pair.at);
+  assert.ok(b.sim.p.grounded, `he stands on the ledge at ${Math.round(pair.at.x)}, ${pair.at.y}`);
+  b.learned.add('still');
+  b.pad();
+  assert.equal(b.stillSpot, null, `on the ledge ${Math.round(pair.at.y - pair.s.y)} px under the mist column (x ${pair.s.x0}-${pair.s.x1}, y ${pair.s.y}) he does not stand for it`);
+  // (and on the mist column's own ledge, told to, he does)
+  const c = botOn('4-6', 1);
+  const own = onSpot(c, pair.s);
+  assert.ok(own, "the mist column's own ledge");
+  standAt(c, own);
+  c.learned.add('still');
+  c.pad();
+  assert.ok(c.stillSpot, 'on its own ledge, told to stand still, he stands');
+});
+
+test("a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does", () => {
+  const b = botOn('4-6', 1);
+  const s = mists(b).find((m) => onSpot(b, m));
+  assert.ok(s, 'a mist column with its own ledge');
+  const own = onSpot(b, s)!;
+  standAt(b, own);
+  b.dot.shown.push({ key: 'test:mist', text: STILL_LINE, kind: 'engine', source: 'test', t0: b.t - 3, t1: b.t - 1 });
+  b.pad();
+  assert.ok(b.stillSpot, 'Dot told him, on the spot: he stands');
+  let f = 0;
+  while (b.stillSpot && f++ < 30 * 8) b.sim.frame(b.pad());
+  assert.equal(b.stillSpot, null, 'his stand ends (6 s)');
+  const ended = b.t;
+  let again = -1;
+  for (let k = 0; k < 30 * 3; k++) {
+    standAt(b, own);
+    b.pad();
+    if (b.stillSpot) { again = b.t - ended; break; }
+  }
+  assert.equal(again, -1, `the same line (still among Dot's last lines) does not stand him there again (it did ${again.toFixed(2)} s after)`);
+  // (a line put up after his stand teaches it again)
+  b.dot.shown.push({ key: 'test:mist2', text: STILL_LINE, kind: 'engine', source: 'test', t0: b.t - 1.5, t1: null });
+  standAt(b, own);
+  b.pad();
+  assert.ok(b.stillSpot, 'a line put up after his stand: he stands again');
+});
+
+test("a stop on a floor 200 px and more under a puzzle room's box is not \"at the puzzle\" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)", () => {
+  const b = botOn('4-6', 8);
+  let at: { x: number; y: number } | null = null;
+  for (const r of b.sim.e.kit?.rooms ?? []) if ((at = under(b, r.box.x0, r.box.x1, r.box.y1, 200))) break;
+  assert.ok(at, '4-6 seed 8 has a floor 200 px or more under a puzzle room');
+  standAt(b, at);
+  const d = b.describe(1);
+  assert.equal(d.puzzle, false, `his stop there reads "${d.what}"`);
+  assert.ok(!/pinwheel|puzzle/.test(d.what), `and names no puzzle: "${d.what}"`);
+});
