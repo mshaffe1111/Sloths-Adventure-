@@ -15,7 +15,7 @@ export interface NetRow { x0: number; x1: number; top: number; bottom: number; h
  * must be laid `off`). `spot`: where he waits, his middle within x0..x1 and his feet near `feet`; `mesh` when that spot is on a net (he
  * hangs still there) rather than on ground
  */
-export interface KnotRow { x: number; y: number; /** where he asks from; a far knot (`via`) has none */ spot?: { x0: number; x1: number; feet: number }; /** a FAR knot: reached only through this slit of the beat (its index), which he holds open */ via?: number; frees: number; mesh?: true; /** old netting snags her as she picks it: he frees her (w4Kit.ts DotKnot.snag) */ snag?: true }
+export interface KnotRow { x: number; y: number; /** where he asks from; a far knot (`via`) has none */ spot?: { x0: number; x1: number; feet: number }; /** a FAR knot: reached only through this slit of the beat (its index), which he holds open */ via?: number; frees: number; mesh?: true; /** old netting snags her as she picks it: he frees her (w4Kit.ts DotKnot.snag) */ snag?: true; /** her trip is timed: a gust over her path or a rock across it turns her back (DotKnot.timed) */ timed?: true }
 
 /** a slit torn in a net of the beat (w4Net.ts Slit): its middle, where he holds it from (on the net), and the far knot (its index in the
  *  beat's knots, laid with `via` this slit) she slips through to */
@@ -45,7 +45,7 @@ export function withNets(st: GeneratedStage, beats: ReadonlyArray<{ name: string
       if (!via && !k.spot) throw new Error(`beat ${b.name}: the knot at ${k.x} has no spot to ask it from`);
       if (via) {
         // (a far knot: no place under it for him; she sets off from the slit)
-        knots.push({ x: k.x, y: k.y, x0: via.x, x1: via.x, ground: -1e6, releases: { kind: 'net', id: first + k.frees }, from: { x: via.x, y: via.y }, ...(k.snag ? { snag: true } : {}) });
+        knots.push({ x: k.x, y: k.y, x0: via.x, x1: via.x, ground: -1e6, releases: { kind: 'net', id: first + k.frees }, from: { x: via.x, y: via.y }, ...(k.snag ? { snag: true } : {}), ...(k.timed ? { timed: true } : {}) });
         continue;
       }
       const spot = k.spot!;
@@ -54,7 +54,7 @@ export function withNets(st: GeneratedStage, beats: ReadonlyArray<{ name: string
         const holds = nets.some((n) => !n.off && spot.x0 <= n.x1 && spot.x1 >= n.x0 && spot.feet >= n.top + NET.hands && spot.feet <= n.bottom);
         if (!holds) throw new Error(`beat ${b.name}: the knot at ${k.x}: no net he can hold at its spot`);
       }
-      knots.push({ x: k.x, y: k.y, x0: spot.x0, x1: spot.x1, ground: spot.feet, releases: { kind: 'net', id: first + k.frees }, ...(k.mesh ? { mesh: true } : {}), ...(k.snag ? { snag: true } : {}) });
+      knots.push({ x: k.x, y: k.y, x0: spot.x0, x1: spot.x1, ground: spot.feet, releases: { kind: 'net', id: first + k.frees }, ...(k.mesh ? { mesh: true } : {}), ...(k.snag ? { snag: true } : {}), ...(k.timed ? { timed: true } : {}) });
     }
     for (const sl of b.slits ?? []) {
       const far = (b.knots ?? [])[sl.knot];

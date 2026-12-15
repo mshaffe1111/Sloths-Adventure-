@@ -1,12 +1,46 @@
 /**
  * World 4's pieces for Pokey and Dot on the soldiers' nets (4-5 "Together"; ENG-45A), beside w4Kit.ts's knots:
  *
+ *   timed trips   a knot whose trip is timed (DotKnot.timed): send her between the rocks, or after the chimes go quiet. A gust blowing
+ *                 over her path, or a rock warning or falling across it, turns her back to him (tripHazard): she is never struck and never
+ *                 shown hurt, she flaps back startled (a beat early for a rock, on its warning), and the knot stays tied.
+ *
  *   hold it open  a torn SLIT in a net, too tight for her: he hangs still on the net at the slit and holds it wide; she slips through to a
  *                 far knot (one with no place under it for him) and picks it from her side. He lets go before she is through: she backs
  *                 out, unhurt, and waits (only time is lost). Easy: the slit is wider (a shorter hold, a wider place to hold it from).
  *
  * Pure (no canvas, no engine): w4Play.ts runs it, the tests call it straight.
  */
+import { ROCK, rockAt, type RockDrop } from './rockfall.ts';
+import { zoneState, type Zone } from './zones.ts';
+import { knotSpotX, type DotKnot } from './w4Kit.ts';
+
+/** the box her trip crosses (from beside his head, or her `from`, to the knot), with room for her wings */
+export function tripBox(k: DotKnot): { x0: number; x1: number; y0: number; y1: number } {
+  const sx = knotSpotX(k);
+  const face = k.x <= sx ? -1 : 1;
+  const hx = k.from ? k.from.x : sx + face * 22;
+  const hy = k.from ? k.from.y : k.ground - 92;
+  const px = k.x - face * 26;
+  const py = k.y + 4;
+  return { x0: Math.min(hx, px) - 24, x1: Math.max(hx, px) + 24, y0: Math.min(hy, py) - 40, y1: Math.max(hy, py) + 24 };
+}
+
+/** what would turn her back on a timed trip now: a wind zone BLOWING over her path, or a rock warning or falling across it; else null */
+export function tripHazard(k: DotKnot, zones: readonly Zone[], rocks: readonly RockDrop[], t: number): 'gust' | 'rock' | null {
+  if (!k.timed) return null;
+  const b = tripBox(k);
+  for (const r of rocks) {
+    if (r.x + ROCK.radius < b.x0 || r.x - ROCK.radius > b.x1 || r.land < b.y0 || r.top > b.y1) continue;
+    const ph = rockAt(r, t).phase;
+    if (ph === 'warn' || ph === 'fall') return 'rock';
+  }
+  for (const z of zones) {
+    if (z.kind !== 'wind' || z.x1 < b.x0 || z.x0 > b.x1 || z.bottom < b.y0 || z.top > b.y1) continue;
+    if (zoneState(z, t).phase === 'active') return 'gust';
+  }
+  return null;
+}
 
 export interface Slit {
   /** the slit's middle (world px), on a net */

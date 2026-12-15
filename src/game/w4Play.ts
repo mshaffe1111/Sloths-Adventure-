@@ -25,7 +25,7 @@ import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
 import { besideDot, chimeLean, dotAtKnot, KNOT_TEACH, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
 import { stillOnNet, type Net } from './net.ts';
-import { atSlit, dotAtSlit, newSlit, slitOpen, slitTimes, stepSlit, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
+import { atSlit, dotAtSlit, newSlit, slitOpen, slitTimes, stepSlit, tripHazard, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
 import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
 import { nestWind, type CliffNest } from './w4Nests.ts';
@@ -466,7 +466,14 @@ export class W4Play {
         h.tip('w4:caughtPokey', CAUGHT_LINES.pokey, 2.4, 'Pokey');
         h.tip('w4:caughtDot', CAUGHT_LINES.dot, 3.4);
       }
-      const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt, this.kt, { snag: !!k.snag, freeing: by && (still || stillOnNet(p)) });
+      // a timed trip (DotKnot.timed): a gust over her path or a rock across it turns her back, unhurt (w4Net.ts tripHazard)
+      const hazard = tripHazard(k, h.zones, w4.rocks ?? [], h.t);
+      const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt, this.kt, { snag: !!k.snag, freeing: by && (still || stillOnNet(p)), hazard });
+      if (now.phase === 'back' && was.phase !== 'back') {
+        // (she turns where she is now)
+        const d = dotAtKnot(k, was, h.t, this.kt);
+        if (d) now.turnedAt = { x: d.x, y: d.y };
+      }
       if (now.phase === 'free' && was.phase !== 'free') {
         now.freedAt = h.t;
         h.sfx('knot');

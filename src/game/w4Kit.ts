@@ -54,6 +54,11 @@ export interface DotKnot {
   snag?: true;
   /** where she sets off from, when not from beside his head (a far knot she reaches through a slit: w4Net.ts) */
   from?: { x: number; y: number };
+  /**
+   * her trip is TIMED (4-5, "send her between rocks, or after the chimes go quiet"): a gust blowing over her path, or a rock warning or
+   * falling across it, turns her back to him, unhurt (w4Net.ts tripHazard), and the knot stays tied. Only time is lost
+   */
+  timed?: true;
 }
 
 export const DOT_HELP = {
@@ -82,19 +87,31 @@ export const knotTimes = (easy: boolean): KnotTimes => (easy ? DOT_HELP_EASY : D
  */
 export const KNOT_TEACH = "That vine is tied up too high! Stand still on the glowing spot beside it, and I'll fly up and untie it. It takes me about three seconds";
 
-export type KnotPhase = 'tied' | 'flying' | 'picking' | 'caught' | 'free';
+export type KnotPhase = 'tied' | 'flying' | 'picking' | 'caught' | 'back' | 'free';
 
 export interface KnotState {
   phase: KnotPhase;
   /** seconds in the current phase (or of asking, while tied) */
   t: number;
+  /** turned back (phase 'back'): by a gust or a rock, and where she was when she turned */
+  by?: 'gust' | 'rock';
+  turnedAt?: { x: number; y: number };
 }
 
 export const newKnot = (): KnotState => ({ phase: 'tied', t: 0 });
 
 /** one frame: `asking` = he stands still in the knot's spot */
-export function stepKnot(k: KnotState, asking: boolean, dt: number, T: KnotTimes = DOT_HELP, o: { snag?: boolean; freeing?: boolean } = {}): KnotState {
+/** a timed trip turned back (DotKnot.timed): seconds she takes to come back to him, and the knot is tied again */
+export const KNOT_BACK = 0.8;
+
+export function stepKnot(k: KnotState, asking: boolean, dt: number, T: KnotTimes = DOT_HELP, o: { snag?: boolean; freeing?: boolean; hazard?: 'gust' | 'rock' | null } = {}): KnotState & { by?: 'gust' | 'rock' } {
   if (k.phase === 'free') return k;
+  if (k.phase === 'back') {
+    const t = k.t + dt;
+    return t >= KNOT_BACK ? { phase: 'tied', t: 0 } : { ...k, t };
+  }
+  // on her way, or at it: a gust over her path or a rock across it turns her back (a beat early for a rock: on its warning)
+  if ((k.phase === 'flying' || k.phase === 'picking') && o.hazard) return { phase: 'back', t: 0, by: o.hazard };
   if (k.phase === 'caught') {
     // she is out only once he has kept still beside her for the whole of it (he moves, it starts again)
     const t = o.freeing ? k.t + dt : 0;
@@ -142,7 +159,7 @@ export function knotMark(st: KnotState, sinceFree: number): number {
  * where Dot is while she helps (null when she is not out): hovering by his head as he waits on the spot, then flying up in an arc to
  * the knot, then pecking at it from beside it. `face` is the way she looks (toward the knot).
  */
-export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = DOT_HELP): { x: number; y: number; face: -1 | 1; pecking: boolean; caught?: true } | null {
+export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = DOT_HELP): { x: number; y: number; face: -1 | 1; pecking: boolean; caught?: true; startled?: true } | null {
   const sx = knotSpotX(k);
   const face: -1 | 1 = k.x <= sx ? -1 : 1;
   // beside the knot, on his side of it
@@ -163,6 +180,14 @@ export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = D
     const x = hx + (px - hx) * e;
     const y = hy + (py - hy) * Math.sin((e * Math.PI) / 2) - 30 * Math.sin(e * Math.PI);
     return { x, y, face, pecking: false };
+  }
+  if (st.phase === 'back') {
+    // turned back: a startled flap back to him (a gust carries her a little its way first), never touched by what turned her
+    const from = st.turnedAt ?? { x: px, y: py };
+    const u = Math.min(1, st.t / KNOT_BACK);
+    const e = 1 - (1 - u) * (1 - u);
+    const wob = st.by === 'gust' ? 18 * Math.sin(u * Math.PI) : 0;
+    return { x: from.x + (hx - from.x) * e + wob, y: from.y + (hy - from.y) * e - 14 * Math.sin(u * Math.PI) + Math.sin(t * 20) * 2, face: hx < from.x ? -1 : 1, pecking: false, startled: true };
   }
   if (st.phase === 'caught') {
     // tangled at the knot: wriggling where she was picking it (never hurt: she tugs and flaps, she does not fall)
