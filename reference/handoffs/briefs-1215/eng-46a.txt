@@ -1,0 +1,56 @@
+ENG-46A: 4-6 "MID-DIVE"'S ENGINE PIECES, PLAN FIRST. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`; every hash you send is pasted from git output.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Why now: 4-1 is live, 4-2 is in release, 4-3 and 4-4 are being
+built, 4-5's pieces are in their checks; 4-6's pieces must be READY (RULES flow step 1) before its level starts.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief, and reference/design/v2/w4-mix.md section "4-6 Mid-Dive" (lines 142-162), "Rulings across the
+world" (lines 9-31) and "What World 4 needs" (lines 233-237). Rater 2's 4-6 sketch (`git show origin/t-w4-rater-2:reference/design/v2/
+w4-sketches/rater-2/` lists it) only if a picture settles a question.
+
+BASE: 6f4d441e9e0bf1f0058bc5964bce5ac08dd597df (release-0.10.13's freeze 2, green 31/31: main 0.10.12 + 4-2, so 4-1's and 4-2's pieces
+are in: the drifting feather, the leaf glide, the spray lift (w4 inUpdraft), chimes and gusts, the story panel). Build on it so 4-6 joins
+the release line without squash conflicts.
+BRANCH: t-eng-46a (new; check it is free). Never force-push. Push with [skip ci] on every push.
+Do not touch what running lanes own: 4-5's nets, slit and Dot caught (ENG-45A, t-eng-45a); dotGuide.ts's queue (ENG-MUST); the thin
+platform painters (ENG-SHELF); patience.ts (4-3's pieces); tools/inspect/firsttimer.ts's route rules beyond a new skill's own rule.
+If a piece NEEDS one of those, say so in the plan; the lead decides. A conflict found later means STOP and tell the lead.
+
+THE PIECES 4-6 needs (from the mix; confirm each in the code first with file:line: what exists today, what is new):
+ 1. THE DIVE PASS (new, small-medium): the giant eagle dives down the tallest falls (she is FISHING, never hunting him: rule 2). Her
+    line is told first: the mist parts in a straight line where she will come (the tell); she dives; she pulls up. Her body in the
+    dive: a hit only if he stands IN her line (step out of it, or tuck under a rock lip: cover). Her dive frames exist
+    (eagleAnimData.ts dive_00-12, sovereignSprite.ts's plunge): check they read at this size before any art is asked for.
+ 2. THE WAKE (new, small-medium): behind her dive, a timed column of rising air (the 4-2 spray lift / ventLift's kind, w4 inUpdraft):
+    he jumps into it, holds the leaf, and it lifts him; a miss drops him back on his ledge. Shown first with no danger: a feather (4-2's
+    drifting feather) rides a wake up while he watches. Easy: a longer tell, a wider and longer wake.
+ 3. LET GO EARLY (new, small): he can drop out of a rising wake before its top (release the leaf / Down), so a first wake that would
+    carry him into a second dive's line can be left early. Check what letting go of a lift does today first.
+ 4. CROSSWIND (exists?): the chimes swing and the column leans; he drifts into it from the right side. Say whether a gust over a wake
+    already leans it (zones.ts windPush + inUpdraft) or what is new.
+ 5. THE GREAT DIVE: a whole screen of spray, the longest wake; he lands above the mist for the first time; she pulls up to her spire
+    and is gone (a level beat built from 1-2; say if anything new is needed, e.g. the spray screen).
+ 6. THE BOTS: every piece lands with its bot skill (castBots and the page bot): wait out a tell, step out of her line or tuck under a
+    lip, ride a wake, let go early. Proven on a toy row with each piece, both shapes, every bot.
+ Toys: one toy row per new piece, played in the real game.
+
+STEP 1, THE PLAN ONLY (no code): within 45 minutes of your start, message the lead: for each piece, what exists (file:line), what is
+new, the test that is RED on the base, the plant, the toy, the bot skill, the risks, and the ART LIST with sizes against Pokey's 89 px
+(the wake in the spray: painted, never code lines; the tallest fall's backdrop; anything else), so the lead can paint it while you
+build. The lead rules on the plan, then says GO.
+
+THE BAR, after GO (the accept form; the lead runs tools/team/accept.ts t-eng-46a <code hash> --kind engine --lane ENG-46A --base 6f4d441e9):
+- each piece: confirm in code; a test RED on the base and GREEN after; a plant that proves the test bites; no stage id, world number, seed
+  or x in engine code (tools/engine/generalitycheck.ts); reach changes proven by real flight, Easy and Normal.
+- ONE touched run on the code head: first line `# touched <hash> base 6f4d441e9...`, `# file` lines for touched.ts's whole list, ending
+  `# fail 0` (an inherited red is named with its identical base counts line). ONE runner, in the background. Logs under
+  reference/qa-reports/ENG-46A/.
+- ONE lock run (tools/engine/lockall.ts) on that head vs 6f4d441e9: `lock: N/M stages unchanged`, every mover named (none expected).
+- tsc 0; drawcheck on each toy both ways; stills of each toy from the real game at 390x844 and 844x390 (the page bot keeps the real
+  matchMedia: force only pointer:coarse); look at each and say plainly what looks rough. Until a painting lands a piece is NOT ready.
+- Nothing outside reference/ changes after the code hash.
+
+CHECKPOINTS (message the lead each time, with counts lines): (a) the plan. (b) each piece green with its plant. (c) the bots on the
+toys. (d) art wired. (e) the accept-form logs. BUDGET 3 h from GO, hard stop 5 h from GO. If you stop, push, and write the exact next
+step at the top of your REPORT. Not yours: 4-6's level (a direct helper builds it after your accept), its words (the lead), the art (the
+lead).
