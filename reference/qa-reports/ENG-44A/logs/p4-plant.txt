@@ -1,0 +1,6 @@
+# plant P4 on 6b3f5c41c: lay.ts hungFaults no longer asks for a taut line over the deck
+not ok 1 - a hung platform is a thin deck under its line; hungFaults refuses no line, no room under it, a deep deck
+ok 2 - normal: Down from line A drops him onto the deck; its flag is his checkpoint; a jump from it catches A again
+ok 3 - easy: Down from line A drops him onto the deck; its flag is his checkpoint; a jump from it catches A again
+# pass 2
+# fail 1
