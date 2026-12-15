@@ -47,24 +47,27 @@ export const PANEL_IDS_42 = ['falls.feather', 'falls.sovereign'] as const;
 const THIN = 40;
 /** a moss hollow's floor this far under its far side (4-85: past a double jump up), its vine this far in from the near wall */
 const HOLLOW = { deep: 250, vineIn: 30 } as const;
+/** a top door's soft catch: this far under its far side (past a double jump up: the door still needs the leaf), its vine back up the near wall */
+export const TOP_CATCH = 230;
 
 /**
  * The floors (y of a top). LOW: the low road; its hollows' far sides step 60 down each. The high path, east to west, H[0] (the vine top)
  * to H[3], each 60 under the last (the leaf's gaps are crossed going west). TOP: the top of the falls, its doors stepping 60 down going
  * east; every stretch of it at least 240 over what stands under it (the fence's top included: over a double jump's flown climb, 214, the
- * first probe's skip; doors step 50 down so the last stays 300 over the rock). The keepsake's ledge is the highest, 120 over the top's
- * west end (out of a jump and a glide from it)
+ * first probe's skip). Its doors step 40 down, each over a soft catch TOP_CATCH under its far side (a vine back up its near wall), every
+ * catch at least 230 over the high path under it, and no door east of the fence (over the rock and the vine top a catch would be in a
+ * jump's reach from below). The keepsake's ledge is the highest, 120 over the top's west end (out of a jump and a glide from it)
  */
 export const Y = {
   low: 1620, far: [1680, 1740, 1800, 1860, 1920] as const,
   high: [1100, 1160, 1220, 1280] as const,
-  top: [500, 550, 600, 650, 700, 750, 800] as const,
-  keep: 380, basin: 1530, height: 2400,
+  top: [460, 500, 540, 580, 620, 660] as const,
+  keep: 340, basin: 1530, height: 2400,
 } as const;
 
 /** where each piece stands (x, Normal; Easy moves only what EASY names) */
 export const X = {
-  width: 15300, spawn: 1150, exit: 14900,
+  width: 14500, spawn: 1150, exit: 14150,
   /** 7: the keepsake's rock (its top the keepsake ledge), the basin, the rock column at the high path's west end (the low road's west wall),
    *  the vine back out of the basin up the column's face */
   keepRock: [0, 400] as const, basin: [400, 760] as const, column: [760, 900] as const, basinVine: 736, keepsake: 220,
@@ -75,27 +78,28 @@ export const X = {
   /** 1: the leaf's lesson */
   teach: 1250,
   /** the three gaps above, west to east: C (H[3]..H[2]), B (H[2]..H[1]), A (H[1]..H[0]); each [west edge, east edge] on Normal */
-  gapC: [1700, 2100] as const, gapB: [7500, 7900] as const, gapA: [11960, 12300] as const,
+  gapC: [1700, 2100] as const, gapB: [7600, 8000] as const, gapA: [13260, 13600] as const,
   /** 2-3: the moss hollows (near edge, Normal width): the step-off, a wider one, a real gap (4-85's 260 / 360 / 480), and one more real
    *  gap the second gust carries him over, and a last wider one before the rock */
-  hollows: [{ at: 2700, w: 260 }, { at: 4400, w: 360 }, { at: 5600, w: 480 }, { at: 8800, w: 480 }, { at: 10400, w: 360 }] as const,
+  hollows: [{ at: 2700, w: 260 }, { at: 4600, w: 360 }, { at: 6200, w: 480 }, { at: 9600, w: 480 }, { at: 11600, w: 360 }] as const,
   /** 2: the feather: let go as he passes `let`, from over the step-off's near edge, `up` over his feet; it lands `land` past the far
    *  edge. Dot's line `got` before the edge */
   feather: { let: 2500, up: 200, land: 90 }, got: 150,
   /** the panels: 'falls.feather' this far past where the feather lies (he beside it, never on it: 4-84's 130), 'falls.sovereign' further
    *  on, the fall behind it */
   beside: 130, sovereign: 3500, fall2: [3650, 3950] as const,
-  /** 4: the gusts (tailwinds, east), each its chime 40 before its lane: the first on flat moss (no gap), the second over hollow 4 */
-  gusts: [{ chime: 6460, lane: [6500, 7700] }, { chime: 8360, lane: [8400, 9600] }] as const,
+  /** 4: the gusts (tailwinds, east), each its chime 40 before its lane: the first on flat moss (no gap), the second over hollow 4, the
+   *  third on the run to the rock */
+  gusts: [{ chime: 7160, lane: [7200, 8400] }, { chime: 9160, lane: [9200, 10400] }, { chime: 12360, lane: [12400, 13600] }] as const,
   /** 5: the rock where the low road ends (its top the high path's east end), the vine up its face */
-  rock: 12700, vine: 12676,
+  rock: 14000, vine: 13976,
   /** the fence: on H[0] at gap A's east lip, this wide and this tall (waist-high) */
   fence: { w: 60, h: 80 },
   /** Dot's show: from the fence's top to this far short of gap A's west edge, on H[1] */
   showLand: 90,
   /** 8: the top's doors going east (near edge, Normal width), the last one the last gap; a tailwind between the second and the third */
-  topGaps: [{ at: 3400, w: 360 }, { at: 5800, w: 360 }, { at: 8200, w: 360 }, { at: 10600, w: 360 }, { at: 12200, w: 360 }, { at: 13700, w: 400 }] as const,
-  topGust: { chime: 6560, lane: [6600, 7800] },
+  topGaps: [{ at: 3400, w: 360 }, { at: 5400, w: 360 }, { at: 7800, w: 360 }, { at: 10200, w: 360 }, { at: 12700, w: 400 }] as const,
+  topGust: { chime: 6260, lane: [6300, 7400] },
 } as const;
 
 /** Easy (never harder in any number): every gap narrower by this, the landing side wider by the same (the shelf he lands on reaches further) */
@@ -128,15 +132,15 @@ function layout(s: Setting): DirectLayout {
   const T = topGaps42(s);
   const [h1, h2, h3, h4, h5] = H;
   const fenceTop = Y.high[0] - X.fence.h;
-  const [g1, g2] = X.gusts;
+  const [g1, g2, g3] = X.gusts;
   // (the flags, in the order he meets them; Easy: a heart by every flag, Normal: one at the vine top and one at the top's start)
   const flags = {
     low: [f(1500, Y.low)],
     panels: [f(X.sovereign + 300, h1.far)],
     hollows: [f(h2.x1 + 200, h2.far), f(h3.x1 + 200, h3.far)],
-    gusts: [f(g1.lane[1] + 200, h3.far), f(h4.x1 + 300, h4.far), f(h5.x1 + 300, h5.far)],
+    gusts: [f(g1.lane[1] + 200, h3.far), f(h4.x1 + 300, h4.far), f(h5.x1 + 300, h5.far), f(g3.lane[1] + 150, h5.far)],
     vineTop: [f(X.rock + 150, Y.high[0])],
-    back: [f(G.A[0] - 400, Y.high[1]), f(G.A[0] - 2200, Y.high[1]), f(G.B[1] + 300, Y.high[1]), f(G.B[0] - 400, Y.high[2]), f(G.B[0] - 2200, Y.high[2]), f(G.C[1] + 1500, Y.high[2]), f(G.C[1] + 300, Y.high[2]), f(G.C[0] - 200, Y.high[3])],
+    back: [f(G.A[0] - 400, Y.high[1]), f(G.A[0] - 2200, Y.high[1]), f(G.B[1] + 2000, Y.high[1]), f(G.B[1] + 300, Y.high[1]), f(G.B[0] - 400, Y.high[2]), f(G.B[0] - 2200, Y.high[2]), f(G.C[1] + 1500, Y.high[2]), f(G.C[1] + 300, Y.high[2]), f(G.C[0] - 200, Y.high[3])],
     top: [f(X.topVine + 300, Y.top[0]), ...T.slice(0, -1).map((g) => f(g.x1 + 300, g.far)), f(T.at(-1)!.x0 - 250, T.at(-1)!.near), f(X.exit - 250, T.at(-1)!.far)],
   };
   const hearts = (q: Array<{ x: number; floor: number }>, normal = false) => (easy || normal ? q.map((h) => ({ x: h.x + 60, floor: h.floor })) : []);
@@ -173,7 +177,7 @@ function layout(s: Setting): DirectLayout {
         name: '4 the gusts and the last hollow', x0: h3.x1, x1: X.rock,
         floors: [ground(h3.x1, h4.x0, h3.far), hollowFloor(h4), ground(h4.x1, h5.x0, h4.far), hollowFloor(h5), ground(h5.x1, X.rock, h5.far)],
         climbs: [hollowVine(h4), hollowVine(h5)],
-        gusts: [gust(g1, h3.far), gust(g2, h3.far)],
+        gusts: [gust(g1, h3.far), gust(g2, h3.far), gust(g3, h5.far)],
         flags: flags.gusts, hearts: hearts(flags.gusts),
       },
       {
@@ -207,8 +211,10 @@ function layout(s: Setting): DirectLayout {
         floors: [
           shelf(X.topVine + 24, T[0].x0, Y.top[0]),
           ...T.map((g, i) => shelf(g.x1, i + 1 < T.length ? T[i + 1].x0 : X.width, g.far)),
+          // (a soft catch under every door, a vine back up its near wall: a miss costs a climb, never the way round)
+          ...T.map((g) => shelf(g.x0, g.x1, g.far + TOP_CATCH)),
         ],
-        climbs: [{ x: X.topVine, top: Y.top[0], bottom: Y.high[3] }],
+        climbs: [{ x: X.topVine, top: Y.top[0], bottom: Y.high[3] }, ...T.map((g) => ({ x: g.x0 + HOLLOW.vineIn, top: g.near, bottom: g.far + TOP_CATCH }))],
         gusts: [gust(X.topGust, topAt(X.topGust.chime))],
         flags: flags.top, hearts: hearts(flags.top, true).filter((_, i) => easy || i === 0),
       },
