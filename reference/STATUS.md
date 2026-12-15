@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -78,6 +78,9 @@ Briefs: reference/handoffs/briefs-1215/.
   Checkpoint (e) on 45394bc13 running. Hard stop 5:40 PM.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art ACCEPTED (lead's accept.ts PASS 38e7b6f0d, 69 files 538/538, lock 102/102).
   Now ENG-43A-pad: wire the painted pad (f9c366d3c: hf43/cut/pad.webp, sizes 'pad') on t-eng-43a-pad; to 5:15 PM. Then DIRECT-43 builds 4-3.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' (briefs-1215/direct43.txt): plan now on
+  t-eng-43a-art bd2691aa0, GO with the base (4-2's freeze + ENG-43A's pad head). STORY IN A BOX: Meeca's note on the leaf + panel
+  'bloom.hurry' (P "Not in a hurry. I can do that." / D "Pokey, you were BORN for this.", the lead's words).
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: 3-8's dark shrine at its exit; 4-3's open-bud re-paints; 4-4's paintings.
@@ -296,3 +299,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 2:22 PM Lane look (branches opened): ENG-44A 19efbf31b mist clamp done RED->green (MIST_SINK 24; 4-73 Easy catch line now in the band: it checks in stills); ENG-WIND job 6 step 2 two commits 6fae6bce3 + db2960184, RED/GREEN/plants, touched+lock+bot rows running, accept ~3:45 PM; ENG-CAM39 job 24 working (no push yet); ENG-ROUTE waiting on 3-1's base check, 142 files 511/0 so far; REL-42 as above. CI: main's Publish run 49619867974 for 4-1 is starved by lane Candidate runs (candidate.yml runs on every t-* push, ~31 jobs each): every lane told [skip ci] on every push; no run cancelled. The lead paints 4-3's bud pad (spec-43p, 6 takes, h200 sandbox 6b219308382910e4f02547ca).
 - 3:08 PM The lead painted 4-3's bud pad (pad-s11, f9c366d3c; ~$2.10 ESTIMATED; balance ~$16.17). The HF sandbox's terminate/status calls hung on an unanswered approval prompt three times (the worker restarted each time); its 25-min limit ends it, NOT CHECKED. Rulings: REL-42 lock moves intended, 4-6 ships, What's New approved; ENG-44A deck A; ENG-CAM39 A + note; ENG-WIND job 7 step 1 only. Accepted by the lead's own accept.ts: ENG-CAM39 job 24, ENG-WIND job 6, ENG-43A-art. main's Publish 49619867974 (4-1's website): 26/31 jobs done at 3:06 PM, site still 11:36 AM's build.
 - 3:12 PM ENG-WIND job 7 step 1: the lead LOOKED at job7/seam-sheet.png (4-6 s1's live seam, shelf bottom 2/6/12/18/24 px over his feet, both ways; physics drops him at every rise 15-76 Normal, 21-76 Easy, ENG-FALL's probe): SLOT.level = 12 (under 12 px the two grass tops read as one ground; from 12 the shelf reads as a ledge to hop). Steps 2-4 next session.
+- 3:15 PM ENG-WIND starts job 7 steps 2-4 today (SLOT.level 12, t-eng-slot12, stop 5:45 PM; budget allows). DIRECT-43 started (plan only until GO); the lead wrote 4-3's two panel lines.
