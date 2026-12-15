@@ -6,8 +6,8 @@ is to be used today. 4-1 is live, 4-2 is in release, 4-3 is being built, 4-4's p
 
 READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
 reference/cards/engine.md, this brief, and reference/design/v2/w4-mix.md section "4-5 Together" (lines 121-140), "Rulings across the
-world" (lines 9-31) and "What World 4 needs" (lines 233-237). Rater 3's 4-5 sketch (reference/design/v2/w4-sketches/rater-3/) only if a
-picture settles a question.
+world" (lines 9-31) and "What World 4 needs" (lines 233-237). Rater 3's 4-5 sketch (`git show origin/t-w4-rater-3:reference/design/v2/w4-sketches/rater-3/4-5-he-frees-her.png`)
+only if a picture settles a question.
 
 BASE: 6341276d14190c68eb352b2d1ab0b46e0d6e983b (release-0.10.13's freeze: main 0.10.12 + 4-2 by squash, so 4-1's and 4-2's pieces are in:
 the knot (w4Kit.ts DotKnot), chimes and gusts, the story panel, the drifting feather). Build on it so 4-5 joins the release line without
