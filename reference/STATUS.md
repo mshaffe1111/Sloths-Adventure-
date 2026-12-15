@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 6:57 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 6:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -52,7 +52,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
    REL-42 CHECKED via the runs API); branch release-0.10.13 tip 27f2c9940 (report-only after the freeze). The lead: timecheck PASS
    (75 commits, 50 stamps, CHECKED); test link built on c696fb361, smoke OK, PLAYED by the lead (pagebot, adult Normal upright: SHRINE
    145 s, 0 lost/hits/rescues/errors, gust + warm cards shown; CHECKED, frames looked at); PUBLISHED in place (EnK5, version
-   1797378646-f906; build.py --published run). PR (PR-BODY.md, not a draft) only on Matt's "push".
+   1797378646-f906; build.py --published run). Matt 6:59 PM: "Go ahead and give me the link to merge it." -> PR #90 release-0.10.13 -> main OPENED (not a draft, head
+   27f2c9940, mergeable clean; CHECKED). Matt merges; then the lead checks the deploy, gh-pages and the APK on Releases.
 4. 4-3: ALL EIGHT paintings in (6aeafabc4 six; 3e4dc3321 bud-open + great-open, cut at the closed scale for a cross-fade); ENG-43A
    wiring all eight (hard stop 4:15 PM). Then DIRECT-43 builds 4-3 (ENG-CAM39 job 24 (1) proves 4-3's real reach on 16 rolls first).
 5. 4-4: pieces ACCEPTED (ENG-44A 3d07379e7, paintings wired); DIRECT-44 building the level from 5:15 PM (release tomorrow).
@@ -421,3 +422,4 @@ Briefs: reference/handoffs/briefs-1215/.
   4-2: timecheck PASS, played by the lead (SHRINE 145 s), PUBLISHED to EnK5 (1797378646-f906): READY FOR "push".
 - 6:53 PM CORRECTION (the lead's miss): ENG-45A's net judged from the stand-in stills; on 715891d1c the painted net reads as rope; re-compose withdrawn, told.
 - 6:57 PM ENG-SHELF ACCEPTED + archived. ENG-47A started (plan). DIRECT-43: companion hunks YES, SHELF in its merge queue. DIRECT-44 idle until ENG-44B + ENG-CHIME. Weekly limit shows 'allowed_warning' (resets 2 AM).
+- 6:59 PM Matt asked for the merge link: PR #90 opened (https://github.com/mshaffe1111/Sloths-Adventure-/pull/90), mergeable clean.
