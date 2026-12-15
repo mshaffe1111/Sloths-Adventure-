@@ -79,11 +79,25 @@ for (const o of [{ id: 'upright', vp: { width: 390, height: 844 } }, { id: 'side
   row.bank = await frame();
   await page.screenshot({ path: `${out}/3-9-bank-${o.id}.jpg`, type: 'jpeg', quality: 82 });
   // carried: he holds it, back by the mum
-  await page.evaluate(() => { const kit = window.__E.kit; const ri = kit.rooms.findIndex((r) => r.items.some((it) => it.variant === 'pup')); const ii = kit.rooms[ri].items.findIndex((it) => it.variant === 'pup'); kit.rooms[ri].items[ii].mode = 'held'; kit.held = { room: ri, item: ii }; });
+  // (the real pick up: he stands on it and taps, the kit's own control as the engine calls it each frame)
+  const tap = () => page.evaluate(() => { const e = window.__E; return e.kit.control({ tap: true, up: false, side: false, sideDir: 0 }, e.kitHost(), e.platforms); });
+  await pinAt(6400, 890);
+  await sleep(1200);
+  row.pick = await tap();
+  await sleep(800);
   await pinAt(5560, 1070);
   await sleep(2500);
   row.carried = await frame();
   await page.screenshot({ path: `${out}/3-9-carried-${o.id}.jpg`, type: 'jpeg', quality: 82 });
+  // delivered: a tap by her with it in his hands (the kit's own control, as the engine calls it each frame)
+  const tr = await page.evaluate(() => { const kit = window.__E.kit; const room = kit.rooms.find((r) => r.items.some((it) => it.variant === 'pup')); const t = room.traders.find((q) => q.spec.keep); return { x: t.x, y: t.y, done: t.done }; });
+  row.trader = tr;
+  await pinAt(Math.round(tr.x), Math.round(tr.y));
+  await sleep(800);
+  row.give = await tap();
+  await sleep(3000);
+  row.delivered = await frame();
+  await page.screenshot({ path: `${out}/3-9-delivered-${o.id}.jpg`, type: 'jpeg', quality: 82 });
   res.push(row);
   await ctx.close();
 }
