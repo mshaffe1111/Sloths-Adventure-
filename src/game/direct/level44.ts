@@ -39,6 +39,7 @@ import type { Beat, DirectLayout, DirectLevel, LineRow, Setting, Spot } from './
 import type { LianaRow } from '../barRows.ts';
 import type { TempoSpec } from '../tempo.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
+import { ZONE_LINE } from '../dotTips.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-15: a change is a text edit in that one row) */
 export const LINE_IDS_44 = { ropes: 'say.4-4.ropes', horn: 'say.4-4.horn', somebody: 'say.4-4.somebody' } as const;
@@ -47,7 +48,10 @@ const line = (id: string): string => {
   if (!r?.[5]) throw new Error(`4-4: no line '${id}' in dotLinesData.ts`);
   return r[5];
 };
-export const LINES_44 = Object.fromEntries(Object.entries(LINE_IDS_44).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_44, string>;
+/** the level's words: Dot's three rows, and the chimes' line, the World 4 kit's own (dotTips.ts ZONE_LINE.windChimes, never retyped) */
+export const LINES_44 = { ...(Object.fromEntries(Object.entries(LINE_IDS_44).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_44, string>), chimes: ZONE_LINE.windChimes };
+/** the chimes' teach: this far before the first chimed gust's chime (px; the lead's ruling C: on the card as the chimes ring) */
+export const CHIME_SAY = 450;
 /** the panel on the rest deck (storyStage.ts STAGE_PANELS) */
 export const PANEL_44 = 'hands.rest' as const;
 
@@ -69,11 +73,22 @@ export const DECK_W = 240;
  *  missed the rest deck, brokenFaults) */
 export const CATCH = { swing: 66, broken: 130 } as const;
 
-/** the lines' lengths (px; ROPE_SPEED 120 px/s): stretched to time with longer lines only, never waits (the lead, 5:26 PM). A line on a
- *  winch stays the horn toy's 450: crossed in one quiet spell (Easy's 5.7 s); at 800 the bots hung at its start with no way on (castBots) */
+/** the lines' lengths (px; ROPE_SPEED 120 px/s). No line longer than L3's (the lead, 12-15 5:29 PM: the time comes as new beats of the
+ *  level's own taught pieces, never plain shimmy). A line on a winch stays the horn toy's 450: crossed in one quiet spell (Easy's 5.7 s; at
+ *  800 the bots hung at its start with no way on, castBots). The broken line with its chime behind him is short, so the chime on its start
+ *  post is in view at its broken end */
 export const LEN = {
-  teach: 320, l1: 520, l2: 500, l3: 3400, l4: 800, l5: 800, l6: 2100, l7: 1500, l8: 450, l9: 1000, l10: 310, l11: 1800, l12: 450, l12b: 360, l13: 1000, l14: 1100,
+  teach: 320, l1: 520, l2: 500, l3: 1300, l4: 600, l5: 600, l6: 700, l7: 1100, l8: 450, l9: 800, l10: 310, l11: 800,
+  /** 8 the horn into the swing: a plain line, the winch line, the hanging line, a plain line */
+  a1: 500, aw: 450, a2: 700,
+  /** 9 the chime behind: the short broken line, the line he must reach */
+  b1: 160, b2: 700,
+  /** 10 two horns: a plain line, two winch lines in a row, a plain line */
+  c1: 500, cw: 450, c2: 700,
+  l12: 450, l12b: 360, l13: 800, l14: 900,
 } as const;
+/** the longest a line may be (px: the plan's long line, the lead's ruling) */
+export const LINE_MAX = 1300;
 
 /** the soldiers' bar (a hanging line swings the bar; a winch is held to it): the toys' (linesHarness.ts LINE_TEMPO), its own copy */
 export const TEMPO_44: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lock: 0 };
@@ -126,9 +141,17 @@ function smallDecks(lines: readonly LineRow[], nope: readonly Span[], flags: rea
   return out;
 }
 
-/** the level's lines, lanes and spots on a setting (Easy's broken gap is shorter: everything past it sits that much nearer) */
+/** the second of two horns in a row: its cycle this many bars after the first's, so a crossing begun as the first falls quiet finds the
+ *  second quiet too (the first's quiet starts 2.7 s into its cycle on Normal, 4.2 s on Easy; crossing it and hopping on takes ~4.3 s,
+ *  crossing the second 3.75 s: the second's quiet must cover 7.0..10.75 s on Normal and 8.5..12.25 s on Easy, so it lags 2.2..4.3 s on both:
+ *  1.1 bars is 3.1 s on Normal, 3.6 s on Easy) */
+export const TWO_HORNS = { lag: 1.1 } as const;
+
+/** the level's lines, lanes and spots on a setting (Easy's broken gaps are shorter: everything past each sits that much nearer) */
 function geometry(setting: Setting) {
   const at = (x0: number, len: number, extra: Partial<LineRow> = {}): LineRow => ({ x0, x1: x0 + len, y: Y.line, ...extra });
+  const next = (l: LineRow, len: number, extra: Partial<LineRow> = {}) => at(l.x1 + GAP.hop, len, extra);
+  const deckAt = (x0: number): Span => ({ x0, x1: x0 + DECK_W });
   // 1 the works
   const teach = at(WORKS.teach, LEN.teach, { foot: Y.floor });
   // 2 off the edge: L1 starts over the ledge's end (he jumps up to it), the hanging line, L2
@@ -136,37 +159,47 @@ function geometry(setting: Setting) {
   const h1 = l1.x1 + GAP.swing;
   const l2 = at(h1 + GAP.swing, LEN.l2);
   // 3 both hands
-  const l3 = at(l2.x1 + GAP.hop, LEN.l3);
+  const l3 = next(l2, LEN.l3);
   // 4 the storm: the lane over L4's and L5's end hops, its chime on L4's end post
-  const l4 = at(l3.x1 + GAP.hop, LEN.l4);
-  const l5 = at(l4.x1 + GAP.hop, LEN.l5);
-  const l6 = at(l5.x1 + GAP.hop, LEN.l6);
+  const l4 = next(l3, LEN.l4), l5 = next(l4, LEN.l5), l6 = next(l5, LEN.l6);
   const lane1 = { x0: l4.x1 - 100, x1: l5.x1 + 150 };
   // 5 the first horn: the rest line, the winch line
-  const l7 = at(l6.x1 + GAP.hop, LEN.l7);
-  const l8 = at(l7.x1 + GAP.hop, LEN.l8);
+  const l7 = next(l6, LEN.l7), l8 = next(l7, LEN.l8);
   // 6 the rest, straight after the winch line ("taught on a line with a rest after it")
-  const l9 = at(l8.x1 + GAP.hop, LEN.l9);
-  const rest = { x0: l9.x0 + 80, x1: l9.x0 + 80 + DECK_W };
+  const l9 = next(l8, LEN.l9);
+  const rest = deckAt(l9.x0 + 80);
   // 7 the broken line, its gap, the line he must reach (the chime on its start post)
-  const l10 = at(l9.x1 + GAP.hop, LEN.l10, { broken: 'right' });
+  const l10 = next(l9, LEN.l10, { broken: 'right' });
   const l11 = at(l10.x1 + BROKEN_GAP[setting], LEN.l11);
   const lane2 = { x0: l10.x1 - 100, x1: l11.x0 + 100 };
-  // 8 the master: a winch line, a hanging line, a line with the chime on its end post and a lane over the hop, the last line
-  const l12 = at(l11.x1 + GAP.hop, LEN.l12);
-  // (a short plain line off the winch line before the swing: he leaves the winch line before its jerk and waits here for the swing's
-  //  moment; straight off the winch line onto the swing the bots took it at whatever moment, swung back and fell, castBots 1-40)
-  const l12b = at(l12.x1 + GAP.hop, LEN.l12b);
+  // 8 the horn into the swing: off the winch line straight onto a hanging line
+  const a1 = next(l11, LEN.a1), aw = next(a1, LEN.aw);
+  const h3 = aw.x1 + GAP.swing;
+  const a2 = at(h3 + GAP.swing, LEN.a2);
+  // 9 the chime behind: a soldiers' deck under A2's end (the second broken gap's Easy catch line leads back to it), the short broken line
+  //  whose chime stands on its own start post behind him, the gap, the line he must reach
+  const back = deckAt(a2.x1 - DECK_W - 30);
+  const b1 = next(a2, LEN.b1, { broken: 'right' });
+  const b2 = at(b1.x1 + BROKEN_GAP[setting], LEN.b2);
+  const lane4 = { x0: b1.x1 - 100, x1: b2.x0 + 100 };
+  // 10 two horns: a plain line, two winch lines in a row, a plain line
+  const c1 = next(b2, LEN.c1), cw1 = next(c1, LEN.cw), cw2 = next(cw1, LEN.cw), c2 = next(cw2, LEN.c2);
+  // 11 the master: a winch line, a short plain line (he leaves the winch line before its jerk and waits there for the swing's moment), a
+  //  hanging line, a line with the chime on its end post and a lane over the hop, the last line
+  const l12 = next(c2, LEN.l12), l12b = next(l12, LEN.l12b);
   const h2 = l12b.x1 + GAP.swing;
   const l13 = at(h2 + GAP.swing, LEN.l13);
   const lane3 = { x0: l13.x1 - 100, x1: l13.x1 + GAP.hop + 150 };
   // (the last line runs in over the far cliff: its end over the ledge, where Down lets go onto it)
-  const l14 = at(l13.x1 + GAP.hop, LEN.l14, { foot: Y.floor });
+  const l14 = next(l13, LEN.l14, { foot: Y.floor });
   const cliff = l14.x1 - 260;
   const width = cliff + 1100, exit = cliff + 800;
-  const firstFlag = WORKS.ledge - 40, restFlag = rest.x0 + SMALL.flagIn, lastFlag = cliff + 120;
-
-  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, restFlag, lastFlag };
+  const firstFlag = WORKS.ledge - 40, lastFlag = cliff + 120;
+  /** the lines a small deck may hang under, in order (never a broken line or one on a winch) */
+  const plain = [l3, l4, l5, l6, l7, l9, l11, a1, a2, b2, c1, c2, l12b, l13];
+  /** where no small deck goes: the lanes (the wind pushes him on a deck), the swings, the fixed decks */
+  const nope: Span[] = [lane1, lane2, lane3, lane4, ...[h1, h2, h3].map((x) => ({ x0: x - SMALL.swing, x1: x + SMALL.swing })), rest, back];
+  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag, plain, nope };
 }
 
 function layout(setting: Setting): DirectLayout {
@@ -174,35 +207,40 @@ function layout(setting: Setting): DirectLayout {
   const hung = (d: Span) => ({ ...d, y: Y.deck, line: Y.line });
   const mid = (d: Span) => Math.round((d.x0 + d.x1) / 2);
   const swing = (x: number): LianaRow => ({ x, top: SWING.top, bottom: SWING.bottom, line: true });
-  const { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, restFlag, lastFlag } = geometry(setting);
+  const G = geometry(setting);
+  const { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag } = G;
+  const flagOn = (d: Span): Spot => ({ x: d.x0 + SMALL.flagIn, floor: Y.deck });
+  const heart = (d: Span): Spot => ({ x: d.x1 - 50, floor: Y.deck });
 
-  // the small decks: laid on Normal's lines and carried to this setting (past the broken gap, nearer by Easy's shorter gap), so Easy has
-  // every deck and flag Normal has (Easy never harder: its own spacing laid one deck fewer)
-  const N = geometry('normal'), shift = l11.x0 - N.l11.x0;
-  const nope: Span[] = [N.lane1, N.lane2, N.lane3, { x0: N.h1 - SMALL.swing, x1: N.h1 + SMALL.swing }, { x0: N.h2 - SMALL.swing, x1: N.h2 + SMALL.swing }, N.rest];
-  const small = smallDecks([N.l3, N.l4, N.l5, N.l6, N.l7, N.l9, N.l11, N.l12b, N.l13], nope, [N.firstFlag, N.restFlag, N.lastFlag])
-    .map((d) => (d.x0 > N.l10.x1 ? { x0: d.x0 + shift, x1: d.x1 + shift } : d));
+  // the small decks: laid on Normal's lines and carried to this setting at the same place under the same line (Easy's broken gaps are
+  // shorter), so Easy has every deck and flag Normal has (Easy never harder: its own spacing laid one deck fewer)
+  const N = geometry('normal');
+  const small = smallDecks(N.plain, N.nope, [N.firstFlag, flagOn(N.rest).x, flagOn(N.back).x, N.lastFlag]).map((d) => {
+    const i = N.plain.findIndex((l) => d.x0 >= l.x0 && d.x1 <= l.x1);
+    const dx = G.plain[i].x0 - N.plain[i].x0;
+    return { x0: d.x0 + dx, x1: d.x1 + dx };
+  });
   const inBeat = (b: Span) => small.filter((d) => d.x0 >= b.x0 && d.x0 < b.x1);
 
-  // Easy's catch lines: under each hanging line's two gaps, and low under the broken gap, its left end over the rest deck's end side
-  const catches: LineRow[] = easy
-    ? [
-        { x0: l1.x1 - 20, x1: l2.x0 + 40, y: Y.line + CATCH.swing },
-        { x0: l12b.x1 - 20, x1: l13.x0 + 40, y: Y.line + CATCH.swing },
-        { x0: rest.x1 + 20, x1: l11.x0 + 200, y: Y.line + CATCH.broken },
-      ]
-    : [];
-  const heart = (d: Span): Spot => ({ x: d.x1 - 50, floor: Y.deck });
-  const flagOn = (d: Span): Spot => ({ x: d.x0 + SMALL.flagIn, floor: Y.deck });
+  // Easy's catch lines: under each hanging line's two gaps, and low under each broken gap, its left end beside the deck behind it
+  const swingCatch = (a: LineRow, b: LineRow): LineRow => ({ x0: a.x1 - 20, x1: b.x0 + 40, y: Y.line + CATCH.swing });
+  const brokenCatch = (d: Span, far: LineRow): LineRow => ({ x0: d.x1 + 20, x1: far.x0 + 200, y: Y.line + CATCH.broken });
+  const only = <T,>(xs: T[]): T[] => (easy ? xs : []);
   /** a beat's small decks: hung, each a flag, and on Easy a heart */
   const decks = (b: Span): Partial<Beat> => {
     const ds = inBeat(b);
-    return { hung: ds.map(hung), flags: ds.map(flagOn), hearts: easy ? ds.map(heart) : [] };
+    return { hung: ds.map(hung), flags: ds.map(flagOn), hearts: only(ds.map(heart)) };
+  };
+  /** a fixed deck's rows (the rest's, the one behind the second broken line) and the beat's small decks with them */
+  const withDeck = (b: Span, d: Span, easyHeart: boolean): Partial<Beat> => {
+    const s = decks(b);
+    return { hung: [hung(d), ...s.hung!], flags: [flagOn(d), ...s.flags!], hearts: [...(easyHeart ? only([heart(d)]) : [heart(d)]), ...s.hearts!] };
   };
 
   const B = {
     edge: { x0: WORKS.ledge, x1: l2.x1 }, hands: { x0: l2.x1, x1: l3.x1 }, storm: { x0: l3.x1, x1: l6.x1 }, horn: { x0: l6.x1, x1: l8.x1 },
-    rest: { x0: l8.x1, x1: l9.x1 }, broken: { x0: l9.x1, x1: l11.x1 }, master: { x0: l11.x1, x1: cliff },
+    rest: { x0: l8.x1, x1: l9.x1 }, broken: { x0: l9.x1, x1: l11.x1 }, swingHorn: { x0: l11.x1, x1: a2.x1 }, behind: { x0: a2.x1, x1: b2.x1 },
+    twoHorns: { x0: b2.x1, x1: c2.x1 }, master: { x0: c2.x1, x1: cliff },
   };
   const beats: Beat[] = [
     {
@@ -211,15 +249,18 @@ function layout(setting: Setting): DirectLayout {
       lines: [teach],
       flags: [{ x: firstFlag, floor: Y.floor }],
       // (Easy: a heart at every flag, easyMode.test.ts; the works' beside its flag)
-      hearts: easy ? [{ x: firstFlag - 120, floor: Y.floor }] : [],
+      hearts: only([{ x: firstFlag - 120, floor: Y.floor }]),
       says: [{ x: WORKS.say, text: LINES_44.ropes, teach: true }],
       mist: { x0: 0, x1: width, top: Y.mist },
     },
-    { name: '2 off the edge', ...B.edge, ...decks(B.edge), lines: [l1, l2, ...catches.slice(0, 1)], lianas: [swing(h1)] },
+    { name: '2 off the edge', ...B.edge, ...decks(B.edge), lines: [l1, l2, ...only([swingCatch(l1, l2)])], lianas: [swing(h1)] },
     { name: '3 both hands', ...B.hands, ...decks(B.hands), lines: [l3] },
     {
       name: '4 the storm', ...B.storm, ...decks(B.storm), lines: [l4, l5, l6],
       gusts: [{ x0: lane1.x0, x1: lane1.x1, floor: Y.mist, dir: 1, chimes: [l4.x1] }],
+      // (the kit's own chime line, laid as this stage's teach so it is on the card as the first chimes ring (the lead's ruling C, 12-15):
+      //  read from dotTips, never retyped; the zone's own line then stays quiet, FIRST_OF)
+      says: [{ x: l4.x1 - CHIME_SAY, text: LINES_44.chimes, teach: true }],
     },
     {
       name: '5 the first horn', ...B.horn, ...decks(B.horn), lines: [l7, l8],
@@ -227,26 +268,37 @@ function layout(setting: Setting): DirectLayout {
       says: [{ x: l7.x0 + 60, text: LINES_44.horn, teach: true }, { x: l7.x1 - 80, text: LINES_44.somebody, story: 'Dot' }],
     },
     {
-      name: '6 the rest', ...B.rest,
-      lines: [l9], hung: [hung(rest)], flags: [flagOn(rest)], hearts: [heart(rest)],
+      name: '6 the rest', ...B.rest, ...withDeck(B.rest, rest, false), lines: [l9],
       panels: [{ id: PANEL_44, x: mid(rest), floor: Y.deck }],
     },
     {
-      name: '7 the broken line', ...B.broken, ...decks(B.broken), lines: [l10, l11, ...catches.slice(2)],
+      name: '7 the broken line', ...B.broken, ...decks(B.broken), lines: [l10, l11, ...only([brokenCatch(rest, l11)])],
       gusts: [{ x0: lane2.x0, x1: lane2.x1, floor: Y.mist, dir: 1, chimes: [l11.x0] }],
     },
     {
-      name: '8 the master', ...B.master, ...decks(B.master),
-      lines: [l12, l12b, l13, l14, ...catches.slice(1, 2)],
+      name: '8 the horn into the swing', ...B.swingHorn, ...decks(B.swingHorn), lines: [a1, aw, a2, ...only([swingCatch(aw, a2)])],
+      winches: [{ x: mid(aw), y: Y.line, ...WINCH }], lianas: [swing(h3)],
+    },
+    {
+      name: '9 the chime behind', ...B.behind, ...withDeck(B.behind, back, true), lines: [b1, b2, ...only([brokenCatch(back, b2)])],
+      gusts: [{ x0: lane4.x0, x1: lane4.x1, floor: Y.mist, dir: 1, chimes: [b1.x0] }],
+    },
+    {
+      name: '10 two horns', ...B.twoHorns, ...decks(B.twoHorns), lines: [c1, cw1, cw2, c2],
+      winches: [{ x: mid(cw1), y: Y.line, ...WINCH }, { x: mid(cw2), y: Y.line, ...WINCH, shift: TWO_HORNS.lag }],
+    },
+    {
+      name: '11 the master', ...B.master, ...decks(B.master),
+      lines: [l12, l12b, l13, l14, ...only([swingCatch(l12b, l13)])],
       lianas: [swing(h2)],
       winches: [{ x: mid(l12), y: Y.line, ...WINCH }],
       gusts: [{ x0: lane3.x0, x1: lane3.x1, floor: Y.mist, dir: 1, chimes: [l13.x1] }],
     },
     {
-      name: '9 the far cliff', x0: cliff, x1: width,
+      name: '12 the far cliff', x0: cliff, x1: width,
       floors: [{ x0: cliff, x1: width, y: Y.floor, style: 'moss_stone' }],
       flags: [{ x: lastFlag, floor: Y.floor }],
-      hearts: easy ? [{ x: lastFlag + 120, floor: Y.floor }] : [],
+      hearts: only([{ x: lastFlag + 120, floor: Y.floor }]),
     },
   ];
   return {

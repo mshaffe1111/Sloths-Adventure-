@@ -1,1 +1,1 @@
-{"x":1543,"y":651,"g":6.5,"hp":5,"livesLeft":3,"started":true,"frames":167,"done":"","err":"","lost":0,"hits":0,"rescues":0,"livesAt":[],"plats":[11,11],"bub":"DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!","exitX":20070,"story":false}
+{"err":"Error: page.evaluate: Target page, context or browser has been closed"}

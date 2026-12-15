@@ -14,7 +14,9 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, CHIME_POST, HUNG, LINE, type Beat, type DirectLayout, type LineRow, type Setting } from './direct/lay.ts';
-import { BROKEN_GAP, CATCH, DECK_W, GAP, LEVEL_44, LINE_IDS_44, LINES_44, PANEL_44, TEMPO_44, WINCH, Y } from './direct/level44.ts';
+import { BROKEN_GAP, CATCH, CHIME_SAY, DECK_W, GAP, LEVEL_44, LINE_IDS_44, LINE_MAX, LINES_44, PANEL_44, TEMPO_44, TWO_HORNS, WINCH, Y } from './direct/level44.ts';
+import { ZONE_LINE } from './dotTips.ts';
+import { RealPlay } from './realPlay.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { validateStage } from './levelCheck.ts';
 import { lineHop } from './lineReach.ts';
@@ -37,6 +39,8 @@ const WORDS = {
   ropes: "Soldiers' ropes! Grab on. Tap once to let go.",
   horn: 'Hear a horn? Hang still till the rope settles.',
   somebody: "Somebody's on the other end of that.",
+  /** the chimes' line: the World 4 kit's own words, laid as this stage's teach (the lead's ruling C, 12-15) */
+  chimes: 'When the chimes ring, a gust is coming. Hold tight!',
   panel: [['Pokey', 'Hanging IS resting. Every sloth knows that.'], ['Dot', "Then rest fast. The storm won't wait."]],
   row: ['vine_runner', 'Both Hands', "No ground below. Just the soldiers' ropes, and the storm."],
 } as const;
@@ -52,7 +56,9 @@ test('the registry: 4-4 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
 });
 
-test("the words, verbatim: Dot's three lines (two teach lines, then the horn's story line, never one moment), the one panel; nothing else is said", () => {
+test("the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said", () => {
+  assert.equal(LINES_44.chimes, ZONE_LINE.windChimes, "the chimes' line is the kit's own");
+  assert.equal(ZONE_LINE.windChimes, WORDS.chimes);
   for (const k of ['ropes', 'horn', 'somebody'] as const) {
     const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_44[k]);
     assert.equal(rows.length, 1, `the ${k} line is one row`);
@@ -63,10 +69,10 @@ test("the words, verbatim: Dot's three lines (two teach lines, then the horn's s
   assert.deepEqual(STAGE_PANELS[PANEL_44].map((p) => [p.speaker, p.text]), WORDS.panel);
   for (const s of SETTINGS) {
     const says = all(s, 'says');
-    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.ropes, true, undefined], [WORDS.horn, true, undefined], [WORDS.somebody, undefined, 'Dot']], `${s}: the three lines`);
+    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.ropes, true, undefined], [WORDS.chimes, true, undefined], [WORDS.horn, true, undefined], [WORDS.somebody, undefined, 'Dot']], `${s}: the four lines`);
     // (the ropes line on the works' ledge, before the teach line; the horn's teach on the line before the first winch's, its story line
     //  at that line's end, seconds of shimmy after the teach)
-    const [ropes, horn, somebody] = says;
+    const [ropes, , horn, somebody] = says;
     const teachLine = all(s, 'lines').filter((l) => l.foot === Y.floor).sort((a, b) => a.x0 - b.x0)[0];
     assert.ok(teachLine.x1 <= L(s).beats[0].x1, `${s}: the first line over the works' ledge`);
     assert.ok(ropes.x < teachLine.x0, `${s}: Dot names the ropes before the first one`);
@@ -76,7 +82,7 @@ test("the words, verbatim: Dot's three lines (two teach lines, then the horn's s
     assert.ok((somebody.x - horn.x) / ROPE_SPEED >= 8, `${s}: the story line ${(somebody.x - horn.x) / ROPE_SPEED} s of shimmy after the teach`);
     // (the game says only these: none of the old 4-4's hints)
     const st = generateStage(cfg(), s) as unknown as { proto?: { hints?: Array<{ text: string }> } };
-    assert.deepEqual((st.proto?.hints ?? []).map((h) => h.text), [WORDS.ropes, WORDS.horn, WORDS.somebody], `${s}: the stage's hints`);
+    assert.deepEqual((st.proto?.hints ?? []).map((h) => h.text), [WORDS.ropes, WORDS.chimes, WORDS.horn, WORDS.somebody], `${s}: the stage's hints`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_44], `${s}: the one panel`);
   }
 });
@@ -100,17 +106,27 @@ test("no ground at all: the works' ledge and the far cliff are the only floors; 
   }
 });
 
-test("the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, the master", () => {
+test("the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last", () => {
   for (const s of SETTINGS) {
     const b = L(s).beats;
-    assert.deepEqual(b.map((q) => q.name), ['1 the works', '2 off the edge', '3 both hands', '4 the storm', '5 the first horn', '6 the rest', '7 the broken line', '8 the master', '9 the far cliff']);
-    assert.equal(b[1].lines!.filter((l) => l.y === Y.line).length + b[1].lianas!.length, 3, `${s}: three lines over the white`);
-    assert.ok(b[2].lines![0].x1 - b[2].lines![0].x0 >= 2000, `${s}: the long line`);
+    assert.deepEqual(b.map((q) => q.name), ['1 the works', '2 off the edge', '3 both hands', '4 the storm', '5 the first horn', '6 the rest', '7 the broken line', '8 the horn into the swing', '9 the chime behind', '10 two horns', '11 the master', '12 the far cliff']);
+    const way = (q: Beat) => (q.lines ?? []).filter((l) => l.y === Y.line);
+    assert.equal(way(b[1]).length + b[1].lianas!.length, 3, `${s}: three lines over the white`);
     assert.ok(b[3].gusts?.length && !b[3].winches?.length, `${s}: the storm`);
     assert.ok(b[4].winches?.length === 1 && b[5].panels?.length === 1, `${s}: the first horn, then the rest`);
-    assert.ok(b[6].lines!.some((l) => l.broken === 'right') && b[6].gusts?.length, `${s}: the broken line in its gust`);
-    assert.ok(b[7].winches?.length === 1 && b[7].lianas?.length === 1 && b[7].gusts?.length === 1, `${s}: the master: horn, swing and gust`);
-    assert.equal(all(s, 'lines').filter((l) => l.broken).length, 1);
+    assert.ok(way(b[6]).some((l) => l.broken === 'right') && b[6].gusts?.length, `${s}: the broken line in its gust`);
+    // (8: off a winch line straight onto a hanging line)
+    const aw = way(b[7]).find((l) => b[7].winches!.some((w) => w.x >= l.x0 && w.x <= l.x1))!;
+    assert.ok(aw && b[7].lianas?.length === 1 && b[7].lianas[0].x - aw.x1 === GAP.swing, `${s}: the horn into the swing`);
+    // (9: the broken line's chime on its own start post, behind him at its broken end)
+    const b1 = way(b[8]).find((l) => l.broken)!;
+    assert.deepEqual(b[8].gusts!.map((g) => g.chimes), [[b1.x0]], `${s}: the chime behind`);
+    // (10: two winch lines in a row, the second's cycle TWO_HORNS.lag bars behind)
+    assert.deepEqual(b[9].winches!.map((w) => w.shift ?? 0), [0, TWO_HORNS.lag], `${s}: two horns`);
+    assert.ok(b[10].winches?.length === 1 && b[10].lianas?.length === 1 && b[10].gusts?.length === 1, `${s}: the master: horn, swing and gust`);
+    assert.equal(all(s, 'lines').filter((l) => l.broken).length, 2);
+    // (no plain shimmy longer than the long line: the time comes as beats, the lead's ruling 5:29 PM)
+    for (const l of all(s, 'lines').filter((q) => q.y === Y.line)) assert.ok(l.x1 - l.x0 <= LINE_MAX, `${s}: the line at ${l.x0} is ${l.x1 - l.x0} px`);
   }
 });
 
@@ -163,7 +179,7 @@ test('Easy is never harder: the same lines (the broken gap shorter), a catch lin
   assert.ok(BROKEN_GAP.easy < BROKEN_GAP.normal);
   for (let i = 0; i < n.length; i++) assert.equal(e[i].x1 - e[i].x0, n[i].x1 - n[i].x0, `line ${i}: the same length`);
   const catches = all('easy', 'lines').filter((l) => l.y > Y.line);
-  assert.deepEqual(catches.map((l) => l.y - Y.line).sort(), [CATCH.broken, CATCH.swing, CATCH.swing].sort());
+  assert.deepEqual(catches.map((l) => l.y - Y.line).sort(), [CATCH.broken, CATCH.broken, CATCH.swing, CATCH.swing, CATCH.swing].sort());
   assert.deepEqual(all('normal', 'lines').filter((l) => l.y > Y.line), []);
   for (const k of ['flags', 'hearts'] as const) assert.ok(all('easy', k).length >= all('normal', k).length, k);
   assert.ok(all('easy', 'hearts').length > all('normal', 'hearts').length, 'a heart on every Easy deck');
@@ -181,4 +197,26 @@ test("the game's own checks: the level check passes on both settings (the lines 
     assert.equal(L(s).sky, 'storm');
     assert.ok(L(s).waterY! > Y.mist, `${s}: a fall into the white is the water under it`);
   }
+});
+
+// (the lead's ruling C, 12-15: the kit's chime line is laid as this stage's teach, CHIME_SAY before the first chimed gust's chime, so it is
+//  on the card on Tips as the chimes ring; the zone's own line (engine.ts zoneLine, FIRST_OF) then never says it again)
+test("the chimes' teach: laid once, CHIME_SAY before the first chime, on Tips and on Help; the zone's own line never says it again", () => {
+  for (const s of SETTINGS) {
+    const first = all(s, 'gusts').sort((a, b) => a.chimes[0] - b.chimes[0])[0];
+    const say = all(s, 'says').find((q) => q.text === WORDS.chimes)!;
+    assert.ok(say && say.teach === true && say.x === first.chimes[0] - CHIME_SAY, `${s}: the chimes' teach before the first chime`);
+  }
+  localStorage.clear();
+  const sim = new RealPlay('4-4', 1);
+  const first = sim.stage.zones!.filter((z) => z.kind === 'wind').sort((a, b) => a.x0 - b.x0)[0];
+  const line = sim.ropes.find((r) => r.look === 'line' && r.x0 < first.x0 && r.x1 > first.x0)!;
+  // (he creeps from before the teach's spot to the line's end in the lane, then hangs there through two gusts, then on along the lanes)
+  sim.hang(line, line.x1 - CHIME_SAY - 200, line.y + 86);
+  for (let f = 0; f < 30 * 30 && sim.p.x < line.x1 - 10; f++) sim.frame({ right: true });
+  sim.wait(2 * first.period);
+  const heard = sim.said.filter((q) => q.text === WORDS.chimes);
+  assert.equal(heard.length, 1, `said ${heard.length} times`);
+  assert.ok(heard[0].x <= line.x1 && heard[0].x >= line.x1 - CHIME_SAY - 10, `said at x ${Math.round(heard[0].x)}, before the chime at ${line.x1}`);
+  assert.ok(sim.shows(heard[0], 'reminders') && sim.shows(heard[0], 'teach'), 'on the card on Tips and on Help');
 });
