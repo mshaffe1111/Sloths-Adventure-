@@ -50,7 +50,8 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
   10 lives lost to rocks in 40 runs (193 rock hits); Easy 0 lives. (The same counts at every head since 874686450: deterministic runs.)
 - directLevel41.test.ts 11/11 (b503da277). petals.test.ts 3/3 (b503da277). registrycheck 4-1: "a hand-made level, its sheets registered".
   paintcheck 4-1 PASS (0 unpainted, 0 known ids). coveragecheck PASS. knowncheck PASS. seedlist: no listed stage "4-1".
-- Lock: see logs/lock-final.txt (b503da277 vs a6dadf329's own record). drawcheck 4-1 alone: logs/drawcheck41.txt.
+- Lock on b503da277 vs a6dadf329's own record (16 layouts): 101/102 stages unchanged; 4-1 moves in platforms (job 14's lipRock art mark)
+  and collectibles (its petals), nothing else (logs/lock-final.txt). drawcheck 4-1 alone on b503da277: PASS both ways (logs/drawcheck41.txt).
 - Unit suite: deploy.yml's 6 shards on f059d4f7a (dea185fcf's code), each its own log (logs/shard-*.txt), tests / pass / fail / todo:
   1: 932 / 930 / 1 / 1; 2: 977 / 973 / 2 / 2; 3: 1000 / 999 / 1 / 0; 4: 1011 / 1009 / 2 / 0; 5: 886 / 885 / 1 / 0; 6: 868 / 866 / 2 / 0.
   The 9 fails: the 4 replaced + 2 fixed above (each changed file re-run whole after: w4RealReach 8 tests 7 pass 0 fail 1 todo;
@@ -94,4 +95,6 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
 - Run the suite as deploy.yml's shards, each its own log: a container restart killed a 60-minute single run with nothing to resume.
 
 ## End
-- END: PENDING. Cost (get_session): PENDING.
+- END: 11:15 PM ET (from `date`): the final's checks all in. GO 2:46 PM, 8 h 29 m on the clock; the level's data was done and green at
+  4:23 PM (1 h 37 m), the petals at 10:23 PM; the rest is the base and engine merges and their re-runs (see the header).
+- Cost (get_session, 11:15 PM): $48.78.

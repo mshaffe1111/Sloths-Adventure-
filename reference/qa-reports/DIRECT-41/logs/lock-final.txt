@@ -1,5 +1,4 @@
-lockall --layouts 16 --check on t-direct-41 dea185fcf (2e2f92cc6 merged) vs ae51d398c's own record (exit 1 = 4-1 not passed as --intended)
+lockall --layouts 16 --check on t-direct-41 b503da277 (the final head) vs a6dadf329's own record (recorded 10:12-10:24 PM). 4-1 moves in platforms (job 14's lipRock art mark on its lip rocks) and collectibles (its petals); 4-1 not passed as --intended, so exit 1
 lock: 101/102 stages unchanged
 lock: gen2 gained verdicts and drops (not hashed): 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-6, 2-7, 2-9, 3-1, 5-7, 5-9, 6-1, 6-2, 6-3, 6-4, 6-5, 6-6, 6-7, 6-9, 7-1, 7-3, 7-5, 7-6, 7-7, 7-9, 8-1, 8-2, 8-3, 8-5, 8-6, 8-8, 8-9
-  4-1: size, trees, platforms, vines, ropes, collectibles, spawnX, spawnY, exitTotemX, checkpoints, panels, claw, horns, gorge, direct, proto.hints, proto.beats, proto.w4, proto.ownPetals, kit, proto.movedPickups, proto.hollows, proto.catches, proto.kitDecor, proto.dress, enemies
-EXIT 1
+  4-1: platforms, collectibles
