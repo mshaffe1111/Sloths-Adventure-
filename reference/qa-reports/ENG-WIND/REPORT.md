@@ -27,7 +27,7 @@ Brief: reference/handoffs/briefs-1214/eng-wind.txt (d72c88424, with the 10:45 PM
 | Plant (d): the box-holds-the-jump test off | `not ok 5`; `# fail 1` | logs/plants.txt |
 | Reverted | `0 lines of diff in levelCheck.ts`, `# pass 6 # fail 0` | logs/plants.txt |
 | Every stage's verdict, before vs after (all worlds, 16 layouts x both settings) | `TOTAL builds=3264 differingLines=0 throws=0` (W4: 1922 wind lanes; W8: 432) | logs/verdict-diff.txt, verdicts-{base,after}-wN.txt |
-| Lock vs 0597afad6's record | LOCKLINE | logs/lock-base-0597afad6.txt, logs/lock-head.txt |
+| Lock vs 0597afad6's record | `lock: 102/102 stages unchanged` (head 854ce2464 vs the base record written on 0597afad6, both `--layouts 16`) | logs/lock-base-0597afad6.txt, logs/lock-head.txt |
 | tsc / generality | `TSC 0`; `generality check: … 26 literals, 26 known` `PASS` | (run inline) |
 | Touched set (every test file importing levelCheck, zones, engine or direct/lay: 179 files in 12 chunks, + validate/world1 as chunk 12) | TOUCHED | logs/touched-head-00..12.txt |
 | firsttimer guard (own commit 964987e89) | `# tests 18` `# pass 18` `# fail 0` | logs/firsttimer-test.txt |
