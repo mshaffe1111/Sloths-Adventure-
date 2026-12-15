@@ -22,7 +22,7 @@ said 6:31 PM when date said about 6:27 PM: each corrected to the lead.
 | paintcheck 4-4 | 2cc1beba2 | `paintcheck: PASS ... 32 builds of 1 stages` | logs/paintcheck.txt |
 | drawcheck 4-4 alone, both ways | 2cc1beba2 | `PASS (72 s)`, `played 2 of 2` | logs/drawcheck.txt |
 | seedlist --check | - | `seedlist: no listed stage "4-4"` (a direct level has no seed list) | logs/seedlist-check.txt |
-| lock vs the base 3d07379e7 (base recorded 3264 builds of 102 stages) | db6baaa8f tree | see logs/lock-head.txt | logs/lock-head.txt |
+| lock vs the base 3d07379e7 (base recorded 3264 builds of 102 stages) | db6baaa8f tree | `lock: 99/102 stages unchanged` (4-4, 4-3, 4-6 moved: below) | logs/lock-head.txt |
 | real page, adult N upright / kid E sideways (fresh save) | 5990c0510 | both `"end":"shrine"`, `"lost":[]`, `"rescues":0`, `"pageErrors":0`; every laid line on Dot's card: ropes x738, chimes (the kit's) x6116, horn x9822, story x11194 (adult) | logs/page-*.txt, page/ |
 | stills, final, 18 beats x upright/sideways x Normal/Easy | db6baaa8f | 72 shots, `EXIT 0` both | stills-final/, sheets sheet-*-*.jpg |
 
@@ -60,8 +60,11 @@ storyNoTwice (panel pin + 'hands.rest'). Not touched, named: w4Stage44.test.ts b
 green; stageClue.ts '4-4' ("The Wind Lane") shows on the clear card; pokeyJournal '4-4' (chimes) reads true still.
 
 ## Lock movers (the lead asked for a list)
-From logs/lock-head.txt (base record at 3d07379e7, 16 layouts x both settings): see the stage list there. 4-4 moves (the level itself);
-skills.ts glide from 4-2 may move the generated stages after 4-2 that lean on the leaf (4-3, 4-6 expected).
+logs/lock-head.txt, the head's tree vs the base record at 3d07379e7 (3264 builds, 102 stages): `lock: 99/102 stages unchanged`; moved:
+- 4-4: everything (the level itself).
+- 4-3: platforms (skills.ts glide required from 4-2: its generator may now lean on the leaf).
+- 4-6: platforms, proto.catches, proto.dress, proto.kitDecor (the same skills.ts line).
+(exit 1: none of the three passed as --intended; the gen2 'verdicts and drops' line is the tool's unhashed note, not a change.)
 
 ## Rough, named (the lead's rulings at 5:50 PM / 5:54 PM)
 - Upright at a broken end the far line's post sits at the screen's edge (the piece's least gap 300-310 vs ~308 px ahead): carried by the lead
