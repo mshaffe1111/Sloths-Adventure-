@@ -1,0 +1,15 @@
+# 4-2's warm-air line (hint.4-2.warm, the lead's words) never reached Dot's card in 4 real page plays on the freeze 6341276d1 (Tue Dec 15 16:34:57 EST 2026)
+adult-normal-upright: lines on the card matching 'Warm air': 0
+adult-normal-sideways: lines on the card matching 'Warm air': 0
+kid-easy-upright: lines on the card matching 'Warm air': 0
+middle-easy-sideways: lines on the card matching 'Warm air': 0
+## passing its window going west (x 8150-8900, the way back's shelf, y 1800), Dot's card:
+adult-normal-upright g69.9 x8859 card='' | g70.4 x8778 card='' | g70.9 x8640 card='' | g71.5 x8492 card='' | g72 x8355 card='' | g72.5 x8216 card=''
+adult-normal-sideways g70.4 x8797 card='' | g70.9 x8658 card='' | g71.4 x8520 card='' | g71.9 x8373 card='' | g72.4 x8235 card=''
+kid-easy-upright g70.1 x8879 card='The leaf is bigger than he is. He stepped off anyw' | g70.6 x8780 card='+1The leaf is bigger than he is. He stepped off an' | g71.1 x8632 card='+1The leaf is bigger than he is. He stepped off an' | g71.6 x8494 card='+1The leaf is bigger than he is. He stepped off an' | g72.1 x8356 card='+1The leaf is bigger than he is. He stepped off an' | g72.7 x8210 card='+1The leaf is bigger than he is. He stepped off an'
+middle-easy-sideways g92.2 x8817 card='DotA flag! Fall, and you start again here.' | g92.7 x8726 card='Dot+1A flag! Fall, and you start again here.' | g93.2 x8726 card='Dot+1A flag! Fall, and you start again here.' | g93.7 x8672 card='Dot+1A flag! Fall, and you start again here.' | g94.2 x8533 card='Dot+1A flag! Fall, and you start again here.' | g94.7 x8386 card='Dot+1A flag! Fall, and you start again here.'
+## the guide's own reading of the line (engineGuideLine, dotLines.ts:199, stage 4-2):
+4-2 plain: {"key":"engine:hint.4-2.warm","text":"Warm air off the spray! Glide into it and up you go.","kind":"info","who":"Dot","topic":"controls","skill":"glide","said":"Warm air off the spray! Glide into it and up you go.","source":"engine"}
+## dotGuideHelp.ts:116-142 helpAllows on Tips (Normal's default): kind info, not stageTeach, no mech/thing -> line 142 'reminders, the goal again, chatter: return false' = never shown on Normal. On Help (Easy) line 128 allows it; the kid play's card held the story line (way.4-2) there; the Easy cause NOT traced.
+## level42.ts:371 lays it without teach: true (4-1's teach line, level41.ts:279, carries teach: true -> l.stageTeach -> shown on Tips, line 123).
+EXIT 0
