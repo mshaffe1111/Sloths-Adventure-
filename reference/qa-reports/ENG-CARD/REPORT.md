@@ -39,7 +39,7 @@ No player's phone loads `firsttimer.ts`, so "live since 0.10.12" is not so: the 
 | clipcheck real clear on BASE (fresh:side) | `planted (fresh side): ... 4 card buttons caught off the safe area` / `✓ no breaches` / PASS | logs/clipcheck-realclear-base-fresh-side.txt |
 | Touched run on 676c0f9b2 (61 files) | TOUCHED | logs/touched-676c0f9b2.txt |
 | Lock, base record then head check | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head `lock: 102/102 stages unchanged` EXIT 0 | logs/lock-base-6f4d441e9.txt, logs/lock-head-676c0f9b2-vs-base.txt |
-| clipcheck FULL on 676c0f9b2 | CLIPFULL | logs/clipcheck-full-676c0f9b2.txt |
+| clipcheck FULL on 676c0f9b2 (all steps, 6 walks; the new step's 12 real-clear shots in clip-realclear-head/, looked at) | `PASS (83 known) (1067 s)` EXIT 0. (My log kept only its last 40 lines, so the sideways plants' own "caught" lines were cut; a missed plant pushes to the could-not-open list and fails the run, so PASS means all three were caught. Base fresh:side printed its line: 4 buttons caught.) | logs/clipcheck-full-676c0f9b2.txt |
 | Acceptance `tools/team/accept.ts` | not run: the file is not on main, release-0.10.13 or the lead's branch ccr-30301e37-pzupmq | |
 
 ## Pictures (looked at by me; `stills/`, the card after a real clear of 4-2, probe `stills/probe.mjs`, log `logs/stills.txt`)
@@ -50,7 +50,7 @@ No player's phone loads `firsttimer.ts`, so "live since 0.10.12" is not so: the 
 | head | `head-side844.png` 41-371, buttons 293-339 | `head-up390.png` 106-760, buttons to 724 (as base) |
 | head, bot loaded | `head-side844-bot.png` 41-371, buttons 293-339: **fixed** | `head-up390-bot.png` 106-760, buttons to 724, Pokey beside the stars: **fixed** |
 The smallest phones clipcheck judges are 390x844 and 844x390 (FIT_SIZES); its own shots of the real-clear card are in
-`clip-realclear-base-fresh-side/` (base) and the full run's out folder (head).
+`clip-realclear-base-fresh-side/` (base) and `clip-realclear-head/` (head, all 6 walks).
 
 Polish check: sideways the whole card shows (ribbon, Pokey and Dot, stars, NEW MEDALS row, praise, six chips in one row, Meeca's
 trail, all four buttons) with the frame's bottom edge visible; upright the same in two chip rows with Pokey beside the stars. The real
