@@ -4202,6 +4202,3 @@ ok 207 - stepOff PLANTED OFF, way +1 (2-6 adult Easy seed 39): the step-off off 
 # todo 0
 # duration_ms 406897.450815
 EXIT 0
-# tests 648
-# pass 647
-# fail 0
