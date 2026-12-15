@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -514,3 +514,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   the driver stays faithful; FakeInput gets the touch layer's rule (a hold can only begin with a press; one helper for both branches);
   the bot flicks as the teach line says; FIRST a table of what the FakeInput rule alone exposes (castBots base vs rule-only, every stage
   where a bot opens a leaf). Stop if any stage beyond 4-2's kid changes. Budget 1 h 30 from 11:49 PM, stop 2 h 15.
+- 11:53 PM ENG-CAM39 job 17: swingCam.test.ts 'swinging toward a FAR perch ... eases back in once he is down' fails at 8ac969bac (zoom
+  0.619 at 2 s: he rests 70 px from the perch's lip facing a ledge 560 px across, and job 17 frames it). RULED A, not loosened: at that spot
+  the zoom equals restFrame's; turned away with nothing in reach it equals the usual zoom (the old assert, full strength); a line names
+  job 17. No test-only switch.
