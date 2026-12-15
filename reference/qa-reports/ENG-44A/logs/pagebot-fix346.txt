@@ -1,2 +1,13 @@
 # ENG-44A page bot (tools/pagebot44.mjs, the REAL page, fresh save) on the toys the lead's 3:46 PM fixes touch (4-70 its posts on grass, 4-72 its chime and Dot's line), head 3d07379e7, clean worktree, Tue Dec 15 16:15:38 EST 2026
 ## 4-70 adult normal upright
+{"stage":"4-70","bot":"adult","setting":"normal","orient":"upright","wall":25,"end":"shrine","g":16.5,"x":3162,"exitX":3200,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":
+EXIT 4-70 adult normal upright 0
+## 4-70 kid easy sideways
+{"stage":"4-70","bot":"kid","setting":"easy","orient":"sideways","wall":26,"end":"shrine","g":17.9,"x":3165,"exitX":3200,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"ST
+EXIT 4-70 kid easy sideways 0
+## 4-72 adult normal upright
+{"stage":"4-72","bot":"adult","setting":"normal","orient":"upright","wall":25,"end":"shrine","g":17,"x":3162,"exitX":3200,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"S
+EXIT 4-72 adult normal upright 0
+## 4-72 kid easy sideways
+{"stage":"4-72","bot":"kid","setting":"easy","orient":"sideways","wall":26,"end":"shrine","g":17.4,"x":3163,"exitX":3200,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"ST
+EXIT 4-72 kid easy sideways 0
