@@ -1,0 +1,74 @@
+# inherited reds of the accept-form touched run on ae51d398c0b65bbc8b778af9b23a509eb3f858a5 (logs/touched-ae51d398c0b65bbc8b778af9b23a509eb3f858a5.txt: # tests 3864 # pass 3849 # fail 11)
+# beside the same files run ALONE on the accept base b0b5e3613 (logs/known-two-b0b5e36132a3d123bbfa587b2f9a8da03d11b8d8.txt: 50 tests, 12 fail) and the frozen
+# release e0b7ba89a (logs/known-two-e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2.txt: 50 tests, 9 fail). The lead's ruling 7:10 PM: (A), inherited by the engine card's rule.
+# base: b0b5e3613 has the OLD world1.test.ts (before ENG-CI rewrote it as the after), so its world1 names differ; the release has the
+# same file as this head. Both files are on src/game/ciTests.known.json (no CI workflow runs them).
+
+[1] HEAD   not ok - a listed stage with no list yet fails --check by name, not by a throw (a list taken out of the index, in a scratch worktree)
+       error: error: unable to write file reference/qa-reports/ENG-S1/shots/upright-412x915-1-decision.png
+       NOT inherited, NOT the code: the disk was 96% full (3.1 GB free); its scratch worktree's checkout could not write files.
+       Re-run ALONE on ae51d398c with the disk freed (52%): seedlist.test.ts # tests 16 # pass 16 # fail 0 (logs/seedlist-rerun-ae51d398c0b65bbc8b778af9b23a509eb3f858a5.txt)
+
+[2] HEAD   not ok - --check --part for real, on the quickest list: its 3 parts each PASS, their counts sum to the list; planted in a scratch worktree, one listed seed swapped for a seed never proven: ONLY the part that holds it fails, by the seed's name, and ONLY part 1 fails the whole-list check (the index's version)
+       error: error: unable to write file reference/qa-reports/ENG-S1/shots/upright-412x915-1-decision.png
+       NOT inherited, NOT the code: the disk was 96% full (3.1 GB free); its scratch worktree's checkout could not write files.
+       Re-run ALONE on ae51d398c with the disk freed (52%): seedlist.test.ts # tests 16 # pass 16 # fail 0 (logs/seedlist-rerun-ae51d398c0b65bbc8b778af9b23a509eb3f858a5.txt)
+
+[3] HEAD    not ok - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+        error: 'down at x 150: through the branch or past the trunk, not off its open left end'
+    RELEASE not ok, the same test
+        error: 'down at x 150: through the branch or past the trunk, not off its open left end'
+    BASE    not ok, the same test
+        error: 'down at x 150: through the branch or past the trunk, not off its open left end'
+
+[4] HEAD    not ok - route: a jump down past ground in between lands on that ground first
+        error: 'the middle ledge is on the way: walk 150,280->600,280 | jump 600,280->700,580 | walk 700,580->2200,580'
+    RELEASE not ok, the same test
+        error: 'the middle ledge is on the way: walk 150,280->600,280 | jump 600,280->700,580 | walk 700,580->2200,580'
+    BASE    not ok, the same test
+        error: 'the middle ledge is on the way: walk 150,280->600,280 | jump 600,280->700,580 | walk 700,580->2200,580'
+
+[5] HEAD    not ok - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+        error: 'down at x 700, inside the fall zone'
+    RELEASE not ok, the same test
+        error: 'down at x 700, inside the fall zone'
+    BASE    not ok, the same test
+        error: 'down at x 700, inside the fall zone'
+
+[6] HEAD    not ok - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+        error: a 160 px stretch that holds 0.25 s (0.56 s to run it) is a hop
+    RELEASE not ok, the same test
+        error: a 160 px stretch that holds 0.25 s (0.56 s to run it) is a hop
+    BASE    not ok, the same test
+        error: a 160 px stretch that holds 0.25 s (0.56 s to run it) is a hop
+
+[7] HEAD    not ok - something bites (the old rule): on 1-1, 1-2 and 1-7 a miss costs something on 20% or more of the beats after the first 30 s
+        error: '1-1: 33 free, 0 setback, 1 life'
+    RELEASE not ok, the same test
+        error: '1-1: 33 free, 0 setback, 1 life'
+    BASE    not the same name there (the old world1.test.ts)
+
+[8] HEAD    not ok - something bites, the truer rule (a fall of over 200 px bites, the lead 11-04): 1-2 and 1-7 cost something; 1-1's high branches bite
+        error: '1-1: 33 free, 0 setback, 1 life'
+    RELEASE not ok, the same test
+        error: '1-1: 33 free, 0 setback, 1 life'
+    BASE    not the same name there (the old world1.test.ts)
+
+[9] HEAD    not ok - no padding: 1-1's finish, measured, is under half the stage and lays no piece 5 times
+        error: "the finish is not measured: padding() reads the mixer's Finish beat (mechanics.ts), which a gen2 stage does not lay"
+    RELEASE not ok, the same test
+        error: "the finish is not measured: padding() reads the mixer's Finish beat (mechanics.ts), which a gen2 stage does not lay"
+    BASE    not the same name there (the old world1.test.ts)
+
+[10] HEAD    not ok - two tempos and real pacing: some World 1 stage asks both to hurry and to wait; most get tight
+        error: '8 of 9 never get tight: 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-9'
+    RELEASE not ok, the same test
+        error: '8 of 9 never get tight: 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-9'
+    BASE    not the same name there (the old world1.test.ts)
+
+[11] HEAD    not ok - branches cannot be outrun: none of 1-5's breaking branch runs is crossed by just holding right with none giving way under him
+        error: 9 of 11 runs outrun: [[5500,0,true,"not judged"],[6140,0,false,"outrun"],[9640,0,false,"outrun"],[14017,0,false,"outrun"],[15754,0,false,"outrun"],[19028,0,false,"outrun"],[19957,0,false,"outrun"],[20
+    RELEASE not ok, the same test
+        error: 9 of 11 runs outrun: [[5500,0,true,"not judged"],[6140,0,false,"outrun"],[9640,0,false,"outrun"],[14017,0,false,"outrun"],[15754,0,false,"outrun"],[19028,0,false,"outrun"],[19957,0,false,"outrun"],[20
+    BASE    not the same name there (the old world1.test.ts)
+
