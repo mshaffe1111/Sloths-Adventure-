@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 4:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:02 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -63,8 +63,8 @@ Briefs: reference/handoffs/briefs-1215/.
   (30/31, the one red = the ruled coveragecheck pin; never cancelled); its Candidate 49652434550 running. On freeze 2 (REPORTED): rolled short
   units 428/427/0, coveragecheck PASS, drawcheck 4-2 PASS. FOUND: (1) 4-2's warm-air line never reached the CARD in 4 page plays (Normal:
   laid without `teach: true`, dropped as chatter on Tips, dotGuideHelp.ts:142; Easy: not traced) -> RULED (b): DIRECT-42 fixes + traces,
-  FREEZE 3 by hash pushed only after 49652434550 completes, page plays must show the line on the card. (2) the Stage Cleared card sideways
-  after a real clear: buttons BELOW the screen (pre-existing, live; the lead LOOKED at its still) -> new lane ENG-CARD; named in the PR-BODY.
+  FREEZE 3 by hash pushed only after 49652434550 completes, page plays must show the line on the card. (2) the sideways card: the BOT's
+  matchMedia override, not the game (ENG-CARD 5:01 PM); the PR-BODY line comes out; pagebot42 restores the real matchMedia (harness only).
 - DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): WOKEN 4:55 PM for the warm line: `teach: true` + pin + plant on t-direct-42-warm from
   6f4d441e9; trace Easy's miss on the page with every card tapped (an engine fault = STOP and report); hard stop 6:00 PM.
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 8 CLEAN (REPORTED 4:30 PM): code head dc8402434 on t-eng-bot43b = 9ae9d8889 + one
@@ -96,9 +96,12 @@ Briefs: reference/handoffs/briefs-1215/.
   (stills looked at by it). RULED 4:55 PM: mist line (the lead's) "Thick mist! Maybe it settles for sloths who wait." before x 6840; fern +
   mist rows `teach: true`; w4Runtime #14 judges what TIPS shows (plant: drop the fern's flag -> red); #3/#4/#5/#7 wait for ENG-43A's toy
   rows. Lock 99/102 (4-3, and 4-2 + 4-6 from the two 4-2 lines it took): intended. Holds for job 8 and t-eng-43a-all.
-- ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): NEW 4:52 PM (brief briefs-1215/eng-card.txt): the Stage Cleared card sideways
-  after a real clear, buttons below the screen (live); the cause first, the fix, a check in code (clipcheck judges the after-play card);
-  base 6f4d441e9, t-eng-card; 1 h 30, hard stop 3 h. Ships with the next release.
+- ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): NEW 4:52 PM. CORRECTION 5:02 PM: the sideways card fault is NOT the game's.
+  Our page bot breaks the page it plays in: tools/inspect/firsttimer.ts:360-363 replaces window.matchMedia (only pointer:coarse true;
+  dotPace.ts:27-28 answers true for all), and the pagebots import it into the live page, so useShortScreen/useUpright read false.
+  CHECKED by the lead in the code; ENG-CARD's probe without the import: buttons at 293-339, on screen. Job now: the bot keeps the real
+  matchMedia (only coarse forced), a test red on base, clipcheck judges the card after a real clear, plus a list of every src
+  matchMedia reader (which UI the page plays saw wrongly). Base 6f4d441e9, t-eng-card; 1 h 30.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: Dot tangled (3 frames, HF; the sandbox now asks for an approval each time: ask Matt); World 4's thin shelf painting;
@@ -345,3 +348,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 4:16 PM RULED DIRECT-43's four red test files (Lanes). Lane look: REL-42 pushed logs only ([skip ci], 4a651cfcd = 6341276d1 outside reference/, CHECKED); candidate 49638616680 21 success, 1 failure (rolled 5, the ruled test), 9 running (CHECKED). ENG-44A stills LOOKED (good). ENG-43A integration head d3f0aa8e8 queued. ENG-45A building (net touch test). ENG-WIND job 8 follow-up still running (no new head).
 - 4:57 PM LANE LOOK + rulings: DIRECT-43 mist line + teach flags + #14 on Tips; orphaned 4-3 pieces -> ENG-43A toy rows; REL-42 warm line (b) -> DIRECT-42, freeze 3 after the running candidate; the sideways Stage Cleared card -> NEW lane ENG-CARD (seven lanes). ENG-43A find ACCEPTED (lead's accept.ts). ENG-45A (b) looked + ruled. The lead COMPOSED 4-5's net set from 4-4's painted rope (dcc078261; looked at tiled 2x2 and over the 4-50 still). HF sandbox create hit an approval prompt (unanswered, worker restarted): nothing started, $0.
 - 4:59 PM DIRECT-43 (REPORTED, 2c4763b7f): mist line at x 6100, fern + mist teach: true pinned; #14 judges what Tips shows, scoped to DIRECT levels (ACCEPTED; the generated stages' 10 Tips misses named, carried: each goes when its stage is hand-made); both lines SEEN on the real card (x 659, x 6213). ENG-43A retires the thief (only the generated 4-3 lays one; lock 101/102 with 4-3 intended). ENG-44A touched on 3d07379e7 running, ends ~5:20 PM with the 4 inherited validate reds. ENG-WIND 8b also guards firsttimer.ts's process reads (the page bot crashed at :9563 on 4-3).
+- 5:02 PM CORRECTION told to Matt: the sideways Stage Cleared card is NOT broken for players. The page bot's matchMedia override (firsttimer.ts:360-363, CHECKED in code) made the page pick the tall card. REL-42 drops the PR-BODY line and fixes its harness; ENG-CARD fixes the bot at the cause, with a check.
