@@ -7,12 +7,16 @@
  *               falling from a line (engine.ts lineHeld). Read by linesRow.test.ts (the real engine, both settings) and the bots.
  *   4-71 HORN   (P2): line A (his rest), then line B on a winch (the horn, Dot looks up, then B jerks and sags), the far ledge. Holding still
  *               on A through a horn is safe; on B at the jerk he is shaken off. Read by winchRow.test.ts and the bots.
+ *   4-72 STORM  (P3): the lines toy's way with a gust lane over the white, its chime on line A's end post. Holding on (a line, a swing)
+ *               through a gust is safe (wind pushes him only in the air); a let-go with the wind behind goes further, into it falls short.
+ *               Read by stormRow.test.ts and the bots.
  */
 import type { DirectLayout, Setting } from './lay.ts';
 import type { TempoSpec } from '../tempo.ts';
 
 export const LINES_TOY = '4-70';
 export const HORN_LINE_TOY = '4-71';
+export const STORM_TOY = '4-72';
 
 /** the lines toy: the near ledge's floor and end, the teach line, the three lines over the white, the far ledge (x, and their y) */
 export const LINES_ROW = {
@@ -91,4 +95,19 @@ export function hornLineToyLayout(_setting: Setting): DirectLayout {
       },
     ],
   };
+}
+
+/**
+ * the storm toy: the lines toy's way, and a gust lane over the white (its floor the white's top), its chime on line A's end post. The gust
+ * keeps its own cycle (GUST.period 6.4 s, the lead's ruling), which on Easy all but locks to two swings of the bar (6.6 s): with no offset
+ * a forward swing on Easy never met a full gust in three cycles. `offset` 2 s puts a forward swing in a full gust in the first one on
+ * both settings (searched, ENG-44A: 0.0 left Easy none)
+ */
+export const STORM_ROW = { lane: { x0: 1250, x1: 2300 }, chime: LINES_ROW.a.x1, offset: 2 } as const;
+
+/** the storm toy (`dir` the wind's way: the toy blows the way on; the tests turn it to blow into him) */
+export function stormToyLayout(setting: Setting, dir: 1 | -1 = 1): DirectLayout {
+  const L = linesToyLayout(setting), T = LINES_ROW, S = STORM_ROW;
+  const chime = dir > 0 ? S.chime : T.b.x0;
+  return { ...L, beats: L.beats.map((b, i) => (i === 1 ? { ...b, gusts: [{ x0: S.lane.x0, x1: S.lane.x1, floor: T.mistTop, dir, chimes: [chime], offset: S.offset }] } : b)) };
 }

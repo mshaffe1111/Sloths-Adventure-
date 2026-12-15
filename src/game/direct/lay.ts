@@ -733,7 +733,14 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     return { rope: rope.id, period: w.every * bar, warn: w.warn * (easy ? 2 : 1), jerk: w.jerk, offset: (w.shift ?? 0) * bar };
   });
   // (the gusts: each shown first by its chimes, on a floor, with a warn and a quiet spell, gustFaults)
-  const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms).map((f) => `gust in beat '${g.beat}': ${f}`));
+  // (a chime with no floor under it, at a soldiers' line's end, stands on that line's post: at the line's height, CHIME_POST)
+  const posts = lineRows.flatMap((l) => [{ x: l.x0, y: l.y }, { x: l.x1, y: l.y }]);
+  for (const c of chimes) {
+    if (platforms.some((p) => p.x <= c.x && p.x + p.width >= c.x && Math.abs(p.y - c.y) < 1)) continue;
+    const post = posts.find((q) => Math.abs(q.x - c.x) <= CHIME_POST);
+    if (post) c.y = post.y;
+  }
+  const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms, posts).map((f) => `gust in beat '${g.beat}': ${f}`));
   if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);
   // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
   const badRocks = rockRowFaults(rocks, platforms);
@@ -1083,10 +1090,12 @@ export function sprayFaults(cascades: readonly FallsBox[], sprays: readonly Fall
 export const GUST = { period: 6.4, warn: 1.4, active: 2.2, force: 120, up: 560, down: 40 } as const;
 /** a chime stands at most this far before its lane, in the wind's way (px: in view as the gust comes) */
 export const CHIME_BEFORE = 400;
+/** a chime this near a soldiers' line's end (px) stands on its post, at the line's height (4-4: a chime over the white, ENG-44A P3) */
+export const CHIME_POST = 24;
 /** a gust lane's faults, in words (none: it may be laid): shown first by a chime (the chimes swing before every gust: the first gust is
- *  taught by them), each chime on a floor at its x and in the lane or just before it in the wind's way, and a cycle with a warn and a
- *  quiet spell between gusts */
-export function gustFaults(z: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>, xs: readonly number[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>): string[] {
+ *  taught by them), each chime on a floor at its x (or, over the white, on the post at a soldiers' line's end, `posts`: 4-4, ENG-44A P3)
+ *  and in the lane or just before it in the wind's way, and a cycle with a warn and a quiet spell between gusts */
+export function gustFaults(z: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>, xs: readonly number[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>, posts: ReadonlyArray<{ x: number }> = []): string[] {
   const out: string[] = [];
   const at = `the lane at x ${z.x0}..${z.x1}`;
   if (!(z.x1 > z.x0)) out.push(`${at} is empty`);
@@ -1094,7 +1103,7 @@ export function gustFaults(z: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period
   if (!(z.warn >= 1)) out.push(`${at}: its warn ${z.warn} s is under 1 s (the chimes have no time to swing first)`);
   if (!(z.period - z.warn - z.active >= 1)) out.push(`${at}: no quiet spell between gusts (period ${z.period}, warn ${z.warn}, active ${z.active})`);
   for (const x of xs) {
-    if (!platforms.some((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - z.baseY) < 1)) out.push(`${at}: the chime at x ${x} is on no floor at y ${z.baseY}`);
+    if (!platforms.some((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - z.baseY) < 1) && !posts.some((q) => Math.abs(q.x - x) <= CHIME_POST)) out.push(`${at}: the chime at x ${x} is on no floor at y ${z.baseY} and on no line's post`);
     const lo = z.dir > 0 ? z.x0 - CHIME_BEFORE : z.x0, hi = z.dir > 0 ? z.x1 : z.x1 + CHIME_BEFORE;
     if (x < lo || x > hi) out.push(`${at}: the chime at x ${x} is not in the lane or just before it in the wind's way`);
   }
