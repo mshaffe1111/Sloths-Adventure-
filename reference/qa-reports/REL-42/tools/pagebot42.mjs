@@ -1,7 +1,8 @@
 // REL-42 COPY of REL-41's pagebot41.mjs (harness only, 12-15; the lead's ruling for freeze 3): EVERY Dot card is tapped as a player would,
 // once it has been on screen its read time (dotGuide.ts readMs: max(4 s, 1.5 s + 0.5 s a word), its words without the badge, "Dot",
 // "Skip tips" and the "I'll wait" line), by el.click() on the card in the page; and the first frame each new card shows is saved as
-// card-<n>-x<x>.png, so a line's x and its frame can be named. Nothing else changed (the init script, the bot, the limits).
+// card-<n>-x<x>.png, so a line's x and its frame can be named. And the page's own matchMedia is put back after the bot's import (only
+// pointer:coarse forced): firsttimer.ts:360-363 had made every other media query false on the page (the lead, 12-15). Nothing else changed.
 // REL-41 COPY of reference/qa-reports/DIRECT-36/trace/pagebot.mjs (harness only, 12-15): a fresh save opens World 4's story first (the
 // story player, StoryPlayer.tsx, before 4-1: "Act II, The Cost"), and DIRECT-36's player taps no story card, so it stood on the first card
 // until its wall limit. This copy READS each story card as a player would: the card's words go into `said` as "STORY: ...", and 2 s after
@@ -24,6 +25,9 @@ const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: t
 await ctx.route(/script\.google\.com/, (r) => r.abort());
 await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
   try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); } catch {}
+  // (the page's own matchMedia, kept before any bot import: tools/inspect/firsttimer.ts:360-363 replaces it so only pointer:coarse answers
+  //  true, which broke every other media query on the page, the clear card's short-screen and upright checks among them; the lead 12-15)
+  const REAL_MM = window.matchMedia.bind(window);
   const PB = (window.__PB = { hooked: false, started: false, done: '', frames: 0, lives: [], hits: [], rescues: 0, err: '', respawns: 0, last: null });
   (async () => {
     for (let k = 0; k < 600 && !PB.hooked; k++) {
@@ -34,6 +38,8 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
         const DT = 1 / 30;
         const start = async (P) => {
           const ft = await import('/tools/inspect/firsttimer.ts');
+          // (put back: the page's own answers, with only pointer:coarse forced, as firsttimer meant: a phone's lessons say slide and flick)
+          window.matchMedia = (q) => (/pointer:\s*coarse/.test(q) ? { matches: true, media: q, onchange: null, addEventListener() {}, removeEventListener() {}, addListener() {}, removeListener() {}, dispatchEvent() { return false; } } : REAL_MM(q));
           const rpm = await import('/src/game/realPlay.ts');
           const W = { kid: ft.FT_KID, adult: ft.FT_ADULT, child: setting === 'easy' ? ft.FT_CHILD_EASY : ft.FT_CHILD, middle: setting === 'easy' ? ft.FT_MIDDLE_EASY : ft.FT_MIDDLE, expert: ft.FT_EXPERT }[bot];
           const who = bot === 'kid' || bot === 'adult' ? { ...W, setting } : W;

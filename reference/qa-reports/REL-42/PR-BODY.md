@@ -74,9 +74,6 @@ job 16, 4-1 after the base, ENG-43A): 27 files, each named in REPORT.md.
 - **sayspage 4-2:** "no engine, or the stage's last giant is no closing" (a hand-made level, as 4-1): CANNOT RUN, not a pass; the page
   plays stand in.
 
-## Known, not in this release
-- Held sideways, after a real stage clear the Stage Cleared card's buttons start below the screen (a player must scroll to them); it is already live in 0.10.12, and a new lane (ENG-CARD) fixes it, with a check so clipcheck judges the card as a player gets it, in the next release.
-
 ## Google Play: PLAY-STORE-RULES §6
 What 0.10.13 changes in the app (`git diff a8cc5b746 6341276d1 -- src`: 47 files, 1,852 lines added): one stage and its pieces, one
 painted picture (`src/assets/w4-42/feather.webp`, bundled), the camera's at-rest look, Dot's wait for a story panel. A grep of the added
@@ -84,7 +81,7 @@ lines for fetch, XHR, beacon, socket, http(s) address, wake lock, visibility, ba
 navigator: **0 hits** (`final/playstore-scan-6341276d1.txt`).
 | # | Item | Proof / not checked, and why |
 |---|---|---|
-| 1 | Nothing under the bars, notch, camera hole or nav bar, both ways | clipcheck "PASS (83 known)" here and in CI; the page plays' stills at 390x844 and 844x390 (the clear card's buttons sideways: see "Found", already live) |
+| 1 | Nothing under the bars, notch, camera hole or nav bar, both ways | clipcheck "PASS (83 known)" here and in CI; the page plays' stills at 390x844 and 844x390 |
 | 2 | Back does something sensible | No new menu screen; no back/history code added (0 hits) |
 | 3 | Nothing new sent off the phone | build:store "Store build check passed" EXIT 0; 0 hits in the diff |
 | 4 | Nothing loads from the web; airplane mode | The new picture is in the bundle; no new address. **Not checked:** airplane mode on a real phone (no phone here) |

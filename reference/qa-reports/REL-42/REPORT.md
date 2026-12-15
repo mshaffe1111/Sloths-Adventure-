@@ -81,12 +81,13 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
   Tips, Normal's default, dotGuideHelp.ts helpAllows drops an info line that is not the stage's own teach line (line 142: chatter);
   level42.ts:371 lays it without `teach: true` (4-1's teach line has it: line 123 shows it on Tips). On Easy (Help) the filter allows it; the
   cause there is NOT traced. The past-tense story line way.4-2 showed on the two Easy plays only. @@WARMRULING@@ (`found-warm/`)
-- **Sideways (844x390), after a REAL flawless clear, the Stage Cleared card's buttons start below the screen** (34-468 px; Next stage,
-  Previous, Play again, World map at 390-436; it scrolls 480/390), steady 2-12 s. **PRE-EXISTING: main `a8cc5b746` (0.10.12, live), the same
-  real play: identical numbers.** Through the dev hook clipcheck uses (window.__win, from the menu) the card is the short one-row layout with
-  the buttons on screen (309-355), on main and freeze 2 alike: StageCleared.tsx:161 useShortScreen() ('(max-height: 520px)', ClrParts.tsx:5)
-  reads not-short after a real play at 390 px tall. So clipcheck's card rule never sees the state a player gets after a stage. Not this
-  release's (the card's code is unchanged) and not mine to fix; the lead rules who owns it (`found-card/`).
+- **WITHDRAWN (my harness, not the game): "sideways, after a real clear, the Stage Cleared card's buttons start below the screen."** I
+  reported it at 4:33 PM as pre-existing and live; the lead and ENG-CARD found the cause (the lead CHECKED it in the code, and so did I):
+  tools/inspect/firsttimer.ts:360-363 replaces `window.matchMedia` so only pointer:coarse answers true, and the page player imports
+  firsttimer.ts into the live page, so StageCleared.tsx's useShortScreen and useUpright read false. Without the bot's import the card is the
+  short one with its buttons on screen (ENG-CARD's probe: 293-339). Players never saw it. The harness is fixed (pagebot42.mjs keeps the
+  page's own matchMedia and puts it back after the import with only pointer:coarse forced); `found-card/` is kept as the record of the
+  artifact, not a finding. My page plays on freeze 1 and REL-41's ran with the broken media queries (layout only: the bot plays the engine).
 - **4-6 re-laid by the glide move; its bot rows are read again when ENG-WIND job 6 lands** (the lead). castBots s1-12 beside main: shrine
   51 -> 47, out of time 57 -> 61 (its 1200 s cap), rescues 429 -> 370, lives 21 -> 16. Shrine -> out of time on the candidate: child Easy s3
   (the mist still spot x 2344, the way on 830 up; fall-backs x 2592, 810), s8 (the pinwheel-lift puzzle x 2230, way on 860 up; fall-backs x
@@ -102,8 +103,8 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
 `pagebot-4-2-<shape>-sheet-6341276d1.jpg` (a frame every 15 s) and `-end-` for the four shapes (390x844 upright, 844x390 sideways), each
 looked at: the World 4 stage card, the leaf lesson on Dot's card ("Flick up, keep your thumb on the glass."), the feather and the falls
 panel, "I've got you." as he steps off, the gust line and chimes, the flags, the way back's doors and the spray, the top, the shrine; the end
-card upright (Next stage 4-3 and the buttons on screen) and sideways (the buttons below the screen: see Found). `found-card/` (4 stills: the
-real-play card on the freeze and on main, the dev-hook card on both) and `found-warm/`.
+card upright (Next stage 4-3 and the buttons on screen) and sideways (its buttons below the screen in these freeze-1 stills: my harness's
+broken media queries, see Found). `found-card/` (the artifact's record) and `found-warm/`.
 
 ## Owned
 - I wrote "4:02 PM" in my red message without reading the clock (it was 4:00 PM); corrected in the next message. Every time here is from `date`.
@@ -112,5 +113,9 @@ real-play card on the freeze and on main, the dev-hook card on both) and `found-
 - The rolled job's short units ran in my freeze batch, not before the freeze; the coveragecheck red was found 37 minutes after freeze 1.
 - My step-2 lock log's header named its output file wrongly (`lock-<sha>.json`; the run wrote `lock-cand.json`): corrected in the log's line.
 - The first CI-log download split job names at spaces (bad file names); deleted and fetched again.
+- I reported the sideways clear card as a live defect (4:33 PM) when it was my page player's doing (firsttimer.ts replaces matchMedia in the
+  page). I compared main and the freeze through the SAME broken harness, so the "identical on main" proof proved nothing about the game; I
+  did not ask why the page's own short-screen query read false at 390 px tall. Fixed in pagebot42.mjs; the lead's word.
+- I typed "4:40 PM" into the report draft at 4:36 (read from `date` since).
 Read: RULES.md, cards/release.md, methods/release.md (Before the PR 0-6b), methods/gates.md, STAGE-RULES.md (§1), REL-41's REPORT.md and
 PR-BODY.md, DIRECT-42's REPORT.md, the brief briefs-1215/rel-42.txt.

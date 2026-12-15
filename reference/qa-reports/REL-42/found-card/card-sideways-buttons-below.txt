@@ -1,3 +1,6 @@
+# NOT A FINDING (REL-42, the lead 12-15): these measures and stills are an artifact of the page player. tools/inspect/firsttimer.ts:360-363
+# replaces window.matchMedia (only pointer:coarse true); the player imports it into the live page, so the card read not-short and not-upright.
+# Without the import the card is the short one with its buttons on screen (ENG-CARD). Kept as the record of the artifact.
 # The Stage Cleared card SIDEWAYS (844x390, isMobile, touch) after a real flawless clear: its buttons start BELOW the screen (Tue Dec 15 16:32:20 EST 2026)
 ## real play, the page player (REL-41's pagebot + 4 shots and measures after the shrine), 4-2 adult Normal sideways, freeze 1 code 6341276d1 (= freeze 2's app)
 CARD 2000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
