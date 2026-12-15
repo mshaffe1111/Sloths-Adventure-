@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -495,3 +495,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   screen (fence door -78 -> 73, door 3 32 -> 90, 2-2 -11 -> 46), Pokey ~65% size at the 1.54x frame (GIANT_FRAME.max cap); sideways the
   fence door 95 -> 161; turning away eases back over 1.5 s. 1.54x KEPT. SENT BACK for one change: a 0.4 s dwell before the at-rest look
   (a short stop at an edge must not pump the zoom), with a test (0.25 s stop: zoom moves < 0.01; 1 s stop frames as now). Then gates.
+- 11:47 PM REL-41 step 2 GREEN (REPORTED): lock on the candidate 7b9eff36f (M1+M1b+M2+What's New, not pushed) vs e0b7ba89a's record:
+  "98/102 stages unchanged", EXIT 0 --intended 4-1,1-1,3-1,4-6 (the brief's EXPECTED list: 4-1 new, the rest ENG-FALL's ledges); 3-9
+  identical. Quick sight on M2 61 tests 60 pass 0 fail 1 todo (the known boulder wall check); DIRECT-41's three reds now GREEN. What's
+  New 4/4, tsc 0. Running: seedlist 1-1, 3-1 (4-1/4-6 CANNOT RUN), playerText; the freeze follows.
