@@ -518,3 +518,53 @@ test('a waiting lesson whose thing is done meanwhile is dropped unsaid: the peta
   q.push(lessonDotLine('heart', 'screen')!, 3000);
   assert.ok(run(q, 3000, 6000, e).includes('lesson:heart:0'));
 });
+
+/**
+ * ENG-MUST (12-15): a must line (the locked exit's, a stage warning) is never held back (CALM's rule): due while a card is up and
+ * untapped on the phone (readDone, fadeK 3: an untapped card stays 3x its reading time), it is the card up within its urgent time,
+ * GUIDE.minShowMs, whatever that card is: a wayside story card (4-3: Dot's molting card at the great bud's door), a teach card, or another
+ * must card (a stage warning, a second locked-exit line: before, the exit's line waited out that card's 3x, 11.5 s on 4-3's words). The
+ * card it cut comes back after it, once, to be read in full; two must lines do not take turns cutting each other. On Tips, Help, Quiet.
+ */
+test('a must line due while any card is up untapped on the phone comes within its urgent time, and the card cut comes back once', async () => {
+  const { DotSay, gapFor } = await import('./dotSay.ts');
+  const { engineGuideLine } = await import('./dotLines.ts');
+  const shut = "A Heartbloom! And it's sitting right on the shrine door.";
+  const up: Array<[string, () => GuideLine | null]> = [
+    ['wayside story card', () => ({ key: 'story:L', text: "Don't look at my tail. It's molting season. That's a real season. I looked it up.", kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 })],
+    ['teach card', () => line('teach', 'teach', 'Thick mist! Maybe it settles if you wait.', { stageTeach: true })],
+    ['stage warning (a must)', () => engineGuideLine("This river's deep. Watch your step.", '4-3', { dot: true, ms: 3000, warn: true })],
+    ['another locked-exit line (a must)', () => engineGuideLine('Sealed: collect 3 more petals first.', '4-3', { dot: true, ms: 3000, lock: true })],
+  ];
+  // (due 2 s into the card, and 0.5 s into it: the second waits for the card's minimum time, from tick)
+  for (const due of [7000, 5500]) for (const help of ['reminders', 'teach', 'quiet'] as const) for (const [name0, mk] of up) {
+    const name = `${name0}, due ${due - 5000} ms in`;
+    const q = new GuideQueue(true, gapFor(help));
+    q.readDone = true;
+    q.fadeK = 3;
+    const say = new DotSay(q, help, new Set(), new Set());
+    const first = mk()!;
+    const starts: Array<[string, number]> = [];
+    const tickTo = (t0: number, t1: number) => {
+      for (let t = t0; t <= t1; t += 1000 / 30) {
+        q.tick(t, env());
+        for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, t]);
+      }
+    };
+    say.say(first, 5000);
+    tickTo(5000, due);
+    // (Quiet keeps only the must-know and the story: a teach card is not said there, so there is nothing up to hold the must line)
+    if (!starts.some(([k]) => k === first.key)) { assert.ok(help === 'quiet' && first.kind === 'teach', `${help}/${name}: the card came up`); continue; }
+    const must = engineGuideLine(shut, '4-3', { dot: true, ms: 3000, lock: true })!;
+    assert.equal(must.kind, 'must');
+    say.say(must, due);
+    for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, due]);
+    tickTo(due, due + 60000);
+    const at = starts.find(([k]) => k === must.key)?.[1] ?? Infinity;
+    assert.ok(at - due <= GUIDE.minShowMs, `${help}/${name}: the locked exit's line came ${Math.round(at - due)} ms after it was due (at most ${GUIDE.minShowMs})`);
+    const back = starts.filter(([k]) => k === first.key);
+    assert.equal(back.length, 2, `${help}/${name}: the card it cut came back once to be read in full (${back.length} starts)`);
+    assert.ok(back[1][1] > at, `${help}/${name}: after the must line`);
+    assert.equal(starts.filter(([k]) => k === must.key).length, 1, `${help}/${name}: the must line once (no taking turns)`);
+  }
+});

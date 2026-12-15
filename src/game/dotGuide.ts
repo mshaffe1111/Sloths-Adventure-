@@ -508,6 +508,18 @@ export class GuideQueue {
     return this.readDone ? Math.max(GUIDE.minShowMs, readMs(cur.line.text)) : GUIDE.minShowMs;
   }
 
+  /**
+   * ENG-MUST (12-15): a must line not yet said comes in over another must card up (a stage warning, another locked-exit line) once that
+   * card has had its minimum time. Urgent over urgent did not cut, and on the phone an untapped must card stays 3x its reading time
+   * (holdFor): the locked exit's line waited it out, 11.5 s (CALM: a must line is never held back). The card cut comes back after it, to
+   * be read in full (push's `heard`); a line already said (that card coming back, or the engine's line again at the door) never cuts, so
+   * two must lines do not take turns. A warning (danger) is not cut: it is about this moment, and stays only its reading time.
+   */
+  private mustOver(line: GuideLine, now: number): boolean {
+    const cur = this.cur;
+    return !!cur && line.kind === 'must' && cur.line.kind === 'must' && cur.line.key !== line.key && !this.saidAt.has(line.key) && now - cur.startedAt >= GUIDE.minShowMs;
+  }
+
   push(line: GuideLine, now: number): void {
     if (!line.text || this.has(line.key, line.text)) return;
     // (calm: a warning said often enough this stage, or one saying what another said a moment ago, is not said: tick's rules, here
@@ -515,7 +527,7 @@ export class GuideQueue {
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
     const cur = this.cur;
     const lessonCut = this.cutsIn(line, now);
-    if (cur && ((isUrgent(line) && !isUrgent(cur.line) && PRIORITY[line.kind] > PRIORITY[cur.line.kind]) || lessonCut)) {
+    if (cur && ((isUrgent(line) && !isUrgent(cur.line) && PRIORITY[line.kind] > PRIORITY[cur.line.kind]) || lessonCut || this.mustOver(line, now))) {
       this.events.push({ type: 'end', show: cur, why: 'cut' });
       // (it goes back in front of everything of its own priority, to be said again in full; a scene's line that was mostly read
       // counts as heard, and the scene goes on)
@@ -686,6 +698,14 @@ export class GuideQueue {
     //  is not taught, and the engine may teach it at the next thing of its kind. ENG-CAM39 job 8: 'taught' means SHOWN)
     if (this.waiting.length < before.length) for (const w of before) if (!this.waiting.includes(w) && !this.saidAt.has(w.line.key)) this.dropped.push(w.line);
     for (const n of skipped) this.push(n, now);
+    // (ENG-MUST: a must line that came while a must card up was still new comes in once that card has had its minimum time, mustOver)
+    if (this.cur) {
+      const w = this.waiting.find((x) => this.mustOver(x.line, now) && !heldBack(x.line, env) && !env.hush?.(x.line));
+      if (w) {
+        this.waiting.splice(this.waiting.indexOf(w), 1);
+        this.push(w.line, now);
+      }
+    }
     // (calm: a lesson that came while the line up was still new comes in once that line has had its minimum time, DOT-6)
     if (this.cur && this.calm) {
       const w = this.waiting.find((x) => this.cutsIn(x.line, now));
