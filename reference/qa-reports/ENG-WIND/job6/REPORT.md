@@ -172,9 +172,10 @@ Spread (the lead's call):
 ## Gates at head db2960184 (gates/)
 
 - Touched: touched.ts 8da6aa4cb..db2960184 lists 59 files; t-eng-accept's touched.ts gives the same list.
-  - 3 chunks on clean trees (wbase, w42), each its own log ending EXIT: chunk 0 (CHUNK0); chunk 1 211 tests, 210 pass, 0 fail, 1 todo (the open ENG-B4 chase item); chunk 2 207/207/0.
+  - 3 chunks on clean trees (wbase, w42), each its own log ending EXIT: chunk 0 230/230/0; chunk 1 211 tests, 210 pass, 0 fail, 1 todo (the open ENG-B4 chase item); chunk 2 207/207/0.
   - tierBots.test.ts (1-1's 200 calibration replays) is in chunk 2: pass.
-- Lock: record written at 8da6aa4cb (3264 builds of 102 stages), checked at the head: (LOCK).
+- Lock: record written at 8da6aa4cb (3264 builds of 102 stages), checked at the head: `lock: 102/102 stages unchanged` (`gates/lock-db2960184.txt`).
+- accept.ts (t-eng-accept's, from a scratch copy with its own touched.ts), 2:55 PM ET: PASS ENG-WIND engine head db2960184, touched 59 files, 648/647/0; lock 102/102 (`gates/accept.txt`). The first pass counted 1296 tests because I had appended totals to the assembled log; they were removed and it was run again.
 - Bot rows: castBots' call, every tier, seeds 1-6 (`rows-*.txt`, `rows-*-compare.txt`). CHECKED.
 
 ### 4-6: base 8da6aa4cb (step 1's sample rows) → head (= commit 1 alone: 4-6 has no knots)
@@ -200,3 +201,12 @@ Every run reaches the shrine: 54/54, against 32 base (22 out of time). 53 of 54 
 
 - 0 of 216 runs moved: every row identical.
 - Named, not this change: on 4-8 all 54 runs end "sealed door", the same at base and at head.
+
+## Lessons applied (step 2)
+
+- RED before the code, on the right reason (a crash on setup is not a RED).
+- One plant per half of the rule, on the final code.
+- tsc before the commit: it caught a dead guard.
+- Gates on clean trees only, with no code edit beside a run; each chunk to its own log ending EXIT.
+- The assembled log is the chunks verbatim and nothing added: accept.ts sums every `# tests` line.
+- Every time from `TZ=America/New_York date`.

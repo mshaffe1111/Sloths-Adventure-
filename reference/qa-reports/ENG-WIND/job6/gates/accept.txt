@@ -1,0 +1,3 @@
+accept.ts (t-eng-accept, run from a scratch copy with its own touched.ts) at 2:55 PM ET:
+accept: PASS ENG-WIND engine head db2960184: touched job6/gates/touched-db2960184-assembled.txt (59 files, # tests 648 # pass 647 # fail 0); lock job6/gates/lock-db2960184.txt (lock: 102/102 stages unchanged)
+EXIT 0
