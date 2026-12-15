@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { isGen2Stage } from './gen2/game.ts';
-import { findForStage } from './finds.ts';
+import { findForStage, stageFinds } from './finds.ts';
 
 /**
  * Every stage that holds a find places exactly one, on every layout (2026-11-01: 1-4's Notch was missing on 5 of 40 layouts and 4-6's
@@ -31,7 +31,8 @@ test('every find stage places exactly one find on every layout, in all ten world
           setLayoutVariant(v);
           try {
             const st = generateStage({ ...cfg, unlocked: true }, diff);
-            const n = st.collectibles.filter((c) => c.type === 'find').length;
+            // (every find it lays, from every source: a find to touch, or a patience spot that gives it, finds.ts stageFinds)
+            const n = stageFinds(st).length;
             if (n !== 1) bad.push(`${cfg.id} ${diff} layout ${v ?? 'designed'}: ${n} finds`);
           } finally {
             setLayoutVariant(null);
