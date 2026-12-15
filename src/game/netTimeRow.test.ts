@@ -15,7 +15,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { tripHazard } from './w4Net.ts';
 import { dotAtKnot, knotTimes, type DotKnot, type KnotState } from './w4Kit.ts';
 import { ROCK, rockAt, type RockDrop } from './rockfall.ts';
-import type { Zone } from './zones.ts';
+import { zoneState, type Zone } from './zones.ts';
 import type { Net } from './net.ts';
 
 type S = 'normal' | 'easy';
@@ -33,6 +33,9 @@ type W4 = { knots: KnotState[]; w4: { knots: DotKnot[]; rocks: RockDrop[] } };
 const w4 = (r: RealPlay) => (r.e as unknown as { w4: W4 }).w4;
 const net2 = (r: RealPlay) => (r.e as unknown as { nets: Net[] }).nets.find((n) => n.id === 2)!;
 const hz = (r: RealPlay, t: number) => tripHazard(w4(r).w4.knots[0], (r.e.currentStage.zones ?? []) as Zone[], w4(r).w4.rocks, t);
+
+/** the gust lane is not blowing at game time t (its own clock) */
+const laneQuiet = (r: RealPlay, t: number) => ((r.e.currentStage.zones ?? []) as Zone[]).every((z: Zone) => z.kind !== 'wind' || zoneState(z, t).phase !== 'active');
 
 /** onto the net, to the knot's patch, and held there with the thumb up (not still) */
 function toSpot(r: RealPlay) {
@@ -61,8 +64,10 @@ for (const s of ['normal', 'easy'] as const) {
     play(s, (r) => {
       toSpot(r);
       // the rock's shadow starts 0.3 s into her flight, the way clear until then
-      const at = nextTime(r, (q) => hz(r, q + K.ask + 0.3) === 'rock' && [0, 0.1, 0.2].every((d) => hz(r, q + K.ask + d) === null)) ;
+      // (scheduled on the rock's and the lane's own clocks, not on tripHazard: the plant that blinds her to rocks must fail the safety check)
       const rock = w4(r).w4.rocks[0];
+      const quiet = (q: number) => rockAt(rock, q).phase === 'idle' && laneQuiet(r, q);
+      const at = nextTime(r, (q) => rockAt(rock, q + K.ask + 0.3).phase === 'warn' && [0, 0.1, 0.2].every((d) => quiet(q + K.ask + d)) && laneQuiet(r, q + K.ask + 1.5));
       let back = false, closest = Infinity;
       stillFrom(r, at, K.ask + 0.3 + 3, () => {
         const st = w4(r).knots[0];
@@ -82,7 +87,8 @@ for (const s of ['normal', 'easy'] as const) {
   test(`${s}: sent just before a gust, she flaps back to him; the knot stays tied`, () => {
     play(s, (r) => {
       toSpot(r);
-      const at = nextTime(r, (q) => hz(r, q + K.ask + 0.2) === 'gust' && hz(r, q + K.ask) === null && hz(r, q + K.ask + 0.1) === null);
+      const rock = w4(r).w4.rocks[0];
+      const at = nextTime(r, (q) => !laneQuiet(r, q + K.ask + 0.2) && laneQuiet(r, q + K.ask + 0.1) && [0, 0.3, 0.6].every((d) => rockAt(rock, q + K.ask + d).phase === 'idle'));
       let back: string | undefined;
       stillFrom(r, at, K.ask + 0.6, () => { const st = w4(r).knots[0]; if (st.phase === 'back') back = st.by; });
       assert.equal(back, 'gust', 'blown back');
