@@ -1,0 +1,5 @@
+# page measures (ENG-CAM39/job16/m16.mjs) on d0d425734efbf3cc346c3a031dcd0acef5b8f7d6, vite dev
+Tue Dec 15 00:08:24 EST 2026
+[{"shape":"upright","errs":[],"mum":{"pupOnScreen":false,"marker":true,"glow":false,"pupMode":"rest","pupAt":[6400,890],"him":[5560,1070],"cam":[5252,414,0.856]},"bank":{"pupOnScreen":true,"marker":false,"glow":true,"pupMode":"rest","pupAt":[6400,890],"him":[6360,890],"cam":[5710,-158,0.542]},"carried":{"pupOnScreen":true,"marker":false,"glow":false,"pupMode":"held","pupAt":[5576,1030],"him":[5560,1070],"cam":[4910,-158,0.542]}},{"shape":"sideways","errs":[],"mum":{"pupOnScreen":false,"marker":true,"glow":false,"pupMode":"rest","pupAt":[6400,890],"him":[5560,1070],"cam":[4893,746,0.722]},"bank":{"pupOnScreen":true,"marker":false,"glow":true,"pupMode":"rest","pupAt":[6400,890],"him":[6360,890],"cam":[4872,539,0.542]},"carried":{"pupOnScreen":true,"marker":false,"glow":false,"pupMode":"held","pupAt":[5576,1030],"him":[5560,1070],"cam":[4709,746,0.722]}}]
+EXIT 0
+Tue Dec 15 00:09:10 EST 2026
