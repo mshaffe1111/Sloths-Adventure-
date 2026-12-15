@@ -1,0 +1,11 @@
+# P1 RED on the base ae51d398c, real engine: today's roots (bare, required) laid where linesRow.test.ts lays its two lines; the same tapped hop, no Up
+not ok 1 - normal gap 80: a tapped hop from root A's end is caught by root B
+  error: 'fell past root B: he is at x 1529, y 1924 (B at 1080..1680, y 400)'
+not ok 2 - normal gap 100: a tapped hop from root A's end is caught by root B
+  error: 'fell past root B: he is at x 1529, y 1924 (B at 1100..1700, y 400)'
+not ok 3 - easy gap 80: a tapped hop from root A's end is caught by root B
+  error: 'fell past root B: he is at x 1529, y 1910 (B at 1080..1680, y 400)'
+not ok 4 - easy gap 100: a tapped hop from root A's end is caught by root B
+  error: 'fell past root B: he is at x 1529, y 1910 (B at 1100..1700, y 400)'
+# pass 0
+# fail 4
