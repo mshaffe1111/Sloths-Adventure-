@@ -28,3 +28,33 @@ not ok 340 - 5-M's trails: the high way is the only way on: no section's floor g
 # fail 0
 # cancelled 0
 # EXIT 0 12:43 PM
+=== shard 3
+# unit shard 3/12 on 4f268c084, started 12:43 PM
+# tests 479
+# pass 479
+# fail 0
+# cancelled 0
+# EXIT 0 12:50 PM
+=== shard 9
+# unit shard 9/12 on 4f268c084, started 12:33 PM
+# tests 436
+# pass 436
+# fail 0
+# cancelled 0
+# EXIT 0 12:51 PM
+=== shard 10
+# unit shard 10/12 on 4f268c084, started 12:51 PM
+# tests 534
+# pass 532
+# fail 1
+# cancelled 0
+# EXIT 1 12:57 PM
+not ok 283 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+not ok 393 - Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-7 (The Long Drop)
+=== shard 11
+# unit shard 11/12 on 4f268c084, started 12:57 PM
+# tests 464
+# pass 464
+# fail 0
+# cancelled 0
+# EXIT 0 1:06 PM
