@@ -3,7 +3,7 @@
 **NEXT STEP (REL-42, then the lead):** DRAFT (4:36 PM ET): freeze 2 `6f4d441e9` is pushed and its candidate run 49652434550 is running; two findings wait on the lead's ruling (the warm-air line; the sideways clear card, pre-existing). This page is final when the run ends.
 
 **FROZEN HEAD (freeze 2): `6f4d441e9e0bf1f0058bc5964bce5ac08dd597df`** on `release-0.10.13`, pushed 4:31:33 PM ET 12-15 (from `date`), no [skip ci].
-Its candidate run: **49652434550 (head_sha 6f4d441e9, push; RUNNING as this draft is written)**. Freeze 1 `6341276d14190c68eb352b2d1ab0b46e0d6e983b` (pushed 3:22:15 PM after main's publish 49619867974
+Its candidate run: **49652434550, "completed success", 31 of 31 jobs (head_sha 6f4d441e9, CHECKED via the runs API)**. Freeze 1 `6341276d14190c68eb352b2d1ab0b46e0d6e983b` (pushed 3:22:15 PM after main's publish 49619867974
 completed success at 3:22:07 PM): candidate run **49638616680**, "completed failure", 30 of 31 jobs success = one red, rolled (5), fixed at its root in freeze 2 (below).
 `git diff --stat 6341276d1 6f4d441e9 -- . ':!reference'` = `tools/difficulty/coveragecheck.test.ts` ONLY; the lead's ruling: everything run on
 freeze 1 stands for freeze 2 except what reads that file (the rolled short units and the coveragecheck gate were re-run on freeze 2).
@@ -45,7 +45,7 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
 ## The check table (on freeze 2 unless named; every log's first line names its head)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate 49652434550 (freeze 2) | @@F2CI@@ | @@F2CIR@@ |
+| CI candidate 49652434550 (freeze 2) | "completed success", 31 of 31 jobs (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7), 4:31-5:23 PM ET; test shards 926 / 941 / 994 / 918 / 939 / 1016 = 5,734, "# fail 0" each; rolled (5) "# tests 105 # fail 0" (the coveragecheck test green); every job log in `ci-49652434550/` | success |
 | CI candidate 49638616680 (freeze 1 `6341276d1`) | "completed failure", 30 of 31 jobs success (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-4 and 6-10, seedplan, seedlists 1-7); rolled (5) "# tests 105 # pass 104 # fail 1" = the coveragecheck pin (fixed in freeze 2). Gates job: tsc; "art check: 1096 images"; "chunkcheck: PASS"; knowncheck; "generality check: ... 26 literals, 26 known"; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck "PASS" (a8cc5b746..HEAD, 20 commits, 35 stamps); clipcheck "PASS (83 known) (488 s)"; kbdcheck "PASS (117 s)". drawcheck "played 48 of 48", "PASS (1129 s)". paintcheck 0/1/2 "PASS" (2218/2196/2100 builds). slotcheck "3264 builds ... 0 slots". seedlists 1-7: every listed stage PASS (1-1 161 seeds, 1-5 150, 3-1 102 in 4 parts, the rest 100). Every job log in `ci-49638616680/` | 30/31; the 1 red fixed |
 | CI suite by name (freeze 1's 6 test shards; freeze 2 changes no file they run) vs REL-41's 5,684 | "# tests" 926 / 941 / 994 / 918 / 939 / 1016 = **5,734**, "# fail 0" each, 3 todo (the boulder wall twice, R-165.312's, as REL-41). **+54 / -4**, all 58 located in a test file this release changed (`logs/namediff-located-6341276d1.txt`: directLevel42 18, stepToy 16, windLane 6, dotStoryPanel 4, restLanding 3, skills 3, featherArt 2, w4Stage46 2, w4Stages 2, wayside 2); the 4 removed are renames (skills, w4Stage46, w4Stages, wayside: each has its new name among the +) | every name located |
 | tsc after M1; the freeze's tree | `355911025`; the tree of `6341276d1` before its commit | EXIT 0 x2 |

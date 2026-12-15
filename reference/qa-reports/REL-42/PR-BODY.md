@@ -1,7 +1,7 @@
 # Release 0.10.13: World 4's second level, First Glide (4-2)
 
 **Candidate:** `release-0.10.13`, frozen at **FREEZE 2 `6f4d441e9e0bf1f0058bc5964bce5ac08dd597df`**. Commits after it are report-only (`[skip ci]`).
-Its full candidate run: **49652434550, @@CI_RESULT@@**, with head_sha = that commit. Freeze 1 (`6341276d1`, run 49638616680: 30 of 31 jobs
+Its full candidate run: **49652434550, success, 31 of 31 jobs**, with head_sha = that commit. Freeze 1 (`6341276d1`, run 49638616680: 30 of 31 jobs
 green) found one red, fixed at its root in freeze 2 (below).
 
 ## What's new for a player, in plain words
@@ -42,7 +42,7 @@ job 16, 4-1 after the base, ENG-43A): 27 files, each named in REPORT.md.
 ## The checks (REPORT.md has every row with its log)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate 49652434550 (freeze 2) | @@F2CI@@ | @@F2CIR@@ |
+| CI candidate 49652434550 (freeze 2) | "completed success", 31 of 31 jobs (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7), 4:31-5:23 PM ET; test shards 926 / 941 / 994 / 918 / 939 / 1016 = 5,734, "# fail 0" each; rolled (5) "# tests 105 # fail 0" (the coveragecheck test green); every job log in `ci-49652434550/` | success |
 | CI suite, 6 shards | 926 / 941 / 994 / 918 / 939 / 1016 = **5,734** tests, 0 fail, 3 todo (the same three as 0.10.12); by name vs 0.10.12's 5,684: +54 / -4, all 58 in a test file this release changed | PASS |
 | CI gates (freeze 1; freeze 2 changes one tools test) | tsc; "art check: 1096 images"; "chunkcheck: PASS"; knowncheck; generality 26/26 known; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck; clipcheck "PASS (83 known)"; kbdcheck; drawcheck "48 of 48 PASS"; paintcheck 0-2; slotcheck; seedlists 1-7 (every listed stage) | success |
 | lock vs 0.10.12's own record (`a8cc5b746`), 16 layouts x both settings | "99/102 stages unchanged": only 4-2, 4-3, 4-6 (the glide move); 3-9 and 4-1 identical | EXIT 0 |
