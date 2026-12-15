@@ -1,11 +1,12 @@
 # DIRECT-42: 4-2 "First Glide" (The Falls), the whole level as data
 
-STATE (12-15, 11:59 AM ET): the lead's GO of 11:24 AM (steps 1-6) worked through; the unit suite is running in full on 4f268c084 (two
-halves of 12 shards, logs/unit-shard*.txt, logs/unit.txt). ONE RED OPEN, NOT MINE TO WORD: w4Runtime.test.ts:326 #448 "Dot explains
-each World 4 piece before he first meets it" (4-2 lays no hint saying "warm air", nor "chime/wind"): asked the lead 11:5x AM for the
-words (the brief: invent no new line). NEXT STEP (if I stop): read logs/unit.txt; lay the lead's words for #448 when they come; re-run
-directLevel42 + w4Runtime; message the lead the final head for REL-42. ENG-CAM 15b merges at the final (the lead's word).
+STATE (12-15, 12:10 PM ET): the lead's GO of 11:24 AM (steps 1-6) worked through, and the words he ruled at 11:57 AM are laid. The
+unit suite is running in full on 4f268c084 (two halves of 12 shards, logs/unit-shard*.txt, logs/unit.txt). The warm-air line came after
+that head, so its readers were re-run at 69bd86ee5 (below). ONE RED, WAITING ON THE ENGINE LINE: w4Runtime.test.ts:326 #448 reads
+"first" by x on a loop (the lead's ruling). NEXT STEP (if I stop): read logs/unit.txt; any red that is mine, fix and re-run; message the
+lead the final head for REL-42. ENG-CAM 15b merges at the final (the lead's word).
 Cost: $53.17 at 11:59 AM 12-15 (get_session usage.cost_usd). Clock today: from 11:40 AM (the lead's restart), hard stop 4:45 PM.
+Not run here: timecheck and roadmapcheck (this is a shallow clone; CI runs them with the full history).
 
 ## Today, 12-15 (the lead's GO 11:24 AM; 11:31 AM run E first; 11:40 AM: the bot at fault, merge 422016f6c provisionally)
 - MERGED by hash, --no-ff: 8a21a3b3f (ENG-CAM39 job 17), 7275bc1c8 (ENG-WIND job 2), 422016f6c (ENG-WIND job 3, PROVISIONAL: if its
@@ -31,6 +32,21 @@ Cost: $53.17 at 11:59 AM 12-15 (get_session usage.cost_usd). Clock today: from 1
   - glideStages "no stage before 4-7 needs the leaf": GREEN as is (validateAsJudged); its title is stale (left: not red, not mine).
   - finds*.test: 7/7 GREEN on my head (last night's #110 was on af757349d).
   - directLevel42 #83 (the bots test): red only on b3bd26dec (no job 3); GREEN on my head.
+- THE WORDS (the lead, 11:57 AM): (1) WARM AIR, new row hint.4-2.warm, his words exactly: "Warm air off the spray! Glide into it and up
+  you go." Laid where he first meets warm air: the way back's spray door's near shelf, met going west (beforeX 590 past the door; a band
+  at the shelf's height), never at the start. In the real engine: said once at x 8794, y 1800, ~580 px before the door (directLevel42's
+  played test walks it). (2) CHIMES: NOT LAID (pushback, sent to the lead 12:06 PM). The kit says w4.chime's long words as the first chimes
+  ring (w4Play.ts:425, x 6214 on the probe), before the first gust. A laid copy said the row's short words at 5606 and then the long 2.2 s
+  later: a repeat. (3) Can he reach the keepsake's spray (x 420) from the spawn before the way back? NO: the rock column (760-900) stands
+  300 over the low road (a double jump climbs 214), and the way-back shelf over the spawn is 300 up too. So #448 reads the loop in the
+  wrong order: it waits on the engine line (the test learns a loop's met order).
+  Counts at 69bd86ee5: directLevel42 18/18 (bots included); the 17 test files reading dotLinesData + w4Runtime 257/259, 1 red #448
+  (logs/lines-tests-warm.txt); named checks 82/82, knowncheck PASS, generalitycheck PASS (logs/named-warm.txt). Lines don't move where
+  he stands: no castBots re-run.
+- THE OLD GENERATED 4-2 PLAN (the lead: remove it only if nothing but the flown fixture reads it): KEEP. Besides the fixture, it is read
+  by w4Stages.test.ts's three other 4-2 tests (buildProtoStage(.., '4-2') directly), every test that walks HAND_STAGES (artDress,
+  flagSpan, groundwork, easyMode, stageSheets ...), and protoStage.ts's own plan === '4-2' branch and STAGE_SECONDS '4-2'. As with
+  3-2..3-9's plans, removing it is engine work.
 - The suite on b3bd26dec (shards 1 and 7 done: 489/492 with the 2 reds above, 432/432) lacked job 3, the petals and the fixes: kept under
   logs/superseded/unit-b3bd26dec/; the full suite restarted on 4f268c084.
 
