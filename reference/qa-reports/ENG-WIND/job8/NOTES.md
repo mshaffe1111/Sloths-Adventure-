@@ -71,3 +71,17 @@ Toy rows, every tier, seeds 1-2, rescues:
   - Toys: shade 0, crumble 0; the still toy identical to base; stillRow.test 15/15.
   - Re-running the rows (gates/rows-head2-gate.txt) and 4-3 (step3d).
 - 9ae9d8889 must NOT be cherry-picked alone; the lead has been told.
+
+## 4:31 PM ET: job 8 clean at dc8402434; gates running; the 8b plan (the lead 4:12)
+
+- Job 8: code head dc8402434 (9ae9d8889 + the gates follow-up).
+  - Step 4: 594 rows, 0 worse, 0 passes dropped, 8 better.
+  - Step 3: 4-3 27 → 3.
+  - Running: touched (gates/touched-0..2.txt) and lock (gates/lock-dc8402434.txt). Then copy the job8 logs to t-eng-bot43b and run accept --base 59994ee60.
+- 8b, on the same branch line, separate commits:
+  1. stillPlan: a spot just BEHIND him counts when he has just topped out a climb at its height, within its span plus a step.
+     - Toy: the mist room's stand + catch floor + trunk at the stand's end (kid E s1 at 4-3 x 7024).
+  2. offWayUp's narrow climb form: a climbing vine on his wood whose top meets a way point AHEAD of the point he fell from.
+     - Toy: the still toy 4-32's slip floor (child N s2, x 3561; the vine at 3150 behind him) and the mist-room toy.
+     - The plant must show the general form (any trunk) stays off.
+  - Then castBots 4-3 s1-2 (3 → 0) and the rows against job 8's head: no stage down.

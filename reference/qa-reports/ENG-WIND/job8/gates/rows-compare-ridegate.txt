@@ -1,0 +1,9 @@
+rows 594 base 59994ee60 vs 594 ride-gated head; moved 9; passes dropped 0; worse 0; better 8
+BETTER (('4-3', 'kid', 'normal', 1), ('shrine', 115, 2), ('shrine', 101, 0))
+BETTER (('4-3', 'kid', 'easy', 1), ('shrine', 136, 4), ('shrine', 131, 2))
+BETTER (('4-3', 'adult', 'normal', 1), ('shrine', 114, 2), ('shrine', 100, 0))
+BETTER (('4-3', 'adult', 'easy', 1), ('shrine', 96, 2), ('shrine', 90, 0))
+BETTER (('4-3', 'child', 'normal', 1), ('shrine', 270, 1), ('shrine', 256, 0))
+BETTER (('4-3', 'middle', 'normal', 1), ('shrine', 172, 1), ('shrine', 126, 0))
+BETTER (('4-3', 'middle', 'easy', 1), ('shrine', 140, 1), ('shrine', 119, 0))
+BETTER (('4-3', 'expert', 'normal', 1), ('shrine', 156, 2), ('shrine', 128, 1))
