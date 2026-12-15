@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:28 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:29 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -38,8 +38,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Today, Tue 12-15: what reaches Matt, and by when
 1. 3-9 (0.10.11): MERGED by Matt 10:03 AM (a0fed2e2a); APK v0.10.11-55 on Releases (CHECKED); the site's publish run going; then
    the live title. Matt's link is already this exact build.
-2. 4-1 (0.10.12), REL-41 on release-0.10.12 (freeze 7b9eff36f): CI 49468104602 FAILED 29/31 (two reds, both being fixed: the title
-   word, ENG-CAM39 job 18's test fixture). Then its local set, re-freeze, CI green -> ready for "push" late afternoon, after 0.10.11 merges.
+2. 4-1 (0.10.12), REL-41: FREEZE 2 16c682c73 (the title 'Up out of the mist' + job 18's test); CI 49576203929 running; local set
+   mostly green (REPORTED). Ready for "push" when CI ends green and the page plays are in (early afternoon).
 3. 4-2 (First Glide): DIRECT-42 holds for ENG-WIND job 2 (the bots' leaf press) and ENG-CAM39 job 17 (the resting camera at a gap); then
    its checks once, then REL-42 (must re-prove the live 4-3 and 4-6). Release later today.
 4. On "paint": spec-43a (24 items incl. the knotted ribbon) + World 4's thin shelf art + the soil seam art (every world). Not before.
@@ -190,3 +190,7 @@ Briefs: reference/handoffs/briefs-1215/.
   keeps the thumb on; firsttimer.ts pad() b2 with overDeep + pressed2; the step toy + stepToy.test.ts 15/15 with 3 plants, REPORTED).
   Its touched set is 304 files (threadFixtureStage.ts carries the toy): NOT CUT (the lead); gates to 12:45 PM, a line every 4 chunks.
   PLAN: DIRECT-42 starts when ENG-ROUTE stops (~12:15 PM) on 8a21a3b3f + fdb709ba5, provisional until fdb709ba5 is accepted.
+- 10:29 AM 4-1 FREEZE 2 = 16c682c73 on release-0.10.12 (job 18 merged --no-ff; CHECKED: diff vs eb918b9fa outside reference/ =
+  rescueWait.test.ts only, so the local batches on eb918b9fa stand as ruled); CI candidate 49576203929 on 16c682c73 queued (CHECKED).
+  REPORTED on eb918b9fa: drawcheck 48/48 PASS, build + chunkcheck PASS, build:store PASS, clipcheck PASS (83 known); next registry,
+  lock, test page, five page plays.
