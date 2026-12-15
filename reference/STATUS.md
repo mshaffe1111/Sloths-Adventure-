@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:30 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -365,3 +365,7 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:28 PM DIRECT-44 laid 9c2ca8c47 (REPORTED: lays clean both settings, registrycheck clean, castBots s1-2 every tier 2/2, 0 strands; medians
   ~99-118 s, under the 120 floor). RULED: six small soldiers' decks for the flags; the extra time = NEW BEATS from 4-4's own taught pieces
   in new combinations, each harder, no line longer than L3 (~1,300 px), never plain shimmy or waits. Its message carried a wrong time (told).
+- 5:30 PM LANE LOOK (trigger; branches fetched). The lead LOOKED at ENG-45A 4-52 sideways b-held-wide + 4-54 sideways c-beside-her
+  (797e6a23d, code-drawn net): 4-54 c shows TWO hummingbirds and Pokey over the caught Dot, both before its fix 3f5bb7524 -> the retake
+  with the painted net set must show one Dot, him beside her. DIRECT-44 plan pushed (a0597eea5). DIRECT-43 unit suite running (bc5da5511).
+  REL-42 REPORT pushed (c6f5a8a0d). t-eng-must not pushed yet. Next look re-armed (trig_01FxETPLuCYcVHLHZUgBD9Zp, ~6:01 PM).
