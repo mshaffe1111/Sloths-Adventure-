@@ -70,3 +70,21 @@ the 75 min budget (hard stop 120 min, 4:41 PM; the overrun was told to the lead 
 - ae51d398c: release-0.10.11 e0b7ba89a merged (the lead's call 5:34 PM): 12 conflicts, each merged 3-way against this line's own 3-9
   state (b0b5e3613 + 34f8b6955 + the pick) with none left; outside the W4 line's own files the head equals e0b7ba89a exactly.
 - Found, not mine: tools/validate/validate.test.ts tests 40-43 (route / beats) are red on e0b7ba89a too (outside the touched list).
+
+# ENG-W4 job 2: 4-2's painted feather (started 7:13 PM ET)
+- aa9c544b2: pieces/featherPiece.ts draws the lead's painting (src/assets/w4-42/feather.webp via featherArt.ts) at 64 x 16 world, turned
+  for its two tilts as before; the bossFx gold dart is gone (no switch). Catalog row w4-42#feather; w4.json regenerated.
+  featherArt.test.ts reads what the piece DRAWS (a recording canvas on toy 4-84): RED old `at 0.3 s: no picture drawn (a code shape
+  instead: ellipse, fill)`, GREEN (logs/job2-red.txt, job2-green.txt).
+- 1b7549d6a (the lead's ruling 7:24 PM): a soft warm halo under it, 1.6 x its box, cream 255,226,160, alpha 0.45 -> 0.36 at 0.6 -> 0,
+  baked once, turned with it. Test 2 RED `nothing drawn under the feather`, GREEN (job2-halo-*.txt). The lead's first shape (paler,
+  falling off from the middle) vanished on the mist and ledge in the stills; this one reads clearly on the cliff and ledge, faintly
+  on the pale mist (the feather is darker than the mist there, so it still reads).
+- Code hash 0597afad6 (= 1b7549d6a's code). touched vs ae51d398c, accept form: 3 files, `# tests 19 # pass 19 # fail 0`; the
+  whole-tree readers (inventory, artUse, paintcheck, paintFall, storyNoTwice): `# tests 39 # pass 39 # fail 0`; drawcheck 4-84 alone:
+  `played 2 of 2`, PASS. Note, reported not failed: featherPiece.ts:82 shrunkOver2_5x 0.03/frame (the 256 px picture drawn under 103
+  device px sideways): fine for a 64 x 16 piece (the lead). Lock vs b0b5e3613's record: 97/102, the same five as ae51d398c.
+- Stills, real game, toy 4-84, both ways: pics-job2 (tools/inspect/feathershoot.mjs). Rough spots named, routed by the lead: the
+  sideways let-go behind the HUD's timer board (a level datum: DIRECT-42); Dot's tip card over the narrator's card sideways and over
+  the feather mid-drift upright (card law: ENG-CAM39 job 15); the backdrop's own painted feathers (w4-far's: the halo answers it).
+- A container restart at ~7:30 PM killed job 1's accept-form touched run (logs/touched-ae51d398c...-RESTART-KILLED.txt); repeated.
