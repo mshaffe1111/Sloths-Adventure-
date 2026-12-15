@@ -8,8 +8,8 @@
  *                      out of it, or tucked under the rock lip that juts into it, he is not
  *   4-91 THE WAKE      a far dive that cannot reach his ledge; a feather rides each wake up while he watches; then the first ride: jump
  *                      into the wake as it blows, hold the leaf, and it lifts him to the high ledge. A miss: the soft basin and a vine back up
- *   4-92 LET GO EARLY  the first wake rises past the middle ledge into a second dive's line: let go of the leaf level with the middle
- *                      ledge and drop onto it; ride on and her second dive meets him
+ *   4-92 LET GO EARLY  two dives: her first wake would carry him up through her second line, so as that line is told he lets go of the
+ *                      leaf and drops back into the basin; her second dive's own wake then carries him up to the high ledge
  *   4-93 CROSSWIND     the chimes swing, a gust blows across the column and it leans with the wind: jump in from the upwind side and
  *                      ride the lean up to the far high ledge
  *   4-94 HER GREAT DIVE a screen of spray, the longest wake: he lands above the mist; she pulls up to her spire and is gone for good
@@ -45,18 +45,18 @@ export const WAKE_ROW = {
   period: 9, tell: 1.6, dive: 1, wakeT: 3.8, offset: 3,
 } as const;
 
-/** 4-92: the low path, the basin, the middle ledge right of the column; the first dive down the column, the second across its top */
+/** 4-92: the low path, the basin, the high ledge right of the column; the first dive down the column, the second across its upper part */
 export const LETGO_ROW = {
   width: 3400, spawn: 160, exit: 3000, flag: 2200,
-  low: 1300, mid: 900, basin: 1400,
-  basin0: 1400, basin1: 1660, vineIn: 24, mid1: 3200,
+  low: 1300, high: 450, basin: 1400,
+  basin0: 1400, basin1: 1660, vineIn: 24,
   lineX: 1540, lineTop: 60, lineW: 110,
-  wake0: 1440, wake1: 1620, wakeTop: 560,
-  /** the second dive: from high on the right, down across the column's upper part, where a rider who holds on is carried */
+  wake0: 1440, wake1: 1620, wakeTop: 330,
+  /** the second dive: from high on the right, down across the column's upper part (under the high ledge), where a rider who holds on is
+   *  carried; it dives `twoAfter` s into the first's wake, and its own wake (the same column) carries him up after it */
   two: { from: { x: 2150, y: 40 }, to: { x: 1450, y: 640 }, w: 120 },
-  /** the second dive's dive starts this long into the first's wake (s) */
   twoAfter: 2.0,
-  period: 11, tell: 1.6, dive: 1, wakeT: 4.4, offset: 3,
+  period: 13, tell: 1.6, dive: 1, wakeT: 5.4, offset: 3,
 } as const;
 
 /** 4-93: as the wake toy, with a gust blowing right across the column and the high ledge further right; its chime in the basin */
@@ -126,18 +126,13 @@ export function wakeToyLayout(_setting: Setting): DirectLayout {
 
 export function letGoToyLayout(_setting: Setting): DirectLayout {
   const T = LETGO_ROW;
-  const one: DiveRow = {
-    from: { x: T.lineX, y: T.lineTop }, to: { x: T.lineX, y: T.basin - 40 }, width: T.lineW, ...cycle(T),
-    wake: { x0: T.wake0, x1: T.wake1, top: T.wakeTop, bottom: T.basin, time: T.wakeT },
-  };
-  // (the second dive, on the same cycle, its dive starting `twoAfter` s into the first's wake; its own small wake at its foot)
+  const wake = { x0: T.wake0, x1: T.wake1, top: T.wakeTop, bottom: T.basin, time: T.wakeT };
+  const one: DiveRow = { from: { x: T.lineX, y: T.lineTop }, to: { x: T.lineX, y: T.basin - 40 }, width: T.lineW, ...cycle(T), wake };
+  // (the second dive, on the same cycle, its dive starting `twoAfter` s into the first's wake; its own wake up the same column after it)
   const twoDive = T.offset + T.tell + T.dive + T.twoAfter;
-  const two: DiveRow = {
-    from: T.two.from, to: T.two.to, width: T.two.w, period: T.period, offset: twoDive - T.tell, tell: T.tell, dive: T.dive,
-    wake: { x0: T.wake0, x1: T.wake1, top: T.basin - 260, bottom: T.basin, time: 2 },
-  };
+  const two: DiveRow = { from: T.two.from, to: T.two.to, width: T.two.w, period: T.period, offset: twoDive - T.tell, tell: T.tell, dive: T.dive, wake: { ...wake } };
   return {
-    width: T.width, height: 1700, spawn: { x: T.spawn, floor: T.low }, exit: { x: T.exit, floor: T.mid },
+    width: T.width, height: 1700, spawn: { x: T.spawn, floor: T.low }, exit: { x: T.exit, floor: T.high },
     beats: [
       { name: 'A the low path', x0: 0, x1: T.basin0, floors: [{ x0: 0, x1: T.basin0, y: T.low, style: 'moss_stone' }], says: [{ x: T.spawn + 140, text: LEAF_TEACH, teach: true }] },
       {
@@ -147,7 +142,7 @@ export function letGoToyLayout(_setting: Setting): DirectLayout {
         cascades: [{ x0: T.basin0 + 20, x1: T.basin1, top: 0, floor: T.basin }],
         dives: [one, two],
       },
-      { name: 'C the middle ledge', x0: T.basin1, x1: T.width, floors: [{ x0: T.basin1, x1: T.width, y: T.mid, style: 'moss_stone' }], flags: [{ x: T.flag, floor: T.mid }] },
+      { name: 'C the high ledge', x0: T.basin1, x1: T.width, floors: [{ x0: T.basin1, x1: T.width, y: T.high, style: 'moss_stone' }], flags: [{ x: T.flag, floor: T.high }] },
     ],
   };
 }

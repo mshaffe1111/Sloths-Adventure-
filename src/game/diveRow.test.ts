@@ -217,7 +217,7 @@ test('her clock: tell, dive, wake, quiet, then again; a great dive waits, then g
 // ── 3 let go early ──
 
 for (const s of SETTINGS) {
-  test(`${s}: as her second line is told, letting go of the leaf drops him out of the rising wake, unhurt; held on, it carries him into her line`, (t) => {
+  test(`${s}: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up`, (t) => {
     const T = LETGO_ROW;
     const go = (letGo: boolean) => play(DIVE_LETGO_TOY, s, (r, piece) => {
       let told = NaN;
@@ -226,29 +226,25 @@ for (const s of SETTINGS) {
         // (he lets go once he is up the wake and her second line is told, the mist parting over him)
         release: letGo ? (q) => { const told2 = piece.phase(1).phase === 'tell' && q.p.y < T.basin - 200; if (told2 && Number.isNaN(told)) told = q.p.y; return told2; } : undefined,
         steerOut: () => false,
-        land: (q) => Math.abs(q.p.y - T.basin) < 1 || Math.abs(q.p.y - T.mid) < 1,
+        land: (q) => Math.abs(q.p.y - T.basin) < 1 || Math.abs(q.p.y - T.high) < 1,
       });
-      // (and on until her second dive is over)
-      r.wait(3);
-      return { ...f, told, hits: piece.hits };
+      const dropped = { ...f, told, hits: piece.hits };
+      if (!letGo) return { dropped, up: null };
+      // (down in the basin, in her column: he waits out her second dive, and as its wake blows he jumps and rides it up to the ledge)
+      const up = ride(r, piece, 1, { x: r.p.x, floor: T.basin }, {
+        steerIn: 0,
+        steerOut: (q) => q.p.y < T.high - 40 && q.p.vy >= -20,
+        land: (q) => Math.abs(q.p.y - T.high) < 1 || Math.abs(q.p.y - T.basin) < 1,
+      });
+      return { dropped, up: { ...up, hits: piece.hits } };
     });
     const early = go(true), held = go(false);
-    t.diagnostic(`${s}: let go at feet ${Math.round(early.told)}: landed ${JSON.stringify(early.landed)}, ${early.hits} hits; held on: feet rose to ${Math.round(held.top)}, ${held.hits} hits`);
-    assert.ok(early.told < T.basin - 100, 'he was well up the wake when he let go');
-    assert.ok(early.landed && Math.abs(early.landed.y - T.basin) < 1, 'let go, he drops out of the wake into the basin');
-    assert.equal(early.hits, 0, 'and her second dive never meets him');
-    assert.ok(held.hits >= 1, 'held on, the wake carries him into her second line');
-  });
-  test(`${s}: or level with the middle ledge he steps off the wake onto it`, (t) => {
-    const T = LETGO_ROW;
-    const f = play(DIVE_LETGO_TOY, s, (r, piece) => ride(r, piece, 0, { x: T.basin0 - 20, floor: T.low }, {
-      steerIn: 10,
-      release: (q) => q.p.y < T.mid - 80,
-      steerOut: (q) => q.p.y < T.mid + 10,
-      land: (q) => Math.abs(q.p.y - T.mid) < 1 || Math.abs(q.p.y - T.basin) < 1,
-    }));
-    t.diagnostic(`${s}: landed ${JSON.stringify(f.landed)}`);
-    assert.ok(f.landed && Math.abs(f.landed.y - T.mid) < 1 && f.landed.x > T.basin1, 'he lands on the middle ledge');
+    t.diagnostic(`${s}: let go at feet ${Math.round(early.dropped.told)}: landed ${JSON.stringify(early.dropped.landed)}; second wake landed ${JSON.stringify(early.up?.landed)}, ${early.up?.hits} hits; held on: feet rose to ${Math.round(held.dropped.top)}, ${held.dropped.hits} hits`);
+    assert.ok(early.dropped.told < T.basin - 100, 'he was well up the wake when he let go');
+    assert.ok(early.dropped.landed && Math.abs(early.dropped.landed.y - T.basin) < 1, 'let go, he drops out of the wake into the basin');
+    assert.ok(early.up?.landed && Math.abs(early.up.landed.y - T.high) < 1 && early.up.landed.x > T.basin1, 'her second wake takes him up to the high ledge');
+    assert.equal(early.up?.hits, 0, 'and neither dive ever meets him');
+    assert.ok(held.dropped.hits >= 1, 'held on, the first wake carries him into her second line');
   });
 }
 
