@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -76,8 +76,9 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): art wired; mist band sinks the post feet (MIST_SINK 95, the picture's cloud depth);
   a hung deck keeps a clear rest (option A, 45394bc13, the lead's word); storm sky skips the world's strips (drawcheck PASS all ten).
   Checkpoint (e) on 45394bc13 running. Hard stop 5:40 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art ACCEPTED (lead's accept.ts PASS 38e7b6f0d, 69 files 538/538, lock 102/102).
-  Now ENG-43A-pad: wire the painted pad (f9c366d3c: hf43/cut/pad.webp, sizes 'pad') on t-eng-43a-pad; to 5:15 PM. Then DIRECT-43 builds 4-3.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art ACCEPTED (38e7b6f0d). ENG-43A-pad ACCEPTED (lead's accept.ts PASS f57c53649,
+  10 files 114/114, lock 102/102; looked: feet on the pad top, stalk under its middle). Ruled: the pad dims WITH its bud in shade (one
+  small draw-only commit, 20 min). Then the patience spot's silent `find` (engine piece for 4-3's note), to 5:30 PM.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' (briefs-1215/direct43.txt): plan now on
   t-eng-43a-art bd2691aa0, GO with the base (4-2's freeze + ENG-43A's pad head). STORY IN A BOX: Meeca's note on the leaf + panel
   'bloom.hurry' (P "Not in a hurry. I can do that." / D "Pokey, you were BORN for this.", the lead's words).
@@ -303,3 +304,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:18 PM ENG-WIND job 7: SLOT.level 12 also catches gen2 TEMPLATE stairs (1-1 x4 at 5-8 px so far, 3-1, ...): real walk-off seams, no known-list growth. Ruled (c): the scan's list into job7/SLOTS.md, WIP 151a38a1f, the gen2 fix + ONE 1-1 recalibration AFTER ENG-ROUTE lands (both touch 1-1's seeds and tierBots). ENG-CAM39 job 25: the cause was the falls' surge timing, not the search budget; MOMENTS retries (tools only) accepted as the approach.
 - 3:22 PM DIRECT-43 (a) planned 8 rooms; GO on base t-eng-43a-art 38e7b6f0dd5d (CHECKED: 4-2's release and that branch conflict in 19 files, the squash pattern; REL-43 unions as REL-42 did) + cherry-picks of 4-2's glide line and finds rows. The lead's words: great bud "A Heartbloom! And it's sitting right on the shrine door." (the locked-exit rule beats the design's 'no words'); stage row 'Not in a Hurry' / 'Take your time: the ferns grow for anyone who waits.'; w4_note hint 'Not in a Hurry. Wait by the big rolled leaf. Pink bells!'; the note laid at the leaf, shown once; no keepsake (4-2's); Easy sparkle = carried engine piece; room 7's crumble must re-form or bud r7b is the one answer.
 - 3:24 PM 0.10.12 (4-1) PUBLISHED: main's Publish 49619867974 completed success 3:22 PM; gh-pages 62101dfdd 'Publish a8cc5b7', version.json build 1:50 PM (CHECKED on the branch; the live page itself is blocked by the proxy, NOT seen). Matt told with the link. REL-42 FROZEN 6341276d1 (= M1 + package.json + whatsNew.ts), Candidate run 49638616680. DIRECT-43's Q4 STOP: a patience spot's silent `find` is an engine piece -> ENG-43A after the pad.
+- 3:26 PM ENG-43A-PAD ACCEPTED by the lead's accept.ts (PASS f57c53649: 10 files 114/114, lock 102/102; LOOKED at 4-30 lifting + 4-31 shade). Ruled: the pad takes the bud's shade (one plant, one light). DIRECT-43 told to merge f57c53649 by hash. ENG-WIND scan: 285 new slots on 7 stages at SLOT.level 12 (4-1 86, 4-6 38, 6-8 64, 8-3 52, 5-M 36, 3-1 5, 1-1 4; REPORTED); already ruled (c).
