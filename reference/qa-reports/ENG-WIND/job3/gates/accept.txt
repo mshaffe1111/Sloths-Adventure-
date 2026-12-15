@@ -1,0 +1,3 @@
+accept.ts (t-eng-accept b70dfd33d, run from a scratch copy) at 12:07 PM ET:
+accept: PASS ENG-WIND engine head 422016f6c: touched job3/gates/touched-422016f6c-assembled.txt (57 files, # tests 625 # pass 624 # fail 0); lock job3/gates/lock-422016f6c.txt (lock: 102/102 stages unchanged)
+EXIT 0
