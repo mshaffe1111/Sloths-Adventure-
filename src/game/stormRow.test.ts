@@ -20,6 +20,7 @@ import { inZone, zoneState, type Zone } from './zones.ts';
 import { zoneLine } from './dotTips.ts';
 import { LINES_ROW as T, STORM_ROW as S, STORM_TOY, linesToyLayout, stormToyLayout } from './direct/linesHarness.ts';
 import { setW4ArtForTest } from './w4Art.ts';
+import { GUST_ROW as G, GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { W4_FRAMES } from './w4PropsData.ts';
 import { CHIME_ARM, W4Play, type W4Extras } from './w4Play.ts';
 import { LINE_FIT } from './lineArt.ts';
@@ -107,9 +108,10 @@ for (const dir of [1, -1] as const) {
   });
 }
 
-// (the lead's words, 12-15 3:46 PM: "When the chimes ring, a gust is coming. Hold tight!" where the chime is taught; the old gust line
-//  stays where gusts have no chimes. RED on the base: the storm toy said "Gusts blow on a beat. Watch the leaves.")
-test('Dot\'s line for a gust lane: its chimes\' line where the lane has chimes, the leaves\' line where it has none', () => {
+// (the lead's words, 12-15 3:46 PM: "When the chimes ring, a gust is coming. Hold tight!" where the chime is taught over the soldiers'
+//  lines; 4:12 PM: only there, "Hold tight!" being advice for a line. RED on the base: the storm toy said "Gusts blow on a beat. Watch the
+//  leaves.")
+test('Dot\'s line for a gust lane: its chimes\' line where the lane has chimes over the soldiers\' lines, the leaves\' line elsewhere', () => {
   assert.equal(zoneLine({ kind: 'wind' }, [], () => false, true)?.text, 'When the chimes ring, a gust is coming. Hold tight!');
   assert.equal(zoneLine({ kind: 'wind' }, [], () => false, false)?.text, 'Gusts blow on a beat. Watch the leaves.');
   assert.equal(zoneLine({ kind: 'wind' }, [], () => false)?.text, 'Gusts blow on a beat. Watch the leaves.');
@@ -125,6 +127,34 @@ test('Dot\'s line for a gust lane: its chimes\' line where the lane has chimes, 
     });
     assert.ok(said.includes('When the chimes ring, a gust is coming. Hold tight!'), `${s}: the storm toy's lane says the chimes' line (${JSON.stringify(said)})`);
     assert.ok(!said.includes('Gusts blow on a beat. Watch the leaves.'), `${s}: not the leaves' line`);
+  }
+});
+
+// (the lead, 4:12 PM: a chimed lane with no soldiers' lines, 4-2's tailwind he glides with, keeps "Gusts blow on a beat. Watch the
+//  leaves." byte for byte; the shipped stages 4-2, 4-4, 4-5, 4-8, 4-9 have such lanes, logs/chimed-stages.txt)
+test('a gust lane with chimes but no soldiers\' lines (4-2\'s first gust, its toy) keeps the leaves\' line, byte for byte', () => {
+  for (const s of SETTINGS) {
+    setDifficulty(s);
+    DIRECT_LEVELS[GUST_TOY] = { id: GUST_TOY, layouts: [{ normal: gustToyLayout('normal'), easy: gustToyLayout('easy') }] };
+    try {
+      const said = withFixtureConfig(threadFixtureLevel(GUST_TOY), () => {
+        const r = new RealPlay(GUST_TOY, 1);
+        assert.ok((r.e.currentStage.proto?.w4?.chimes ?? []).length > 0, `${s}: the lane has chimes`);
+        assert.ok(!r.ropes.some((q) => q.look === 'line'), `${s}: and no soldiers' lines`);
+        const out: string[] = [];
+        const e = r.e as unknown as { guide: (t: string, sec: number) => void };
+        const guide = e.guide.bind(e);
+        e.guide = (t: string, sec: number) => { out.push(t); guide(t, sec); };
+        r.stand(G.lane0 - 100, G.floor);
+        for (let i = 0; i < 90; i++) r.frame({});
+        return out;
+      });
+      assert.ok(said.includes('Gusts blow on a beat. Watch the leaves.'), `${s}: the leaves' line (${JSON.stringify(said)})`);
+      assert.ok(!said.includes('When the chimes ring, a gust is coming. Hold tight!'), `${s}: never the chimes' line`);
+    } finally {
+      delete DIRECT_LEVELS[GUST_TOY];
+      setDifficulty('normal');
+    }
   }
 });
 

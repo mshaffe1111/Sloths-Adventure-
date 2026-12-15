@@ -214,7 +214,8 @@ export const ZONE_LINE: Readonly<Record<string, string>> = {
   crumble: 'These tiles crumble!',
   spore: 'Sleepy spores puff out here.',
   wind: 'Gusts blow on a beat. Watch the leaves.',
-  /** a gust lane its chimes teach (W4Extras.chimes on the zone): the lead's words, 12-15 3:46 PM (ENG-44A); a lane with no chimes keeps `wind` */
+  /** a gust lane with chimes that crosses the soldiers' lines (4-4): the lead's words, 12-15 3:46 PM (ENG-44A). "Hold tight!" is advice for a
+   *  LINE (hold still on it through a gust); every other lane, chimes or none (4-2's tailwinds he glides with), keeps `wind` (the lead, 4:12 PM) */
   windChimes: 'When the chimes ring, a gust is coming. Hold tight!',
   geyser: 'Vents erupt on a beat.',
   bolt: 'Lightning strikes where the rods charge.',
@@ -249,7 +250,7 @@ export function zoneLineHushed(z: { kind: string; x0?: number; x1?: number; ligh
   return (k === 'dark' || k === 'darkStill') && !!beadRooms?.some((b) => b.x0 < z.x1! && b.x1 > z.x0!);
 }
 
-/** the zone's line kind: a dark zone whose lights sleep is `darkStill`, a gust lane with chimes (`chimed`) `windChimes`, every other zone its own kind */
+/** the zone's line kind: a dark zone whose lights sleep is `darkStill`, a gust lane with chimes over the soldiers' lines (`chimed`) `windChimes`, every other zone its own kind */
 const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }, chimed = false): string => (z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind === 'wind' && chimed ? 'windChimes' : z.kind);
 
 /**

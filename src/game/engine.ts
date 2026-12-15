@@ -2371,8 +2371,9 @@ export class GameEngine {
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
         // (a zone line is the fallback for a lesson the stage did not teach itself: never after the stage's own teach of it, dotTips zoneLine)
         const zid = this.currentStage.config.id;
-        // (a gust lane its chimes teach says the chimes' line, a lane with none the leaves' line: dotTips ZONE_LINE windChimes)
-        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z);
+        // (a gust lane with chimes that crosses the soldiers' lines says the chimes' line, "Hold tight!" being advice for a line; every other
+        //  lane the leaves' line: dotTips ZONE_LINE windChimes, the lead 12-15 4:12 PM)
+        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z) && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
         const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`), chimed);
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
         if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
