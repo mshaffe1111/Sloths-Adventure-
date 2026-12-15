@@ -19,7 +19,7 @@ import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
-import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, LEAF_BESIDE } from './budArt.ts';
+import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
 import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
@@ -1317,7 +1317,7 @@ const SHRINE_SETTLE = 0.9;
  * A bud (patience.ts) as painted (budArt.ts): its pad (the leaf he stands on, as high as it has lifted), the stalk under a lifted pad down
  * to where it grew, and the bud on it, cross-fading from closed to open as he waits; the great bud standing over the shrine's way, opening
  * the same way; Meeca's broad leaf beside him, rolled, swapping to open with her note on it. Each sways a little about its foot. In
- * shade, one that has not opened is drawn dimmer: it will not open now. The pad is code-drawn: there is no painting of it
+ * shade, one that has not opened is drawn dimmer: it will not open now. Every piece is painted, the pad too (spec-43p)
  */
 export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, shade: boolean, t: number) {
   const u = budOpen(st);
@@ -1328,18 +1328,8 @@ export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: Pati
   const dim = shade && u < 1 ? 0.55 : 1;
   // the stalk under a lifted pad, from where it grew up to the pad's middle
   if (look.stalk && s.y - (y + 12) > 4) drawBudArt(ctx, 'budStalk', cx, s.y + 4, { h: s.y + 4 - (y + 12) });
-  // the pad he rides (a bud that lifts): a broad leaf, code-drawn
-  if (look.at === 'pad') {
-    ctx.save();
-    ctx.fillStyle = '#4d7c0f';
-    ctx.strokeStyle = '#1a2e05';
-    ctx.lineWidth = 3;
-    ctx.beginPath();
-    ctx.ellipse(cx, y + 6, w / 2 + 10, 12, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    ctx.restore();
-  }
+  // the pad he rides (a bud that lifts), painted: over the stalk, under the bud; his feet on its walk line
+  if (look.at === 'pad') drawBudPad(ctx, cx, y, w + 2 * PAD_OVER);
   // the bud itself: closed, cross-fading to open (budFade), its foot on the pad near its far end, at the stand's far end, or beside it
   const x = look.at === 'pad' ? s.x1 - BUD_IN : look.at === 'far' ? s.x1 : s.x1 + LEAF_BESIDE;
   const rot = Math.sin(t * 1.3 + x * 0.01) * look.sway;

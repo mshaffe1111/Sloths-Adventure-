@@ -4,7 +4,10 @@
  *   - 'budClosed' / 'budOpen'      the small bud, one Pokey tall, sitting on its pad near its far end (`BUD_IN`: beside him as he waits on
  *                                  the pad, never a halo behind his head, as its foot at the pad's middle drew it, 12-15 stills), CLOSED,
  *                                  then OPEN as he waits: the two cross-fade as it opens; dimmed in shade (it will not open now)
- *   - 'budStalk'                   the stalk under a lifted pad, from the pad down to where it grew: stretched in y, its foot under the pad
+ *   - 'pad'                        the pad he stands on and rides up (spec-43p): stretched in x to the spot's width + 20, its y kept; his
+ *                                  walk line PAD_WALK under its top; no bob or tilt, it only lifts; over the stalk, under the bud
+ *   - 'budStalk'                   the stalk under a lifted pad, from the pad down to where it grew: stretched in y, its top tucked under
+ *                                  the pad's centre
  *   - 'greatClosed' / 'greatOpen'  the great bud, two Pokeys tall, standing over the shrine's way, cross-fading open; the shrine opens with
  *                                  it, and the bloom gives way to the shrine's light (W4Play.drawOverShrine)
  *   - 'leafClosed' / 'leafOpen'    Meeca's broad leaf beside him, ROLLED on its curled stalk, then OPEN with her folded note tied on it: the
@@ -19,7 +22,7 @@ import { trackAtlas } from './atlasLoader.ts';
 
 const U = (n: string) => new URL(`../assets/w4-43/${n}`, import.meta.url).href;
 
-export type BudPiece = 'budClosed' | 'budOpen' | 'budStalk' | 'greatClosed' | 'greatOpen' | 'leafClosed' | 'leafOpen';
+export type BudPiece = 'budClosed' | 'budOpen' | 'pad' | 'budStalk' | 'greatClosed' | 'greatOpen' | 'leafClosed' | 'leafOpen';
 /**
  * each piece's inventory id (catalog row), its file, its drawn size (world px: half the file's, sizes.json "world"; Pokey stands 89) and
  * its stem's foot (file px from the left: the middle of its lowest row of stem, measured on the cut; the open leaf's stalk is at its far
@@ -28,6 +31,7 @@ export type BudPiece = 'budClosed' | 'budOpen' | 'budStalk' | 'greatClosed' | 'g
 export const BUD_ART: Record<BudPiece, { inv: string; w: number; h: number; file: string; foot: number }> = {
   budClosed: { inv: 'w4-43#bud-closed', w: 96, h: 89, file: 'bud-closed.webp', foot: 101.5 },
   budOpen: { inv: 'w4-43#bud-open', w: 96, h: 83.5, file: 'bud-open.webp', foot: 101.5 },
+  pad: { inv: 'w4-43#pad', w: 150, h: 32.5, file: 'pad.webp', foot: 150 },
   budStalk: { inv: 'w4-43#bud-stalk', w: 44, h: 120, file: 'bud-stalk.webp', foot: 45.5 },
   greatClosed: { inv: 'w4-43#great-closed', w: 126, h: 178, file: 'great-closed.webp', foot: 126 },
   greatOpen: { inv: 'w4-43#great-open', w: 179, h: 177, file: 'great-open.webp', foot: 182 },
@@ -41,6 +45,10 @@ export const BUD_URLS: readonly string[] = (Object.keys(BUD_ART) as BudPiece[]).
 export const LEAF_BESIDE = 40;
 /** how far in from its pad's far end (x1, the face it lifts him up) the small bud's foot stands (world px): beside him, not behind him */
 export const BUD_IN = 10;
+/** his walk line on the pad, under the pad's top edge (world px: the painted top's middle; its catalog row's walk_y is 2x this) */
+export const PAD_WALK = 12;
+/** the pad runs this far past each end of its spot (world px): it is drawn the spot's width + 2 PAD_OVER wide */
+export const PAD_OVER = 10;
 
 /**
  * a spot's look: its closed and open pictures, where it stands, how far it sways (radians, about its foot), and how the two pictures
@@ -110,5 +118,15 @@ export function drawBudArt(ctx: CanvasRenderingContext2D, k: BudPiece, x: number
   if (o.rot) ctx.rotate(o.rot);
   ctx.drawImage(pics[k]!, -a.foot / 2, -h, a.w, h);
   ctx.restore();
+  return true;
+}
+
+/**
+ * Draw the pad he stands on, its middle at x and his walk line on `walkY`: stretched in x to `width` (the spot's width + 2 PAD_OVER), its
+ * height kept. False (nothing drawn) until its picture has loaded
+ */
+export function drawBudPad(ctx: CanvasRenderingContext2D, x: number, walkY: number, width: number): boolean {
+  if (!budArtReady('pad')) return false;
+  ctx.drawImage(pics.pad!, x - width / 2, walkY - PAD_WALK, width, BUD_ART.pad.h);
   return true;
 }
