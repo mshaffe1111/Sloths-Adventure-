@@ -92,16 +92,21 @@ export const X = {
   padB: 12410, shelfB: 12960, edgeA: 13260,
   /** 7: the crumbling shelf; bud r7b's pad (against the far face) */
   crumble: [14760, 14920] as const, far7: 14920 + CRUMBLE_GAP,
-  /** 8: the exit */
-  exit: 18060, width: 18360,
+  /** 8: the finale, the idea asked for in full (the lead's bar 12-15: 2:20 on the quickest runs): the mist's stand at the floor's end
+   *  (`edge8`), its three hidden ledges, the landing with the frond's stand at its end (`land8`), the frond's far floor (`far8`), the exit */
+  edge8: 16700, land8: [17800, 18100] as const, far8: 18800,
+  exit: 20700, width: 21000,
 } as const;
 /** the mist's hidden ledges [x0, x1, y]: five, 220 wide, 110 apart (the 4-32 toy's short hops: a jump he makes from memory, never a long
  *  one), with one turn up (the middle two 70 higher), the whole span 1760 (over any leaf crossing) */
 const HIDDEN: ReadonlyArray<readonly [number, number, number]> = [[8810, 9030, U], [9140, 9360, U], [9470, 9690, U - 70], [9800, 10020, U - 70], [10130, 10350, U]];
 export const MIST_LEDGES = HIDDEN;
+/** the finale's mist ledges: three, as the first room's spacing */
+const HIDDEN8: ReadonlyArray<readonly [number, number, number]> = [[16810, 17030, U], [17140, 17360, U], [17470, 17690, U]];
 
 /** fills (s of stillness): Normal; Easy is faster (never harder in any number) */
-const FILL = { frond: { normal: 3, easy: 2 }, bud: { normal: 2.5, easy: 1.5 }, great: { normal: 3, easy: 2 } } as const;
+/** (the last top-up to the 2:00 floor, the lead's 12-15 5:58 PM: Normal +1 s, Easy +0.5 s on every spot; the length is the beats') */
+const FILL = { frond: { normal: 4, easy: 2.5 }, bud: { normal: 3.5, easy: 2 }, great: { normal: 4, easy: 2.5 } } as const;
 
 /**
  * THE PETALS: twos and threes on the floors, 170 apart, clear of every stand, flag, heart and panel; the order room's three on B's shelf
@@ -115,7 +120,7 @@ export const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [10620, 1, U], [11380, 2, U],
   [12580, 3, HIGH], [13010, 1, U],
   [14160, 2, U], [15240, 2, M],
-  [16060, 3, U], [16660, 3, U], [17260, 2, U],
+  [16060, 3, U], [18900, 3, U], [19700, 2, U],
 ];
 
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
@@ -132,7 +137,7 @@ function layout(s: Setting): DirectLayout {
     r5: [f(11760, U)],
     r6: easy ? [f(12260, U)] : [],
     r7: [f(14010, U)],
-    r8: [f(15810, U), ...(easy ? [f(17710, U)] : [])],
+    r8: [f(15810, U), f(17830, U), ...(easy ? [f(20300, U)] : [])],
   };
   const hearts = (q: Spot[], always = false) => (easy || always ? q.map((h) => ({ x: h.x + 80, floor: h.floor })) : []);
   const spot = (r: PatienceRow): PatienceRow => r;
@@ -216,9 +221,18 @@ function layout(s: Setting): DirectLayout {
       flags: flags.r7, hearts: hearts(flags.r7),
     },
     {
-      name: '8 the exit', x0: far7, x1: X.width,
-      floors: [ground(far7, X.width, U)],
-      patience: [spot({ id: 'great', kind: 'bud', exit: true, x0: X.exit - 130, x1: X.exit - 20, floor: U, fill: fill('great'), say: LINES_43.shut })],
+      name: '8 the finale and the exit', x0: far7, x1: X.width,
+      floors: [ground(far7, X.edge8, U), ground(X.land8[0], X.land8[1], U), ground(X.far8, X.width, U)],
+      // (a slip from the mist or the frond: soft water, back on that spot's own stand)
+      softWater: [{ x0: X.edge8, x1: X.land8[0], back: f(X.edge8 - STAND / 2, U) }, { x0: X.land8[1], x1: X.far8, back: f(X.land8[1] - STAND / 2, U) }],
+      patience: [
+        spot({
+          id: 'r8m', kind: 'mist', x0: X.edge8 - STAND, x1: X.edge8, floor: U, fill: fill('bud'), hides: HIDDEN8.map(([x0, x1, y]) => ({ x0, x1, y })),
+          area: { top: U - 220, bottom: U + CATCH, x0: X.edge8 - 200, x1: X.land8[0] + 150 }, view: { x: (X.edge8 + X.land8[0]) / 2, y: U - 60 },
+        }),
+        spot({ id: 'r8f', kind: 'frond', x0: X.land8[1] - STAND, x1: X.land8[1], floor: U, fill: fill('frond'), span: X.far8 - X.land8[1] }),
+        spot({ id: 'great', kind: 'bud', exit: true, x0: X.exit - 130, x1: X.exit - 20, floor: U, fill: fill('great'), say: LINES_43.shut }),
+      ],
       flags: flags.r8, hearts: hearts(flags.r8),
     },
   ];
