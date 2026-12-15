@@ -127,10 +127,19 @@ for (const s of SETTINGS) {
         // (press so he reaches B in the middle of the phase: the hop takes about half a second)
         waitFor(r, w, when === 'calm' ? 'calm' : 'warn');
         if (when === 'jerk') for (let i = 0; i < Math.round(30 * (w.warn - 0.2)); i++) r.frame({});
-        r.frame({ right: true, press: true, jump: true });
-        let caught = false;
-        for (let i = 0; i < 40 && !caught; i++) { r.frame({ right: true }); caught = !!r.p.hanging && r.e.ropeId === B.id; }
-        assert.equal(caught, when === 'calm', `${when}: caught ${caught}`);
+        // (a grab is heard: the catch's own sound; during the jerk there is none, not even for a frame)
+        const was = sound.playVineGrab;
+        let grabs = 0;
+        sound.playVineGrab = () => { grabs++; };
+        try {
+          r.frame({ right: true, press: true, jump: true });
+          let caught = false;
+          for (let i = 0; i < 40 && !caught; i++) { r.frame({ right: true }); caught = !!r.p.hanging && r.e.ropeId === B.id; }
+          assert.equal(caught, when === 'calm', `${when}: caught ${caught}`);
+          assert.equal(grabs, when === 'calm' ? 1 : 0, `${when}: grabs ${grabs}`);
+        } finally {
+          sound.playVineGrab = was;
+        }
       });
     }
   });
