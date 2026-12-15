@@ -1,6 +1,6 @@
 # ENG-CAM39 job 20: the boulder drawn off its box: NO FAULT, my measuring error
 
-Branch t-eng-wall43, base c80536218. Started on the lead's 11:15 AM ET message (this machine's clock read 11:10 AM); stopped at the cause 11:12 AM ET by that clock. No code changed.
+Branch t-eng-wall43, base c80536218. Started on the lead's job 20 message (this machine's clock read 11:10 AM); stopped at the cause 11:12 AM ET. No code changed.
 
 ## What happened
 In job 19 I reported the 4-3 boulder as drawn ~150 world px left of its box (box 10325..10421, drawn ~10175..10341). That was wrong.
