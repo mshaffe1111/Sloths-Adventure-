@@ -1,0 +1,37 @@
+# ENG-ROUTE job 2: the two moves the base route drew on 3-1 roll 66379 (finishProbe.test 212's seed 3), flown on that stage, 12:14 PM ET
+normal: ledge 77 (928-1108 @2492), target 19 (979-1172 @2612); 84 flights
+  right hold: TARGET: 2
+  right hold: piece 81: 10
+  right hold: stays up: 2
+  right tap: piece 81: 14
+  right none: piece 81: 14
+  left hold: piece 17: 14
+  left tap: piece 17: 14
+  left none: piece 17: 14
+  landed on the target UNDER the ledge (x 979-1108, his footing either side): 0
+normal: ledge 99 (577-757 @6603), target 51 (558-918 @6777); 84 flights
+  right hold: stays up: 14
+  right tap: stays up: 14
+  right none: stays up: 14
+  left hold: piece 52: 14
+  left tap: piece 52: 14
+  left none: piece 52: 14
+  landed on the target UNDER the ledge (x 577-757, his footing either side): 0
+easy: ledge 77 (928-1108 @2492), target 19 (979-1172 @2612); 84 flights
+  right hold: piece 81: 1
+  right hold: piece 78: 13
+  right tap: piece 81: 14
+  right none: piece 81: 14
+  left hold: piece 17: 14
+  left tap: piece 17: 14
+  left none: piece 17: 14
+  landed on the target UNDER the ledge (x 979-1108, his footing either side): 0
+easy: ledge 99 (577-757 @6603), target 51 (558-918 @6777); 84 flights
+  right hold: stays up: 14
+  right tap: stays up: 14
+  right none: stays up: 14
+  left hold: piece 52: 14
+  left tap: piece 52: 14
+  left none: piece 52: 14
+  landed on the target UNDER the ledge (x 577-757, his footing either side): 0
+EXIT 0

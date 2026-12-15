@@ -1,0 +1,39 @@
+# ENG-ROUTE job 2: the two moves the base route drew on 3-1 roll 2 (libstage.test 308's seed), flown on that stage, 12:14 PM ET
+normal: ledge 82 (928-1108 @2539), target 19 (987-1182 @2661); 84 flights
+  right hold: TARGET: 3
+  right hold: piece 86: 9
+  right hold: stays up: 2
+  right tap: piece 86: 13
+  right tap: TARGET: 1
+  right none: piece 86: 14
+  left hold: piece 17: 14
+  left tap: piece 17: 14
+  left none: piece 17: 14
+  landed on the target UNDER the ledge (x 987-1108, his footing either side): 0
+normal: ledge 104 (581-761 @6663), target 51 (583-925 @6837); 84 flights
+  right hold: stays up: 14
+  right tap: stays up: 14
+  right none: stays up: 14
+  left hold: piece 52: 14
+  left tap: piece 52: 14
+  left none: piece 52: 14
+  landed on the target UNDER the ledge (x 583-761, his footing either side): 0
+easy: ledge 82 (928-1108 @2539), target 19 (987-1182 @2661); 84 flights
+  right hold: piece 86: 1
+  right hold: piece 83: 13
+  right tap: piece 86: 13
+  right tap: TARGET: 1
+  right none: piece 86: 14
+  left hold: piece 17: 14
+  left tap: piece 17: 14
+  left none: piece 17: 14
+  landed on the target UNDER the ledge (x 987-1108, his footing either side): 0
+easy: ledge 104 (581-761 @6663), target 51 (583-925 @6837); 84 flights
+  right hold: stays up: 14
+  right tap: stays up: 14
+  right none: stays up: 14
+  left hold: piece 52: 14
+  left tap: piece 52: 14
+  left none: piece 52: 14
+  landed on the target UNDER the ledge (x 583-761, his footing either side): 0
+EXIT 0

@@ -1,0 +1,22 @@
+TAP version 13
+# SCRATCH: seed 1 lays cleanly
+# SCRATCH: seed 2 lays cleanly
+# SCRATCH: seed 3 does not lay cleanly: skipped
+# SCRATCH: seed 4 lays cleanly
+# SCRATCH: FOUND seed 4
+# Subtest: RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name
+ok 1 - RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose first closed floor has a hurt bed under it, found by that property: refused by name
+  ---
+  duration_ms: 155212.122219
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 156695.998737
+EXIT 0
