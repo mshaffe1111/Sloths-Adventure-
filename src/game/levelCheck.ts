@@ -7,6 +7,7 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
+import { netJoins } from './net.ts';
 import { goalCountsPetals } from './goals.ts';
 import { withSetting } from './settingDials.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -986,6 +987,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
         for (const [id, lines] of heldCached(v, 1, landingPack(v, plats), waterY, allowDouble)) if (lines >= 6) link(vid(v), `p${id}`);
       }
     }
+
+    // 3c. climbable nets (net.ts netJoins): a net joins every ledge he can take it from to every ledge he can leave it onto
+    for (const [a, b] of netJoins(stage.nets ?? [], plats)) link(pid(a), pid(b));
 
     // 3b. shimmy ropes: a rope joins the two ledges it hangs over, but only counts where EVERY player has the skill (a stage
     // entered before that may have ropes as extras, and must be finishable without them)

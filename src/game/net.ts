@@ -155,3 +155,42 @@ export function netVault<P extends { x: number; y: number; width: number; broken
   }
   return best;
 }
+
+/**
+ * the ledges a net joins, for the level check (levelCheck.ts 3c) and the bots' route: from a ledge he can take the net from (its top
+ * between his hands' reach and the net's bottom, beside or under the net) he can reach every ledge he can leave a net of the same group
+ * onto: up at its top (the vault, netVault's reach) or down at its foot. Nets hung side by side are one group (he climbs across).
+ * A net still tied up (`off`) counts as the net it will be: a knot unties it in play (w4Kit.ts DotKnot), and the bots prove that.
+ * Pairs [from, to], each way it goes.
+ */
+export function netJoins<P extends { x: number; y: number; width: number; broken?: boolean }>(nets: readonly Net[], plats: readonly P[]): Array<[P, P]> {
+  // (the groups: nets whose sides meet)
+  const group = nets.map((_, i) => i);
+  const root = (i: number): number => (group[i] === i ? i : (group[i] = root(group[i])));
+  nets.forEach((a, i) => nets.forEach((b, j) => {
+    if (j <= i) return;
+    const meet = Math.abs(a.x1 - b.x0) <= 4 || Math.abs(b.x1 - a.x0) <= 4 || (a.x0 < b.x1 && b.x0 < a.x1);
+    const rows = a.top < b.bottom - NET.hands && b.top < a.bottom - NET.hands;
+    if (meet && rows) group[root(i)] = root(j);
+  }));
+  const out: Array<[P, P]> = [];
+  const groups = new Map<number, Net[]>();
+  nets.forEach((n, i) => groups.set(root(i), [...(groups.get(root(i)) ?? []), n]));
+  for (const g of groups.values()) {
+    const from = new Set<P>();
+    const to = new Set<P>();
+    for (const n of g) {
+      for (const p of plats) {
+        if (p.broken) continue;
+        const near = (pad: number) => p.x + p.width > n.x0 - pad && p.x < n.x1 + pad;
+        // take it: standing there, his hands inside the net
+        if (near(NET.grabSide) && p.y >= n.top + NET.hands && p.y <= n.bottom + 2) from.add(p);
+        // leave it: the vault at its top, or down at its foot
+        if (near(44) && p.y >= n.top - 24 && p.y <= n.top + NET.hands + 12) to.add(p);
+        if (near(0) && Math.abs(p.y - n.bottom) <= 12) to.add(p);
+      }
+    }
+    for (const a of from) for (const b of to) if (a !== b) out.push([a, b]);
+  }
+  return out;
+}
