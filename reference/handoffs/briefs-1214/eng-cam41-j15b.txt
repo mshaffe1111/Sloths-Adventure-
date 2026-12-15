@@ -1,0 +1,19 @@
+ENG-CAM39 job 15b: a breath before Dot's tip comes back. Owner ENG-CAM39 (Opus 5.5 high). One page.
+
+Goal. Job 15 (9c482c0cc, ACCEPTED by the lead's accept.ts: 516/515/0, lock 102/102) hides Dot's tip at once while a story panel is
+up and shows it again 2-72 ms after the panel closes. That reads as a jump. After the panel closes, her card waits a short breath,
+then comes back with its own fade (dotGuide.css, the 0.3 s fade it already has), never a snap. Pick the breath from a timing the
+game already uses for a card change; name it in the report. No new switch, no new setting.
+
+Ruled, not to change: (1) the tip waits whenever a panel is up, even with a free corner (play is held; a tip there is noise). KEEP.
+
+Base 9c482c0cc on t-eng-cam41 (yours). Code on top of it.
+Bar.
+- RED on 9c482c0cc, then GREEN: a test on the real engine (dotStoryPanel.test.ts is the place) that the card is not back within the
+  breath of the panel closing and is back, whole, after breath + fade. m15back.mjs on 4-84 both ways: the times it now reads.
+- A plant (breath set to 0) turns it red; reverted.
+- drawcheck 4-84 upright and sideways (the card layer changed in job 15 and 15b), EXIT 0.
+- tsc 0; the touched set chunked, each chunk to its own log; lock vs 9c482c0cc's record 102/102. df -h before long runs; 2 worktrees.
+- Pictures: the panel close on 4-84 sideways, frames at 0, breath/2, breath, breath+fade. The lead looks at them.
+Budget 30 min, stop 1 h. Then report the code head for accept --base 9c482c0cc and stop: your lane goes to the next job.
+Not yours: 4-2's level (DIRECT-42 merges 9c482c0cc now and your 15b head at its final), the route checker, the art.
