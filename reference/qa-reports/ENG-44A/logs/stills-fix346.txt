@@ -1,0 +1,2 @@
+BUILT upright {"stage":"4-70","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-fix346/4-70-normal-teach-upright.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
