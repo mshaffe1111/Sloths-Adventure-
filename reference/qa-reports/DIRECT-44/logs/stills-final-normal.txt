@@ -1,4 +1,4 @@
-BUILT upright {"stage":"4-4","easy":false,"roots":25,"animals":0,"width":20420}
+BUILT upright {"stage":"4-4","easy":false,"roots":26,"animals":0,"width":21070}
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-01-works-upright.jpg {"x":760,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-02-catch-upright.jpg {"x":1020,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-03-white-upright.jpg {"x":1700,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
@@ -19,13 +19,13 @@ shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-11-broken-upright.jp
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-12-broken-gust-upright.jpg {"x":9330,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-13-swinghorn-upright.jpg {"x":11570,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 14-behind phase chime yes
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-14-behind-upright.jpg {"x":12920,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-15-twohorns-upright.jpg {"x":14520,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-16-master-upright.jpg {"x":17380,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-14-behind-upright.jpg {"x":13240,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-15-twohorns-upright.jpg {"x":14840,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-16-master-upright.jpg {"x":18030,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 17-master-chime phase chime yes
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-17-master-chime-upright.jpg {"x":18580,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-18-cliff-upright.jpg {"x":19440,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
-BUILT sideways {"stage":"4-4","easy":false,"roots":25,"animals":0,"width":20420}
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-17-master-chime-upright.jpg {"x":19230,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-18-cliff-upright.jpg {"x":20090,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-4","easy":false,"roots":26,"animals":0,"width":21070}
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-01-works-sideways.jpg {"x":760,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-02-catch-sideways.jpg {"x":1020,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-03-white-sideways.jpg {"x":1700,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
@@ -46,9 +46,9 @@ shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-11-broken-sideways.j
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-12-broken-gust-sideways.jpg {"x":9330,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-13-swinghorn-sideways.jpg {"x":11570,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 14-behind phase chime yes
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-14-behind-sideways.jpg {"x":12920,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-15-twohorns-sideways.jpg {"x":14520,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-16-master-sideways.jpg {"x":17380,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-14-behind-sideways.jpg {"x":13240,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-15-twohorns-sideways.jpg {"x":14840,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-16-master-sideways.jpg {"x":18030,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 17-master-chime phase chime yes
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-17-master-chime-sideways.jpg {"x":18580,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
-shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-18-cliff-sideways.jpg {"x":19440,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-17-master-chime-sideways.jpg {"x":19230,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-18-cliff-sideways.jpg {"x":20090,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 

@@ -1,14 +1,42 @@
 # DIRECT-44: 4-4 "Both Hands", the whole level as data. Branch t-direct-44, base 3d07379e74898c71ac44899d49bccab1a75a75f7 (t-eng-44a)
 
-**NEXT STEP (if I stop):** castBots 1-40 both settings on the head (logs/castbots-1-40.txt) is the open bar: rescues remain, traced to
-(1) a held double jump off the line before a broken line rising over it (data, eased: the second broken line 480) and (2) the bot walking
-off a soldiers' deck after a respawn on it (a bot fault, P6, reported to the lead 6:31 PM; not mine to fix). After the lead's answer:
-the lock vs the base (`npx tsx tools/engine/lockall.ts --layouts 16 --check <base record>`, the base record made at 3d07379e7 by
-`--out`), the lines trace (`bash reference/qa-reports/DIRECT-44/trace/traces44.sh <logdir> <port>`), the final stills
-(`tools/shoot44.mjs`, spots in this page's Stills), the unit suite on the head (logs/unit-head.txt).
+**STOPPED by the lead's ruling (A), 6:43 PM: push and report.** Head: see the last commit on t-direct-44. NEXT STEP: when the engine
+line's fix for the deck walk-off lands (ENG-44A: a linePlan step, "on a hung deck under a line, jump up"), merge it here and re-run
+`npx tsx tools/inspect/castBots.ts --stage 4-4 --seeds 1-40 --setting both --par 3` once (logs/castbots-1-40.txt). Not run on the last
+head: the lines trace (`bash reference/qa-reports/DIRECT-44/trace/traces44.sh <logdir> <port>`, stopped when the layout changed at 6:09 PM)
+and the real-page plays on it (the two at 5990c0510 are below).
 
-Start 5:16 PM (brief read), GO 5:26 PM. Times from `TZ=America/New_York date` (two of my messages carried hand-typed times, 6:31 and
-6:58 PM, sent before 5:47 PM: corrected to the lead at 5:47 PM).
+Start 5:16 PM (brief read), GO 5:26 PM, stopped 6:43 PM, report 6:50 PM (all from `TZ=America/New_York date`). About 1 h 35 m. Cost:
+$25.17 (get_session, 6:50 PM). Two of my messages carried hand-typed times (6:31 and 6:58 PM, sent before 5:47 PM) and one more
+said 6:31 PM when date said about 6:27 PM: each corrected to the lead.
+
+## The bar, counts lines copied from the logs
+| check | head | counts line | log |
+|---|---|---|---|
+| castBots 1-40, both settings | db6baaa8f | kid N 39/40 179.8 s; kid E 40/40 164.9; adult N 40/40 179.8; adult E 40/40 166.2; child N 39/40 185; child E 38/40 178.7; middle N 37/40 173.5; middle E 40/40 176.9; expert N 39/40 154.7. 352/360, 8 rescues, 0 runs under 145 s | logs/castbots-1-40.txt, .jsonl |
+| directLevel44.test.ts | db6baaa8f | `# pass 9 # fail 0` | (run at each commit) |
+| plant: the chimes' teach row removed | c0a22224b + tree | `# pass 7 # fail 2`, restored `# pass 9` | logs/plant-chime-teach.txt |
+| named: rollGuard, groundwork, thread, storyNoTwice, w4Runtime, easyMode, levels, directLevel44 | c0a22224b tree | `# pass 106 # fail 2` (the two levels.test reds then fixed: levels.test `# pass 14 # fail 0`) | logs/named.txt |
+| unit suite (whole) | c0a22224b | see logs/unit-head.txt (running at 6:50 PM: 1,832 tests, 0 not ok) | logs/unit-head.txt |
+| coveragecheck / knowncheck / registrycheck | 5990c0510 | `coveragecheck: PASS` / `PASS` / `a hand-made level, its sheets registered` | logs/ |
+| paintcheck 4-4 | 2cc1beba2 | `paintcheck: PASS ... 32 builds of 1 stages` | logs/paintcheck.txt |
+| drawcheck 4-4 alone, both ways | 2cc1beba2 | `PASS (72 s)`, `played 2 of 2` | logs/drawcheck.txt |
+| seedlist --check | - | `seedlist: no listed stage "4-4"` (a direct level has no seed list) | logs/seedlist-check.txt |
+| lock vs the base 3d07379e7 (base recorded 3264 builds of 102 stages) | db6baaa8f tree | see logs/lock-head.txt | logs/lock-head.txt |
+| real page, adult N upright / kid E sideways (fresh save) | 5990c0510 | both `"end":"shrine"`, `"lost":[]`, `"rescues":0`, `"pageErrors":0`; every laid line on Dot's card: ropes x738, chimes (the kit's) x6116, horn x9822, story x11194 (adult) | logs/page-*.txt, page/ |
+| stills, final, 18 beats x upright/sideways x Normal/Easy | db6baaa8f | 72 shots, `EXIT 0` both | stills-final/, sheets sheet-*-*.jpg |
+
+## The 8 rescues (castBots 1-40 on db6baaa8f), by cause
+- THE DECK WALK-OFF (6 of 8: child N s29, middle N s13/s26/s37, expert N s8, child E s8): after a respawn on a soldiers' hung deck the bot
+  walks off its end ("no jump, ground 12613,720 -> LIFE LOST", logs/traces/expert-normal-s9-c0a22224b.txt), again until game over; the
+  restart at the first flag reads as "fell back down from here 8 times" at the far cliff. Engine line (ENG-44A, linePlan), the lead 6:43 PM.
+- kid N s3, the master's swing (logs/traces/kid-normal-s3-db6baaa8f.txt): `165.03 single from 18040,640 -> 18135,562 ok` (caught the
+  hanging line), then `168.17 single from 18085,546 -> 17814,651 ok`: let go swinging BACK onto the short line, and went on west along
+  the lines (17482, 16952) until the rescue. The same backward let-go as kid E s10 earlier (logs/traces/kid-easy-s10-swing-frames.txt,
+  `meant {"left":true,"jump":true}` on the swing).
+- child E s37, the first broken gap on Easy (logs/traces/child-easy-s37-db6baaa8f.txt): `75.87 double from 8940,640 -> 9578,777 ok`
+  (over L10 onto Easy's catch line under the gap), `80.27 single from 9840,770 -> LIFE LOST` (off the catch line's far end), then from
+  the rest deck it went back WEST (8209, 7942, 7421, 6222) until the rescue.
 
 ## What the level is (src/game/direct/level44.ts)
 No ground but the works' ledge and the far cliff; every rest is a soldiers' deck hung under a line. Beats in order:
@@ -32,8 +60,8 @@ storyNoTwice (panel pin + 'hands.rest'). Not touched, named: w4Stage44.test.ts b
 green; stageClue.ts '4-4' ("The Wind Lane") shows on the clear card; pokeyJournal '4-4' (chimes) reads true still.
 
 ## Lock movers (the lead asked for a list)
-skills.ts glide from 4-2 moves the generated stages that may now lean on the leaf: expected 4-3 and 4-6 (the lock vs the base is not yet
-run on the head: see NEXT STEP).
+From logs/lock-head.txt (base record at 3d07379e7, 16 layouts x both settings): see the stage list there. 4-4 moves (the level itself);
+skills.ts glide from 4-2 may move the generated stages after 4-2 that lean on the leaf (4-3, 4-6 expected).
 
 ## Rough, named (the lead's rulings at 5:50 PM / 5:54 PM)
 - Upright at a broken end the far line's post sits at the screen's edge (the piece's least gap 300-310 vs ~308 px ahead): carried by the lead
@@ -45,6 +73,17 @@ run on the head: see NEXT STEP).
 - The rest panel plays only if he stands on the rest deck: hanging on the line over it his feet are 80 px over the deck (PANEL.feet 60);
   a player who shimmies on skips it. Not fixable in data (HUNG.room 150).
 - Left out (the lead's rulings): Dot landing on each chime post (no piece); holding the last line a beat too long (no piece).
+- FOUND, not mine: on the first chimes Dot says two different chime lines: the laid teach ("When the chimes ring, a gust is coming. Hold
+  tight!") and then the kit's own w4Play tip ("Chimes! Wind's coming.", w4.chime): stills-final/4-4-normal-07-gust-upright.jpg; the real
+  page at 5990c0510 showed the same pair (x6116 and x7110).
+- Upright, the two horns beat's second winch line and the master's swing sit at the screen's right edge from the line before (stills
+  15, 16); sideways every catch and its chime show in one frame.
+- The Easy catch line under a broken gap leads only back (by design: Easy never skips the gust); a hop off its far end is a life (child E s37).
+
+## Polish check (I looked at every final still, stills-final/sheet-*.jpg)
+Storm sky, painted lines and posts, hung decks under their lines, chimes on posts, the hanging lines on pulleys read as the soldiers'
+works over the white; Dot's first card is tapped away after the arrival still; the rest deck's panel card shows (10-rest); the far cliff
+with the shrine (18-cliff). Rough spots: listed under "Rough, named" above.
 
 ## Learned
 - A bot run's 'fell back down from here 8 times' at the end of a level is the restart after game over: look for the lives first.
