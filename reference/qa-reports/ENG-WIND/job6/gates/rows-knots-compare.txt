@@ -1,0 +1,44 @@
+4-2: base | head, per tier seeds 1-6: shrine/out of time/other, time median, rescues total, lives total
+  kid normal     6/0/0, 148 s, r0, l0           | 6/0/0, 148 s, r0, l0           | runs moved 0/6
+  kid easy       6/0/0, 148 s, r0, l0           | 6/0/0, 148 s, r0, l0           | runs moved 0/6
+  adult normal   6/0/0, 144 s, r0, l0           | 6/0/0, 144 s, r0, l0           | runs moved 0/6
+  adult easy     6/0/0, 144 s, r0, l0           | 6/0/0, 144 s, r0, l0           | runs moved 0/6
+  child normal   6/0/0, 381 s, r0, l0           | 6/0/0, 381 s, r0, l0           | runs moved 0/6
+  child easy     6/0/0, 268 s, r0, l0           | 6/0/0, 268 s, r0, l0           | runs moved 0/6
+  middle normal  6/0/0, 198 s, r0, l0           | 6/0/0, 198 s, r0, l0           | runs moved 0/6
+  middle easy    6/0/0, 182 s, r0, l0           | 6/0/0, 182 s, r0, l0           | runs moved 0/6
+  expert normal  6/0/0, 168 s, r0, l0           | 6/0/0, 168 s, r0, l0           | runs moved 0/6
+  runs moved: 0 of 54; others ending elsewhere than the shrine: base [] head []
+4-4: base | head, per tier seeds 1-6: shrine/out of time/other, time median, rescues total, lives total
+  kid normal     6/0/0, 232 s, r35, l149        | 6/0/0, 232 s, r35, l149        | runs moved 0/6
+  kid easy       6/0/0, 219 s, r23, l110        | 6/0/0, 219 s, r23, l110        | runs moved 0/6
+  adult normal   6/0/0, 210 s, r31, l120        | 6/0/0, 210 s, r31, l120        | runs moved 0/6
+  adult easy     6/0/0, 210 s, r22, l98         | 6/0/0, 210 s, r22, l98         | runs moved 0/6
+  child normal   6/0/0, 540 s, r11, l175        | 6/0/0, 540 s, r11, l175        | runs moved 0/6
+  child easy     6/0/0, 372 s, r6, l112         | 6/0/0, 372 s, r6, l112         | runs moved 0/6
+  middle normal  6/0/0, 414 s, r16, l199        | 6/0/0, 414 s, r16, l199        | runs moved 0/6
+  middle easy    6/0/0, 310 s, r16, l165        | 6/0/0, 310 s, r16, l165        | runs moved 0/6
+  expert normal  6/0/0, 368 s, r22, l238        | 6/0/0, 368 s, r22, l238        | runs moved 0/6
+  runs moved: 0 of 54; others ending elsewhere than the shrine: base [] head []
+4-5: base | head, per tier seeds 1-6: shrine/out of time/other, time median, rescues total, lives total
+  kid normal     6/0/0, 187 s, r1, l17          | 6/0/0, 187 s, r1, l17          | runs moved 0/6
+  kid easy       6/0/0, 186 s, r0, l18          | 6/0/0, 186 s, r0, l18          | runs moved 0/6
+  adult normal   6/0/0, 180 s, r0, l12          | 6/0/0, 180 s, r0, l12          | runs moved 0/6
+  adult easy     6/0/0, 184 s, r0, l19          | 6/0/0, 184 s, r0, l19          | runs moved 0/6
+  child normal   6/0/0, 460 s, r0, l10          | 6/0/0, 460 s, r0, l10          | runs moved 0/6
+  child easy     6/0/0, 316 s, r0, l4           | 6/0/0, 316 s, r0, l4           | runs moved 0/6
+  middle normal  6/0/0, 240 s, r0, l1           | 6/0/0, 240 s, r0, l1           | runs moved 0/6
+  middle easy    6/0/0, 228 s, r0, l2           | 6/0/0, 228 s, r0, l2           | runs moved 0/6
+  expert normal  6/0/0, 206 s, r0, l6           | 6/0/0, 206 s, r0, l6           | runs moved 0/6
+  runs moved: 0 of 54; others ending elsewhere than the shrine: base [] head []
+4-8: base | head, per tier seeds 1-6: shrine/out of time/other, time median, rescues total, lives total
+  kid normal     0/0/6, 271 s, r31, l28         | 0/0/6, 271 s, r31, l28         | runs moved 0/6
+  kid easy       0/0/6, 270 s, r29, l32         | 0/0/6, 270 s, r29, l32         | runs moved 0/6
+  adult normal   0/0/6, 264 s, r29, l22         | 0/0/6, 264 s, r29, l22         | runs moved 0/6
+  adult easy     0/0/6, 265 s, r30, l42         | 0/0/6, 265 s, r30, l42         | runs moved 0/6
+  child normal   0/0/6, 545 s, r28, l14         | 0/0/6, 545 s, r28, l14         | runs moved 0/6
+  child easy     0/0/6, 418 s, r28, l26         | 0/0/6, 418 s, r28, l26         | runs moved 0/6
+  middle normal  0/0/6, 332 s, r28, l0          | 0/0/6, 332 s, r28, l0          | runs moved 0/6
+  middle easy    0/0/6, 316 s, r28, l6          | 0/0/6, 316 s, r28, l6          | runs moved 0/6
+  expert normal  0/0/6, 298 s, r28, l6          | 0/0/6, 298 s, r28, l6          | runs moved 0/6
+  runs moved: 0 of 54; others ending elsewhere than the shrine: base [('kid', 'normal', 1, 'sealed door'), ('kid', 'normal', 2, 'sealed door'), ('kid', 'normal', 3, 'sealed door'), ('kid', 'normal', 4, 'sealed door'), ('kid', 'normal', 5, 'sealed door'), ('kid', 'normal', 6, 'sealed door'), ('kid', 'easy', 1, 'sealed door'), ('kid', 'easy', 2, 'sealed door'), ('kid', 'easy', 3, 'sealed door'), ('kid', 'easy', 4, 'sealed door'), ('kid', 'easy', 5, 'sealed door'), ('kid', 'easy', 6, 'sealed door'), ('adult', 'normal', 1, 'sealed door'), ('adult', 'normal', 2, 'sealed door'), ('adult', 'normal', 3, 'sealed door'), ('adult', 'normal', 4, 'sealed door'), ('adult', 'normal', 5, 'sealed door'), ('adult', 'normal', 6, 'sealed door'), ('adult', 'easy', 1, 'sealed door'), ('adult', 'easy', 2, 'sealed door'), ('adult', 'easy', 3, 'sealed door'), ('adult', 'easy', 4, 'sealed door'), ('adult', 'easy', 5, 'sealed door'), ('adult', 'easy', 6, 'sealed door'), ('child', 'normal', 1, 'sealed door'), ('child', 'normal', 2, 'sealed door'), ('child', 'normal', 3, 'sealed door'), ('child', 'normal', 4, 'sealed door'), ('child', 'normal', 5, 'sealed door'), ('child', 'normal', 6, 'sealed door'), ('child', 'easy', 1, 'sealed door'), ('child', 'easy', 2, 'sealed door'), ('child', 'easy', 3, 'sealed door'), ('child', 'easy', 4, 'sealed door'), ('child', 'easy', 5, 'sealed door'), ('child', 'easy', 6, 'sealed door'), ('middle', 'normal', 1, 'sealed door'), ('middle', 'normal', 2, 'sealed door'), ('middle', 'normal', 3, 'sealed door'), ('middle', 'normal', 4, 'sealed door'), ('middle', 'normal', 5, 'sealed door'), ('middle', 'normal', 6, 'sealed door'), ('middle', 'easy', 1, 'sealed door'), ('middle', 'easy', 2, 'sealed door'), ('middle', 'easy', 3, 'sealed door'), ('middle', 'easy', 4, 'sealed door'), ('middle', 'easy', 5, 'sealed door'), ('middle', 'easy', 6, 'sealed door'), ('expert', 'normal', 1, 'sealed door'), ('expert', 'normal', 2, 'sealed door'), ('expert', 'normal', 3, 'sealed door'), ('expert', 'normal', 4, 'sealed door'), ('expert', 'normal', 5, 'sealed door'), ('expert', 'normal', 6, 'sealed door')] head [('kid', 'normal', 1, 'sealed door'), ('kid', 'normal', 2, 'sealed door'), ('kid', 'normal', 3, 'sealed door'), ('kid', 'normal', 4, 'sealed door'), ('kid', 'normal', 5, 'sealed door'), ('kid', 'normal', 6, 'sealed door'), ('kid', 'easy', 1, 'sealed door'), ('kid', 'easy', 2, 'sealed door'), ('kid', 'easy', 3, 'sealed door'), ('kid', 'easy', 4, 'sealed door'), ('kid', 'easy', 5, 'sealed door'), ('kid', 'easy', 6, 'sealed door'), ('adult', 'normal', 1, 'sealed door'), ('adult', 'normal', 2, 'sealed door'), ('adult', 'normal', 3, 'sealed door'), ('adult', 'normal', 4, 'sealed door'), ('adult', 'normal', 5, 'sealed door'), ('adult', 'normal', 6, 'sealed door'), ('adult', 'easy', 1, 'sealed door'), ('adult', 'easy', 2, 'sealed door'), ('adult', 'easy', 3, 'sealed door'), ('adult', 'easy', 4, 'sealed door'), ('adult', 'easy', 5, 'sealed door'), ('adult', 'easy', 6, 'sealed door'), ('child', 'normal', 1, 'sealed door'), ('child', 'normal', 2, 'sealed door'), ('child', 'normal', 3, 'sealed door'), ('child', 'normal', 4, 'sealed door'), ('child', 'normal', 5, 'sealed door'), ('child', 'normal', 6, 'sealed door'), ('child', 'easy', 1, 'sealed door'), ('child', 'easy', 2, 'sealed door'), ('child', 'easy', 3, 'sealed door'), ('child', 'easy', 4, 'sealed door'), ('child', 'easy', 5, 'sealed door'), ('child', 'easy', 6, 'sealed door'), ('middle', 'normal', 1, 'sealed door'), ('middle', 'normal', 2, 'sealed door'), ('middle', 'normal', 3, 'sealed door'), ('middle', 'normal', 4, 'sealed door'), ('middle', 'normal', 5, 'sealed door'), ('middle', 'normal', 6, 'sealed door'), ('middle', 'easy', 1, 'sealed door'), ('middle', 'easy', 2, 'sealed door'), ('middle', 'easy', 3, 'sealed door'), ('middle', 'easy', 4, 'sealed door'), ('middle', 'easy', 5, 'sealed door'), ('middle', 'easy', 6, 'sealed door'), ('expert', 'normal', 1, 'sealed door'), ('expert', 'normal', 2, 'sealed door'), ('expert', 'normal', 3, 'sealed door'), ('expert', 'normal', 4, 'sealed door'), ('expert', 'normal', 5, 'sealed door'), ('expert', 'normal', 6, 'sealed door')]

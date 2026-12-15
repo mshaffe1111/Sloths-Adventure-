@@ -1,0 +1,2 @@
+# lock check on head db2960184 (clean tree /tmp/claude-0/s/369611177418/scratchpad/wbase) vs the record written at 8da6aa4cb: npx tsx tools/engine/lockall.ts --layouts 16 --check /tmp/claude-0/s/369611177418/scratchpad/lock-base-8da6aa4cb.json
+1-1 1-2 1-3 1-4 

@@ -1,0 +1,11 @@
+4-6: base | head, per tier seeds 1-6: shrine/out of time/other, time median, rescues total, lives total
+  kid normal     2/4/0, 1200 s, r24, l0         | 6/0/0, 414 s, r48, l1          | runs moved 6/6
+  kid easy       3/3/0, 1028 s, r26, l1         | 6/0/0, 383 s, r44, l0          | runs moved 6/6
+  adult normal   2/4/0, 1200 s, r31, l0         | 6/0/0, 407 s, r51, l0          | runs moved 6/6
+  adult easy     4/2/0, 659 s, r41, l0          | 6/0/0, 412 s, r54, l0          | runs moved 6/6
+  child normal   3/3/0, 1078 s, r13, l0         | 6/0/0, 382 s, r16, l0          | runs moved 5/6
+  child easy     5/1/0, 648 s, r14, l0          | 6/0/0, 328 s, r17, l0          | runs moved 6/6
+  middle normal  4/2/0, 855 s, r4, l5           | 6/0/0, 185 s, r2, l0           | runs moved 6/6
+  middle easy    6/0/0, 326 s, r3, l0           | 6/0/0, 202 s, r3, l0           | runs moved 6/6
+  expert normal  3/3/0, 920 s, r3, l3           | 6/0/0, 202 s, r1, l0           | runs moved 6/6
+  runs moved: 53 of 54; others ending elsewhere than the shrine: base [] head []

@@ -1,0 +1,250 @@
+normal rise 14 (bottom -10 over his feet) walking right from rest: FELL | end x1521 y1201
+normal rise 14 (bottom -10 over his feet) walking right from a run: stopped at its face | end x1495 y1139
+normal rise 14 (bottom -10 over his feet) walking left from rest: FELL | end x479 y1201
+normal rise 14 (bottom -10 over his feet) walking left from a run: stopped at its face | end x505 y1139
+normal rise 20 (bottom -4 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 20 (bottom -4 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 20 (bottom -4 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 20 (bottom -4 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 24 (bottom 0 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 24 (bottom 0 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 24 (bottom 0 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 24 (bottom 0 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 26 (bottom 2 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 26 (bottom 2 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 26 (bottom 2 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 26 (bottom 2 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 28 (bottom 4 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 28 (bottom 4 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 28 (bottom 4 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 28 (bottom 4 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 30 (bottom 6 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 30 (bottom 6 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 30 (bottom 6 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 30 (bottom 6 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 32 (bottom 8 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 32 (bottom 8 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 32 (bottom 8 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 32 (bottom 8 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 34 (bottom 10 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 34 (bottom 10 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 34 (bottom 10 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 34 (bottom 10 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 36 (bottom 12 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 36 (bottom 12 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 36 (bottom 12 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 36 (bottom 12 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 38 (bottom 14 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 38 (bottom 14 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 38 (bottom 14 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 38 (bottom 14 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 40 (bottom 16 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 40 (bottom 16 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 40 (bottom 16 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 40 (bottom 16 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 42 (bottom 18 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 42 (bottom 18 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 42 (bottom 18 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 42 (bottom 18 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 44 (bottom 20 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 44 (bottom 20 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 44 (bottom 20 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 44 (bottom 20 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 46 (bottom 22 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 46 (bottom 22 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 46 (bottom 22 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 46 (bottom 22 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 48 (bottom 24 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 48 (bottom 24 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 48 (bottom 24 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 48 (bottom 24 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 50 (bottom 26 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 50 (bottom 26 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 50 (bottom 26 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 50 (bottom 26 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 52 (bottom 28 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 52 (bottom 28 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 52 (bottom 28 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 52 (bottom 28 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 54 (bottom 30 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 54 (bottom 30 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 54 (bottom 30 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 54 (bottom 30 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 56 (bottom 32 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 56 (bottom 32 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 56 (bottom 32 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 56 (bottom 32 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 58 (bottom 34 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 58 (bottom 34 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 58 (bottom 34 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 58 (bottom 34 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 60 (bottom 36 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 60 (bottom 36 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 60 (bottom 36 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 60 (bottom 36 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 62 (bottom 38 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 62 (bottom 38 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 62 (bottom 38 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 62 (bottom 38 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 64 (bottom 40 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 64 (bottom 40 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 64 (bottom 40 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 64 (bottom 40 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 66 (bottom 42 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 66 (bottom 42 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 66 (bottom 42 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 66 (bottom 42 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 68 (bottom 44 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 68 (bottom 44 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 68 (bottom 44 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 68 (bottom 44 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 70 (bottom 46 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 70 (bottom 46 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 70 (bottom 46 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 70 (bottom 46 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 72 (bottom 48 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 72 (bottom 48 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 72 (bottom 48 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 72 (bottom 48 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 74 (bottom 50 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 74 (bottom 50 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 74 (bottom 50 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 74 (bottom 50 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 76 (bottom 52 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 76 (bottom 52 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 76 (bottom 52 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 76 (bottom 52 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 78 (bottom 54 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 78 (bottom 54 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 78 (bottom 54 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 78 (bottom 54 over his feet) walking left from a run: FELL | end x883 y1215
+normal rise 80 (bottom 56 over his feet) walking right from rest: FELL | end x1116 y1215
+normal rise 80 (bottom 56 over his feet) walking right from a run: FELL | end x1117 y1215
+normal rise 80 (bottom 56 over his feet) walking left from rest: FELL | end x884 y1215
+normal rise 80 (bottom 56 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 14 (bottom -10 over his feet) walking right from rest: FELL | end x1521 y1201
+easy rise 14 (bottom -10 over his feet) walking right from a run: stopped at its face | end x1495 y1139
+easy rise 14 (bottom -10 over his feet) walking left from rest: FELL | end x479 y1201
+easy rise 14 (bottom -10 over his feet) walking left from a run: stopped at its face | end x505 y1139
+easy rise 20 (bottom -4 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 20 (bottom -4 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 20 (bottom -4 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 20 (bottom -4 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 24 (bottom 0 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 24 (bottom 0 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 24 (bottom 0 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 24 (bottom 0 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 26 (bottom 2 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 26 (bottom 2 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 26 (bottom 2 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 26 (bottom 2 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 28 (bottom 4 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 28 (bottom 4 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 28 (bottom 4 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 28 (bottom 4 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 30 (bottom 6 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 30 (bottom 6 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 30 (bottom 6 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 30 (bottom 6 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 32 (bottom 8 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 32 (bottom 8 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 32 (bottom 8 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 32 (bottom 8 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 34 (bottom 10 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 34 (bottom 10 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 34 (bottom 10 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 34 (bottom 10 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 36 (bottom 12 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 36 (bottom 12 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 36 (bottom 12 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 36 (bottom 12 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 38 (bottom 14 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 38 (bottom 14 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 38 (bottom 14 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 38 (bottom 14 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 40 (bottom 16 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 40 (bottom 16 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 40 (bottom 16 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 40 (bottom 16 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 42 (bottom 18 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 42 (bottom 18 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 42 (bottom 18 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 42 (bottom 18 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 44 (bottom 20 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 44 (bottom 20 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 44 (bottom 20 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 44 (bottom 20 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 46 (bottom 22 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 46 (bottom 22 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 46 (bottom 22 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 46 (bottom 22 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 48 (bottom 24 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 48 (bottom 24 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 48 (bottom 24 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 48 (bottom 24 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 50 (bottom 26 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 50 (bottom 26 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 50 (bottom 26 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 50 (bottom 26 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 52 (bottom 28 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 52 (bottom 28 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 52 (bottom 28 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 52 (bottom 28 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 54 (bottom 30 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 54 (bottom 30 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 54 (bottom 30 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 54 (bottom 30 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 56 (bottom 32 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 56 (bottom 32 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 56 (bottom 32 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 56 (bottom 32 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 58 (bottom 34 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 58 (bottom 34 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 58 (bottom 34 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 58 (bottom 34 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 60 (bottom 36 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 60 (bottom 36 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 60 (bottom 36 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 60 (bottom 36 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 62 (bottom 38 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 62 (bottom 38 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 62 (bottom 38 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 62 (bottom 38 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 64 (bottom 40 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 64 (bottom 40 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 64 (bottom 40 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 64 (bottom 40 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 66 (bottom 42 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 66 (bottom 42 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 66 (bottom 42 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 66 (bottom 42 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 68 (bottom 44 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 68 (bottom 44 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 68 (bottom 44 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 68 (bottom 44 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 70 (bottom 46 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 70 (bottom 46 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 70 (bottom 46 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 70 (bottom 46 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 72 (bottom 48 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 72 (bottom 48 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 72 (bottom 48 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 72 (bottom 48 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 74 (bottom 50 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 74 (bottom 50 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 74 (bottom 50 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 74 (bottom 50 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 76 (bottom 52 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 76 (bottom 52 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 76 (bottom 52 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 76 (bottom 52 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 78 (bottom 54 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 78 (bottom 54 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 78 (bottom 54 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 78 (bottom 54 over his feet) walking left from a run: FELL | end x883 y1215
+easy rise 80 (bottom 56 over his feet) walking right from rest: FELL | end x1116 y1215
+easy rise 80 (bottom 56 over his feet) walking right from a run: FELL | end x1117 y1215
+easy rise 80 (bottom 56 over his feet) walking left from rest: FELL | end x884 y1215
+easy rise 80 (bottom 56 over his feet) walking left from a run: FELL | end x883 y1215
+DONE
+EXIT 0

@@ -131,3 +131,72 @@ Spread (the lead's call):
 - Stopped by PID only.
 - A run beside an edit was discarded and rerun, not kept.
 - The scratch edit was reverted: wbase is clean at 8da6aa4cb.
+
+# Step 2 (the lead's GO, 2:06 PM ET): two commits on t-eng-46pace
+
+## Commit 1, 6fae6bce3: a still spot and a puzzle room at his height; a still spot's 'still' stays used up
+
+- `firsttimer.ts` `nearPuzzle`:
+  - a still spot counts only within 60 px of its ledge's y;
+  - a room counts only inside its box's height (y0 - 40 .. y1 + 40).
+- `stillUsedAt`, set where he stands (line 4097): only a line whose t0 is after it teaches 'still' again (line 3829).
+- tsc found the draft's guard on `s.move` dead (a MoveId is never 'still'), so it was dropped.
+- Test: `src/game/stillSpot.test.ts` 1-3, places found on the stage as built (4-6 seeds 1 and 8). CHECKED:
+  - RED on 8da6aa4cb (`red-c1-stillSpot-8da6aa4cb.txt`), 3 of 3 for the reason named:
+    - he stands 3417 px under the mist column;
+    - he stands again 0.03 s after his stand;
+    - his stop reads "the puzzle pinwheel-lift, the way on is 860 px down".
+  - GREEN 3/3 (`green-c1-stillSpot.txt`).
+  - Plants, each reverted, final code (`plant-c1-*.txt`):
+
+    | plant | red tests |
+    |---|---|
+    | spot height | 1 and 3 (the stop then names the mist) |
+    | room height | 3 |
+    | used up | 2 |
+
+  - tsc EXIT 0 (`c1-tsc.txt`); generality PASS (`c1-generality.txt`).
+
+## Commit 2, db2960184: Dot's knot at his height, against the knot's ground (the lead's spread)
+
+- Within 60 px of `k.ground`, as ruled. The engine's own `underKnot` reach is 40 (w4Kit.ts:90), so 60 covers it.
+- Tests 4-5: a knot set 3000 px over a mist column's own ledge on 4-6 seed 1. The test adds the knot's runtime state with `newKnot()`, as W4Play makes one per knot when built.
+  - RED on 6fae6bce3 (`red-c2-stillSpot-6fae6bce3.txt`):
+    - the knot hides the mist spot (he does not stand);
+    - his stop reads "Dot's knot, in a dip 142 px deep...".
+  - GREEN 5/5 (`green-c2-stillSpot.txt`).
+  - Planted red on 4-5 (`plant-c2-knot-height.txt`).
+  - tsc EXIT 0 (`c2-tsc.txt`).
+  - The first RED try crashed (a knot with no runtime state). That was a setup error, fixed, not counted as RED.
+
+## Gates at head db2960184 (gates/)
+
+- Touched: touched.ts 8da6aa4cb..db2960184 lists 59 files; t-eng-accept's touched.ts gives the same list.
+  - 3 chunks on clean trees (wbase, w42), each its own log ending EXIT: chunk 0 (CHUNK0); chunk 1 211 tests, 210 pass, 0 fail, 1 todo (the open ENG-B4 chase item); chunk 2 207/207/0.
+  - tierBots.test.ts (1-1's 200 calibration replays) is in chunk 2: pass.
+- Lock: record written at 8da6aa4cb (3264 builds of 102 stages), checked at the head: (LOCK).
+- Bot rows: castBots' call, every tier, seeds 1-6 (`rows-*.txt`, `rows-*-compare.txt`). CHECKED.
+
+### 4-6: base 8da6aa4cb (step 1's sample rows) → head (= commit 1 alone: 4-6 has no knots)
+
+Every run reaches the shrine: 54/54, against 32 base (22 out of time). 53 of 54 runs moved.
+
+| tier | shrine/out of time, base → head | median, base → head | rescues, base → head |
+|---|---|---|---|
+| kid normal | 2/4 → 6/0 | 1200 → 414 s | 24 → 48 |
+| kid easy | 3/3 → 6/0 | 1028 → 383 s | 26 → 44 |
+| adult normal | 2/4 → 6/0 | 1200 → 407 s | 31 → 51 |
+| adult easy | 4/2 → 6/0 | 659 → 412 s | 41 → 54 |
+| child normal | 3/3 → 6/0 | 1078 → 382 s | 13 → 16 |
+| child easy | 5/1 → 6/0 | 648 → 328 s | 14 → 17 |
+| middle normal | 4/2 → 6/0 | 855 → 185 s | 4 → 2 |
+| middle easy | 6/0 → 6/0 | 326 → 202 s | 3 → 3 |
+| expert normal | 3/3 → 6/0 | 920 → 202 s | 3 → 1 |
+
+- RESCUES UP, plainly: kid, adult and child now play the whole stage, so they meet its falls (the 6 px shelf, the open outer ends) and their plain-jump stops, where the base runs sat frozen low in the climb until the cap.
+- Lives 1 → 1 in total (kid N +1, kid E -1); middle N 5 → 0, expert 3 → 0.
+
+### 4-2, 4-4, 4-5, 4-8 (the knot stages): base 8da6aa4cb → head db2960184, both commits
+
+- 0 of 216 runs moved: every row identical.
+- Named, not this change: on 4-8 all 54 runs end "sealed door", the same at base and at head.
