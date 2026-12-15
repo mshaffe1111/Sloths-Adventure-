@@ -70,3 +70,17 @@ against 89.1: 0.36), inventory first (its own World 4 row), D57 (read the queue 
 ## Hours and cost
 - 3:12 PM GO to 3:23 PM ET. One code head.
 - Cost is not visible to me. Context: about 30% by my estimate (I can't see it).
+
+## The shade commit (code head 419951bf1, base f57c53649; the lead's ruling, 3:27 PM ET)
+In shade, the pad dims WITH its bud, by the same amount, so the plant reads as one plant in one light. drawBudPad takes an `alpha`, and
+drawBud passes the bud's `dim` to the pad and to the stalk.
+
+| Check | Result | Log |
+|---|---|---|
+| touched (10 files, one run) | `# tests 114 # pass 114 # fail 0` EXIT 0 | touched-419951bf1.txt |
+| lock --layouts 16 vs the base's own record | `lock: 102/102 stages unchanged` EXIT 0 | lock-419951bf1.txt |
+| RED/GREEN (budArt.test.ts test 4: the pad's alpha in shade = the bud's) | base `# pass 5 # fail 1`; head `# pass 6 # fail 0` | shade-redgreen.txt |
+| plant: the pad drawn undimmed again | `# fail 1`; put back, 0 files changed | shade-redgreen.txt |
+| drawcheck 4-31 | `PASS (66 s)` EXIT 0 | shade-drawcheck.txt |
+
+Stills: pics-shade/4-31-normal-bud-in-shade-{upright,sideways}.jpg. The pad and the bud are dimmed together. Written 3:40 PM ET.

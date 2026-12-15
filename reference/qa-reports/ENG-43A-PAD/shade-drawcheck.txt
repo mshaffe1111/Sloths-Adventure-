@@ -1,0 +1,15 @@
+drawcheck on the head 419951bf1cbda60cc6f60b33b04e4e1868b097ff: DRAWCHECK_SCENARIOS=4-31 (the shade toy), clean worktree, 3:30 PM ET
+draw check: 4-31 at q0, upright and sideways, 4 spots each
+[land 20:31:35] 4-31 land 44s 4 spots, 32 counted frames, 94 sites 
+[port 20:31:36] 4-31 port 45s 4 spots, 32 counted frames, 89 sites 
+
+✓ 4-31 port
+✓ 4-31 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (66 s; raw results in /tmp/drawcheck-qDM7Sg)
+EXIT 0
+ended 3:31 PM ET

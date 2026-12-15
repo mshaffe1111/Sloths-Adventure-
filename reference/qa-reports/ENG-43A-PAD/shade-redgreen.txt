@@ -1,0 +1,40 @@
+RED/GREEN, 3:30 PM ET. budArt.test.ts (the head's, 419951bf1cbda60cc6f60b33b04e4e1868b097ff) on the base f57c53649b521fd3ee44dbddc31f2d2ccb22744f in a clean worktree, then on the head.
+
+== A. the base (the pad not dimmed in shade), the head's test file copied in
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+not ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+  error: |-
+    + actual - expected
+    +   1,
+    -   0.55
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 5
+# fail 1
+
+== B. the head 419951bf1cbda60cc6f60b33b04e4e1868b097ff
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 6
+# fail 0
+
+== plant: the pad drawn undimmed again (w4Play.ts: drawBudPad without the bud's dim)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+not ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 5
+# fail 1
+put back: 0 files changed; ended 3:30 PM ET
