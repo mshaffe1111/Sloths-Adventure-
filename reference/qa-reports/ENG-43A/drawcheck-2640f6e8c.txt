@@ -1,0 +1,2 @@
+drawcheck on HEAD 2640f6e8c6b70b7ab70abd8de15c11583877c1ab: DRAWCHECK_SCENARIOS=4-30,4-31,4-32,4-33 (the four toys), clean worktree, 7:22 PM ET (counts only, PERF_TIME_FRAMES=0: beside the touched runner, which cannot change a count)
+draw check: 4-30, 4-31, 4-32, 4-33 at q0, upright and sideways, 4 spots each

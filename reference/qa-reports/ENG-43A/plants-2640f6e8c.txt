@@ -1,0 +1,76 @@
+# ENG-43A plants on 2640f6e8c6b70b7ab70abd8de15c11583877c1ab (clean worktree), 7:22 PM ET: each planted alone, its test run, put back. RED = the test bites
+## PLANT 1 the wall check's bottom: src/game/physics.ts
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - walking along the floor under a boulder never moves it, and it is no wall down there
+  error: |-
+    the boulder above moved
+# pass 0
+# fail 1
+(put back: 0 files differ)
+## PLANT 2 the bud's pad does not rise (lift.ts pickFloor ignores rises): src/game/lift.ts
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - normal: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+  error: 'lifted part way, he on it (859.9999999999999, he 900)'
+not ok 2 - easy: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+  error: 'lifted part way, he on it (858.0000000000001, he 900)'
+# pass 0
+# fail 2
+(put back: 0 files differ)
+## PLANT 3 the great bud holds nothing shut (engine.ts): src/game/engine.ts
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - normal: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+  error: "Dot said why the shrine is shut, in the great bud's own words"
+not ok 2 - easy: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+  error: "Dot said why the shrine is shut, in the great bud's own words"
+# pass 0
+# fail 2
+(put back: 0 files differ)
+## PLANT 4 the shade is ignored (w4Play.ts): src/game/w4Play.ts
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - normal: in the real engine, B then A: the petals, then the bridge; A first: the bud stays shut, and the low road still goes on
+  error: |-
+    a shaded bud opened
+not ok 2 - easy: in the real engine, B then A: the petals, then the bridge; A first: the bud stays shut, and the low road still goes on
+  error: |-
+    a shaded bud opened
+# pass 0
+# fail 2
+(put back: 0 files differ)
+## PLANT 5 the soft-lock search finds nothing (puzzleCheck.ts): src/game/puzzleCheck.ts
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - the level check: the shade toy has no soft lock (the low road is always there), both settings
+not ok 2 - the level check: a soft lock planted is RED (A first shades B, and B was the only way to the shrine)
+  error: 'not red: '
+# pass 1
+# fail 1
+(put back: 0 files differ)
+## PLANT 6 the leaf's note is not read (w4Play.ts): src/game/w4Play.ts
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - normal: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
+  error: |-
+not ok 2 - easy: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
+  error: |-
+# pass 0
+# fail 2
+(put back: 0 files differ)
+## PLANT 7 the bud fills but never lifts (patience.ts): src/game/patience.ts
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - a bud opens while he waits, then lifts him; moving stops it where it is, it never sinks, and at the top it stays
+  error: 'open, lifting (0)'
+# pass 0
+# fail 1
+(put back: 0 files differ)
+## PLANT 9 the note as a plain line again (engine.ts): src/game/engine.ts
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - normal: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
+  error: |-
+not ok 2 - easy: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
+  error: |-
+# pass 0
+# fail 2
+(put back: 0 files differ)
+## PLANT 8 the bots' patience skill off: stillRow.test.ts's own planted test (STILL_SKILL.wait = false)
+ok 1 - planted: the patience skill off, the kid is held at the frond's gap
+# pass 1
+# fail 0
+EXIT 0
