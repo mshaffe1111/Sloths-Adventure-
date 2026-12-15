@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:05 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:06 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -112,3 +112,7 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 - 12:05 AM REL-41 FROZEN: release-0.10.12 = 7b9eff36f (package.json 0.10.12, CHECKED); CI candidate 49468104602 queued on 7b9eff36f
   (CHECKED via the runs API); 127 files +6580 -515 vs d0d425734 outside reference/. seedlist 1-1 PASS 161 seeds (REPORTED); 3-1's check
   still running (it froze before it ended; if 3-1 is stale it rebuilds once and re-freezes, cancelling this run). Its local set next.
+- 12:06 AM ENG-WIND job 2 (REPORTED, logs at t-eng-wind job2/page-*): toy 4-79 on the REAL page, kid Easy, both shapes: RED at base (into the
+  hollow, 0 leaf frames, rescued 27.6 s), GREEN with (a)+(b) (41 leaf frames, far ledge, 0 rescues). It had restarted base-vs-(a) at
+  seeds 1-4 on 19 stages (crossed my 12:00 ruling): told to STOP that and run (a)+(b) seeds 1-2 vs the scan's base rows; tell me at
+  1:30 if 2:04 is out of reach.
