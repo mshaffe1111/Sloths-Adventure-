@@ -1,0 +1,13 @@
+# lines trace 3-9-kid-easy-upright on d0d425734efbf3cc346c3a031dcd0acef5b8f7d6
+ok          400 -> x527    lag   127 @   2.5s  Dot    Everybody's going the other way.
+ok         1350 -> x1393   lag    43 @   5.6s  Pokey  More room for us.
+ok         3300 -> x3512   lag   212 @  13.3s  Dot    That bat's all on its own. I think it wa
+ok        11250 -> x11271  lag    21 @  75.5s  Dot    Can we hurry? Just a little?
+ok        12000 -> x12209  lag   209 @  81.6s  Pokey  They're hurrying enough for all of us.
+ok        14300 -> x14613  lag   313 @  90.3s  Dot    It's scared of us. Let's show it we're n
+ok        15800 -> x16051  lag   251 @ 132.9s  Pokey  Meeca said be kind to them.
+ok        18300 -> x18343  lag    43 @ 142.0s  Dot    They came back. For us!
+ok        21600 -> x21863  lag   263 @ 164.5s  Dot    They're all running from where we're goi
+ok        22950 -> x23411  lag   461 @ 170.6s  Pokey  Then somebody should go.
+BAR PASS
+EXIT 0
