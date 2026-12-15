@@ -1,0 +1,8 @@
+# PLANT B: realReach.ts with the old move order (8a21a3b3f), 4-3 (no longer OPEN), 10:36 AM ET
+# Subtest: 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 1 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+    +   'seed 1: the shrine is never reached',
+    0: 'seed 1: the shrine is never reached'
+# pass 0
+# fail 1
+EXIT 1
