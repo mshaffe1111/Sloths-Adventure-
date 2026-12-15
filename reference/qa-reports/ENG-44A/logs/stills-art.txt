@@ -1,1 +1,25 @@
 # ENG-44A stills WITH THE PAINTINGS, code 19efbf31b, clean worktree, Tue Dec 15 14:11:15 EST 2026 (the stand-in stills: stills/, logs/stills.txt)
+BUILT upright {"stage":"4-70","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-start-upright.jpg {"x":200,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-teach-upright.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineA-upright.jpg {"x":1250,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineB-upright.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-far-upright.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-70","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-start-sideways.jpg {"x":200,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-teach-sideways.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineA-sideways.jpg {"x":1250,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineB-sideways.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-far-sideways.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-70 normal 0
+BUILT upright {"stage":"4-71","easy":false,"roots":2,"animals":0,"width":2900}
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/tools/hornshoot.mjs:96:31 {
+  log: []
+}
+
+Node.js v22.23.5

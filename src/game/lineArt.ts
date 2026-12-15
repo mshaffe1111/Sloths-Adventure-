@@ -34,8 +34,10 @@ export const LINE_ART: Record<LinePiece, { file: string; w: number; h: number }>
  *  hook (the hanging rope leaves it there); the knot's top this far over the hanging rope's foot (it overlaps the tile, sizes.json);
  *  the frayed end this far back along the line from the break (its rope comes in from that side) */
 export const LINE_FIT = { cleat: 38, wheel: 48, knot: 9, frayBack: 40 } as const;
-/** a mist band under a soldiers' post starts this far over the post's foot, so the post's painted mist foot sinks into it (px) */
-export const MIST_SINK = 24;
+/** a mist band under a soldiers' post starts this far over the post's foot, so the post's painted mist foot sinks into it (px): the band's
+ *  picture (gorgeArt.ts 'mist', w4-41/mist-band.webp, drawn 320 tall) is clear at its top and 30% cloud only 95 world px down (measured
+ *  from its alpha, row by row: 5% at 72, 30% at 95, 50% at 113). 24 px left the foot in clear air on the stills (ENG-44A, 19efbf31b) */
+export const MIST_SINK = 95;
 /** where a post on a line at `y` ends (world px): its painted mist foot (drawTautLine draws it from y - cleat, LINE_ART.post.h tall) */
 export const postFoot = (y: number): number => y - LINE_FIT.cleat + LINE_ART.post.h;
 
