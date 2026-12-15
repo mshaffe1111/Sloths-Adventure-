@@ -1,0 +1,30 @@
+ENG-CAM39 job 16: the thing a want waits for is easy to find. 3-9's release waits on it. Owner ENG-CAM39 (Opus 5.5 high). One page.
+
+Why (Matt, 10:14 PM, playing 3-9 on his link): "we need to highlight or something the food that we're supposed to feed to the
+armadillo or whatever that little thing is, because I literally could not find it. It took me 10 minutes."
+- He means beat 3: the pangolin mum (level39.ts X.mum 5650, lane 4800-5700) and her pup on the bank's top (X.pup 6400, Y.bank[2]),
+  carried down to her (the `gives` row, lay.ts:132; wants/kinds.ts:48). Dot's line: "Her baby's up there! Bring it down to her."
+- His screenshot (reference/qa-reports/matt-3-9-mum-1001pm.png, upright, Android, 10:01 PM): Pokey beside the mum, her three dots
+  up; the pup is OFF his screen to the east and nothing says where. He read the pup as "food".
+- CHECKED by the lead (DIRECT-39 still 03-pup-on-bank-sideways.jpg): on its bank the pup is small and dark among the ground
+  clutter; nothing marks it as the thing to pick up, while a pickup like the petal has a glow ring.
+
+Do (the lead's design call; small code-drawn touches over the painted pup, no new painting):
+1. While a want waits for its thing, the thing glows: a soft warm ring behind it, the same family as the pickups' glow, and a
+   gentle bob. Gone the moment he picks it up. Generic: every `gives` row, never 3-9 by name.
+2. While the want is up and the thing is OFF his screen, a small pointer at the screen's edge toward it, both shapes, clear of the
+   HUD keep-outs and Dot's card. It shows only while he is in the want's room (the row's x0..x1) and hides when the thing is on
+   screen or carried.
+3. The pup's drawn height against Pokey's: report the number; if it does not read at a glance on a phone, scale the painted pup up
+   (its own picture, scale only). The pickup box does not change.
+
+Base e0b7ba89a (3-9's frozen release head, release-0.10.11). Branch t-eng-pup (checked free).
+Bar.
+- RED on e0b7ba89a, GREEN after, on the real page, 3-9 upright 390x844 and sideways 844x390: standing by the mum while she holds,
+  the pup is on screen or the pointer points at it (measured); on the bank the glow is drawn; carried, neither.
+- Plants (pointer never drawn; glow never drawn) each turn a test red; reverted.
+- Pictures, both shapes, the lead looks before anything else: at the mum (pointer), at the bank (glow), carried, delivered.
+- drawcheck 3-9 both ways EXIT 0; tsc 0; the touched set chunked, each chunk its own log, appended verbatim; lock vs e0b7ba89a's
+  record 102/102 (this is drawing only: nothing in play moves). df -h before long runs; at most 2 worktrees.
+Budget 1 h, stop 1 h 30. Report the code head for `accept --kind engine --base e0b7ba89a`. Then job 15b resumes.
+Not yours: the release (REL-1213 re-freezes 0.10.11 with your head), 4-1, 4-2, the words.
