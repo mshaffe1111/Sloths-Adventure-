@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -459,3 +459,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   DIRECT-41 told to send its lock line on de0212a0e to the lead and REL-41, then close (no more code). The first create failed on the
   model gate (no role tag); retried with the release tag 'content'. ENG-CAM39 15b: close frames re-stamped with real times (fba7eb861);
   its lock check running. ENG-WIND: touched chunks + head lock still writing (REPORTED).
+- 11:19 PM ENG-CAM39 15b LOOKED (the lead): sheet-close-sideways-stamped.jpg + close-stamped.json on fba7eb861. Hidden at ~60 ms after the
+  close; fades in ~730-900 ms (whole ~870-930 ms), both shapes; never a snap. Code READ: storyWaits() in dotGuide.ts (STORY_BREATH_MS =
+  GUIDE.breathMs 600), the guide clock stands during the breath; 3 files +65 -5. APPROVED; accept waits for its lock + drawcheck 4-84.
+  REL-1213 CI 49460573502 on d0d425734: in progress (test 1 + 4, gates running; the rest queued). CHECKED.
