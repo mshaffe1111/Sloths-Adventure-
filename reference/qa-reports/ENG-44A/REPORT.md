@@ -74,6 +74,10 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
 | P5 plants: calm check off / Easy catch line off / let-go window off | `# pass 4 # fail 1` each | p5-plant-calm.txt, p5-plant-catch.txt, p5-plant-window.txt |
 | P4 hung: base / GREEN / plant (no line over it) | cannot load / `# pass 3 # fail 0` / `# pass 2 # fail 1` | p4-p5-red-base.txt, p4-green.txt, p4-plant.txt |
 | level check (lineLinks): base / GREEN / plant (call off) | `# pass 0 # fail 1` / `# pass 9 # fail 0` / `# pass 2 # fail 2` | lines-check-red-base.txt, lines-check-green.txt, lines-check-plant.txt |
+| the lead's 3:46 PM fixes: RED on 45394bc13 (the new tests on the code before them: lineArt's ground post fails; stormRow cannot load, no CHIME_ARM) | `# pass 5 # fail 1` / `# pass 0 # fail 1` | fix346-red.txt |
+| the fixes GREEN on cc98fce66 (lineArt.test.ts + stormRow.test.ts) | `# pass 14 # fail 0` | fix346-green.txt |
+| the fixes' plants: no stand on the ledge / drawn whole on ground / the chime's whole frame / no chimed lane | `# pass 0 # fail 1` / `# pass 0 # fail 1` / `# pass 0 # fail 2` / `# pass 0 # fail 1` | fix346-plant-ground-lay.txt, -ground-draw.txt, -chime-frame.txt, -dot-line.txt |
+| (5712d6c01, before the shaft seam fix: the same RED, plants and green) | the same counts | fix346-5712d6c01/ |
 | P6 bots on 45394bc13, castBots tiers + first-timers, seeds 1-12, both settings, every toy | `linesBots seeds 1-12: 540/540 PASS` | bots-44.txt |
 | real page on 45394bc13 (pagebot44: the first-timer bot on the REAL page, fresh save, adult Normal upright + kid Easy sideways, each toy) | 10/10 `"end":"shrine"`, every run `"lost":[],"hits":0,"rescues":0`, `"pageErrors":0,"consoleErrors":0` | pagebot.txt |
 | stills on 45394bc13, 390x844 and 844x390, every toy both settings, looked at | 52 shots, every `EXIT ... 0` | stills-art/, stills-art.txt |
