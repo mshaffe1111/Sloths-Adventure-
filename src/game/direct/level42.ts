@@ -117,6 +117,9 @@ export const X = {
   /** Dot's warm-air line (the lead's words, hint.4-2.warm) on the way back's spray door's near shelf, from `warm` past its east edge to
    *  `warmTo` (met going west: beforeX). (The chimes are the kit's own: w4Play.ts says w4.chime as the first chimes ring, before the gust) */
   warm: 40, warmTo: 590,
+  /** two more flags (levels.test: no two flags over 2,300 apart in the order he meets them): on the low road before the step-off, and on
+   *  the top before the rock's tailwind (clear of its chime and lane) */
+  flagStepOff: 3100, flagRock: 13250,
   /** the panels: 'falls.feather' this far past where the feather lies (he beside it, never on it: 4-84's 130), 'falls.sovereign' further
    *  on, the fall behind it */
   beside: 130, sovereign: 4560, fall2: [4400, 4700] as const,
@@ -290,11 +293,11 @@ function layout(s: Setting): DirectLayout {
   // (the flags, in the order he meets them, each where Normal's stands (Easy has every Normal flag) and clear of every gust lane; Easy: a
   //  heart by every flag, Normal: one at the vine top, one at the top's start)
   const flags = {
-    low: [f(1500, Y.low), f(X.sovereign + 300, h1.far), f(N.H[1].x1 + 200, h2.far), f(g1.lane[1] + 200, h2.far), f(N.H[2].x1 + 300, h3.far), f(g2.lane[1] + 200, h4.far), f(N.H[4].x1 + 300, h5.far), f(g3.lane[1] + 200, h5.far)],
+    low: [f(1500, Y.low), f(X.flagStepOff, Y.low), f(X.sovereign + 300, h1.far), f(N.H[1].x1 + 200, h2.far), f(g1.lane[1] + 200, h2.far), f(N.H[2].x1 + 300, h3.far), f(g2.lane[1] + 200, h4.far), f(N.H[4].x1 + 300, h5.far), f(g3.lane[1] + 200, h5.far)],
     vineTop: [f(X.rock - 400, P.h0)],
     // (one on each shelf of the way back, a little west of the door before it, past any gust lane there)
     back: N.B.slice(0, -1).map((_, i) => { const x = N.B[i + 1].x1 + (N.B[i + 1].kind === 'gust' ? LANE.before + 300 : 400); return f(x, backAt(x)); }),
-    top: [f(X.topVine + 300, Y.top0), ...N.T.slice(0, -1).map((d, i) => f(d.x1 + (d.kind === 'gust' ? LANE.past + 200 : 300), T[i].far)), f(N.T.at(-1)!.x0 - LANE.before - 150, T.at(-1)!.near), f(N.T.at(-1)!.x1 + 400, topEnd), f(X.exit - 250, topEnd)],
+    top: [f(X.topVine + 300, Y.top0), ...N.T.slice(0, -1).map((d, i) => f(d.x1 + (d.kind === 'gust' ? LANE.past + 200 : 300), T[i].far)), f(N.T.at(-1)!.x0 - LANE.before - 150, T.at(-1)!.near), f(N.T.at(-1)!.x1 + 400, topEnd), f(X.flagRock, topEnd), f(X.exit - 250, topEnd)],
   };
   const hearts = (q: Array<{ x: number; floor: number }>, normal = false) => (easy || normal ? q.map((h) => ({ x: h.x + 60, floor: h.floor })) : []);
   const hollowFloor = (h: (typeof H)[number]): Floor => ground(h.x0, h.x1, h.hollow);
@@ -315,14 +318,16 @@ function layout(s: Setting): DirectLayout {
   const backRows = merge(B.map((d) => doorRows(d, false)));
   const topRows = merge(T.map((d) => doorRows(d, true)));
   return {
-    width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.low }, exit: { x: X.exit, floor: topEnd }, flagsMet: true,
+    // (the water line at the world's foot: every floor here is solid down to it and no fall goes past one, so it is never seen or met;
+    //  levels.test's lives-safe spawn: water under the spawn, as every hand-made level lays it)
+    width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.low }, exit: { x: X.exit, floor: topEnd }, waterY: Y.height, flagsMet: true,
     beats: [
       {
         name: '1a the low path', x0: X.column[1], x1: h1.x0,
         floors: [ground(X.column[1], h1.x0, Y.low)],
         says: [{ x: X.teach, text: LINES_42.teach, teach: true }],
         petals: petals('low', X.column[1], h1.x0),
-        flags: flags.low.slice(0, 1), hearts: hearts(flags.low.slice(0, 1)),
+        flags: flags.low.slice(0, 2), hearts: hearts(flags.low.slice(0, 2)),
       },
       {
         name: '1b the feather and the step-off', x0: h1.x0, x1: h2.x0,
@@ -333,7 +338,7 @@ function layout(s: Setting): DirectLayout {
         panels: [{ id: PANEL_IDS_42[0], x: h1.x1 + X.feather.land + X.beside, floor: h1.far }, { id: PANEL_IDS_42[1], x: X.sovereign, floor: h1.far }],
         cascades: [{ x0: X.fall2[0], x1: X.fall2[1], top: 0, floor: h1.far }],
         petals: petals('low', h1.x0, h2.x0),
-        flags: flags.low.slice(1, 2), hearts: hearts(flags.low.slice(1, 2)),
+        flags: flags.low.slice(2, 3), hearts: hearts(flags.low.slice(2, 3)),
       },
       {
         name: '1c the hollows and the gusts', x0: h2.x0, x1: X.rock,
@@ -344,7 +349,7 @@ function layout(s: Setting): DirectLayout {
         climbs: [hollowVine(h2), hollowVine(h3), hollowVine(h4), hollowVine(h5)],
         gusts: [lowLane(g1, h2.far), lowLane(g2, h3.far), lowLane(g3, h5.far)],
         petals: petals('low', h2.x0, X.rock),
-        flags: flags.low.slice(2), hearts: hearts(flags.low.slice(2)),
+        flags: flags.low.slice(3), hearts: hearts(flags.low.slice(3)),
       },
       {
         name: '1d the vine up and the fence', x0: X.rock, x1: X.width,
