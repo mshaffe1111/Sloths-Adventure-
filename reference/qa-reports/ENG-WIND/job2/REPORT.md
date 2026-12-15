@@ -50,7 +50,13 @@
 - **realInput set**: 22 of its 23 files are in the touched chunks; the 23rd, `tools/engine/registrycheck.test.ts`, at 7275bc1c8: 15/15 (`gates/registrycheck-7275bc1c8.txt`).
 - **The fly-test run** (every test file calling RealPlay.fly + RealReach's three; the lead's condition 2, darkBots' line included) on the uncommitted (a)+(b2)+fly fix: `# tests 314, # pass 310, # fail 2`, the same two w4Runtime tests, fixed since. **darkBots.test.ts's final line**: its tests are `ok 48`-`ok 53` ("the dark's skill ...") in `day/fly-tests.txt` lines 295-325, and `ok 72`-`ok 77` in `gates/touched-04.txt` at fdb709ba5, all ok.
 - **tsc**: 0 at fdb709ba5 and 7275bc1c8.
-- **accept.ts**: ACCEPT_LINE
+- **accept.ts** (t-eng-accept b70dfd33d, run from a scratch copy, `gates/accept.txt`): FAIL, as expected for a by-hand acceptance. At 7275bc1c8 the touched log names fdb709ba5 and the lock names a948af287. At fdb709ba5 the w4Runtime test fix comes after it:
+  accept.ts (t-eng-accept b70dfd33d, run from a scratch copy) at 11:16 AM ET:
+  accept: FAIL ENG-WIND engine head 7275bc1c8: RED no touched log in reference/qa-reports/ENG-WIND/ whose first line is `# touched 7275bc1c8...`; RED no lock log in reference/qa-reports/ENG-WIND/ naming 7275bc1c8 on its first line with a `lock: N/M stages unchanged` line
+  EXIT 1
+  --- and on fdb709ba5 (the touched log's hash):
+  accept: FAIL ENG-WIND engine head fdb709ba5: the branch tip changes code after fdb709ba5, so no log at that hash covers it: src/game/w4Runtime.test.ts
+  EXIT 1
 
 ---
 
