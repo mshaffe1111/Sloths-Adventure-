@@ -560,6 +560,8 @@ export interface FirstTimer {
   noOffWayUp?: boolean;
   /** PLANT (ENG-WIND job 8): a still spot's aim is kept when a fall takes him off its height: he stands under it until its time runs out */
   noAimLetDown?: boolean;
+  /** plant (ENG-43A-BOTS): the no-progress clock runs on while he waits at a patience spot or rides a bud's pad up (firstTimer spotHeld) */
+  noSpotHold?: boolean;
   /** with the way on straight under his run and never coming out past it, no end of the run picked (darkBots.test's roll 15 toy only):
    *  he stands over it turning, by a side wall, until stranded */
   noOpenEnd?: boolean;
@@ -3810,6 +3812,24 @@ export class FirstTimerRun {
     if (t < a.at) return {};
     return { down: true };
   }
+
+  /** STILL_SKILL: he is waiting at a patience spot (aiming onto it, then still while it fills: stillAim, which gives up by its own
+   *  `until`) or riding a bud's pad up (he stands on it and it rose since the last frame): the no-progress clock holds (ENG-43A-BOTS).
+   *  Only while it RISES: on a pad that stands (shut, shaded, at its top) the clock runs, so a real stall there still ends in a rescue */
+  private spotHeld(): boolean {
+    const spots: PatienceSpot[] = this.e.proto?.w4?.patience ?? [];
+    const w4 = this.sim.w4 as unknown as { spot(i: number): PatienceState } | null;
+    const lifts = spots.map((s, i) => (w4 && s.kind === 'bud' ? w4.spot(i).lift ?? 0 : 0));
+    const was = this.padLifts;
+    this.padLifts = lifts;
+    if (this.who.noSpotHold) return false;
+    if (this.stillAim) return true;
+    if (!w4) return false;
+    const on = this.e.standingOnId;
+    return spots.some((s, i) => s.kind === 'bud' && s.platformId !== undefined && on === s.platformId && lifts[i] > (was[i] ?? Infinity));
+  }
+  /** each bud's lift as spotHeld last read it (px) */
+  private padLifts: number[] = [];
 
   /** STILL_SKILL: a patience spot ahead at his height, not full and not in shade: onto its middle, then no thumb till it is full */
   private stillPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
@@ -8617,11 +8637,18 @@ export class FirstTimerRun {
     if (more) this.fetchLoops = 0;
     const wantMore = this.wantMore;
     this.wantMore = false;
+    // (read every frame, so a pad's rise is measured frame to frame)
+    const spotHold = this.spotHeld();
     if (more || fetched || this.huntMore || this.puzzleWait || this.stillSpot || figsWork || this.climbBack || wantMore) {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || spotHold || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+      // (a PATIENCE SPOT, STILL_SKILL (ENG-43A-BOTS, the lead 12-15): standing still on it while it fills, and riding a bud's pad up, are
+      //  the spot's own wait, never a stall. The clock HOLDS, as for hiding. It had run: a bud's fill and its ride to a petal shelf the way
+      //  runs under came to 9 s with no step on, so every run on 4-3 noted room 6's ride, 'the way on is 260 px down' (180 of 180), and
+      //  room 7's (48): read as the cause of 35 rescues that all fired in room 4. A fill and a two-storey ride past the rescue's 20 s would
+      //  have been a rescue mid-ride)
       // (working a want, wantPlan: hanging for the bat, waiting out the cub's drop, sitting beside it; or the want's carry and lead,
       //  helpWorking: the clock holds, as for hiding)
       // (a STORY PANEL holds play, ENG-41A P6, stagePanel.ts: the stage itself stands still while its lines show and his thumbs do nothing;
