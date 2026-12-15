@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -63,8 +63,12 @@ Briefs: reference/handoffs/briefs-1215/.
   dotLinesData.ts; 16 test files 239/238/0 + 1 todo). Next: short units, then 4 page plays (gust + warm on the card in each, one kid Easy
   with the story card untapped). Named, carried: the kit's chime tip dropped on Tips; on Normal the kit's "Chimes! Wind's coming." comes
   5.5 s after the gust teach (engine item: SAME_TIP topic). Hard stop 8:45 PM. 4-2 ready for "push" ~9:15 PM.
-- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): NEW 5:47 PM in ENG-WIND's slot (brief briefs-1215/eng-46a.txt): 4-6 Mid-Dive's
-  pieces (the dive pass + tell + cover, the wake column, let go early, crosswind, bots, toys), PLAN FIRST within 45 min; base 6f4d441e9.
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6 Mid-Dive's pieces, base 6f4d441e9, t-eng-46a. PLAN READ, GO 5:55 PM:
+  one piece pieces/divePiece.ts (dive pass + tell + rock-lip cover, the timed wake lift via StagePiece.lifts, let go early = release
+  only (Q1), crosswind lean, the great dive `once` re-armed on respawn), bots (diveBots.ts, 4 new skills), toys 4-90..4-94. Her look =
+  the Sovereign's frames (Q2), stills first. ART (the lead paints): A the wake in the spray, B her line's parting mist, C the tallest
+  fall's backdrop, D the spray screen; E her dive only if the stills fail; F the rock lip from the inventory first. Budget 3 h from GO,
+  hard stop 5 h; order if it slips 1, 2, 3, 6, 4, 5.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): checkpoint (b) DONE (REPORTED): pieces 1-6 green with plants (head 9fb5437c1,
@@ -85,13 +89,14 @@ Briefs: reference/handoffs/briefs-1215/.
   line (read from ZONE_LINE.windChimes) as a teach row ~450 before the first chimed gust, said once on Tips + Help. Rough carried to the
   engine line: the far post at the upright edge on the broken gap (camera look-ahead); the gust lane's wind arrow (zoneArt.ts:260) LOOKED
   at: the painted warnArrow at the lane's top, by design, KEPT. Next: units, castBots 1-40, seedlist, paintcheck, lock, drawcheck, lines trace, page play, final stills. Hard stop 9:15 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: UNARCHIVED 5:40 PM for ENG-43A-FINDS: finds.test.ts:36 + findsPlaced.test.ts:17 count only
-  collectibles, so 4-3's patience-spot find reads 0 (DIRECT-43 REPORTED); both count every source the engine lays, toy proof, plant; base
-  5008aae64, t-eng-43a-finds; 45 min, hard stop 7:00 PM.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry'. MERGED d3f0aa8e8 (head 1dc816de5, REPORTED: tsc 0; mist
-  as one band 6800..8250; the leaf's row carries find 'w4_note'; 15 test files naming 4-3 green; w4Runtime 12/4 = #3/#4/#5/#7 waiting
-  on toy 4-35). finds.test + findsPlaced.test red = the find piece's (-> ENG-43A-FINDS). Next: the toys head 5008aae64, re-point the
-  four, then job 8 + job 6, ENG-43A-FINDS, ENG-MUST; its suite in shards (the 2-hour background limit cut the last).
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: ENG-43A-FINDS (finds.test/findsPlaced.test count every source; base 5008aae64,
+  t-eng-43a-finds; hard stop 7:00 PM), THEN ENG-43A-BOTS (given 5:55 PM): 4-3's rescues in room 6 (drop off B's shelf), room 7 (bud r7b)
+  and room 4's vine at 7024; base DIRECT-43's 107558cb9, t-eng-43a-bots, tools/ only; rescues back to <= 3 on s1-20; 1 h 30.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry', head 107558cb9 (job 6 + job 8 in; tsc 0; 4-3's
+  named tests green, REPORTED). castBots s1-20: TOO SHORT (quick bots 89-100 s) and 33 rescued runs. RULED 5:55 PM: (1) each room used
+  then turned once more with a taught piece (two-frond chain, two-storey bud, 5 hidden ledges), sized so adult Easy median >= 2:20
+  and no run under 2:00; fills a last top-up only; s1-10 counts first. (2) the ledge-3 vine REMOVED; the mist's catch floor never a
+  dead wall ahead, its way out back to the mist's start. (3) rooms 6/7 + the 7024 vine = bots -> ENG-43A-BOTS. Then FINDS + MUST heads.
 - ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj (engine, high): World 4's thin shelves. (a) READ: they are the World 4 kit's painted
   `branch` frame (protoArt.ts:1583/:2676/:942), not thinArt (the lead's brief was wrong). LOOKED at its mock stills (4-3 x10400, both
   orientations): reads as the banks' mossy rock. GO 5:50 PM: lip strips along the length (surf on the collision top), bank-end corners,
@@ -408,3 +413,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:50 PM REL-42 freeze 3 c696fb361 pushed, CI 49666795489. ENG-SHELF GO (+ a bank-fill body). DIRECT-44 ruled (glide line kept;
   #14 = the kit's chime line as a teach row). DIRECT-42 done, told to stop.
 - 5:53 PM DIRECT-42 and ENG-WIND ARCHIVED (both done, stopped). ENG-CHIME STARTED in a freed slot (10 lanes running).
+- 5:55 PM ENG-46A plan GO (Q1 release only, Q2 the Sovereign). DIRECT-43: 4-3 too short (+beats ruled) and 33 rescues (bots -> ENG-43A-BOTS).
