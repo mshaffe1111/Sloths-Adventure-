@@ -45,6 +45,10 @@ for (const s of ['normal', 'easy'] as const) {
       // away from her (on the ground) she stays caught, however long
       for (let j = 0; j < 30 * 6; j++) r.frame({});
       assert.equal(knot(r).phase, 'caught', 'still caught while he is away');
+      // (the guide shows no second Dot by him while she is caught out there: GuideView.dotOut)
+      const v = {} as { dotOut?: boolean };
+      (r.e as unknown as { guideView(o: object): void }).guideView(v);
+      assert.equal(v.dotOut, true, 'the guide knows Dot is out at the knot');
       assert.equal(net2(r).off, true, 'and the knot holds');
       // up the net to her
       const d = caughtAt(w4(r).w4.knots[0]);

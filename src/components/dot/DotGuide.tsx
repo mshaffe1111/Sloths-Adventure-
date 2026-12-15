@@ -856,8 +856,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const safe = safeNow();
       const target = l.at ? { x: l.at.x, y: l.at.y, r: 30 } : findTarget(l.topic, v);
       const p: Plan = { mode: 'hover', wx: 0, wy: 0, sx: 0, sy: 0, target, topic: l.topic, bub: null, bubDx: 0, bubDy: 0, placedAt: run.clock };
-      if (v.flight) {
+      if (v.flight || v.dotOut) {
         // Dot's own flight: she is the one flying, so her line sits in the band under the top HUD, with no ring
+        // (and Dot out in the stage itself, World 4's nets: she is at the knot, so no second Dot by him: GuideView.dotOut)
         p.mode = 'pokey';
         p.target = null;
         p.sx = v.cssW / 2;

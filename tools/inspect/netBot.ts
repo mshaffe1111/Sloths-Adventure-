@@ -55,8 +55,9 @@ export function netBotStep(ft: NetBotHost): NetBotPad | null {
     const s = ks[i];
     if (!s) return;
     if (s.phase === 'caught') {
+      // (beside her on his side of her, not over her: she stays in sight)
       const d = caughtAt(k);
-      tasks.push({ x: d.x, feet: d.y + 45, mesh: true });
+      tasks.push({ x: d.x + (knotSpotX(k) < d.x ? -40 : 40), feet: d.y + 45, mesh: true });
       return;
     }
     if (s.phase === 'free' || k.from || !ahead(knotSpotX(k))) return;

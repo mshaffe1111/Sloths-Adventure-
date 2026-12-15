@@ -49,8 +49,8 @@ const SHOTS = {
   '4-54': [
     { name: 'a-waiting', x: 940, y: 700, wait: 1200 },
     { name: 'b-caught', x: 940, y: 700, wait: 2200 },
-    { name: 'c-beside-her', x: 934, y: 239, net: 1, wait: 600 },
-    { name: 'd-freed', x: 934, y: 239, net: 1, wait: 2200 },
+    { name: 'c-beside-her', x: 894, y: 239, net: 1, wait: 600 },
+    { name: 'd-freed', x: 894, y: 239, net: 1, wait: 2200 },
   ],
 };
 fs.mkdirSync(outDir, { recursive: true });

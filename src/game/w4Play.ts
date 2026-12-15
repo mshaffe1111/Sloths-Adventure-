@@ -787,6 +787,20 @@ export class W4Play {
     ctx.restore();
   }
 
+  /** Dot is out in the stage herself now (at or on her way to a knot, caught, at a slit, scouting a hold): the guide shows no second
+   *  Dot by him (GuideView.dotOut) */
+  dotOut(): boolean {
+    // (the net pieces' knots only: a vine or rope knot keeps the guide as it was, ENG-45A's report)
+    const out = (k: KnotState) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back' || (k.phase === 'tied' && k.t > 0);
+    if ((this.w4.knots ?? []).some((k, i) => k.releases.kind === 'net' && out(this.knots[i]))) return true;
+    if (this.slits.some((q) => q.phase === 'through' || (q.phase === 'shut' && q.t > 0))) return true;
+    for (const n of this.nets) {
+      const st = this.scouts.get(n.id);
+      if (st && n.scout && scoutAt(n.scout, st)) return true;
+    }
+    return false;
+  }
+
   /** over the stage's nets (engine.ts draws them after drawBack): the knots that free a net, with Dot at them, and the slits she slips through */
   drawOverNets(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
     const near = (x: number) => x > view.x0 - 300 && x < view.x1 + 300;
