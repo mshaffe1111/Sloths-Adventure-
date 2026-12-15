@@ -1,16 +1,1 @@
-# castBots on c0a22224b
-castBots 4-4, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
-kid    normal PASS 39/40; under the floor 0; time median 171.7 s (min 154.6); hits 0 lives 16 (water 16); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-        fail 1: shrine rescued x1  (seeds 9)
-kid    easy   PASS 40/40; under the floor 0; time median 155.2 s (min 154.2); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-adult  normal PASS 40/40; under the floor 0; time median 171.6 s (min 154.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-adult  easy   PASS 40/40; under the floor 0; time median 156.9 s (min 156.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-child  normal PASS 31/40; under the floor 0; time median 176.2 s (min 166.2); hits 0 lives 36 (water 36); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-        fail 9: shrine rescued x1  (seeds 3,6,21,39,2,11,29,10,16)
-child  easy   PASS 38/40; under the floor 0; time median 168.3 s (min 157.3); hits 0 lives 13 (water 13); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-        fail 2: shrine rescued x1  (seeds 8,37)
-middle normal PASS 35/40; under the floor 0; time median 164.3 s (min 141); hits 0 lives 16 (water 16); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-        fail 5: shrine rescued x1  (seeds 9,27,7,28,31)
-middle easy   PASS 40/40; under the floor 0; time median 166.8 s (min 146.4); hits 0 lives 3 (water 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-expert normal PASS 29/40; under the floor 0; time median 146.5 s (min 143.6); hits 0 lives 35 (water 35); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
-        fail 11: shrine rescued x1  (seeds 6,9,21,36,2,5,11,14,26,4,22)
+# castBots on db6baaa8f
