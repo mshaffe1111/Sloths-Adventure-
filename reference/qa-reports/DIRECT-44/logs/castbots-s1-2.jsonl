@@ -1,0 +1,18 @@
+{"bot":"kid","setting":"normal","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":147.9,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"kid","setting":"easy","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":148.4,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"adult","setting":"normal","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":147.9,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"adult","setting":"easy","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":148.6,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"child","setting":"normal","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":157.8,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"child","setting":"easy","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":150.8,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"middle","setting":"normal","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":149.1,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"middle","setting":"easy","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":150.5,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"expert","setting":"normal","stage":"4-4","seed":2,"end":"shrine","pass":true,"time":147.2,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"kid","setting":"normal","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":147.9,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"kid","setting":"easy","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":148.5,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"adult","setting":"normal","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":148,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"adult","setting":"easy","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":148.7,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"child","setting":"normal","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":151.1,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"child","setting":"easy","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":163.6,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":1,"hitBy":{"water":1},"cast":null,"stuck":[{"x":10146,"what":"drowned going on from here"}]}
+{"bot":"middle","setting":"normal","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":149.5,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"middle","setting":"easy","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":150.1,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
+{"bot":"expert","setting":"normal","stage":"4-4","seed":1,"end":"shrine","pass":true,"time":148,"goal":{"got":1,"need":1},"rescues":0,"turnBacks":0,"hits":0,"lives":0,"hitBy":{},"cast":null,"stuck":[]}
