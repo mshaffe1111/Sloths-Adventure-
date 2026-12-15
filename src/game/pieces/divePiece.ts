@@ -11,7 +11,8 @@
  * A row with `feather` sends a feather up each wake (the feather's painting, featherArt.ts): the wake shown with no danger. A row with
  * `say` has Dot say its line the first time he passes its x. A row with `once` is her GREAT DIVE: it dives a single time, when he first
  * reaches `once.at`, a screen of spray over the view while it falls and blows, and she pulls up to her spire (`once.spire`) and is gone;
- * until he has stood above `once.above` it is whole again on a respawn (a required piece is, STAGE-RULES) and dives again when he comes.
+ * until he has stood above `once.above` it is whole again on a respawn (a required piece is, STAGE-RULES) and dives again when he comes,
+ * and missed without a respawn (its wake blown out with him below) she comes again DIVE.again s after, while he is at its mark or past it.
  * No stage id, world number, seed or x of its own: all of it from the stage's data. Easy's longer tell and wider, longer wake are laid by
  * direct/lay.ts (diveEasy), one place for every level.
  */
@@ -67,8 +68,12 @@ export class DivePiece implements StagePiece {
       this.gusts[i] = wakeGust(this.zones, d, host.t);
       if (d.say && !this.said[i] && p.x >= d.say.x) { this.said[i] = true; host.say?.(d.say.text); }
       if (!d.once || this.done[i]) return;
-      if (Number.isNaN(this.armed[i]) && p.x >= d.once.at) this.armed[i] = host.t;
       if (p.grounded && p.y <= d.once.above) this.done[i] = true;
+      // (missed: her wake has blown out and he is still below the mist: she comes again a little after, he never waits on a dive that
+      //  cannot come)
+      const ph = divePhase(d, host.t, this.armed[i]);
+      if (!this.done[i] && ph.phase === 'gone' && ph.since >= DIVE.again) this.armed[i] = NaN;
+      if (Number.isNaN(this.armed[i]) && p.x >= d.once.at) this.armed[i] = host.t;
     });
   }
 

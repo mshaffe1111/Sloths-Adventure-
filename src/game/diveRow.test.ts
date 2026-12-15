@@ -333,6 +333,19 @@ for (const s of SETTINGS) {
   });
 }
 
+test('her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is at its mark', () => {
+  const T = GREAT_ROW;
+  play(DIVE_GREAT_TOY, 'normal', (r, piece) => {
+    r.stand(T.at + 20, T.low);
+    r.frame();
+    assert.ok(until(r, piece, 0, 'gone'), 'gone once it has dived and blown');
+    const t0 = r.t;
+    assert.ok(until(r, piece, 0, 'tell', 10), 'she comes again');
+    assert.ok(r.t - t0 >= DIVE.again - 0.05, `after ${(r.t - t0).toFixed(2)} s`);
+    assert.equal(piece.done[0], false);
+  });
+});
+
 test('her great dive is whole again on a respawn until he has stood above the mist', () => {
   const T = GREAT_ROW;
   play(DIVE_GREAT_TOY, 'normal', (r, piece) => {
