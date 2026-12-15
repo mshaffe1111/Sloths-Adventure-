@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:32 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:34 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -481,3 +481,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   the Gorge. I climb out of the mist with Dot hanging on my claw.' (2) "Where a low ledge meets a higher one, I step up. I don't slip under
   it and fall." (3) 'When I learn a new skill, its sign sits on a carved log and is easy to read.' 0.10.11's entry unchanged (wants are new
   in 3-9; the pup line covers the glow). seedlist for 4-1/4-6: CANNOT RUN (no list), logged as such, not a pass.
+- 11:34 PM ENG-CAM39 JOB 15b ACCEPTED (the lead's accept.ts, CHECKED): "accept: PASS ENG-CAM39 engine head abd765d62: touched
+  job15b/touched-abd765d62.txt (31 files, # tests 297 # pass 297 # fail 0); lock job15b/lock-abd765d62.txt (lock: 102/102 stages
+  unchanged)". drawcheck 4-84 both ways PASS (REPORTED). JOB 17 GO (the resting camera at a gap's edge), base abd765d62 on t-eng-cam41,
+  budget 1 h 15, hard stop 2 h from 11:34 PM.
