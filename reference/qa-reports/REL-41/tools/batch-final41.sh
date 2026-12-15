@@ -7,8 +7,8 @@ set -o pipefail
 W=$1; S=/tmp/claude-0/s/545029026025/scratchpad/rel; R=/home/user/Sloths-Adventure-/reference/qa-reports/REL-41; F=$R/final; T=$S/final
 mkdir -p $F $T; cd $W || exit 2
 H=$(git rev-parse HEAD); h=${H:0:9}
-[ "$H" = 7b9eff36fca7834287baa631a401d35973ad620c ] || { echo "worktree not at the freeze"; exit 2; }
-DL=$(TZ=America/New_York date -d '2026-12-15 00:45' +%s)   # Matt, 12:07 AM ET: stop at 12:45; a run that cannot end by then does not start
+[ "$H" = "$(git -C /home/user/Sloths-Adventure- rev-parse eb918b9fa)" ] || { echo "worktree not at the freeze"; exit 2; }
+DL=$(TZ=America/New_York date -d '2026-12-15 13:10' +%s)   # the lead 12-15: hard stop 1:30 PM ET; no run starts that cannot end by 1:10 PM
 fits() { [ $(( $(date +%s) + $1 )) -le $DL ]; }
 ns() { echo "$1 NOT STARTED $(TZ=America/New_York date '+%-I:%M:%S %p'): would not end by 12:45 AM (estimate $2 s)" >> $T/not-started-$h.txt; }
 step() { local est=$1 name=$2; shift 2; if fits $est; then "$@"; else ns $name $est; fi; }
@@ -25,6 +25,9 @@ cast() { local st=$1 sd=$2 med=$3; local n=castBots-$st-s$sd; done_ $n-rowsread 
   local fl=$(grep -oE 'the floor [0-9]+ s' $T/$n-$h.txt | head -1 | grep -oE '[0-9]+'); fl=${fl:-120}
   { echo "# rows of castBots $st s$sd on $H (floor $fl s from castBots' own line${med:+; tier medians >= $med s})"; python3 $S/rows41.py $T/$n-rows-$h.jsonl $fl ${med:+--median-min $med}; echo "EXIT $?"; } > $T/$n-rowsread-$h.txt 2>&1
   cp $T/$n-rows-$h.jsonl $F/ 2>/dev/null; keep $n-rowsread $n-rows; }
+# the lead's day brief 12-15: seedlist 4-1, 4-6 logged CANNOT RUN (no list); then registrycheck and the lock vs e0b7ba89a's record
+step 30 seedlist-4-1 run seedlist-4-1 npx tsx tools/engine/seedlist.ts 4-1 --check
+step 30 seedlist-4-6 run seedlist-4-6 npx tsx tools/engine/seedlist.ts 4-6 --check
 # 6c castBots: 4-1 seeds 1-40 (a climb: floor 100, every tier's median >= 110 s, the lead's ruling); 1-1, 3-1, 4-6 seeds 1-12 (ENG-FALL
 # moved them); 3-9 seeds 1-12 (freeze 3's job 16 + carried)
 step 150 castBots-4-1-s1-40 cast 4-1 1-40 110
@@ -43,4 +46,6 @@ step 1260 drawcheck run drawcheck node tools/perf/drawcheck.mjs
 fits 90 || ns build-chunk 90; fits 90 && { done_ build-chunk || { { echo "# build-chunk on $H"; TZ=America/New_York date; BASE_PATH=/Sloths-Adventure-/ npx vite build 2>&1 | tail -15; echo "vite EXIT ${PIPESTATUS[0]}"; node tools/perf/chunkcheck.mjs; e=$?; echo "chunkcheck EXIT $e"; echo "EXIT $e"; TZ=America/New_York date; } > $T/build-chunk-$h.txt 2>&1; keep build-chunk; }; }
 fits 60 || ns buildstore 60; fits 60 && { done_ buildstore || { { echo "# buildstore on $H"; TZ=America/New_York date; npm run build:store 2>&1 | tail -15; echo "EXIT ${PIPESTATUS[0]}"; TZ=America/New_York date; } > $T/buildstore-$h.txt 2>&1; keep buildstore; }; }
 step 600 clipcheck run clipcheck node tools/perf/clipcheck.mjs
+step 300 registrycheck run registrycheck npx tsx tools/engine/registrycheck.ts
+step 720 lock-vs-e0b7ba89a run lock-vs-e0b7ba89a npx tsx tools/engine/lockall.ts --layouts 16 --out $S/lock-$h.json --check $S/lock-e0b7ba89a.json --intended 4-1,1-1,3-1,4-6
 echo "BATCH DONE on $H $(TZ=America/New_York date)" > $T/batch-done-$h.txt; cp $T/batch-done-$h.txt $F/; keep batch-done

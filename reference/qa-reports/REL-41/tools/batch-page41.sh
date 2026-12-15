@@ -7,9 +7,9 @@
 W=$1; P=${2:-5399}; S=/tmp/claude-0/s/545029026025/scratchpad/rel; R=/home/user/Sloths-Adventure-/reference/qa-reports/REL-41; F=$R/final
 T=$S/final; O=$S/pagebot; mkdir -p $F $R/stills $T $O; cd $W || exit 2
 H=$(git rev-parse HEAD); h=${H:0:9}
-[ "$H" = 7b9eff36fca7834287baa631a401d35973ad620c ] || { echo "worktree not at the freeze"; exit 2; }
-PB=$W/reference/qa-reports/DIRECT-36/trace/pagebot.mjs; SH=$W/reference/qa-reports/REL-1210/tools/sheet.py
-DL=$(TZ=America/New_York date -d '2026-12-15 00:45' +%s)   # Matt, 12:07 AM ET: stop at 12:45; a run that cannot end by then does not start
+[ "$H" = "$(git -C /home/user/Sloths-Adventure- rev-parse eb918b9fa)" ] || { echo "worktree not at the freeze"; exit 2; }
+PB=/home/user/Sloths-Adventure-/reference/qa-reports/REL-41/tools/pagebot41.mjs   # REL-41 copy of DIRECT-36s: reads story cards (World 4 opens with one); SH=$W/reference/qa-reports/REL-1210/tools/sheet.py
+DL=$(TZ=America/New_York date -d '2026-12-15 13:10' +%s)   # the lead 12-15: hard stop 1:30 PM ET; no run starts that cannot end by 1:10 PM
 fits() { [ $(( $(date +%s) + $1 )) -le $DL ]; }
 ns() { echo "$1 NOT STARTED $(TZ=America/New_York date '+%-I:%M:%S %p'): would not end by 12:45 AM (estimate $2 s)" >> $T/not-started-$h.txt; }
 step() { local est=$1 name=$2; shift 2; if fits $est; then "$@"; else ns $name $est; fi; }
@@ -21,7 +21,7 @@ npx vite --port=$P --strictPort --host=127.0.0.1 > $T/pagebot-vite-$h.txt 2>&1 &
 for i in $(seq 1 120); do sed 's/\x1b\[[0-9;]*m//g' $T/pagebot-vite-$h.txt | grep -q "Local:\|ready in" && break; sleep 1; done
 for shape in "4-1 adult normal upright" "4-1 adult normal sideways" "4-1 kid easy upright" "4-1 middle easy sideways" "1-1 adult normal upright"; do
   set -- $shape; n=pagebot-$1-$2-$3-$4; done_ $n && continue; fits 330 || { ns $n 330; continue; }; D=$O/$n-$h-$(date +%s); mkdir -p $D
-  { echo "# $n on $H (vite dev, DIRECT-36/trace/pagebot.mjs, fresh save, ?autostart=1&level=$1&layout=1; out $D)"; TZ=America/New_York date; node $PB $1 $2 $3 $4 $D $P; echo "EXIT $?"; TZ=America/New_York date; } > $T/$n-$h.txt 2>&1
+  { echo "# $n on $H (vite dev, REL-41/tools/pagebot41.mjs = DIRECT-36s + story cards read 2 s then Next, fresh save, ?autostart=1&level=$1&layout=1; out $D)"; TZ=America/New_York date; node $PB $1 $2 $3 $4 $D $P; echo "EXIT $?"; TZ=America/New_York date; } > $T/$n-$h.txt 2>&1
   python3 -c "
 import json; d=json.load(open('$D/log.json'))
 print('# said (the lines on the card, as read off the page):'); [print('  ', s) for s in d.get('said', [])]
