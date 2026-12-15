@@ -47,7 +47,9 @@ test('the played list is the game\'s: the extra stages (4-D, 5-M) and the hand-b
 test('a laid climb is timed along its route, not as a second: every played climb of Worlds 3 and 4 takes over 100 s', () => {
   const ids = asPlayed(() => generateAllLevels().filter((l) => l.objectiveType === 'ascent' && l.worldIndex >= 3 && l.worldIndex <= 4).map((l) => l.id));
   const laid = ids.map((id) => asPlayed(() => build(id))).filter(isLaidClimb);
-  assert.ok(laid.length >= 3, `played laid climbs in Worlds 3-4: ${laid.length}`);
+  // (the exact set, never a count: 4-3 left it when it became the direct level 'Not in a Hurry', a 'sprint' (the lead's ruling 12-15,
+  //  DIRECT-43: its shrine 420 px over its start across 15,700, not a climb); a stage that joins or leaves the list is named here)
+  assert.deepEqual(laid.map((st) => st.config.id).sort(), ['4-1', '4-6'], 'the played laid climbs in Worlds 3-4');
   for (const st of laid) {
     assert.ok(modelStage(st, MODEL_TYPICAL).total < 20, `${st.config.id}: the chain model reads it as seconds (why this file exists)`);
     const t = modelPlayed(st, MODEL_TYPICAL);
