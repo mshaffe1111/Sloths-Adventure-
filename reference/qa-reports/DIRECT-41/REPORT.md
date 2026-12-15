@@ -57,6 +57,14 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
   crumble; the master's overhang and two rocks; the top's three panels; the exit; the leaf's card). Earlier rounds: pics-r1, r5, r7; the
   lip-joint tries: joint/. The mist foot before/after (1b): mistfoot-before-after-upright.jpg, -sideways.jpg (before r7, after r8).
 
+## Length (the lead's ruling 2:52 PM, kept 7:42 PM: STAGE-RULES.md:84, a climb counts 20 s short: no castBots run under 100 s, quick
+## adult+expert median >= 1:50 of play; the panel holds don't count) (dea185fcf)
+- rollGuard.test.ts 4-1: "ok 1 - 4-1: every sampled roll is long enough and passes the level check"; guardRoll on all 10 rolls: quick
+  163.0 s, floor 100, level check ok.
+- castBots fastest shrine: Normal adult seed 19, 116.5 s; Easy adult seed 11, 112.9 s; none under 100 s (under 120: 39/200 Normal, 80/160
+  Easy). Medians adult 118.5 / 114.7, expert 133.3.
+- The route model's quick time: 163.0 s on every roll.
+
 ## Rough, named (open until the merged head)
 - The lip joints (the cut ledge's chunks, both overhangs): a lip's root end shows a hard vertical cut and a dark rectangle. Open until
   ENG-CAM39 job 13's caps are merged (the lead's painted lip-root knuckle; nothing in my data).
