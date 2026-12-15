@@ -1,0 +1,24 @@
+# pagebot42 with the page's own matchMedia restored (the lead's correction) on 6f4d441e9 (freeze 2; wt-main): 4-2 adult normal sideways, fresh save
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"sideways","wall":166,"end":"shrine","g":145.4,"x":15364,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW
+# said:
+   2.6s x1472: DotFlick up, keep your thumb on the glass.Skip tips
+   3.1s x1628: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   4.7s x2052: Dot+1Flick up, keep your thumb on the glass.Skip tips
+   10.3s x3599: DotFlick up to hop up or over.
+   10.8s x3756: DotI've got you.Tap here when you've read it. I'll wait!
+   11.4s x3912: Dot+1I've got you.Tap here when you've read it. I'll wait!
+   25.6s x7809: DotSlide your thumb down to climb down.
+   26.2s x7965: Dot+2Slide your thumb down to climb down.
+   26.7s x8104: Dot+1Slide your thumb down to climb down.
+   32.9s x9965: DotFlick up into the trunk to grab it.
+   33.4s x10121: Dot+1Flick up into the trunk to grab it.
+   39.6s x11816: DotSlide your thumb up to climb.
+   40.1s x11973: Dot+2Slide your thumb up to climb.
+   41.1s x12249: Dot+1Slide your thumb up to climb.
+   49.9s x14123: The leaf is bigger than he is. He stepped off anyway.
+   52s x13543: +1The leaf is bigger than he is. He stepped off anyway.
+   58.1s x12034: DotA flag! Fall, and you start again here.
+   144.3s x15189: DotReach the shrine to finish the stage.
+# the clear card sideways: the short one, its four buttons ON screen (stills/pagebot42-check-4-2-adult-normal-sideways-end-6f4d441e9.jpg)
+# lines with cards tapped after their read time (here and in the upright trial): NO gust line 'Gusts blow on a beat. Watch the leaves.' (all four untapped plays on freeze 1 showed it); the story line way.4-2 shows
+EXIT 0
