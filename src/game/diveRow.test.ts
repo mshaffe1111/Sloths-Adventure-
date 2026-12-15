@@ -22,7 +22,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { diveFaults, diveEasy, layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
-import { DIVE, DIVE_EASY, divePhase, wakeRide, type DiveRow } from './dive.ts';
+import { DIVE, DIVE_EASY, bodyMeets, diveBody, divePhase, wakeRide, type DiveRow } from './dive.ts';
 import type { DivePiece } from './pieces/divePiece.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import {
@@ -113,12 +113,13 @@ for (const s of SETTINGS) {
       r.wait(piece.rows[0].period);
       return { hits: piece.hits, told, stood: r.p.x };
     });
-    const inLine = res(T.lineX), out = res(T.lineX - T.lineW / 2 - 120), lip = res(T.lip0 + 80);
+    const inLine = res(T.inLane), out = res(T.outLane), lip = res(T.underLip);
     t.diagnostic(`${s}: in her line ${inLine.hits} hits, out of it ${out.hits}, under the lip at x ${lip.stood} ${lip.hits}; told ${inLine.told.toFixed(2)} s`);
     assert.ok(inLine.told >= DIVE.tellMin * (s === 'easy' ? DIVE_EASY.tell : 1) - 0.05, `told ${inLine.told} s first`);
     assert.ok(inLine.hits >= 1, 'in her line, her dive meets him');
     assert.equal(out.hits, 0, 'a step out of her line, it never does');
-    assert.ok(Math.abs(lip.stood - T.lineX) < T.lineW / 2 + DIVE.half, 'the lip test stands him inside her reach');
+    const d = layDirect(threadFixtureLevel(DIVE_LINE_TOY), layOf(DIVE_LINE_TOY)(s), s).dives![0];
+    assert.ok(Array.from({ length: 21 }, (_, k) => diveBody(d, k / 20)).some((b) => bodyMeets(d, b, lip.stood, T.floor, 48)), 'the lip test stands him inside her reach');
     assert.equal(lip.hits, 0, 'tucked under the rock lip, it never does');
   });
 }

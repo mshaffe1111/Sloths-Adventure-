@@ -4,8 +4,9 @@
  * its ids. On World 4's own config (4-1's look), at the toy's place in the game (mini 9: the leaf is his and a stage may need it).
  * Words in these toys are placeholders (`// toy words`): 4-6's own lines come from the lead with the level, and no level copies them.
  *
- *   4-90 THE LINE      a flat floor under her falls: the mist parts down her line, she dives, she pulls up. In her line he is hit; a step
- *                      out of it, or tucked under the rock lip that juts into it, he is not
+ *   4-90 THE LINE      a flat floor; her line comes down long and shallow onto it, so its lane runs a long way along his path: the mist
+ *                      parts along it, she dives, she pulls up. In her lane he is hit; a step out of it, or tucked under the rock lip in
+ *                      it, he is not. A walker meets her on every cycle: he waits a tell out, steps out of it, or tucks
  *   4-91 THE WAKE      a far dive that cannot reach his ledge; a feather rides each wake up while he watches; then the first ride: jump
  *                      into the wake as it blows, hold the leaf, and it lifts him to the high ledge. A miss: the soft basin and a vine back up
  *   4-92 LET GO EARLY  two dives: her first wake would carry him up through her second line, so as that line is told he lets go of the
@@ -26,13 +27,15 @@ export const DIVE_LETGO_TOY = '4-92';
 export const DIVE_CROSS_TOY = '4-93';
 export const DIVE_GREAT_TOY = '4-94';
 
-/** 4-90: the floor, her line (x, top, foot) and its width, the rock lip jutting into it (x0..x1, its top and depth), the wake beside it */
+/** 4-90: the floor, her line (from, to) and its width, the rock lip in her lane (x0..x1, its top over the floor and depth), the wake at her
+ *  line's foot; the spots the tests stand him on: in her lane, out of it, under the lip */
 export const LINE_ROW = {
-  width: 3200, floor: 800, spawn: 160, flag: 2300, exit: 2900,
-  lineX: 1500, lineTop: 60, lineW: 160,
-  lip0: 1380, lip1: 1480, lipUp: 126, lipThin: 30,
-  wake0: 1590, wake1: 1690, wakeTop: 680,
-  /** (a short cycle: whoever walks through her lane meets her told line, or her dive) */
+  width: 3300, floor: 800, spawn: 160, flag: 2800, exit: 3000,
+  fromX: 700, fromY: 560, toX: 2300, toY: 770, lineW: 160,
+  lip0: 1700, lip1: 1820, lipUp: 126, lipThin: 30,
+  wake0: 2420, wake1: 2520, wakeTop: 680,
+  inLane: 2000, outLane: 1300, underLip: 1760,
+  /** (a short cycle: whoever walks her lane meets her told line, or her dive) */
   period: 5.2, tell: 1.6, dive: 0.9, wakeT: 1.4, offset: 0.5,
 } as const;
 
@@ -88,9 +91,9 @@ const cycle = (T: { period: number; tell: number; dive: number; wakeT: number; o
 export function lineToyLayout(_setting: Setting): DirectLayout {
   const T = LINE_ROW;
   const dive: DiveRow = {
-    from: { x: T.lineX, y: T.lineTop }, to: { x: T.lineX, y: T.floor - 40 }, width: T.lineW, ...cycle(T),
+    from: { x: T.fromX, y: T.fromY }, to: { x: T.toX, y: T.toY }, width: T.lineW, ...cycle(T),
     wake: { x0: T.wake0, x1: T.wake1, top: T.wakeTop, bottom: T.floor, time: T.wakeT },
-    say: { x: 900, text: 'She\'s going!' }, // toy words
+    say: { x: 600, text: 'She\'s going!' }, // toy words
   };
   return {
     width: T.width, height: 1100, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor },

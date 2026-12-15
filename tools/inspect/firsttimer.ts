@@ -1604,11 +1604,12 @@ const LIFT_STEADY = 30;
  * THE DIVE PASS's skills (ENG-46A; 4-6, pieces/divePiece.ts): he reads her line as the mist parts along it, as a player sees it. `look`:
  * how far ahead (px) a told or diving line stops his walk (he waits it out); `scan`: how far along his floor (px) he looks for a stand out
  * of her reach (or under a rock lip in it); `reach`: how far (px) from his floor's end a wake's column may stand for him to wait there for
- * it; `edge`: he walks on till his floor's end is this near (px); `spare`: the wake must still blow his climb's time and this (s) for him
+ * it; `stop`: within this (px) of his floor's end he stops for it (short of a running jump's take-off), and `edge`: he goes to the lip till
+ * his floor's end is this near (px) as it blows; `spare`: the wake must still blow his climb's time and this (s) for him
  * to go; `over`: a line crossing his column at most this far over him (px) is one the wake would carry him into; `fold`: once he lets go,
  * he keeps off the leaf this long (s) inside the lift, or until he stands
  */
-export const DIVE_SKILL = { look: 70, scan: 420, reach: 300, edge: 90, spare: 0.5, over: 520, fold: 1.6 } as const;
+export const DIVE_SKILL = { look: 70, scan: 420, reach: 300, edge: 90, stop: 260, spare: 0.5, over: 520, fold: 1.6 } as const;
 /** the dive piece as the bot reads it (pieces/divePiece.ts DivePiece) */
 interface DiveSight { rows: readonly DiveRow[]; phase(i: number): { phase: DivePhase; u: number; since: number }; lifts(x: number, y: number): boolean; wakeMiddle(i: number, y: number): number }
 export type DrawnThumb = { drift: number[]; slip: number[]; release: number[] };
@@ -8124,15 +8125,17 @@ export class FirstTimerRun {
       const atFoot = Math.abs(p.y - w.bottom) < 4 && p.x >= w.x0 - DIVE_SKILL.reach / 2 && p.x <= w.x1 + DIVE_SKILL.reach / 2;
       const ahead = dir >= 0 ? w.x0 - p.x : p.x - w.x1;
       if (!atFoot && (ahead < 0 || ahead > DIVE_SKILL.reach)) continue;
+      // (near his floor's end he stops (DIVE_SKILL.stop: short of where a running jump would set off), and goes to the lip as it blows)
+      let end = 0;
       if (!atFoot && on) {
-        const end = dir >= 0 ? on.x + on.width - p.x : p.x - on.x;
-        if (end > DIVE_SKILL.edge) continue;
+        end = dir >= 0 ? on.x + on.width - p.x : p.x - on.x;
+        if (end > DIVE_SKILL.stop) continue;
       }
       // (it must blow long enough to carry him from here to its top)
       const ph = ds.phase(i), need = (p.y - w.top) / GLIDE.liftMax + DIVE_SKILL.spare;
       const left = ph.phase === 'wake' ? w.time * (1 - ph.u) : 0;
       const mid = (w.x0 + w.x1) / 2, into = mid > p.x ? 1 : -1;
-      if (left >= need) return { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
+      if (left >= need + (end > DIVE_SKILL.edge ? (end - DIVE_SKILL.edge) / 200 : 0)) return end > DIVE_SKILL.edge ? side(dir || 1) : { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
       // (at its foot, out of her lane, he stands under it: a step toward its middle, never into her line)
       wait ??= atFoot && Math.abs(mid - p.x) > (w.x1 - w.x0) / 2 - 20 && !this.herLineAt(ds, p.x + into * 30, p.y) ? side(into) : {};
     }
