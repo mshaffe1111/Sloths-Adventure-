@@ -1,0 +1,15 @@
+# drawcheck 4-1 on scratch 0f7dd8cbdf0349abced4708b6afdeed6c395551a = 2e2f92cc63185dae3d44e2b0dc686f8905ebda03 + t-direct-41 (never pushed)
+draw check: 4-1 at q0, upright and sideways, 4 spots each
+[land 23:50:34] 4-1 land 35s 4 spots, 32 counted frames, 92 sites 
+[port 23:50:34] 4-1 port 36s 4 spots, 32 counted frames, 72 sites 
+
+✓ 4-1 port
+✓ 4-1 land
+  note shrunkOver2_5x 4.00 at spot 3 (x 21416) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (52 s; raw results in /tmp/drawcheck-5F6mgk)
+EXIT 0

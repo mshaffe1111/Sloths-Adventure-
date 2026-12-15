@@ -150,7 +150,75 @@ export function mistEndAlpha(dx: number, y: number): number {
   return 1 - t * t * (3 - 2 * t);
 }
 
-/** a baked end: the band's own columns from `col` (picture px, wrapping) for MIST_END.reach, faded by mistEndAlpha; or the fill's colour */
+/** the lip's painted underside fades out above its picture's bottom edge (ENG-CAM39 job 14): the painting's dark wedge reached the
+ *  bottom row (548 of 1476 columns opaque there), so the lip ended in a ruler line. In each column the fade runs its own distance up from
+ *  the bottom, LIP_FOOT.min..1 of LIP_FOOT.reach world px, smooth along the lip: a torn, soft edge, never a straight one. Only the
+ *  underside: the shelf's top, where he stands, is LIP_FOOT.reach and more above it */
+export const LIP_FOOT = { reach: 46, min: 0.45 } as const;
+export function lipFootRun(x: number): number {
+  const n = 0.5 + 0.25 * Math.sin(x * 0.019 + 1.3) + 0.15 * Math.sin(x * 0.043 + 0.4) + 0.08 * Math.sin(x * 0.091 + 2.7);
+  return LIP_FOOT.reach * (LIP_FOOT.min + (1 - LIP_FOOT.min) * Math.max(0, Math.min(1, n)));
+}
+/** how much of the lip's paint stays `dy` world px up from its bottom edge at `x` world px along the picture: 0 at the edge, whole at the run */
+export function lipFootAlpha(dy: number, x: number): number {
+  const t = Math.max(0, Math.min(1, dy / lipFootRun(x)));
+  return t * t * (3 - 2 * t);
+}
+/** a lip's underside fades out toward its ROOT END too (ENG-CAM39 job 14b): a lip is cropped at its root end (gorgePiece: the right W of
+ *  the picture), and under its cap that crop showed as a straight VERTICAL line where the dark underside began (two lips back to back at a
+ *  joint showed two different parts of the picture meeting there). In the underside's rows (LIP_ROOT_END.from down, phased in over `ramp`)
+ *  each row fades out over its own run toward the root end, LIP_ROOT_END.min..1 of `reach` world px, smooth down the lip: the 13b edge.
+ *  The rows above (the lip's face and top, under the cap's rock) are as painted */
+export const LIP_ROOT_END = { reach: 70, min: 0.45, from: 56, ramp: 30 } as const;
+export function lipRootRun(y: number): number {
+  const n = 0.5 + 0.25 * Math.sin(y * 0.11 + 0.9) + 0.15 * Math.sin(y * 0.23 + 2.2) + 0.08 * Math.sin(y * 0.41 + 0.3);
+  return LIP_ROOT_END.reach * (LIP_ROOT_END.min + (1 - LIP_ROOT_END.min) * Math.max(0, Math.min(1, n)));
+}
+/** how much of the lip's paint stays `dx` world px from its root end in row `y` (world px down from its top): whole above the underside */
+export function lipRootAlpha(dx: number, y: number): number {
+  const s = (v: number) => { const q = Math.max(0, Math.min(1, v)); return q * q * (3 - 2 * q); };
+  const w = s((y - LIP_ROOT_END.from) / LIP_ROOT_END.ramp);
+  return 1 - w * (1 - s(dx / lipRootRun(y)));
+}
+const lipBaked = new Map<number, HTMLCanvasElement | null>();
+/** a lip `W` world px wide, its picture cropped as gorgePiece crops it (the right W of it, the break kept), with its underside faded up
+ *  from the bottom edge (lipFootAlpha) and toward its root end (lipRootAlpha); baked once per width at the picture's own scale. Null until
+ *  the picture has loaded or where its pixels cannot be read (the lip is drawn as painted there) */
+export function lipFaded(W: number = GORGE_ART.lip.w): HTMLCanvasElement | null {
+  const key = Math.round(W * 100);
+  if (lipBaked.has(key)) return lipBaked.get(key)!;
+  const pic = pics.lip;
+  if (!pic || typeof document === 'undefined') return null;
+  const L = GORGE_ART.lip, pw = pic.naturalWidth, ph = pic.naturalHeight;
+  const sw = Math.max(1, Math.round((pw * Math.min(W, L.w)) / L.w)), sx = pw - sw;
+  const c = document.createElement('canvas');
+  c.width = sw; c.height = ph;
+  const g = c.getContext('2d');
+  if (!g) { lipBaked.set(key, null); return null; }
+  g.drawImage(pic, sx, 0, sw, ph, 0, 0, sw, ph);
+  try {
+    const img = g.getImageData(0, 0, sw, ph), d = img.data;
+    const k = L.w / pw;
+    const from = Math.floor(Math.min(ph * (1 - LIP_FOOT.reach / L.h), LIP_ROOT_END.from / (L.h / ph)));
+    for (let py = Math.max(0, from); py < ph; py++) {
+      const y = ((py + 0.5) * L.h) / ph, dy = L.h - y;
+      for (let px = 0; px < sw; px++) {
+        const i = (py * sw + px) * 4 + 3;
+        // (along the whole picture for the foot's run, so a lip's edge is the same at any width; from the root end for the root's)
+        d[i] = Math.round(d[i] * lipFootAlpha(dy, (sx + px + 0.5) * k) * lipRootAlpha((px + 0.5) * k, y));
+      }
+    }
+    g.putImageData(img, 0, 0);
+  } catch {
+    lipBaked.set(key, null);
+    return null;
+  }
+  lipBaked.set(key, c);
+  return c;
+}
+
+/** a baked end: the band's own columns from `col` (picture px, wrapping) for MIST_END.reach over the fill under its foot, faded by
+ *  mistEndAlpha; or the fill's colour (the rows under the band) */
 const mistEnds = new Map<string, HTMLCanvasElement | null>();
 /** px per world px the ends are baked at */
 const END_K = 2;
@@ -172,6 +240,14 @@ export function mistEnd(kind: 'band' | 'fill', side: -1 | 1, col: number): HTMLC
     for (let x = Math.floor(start / pw) * pw; x < start + span; x += pw) {
       const s0 = Math.max(start, x), s1 = Math.min(start + span, x + pw);
       if (s1 > s0) g.drawImage(pic, s0 - x, 0, s1 - s0, pic.naturalHeight, ((s0 - start) / k) * END_K, 0, ((s1 - s0) / k) * END_K, c.height);
+    }
+    // (the fill under its soft foot, baked in UNDER the band before the fade, as the middle has it: drawn as two faded layers, the band's
+    //  foot over the fill's faded end, the rows where both lay came out denser than either, a light strip over the rock: job 14)
+    if (foot) {
+      g.globalCompositeOperation = 'destination-over';
+      g.fillStyle = foot.colour;
+      g.fillRect(0, Math.floor(foot.y * END_K), c.width, c.height - Math.floor(foot.y * END_K));
+      g.globalCompositeOperation = 'source-over';
     }
   } else {
     g.fillStyle = foot!.colour;

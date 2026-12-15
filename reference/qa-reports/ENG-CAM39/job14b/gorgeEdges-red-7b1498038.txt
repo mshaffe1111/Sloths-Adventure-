@@ -1,0 +1,45 @@
+# gorgeEdges.test.ts (job 14b's) on 7b1498038's gorgeArt/gorgePiece (RED expected)
+TAP version 13
+# Subtest: the lip's underside fades out up from its bottom edge, along an uneven, smooth edge, and only its underside
+ok 1 - the lip's underside fades out up from its bottom edge, along an uneven, smooth edge, and only its underside
+  ---
+  duration_ms: 12.243041
+  type: 'test'
+  ...
+# Subtest: the piece draws the faded lip, and a band's soft end lays the fill only under the band's rows
+ok 2 - the piece draws the faded lip, and a band's soft end lays the fill only under the band's rows
+  ---
+  duration_ms: 74.840059
+  type: 'test'
+  ...
+# Subtest: a floor a laid lip's picture covers is the lip's rock (no bank of earth, no pit wall); a floor no lip covers stays a floor
+ok 3 - a floor a laid lip's picture covers is the lip's rock (no bank of earth, no pit wall); a floor no lip covers stays a floor
+  ---
+  duration_ms: 124.772071
+  type: 'test'
+  ...
+# Subtest: a lip's underside fades out toward its root end too (no crop line under the cap), along an uneven, smooth edge; its face is as painted
+not ok 4 - a lip's underside fades out toward its root end too (no crop line under the cap), along an uneven, smooth edge; its face is as painted
+  ---
+  duration_ms: 0.370641
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gorgeEdges.test.ts:88:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of undefined (reading 'from')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gorgeEdges.test.ts:93:29)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 333.135272
+EXIT 1

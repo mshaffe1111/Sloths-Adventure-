@@ -10,7 +10,7 @@
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { GORGE_ART, LIP_CAP, MIST_END, gorgeMistFoot, gorgePic, lipRootCaps, mistEnd, warmGorgeArt, type LipCap } from '../gorgeArt.ts';
+import { GORGE_ART, LIP_CAP, MIST_END, gorgeMistFoot, gorgePic, lipFaded, lipRootCaps, mistEnd, warmGorgeArt, type LipCap } from '../gorgeArt.ts';
 
 /** how far a mist band's soft end overlaps its own end (world px): job 13b's hairline at the join */
 export const END_SEAM = 1;
@@ -64,14 +64,18 @@ class GorgePiece implements StagePiece {
         const W = Math.min(L.w, l.w ?? L.w);
         if (l.x + W < vx0 || l.x > vx1 || l.y + L.h < vy0 || l.y > vy1) continue;
         // (the picture's break is at its RIGHT: a short lip keeps that end, the right W of it)
-        const sw = (pic.naturalWidth * W) / L.w, sx = pic.naturalWidth - sw;
+        // (its underside faded out up from the bottom edge and toward its root end, gorgeArt.ts lipFaded: cut, the painting's dark wedge
+        //  ended in a ruler line, and under the cap in a straight vertical one at the crop; the bake is this width's crop)
+        const lp = lipFaded(W);
+        const sw = lp ? lp.width : (pic.naturalWidth * W) / L.w, sx = lp ? 0 : pic.naturalWidth - sw;
+        const src: CanvasImageSource = lp ?? pic;
         if (l.flip) {
           ctx.save();
           ctx.translate(l.x + W, l.y);
           ctx.scale(-1, 1);
-          ctx.drawImage(pic, sx, 0, sw, pic.naturalHeight, 0, 0, W, L.h);
+          ctx.drawImage(src, sx, 0, sw, pic.naturalHeight, 0, 0, W, L.h);
           ctx.restore();
-        } else ctx.drawImage(pic, sx, 0, sw, pic.naturalHeight, l.x, l.y, W, L.h);
+        } else ctx.drawImage(src, sx, 0, sw, pic.naturalHeight, l.x, l.y, W, L.h);
       }
       // (over each bare root, its cap: its centre on the end, LIP_CAP.mid under the lip's top, mirrored with its lip)
       const cap = gorgePic('root');
@@ -116,11 +120,12 @@ class GorgePiece implements StagePiece {
           const dx = side < 0 ? SEAM : -SEAM;
           const band = mistEnd('band', side, side < 0 ? 0 : Math.round((pic.naturalWidth * last) / M.w) % pic.naturalWidth);
           if (band) ctx.drawImage(band, ex + dx, m.top, R, M.h);
+          // (the fill's end only UNDER the band's rows: in them the band's end carries the fill, baked under its foot and faded once)
           const fill = foot ? mistEnd('fill', side, 0) : null;
-          const y1 = Math.min(m.bottom, vy1);
-          if (fill && fy < y1) {
-            for (let k = Math.max(0, Math.floor((Math.max(fy, vy0) - m.top) / M.h)); m.top + k * M.h < y1; k++) {
-              const ty = m.top + k * M.h, a = Math.max(ty, fy), b = Math.min(ty + M.h, m.bottom);
+          const y1 = Math.min(m.bottom, vy1), fe = band ? Math.max(fy, m.top + M.h) : fy;
+          if (fill && fe < y1) {
+            for (let k = Math.max(0, Math.floor((Math.max(fe, vy0) - m.top) / M.h)); m.top + k * M.h < y1; k++) {
+              const ty = m.top + k * M.h, a = Math.max(ty, fe), b = Math.min(ty + M.h, m.bottom);
               if (b <= a) continue;
               const k0 = (fill.height * (a - ty)) / M.h, k1 = (fill.height * (b - ty)) / M.h;
               ctx.drawImage(fill, 0, k0, fill.width, k1 - k0, ex + dx, a, R, b - a);
