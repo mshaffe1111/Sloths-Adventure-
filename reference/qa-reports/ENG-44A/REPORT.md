@@ -86,7 +86,7 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
 | stills on 45394bc13, 390x844 and 844x390, every toy both settings, looked at | 52 shots, every `EXIT ... 0` | stills-art/, stills-art.txt |
 | P6 plant (linePlan off), seeds 1-4 | `linesBots seeds 1-4: 138/180 PASS` (4-70, 4-71, 4-72, 4-73 fail) | bots-44-plant.txt |
 | route option A: route diff on 2-2, 1-6, 3-4, 8-2, both settings | `route diff: EMPTY (8/8 routes identical)` | route-diff.txt |
-| drawcheck on every toy, both ways (45394bc13; it FAILED at 87216ca45, kept) | `PASS (262 s)` | drawcheck.txt (drawcheck-87216ca45-FAIL.txt) |
+| drawcheck on every toy, both ways, on the final head 3d07379e7 (PASS 262 s on 45394bc13; it FAILED at 87216ca45, kept) | `PASS (278 s)` | drawcheck.txt (drawcheck-87216ca45-FAIL.txt) |
 | lock on 45394bc13 vs the base record (3264 builds, 102 stages) | `lock: 102/102 stages unchanged` | lock-head.txt |
 | generalitycheck | `PASS` (26 literals, 26 known) | (run at every commit) |
 | tsc | 0 errors | (run at every commit) |
