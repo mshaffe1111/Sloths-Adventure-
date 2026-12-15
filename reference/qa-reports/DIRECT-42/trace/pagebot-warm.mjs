@@ -137,7 +137,9 @@ while (Date.now() - t0 < 1800 * 1000) {
   // (a card that waits for a tap, or one with others queued behind it ('+N'): tapped after 2 s on screen, as a reader moving on)
   // (PB_TAPALL: EVERY card tapped once it has been up its read time, 1.2 s + 45 ms a letter, as a player reading and moving on)
   const readMs = st.bub ? 1200 + 45 * st.bub.replace(/^(Dot|Pokey)(\+\d+)?/, '').replace(/Skip tips$/, '').length : 0;
-  if (process.env.PB_TAPALL ? !!st.bub : (st.bub && (st.bub.includes("I'll wait") || /^(Dot|Pokey)\+\d/.test(st.bub)))) { if (!bubSince) bubSince = Date.now(); else if (Date.now() - bubSince > (process.env.PB_TAPALL ? readMs : 2000)) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: TAP '${st.bub.slice(0, 50)}'`); await page.locator('.dg-bub').first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); bubSince = 0; } } else bubSince = 0;
+  // (PB_KEEPSTORY: the wayside story card, the one with no speaker tag ('+1The leaf...'), is left UNTAPPED: the lead, 12-15 5:27 PM)
+  if (process.env.PB_KEEPSTORY && st.bub && !/^(Dot|Pokey)/.test(st.bub)) bubSince = 0;
+  else if (process.env.PB_TAPALL ? !!st.bub : (st.bub && (st.bub.includes("I'll wait") || /^(Dot|Pokey)\+\d/.test(st.bub)))) { if (!bubSince) bubSince = Date.now(); else if (Date.now() - bubSince > (process.env.PB_TAPALL ? readMs : 2000)) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: TAP '${st.bub.slice(0, 50)}'`); await page.locator('.dg-bub').first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); bubSince = 0; } } else bubSince = 0;
   // (the warm-air window, going west on the way back's shelf: the card every poll)
   if (st.x >= 8100 && st.x <= 9000 && st.y < 1900) said.push(`${st.g ?? '?'}s x${st.x},${st.y}: WINDOW card='${(st.bub ?? '').slice(0, 60)}'`);
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
