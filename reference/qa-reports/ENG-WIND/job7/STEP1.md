@@ -25,3 +25,14 @@ Log: `riseprobe-ENGFALL-4-6-db2960184.txt`. Rise = the shelf's TOP over his feet
 - So by physics every shelf from just over a walkable step up to over his head drops him. Where a "slot" ends is what reads as the floor carrying on, and that is the lead's pick from the sheet.
 
 Steps 2-4 (test RED at SLOT.level 2 on the live seam; slotcheck of the wider band; generator fix; lock diff named) go to the next session.
+
+## The lead's ruling (3:16 PM ET 12-15), from seam-sheet.png, both rows
+
+- **SLOT.level = 12.** A shelf at a floor's end whose bottom sits less than 12 px over his feet is a slot fault.
+- At 2 and 6 px the shelf's grass meets his floor's grass as one ground, so a child walks on and drops.
+- From 12 px the shelf's underside stands clear of his floor and reads as a ledge to hop.
+- For steps 2-4, next session:
+  - name the number with this sheet as its reason;
+  - SLOT lives in `src/game/walkBand.ts` (the lead wrote walkUnder.ts: walkUnder() is in that file and reads SLOT.level);
+  - then the test RED at 2 on the live seam, slotcheck of the wider band, the generator fix and the lock diff named.
+- The 19 MB of stills stays as it is (the lead: smaller copies would only add to history).
