@@ -48,7 +48,8 @@ test('the panels are the act card lines, in its order, with the pictures it gave
   // (the act card's panels, 4-1's; the falls' panels, 4-2's, are held by their own test below)
   const cost = Object.keys(STAGE_PANELS).filter((k) => k.startsWith('cost.'));
   assert.deepEqual(cost, ['cost.hang', 'cost.ledge', 'cost.top', 'cost.sorry', 'cost.horn']);
-  assert.deepEqual(Object.keys(STAGE_PANELS).filter((k) => !k.startsWith('cost.')), ['falls.feather', 'falls.sovereign']);
+  // (4-4's 'hands.rest' is held by directLevel44.test.ts, word for word)
+  assert.deepEqual(Object.keys(STAGE_PANELS).filter((k) => !k.startsWith('cost.')), ['falls.feather', 'falls.sovereign', 'hands.rest']);
   const all = cost.flatMap((k) => STAGE_PANELS[k]);
   assert.equal(all.length, 10);
   assert.equal(all[0].text, 'I\'m looking down.');

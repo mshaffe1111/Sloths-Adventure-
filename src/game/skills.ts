@@ -48,8 +48,9 @@ export const SKILLS: SkillDef[] = [
     ],
     // learned at the start of Act II, when the ledge gives way in World 4 (stagePlan.ts: 4-1 The Broken Ledge, then 4-2 First Glide)
     unlockedBy: '4-1',
-    // 4-7 The Long Drop is the first stage with a drop only the leaf can cross (the beatability check simulates the glide, physics.ts)
-    requiredFromStage: '4-7',
+    // 4-2 First Glide teaches it and is the first stage with a gap only the leaf can cross (the beatability check simulates the glide,
+    // physics.ts; the lead's mix, w4-mix.md rule 4). Moving it from '4-7' moved 4-3 and 4-6 (their generators may now lean on the leaf)
+    requiredFromStage: '4-2',
   },
 ];
 

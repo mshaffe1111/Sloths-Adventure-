@@ -59,8 +59,9 @@ export const Y = { floor: 700, line: 554, deck: 720, mist: 820, water: 1000, hei
  *  pulley and on to the next line, the hanging line's anchor and foot */
 export const GAP = { hop: 90, swing: 200 } as const;
 export const SWING = { top: 150, bottom: 590 } as const;
-/** the broken gap, per setting: past every calm hop (a held hop with the leaf open reaches 290, flown), inside the gust's carry (brokenFaults) */
-export const BROKEN_GAP: Record<Setting, number> = { normal: 330, easy: 310 };
+/** the broken gap, per setting: past every calm hop (a held hop with the leaf open reaches 290, flown), inside the gust's carry (400,
+ *  brokenFaults), as short as that allows: at 310 his far line's post stands at the upright screen's edge (the chime on it in view) */
+export const BROKEN_GAP: Record<Setting, number> = { normal: 310, easy: 300 };
 /** a soldiers' deck (HungRow) this wide; the small decks D1-D3 carry a flag (and on Easy a heart) */
 export const DECK_W = 240;
 /** Easy's catch lines: under a hanging line's gaps this far under the lines (a hop off its end catches the line ahead: up to 66 under,
@@ -204,6 +205,8 @@ function layout(setting: Setting): DirectLayout {
       floors: [{ x0: 0, x1: WORKS.ledge, y: Y.floor, style: 'moss_stone' }],
       lines: [teach],
       flags: [{ x: firstFlag, floor: Y.floor }],
+      // (Easy: a heart at every flag, easyMode.test.ts; the works' beside its flag)
+      hearts: easy ? [{ x: firstFlag - 120, floor: Y.floor }] : [],
       says: [{ x: WORKS.say, text: LINES_44.ropes, teach: true }],
       mist: { x0: 0, x1: width, top: Y.mist },
     },
@@ -238,6 +241,7 @@ function layout(setting: Setting): DirectLayout {
       name: '9 the far cliff', x0: cliff, x1: width,
       floors: [{ x0: cliff, x1: width, y: Y.floor, style: 'moss_stone' }],
       flags: [{ x: lastFlag, floor: Y.floor }],
+      hearts: easy ? [{ x: lastFlag + 120, floor: Y.floor }] : [],
     },
   ];
   return {

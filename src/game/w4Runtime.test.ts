@@ -19,6 +19,20 @@ import type { ProtoExtras } from './protoStage.ts';
 
 type W4 = Record<string, any>;
 const w4Of = (sim: RealPlay): W4 => sim.w4!.w4;
+/**
+ * the first World 4 stage (4-1 .. 4-9, seed 1) whose running game has what a test is about, found by the property, never by its id (the
+ * old 4-3's falls, boulder and thief were pinned by id; 4-3 became the direct level 'Not in a Hurry', DIRECT-43, the lead's ruling 12-15).
+ * Throws when no stage has it, so a test never passes on nothing
+ */
+const W4_IDS = ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8', '4-9'];
+function w4With(what: string, has: (sim: RealPlay, w4: W4) => boolean): RealPlay {
+  for (const id of W4_IDS) {
+    const sim = new RealPlay(id, 1);
+    const w4 = sim.w4?.w4;
+    if (w4 && has(sim, w4)) return sim;
+  }
+  throw new Error(`no World 4 stage has ${what}`);
+}
 /** the platform whose top is at y under x */
 const floorAt = (sim: RealPlay, x: number, y: number, reach = 8): Platform | undefined =>
   sim.platforms.find((q) => !q.broken && x >= q.x - 8 && x <= q.x + q.width + 8 && Math.abs(q.y - y) <= reach);
@@ -132,8 +146,9 @@ test('a surging fall (4-3) pours and goes quiet on its own beat, in the running 
   assert.ok(quiet > 30 && pour > 30, `both: quiet ${quiet}, pouring ${pour} frames`);
 });
 
-test('Dot\'s knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
-  const sim = new RealPlay('4-4', 1);
+// (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15)
+test('Dot\'s knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
+  const sim = w4With('a knot of Dot\'s', (_, w4) => (w4.knots ?? []).length > 0);
   const k = w4Of(sim).knots[0];
   const v = sim.vines.find((q) => q.id === k.releases.id)!;
   const tied = v.bottomY;
