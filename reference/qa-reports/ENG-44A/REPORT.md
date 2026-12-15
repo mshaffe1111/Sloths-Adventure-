@@ -47,6 +47,16 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
   95 correction and the strips fix accepted as described): over a hung deck the band's top stays HUNG.clear 40 px under the deck, so a rest is never in cloud.
   engine.ts (line ~8628): a stage with its own sky draws none of the world's strips under it (drawcheck: the storm drawn over them
   breached drawImageScreens 7.5 on 4-71/4-73/4-74 land at 87216ca45; fixed at d6206d07e).
+- **The lead's 3:46 PM fixes (code 5712d6c01).** (2) A POST ON GROUND: lay.ts sets Rope.stand0/stand1 (types.ts) to the ledge top under
+  a soldiers' post (at most LINE.post under the line); lineArt.ts drawPostOnGround draws the post as painted down to where its own mist
+  puff begins (POST_GROUND.mist, measured on post.webp: its rows go pale from 300/312 of 400), carries the clean shaft on under the grass
+  line, and clips all of it POST_GROUND.sink 4 px under it. A post over the white keeps its mist foot (MIST_SINK). (3) A CHIME ON A POST:
+  lay.ts marks it (Chime.post, w4Kit.ts: the side away from its line) and stands it at the post's x; w4Play.ts drawChimeOnPost draws its
+  painting's crossbar and tubes only (CHIME_ARM.cutX 56: the upright, lashing and brace cut away, w4Art.ts drawW4Cut), the bar's cut end
+  under the post (the post is drawn over it), 10 px under the post's top; it swings with a gust blowing out along its arm and hangs still
+  against one. (4) DOT'S CHIME LINE: dotTips.ts ZONE_LINE.windChimes, "When the chimes ring, a gust is coming. Hold tight!" (the lead's
+  words), said by a gust lane that has chimes (engine.ts passes `chimed` to zoneLine); a lane with none keeps "Gusts blow on a beat. Watch
+  the leaves." Both are keyed 'gusts' in FIRST_OF, so a stage's own gust teach still comes first.
 - **Toys.** direct/linesHarness.ts: 4-70 lines, 4-71 horn, 4-72 storm, 4-73 broken, 4-74 hung, in threadFixtureStage.ts TOYS; the sweep
   tools/inspect/linesBots.ts and toys44.ts.
 
