@@ -1,0 +1,2 @@
+# clipcheck (FULL, all steps, all 6 walks) on the HEAD 676c0f9b2 (wt-card-head), CLIPCHECK_SHOTS=1
+Tue Dec 15 17:36:05 EST 2026
