@@ -22,7 +22,7 @@ export const WHATS_NEW: Release[] = [
   {
     version: '0.10.12',
     date: '2026-12-15',
-    title: 'Out of the gorge',
+    title: 'Up out of the mist',
     items: [
       'New stage: Out of the Gorge. I climb out of the mist with Dot hanging on my claw.',
       "Where a low ledge meets a higher one, I step up. I don't slip under it and fall.",
