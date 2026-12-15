@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -527,3 +527,6 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   s1-40 log READ on release-0.10.11 (final/castBots-3-9-s1-40-d0d425734.txt): every tier PASS 40/40, under the floor 0, EXIT 0. REL-41 at
   252e97067 (M1, M1b, M2 in; freeze not yet). Lanes: ENG-CAM39 job 17, ENG-WIND job 2, REL-1213, REL-41 (4) + DIRECT-42 finishing its
   checks on its own level (the engine fault it waited on is accepted). Re-armed Lane look 19.
+- 11:59 PM OVER THE CAP (rule 8), the lead's miss: from 11:49 PM five sessions worked (ENG-CAM39, ENG-WIND job 2, REL-1213, REL-41,
+  DIRECT-42). Fixed now: DIRECT-42 HOLDS after its current run (its castBots and stills would be redone anyway: job 2 moves the bots'
+  input, job 17 the resting camera); it merges both once accepted and runs castBots, lines trace, full stills once. Four working.
