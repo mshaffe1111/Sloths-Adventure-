@@ -1,7 +1,9 @@
 # DIRECT-42: 4-2 "First Glide" (The Falls), the whole level as data
 
-NEXT STEP (if I stop): merge ENG-WIND's accepted head when the lead sends it (levelCheck's westward-lane fix AND a gust row's own `up`),
-bring the way back down into view in both shapes (out of reach from the low road), then re-run, in order:
+NEXT STEP (if I stop): HOLD (the lead, 12:01 AM). When the lead says ENG-WIND job 2 and ENG-CAM39 job 17 are accepted: merge both by hash
+(--no-ff), and ENG-CAM 15b at the final; then ONCE: castBots 4-2 seeds 1-40 both settings, the lines trace both shapes (trace/traces42.sh),
+the full stills set, kid N seed 9's rescue traced. (Done before the hold: ENG-WIND job 1 merged, the way back lowered into view.) Older
+list, re-run in order:
 directLevel42.test.ts, castBots 4-2 seeds 1-40 both settings (tools: /tmp scripts are not kept: `npx tsx tools/inspect/castBots.ts
 --stage 4-2 --seeds 1-10 --par 3`, four chunks), the unit suite (12 shards), the lock vs 9c482c0cc, then the lead's ruling on the
 "doors not seen from the low road" rough spot (below). ENG-CAM 15b merges at the final (the lead's word).
@@ -123,5 +125,12 @@ keepsake (21, 22); the top vine and each top door (23-30); the top's first gust 
 - castBots 4-2 seeds 1-40 both settings at fa6a8a678: 359/360, 0 under 2:00, 0 strands, least 143.4; quick median 144.3 / 144.5.
   1 RESCUE NAMED: kid Normal seed 9: three misses at the top's first gust door (5780-6200) from its catch, then put on (retry, as the
   earlier named rescues).
-- ROUGH, the lead's call pending: the way-back spray door's far shelf (x 7305-7810) is 460 over the low road (out of a sideways view):
-  its basin must be 220+ under its far shelf and 240+ over the low road. Options sent: keep (named) / a gust door instead / a camera frame.
+- ROUGH, NAMED (the lead's ruling A, 12:01 AM): the way-back spray door's far shelf (x 7305-7810) stands 460 over the low road: ONE
+  ~500 px stretch out of the sideways view (upright it shows). Its basin must be 220+ under its far shelf and 240+ over the low road.
+  The room above, sideways, is on the engine line's list (camera, after ENG-CAM39 job 17); re-looked when that lands.
+- The lead's look at stills-low/ (12:00 AM): upright PASS; sideways visible under the timer board, not roomy (doors 1-2 at the band's
+  edge): APPROVED for the level.
+- HOLD from 12:01 AM (the lead: four-lane cap; ENG-WIND job 2 changes the bots' input, ENG-CAM39 job 17 the resting camera): castBots
+  at fa6a8a678 kept as logs/castbots-PRE-JOB-2-17.txt; the lines trace run3 (already running) pushed as pre-job-2/17. After both are
+  accepted: merge, then castBots 4-2 1-40 both settings, the lines trace both shapes and the full stills ONCE, and kid N seed 9's
+  rescue traced on the bots as they will be. My clock is stopped while I hold.
