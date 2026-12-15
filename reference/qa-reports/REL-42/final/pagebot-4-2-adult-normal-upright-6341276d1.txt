@@ -1,0 +1,53 @@
+# pagebot-4-2-adult-normal-upright on 6341276d14190c68eb352b2d1ab0b46e0d6e983b (vite dev at the freeze, REL-41/tools/pagebot41.mjs, a fresh save: only sloth_difficulty and sloth_story_w3 stored; ?autostart=1&level=4-2&layout=1; out /tmp/claude-0/s/062640158831/scratchpad/final/pagebot-4-2-adult-normal-upright-6341276d1-1797368392)
+Tue Dec 15 15:59:52 EST 2026
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":167,"end":"shrine","g":145.3,"x":15365,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 4,650 BEST New! PETALS 35/36 FO"}
+  SAID 2.6s x1609: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.6s x1895: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 4.1s x2033: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 9.7s x3581: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 10.8s x3866: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 11.3s x4004: Dot+2I've got you.Tap here when you've read it. I'll wait!
+  SAID 16s x5278: Dot+3I've got you.Tap here when you've read it. I'll wait!
+  SAID 17.6s x5720: DotGusts blow on a beat. Watch the leaves.
+  SAID 18.1s x5858: Dot+3Gusts blow on a beat. Watch the leaves.
+  SAID 18.6s x6007: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 24.2s x7572: Dot+3Gusts blow on a beat. Watch the leaves.
+  SAID 24.8s x7719: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 25.3s x7858: DotFlick up to hop up or over.
+  SAID 25.8s x7996: Dot+1Flick up to hop up or over.
+  SAID 35.6s x10895: DotSlide your thumb down to climb down.
+  SAID 36.6s x11182: Dot+1Slide your thumb down to climb down.
+  SAID 46.9s x14094: DotFlick up into the trunk to grab it.
+  SAID 47.9s x14206: Dot+1Flick up into the trunk to grab it.
+  SAID 50s x13938: DotSlide your thumb up to climb.
+  SAID 50.5s x13800: Dot+1Slide your thumb up to climb.
+  SAID 79.7s x6218: DotA flag! Fall, and you start again here.
+  SAID 144.3s x15180: DotReach the shrine to finish the stage.
+EXIT 0
+Tue Dec 15 16:02:49 EST 2026
+# said (the lines on the card, as read off the page):
+   2.6s x1609: DotFlick up, keep your thumb on the glass.Skip tips
+   3.6s x1895: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   4.1s x2033: Dot+1Flick up, keep your thumb on the glass.Skip tips
+   9.7s x3581: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   10.8s x3866: DotI've got you.Tap here when you've read it. I'll wait!
+   11.3s x4004: Dot+2I've got you.Tap here when you've read it. I'll wait!
+   16s x5278: Dot+3I've got you.Tap here when you've read it. I'll wait!
+   17.6s x5720: DotGusts blow on a beat. Watch the leaves.
+   18.1s x5858: Dot+3Gusts blow on a beat. Watch the leaves.
+   18.6s x6007: Dot+2Gusts blow on a beat. Watch the leaves.
+   24.2s x7572: Dot+3Gusts blow on a beat. Watch the leaves.
+   24.8s x7719: Dot+2Gusts blow on a beat. Watch the leaves.
+   25.3s x7858: DotFlick up to hop up or over.
+   25.8s x7996: Dot+1Flick up to hop up or over.
+   35.6s x10895: DotSlide your thumb down to climb down.
+   36.6s x11182: Dot+1Slide your thumb down to climb down.
+   46.9s x14094: DotFlick up into the trunk to grab it.
+   47.9s x14206: Dot+1Flick up into the trunk to grab it.
+   50s x13938: DotSlide your thumb up to climb.
+   50.5s x13800: Dot+1Slide your thumb up to climb.
+   79.7s x6218: DotA flag! Fall, and you start again here.
+   144.3s x15180: DotReach the shrine to finish the stage.
+# page errors 0 []
+# console errors 0 []
+# lives [] hits 0 respawns 0 rescueWhy None
