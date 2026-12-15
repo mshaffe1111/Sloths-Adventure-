@@ -148,7 +148,7 @@ import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
-import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -8143,13 +8143,17 @@ export class GameEngine {
     //  never covers the roof: cameraFollow.ts shelterRoof, the roof of the shelter the sideways view frames; ENG-CAM39 job 12b)
     const rockDrops = this.proto?.w4?.rocks;
     const shelter = rockDrops?.length ? shelterRoof(this.platforms, rockDrops, this.player.x, this.shelterFeetY ?? this.player.y, this.camera.viewportWidth) : null;
-    if (shelter) {
-      const keep = this.guideKeep;
-      keep.length = 0;
+    // (and what a piece shows that the stage is about right now, 4-2's feather while it drifts: pieces/featherPiece.ts guideWants; job 15)
+    const keep = this.guideKeep;
+    keep.length = 0;
+    if (this.pieces.length) piecesGuideWants(this.pieces, keep);
+    if (shelter || keep.length) {
       for (const b of wantsOut) keep.push(b);
-      keep.push(shelter);
+      if (shelter) keep.push(shelter);
       out.wants = keep;
     } else out.wants = wantsOut;
+    // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
+    out.storyPanel = !!this.panelHold;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;

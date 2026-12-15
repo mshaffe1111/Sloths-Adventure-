@@ -228,6 +228,8 @@ class GuideRun {
   airMs = 0;
   /** the camera was showing something last frame */
   wasReveal = false;
+  /** a story panel was holding play last frame (GuideView.storyPanel): the frame it comes, a card up steps aside */
+  wasStory = false;
   /** he was in a puzzle room last frame */
   wasInRoom = false;
   /** inside a puzzle room, what waits (made once: no new function each frame) */
@@ -1101,7 +1103,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const dt = run.lastT < 0 ? 0 : Math.max(0, Math.min(100, (v.t - run.lastT) * 1000));
       run.lastT = v.t;
       if (dt > 0) {
-        if (!v.hurt) run.clock += dt;
+        // (and while a story panel holds play: a card waiting under it keeps its time, ENG-CAM39 job 15)
+        if (!v.hurt && !v.storyPanel) run.clock += dt;
         run.moves.step(v);
         if (!v.flight) perceive(dt);
       }
@@ -1115,7 +1118,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
 
       // the queue
       // (no line starts while the stage-start goal card is up: the two share the top-centre lane, QA v189)
-      const cardUp = document.documentElement.dataset.hudCard === '1';
+      // (nor while a story panel holds play: the story's words are never under her card. A card up when the panel comes WAITS: hidden at
+      //  once, in the frame the panel comes (dotGuide.css .dg-root[data-story]: a fade would lie over its words, her layer being over the
+      //  panel's), its clock standing still, and shown again as it was when the panel closes; it is not dropped. ENG-CAM39 job 15, 4-84's
+      //  narrator line cut by "Flick up, keep your thumb on the glass.")
+      const story = !!v.storyPanel;
+      if (story !== run.wasStory && rootRef.current) rootRef.current.dataset.story = story ? '1' : '';
+      run.wasStory = story;
+      const cardUp = document.documentElement.dataset.hudCard === '1' || story;
       // (and not mid-jump: a line that can wait waits until he is down, or has been in the air under 0.3 s, DOT-17)
       const holding = v.climbing || v.swinging || v.hanging || v.gliding;
       run.airMs = v.grounded || holding ? 0 : run.airMs + dt;

@@ -22,6 +22,8 @@ export interface FeatherRow { x: number; from: { x: number; y: number }; to: { x
  * over the floor it lies (px, its middle), and its tilt lying there (rad: one of its two tilts, the other its rocking peak). The drawn
  * size is the picture's (featherArt.ts FEATHER_ART: 64 x 16)
  */
+/** the air (world px) Dot's card keeps round a drifting feather's turned box (guideWants) */
+export const FEATHER_KEEP = 8;
 export const FEATHER = { drift: 5.2, rock: 0.6, swing: 1.6, sway: 34, w: FEATHER_ART.w, lie: 4, rest: 0.12 } as const;
 
 /** where a feather is `since` s after it let go (null before it lets go): its middle and its turn. Past the drift it lies on the landing */
@@ -59,6 +61,19 @@ class FeatherPiece implements StagePiece {
     this.rows.forEach((f, i) => {
       if (Number.isNaN(this.at[i]) && host.player.x >= f.x) this.at[i] = host.t;
     });
+  }
+
+  /** the feathers drifting now (not before they let go, not once they lie): each one's box, its painting turned to its tilt, with a hair
+   *  of air (FEATHER_KEEP world px): the thing the stage is about while it drifts, so Dot's card keeps off it */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    const { w, h } = FEATHER_ART;
+    for (let i = 0; i < this.rows.length; i++) {
+      const d = featherAt(this.rows[i], this.t - this.at[i]);
+      if (!d || d.lying) continue;
+      const c = Math.abs(Math.cos(d.rot)), s = Math.abs(Math.sin(d.rot));
+      const hx = (w * c + h * s) / 2 + FEATHER_KEEP, hy = (w * s + h * c) / 2 + FEATHER_KEEP;
+      out.push({ x0: d.x - hx, y0: d.y - hy, x1: d.x + hx, y1: d.y + hy });
+    }
   }
 
   /** where each feather is now (null: not let go) */
