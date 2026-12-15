@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:25 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:27 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -183,3 +183,6 @@ Briefs: reference/handoffs/briefs-1215/.
   longer flights: NAMED, carried, not fixed here); 62 other leaf stages 1116 rows, 0 moved (CHECKED). hopJudged's 2 reds: RealPlay.fly
   with a rising vy counts as a take-off. RULED: (a)+(b2)+fly fix as ONE commit, b2's two rules pinned by tests with plants, lock,
   touched, accept --base 964987e89; 1 h. DIRECT-42 starts when it is accepted.
+- 10:27 AM ENG-CAM39 JOB 18 ACCEPTED (the lead's accept.ts, CHECKED): "accept: PASS ENG-CAM39 engine head e4909c3c5: touched
+  job18/touched-e4909c3c5.txt (1 files, # tests 1 # pass 1 # fail 0); lock job18/lock-e4909c3c5.txt (lock: 102/102 stages unchanged)".
+  REL-41 told to merge it --no-ff, prove the diff, re-freeze, CI on the final head.
