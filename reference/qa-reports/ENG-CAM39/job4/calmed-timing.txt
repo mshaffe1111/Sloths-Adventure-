@@ -1,0 +1,24 @@
+== sideways
+g 16.6 x 3817 bat calm calmAt 16.4 ON view 3373 4542 card [0, 179, 0, 47] | DotLook! It's copying you.
+g 18.1 x 4230 bat calm calmAt 16.4 ON view 3761 4930 card [31, 210, 155, 201] | Dot+1Look! It's copying you.
+g 18.6 x 4377 bat calm calmAt 16.4 ON view 3908 5077 card [31, 210, 155, 201] | Dot+1Look! It's copying you.
+g 19.1 x 4515 bat calm calmAt 16.4 OFF view 4046 5215 card [31, 210, 155, 201] | Dot+1Look! It's copying you.
+g 19.6 x 4663 bat calm calmAt 16.4 OFF view 4194 5363 card [31, 210, 155, 201] | Dot+1Look! It's copying you.
+g 20.1 x 4801 bat calm calmAt 16.4 OFF view 4374 5543 card [31, 210, 155, 201] | Dot+1Look! It's copying you.
+g 20.7 x 4949 bat calm calmAt 16.4 OFF view 4538 5707 card [31, 210, 155, 201] | Dot+1Look! It's copying you.
+g 21.2 x 5086 bat calm calmAt 16.4 OFF view 4550 5719 card [0, 242, 0, 85] | DotFlick up by the post to grab on.Skip tips
+["13.6s x3585: DotThat bat's all on its own. I think it wants company.", "15s x3805: Dot+2That bat's all on its own. I think it wants company.", "16.6s x3817: DotLook! It's copying you.", "18.1s x4230: Dot+1Look! It's copying you."]
+"pageErrors":0
+== upright
+g 16.3 x 3834 bat calm calmAt 16.1 ON view 3691 4131 card [0, 198, 0, 52] | DotLook! It's copying you.
+g 17.8 x 4248 bat calm calmAt 16.1 OFF view 4124 4564 card [16, 214, 150, 202] | Dot+1Look! It's copying you.
+g 18.3 x 4386 bat calm calmAt 16.1 OFF view 4262 4702 card [16, 214, 150, 202] | Dot+1Look! It's copying you.
+g 18.8 x 4525 bat calm calmAt 16.1 OFF view 4401 4841 card [16, 214, 150, 202] | Dot+1Look! It's copying you.
+g 19.3 x 4672 bat calm calmAt 16.1 OFF view 4548 4988 card [16, 214, 150, 202] | Dot+1Look! It's copying you.
+g 19.8 x 4810 bat calm calmAt 16.1 OFF view 4673 5174 card [16, 214, 150, 202] | Dot+1Look! It's copying you.
+g 20.4 x 4967 bat calm calmAt 16.1 OFF view 4860 5455 card [16, 214, 150, 202] | Dot+1Look! It's copying you.
+g 20.9 x 5105 bat calm calmAt 16.1 OFF view 5002 5671 card [0, 267, 0, 90] | DotFlick up by the post to grab on.Skip tips
+["12.8s x3475: DotThat bat's all on its own. I think it wants company.", "14.2s x3805: Dot+1That bat's all on its own. I think it wants company.", "16.3s x3834: DotLook! It's copying you.", "17.8s x4248: Dot+1Look! It's copying you."]
+"pageErrors":0
+
+[exited with code 0]

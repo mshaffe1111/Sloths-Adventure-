@@ -1,0 +1,28 @@
+{"bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":false,"time":292.1,"rescues":4,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3846,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"kid","setting":"normal","seed":2,"end":"shrine","pass":false,"time":276.1,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3846,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+kid normal: 0/2 all FAIL
+{"bot":"kid","setting":"easy","seed":1,"end":"shrine","pass":false,"time":165.4,"rescues":4,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3846,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"kid","setting":"easy","seed":2,"end":"shrine","pass":false,"time":184.6,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3846,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+kid easy: 0/2 all FAIL
+{"bot":"adult","setting":"normal","seed":1,"end":"shrine","pass":false,"time":191.9,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"adult","setting":"normal","seed":2,"end":"shrine","pass":false,"time":383,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+adult normal: 0/2 all FAIL
+{"bot":"adult","setting":"easy","seed":1,"end":"shrine","pass":false,"time":162.9,"rescues":4,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"adult","setting":"easy","seed":2,"end":"shrine","pass":false,"time":163,"rescues":4,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+adult easy: 0/2 all FAIL
+{"bot":"child","setting":"normal","seed":1,"end":"shrine","pass":false,"time":400.1,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3850,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"child","setting":"normal","seed":2,"end":"shrine","pass":false,"time":387,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+child normal: 0/2 all FAIL
+{"bot":"child","setting":"easy","seed":1,"end":"shrine","pass":false,"time":294.7,"rescues":4,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"child","setting":"easy","seed":2,"end":"shrine","pass":false,"time":297.7,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3843,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+child easy: 0/2 all FAIL
+{"bot":"middle","setting":"normal","seed":1,"end":"shrine","pass":false,"time":238,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3846,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"middle","setting":"normal","seed":2,"end":"shrine","pass":false,"time":234,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+middle normal: 0/2 all FAIL
+{"bot":"middle","setting":"easy","seed":1,"end":"shrine","pass":false,"time":195.7,"rescues":4,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3850,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"middle","setting":"easy","seed":2,"end":"shrine","pass":false,"time":220.9,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3843,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+middle easy: 0/2 all FAIL
+{"bot":"expert","setting":"normal","seed":1,"end":"shrine","pass":false,"time":225.6,"rescues":5,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+{"bot":"expert","setting":"normal","seed":2,"end":"shrine","pass":false,"time":203.2,"rescues":4,"leads":{"met":2,"home":2},"gives":{"met":1,"done":1},"friends":{"landed":1,"used":1},"stuck":[{"x":3847,"what":"nothing in the way the bot can see"},{"x":13368,"what":"a 330 px wall ahead"}]}
+expert normal: 0/2 all FAIL
+3-9 plant off:want: 9/9 bot/setting lines FAIL (caught)

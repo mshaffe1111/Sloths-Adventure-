@@ -1,0 +1,123 @@
+# castBots W3+W5 seeds 1-8 at 101b1dc4b (5:05 PM)
+## 5-M
+castBots 5-M, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+middle normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+middle easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+## 5-1
+castBots 5-1, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 0; time median 181.9 s (min 166.6); hits 5 lives 0
+kid    easy   PASS 8/8; under the floor 0; time median 175.5 s (min 160.8); hits 5 lives 0
+adult  normal PASS 8/8; under the floor 0; time median 165.3 s (min 158.1); hits 3 lives 0
+adult  easy   PASS 8/8; under the floor 0; time median 161.9 s (min 152.2); hits 2 lives 0
+child  normal PASS 8/8; under the floor 0; time median 535.9 s (min 502.6); hits 32 lives 
+child  easy   PASS 8/8; under the floor 0; time median 331 s (min 304.1); hits 24 lives 0 
+middle normal PASS 8/8; under the floor 0; time median 236.8 s (min 219.2); hits 0 lives 0
+middle easy   PASS 8/8; under the floor 0; time median 210.4 s (min 197.5); hits 0 lives 0
+expert normal PASS 8/8; under the floor 0; time median 195.5 s (min 192.7); hits 1 lives 0
+## 5-2
+castBots 5-2, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 0; time median 248.2 s (min 228.7); hits 38 lives 
+kid    easy   PASS 8/8; under the floor 0; time median 240.5 s (min 221); hits 21 lives 0 
+adult  normal PASS 8/8; under the floor 0; time median 237.8 s (min 221); hits 0 lives 0 (
+adult  easy   PASS 8/8; under the floor 0; time median 232.9 s (min 217); hits 0 lives 0 (
+child  normal PASS 8/8; under the floor 0; time median 676.5 s (min 637.2); hits 22 lives 
+child  easy   PASS 8/8; under the floor 0; time median 436 s (min 410.8); hits 12 lives 0 
+middle normal PASS 8/8; under the floor 0; time median 310.6 s (min 302.2); hits 0 lives 0
+middle easy   PASS 8/8; under the floor 0; time median 293.5 s (min 278.2); hits 0 lives 0
+expert normal PASS 8/8; under the floor 0; time median 274.4 s (min 258.5); hits 0 lives 0
+## 5-3
+castBots 5-3, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 6 lives 0 (foe:sp
+kid    easy   PASS 3/8; under the floor 0; time median 182.2 s (min 174.1); hits 7 lives 0
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 3 lives 0 (foe:sp
+adult  easy   PASS 5/8; under the floor 0; time median 179.3 s (min 167); hits 3 lives 0 (
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 4 lives 0 (foe:sp
+child  easy   PASS 2/8; under the floor 0; time median 329.1 s (min 313.7); hits 17 lives 
+middle normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+middle easy   PASS 4/8; under the floor 0; time median 211.4 s (min 191.7); hits 0 lives 0
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 3 lives 0 (foe:sp
+## 5-4
+castBots 5-4, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 2/8; under the floor 0; time median 245.3 s (min 188.1); hits 14 lives 
+kid    easy   PASS 3/8; under the floor 0; time median 200.4 s (min 193.5); hits 9 lives 0
+adult  normal PASS 1/8; under the floor 0; time median 194.5 s (min 194.5); hits 1 lives 0
+adult  easy   PASS 3/8; under the floor 0; time median 221.9 s (min 180.1); hits 1 lives 0
+child  normal PASS 6/8; under the floor 0; time median 484.4 s (min 471.1); hits 11 lives 
+child  easy   PASS 5/8; under the floor 0; time median 332.2 s (min 299.2); hits 4 lives 0
+middle normal PASS 7/8; under the floor 0; time median 253.1 s (min 241); hits 1 lives 0 (
+middle easy   PASS 3/8; under the floor 0; time median 234.1 s (min 225.4); hits 1 lives 0
+expert normal PASS 5/8; under the floor 0; time median 227.4 s (min 220.4); hits 0 lives 0
+## 5-5
+castBots 5-5, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 7 lives 0 (foe:sp
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 7 lives 0 (foe:sp
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 2 lives 0 (foe:sp
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 2 lives 0 (foe:sp
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 7 lives 1 (foe:sp
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 6 lives 0 (foe:sp
+middle normal PASS 0/8; under the floor 0; time median - s (min -); hits 2 lives 0 (foe:sp
+middle easy   PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+expert normal PASS 0/8; under the floor 0; time median - s (min -); hits 0 lives 0 (none);
+## 5-6
+castBots 5-6, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 65 lives 15 (foe:
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 43 lives 6 (foe:e
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 50 lives 15 (foe:
+adult  easy   PASS 1/8; under the floor 1; time median 91.1 s (min 91.1); hits 30 lives 3 
+child  normal PASS 7/8; under the floor 0; time median 289.4 s (min 271.3); hits 137 lives
+child  easy   PASS 6/8; under the floor 0; time median 176.2 s (min 158.9); hits 50 lives 
+middle normal PASS 6/8; under the floor 2; time median 129 s (min 112.1); hits 62 lives 18
+middle easy   PASS 7/8; under the floor 5; time median 112.6 s (min 105.6); hits 38 lives 
+expert normal PASS 6/8; under the floor 4; time median 117 s (min 91.1); hits 55 lives 3 (
+## 5-7
+castBots 5-7, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 0; time median 147.7 s (min 132.3); hits 23 lives 
+kid    easy   PASS 8/8; under the floor 0; time median 139.5 s (min 123); hits 12 lives 0 
+adult  normal PASS 8/8; under the floor 0; time median 141.1 s (min 127.6); hits 3 lives 0
+adult  easy   PASS 8/8; under the floor 0; time median 132.9 s (min 120.3); hits 2 lives 0
+child  normal PASS 5/8; under the floor 0; time median 477.5 s (min 426.3); hits 43 lives 
+child  easy   PASS 8/8; under the floor 0; time median 264.8 s (min 236.7); hits 20 lives 
+middle normal PASS 8/8; under the floor 0; time median 192.4 s (min 175.4); hits 12 lives 
+middle easy   PASS 8/8; under the floor 0; time median 175.7 s (min 156.6); hits 4 lives 0
+expert normal PASS 8/8; under the floor 0; time median 161.9 s (min 152.9); hits 4 lives 0
+## 5-8
+castBots 5-8, seeds 1-8; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 0/8; under the floor 0; time median - s (min -); hits 80 lives 13 (foe:
+kid    easy   PASS 0/8; under the floor 0; time median - s (min -); hits 66 lives 3 (foe:e
+adult  normal PASS 0/8; under the floor 0; time median - s (min -); hits 44 lives 5 (foe:o
+adult  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 32 lives 0 (foe:e
+child  normal PASS 0/8; under the floor 0; time median - s (min -); hits 93 lives 17 (foe:
+child  easy   PASS 0/8; under the floor 0; time median - s (min -); hits 98 lives 10 (foe:
+middle normal PASS 1/8; under the floor 0; time median 446.9 s (min 446.9); hits 101 lives
+middle easy   PASS 2/8; under the floor 0; time median 143.5 s (min 134.5); hits 52 lives 
+expert normal PASS 1/8; under the floor 0; time median 184.5 s (min 184.5); hits 79 lives 
+## 5-9
+castBots 5-9, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 6/8; under the floor 0; time median 143.1 s (min 128.6); hits 25 lives 
+kid    easy   PASS 8/8; under the floor 3; time median 125 s (min 112.1); hits 14 lives 0 
+adult  normal PASS 6/8; under the floor 1; time median 136.6 s (min 113.8); hits 6 lives 0
+adult  easy   PASS 6/8; under the floor 3; time median 120.3 s (min 108.3); hits 4 lives 0
+child  normal PASS 5/8; under the floor 0; time median 411.7 s (min 361.8); hits 69 lives 
+child  easy   PASS 6/8; under the floor 0; time median 228.1 s (min 172.3); hits 30 lives 
+middle normal PASS 7/8; under the floor 0; time median 183.2 s (min 151.9); hits 7 lives 0
+middle easy   PASS 8/8; under the floor 0; time median 161 s (min 130); hits 4 lives 0 (fo
+expert normal PASS 5/8; under the floor 0; time median 153.3 s (min 134); hits 8 lives 0 (
+## 5-10
+castBots 5-10, seeds 1-8; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 8/8; under the floor 8; time median 8.4 s (min 7.1); hits 11 lives 0 (f
+kid    easy   PASS 8/8; under the floor 8; time median 7.1 s (min 6.9); hits 9 lives 0 (fo
+adult  normal PASS 8/8; under the floor 8; time median 8.4 s (min 8.3); hits 9 lives 0 (ot
+adult  easy   PASS 8/8; under the floor 8; time median 6.9 s (min 6.9); hits 3 lives 0 (ha
+child  normal PASS 8/8; under the floor 7; time median 17.2 s (min 16.2); hits 99 lives 15
+child  easy   PASS 8/8; under the floor 8; time median 13.6 s (min 11.2); hits 22 lives 0 
+middle normal PASS 8/8; under the floor 8; time median 10.4 s (min 8.1); hits 10 lives 0 (
+middle easy   PASS 8/8; under the floor 8; time median 9.8 s (min 7.5); hits 8 lives 0 (fo
+expert normal PASS 6/8; under the floor 6; time median 8.8 s (min 7.7); hits 17 lives 1 (f
+EXIT 0

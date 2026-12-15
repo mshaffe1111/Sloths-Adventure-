@@ -14,6 +14,9 @@ import {
   type FlightWorld, type ItemVariant, type KitExtras, type PieceSpec, type RoomSpec, type ThrowKind, type Wire, wireIds,
 } from './puzzleKit.ts';
 import { drawKitArt, handOf, kitArtReady, kitSize } from './puzzleArt.ts';
+import { drawPupStandIn, pupLyingHalf } from './pangolinArt.ts';
+import { drawAura } from './readable.ts';
+import { draw39 } from './w39Art.ts';
 import { drawBead, warmBeadArt } from './beadArt.ts';
 import { drawCradleArt, drawLedgeArt, warmBeadRoomArt } from './beadRoomArt.ts';
 import { drawW8Hammock, drawW8Piece, loadW8RoomArt } from './w8RoomArt.ts';
@@ -86,6 +89,9 @@ export interface KitHost {
   stuck?(room: string): void;
   /** a hanging reed cage came all the way up and its floor dropped open: the little one in it is free (World 2) */
   freeCage?(c: Collectible): void;
+  /** a tap a trader took with his hands EMPTY (nothing to give it), by its id: a want's trader hears it as the wrong kind of try
+   *  (3-9's pangolin mum: the want kit's not-that 'punch'; wantPlay.ts WantPlay.wrong; ENG-BAT job 4b) */
+  askedEmpty?(id: string): void;
 }
 export type KitSfx = 'pick' | 'drop' | 'throw' | 'land' | 'press' | 'gate' | 'lever' | 'munch' | 'lift' | 'reset' | 'lost' | 'ring' | 'tilt' | 'trade' | 'noise'
   | 'sink' | 'wiggle' | 'pop' | 'stick' | 'snap' | 'unroll' | 'bend' | 'tip' | 'pour' | 'bloom' | 'sip';
@@ -106,6 +112,8 @@ export type KitHold = 'chair' | 'pop' | 'silk' | 'shake' | 'bend' | 'sip' | null
 type ItemMode = 'rest' | 'held' | 'fly' | 'basket' | 'wait' | 'gone' | 'trader' | 'roll';
 interface ItemRun {
   spec: Extract<PieceSpec, { kind: 'item' }>;
+  /** taken by a KEPT trade (a want's trader, PieceSpec trader.keep): it never comes back, a room reset included */
+  taken?: boolean;
   variant: ItemVariant;
   r: number;
   mode: ItemMode;
@@ -161,6 +169,15 @@ interface ShutterRun { spec: Extract<PieceSpec, { kind: 'shutter' }>; x: number;
 interface PinwheelRun { spec: Extract<PieceSpec, { kind: 'pinwheel' }>; x: number; y: number; spin: boolean; ang: number }
 interface SluiceRun { spec: Extract<PieceSpec, { kind: 'sluice' }>; x: number; y: number; river: RiverZone | undefined; open: boolean; rate: number; rafts: Platform[] }
 interface TraderRun { spec: Extract<PieceSpec, { kind: 'trader' }>; x: number; y: number; plat: number; done: boolean; t: number }
+/** a want's waiting thing for the engine's edge marker (KitPlay.wantThings): world px, its middle; its room's span */
+export interface WantThing { variant: ItemVariant; x: number; y: number; held: boolean; x0: number; x1: number }
+/** the glow on a want's thing (ENG-CAM39 job 16): its ring this many times the thing's half-size (readable.ts drawAura, the pickups'),
+ *  and its bob (world px, cycles a second) */
+export const WANT_GLOW = { ring: 1.35, bob: 2.5, bobHz: 0.6 } as const;
+/** an item lying in a room is the thing a want waits for: its room's KEPT trader (a want's, Beat.gives) wants it, and it is not taken */
+function wantedThing(room: { traders: readonly TraderRun[] }, it: { variant: ItemVariant; taken?: boolean }): boolean {
+  return !it.taken && room.traders.some((t) => t.spec.keep && t.spec.wants === it.variant);
+}
 /** a thumb still this long (s) before sliding the same way again counts as a new wiggle in a trap chair */
 export const CHAIR_STILL = 0.15;
 interface ChairRun { spec: Extract<PieceSpec, { kind: 'chair' }>; x: number; y: number; seat: Platform; state: 'empty' | 'sink' | 'held' | 'pop'; t: number; wig: number; push: number; lastDir: number; /** the last way the thumb slid, and how long it has been still */ dir?: number; still?: number; armed: boolean; back: -1 | 1; times: number }
@@ -306,7 +323,7 @@ type Focus = { x: number; y: number; r: number; id?: string };
 type Pose = { kind: 'pick' | 'throw' | 'set'; t: number; dur: number } | { kind: 'use'; n: KitArtName; t: number; dur: number; facing: 1 | -1; at: { x: number; y: number } } | null;
 
 /** (the glow-bead is drawn from its own picture, beadArt.ts; its entry here only sizes his hands' pose round it, as the pebble's) */
-const ART_OF: Record<ItemVariant, KitArtName> = { acorn: 'acorn', stone: 'stone', pinecone: 'pinecone', cake: 'cake', pebble: 'pebble', mushroom: 'mushroom', mango: 'mango', bead: 'pebble' };
+const ART_OF: Record<ItemVariant, KitArtName> = { acorn: 'acorn', stone: 'stone', pinecone: 'pinecone', cake: 'cake', pebble: 'pebble', mushroom: 'mushroom', mango: 'mango', bead: 'pebble', pup: 'pebble' };
 /** Pokey's carry poses are painted holding an acorn: carrying anything else, the same pose with the acorn painted out (packkit.py e*) */
 const EMPTY_OF: Partial<Record<KitArtName, KitArtName>> = { p2: 'e2', p3: 'e3', p4: 'e4', p5: 'e5', p6: 'e6', p7: 'e7', p8: 'e8', p9: 'e9', p13: 'e13' };
 const PILE_OF: Partial<Record<ItemVariant, KitArtName>> = { acorn: 'acornPile', stone: 'stonePile', pebble: 'stonePile' };
@@ -499,6 +516,25 @@ export class KitPlay {
     return !!this.held;
   }
 
+  /** the want kit's wires (wantPlay.ts output): a Wire `want:<id>` reads it. Unset: every want reads as not calmed */
+  wantOut?: (id: string) => boolean;
+
+  /** a want's trader stands where its body is now (the pangolin mum moves along her lane): its trade reach is measured from here */
+  moveTrader(id: string, x: number, y: number): void {
+    for (const r of this.rooms) for (const t of r.traders) if (t.spec.id === id && t.spec.keep) { t.x = x; t.y = y; }
+  }
+
+  /** the want kit's facts (wants/types.ts WantFacts): has the trader with this id taken what it wants? */
+  traded(id: string): boolean {
+    return this.rooms.some((r) => r.traders.some((t) => t.spec.id === id && t.done));
+  }
+
+  /** the want kit's facts: is he carrying an item of this kind now? */
+  carrying(variant: ItemVariant): boolean {
+    const h = this.held;
+    return !!h && this.rooms[h.room]?.items[h.item]?.variant === variant;
+  }
+
   /**
    * What a room has done so far, as a short word (Meeca's stage: Flicker's nudges, meecaPlay.ts stepNudge; a word never seen before in
    * the room is progress): the plates down, the gates open, where the beetles sleep, where the things are (on a plate, in hand), the
@@ -551,6 +587,8 @@ export class KitPlay {
 
   /** a room's pieces' outputs, for its wires */
   private output(room: RoomRun, id: string): boolean {
+    // (a want calmed: the want kit's output, wantPlay.ts; ENG-39A)
+    if (id.startsWith('want:')) return !!this.wantOut?.(id.slice(5));
     const pl = room.plates.find((p) => p.spec.id === id);
     if (pl) return pl.down;
     const lv = room.levers.find((p) => p.spec.id === id);
@@ -791,7 +829,10 @@ export class KitPlay {
       // (a trader asked with empty hands: Dot says what it wants)
       room.traders.forEach((t) => {
         // (what it wants is the room's nudge, in Dot's bubble: no words floating in the world)
-        if (!t.done) consider(t.x, t.y, () => h.float('?', t.x, t.y - 120, '#fde68a'));
+        if (!t.done) consider(t.x, t.y, () => {
+          h.float('?', t.x, t.y - 120, '#fde68a');
+          h.askedEmpty?.(t.spec.id);
+        });
       });
       room.resets.forEach((r) => consider(r.x, r.y, () => this.resetRoom(room, h)));
       // a teapot: a tap by it tips it over (rude), for good
@@ -912,8 +953,9 @@ export class KitPlay {
   private trade(room: RoomRun, tr: TraderRun, it: ItemRun, h: KitHost) {
     this.held = null;
     this.pose = { kind: 'set', t: 0, dur: 0.26 };
-    it.mode = it.fromSource ? 'wait' : 'gone';
+    it.mode = it.fromSource && !tr.spec.keep ? 'wait' : 'gone';
     it.wait = KIT.respawn + 2;
+    if (tr.spec.keep) it.taken = true;
     tr.done = true;
     tr.t = 0;
     room.changes++;
@@ -1009,11 +1051,12 @@ export class KitPlay {
       lg.x = at.x;
       lg.y = at.y;
     }
-    for (const it of room.items) this.home(it);
+    // (a kept trade, a want's: what it took stays taken and the trader stays done, ENG-39B B2)
+    for (const it of room.items) if (!it.taken) this.home(it);
     for (const b of room.beetles) b.st = { mode: 'idle', x: b.home, plat: b.st.plat, dir: -1, t: 0, food: -1 };
     for (const l of room.levers) l.on = !!l.spec.on;
     for (const g of room.gates) g.latched = false;
-    for (const t of room.traders) t.done = false;
+    for (const t of room.traders) if (!t.spec.keep) t.done = false;
     for (const l of room.lifts) if (l.basket < 0) l.unwind = true;
     for (const b of room.bells) b.rung = -Infinity;
     // (a snapped knot stays snapped and a bent sapling bent; a spilt teapot is set up again, full, and its basket emptied: the stains stay)
@@ -2167,7 +2210,7 @@ export class KitPlay {
       }
       for (const b of room.bells) this.drawBell(ctx, b);
       for (const s of room.seesaws) this.drawSeesaw(ctx, s);
-      room.traders.forEach((t, ti) => this.drawTrader(ctx, room, t, ti));
+      room.traders.forEach((t, ti) => { if (!t.spec.keep) this.drawTrader(ctx, room, t, ti); });
       for (const lf of room.lifts) this.drawLift(ctx, room, lf);
       room.baskets.forEach((b) => this.drawBasket(ctx, room, b));
       for (const b of room.beetles) this.drawBeetle(ctx, b);
@@ -2177,9 +2220,55 @@ export class KitPlay {
         if (it.mode !== 'rest') continue;
         // (on a plate it sits on the knot)
         const pl = room.plates.find((q) => q.plat === it.plat && onPlate(it.x, q.x, q.w));
+        // (the thing a want waits for, lying where it lies: the pickups' own warm ring behind it and a gentle bob, until he picks it up
+        //  (direct/lay.ts Beat.gives: the room's KEPT trader wants it). A want's thing only: the puzzle rooms' answers stay unmarked
+        //  (Matt, 2026-10-29). ENG-CAM39 job 16, Matt's 3-9 pup he could not find)
+        if (wantedThing(room, it)) {
+          const k = this.artOf(it.variant), sz = kitSize(k), hh = it.variant === 'pup' ? pupLyingHalf() : { w: sz.w / 2, h: sz.h / 2 };
+          const bob = Math.sin(this.t * WANT_GLOW.bobHz * Math.PI * 2) * WANT_GLOW.bob;
+          ctx.save();
+          ctx.translate(it.x, it.y - hh.h - bob);
+          drawAura(ctx, 'take', this.look.world, hh.w * WANT_GLOW.ring, hh.h * WANT_GLOW.ring, this.t, it.x * 0.01);
+          ctx.restore();
+          this.drawItem(ctx, it, it.x, it.y - bob, 0);
+          continue;
+        }
         this.drawItem(ctx, it, it.x, it.y - (pl ? 14 - pl.show * 4 : 0), 0);
       }
     }
+  }
+
+  /**
+   * The things the stage's wants wait for (direct/lay.ts Beat.gives: a room whose KEPT trader wants the item), each written into `out`
+   * (reused, grown once): where it is (world px, its middle), whether he has it, and its room's span. Not given yet: once it is given
+   * (taken by its trader) it is not listed. The engine's edge marker reads these (edgeMarker.ts thingMark). Returns how many.
+   */
+  wantThings(out: WantThing[]): number {
+    let n = 0;
+    for (let ri = 0; ri < this.rooms.length; ri++) {
+      const room = this.rooms[ri];
+      for (let ii = 0; ii < room.items.length; ii++) {
+        const it = room.items[ii];
+        if (!room.traders.some((t) => t.spec.keep && t.spec.wants === it.variant) || it.taken || it.mode === 'trader' || it.mode === 'gone') continue;
+        const held = !!this.held && this.held.room === ri && this.held.item === ii;
+        if (n === out.length) out.push({ variant: it.variant, x: 0, y: 0, held: false, x0: 0, x1: 0 });
+        const w = out[n++];
+        const half = it.variant === 'pup' ? pupLyingHalf().h : kitSize(this.artOf(it.variant)).h / 2;
+        w.variant = it.variant; w.x = it.x; w.y = it.y - half; w.held = held || it.mode === 'held'; w.x0 = room.box.x0; w.x1 = room.box.x1;
+      }
+    }
+    return n;
+  }
+
+  /** a want's thing's picture in the edge marker's circle (radius `r`, css px, centred on x, y): the pup its own painting, any other
+   *  thing its kit art; false until it has loaded (the circle shows its plate alone) */
+  drawThingIcon(ctx: CanvasRenderingContext2D, v: ItemVariant, x: number, y: number, r: number): boolean {
+    if (v === 'pup') {
+      const { w } = pupLyingHalf();
+      return draw39(ctx, 'pup-stand', x, y, { scale: (r * 1.7) / (w * 2), mid: true });
+    }
+    const k = this.artOf(v), sz = kitSize(k), s = (r * 1.5) / Math.max(sz.w, sz.h);
+    return drawKitArt(ctx, k, x, y + (sz.h * s) / 2, { scale: s });
   }
 
   /** over Pokey: what he holds (when his pose has no hands for it), things in flight (nothing marks the answer: Matt, 2026-10-29) */
@@ -2250,6 +2339,10 @@ export class KitPlay {
   private drawItem(ctx: CanvasRenderingContext2D, it: ItemRun, x: number, y: number, rot: number, scale = 1) {
     // (World 8's pebbles are its seed pods: 8-1's roost loft, batArt.ts)
     if (this.look.world === 8 && it.variant === 'pebble' && drawSeedPod(ctx, x, y, rot, scale)) return;
+    if (it.variant === 'pup') {
+      drawPupStandIn(ctx, x, y, scale, it.mode === 'held');
+      return;
+    }
     if (it.variant === 'bead') {
       // (the lead's painted bead, beadArt.ts: the same picture carried or lying; a touch dimmer in his hands, its light is the engine's.
       //  Until the picture has loaded, the small code bead)

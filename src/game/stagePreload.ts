@@ -36,6 +36,8 @@ import { RIVER_LOOK, W2_PROPS_URL, riverArtReady, safeRiverArtReady } from './ri
 import { W2_NEXT_URL, w2NextReady } from './w2NextArt.ts';
 import { W3_PROPS_URL, w3ArtReady } from './w3Art.ts';
 import { giantArtReady } from './giantArt.ts';
+import { W39_URLS, warm39All } from './w39Art.ts';
+import { friendsArtUrls, warmFriendsArt } from './friendsArt.ts';
 import { GIANT_URLS } from './giantArtData.ts';
 import { railArtReady, thornUrls } from './railArt.ts';
 import { W4_PROPS_URL, w4ArtReady } from './w4Art.ts';
@@ -149,6 +151,14 @@ export function start(keys: readonly string[]): string[] {
       // (a roof-rail hunter's painted head, eyes, tip and body, railArt.ts: baked as they come in, no sprite sheet)
       railArtReady();
       urls.push(...thornUrls());
+    } else if (k === 'w39') {
+      // (3-9's painted creatures, w39Art.ts: the pangolin mum and her ball and pup, the salamander and its crack; baked as they come in)
+      warm39All();
+      urls.push(...W39_URLS);
+    } else if (k === 'friends') {
+      // (the parade's runners, the friends' chimney and the hall mouth, friendsArt.ts: on screen at the spawn, so loaded before it)
+      warmFriendsArt();
+      urls.push(...friendsArtUrls());
     } else if (k === 'w3-caps') {
       w3CapsReady();
       urls.push(W3CAPS_URL);

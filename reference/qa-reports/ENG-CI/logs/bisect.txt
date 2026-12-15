@@ -1,0 +1,43 @@
+== chase (tools/validate/validate.test.ts / chase: on open ground) good 9b6c244bc Sat Dec 12 18:29:18 EST 2026
+exit 0
+7e40e19884e3a48ac9e0486b817eb62dde1f92dc is the first bad commit
+commit 7e40e19884e3a48ac9e0486b817eb62dde1f92dc
+Author: Claude <noreply@anthropic.com>
+Date:   Sun Nov 15 03:13:41 2026 +0000
+== route40 (tools/validate/validate.test.ts / route: down onto ground) good 9b6c244bc Sat Dec 12 18:29:55 EST 2026
+exit 0
+88ccc73a01755ba633c25a024e288ec0d2b3855c is the first bad commit
+commit 88ccc73a01755ba633c25a024e288ec0d2b3855c
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Nov 5 18:29:55 2026 +0000
+== route41 (tools/validate/validate.test.ts / route: a jump down past) good 9b6c244bc Sat Dec 12 18:30:18 EST 2026
+exit 0
+88ccc73a01755ba633c25a024e288ec0d2b3855c is the first bad commit
+commit 88ccc73a01755ba633c25a024e288ec0d2b3855c
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Nov 5 18:29:55 2026 +0000
+== route42 (tools/validate/validate.test.ts / route: a fall deeper) good 9b6c244bc Sat Dec 12 18:30:39 EST 2026
+exit 0
+88ccc73a01755ba633c25a024e288ec0d2b3855c is the first bad commit
+commit 88ccc73a01755ba633c25a024e288ec0d2b3855c
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Nov 5 18:29:55 2026 +0000
+== rot (tools/validate/validate.test.ts / beats: rotten wood) good 9b6c244bc Sat Dec 12 18:31:00 EST 2026
+exit 0
+88ccc73a01755ba633c25a024e288ec0d2b3855c is the first bad commit
+commit 88ccc73a01755ba633c25a024e288ec0d2b3855c
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Nov 5 18:29:55 2026 +0000
+== stumps (src/game/mixer/stumps.test.ts / a log on a stump) good 7b6d643e6 Sat Dec 12 18:31:21 EST 2026
+exit 0
+9deb95a5cc3c2baeb63d2b3b45bbb4e46e420b4d is the first bad commit
+commit 9deb95a5cc3c2baeb63d2b3b45bbb4e46e420b4d
+Author: Claude <noreply@anthropic.com>
+Date:   Fri Nov 6 15:44:15 2026 +0000
+== support (src/game/mixer/support.test.ts / a stone step seated) good 178104cc4 Sat Dec 12 18:33:30 EST 2026
+exit 0
+9d9ebc9471a3f1501815d217ef1e4acab95077c0 is the first bad commit
+commit 9d9ebc9471a3f1501815d217ef1e4acab95077c0
+Author: Claude <noreply@anthropic.com>
+Date:   Thu Nov 12 12:41:22 2026 +0000
+EXIT 0 Sat Dec 12 18:35:19 EST 2026

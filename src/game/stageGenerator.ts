@@ -150,6 +150,12 @@ export interface GeneratedStage {
   /** the laid glowworm threads and the fuses that light them (thread.ts, direct/lay.ts lays them, run by pieces/threadPiece.ts) */
   threads?: import('./thread.ts').Thread[];
   fuses?: import('./thread.ts').Fuse[];
+  /** the laid outflow parades (parade.ts; scenery that runs against him, run by pieces/paradePiece.ts) and the Prowler's hall mouths far
+   *  back (parade.ts HallRow) */
+  parades?: import('./parade.ts').ParadeRow[];
+  halls?: import('./parade.ts').HallRow[];
+  /** the laid friends' chimneys (friends.ts; run by pieces/friendsPiece.ts): their pieces come when he reaches the foot */
+  friends?: import('./friends.ts').FriendsLaid[];
   /** the laid amber eye pairs (eyes.ts; scenery far back, run by pieces/eyesPiece.ts) */
   eyes?: import('./eyes.ts').EyePair[];
   /** the laid frog lines (frogLine.ts; scenery that hops on a walker's footfalls, run by pieces/frogLinePiece.ts) and the scripted

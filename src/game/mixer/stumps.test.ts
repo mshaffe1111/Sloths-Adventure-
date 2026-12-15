@@ -6,6 +6,10 @@
 //   3. (the stumps draw in the trunk layer, protoArt.ts drawProtoScene's deco trunks, before the hero: engine.ts draw order, by
 //      construction; seen in the stills);
 //   4. every soft pit has a way out (w1Pits.test's vault-pit rule) on every layout, not layout 1 alone.
+// Condition 1 is read on the MIXER'S OWN build (buildProtoStage with its plan, mixer/w1mix.ts:219 lays the stump logs): since 9deb95a5c
+// (11-06, 1-1's Play is gen2 from the proven-seed list; stageGenerator.ts "old 1-1's builder is deleted, 0.9.5") generateStage never
+// takes the mixer's path, so a search of its stages found no stump log and the test read nothing (ENG-CI 12-12). 2 and 4 stay on the
+// stages generateStage builds.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../headlessDom.ts';
@@ -18,6 +22,7 @@ import { footingsFor } from '../terrain.ts';
 import { fitTrunks } from '../protoArt.ts';
 import { trunkGround } from '../trunkFit.ts';
 import { SPECS } from './stages.ts';
+import { buildProtoStage } from '../protoStage.ts';
 import { kitFor } from './kits.ts';
 import type { Platform } from '../types.ts';
 
@@ -36,11 +41,24 @@ const builds = () => {
   return out;
 };
 const all = builds();
+/** the mixer's own builds of its specs (its plan, as generateStage called it before 9deb95a5c): 16 layouts x Normal and Easy */
+const mixerBuilds = () => {
+  const levels = generateAllLevels();
+  const out: Array<{ name: string; st: any; world: number }> = [];
+  for (const { id } of SPECS) {
+    const c = levels.find((l) => l.id === id)!;
+    for (const setting of ['normal', 'easy'] as const) for (let v = 1; v <= 16; v++) {
+      const st: any = buildProtoStage({ ...c, unlocked: true }, v, id as never, setting === 'easy');
+      out.push({ name: `${id} mixer ${setting} layout ${v}`, st: setting === 'easy' ? easyStage(withGoals(st)) : withGoals(st), world: c.worldIndex });
+    }
+  }
+  return out;
+};
 
 test('a log on a stump is thin and its stump meets its underside (conditions 1)', () => {
   const bad: string[] = [];
   let n = 0;
-  for (const { name, st, world } of all) {
+  for (const { name, st, world } of mixerBuilds()) {
     const thin = kitFor(world).heights.stumpLog;
     for (const p of st.platforms as Array<Platform & { stump?: boolean }>) {
       if (!p.stump) continue;

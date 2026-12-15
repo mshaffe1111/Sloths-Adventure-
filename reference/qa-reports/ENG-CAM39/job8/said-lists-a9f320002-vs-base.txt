@@ -1,0 +1,97 @@
+fix tree f66ff63cb
+pb14-base-sideways.txt: EXIT 0 "pageErrors":0 "end":"shrine"
+pb14-base-upright.txt: EXIT 0 "pageErrors":0 "end":"shrine"
+pb14-fix-sideways.txt: EXIT 0 "pageErrors":0 "end":"shrine"
+pb14-fix-upright.txt: EXIT 0 "pageErrors":0 "end":"shrine"
+===== sideways base 19 fix 17
+  base    2.5 x656    Everybody's going the other way.
+  base    5.6 x1522   More room for us.
+  base   12.8 x3503   That bat's all on its own. I think it wants company.
+  base   16.3 x3889   Look! It's copying you.
+  base   20.9 x5151   Flick up by the post to grab on.
+  base   23.4 x5831   Slide your thumb to creep along.
+  base   50.9 x7791   Sleepy spores puff out here.
+  base   70.7 x10333  Tap to punch it when it's close.
+  base   81.2 x11306  Can we hurry? Just a little?
+  base   87.9 x12276  They're hurrying enough for all of us.
+  base     96 x14514  It's scared of us. Let's show it we're not scary.
+  base  103.1 x14615  Flick up into the trunk to grab it.
+  base  106.6 x14648  Flick up to hop up or over.
+  base  120.8 x14475  Slide your thumb down to climb down.
+  base  128.4 x14786  Pokey. He's wearing one. He's only little.
+  base  135.8 x15599  Meeca said be kind to them.
+  base  146.5 x18332  They came back. For us!
+  base  167.8 x21734  They're all running from where we're going.
+  base  173.9 x23379  Then somebody should go.
+  fix     2.6 x426    Everybody's going the other way.
+  fix     6.7 x1568   More room for us.
+  fix      14 x3577   That bat's all on its own. I think it wants company.
+  fix      17 x3811   Look! It's copying you.
+  fix    51.9 x7819   Sleepy spores puff out here.
+  fix    71.8 x10401  Tap to punch it when it's close.
+  fix    80.6 x11292  Can we hurry? Just a little?
+  fix    87.7 x12261  They're hurrying enough for all of us.
+  fix    95.9 x14537  It's scared of us. Let's show it we're not scary.
+  fix   103.1 x14590  Flick up into the trunk to grab it.
+  fix   106.5 x14640  Flick up to hop up or over.
+  fix   120.8 x14511  Slide your thumb down to climb down.
+  fix   128.4 x14786  Pokey. He's wearing one. He's only little.
+  fix   135.9 x15664  Meeca said be kind to them.
+  fix   146.2 x18332  They came back. For us!
+  fix   167.5 x21679  They're all running from where we're going.
+  fix   173.5 x23315  Then somebody should go.
+ ON BASE NOT FIX: ['Flick up by the post to grab on.', 'Slide your thumb to creep along.']
+ ON FIX NOT BASE: []
+===== upright base 18 fix 16
+  base    2.6 x454    Everybody's going the other way.
+  base    6.2 x1448   More room for us.
+  base   13.8 x3558   That bat's all on its own. I think it wants company.
+  base   16.8 x3811   Look! It's copying you.
+  base   21.4 x5068   Flick up by the post to grab on.
+  base   24.4 x5859   Slide your thumb to creep along.
+  base   51.8 x7837   Sleepy spores puff out here.
+  base   71.6 x10394  Tap to punch it when it's close.
+  base   80.3 x11292  Can we hurry? Just a little?
+  base   87.4 x12216  They're hurrying enough for all of us.
+  base     96 x14611  It's scared of us. Let's show it we're not scary.
+  base  103.2 x14576  Flick up into the trunk to grab it.
+  base  106.7 x14547  Slide your thumb down to climb down.
+  base    128 x14786  Pokey. He's wearing one. He's only little.
+  base  135.4 x15562  Meeca said be kind to them.
+  base    146 x18332  They came back. For us!
+  base  167.3 x21679  They're all running from where we're going.
+  base  173.4 x23324  Then somebody should go.
+  fix     2.5 x491    Everybody's going the other way.
+  fix     6.1 x1485   More room for us.
+  fix    13.7 x3595   That bat's all on its own. I think it wants company.
+  fix    16.8 x3843   Look! It's copying you.
+  fix    51.3 x7736   Sleepy spores puff out here.
+  fix    71.6 x10401  Tap to punch it when it's close.
+  fix    80.2 x11292  Can we hurry? Just a little?
+  fix    87.3 x12243  They're hurrying enough for all of us.
+  fix    95.4 x14500  It's scared of us. Let's show it we're not scary.
+  fix   102.5 x14654  Flick up into the trunk to grab it.
+  fix   106.1 x14658  Slide your thumb down to climb down.
+  fix   127.9 x14786  Pokey. He's wearing one. He's only little.
+  fix   135.4 x15608  Meeca said be kind to them.
+  fix     146 x18343  They came back. For us!
+  fix   166.9 x21633  They're all running from where we're going.
+  fix   173.4 x23416  Then somebody should go.
+ ON BASE NOT FIX: ['Flick up by the post to grab on.', 'Slide your thumb to creep along.']
+ ON FIX NOT BASE: []
+# tsc a9f320002dde63144a8768aacda4bc3140eead8b
+EXIT 0
+# generalitycheck a9f320002dde63144a8768aacda4bc3140eead8b
+generality check: 97 engine files (309 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
+lock: 102/102 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1,
+EXIT 0
+# drawcheck 3-9 alone on scratch merge f66ff63cb = t-direct-39 27f4722f9 + a9f320002dde63144a8768aacda4bc3140eead8b (never pushed)
+[land 02:03:59] 3-9 land 37s 4 spots, 34 counted frames, 126 sites 
+[port 02:03:59] 3-9 port 37s 4 spots, 32 counted frames, 133 sites 
+PASS (54 s; raw results in /tmp/drawcheck-yxw4i9)
+EXIT 0
+
+[exited with code 0]

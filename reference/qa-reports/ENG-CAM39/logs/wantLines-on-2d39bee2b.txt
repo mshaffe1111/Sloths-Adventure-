@@ -1,0 +1,75 @@
+TAP version 13
+# Subtest: a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are done at once, its calmed line is up at once
+ok 1 - a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are done at once, its calmed line is up at once
+  ---
+  duration_ms: 1.88026
+  type: 'test'
+  ...
+# Subtest: a calmed want while a line about something else is up (a move tip): its calmed line is up AT ONCE; the move tip steps aside to the front of what waits and is still said after (job 6)
+not ok 2 - a calmed want while a line about something else is up (a move tip): its calmed line is up AT ONCE; the move tip steps aside to the front of what waits and is still said after (job 6)
+  ---
+  duration_ms: 1.00623
+  type: 'test'
+  location: '/tmp/claude-0/s/666852615356/scratchpad/wt-c1/src/game/wantLines.test.ts:44:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the calmed line is up at once
+    + actual - expected
+    
+    + 'engine:Slide your thumb down to climb down.'
+    - 'engine:Pokey. He is wearing one. He is only little.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'engine:Pokey. He is wearing one. He is only little.'
+  actual: 'engine:Slide your thumb down to climb down.'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/666852615356/scratchpad/wt-c1/src/game/wantLines.test.ts:57:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a calmed want with no calmed line of its own: its lines are done, nothing else is said
+ok 3 - a calmed want with no calmed line of its own: its lines are done, nothing else is said
+  ---
+  duration_ms: 0.249767
+  type: 'test'
+  ...
+# Subtest: a calmed want publishes its calm and every part of its calm walk, by its id; one that does not walk, calm and done
+ok 4 - a calmed want publishes its calm and every part of its calm walk, by its id; one that does not walk, calm and done
+  ---
+  duration_ms: 52.84705
+  type: 'test'
+  ...
+# Subtest: the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3-81) closes its lines and publishes calm and done
+ok 5 - the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3-81) closes its lines and publishes calm and done
+  ---
+  duration_ms: 3321.67709
+  type: 'test'
+  ...
+# Subtest: a laid line is about a want, or waits on a moment, only when its level says so (Say.about, Say.on), each checked; nothing from its beat
+ok 6 - a laid line is about a want, or waits on a moment, only when its level says so (Say.about, Say.on), each checked; nothing from its beat
+  ---
+  duration_ms: 2.349232
+  type: 'test'
+  ...
+# Subtest: the engine: a laid line that waits on a moment is not said before it, and is said once it is had (its x a floor)
+ok 7 - the engine: a laid line that waits on a moment is not said before it, and is said once it is had (its x a floor)
+  ---
+  duration_ms: 4.266829
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 6
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3655.068657
+EXIT 1

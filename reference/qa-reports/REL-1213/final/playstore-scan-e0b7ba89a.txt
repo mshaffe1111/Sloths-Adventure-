@@ -1,0 +1,15 @@
+# Play Store §6 diff scan: git diff db2b3351a e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2 -- src (added lines), Mon Dec 14 16:47:51 EST 2026
+ 114 files changed, 7324 insertions(+), 231 deletions(-)
+files: 114 (assets 19, tests 30)
+fetch\(: 0
+XMLHttpRequest: 0
+sendBeacon: 0
+WebSocket: 0
+https?://: 0
+wakeLock: 0
+visibilitychange: 0
+popstate|history\.(push|replace)State|backButton: 0
+indexedDB: 0
+localStorage: 0
+AudioContext: 0
+navigator\.: 0

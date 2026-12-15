@@ -1,0 +1,40 @@
+## toys base (ee47a6465)
+NUMBERS base toy-bat-x820 upright: subject top css 439 vs band 140 (under); his head 548, feet 640 vs the view's foot 844 (whole); zoom 0.886; bat:want he at 820
+NUMBERS base toy-bat-x1000 upright: subject top css 439 vs band 140 (under); his head 548, feet 640 vs the view's foot 844 (whole); zoom 0.886; bat:tell he at 1000
+NUMBERS base toy-cub-x1300 upright: subject top css 392 vs band 140 (under); his head 548, feet 640 vs the view's foot 844 (whole); zoom 0.886; cub:tell he at 1300
+NUMBERS base toy-cub-x1420 upright: subject top css 392 vs band 140 (under); his head 548, feet 640 vs the view's foot 844 (whole); zoom 0.886; cub:want he at 1420
+NUMBERS base toy-bat-x820 sideways: subject top css 60 vs band 112 (UNDER THE HUD); his head 149, feet 224 vs the view's foot 390 (whole); zoom 0.722; bat:tell he at 820
+NUMBERS base toy-bat-x1000 sideways: subject top css 60 vs band 112 (UNDER THE HUD); his head 149, feet 224 vs the view's foot 390 (whole); zoom 0.722; bat:tell he at 1000
+NUMBERS base toy-cub-x1300 sideways: subject top css 22 vs band 112 (UNDER THE HUD); his head 149, feet 224 vs the view's foot 390 (whole); zoom 0.722; cub:tell he at 1300
+NUMBERS base toy-cub-x1420 sideways: subject top css 22 vs band 112 (UNDER THE HUD); his head 149, feet 224 vs the view's foot 390 (whole); zoom 0.722; cub:want he at 1420
+no page errors
+EXIT 0
+## toys fix (35045c1b2)
+NUMBERS fix toy-bat-x820 upright: subject top css 439 vs band 140 (under); his head 548, feet 640 vs the view's foot 844 (whole); zoom 0.886; bat:want he at 820
+NUMBERS fix toy-bat-x1000 upright: subject top css 439 vs band 140 (under); his head 548, feet 640 vs the view's foot 844 (whole); zoom 0.886; bat:tell he at 1000
+NUMBERS fix toy-cub-x1300 upright: subject top css 392 vs band 140 (under); his head 548, feet 640 vs the view's foot 844 (whole); zoom 0.886; cub:tell he at 1300
+NUMBERS fix toy-cub-x1420 upright: subject top css 392 vs band 140 (under); his head 548, feet 640 vs the view's foot 844 (whole); zoom 0.886; cub:want he at 1420
+NUMBERS fix toy-bat-x820 sideways: subject top css 118 vs band 112 (under); his head 206, feet 281 vs the view's foot 390 (whole); zoom 0.722; bat:tell he at 820
+NUMBERS fix toy-bat-x1000 sideways: subject top css 118 vs band 112 (under); his head 206, feet 281 vs the view's foot 390 (whole); zoom 0.722; bat:tell he at 1000
+NUMBERS fix toy-cub-x1300 sideways: subject top css 118 vs band 112 (under); his head 241, feet 314 vs the view's foot 390 (whole); zoom 0.704; cub:tell he at 1300
+NUMBERS fix toy-cub-x1420 sideways: subject top css 118 vs band 112 (under); his head 241, feet 314 vs the view's foot 390 (whole); zoom 0.704; cub:want he at 1420
+no page errors
+EXIT 0
+## 3-9 base (de2589f1e)
+NUMBERS base 39-bat-x3700 upright: subject top css 351 vs band 140 (under); his head 459, feet 552 vs the view's foot 844 (whole); zoom 0.886; bat:want he at 3700
+NUMBERS base 39-cub-x14420 upright: subject top css 304 vs band 140 (under); his head 459, feet 552 vs the view's foot 844 (whole); zoom 0.886; cub:want he at 14420
+NUMBERS base 39-cub-x14620 upright: subject top css 304 vs band 140 (under); his head 459, feet 552 vs the view's foot 844 (whole); zoom 0.886; cub:want he at 14620
+NUMBERS base 39-bat-x3700 sideways: subject top css 51 vs band 112 (UNDER THE HUD); his head 139, feet 215 vs the view's foot 390 (whole); zoom 0.722; bat:want he at 3700
+NUMBERS base 39-cub-x14420 sideways: subject top css 13 vs band 112 (UNDER THE HUD); his head 139, feet 215 vs the view's foot 390 (whole); zoom 0.722; cub:want he at 14420
+NUMBERS base 39-cub-x14620 sideways: subject top css 13 vs band 112 (UNDER THE HUD); his head 139, feet 215 vs the view's foot 390 (whole); zoom 0.722; cub:want he at 14620
+no page errors
+EXIT 0
+## 3-9 fix (9d3bc27f1)
+NUMBERS fix 39-bat-x3700 upright: subject top css 351 vs band 140 (under); his head 459, feet 552 vs the view's foot 844 (whole); zoom 0.886; bat:want he at 3700
+NUMBERS fix 39-cub-x14420 upright: subject top css 304 vs band 140 (under); his head 459, feet 552 vs the view's foot 844 (whole); zoom 0.886; cub:want he at 14420
+NUMBERS fix 39-cub-x14620 upright: subject top css 304 vs band 140 (under); his head 459, feet 552 vs the view's foot 844 (whole); zoom 0.886; cub:want he at 14620
+NUMBERS fix 39-bat-x3700 sideways: subject top css 118 vs band 112 (under); his head 206, feet 281 vs the view's foot 390 (whole); zoom 0.722; bat:want he at 3700
+NUMBERS fix 39-cub-x14420 sideways: subject top css 118 vs band 112 (under); his head 241, feet 314 vs the view's foot 390 (whole); zoom 0.704; cub:want he at 14420
+NUMBERS fix 39-cub-x14620 sideways: subject top css 118 vs band 112 (under); his head 241, feet 314 vs the view's foot 390 (whole); zoom 0.704; cub:want he at 14620
+no page errors
+EXIT 0

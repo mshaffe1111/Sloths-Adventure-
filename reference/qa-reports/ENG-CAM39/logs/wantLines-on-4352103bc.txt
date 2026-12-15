@@ -1,0 +1,151 @@
+TAP version 13
+# Subtest: a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are done at once, its calmed line is up at once
+not ok 1 - a calmed want: its teach card (up, waiting to be tapped) and its point line (waiting) are done at once, its calmed line is up at once
+  ---
+  duration_ms: 1.511953
+  type: 'test'
+  location: '/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:24:1'
+  failureType: 'testCodeFailure'
+  error: 'q.closeAbout is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:36:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a calmed want while a line about something else is up: that line stays, the want's lines are gone, its calmed line goes first
+not ok 2 - a calmed want while a line about something else is up: that line stays, the want's lines are gone, its calmed line goes first
+  ---
+  duration_ms: 0.191201
+  type: 'test'
+  location: '/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:44:1'
+  failureType: 'testCodeFailure'
+  error: 'q.closeAbout is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:55:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a calmed want with no calmed line of its own: its lines are done, nothing else is said
+not ok 3 - a calmed want with no calmed line of its own: its lines are done, nothing else is said
+  ---
+  duration_ms: 0.243388
+  type: 'test'
+  location: '/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:62:1'
+  failureType: 'testCodeFailure'
+  error: 'q.closeAbout is not a function'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:68:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a calmed want publishes its calm and every part of its calm walk, by its id; one that does not walk, calm and done
+not ok 4 - a calmed want publishes its calm and every part of its calm walk, by its id; one that does not walk, calm and done
+  ---
+  duration_ms: 8.702531
+  type: 'test'
+  location: '/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:72:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    wantPlay.ts publishes a want's moments (wantMoments)
+    + actual - expected
+    
+    + 'undefined'
+    - 'function'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'function'
+  actual: 'undefined'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:74:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3-81) closes its lines and publishes calm and done
+not ok 5 - the engine: the cub calmed on the toy (3-80) publishes its moments as it walks; the bat (3-81) closes its lines and publishes calm and done
+  ---
+  duration_ms: 581.65668
+  type: 'test'
+  location: '/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:86:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the cub's moments: 
+    + actual - expected
+    
+    + []
+    - [
+    -   'want:cub:calm',
+    -   'want:cub:lie',
+    -   'want:cub:collar',
+    -   'want:cub:go',
+    -   'want:cub:lift'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'want:cub:calm'
+    1: 'want:cub:lie'
+    2: 'want:cub:collar'
+    3: 'want:cub:go'
+    4: 'want:cub:lift'
+  actual:
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:109:16)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a line a level lays in a beat with wants is about them (direct/lay.ts StageHint.about); one in a beat without, about nothing
+not ok 6 - a line a level lays in a beat with wants is about them (direct/lay.ts StageHint.about); one in a beat without, about nothing
+  ---
+  duration_ms: 0.815919
+  type: 'test'
+  location: '/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:143:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + undefined
+    - [
+    -   'bat'
+    - ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'bat'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/666852615356/scratchpad/wt-c0/src/game/wantLines.test.ts:151:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 0
+# fail 6
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 758.359573
+EXIT 1

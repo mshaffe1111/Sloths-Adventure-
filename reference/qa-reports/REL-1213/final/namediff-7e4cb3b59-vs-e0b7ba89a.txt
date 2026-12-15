@@ -1,0 +1,11 @@
+old 5566 tests [862, 889, 1105, 823, 888, 999], new 5574 tests [870, 896, 1080, 822, 914, 992]
+  + 1x 3-9: the guard counts its wants, and stays a floor under the fastest real run
+  - 1x 3-9: the ring's animals he beats are in the stage's count of predators beaten
+  + 1x a delivered want: an item past its want is carried back to it and he walks that stretch again; an item before it costs nothing
+  + 1x a hang want holds him its test seconds at its wall
+  + 1x a led want holds him while it walks its span at its pace, less his own time from where it hears him to its wall
+  + 1x an endured want: its rounds of sitting, then its calm walk down and along to its bar, less his own time over that stretch
+  + 1x nothing holds him at a wall his route never reaches, or a want that opens nothing
+  + 1x the direct levels' zone rows are every zone lay.ts lays, by row
+  + 1x the ring's animals he beats are in the stage's count of predators beaten (a fixture built from the ring plan)
+  + 1x wantHolds names each want it counts, with its kind and seconds (the report reads it)

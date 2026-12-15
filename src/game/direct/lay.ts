@@ -10,7 +10,7 @@
  */
 import { ROOT_SPEED } from '../rope.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import type { Anchor, KitExtras, RoomSpec } from '../puzzleKit.ts';
+import type { Anchor, ItemVariant, KitExtras, RoomSpec } from '../puzzleKit.ts';
 import type { StageHint } from '../protoStage.ts';
 import type { Bush } from '../watcher.ts';
 import type { Zone } from '../zones.ts';
@@ -35,9 +35,16 @@ import { HUSH, hushFaults, lanternPost, type Border, type Lantern, type LeafStri
 import { FIND_BY_ID } from '../finds.ts';
 import { lampFaults } from '../lampCheck.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
+import { leadFaults, type LeadRow } from '../lead.ts';
 import { beadFaults } from '../beadCheck.ts';
 import { heldEasyGoal } from '../goals.ts';
 import { mushroomFernFaults, mushroomLight, THINGS, thingWords, type FernHolds, type Hollow, type SearchFern, type ThingId } from '../fernPiece.ts';
+import type { WantRow } from '../wants/types.ts';
+import { WANT_KINDS } from '../wants/kinds.ts';
+import { wantFaults } from '../wants/check.ts';
+import { wantMomentNames, type WantLaid } from '../wantPlay.ts';
+import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
+import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
 
 export type Setting = 'normal' | 'easy';
 
@@ -60,7 +67,11 @@ export const CAP = { w: 110, h: 26, over: 30 } as const;
 const GROUND_MIN = 90;
 
 /** the animals a direct level may place: the body the engine draws and hits, and how far its middle is over its floor */
-const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 } } as const;
+const BODY = { ocelot: { width: 48, height: 28, up: 18, hp: 2 }, jaguar: { width: 64, height: 38, up: 24, hp: 3 }, /** (3-9's pangolin mum, ENG-39B: her ball 0.4 Pokey, predators/world3.ts) */ pangolinMum: { width: 52, height: 34, up: 17, hp: 2 } } as const;
+/** a want's `opens` wall (the gap, the bar): this wide and, when its row says nothing, this tall (px): the painted thorn-wood post's own
+ *  size (cubArt.ts, 21 x 110 world), about 1.2 Pokey. A taller wall is the post scaled, its width with it. Shut: wantFaults (a flush
+ *  roof meets its top, or its top is out of every jump) */
+export const WANT_WALL = { w: 22, h: 110 } as const;
 /** a roof-rail hunter's head as the engine holds it (predators/rail.ts): about 1.5 Pokey tall, hung from its rail (its y is the rail's) */
 const RAIL_HEAD = { width: 134, height: 134, hp: 1 } as const;
 /** the roof-rail hunters a direct level may lay (predators/world3.ts) */
@@ -83,7 +94,7 @@ export interface Dark {
   /** a plain lit place with nothing hanging in it (water catching the glow): where, and its ring */
   shine?: Array<{ x: number; y: number; r: number }>;
 }
-export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1; /** its kind plays the TANGLE catch on this stage (hush.ts; a kind whose own def has none) */ tangle?: true }
+export interface Prowler { kind: Animal; x: number; floor: number; min: number; max: number; facing: 1 | -1; /** its kind plays the TANGLE catch on this stage (hush.ts; a kind whose own def has none) */ tangle?: true; /** laid free (Post.free): a charger's first run is slow and harmless (predators/core.ts sparedPass) */ free?: true }
 /**
  * a ROOF-RAIL hunter and its rail (predators/rail.ts; ENG-35H): the roof path's points, left to right (its head moves only along it, and its
  * feeling tip reaches 2.5 Pokey heights under it), where its head starts (`at`, asleep) and the loop it drifts asleep (`loop`, default the
@@ -112,12 +123,24 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
   easy?: GaitDef['easy'];
   closing?: Giant['closing'];
 }
-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number }
+export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
 export interface Beat {
   name: string; x0: number; x1: number;
   floors?: Floor[]; roots?: Root[]; climbs?: Climb[]; dark?: Dark[]; animals?: Prowler[]; ferns?: Spot[]; flags?: Spot[]; hearts?: Spot[];
+  /** A THING CARRIED TO A WANT (ENG-39B B2; 3-9's pangolin pup carried down to its mum): the thing (`item`, the puzzle kit's: picked up
+   *  with a tap, carried, his hands full: no jump) lies at `at`; the want whose id is `id` takes it at `to` (a kept trader, PieceSpec
+   *  trader.keep: its body is the cast's, so the trader moves with it, KitPlay.moveTrader). Laid as a kit room x0..x1 whose ground is every
+   *  floor inside it. Checked: `at` and `to` on floors, both inside x0..x1 */
+  gives?: Array<{ id: string; item: ItemVariant; at: Spot; to: Spot; x0: number; x1: number }>;
+  /** little ones he LEADS home at their own pace (lead.ts; 3-9's blind salamander, ENG-39B B3): one per row, its id its want's id.
+   *  Checked: it waits on a floor, its home 200 px or more away, and the walk between never steps more than LEAD.step (leadFaults) */
+  leads?: LeadRow[];
+  /** SPORE PUFFS (zones.ts 'spore', the engine's own clouds; ENG-39B B3): a cloud over x0..x1 on a floor, on its clock (period, then its
+   *  warn and its active seconds at the cycle's end; offset staggers). Pokey grows drowsy in it; a led little one dozes in it. Checked:
+   *  on a floor, the clock's warn and active inside its period */
+  spores?: Array<{ x0: number; x1: number; floor: number; period: number; warn: number; active: number; offset?: number }>;
   /** petals in a row on a floor: the first one's x, how many, how far apart */
   petals?: Array<Spot & { n: number; apart?: number }>;
   says?: Say[];
@@ -207,6 +230,26 @@ export interface Beat {
    * (the flags of every LATER beat count as past it). Checked: the knot on a root of this beat, top over bottom
    */
   letDowns?: Array<{ x: number; top: number; bottom: number; knot: number }>;
+  /**
+   * WANTS (the want kit, wants/types.ts WantRow; ENG-39A, 3-9): creatures that want something, given with one of his own moves. Each row
+   * names its kind (wants/kinds.ts); a `hook` is laid as a bare root, an `opens` as a wall (WANT_WALL) that lifts when it is calmed, and
+   * a kind with a body (the jaguar cub) as that animal, laid under its want (Enemy.kitWant). Checked: wantFaults (every calm test reachable)
+   */
+  wants?: WantRow[];
+  /**
+   * THE OUTFLOW PARADE (parade.ts ParadeRow; ENG-39C, 3-9 beats 1 and 10): little animals that run past him the other way, once he passes
+   * the row's trigger (and, with `on`, only while that Wire is on: `want:<id>`, only the calmed ones). Scenery: no hit box, nothing
+   * reads it. Checked: paradeFaults (its run inside the world, a speed, runners)
+   */
+  parades?: Array<Omit<ParadeRow, 'id'>>;
+  /** THE PROWLER'S HALL MOUTH far back (parade.ts HallRow): the dark he walks into at the end; the level lays its eye pair (`eyes`) in it */
+  halls?: HallRow[];
+  /**
+   * THE FRIENDS' CHIMNEY (friends.ts FriendsRow; ENG-39C, 3-9 beat 9): the shaft's rock, floors and climbs are the beat's own rows; this
+   * row is what the friends lend when he reaches its `foot`, bottom to top: the pangolins' step, the bats' root, the salamander's light
+   * and the ledge it makes. Checked: friendsFaults, THE SOFTLOCK GUARD (each piece's want is one the way requires before the foot)
+   */
+  friends?: FriendsRow;
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
@@ -256,12 +299,19 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const pebbleRows: Array<Spot & { n?: number; say?: string; beat: string }> = [];
   const beadRows: Array<NonNullable<Beat['beads']>[number] & { beat: string }> = [];
+  const leads: Array<LeadRow & { beat: string }> = [];
+  // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
+  const levelWants = L.beats.flatMap((b) => b.wants ?? []);
+  const levelMoments = new Set(levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])));
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
   const safeWater: NonNullable<GeneratedStage['safeWater']> = [];
   const gaits: GaitDef[] = [];
   const kinds = new Set<string>();
+  const wantRows: Array<WantLaid & { beat: string }> = [];
+  const parades: ParadeRow[] = [], halls: HallRow[] = [];
+  const friendRows: Array<FriendsRow & { beat: string }> = [], friends: FriendsLaid[] = [];
   const threads: Thread[] = [], fuses: Fuse[] = [], eyes: EyePair[] = [];
   const frogLines: FrogLine[] = [], walkers: BeatScript[] = [];
   const lianas: Vine[] = [], pods: PodColumn[] = [], caps: Platform[] = [], ledges: ListeningLedge[] = [], checked: CheckedLedge[] = [];
@@ -304,6 +354,19 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     }
     for (const f of b.fuses ?? []) fuses.push({ ...f });
     for (const e of b.eyes ?? []) eyes.push({ ...e, id: eyes.length + 1 });
+    for (const q of b.parades ?? []) {
+      const bad = paradeFaults(q, L.width);
+      if (bad.length) throw new Error(`direct level ${config.id}: parade in beat '${b.name}': ${bad.join('; ')}`);
+      parades.push({ ...q, runners: q.runners.map((r) => ({ ...r })), id: parades.length + 1 });
+    }
+    for (const h of b.halls ?? []) halls.push({ ...h });
+    if (b.friends) {
+      // (its steps and its light's ledge laid now, broken: not there until each friend lands, friends.ts)
+      const { laid, platforms: fp } = friendPlatforms(b.friends, () => pid++);
+      platforms.push(...fp);
+      friendRows.push({ ...b.friends, beat: b.name });
+      friends.push({ foot: b.friends.foot, dir: b.friends.foot >= L.spawn.x ? 1 : -1, pieces: laid });
+    }
     for (const f of b.frogLines ?? []) frogLines.push({ ...f, id: frogLines.length + 1 });
     for (const w of b.walkers ?? []) walkers.push({ ...w });
     for (const l of b.lianas ?? []) { const v = lianaVine(l, vines.length + 1); vines.push(v); lianas.push(v); }
@@ -312,6 +375,18 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const d of b.backdrops ?? []) backdrops.push({ ...d });
     for (const d of b.riverDoors ?? []) riverDoors.push({ ...d });
     for (const { putBack, ...l } of b.ledges ?? []) { ledges.push({ ...l }); checked.push({ ...l, ...(putBack ? { putBack } : {}) }); }
+    for (const z of b.spores ?? []) {
+      const bad = [
+        !(z.x1 > z.x0) && `its x0..x1 (${z.x0}..${z.x1}) is empty`,
+        !(z.period > 0 && z.warn >= 0 && z.active > 0 && z.warn + z.active < z.period) && `its clock (period ${z.period}, warn ${z.warn}, active ${z.active}) does not fit`,
+      ].filter(Boolean);
+      if (bad.length) throw new Error(`direct level ${config.id}: spore puff in beat '${b.name}': ${bad.join('; ')}`);
+      zones.push({
+        kind: 'spore', x0: z.x0, x1: z.x1, top: z.floor - 220, bottom: z.floor + 20, baseY: z.floor, dir: 1, period: z.period, warn: z.warn, active: z.active,
+        offset: z.offset ?? 0, force: 0, emit: [Math.round((z.x0 + z.x1) / 2)],
+      } as Zone);
+    }
+    for (const r of b.leads ?? []) leads.push({ ...r, beat: b.name });
     for (const d of b.dark ?? []) {
       zones.push({
         kind: 'dark', x0: d.x0, x1: d.x1, top: d.floor - 320, bottom: d.floor + 260, baseY: d.floor, dir: 1, period: 1, warn: 0, active: 1, force: 0, offset: 0, glow: true,
@@ -331,8 +406,35 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       if (a.tangle) tangle.add(a.kind);
       enemies.push({
         id: eid++, type: a.kind, x: a.x, y: a.floor - body.up, vx: 0, vy: 0, width: body.width, height: body.height, hp: body.hp, maxHp: body.hp, facing: a.facing,
-        patrolMinX: a.min, patrolMaxX: a.max, attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
+        patrolMinX: a.min, patrolMaxX: a.max, ...(a.free ? { kitFree: true } : {}), attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0,
       } as Enemy);
+    }
+    for (const w of b.wants ?? []) {
+      const def = WANT_KINDS[w.kind];
+      if (!def) throw new Error(`direct level ${config.id}: want '${w.id}' in beat '${b.name}': no want kind '${w.kind}' (wants/kinds.ts)`);
+      const laid: WantLaid = { ...w };
+      // (its hook: a bare root, the empty one beside it that he hangs from)
+      if (w.hook) ropes.push({ id: ropes.length + 1, x0: w.hook.x0, x1: w.hook.x1, y: w.floor - w.hook.up, g0: w.floor, g1: w.floor, required: false, look: 'root', speed: ROOT_SPEED } as Rope);
+      // (what it opens: a wall on its floor, drawn by the want's art, lifted when it is calmed)
+      if (w.opens) {
+        const h = w.opens.h ?? WANT_WALL.h;
+        // (the post's picture scaled to the wall's height: its width with it, so what he bumps is what he sees)
+        const ww = Math.round((WANT_WALL.w * h) / WANT_WALL.h);
+        laid.wall = pid;
+        platforms.push({ id: pid++, x: w.opens.x - ww / 2, y: w.opens.floor - h, width: ww, height: h, type: 'solid', style: 'log', art: 'kit' } as Platform);
+      }
+      // (its body: the animal it plays, laid under its want)
+      if (def.body) {
+        const kind = def.body as Animal;
+        const body = BODY[kind];
+        if (!body) throw new Error(`direct level ${config.id}: want '${w.id}' in beat '${b.name}': its body '${def.body}' is no animal a direct level lays`);
+        kinds.add(kind);
+        enemies.push({
+          id: eid++, type: kind, x: w.x, y: w.floor - body.up, vx: 0, vy: 0, width: body.width, height: body.height, hp: body.hp, maxHp: body.hp, facing: w.facing ?? -1,
+          patrolMinX: w.lane?.x0 ?? w.x, patrolMaxX: w.lane?.x1 ?? w.x, attackCooldown: 1.2, telegraphTimer: 0, isAttacking: false, animTimer: 0, hitFlashTimer: 0, defeated: false, koTimer: 0, behaviorTimer: 0, kitWant: w.id,
+        } as Enemy);
+      }
+      wantRows.push({ ...laid, beat: b.name });
     }
     for (const r of b.rails ?? []) {
       const bad = railFaults(r.pts);
@@ -382,7 +484,14 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const s of b.says ?? []) {
       if (s.beforeX !== undefined && !(s.beforeX >= s.x)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': its beforeX ${s.beforeX} is under its x ${s.x} (it could never be said)`);
     }
-    for (const s of b.says ?? []) hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}) });
+    // (a line about a want, and a line that waits on a moment, only as the level says (Say.about, Say.on), each checked: a name no
+    //  want of this level has, or a moment none publishes, is a lay error, never silence. ENG-CAM39 job 4b: inferred from the beat,
+    //  3-9's "Can we hurry?" was about the salamander laid in its beat and closed 2 s after it showed)
+    for (const s of b.says ?? []) {
+      for (const id of s.about ?? []) if (!levelWants.some((w) => w.id === id)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it is about '${id}', no want of this level (${levelWants.map((w) => w.id).join(', ') || 'none'})`);
+      if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish (${[...levelMoments].join(', ') || 'none'})`);
+      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
+    }
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
     for (const g of b.giants ?? []) {
       const { floor, closing, then, ...row } = g;
@@ -451,7 +560,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const pebbled = pebbleKit(pebbleRows, platforms, config.id);
   const beaded = beadRooms(beadRows, platforms, config.id);
   // (the bead rooms come last: every room before them keeps its index, and so its kit platforms' ids, kitPlatId)
-  const kit = pebbled || ferned.rooms.length || beaded.length ? { rooms: [...(pebbled?.rooms ?? []), ...ferned.rooms, ...beaded] } : null;
+  // (the things carried to a want come after the bead rooms: every room before them keeps its index, ENG-39B)
+  const given = giveRooms(L.beats.flatMap((b) => (b.gives ?? []).map((g) => ({ ...g, beat: b.name }))), platforms, config.id);
+  const kit = pebbled || ferned.rooms.length || beaded.length || given.length ? { rooms: [...(pebbled?.rooms ?? []), ...ferned.rooms, ...beaded, ...given] } : null;
   // (a fern door's gate: its door and the wall over it, a bead room's ledges, laid once, so the game and the check see the same ground;
   // a pile adds none)
   if (kit && (ferned.rooms.length || beaded.length)) addKitPlatforms(platforms, kit);
@@ -460,8 +571,32 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     const bad = beadFaults(kit.rooms, platforms);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // (the led little ones: each on a floor, and its walk home one it can make, never a climb or a deep drop; lead.ts leadFaults)
+  const floorAt = (x: number, near: number): number | null => {
+    let best: number | null = null;
+    for (const q of platforms) if (q.type !== 'bouncy' && x >= q.x && x <= q.x + q.width && q.y >= near - 60 && (best === null || Math.abs(q.y - near) < Math.abs(best - near))) best = q.y;
+    return best;
+  };
+  for (const { beat, ...r } of leads) {
+    const bad = leadFaults(r, floorAt);
+    if (leads.filter((q) => q.id === r.id).length > 1) bad.push(`its id '${r.id}' is used twice`);
+    if (bad.length) throw new Error(`direct level ${config.id}: led little one '${r.id}' in beat '${beat}': ${bad.join('; ')}`);
+  }
+  // (the builder's check on the wants: every calm test one he can meet, wants/check.ts)
+  if (wantRows.length) {
+    const traders = L.beats.flatMap((b) => (b.gives ?? []).map((g) => g.id)), followers = leads.map((r) => r.id);
+    const bad = wantFaults(wantRows, { platforms, ropes, vines, enemies, width: L.width, world: config.worldIndex, traders, followers });
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  }
+  // (THE SOFTLOCK GUARD on the friends' chimneys: every piece on a want the way requires before its foot, friends.ts)
+  for (const f of friendRows) {
+    const bad = friendsFaults(f, { platforms, zones, wants: wantRows.map((w) => ({ id: w.id, ...(w.opens ? { opens: { x: w.opens.x } } : {}) })), spawnX: L.spawn.x, width: L.width }, f.beat);
+    if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
+  }
   const proto = {
+    ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
+    ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {
@@ -470,7 +605,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
     ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
-    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
+    ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
     ...(kit ? { kit } : {}),
@@ -534,6 +669,31 @@ function pebbleKit(rows: ReadonlyArray<Spot & { n?: number; say?: string; beat: 
     };
   });
   return { rooms };
+}
+
+/** the things carried to a want as the kit's rooms (Beat.gives): the thing at its spot and the want's kept trader at `to`; a bad row throws */
+function giveRooms(rows: ReadonlyArray<NonNullable<Beat['gives']>[number] & { beat: string }>, platforms: readonly Platform[], id: string): RoomSpec[] {
+  return rows.map((q) => {
+    const on = (s: Spot) => platforms.find((p) => p.x <= s.x && p.x + p.width >= s.x && Math.abs(p.y - s.floor) < 1);
+    const fa = on(q.at), ft = on(q.to);
+    const bad = [
+      !fa && `its ${q.item} at x ${q.at.x} is on no floor at y ${q.at.floor}`,
+      !ft && `its want's spot at x ${q.to.x} is on no floor at y ${q.to.floor}`,
+      !(q.x0 < Math.min(q.at.x, q.to.x) && Math.max(q.at.x, q.to.x) < q.x1) && `the ${q.item} and its want are not both inside ${q.x0}..${q.x1}`,
+    ].filter(Boolean);
+    if (bad.length) throw new Error(`direct level ${id}: the ${q.item} carried to '${q.id}' in beat '${q.beat}': ${bad.join('; ')}`);
+    const at = (f: Platform, x: number): Anchor => ({ on: f.id, at: Math.max(0, Math.min(1, (x - f.x) / f.width)) });
+    const ground = platforms.filter((p) => p.x < q.x1 && p.x + p.width > q.x0 && (p.type === 'solid' || p.type === 'fragile')).map((p) => p.id);
+    return {
+      // (its box is x0..x1, measured off the want's floor: the thing may lie on a shelf over it)
+      id: `give-${q.id}`, left: { on: ft!.id, at: 0, dx: q.x0 - ft!.x }, right: { on: ft!.id, at: 1, dx: q.x1 - (ft!.x + ft!.width) }, above: 700, below: 200,
+      pieces: [
+        { kind: 'item' as const, id: `${q.id}-${q.item}`, variant: q.item, at: at(fa!, q.at.x) },
+        { kind: 'trader' as const, id: q.id, at: at(ft!, q.to.x), wants: q.item, keep: true as const },
+      ],
+      exit: q.id, beyond: at(ft!, q.to.x), ground,
+    };
+  });
 }
 
 /** a bead room's cradles' and their gates' piece ids, in order (plain words, as the ledges') */

@@ -1,0 +1,36 @@
+# src/game/mixer/support.test.ts on db2b3351a Sat Dec 12 18:25:30 EST 2026
+TAP version 13
+# Subtest: every engine-built stage stands up: 16 layouts, Normal and Easy
+ok 1 - every engine-built stage stands up: 16 layouts, Normal and Easy
+  ---
+  duration_ms: 1773.034581
+  type: 'test'
+  ...
+# Subtest: a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+not ok 2 - a stone step seated on a deep bank stands; the same stone moved over air still FAILS (planted, on a real gen2 World 1 build)
+  ---
+  duration_ms: 6827.955747
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/mixer/support.test.ts:27:1'
+  failureType: 'testCodeFailure'
+  error: 'no seated island-earth stone in gen2 1-1 seeds 1-24'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/mixer/support.test.ts:42:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9176.97589
+# seconds 10
+EXIT 1

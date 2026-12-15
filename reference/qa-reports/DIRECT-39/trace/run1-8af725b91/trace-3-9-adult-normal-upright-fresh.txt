@@ -1,0 +1,15 @@
+# 3-9-adult-normal-upright-fresh on 8af725b91 (vite dev, the lead's pagebot.mjs, fresh)
+{"stage":"3-9","bot":"adult","setting":"normal","orient":"upright","wall":280,"end":"shrine","g":271.1,"x":21111,"exitX":21150,"lost":[],"hits":1,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[18,18],"endText":"×3 Pokey +1 Then somebody should go."}
+EXIT 0
+ok          400 -> x611    lag   211 @   2.6s  Dot    Everybody's going the other way.
+LATE        520 -> x1495   lag   975 @   5.8s  Pokey  More room for us.
+ok         3300 -> x3493   lag   193 @  13.1s  Dot    That bat's all on its own. I think it wa
+ok        12050 -> x12062  lag    12 @ 194.8s  Dot    Can we hurry? Just a little?
+LATE      12150 -> x12829  lag   679 @ 202.4s  Pokey  They're hurrying enough for all of us.
+ok        12300 -> x12666  lag   366 @ 207.0s  Dot    It's scared of us. Let's show it we're n
+ok        13460 -> x13634  lag   174 @ 234.1s  Dot    Pokey. He's wearing one. He's only littl
+LATE      13580 -> x15348  lag  1768 @ 240.3s  Pokey  Meeca said be kind to them.
+ok        16000 -> x16131  lag   131 @ 245.3s  Dot    They came back. For us!
+ok        19500 -> x19610  lag   110 @ 265.4s  Dot    They're all running from where we're goi
+MISSING   19620  Pokey  Then somebody should go.
+BAR FAIL (4)

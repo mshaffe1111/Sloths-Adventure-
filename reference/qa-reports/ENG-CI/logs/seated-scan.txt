@@ -1,0 +1,5 @@
+# every registered stage, layouts 1-2, Normal: stones that may not float (catalog mayFloatIn 'no') drawn with a body under their foot (terrain footingOf), seated on a bank or not (ENG-CI probe, run 12-12 6:4x PM ET)
+first 3-9 2 100 moss_stone island-earth
+{"island-earth seated=true":17,"first island-earth seated=true":1}
+EXIT 0
+EXIT 0

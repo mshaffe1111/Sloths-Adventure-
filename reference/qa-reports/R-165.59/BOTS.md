@@ -26,6 +26,8 @@ run 0.05-2.05 against the testers' 1.5-3.8): the bots stand as calibrated on 0.9
 
 **11-26, ENG-THUMB-h (t-eng-thumb-wip, code C14 1457e1daf, R-165.465, the lead's ruling A):** recommitted: 114 of 200 runs moved (finish 113, put-backs 36, second presses 111, rescues 1: child Normal v14 1 -> 0, child Normal's total 3 -> 2; no life and no end moved); the table keeps every verdict (child E, child N, middle E, middle N fail and expert N passes, as committed; no check flips). Cause: the kid-bot root fix C1-C14 (firsttimer's river, edge and log-lip path: the gap block's log read, the put-back spending the stand) moves the child, middle and expert runs on 1-1; the pin was not run on the earlier candidates. Measured by the command above on chattr-frozen 7bb313874 (code = C14), compared with reference/qa-reports/ENG-THUMB/tools/calcmp.py.txt: reference/qa-reports/ENG-THUMB/d/cal/calcmp-main-vs-c14.txt.
 
+**12-12, ENG-LIP (t-eng-lip, code fee74e33e, the lead's ruling A 10:45 PM ET):** recommitted: 34 of 200 runs moved (finish 34, put-backs 17, second presses 33; put-backs child Easy 8 -> 9, child Normal 118 -> 122, middle Normal 18 -> 20, expert Normal 15 -> 18; no life, no rescue and no end moved); the table keeps every verdict (child E, child N, middle E, middle N fail and expert N passes, as committed; no check flips). Cause, traced run by run (reference/qa-reports/ENG-LIP/logs/trace-calibration-34.txt): each parts at a walk-off the old lip hoist put back on the step he was leaving (engine.ts lipL/lipR); on the fix he goes down the step, or 1-1's wider landing (assistNow) lands him on the same floor.
+
 ## Mapping: every field, its value, its source
 
 | Field | child N / child E | middle N / middle E | expert N | Source |

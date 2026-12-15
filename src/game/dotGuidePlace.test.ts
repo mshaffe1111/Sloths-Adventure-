@@ -279,3 +279,66 @@ test("1-1's grown steps are keep-outs for her bubble (INT-1-1, the Critic's delt
     setGrownSteps([]);
   }
 });
+
+test("her card keeps off a want's drawn box and the answer she points at (ENG-CAM39: sideways, 3-9's \"The empty hook!\" sat over the hook)", async () => {
+  const { dangerRects, lawRects } = await import('./dotGuidePerch.ts');
+  // (3-9 beat 2 sideways at zoom 1, as the real page had it: he on the ground at screen x 300, his feet at 290; the bat hanging up and to
+  //  his right; the empty hook and Dot's ring over it up and to his LEFT, where the card went once the view sat him lower)
+  const v = view(844, 390, 300);
+  v.py = 290;
+  const bat = { x0: 300, x1: 410, y0: 118, y1: 183 };
+  const answer = { x0: 150, x1: 270, y0: 136, y1: 196 };
+  (v as unknown as { wants: Rect[] }).wants = [bat, answer];
+  const rects = dangerRects(v, []);
+  for (const [name, b] of [['the bat', bat], ['the answer (the hook, her ring)', answer]] as const) {
+    assert.ok(rects.some((r) => r.x0 <= b.x0 && r.x1 >= b.x1 && r.y0 <= b.y0 && r.y1 >= b.y1), `${name} is kept out: ${JSON.stringify(rects)}`);
+  }
+  // (and in the law, which every clear spot beats: as one of the animals alone the card still lost to a spot near her over them)
+  const law = lawRects(v, [], 24);
+  for (const [name, b] of [['the bat', bat], ['the answer', answer]] as const) {
+    assert.ok(law.some((r) => r.x0 <= b.x0 && r.x1 >= b.x1 && r.y0 <= b.y0 && r.y1 >= b.y1), `${name} is in the law`);
+  }
+  // (the card, placed as DotGuide places her hovering card (her spot where the real page had her, behind him near the hook; the law),
+  //  covers neither, nor him)
+  const safe = fallbackSafeArea(844, 390);
+  const b = placeBubble(255, 233, 290, 47, safe, [...rects, pokeyRect(v, 12)], ['above', 'left', 'right', 'below'], 26, [pokeyRect(v, 24)], 26, pokeyRect(v, 24), law);
+  const card: Rect = { x0: b.x, y0: b.y - BUBBLE_TAG_H, x1: b.x + 290, y1: b.y + 47 };
+  assert.ok(!overlaps(card, bat), `the card ${JSON.stringify(card)} is off the bat`);
+  assert.ok(!overlaps(card, answer), `the card ${JSON.stringify(card)} is off the answer`);
+  assert.ok(!overlaps(card, pokeyRect(v)), `the card ${JSON.stringify(card)} is off him`);
+  // (nothing laid: nothing kept out, the list as it was)
+  (v as unknown as { wants: Rect[] }).wants = [];
+  assert.equal(dangerRects(v, []).length, 0);
+});
+
+test("job 8b: Dot herself keeps off a want's drawn box (the calmed bat her line is about): her hover spot moves off it, him and his punch still clear", () => {
+  for (const f of [1, -1] as const) {
+    const v = view(844, 390, 400, f);
+    const at = hoverSpot(v);
+    // (the bat right where she would hover: world = screen at zoom 1, camera 0,0)
+    (v as unknown as { wants: Rect[] }).wants = [{ x0: at.x - 60, x1: at.x + 60, y0: at.y - 50, y1: at.y + 40 }];
+    const s = hoverSpot(v);
+    const b = (v as unknown as { wants: Rect[] }).wants[0];
+    assert.ok(!overlaps(spotBox(s), b), `facing ${f}: off the bat (${Math.round(s.x)}, ${Math.round(s.y)}) vs ${JSON.stringify(b)}`);
+    const p = pokeyRect(v, 0);
+    assert.ok(!overlaps(spotBox(s), p), `facing ${f}: not on him`);
+    const reach = { x0: f > 0 ? p.x1 : p.x0 - PUNCH_REACH, y0: p.y0, x1: f > 0 ? p.x1 + PUNCH_REACH : p.x0, y1: p.y1 };
+    assert.ok(!overlaps(spotBox(s), reach), `facing ${f}: not in his punch`);
+  }
+});
+
+test("job 9a: a card that is up and comes to cover a want (the view moved the calmed bat under it) is seen (cardOnWant) and placed again clear of it", async () => {
+  const perch = (await import('./dotGuidePerch.ts')) as unknown as { cardOnWant?: (v: GuideView, bx: number, by: number, bw: number, bh: number) => boolean; lawRects: (v: GuideView, out: Rect[], room?: number) => Rect[] };
+  const v = view(844, 390, 420);
+  v.py = 290;
+  // (DIRECT-39's frame: the card (18,103)-(192,158), the calmed bat about (185,125)-(225,180))
+  (v as unknown as { wants: Rect[] }).wants = [{ x0: 185, x1: 225, y0: 125, y1: 180 }];
+  assert.equal(typeof perch.cardOnWant, 'function', 'dotGuidePerch.ts sees a want come under a card (cardOnWant)');
+  assert.equal(perch.cardOnWant!(v, 18, 103 + BUBBLE_TAG_H, 174, 55 - BUBBLE_TAG_H), true, 'the card over the bat');
+  assert.equal(perch.cardOnWant!(v, 18, 300, 174, 40), false, 'a card low on the screen is clear');
+  // (placed again over the whole safe area, the want boxes in its law: off the bat and off him)
+  const safe = fallbackSafeArea(844, 390);
+  const law = perch.lawRects(v, [], 24);
+  const b = placeBubble((safe.rect.x0 + safe.rect.x1) / 2, (safe.rect.y0 + safe.rect.y1) / 2, 174, 40, safe, [], ['above', 'below', 'left', 'right'], 0, [pokeyRect(v, 4)], 0, pokeyRect(v, 4), law);
+  assert.equal(perch.cardOnWant!(v, b.x, b.y, 174, 40), false, `placed again clear of the bat: ${Math.round(b.x)}, ${Math.round(b.y)}`);
+});

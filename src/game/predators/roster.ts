@@ -9,7 +9,7 @@ import type { Habit, Way } from './types.ts';
 export const HABIT = {
   snake: 'patrol', boa: 'ambush', eagle: 'sweep',
   turtle: 'seek', riverGuard: 'guard', caiman: 'sweep',
-  ocelot: 'stalk', jaguar: 'drop', thornVine: 'ambush', grottoEyes: 'sweep', oldThorn: 'seek',
+  ocelot: 'stalk', jaguar: 'drop', thornVine: 'ambush', grottoEyes: 'sweep', oldThorn: 'seek', pangolinMum: 'charge',
   capuchinThief: 'stalk', capuchinLookout: 'ambush', capuchinGuard: 'guard', eaglet: 'patrol',
   spider: 'seek', seamstress: 'guard', butler: 'patrol', dangler: 'drop', mantis: 'ambush',
   tayra: 'charge', frog: 'patrol', crab: 'guard', piranha: 'seek',
@@ -28,7 +28,7 @@ export type Kind = keyof typeof HABIT;
 export const CASTS: Record<number, readonly Kind[]> = {
   1: ['snake', 'eagle', 'boa'],
   2: ['turtle', 'riverGuard', 'caiman', 'snake'],
-  3: ['ocelot', 'jaguar', 'thornVine', 'grottoEyes', 'oldThorn'],
+  3: ['ocelot', 'jaguar', 'thornVine', 'grottoEyes', 'oldThorn', 'pangolinMum'],
   4: ['eagle', 'capuchinThief', 'capuchinLookout', 'capuchinGuard', 'eaglet'],
   5: ['spider', 'seamstress', 'butler', 'dangler', 'mantis'],
   6: ['caiman', 'tayra', 'frog', 'crab', 'piranha'],
@@ -53,7 +53,9 @@ export const TAUGHT: Record<Way | 'noise' | 'bell' | 'landing', number> = {
   // (`landing`: his own hard landing waking a sleeper, "quiet feet": World 2's lesson (the sleeping caiman). Before that world no
   // landing makes a noise event at all, so nothing in World 1 wakes to a mechanic nobody has taught: the lead, 11-12)
   landing: 2,
-  bell: 2, noise: 3, drum: 3, wind: 4, dew: 5, break: 7, push: 7, light: 8, geyser: 9,
+  bell: 2, noise: 3, drum: 3,
+  // (`want`: a want met calms the animal laid under it, World 3's last stretch, 3-9 (ENG-39A, wants/types.ts))
+  want: 3, wind: 4, dew: 5, break: 7, push: 7, light: 8, geyser: 9,
 };
 
 /** who else is about in a world that a cast animal may fear (not hunters of Pokey, so not in a cast) */

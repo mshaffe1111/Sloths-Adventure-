@@ -1,0 +1,8 @@
+# shoot39bat on 5931a6f39
+shot 00-card-upright.jpg {"px":160,"py":1070,"hanging":false,"wants":"bat:want mum:want sal:want sal2:want cub:want","leads":"sal:wait@7650 sal2:wait@10000","cast":"mum:rest@5650 pangolinMum:rest@10450 cub:rest@14880","chimney":"away,away,away"}
+card 02-bat-point-card: "The empty hook"
+shot 02-bat-point-card-upright.jpg {"px":3843,"py":1070,"hanging":false,"wants":"bat:want mum:want sal:tell sal2:tell cub:tell","leads":"sal:wait@7650 sal2:wait@10000","cast":"mum:rest@5650 pangolinMum:rest@10450 cub:rest@14880","chimney":"away,away,away"}
+shot 00-card-sideways.jpg {"px":160,"py":1070,"hanging":false,"wants":"bat:want mum:want sal:want sal2:want cub:want","leads":"sal:wait@7650 sal2:wait@10000","cast":"mum:rest@5650 pangolinMum:rest@10450 cub:rest@14880","chimney":"away,away,away"}
+card 02-bat-point-card: "The empty hook"
+shot 02-bat-point-card-sideways.jpg {"px":3843,"py":1070,"hanging":false,"wants":"bat:want mum:want sal:tell sal2:tell cub:tell","leads":"sal:wait@7650 sal2:wait@10000","cast":"mum:rest@5650 pangolinMum:rest@10450 cub:rest@14880","chimney":"away,away,away"}
+no page errors

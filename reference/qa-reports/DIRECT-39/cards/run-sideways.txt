@@ -1,0 +1,2 @@
+# pagebot-cards 3-9 adult normal sideways on 10d8d2fe1
+{"stage":"3-9","bot":"adult","setting":"normal","orient":"sideways","wall":184,"end":"shrine","g":173.5,"x":23416,"exitX":23450,"lost":[],"hits":2,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[18,18],"endText":"STAGE CLEARED! Stage 3-9 · Everyone Who Hurried Normal NEW MEDALS Green thumb! TIME 2:53 SCORE 5,550 BEST New! PETALS 27/27 FOES 0 HITS TAKEN 2 Meeca's trail: C"}

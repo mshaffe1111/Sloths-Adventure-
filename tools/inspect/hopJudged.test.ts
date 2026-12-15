@@ -838,3 +838,25 @@ test("his middle past the front of a log running at him and no judged hop: never
   assert.deepEqual(backs, [], 'put back at the river past #85 (x 19,300-20,600)');
   assert.ok(run.x > 20202, `the toy reads too little: he stands at x ${Math.round(run.x)} at t 110, short of the river's far bank`);
 });
+
+test("a put-back by the game is no landing: a jump that ends in a splash-back FAILED, and the next try there is a double (3-77 kid Easy 147: the friends' chimney's lit ledge, ENG-BAT job 5)", async () => {
+  // (3-9's kid Normal 29 at its lit ledge (DIRECT-39), the same chimney as the toy's moved +11,150: off the far ledge's lip a late short
+  //  single went under the ledge into the soft-water well, the splash-back set him down, and the landing was judged by height (a success
+  //  where the set-down spot lay over a press made below the lip); he pressed the same short single again and again, set down 3 times,
+  //  put past. The toy reproduces it on Easy seed 147)
+  const { castRun } = await import('./castBots.ts');
+  const { withFixtureConfig } = await import('../../src/game/realPlay.ts');
+  const { DIRECT_LEVELS } = await import('../../src/game/direct/registry.ts');
+  const { threadFixtureLevel } = await import('../../src/game/threadFixtureStage.ts');
+  const { FRIENDS_ROW, FRIENDS_TOY, friendsToyLayout } = await import('../../src/game/direct/friendsHarness.ts');
+  DIRECT_LEVELS[FRIENDS_TOY] = { id: FRIENDS_TOY, layouts: [{ normal: friendsToyLayout('normal'), easy: friendsToyLayout('easy') }] };
+  try {
+    const r = withFixtureConfig(threadFixtureLevel(FRIENDS_TOY), () => castRun('kid', 'easy', FRIENDS_TOY, 147));
+    const at = r.stuck.filter((s) => s.x >= FRIENDS_ROW.far.x0 && s.x <= FRIENDS_ROW.top.x0 + 100);
+    assert.deepEqual(at.map((s) => `${s.x}: ${s.what}`), [], 'put past at the well under the lit ledge');
+    assert.equal(r.rescues, 0, 'no rescue');
+    assert.equal(r.end, 'shrine');
+  } finally {
+    delete DIRECT_LEVELS[FRIENDS_TOY];
+  }
+});

@@ -133,6 +133,9 @@ export interface GuideView {
   moments: readonly string[];
   /** the score pop-ups floating up ("+100 FLOWER!"): Dot keeps off them */
   popups: readonly GuideThing[];
+  /** the want kit (world px boxes): every wanting animal's drawn box, a bodyless one too, and the answer Dot points at while her ring
+   *  shows (wantArt.ts wantKeepOuts): her card is about them, so it never covers them (dotGuidePerch.ts dangerRects). Empty elsewhere */
+  wants: readonly { x0: number; x1: number; y0: number; y1: number }[];
   /** 3-4's hum: the light he makes, which Dot keeps to (dotLight.ts; filled in place by the engine; `on` false on every other stage) */
   light?: DotLight;
   /** a boss's weak spot while it is open (world units; the NOW! marker sits on it): Dot's bubble never covers it */
@@ -195,6 +198,7 @@ export function emptyGuideView(): GuideView {
     bushes: NONE,
     fernHelp: { x: NaN, y: NaN },
     kit: NONE,
+    wants: NONE,
     moments: NONE,
     w5: NONE,
     popups: NONE,

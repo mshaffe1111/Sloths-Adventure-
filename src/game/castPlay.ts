@@ -16,6 +16,7 @@ import { TRAP, handleBox, limbGone, newTrap, scares, shake, stepTrap, type TrapS
 import { bellNoise, landingNoise, newFall, stepFall, type Sound } from './heroNoise.ts';
 import { DROWSY, GONE_AFTER, beat, coolOf, foodChain, hear, hurt, landed, newPredator, reachBox, sparedPass, stepPredator, tellOf, touches, FLEE_OFF } from './predators/core.ts';
 import { castDef } from './predators/registry.ts';
+import { underWant } from './predators/ways.ts';
 import { lureGates, stepLures, type LurePost } from './predators/lure.ts';
 import { hearRail, newRail, railHurt, railY, resetRail, stepRail } from './predators/rail.ts';
 import { TAUGHT } from './predators/roster.ts';
@@ -91,7 +92,7 @@ export interface CastStep {
 const EYE_OUT: ReadonlySet<PredatorState['phase']> = new Set(['hunt', 'tell', 'act', 'recover']);
 
 const PHASE_STATE: Record<PredatorState['phase'], string> = {
-  rest: 'patrol', hunt: 'alert', tell: 'rear', act: 'strike', recover: 'recover', stunned: 'recover', flee: 'patrol', gone: 'patrol',
+  rest: 'patrol', hunt: 'alert', tell: 'rear', act: 'strike', recover: 'recover', stunned: 'recover', flee: 'patrol', gone: 'patrol', calm: 'calm',
 };
 
 export class CastPlay {
@@ -144,7 +145,8 @@ export class CastPlay {
       if (!kind || e.defeated) continue;
       // (an animal laid on a stage clock keeps it: the kind run on the beat, by the animal's data, never by its kind; the lead's 11-15 rule)
       // (a kind the stage plays with the tangle catch, CastData.tangle: hush.ts)
-      const def: PredatorDef = { ...kind, ...(e.kitBeat ? { onBeat: true } : {}), ...(data.tangle?.includes(kind.kind) ? { catch: 'tangle' as const } : {}) };
+      // (an animal laid under a want is helped, never beaten: its want is the one way that ends it, ways.ts underWant)
+      const def: PredatorDef = { ...(e.kitWant ? underWant(kind) : kind), ...(e.kitBeat ? { onBeat: true } : {}), ...(data.tangle?.includes(kind.kind) ? { catch: 'tangle' as const } : {}) };
       // (a roof-rail hunter's ground is its rail: its head is on it, at the rail's y for its x, predators/rail.ts)
       const rail = def.rail && e.kitRail?.length ? e.kitRail : undefined;
       const ground = rail ? railY(rail, e.x) : groundUnder(platforms, e);
@@ -362,6 +364,11 @@ export class CastPlay {
     this.calm(easy);
   }
 
+  /** the cast member for an animal (the want kit reads and calms the one laid under its want: wantPlay.ts) */
+  member(e: Enemy): CastMember | undefined {
+    return this.members.find((q) => q.e === e);
+  }
+
   /** this animal's act just took a heart (the engine's hurt): one act, one heart, it pulls up (core.ts landed) */
   struck(e: Enemy): void {
     const m = this.members.find((q) => q.e === e);
@@ -415,7 +422,8 @@ export class CastPlay {
     this.made = [];
     for (const m of this.members) {
       const s = m.s;
-      if (s.phase === 'gone' || s.phase === 'flee' || s.phase === 'stunned' || s.asleep) continue;
+      // (a calmed one stays calmed through a put-back: the want kit's calm is for good)
+      if (s.phase === 'gone' || s.phase === 'flee' || s.phase === 'stunned' || s.phase === 'calm' || s.asleep) continue;
       s.phase = 'rest';
       s.t = 0;
       s.drawn = false;
@@ -436,7 +444,8 @@ export class CastPlay {
     e.groundY = e.y;
     e.facing = s.facing;
     e.asleep = s.asleep;
-    e.state = s.asleep ? 'sleep' : PHASE_STATE[s.phase];
+    // (held by its want, wants/core.ts: 'held' for the art, while it is not acting: the pangolin mum's sniff, ENG-39B pangolinArt.ts)
+    e.state = s.asleep ? 'sleep' : s.held && s.phase !== 'act' && s.phase !== 'calm' ? 'held' : PHASE_STATE[s.phase];
     e.stateT = s.t;
     e.isAttacking = s.phase === 'tell' || s.phase === 'act';
     e.telegraphTimer = s.phase === 'tell' ? Math.max(0, tellOf(def, easy) - s.t) : 0;

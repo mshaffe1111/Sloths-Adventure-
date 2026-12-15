@@ -23,6 +23,8 @@ import { warmSprites } from './spriteSheets.ts';
 import { giantArtReady } from './giantArt.ts';
 import { GIANT_URLS } from './giantArtData.ts';
 import { railArtReady, thornUrls } from './railArt.ts';
+import { W39_BODIES, W39_URLS, warm39All } from './w39Art.ts';
+import { friendsArtUrls, warmFriendsArt } from './friendsArt.ts';
 
 /** a creature's clip sheet name: a snake draws the golden snake's clips, a royal turtle the guard's */
 export function animOf(type: string, royal?: boolean): string {
@@ -38,9 +40,18 @@ export interface StageDraws {
   /** walking giants (gait.ts): the painted giant, its prints, its ring and the wall it breaks (giantArt.ts) */
   gaits?: readonly unknown[];
   vines?: ReadonlyArray<{ vineType?: string; rope?: boolean }>;
+  /** a friends' chimney (friends.ts): a root its bats hang later; and its pieces' pictures (friendsArt.ts: the preload's 'friends') */
+  friends?: ReadonlyArray<{ pieces: ReadonlyArray<{ kind: string }> }>;
   /** shimmy ropes (Pokey's rope sheet and the painted rope; a vine's trees and vine are on World 1's trap sheet: Rope.look) */
   ropes?: ReadonlyArray<{ look?: string }>;
+  /** a parade of runners and a hall mouth (parade.ts), painted from friendsArt.ts's pictures */
+  parades?: readonly unknown[];
+  halls?: readonly unknown[];
+  /** the kit's rooms (puzzleKit.ts): an item laid in one is drawn by its variant's art (a pup: pangolinArt.ts, from w39Art.ts) */
+  kit?: unknown;
   proto?: {
+    /** the little ones he leads home (lead.ts), and their homes: salamanderArt.ts, from w39Art.ts */
+    leads?: readonly unknown[];
     /** the animals a ring drops in (a snake ring, 3-9's prowlers) */
     ring?: { waves: ReadonlyArray<ReadonlyArray<{ kind: string }>> };
     /** the stretches the eagle watches (on a stage whose little ones follow him, `follow`, herons read them instead: no eagle) */
@@ -57,13 +68,23 @@ export interface StageDraws {
 /** every creature clip sheet name the stage can draw (with a sheet or not: the caller keeps the ones that have one) */
 export function stageAnims(st: StageDraws): string[] {
   const out = new Set<string>();
-  // (a roof-rail hunter has no clip or sprite sheet: its painted pieces are the stage's 'rail' key, stageRails)
-  for (const e of st.enemies) if (!e.kitRail) out.add(animOf(e.type, e.royal));
+  // (a roof-rail hunter has no clip or sprite sheet: its painted pieces are the stage's 'rail' key, stageRails; nor a creature whose body
+  //  w39Art.ts paints (W39_BODIES): its pictures are the stage's 'w39' key, stagePainted39)
+  for (const e of st.enemies) if (!e.kitRail && !W39_BODIES.has(e.type)) out.add(animOf(e.type, e.royal));
   for (const w of st.proto?.ring?.waves ?? []) for (const d of w) out.add(animOf(d.kind));
   // (engine.ts: a follow stage steps and draws its herons in the watcher's place, updateFollow / drawHerons; no eagle, BUILD-23b)
   if (st.proto?.watch?.length && !st.proto.follow) out.add('eagle');
   return [...out];
 }
+
+/** does the stage draw w39Art.ts's pictures (the preload's 'w39' key)? A creature whose body they paint (W39_BODIES), a little one he leads
+ *  home and its crack (salamanderArt.ts), or a pup laid in a kit room (pangolinArt.ts drawPupStandIn) */
+export const stagePainted39 = (st: StageDraws): boolean =>
+  st.enemies.some((e) => W39_BODIES.has(e.type)) || !!st.proto?.leads?.length ||
+  !!(st.kit as { rooms?: ReadonlyArray<{ pieces?: ReadonlyArray<{ kind: string; variant?: string }> }> } | undefined)?.rooms?.some((r) => r.pieces?.some((p) => p.kind === 'item' && p.variant === 'pup'));
+
+/** does the stage draw friendsArt.ts's pictures (the preload's 'friends' key)? A parade, a hall mouth or a friends' chimney */
+export const stageFriends = (st: StageDraws): boolean => !!st.parades?.length || !!st.halls?.length || !!st.friends?.length;
 
 /** does the stage hold a roof-rail hunter (predators/rail.ts)? Its painted pieces (railArt.ts) are then drawn: the preload's 'rail' key */
 export const stageRails = (st: StageDraws): boolean => st.enemies.some((e) => !!e.kitRail);
@@ -76,9 +97,11 @@ export function stageExtras(st: StageDraws): { vine: boolean; props2: boolean; r
   const vine = (st.vines ?? []).some((v) => !v.rope && v.vineType !== 'tree_climb');
   // (a reed clump is World 2's painting, engine.ts drawBushes -> drawReedClump: not this sheet, BUILD-23b)
   const props2 = !!st.proto?.bushes?.some((b) => b.kind !== 'reeds') || !!st.proto?.hollows?.length;
-  const rope = !!st.ropes?.length;
+  // (a friends' chimney's root is hung later, as its bats land: its look is warmed with the stage's, friends.ts)
+  const late = !!st.friends?.some((f) => f.pieces.some((p) => p.kind === 'root'));
+  const rope = !!st.ropes?.length || late;
   // (and a draped pair of climbing strands, pairArt.ts, or a vine field, vineFieldArt.ts: the same painted vine)
-  const vineRope = !!st.ropes?.some((r) => r.look === 'vine' || r.look === 'root') || (st.vines ?? []).some((v) => !!(v as { pair?: number; field?: unknown }).pair || !!(v as { field?: unknown }).field);
+  const vineRope = late || !!st.ropes?.some((r) => r.look === 'vine' || r.look === 'root') || (st.vines ?? []).some((v) => !!(v as { pair?: number; field?: unknown }).pair || !!(v as { field?: unknown }).field);
   return { vine, props2, rope, vineRope };
 }
 
@@ -114,6 +137,15 @@ export function warmStageSheets(st: StageDraws): string[] {
   if (stageRails(st)) {
     railArtReady();
     urls.push(...thornUrls());
+  }
+  // (3-9's painted creatures, and the parade's, chimney's and hall's pictures: stagePainted39, stageFriends)
+  if (stagePainted39(st)) {
+    warm39All();
+    urls.push(...W39_URLS);
+  }
+  if (stageFriends(st)) {
+    warmFriendsArt();
+    urls.push(...friendsArtUrls());
   }
   // (a rope drawn as a vine between living trees: World 1's trap sheet holds both)
   if (x.vineRope) {

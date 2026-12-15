@@ -1,0 +1,61 @@
+# tools/inspect/lookalike.test.ts on db2b3351a Sat Dec 12 18:26:29 EST 2026
+TAP version 13
+# Subtest: the calibration pairs: ten judged alike sit under the threshold, ten judged different over it
+ok 1 - the calibration pairs: ten judged alike sit under the threshold, ten judged different over it
+  ---
+  duration_ms: 1.565569
+  type: 'test'
+  ...
+# Subtest: the pairs judged different were the old measure's false alarms (its letters alone matched them under 0.28)
+ok 2 - the pairs judged different were the old measure's false alarms (its letters alone matched them under 0.28)
+  ---
+  duration_ms: 0.749275
+  type: 'test'
+  ...
+# Subtest: swapping kinds: never less than the weight difference (the search bound), never more than a delete and an insert
+ok 3 - swapping kinds: never less than the weight difference (the search bound), never more than a delete and an insert
+  ---
+  duration_ms: 2.557298
+  type: 'test'
+  ...
+# Subtest: what a player feels costs more than what they do not
+ok 4 - what a player feels costs more than what they do not
+  ---
+  duration_ms: 0.12152
+  type: 'test'
+  ...
+# Subtest: the closest pair: the bound and the early stop agree with a full search
+ok 5 - the closest pair: the bound and the early stop agree with a full search
+  ---
+  duration_ms: 122.819995
+  type: 'test'
+  ...
+# Subtest: a beat's kind: a move's own, otherwise what it says without the repeats and numbers
+ok 6 - a beat's kind: a move's own, otherwise what it says without the repeats and numbers
+  ---
+  duration_ms: 0.533114
+  type: 'test'
+  ...
+# Subtest: a move's kind: its size, its height and what is under it
+ok 7 - a move's kind: its size, its height and what is under it
+  ---
+  duration_ms: 1.728498
+  type: 'test'
+  ...
+# Subtest: windows: 20 s every 2 s, walks as W, a mostly-walking window left out
+ok 8 - windows: 20 s every 2 s, walks as W, a mostly-walking window left out
+  ---
+  duration_ms: 0.824088
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 339.230091
+# seconds 0
+EXIT 0

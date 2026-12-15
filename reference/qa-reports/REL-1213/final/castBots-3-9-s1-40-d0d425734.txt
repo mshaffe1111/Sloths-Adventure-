@@ -1,0 +1,14 @@
+# castBots-3-9-s1-40 on d0d425734efbf3cc346c3a031dcd0acef5b8f7d6
+Mon Dec 14 23:32:07 EST 2026
+castBots 3-9, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 181.6 s (min 172.1); hits 102 lives 0 (foe:pangolinMum 102); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+kid    easy   PASS 40/40; under the floor 0; time median 166.9 s (min 163.3); hits 52 lives 0 (foe:pangolinMum 52); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+adult  normal PASS 40/40; under the floor 0; time median 171.7 s (min 168.8); hits 85 lives 0 (foe:pangolinMum 85); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+adult  easy   PASS 40/40; under the floor 0; time median 158 s (min 157.3); hits 40 lives 0 (foe:pangolinMum 40); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+child  normal PASS 40/40; under the floor 0; time median 425.8 s (min 387); hits 27 lives 0 (foe:jaguar 13, foe:pangolinMum 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+child  easy   PASS 40/40; under the floor 0; time median 283.8 s (min 254.8); hits 49 lives 1 (foe:pangolinMum 43, foe:jaguar 7); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+middle normal PASS 40/40; under the floor 0; time median 221.2 s (min 205.1); hits 42 lives 0 (foe:pangolinMum 41, foe:jaguar 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+middle easy   PASS 40/40; under the floor 0; time median 200.3 s (min 181.6); hits 63 lives 2 (foe:pangolinMum 65); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+expert normal PASS 40/40; under the floor 0; time median 192.5 s (min 182.8); hits 70 lives 0 (foe:pangolinMum 69, foe:jaguar 1); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 120
+EXIT 0
+Mon Dec 14 23:33:26 EST 2026

@@ -11,7 +11,7 @@
 import type { StageStats } from './badges.ts';
 import type { StageClock } from './clock.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
-import type { Platform, PlayerState } from './types.ts';
+import type { Platform, PlayerState, Rope } from './types.ts';
 
 /**
  * Where in the frame a piece draws (engine.ts render, in this order):
@@ -111,6 +111,12 @@ export interface PieceHost {
   /** the puzzle kit's glowing things this step (puzzlePlay.ts lights(): a bead set down, landed or flying, a lit cradle; a carried bead
    *  is dim and gives none): world middle and radius. Unlike lightAt it is the rooms' own state, the same headless. Unset: none */
   kitLights?(): ReadonlyArray<{ x: number; y: number; r: number }>;
+  /** the want kit's output (wantPlay.ts WantPlay.output): is the want with this id calmed? Unset (a stage with no wants, a test's
+   *  host): none is */
+  wantOut?(id: string): boolean;
+  /** hang a new rope in the stage now (the friends' chimney's root, friends.ts): pushed onto the engine's OWN list, the one its hang
+   *  grab and its drawing read (never a copy), with the next free id; returned as laid. Unset on a host with no engine (a test's) */
+  addRope?(r: Omit<Rope, 'id'>): Rope;
   /** the view: its left and top in world px and its size in screen px, and the zoom (a 'screen' piece maps world to screen by it) */
   readonly view: { readonly x: number; readonly y: number; readonly w: number; readonly h: number; readonly zoom: number };
 }

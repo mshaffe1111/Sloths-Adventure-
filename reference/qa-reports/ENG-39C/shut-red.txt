@@ -1,0 +1,5 @@
+# the hoist plant on the OLD SHUT (DOUBLE_RISE + 30), wantRow.test.ts
+not ok 5 - wantFaults: the toys are clean, and a planted fault of every test kind is caught
+  error: 'the old shut line is in his real reach: '
+# pass 14
+# fail 1
