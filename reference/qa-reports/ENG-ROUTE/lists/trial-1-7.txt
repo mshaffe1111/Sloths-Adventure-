@@ -1,0 +1,17 @@
+seedlist 1-7: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-7: FAIL (14 lines; seeds named: 5)
+  1-7 seed 8 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 8 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 23 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 23 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 37 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 37 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 53 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 53 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 80 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 80 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-7 seed 23: 4.7 s quiet, over the line 4 s (the outro excluded)
+  1-7 seed 37: 4.6 s quiet, over the line 4 s (the outro excluded)
+  1-7 seed 53: 4.6 s quiet, over the line 4 s (the outro excluded)
+  1-7 seed 80: 4.6 s quiet, over the line 4 s (the outro excluded)
+EXIT 1

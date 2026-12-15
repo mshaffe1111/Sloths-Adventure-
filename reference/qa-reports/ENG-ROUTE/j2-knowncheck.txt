@@ -1,0 +1,3 @@
+✓ src/game/artUse.allow.json: 208 entries, 2 fewer than the base
+PASS
+EXIT 0

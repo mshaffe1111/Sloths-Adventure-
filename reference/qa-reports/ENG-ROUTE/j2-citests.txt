@@ -1,0 +1,6 @@
+ok 1 - CI's commands run the four tools tests the t-int-engine merge added
+ok 2 - CI runs the meter's coverage gate and its tests (METER-2a, R-165.272)
+ok 3 - every test file is run by CI, or is on NOT_IN_CI with its reason (which only shrinks)
+ok 4 - the glob reader matches bash without globstar
+# pass 4
+# fail 0

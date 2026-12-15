@@ -1,0 +1,67 @@
+# ENG-ROUTE job 2: planted reds on 7f505923e, 11:04 AM ET: each fault put back alone, the route/beats tests of validate.test.ts run, the file restored
+== plant A40 (tools/inspect/route.ts)
+not ok 1 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 2 - route: a jump down past ground in between never lands under it: on it, or past its far end
+not ok 3 - route: a drop deeper than the stage's deep fall is a fall, never the way down
+ok 4 - route: a body block across the way that his best jump cannot clear is landed on, never passed through
+ok 5 - route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)
+ok 6 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# pass 3
+# fail 3
+EXIT 1
+== plant B41 (tools/inspect/route.ts)
+ok 1 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 2 - route: a jump down past ground in between never lands under it: on it, or past its far end
+ok 3 - route: a drop deeper than the stage's deep fall is a fall, never the way down
+ok 4 - route: a body block across the way that his best jump cannot clear is landed on, never passed through
+ok 5 - route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)
+ok 6 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# pass 5
+# fail 1
+EXIT 1
+== plant C42 (src/game/levelCheck.ts)
+ok 1 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+ok 2 - route: a jump down past ground in between never lands under it: on it, or past its far end
+not ok 3 - route: a drop deeper than the stage's deep fall is a fall, never the way down
+ok 4 - route: a body block across the way that his best jump cannot clear is landed on, never passed through
+ok 5 - route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)
+ok 6 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# pass 5
+# fail 1
+EXIT 1
+== plant D44 (tools/inspect/route.ts)
+ok 1 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+ok 2 - route: a jump down past ground in between never lands under it: on it, or past its far end
+ok 3 - route: a drop deeper than the stage's deep fall is a fall, never the way down
+not ok 4 - route: a body block across the way that his best jump cannot clear is landed on, never passed through
+ok 5 - route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)
+ok 6 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# pass 5
+# fail 1
+EXIT 1
+== plant E45 (tools/inspect/route.ts)
+ok 1 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+ok 2 - route: a jump down past ground in between never lands under it: on it, or past its far end
+ok 3 - route: a drop deeper than the stage's deep fall is a fall, never the way down
+ok 4 - route: a body block across the way that his best jump cannot clear is landed on, never passed through
+not ok 5 - route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)
+ok 6 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# pass 5
+# fail 1
+EXIT 1
+== plant F43 (tools/inspect/beats.ts)
+ok 1 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+ok 2 - route: a jump down past ground in between never lands under it: on it, or past its far end
+ok 3 - route: a drop deeper than the stage's deep fall is a fall, never the way down
+ok 4 - route: a body block across the way that his best jump cannot clear is landed on, never passed through
+ok 5 - route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)
+not ok 6 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+# pass 5
+# fail 1
+EXIT 1
+== plant E45 again, on 6029d198b, with the unit line taken out too (the 4-6 sweep alone must catch it)
+not ok 1 - route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)
+  error: 'Maximum call stack size exceeded'
+# pass 0
+# fail 1
+EXIT 1
