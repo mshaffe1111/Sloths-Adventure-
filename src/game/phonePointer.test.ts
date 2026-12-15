@@ -64,11 +64,12 @@ test('in a real page it can be asked twice and still answers as the page does', 
 });
 
 test('no tool or game file replaces window.matchMedia by hand: only phonePointer.ts and the two no-screen stubs set it', () => {
-  // (a test file may stub it for itself; a reference/ copy of an old tool is history)
+  // (a test file may stub it for itself; a reference/ copy of an old tool is history; a check's own planted failure, on purpose, carries
+  // "(planted)" on that same line: clipcheck's real-clear step plants the old bot's line to prove it catches the card it breaks)
   const ALLOWED = new Set(['src/game/phonePointer.ts', 'src/game/headlessDom.ts', 'src/game/bossPlayDom.ts']);
   const files = execFileSync('git', ['ls-files', 'src', 'tools'], { cwd: ROOT, encoding: 'utf8' })
     .split('\n')
     .filter((f) => /\.(ts|tsx|mts|js|mjs)$/.test(f) && !/\.test\.(ts|tsx|mjs)$/.test(f) && !ALLOWED.has(f));
-  const bad = files.filter((f) => /matchMedia\s*(=[^=]|:\s*\()/.test(readFileSync(path.join(ROOT, f), 'utf8')));
+  const bad = files.filter((f) => readFileSync(path.join(ROOT, f), 'utf8').split('\n').some((l) => /matchMedia\s*(=[^=]|:\s*\()/.test(l) && !l.includes('(planted)')));
   assert.deepEqual(bad, [], 'these set window.matchMedia themselves: use phonePointer() (src/game/phonePointer.ts)');
 });

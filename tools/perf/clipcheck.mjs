@@ -871,7 +871,7 @@ async function walk(browser, base, save, size, devBase) {
       await page.goto(`${devBase}/?lessons=off`);
       await until('the game loaded (window.__play)', () => typeof window.__play === 'function');
       // (the base's tools/inspect/firsttimer.ts line, word for word)
-      if (plant) await page.evaluate(() => { window.matchMedia = (q) => ({ matches: /coarse/.test(q), addEventListener() {}, removeEventListener() {} }); });
+      if (plant) await page.evaluate(() => { window.matchMedia = (q) => ({ matches: /coarse/.test(q), addEventListener() {}, removeEventListener() {} }); }); // (planted)
       await page.evaluate(() => window.__play('4-2'));
       await until('the engine up', () => typeof window.__engine === 'function' && !!window.__engine());
       await running();
