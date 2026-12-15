@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+ok 1 - off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+  ---
+  duration_ms: 739.151819
+  type: 'test'
+  ...
+# Subtest: off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+not ok 2 - off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+  ---
+  duration_ms: 646.78107
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'child normal s1: 1 rescue(s) at 1065 (nothing in the way the bot can see); 1771 (nothing in the way the bot can see)',
+    +   'child normal s2: 1 rescue(s) at 1089 (nothing in the way the bot can see)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'child normal s1: 1 rescue(s) at 1065 (nothing in the way the bot can see); 1771 (nothing in the way the bot can see)'
+    1: 'child normal s2: 1 rescue(s) at 1089 (nothing in the way the bot can see)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:70:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2276.58978
+EXIT 1

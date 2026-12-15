@@ -25,3 +25,40 @@
 - Where to look (firsttimer.ts):
   - (A) Progress.target / the way-on choice when he stands on ground the route does not use, higher than the route (a ride took him up). He should head for his ground's end toward the way and drop, not pace under the target's x.
   - (B) after a fall short of r7b: the rewind (off > OFF_WAY 260 / under > UNDER_REACH 175 → relocate(level)) picks the point he fell from (260 up, a face) instead of the way on ahead at his height.
+
+## 3:47 PM ET: the fix draft (wbase, branch t-eng-bot43b on 59994ee60; job8/fix-draft.diff)
+
+Three rules, each its own plant (`who.noX`):
+
+1. **downEnd off the way, any stage** (`noOffWayDown`): on wood the way never crosses, over it, he takes his wood's end toward the way.
+   - Before: only on a down tower. This is A, room 6 / the shade toy 4-31.
+2. **Re-anchor under the way** (`noOffWayUp`):
+   - On wood the way never crosses, the way a storey over him, `Progress.via` = his wood's bud (`offWayUp`).
+   - Every `prog.target` reader takes it (the steer, every jump, the stall words), kept 1.5 s through a hop; `pitWayBack` is skipped while it is set.
+   - This is B, room 7 / the crumble toy 4-38.
+3. **A still spot's aim drops on a let-down** (`noAimLetDown`): he fell off its height. Crumble toy child.
+
+Toy rows, every tier, seeds 1-2, rescues:
+
+| run | 4-31 shade | 4-38 crumble |
+|---|---|---|
+| base | 5 (seed 1 only) | 11 |
+| fix | 0 | 0 |
+| plant noOffWayDown | 9 | 0 |
+| plant noOffWayUp | 0 | 11 |
+| plant noAimLetDown | 0 | 2 |
+
+- The vine half of `offWayUp` was dropped: step 3 showed new rescues at 4-3 x 7200-7900 ("a trunk beside him").
+- Step 3 on 4-3 with it (step3-compare.txt): 27 → 12 rescues, with new stops at x 7200-7900. Re-run without it: step3b.
+
+## 3:49 PM ET: code done; gates running
+
+- Code: t-eng-bot43b 9ae9d8889 (firsttimer.ts + src/game/offWay.test.ts) on base 59994ee60.
+  - offWay.test: RED on base 2/2, GREEN 2/2; plants: down → test 1 red, up → test 2 red, aim → test 2 red.
+  - tsc 0; generality PASS.
+- Step 3 (step3c-compare.txt): 4-3 rescues 27 → 3; rooms 6-7: 0. The 3 left: kid E s1 x 7024/7159 and expert s1 x 8081, as on base.
+- Running now:
+  - step 4 rows: 67 stages (4-1, 4-2, job 2's leaf list), every tier, seed 1. Base on w42 (59994ee60), head on wbase (9ae9d8889).
+  - touched: 59 files, 3 chunks on wbase (same list as t-eng-accept's touched.ts).
+  - lock record at 59994ee60 after the base rows; then the check at 9ae9d8889.
+- Logs end up on t-eng-bot43b (copied there after the runs) for accept.ts.

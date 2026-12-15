@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+not ok 1 - off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+  ---
+  duration_ms: 1073.701943
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'child normal s1: 1 rescue(s) at 643 (the way on is 240 px down)',
+    +   'child normal s2: 1 rescue(s) at 625 (the way on is 240 px down)',
+    +   'child easy s1: 1 rescue(s) at 585 (the way on is 240 px down)',
+    +   'child easy s2: 1 rescue(s) at 605 (the way on is 240 px down)',
+    +   'middle normal s1: 1 rescue(s) at 592 (the way on is 240 px down)',
+    +   'middle normal s2: 1 rescue(s) at 604 (the way on is 240 px down)',
+    +   'middle easy s1: 1 rescue(s) at 525 (the way on is 240 px down)',
+    +   'middle easy s2: 1 rescue(s) at 558 (the way on is 240 px down)',
+    +   'expert normal s1: 1 rescue(s) at 550 (the way on is 240 px down)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'child normal s1: 1 rescue(s) at 643 (the way on is 240 px down)'
+    1: 'child normal s2: 1 rescue(s) at 625 (the way on is 240 px down)'
+    2: 'child easy s1: 1 rescue(s) at 585 (the way on is 240 px down)'
+    3: 'child easy s2: 1 rescue(s) at 605 (the way on is 240 px down)'
+    4: 'middle normal s1: 1 rescue(s) at 592 (the way on is 240 px down)'
+    5: 'middle normal s2: 1 rescue(s) at 604 (the way on is 240 px down)'
+    6: 'middle easy s1: 1 rescue(s) at 525 (the way on is 240 px down)'
+    7: 'middle easy s2: 1 rescue(s) at 558 (the way on is 240 px down)'
+    8: 'expert normal s1: 1 rescue(s) at 550 (the way on is 240 px down)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:59:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+ok 2 - off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+  ---
+  duration_ms: 547.743042
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2570.161413
+EXIT 1

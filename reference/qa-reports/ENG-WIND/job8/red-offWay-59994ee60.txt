@@ -1,0 +1,107 @@
+TAP version 13
+# Subtest: off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+not ok 1 - off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+  ---
+  duration_ms: 1066.021329
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:56:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'child normal s1: 1 rescue(s) at 643 (the way on is 240 px down)',
+    +   'child normal s2: 1 rescue(s) at 625 (the way on is 240 px down)',
+    +   'child easy s1: 1 rescue(s) at 585 (the way on is 240 px down)',
+    +   'child easy s2: 1 rescue(s) at 605 (the way on is 240 px down)',
+    +   'middle normal s1: 1 rescue(s) at 592 (the way on is 240 px down)',
+    +   'middle normal s2: 1 rescue(s) at 604 (the way on is 240 px down)',
+    +   'middle easy s1: 1 rescue(s) at 525 (the way on is 240 px down)',
+    +   'middle easy s2: 1 rescue(s) at 558 (the way on is 240 px down)',
+    +   'expert normal s1: 1 rescue(s) at 550 (the way on is 240 px down)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'child normal s1: 1 rescue(s) at 643 (the way on is 240 px down)'
+    1: 'child normal s2: 1 rescue(s) at 625 (the way on is 240 px down)'
+    2: 'child easy s1: 1 rescue(s) at 585 (the way on is 240 px down)'
+    3: 'child easy s2: 1 rescue(s) at 605 (the way on is 240 px down)'
+    4: 'middle normal s1: 1 rescue(s) at 592 (the way on is 240 px down)'
+    5: 'middle normal s2: 1 rescue(s) at 604 (the way on is 240 px down)'
+    6: 'middle easy s1: 1 rescue(s) at 525 (the way on is 240 px down)'
+    7: 'middle easy s2: 1 rescue(s) at 558 (the way on is 240 px down)'
+    8: 'expert normal s1: 1 rescue(s) at 550 (the way on is 240 px down)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:59:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+not ok 2 - off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+  ---
+  duration_ms: 686.738664
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'kid normal s1: 1 rescue(s) at 1097 (the way on is 260 px up); 1019 (the way on is 260 px up)',
+    +   'kid normal s2: 1 rescue(s) at 1087 (the way on is 260 px up); 1019 (a 260 px wall ahead, an open drop ahead, the way on is 260 px up)',
+    +   'kid easy s1: 1 rescue(s) at 1254 (the way on is 260 px up)',
+    +   'kid easy s2: 1 rescue(s) at 1019 (the way on is 260 px up)',
+    +   'adult normal s1: 1 rescue(s) at 1079 (a 260 px wall ahead, the way on is 260 px up); 1019 (the way on is 260 px up)',
+    +   'adult normal s2: 1 rescue(s) at 1079 (a 260 px wall ahead, the way on is 260 px up); 1019 (a 260 px wall ahead, an open drop ahead, the way on is 260 px up)',
+    +   'adult easy s1: 1 rescue(s) at 1019 (the way on is 260 px up)',
+    +   'adult easy s2: 1 rescue(s) at 1019 (the way on is 260 px up)',
+    +   'child normal s1: 1 rescue(s) at 1065 (the way on is 260 px up); 1465 (the way on is 260 px up); 1788 (a 16 px waist-high step ahead)',
+    +   'expert normal s1: 1 rescue(s) at 1072 (a 260 px wall ahead, the way on is 260 px up); 1019 (a 260 px wall ahead, an open drop ahead, the way on is 260 px up)',
+    +   'expert normal s2: 1 rescue(s) at 1074 (a 260 px wall ahead, the way on is 260 px up); 1372 (a 260 px wall ahead, the way on is 260 px up)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'kid normal s1: 1 rescue(s) at 1097 (the way on is 260 px up); 1019 (the way on is 260 px up)'
+    1: 'kid normal s2: 1 rescue(s) at 1087 (the way on is 260 px up); 1019 (a 260 px wall ahead, an open drop ahead, the way on is 260 px up)'
+    2: 'kid easy s1: 1 rescue(s) at 1254 (the way on is 260 px up)'
+    3: 'kid easy s2: 1 rescue(s) at 1019 (the way on is 260 px up)'
+    4: 'adult normal s1: 1 rescue(s) at 1079 (a 260 px wall ahead, the way on is 260 px up); 1019 (the way on is 260 px up)'
+    5: 'adult normal s2: 1 rescue(s) at 1079 (a 260 px wall ahead, the way on is 260 px up); 1019 (a 260 px wall ahead, an open drop ahead, the way on is 260 px up)'
+    6: 'adult easy s1: 1 rescue(s) at 1019 (the way on is 260 px up)'
+    7: 'adult easy s2: 1 rescue(s) at 1019 (the way on is 260 px up)'
+    8: 'child normal s1: 1 rescue(s) at 1065 (the way on is 260 px up); 1465 (the way on is 260 px up); 1788 (a 16 px waist-high step ahead)'
+    9: 'expert normal s1: 1 rescue(s) at 1072 (a 260 px wall ahead, the way on is 260 px up); 1019 (a 260 px wall ahead, an open drop ahead, the way on is 260 px up)'
+    10: 'expert normal s2: 1 rescue(s) at 1074 (a 260 px wall ahead, the way on is 260 px up); 1372 (a 260 px wall ahead, the way on is 260 px up)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:70:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2657.806545
+EXIT 1

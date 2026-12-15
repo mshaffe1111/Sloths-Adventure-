@@ -1,0 +1,14 @@
+code 9ae9d8889 (clean tree /tmp/claude-0/s/369611177418/scratchpad/wbase) touched chunk 0: src/game/beadCamera.test.ts src/game/directLevel33.test.ts src/game/directLevel34.test.ts src/game/directLevel35.test.ts src/game/directLevel36.test.ts src/game/directLevel37.test.ts src/game/directLevel38.test.ts src/game/directLevel39.test.ts src/game/eagleGlance.test.ts src/game/eyes.test.ts src/game/fallsBots.test.ts src/game/fernBots.test.ts src/game/firstTimerBot.test.ts src/game/frogLine.test.ts src/game/gaitTime.test.ts src/game/gen2/darkBots.test.ts src/game/gen2/lureBots.test.ts src/game/gen2/moonBots.test.ts src/game/gen2/pacerLay.test.ts src/game/gen2/rootBots.test.ts
+TAP version 13
+# Subtest: P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 1 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 1353.995415
+  type: 'test'
+  ...
+# Subtest: P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 2 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 777.451427
+  type: 'test'
+  ...
