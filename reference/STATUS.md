@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 4:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 4:57 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -59,21 +59,26 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
-- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2), M1 355911025. Lock: 4-3 + 4-6 moved by the glide line alone (probed)
-  = INTENDED; 4-6 ships as is (its out-of-time rows are the bots' still-spot fault, ENG-WIND job 6); What's New APPROVED ('Off the edge,
-  leaf open', 3 lines). Freeze push waits for main's Publish 49619867974, then without [skip ci] for the Candidate full set.
-- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): DONE 1:51 PM, final 5678caf35 ($64.81); idle, answers REL-42's questions.
-- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 6 ACCEPTED (db2960184). Job 7 (SLOT.level 12) ruled (c): the scan's list
-  into job7/SLOTS.md (WIP 151a38a1f), the gen2 fix + one 1-1 recalibration after ENG-ROUTE lands. NOW JOB 8 (3:38 PM, ahead of job 7):
-  the bots re-anchor to the route after a ride or a fall takes them off it (4-3's rooms 6 + 7; the carried "castBots re-plans on a
-  let-down"), firsttimer-only on t-eng-bot43 from db2960184, toys RED first, castBots 4-3 s1-2 rescues 0, leaf/patience rows not down;
-  1 h 30. Hard stop 6:30 PM.
+- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2). FREEZE 2 6f4d441e9 pushed 4:31 PM after 49638616680 ended
+  (30/31, the one red = the ruled coveragecheck pin; never cancelled); its Candidate 49652434550 running. On freeze 2 (REPORTED): rolled short
+  units 428/427/0, coveragecheck PASS, drawcheck 4-2 PASS. FOUND: (1) 4-2's warm-air line never reached the CARD in 4 page plays (Normal:
+  laid without `teach: true`, dropped as chatter on Tips, dotGuideHelp.ts:142; Easy: not traced) -> RULED (b): DIRECT-42 fixes + traces,
+  FREEZE 3 by hash pushed only after 49652434550 completes, page plays must show the line on the card. (2) the Stage Cleared card sideways
+  after a real clear: buttons BELOW the screen (pre-existing, live; the lead LOOKED at its still) -> new lane ENG-CARD; named in the PR-BODY.
+- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): WOKEN 4:55 PM for the warm line: `teach: true` + pin + plant on t-direct-42-warm from
+  6f4d441e9; trace Easy's miss on the page with every card tapped (an engine fault = STOP and report); hard stop 6:00 PM.
+- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 8 CLEAN (REPORTED 4:30 PM): code head dc8402434 on t-eng-bot43b = 9ae9d8889 + one
+  follow-up (two gates: OFF_REANCHOR 120 px; RIDE_REANCHOR_S 30 s, only the wood a bud's ride set him on), each with a test row red on
+  9ae9d8889 and a plant; rows 594: 9 moved, 0 worse, 8 better (all 4-3); 4-3 s1-2 27 -> 3 rescues. Touched + lock running; accept --base
+  59994ee60 ~5:20 PM. Cherry-pick 9ae9d8889 + dc8402434 together. Then job 8b. Hard stop 6:30 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): PLAN accepted (t-eng-45a 7de65da23, PLAN.md); GO 4:20 PM, order net, knot on a
-  net, Dot caught, hold-open slit, timed trips, scouting; budget to 7:20 PM, hard stop 9:20 PM. Rulings: p.climbing + netId; netBot.ts +
-  one firsttimer hook; Dot never struck (she ducks back from a rock, flaps back in a gust). Art: the lead paints the net set tonight
-  (taut tile 256x256 ~32 px cells, rope strip, peg, slack bundle, torn holes x3, slit closed/held); character frames after its (b) still.
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): checkpoint (b) DONE (REPORTED): pieces 1-6 green with plants (head 9fb5437c1,
+  pieces-all 46/0, tsc 0); found + fixed: the touch chain treated a net as a trunk (onNet), the draw order (nets over Dot). The lead LOOKED at
+  4-50 b/c stills. RULED: Pokey keeps his trunk-climb clip on the mesh; KNOT_TEACH unchanged, 4-5's net-knot teach + Dot's caught cue are
+  the LEVEL's lines (the piece gives a snag-moment line slot). THE NET SET LANDED (dcc078261, reference/art/hf45/cut: taut tile, 3 hole
+  patches, slit closed/held, the tied-up bundle; edge rope + peg = hf44's), composed by the lead from World 4's painted rope; wire after
+  7 (the bots). Dot tangled: NOT READY (the lead paints her, HF). Budget to 7:20 PM, hard stop 9:20 PM.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
@@ -82,19 +87,22 @@ Briefs: reference/handoffs/briefs-1215/.
   The lead LOOKED at stills-fix346 (0054c22b4): 4-72 sideways the chime on its own crossbar, Dot's line up on a crossing lane; 4-70
   upright the teach post's foot under the grass, no puff. Good. Its touched/lock/bots running on 3d07379e7; then accept --base ae51d398c.
   Hard stop 5:40 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): art, pad, shade, settle, mist row ACCEPTED. The find t-eng-43a-find2 8f0e4c1f0 (on
-  a20a39071): touched chunks 2 of 4 green so far (REPORTED), then accept --base a20a39071. The integration head t-eng-43a-all d3f0aa8e8
-  (find2 + settle --no-ff, merged clean, REPORTED) queued behind it: touched 212 files + lock, accept --base 419951bf1; then DIRECT-43
-  merges that one head. Hard stop 6:30 PM.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' at t-direct-43 c8f6bed0e. The 11 test files naming
-  4-3 (REPORTED): 7 green, 4 red, each pinning the OLD 4-3 by id. RULED 4:20 PM: badges:164, stageSheets:22/:75 (+ stageSheets.ts
-  drops '4-3', data) and w4Runtime #3/#4/#5/#7/#16 re-found BY PROPERTY, each asserting it found a stage, each named in the REPORT.
-  w4Runtime #14 (Dot explains each piece before he meets it: no 'fern' before 4-3's first frond) = a RULE CLASH with room 1's "Dot says
-  nothing": the check stands (Matt's teach rule). Dot in room 1, before x 980, on safe ground (the lead's words): "A curled fern! Ferns
-  open for a sloth who waits." Holds for job 8 (ENG-WIND) and t-eng-43a-all; then castBots 1-40, seedlist, lines trace, lock.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): the find ACCEPTED (lead's accept.ts PASS 8f0e4c1f0: 210 files 1674/1673/0 + 1 todo,
+  lock 102/102). t-eng-43a-all d3f0aa8e8 runs ~5:05 PM, then accept --base 419951bf1. NEXT: ENG-43A-TOYS (1 h): toy rows for the pieces the
+  new 4-3 orphaned (plugged-fall pool, plain surge, #4's pouring water; the thief RETIRED with its test if nothing can lay it), handed to
+  DIRECT-43. Hard stop 6:30 PM.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' (head d0c3b8c52+). By property, each throwing on an
+  empty find (REPORTED): badges 27/0, stageSheets 9/0 ('4-3' out of W4_FALL_STAGES), w4Runtime swaps via w4With(). Dot's fern line at x 620
+  (stills looked at by it). RULED 4:55 PM: mist line (the lead's) "Thick mist! Maybe it settles for sloths who wait." before x 6840; fern +
+  mist rows `teach: true`; w4Runtime #14 judges what TIPS shows (plant: drop the fern's flag -> red); #3/#4/#5/#7 wait for ENG-43A's toy
+  rows. Lock 99/102 (4-3, and 4-2 + 4-6 from the two 4-2 lines it took): intended. Holds for job 8 and t-eng-43a-all.
+- ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): NEW 4:52 PM (brief briefs-1215/eng-card.txt): the Stage Cleared card sideways
+  after a real clear, buttons below the screen (live); the cause first, the fix, a check in code (clipcheck judges the after-play card);
+  base 6f4d441e9, t-eng-card; 1 h 30, hard stop 3 h. Ships with the next release.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
-- The lead carries: 4-5's net set painting (tonight, HF; ~$6 above the reserve); World 4's thin shelf painting; 3-8's dark shrine at its exit.
+- The lead carries: Dot tangled (3 frames, HF; the sandbox now asks for an approval each time: ask Matt); World 4's thin shelf painting;
+  3-8's dark shrine at its exit. 4-5's NET SET DONE (dcc078261, no HF spend).
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 0. New 12-14 night: ENG-ROUTE (plan only, xhigh, briefs-1214/eng-route.txt incl. item 5: the time model reads laid levels HIGH) when a
@@ -335,3 +343,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 4:08 PM ENG-45A plan READ and GO (see Lanes).
 - 4:13 PM REL-42 FREEZE 2 = 6f4d441e9 (REPORTED; diff outside reference/ = coveragecheck.test.ts only; by property, 6 external plants RED), held LOCAL until candidate 49638616680 ends (candidate.yml cancel-in-progress would cancel it on a push). That run: 20 success, 1 failure = rolled (5), the same test. On the freeze (stands for freeze 2): smoke OK; 4-2 page plays x4 SHRINE 145-188 s, 0 lost/hits/rescues/errors.
 - 4:16 PM RULED DIRECT-43's four red test files (Lanes). Lane look: REL-42 pushed logs only ([skip ci], 4a651cfcd = 6341276d1 outside reference/, CHECKED); candidate 49638616680 21 success, 1 failure (rolled 5, the ruled test), 9 running (CHECKED). ENG-44A stills LOOKED (good). ENG-43A integration head d3f0aa8e8 queued. ENG-45A building (net touch test). ENG-WIND job 8 follow-up still running (no new head).
+- 4:57 PM LANE LOOK + rulings: DIRECT-43 mist line + teach flags + #14 on Tips; orphaned 4-3 pieces -> ENG-43A toy rows; REL-42 warm line (b) -> DIRECT-42, freeze 3 after the running candidate; the sideways Stage Cleared card -> NEW lane ENG-CARD (seven lanes). ENG-43A find ACCEPTED (lead's accept.ts). ENG-45A (b) looked + ruled. The lead COMPOSED 4-5's net set from 4-4's painted rope (dcc078261; looked at tiled 2x2 and over the 4-50 still). HF sandbox create hit an approval prompt (unanswered, worker restarted): nothing started, $0.
