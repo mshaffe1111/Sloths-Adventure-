@@ -1,0 +1,9 @@
+ENG-CAM39 JOB 15: DOT'S TIP CARD NEVER COVERS THE STORY PANEL (after job 14's accept). Engine line, Opus 5.5 high. Found by ENG-W4 12-14
+in its job 2 stills; the lead LOOKED at reference/qa-reports/ENG-W4/pics-job2/4-84-feather-6-narrator-card-sideways.jpg on t-eng-w4base:
+sideways, the in-stage story panel (4-84, "A feather drifted down out of the mist, as long as Pokey's whole arm.") is cut by Dot's tip
+card "Flick up, keep your thumb on the glass." laid over its bottom: the line reads "A f... drifted down out of the mist, as long as".
+The law: a story panel up is never covered by Dot's card. The panel's box is a never-cover keep-out (as the HUD's, placeBubble 1e7); with
+no free spot the tip WAITS until the panel closes (it is not dropped). Generic: no stage id. Base: job 14's accepted head on t-eng-cam41,
+merged with t-eng-w4base's job 2 head when the lead sends it (the toy 4-84 and the feather are on w4base). Bar: RED on today's code
+(the overlap measured on the real page, sideways 844x390 and 780x360, and upright), GREEN after, plant; tsc; generality; touched + lock in
+accept form; stills of 4-84's panel moment both shapes. Budget 40 min, hard stop 1 h.
