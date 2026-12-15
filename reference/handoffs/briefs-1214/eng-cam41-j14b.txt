@@ -1,0 +1,13 @@
+ENG-CAM39 JOB 14b: 4-1'S TWO LEFT SEAMS (before job 15). Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke.
+Job 14 ACCEPTED by hand at 7b14980387c6f9320cff2da7b2bd42baec36927b (its reds are validate.test 40-43 only, identical on base).
+The lead LOOKED at job14/stills/after-upright-under-cap2-x6448.jpg: the faded underside under the cap still ends at a faint VERTICAL
+line below the cap's rock (your rough item 1). 4-1 ships tomorrow morning, so it is fixed now, not named.
+1. The vertical crop line under caps 2 and 3 at the lip's root end (both shapes): the underside fades out with no straight edge, the same
+   uneven smoothstep edge 13b gave the mist ends. Generic (every laid lip with a cap), no stage id.
+2. Your rough item 2, the gorge face's tile-row seam (a horizontal line across the rock): first send the lead ONE still with the seam
+   circled and where it comes from (file:line). If it is this kit's draw code, fix it here the same way; if it is in the painted file
+   itself, STOP on item 2 and say so (an art call for the lead).
+Base: 7b14980387c6f9320cff2da7b2bd42baec36927b on t-eng-cam41. Bar: each seam measured on the real page (as job 14's box/lip/strip
+numbers) RED before, GREEN after, a plant; tsc; generality; touched (chunked from the start, the 8:27 PM form) + lock in accept form vs
+7b1498038 (102/102); 4-1 alone with t-direct-41's data: only pictures move; drawcheck 4-1 both ways; before/after stills both shapes.
+Clock: 45 min, hard stop 1 h 15. Then JOB 15 (eng-cam41-j15.txt) on 14b's head merged with t-eng-w4base 0597afad6.
