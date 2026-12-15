@@ -32,7 +32,7 @@ Brief: `reference/handoffs/briefs-1214/eng-43a-j3.txt`. It rides 4-1's release w
 | every stage, base vs head | 6 of 102 moved, each a laid stage with no chain and no tower route: 3-7, 3-8 (direct), 4-1, 4-3, 4-6, 6-8 (laid climbs). Every other stage is the same to 0.1 s. 3-6 to 3-9 still pass | time-table.txt |
 | plants | the x span again: `not ok 1 - a laid loop ...` (RED); the chain model again for a laid climb: `'4-1: the time model reads 1.2 s, as played 146.3 s'` (RED) | time-checks.txt |
 | tsc, generality | `tsc EXIT 0`; `generality check: ... 26 literals, 26 known` `PASS` | time-checks.txt |
-| lock vs ae51d398c's own record | PENDING | lock-head-243d75e68.txt |
+| lock vs ae51d398c's own record (one run on 243d75e68, --check lock-base-ae51d398c.json) | `lock: 102/102 stages unchanged` EXIT 0: the time model changes no stage's layout | lock-head-243d75e68.txt |
 | touched set (18 files against ac8e3fde7, in 2 chunks, each appended when green) | `# tests 133 # pass 133 # fail 0`, `# tests 77 # pass 77 # fail 0`, each EXIT 0; 18 `# file` lines | touched-243d75e68.txt |
 
 ## Rough (named plainly; the lead 10:24 PM ET: not to be tuned tonight)
