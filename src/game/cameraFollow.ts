@@ -374,6 +374,37 @@ export interface Box {
  *  view is only 440 wide: a 300 px gap, Pokey and this much of the far side are about all that fit) */
 export const landingBox = (x: number, y: number, facing: number): Box =>
   facing >= 0 ? { x0: x - 20, x1: x + 40, y0: y - 80, y1: y + 4 } : { x0: x - 40, x1: x + 20, y0: y - 80, y1: y + 4 };
+/**
+ * AT REST ON THE EDGE (ENG-CAM39 job 17; DIRECT-42's 4-2 way-back stills, sideways: standing still at a door facing the gap, the far
+ * landing was a sliver in the bottom corner, its 60 px lip (landingBox) all the view was asked to show). A player stops at an edge to look
+ * before a leap: that is the moment he must SEE where he lands. Standing (or creeping, slower than `still` px/s) near an edge with a landing
+ * across it, the view is asked for the near part of the landing he comes down on, `into` px of it from its near edge (a single jump at a
+ * full run carries him ~220 px: jumpV 640, gravUp 1900, gravDown 2500, maxRun 285, physics.ts; 200 shows where one lands and the next step),
+ * and the air over it he comes down through (`over`: his height, HERO_HEAD 104, and a little), and a little of its face (`under`). The
+ * view eases there at the landing's own ease (engine.ts LAND_EASE) and back when he turns or walks on; Pokey always wins (showBoth).
+ * Upright, where the narrow view cannot hold him and the landing, he and its first `frame` px are framed (restFrame): the view widens
+ * for them as for a piece's frame (bossCamera.ts frameWide: eased, never past GIANT_FRAME.max).
+ */
+export const REST_LAND = {
+  into: 200, over: 130, under: 40, still: 30, frame: 100,
+  /** seconds he stands still (|vx| < `still`) on that ledge before the look starts: a short stop at the edge (land, then hop on) moves
+   *  nothing, or the view would pump out and back on every hop (lead, job 17); leaving it eases back as before */
+  dwell: 0.4,
+} as const;
+/** the landing's near part shown at rest: from its near edge at `a` (its far end `end`), facing `facing`, its top at y */
+export function restLandingBox(a: number, end: number, y: number, facing: number): Box {
+  const f = facing < 0 ? -1 : 1;
+  const far = a + f * Math.min(REST_LAND.into, Math.abs(end - a));
+  return { x0: Math.min(a - f * 20, far), x1: Math.max(a - f * 20, far), y0: y - REST_LAND.over, y1: y + REST_LAND.under };
+}
+/** upright, at rest on the edge: the box framed (engine.ts camFrame, widening the narrow view as a piece's frame does): him, and the
+ *  landing's near part (REST_LAND.frame px of it from its near edge, out of the at-rest landing box `land`), facing `facing` */
+export function restFrame(px: number, py: number, facing: number, land: Box): Box {
+  const me = heroBox(px, py);
+  const f = facing < 0 ? -1 : 1;
+  const near = f > 0 ? { x0: land.x0, x1: Math.min(land.x1, land.x0 + REST_LAND.frame) } : { x0: Math.max(land.x0, land.x1 - REST_LAND.frame), x1: land.x1 };
+  return { x0: Math.min(me.x0, near.x0), x1: Math.max(me.x1, near.x1), y0: Math.min(me.y0, land.y0), y1: Math.max(me.y1, land.y1) };
+}
 /** Pokey's own room (his feet at px, py) */
 export const heroBox = (px: number, py: number): Box => ({ x0: px - 28, x1: px + 28, y0: py - 104, y1: py + 12 });
 
@@ -381,7 +412,7 @@ export const heroBox = (px: number, py: number): Box => ({ x0: px - 28, x1: px +
  * The next landing past the end of the ledge he stands on, the way he faces: the nearest ledge or vine across the gap. null when he is
  * not near the end, or the ledge carries straight on (no gap).
  */
-export function landingAhead(px: number, facing: number, ledge: Ledge, plats: readonly Ledge[], vines: readonly Climb[] = [], whole = false): Box | null {
+export function landingAhead(px: number, facing: number, ledge: Ledge, plats: readonly Ledge[], vines: readonly Climb[] = [], whole = false, rest = false): Box | null {
   const f = facing < 0 ? -1 : 1;
   const edge = f > 0 ? ledge.x + ledge.width : ledge.x;
   const toEdge = (edge - px) * f;
@@ -423,7 +454,10 @@ export function landingAhead(px: number, facing: number, ledge: Ledge, plats: re
   // (a swing's landing, `whole`: the perch end to end, so he sees where it stops before he lets go: SWING_CAM; the next liana of a chain,
   // its whole swing out to its foot's far side, so he sees all of it coming as he presses: ENG-S5, gen2 chainRelease's SWING_SEEN)
   if (whole && best.sweep) return lianaBox(best.x, best.sweep, best.y, f);
-  return whole && best.end !== undefined && !best.under ? perchBox(best.x - f * 10, best.end, best.y, f) : landingBox(best.x, best.y, f);
+  if (whole && best.end !== undefined && !best.under) return perchBox(best.x - f * 10, best.end, best.y, f);
+  // (at rest on the edge, a ledge across the gap: its near part and the air over it, REST_LAND; the floor of the drop and a vine as before)
+  if (rest && best.end !== undefined && !best.under) return restLandingBox(best.x - f * 10, best.end, best.y, f);
+  return landingBox(best.x, best.y, f);
 }
 
 /**
