@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:57 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 4:01 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -68,9 +68,11 @@ Briefs: reference/handoffs/briefs-1215/.
   the bots re-anchor to the route after a ride or a fall takes them off it (4-3's rooms 6 + 7; the carried "castBots re-plans on a
   let-down"), firsttimer-only on t-eng-bot43 from db2960184, toys RED first, castBots 4-3 s1-2 rescues 0, leaf/patience rows not down;
   1 h 30. Hard stop 6:30 PM.
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 24 part 2 ACCEPTED (d009ba7c3). Job 25 (MOMENTS, tools only, t-eng-reach43
-  b82a7ba44): 4-3 x16 15/16 (was 10/16), LOST 0, touched 19/19 (REPORTED); lock running; then my accept.ts. Roll 186 found: realReach
-  pushes boulders only in its first loop -> job 26 for a FRESH lane (this session is at ~706k context; it stops after job 25).
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
+  context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high, NEW): 4-5 'Together' pieces (climbable net, Dot's knot on a net, hold-open,
+  Dot caught, her scouting, timed trips, the bots), base 6341276d1 (4-2's freeze), t-eng-45a; brief briefs-1215/eng-45a.txt; PLAN by 5:15 PM,
+  with the art list for the lead to paint.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
@@ -326,3 +328,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:54 PM DIRECT-43 words done at e92f75109 (REPORTED). Dot's molting line at 'half' landed x 8,150, 350 px before Meeca's leaf: moved to 'near' (~13,400, clear floor; stills to confirm). Job 15/15b cherry-pick conflicts (engine.ts, featherPiece.ts): skipped; the panel-with-the-note check goes to REL-43's union (the lead). REL-42 (REPORTED 3:53 PM): fast gates, build+chunkcheck, build:store, clipcheck PASS on the freeze; drawcheck running; Candidate 5 success / 11 running / 15 queued, 0 red.
 - 3:56 PM ENG-43A-SETTLE ACCEPTED (lead's accept.ts PASS 7f97dfa55: 18 files 192/192, lock 102/102; LOOKED at 4-30-settle-settling: pad, stalk and open bloom lower as one): an empty risen pad settles after 0.8 s at 60 px/s; patienceLocks walks back off both ends of every risen pad. Mist row a20a39071 checks done (REPORTED touched 584/0, lock 102/102), report ~10 min; find2 run started. ONE integration head t-eng-43a-all (find2 + settle) after both are accepted; DIRECT-43 merges that one.
 - 3:57 PM ENG-43A-MISTROW ACCEPTED (lead's accept.ts PASS a20a39071: 65 files 584/584, lock 102/102; LOOKED at 4-32 mist-ledges: one haze over the gap). Dot's molting line at 'near' (b485634a5): room 1 silent, clear of the crumble room; untapped it holds the great bud's line -> a carried engine item (Next 4).
+- 4:01 PM ENG-CAM39 JOB 25 ACCEPTED (lead's accept.ts: "accept: PASS ENG-CAM39 engine head b82a7ba44: touched job25/touched-b82a7ba44.txt (4 files, # tests 19 # pass 19 # fail 0); lock job25/lock-b82a7ba44.txt (lock: 102/102 stages unchanged)"); session archived. The freed slot -> NEW lane ENG-45A (4-5's pieces, plan first; base 6341276d1 so it joins the release line without squash conflicts).
