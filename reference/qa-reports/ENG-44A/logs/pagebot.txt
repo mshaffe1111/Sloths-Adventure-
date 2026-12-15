@@ -1,2 +1,2 @@
-# ENG-44A page bot (DIRECT-39/trace/pagebot.mjs: the first-timer bot on the REAL page, vite dev, fresh save) on the toys, head 14e4f2638, clean worktree, Tue Dec 15 13:29:00 EST 2026
+# ENG-44A page bot (tools/pagebot44.mjs: DIRECT-39's pagebot, the first-timer bot playing the REAL page, vite dev, fresh save; the toy opened by its fixture word) on the toys, head 14e4f2638, clean worktree, Tue Dec 15 13:35:04 EST 2026
 ## 4-70 adult normal upright
