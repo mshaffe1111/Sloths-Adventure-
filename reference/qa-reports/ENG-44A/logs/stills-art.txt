@@ -30,3 +30,10 @@ BUILT sideways {"stage":"4-72","easy":false,"roots":3,"animals":0,"width":3400}
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-72-normal-chime-sideways.jpg {"x":1280,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-72-normal-lineB-sideways.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 EXIT 4-72 normal 0
+BUILT upright {"stage":"4-73","easy":false,"roots":2,"animals":0,"width":3200}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-73-normal-broken-upright.jpg {"x":1290,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-73-normal-lineB-upright.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-73","easy":false,"roots":2,"animals":0,"width":3200}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-73-normal-broken-sideways.jpg {"x":1290,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-73-normal-lineB-sideways.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-73 normal 0
