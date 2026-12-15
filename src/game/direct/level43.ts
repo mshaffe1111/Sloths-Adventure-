@@ -9,7 +9,7 @@
  *                    still (slow is not stopped; it never sinks)
  *   4 the mist       standing on the spot settles the mist and the hidden ledges show; moving brings it back, so the way is remembered
  *   5 Meeca's note   her broad leaf opens only while he stands before it, and Dot reads the note on it word for word (finds.ts w4_note,
- *                    never retyped); then the panel 'bloom.hurry' where he is safe; a pool, a heart, a flag
+ *                    never retyped); then a heart and a flag, and the panel 'bloom.hurry' past them, where he is safe (the pool is cut: the lead, 12-15)
  *   6 the order      bud B lifts him to a shelf of petals; frond A at the gap's edge is the way on. Grown, A's frond shades B (B stays
  *                    shut): B first, then A. A first loses the petals, never the way (the 4-31 toy's shape, shadeHarness.ts)
  *   7 the crumble    the lone frond spot stands on a crumbling ledge (Normal): it breaks under him before it fills. A fall lands in the
@@ -67,7 +67,7 @@ export const X = {
   /** 4: the mist's stand ends here (the upper floor's end); its hidden ledges [x0, x1, y]; the far floor */
   edge4: 7000, far4: 8100,
   /** 5: the leaf's stand; the panel */
-  leaf: [8500, 8620] as const, panel: 8950,
+  leaf: [8500, 8620] as const, panel: 9700,
   /** 6: bud B's pad, its shelf's end; frond A's edge */
   padB: 10050, shelfB: 10600, edgeA: 10900,
   /** 7: the crumbling shelf; bud r7b's pad (against the far face) */
@@ -92,7 +92,7 @@ export const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [2600, 2, G], [3540, 1, S], [4950, 2, S],
   [5700, 2, U],
   [6100, 3, U],
-  [8260, 1, U], [9600, 2, U],
+  [8260, 1, U], [9020, 2, U],
   [10220, 3, HIGH], [10650, 1, U],
   [11800, 2, U], [12880, 2, S],
   [13700, 3, U], [14300, 3, U], [14900, 2, U],
