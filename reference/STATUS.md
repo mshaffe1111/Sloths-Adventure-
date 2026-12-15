@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:55 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:19 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -36,8 +36,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   published 12:30 AM by the lead (9 changed + index.html, 9 removed, 429 files; smoke OK; build.py --published run). Before it: e0b7ba89a (1797286808-d46f).
 
 ## Today, Tue 12-15: what reaches Matt, and by when
-1. 3-9 (0.10.11): PR #87 OPEN (Matt 9:35 AM "We can merge it now"); Matt merges; then the lead checks the deploy runs, the live title
-   and the APK on Releases, and rebuilds Matt's link from the merge commit.
+1. 3-9 (0.10.11): MERGED by Matt 10:03 AM (a0fed2e2a); APK v0.10.11-55 on Releases (CHECKED); the site's publish run going; then
+   the live title. Matt's link is already this exact build.
 2. 4-1 (0.10.12), REL-41 on release-0.10.12 (freeze 7b9eff36f): CI 49468104602 FAILED 29/31 (two reds, both being fixed: the title
    word, ENG-CAM39 job 18's test fixture). Then its local set, re-freeze, CI green -> ready for "push" late afternoon, after 0.10.11 merges.
 3. 4-2 (First Glide): DIRECT-42 holds for ENG-WIND job 2 (the bots' leaf press) and ENG-CAM39 job 17 (the resting camera at a gap); then
@@ -171,3 +171,9 @@ Briefs: reference/handoffs/briefs-1215/.
   first stage with a kit room, 2-8 room 0; plant red; gates running). Job 19 (REPORTED): the wall check's bottom is in since c5018680a
   (12-05), the w4Runtime todo already passes, 4-3's real-reach todo fails on realReach.ts's move ORDER (first 8 all double-jump at frame
   10); RULED A (reorder) with no target lost on any reader, todos to plain tests with plants.
+- 10:19 AM LANE LOOK 1. 3-9 MERGED BY MATT 10:03 AM: PR #87 -> main a0fed2e2a (CHECKED: its tree = 057775220's, 0 lines; = d0d425734
+  outside reference/, so Matt's link is already this build). APK v0.10.11-55 "Sloths Adventure v0.10.11 (Dec 15, 2026)" ON RELEASES
+  (CHECKED, run 49570792868 success). Publish run 49570793192: 17 of 31 jobs success, 14 running, 0 red; then pages + the live title.
+  Job 18's diff READ (rescueWait.test.ts only, +45 -14: the room found by scan of generateAllLevels, seed 1; same assertion): good;
+  accept when its gates end. REL-41: castBots/validate/sayspage logs pushed (df254ef19). ENG-WIND: (a)+(b2) tables pushed (18a5ace60),
+  its message not in yet. ENG-ROUTE: trial pushed (ea5450a58: 40 + 43 green, 41 + 42 red), plan in progress.
