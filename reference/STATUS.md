@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:37 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -315,3 +315,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:31 PM DIRECT-43 laid 4-3 (8c1da565e, REPORTED) and named three kit gaps: the mist band (-> ENG-43A's mist row; the lead LOOKED at the 4-32 toy: one band), the rest pool (DROPPED from 4-3, carried piece), the note find (in hand). Room 7's way back by vine removed (bots stranded at the broken crumble); proof of no dead end after a fall asked.
 - 3:34 PM DIRECT-43 STOP (REPORTED, traced): castBots 4-3 s1-2 reach the shrine with 1-4 rescues each; two bot causes (off-route after a bonus ride; turning back after a fall). RULED: the engine line (ENG-WIND job 8), no level workaround; climbTime's >= 3 floor NOT lowered: replaced by the exact list (stricter).
 - 3:36 PM DIRECT-43 found a DEAD END in the bud piece (REPORTED, traced in patience.ts): a done bud stays up, so stepping back off the risen pad leaves him with no way up (Restart only); 4-3 rooms 3 + 7 and the 4-32 toy. RULED (a) the engine: an empty done pad settles back + patienceLocks walks back after a ride (ENG-43A, ahead of the mist row); (b) a block in the air in the level REFUSED. 4-3 is not a climb (420 up over 15,700 across): 'sprint' stays, climbTime gets the exact list.
+- 3:37 PM ENG-WIND job 7 closed for today (SLOTS.md with the head scan, t-eng-slot12 02d5aadbd: 285 -> 152; left 6-8 64, 8-3 52, 5-M 36). Job 8 step 1 (REPORTED, t-eng-bot43 6bc92933b): castBots 4-3 s1-2 both 27 rescues in 18 runs, job 6 moves 0 of 18. Base for the fix = a6df18687 + job 6 (the toys need DIRECT-43's lay.ts). Its context self-estimate 75-80% was wrong: CHECKED 400,063 of 1,000,000 (compaction at 784k) -> goes on.
