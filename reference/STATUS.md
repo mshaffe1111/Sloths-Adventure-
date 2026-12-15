@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -518,3 +518,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   0.619 at 2 s: he rests 70 px from the perch's lip facing a ledge 560 px across, and job 17 frames it). RULED A, not loosened: at that spot
   the zoom equals restFrame's; turned away with nothing in reach it equals the usual zoom (the old assert, full strength); a line names
   job 17. No test-only switch.
+- 11:56 PM DIRECT-42 merged ENG-WIND 964987e89 (17b1eced5); the way back brought down (1e15cefc9): every way-back shelf 240-400 px over the
+  low road (out of a double jump's 214), low gust lanes' own `up` 200-260; level check errors [] both settings (REPORTED). Stills LOOKED
+  (sheet-sideways, sheet-upright, door 4 spray full): upright plain, a third of the screen up; sideways visible just under the timer board,
+  at doors 1-2 at the band's edge. APPROVED for the level. NEXT (engine line, after job 17): sideways, room above him when a shelf over him
+  is out of reach (the HUD band takes ~18%). DIRECT-42 on: castBots 1-40, lines trace, full stills. Cost $33.86.
