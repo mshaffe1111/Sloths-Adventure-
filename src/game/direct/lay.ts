@@ -178,8 +178,9 @@ export const BROKEN = { cycles: 3, step: 0.1 } as const;
  * (his height and the rope's catch: HUNG.room), and a shelf thin enough to read as a hung deck
  */
 export interface HungRow { x0: number; x1: number; y: number; line: number; thin?: number }
-/** a hung platform's numbers: its deck (px deep, 0.3 Pokey), and the room under its line (px: he stands under it without his hands on it) */
-export const HUNG = { deck: 28, room: 150 } as const;
+/** a hung platform's numbers: its deck (px deep, 0.3 Pokey), the room under its line (px: he stands under it without his hands on it),
+ *  and how far under its top a mist band below it starts (px: a rest is never in cloud) */
+export const HUNG = { deck: 28, room: 150, clear: 40 } as const;
 export function hungFaults(h: HungRow & { beat: string }, lines: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
   const out: string[] = [];
   const at = `hung platform in beat '${h.beat}' at x ${h.x0}..${h.x1}`;
@@ -799,6 +800,10 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   for (const m of gorge.mists) {
     const feet = lineRows.flatMap((l) => [...(l.broken === 'left' ? [] : [l.x0]), ...(l.broken === 'right' ? [] : [l.x1])].filter((x) => x >= m.x0 && x <= m.x1).map(() => postFoot(l.y) - MIST_SINK));
     if (feet.length) m.top = Math.min(m.top, ...feet);
+    // (A REST STAYS CLEAR: a hung deck over the band keeps the band's top HUNG.clear under its top, he and the deck never in cloud; the
+    //  posts beside it stand in clear air there, a deck hangs at their feet's height by its own room, hungFaults; the lead's ruling A)
+    const decks = hungRows.filter((h) => h.x1 > m.x0 && h.x0 < m.x1).map((h) => h.y + HUNG.clear);
+    if (decks.length) m.top = Math.max(m.top, ...decks);
   }
   // (the soldiers' taut lines: long enough, in the world, lineFaults)
   const badTaut = lineFaults(lineRows, { width: L.width, height: L.height });

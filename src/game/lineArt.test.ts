@@ -121,9 +121,16 @@ test('on every toy a post\'s painted mist foot sinks into the mist band: the ban
   for (const [id, lay] of TOYS_44) for (const s of ['normal', 'easy'] as const) {
     const st = layDirect(threadFixtureLevel(id), lay(s), s) as ReturnType<typeof layDirect> & { gorge?: { mists: Array<{ x0: number; x1: number; top: number }> } };
     const posts = (st.ropes ?? []).filter((r) => r.look === 'line').flatMap((r) => [...(r.broken === 'left' ? [] : [{ x: r.x0, y: r.y }]), ...(r.broken === 'right' ? [] : [{ x: r.x1, y: r.y }])]);
-    for (const m of st.gorge?.mists ?? []) for (const p of posts.filter((q) => q.x >= m.x0 && q.x <= m.x1)) {
-      const foot = p.y - LINE_FIT.cleat + LINE_ART.post.h;
-      assert.ok(m.top <= foot + 4, `${id} ${s}: the band's top ${m.top} is under the post at x ${p.x} (its foot ${foot})`);
+    const decks = st.hung ?? [];
+    for (const m of st.gorge?.mists ?? []) {
+      // (a rest stays clear: under a hung deck the band starts 40 px under its top; then, and only then, the posts stand in clear air)
+      const over = decks.filter((h) => h.x1 > m.x0 && h.x0 < m.x1);
+      for (const h of over) assert.ok(m.top >= h.y + 40, `${id} ${s}: the band's top ${m.top} veils the hung deck at y ${h.y}`);
+      if (over.length) continue;
+      for (const p of posts.filter((q) => q.x >= m.x0 && q.x <= m.x1)) {
+        const foot = p.y - LINE_FIT.cleat + LINE_ART.post.h;
+        assert.ok(m.top <= foot + 4, `${id} ${s}: the band's top ${m.top} is under the post at x ${p.x} (its foot ${foot})`);
+      }
     }
   }
 });
