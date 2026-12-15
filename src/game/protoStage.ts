@@ -16,7 +16,7 @@ import { PAST_SHRINE } from './rules.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, TreeStructure, Vine } from './types.ts';
 import { DOUBLE_RISE, JUMP_RISE, PHYS, reachGlide, reachJump, reachJumpHeld, SAFE } from './physics.ts';
-import { validateStage, walkUnder, type CheckGraph } from './levelCheck.ts';
+import { STEP_WALK, validateStage, walkUnder, type CheckGraph } from './levelCheck.ts';
 import { HANG_DROP, ROPE_RISE, ROPE_SPEED } from './rope.ts';
 import { findForStage } from './finds.ts';
 import type { Bush, WatchZone } from './watcher.ts';
@@ -5459,8 +5459,20 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
     // never closed by the higher plank run on to the lower one: walking along the lower plank into its side he passed under it and fell,
     // 700-1900 px (4-1, 4-6; ENG-SLOT's walk-under slots). The gap is closed by its own step halfway up instead, the same plank at its
     // drawn height, the gap's width: two steps he walks up. Neither plank moves)
+    // (ENG-WIND job 7, SLOT.level 12, the lead 12-15: the band reaches a rise of 35 on a 24 px plank, and a halfway step on a rise over
+    // 2 x STEP_WALK is itself in the band (4-6 seed 1's rise 30: two steps of 15). So the gap takes as many steps as its rise needs for
+    // each to be one he walks up (STEP_WALK at most), the gap's width shared between them from the lower plank's side: one halfway step
+    // up to a rise of 2 x STEP_WALK, as before)
     const lo = hi === a ? b : a;
-    if (walkUnder(hi, lo.y)) { ledge(gl, gr, Math.round((a.y + b.y) / 2)); return true; }
+    if (walkUnder(hi, lo.y)) {
+      const n = Math.ceil((lo.y - hi.y) / STEP_WALK), w = (gr - gl) / (n - 1);
+      for (let k = 1; k < n; k++) {
+        const y = n === 2 ? Math.round((a.y + b.y) / 2) : Math.round(lo.y - ((lo.y - hi.y) * k) / n);
+        if (lo === a) ledge(Math.round(gl + (k - 1) * w), Math.round(gl + k * w), y);
+        else ledge(Math.round(gr - k * w), Math.round(gr - (k - 1) * w), y);
+      }
+      return true;
+    }
     if (hi === b) { b.width += b.x - gl; b.x = gl; }
     else a.width = gr - a.x;
     return true;

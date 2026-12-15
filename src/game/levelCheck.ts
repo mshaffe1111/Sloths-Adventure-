@@ -581,7 +581,8 @@ export function walkUnderSlotsAll(stage: GeneratedStage): WalkUnderSlot[] {
     if (a.type !== 'solid' || a.height >= WALL_H) continue;
     const bottom = a.y + a.height;
     for (const b of P) {
-      if (b === a || Math.abs(b.y - bottom) > SLOT.level) continue;
+      // (the band walkUnder reads, the one definition the generator lays by: walkBand.ts SLOT.level)
+      if (b === a || !walkUnder(a, b.y)) continue;
       for (const dir of [1, -1] as const) {
         // walking right: b ends where a starts; walking left: b starts where a ends
         const joint = dir > 0 ? a.x : a.x + a.width;

@@ -6,7 +6,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import './headlessDom.ts';
-import { SLOT, STEP_WALK, walkUnder } from './levelCheck.ts';
+import { SLOT, STEP_WALK, walkUnder, walkUnderSlotsAll } from './levelCheck.ts';
 import { WALL_H } from './physics.ts';
 import { buildProtoStage, type StagePlan } from './protoStage.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -43,10 +43,15 @@ test('STEP_WALK is the engine\'s own landing catch at no assist (engine.ts onFlo
   assert.equal(Number(m![1]), STEP_WALK);
 });
 
-test('walkUnder: the band on a 24 px plank is a rise of 15-26 px (RealPlay, ENG-FALL rise probe); a wall or a walk-up is not in it', () => {
+// (the band's top end, the lead's ruling 12-15 3:16 PM ET from ENG-WIND's seam sheet, reference/qa-reports/ENG-WIND/job7/seam-sheet.png:
+//  RealPlay drops him at EVERY rise above the walk-up, 15 to 76 px, both settings (tools/engine/riseProbe.ts, job7/riseprobe-ENGFALL-4-6-
+//  db2960184.txt), so where a slot ends is what the eye reads: a shelf whose bottom sits less than SLOT.level (12) px over his feet reads
+//  as his floor carrying on, and a child walks on and drops; from 12 px its underside stands clear and reads as a ledge to hop)
+test('walkUnder: the band on a 24 px plank is a rise of 15-35 px: over the walk-up (STEP_WALK) and its bottom less than SLOT.level (12) px over his feet; a wall or a walk-up is not in it', () => {
   const plank = { y: 1000, height: 24, type: 'solid' as const };
   const at = (rise: number) => walkUnder(plank, 1000 + rise);
-  assert.deepEqual([14, 15, 18, 24, 26, 27].map(at), [false, true, true, true, true, false]);
+  assert.equal(SLOT.level, 12, 'the lead\'s pick from the seam sheet');
+  assert.deepEqual([14, 15, 18, 24, 26, 27, 30, 35, 36, 48].map(at), [false, true, true, true, true, true, true, true, false, false]);
   assert.equal(walkUnder({ ...plank, height: WALL_H }, 1024), false);
   assert.equal(walkUnder({ ...plank, type: 'bouncy' as never }, 1024), false);
 });
@@ -74,4 +79,13 @@ function built(id: string, s: 'normal' | 'easy', v: number) {
 
 test('1-1\'s finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4, Normal L126, Easy L133)', () => {
   for (const [s, v] of [['normal', 3], ['easy', 4], ['normal', 126], ['easy', 133]] as const) assert.deepEqual(bandJoints(built('1-1', s, v).platforms), [], `1-1 ${s} L${v}`);
+});
+
+// 4-6 seed 1's seam AS BUILT before SLOT.level 12 (ENG-WIND job 6/7: the floor plank x 900-1244 y 8152 ends at the side of the shelf
+// x 594-900 y 8122, 24 thick: its bottom 6 px over his feet; the adult Easy s1 fall at x 782 and the expert's six, 1469 px each, RealPlay)
+test("4-6 seed 1's seam as built (a shelf's bottom 6 px over his feet at the floor's end) is in the walk-under band", () => {
+  assert.equal(walkUnder({ y: 8122, height: 24, type: 'solid' }, 8152), true);
+});
+test('4-6 layout 1, both settings, as the game builds it: no walk-under slot (the seam above is laid no more)', () => {
+  for (const s of ['normal', 'easy'] as const) assert.deepEqual(walkUnderSlotsAll(built('4-6', s, 1)).map((q) => q.id), [], `4-6 ${s} L1`);
 });
