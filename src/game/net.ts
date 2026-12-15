@@ -18,8 +18,11 @@ export interface Net {
   x1: number;
   top: number;
   bottom: number;
-  /** torn places: not held (his hands never go in one) */
+  /** torn places, each a painted patch's box on the net's cell lines (NET_HOLES: 128, 160 or 192 world square): the torn middle of it
+   *  is not held (his hands never go there), the cords round it are */
   holes?: NetHole[];
+  /** boxes where the mesh is not drawn because a piece draws its own patch there (a slit's: w4Play.ts drawSlit); still held */
+  cutouts?: NetHole[];
   /** tied up out of reach (a bundle under its knot): not held until a knot frees it (w4Play.ts) */
   off?: boolean;
   /** the holds Dot scouts for him, in order (his hands' points): she sits on the next one he needs (w4Net.ts stepScout) */
@@ -44,8 +47,17 @@ export const NET = {
 /** his hands' point for feet at (x, y) */
 export const handsOf = (x: number, y: number): { x: number; y: number } => ({ x, y: y - NET.hands });
 
+/** the painted hole patches (netArt.ts): each box's size and the torn hole in its middle (world px) */
+export const NET_HOLES: ReadonlyArray<{ box: number; hole: number }> = [{ box: 128, hole: 80 }, { box: 160, hole: 120 }, { box: 192, hole: 160 }];
+/** the part of a hole's box he cannot hold: the torn middle of its patch (the whole box when it is no patch's size) */
+export function holeTorn(h: NetHole): NetHole {
+  const p = NET_HOLES.find((q) => Math.abs(h.x1 - h.x0 - q.box) < 1 && Math.abs(h.y1 - h.y0 - q.box) < 1);
+  if (!p) return h;
+  const m = (p.box - p.hole) / 2;
+  return { x0: h.x0 + m, x1: h.x1 - m, y0: h.y0 + m, y1: h.y1 - m };
+}
 const inHole = (n: Net, hx: number, hy: number): boolean =>
-  (n.holes ?? []).some((h) => hx > h.x0 - NET.holeMargin && hx < h.x1 + NET.holeMargin && hy > h.y0 - NET.holeMargin && hy < h.y1 + NET.holeMargin);
+  (n.holes ?? []).map(holeTorn).some((h) => hx > h.x0 - NET.holeMargin && hx < h.x1 + NET.holeMargin && hy > h.y0 - NET.holeMargin && hy < h.y1 + NET.holeMargin);
 
 /** can his hands hold the net here (feet at x, y)? Inside its box, his feet not under its bottom, not in a hole, not tied up */
 export function holdable(n: Net, x: number, y: number): boolean {

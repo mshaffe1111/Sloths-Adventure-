@@ -8,7 +8,7 @@
  *
  * Heights are the y of a floor's TOP (y grows downward). A level's file gives two layouts, one a setting (Normal, Easy).
  */
-import { withNets } from './netLay.ts';
+import { knotMomentNames, withNets } from './netLay.ts';
 import { ROOT_SPEED } from '../rope.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Anchor, ItemVariant, KitExtras, RoomSpec } from '../puzzleKit.ts';
@@ -407,7 +407,8 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const leads: Array<LeadRow & { beat: string }> = [];
   // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
-  const levelMoments = new Set(levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])));
+  // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
+  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...knotMomentNames(L.beats)]);
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});

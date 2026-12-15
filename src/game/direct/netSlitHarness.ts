@@ -12,7 +12,8 @@ export const NET_SLIT_TOY = '4-52';
 export const NET_SLIT_ROW = {
   floor: 700, width: 2100, spawn: 200,
   net1: { x0: 500, x1: 1100, top: 200, bottom: 700 },
-  slit: { x: 800, y: 380 }, spot: { x0: 760, x1: 840, feet: 470 },
+  /** the slit's patch box (128 x 160) on the net's cell lines: its left at x0 + 32 x 7, its top at top + 32 x 3 */
+  slit: { x: 788, y: 376 }, spot: { x0: 748, x1: 828, feet: 446 },
   net2: { x0: 1100, x1: 1400, top: 150, bottom: 520 }, knot: { x: 1250, y: 172 },
   ledge: { x0: 1400, x1: 2100, y: 220 }, flag: 1550, exit: 1850,
 } as const;

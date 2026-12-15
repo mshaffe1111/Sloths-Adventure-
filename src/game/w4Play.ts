@@ -23,8 +23,9 @@ import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { besideDot, chimeLean, dotAtKnot, KNOT_TEACH, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
+import { besideDot, chimeLean, dotAtKnot, KNOT_TEACH, knotMoment, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
 import { stillOnNet, type Net } from './net.ts';
+import { drawSlitPatch, drawTangledDot } from './netArt.ts';
 import { atSlit, dotAtSlit, newScout, newSlit, scoutAt, slitOpen, slitTimes, stepScout, stepSlit, tripHazard, type ScoutState, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
 import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
@@ -143,6 +144,8 @@ export interface W4Host {
   sfx(kind: 'rock' | 'rockWarn' | 'chime' | 'monkey' | 'frond' | 'knot' | 'splash' | 'gust' | 'cry'): void;
   /** the stage's climbable nets (net.ts): a knot may free one tied up out of reach */
   nets?: Net[];
+  /** a moment of play, named once (engine.ts moments): a laid line can wait on it (a named knot's `knot:<name>:caught`, ...) */
+  moment?(name: string): void;
   /** he fell into the mist (deepFall) */
   fellOff?(): void;
   /** 4-9: a guard he was close to was blown off its ledge (the aerie's goal counts them) */
@@ -491,6 +494,8 @@ export class W4Play {
         h.float('DOT PICKED THE KNOT!', k.x, k.y - 30, '#a7f3d0');
       } else if (was.freedAt !== undefined) now.freedAt = was.freedAt;
       this.knots[i] = now;
+      // (a named knot's moments, for the level's own lines: w4Kit.ts knotMoment)
+      if (k.name && now.phase !== was.phase && (now.phase === 'caught' || now.phase === 'free')) h.moment?.(knotMoment(k.name, now.phase));
       // a net tied up out of reach unrolls as she frees it (net.ts Net.off)
       if (now.freedAt !== undefined && k.releases.kind === 'net') {
         const n = h.nets?.find((q) => q.id === k.releases.id);
@@ -790,9 +795,8 @@ export class W4Play {
   /** Dot is out in the stage herself now (at or on her way to a knot, caught, at a slit, scouting a hold): the guide shows no second
    *  Dot by him (GuideView.dotOut) */
   dotOut(): boolean {
-    // (the net pieces' knots only: a vine or rope knot keeps the guide as it was, ENG-45A's report)
-    const out = (k: KnotState) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back' || (k.phase === 'tied' && k.t > 0);
-    if ((this.w4.knots ?? []).some((k, i) => k.releases.kind === 'net' && out(this.knots[i]))) return true;
+    // (every knot: a vine's or a rope's as well as a net's; the lead 12-15: the same fault, fixed once)
+    if (this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back' || (k.phase === 'tied' && k.t > 0))) return true;
     if (this.slits.some((q) => q.phase === 'through' || (q.phase === 'shut' && q.t > 0))) return true;
     for (const n of this.nets) {
       const st = this.scouts.get(n.id);
@@ -1402,71 +1406,31 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
         ctx.globalAlpha = 1;
       }
     }
-    if (!drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, d.face, d.pecking ? 0.25 : 0)) {
+    // caught (DotKnot.snag): her painted tangled frames (netArt.ts), at her flying scale
+    if (d.caught) drawTangledDot(ctx, d.x, d.y, 0.6, d.face, t);
+    else if (!drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, d.face, d.pecking ? 0.25 : 0)) {
       ctx.fillStyle = '#10b981';
       ctx.beginPath();
       ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
       ctx.fill();
     }
-    // caught (DotKnot.snag): old netting looped over a wing and a foot. A CODE STAND-IN until the lead's tangled frames (3) land
-    if (d.caught) drawTangle(ctx, d.x, d.y, t);
   }
   ctx.restore();
 }
 
-/**
- * a slit torn in a net (w4Net.ts): a ragged dark tear, opened wide as he holds it, and Dot slipping through. A CODE STAND-IN until the
- * lead's slit (closed 36x120, held 80x120) lands
- */
+/** a slit torn in a net (w4Net.ts): its two painted patches cross-faded as he holds it open (netArt.ts drawSlitPatch), and Dot slipping through */
 function drawSlit(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState & { doneAt?: number }, t: number, T: SlitTimes) {
   const open = slitOpen(st, T, st.doneAt === undefined ? 0 : t - st.doneAt);
-  const hw = 6 + 34 * open;
-  ctx.save();
-  ctx.fillStyle = 'rgba(20, 16, 10, 0.55)';
-  ctx.strokeStyle = '#5b4426';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.moveTo(s.x, s.y - 60);
-  for (let i = 1; i <= 6; i++) ctx.lineTo(s.x + hw * Math.sin((i / 6) * Math.PI) + (i % 2 ? 3 : -3), s.y - 60 + i * 20);
-  for (let i = 5; i >= 0; i--) ctx.lineTo(s.x - hw * Math.sin((i / 6) * Math.PI) + (i % 2 ? -3 : 3), s.y - 60 + i * 20);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
+  drawSlitPatch(ctx, s.x, s.y, open);
   const d = dotAtSlit(s, st, t, T);
   if (d) {
+    ctx.save();
     ctx.globalAlpha = d.alpha;
-    if (!drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, 1, 0)) {
-      ctx.fillStyle = '#10b981';
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, 1, 0);
+    ctx.restore();
   }
-  ctx.restore();
 }
 
-/** a few strands of old netting looped round a caught Dot, tugging as she wriggles (stand-in: netArt.ts's rope colours) */
-function drawTangle(ctx: CanvasRenderingContext2D, x: number, y: number, t: number) {
-  ctx.save();
-  ctx.strokeStyle = '#8a6a3f';
-  ctx.lineWidth = 2;
-  ctx.lineCap = 'round';
-  const w = Math.sin(t * 17) * 2;
-  for (const [a, b, c, e] of [[-18, -14, 16, 10], [-14, 8, 18, -6], [-6, -18, 6, 18]] as const) {
-    ctx.beginPath();
-    ctx.moveTo(x + a, y + b);
-    ctx.quadraticCurveTo(x + w, y + (b + e) / 2 + 6, x + c, y + e);
-    ctx.stroke();
-  }
-  // the strands up to the knot's netting she is caught in
-  ctx.beginPath();
-  ctx.moveTo(x - 6, y - 10);
-  ctx.lineTo(x - 2 + w, y - 34);
-  ctx.moveTo(x + 8, y - 6);
-  ctx.lineTo(x + 14 + w, y - 30);
-  ctx.stroke();
-  ctx.restore();
-}
 
 /** a vine hanging down the cliff (4-8): tied up in a coil under its knot until Dot frees it, then it drops to the ground (v.bottomY moves) */
 function drawCliffVine(ctx: CanvasRenderingContext2D, v: Vine, t: number) {

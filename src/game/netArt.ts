@@ -1,47 +1,79 @@
 /**
- * netArt — the climbable net drawn (net.ts). A CODE STAND-IN (ENG-45A) until the lead's painted net set lands (the taut tile 256x256 with
- * ~32 px cells, the border rope, the pegs, the slack bundle, the torn holes): knotted hemp lines on a square mesh, a thicker rope round its
- * edge, the holes left open with frayed ends, and a net still tied up drawn as a rolled bundle under its top. NOT READY to ship as art.
+ * netArt — the climbable net drawn from the lead's painted net set (reference/art/hf45/cut, its README's drawing contract and sizes.json;
+ * catalog rows w4-45#*; the edge rope and the peg are 4-4's own painted rope-taut and peg, reference/art/hf44/cut):
+ *   - the mesh: `net-taut`, 256 x 256 world, tiled both ways from the net's top-left (8 x 8 cells of 32 world, cords at 16 + 32k);
+ *   - a hole: a PATCH (`net-hole-80/120/160`, boxes of 128/160/192 world) drawn in place of the mesh in its box, which sits on the cell lines;
+ *   - a slit's box (Net.cutouts): the mesh is not drawn there; its patch (closed, held) is drawn by w4Play.ts drawSlit, cross-faded;
+ *   - the edge: `rope-taut` (139 x 16 world, tiled) round the box, a `peg` (28 x 32 world) at each top corner;
+ *   - tied up (Net.off): `net-bundle` (220 x 90 world), its top on the net's top, middle over the net, the knot at its top centre;
+ *   - Dot caught: `dot-tangled-1..3` at her flying frame's scale (drawTangledDot).
+ * Each net is painted once into its own canvas (again only when it changes: untied), then one drawImage a frame. Until its pictures have
+ * loaded a net is not drawn (stagePreload.ts decodes them before a stage with nets starts). No stage id here.
  */
-import type { Net } from './net.ts';
+import { NET_HOLES, type Net, type NetHole } from './net.ts';
 
-/** the mesh's cell (px): Pokey (89 px) is about 2.8 cells tall, a hand spans one */
+/** the cell (world px): Pokey (89) is about 2.8 cells tall */
 export const NET_CELL = 32;
-const ROPE = '#8a6a3f';
-const ROPE_DARK = '#4a3720';
-const KNOT = '#a98656';
 
-const inHole = (n: Net, x: number, y: number) => (n.holes ?? []).some((h) => x > h.x0 && x < h.x1 && y > h.y0 && y < h.y1);
+/** each picture: its file and its drawn size (world px, sizes.json) */
+export const NET_ART = {
+  taut: { file: 'net-taut.webp', w: 256, h: 256 },
+  hole80: { file: 'net-hole-80.webp', w: 128, h: 128 },
+  hole120: { file: 'net-hole-120.webp', w: 160, h: 160 },
+  hole160: { file: 'net-hole-160.webp', w: 192, h: 192 },
+  slitClosed: { file: 'net-slit-closed.webp', w: 128, h: 160 },
+  slitHeld: { file: 'net-slit-held.webp', w: 128, h: 160 },
+  bundle: { file: 'net-bundle.webp', w: 220, h: 90 },
+  rope: { file: 'rope-taut.webp', w: 139, h: 16 },
+  peg: { file: 'peg.webp', w: 28, h: 32 },
+  tangled1: { file: 'dot-tangled-1.webp', w: 176, h: 150 },
+  tangled2: { file: 'dot-tangled-2.webp', w: 176, h: 150 },
+  tangled3: { file: 'dot-tangled-3.webp', w: 176, h: 150 },
+} as const;
+export type NetPiece = keyof typeof NET_ART;
 
-/** a line of the mesh from (x0, y0) to (x1, y1), broken where it crosses a hole (a frayed end each side) */
-function meshLine(ctx: CanvasRenderingContext2D, n: Net, x0: number, y0: number, x1: number, y1: number) {
-  const len = Math.hypot(x1 - x0, y1 - y0);
-  const steps = Math.max(1, Math.ceil(len / 8));
-  let down = false;
-  ctx.beginPath();
-  for (let i = 0; i <= steps; i++) {
-    const u = i / steps;
-    const x = x0 + (x1 - x0) * u;
-    const y = y0 + (y1 - y0) * u;
-    if (inHole(n, x, y)) {
-      down = false;
-      continue;
-    }
-    if (!down) ctx.moveTo(x, y);
-    else ctx.lineTo(x, y);
-    down = true;
+/** a hole patch's box size (world px) and the hole inside it he cannot hold (the torn middle: ~80, 120, 160 across) */
+export const HOLE_PATCH: ReadonlyArray<{ box: number; hole: number; n: NetPiece }> = NET_HOLES.map((h, i) => ({ ...h, n: (['hole80', 'hole120', 'hole160'] as const)[i] }));
+/** the slit's patch box (world px; its middle is the Slit's x, y) */
+export const SLIT_BOX = { w: 128, h: 160 } as const;
+
+/** the addresses, for the stage preload */
+export const NET_ART_URLS: Record<NetPiece, string> = Object.fromEntries(
+  (Object.keys(NET_ART) as NetPiece[]).map((k) => [k, new URL(`../assets/w4-45/${NET_ART[k].file}`, import.meta.url).href]),
+) as Record<NetPiece, string>;
+
+const pics = new Map<NetPiece, HTMLImageElement>();
+let started = false;
+/** start loading the set (once a page) */
+export function warmNetArt(): void {
+  if (started || typeof Image === 'undefined') return;
+  started = true;
+  for (const k of Object.keys(NET_ART) as NetPiece[]) {
+    const img = new Image();
+    img.onload = () => pics.set(k, img);
+    img.src = NET_ART_URLS[k];
   }
-  ctx.stroke();
+}
+/** a picture, or null until it has loaded */
+export const netPic = (k: NetPiece): HTMLImageElement | null => (warmNetArt(), pics.get(k) ?? null);
+
+/** the tests set the pictures straight in (stand-ins of their size), or clear them */
+export function setNetArtForTest(set: Partial<Record<NetPiece, HTMLImageElement>> | null): void {
+  pics.clear();
+  started = true;
+  for (const [k, v] of Object.entries(set ?? {})) pics.set(k as NetPiece, v as HTMLImageElement);
 }
 
-/** each net painted once into its own canvas (redrawn only when it changes: tied up, untied), then one drawImage a frame */
-const BAKE_PAD = 8;
+const BAKE_PAD = 20;
 const bakes = new Map<number, { key: string; cv: HTMLCanvasElement }>();
-const bakeKey = (n: Net) => `${n.x0},${n.x1},${n.top},${n.bottom},${n.off ? 1 : 0},${(n.holes ?? []).map((h) => `${h.x0}/${h.x1}/${h.y0}/${h.y1}`).join(';')}`;
+const bakeKey = (n: Net) => `${n.x0},${n.x1},${n.top},${n.bottom},${n.off ? 1 : 0},${(n.holes ?? []).map((h) => `${h.x0}/${h.x1}/${h.y0}/${h.y1}`).join(';')},${(n.cutouts ?? []).map((h) => `${h.x0}/${h.y0}`).join(';')}`;
+
+const NEEDS: readonly NetPiece[] = ['taut', 'rope', 'peg', 'bundle', 'hole80', 'hole120', 'hole160'];
 
 export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], view: { x0: number; x1: number }) {
+  if (NEEDS.some((k) => !netPic(k))) return;
   for (const n of nets) {
-    if (n.x1 < view.x0 - 40 || n.x0 > view.x1 + 40) continue;
+    if (n.x1 < view.x0 - 60 || n.x0 > view.x1 + 60) continue;
     const key = bakeKey(n);
     let b = bakes.get(n.id);
     if (!b || b.key !== key) {
@@ -50,8 +82,11 @@ export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], vi
       cv.height = Math.ceil(n.bottom - n.top + BAKE_PAD * 2);
       const c = cv.getContext('2d');
       if (!c) continue;
+      c.clearRect(0, 0, cv.width, cv.height);
+      c.save();
       c.translate(BAKE_PAD - n.x0, BAKE_PAD - n.top);
       paintNet(c, n);
+      c.restore();
       b = { key, cv };
       bakes.set(n.id, b);
     }
@@ -59,49 +94,83 @@ export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], vi
   }
 }
 
+/** the hole patch for a hole's box (its width), or null when the box is not one of the patch sizes */
+export const holePatch = (h: NetHole) => HOLE_PATCH.find((p) => Math.abs(h.x1 - h.x0 - p.box) < 1 && Math.abs(h.y1 - h.y0 - p.box) < 1) ?? null;
+
 function paintNet(ctx: CanvasRenderingContext2D, n: Net) {
-  {
-    ctx.save();
-    if (n.off) {
-      // tied up: the net rolled into a bundle under its top, its loose ends hanging
-      const cx = (n.x0 + n.x1) / 2;
-      const w = Math.min(220, n.x1 - n.x0);
-      ctx.fillStyle = ROPE_DARK;
-      ctx.beginPath();
-      ctx.ellipse(cx, n.top + 34, w / 2, 34, 0, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = ROPE;
-      ctx.lineWidth = 3;
-      for (let i = -3; i <= 3; i++) {
-        ctx.beginPath();
-        ctx.ellipse(cx + i * (w / 8), n.top + 34, w / 14, 30, 0, 0, Math.PI * 2);
-        ctx.stroke();
-      }
-      ctx.restore();
-      return;
+  if (n.off) {
+    // tied up: the painted bundle, its top on the net's top, over the net's middle
+    const B = NET_ART.bundle;
+    ctx.drawImage(netPic('bundle')!, (n.x0 + n.x1) / 2 - B.w / 2, n.top, B.w, B.h);
+    return;
+  }
+  // the mesh, tiled from the net's top-left, not inside a hole's or a slit's patch box
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(n.x0, n.top, n.x1 - n.x0, n.bottom - n.top);
+  for (const h of [...(n.holes ?? []), ...(n.cutouts ?? [])]) ctx.rect(h.x0, h.y0, h.x1 - h.x0, h.y1 - h.y0);
+  ctx.clip('evenodd');
+  const T = NET_ART.taut;
+  const taut = netPic('taut')!;
+  for (let y = n.top; y < n.bottom; y += T.h) for (let x = n.x0; x < n.x1; x += T.w) ctx.drawImage(taut, x, y, T.w, T.h);
+  ctx.restore();
+  // the holes' patches
+  for (const h of n.holes ?? []) {
+    const p = holePatch(h);
+    if (p) ctx.drawImage(netPic(p.n)!, h.x0, h.y0, p.box, p.box);
+  }
+  // the edge rope round it (4-4's taut line), and a peg at each top corner
+  const R = NET_ART.rope;
+  const rope = netPic('rope')!;
+  const run = (len: number) => {
+    for (let s = 0; s < len; s += R.w) {
+      const w = Math.min(R.w, len - s);
+      ctx.drawImage(rope, 0, 0, (rope.naturalWidth || rope.width) * (w / R.w), rope.naturalHeight || rope.height, s, -R.h / 2, w, R.h);
     }
-    ctx.lineCap = 'round';
-    // the mesh: a square lattice, the lines a little slack between knots
-    ctx.strokeStyle = ROPE;
-    ctx.lineWidth = 2.5;
-    for (let x = n.x0; x <= n.x1 + 0.5; x += NET_CELL) meshLine(ctx, n, x, n.top, x, n.bottom);
-    for (let y = n.top; y <= n.bottom + 0.5; y += NET_CELL) meshLine(ctx, n, n.x0, y, n.x1, y);
-    // the knots where they cross
-    ctx.fillStyle = KNOT;
-    for (let x = n.x0; x <= n.x1 + 0.5; x += NET_CELL)
-      for (let y = n.top; y <= n.bottom + 0.5; y += NET_CELL) {
-        if (inHole(n, x, y)) continue;
-        ctx.beginPath();
-        ctx.arc(x, y, 3, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    // the edge rope
-    ctx.strokeStyle = ROPE_DARK;
-    ctx.lineWidth = 6;
-    meshLine(ctx, n, n.x0, n.top, n.x1, n.top);
-    ctx.lineWidth = 4;
-    meshLine(ctx, n, n.x0, n.top, n.x0, n.bottom);
-    meshLine(ctx, n, n.x1, n.top, n.x1, n.bottom);
+  };
+  for (const [x, y, a, len] of [[n.x0, n.top, 0, n.x1 - n.x0], [n.x0, n.bottom, 0, n.x1 - n.x0], [n.x0, n.top, Math.PI / 2, n.bottom - n.top], [n.x1, n.top, Math.PI / 2, n.bottom - n.top]] as const) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(a);
+    run(len);
     ctx.restore();
   }
+  const P = NET_ART.peg;
+  for (const x of [n.x0, n.x1]) ctx.drawImage(netPic('peg')!, x - P.w / 2, n.top - P.h / 2, P.w, P.h);
+}
+
+/** a slit's two patches cross-faded (`open` 0 closed .. 1 held wide), its box's middle at (x, y). False until loaded */
+export function drawSlitPatch(ctx: CanvasRenderingContext2D, x: number, y: number, open: number): boolean {
+  const c = netPic('slitClosed'), h = netPic('slitHeld');
+  if (!c || !h) return false;
+  const x0 = x - SLIT_BOX.w / 2, y0 = y - SLIT_BOX.h / 2;
+  ctx.save();
+  if (open < 1) ctx.drawImage(c, x0, y0, SLIT_BOX.w, SLIT_BOX.h);
+  if (open > 0) {
+    ctx.globalAlpha *= open;
+    ctx.drawImage(h, x0, y0, SLIT_BOX.w, SLIT_BOX.h);
+  }
+  ctx.restore();
+  return true;
+}
+
+/** Dot caught: her tangled frames, looped 1-2-3-2 at TANGLED_FRAME s each (tug, squawk, tug the other way) */
+export const TANGLED_FRAME = 0.18;
+/** her body centre in the files (px), the files facing left (as the atlas) */
+const TANGLED_C = { x: 86, y: 74 } as const;
+export const tangledFrame = (t: number): NetPiece => (['tangled1', 'tangled2', 'tangled3', 'tangled2'] as const)[Math.floor(t / TANGLED_FRAME) % 4];
+
+/** draw Dot tangled at her body centre (x, y), at her flying frame's scale `k`, facing `face`. False until loaded */
+export function drawTangledDot(ctx: CanvasRenderingContext2D, x: number, y: number, k: number, face: -1 | 1, t: number): boolean {
+  const pic = netPic(tangledFrame(t));
+  if (!pic) return false;
+  const W = NET_ART.tangled1;
+  ctx.save();
+  ctx.translate(x, y);
+  if (face === 1) ctx.scale(-1, 1);
+  ctx.imageSmoothingEnabled = true;
+  ctx.imageSmoothingQuality = 'high';
+  ctx.drawImage(pic, -TANGLED_C.x * k, -TANGLED_C.y * k, W.w * k, W.h * k);
+  ctx.restore();
+  return true;
 }

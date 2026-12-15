@@ -85,3 +85,36 @@ for (const s of ['normal', 'easy'] as const) {
     });
   });
 }
+
+import { layDirect } from './direct/lay.ts';
+
+test('a laid line can wait on the snag MOMENT (knot:<id>:caught): said as she is caught, never before; an unknown moment is a lay error', () => {
+  const lay = (s: 'normal' | 'easy') => {
+    const L = netCaughtToyLayout(s);
+    L.beats[0].knots = L.beats[0].knots!.map((k) => ({ ...k, id: 'snag' }));
+    L.beats[0].says = [{ x: 0, text: 'LAID CAUGHT LINE', on: 'knot:snag:caught' }, { x: 0, text: 'LAID FREE LINE', on: 'knot:snag:free' }];
+    return L;
+  };
+  setDifficulty('normal');
+  DIRECT_LEVELS[NET_CAUGHT_TOY] = { id: NET_CAUGHT_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(NET_CAUGHT_TOY), () => {
+      const r = new RealPlay(NET_CAUGHT_TOY, 1);
+      r.stand((T.spot.x0 + T.spot.x1) / 2, T.floor);
+      let caughtAt = -1, saidAt = -1;
+      for (let i = 0; i < 30 * 8; i++) {
+        r.frame({});
+        if (caughtAt < 0 && knot(r).phase === 'caught') caughtAt = i;
+        if (saidAt < 0 && r.said.some((l) => l.text === 'LAID CAUGHT LINE')) saidAt = i;
+      }
+      assert.ok(caughtAt > 0, 'she was caught');
+      assert.ok(saidAt >= caughtAt && saidAt <= caughtAt + 3, `the laid line came as she was caught (caught ${caughtAt}, said ${saidAt})`);
+      assert.ok(!r.said.some((l) => l.text === 'LAID FREE LINE'), 'the free line waits for her to be free');
+    });
+  } finally {
+    delete DIRECT_LEVELS[NET_CAUGHT_TOY];
+  }
+  const bad = lay('normal');
+  bad.beats[0].says = [{ x: 0, text: 'X', on: 'knot:nope:caught' }];
+  assert.throws(() => layDirect(threadFixtureLevel(NET_CAUGHT_TOY), bad, 'normal'), /no moment/);
+});

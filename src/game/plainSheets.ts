@@ -7,6 +7,7 @@
  * Pokey's clips are 17 sheets, 76 MB decoded: loaded as each stage started and decoded on their first draw, in the middle of play (the
  * first kick, the first teeter at a ledge).
  */
+import { NET_ART_URLS, warmNetArt } from './netArt.ts';
 import { HERO_CLIPS } from './heroClipsData.ts';
 import { heroClipsEnabled } from './heroClips.ts';
 
@@ -25,6 +26,11 @@ export function plainUrls(keys: readonly string[]): string[] {
     for (const n of Object.keys(HERO_CLIPS)) out.push(new URL(`../assets/hero/clips/${n}.webp`, import.meta.url).href);
   }
   if (keys.includes('pickups')) out.push(...PICKUPS);
+  // (the painted net set, 4-5's nets: netArt.ts loads the same addresses, the browser shares them)
+  if (keys.includes('nets')) {
+    warmNetArt();
+    out.push(...Object.values(NET_ART_URLS));
+  }
   return out;
 }
 

@@ -21,6 +21,13 @@ const SHOTS = {
     { name: 'b-net1-mid', x: 850, y: 560, net: 1, wait: 800 },
     { name: 'c-net2-gap', x: 1600, y: 520, net: 2, wait: 800 },
     { name: 'd-net2-low', x: 1900, y: 860, net: 2, wait: 800 },
+    { name: 'e-hole', x: 1500, y: 700, net: 2, wait: 800 },
+  ],
+  // (4-8's first vine knot, layout 1: he stands still on its spot, Dot comes out and flies up; the two-Dots before/after)
+  '4-8': [
+    { name: 'a-asking', x: 2447, y: 580, wait: 500 },
+    { name: 'b-flying', x: 2447, y: 580, wait: 500 },
+    { name: 'c-picking', x: 2447, y: 580, wait: 900 },
   ],
   // (one run of shots: he hangs still on the knot's patch, Dot goes, picks it, the net unrolls)
   '4-51': [
@@ -32,11 +39,11 @@ const SHOTS = {
   ],
   // (he hangs still at the slit: it opens, she slips through, flies on to the far knot, the net beyond unrolls)
   '4-52': [
-    { name: 'a-at-slit', x: 800, y: 470, net: 1, wait: 700 },
-    { name: 'b-held-wide', x: 800, y: 470, net: 1, wait: 700 },
-    { name: 'c-through', x: 800, y: 470, net: 1, wait: 500 },
-    { name: 'd-far-knot', x: 800, y: 470, net: 1, wait: 1200 },
-    { name: 'e-unrolled', x: 800, y: 470, net: 1, wait: 1800 },
+    { name: 'a-at-slit', x: 788, y: 446, net: 1, wait: 700 },
+    { name: 'b-held-wide', x: 788, y: 446, net: 1, wait: 700 },
+    { name: 'c-through', x: 788, y: 446, net: 1, wait: 500 },
+    { name: 'd-far-knot', x: 788, y: 446, net: 1, wait: 1200 },
+    { name: 'e-unrolled', x: 788, y: 446, net: 1, wait: 1800 },
   ],
   // (the timed knot under the gust lane and the rock line: a still on its patch while the clock runs; the shots fall where they fall)
   '4-53': [
@@ -75,7 +82,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   for (let tries = 0; tries < 6 && !ok; tries++) {
     await page.evaluate((s) => window.__play(s, 1), toy).catch(() => {});
     await sleep(5000);
-    ok = await page.evaluate((s) => { const e = window.__engine?.(); return !!(e && e.currentStage?.config?.id === s && e.currentStage.nets?.length); }, toy).catch(() => false);
+    ok = await page.evaluate((s) => { const e = window.__engine?.(); return !!(e && e.currentStage?.config?.id === s); }, toy).catch(() => false);
   }
   if (!ok) { console.log(toy, o.id, 'NOT PLAYED'); bad++; await ctx.close(); continue; }
   await page.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 30000 }).catch(() => {});

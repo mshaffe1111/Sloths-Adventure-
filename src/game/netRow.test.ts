@@ -160,3 +160,24 @@ for (const s of ['normal', 'easy'] as const) {
     });
   });
 }
+
+import { holeTorn } from './net.ts';
+
+test('a painted hole: its torn middle is not held, the cords round it are (net.ts holeTorn on a 160 patch: 120 torn)', () => {
+  assert.deepEqual(holeTorn({ x0: 0, x1: 160, y0: 0, y1: 160 }), { x0: 20, x1: 140, y0: 20, y1: 140 });
+  assert.deepEqual(holeTorn({ x0: 0, x1: 60, y0: 0, y1: 80 }), { x0: 0, x1: 60, y0: 0, y1: 80 }, 'not a patch size: the whole box');
+  play('normal', (r) => {
+    // across the cascade net at the height of the hole: he stops at its torn edge, still on the net; under it he goes on across
+    r.stand(T.basin.x0 + 20, T.basin.y);
+    run(r, {}, 10);
+    for (let i = 0; i < 30 * 4 && !(r.p.netId === 2 && r.p.y <= 700); i++) r.frame({ up: true });
+    assert.equal(r.p.netId, 2);
+    run(r, {}, 2);
+    for (let i = 0; i < 30 * 6; i++) r.frame({ right: true });
+    const torn = holeTorn(T.hole);
+    assert.ok(r.p.netId === 2 && r.p.x < torn.x0, `stopped at the hole's torn edge (${r.p.x.toFixed(0)} < ${torn.x0})`);
+    for (let i = 0; i < 30 * 2; i++) r.frame({ down: true });
+    for (let i = 0; i < 30 * 4; i++) r.frame({ right: true });
+    assert.ok(r.p.netId === 2 && r.p.x > torn.x1, `under it, on across (${r.p.x.toFixed(0)})`);
+  });
+});

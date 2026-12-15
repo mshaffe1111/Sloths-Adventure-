@@ -59,7 +59,13 @@ export interface DotKnot {
    * falling across it, turns her back to him, unhurt (w4Net.ts tripHazard), and the knot stays tied. Only time is lost
    */
   timed?: true;
+  /** the level's name for it (direct/netLay.ts KnotRow.id): its moments, `knot:<name>:caught` and `knot:<name>:free`, are published as
+   *  they happen (w4Play.ts, engine.ts moments), so a laid line can wait on one (lay.ts Say.on) */
+  name?: string;
 }
+
+/** the moments a named knot publishes (a laid line may wait on one: lay.ts Say.on) */
+export const knotMoment = (name: string, what: 'caught' | 'free'): string => `knot:${name}:${what}`;
 
 export const DOT_HELP = {
   /** seconds of standing still under the knot before Dot goes */

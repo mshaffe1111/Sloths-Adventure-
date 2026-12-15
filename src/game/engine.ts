@@ -10925,6 +10925,7 @@ export class GameEngine {
       collectibles: this.collectibles,
       zones: this.currentStage.zones ?? [],
       nets: this.nets,
+      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); },
       punch: p.punching && (p.attackU ?? 1) < 0.6 ? { x: p.x + p.facing * 40, y: p.y - 40 } : null,
       hidden: hidden(this.proto?.bushes ?? [], me) || this.w4!.behindFall(p.x, p.y),
       hurt: (dir) => {
