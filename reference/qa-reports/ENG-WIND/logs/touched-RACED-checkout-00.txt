@@ -1,0 +1,425 @@
+head 3992b278c chunk 00: src/game/ascentFair.test.ts src/game/barRows.test.ts src/game/beadCamera.test.ts src/game/beadCheck.test.ts src/game/bufferedJump.test.ts src/game/cameraBounce.test.ts src/game/cameraLead.test.ts src/game/cameraTurn.test.ts src/game/cameraWall.test.ts src/game/chaseCamera.test.ts src/game/chaseTip.test.ts src/game/clawPitch.test.ts src/game/climbDownLesson.test.ts src/game/clockMove.test.ts src/game/ctestCoach.test.ts 
+TAP version 13
+# Subtest: every ascent layout the generator builds keeps all of it inside the strip the hero can walk
+ok 1 - every ascent layout the generator builds keeps all of it inside the strip the hero can walk
+  ---
+  duration_ms: 9754.150658
+  type: 'test'
+  ...
+# Subtest: the ascent a player is given (a random layout, checked) can be climbed
+ok 2 - the ascent a player is given (a random layout, checked) can be climbed
+  ---
+  duration_ms: 15690.557581
+  type: 'test'
+  ...
+# Subtest: the layouts that used to have no way up are fixed (same seeds as the audit: 7-4/787875, 8-4/633784, 9-4/206527, 10-4/652245, 10-4/737943)
+ok 3 - the layouts that used to have no way up are fixed (same seeds as the audit: 7-4/787875, 8-4/633784, 9-4/206527, 10-4/652245, 10-4/737943)
+  ---
+  duration_ms: 324.387588
+  type: 'test'
+  ...
+# Subtest: the validator knows the clamp: a platform beyond the world edge does not count, and a vine out there cannot be grabbed
+ok 4 - the validator knows the clamp: a platform beyond the world edge does not count, and a vine out there cannot be grabbed
+  ---
+  duration_ms: 48.846746
+  type: 'test'
+  ...
+# Subtest: TEMPO: a direct layout's tempo is its stage's: the bar runs on the real engine, its length the setting's
+ok 5 - TEMPO: a direct layout's tempo is its stage's: the bar runs on the real engine, its length the setting's
+  ---
+  duration_ms: 24.27673
+  type: 'test'
+  ...
+# Subtest: LIANAS: laid swinging the bar on the tempo's lock, fitted to their neighbours at lay as the engine fits them, and the engine plays exactly that swing
+ok 6 - LIANAS: laid swinging the bar on the tempo's lock, fitted to their neighbours at lay as the engine fits them, and the engine plays exactly that swing
+  ---
+  duration_ms: 84.396797
+  type: 'test'
+  ...
+# Subtest: DRIPS: a drip on its beat finds him standing under it as it falls (a heart on Normal, a knock on Easy), and never a step aside
+ok 7 - DRIPS: a drip on its beat finds him standing under it as it falls (a heart on Normal, a knock on Easy), and never a step aside
+  ---
+  duration_ms: 72.544642
+  type: 'test'
+  ...
+# Subtest: LIT CAPS: beat pads that keep the bar: dark on their clock, never turned at a put-back; tempoFaults takes a bar-locked cap and still refuses a breathing pad
+ok 8 - LIT CAPS: beat pads that keep the bar: dark on their clock, never turned at a put-back; tempoFaults takes a bar-locked cap and still refuses a breathing pad
+  ---
+  duration_ms: 91.655309
+  type: 'test'
+  ...
+# Subtest: each row's check refuses a bad row, by name: the level is not laid
+ok 9 - each row's check refuses a bad row, by name: the level is not laid
+  ---
+  duration_ms: 6.293473
+  type: 'test'
+  ...
+# Subtest: THE PHRASE on the real engine: it starts on the first ONE after he steps off the ledge; a respawn puts him back on the ledge and it starts again on the next ONE after he steps off; over 3 minutes of game time the phrase's ONE, the drum's and the liana's lock never drift apart
+ok 10 - THE PHRASE on the real engine: it starts on the first ONE after he steps off the ledge; a respawn puts him back on the ledge and it starts again on the next ONE after he steps off; over 3 minutes of game time the phrase's ONE, the drum's and the liana's lock never drift apart
+  ---
+  duration_ms: 339.4409
+  type: 'test'
+  ...
+# Subtest: THE SOFT FALL (the lead's ruling): on Easy a fall during a phrase puts him back on ITS ledge, no heart, the phrase not started; outside a phrase it is the soft fall it always was; on Normal a fall is a life
+ok 11 - THE SOFT FALL (the lead's ruling): on Easy a fall during a phrase puts him back on ITS ledge, no heart, the phrase not started; outside a phrase it is the soft fall it always was; on Normal a fall is a life
+  ---
+  duration_ms: 23.557632
+  type: 'test'
+  ...
+# Subtest: THE SPLASH (the lead's ruling, 11:16 AM ET): in soft water during a phrase he is put back on ITS ledge, both settings, no life, the phrase not started, the hooks run; outside a phrase he is put back on the water's own spot, as ever
+ok 12 - THE SPLASH (the lead's ruling, 11:16 AM ET): in soft water during a phrase he is put back on ITS ledge, both settings, no life, the phrase not started, the hooks run; outside a phrase he is put back on the water's own spot, as ever
+  ---
+  duration_ms: 22.49219
+  type: 'test'
+  ...
+# Subtest: P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 13 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 1432.331844
+  type: 'test'
+  ...
+# Subtest: P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 14 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 1167.692331
+  type: 'test'
+  ...
+# Subtest: bead check easy: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+ok 15 - bead check easy: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+  ---
+  duration_ms: 94.541588
+  type: 'test'
+  ...
+# Subtest: bead check easy, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+ok 16 - bead check easy, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+  ---
+  duration_ms: 91.770288
+  type: 'test'
+  ...
+# Subtest: bead check normal: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+ok 17 - bead check normal: the bead hall lays clean, and each of its four ledges has a throw that lands the bead on it, lit
+  ---
+  duration_ms: 35.283115
+  type: 'test'
+  ...
+# Subtest: bead check normal, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+ok 18 - bead check normal, planted: a ledge over any toss's top (apex ~294 px over his feet) refuses the level, named
+  ---
+  duration_ms: 76.920614
+  type: 'test'
+  ...
+# Subtest: a bead room lays 32 light-only ledges with 32 distinct ids, none another piece's; a 33rd refuses the level
+ok 19 - a bead room lays 32 light-only ledges with 32 distinct ids, none another piece's; a 33rd refuses the level
+  ---
+  duration_ms: 420.703799
+  type: 'test'
+  ...
+# Subtest: A-04 a jump pressed just before landing in a web is the same jump as one pressed standing in it
+ok 20 - A-04 a jump pressed just before landing in a web is the same jump as one pressed standing in it
+  ---
+  duration_ms: 423.572025
+  type: 'test'
+  ...
+# Subtest: A-04b a crumbling platform landed on with a buffered jump still starts to crumble
+ok 21 - A-04b a crumbling platform landed on with a buffered jump still starts to crumble
+  ---
+  duration_ms: 228.434662
+  type: 'test'
+  ...
+# Subtest: A-04c a jump buffered into a spore cloud is judged drowsy at its take-off, like one pressed standing in it
+ok 22 - A-04c a jump buffered into a spore cloud is judged drowsy at its take-off, like one pressed standing in it
+  ---
+  duration_ms: 355.86043
+  type: 'test'
+  ...
+# Subtest: 1-1 first run sideways, the bounce by the seed-perch log: no frame moves the view more than 11 px, and the view follows him up
+ok 23 - 1-1 first run sideways, the bounce by the seed-perch log: no frame moves the view more than 11 px, and the view follows him up
+  ---
+  duration_ms: 585.395288
+  type: 'test'
+  ...
+# Subtest: 1-1 first run sideways, the same bounce at 15 fps (67 ms frames, the real loop): 11 px per 1/30 s step, his head no deeper under the HUD
+ok 24 - 1-1 first run sideways, the same bounce at 15 fps (67 ms frames, the real loop): 11 px per 1/30 s step, his head no deeper under the HUD
+  ---
+  duration_ms: 360.772086
+  type: 'test'
+  ...
+# Subtest: upright on 320, 360 and 400 px phones a snake ahead is on screen 0.8 s or more before it bites at a full run
+ok 25 - upright on 320, 360 and 400 px phones a snake ahead is on screen 0.8 s or more before it bites at a full run
+  ---
+  duration_ms: 1715.114025
+  type: 'test'
+  ...
+# Subtest: sideways nothing changes: the view already shows well over a second ahead, and takes no extra lead
+ok 26 - sideways nothing changes: the view already shows well over a second ahead, and takes no extra lead
+  ---
+  duration_ms: 537.50628
+  type: 'test'
+  ...
+# Subtest: the run lead only applies on narrow views, and never puts him nearer the edge behind him than RUN.back
+ok 27 - the run lead only applies on narrow views, and never puts him nearer the edge behind him than RUN.back
+  ---
+  duration_ms: 0.264721
+  type: 'test'
+  ...
+# Subtest: the lead eases in with his speed and fades when he stops; backing up or standing takes none
+ok 28 - the lead eases in with his speed and fades when he stops; backing up or standing takes none
+  ---
+  duration_ms: 0.152483
+  type: 'test'
+  ...
+# Subtest: stopping after a run brings the view to rest: it does not carry on past him and swing back
+ok 29 - stopping after a run brings the view to rest: it does not carry on past him and swing back
+  ---
+  duration_ms: 149.185453
+  type: 'test'
+  ...
+# Subtest: every other screen keeps the plain framing: sideways phones, tablets and desktops
+ok 30 - every other screen keeps the plain framing: sideways phones, tablets and desktops
+  ---
+  duration_ms: 30.768571
+  type: 'test'
+  ...
+# Subtest: upright on a narrow phone he keeps room behind him, standing and at a run, and never less than before
+ok 31 - upright on a narrow phone he keeps room behind him, standing and at a run, and never less than before
+  ---
+  duration_ms: 589.406862
+  type: 'test'
+  ...
+# Subtest: sideways on a squat screen his feet sit lower (less dirt, more sky), and his head stays under the HUD
+ok 32 - sideways on a squat screen his feet sit lower (less dirt, more sky), and his head stays under the HUD
+  ---
+  duration_ms: 205.870737
+  type: 'test'
+  ...
+# Subtest: turning round on a stepping stone between two gaps eases the view across: no jump, upright or sideways
+ok 33 - turning round on a stepping stone between two gaps eases the view across: no jump, upright or sideways
+  ---
+  duration_ms: 727.152541
+  type: 'test'
+  ...
+# Subtest: pumping a swing (each swing back turns him round): the view holds steady, no jump
+ok 34 - pumping a swing (each swing back turns him round): the view holds steady, no jump
+  ---
+  duration_ms: 292.762922
+  type: 'test'
+  ...
+# Subtest: turning round at the end of a ledge, the landing across the gap is still in view within half a second
+ok 35 - turning round at the end of a ledge, the landing across the gap is still in view within half a second
+  ---
+  duration_ms: 258.320402
+  type: 'test'
+  ...
+# Subtest: a tower's left wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+ok 36 - a tower's left wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+  ---
+  duration_ms: 1571.716538
+  type: 'test'
+  ...
+# Subtest: a tower's right wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+ok 37 - a tower's right wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+  ---
+  duration_ms: 519.389384
+  type: 'test'
+  ...
+# Subtest: no tower wall near: 1-1's camera path on a fixed tape is the same, frame by frame, as before (c8a6ee28d)
+ok 38 - no tower wall near: 1-1's camera path on a fixed tape is the same, frame by frame, as before (c8a6ee28d)
+  ---
+  duration_ms: 791.132023
+  type: 'test'
+  ...
+#   Normal 390x844: seen 1.03 s before it reached him (view 416 px of world, him at 13% across)
+#   Normal 412x915: seen 1.00 s before it reached him (view 405 px of world, him at 13% across)
+#   Normal 844x390: seen 1.03 s before it reached him (view 1169 px of world, him at 31% across)
+#   Normal 915x412: seen 1.03 s before it reached him (view 1199 px of world, him at 31% across)
+#   Easy 390x844: seen 1.07 s before it reached him (view 416 px of world, him at 13% across)
+#   Easy 412x915: seen 1.03 s before it reached him (view 405 px of world, him at 13% across)
+#   Easy 844x390: seen 1.13 s before it reached him (view 1169 px of world, him at 31% across)
+#   Easy 915x412: seen 1.13 s before it reached him (view 1199 px of world, him at 31% across)
+#   Normal 360x800 (narrow): seen 1.00 s, view 405 px, him at 13% across
+#   Normal 320x782 (narrow): seen 0.90 s, view 368 px, him at 13% across
+#   390x844 Normal: with the lead 1.03 s, plain framing 0.83 s
+# Subtest: chase camera: on a laid stretch a dropping nut is seen 1 s+ before it reaches him at a full run, upright and sideways, Normal and Easy
+ok 39 - chase camera: on a laid stretch a dropping nut is seen 1 s+ before it reaches him at a full run, upright and sideways, Normal and Easy
+  ---
+  duration_ms: 1419.814955
+  type: 'test'
+  ...
+# Subtest: chase camera, PLANTED: with the span taken away (the plain framing) the same nut is seen later on an upright phone
+ok 40 - chase camera, PLANTED: with the span taken away (the plain framing) the same nut is seen later on an upright phone
+  ---
+  duration_ms: 164.796227
+  type: 'test'
+  ...
+# Subtest: chase camera: the span is the stage data (its stretches and hazards), and his place across never nearer the edge behind than backMin
+ok 41 - chase camera: the span is the stage data (its stretches and hazards), and his place across never nearer the edge behind than backMin
+  ---
+  duration_ms: 0.282869
+  type: 'test'
+  ...
+# Subtest: chase camera: a chase laid anew on the same stage is framed by its own span (never a stale one)
+ok 42 - chase camera: a chase laid anew on the same stage is framed by its own span (never a stale one)
+  ---
+  duration_ms: 92.576102
+  type: 'test'
+  ...
+# Subtest: the tip: the stretch's last section is drawn as the tip; as he leaves it on the liana the whole stretch falls at once, in slow motion
+ok 43 - the tip: the stretch's last section is drawn as the tip; as he leaves it on the liana the whole stretch falls at once, in slow motion
+  ---
+  duration_ms: 431.385003
+  type: 'test'
+  ...
+# Subtest: the tip, PLANTED: with no tip on the stretch, the same run leaves the branch ahead of the front standing, and no slow motion
+ok 44 - the tip, PLANTED: with no tip on the stretch, the same run leaves the branch ahead of the front standing, and no slow motion
+  ---
+  duration_ms: 209.629885
+  type: 'test'
+  ...
+# Subtest: the tip holds while he stands on it; a respawn before it makes the whole branch end again
+ok 45 - the tip holds while he stands on it; a respawn before it makes the whole branch end again
+  ---
+  duration_ms: 246.687377
+  type: 'test'
+  ...
+# Subtest: the lay refuses a tip on a stretch that is not the last
+ok 46 - the lay refuses a tip on a stretch that is not the last
+  ---
+  duration_ms: 0.79558
+  type: 'test'
+  ...
+# Subtest: the tip on the real camera, upright 412x915: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 47 - the tip on the real camera, upright 412x915: as the branch end falls the whole tip and 200+ px of branch are on the screen
+  ---
+  duration_ms: 162.20082
+  type: 'test'
+  ...
+# Subtest: the tip on the real camera, sideways 915x412: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 48 - the tip on the real camera, sideways 915x412: as the branch end falls the whole tip and 200+ px of branch are on the screen
+  ---
+  duration_ms: 119.889944
+  type: 'test'
+  ...
+# Subtest: the tip on the real camera, narrow upright 360x800: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 49 - the tip on the real camera, narrow upright 360x800: as the branch end falls the whole tip and 200+ px of branch are on the screen
+  ---
+  duration_ms: 92.353287
+  type: 'test'
+  ...
+# Subtest: the tip on the real camera, PLANTED: without the lean (TIP_VIEW off) the upright view loses the tip as it falls
+ok 50 - the tip on the real camera, PLANTED: without the lean (TIP_VIEW off) the upright view loses the tip as it falls
+  ---
+  duration_ms: 94.310518
+  type: 'test'
+  ...
+# Subtest: P5: the rock row's check refuses a cycle with no room, no floor under it, and a column under an overhang (planted)
+ok 51 - P5: the rock row's check refuses a cycle with no room, no floor under it, and a column under an overhang (planted)
+  ---
+  duration_ms: 16.031091
+  type: 'test'
+  ...
+# Subtest: P3: his claw's place by what he does; the tug once, toward the overhang, never moving him
+ok 52 - P3: his claw's place by what he does; the tug once, toward the overhang, never moving him
+  ---
+  duration_ms: 0.95624
+  type: 'test'
+  ...
+# Subtest: P5: the leaf's skill card comes after the stage named 4-1, whatever made it (by stage id)
+ok 53 - P5: the leaf's skill card comes after the stage named 4-1, whatever made it (by stage id)
+  ---
+  duration_ms: 0.150929
+  type: 'test'
+  ...
+# Subtest: normal: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+ok 54 - normal: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+  ---
+  duration_ms: 67.740928
+  type: 'test'
+  ...
+# Subtest: normal: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+ok 55 - normal: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+  ---
+  duration_ms: 13.874977
+  type: 'test'
+  ...
+# Subtest: easy: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+ok 56 - easy: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+  ---
+  duration_ms: 30.09892
+  type: 'test'
+  ...
+# Subtest: easy: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+ok 57 - easy: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+  ---
+  duration_ms: 10.672224
+  type: 'test'
+  ...
+# Subtest: 3-1 layout 0: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+ok 58 - 3-1 layout 0: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+  ---
+  duration_ms: 1995.751768
+  type: 'test'
+  ...
+# Subtest: 3-1 layout 3: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+ok 59 - 3-1 layout 3: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+  ---
+  duration_ms: 2307.346956
+  type: 'test'
+  ...
+# Subtest: rocks on the clock: every drop does exactly what it did, to the last bit
+ok 60 - rocks on the clock: every drop does exactly what it did, to the last bit
+  ---
+  duration_ms: 987.922065
+  type: 'test'
+  ...
+# Subtest: zones on the clock (spores, wind, the tide, geysers, bolts): every zone does exactly what it did
+ok 61 - zones on the clock (spores, wind, the tide, geysers, bolts): every zone does exactly what it did
+  ---
+  duration_ms: 1220.605918
+  type: 'test'
+  ...
+# Subtest: thorn vines on the clock: every vine does exactly what it did, the one that never sleeps too
+ok 62 - thorn vines on the clock: every vine does exactly what it did, the one that never sleeps too
+  ---
+  duration_ms: 746.601286
+  type: 'test'
+  ...
+# Subtest: eagle nests, teapots and orchids on the clock: each does exactly what it did
+ok 63 - eagle nests, teapots and orchids on the clock: each does exactly what it did
+  ---
+  duration_ms: 1194.431058
+  type: 'test'
+  ...
+# Subtest: surging falls, Dot's gusts, river logs and lifts on the clock: each does exactly what it did
+ok 64 - surging falls, Dot's gusts, river logs and lifts on the clock: each does exactly what it did
+  ---
+  duration_ms: 936.749133
+  type: 'test'
+  ...
+# Subtest: the testers' stages are all of World 1 (Matt 11-20 2:39 PM ET: the picker), and each builds and plays on both settings
+ok 65 - the testers' stages are all of World 1 (Matt 11-20 2:39 PM ET: the picker), and each builds and plays on both settings
+  ---
+  duration_ms: 8522.093823
+  type: 'test'
+  ...
+# Subtest: a new tester on the \#ctest link is coached on the stage picked; off the link the coach stays on 1-1 alone
+ok 66 - a new tester on the \#ctest link is coached on the stage picked; off the link the coach stays on 1-1 alone
+  ---
+  duration_ms: 0.602203
+  type: 'test'
+  ...
+# Subtest: on the real engine, starting a picked \#ctest stage on a new phone makes the coach (and only with \#ctest)
+ok 67 - on the real engine, starting a picked \#ctest stage on a new phone makes the coach (and only with \#ctest)
+  ---
+  duration_ms: 400.519548
+  type: 'test'
+  ...
+1..67
+# tests 67
+# suites 0
+# pass 67
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 43807.179941
+EXIT 0

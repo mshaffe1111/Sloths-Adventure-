@@ -131,7 +131,7 @@ import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFo
 import { drawGlowSky } from './glowSkyArt.ts';
 import { glowView } from './glow.ts';
 import { zoneState } from './zones.ts';
-import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
+import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing, ZONE_BODY_UP } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
@@ -2344,7 +2344,7 @@ export class GameEngine {
     // --- Spore clouds and wind gusts (Worlds 3 and 4, see zones.ts) ---
     const zones = this.currentStage.zones;
     if (zones?.length) {
-      const bodyY = p.y - 30;
+      const bodyY = p.y - ZONE_BODY_UP;
       const level = drowsyLevel(zoneEffect(zones, 'spore', p.x, bodyY, this.gameTime).strength);
       if (level > 0 && this.drowsy <= 0) {
         this.zoneHinted.sleepy = true;
