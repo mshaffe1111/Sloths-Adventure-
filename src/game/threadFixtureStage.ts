@@ -42,6 +42,7 @@ import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
+import { LINES_TOY, linesToyLayout } from './direct/linesHarness.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 import type { RoomSpec } from './puzzleKit.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
@@ -279,6 +280,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   back: { id: BACK_TOY, layout: backToyLayout, from: '4-1', cfg: { asides: false } },
   // (the mist's foot seen from above in a tall world, ENG-W4 1b)
   mist: { id: MIST_TOY, layout: mistToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-4's toys, ENG-44A: on 4-1's config too)
+  lines: { id: LINES_TOY, layout: linesToyLayout, from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
   lift: { id: LIFT_TOY, layout: liftToyLayout, rooms: liftToyRooms, from: '4-1', cfg: { asides: false } },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },

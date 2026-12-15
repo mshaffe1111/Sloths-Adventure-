@@ -572,6 +572,9 @@ export class GameEngine {
   private ropeId = -1;
   /** where he last stood on the ground (updateRope: a required rope jumped for from its own ledge is caught falling) */
   private ropeFrom: { x: number; y: number } | null = null;
+  /** he last held a soldiers' line (a Rope or Vine with the 'line' look, 4-4) and has not stood or climbed since: a line is caught falling
+   *  (updateRope). Over the white he never stands, so a hop from one line to the next would otherwise need a thumb on Up (ENG-44A P1) */
+  private lineHeld = false;
   /** his weight on a rope, for the drawing: the rope gives under his hands, easing in as he grabs and out as he lets go (ropeArt.ts) */
   private ropeLoad: RopeLoad = { id: -1, x: 0, amt: 0 };
   private enemies: Enemy[];
@@ -2805,6 +2808,7 @@ export class GameEngine {
 
       if (p.isVineSwinging && nearSwingVine) {
         this.swingGrace = Math.max(0, this.swingGrace - dt);
+        this.lineHeld = !!nearSwingVine.line;
         {
           const st = this.input.state;
           const dir = st.down ? (st.left ? -1 : st.right ? 1 : 0) : 0;
@@ -6207,6 +6211,7 @@ export class GameEngine {
     this.ropeCooldown = Math.max(0, this.ropeCooldown - dt);
     // (where he last stood: a rope jumped for from its own ledge is caught falling, below)
     if (p.grounded) this.ropeFrom = { x: p.x, y: p.y };
+    if (p.grounded || p.climbing) this.lineHeld = false;
     if (!this.ropes.length || !this.skills.has('shimmy')) {
       if (p.hanging) p.hanging = false;
       return false;
@@ -6229,7 +6234,9 @@ export class GameEngine {
         // hands passed back through the rope he was drawn reaching for (8-2's first-timer, w8-rope2: every heart fall at its ropes). Only
         // from its own ledge: a fall from a shelf above, in a climb (1-4, 2-6, 3-4, 4-1), lands on the shelf below as before
         const ownJump = r.required && !!from && (Math.abs(from.y - r.g0) < 12 || Math.abs(from.y - r.g1) < 12) && from.x > r.x0 - ROPE_FROM && from.x < r.x1 + ROPE_FROM;
-        if (handY > ry - 12 && handY < ry + 30 && (p.vy < 40 || inp.up || this.upIntent > 0 || ownJump)) {
+        // (a soldiers' line is caught falling from another line, taut or hanging: the catch is his hands', not his thumb's, 4-4)
+        const fromLine = r.look === 'line' && this.lineHeld;
+        if (handY > ry - 12 && handY < ry + 30 && (p.vy < 40 || inp.up || this.upIntent > 0 || ownJump || fromLine)) {
           rope = r;
           break;
         }
@@ -6274,6 +6281,7 @@ export class GameEngine {
     const lo = rope.x0, hi = rope.x1, step = ROPE_SLIDE * dt;
     p.x = p.x < lo ? Math.min(lo, p.x + step) : p.x > hi ? Math.max(hi, p.x - step) : p.x;
     p.y = ropeYAt(rope, p.x) + HANG_DROP;
+    this.lineHeld = rope.look === 'line';
 
     // let go
     const off = (vx: number, vy: number, cool: number) => {
@@ -6302,7 +6310,8 @@ export class GameEngine {
       p.jumpsLeft = 1;
       return false;
     }
-    if (atEnd && dir !== 0 && ((dir < 0 && p.x <= rope.x0) || (dir > 0 && p.x >= rope.x1))) {
+    // (a soldiers' line has no ledge under its end: he holds on there, hanging is his rest; only a jump or Down lets go, 4-4)
+    if (atEnd && dir !== 0 && rope.look !== 'line' && ((dir < 0 && p.x <= rope.x0) || (dir > 0 && p.x >= rope.x1))) {
       // walked off the end: he lets go over the ledge and lands on it
       off(dir * 90, 0, 0.3);
       p.jumpsLeft = 2;

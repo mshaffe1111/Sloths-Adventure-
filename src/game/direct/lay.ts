@@ -92,6 +92,27 @@ export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'mos
 /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
 export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
 export interface Climb { x: number; top: number; bottom: number }
+/**
+ * A SOLDIERS' TAUT LINE (World 4, 4-4 "Both Hands"; ENG-44A P1): a line strung from `x0` to `x1` at `y` (its ends' height; it sags a
+ * little between them, rope.ts ROPE_SAG), the rope he hangs from and creeps along hand over hand (a Rope with look 'line', required).
+ * Hanging is his rest: its end never lets him walk off it (there is no ledge under it), and a line is caught falling when he last held a
+ * line, taut or hanging (LianaRow.line): a hop from one line to the next needs no thumb on Up. `foot`: the y its posts stand on (a ledge
+ * under a line over ground; over the white, how far down its posts show; default LINE.post under it). Checked (lineFaults)
+ */
+export interface LineRow { x0: number; x1: number; y: number; foot?: number }
+/** a taut line's numbers: its posts show this far down under it when it names no foot (px, 2.2 Pokey), and it is at least this long */
+export const LINE = { post: 200, min: 120 } as const;
+/** a laid taut line's faults (none: it may be played): long enough, inside the world, its foot under it */
+export function lineFaults(rows: ReadonlyArray<LineRow & { beat: string }>, world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  for (const r of rows) {
+    const at = `line in beat '${r.beat}' at x ${r.x0}..${r.x1}`;
+    if (!(r.x1 - r.x0 >= LINE.min)) out.push(`${at} is under ${LINE.min} px long`);
+    if (r.x0 < 0 || r.x1 > world.width || r.y < 0 || r.y > world.height) out.push(`${at} is outside the world`);
+    if (r.foot !== undefined && !(r.foot > r.y)) out.push(`${at}: its foot (${r.foot}) is not under it (${r.y})`);
+  }
+  return out;
+}
 /** a stretch of dark: sleeping glowworms (woken by a stop near them; `awake`: lit from the start) and a root's fixed lit patches */
 export interface Dark {
   x0: number; x1: number; floor: number; glows?: Array<{ x: number; y: number; awake?: boolean }>; patches?: Array<{ x: number; root: number; r: number }>;
@@ -177,6 +198,9 @@ export interface Beat {
   /** (`putBack`: stretches ahead of the ledge where a put-back to it is the level's INTENT, phraseCheck.ts: a hazard there in its phrase's
    *  reach is meant to send him back to it; anywhere else ahead in that reach a hazard is refused) */
   ledges?: Array<ListeningLedge & { putBack?: PutBack[] }>;
+  /** SOLDIERS' TAUT LINES (LineRow, ENG-44A P1): the ropes he hangs from and shimmies along over the white. A hanging line he swings on
+   *  is a liana with `line` (Beat.lianas, on the bar) */
+  lines?: LineRow[];
   /** roof-rail hunters, each on its rail (RailRow) */
   rails?: RailRow[];
   /** a painted BACKDROP stood in the world behind everything he touches (backdrop.ts): its kind (the 'grotto', the fall home's tall shaft),
@@ -406,6 +430,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
+  const lineRows: Array<LineRow & { beat: string }> = [];
   const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
   const letDowns: Array<NonNullable<GeneratedStage['letDowns']>[number] & { bi: number }> = [], flagBeat: Array<{ x: number; y: number; bi: number }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
@@ -422,6 +447,11 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       if (!r.bare) for (const end of [r.x0, r.x1]) platforms.push({ id: pid++, x: end - CAP.w / 2, y: rope.y - CAP.over, width: CAP.w, height: CAP.h, type: 'solid', style: 'fungus_shelf' } as Platform);
       // (petals hang where his paws pass: a reward for the roof road)
       for (let i = 0; i < (r.petals ?? 0); i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: Math.round(r.x0 + ((i + 1) * (r.x1 - r.x0)) / (r.petals! + 1)), y: rope.y + 56 });
+    }
+    for (const l of b.lines ?? []) {
+      const foot = l.foot ?? l.y + LINE.post;
+      ropes.push({ id: ropes.length + 1, x0: l.x0, x1: l.x1, y: l.y, g0: foot, g1: foot, required: true, look: 'line' });
+      lineRows.push({ ...l, beat: b.name });
     }
     for (const d of b.letDowns ?? []) {
       const R = (b.roots ?? []).find((r) => d.knot > r.x0 && d.knot < r.x1);
@@ -663,6 +693,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (Dot's shows: both ends on a floor, the landing in view, showFaults)
   const badShows = showFaults(shows, platforms);
   if (badShows.length) throw new Error(`direct level ${config.id}: ${badShows.join('; ')}`);
+  // (the soldiers' taut lines: long enough, in the world, lineFaults)
+  const badTaut = lineFaults(lineRows, { width: L.width, height: L.height });
+  if (badTaut.length) throw new Error(`direct level ${config.id}: ${badTaut.join('; ')}`);
   // (the gusts: each shown first by its chimes, on a floor, with a warn and a quiet spell, gustFaults)
   const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms).map((f) => `gust in beat '${g.beat}': ${f}`));
   if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);

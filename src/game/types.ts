@@ -471,6 +471,9 @@ export interface Vine {
   swaySpeed: number;
   swayPhase: number;
   vineType?: 'tree_climb' | 'swing_liana';
+  /** a SOLDIERS' HANGING LINE (World 4, 4-4; direct/lay.ts LianaRow.line): a swing liana drawn as a rope hung from a pulley. Its swing is a
+   *  liana's; a 'line' rope (Rope.look) is caught falling from it (engine.ts updateRope, lineHeld) */
+  line?: true;
   treeId?: number;
   isSwingingVine?: boolean;
   /** where its swing has it now (radians; the engine sets it every frame from the vines' clock: physics.ts vineAngle) */
@@ -526,8 +529,10 @@ export interface Rope {
   /** true when the stage cannot be finished without it (only ever in stages where everyone has the skill) */
   required: boolean;
   /** how it is drawn (only the drawing; it is the same rope to hang on): 'vine', a painted vine tied to the arms of two living trees
-   *  (World 1, where nothing is made: castArt.ts vineTile and drawTrunk); unset, World 2's twisted rope between posts (ropeArt.ts) */
-  look?: 'vine' | 'root';
+   *  (World 1, where nothing is made: castArt.ts vineTile and drawTrunk); unset, World 2's twisted rope between posts (ropeArt.ts);
+   *  'line', a SOLDIERS' LINE over the white (World 4, 4-4; direct/lay.ts Beat.lines): also how it holds him. Its end never lets him walk
+   *  off (there is no ledge under it), and it is caught falling when he last held a line (engine.ts updateRope, lineHeld) */
+  look?: 'vine' | 'root' | 'line';
   /** how fast he creeps along it (px/s; rope.ts ropeSpeed): unset is ROPE_SPEED (120), every rope laid before roots; a root under a cave
    *  roof creeps at ROOT_SPEED (85, Matt's B 'slower and tense', R-165.452). The hand-over-hand cycle is paced by distance (heroRope.ts),
    *  so it slows with it */
