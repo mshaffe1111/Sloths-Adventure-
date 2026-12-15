@@ -21,14 +21,11 @@ import { DotSay } from '../../src/game/dotSay.ts';
 import { stageList } from './stages.ts';
 import { findRoute, type Seg } from './route.ts';
 import { sampleRoute } from './beats.ts';
+import { phonePointer } from '../../src/game/phonePointer.ts';
 
-// (a phone: the lines in their touch words, lessons.ts lessonInputMode)
-try {
-  const w = globalThis as unknown as { window?: { matchMedia?: unknown } };
-  if (w.window) w.window.matchMedia = () => ({ matches: true });
-} catch {
-  /* no window */
-}
+// (a phone: the lines in their touch words, lessons.ts lessonInputMode; in Node every query says yes, as it always had; in a real page only
+// the pointer is set, phonePointer.ts, ENG-CARD)
+phonePointer(true);
 
 const MOVE_OF: Partial<Record<Seg['kind'], MoveId[]>> = {
   walk: ['run'], hop: ['jump'], jump: ['jump'], timedHop: ['jump'], bounce: ['bounce'], climb: ['grab', 'climb'], swing: ['grab', 'leap'], rope: ['grab'], glide: ['jump', 'glide'],

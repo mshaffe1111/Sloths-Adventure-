@@ -14,6 +14,7 @@
 //   npx tsx tools/engine/teachFirstScan.ts --check         the gate: exit 1 on any miss (CI, gates.yml 'rolled')
 // Its own test (planted reds: the teach moved past its first use, laid as a plain tip, not laid): tools/engine/teachFirstScan.test.ts.
 import '../../src/game/headlessDom.ts';
+import { phonePointer } from '../../src/game/phonePointer.ts';
 import { droppedOnTips } from './storyTipScan.ts';
 import type { StageHint } from '../../src/game/protoStage.ts';
 import type { FilledSocket, PlacedSection } from '../../src/game/gen2/types.ts';
@@ -175,12 +176,7 @@ async function main(): Promise<void> {
   const { laidAsks } = await import('../../src/game/gen2/pipeline.ts');
   const { coachWanted } = await import('../../src/game/touchCoach.ts');
   // (a phone, as the testers play: a coarse pointer, so a fresh 1-1 has its touch coach, coachWanted; dotPace.ts does the same)
-  try {
-    const w = globalThis as unknown as { window?: { matchMedia?: unknown } };
-    if (w.window) w.window.matchMedia = () => ({ matches: true });
-  } catch {
-    /* no window */
-  }
+  phonePointer(true);
   // (a stage id's place in the game, '5-7' -> 507, as the pipeline's stageOrder reads it)
   const stageOrder = (id: string) => { const [w, n] = id.split('-').map(Number); return (w || 0) * 100 + (n || 0); };
   const args = process.argv.slice(2);
