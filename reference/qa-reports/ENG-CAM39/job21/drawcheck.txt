@@ -1,0 +1,32 @@
+# drawcheck 1-1,1-4,2-7,3-1 (both ways) at 1c59a01d3e7c5a2315a1e37a22bff1cb0a9d589c, 12:18 PM ET
+      src/game/protoArt.ts:980 (drawBranchArt) 1.50/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+✓ 1-1 land
+  note shrunkOver2_5x 8.75 at spot 2 (x 21502) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.47/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.97/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:124 (drawSheet) 1.59/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/sheetBake.ts:125 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/w1NewArt.ts:87 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+✓ 1-4 land
+  note shrunkOver2_5x 9.25 at spot 0 (x 320) (reported; fails over 32)
+      src/game/protoArt.ts:980 (drawBranchArt) 2.23/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/sheetBake.ts:124 (drawSheet) 1.52/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 1.03/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.52/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/vineFieldArt.ts:411 (drawGateLock) 0.52/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+✓ 2-7 land
+  note shrunkOver2_5x 11.00 at spot 0 (x 280) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 2.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 1.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 3-1 land
+  note shrunkOver2_5x 10.00 at spot 1 (x 830) (reported; fails over 32)
+      src/game/protoArt.ts:980 (drawBranchArt) 6.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 8 of 8 asked (scenario x orientation)
+
+PASS (274 s; raw results in /tmp/drawcheck-XMUvce)
+EXIT 0
