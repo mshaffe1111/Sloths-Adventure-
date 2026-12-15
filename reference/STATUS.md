@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:13 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:14 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -222,3 +222,7 @@ Briefs: reference/handoffs/briefs-1215/.
 - 11:13 AM JOB 20 CLOSED, NO FAULT: ENG-CAM39's "drawn 150 px left" was its own measuring error (two frames); the lead LOOKED at the
   box-overlay still: the rock sits on its box (drawBoulder w4Play.ts:1129). No code changed. JOB 21 sent: sideways room above when a
   shelf over him is out of reach (t-eng-cam42up from c80536218, plan first, 2 h); lands after 4-2 ships.
+- 11:14 AM LANE LOOK 3. #88 NOT merged yet (Matt's tap). 4-1 page plays ENDED (REPORTED, logs b152829fb): 4-1 x4 (adult N up/side,
+  kid E up, middle E side) SHRINE 118-146 s, 0 lives lost, 0 rescues, 0 errors; the harness taps World 4's story cards now (harness
+  only). 1-1 page bot: 1 rescue at its opening climb, IDENTICAL on main a0fed2e2a: RULED the live game's own, named. CI 49576203929:
+  24 green, 0 red (REPORTED). DIRECT-42 now starts when ENG-WIND is accepted (~12:45), since ENG-ROUTE builds on.
