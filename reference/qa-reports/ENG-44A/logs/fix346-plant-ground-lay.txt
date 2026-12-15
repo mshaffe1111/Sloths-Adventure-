@@ -1,4 +1,4 @@
-# PLANT ground-lay on cc98fce66:  1 file changed, 1 insertion(+), 1 deletion(-), Tue Dec 15 15:54:45 EST 2026
+# PLANT ground-lay on 3d07379e7:  1 file changed, 1 insertion(+), 1 deletion(-), Tue Dec 15 16:04:17 EST 2026
 -      if (under.length) r[end === 'left' ? 'stand0' : 'stand1'] = Math.min(...under);
 +      void under;
 not ok 1 - a post standing on ground shows no painted mist puff above the grass line; a post over the white keeps its foot

@@ -1,4 +1,4 @@
-# RED: cc98fce66's lineArt.test.ts and stormRow.test.ts on 45394bc13 (the code before the lead's 3:46 PM fixes), Tue Dec 15 15:54:45 EST 2026
+# RED: 3d07379e7's lineArt.test.ts and stormRow.test.ts on 45394bc13 (the code before the lead's 3:46 PM fixes), Tue Dec 15 16:04:17 EST 2026
 ok 1 - every painting is an inventory row, its file in the build, sized against Pokey as it is drawn
 ok 2 - a soldiers' line lays its own painted rope and posts, a broken end its frayed end: no stand-in
 ok 3 - the hanging line, the hung deck and the storm draw their paintings; the engine draws no liana or platform look for them

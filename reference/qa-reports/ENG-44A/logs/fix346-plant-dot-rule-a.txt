@@ -1,0 +1,9 @@
+# PLANT dot-rule-a on 3d07379e7:  1 file changed, 1 insertion(+), 1 deletion(-), Tue Dec 15 16:04:23 EST 2026
+-        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z) && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
++        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z);
+ok 1 - Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+not ok 2 - a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+ok 3 - normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 4 - easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+# pass 3
+# fail 1

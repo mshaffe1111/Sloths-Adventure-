@@ -1,0 +1,7 @@
+# PLANT chime-frame on cc98fce66:  1 file changed, 1 insertion(+), 1 deletion(-), Tue Dec 15 15:54:48 EST 2026
+-  if (c.post && drawChimeOnPost(ctx, c as Chime & { post: 1 | -1 }, angle)) return;
++  if (false && drawChimeOnPost(ctx, c as Chime & { post: 1 | -1 }, angle)) return;
+not ok 1 - a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+not ok 2 - a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+# pass 0
+# fail 2
