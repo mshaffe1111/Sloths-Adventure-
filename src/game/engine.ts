@@ -7714,8 +7714,9 @@ export class GameEngine {
     // sideways, a woken glowworm sky: the view looks up at its roof (his feet kept well inside the view's foot), eased as the pull-out is
     if (this.skyLookPull > 0 && this.skyLookAt) this.camera.targetY = skyLook(this.camera.targetY, this.skyLookAt, p.y, vh, this.skyLookPull);
 
-    // the open shrine near him is kept in view with him, over a puzzle room's lean or any other aim (cameraFollow.ts EXIT_VIEW)
-    const ex = this.openExit();
+    // the open shrine near him is kept in view with him, over a puzzle room's lean or the plain look (cameraFollow.ts EXIT_VIEW); a piece's
+    // own frame or focus wins (the calmed bat of 3-81 kept in view by its frame was pushed out at its exit's edge: wantCamera.test.ts)
+    const ex = this.camFrame || this.camFocus ? null : this.openExit();
     if (ex) this.camera.targetX = exitViewX(this.camera.targetX, vw, p.x, ex.x);
 
     // Smooth damp camera
