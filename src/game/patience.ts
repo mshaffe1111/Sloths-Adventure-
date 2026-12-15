@@ -7,7 +7,9 @@
  *   frond  a curled fern frond unrolls into a little leafy bridge (4-1's exit): once unrolled it stays, so nothing is ever undone
  *   mist   the mist settles and the hidden ledges show while it is full (4-6): move and it rises, so the way must be remembered
  *   bud    a closed bud opens while he waits on it (4-3), and, open, its pad lifts him one storey (`rise`) while he keeps still: the same
- *          rule, so moving stops it where it is and it never sinks under him; at the top it stays. A bud that only opens (`rise` 0): the
+ *          rule, so moving stops it where it is and it never sinks under him. Left EMPTY, its pad settles back to its floor, its bloom
+ *          still open, so a second wait lifts him again (a pad that stayed up stranded one who walked back off its near end, the lead
+ *          12-15; the level check walks that back: patienceLocks). A bud that only opens (`rise` 0): the
  *          great bud at the exit (`exit`: the shrine stays shut until it is open, and Dot says why: `say`), Meeca's broad leaf (`say` is
  *          her note, read word for word as it opens)
  *
@@ -70,6 +72,14 @@ export const PATIENCE = {
   settle: 0.35,
   /** bud: how fast an open bud's pad lifts him while he keeps still (px/s) */
   lift: 60,
+  /**
+   * bud: how fast an EMPTY lifted pad settles back to its floor (px/s), once it has been empty `sinkAfter` s; never while he is on it or
+   * over it in a jump. Its bloom stays open, so a second wait lifts him again: a pad left at its top was a dead end for one who walked
+   * back off its near end (DIRECT-43, the lead's ruling 12-15). As fast as it lifted: it goes back the way it came, a storey in about
+   * 4 s, so one who stepped off below is not kept waiting long; far slower than a fall, so it reads as settling
+   */
+  sink: 60,
+  sinkAfter: 0.8,
 } as const;
 
 export interface PatienceState {
@@ -77,10 +87,12 @@ export interface PatienceState {
   level: number;
   /** seconds he has been still on the spot in a row */
   stillFor: number;
-  /** frond: it has unrolled (for good). bud: it is open and its pad is at the top (for good) */
+  /** frond: it has unrolled (for good). bud: it is open and its pad is at the top (while it stays there: an empty pad settles back) */
   done: boolean;
   /** bud: how far its pad has lifted (px, 0 .. rise) */
   lift: number;
+  /** bud: how long its lifted pad has been empty (s): it settles back once this passes PATIENCE.sinkAfter */
+  empty?: number;
 }
 
 export const newPatience = (): PatienceState => ({ level: 0, stillFor: 0, done: false, lift: 0 });
@@ -98,14 +110,23 @@ export function isStill(p: { vx: number; grounded: boolean }): boolean {
   return p.grounded && Math.abs(p.vx) < PATIENCE.still;
 }
 
-/** one frame: returns the new state (the old one is not changed). `shaded`: a spot that has grown shades this one, so it does not fill */
-export function stepPatience(s: PatienceSpot, st: PatienceState, here: boolean, still: boolean, dt: number, shaded = false): PatienceState {
-  if (st.done) return st;
+/**
+ * one frame: returns the new state (the old one is not changed). `shaded`: a spot that has grown shades this one, so it does not fill.
+ * `over`: he is on a bud's pad or over it in a jump (an empty lifted pad settles back to its floor; never under him). Unset: as `here`
+ */
+export function stepPatience(s: PatienceSpot, st: PatienceState, here: boolean, still: boolean, dt: number, shaded = false, over = here): PatienceState {
+  const rise = s.kind === 'bud' ? Math.max(0, s.rise ?? 0) : 0;
+  // (a bud whose pad lifts is never done for good: left empty, its pad settles back to its floor, and a second wait lifts him again)
+  if (st.done && !(rise > 0)) return st;
   const waiting = here && still && !shaded;
   const stillFor = waiting ? st.stillFor + dt : 0;
   let level = st.level;
   let lift = st.lift ?? 0;
-  const rise = s.kind === 'bud' ? Math.max(0, s.rise ?? 0) : 0;
+  let empty = 0;
+  if (rise > 0 && lift > 0 && !over) {
+    empty = (st.empty ?? 0) + dt;
+    if (empty > PATIENCE.sinkAfter) lift = Math.max(0, lift - dt * PATIENCE.sink);
+  }
   // (a bud opens first, then its pad lifts; time left over from the frame it opens goes on lifting)
   if (waiting && stillFor >= PATIENCE.settle) {
     const open = Math.min(1, level + dt / s.fill);
@@ -113,9 +134,9 @@ export function stepPatience(s: PatienceSpot, st: PatienceState, here: boolean, 
     level = open;
     if (s.kind === 'bud' && level >= 1 && rise > 0) lift = Math.min(rise, lift + (spare > 0 ? spare * s.fill : dt) * PATIENCE.lift);
   } else if (s.kind === 'mist' && !waiting) level = Math.max(0, level - dt * PATIENCE.ebb);
-  // (a frond or a bud that has started and is left just stops where it is: slow is not stopped)
+  // (a frond or a bud that has started and is left with him on it just stops where it is: slow is not stopped. An empty pad settles, above)
   const done = (s.kind === 'frond' && level >= 1) || (s.kind === 'bud' && level >= 1 && lift >= rise);
-  return { level, stillFor, done, lift };
+  return { level, stillFor, done, lift, ...(empty ? { empty } : {}) };
 }
 
 /** is spot `i` in shade (a full spot that shades it)? The states are the stage's, in its list's order */

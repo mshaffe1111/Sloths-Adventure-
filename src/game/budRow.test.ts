@@ -1,7 +1,8 @@
 /**
  * THE BUD (ENG-43A P2; patience.ts 'bud', w4Play.ts, direct/lay.ts Beat.patience; the bud toy direct/budHarness.ts, 4-30):
- *   - it opens while he stands still on its pad, then lifts him one storey while he keeps still; moving stops it where it is, it never
- *     sinks under him, and at the top it stays;
+ *   - it opens while he stands still on its pad, then lifts him one storey while he keeps still; moving on it stops it where it is, and
+ *     it never sinks under him or under a jump over it; left EMPTY it settles back to its floor (PATIENCE.sink, after PATIENCE.sinkAfter),
+ *     its bloom still open, and a second wait lifts him again (the lead's ruling 12-15: a pad that stayed up was a dead end);
  *   - in the REAL engine, both settings: the face is too tall for any jump; the bud lifts him level with the high floor; the shrine is held
  *     shut by the great bud (Dot says why, its own words), which opens while he stands before it, in under 4 s on Normal, and he is in;
  *   - the builder's check refuses a great bud with no words, a great bud that lifts, and one far from the shrine;
@@ -21,25 +22,35 @@ import { PATIENCE, newPatience, stepPatience, type PatienceSpot } from './patien
 import { DOUBLE_RISE } from './physics.ts';
 
 const bud: PatienceSpot = { kind: 'bud', x0: 100, x1: 220, y: 900, fill: 2, rise: 200, platformId: 9 };
-const run = (st = newPatience(), secs: number, here: boolean, still: boolean, shaded = false) => {
-  for (let i = 0; i < Math.round(secs * 30); i++) st = stepPatience(bud, st, here, still, 1 / 30, shaded);
+const run = (st = newPatience(), secs: number, here: boolean, still: boolean, shaded = false, over = here) => {
+  for (let i = 0; i < Math.round(secs * 30); i++) st = stepPatience(bud, st, here, still, 1 / 30, shaded, over);
   return st;
 };
 
-test('a bud opens while he waits, then lifts him; moving stops it where it is, it never sinks, and at the top it stays', () => {
+test('a bud opens while he waits, then lifts him; moving on it stops it; left empty it settles back to its floor, open, and lifts him again', () => {
   let st = run(newPatience(), PATIENCE.settle + bud.fill / 2, true, true);
   assert.ok(st.level > 0.4 && st.level < 0.6 && st.lift === 0, `half open, not lifting yet (${st.level}, ${st.lift})`);
   st = run(st, PATIENCE.settle + bud.fill / 2 + 1, true, true);
   assert.ok(st.level === 1 && st.lift > PATIENCE.lift && st.lift < (1.1 + PATIENCE.settle) * PATIENCE.lift, `open, lifting (${st.lift})`);
   const was = st.lift;
   st = run(st, 3, true, false);
-  assert.equal(st.lift, was, 'moving moved it');
-  st = run(st, 3, false, true);
-  assert.equal(st.lift, was, 'off it, it sank or rose');
+  assert.equal(st.lift, was, 'moving on it moved it');
+  st = run(st, 3, false, false, false, true);
+  assert.equal(st.lift, was, 'over it in a jump, it settled from under him');
+  // (empty: it waits PATIENCE.sinkAfter, then settles at PATIENCE.sink to its floor, its bloom still open)
+  st = run(st, PATIENCE.sinkAfter - 0.1, false, true);
+  assert.equal(st.lift, was, 'empty, it settled before its wait was over');
+  st = run(st, 1.1, false, true);
+  assert.ok(Math.abs(st.lift - (was - PATIENCE.sink)) <= PATIENCE.sink / 15, `empty, it settles at ${PATIENCE.sink} px/s (${was} -> ${st.lift})`);
+  st = run(st, was / PATIENCE.sink + 1, false, true);
+  assert.deepEqual([st.lift, st.level, st.done], [0, 1, false], 'back on its floor, its bloom open');
+  // (a second wait lifts him again, all the way; at the top with him on it, it stays; empty again, it settles)
   st = run(st, PATIENCE.settle + bud.rise! / PATIENCE.lift + 0.2, true, true);
-  assert.ok(st.done && st.lift === bud.rise, 'at the top');
-  st = run(st, 5, false, false);
-  assert.ok(st.done && st.lift === bud.rise, 'it stays at the top');
+  assert.ok(st.done && st.lift === bud.rise, `a second wait: at the top (${st.lift})`);
+  st = run(st, 5, true, false);
+  assert.ok(st.done && st.lift === bud.rise, 'with him on it, it stays at the top');
+  st = run(st, PATIENCE.sinkAfter + 1, false, false);
+  assert.ok(!st.done && st.lift < bud.rise, `empty again, it settles (${st.lift})`);
 });
 
 test('the builder\'s check: a great bud with no words, one that lifts, or one far from the shrine does not lay; nor a bud on no floor', () => {
@@ -94,16 +105,17 @@ for (const s of ['normal', 'easy'] as const) {
         let rose = 0;
         for (let i = 0; i < 8; i++) { const y0 = pad.y; r.frame({ left: true }); if (i >= 1) rose += y0 - pad.y; }
         assert.equal(rose, 0, 'it went on lifting while he moved');
-        // off it, down on the low floor: it stays where it stopped, never sinking
+        // off it, down on the low floor: left empty, it settles back to its floor (its bloom open), never while he was on it
         for (let i = 0; i < 60 && r.p.x > pad.x - 40; i++) r.frame({ left: true });
-        for (let i = 0; i < 40; i++) r.frame({});
+        for (let i = 0; i < 10; i++) r.frame({});
         assert.ok(r.p.grounded && Math.abs(r.p.y - T.low) < 2, 'off it, on the low floor');
-        const stopped = pad.y;
-        assert.ok(stopped < T.low - 40, 'it stopped part way up');
-        for (let i = 0; i < 60; i++) r.frame({});
-        assert.equal(pad.y, stopped, 'it sank or rose with nobody on it');
-        // he hops back on: it goes on up to the high floor
-        for (let i = 0; i < 60 && !(r.p.grounded && Math.abs(r.p.y - pad.y) < 2 && r.p.x > pad.x + 30); i++) r.frame({ ...(r.p.x < pad.x + 50 ? { right: true } : {}), ...(i === 0 ? { press: true, jump: true } : i < 8 ? { jump: true } : {}) });
+        assert.ok(pad.y < T.low - 40, `still up as he lands: it waits before it settles (${pad.y})`);
+        for (let i = 0; i < 30 * 10 && pad.y < T.low; i++) r.frame({});
+        assert.equal(pad.y, T.low, 'empty, it settled back to its floor');
+        assert.equal(r.e.w4!.spot(0).level, 1, 'its bloom stays open');
+        // he walks back on: a second wait lifts him all the way up to the high floor
+        for (let i = 0; i < 60 && !(r.p.grounded && Math.abs(r.p.y - pad.y) < 2 && r.p.x > pad.x + 30); i++) r.frame({ right: true });
+        for (let i = 0; i < 10; i++) r.frame({});
         assert.ok(r.p.grounded && Math.abs(r.p.y - pad.y) < 2, 'back on it');
         for (let i = 0; i < 30 * 12 && pad.y > T.high; i++) r.frame({});
         assert.equal(pad.y, T.high, 'it lifted him level with the high floor');

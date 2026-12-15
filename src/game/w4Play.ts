@@ -18,7 +18,7 @@ import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
-import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
+import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
 import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
@@ -148,6 +148,8 @@ export interface W4Host {
 }
 
 const FRUIT_BACK = 9;
+/** how far past a bud's pad's ends his middle still stands on it (px: about his half width) */
+const PAD_EDGE = 19;
 /** the mist bank: how thick it is (alpha) where it has not settled, the haze left where it has, and how softly its edges fade (px) */
 const MIST_THICK = 0.9;
 const MIST_HAZE = 0.12;
@@ -330,7 +332,9 @@ export class W4Play {
     spots.forEach((s, i) => {
       const was = this.patience[i];
       const here = onSpot(s, p.x, p.y, was);
-      const now = stepPatience(s, was, here, still, dt, shaded[i]);
+      // (a bud's pad: he is on it, or over it in a jump, so it never settles from under him; patience.ts PATIENCE.sink)
+      const over = here || (s.kind === 'bud' && p.x >= s.x0 - PAD_EDGE && p.x <= s.x1 + PAD_EDGE && p.y <= spotY(s, was) + PATIENCE.reach);
+      const now = stepPatience(s, was, here, still, dt, shaded[i], over);
       this.patience[i] = now;
       if (s.kind === 'frond' && now.done && !was.done) {
         const pl = h.platforms.find((q) => q.id === s.platformId);
@@ -342,7 +346,7 @@ export class W4Play {
         const pad = s.platformId !== undefined ? h.platforms.find((q) => q.id === s.platformId) : undefined;
         const y = spotY(s, now);
         if (pad && pad.y !== y) {
-          const onPad = p.grounded && Math.abs(p.y - pad.y) < 2 && p.x >= pad.x - 19 && p.x <= pad.x + pad.width + 19;
+          const onPad = p.grounded && Math.abs(p.y - pad.y) < 2 && p.x >= pad.x - PAD_EDGE && p.x <= pad.x + pad.width + PAD_EDGE;
           if (onPad) p.y += y - pad.y;
           pad.y = y;
         }
