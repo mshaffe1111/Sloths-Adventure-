@@ -1,0 +1,476 @@
+# w4RealReach.test.ts, 4-3, REAL_REACH_SEEDS=16, at b82a7ba4413f272ba15cb7c3ff1b1fde5ece60bf (MOMENTS), started 3:13 PM ET
+TAP version 13
+# Subtest: 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 1 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 241047.018721
+  type: 'test'
+  location: '/tmp/claude-0/s/666852615356/scratchpad/wt-41/src/game/w4RealReach.test.ts:26:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 186: the shrine is never reached',
+    +   'seed 186: flower #107 at (28303, 1967) is never picked up',
+    +   'seed 186: flower #108 at (28660, 1967) is never picked up',
+    +   'seed 186: flower #109 at (28919, 1967) is never picked up',
+    +   'seed 186: flower #110 at (29118, 1874) is never picked up',
+    +   'seed 186: flower #111 at (29356, 1781) is never picked up',
+    +   'seed 186: flower #112 at (29555, 1781) is never picked up',
+    +   'seed 186: flower #113 at (29819, 1781) is never picked up',
+    +   'seed 186: flower #114 at (30009, 1692) is never picked up',
+    +   'seed 186: flower #115 at (30228, 1603) is never picked up',
+    +   'seed 186: flower #116 at (30551, 1519) is never picked up',
+    +   'seed 186: flower #117 at (31131, 1432) is never picked up',
+    +   'seed 186: flower #118 at (31366, 1345) is never picked up',
+    +   'seed 186: flower #119 at (31990, 1215) is never picked up',
+    +   'seed 186: flower #120 at (32210, 1085) is never picked up',
+    +   'seed 186: flower #121 at (32380, 955) is never picked up',
+    +   'seed 186: flower #122 at (32710, 825) is never picked up',
+    +   'seed 186: flower #123 at (32930, 695) is never picked up',
+    +   'seed 186: flower #124 at (33276, 471) is never picked up',
+    +   'seed 186: flower #125 at (33800, 386) is never picked up',
+    +   'seed 186: flower #126 at (34162, 386) is never picked up',
+    +   'seed 186: flower #127 at (34276, 386) is never picked up',
+    +   'seed 186: heart #135 at (30810, 1493) is never picked up',
+    +   'seed 186: stranded at p1.0 (x 20..296, y 9819)',
+    +   'seed 186: stranded at p2.1 (x 308..512, y 9728)',
+    +   'seed 186: stranded at p3.2 (x 524..728, y 9637)',
+    +   'seed 186: stranded at p4.3 (x 740..1327, y 9546)',
+    +   'seed 186: stranded at v1',
+    +   'seed 186: stranded at p5.4 (x 1343..1645, y 9237)',
+    +   'seed 186: stranded at p8.5 (x 1660..2684, y 9147)',
+    +   'seed 186: stranded at p8.6 (x 1654..2698, y 9147)',
+    +   'seed 186: stranded at v2',
+    +   'seed 186: stranded at p6.7 (x 2301..2414, y 8556)',
+    +   'seed 186: stranded at p6.8 (x 2548..2713, y 8556)',
+    +   'seed 186: stranded at p7.9 (x 2424..2536, y 8468)',
+    +   'seed 186: stranded at p11.10 (x 3400..3454, y 8757)',
+    +   'seed 186: stranded at p12.11 (x 3492..3570, y 8627)',
+    +   'seed 186: stranded at p13.12 (x 3585..4589, y 8537)',
+    +   'seed 186: stranded at p14.13 (x 4601..4798, y 8443)',
+    +   'seed 186: stranded at p15.14 (x 4810..5289, y 8349)',
+    +   'seed 186: stranded at p16.15 (x 5301..5511, y 8255)',
+    +   'seed 186: stranded at p17.16 (x 5523..5733, y 8161)',
+    +   'seed 186: stranded at p18.17 (x 5745..6267, y 8067)',
+    +   'seed 186: stranded at p19.18 (x 6279..6493, y 7974)',
+    +   'seed 186: stranded at p20.19 (x 6505..7185, y 7881)',
+    +   'seed 186: stranded at p28.20 (x 7200..8431, y 7785)',
+    +   'seed 186: stranded at p21.21 (x 7818..8000, y 7685)',
+    +   'seed 186: stranded at p22.22 (x 8017..8199, y 7586)',
+    +   'seed 186: stranded at p23.23 (x 7818..8000, y 7486)',
+    +   'seed 186: stranded at p24.24 (x 8017..8199, y 7386)',
+    +   'seed 186: stranded at p26.25 (x 7818..8106, y 7187)',
+    +   'seed 186: stranded at p25.26 (x 7815..7997, y 7287)',
+    +   'seed 186: stranded at p27.27 (x 8114..8232, y 7099)',
+    +   'seed 186: stranded at p26.28 (x 8240..8445, y 7187)',
+    +   'seed 186: stranded at p31.29 (x 9084..9192, y 7395)',
+    +   'seed 186: stranded at p32.30 (x 9230..9310, y 7265)',
+    +   'seed 186: stranded at p37.31 (x 9322..10525, y 7173)',
+    +   'seed 186: stranded at p34.32 (x 10343..10525, y 7023)',
+    +   'seed 186: stranded at p37.33 (x 9319..10539, y 7173)',
+    +   'seed 186: stranded at p33.34 (x 9962..10430, y 6883)',
+    +   'seed 186: stranded at v3',
+    +   'seed 186: stranded at p35.35 (x 9993..10199, y 6573)',
+    +   'seed 186: stranded at p36.36 (x 10215..10323, y 6485)',
+    +   'seed 186: stranded at p35.37 (x 10333..10546, y 6573)',
+    +   'seed 186: stranded at p8.38 (x 1658..2794, y 9147)',
+    +   'seed 186: stranded at p6.39 (x 2294..2588, y 8556)',
+    +   'seed 186: stranded at p6.40 (x 2300..2712, y 8556)',
+    +   'seed 186: stranded at p7.41 (x 2480..2480, y 8468)',
+    +   'seed 186: stranded at p28.42 (x 7199..8532, y 7785)',
+    +   'seed 186: stranded at p21.43 (x 7818..8000, y 7685)',
+    +   'seed 186: stranded at p22.44 (x 8017..8199, y 7586)',
+    +   'seed 186: stranded at p23.45 (x 7818..8000, y 7486)',
+    +   'seed 186: stranded at p24.46 (x 8017..8199, y 7386)',
+    +   'seed 186: stranded at p26.47 (x 7816..8326, y 7187)',
+    +   'seed 186: stranded at p25.48 (x 7815..7997, y 7287)',
+    +   'seed 186: stranded at p27.49 (x 8173..8173, y 7099)',
+    +   'seed 186: stranded at p26.50 (x 7818..8452, y 7187)',
+    +   'seed 186: stranded at p37.51 (x 9326..10635, y 7173)',
+    +   'seed 186: stranded at p34.52 (x 10343..10525, y 7023)',
+    +   'seed 186: stranded at p33.53 (x 9958..10426, y 6883)',
+    +   'seed 186: stranded at p35.54 (x 9986..10429, y 6573)',
+    +   'seed 186: stranded at p36.55 (x 10269..10269, y 6485)',
+    +   'seed 186: stranded at p35.56 (x 9989..10549, y 6573)',
+    +   'seed 186: stranded at p9.57 (x 2804..3014, y 9017)',
+    +   'seed 186: stranded at p7.58 (x 2599..2707, y 8468)',
+    +   'seed 186: stranded at p10.59 (x 3030..3234, y 8887)',
+    +   'seed 186: stranded at p11.60 (x 3244..3454, y 8757)',
+    +   'seed 186: stranded at p29.61 (x 8542..8752, y 7655)',
+    +   'seed 186: stranded at p30.62 (x 8765..8972, y 7525)',
+    +   'seed 186: stranded at p27.63 (x 8334..8452, y 7099)',
+    +   'seed 186: stranded at p31.64 (x 8982..9192, y 7395)',
+    +   'seed 186: stranded at p38.65 (x 10645..10855, y 7043)',
+    +   'seed 186: stranded at p39.66 (x 10871..11075, y 6913)',
+    +   'seed 186: stranded at p36.67 (x 10443..10551, y 6485)',
+    +   'seed 186: stranded at p40.68 (x 11084..11295, y 6783)',
+    +   'seed 186: stranded at p41.69 (x 11305..11411, y 6653)',
+    +   'seed 186: stranded at p42.70 (x 11423..12469, y 6560)',
+    +   'seed 186: stranded at p43.71 (x 12481..12683, y 6468)',
+    +   'seed 186: stranded at p44.72 (x 12695..12897, y 6376)',
+    +   'seed 186: stranded at p45.73 (x 12909..13225, y 6284)',
+    +   'seed 186: stranded at p46.74 (x 13236..13989, y 6198)',
+    +   'seed 186: stranded at p47.75 (x 13999..14016, y 6068)',
+    +   'seed 186: stranded at p47.76 (x 13998..14052, y 6068)',
+    +   'seed 186: stranded at p48.77 (x 14220..14232, y 5938)',
+    +   'seed 186: stranded at p47.78 (x 14005..14087, y 6068)',
+    +   'seed 186: stranded at p48.79 (x 14224..14250, y 5938)',
+    +   'seed 186: stranded at p47.80 (x 13999..14182, y 6068)',
+    +   'seed 186: stranded at p48.81 (x 14223..14287, y 5938)',
+    +   'seed 186: stranded at p49.82 (x 14440..14749, y 5808)',
+    +   'seed 186: stranded at p48.83 (x 14219..14301, y 5938)',
+    +   'seed 186: stranded at p48.84 (x 14219..14329, y 5938)',
+    +   'seed 186: stranded at p48.85 (x 14218..14356, y 5938)',
+    +   'seed 186: stranded at p48.86 (x 14224..14398, y 5938)',
+    +   'seed 186: stranded at p50.87 (x 14759..14776, y 5678)',
+    +   'seed 186: stranded at p48.88 (x 14218..14429, y 5938)',
+    +   'seed 186: stranded at p50.89 (x 14765..14810, y 5678)',
+    +   'seed 186: stranded at p51.90 (x 14982..14986, y 5548)',
+    +   'seed 186: stranded at p50.91 (x 14762..14844, y 5678)',
+    +   'seed 186: stranded at p51.92 (x 14981..15008, y 5548)',
+    +   'seed 186: stranded at p50.93 (x 14765..14875, y 5678)',
+    +   'seed 186: stranded at p50.94 (x 14760..14943, y 5678)',
+    +   'seed 186: stranded at p51.95 (x 14982..15037, y 5548)',
+    +   'seed 186: stranded at p51.96 (x 14978..15079, y 5548)',
+    +   'seed 186: stranded at p52.97 (x 15199..15311, y 5418)',
+    +   'seed 186: stranded at p53.98 (x 15323..16156, y 5327)',
+    +   'seed 186: stranded at p54.99 (x 16164..16373, y 5239)',
+    +   'seed 186: stranded at p55.100 (x 16381..16704, y 5151)',
+    +   'seed 186: stranded at p56.101 (x 16712..18110, y 5062)',
+    +   'seed 186: stranded at p57.102 (x 18120..18137, y 4932)',
+    +   'seed 186: stranded at p58.103 (x 18341..18353, y 4802)',
+    +   'seed 186: stranded at p59.104 (x 18561..18870, y 4672)',
+    +   'seed 186: stranded at p60.105 (x 18880..18897, y 4542)',
+    +   'seed 186: stranded at p61.106 (x 19103..19107, y 4412)',
+    +   'seed 186: stranded at p61.107 (x 19099..19310, y 4412)',
+    +   'seed 186: stranded at p62.108 (x 19319..19828, y 4282)',
+    +   'seed 186: stranded at v4',
+    +   'seed 186: stranded at p51.109 (x 14980..15224, y 5548)',
+    +   'seed 186: stranded at p57.110 (x 18118..18163, y 4932)',
+    +   'seed 186: stranded at p57.111 (x 18125..18197, y 4932)',
+    +   'seed 186: stranded at p57.112 (x 18120..18304, y 4932)',
+    +   'seed 186: stranded at p58.113 (x 18340..18385, y 4802)',
+    +   'seed 186: stranded at p58.114 (x 18345..18519, y 4802)',
+    +   'seed 186: stranded at p60.115 (x 18878..18923, y 4542)',
+    +   'seed 186: stranded at p58.116 (x 18339..18550, y 4802)',
+    +   'seed 186: stranded at p60.117 (x 18884..18957, y 4542)',
+    +   'seed 186: stranded at p60.118 (x 18882..19066, y 4542)',
+    +   'seed 186: stranded at p63.119 (x 19844..20139, y 3957)',
+    +   'seed 186: stranded at p64.120 (x 20151..20969, y 3864)',
+    +   'seed 186: stranded at p65.121 (x 20981..21196, y 3772)',
+    +   'seed 186: stranded at p66.122 (x 21208..21545, y 3680)',
+    +   'seed 186: stranded at p70.123 (x 21556..22821, y 3594)',
+    +   'seed 186: stranded at p68.124 (x 22559..22741, y 3444)',
+    +   'seed 186: stranded at p67.125 (x 22199..22648, y 3304)',
+    +   'seed 186: stranded at v5',
+    +   'seed 186: stranded at p69.126 (x 22230..22726, y 3044)',
+    +   'seed 186: stranded at p71.127 (x 22835..22944, y 3044)',
+    +   'seed 186: stranded at p72.128 (x 22953..24273, y 2958)',
+    +   'seed 186: stranded at p73.129 (x 24281..24491, y 2870)',
+    +   'seed 186: stranded at p74.130 (x 24501..24709, y 2782)',
+    +   'seed 186: stranded at p75.131 (x 24719..25049, y 2694)',
+    +   'seed 186: stranded at p76.132 (x 25057..25814, y 2607)',
+    +   'seed 186: stranded at p77.133 (x 25824..25841, y 2477)',
+    +   'seed 186: stranded at p77.134 (x 25823..25877, y 2477)',
+    +   'seed 186: stranded at p78.135 (x 26045..26057, y 2347)',
+    +   'seed 186: stranded at p77.136 (x 25830..25912, y 2477)',
+    +   'seed 186: stranded at p78.137 (x 26049..26075, y 2347)',
+    +   'seed 186: stranded at p77.138 (x 25824..26007, y 2477)',
+    +   'seed 186: stranded at p78.139 (x 26048..26112, y 2347)',
+    +   'seed 186: stranded at p79.140 (x 26265..26274, y 2217)',
+    +   'seed 186: stranded at p78.141 (x 26043..26254, y 2347)',
+    +   'seed 186: stranded at p79.142 (x 26262..26344, y 2217)',
+    +   'seed 186: stranded at p77.143 (x 25823..26034, y 2477)',
+    +   'seed 186: stranded at p79.144 (x 26263..26354, y 2217)',
+    +   'seed 186: stranded at p79.145 (x 26270..26379, y 2217)',
+    +   'seed 186: stranded at p79.146 (x 26268..26405, y 2217)',
+    +   'seed 186: stranded at p80.147 (x 26487..26490, y 2087)',
+    +   'seed 186: stranded at p79.148 (x 26263..26474, y 2217)',
+    +   'seed 186: stranded at p80.149 (x 26485..26530, y 2087)',
+    +   'seed 186: stranded at p80.150 (x 26487..26551, y 2087)',
+    +   'seed 186: stranded at p80.151 (x 26483..26611, y 2087)',
+    +   'seed 186: stranded at p80.152 (x 26484..26621, y 2087)',
+    +   'seed 186: stranded at p80.153 (x 26487..26633, y 2087)',
+    +   'seed 186: stranded at p81.154 (x 26703..26849, y 2019)',
+    +   'seed 186: stranded at p82.155 (x 26855..26983, y 2019)',
+    +   'seed 186: stranded at p80.156 (x 26483..26729, y 2087)',
+    +   'seed 186: stranded at v6',
+    +   'seed 186: stranded at p83.157 (x 26992..27102, y 1931)',
+    +   'seed 186: stranded at p82.158 (x 27117..27308, y 2019)',
+    +   'seed 186: stranded at p84.159 (x 26872..27285, y 2607)',
+    +   'seed 186: stranded at p87.160 (x 27966..28055, y 2217)',
+    +   'seed 186: stranded at p87.161 (x 27846..27864, y 2217)',
+    +   'seed 186: stranded at p87.162 (x 27858..27876, y 2217)',
+    +   'seed 186: stranded at p87.163 (x 27859..27896, y 2217)',
+    +   'seed 186: stranded at p87.164 (x 27855..27930, y 2217)',
+    +   'seed 186: stranded at p86.165 (x 27630..27649, y 2347)',
+    +   'seed 186: stranded at p86.166 (x 27625..27663, y 2347)',
+    +   'seed 186: stranded at p85.167 (x 27404..27404, y 2477)',
+    +   'seed 186: stranded at p85.168 (x 27417..27417, y 2477)',
+    +   'seed 186: stranded at p25.169 (x 7820..8003, y 7287)',
+    +   'seed 186: stranded at p84.170 (x 26872..27299, y 2607)',
+    +   'seed 186: stranded at p85.171 (x 27404..27441, y 2477)',
+    +   'seed 186: stranded at p85.172 (x 27412..27450, y 2477)',
+    +   'seed 186: stranded at p85.173 (x 27419..27457, y 2477)',
+    +   'seed 186: the level check reaches platform 88 (x 28074..28199, y 2087), the engine never does',
+    +   'seed 186: the level check reaches platform 89 (x 28199..28999, y 2001), the engine never does',
+    +   'seed 186: the level check reaches platform 90 (x 28999..29237, y 1908), the engine never does',
+    +   'seed 186: the level check reaches platform 91 (x 29237..29899, y 1815), the engine never does',
+    +   'seed 186: the level check reaches platform 92 (x 29899..30118, y 1726), the engine never does',
+    +   'seed 186: the level check reaches platform 93 (x 30118..30451, y 1637), the engine never does',
+    +   'seed 186: the level check reaches platform 94 (x 30451..31014, y 1553), the engine never does',
+    +   'seed 186: the level check reaches platform 95 (x 31014..31249, y 1466), the engine never does',
+    +   'seed 186: the level check reaches platform 96 (x 31249..31880, y 1379), the engine never does',
+    +   'seed 186: the level check reaches platform 97 (x 31880..32100, y 1249), the engine never does',
+    +   'seed 186: the level check reaches platform 98 (x 32100..32320, y 1119), the engine never does',
+    +   'seed 186: the level check reaches platform 99 (x 32320..32600, y 989), the engine never does',
+    +   'seed 186: the level check reaches platform 100 (x 32600..32820, y 859), the engine never does',
+    +   'seed 186: the level check reaches platform 101 (x 32820..33040, y 729), the engine never does',
+    +   'seed 186: the level check reaches platform 102 (x 33040..33175, y 599), the engine never does',
+    +   'seed 186: the level check reaches platform 103 (x 33175..33697, y 505), the engine never does',
+    +   'seed 186: the level check reaches platform 104 (x 33697..34356, y 420), the engine never does'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 186: the shrine is never reached'
+    1: 'seed 186: flower #107 at (28303, 1967) is never picked up'
+    2: 'seed 186: flower #108 at (28660, 1967) is never picked up'
+    3: 'seed 186: flower #109 at (28919, 1967) is never picked up'
+    4: 'seed 186: flower #110 at (29118, 1874) is never picked up'
+    5: 'seed 186: flower #111 at (29356, 1781) is never picked up'
+    6: 'seed 186: flower #112 at (29555, 1781) is never picked up'
+    7: 'seed 186: flower #113 at (29819, 1781) is never picked up'
+    8: 'seed 186: flower #114 at (30009, 1692) is never picked up'
+    9: 'seed 186: flower #115 at (30228, 1603) is never picked up'
+    10: 'seed 186: flower #116 at (30551, 1519) is never picked up'
+    11: 'seed 186: flower #117 at (31131, 1432) is never picked up'
+    12: 'seed 186: flower #118 at (31366, 1345) is never picked up'
+    13: 'seed 186: flower #119 at (31990, 1215) is never picked up'
+    14: 'seed 186: flower #120 at (32210, 1085) is never picked up'
+    15: 'seed 186: flower #121 at (32380, 955) is never picked up'
+    16: 'seed 186: flower #122 at (32710, 825) is never picked up'
+    17: 'seed 186: flower #123 at (32930, 695) is never picked up'
+    18: 'seed 186: flower #124 at (33276, 471) is never picked up'
+    19: 'seed 186: flower #125 at (33800, 386) is never picked up'
+    20: 'seed 186: flower #126 at (34162, 386) is never picked up'
+    21: 'seed 186: flower #127 at (34276, 386) is never picked up'
+    22: 'seed 186: heart #135 at (30810, 1493) is never picked up'
+    23: 'seed 186: stranded at p1.0 (x 20..296, y 9819)'
+    24: 'seed 186: stranded at p2.1 (x 308..512, y 9728)'
+    25: 'seed 186: stranded at p3.2 (x 524..728, y 9637)'
+    26: 'seed 186: stranded at p4.3 (x 740..1327, y 9546)'
+    27: 'seed 186: stranded at v1'
+    28: 'seed 186: stranded at p5.4 (x 1343..1645, y 9237)'
+    29: 'seed 186: stranded at p8.5 (x 1660..2684, y 9147)'
+    30: 'seed 186: stranded at p8.6 (x 1654..2698, y 9147)'
+    31: 'seed 186: stranded at v2'
+    32: 'seed 186: stranded at p6.7 (x 2301..2414, y 8556)'
+    33: 'seed 186: stranded at p6.8 (x 2548..2713, y 8556)'
+    34: 'seed 186: stranded at p7.9 (x 2424..2536, y 8468)'
+    35: 'seed 186: stranded at p11.10 (x 3400..3454, y 8757)'
+    36: 'seed 186: stranded at p12.11 (x 3492..3570, y 8627)'
+    37: 'seed 186: stranded at p13.12 (x 3585..4589, y 8537)'
+    38: 'seed 186: stranded at p14.13 (x 4601..4798, y 8443)'
+    39: 'seed 186: stranded at p15.14 (x 4810..5289, y 8349)'
+    40: 'seed 186: stranded at p16.15 (x 5301..5511, y 8255)'
+    41: 'seed 186: stranded at p17.16 (x 5523..5733, y 8161)'
+    42: 'seed 186: stranded at p18.17 (x 5745..6267, y 8067)'
+    43: 'seed 186: stranded at p19.18 (x 6279..6493, y 7974)'
+    44: 'seed 186: stranded at p20.19 (x 6505..7185, y 7881)'
+    45: 'seed 186: stranded at p28.20 (x 7200..8431, y 7785)'
+    46: 'seed 186: stranded at p21.21 (x 7818..8000, y 7685)'
+    47: 'seed 186: stranded at p22.22 (x 8017..8199, y 7586)'
+    48: 'seed 186: stranded at p23.23 (x 7818..8000, y 7486)'
+    49: 'seed 186: stranded at p24.24 (x 8017..8199, y 7386)'
+    50: 'seed 186: stranded at p26.25 (x 7818..8106, y 7187)'
+    51: 'seed 186: stranded at p25.26 (x 7815..7997, y 7287)'
+    52: 'seed 186: stranded at p27.27 (x 8114..8232, y 7099)'
+    53: 'seed 186: stranded at p26.28 (x 8240..8445, y 7187)'
+    54: 'seed 186: stranded at p31.29 (x 9084..9192, y 7395)'
+    55: 'seed 186: stranded at p32.30 (x 9230..9310, y 7265)'
+    56: 'seed 186: stranded at p37.31 (x 9322..10525, y 7173)'
+    57: 'seed 186: stranded at p34.32 (x 10343..10525, y 7023)'
+    58: 'seed 186: stranded at p37.33 (x 9319..10539, y 7173)'
+    59: 'seed 186: stranded at p33.34 (x 9962..10430, y 6883)'
+    60: 'seed 186: stranded at v3'
+    61: 'seed 186: stranded at p35.35 (x 9993..10199, y 6573)'
+    62: 'seed 186: stranded at p36.36 (x 10215..10323, y 6485)'
+    63: 'seed 186: stranded at p35.37 (x 10333..10546, y 6573)'
+    64: 'seed 186: stranded at p8.38 (x 1658..2794, y 9147)'
+    65: 'seed 186: stranded at p6.39 (x 2294..2588, y 8556)'
+    66: 'seed 186: stranded at p6.40 (x 2300..2712, y 8556)'
+    67: 'seed 186: stranded at p7.41 (x 2480..2480, y 8468)'
+    68: 'seed 186: stranded at p28.42 (x 7199..8532, y 7785)'
+    69: 'seed 186: stranded at p21.43 (x 7818..8000, y 7685)'
+    70: 'seed 186: stranded at p22.44 (x 8017..8199, y 7586)'
+    71: 'seed 186: stranded at p23.45 (x 7818..8000, y 7486)'
+    72: 'seed 186: stranded at p24.46 (x 8017..8199, y 7386)'
+    73: 'seed 186: stranded at p26.47 (x 7816..8326, y 7187)'
+    74: 'seed 186: stranded at p25.48 (x 7815..7997, y 7287)'
+    75: 'seed 186: stranded at p27.49 (x 8173..8173, y 7099)'
+    76: 'seed 186: stranded at p26.50 (x 7818..8452, y 7187)'
+    77: 'seed 186: stranded at p37.51 (x 9326..10635, y 7173)'
+    78: 'seed 186: stranded at p34.52 (x 10343..10525, y 7023)'
+    79: 'seed 186: stranded at p33.53 (x 9958..10426, y 6883)'
+    80: 'seed 186: stranded at p35.54 (x 9986..10429, y 6573)'
+    81: 'seed 186: stranded at p36.55 (x 10269..10269, y 6485)'
+    82: 'seed 186: stranded at p35.56 (x 9989..10549, y 6573)'
+    83: 'seed 186: stranded at p9.57 (x 2804..3014, y 9017)'
+    84: 'seed 186: stranded at p7.58 (x 2599..2707, y 8468)'
+    85: 'seed 186: stranded at p10.59 (x 3030..3234, y 8887)'
+    86: 'seed 186: stranded at p11.60 (x 3244..3454, y 8757)'
+    87: 'seed 186: stranded at p29.61 (x 8542..8752, y 7655)'
+    88: 'seed 186: stranded at p30.62 (x 8765..8972, y 7525)'
+    89: 'seed 186: stranded at p27.63 (x 8334..8452, y 7099)'
+    90: 'seed 186: stranded at p31.64 (x 8982..9192, y 7395)'
+    91: 'seed 186: stranded at p38.65 (x 10645..10855, y 7043)'
+    92: 'seed 186: stranded at p39.66 (x 10871..11075, y 6913)'
+    93: 'seed 186: stranded at p36.67 (x 10443..10551, y 6485)'
+    94: 'seed 186: stranded at p40.68 (x 11084..11295, y 6783)'
+    95: 'seed 186: stranded at p41.69 (x 11305..11411, y 6653)'
+    96: 'seed 186: stranded at p42.70 (x 11423..12469, y 6560)'
+    97: 'seed 186: stranded at p43.71 (x 12481..12683, y 6468)'
+    98: 'seed 186: stranded at p44.72 (x 12695..12897, y 6376)'
+    99: 'seed 186: stranded at p45.73 (x 12909..13225, y 6284)'
+    100: 'seed 186: stranded at p46.74 (x 13236..13989, y 6198)'
+    101: 'seed 186: stranded at p47.75 (x 13999..14016, y 6068)'
+    102: 'seed 186: stranded at p47.76 (x 13998..14052, y 6068)'
+    103: 'seed 186: stranded at p48.77 (x 14220..14232, y 5938)'
+    104: 'seed 186: stranded at p47.78 (x 14005..14087, y 6068)'
+    105: 'seed 186: stranded at p48.79 (x 14224..14250, y 5938)'
+    106: 'seed 186: stranded at p47.80 (x 13999..14182, y 6068)'
+    107: 'seed 186: stranded at p48.81 (x 14223..14287, y 5938)'
+    108: 'seed 186: stranded at p49.82 (x 14440..14749, y 5808)'
+    109: 'seed 186: stranded at p48.83 (x 14219..14301, y 5938)'
+    110: 'seed 186: stranded at p48.84 (x 14219..14329, y 5938)'
+    111: 'seed 186: stranded at p48.85 (x 14218..14356, y 5938)'
+    112: 'seed 186: stranded at p48.86 (x 14224..14398, y 5938)'
+    113: 'seed 186: stranded at p50.87 (x 14759..14776, y 5678)'
+    114: 'seed 186: stranded at p48.88 (x 14218..14429, y 5938)'
+    115: 'seed 186: stranded at p50.89 (x 14765..14810, y 5678)'
+    116: 'seed 186: stranded at p51.90 (x 14982..14986, y 5548)'
+    117: 'seed 186: stranded at p50.91 (x 14762..14844, y 5678)'
+    118: 'seed 186: stranded at p51.92 (x 14981..15008, y 5548)'
+    119: 'seed 186: stranded at p50.93 (x 14765..14875, y 5678)'
+    120: 'seed 186: stranded at p50.94 (x 14760..14943, y 5678)'
+    121: 'seed 186: stranded at p51.95 (x 14982..15037, y 5548)'
+    122: 'seed 186: stranded at p51.96 (x 14978..15079, y 5548)'
+    123: 'seed 186: stranded at p52.97 (x 15199..15311, y 5418)'
+    124: 'seed 186: stranded at p53.98 (x 15323..16156, y 5327)'
+    125: 'seed 186: stranded at p54.99 (x 16164..16373, y 5239)'
+    126: 'seed 186: stranded at p55.100 (x 16381..16704, y 5151)'
+    127: 'seed 186: stranded at p56.101 (x 16712..18110, y 5062)'
+    128: 'seed 186: stranded at p57.102 (x 18120..18137, y 4932)'
+    129: 'seed 186: stranded at p58.103 (x 18341..18353, y 4802)'
+    130: 'seed 186: stranded at p59.104 (x 18561..18870, y 4672)'
+    131: 'seed 186: stranded at p60.105 (x 18880..18897, y 4542)'
+    132: 'seed 186: stranded at p61.106 (x 19103..19107, y 4412)'
+    133: 'seed 186: stranded at p61.107 (x 19099..19310, y 4412)'
+    134: 'seed 186: stranded at p62.108 (x 19319..19828, y 4282)'
+    135: 'seed 186: stranded at v4'
+    136: 'seed 186: stranded at p51.109 (x 14980..15224, y 5548)'
+    137: 'seed 186: stranded at p57.110 (x 18118..18163, y 4932)'
+    138: 'seed 186: stranded at p57.111 (x 18125..18197, y 4932)'
+    139: 'seed 186: stranded at p57.112 (x 18120..18304, y 4932)'
+    140: 'seed 186: stranded at p58.113 (x 18340..18385, y 4802)'
+    141: 'seed 186: stranded at p58.114 (x 18345..18519, y 4802)'
+    142: 'seed 186: stranded at p60.115 (x 18878..18923, y 4542)'
+    143: 'seed 186: stranded at p58.116 (x 18339..18550, y 4802)'
+    144: 'seed 186: stranded at p60.117 (x 18884..18957, y 4542)'
+    145: 'seed 186: stranded at p60.118 (x 18882..19066, y 4542)'
+    146: 'seed 186: stranded at p63.119 (x 19844..20139, y 3957)'
+    147: 'seed 186: stranded at p64.120 (x 20151..20969, y 3864)'
+    148: 'seed 186: stranded at p65.121 (x 20981..21196, y 3772)'
+    149: 'seed 186: stranded at p66.122 (x 21208..21545, y 3680)'
+    150: 'seed 186: stranded at p70.123 (x 21556..22821, y 3594)'
+    151: 'seed 186: stranded at p68.124 (x 22559..22741, y 3444)'
+    152: 'seed 186: stranded at p67.125 (x 22199..22648, y 3304)'
+    153: 'seed 186: stranded at v5'
+    154: 'seed 186: stranded at p69.126 (x 22230..22726, y 3044)'
+    155: 'seed 186: stranded at p71.127 (x 22835..22944, y 3044)'
+    156: 'seed 186: stranded at p72.128 (x 22953..24273, y 2958)'
+    157: 'seed 186: stranded at p73.129 (x 24281..24491, y 2870)'
+    158: 'seed 186: stranded at p74.130 (x 24501..24709, y 2782)'
+    159: 'seed 186: stranded at p75.131 (x 24719..25049, y 2694)'
+    160: 'seed 186: stranded at p76.132 (x 25057..25814, y 2607)'
+    161: 'seed 186: stranded at p77.133 (x 25824..25841, y 2477)'
+    162: 'seed 186: stranded at p77.134 (x 25823..25877, y 2477)'
+    163: 'seed 186: stranded at p78.135 (x 26045..26057, y 2347)'
+    164: 'seed 186: stranded at p77.136 (x 25830..25912, y 2477)'
+    165: 'seed 186: stranded at p78.137 (x 26049..26075, y 2347)'
+    166: 'seed 186: stranded at p77.138 (x 25824..26007, y 2477)'
+    167: 'seed 186: stranded at p78.139 (x 26048..26112, y 2347)'
+    168: 'seed 186: stranded at p79.140 (x 26265..26274, y 2217)'
+    169: 'seed 186: stranded at p78.141 (x 26043..26254, y 2347)'
+    170: 'seed 186: stranded at p79.142 (x 26262..26344, y 2217)'
+    171: 'seed 186: stranded at p77.143 (x 25823..26034, y 2477)'
+    172: 'seed 186: stranded at p79.144 (x 26263..26354, y 2217)'
+    173: 'seed 186: stranded at p79.145 (x 26270..26379, y 2217)'
+    174: 'seed 186: stranded at p79.146 (x 26268..26405, y 2217)'
+    175: 'seed 186: stranded at p80.147 (x 26487..26490, y 2087)'
+    176: 'seed 186: stranded at p79.148 (x 26263..26474, y 2217)'
+    177: 'seed 186: stranded at p80.149 (x 26485..26530, y 2087)'
+    178: 'seed 186: stranded at p80.150 (x 26487..26551, y 2087)'
+    179: 'seed 186: stranded at p80.151 (x 26483..26611, y 2087)'
+    180: 'seed 186: stranded at p80.152 (x 26484..26621, y 2087)'
+    181: 'seed 186: stranded at p80.153 (x 26487..26633, y 2087)'
+    182: 'seed 186: stranded at p81.154 (x 26703..26849, y 2019)'
+    183: 'seed 186: stranded at p82.155 (x 26855..26983, y 2019)'
+    184: 'seed 186: stranded at p80.156 (x 26483..26729, y 2087)'
+    185: 'seed 186: stranded at v6'
+    186: 'seed 186: stranded at p83.157 (x 26992..27102, y 1931)'
+    187: 'seed 186: stranded at p82.158 (x 27117..27308, y 2019)'
+    188: 'seed 186: stranded at p84.159 (x 26872..27285, y 2607)'
+    189: 'seed 186: stranded at p87.160 (x 27966..28055, y 2217)'
+    190: 'seed 186: stranded at p87.161 (x 27846..27864, y 2217)'
+    191: 'seed 186: stranded at p87.162 (x 27858..27876, y 2217)'
+    192: 'seed 186: stranded at p87.163 (x 27859..27896, y 2217)'
+    193: 'seed 186: stranded at p87.164 (x 27855..27930, y 2217)'
+    194: 'seed 186: stranded at p86.165 (x 27630..27649, y 2347)'
+    195: 'seed 186: stranded at p86.166 (x 27625..27663, y 2347)'
+    196: 'seed 186: stranded at p85.167 (x 27404..27404, y 2477)'
+    197: 'seed 186: stranded at p85.168 (x 27417..27417, y 2477)'
+    198: 'seed 186: stranded at p25.169 (x 7820..8003, y 7287)'
+    199: 'seed 186: stranded at p84.170 (x 26872..27299, y 2607)'
+    200: 'seed 186: stranded at p85.171 (x 27404..27441, y 2477)'
+    201: 'seed 186: stranded at p85.172 (x 27412..27450, y 2477)'
+    202: 'seed 186: stranded at p85.173 (x 27419..27457, y 2477)'
+    203: 'seed 186: the level check reaches platform 88 (x 28074..28199, y 2087), the engine never does'
+    204: 'seed 186: the level check reaches platform 89 (x 28199..28999, y 2001), the engine never does'
+    205: 'seed 186: the level check reaches platform 90 (x 28999..29237, y 1908), the engine never does'
+    206: 'seed 186: the level check reaches platform 91 (x 29237..29899, y 1815), the engine never does'
+    207: 'seed 186: the level check reaches platform 92 (x 29899..30118, y 1726), the engine never does'
+    208: 'seed 186: the level check reaches platform 93 (x 30118..30451, y 1637), the engine never does'
+    209: 'seed 186: the level check reaches platform 94 (x 30451..31014, y 1553), the engine never does'
+    210: 'seed 186: the level check reaches platform 95 (x 31014..31249, y 1466), the engine never does'
+    211: 'seed 186: the level check reaches platform 96 (x 31249..31880, y 1379), the engine never does'
+    212: 'seed 186: the level check reaches platform 97 (x 31880..32100, y 1249), the engine never does'
+    213: 'seed 186: the level check reaches platform 98 (x 32100..32320, y 1119), the engine never does'
+    214: 'seed 186: the level check reaches platform 99 (x 32320..32600, y 989), the engine never does'
+    215: 'seed 186: the level check reaches platform 100 (x 32600..32820, y 859), the engine never does'
+    216: 'seed 186: the level check reaches platform 101 (x 32820..33040, y 729), the engine never does'
+    217: 'seed 186: the level check reaches platform 102 (x 33040..33175, y 599), the engine never does'
+    218: 'seed 186: the level check reaches platform 103 (x 33175..33697, y 505), the engine never does'
+    219: 'seed 186: the level check reaches platform 104 (x 33697..34356, y 420), the engine never does'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/666852615356/scratchpad/wt-41/src/game/w4RealReach.test.ts:46:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 242097.658084
+EXIT 1
