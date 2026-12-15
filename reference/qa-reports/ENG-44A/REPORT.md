@@ -41,6 +41,12 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
   'line' rope painted; pieces/linePiece.ts the hanging lines ('world') and the storm ('under'); pieces/hungPiece.ts the deck; engine.ts
   leaves line vines out of drawnVines and swingVines; types.ts Platform.art 'deck'; direct/lay.ts DirectLayout.sky. Catalog: 12 rows
   w4-44#* in reference/art/CATALOG-MASTER.csv (part ENG-44A), `python3 tools/art/catalog_master.py --emit` (w4.json 8, cast.json 4).
+- **The mist and the sky.** lineArt.ts MIST_SINK 95 and postFoot (the band's picture is clear at its top, 30% cloud 95 world px down,
+  measured): lay.ts (line ~799) lifts a mist band's top to a post's painted foot less MIST_SINK, so a post sinks into cloud (the lead's
+  ruling: band top <= post foot + 4, asserted in lineArt.test.ts). OPTION A, its own commit 45394bc13 (awaiting the lead's word; revert
+  that one commit if B or C): over a hung deck the band's top stays HUNG.clear 40 px under the deck, so a rest is never in cloud.
+  engine.ts (line ~8628): a stage with its own sky draws none of the world's strips under it (drawcheck: the storm drawn over them
+  breached drawImageScreens 7.5 on 4-71/4-73/4-74 land at 87216ca45; fixed at d6206d07e).
 - **Toys.** direct/linesHarness.ts: 4-70 lines, 4-71 horn, 4-72 storm, 4-73 broken, 4-74 hung, in threadFixtureStage.ts TOYS; the sweep
   tools/inspect/linesBots.ts and toys44.ts.
 
@@ -61,14 +67,21 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
 | P6 bots, castBots tiers + first-timers, seeds 1-12, both settings, every toy | `linesBots seeds 1-12: 540/540 PASS` | bots-44.txt |
 | P6 plant (linePlan off), seeds 1-4 | `linesBots seeds 1-4: 138/180 PASS` (4-70, 4-71, 4-72, 4-73 fail) | bots-44-plant.txt |
 | route option A: route diff on 2-2, 1-6, 3-4, 8-2, both settings | `route diff: EMPTY (8/8 routes identical)` | route-diff.txt |
+| drawcheck on every toy, both ways (45394bc13; it FAILED at 87216ca45, kept) | `PASS (262 s)` | drawcheck.txt (drawcheck-87216ca45-FAIL.txt) |
+| lock on 45394bc13 vs the base record (3264 builds, 102 stages) | `lock: 102/102 stages unchanged` | lock-head.txt |
 | generalitycheck | `PASS` (26 literals, 26 known) | (run at every commit) |
 | tsc | 0 errors | (run at every commit) |
 
 ## Polish check (I looked at every still)
 - Before the paintings (stills/): World 2's rope and posts stood in, and the world's backdrop rocks read as ground under the lines.
 - With the paintings (stills-art/): the storm sky, the painted rope and the posts read as "over the white" at last.
-- ROUGH, named: the posts' painted mist feet end about 100 px above the toys' mist band (its top 820; a post's foot is the line's y + 162):
-  the level should put its mist's top at the posts' foot.
+- The posts' feet now sink into the mist (MIST_SINK 95, measured on the band's picture): stills-art/4-70-*-lineA-sideways.jpg.
+- ROUGH, named: a thin pale spray shows where a post's foot meets the band's top (the band's own clear-to-cloud edge), most visible
+  upright (4-71-*-warnA-upright.jpg).
+- ROUGH, named (option A's trade): the posts beside the hung deck stand in clear air, since the band stays under the deck
+  (4-74-*-deck-*.jpg); the deck itself reads clear.
+- ROUGH, named: the teach line's posts on grass (4-70 teach) show a small mist puff at the foot where there is no band.
+- ROUGH, named: the frayed end is small and sits behind his paw while he hangs at it (4-73 broken).
 - ROUGH, named: upright, the storm sky's distant cliff tops show low in the frame behind the mist.
 - 4-72: the chime's own frame stands on the soldiers' post (a post on a post).
 - 4-72: Dot's existing gust line "Gusts blow on a beat. Watch the leaves." does not fit chimes (the words are the lead's).
