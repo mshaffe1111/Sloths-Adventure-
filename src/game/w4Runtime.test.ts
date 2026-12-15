@@ -101,8 +101,10 @@ test('pouring water (4-3): it pushes him down in the air and folds the leaf; out
     throw new Error(`no open air at ${x}`);
   };
   const fallFor = (x: number) => {
-    sim.fly(x, air(x), 0, 60);
-    sim.frame({ jump: true });
+    // (the leaf as a thumb opens it: a flick, then the thumb kept on the glass (realPlay.ts jumpHold); no air jump left, so the flick
+    //  starts the hold and nothing else)
+    sim.fly(x, air(x), 0, 60, 0);
+    sim.frame({ jump: true, press: true });
     const vy = sim.p.vy;
     let leaf = false;
     for (let f = 0; f < 5; f++) {
@@ -242,9 +244,10 @@ test('warm air (4-7): the open leaf rises in it; without the leaf he falls; far 
   const sim = new RealPlay('4-7', 1);
   const u = w4Of(sim).updrafts[0];
   const cx = (u.x0 + u.x1) / 2;
-  sim.fly(cx, u.bottom - 80, 0, 80);
+  // (the leaf as a thumb opens it: a flick, then the thumb kept on the glass (realPlay.ts jumpHold); no air jump left to spend)
+  sim.fly(cx, u.bottom - 80, 0, 80, 0);
   const y0 = sim.p.y;
-  for (let f = 0; f < 30; f++) sim.frame({ jump: true });
+  for (let f = 0; f < 30; f++) sim.frame({ jump: true, press: f === 0 });
   assert.ok(sim.p.y < y0 - 60 && sim.e.glide.on, `the leaf rose ${Math.round(y0 - sim.p.y)} px`);
   sim.fly(cx, u.bottom - 80, 0, 80);
   for (let f = 0; f < 10; f++) sim.frame({});
