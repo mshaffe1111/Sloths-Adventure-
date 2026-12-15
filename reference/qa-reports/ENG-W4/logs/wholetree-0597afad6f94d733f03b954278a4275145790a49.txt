@@ -1,0 +1,255 @@
+# whole-tree readers 0597afad6f94d733f03b954278a4275145790a49: inventory.test, artUse.test, paintcheck.test, paintFall.test, storyNoTwice.test (the lead 7:46 PM: touched.ts misses whole-tree readers) Tue Dec 15 00:51:36 UTC 2026
+# file src/game/art/inventory.test.ts
+# file src/game/artUse.test.ts
+# file tools/engine/paintcheck.test.ts
+# file tools/engine/paintFall.test.ts
+# file src/game/storyNoTwice.test.ts
+TAP version 13
+#   cut pieces not packed yet: 227; branches not in this checkout (files unchecked, rows checked not placed): none
+#   byWorld(1,{platform,standable}) 98; byWorld(5,{step,100-300}) 6; W1 bySlot(tree_climb) 11
+#   gaps(1) [19]: climbable/ropes rope | climbable/vines swing_liana | landing/platforms bouncy | landing/platforms bouncy moss_stone | landing/platforms fragile ruin | landing/platforms solid - | landing/platforms solid branch | landing/platforms solid canopy_bridge | landing/platforms solid fungus_shelf | new slot: 1-4 falling pod | new slot: 1-4/1-5 rotting | new slot: 1-5 creek hurt floor | new slot: 1-5 set piece fallen trunk | new slot: 1-5 set piece root tunnel | new slot: pit lip pair | pickCut kind log | pickCut kind perch | pickCut kind stump | stageArtData.ts PIT_WATER strip
+#   out of scale: 228 rows (W1 file 50); Pokey 89.1 units
+# Subtest: the files split the catalog: every row once, each world file holds exactly the level art that fits it
+ok 1 - the files split the catalog: every row once, each world file holds exactly the level art that fits it
+  ---
+  duration_ms: 115.931902
+  type: 'test'
+  ...
+# Subtest: every row's image exists: src/ on disk; a cut piece on its branch where fetched, else never in game and not placed
+ok 2 - every row's image exists: src/ on disk; a cut piece on its branch where fetched, else never in game and not placed
+  ---
+  duration_ms: 102.894957
+  type: 'test'
+  ...
+# Subtest: every footing lies inside its image
+ok 3 - every footing lies inside its image
+  ---
+  duration_ms: 4.163359
+  type: 'test'
+  ...
+# Subtest: no made thing has World 1 as its best fit, and World 1 queries leave made things out
+ok 4 - no made thing has World 1 as its best fit, and World 1 queries leave made things out
+  ---
+  duration_ms: 8.713976
+  type: 'test'
+  ...
+# Subtest: three queries agree with counts taken straight from the csv
+ok 5 - three queries agree with counts taken straight from the csv
+  ---
+  duration_ms: 82.155136
+  type: 'test'
+  ...
+# Subtest: gaps(1): the World 1 play slots with fewer than 3 usable pieces
+ok 6 - gaps(1): the World 1 play slots with fewer than 3 usable pieces
+  ---
+  duration_ms: 168.498443
+  type: 'test'
+  ...
+# Subtest: scale: pokey_scale is drawn height / Pokey drawn standing height; out-of-scale pieces leave byWorld unless inScale: false
+ok 7 - scale: pokey_scale is drawn height / Pokey drawn standing height; out-of-scale pieces leave byWorld unless inScale: false
+  ---
+  duration_ms: 34.845058
+  type: 'test'
+  ...
+# Subtest: tiled or stretched pieces are not judged by one tile: W1's trunk and liana stay in byWorld
+ok 8 - tiled or stretched pieces are not judged by one tile: W1's trunk and liana stay in byWorld
+  ---
+  duration_ms: 5.960091
+  type: 'test'
+  ...
+# Subtest: loadInventory loads one file once and gives its rows
+ok 9 - loadInventory loads one file once and gives its rows
+  ---
+  duration_ms: 524.196832
+  type: 'test'
+  ...
+# Subtest: support (the lead 11-14, ART-678b): a pole that holds a bough up is a level row with no scale cap, never a platform
+ok 10 - support (the lead 11-14, ART-678b): a pole that holds a bough up is a level row with no scale cap, never a platform
+  ---
+  duration_ms: 1.598031
+  type: 'test'
+  ...
+# Subtest: every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+ok 11 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+  ---
+  duration_ms: 18810.516282
+  type: 'test'
+  ...
+# Subtest: no line a stage panel plays is also said in any scene the game plays
+ok 12 - no line a stage panel plays is also said in any scene the game plays
+  ---
+  duration_ms: 17.019758
+  type: 'test'
+  ...
+# Subtest: a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+ok 13 - a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+  ---
+  duration_ms: 0.33628
+  type: 'test'
+  ...
+# Subtest: the panels are the act card lines, in its order, with the pictures it gave them
+ok 14 - the panels are the act card lines, in its order, with the pictures it gave them
+  ---
+  duration_ms: 0.216231
+  type: 'test'
+  ...
+# Subtest: the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+ok 15 - the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+  ---
+  duration_ms: 0.070422
+  type: 'test'
+  ...
+# Subtest: the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+ok 16 - the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+  ---
+  duration_ms: 0.182027
+  type: 'test'
+  ...
+# Subtest: RED: 1-7's case, a 53 px landing:true log in World 1, draws as code terrain; its painter (the bank) starts at 90
+ok 17 - RED: 1-7's case, a 53 px landing:true log in World 1, draws as code terrain; its painter (the bank) starts at 90
+  ---
+  duration_ms: 7.066995
+  type: 'test'
+  ...
+# Subtest: 49 px log: GREEN where the world's own kit paints thin pieces (World 5, protoArt.ts paintedPlatforms ownKit && thinKit); RED in World 1, whose kit paints only a branch thin
+ok 18 - 49 px log: GREEN where the world's own kit paints thin pieces (World 5, protoArt.ts paintedPlatforms ownKit && thinKit); RED in World 1, whose kit paints only a branch thin
+  ---
+  duration_ms: 0.972605
+  type: 'test'
+  ...
+# Subtest: the rock's edge (isPaintedRock: a moss stone exactly 50): 50 GREEN, 51 and 49 RED with the painter's sizes printed
+ok 19 - the rock's edge (isPaintedRock: a moss stone exactly 50): 50 GREEN, 51 and 49 RED with the painter's sizes printed
+  ---
+  duration_ms: 7.063885
+  type: 'test'
+  ...
+# Subtest: no painter at all is not a breach (listed as unpainted): no size would paint it, so the size is not the cause; it is missing art
+ok 20 - no painter at all is not a breach (listed as unpainted): no size would paint it, so the size is not the cause; it is missing art
+  ---
+  duration_ms: 0.885597
+  type: 'test'
+  ...
+# Subtest: a stage whose painted kit is off (a boss lair) is not judged: no painter runs there (engine.ts paintKit)
+ok 21 - a stage whose painted kit is off (a boss lair) is not judged: no painter runs there (engine.ts paintKit)
+  ---
+  duration_ms: 0.259151
+  type: 'test'
+  ...
+# Subtest: look-alikes (D88): own art, a hollow log, a pushed log, a chase section, a bounce plant, a crumbling limb and a painted bank never breach
+ok 22 - look-alikes (D88): own art, a hollow log, a pushed log, a chase section, a bounce plant, a crumbling limb and a painted bank never breach
+  ---
+  duration_ms: 0.416746
+  type: 'test'
+  ...
+# Subtest: the rule reads the screen's own decision: every breach is a footing terrain draws by code
+ok 23 - the rule reads the screen's own decision: every breach is a footing terrain draws by code
+  ---
+  duration_ms: 1.444117
+  type: 'test'
+  ...
+# Subtest: a World 1 stone keeps its cut piece up to STONE_W_MAX wide (PAINT-292; before it, 260): 255 and 266 wide (an Easy-widened stone, 1-1 seed 791759 Easy x15238) GREEN, one wider RED
+ok 24 - a World 1 stone keeps its cut piece up to STONE_W_MAX wide (PAINT-292; before it, 260): 255 and 266 wide (an Easy-widened stone, 1-1 seed 791759 Easy x15238) GREEN, one wider RED
+  ---
+  duration_ms: 5.216944
+  type: 'test'
+  ...
+# Subtest: PAINT-292: a World 1 log 50-89 px tall is drawn by the thick painted planks (538x50 GREEN; before it, code ground); a 49 px one keeps a ledge
+ok 25 - PAINT-292: a World 1 log 50-89 px tall is drawn by the thick painted planks (538x50 GREEN; before it, code ground); a 49 px one keeps a ledge
+  ---
+  duration_ms: 0.519335
+  type: 'test'
+  ...
+# Subtest: 1-8's reverted knots (VAR-1b, w1Arc18 knot(): moss_stone 50-56 on a bough) are painted, not level A: the cut slab on a bough stage
+ok 26 - 1-8's reverted knots (VAR-1b, w1Arc18 knot(): moss_stone 50-56 on a bough) are painted, not level A: the cut slab on a bough stage
+  ---
+  duration_ms: 0.335999
+  type: 'test'
+  ...
+# Subtest: ranges prints whole heights as runs
+ok 27 - ranges prints whole heights as runs
+  ---
+  duration_ms: 0.102998
+  type: 'test'
+  ...
+# Subtest: R-165.441 RED: a high bank's soil run on down out of sight (main's draw) covers the floor under it; GREEN: drawn, it stops at its own bottom
+ok 28 - R-165.441 RED: a high bank's soil run on down out of sight (main's draw) covers the floor under it; GREEN: drawn, it stops at its own bottom
+  ---
+  duration_ms: 43.80501
+  type: 'test'
+  ...
+# Subtest: a hung bank is no wall: a bank hanging over open space is not faced with the root wall down to a bank storeys below that shares its x; a wall standing on its own earth beside its yard stays a wall
+ok 29 - a hung bank is no wall: a bank hanging over open space is not faced with the root wall down to a bank storeys below that shares its x; a wall standing on its own earth beside its yard stays a wall
+  ---
+  duration_ms: 0.537486
+  type: 'test'
+  ...
+# Subtest: R-165.441: a tuck (a pit's floor under its wall, a gap under his height) and a step down beside a bank (the soils' join) are not breaches and stay unhung
+ok 30 - R-165.441: a tuck (a pit's floor under its wall, a gap under his height) and a step down beside a bank (the soils' join) are not breaches and stay unhung
+  ---
+  duration_ms: 0.424233
+  type: 'test'
+  ...
+# Subtest: R-165.441: the gate reads the soil as drawn, not the blocks: a bank whose end face curves in clear of a floor under its end is not over it
+ok 31 - R-165.441: the gate reads the soil as drawn, not the blocks: a bank whose end face curves in clear of a floor under its end is not over it
+  ---
+  duration_ms: 0.429574
+  type: 'test'
+  ...
+# Subtest: R-165.441: a hung bank is not the ground: the soil's darkening line under it is the floor's own (1-4's start: a shade step at the summit's reach)
+ok 32 - R-165.441: a hung bank is not the ground: the soil's darkening line under it is the floor's own (1-4's start: a shade step at the summit's reach)
+  ---
+  duration_ms: 32.719123
+  type: 'test'
+  ...
+# Subtest: stacked legs RED: a hung bank over a ceiling stops short of its line (soilShorts); GREEN: with the ceilings it is not hung, its soil reaches the line, and the leg under the line is clear (soilOvers)
+ok 33 - stacked legs RED: a hung bank over a ceiling stops short of its line (soilShorts); GREEN: with the ceilings it is not hung, its soil reaches the line, and the leg under the line is clear (soilOvers)
+  ---
+  duration_ms: 27.506247
+  type: 'test'
+  ...
+# Subtest: R-165.451 RED: the depth line with the hung storeys in it steps under 2-6's start floor; GREEN: as drawn, no straight-sided block
+ok 34 - R-165.451 RED: the depth line with the hung storeys in it steps under 2-6's start floor; GREEN: as drawn, no straight-sided block
+  ---
+  duration_ms: 1597.972186
+  type: 'test'
+  ...
+# Subtest: R-165.487 RED: the mean depth line steps past 48 at a 2-7 bank start; GREEN: as drawn (eased), no strip moves more than 24
+ok 35 - R-165.487 RED: the mean depth line steps past 48 at a 2-7 bank start; GREEN: as drawn (eased), no strip moves more than 24
+  ---
+  duration_ms: 836.251874
+  type: 'test'
+  ...
+# Subtest: R-165.487: the eased line is the mean wherever the mean already eases, and a ramp of at most DEPTH_EASE a strip across a step
+ok 36 - R-165.487: the eased line is the mean wherever the mean already eases, and a ramp of at most DEPTH_EASE a strip across a step
+  ---
+  duration_ms: 1.354206
+  type: 'test'
+  ...
+# Subtest: a part out of range fails (parts are 0-based: 3/3 is no part)
+ok 37 - a part out of range fails (parts are 0-based: 3/3 is no part)
+  ---
+  duration_ms: 1950.495095
+  type: 'test'
+  ...
+# Subtest: a --stages id that is no stage fails: checked nothing
+ok 38 - a --stages id that is no stage fails: checked nothing
+  ---
+  duration_ms: 1633.145127
+  type: 'test'
+  ...
+# Subtest: a stage with 0 builds fails (an unlisted stage on 0 layouts)
+ok 39 - a stage with 0 builds fails (an unlisted stage on 0 layouts)
+  ---
+  duration_ms: 1597.839098
+  type: 'test'
+  ...
+1..39
+# tests 39
+# suites 0
+# pass 39
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 19329.949697
+EXIT 0
