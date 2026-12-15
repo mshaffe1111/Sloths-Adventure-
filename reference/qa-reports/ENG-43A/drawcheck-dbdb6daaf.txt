@@ -2,3 +2,31 @@ drawcheck on HEAD dbdb6daaf99a1e48dc3ee97a3623c9a454ee5db6: DRAWCHECK_SCENARIOS=
 draw check: 4-30, 4-31, 4-32, 4-33 at q0, upright and sideways, 4 spots each
 [port 23:58:28] 4-30 port 109s 4 spots, 32 counted frames, 74 sites 
 [land 23:58:40] 4-30 land 117s 4 spots, 32 counted frames, 74 sites 
+[port 23:59:59] 4-31 port 91s 4 spots, 32 counted frames, 89 sites 
+[land 00:00:19] 4-31 land 99s 4 spots, 32 counted frames, 94 sites 
+[port 00:01:42] 4-32 port 103s 4 spots, 32 counted frames, 84 sites 
+[land 00:01:55] 4-32 land 96s 4 spots, 32 counted frames, 89 sites 
+[port 00:03:23] 4-33 port 101s 4 spots, 32 counted frames, 62 sites 
+[land 00:03:36] 4-33 land 101s 4 spots, 32 counted frames, 80 sites 
+
+✓ 4-30 port
+✓ 4-31 port
+✓ 4-32 port
+✓ 4-33 port
+✓ 4-30 land
+  note shrunkOver2_5x 2.00 at spot 1 (x 1035) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-31 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-32 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.28/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-33 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 1000) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 8 of 8 asked (scenario x orientation)
+
+PASS (475 s; raw results in /tmp/drawcheck-4hUlFo)
+EXIT 0
