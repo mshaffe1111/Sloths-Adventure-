@@ -65,7 +65,7 @@ release-0.10.11 FREEZE 3 `d0d425734` (= PR #87's tree outside reference/) ->
 | clipcheck | "PASS (83 known) (450 s)" | EXIT 0 |
 | Play Store §6 diff scan d0d425734..16c682c73 -- src | 101 files; fetch, XHR, beacon, socket, http(s), wake lock, visibility, back/history, indexedDB, localStorage, AudioContext, navigator: 0 hits each | 1-7 by the diff and the checks; 4 and 8 NOT RUN (no phone) |
 | test link build + smoke | "test link: 430 files (limit 480, 50 free; largest file 7.8 MB, limit 13)", "429 new/changed, 0 removed"; "smoke: OK" (title, 1-1, 2-5: load 590-761 ms, 0 problems each) | EXIT 0 x2 at `a70929554` (the merge of main, code = freeze 2); NOT published (the lead publishes) |
-| timecheck --range origin/main..HEAD | __TIME__ | __TIMERES__ |
+| timecheck --range origin/main..HEAD | "time-stamp check over origin/main..HEAD: 55 commits, 10 files, 886 lines they wrote, 61 stamps" / "PASS" (on `66105d304`; re-run on the final head after this line, its result in the hand-off message) | EXIT 0 (the first run FAILED: see Owned) |
 | page plays (vite dev at eb918b9fa, fresh saves: `?autostart=1&level=<stage>&layout=1`, only sloth_difficulty and World 3's story flag stored) | 4-1 adult N upright SHRINE 121.7 s (lost 0, hits 2, rescues 0); adult N sideways 122.1 s (0, 3, 0); kid E upright 118.0 s (0, 0, 0); middle E sideways 145.5 s (0, 1, 0); each 0 page errors, 0 console errors. 1-1 adult N upright SHRINE, 1 rescue (see "Found, not shipped") | 4-1 x4 PASS |
 
 **The page player (harness only):** a fresh save opens World 4's story (Act II, "The Cost") before 4-1, and DIRECT-36's player taps no story
@@ -104,6 +104,8 @@ in-stage panels low and to the side clear of the climb, the horn panel, the NEW 
 - My first launch of the page batch ran an `rm -rf` of a scratch folder; the safety check stopped it (nothing removed); new folder per attempt since.
 - The batch's own log commits read "on the freeze eb918b9fa": eb918b9fa is the title head, not a freeze.
 - I froze freeze 1 before 3-1's local seed-list check ended (told the lead at once); CI's seedlists passed it.
+- timecheck on my own branch first FAILED: REPORT.md:79 cited the lead's "11:20 AM" ruling in a commit made 11:15 by `date` (his message
+  stamps run about 6 min ahead of this machine). Every lead time in this report is now the time his message reached me by `date`.
 - I pushed `fix-0.10.11-stamp`, a branch outside release-0.10.12, on the lead's explicit order (received 10:41 AM by `date`).
 Read: RULES.md, cards/release.md, methods/release.md (steps 0-6b), methods/gates.md, STAGE-RULES.md:84, REL-1213's REPORT.md and PR-BODY.md,
 the day brief briefs-1215/rel-41-day.txt.
