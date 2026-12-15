@@ -10,7 +10,7 @@
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { firstTimer } from '../../tools/inspect/firsttimer.ts';
+import { firstTimer, FirstTimerRun } from '../../tools/inspect/firsttimer.ts';
 import { CAST_BOTS } from '../../tools/inspect/castBots.ts';
 import { withFixtureConfig } from './realPlay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
@@ -18,7 +18,8 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import { generateAllLevels } from './worldsData.ts';
 import type { LevelConfig } from './types.ts';
-import { SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
+import { SHADE_ROW, SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
+import { STILL_ROW, STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
 
 /** the crumble toy (4-3's room 7 in small, level43.ts '7 the crumble'): the upper floor ends at a crumbling shelf over the storey under it;
  *  on Normal a frond on the shelf unrolls a bridge to the far upper floor; bud r7b at the lower floor's far end lifts him a storey, to it */
@@ -70,5 +71,52 @@ test('off the way, under it (the crumble toy: off the crumbling shelf to the sto
     assert.deepEqual(rescued(CRUMBLE_TOY, cfg, [1, 2]), []);
   } finally {
     delete DIRECT_LEVELS[CRUMBLE_TOY];
+  }
+});
+
+// ON the way under a rise's slant is no let-down (OFF_REANCHOR): the route draws a bud's lift as a slant over the floor he walks to it,
+// so its points ahead are over his head while he walks ON the way (the still toy 4-32, the floor before bud 'bud'). Read by the route's
+// points alone, every such floor was a let-down and the re-anchor sent the bots at buds early: 109 of 594 rows worse (ENG-WIND job 8 step 4)
+test("on the way under a rise's slant (the still toy 4-32's bud floor): no re-anchor", () => {
+  DIRECT_LEVELS[STILL_TOY] = { id: STILL_TOY, layouts: [{ normal: stillToyLayout('normal'), easy: stillToyLayout('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(STILL_TOY), () => {
+      type Bot = { sim: { stand(x: number, y: number): void; frame(p?: object): void; p: { x: number; y: number } }; prog: { via: unknown; relocate(p: object): void; off(p: object): number }; pad(): object };
+      const b = new FirstTimerRun(STILL_TOY, 1, CAST_BOTS.middle.normal!) as unknown as Bot;
+      for (let f = 0; f < 150; f++) b.sim.frame({});
+      const T = STILL_ROW;
+      // (on the floor between the frond's far side and the bud, a third of the way: the route's slant to the bud's top starts behind him)
+      const x = T.edge + T.gap + Math.round((T.pad0 - T.edge - T.gap) / 3);
+      b.sim.stand(x, T.low);
+      b.sim.frame({});
+      b.prog.relocate(b.sim.p);
+      b.pad();
+      assert.equal(b.prog.via, null, `no re-anchor on the way (${Math.round(b.prog.off(b.sim.p))} px off it, under the slant)`);
+    });
+  } finally {
+    delete DIRECT_LEVELS[STILL_TOY];
+  }
+});
+
+// Off the way OVER it is a RIDE's let-down only (RIDE_REANCHOR_S): set on the petal shelf without filling the bud (as a perch climbed to,
+// 4-2's trunk tops over the way), he is left to the way as before; on it after bud B's ride, its end is his way down (ENG-WIND job 8 step 4:
+// read anywhere, 4-2 middle Normal 1 walked off trunk perches, 0 -> 4 rescues)
+test('off the way over it reads only a ride: on the petal shelf with no ride no end is taken; after the bud, the end toward the way', () => {
+  DIRECT_LEVELS[SHADE_TOY] = { id: SHADE_TOY, layouts: [{ normal: shadeToyLayout('normal'), easy: shadeToyLayout('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(SHADE_TOY), () => {
+      type Bot = { sim: { stand(x: number, y: number): void; frame(p?: object): void; p: { x: number; y: number } }; readonly t: number; prog: { relocate(p: object): void }; rode: { t: number; top: number } | null; downEnd(p: object): number };
+      const b = new FirstTimerRun(SHADE_TOY, 1, CAST_BOTS.middle.normal!) as unknown as Bot;
+      for (let f = 0; f < 150; f++) b.sim.frame({});
+      const T = SHADE_ROW;
+      b.sim.stand(Math.round((T.pad1 + T.shelf1) / 2), T.high);
+      b.sim.frame({});
+      b.prog.relocate(b.sim.p);
+      assert.equal(b.downEnd(b.sim.p), 0, 'no ride: the shelf is left to the way as before');
+      b.rode = { t: b.t, top: T.high };
+      assert.equal(b.downEnd(b.sim.p), 1, "after the bud's ride: the shelf's end toward the way (right)");
+    });
+  } finally {
+    delete DIRECT_LEVELS[SHADE_TOY];
   }
 });
