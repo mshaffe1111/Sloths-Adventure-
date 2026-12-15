@@ -3182,6 +3182,8 @@ export function addFinds(stage: GeneratedStage, reachableIds?: number[]) {
   if (cfg.secret || cfg.objectiveType === 'boss_lair') return;
   const find = findForStage(cfg.worldIndex, cfg.miniIndex);
   if (!find) return;
+  // (a find a patience spot gives as it opens is placed by it, kept silently as Dot reads it: never a second one to touch, lay.ts find)
+  if ((stage as { proto?: { w4?: { patience?: ReadonlyArray<{ find?: string }> } } }).proto?.w4?.patience?.some((q) => q.find === find.id)) return;
   // (the snail is out in the open, like a note: he is just touched)
   const hidden = find.kind !== 'note' && find.kind !== 'snail';
   const cids = stage.collectibles.map((c) => c.id);
