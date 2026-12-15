@@ -61,9 +61,6 @@ job 16, 4-1 after the base, ENG-43A): 27 files, each named in REPORT.md.
 - **4-2's warm-air line never reached Dot's card in the 4 page plays** ("Warm air off the spray! Glide into it and up you go."): on Normal's
   Tips the guide reads it as information chatter (dotGuideHelp.ts helpAllows) because the level lays it without the teach flag; on Easy the
   cause is not traced. @@WARMRULING@@
-- **Sideways, after a real flawless clear, the Stage Cleared card's buttons start below the screen** (844x390: buttons at 390-436; the
-  card scrolls). **Already live in 0.10.12** (main, the same real play, identical numbers); the card's code is unchanged here. clipcheck
-  judges the card through a dev hook that shows its shorter layout, so it never saw this. @@CARDRULING@@
 - **4-6 re-laid by the glide move; its bot rows are read again when ENG-WIND job 6 lands.** castBots s1-12 beside main: shrine 51 ->
   47, out of time 57 -> 61 (its 1200 s cap), rescues 429 -> 370, lives 21 -> 16. Shrine -> out of time on the candidate: child Easy
   s3, s8, s10, s11; expert Normal s7; kid Easy s2; kid Normal s9; middle Easy s8 (the pinwheel-lift puzzle x 1472-2734, the mist
@@ -76,6 +73,9 @@ job 16, 4-1 after the base, ENG-43A): 27 files, each named in REPORT.md.
   6 (the tests that pin a roll) is not triggered.
 - **sayspage 4-2:** "no engine, or the stage's last giant is no closing" (a hand-made level, as 4-1): CANNOT RUN, not a pass; the page
   plays stand in.
+
+## Known, not in this release
+- Held sideways, after a real stage clear the Stage Cleared card's buttons start below the screen (a player must scroll to them); it is already live in 0.10.12, and a new lane (ENG-CARD) fixes it, with a check so clipcheck judges the card as a player gets it, in the next release.
 
 ## Google Play: PLAY-STORE-RULES §6
 What 0.10.13 changes in the app (`git diff a8cc5b746 6341276d1 -- src`: 47 files, 1,852 lines added): one stage and its pieces, one
