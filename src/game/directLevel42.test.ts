@@ -269,6 +269,19 @@ test("the game's own checks on the stage as built: the level check finds no faul
   }
 });
 
+test('petals spread out on EACH pass of the loop (Matt 10-30: at most 2 screens + 400 px without one, petals.test), the same on both settings', () => {
+  const MAX = 2 * 840 + 400;
+  // (each pass end to end: the low road from the spawn to the rock, the way back from the rock to the column, the top from its vine to the shrine)
+  const ends = { low: [X.spawn, X.rock], back: [X.column[1], X.rock], top: [X.topVine, X.exit] } as const;
+  const laid = (s: Setting) => generateStage(cfg(), s).collectibles.filter((c) => c.type === 'flower').map((c) => `${c.x},${c.y}`).sort();
+  assert.deepEqual(laid('easy'), laid('normal'), 'Easy has the same petals');
+  for (const pass of ['low', 'back', 'top'] as const) {
+    const xs = [ends[pass][0], ...X.petals[pass].flatMap(([x, n]) => Array.from({ length: n }, (_, i) => x + i * 170)), ends[pass][1]].sort((a, b) => a - b);
+    for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] <= MAX, `${pass}: ${xs[i] - xs[i - 1]} px without a petal from ${xs[i - 1]}`);
+  }
+  assert.equal(laid('normal').length, Object.values(X.petals).flat().reduce((n, [, k]) => n + k, 0), 'every listed petal is laid');
+});
+
 test("played: the leaf's lesson and Dot's line are each said once, where the file put them, on both settings", () => {
   try {
     for (const s of SETTINGS) {

@@ -139,6 +139,15 @@ export const X = {
     { kind: 'spray', x0: 8670, w: 400 }, { kind: 'plain', x0: 10170, w: 360 }, { kind: 'gust', x0: 11660, w: 420 },
   ] as readonly Door[],
   rockGust: { chime: 13440, lane: [13480, 14980] as const },
+  /** petals (x, how many, 170 apart) on each pass, on the walk under them: the low road, the way back's shelves, the top. EACH pass,
+   *  end to end, runs no stretch over 2 screens + 400 px without one (petals.test 'spread out', Matt 10-30, kept per pass on a loop:
+   *  directLevel42.test), clear of every door's edge, hollow, chime and the feather's and panels' ground, and 120+ px from every
+   *  flag's heart. A low lane's petals lie on its flat moss, on his way with the wind; the top's last rides the rock's tailwind */
+  petals: {
+    low: [[2050, 2], [3300, 2], [5380, 1], [7000, 1], [8800, 1], [10700, 1], [12600, 1], [13850, 1]],
+    back: [[13400, 2], [12300, 1], [10600, 1], [9100, 2], [7550, 1], [6150, 1], [4250, 1], [3100, 2], [1450, 1]],
+    top: [[3900, 2], [5250, 1], [6850, 2], [8250, 2], [9700, 2], [10680, 1], [12300, 1], [12950, 2], [14200, 1]],
+  } as Record<'low' | 'back' | 'top', ReadonlyArray<readonly [number, number]>>,
 } as const;
 
 /** Easy (never harder in any number): every gap narrower by its kind's number, the landing side wider by the same */
@@ -268,7 +277,10 @@ function layout(s: Setting): DirectLayout {
   const A = B[0];
   const westBack = P.west;
   /** the way back's walk at x (the top of the shelf under it) */
-  const backAt = (x: number) => P.shelves.find((q) => q.x0 <= x && q.x1 >= x)!.y;
+  const backAt = (x: number) => [...P.shelves, shelf(A.x1, X.rock, P.h0)].find((q) => q.x0 <= x && q.x1 >= x)!.y;
+  const topAt = (x: number) => (x < T[0].x0 ? Y.top0 : T.filter((d) => d.x1 <= x).at(-1)!.far);
+  const petals = (pass: 'low' | 'back' | 'top', x0: number, x1: number) =>
+    X.petals[pass].filter(([x]) => x >= x0 && x < x1).map(([x, n]) => ({ x, floor: pass === 'low' ? lowUnder(x, x) : pass === 'back' ? backAt(x) : topAt(x), n, apart: 170 }));
   const basinY = westBack + BASIN.deep;
   const topEnd = T.at(-1)!.far;
   // (the flags, in the order he meets them, each where Normal's stands (Easy has every Normal flag) and clear of every gust lane; Easy: a
@@ -305,6 +317,7 @@ function layout(s: Setting): DirectLayout {
         name: '1a the low path', x0: X.column[1], x1: h1.x0,
         floors: [ground(X.column[1], h1.x0, Y.low)],
         says: [{ x: X.teach, text: LINES_42.teach, teach: true }],
+        petals: petals('low', X.column[1], h1.x0),
         flags: flags.low.slice(0, 1), hearts: hearts(flags.low.slice(0, 1)),
       },
       {
@@ -315,6 +328,7 @@ function layout(s: Setting): DirectLayout {
         says: [{ x: h1.x0 - X.got, text: LINES_42.got, story: 'Dot' }],
         panels: [{ id: PANEL_IDS_42[0], x: h1.x1 + X.feather.land + X.beside, floor: h1.far }, { id: PANEL_IDS_42[1], x: X.sovereign, floor: h1.far }],
         cascades: [{ x0: X.fall2[0], x1: X.fall2[1], top: 0, floor: h1.far }],
+        petals: petals('low', h1.x0, h2.x0),
         flags: flags.low.slice(1, 2), hearts: hearts(flags.low.slice(1, 2)),
       },
       {
@@ -325,6 +339,7 @@ function layout(s: Setting): DirectLayout {
         ],
         climbs: [hollowVine(h2), hollowVine(h3), hollowVine(h4), hollowVine(h5)],
         gusts: [lowLane(g1, h2.far), lowLane(g2, h3.far), lowLane(g3, h5.far)],
+        petals: petals('low', h2.x0, X.rock),
         flags: flags.low.slice(2), hearts: hearts(flags.low.slice(2)),
       },
       {
@@ -343,6 +358,7 @@ function layout(s: Setting): DirectLayout {
         climbs: backRows.climbs, sprays: backRows.sprays, cascades: backRows.cascades, gusts: backRows.gusts,
         // (Dot flies gap A ahead of him once, from the fence's top to where he will land)
         shows: [{ x: A.x1 + X.fence.w / 2, floor: fenceTop, to: { x: A.x0 - X.showLand, floor: A.far } }],
+        petals: petals('back', X.column[1], X.rock),
         flags: flags.back, hearts: hearts(flags.back),
       },
       {
@@ -359,6 +375,7 @@ function layout(s: Setting): DirectLayout {
         climbs: [{ x: X.topVine, top: Y.top0, bottom: backAt(X.topVine) }, ...topRows.climbs],
         sprays: topRows.sprays, cascades: topRows.cascades,
         gusts: [...topRows.gusts, lowGust(X.rockGust, topEnd)],
+        petals: petals('top', X.topVine, X.width),
         flags: flags.top, hearts: hearts(flags.top, true).filter((_, i) => easy || i === 0),
       },
     ],
