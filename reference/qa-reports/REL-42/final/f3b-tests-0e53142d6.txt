@@ -1,0 +1,13 @@
+# freeze 3's code (0e53142d6 = either merge's tree outside reference) in wt-main: tsc, then 16 test files (the tests naming '4-2' + directLevel42, dotLines, playerText, dotTips, w4Runtime)
+Tue Dec 15 17:41:38 EST 2026
+tsc EXIT 0
+# tests 239
+# suites 0
+# pass 238
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 289044.700049
+EXIT 0
+Tue Dec 15 17:46:33 EST 2026

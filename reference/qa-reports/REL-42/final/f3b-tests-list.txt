@@ -1,0 +1,16 @@
+src/game/artDress.test.ts
+src/game/directLevel42.test.ts
+src/game/dotBox.test.ts
+src/game/dotLines.test.ts
+src/game/dotTips.test.ts
+src/game/playerText.test.ts
+src/game/realPlay.test.ts
+src/game/stageBackdrops.test.ts
+src/game/stageQuality.test.ts
+src/game/stageSheets.test.ts
+src/game/w4Normal.test.ts
+src/game/w4Runtime.test.ts
+src/game/w4Stages.test.ts
+src/game/windLane.test.ts
+tools/difficulty/coveragecheck.test.ts
+tools/inspect/bands.test.ts
