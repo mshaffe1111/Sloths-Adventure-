@@ -2,8 +2,9 @@
 
 STATE (12-15, 12:10 PM ET): the lead's GO of 11:24 AM (steps 1-6) worked through, and the words he ruled at 11:57 AM are laid. The
 unit suite is running in full on 4f268c084 (two halves of 12 shards, logs/unit-shard*.txt, logs/unit.txt). The warm-air line came after
-that head, so its readers were re-run at 69bd86ee5 (below). ONE RED, WAITING ON THE ENGINE LINE: w4Runtime.test.ts:326 #448 reads
-"first" by x on a loop (the lead's ruling). NEXT STEP (if I stop): read logs/unit.txt; any red that is mine, fix and re-run; message the
+that head, so its readers were re-run at 69bd86ee5 (below). ONE KNOWN RED, WAITING ON ENG-WIND JOB 4 (test-only, lands on this branch
+before REL-42; the lead, 12:40 PM): w4Runtime.test.ts:326 #448, both halves (a loop's met order; the kit's guide lines not read as hints).
+ENG-WIND job 3 ACCEPTED at 422016f6c (the lead's accept.ts): the provisional merge stands. The chimes pushback accepted. NEXT STEP (if I stop): read logs/unit.txt; any red that is mine, fix and re-run; message the
 lead the final head for REL-42. ENG-CAM 15b merges at the final (the lead's word).
 Cost: $53.17 at 11:59 AM 12-15 (get_session usage.cost_usd). Clock today: from 11:40 AM (the lead's restart), hard stop 4:45 PM.
 Not run here: timecheck and roadmapcheck (this is a shallow clone; CI runs them with the full history).
