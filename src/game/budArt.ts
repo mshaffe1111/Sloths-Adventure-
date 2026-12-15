@@ -7,27 +7,31 @@
  *   - 'greatClosed'  the great bud CLOSED, two Pokeys tall, standing over the shrine's way (the shrine stays shut until it opens)
  *   - 'leafClosed'   Meeca's broad leaf ROLLED on its curled stalk, one Pokey tall, before he stands at it
  *   - 'leafOpen'     the same leaf OPEN with her folded note tied on it; it cross-fades from the rolled one as it opens
- * Each is drawn from its own picture at its world size (sizes.json "world"; the files are 2x), never a shape, never a tint. A piece that
- * fails to load stays undrawn (the caller draws nothing in its place but the pad he stands on).
+ * Each is drawn from its own picture at its world size (sizes.json "world"; the files are 2x), never a shape, never a tint, looked up by
+ * its inventory id (`BUD_ART[k].inv`, the catalog row). A stage that holds a bud asks for them before its first frame (stageManifest.ts
+ * 'w4-43', stagePreload.ts); a piece not in yet, or that fails to load, stays undrawn (nothing in its place but the pad he stands on).
  *
  * NOT PAINTED YET (the lead, 12-15: spec-43e is re-painting them): the bud OPEN and the great bud OPEN. Their slots are here (`OPEN_SLOTS`,
  * no file): until their pictures land, w4Play.ts drawBud keeps its code stand-in for those two states only.
  */
 import type { PatienceSpot, PatienceState } from './patience.ts';
+import { trackAtlas } from './atlasLoader.ts';
 
 const U = (n: string) => new URL(`../assets/w4-43/${n}`, import.meta.url).href;
 
 export type BudPiece = 'budClosed' | 'budStalk' | 'greatClosed' | 'leafClosed' | 'leafOpen';
 /** the two states whose paintings are still to come (spec-43e): their code stand-in stays until then */
 export type BudPending = 'budOpen' | 'greatOpen';
-/** each piece's drawn size (world px: sizes.json "world"; Pokey stands 89) */
-export const BUD_ART: Record<BudPiece, { w: number; h: number; file: string }> = {
-  budClosed: { w: 96, h: 89, file: 'bud-closed.webp' },
-  budStalk: { w: 44, h: 120, file: 'bud-stalk.webp' },
-  greatClosed: { w: 126, h: 178, file: 'great-closed.webp' },
-  leafClosed: { w: 90, h: 88, file: 'leaf-closed.webp' },
-  leafOpen: { w: 150, h: 99, file: 'leaf-open.webp' },
+/** each piece's inventory id (catalog row), its file and its drawn size (world px: sizes.json "world"; Pokey stands 89) */
+export const BUD_ART: Record<BudPiece, { inv: string; w: number; h: number; file: string }> = {
+  budClosed: { inv: 'w4-43#bud-closed', w: 96, h: 89, file: 'bud-closed.webp' },
+  budStalk: { inv: 'w4-43#bud-stalk', w: 44, h: 120, file: 'bud-stalk.webp' },
+  greatClosed: { inv: 'w4-43#great-closed', w: 126, h: 178, file: 'great-closed.webp' },
+  leafClosed: { inv: 'w4-43#leaf-closed', w: 90, h: 88, file: 'leaf-closed.webp' },
+  leafOpen: { inv: 'w4-43#leaf-open', w: 150, h: 99, file: 'leaf-open.webp' },
 };
+/** every file, for the preload (stagePreload.ts 'w4-43') */
+export const BUD_URLS: readonly string[] = (Object.keys(BUD_ART) as BudPiece[]).map((k) => U(BUD_ART[k].file));
 /** the slots waiting for their paintings (no file yet): the lead's spec-43e */
 export const OPEN_SLOTS: readonly BudPending[] = ['budOpen', 'greatOpen'];
 
@@ -49,15 +53,14 @@ export function budLook(s: PatienceSpot, st: PatienceState): { body: BudPiece | 
 const pics: Partial<Record<BudPiece, HTMLImageElement>> = {};
 let started = false;
 
-/** start loading the pieces (once); the draw calls below draw nothing until each has loaded */
+/** start loading the pieces (once; stagePreload.ts 'w4-43', and W4Play for a stage with a bud); the draw calls below draw nothing until
+ *  each is in (loaded and decoded: atlasLoader.ts). A World 4 piece: let go when play moves to another world, loaded again on return */
 export function budArtLoad(): void {
   if (started || typeof Image === 'undefined') return;
   started = true;
   for (const k of Object.keys(BUD_ART) as BudPiece[]) {
     const im = new Image();
-    im.decoding = 'async';
-    im.onload = () => { pics[k] = im; };
-    im.src = U(BUD_ART[k].file);
+    trackAtlas(im, U(BUD_ART[k].file), () => { pics[k] = im; }, () => { started = false; }, () => { delete pics[k]; started = false; });
   }
 }
 

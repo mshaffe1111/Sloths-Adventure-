@@ -5,7 +5,8 @@
  *   - the code stand-in is gone for the six painted states: a closed bud, its stalk, the great bud closed, the leaf rolled and open; only
  *     the OPEN bud and the OPEN great bud still wait on their paintings (OPEN_SLOTS, the lead's spec-43e); w4Play.ts drawBud, drawn on a
  *     recording canvas, draws each painted state from its picture and no code shape but the pad;
- *   - World 4's keepsake is the knotted half ribbon, its pickup and its card in the build (World 9's thread keeps the first ribbon).
+ *   - World 4's keepsake is the knotted half ribbon, its pickup and its card in the build (World 9's thread keeps the first ribbon);
+ *   - a stage that holds a bud asks for the paintings before its first frame (stageManifest.ts 'w4-43', stagePreload.ts); one without never does.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,6 +15,9 @@ import { BUD_ART, OPEN_SLOTS, budLook, type BudPiece } from './budArt.ts';
 import { newPatience, type PatienceSpot } from './patience.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { drawBud } from './w4Play.ts';
+import { builtStageKeys } from './stageManifest.ts';
+import { generateAllLevels } from './worldsData.ts';
+import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 
 const inv = (f: string) => JSON.parse(fs.readFileSync(new URL(`./art/inventory/${f}.json`, import.meta.url), 'utf8')) as { cols: string[]; rows: unknown[][]; pokey_units: number };
 const rowsOf = (f: string) => { const j = inv(f); return new Map(j.rows.map((r) => [r[0] as string, Object.fromEntries(j.cols.map((c, i) => [c, r[i]])) as Record<string, unknown>])); };
@@ -25,14 +29,13 @@ function webpSize(file: string): { w: number; h: number } {
   if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { w: 1 + (v & 0x3fff), h: 1 + ((v >> 14) & 0x3fff) }; }
   return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
 }
-const ID: Record<BudPiece, string> = { budClosed: 'w4-43#bud-closed', budStalk: 'w4-43#bud-stalk', greatClosed: 'w4-43#great-closed', leafClosed: 'w4-43#leaf-closed', leafOpen: 'w4-43#leaf-open' };
 
 test('every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey', () => {
   const w4 = rowsOf('w4');
   const pu = inv('w4').pokey_units;
   for (const [k, a] of Object.entries(BUD_ART) as Array<[BudPiece, (typeof BUD_ART)[BudPiece]]>) {
-    const r = w4.get(ID[k]);
-    assert.ok(r, `${ID[k]} is in World 4's inventory`);
+    const r = w4.get(a.inv);
+    assert.ok(r, `${a.inv} is in World 4's inventory`);
     assert.equal(r!.file, `src/assets/w4-43/${a.file}`, `${k}: its file`);
     assert.ok(fs.existsSync(r!.file as string), `${k}: ${r!.file} is in the build`);
     const px = webpSize(r!.file as string);
@@ -100,4 +103,24 @@ test('drawBud draws each painted state from its picture, no code shape but the p
   assert.ok(run(bud, 1, 80).shapes.length > 1, 'the open bud: its stand-in until spec-43e');
   assert.ok(run(great, 1).shapes.length > 0, 'the open great bud: its stand-in until spec-43e');
   delete (globalThis as { Image?: unknown }).Image;
+});
+
+test('a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them', async () => {
+  const { start } = await import('./stagePreload.ts');
+  const { BUD_URLS } = await import('./budArt.ts');
+  const g = globalThis as { location?: unknown };
+  const had = 'location' in g;
+  g.location ??= { search: '' };
+  try {
+    setLayoutVariant(1);
+    const st = generateStage(generateAllLevels().find((l) => l.id === '4-2')!, 'normal') as ReturnType<typeof generateStage> & { proto?: { w4?: object } };
+    const withSpots = (patience: Array<{ kind: string }>) => ({ ...st, proto: { ...(st.proto ?? {}), w4: { ...(st.proto?.w4 ?? {}), patience } } }) as never;
+    assert.ok(!builtStageKeys(st).includes('w4-43'), 'a stage with no bud does not load them');
+    assert.ok(!builtStageKeys(withSpots([{ kind: 'frond' }])).includes('w4-43'), 'nor one with a frond alone');
+    assert.ok(builtStageKeys(withSpots([{ kind: 'frond' }, { kind: 'bud' }])).includes('w4-43'), 'a stage with a bud (or a great bud, or the leaf) asks for them');
+    assert.deepEqual(start(['w4-43']).filter((u) => BUD_URLS.includes(u)).length, Object.keys(BUD_ART).length, 'and the key starts every one of them');
+  } finally {
+    setLayoutVariant(null);
+    if (!had) delete g.location;
+  }
 });
