@@ -1,0 +1,7 @@
+# GREEN: realReachMoments.test.ts on t-eng-reach43 (MOMENTS), 3:11 PM ET
+ok 1 - 4-3 roll 38 in the real engine (its last stair under two surging falls): the shrine reached, everything picked up, no trap
+  duration_ms: 10294.495027
+# pass 1
+# fail 0
+# duration_ms 11835.49891
+EXIT 0

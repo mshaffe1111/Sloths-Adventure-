@@ -729,8 +729,9 @@ export class RealReach {
     return !this.reached.has(t.key);
   }
 
-  /** try the moves from one place to one target; true when it got there */
-  private tryTarget(a: Anchor, t: Target, limit = this.opts.perTarget): boolean {
+  /** try the moves from one place to one target; true when it got there. `later`: each move that much later (s) than the calm moment
+   *  prepareTime picks (the deep pass's last tries: a moment in a timed thing's cycle other than its calm, MOMENTS) */
+  private tryTarget(a: Anchor, t: Target, limit = this.opts.perTarget, later = 0): boolean {
     const tried = this.failed.get(a.key) ?? new Set<string>();
     if (tried.has(t.key)) return false;
     // (a target not reached yet also counts as got to when a move lands on it by the way, or walks onto it)
@@ -738,6 +739,7 @@ export class RealReach {
     let i = 0;
     for (const m of this.moves(a, t).filter((q) => !this.opts.single || q.dbl === undefined).slice(0, limit)) {
       this.prepareTime(a, t);
+      this.sim.t += later;
       const f0 = this.frames;
       const r = this.run(a, m, t);
       if (r.died) this.deaths.add(a.key);
@@ -1082,6 +1084,16 @@ export class RealReach {
           this.failed.get(a.key)?.delete(t.key);
           if (this.tryTarget(a, t, this.opts.deepMoves)) break;
         }
+        // (still missed: the same moves at other moments of the timed things near it, MOMENTS. The calm prepareTime waits for is not
+        //  always the moment a way works: on 4-3's last stair, under two surging falls, every move missed in their quiet spell and
+        //  several landed at others, on 6 of 16 rolls; ENG-CAM39 job 25)
+        for (const later of MOMENTS) {
+          if (!this.stillOpen(t)) break;
+          for (const a of near.slice(0, this.opts.deepPlaces)) {
+            this.failed.get(a.key)?.delete(t.key);
+            if (this.tryTarget(a, t, this.opts.deepMoves, later)) break;
+          }
+        }
         if (!this.stillOpen(t)) found = true;
       }
       if (!found) break;
@@ -1117,6 +1129,10 @@ export class RealReach {
 }
 
 /** how far a place is from a target (sideways, and a little for height) */
+/** the later moments (s past the calm prepareTime picks) the deep pass tries a still-missed claimed target at: a player can wait for
+ *  any moment, and a surging fall's whole cycle (pour, ease, quiet: ~9 s on 4-3) is covered in steps */
+export const MOMENTS = [1.5, 3, 4.5, 6, 7.5] as const;
+
 function gapToTarget(a: Anchor, t: Target): number {
   const ax0 = a.kind === 'p' || a.kind === 'r' ? a.a! : anchorX(a), ax1 = a.kind === 'p' || a.kind === 'r' ? a.b! : anchorX(a);
   // (a climb counts for more than the same distance across or down)

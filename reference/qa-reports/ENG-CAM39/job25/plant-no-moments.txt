@@ -1,0 +1,8 @@
+# PLANT: MOMENTS = [] (the deep pass tries only the calm moment), 3:12 PM ET
+not ok 1 - 4-3 roll 38 in the real engine (its last stair under two surging falls): the shrine reached, everything picked up, no trap
+    + actual - expected
+    + [
+    +   'the shrine is never reached',
+    +   'flower #118 at (31969, 1091) is never picked up',
+    +   'flower #119 at (32139, 961) is never picked up',
+EXIT 1
