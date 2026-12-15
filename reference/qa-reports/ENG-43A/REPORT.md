@@ -54,7 +54,7 @@ All runs are in clean worktrees unless the row says otherwise.
 | piece 1 (ii): other W4 stages, 16 rolls | 4-1, 4-2, 4-5, 4-6, 4-7: `# pass 1 # fail 0`, base and head; 4-8: `# pass 1 # fail 0`, base and head; 4-4: `# fail 1` on both, the same 336 problems word for word, INHERITED. Head runs on dec929206 (realReach.ts unchanged since) | rr16-*.txt, rr16-4-4-inherited.txt |
 | piece 1 (iii): the plant | the todo flag is removed and the test text is unchanged. With blockBeside's bottom removed: `not ok 1 - walking along the floor under a boulder ...` `the boulder above moved` | plants-2640f6e8c.txt |
 | touched set (434 files) | PENDING | touched-2640f6e8c.txt |
-| lock vs ae51d398c | PENDING | lock-head-2640f6e8c.txt |
+| lock vs ae51d398c (one run on the head, --check the base's record; first line names 2640f6e8c6b7...) | `lock: wrote 3264 builds of 102 stages` `lock: 102/102 stages unchanged` EXIT 0. No mover: 4-3 and 4-8 did not move either, since piece 1 has no engine change. The base record: `lock: wrote 3264 builds of 102 stages` EXIT 0 | lock-head-2640f6e8c.txt, lock-base-ae51d398c.txt |
 | tsc | `TSC 0` (in my tree; the touched worktree builds the same head) | - |
 | generality | `generality check: 103 engine files ..., 26 literals, 26 known` `PASS` | - |
 | drawcheck, the four toys both ways | `played 8 of 8 asked (scenario x orientation)` `PASS (243 s ...)` EXIT 0; its only notes are on paintedScenery.ts:102, not mine | drawcheck-2640f6e8c.txt |
