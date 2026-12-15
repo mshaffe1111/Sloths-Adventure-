@@ -19,6 +19,7 @@ import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
+import { budArtLoad, budLook, drawBudArt, LEAF_BESIDE } from './budArt.ts';
 import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
@@ -213,6 +214,8 @@ export class W4Play {
   constructor(private readonly w4: W4Extras, platforms: Platform[], private readonly vines: Vine[]) {
     // (start loading World 4's pieces now, so the painted ones are up before the first nest or boulder is on screen)
     w4ArtReady();
+    // (and 4-3's painted buds and leaf, when the stage has a bud: budArt.ts)
+    if ((w4.patience ?? []).some((q) => q.kind === 'bud')) budArtLoad();
     this.patience = (w4.patience ?? []).map(() => newPatience());
     this.flow = (w4.falls ?? []).map(() => 1);
     this.fallSide = (w4.falls ?? []).map(() => -1);
@@ -1273,74 +1276,67 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
 }
 
 /**
- * A bud (patience.ts): its pad (the leaf he stands on, as high as it has lifted, with the stalk under it down to where it grew) and the
- * bud on it, opening as he waits. The great bud stands over the shrine's way; Meeca's broad leaf unfurls to show her note. In shade, it
- * is drawn dimmer: it will not open now.
- * (CODE STAND-IN until the lead's paintings land, reference/art/hf43/cut: the piece is NOT ready while this draws, ENG-43A)
+ * A bud (patience.ts) as painted (budArt.ts): its pad (the leaf he stands on, as high as it has lifted), the stalk under a lifted pad down
+ * to where it grew, and the bud on it, closed until it has opened; the great bud standing over the shrine's way; Meeca's broad leaf beside
+ * him, rolled, cross-fading to open with her note on it. In shade, a bud that has not opened is drawn dimmer: it will not open now.
+ * The OPEN bud and the OPEN great bud are not painted yet (budArt.ts OPEN_SLOTS): those two states keep the code stand-in below
+ * (drawBudOpenStandIn) until spec-43e's pictures land. The pad is code-drawn: there is no painting of it
  */
 function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, shade: boolean, t: number) {
   const u = budOpen(st);
   const y = spotY(s, st);
   const cx = (s.x0 + s.x1) / 2;
   const w = s.x1 - s.x0;
-  const look = s.look ?? 'bud';
-  ctx.save();
-  if (shade && u < 1) ctx.globalAlpha *= 0.55;
-  // the stalk, from where it grew up to the pad
-  if (st.lift > 0) {
-    ctx.strokeStyle = '#3f6212';
-    ctx.lineWidth = 10;
+  const look = budLook(s, st);
+  const dim = shade && u < 1 ? 0.55 : 1;
+  // the stalk under a lifted pad, from where it grew up to the pad's middle
+  if (look.stalk && s.y - (y + 12) > 4) drawBudArt(ctx, 'budStalk', cx, s.y + 4, { h: s.y + 4 - (y + 12) });
+  // the pad he rides (a bud that lifts): a broad leaf, code-drawn
+  if ((s.look ?? 'bud') === 'bud') {
+    ctx.save();
+    ctx.fillStyle = '#4d7c0f';
+    ctx.strokeStyle = '#1a2e05';
+    ctx.lineWidth = 3;
     ctx.beginPath();
-    ctx.moveTo(cx, s.y + 6);
-    ctx.lineTo(cx, y + 10);
-    ctx.stroke();
-  }
-  // the pad: a broad leaf he stands on (the great bud's and the note leaf's lie flat on the ground)
-  ctx.fillStyle = '#4d7c0f';
-  ctx.strokeStyle = '#1a2e05';
-  ctx.lineWidth = 3;
-  ctx.beginPath();
-  ctx.ellipse(cx, y + 6, w / 2 + 10, 12, 0, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.stroke();
-  // the bud: closed petals that part as it opens (the great bud twice as big; a leaf is a rolled leaf that unrolls into a page)
-  const big = look === 'great' ? 2.2 : 1;
-  const h = (look === 'leaf' ? 70 : 54) * big;
-  const sway = Math.sin(t * 1.3 + cx * 0.01) * 0.04;
-  ctx.translate(look === 'bud' ? cx + w / 2 - 14 : cx, y - 2);
-  ctx.rotate(sway);
-  if (look === 'leaf') {
-    ctx.fillStyle = '#65a30d';
-    ctx.beginPath();
-    ctx.ellipse(0, -h / 2, 10 + 34 * u, h / 2, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, y + 6, w / 2 + 10, 12, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    if (u > 0.6) {
-      ctx.strokeStyle = `rgba(40, 30, 20, ${(u - 0.6) / 0.4})`;
-      ctx.lineWidth = 2;
-      for (let k = 0; k < 4; k++) {
-        ctx.beginPath();
-        ctx.moveTo(-20, -h + 18 + k * 11);
-        ctx.lineTo(20, -h + 18 + k * 11);
-        ctx.stroke();
-      }
-    }
-  } else {
-    for (const side of [-1, 1]) {
-      ctx.fillStyle = side < 0 ? '#db2777' : '#ec4899';
-      ctx.beginPath();
-      ctx.ellipse(side * (4 + 16 * u) * big, -h / 2, (10 + 6 * u) * big, h / 2, side * u * 0.7, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.stroke();
-    }
-    if (u > 0.3) {
-      ctx.fillStyle = '#fde047';
-      ctx.beginPath();
-      ctx.arc(0, -h * 0.45, 7 * big * u, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    ctx.restore();
   }
+  switch (look.body) {
+    case 'budClosed': drawBudArt(ctx, 'budClosed', cx, y + 2, { alpha: dim }); return;
+    case 'greatClosed': drawBudArt(ctx, 'greatClosed', s.x1, y + 2, { alpha: dim }); return;
+    case 'leafClosed': drawBudArt(ctx, 'leafClosed', s.x1 + LEAF_BESIDE, y + 2); return;
+    case 'leafOpen':
+      drawBudArt(ctx, 'leafClosed', s.x1 + LEAF_BESIDE, y + 2, { alpha: 1 - (look.fade ?? 1) });
+      drawBudArt(ctx, 'leafOpen', s.x1 + LEAF_BESIDE, y + 2, { alpha: look.fade ?? 1 });
+      return;
+    default: drawBudOpenStandIn(ctx, s, u, y, cx, w, t);
+  }
+}
+
+/** the OPEN bud and the OPEN great bud, code-drawn until their paintings land (budArt.ts OPEN_SLOTS; spec-43e). NOT READY */
+function drawBudOpenStandIn(ctx: CanvasRenderingContext2D, s: PatienceSpot, u: number, y: number, cx: number, w: number, t: number) {
+  const big = s.look === 'great' ? 2.2 : 1;
+  const h = 54 * big;
+  ctx.save();
+  ctx.translate(s.look === 'great' ? s.x1 : cx, y - 2);
+  ctx.rotate(Math.sin(t * 1.3 + cx * 0.01) * 0.04);
+  ctx.strokeStyle = '#1a2e05';
+  ctx.lineWidth = 3;
+  for (const side of [-1, 1]) {
+    ctx.fillStyle = side < 0 ? '#db2777' : '#ec4899';
+    ctx.beginPath();
+    ctx.ellipse(side * (4 + 16 * u) * big, -h / 2, (10 + 6 * u) * big, h / 2, side * u * 0.7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  }
+  ctx.fillStyle = '#fde047';
+  ctx.beginPath();
+  ctx.arc(0, -h * 0.45, 7 * big * u, 0, Math.PI * 2);
+  ctx.fill();
   ctx.restore();
+  void w;
 }
 
 function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number) {

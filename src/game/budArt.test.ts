@@ -1,0 +1,71 @@
+/**
+ * 4-3's PAINTED PATIENCE PIECES (ENG-43A-art; budArt.ts, w4Play.ts drawBud; the lead's cut reference/art/hf43/cut and its sizes.json):
+ *   - every piece is in the art inventory (src/game/art/inventory, from the catalog rows w4-43#*), its file in the build, its picture 2x its
+ *     world size, sized against Pokey (pokey_scale = its drawn height / his 89.1, inside its layer's range);
+ *   - the code stand-in is gone for the six painted states: a closed bud, its stalk, the great bud closed, the leaf rolled and open; only
+ *     the OPEN bud and the OPEN great bud still wait on their paintings (OPEN_SLOTS, the lead's spec-43e);
+ *   - World 4's keepsake is the knotted half ribbon, its pickup and its card in the build (World 9's thread keeps the first ribbon).
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { BUD_ART, OPEN_SLOTS, budLook, type BudPiece } from './budArt.ts';
+import { newPatience, type PatienceSpot } from './patience.ts';
+import { FIND_BY_ID } from './finds.ts';
+
+const inv = (f: string) => JSON.parse(fs.readFileSync(new URL(`./art/inventory/${f}.json`, import.meta.url), 'utf8')) as { cols: string[]; rows: unknown[][]; pokey_units: number };
+const rowsOf = (f: string) => { const j = inv(f); return new Map(j.rows.map((r) => [r[0] as string, Object.fromEntries(j.cols.map((c, i) => [c, r[i]])) as Record<string, unknown>])); };
+/** a webp's pixel size, from its VP8X / VP8 / VP8L header */
+function webpSize(file: string): { w: number; h: number } {
+  const b = fs.readFileSync(file);
+  const kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  if (kind === 'VP8L') { const v = b.readUInt32LE(21); return { w: 1 + (v & 0x3fff), h: 1 + ((v >> 14) & 0x3fff) }; }
+  return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+}
+const ID: Record<BudPiece, string> = { budClosed: 'w4-43#bud-closed', budStalk: 'w4-43#bud-stalk', greatClosed: 'w4-43#great-closed', leafClosed: 'w4-43#leaf-closed', leafOpen: 'w4-43#leaf-open' };
+
+test('every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey', () => {
+  const w4 = rowsOf('w4');
+  const pu = inv('w4').pokey_units;
+  for (const [k, a] of Object.entries(BUD_ART) as Array<[BudPiece, (typeof BUD_ART)[BudPiece]]>) {
+    const r = w4.get(ID[k]);
+    assert.ok(r, `${ID[k]} is in World 4's inventory`);
+    assert.equal(r!.file, `src/assets/w4-43/${a.file}`, `${k}: its file`);
+    assert.ok(fs.existsSync(r!.file as string), `${k}: ${r!.file} is in the build`);
+    const px = webpSize(r!.file as string);
+    assert.deepEqual([px.w, px.h, r!.w, r!.h], [2 * a.w, 2 * a.h, 2 * a.w, 2 * a.h], `${k}: the picture is 2x its world size`);
+    assert.ok(Math.abs((r!.pokey_scale as number) - a.h / pu) <= 0.01, `${k}: pokey_scale ${r!.pokey_scale} is its drawn ${a.h} over Pokey's ${pu}`);
+    assert.equal(r!.layer, 'decor near');
+    // (the stalk is stretched to the lift: no verdict on its scale; every other piece is inside its layer's range)
+    assert.equal(r!.scale_ok, k === 'budStalk' ? null : true, `${k}: scale_ok`);
+  }
+});
+
+test('the code stand-in is gone for the six painted states; only the open bud and the open great bud wait on their paintings', () => {
+  const spot = (o: Partial<PatienceSpot>): PatienceSpot => ({ kind: 'bud', x0: 0, x1: 120, y: 900, fill: 2, platformId: 1, ...o });
+  const st = (level: number, lift = 0) => ({ ...newPatience(), level, lift });
+  const bud = spot({ rise: 240 });
+  assert.deepEqual(budLook(bud, st(0)), { body: 'budClosed', stalk: false });
+  assert.deepEqual(budLook(bud, st(0.6)), { body: 'budClosed', stalk: false }, 'opening, it is still the closed painting');
+  assert.deepEqual(budLook(bud, st(1, 80)), { body: 'budOpen', stalk: true }, 'lifting: its stalk is painted; the open bud is the pending slot');
+  const great = spot({ exit: true, look: 'great', say: 'x' });
+  assert.deepEqual(budLook(great, st(0.5)), { body: 'greatClosed', stalk: false });
+  assert.deepEqual(budLook(great, st(1)), { body: 'greatOpen', stalk: false });
+  const leaf = spot({ look: 'leaf', say: 'x' });
+  assert.deepEqual(budLook(leaf, st(0)), { body: 'leafClosed', stalk: false });
+  assert.deepEqual(budLook(leaf, st(0.4)), { body: 'leafOpen', fade: 0.4, stalk: false }, 'opening, it cross-fades');
+  assert.deepEqual(budLook(leaf, st(1)), { body: 'leafOpen', fade: 1, stalk: false });
+  assert.deepEqual([...OPEN_SLOTS], ['budOpen', 'greatOpen'], 'the two slots still to be painted');
+});
+
+test("World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first", () => {
+  assert.equal(FIND_BY_ID.w4_keepsake.icon, 'ribbon-knot');
+  const cast = rowsOf('cast');
+  for (const [id, file, w, h] of [['w4-43#ribbon-knot', 'src/assets/pickups/ribbon-knot.webp', 108, 96], ['w4-43#ribbon-knot-card', 'src/assets/items/ribbon-knot.webp', 534, 450]] as const) {
+    const r = cast.get(id);
+    assert.ok(r && r.file === file && fs.existsSync(file), `${id} in the inventory and the build`);
+    assert.deepEqual(webpSize(file), { w, h }, `${id}: its picture`);
+  }
+  assert.ok(fs.existsSync('src/assets/pickups/ribbon.webp') && fs.existsSync('src/assets/items/ribbon.webp'), 'the first ribbon stays');
+});
