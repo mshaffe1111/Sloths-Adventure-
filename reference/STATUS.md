@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 1:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 1:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -60,13 +60,15 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
-- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): merging ENG-WIND job 4 b087b51c5, then job 5; must not touch meecaStage.ts; castBots
-  4-2 360/360 at 73e95f07c (petals added, REPORTED); hard stop 4:45 PM. Then REL-42.
-- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): jobs 3 + 4 ACCEPTED (accept PASS 422016f6c, 57 files 624/625 pass; job 4 by
-  reading). Job 5 (t-eng-wind5): meecaStage.ts:680's hard-coded 4-6 becomes asking skills.ts for the stage before the glide; meecaPace.ts
-  reads the same helper; RED/GREEN + plant; hard stop 2:15 PM.
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 21 ACCEPTED (accept PASS 1c59a01d3, 48 files 269/269; lands after 4-2).
-  Job 22 (a) exit keep + (c) labels under the HUD band / off-screen not drawn, code a5db1a0e1; (b) dropped; gates running; hard stop 2:45 PM.
+- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): job 4 merged (199178fd2); job 5 22026f463 merging now; shard 12's reds were its own,
+  fixed (two flags x 3100 / x 13250, water line at 2600, #317 judged before the leaf); castBots 360/360 at the flags head (REPORTED);
+  head 8da6aa4cb; shard 6 left; hard stop 4:45 PM. Then REL-42.
+- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): jobs 3, 4, 5 ACCEPTED (3: accept PASS 422016f6c, 57 files 624/625; 4 and 5 by
+  reading: 5 = 22026f463, skills.ts lastStageBefore, no literal stage). Job 6, 4-6's pacing (plan first by 2:45 PM: stage, bots or time
+  model, from a real page play of a stuck seed), t-eng-46pace from 8da6aa4cb; hard stop 4:45 PM.
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 21 + 22 ACCEPTED (21: PASS 1c59a01d3, 48 files 269/269; 22: PASS a5db1a0e1,
+  55 files 306/306, lock 102/102; both land after 4-2). Job 23, the wall check with no bottom (a boulder on a ledge is a wall on the floor
+  below; the two todos), before 4-3: plan by 2:30 PM, t-eng-wall from a5db1a0e1; hard stop 4:30 PM.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh): t-eng-route2 ea5305c06+; 1-1's seeds dropped + tierBots re-recorded
   together (565dac5a2 + pins ea5305c06); seedlist 1-1 PASS 139; 3-1's list --check owed; hard stop 4:00 PM; lands after 4-1 + 4-2 ship.
   1-6 (4 seeds) and 1-7 (5 seeds) are level jobs after it lands.
@@ -278,3 +280,8 @@ Briefs: reference/handoffs/briefs-1215/.
   ENG-43A GO on wiring them. HF: rtx-pro-6000 6b218767 never got a GPU (terminated); a100-large 6b218964 + h200 6b21898a both waiting.
 - 1:41 PM MATT 1:40 PM: "I think the merge got blocked, and you may need to resend it again." -> PR #89 release-0.10.12 -> main OPENED
   (not a draft, head 2651116, CHECKED). Matt merges.
+- 1:43 PM ACCEPTED ENG-CAM39 job 22 (my accept.ts: "accept: PASS ENG-CAM39 engine head a5db1a0e1: touched ... (55 files, # tests 306 # pass
+  306 # fail 0); lock ... (lock: 102/102 stages unchanged)") and ENG-WIND job 5 by reading (3 files). Next: ENG-CAM39 job 23 the wall
+  check's bottom (before 4-3); ENG-WIND job 6 4-6's pacing. ENG-44A: Dot's tilted gasp KEPT at the horn (I looked: upright beak points up).
+  ENG-ROUTE: 3-1's --check FAIL on 5 of 102 seeds -> a level job with 1-6, 1-7. HF h200 6b21898a RUNNING since ~1:41 PM (a100 request
+  terminated unstarted); spec-44a then spec-43e. REL-1213 archived.
