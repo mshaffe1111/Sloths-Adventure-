@@ -3,7 +3,7 @@
  "edits": [
   {
    "name": "great-open",
-   "src": "gh:COMMIT:reference/art/hf43/takes/great-closed-s37-src.png",
+   "src": "gh:a88c6b501708f18e84594baef0ae30bf97634b7e:reference/art/hf43/takes/great-closed-s37-src.png",
    "w": 1024,
    "h": 1024,
    "seeds": [
@@ -16,7 +16,7 @@
   },
   {
    "name": "bud-open",
-   "src": "gh:COMMIT:reference/art/hf43/takes/bud-closed-s11-src.png",
+   "src": "gh:a88c6b501708f18e84594baef0ae30bf97634b7e:reference/art/hf43/takes/bud-closed-s11-src.png",
    "w": 1024,
    "h": 1024,
    "seeds": [
