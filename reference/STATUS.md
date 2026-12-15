@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -499,3 +499,12 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   "98/102 stages unchanged", EXIT 0 --intended 4-1,1-1,3-1,4-6 (the brief's EXPECTED list: 4-1 new, the rest ENG-FALL's ledges); 3-9
   identical. Quick sight on M2 61 tests 60 pass 0 fail 1 todo (the known boulder wall check); DIRECT-41's three reds now GREEN. What's
   New 4/4, tsc 0. Running: seedlist 1-1, 3-1 (4-1/4-6 CANNOT RUN), playerText; the freeze follows.
+- 11:49 PM ENG-WIND JOB 1 ACCEPTED BY HAND at code tip 964987e89 (854ce2464 + the firsttimer guard). accept.ts printed "FAIL ENG-WIND engine
+  head 854ce2464: the branch tip changes code after 854ce2464, so no log at that hash covers it: tools/inspect/firsttimer.ts". Grounds,
+  CHECKED by the lead in its logs: touched chunks 00-11 at 854ce2464 all # fail 0; chunk 12 # fail 9 with not-ok lines identical to base's
+  (ruling (a)); lock-head 102/102 unchanged; 964987e89 is one line (`typeof process !== 'undefined' &&`), a no-op under Node for the 33
+  test files importing firsttimer.ts; firsttimer.test 18/18 at 964987e89. Verdict diff all worlds: differingLines=0 (REPORTED). Cost $12.51,
+  1 h 13. Found (not its job): 4-2's door gaps sit below the band's bottom, judged by the graph, not the gust rule.
+  ENG-WIND JOB 2 GO (the kid's lost leaf; input log first), base 964987e89, 1 h, stop 1 h 45. DIRECT-42 GO: merge 964987e89, bring the
+  way back down into view via each low lane's `up` (138 <= up <= 840/800/1040), out of reach from the low road; level check, castBots
+  1-40, stills first, lines trace.
