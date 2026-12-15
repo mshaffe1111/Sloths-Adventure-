@@ -1,0 +1,30 @@
+ENG-41A P1 planted faults, each on d25798a2d in a clean worktree, one at a time (a RED is the fault caught)
+== PLANT no ceiling on a line
+not ok 1 - a line is up for its typing and a moment to read, never under 3 s or over 9 s
+# pass 6
+# fail 1
+== PLANT the hold does not freeze play
+not ok 6 - normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+not ok 7 - easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+# pass 5
+# fail 2
+== PLANT a hold in the air (no safe-to-stop)
+# pass 7
+# fail 0
+== PLANT the check lets a spot in the air through
+not ok 4 - the builder's check refuses a spot in the air, on a crumbling floor, by a foe, under a rock, an unknown or doubled id (planted)
+not ok 5 - the level's own check: a toy with a panel laid in the air does not lay (planted)
+# pass 5
+# fail 2
+== PLANT a panel plays again
+not ok 6 - normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+not ok 7 - easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+# pass 5
+# fail 2
+== PLANT a hold in the air (no safe-to-stop), with the jump over the ledge's spot added to the test
+not ok 6 - normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+  error: 'no hold in the air'
+not ok 7 - easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+  error: 'no hold in the air'
+# pass 5
+# fail 2

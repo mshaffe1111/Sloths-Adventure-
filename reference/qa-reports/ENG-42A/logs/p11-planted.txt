@@ -1,0 +1,7 @@
+# ENG-42A P11 planted: the engine's panel line taken out (the guide's Dot drawn during a card), Sat Dec 12 20:19:31 EST 2026
+not ok 4 - normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+  error: "the guide's Dot hidden on every frame a card is up (0/8)"
+not ok 5 - easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+  error: "the guide's Dot hidden on every frame a card is up (0/8)"
+# pass 3
+# fail 2

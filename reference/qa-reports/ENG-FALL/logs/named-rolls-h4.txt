@@ -1,0 +1,4 @@
+h4 4-1 L72140: fallScan: 2 builds (1 stages, layouts 72140-72140, both settings) in 0 s; 0 rule slots, 0 band joints, 0 errors
+h4 4-6 L217225: fallScan: 2 builds (1 stages, layouts 217225-217225, both settings) in 1 s; 0 rule slots, 0 band joints, 0 errors
+h4 4-6 L654936: fallScan: 2 builds (1 stages, layouts 654936-654936, both settings) in 1 s; 0 rule slots, 0 band joints, 0 errors
+h4 4-6 L978723: fallScan: 2 builds (1 stages, layouts 978723-978723, both settings) in 1 s; 0 rule slots, 0 band joints, 0 errors

@@ -10,6 +10,7 @@ import { FINALE_KEEPSAKES, KEEPSAKE_LINES, SATCHEL_KEEPSAKES, endTagPanels, fina
 import { FINDS } from './finds.ts';
 import { PLATES, isPlate } from './plateData.ts';
 import { END_CARDS } from './endCardsData.ts';
+import { stagePanelLines } from './storyStage.ts';
 
 const CUES: StoryCue[] = ['pokey', 'meeca', 'bloom', 'grandma', 'journey', 'comedy', 'tender', 'sorrow', 'dread', 'war', 'chase', 'reveal', 'resolve', 'triumph', 'mercy', 'finale', 'hush'];
 const STINGS: StorySting[] = ['cliffhanger', 'reveal', 'laugh', 'blow', 'bloom', 'darkness', 'door', 'heartbreak', 'triumph'];
@@ -43,7 +44,10 @@ test('the story is long: hundreds of pictures, ten worlds, a halfway scene in ev
   for (let w = 1; w <= 10; w++) {
     assert.ok(WORLD_STORIES[w], `world ${w} has an arrival story`);
     assert.ok(WORLD_STORIES[w].teaser.length > 5, `world ${w} has a teaser`);
-    assert.ok(WORLD_STORIES[w].panels.length >= 5, `world ${w} arrival is more than a line or two`);
+    // (a world's arrival story counts the lines its stages PLAY as story panels (storyStage.ts): ruling 3 of World 4's mix takes each played
+    //  line out of its chapter so none is said twice, and the story is as long as it was; ENG-42A, 4-2's falls)
+    const played = stagePanelLines().filter((l) => l.scene.world === w).length;
+    assert.ok(WORLD_STORIES[w].panels.length + played >= 5, `world ${w} arrival is more than a line or two`);
     assert.ok(WORLD_MID[w] && WORLD_MID[w].length >= 3, `world ${w} has a halfway scene`);
     assert.ok(BOSS_STORIES[w], `world ${w} has a guardian`);
     // (the intro replays on every attempt, so it stays short: five lines, six where Dot gets a word in, and the General's nine, the one

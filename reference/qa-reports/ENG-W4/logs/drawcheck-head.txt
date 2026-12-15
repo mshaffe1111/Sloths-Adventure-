@@ -1,0 +1,67 @@
+drawcheck on HEAD 764d498af9fbc4d8f0067de7ab7f394c4374cf52: DRAWCHECK_SCENARIOS=3-9,4-81,4-82,4-83,4-84,4-85,4-86,4-87,4-89 (no 4-88 toy on this head), alone, clean worktree Mon Dec 14 22:10:20 UTC 2026
+draw check: 3-9, 4-81, 4-82, 4-83, 4-84, 4-85, 4-86, 4-87, 4-89 at q0, upright and sideways, 4 spots each
+[land 22:11:26] 3-9 land 41s 4 spots, 33 counted frames, 126 sites 
+[port 22:11:27] 3-9 port 42s 4 spots, 31 counted frames, 133 sites 
+[land 22:12:09] 4-81 land 43s 4 spots, 33 counted frames, 89 sites 
+[port 22:12:10] 4-81 port 43s 4 spots, 32 counted frames, 71 sites 
+[land 22:12:52] 4-82 land 43s 4 spots, 32 counted frames, 110 sites 
+[port 22:12:54] 4-82 port 44s 4 spots, 32 counted frames, 91 sites 
+[land 22:13:33] 4-83 land 41s 4 spots, 32 counted frames, 79 sites 
+[port 22:13:35] 4-83 port 41s 4 spots, 32 counted frames, 59 sites 
+[land 22:14:15] 4-84 land 42s 4 spots, 32 counted frames, 99 sites 
+[port 22:14:18] 4-84 port 43s 4 spots, 33 counted frames, 76 sites 
+[land 22:14:57] 4-85 land 42s 4 spots, 32 counted frames, 89 sites 
+[port 22:15:01] 4-85 port 43s 4 spots, 32 counted frames, 89 sites 
+[land 22:15:40] 4-86 land 43s 4 spots, 32 counted frames, 105 sites 
+[port 22:15:46] 4-86 port 46s 4 spots, 32 counted frames, 105 sites 
+[land 22:16:21] 4-87 land 41s 4 spots, 34 counted frames, 74 sites 
+[port 22:16:27] 4-87 port 41s 4 spots, 33 counted frames, 63 sites 
+[land 22:17:01] 4-89 land 40s 4 spots, 32 counted frames, 87 sites 
+[port 22:17:08] 4-89 port 41s 4 spots, 32 counted frames, 87 sites 
+
+✓ 3-9 port
+✓ 4-81 port
+✓ 4-82 port
+✓ 4-83 port
+✓ 4-84 port
+✓ 4-85 port
+✓ 4-86 port
+✓ 4-87 port
+  note shrunkOver2_5x 9.56 at spot 0 (x 1400) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 3.12/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-89 port
+✓ 3-9 land
+  note shrunkOver2_5x 5.38 at spot 0 (x 2925) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.79/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/frogLineArt.ts:96 (drawFrogs) 0.73/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+      src/game/batArt.ts:185 (drawBatSweep) 0.58/frame  | ctx.drawImage(glow, EYE.x * FLY_K - GLOW.r, EYE.y * FLY_K - GLOW.r, GLOW.r * 2, GLOW.r * 2
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.52/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-81 land
+  note shrunkOver2_5x 1.00 at spot 1 (x 1030) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.48/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-82 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 350) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-83 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 1200) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-84 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-85 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 700) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-86 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 550) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-87 land
+  note shrunkOver2_5x 16.78 at spot 0 (x 1400) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 6.26/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-89 land
+  note shrunkOver2_5x 1.00 at spot 1 (x 540) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 18 of 18 asked (scenario x orientation)
+
+PASS (409 s; raw results in /tmp/drawcheck-qduRp3)
+EXIT 0

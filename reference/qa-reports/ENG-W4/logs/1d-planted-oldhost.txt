@@ -1,0 +1,6 @@
+1d PLANTED on the OLD host: firsttimer.ts:3986 without its 'never on its top' clause; firstTimerBot.test.ts as at 764d498af (4-1's old builder) Mon Dec 14 20:57:33 UTC 2026
+not ok 1 - a room starts again only when he has fallen back down into it, never while he stands on its top (4-1's knot pulley lift)
+  error: |-
+    KID seed 1: the room started again while he stood on it
+# pass 0
+# fail 1

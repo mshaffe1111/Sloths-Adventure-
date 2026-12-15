@@ -11,7 +11,7 @@ import { sound } from '../game/audio.ts';
 import { buzz } from '../game/haptics.ts';
 import { stingDue } from '../audio/scenes.ts';
 import { shownFor, typeSchedule } from '../game/storyTyping.ts';
-import { directScene } from '../game/storyDirect.ts';
+import { directedScene, directScene } from '../game/storyDirect.ts';
 import { Plaque } from './KitParts.tsx';
 import { type IconName } from './icons/index.tsx';
 import { TextGlyph } from './icons/TextGlyph.tsx';
@@ -78,9 +78,7 @@ const FPS = 30;
  *  with a hand's width of dark under it: Matt via the lead, 2026-10-30). The figures stand clear of the tallest box a page makes (four
  *  lines of the reading font, the name and the Back and Next row), at the same place for every line, so nobody jumps when the box changes */
 const UPRIGHT_WORDS = 250;
-/** how much closer the camera comes upright than sideways */
-const UPRIGHT_ZOOM = 1.22;
-const UPRIGHT_ZOOM_MAX = 1.4;
+/** (how much closer the camera comes upright than sideways: storyDirect.ts UPRIGHT_ZOOM) */
 const uprightFeet = (v: { w: number; h: number }) => Math.max(0.5, Math.min(0.95, (v.h - UPRIGHT_WORDS) / v.h - 0.02));
 
 export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFinish, finishLabel = 'Continue', finishIcon = 'arrow', skipLabel = 'Skip' }) => {
@@ -307,18 +305,8 @@ export const StoryPlayer: React.FC<StoryPlayerProps> = ({ panels: script, onFini
   }, [hold]);
   // (the picture through the direction's camera, unless the scene moves its own)
   // (upright the picture is the whole screen: a little closer in, so the cast fills it rather than the canopy above them)
-  const directed = useMemo(() => {
-    // (a panel on a world's scenery stands in that world's painted plate when there is one, sideways only where the plate allows it:
-    // plateData.ts withWorldPlate)
-    const base = withWorldPlate(panel.scene, wide);
-    const s = dir.camera ? { ...base, camera: dir.camera } : base;
-    if (wide) return s;
-    // (only a wide shot is brought in, and no further than UPRIGHT_ZOOM_MAX: a shot already close, brought in again, cut the one not
-    // speaking down to a sliver at the screen's edge)
-    const up = (z: number) => Math.max(z, Math.min(z * UPRIGHT_ZOOM, UPRIGHT_ZOOM_MAX));
-    const cam = s.camera;
-    return cam ? { ...s, camera: { ...cam, from: { ...cam.from, zoom: up(cam.from.zoom) }, to: { ...cam.to, zoom: up(cam.to.zoom) } } } : { ...s, zoom: up(s.zoom ?? 1) };
-  }, [panel, dir, wide]);
+  // (one composition for every story picture: storyDirect.ts directedScene, which the in-stage story panel's card draws too)
+  const directed = useMemo(() => directedScene(panel.scene, dir, wide), [panel, dir, wide]);
   const scene = hold && phase === 'reach' ? hold.reach : directed;
   const showPrompt = !!hold && phase !== 'reach' && (isEasy() || tries.current === 0);
 

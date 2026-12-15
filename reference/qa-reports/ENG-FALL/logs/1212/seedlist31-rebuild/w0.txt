@@ -1,0 +1,5 @@
+# 3-1 sweep worker 0/4 seeds 1-292 on db26fe4ae, Sat Dec 12 20:33:37 EST 2026
+seedlist 3-1 worker 0/4: 60 kept of 73 tried, 1718 s -> /tmp/claude-0/s/210670570626/scratchpad/sl31b/w0.json
+  the finish probe (R-165.662): 13 tried seeds refused ('no way to the exit'); REPORTED, 'a closed floor whose only way down is a climb down' on 60 of 60 kept (normal), 60 of 60 (easy)
+  yield, graph w3-31-arc: 60 kept of 73 fresh seeds tried (82%); refused by: the first climb-down is not an introduce (normal): the trunk at x # of 13, the first climb-down is not an introduce (easy): the trunk at x # off  12
+EXIT 0

@@ -1,0 +1,48 @@
+# shelterCamera.test.ts at job 12b fix
+TAP version 13
+# Subtest: 4-82 normal 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 1 - 4-82 normal 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 62.79623
+  type: 'test'
+  ...
+# Subtest: 4-82 normal 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 2 - 4-82 normal 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 25.43899
+  type: 'test'
+  ...
+# Subtest: 4-82 easy 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 3 - 4-82 easy 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 26.359626
+  type: 'test'
+  ...
+# Subtest: 4-82 easy 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 4 - 4-82 easy 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 22.223491
+  type: 'test'
+  ...
+# Subtest: job 12b, 4-82 844x390: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+ok 5 - job 12b, 4-82 844x390: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+  ---
+  duration_ms: 9.54799
+  type: 'test'
+  ...
+# Subtest: job 12b, 4-82 390x844: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+ok 6 - job 12b, 4-82 390x844: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+  ---
+  duration_ms: 9.420538
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1072.485204
+EXIT 0

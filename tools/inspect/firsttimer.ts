@@ -1581,7 +1581,24 @@ export type DrawnHop = { kind: 'single' | 'double'; hold: number; d2: number; db
  */
 /** what else a judged flight may come down on first (hopFlies): the platforms near, where each is at a game time, his width, Easy, the help */
 /** (`h`, `mantle`, `stepHelp`: his height, forgive.mantle and the engine's step help, for a block's lip hoist: hopFlight) */
-export type FlightOthers = { list: Platform[]; at: (q: Platform) => (t: number) => number; w: number; easy: boolean; assist: number; land: number; glide?: boolean; h?: number; mantle?: number; stepHelp?: boolean };
+export type FlightOthers = { list: Platform[]; at: (q: Platform) => (t: number) => number; w: number; easy: boolean; assist: number; land: number; glide?: boolean; h?: number; mantle?: number; stepHelp?: boolean; /** he has been told of the leaf and keeps Jump held as he falls (LEAF_HOLD): the judge flies that hold too */ leaf?: boolean };
+/**
+ * Once told of the leaf (a tip or lesson naming it), he keeps Jump held whenever he is falling faster than `vy` (px/s) at least `age` s
+ * after a press: the leaf opens and carries him (the bot's pad, intend; ENG-42A P8: the flight judge, hopFlight, flies the same hold, so a
+ * gap only the leaf crosses is one he sets off for, where it had judged no hop lands and he walked off into 4-2's moss hollows)
+ */
+export const LEAF_HOLD = { vy: 150, age: 0.4 } as const;
+/* (and once it is open he KEEPS it held to the ground, as a player does: the open leaf brakes his fall to GLIDE.fallSpeed, under `vy`, and
+ *  the rule alone let go, folded it, and opened it again, frame after frame: 4-85's kid fluttered down short into the moss, ENG-42A P8) */
+/** a far side at most this far under his ledge (px) is read for a double by a bot that knows the leaf (jumpFor) */
+const LEAF_LOW = 200;
+/** backing out of a soft pit (backOutStep): the way on at least `deep` px over him, a climb within `reach` px behind him whose top is a
+ *  ledge's (within `ledge` px of its end), reached within `at` px; given up after `give` s */
+const BACK_OUT = { deep: 200, reach: 500, ledge: 40, at: 8, give: 12 } as const;
+/** a drop under him this deep or more (px) is one a bot that knows the leaf keeps Jump held over (overDeep) */
+const LEAF_DEEP = 180;
+/** riding a lift, a rise faster than this (px/s) is still rising: he keeps off a ledge still over him (liftHold) */
+const LIFT_STEADY = 30;
 export type DrawnThumb = { drift: number[]; slip: number[]; release: number[] };
 /** the thumb at a judgment (FirstTimerRun.thumbify's state): the steer it holds, its drift, the late lift-off armed and left, and when
  *  the travel and a slip end (s from the judgment), with the habit (thumbSpeed, a tier bot's one lift-off per let-go) */
@@ -1607,7 +1624,7 @@ export function hopFlight(q: Platform, at: (t: number) => number, x: number, y: 
   const th = thumb && h.thumb ? { ...thumb } : null;
   // (the Leaf Glide, as the engine flies it (engine.ts update: glideStep after gravity, glideBrake before the move): a fresh leaf at the
   //  take-off; falling past GLIDE.minFall for GLIDE.onset with Jump held, his fall is braked to GLIDE.fallSpeed)
-  let fallT = 0, leaf: number = GLIDE.maxTime;
+  let fallT = 0, leaf: number = GLIDE.maxTime, leafOpen = false;
   for (let i = 1; i < 75; i++) {
     const age = (i - 1) * DT;
     const prev = b.y;
@@ -1660,13 +1677,16 @@ export function hopFlight(q: Platform, at: (t: number) => number, x: number, y: 
     if (!held && b.vy < -PHYS.cutV) b.vy = -PHYS.cutV;
     if (i === 1) takeOffStep(b, DT, steer, held, carry);
     else airStep(b, DT, steer, held);
+    // (his thumb back on the glass for the leaf as he falls, LEAF_HOLD: the bot's own rule, intend)
+    const leafHeld: boolean = held || (!!others?.leaf && ((b.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || leafOpen));
     // (ENG-27v: the judge flew no leaf. 2-7 home middle Normal 2 x 8256 (ENG-27q's double off log #68): held after the second press, the
     //  engine braked his fall to 125 px/s two frames and he came down on bank #66, 6 px past its end; the judge, no leaf, came down 30 px
     //  past it, on log #69 (v/hf-n2-8256.txt, frame by frame). airStep has moved him already: the brake's change to vy moves y back)
     if (others?.glide) {
       if (b.vy <= -GLIDE.refillUp) leaf = GLIDE.maxTime;
       fallT = b.vy > GLIDE.minFall ? fallT + DT : 0;
-      if (held && fallT >= GLIDE.onset - 1e-9 && leaf > 0) {
+      leafOpen = leafHeld && fallT >= GLIDE.onset - 1e-9 && leaf > 0;
+      if (leafOpen) {
         leaf = Math.max(0, leaf - DT);
         const vy = glideBrake(b.vy, GLIDE.fallSpeed, DT);
         b.y += (vy - b.vy) * DT;
@@ -2361,6 +2381,10 @@ export class FirstTimerRun {
   }
   /** the ledge he is walking off the far end of, away from its mushroom, and which way */
   private dropOff: { id: number; dir: -1 | 1; t: number } | null = null;
+  /** climbing back out of a soft pit by the climb behind him (backOutStep): the climb, the ledge's side at its top, the phase, its start */
+  private backOut: { x: number; top: number; bottom: number; ledge: -1 | 1; phase: 'walk' | 'climb' | 'off'; t0: number } | null = null;
+  /** how many times he climbed back out of a soft pit (FTRun.backOuts) */
+  backOuts = 0;
   /** the jump coming is for a way on over his head: read as a climb, steered to this x */
   private climbJump = false;
   private climbToX: number | null = null;
@@ -2615,6 +2639,18 @@ export class FirstTimerRun {
     const stood = SKILLS.fromTakeoff && Math.abs(this.sim.p.vx) < 10 && gap < 600 && this.wetBetween(edgeX, edgeX + dir * gap) ? Math.max(0, (edgeX - p.x) * dir) : 0;
     const run = stood < one ? stood : 0;
     if (gap + run > one && gap < 600) return 'double';
+    // (LEAF_LOW: told of the leaf, he reads a far side LOWER than his ledge too (the leaf's gaps on 4-2 come down a step on their far side,
+    //  60 px): past a single's reach at that drop it is a double, and his leaf carries the rest. Read only by a bot that knows the leaf, so
+    //  no stage before the leaf moves; ENG-42A P8: every tier took a single at 4-85's real gap, 480 px and 60 down, and came down in the moss)
+    if (this.leafKnown()) {
+      for (const q of this.sim.platforms) {
+        const down = q.y - here.y;
+        if (q.broken || q === here || down <= 40 || down > LEAF_LOW) continue;
+        const d = dir > 0 ? q.x - edgeX : edgeX - (q.x + q.width);
+        const reach = this.who.setting === 'easy' ? reachJumpHeld(-down, false) : reachJump(-down, false);
+        if (d >= 5 && d < 600 && d + run > reach && !this.sim.platforms.some((o) => o !== here && !o.broken && Math.abs(o.y - here.y) <= 40 && (dir > 0 ? o.x - edgeX : edgeX - (o.x + o.width)) >= 5 && (dir > 0 ? o.x - edgeX : edgeX - (o.x + o.width)) < d)) return 'double';
+      }
+    }
     // (a tier bot reads a step up as well: the next ledge ahead over a single jump's height (about 108 px; 90 with his margin) gets a double)
     // (going down a tower, only where the way on rises ahead of him (wayRises): at a 97 px dip's lip with a bough 188 px over his floor
     //  and the way on level across the dip, the bough read as a step up; the child stood his time, pressed a standing double whose
@@ -2852,6 +2888,11 @@ export class FirstTimerRun {
   }
 
   /** what is at a spot, in words */
+  /** a story panel is holding play now (engine.ts panelHolding, stagePanel.ts): the stage stands still for it */
+  private storyHeld(): boolean {
+    return !!(this.e as unknown as { panelHolding?: string | null }).panelHolding;
+  }
+
   describe(dir: -1 | 1): { what: string; step: number | null; dip: number | null; puzzle: boolean } {
     const p = this.sim.p, e = this.e;
     const step = this.faceAhead(dir, 60);
@@ -3800,6 +3841,9 @@ export class FirstTimerRun {
       this.aim.onLog = on && on.type === 'drift' ? on.id : null;
       this.aim.react = SKILLS.reAim && who.reAim ? who.stopReact : 0;
     }
+    // (down in a soft pit with the way on far over him: back out by the climb behind him, BACK_OUT)
+    const backOut = this.backOutStep(p);
+    if (backOut) return backOut;
     // (a spur's dead-end stone stood on: counted, FTRun.spurs)
     if (p.grounded) for (const r of (sim.stage as Stage).rivers ?? []) if (r.spur && Math.abs(p.x - r.spur.x) < 70 && Math.abs(p.y - r.spur.y) < 10) this.spursMet.add(r.x0);
     // (at a flood's fork, the road the line can make, read before the way on is: lead-the-line)
@@ -4097,7 +4141,7 @@ export class FirstTimerRun {
         const h2 = flickHold(this.r, who, j.needs || j.bounced ? (who.readHold ?? 0) : 0);
         j.hold = age + (j.hold2 !== undefined && !j.bounced ? j.hold2 : h2);
       }
-      if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && p.vy > 150 && age > 0.4) out.jump = true;
+      if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep())) out.jump = true;
       return out;
     }
 
@@ -4239,7 +4283,8 @@ export class FirstTimerRun {
       // in the air off a ledge he walked off: steer the way on; grab a trunk if he touches one on the way up
       const out = this.overSmall(fdir) ? {} : side(fdir);
       if (e.nearTreeVine && up) out.up = true;
-      if (this.learned.has('glide') && e.skills?.has('glide') && p.vy > 150) out.jump = true;
+      // (a late press still to come, lateArmed: his thumb is off the glass until it, or the press is no press and the jump is lost)
+      if (this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = true;
       return out;
     }
 
@@ -7891,9 +7936,94 @@ export class FirstTimerRun {
     const want = this.rollHeld || this.steady || this.runnerAhead() ? intended : this.rhythm(intended);
     const out = this.figTap ? this.tapped(want) : this.thumbify(want);
     this.glowSteer(out);
+    this.liftHold(out);
     this.wasOnTrunk = !!this.sim.p.climbing;
     if (out.press) this.lastPress = this.t;
     return out;
+  }
+
+  /**
+   * RIDING WARM AIR (World 4's spray and mist updrafts, w4Play.ts inUpdraft; ENG-42A P8): told of the leaf, in the air inside a lift, he
+   * keeps his thumb on the glass so the leaf stays open and the lift carries him up (LEAF_HOLD lets go as the lift slows his fall, and the
+   * leaf folded and opened again at the column's foot: 4-86's spray, every tier "fell back down from here" at its wall). While it lifts he
+   * leaves the stick alone unless the way on is level with him or under him: then his steer stands, and he drifts off onto it
+   */
+  /**
+   * BACK OUT OF A SOFT PIT (ENG-42A P8; 4-2's moss hollows: "a miss lands soft on the moss, and a vine on the near wall climbs him back
+   * up"): told of the leaf, down on a floor with the way on (the route's next point) BACK_OUT.deep or more over him, and a climb from his
+   * floor up to a ledge within BACK_OUT.reach of him (behind him, at the pit's near wall), he walks back to it, climbs it, steps off onto that ledge
+   * and goes on from there (he tries the gap again). He stood at the pit's far wall till the rescue. Read only by a bot that knows the
+   * leaf, so no stage before the leaf moves
+   */
+  private backOutStep(p: PlayerState): Pad | null {
+    const side = (d: -1 | 1): Pad => (d > 0 ? { right: true } : { left: true });
+    const b = this.backOut;
+    if (b) {
+      if (this.t - b.t0 > BACK_OUT.give) { this.backOut = null; return null; }
+      if (b.phase === 'walk') {
+        if (p.climbing) b.phase = 'climb';
+        else if (Math.abs(p.x - b.x) > BACK_OUT.at) return side(b.x > p.x ? 1 : -1);
+        else return { up: true };
+      }
+      if (b.phase === 'climb') {
+        if (p.climbing) return { up: true };
+        b.phase = 'off';
+      }
+      // (off the top: onto the ledge, then he is back on it and goes on)
+      if (p.grounded && Math.abs(p.y - b.top) < 4) { this.backOut = null; this.backOuts++; return null; }
+      if (p.grounded && p.y > b.top + 40) { this.backOut = null; return null; }
+      return side(b.ledge);
+    }
+    if (!this.leafKnown() || !p.grounded || p.climbing) return null;
+    const tgt = this.prog.target(p);
+    if (!tgt || p.y - tgt.y < BACK_OUT.deep) return null;
+    for (const v of this.sim.vines) {
+      if (v.vineType !== 'tree_climb' || (v as { off?: boolean }).off || Math.abs(v.bottomY - p.y) > 14 || p.y - v.topY < BACK_OUT.deep) continue;
+      const dx = v.x - p.x;
+      // (either side: his route's next point can sit just behind him at the pit's far wall, 4-85 middle Normal 2 x 2341 under 2338)
+      if (Math.abs(dx) > BACK_OUT.reach) continue;
+      // (the ledge at its top, beside it)
+      const q = this.sim.platforms.find((o) => !o.broken && Math.abs(o.y - v.topY) < 3 && v.x >= o.x - BACK_OUT.ledge && v.x <= o.x + o.width + BACK_OUT.ledge);
+      if (!q) continue;
+      this.backOut = { x: v.x, top: v.topY, bottom: v.bottomY, ledge: q.x + q.width / 2 > v.x ? 1 : -1, phase: 'walk', t0: this.t };
+      return side(dx > 0 ? 1 : -1);
+    }
+    return null;
+  }
+
+  /** he has been told of the leaf and has it (LEAF_HOLD, LEAF_LOW) */
+  private leafKnown(): boolean {
+    const e = this.e as unknown as { skills?: { has: (k: string) => boolean } };
+    return this.learned.has('glide') && !!e.skills?.has('glide');
+  }
+
+  /** over a deep drop (the nearest floor under him LEAF_DEEP or more below his feet, or none): told "keep your thumb on the glass", he
+   *  keeps Jump held from the press on, as the lesson says, never a short flick let go and the leaf found again at LEAF_HOLD's age (4-84's
+   *  kid let go at 0.12 s, opened the leaf at 0.43 s and came down 50 px under the far side, ENG-42A P8) */
+  private overDeep(): boolean {
+    const p = this.sim.p;
+    let below = Infinity;
+    for (const q of this.sim.platforms) if (!q.broken && q.x <= p.x && q.x + q.width >= p.x && q.y >= p.y - 1) below = Math.min(below, q.y - p.y);
+    return below >= LEAF_DEEP;
+  }
+
+  /** his leaf is open now (engine.ts glide: held Jump on a fall): he keeps it held to the ground (LEAF_HOLD) */
+  private leafOpen(): boolean {
+    return !!(this.e as unknown as { glide?: { on?: boolean } }).glide?.on;
+  }
+
+  private liftHold(out: Pad): void {
+    const p = this.sim.p;
+    const e = this.e as unknown as { skills?: { has: (k: string) => boolean } };
+    const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
+    if (!this.learned.has('glide') || !e.skills?.has('glide') || p.grounded || p.climbing || !w4?.inUpdraft?.(p.x, p.y - 32)) return;
+    out.jump = true;
+    // (still rising: whatever floor his steer makes for is still over him; let the lift carry him clear of it first)
+    if (p.vy < -LIFT_STEADY && (out.left || out.right)) {
+      const dir = out.right ? 1 : -1;
+      const above = this.sim.platforms.some((q) => !q.broken && q.y < p.y - 4 && q.y > p.y - 400 && (dir === 1 ? q.x >= p.x - 30 && q.x <= p.x + 120 : q.x + q.width <= p.x + 30 && q.x + q.width >= p.x - 120));
+      if (above) { out.left = false; out.right = false; }
+    }
   }
 
   /** a flick up: short, sometimes straight up for a moment; a second flick only where a single one failed before */
@@ -7942,7 +8072,7 @@ export class FirstTimerRun {
     const p = this.sim.p, rivers = (this.sim.stage as { rivers?: RiverZone[] }).rivers;
     const e = this.e as unknown as { assistNow?: () => number; easy?: boolean; stepHelp?: boolean; forgive?: { landPx: number; mantle: number }; skills?: { has: (k: string) => boolean }; kit?: { holding?: unknown } };
     const list = this.sim.platforms.filter((o) => !o.broken && o.y > p.y - 160 && o.y < p.y + 220 && (o.drift ? o.drift.x1 > p.x - 700 && o.drift.x0 < p.x + 700 : o.x < p.x + 700 && o.x + o.width > p.x - 700));
-    return { list, at: (o) => floatAt(rivers, o), w: p.width, easy: !!e.easy, assist: e.assistNow?.() ?? 0, land: e.forgive?.landPx ?? 0, glide: !!e.skills?.has('glide') && !e.kit?.holding, h: p.height, mantle: e.forgive?.mantle, stepHelp: !!e.stepHelp };
+    return { list, at: (o) => floatAt(rivers, o), w: p.width, easy: !!e.easy, assist: e.assistNow?.() ?? 0, land: e.forgive?.landPx ?? 0, glide: !!e.skills?.has('glide') && !e.kit?.holding, h: p.height, mantle: e.forgive?.mantle, stepHelp: !!e.stepHelp, leaf: this.learned.has('glide') && !!e.skills?.has('glide') && !e.kit?.holding };
   }
 
   /** the thumb now, for hopFlies (ENG-27o): thumbify's state, its ends counted from now */
@@ -8152,6 +8282,10 @@ export class FirstTimerRun {
     this.blockedT = 0;
     this.prog.relocate(sim.p);
     this.placed = true;
+    // (a put-somewhere ends a puzzle room's wait still pending: a rescue 0.2 s after he dropped into a room's box set him at the shrine's
+    //  ledge, and the stale wait put him back past the room 3 s later, 3,700 px down, then stranded him: 4-1 expert Normal seed 10,
+    //  ENG-TOOLS 12-12, tools/inspect/rescueWait.test.ts. The room's own put-past clears the wait before it calls this)
+    this.puzzleWait = null;
     // (a put-back is no crossing of the rim he was put away from: gen2/dark.ts RimWatch.put)
     this.rimWatch?.put();
   }
@@ -8339,9 +8473,11 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || this.helpWorking || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
       // (working a want, wantPlan: hanging for the bat, waiting out the cub's drop, sitting beside it; or the want's carry and lead,
       //  helpWorking: the clock holds, as for hiding)
+      // (a STORY PANEL holds play, ENG-41A P6, stagePanel.ts: the stage itself stands still while its lines show and his thumbs do nothing;
+      //  he is waiting it out, as a player reads it, never stuck. The clock HOLDS, so a real stall after it still counts from where it was)
       // (holding still for a watcher, its glance or its pass (or a sleeping roof-rail head's drift over him, railPlan: ENG-RAIL): he is
       //  waiting, not stuck. The clock HOLDS, it does not start over, so a spot
       //  he cannot get past is still a spot he cannot get past: ENG-WATCH, the glance's freezes inside 1-7's dip had read as 'stuck')

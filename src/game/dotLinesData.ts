@@ -264,6 +264,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
+  ["say.4-1.rock", "4-1", "stage hint", "story", "Grit falling means a rock's coming. Under the ledge, quick!", "Grit falling means a rock's coming. Under the ledge, quick!", null, null, null],
   ["hint.4-1.snakes", "4-1", "stage hint", "move", "Snakes on the ledges! Punch them or hop over them", null, null, "tap", "snakes"],
   ["hint.4-1.climb", "4-1", "stage hint", "move", "The ledge broke away! Climb back up. Slide up a trunk to climb", null, null, "climb-up", "trunk"],
   ["skill.glide.controls", "4-1", "skill card", "move", "Jump: then hold Jump as you start to fall. Left/Right: steer while you drift. Let go: to drop normally", "Flick up, keep your thumb on the glass.", null, "flick-hold", "the card's gesture picture"],

@@ -1,0 +1,5 @@
+# ENG-42A P9 planted: a flat top (every tooth at one depth), Sat Dec 12 20:23:05 EST 2026
+1
+not ok 1 - the broken top is never flat: teeth at uneven depths, no level step, inside the cap
+# pass 0
+# fail 1

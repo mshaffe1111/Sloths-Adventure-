@@ -1,0 +1,12 @@
+# castBots 1-1: the candidate eb918b9fa (seeds 1-12) vs main db2b3351a (ENG-FALL's base run, seeds 1-40, read for seeds 1-12): the seeds each tier is RESCUED on
+adult  easy   main [11] candidate [11] SAME
+adult  normal main [11] candidate [11] SAME
+child  easy   main [] candidate [] SAME
+child  normal main [1] candidate [1] SAME
+expert normal main [] candidate [] SAME
+kid    easy   main [11] candidate [11] SAME
+kid    normal main [1, 7, 11] candidate [1, 7, 11] SAME
+middle easy   main [] candidate [] SAME
+middle normal main [] candidate [] SAME
+every tier the SAME: the rescues are main's own (live 0.10.10), none added
+EXIT 0

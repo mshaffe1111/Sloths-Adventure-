@@ -1,0 +1,17 @@
+1d GREEN: firstTimerBot.test.ts WHOLE, the case re-hosted on toy 4-80, firsttimer.ts as at 764d498af (working tree over 40facce95) Mon Dec 14 22:18:50 UTC 2026
+ok 1 - the adult (Normal): on flat ground he walks, never hops, and never "stops dead"
+ok 2 - the adult (Normal): at a ledge's end he takes off within edgeAim of it, once, and gets across
+ok 3 - the adult (Normal): he stops dead only where something really blocks him, and that is where he jumps
+ok 4 - the kid (Easy): on flat ground he walks, never hops, and never "stops dead"
+ok 5 - the kid (Easy): at a ledge's end he takes off within edgeAim of it, once, and gets across
+ok 6 - the kid (Easy): he stops dead only where something really blocks him, and that is where he jumps
+ok 7 - a climb he keeps falling back down: after the third fall from the same spot he is put past it, not left looping to the cap
+ok 8 - put past a puzzle room he goes on from there, not back into it: 6-3's seesaw reaches the shrine (the kid, every roll)
+ok 9 - a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)
+ok 10 - a rescue from no further on than the last one puts him further on, never back on the spot he just failed
+ok 11 - 5-9's Easy goal rests on the kid's runs: re-measured, they are still the ones recorded (gen2/game.ts KID_RUNS_59)
+ok 12 - 5-9's Easy goal is Matt's 5 of 18 and only has to be in the kid's reach; no re-record of the kid's runs moves it (R-165.496)
+# tests 12
+# pass 12
+# fail 0
+EXIT 0

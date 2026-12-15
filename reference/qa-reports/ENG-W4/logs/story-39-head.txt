@@ -1,0 +1,6 @@
+directLevel39.test.ts + story*.test.ts (src/game/directLevel39.test.ts src/game/story.test.ts src/game/story32.test.ts src/game/storyCels.test.ts src/game/storyChecks.test.ts src/game/storyDirect.test.ts src/game/storyFrame.test.ts src/game/storyKeys.test.ts src/game/storyNoTwice.test.ts src/game/storyNotice.test.ts src/game/storySeen.test.ts src/game/storyShots.test.ts src/game/storyStyle.test.ts src/game/storyTip.test.ts src/game/storyTyping.test.ts ) on HEAD 764d498af9fbc4d8f0067de7ab7f394c4374cf52 Mon Dec 14 22:17:20 UTC 2026
+# tests 102
+# pass 102
+# fail 0
+# todo 0
+EXIT 0

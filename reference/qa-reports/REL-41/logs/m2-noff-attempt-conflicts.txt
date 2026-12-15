@@ -1,0 +1,114 @@
+# M2 on pre-M2 head d7391ea8527d4deb7d018fc17ff5ce6dc167b4f8; M2 hash 243d75e68e700f642d93d56703258ebfa016b369; merge-base e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2 (Mon Dec 14 23:26:37 EST 2026)
+ae51d398c is an ancestor of M2
+M2's own change over ae51d398c:
+ 13 files changed, 5754 insertions(+), 77 deletions(-)
+src/game/climbTime.test.ts
+src/game/climbTime.ts
+src/game/direct/frondHarness.ts
+src/game/direct/lay.ts
+src/game/direct/registry.ts
+src/game/stageTime.ts
+src/game/stageTimeLaid.test.ts
+src/game/threadFixtureStage.ts
+src/game/w4Runtime.test.ts
+Auto-merging reference/art/CATALOG-MASTER.csv
+CONFLICT (content): Merge conflict in reference/art/CATALOG-MASTER.csv
+Auto-merging reference/art/hf41/cut/sizes.json
+CONFLICT (add/add): Merge conflict in reference/art/hf41/cut/sizes.json
+Auto-merging src/components/dot/DotGuide.tsx
+Auto-merging src/game/art/inventory/w4.json
+CONFLICT (content): Merge conflict in src/game/art/inventory/w4.json
+Auto-merging src/game/climbTime.test.ts
+Auto-merging src/game/direct/lay.ts
+CONFLICT (content): Merge conflict in src/game/direct/lay.ts
+Auto-merging src/game/direct/registry.ts
+CONFLICT (content): Merge conflict in src/game/direct/registry.ts
+Auto-merging src/game/engine.ts
+Auto-merging src/game/gorgeArt.test.ts
+CONFLICT (add/add): Merge conflict in src/game/gorgeArt.test.ts
+Auto-merging src/game/gorgeArt.ts
+CONFLICT (add/add): Merge conflict in src/game/gorgeArt.ts
+Auto-merging src/game/pieces/gorgePiece.ts
+CONFLICT (add/add): Merge conflict in src/game/pieces/gorgePiece.ts
+Auto-merging src/game/threadFixtureStage.ts
+CONFLICT (content): Merge conflict in src/game/threadFixtureStage.ts
+Auto-merging src/game/w4Runtime.test.ts
+Auto-merging src/game/walkUnderSlot.test.ts
+CONFLICT (content): Merge conflict in src/game/walkUnderSlot.test.ts
+Automatic merge failed; fix conflicts and then commit the result.
+merge EXIT 1
+M2 commit d7391ea8527d4deb7d018fc17ff5ce6dc167b4f8; parents: d7391ea8527d4deb7d018fc17ff5ce6dc167b4f8 7c02ac6b08684b468c9331fcddc2da0ee90f2216
+== files M2 changed on the candidate (outside reference):
+== same as M2's own change over ae51d398c? (outside reference)
+DIFFERENT (context; see below)
+== size scan, added over 1 MiB outside public/:
+  (end)
+== tsc on d7391ea8527d4deb7d018fc17ff5ce6dc167b4f8
+src/game/art/inventory/w4.json(1,1): error TS1185: Merge conflict marker encountered.
+src/game/art/inventory/w4.json(3,1): error TS1185: Merge conflict marker encountered.
+src/game/art/inventory/w4.json(5,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(45,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(47,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(49,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(368,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(369,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(385,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(752,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(755,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(756,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(991,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(1011,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/lay.ts(1016,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/registry.ts(6,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/registry.ts(8,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/registry.ts(10,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/registry.ts(41,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/registry.ts(44,1): error TS1185: Merge conflict marker encountered.
+src/game/direct/registry.ts(48,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.test.ts(19,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.test.ts(21,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.test.ts(23,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.ts(24,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.ts(31,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.ts(38,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.ts(110,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.ts(287,1): error TS1185: Merge conflict marker encountered.
+src/game/gorgeArt.ts(288,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(13,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(18,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(20,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(34,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(41,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(44,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(76,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(82,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(84,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(89,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(108,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(112,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(131,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(155,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(156,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(166,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(168,1): error TS1185: Merge conflict marker encountered.
+src/game/pieces/gorgePiece.ts(170,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(18,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(20,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(22,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(50,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(51,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(53,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(260,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(262,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(264,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(296,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(297,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(300,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(322,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(325,1): error TS1185: Merge conflict marker encountered.
+src/game/threadFixtureStage.ts(329,1): error TS1185: Merge conflict marker encountered.
+src/game/walkUnderSlot.test.ts(78,1): error TS1185: Merge conflict marker encountered.
+src/game/walkUnderSlot.test.ts(90,1): error TS1185: Merge conflict marker encountered.
+src/game/walkUnderSlot.test.ts(96,1): error TS1185: Merge conflict marker encountered.
+tsc EXIT 1
+EXIT 0 (Mon Dec 14 23:26:39 EST 2026)

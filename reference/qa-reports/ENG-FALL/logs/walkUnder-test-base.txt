@@ -1,0 +1,213 @@
+TAP version 13
+# Subtest: STEP_WALK is the engine's own landing catch at no assist (engine.ts onFloor catchDrop)
+ok 1 - STEP_WALK is the engine's own landing catch at no assist (engine.ts onFloor catchDrop)
+  ---
+  duration_ms: 2.427501
+  type: 'test'
+  ...
+# Subtest: walkUnder: the band on a 24 px plank is a rise of 15-26 px (RealPlay, ENG-FALL rise probe); a wall or a walk-up is not in it
+ok 2 - walkUnder: the band on a 24 px plank is a rise of 15-26 px (RealPlay, ENG-FALL rise probe); a wall or a walk-up is not in it
+  ---
+  duration_ms: 0.606285
+  type: 'test'
+  ...
+# Subtest: World 4's climbs (4-1, 4-6): no closed hop gap leaves a walk-under joint (closeGap), 24 rolls each
+not ok 3 - World 4's climbs (4-1, 4-6): no closed hop gap leaves a walk-under joint (closeGap), 24 rolls each
+  ---
+  duration_ms: 5753.161778
+  type: 'test'
+  location: '/tmp/claude-0/s/224460825557/scratchpad/wt-base/src/game/walkUnder.test.ts:57:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '4-1 seed 1 x2044 left: floor y4569 into 1677-2044 y4545 h24',
+    +   '4-1 seed 1 x928 right: floor y1709 into 928-1341 y1687 h24',
+    +   '4-1 seed 1 x1224 left: floor y764 into 864-1224 y744 h24',
+    +   '4-1 seed 3 x1153 right: floor y6485 into 1153-1523 y6465 h24',
+    +   '4-1 seed 3 x2582 left: floor y5534 into 2275-2582 y5508 h24',
+    +   '4-1 seed 3 x1552 left: floor y761 into 1138-1552 y739 h24',
+    +   '4-1 seed 4 x2850 left: floor y5102 into 2587-2850 y5079 h24',
+    +   '4-1 seed 4 x2302 left: floor y4733 into 1985-2302 y4707 h24',
+    +   '4-1 seed 5 x1156 right: floor y6703 into 1156-1516 y6683 h24',
+    +   '4-1 seed 5 x2850 left: floor y5737 into 2556-2850 y5714 h24',
+    +   '4-1 seed 5 x2556 left: floor y5714 into 2260-2556 y5694 h24',
+    +   '4-1 seed 5 x2028 left: floor y5386 into 1730-2028 y5365 h24',
+    +   '4-1 seed 5 x1036 right: floor y2032 into 1036-1413 y2007 h24',
+    +   '4-1 seed 6 x1132 right: floor y6245 into 1132-1527 y6221 h24',
+    +   '4-1 seed 6 x2593 left: floor y5257 into 2345-2593 y5235 h24',
+    +   '4-1 seed 6 x1399 right: floor y2789 into 1399-1778 y2769 h24',
+    +   '4-1 seed 7 x1116 right: floor y6787 into 1116-1506 y6766 h24',
+    +   '4-1 seed 7 x2571 left: floor y5831 into 2263-2571 y5810 h24',
+    +   '4-1 seed 8 x2586 left: floor y5042 into 2316-2586 y5018 h24',
+    +   '4-1 seed 9 x2329 left: floor y5210 into 2041-2329 y5186 h24',
+    +   '4-1 seed 10 x2276 left: floor y4724 into 2005-2276 y4699 h24',
+    +   '4-1 seed 11 x524 left: floor y2918 into 154-524 y2895 h24',
+    +   '4-1 seed 11 x989 left: floor y1713 into 624-989 y1688 h24',
+    +   '4-1 seed 12 x2850 left: floor y5215 into 2561-2850 y5195 h24',
+    +   '4-1 seed 14 x2566 left: floor y5853 into 2255-2566 y5828 h24',
+    +   '4-1 seed 14 x1978 left: floor y5517 into 1696-1978 y5495 h24',
+    +   '4-1 seed 14 x1979 left: floor y2508 into 1604-1979 y2482 h24',
+    +   '4-1 seed 16 x1158 right: floor y6860 into 1158-1538 y6834 h24',
+    +   '4-1 seed 16 x2365 left: floor y4625 into 1983-2365 y4604 h24',
+    +   '4-1 seed 16 x1983 left: floor y4604 into 1601-1983 y4579 h24',
+    +   '4-1 seed 16 x430 right: floor y3630 into 430-827 y3605 h24',
+    +   '4-1 seed 17 x1550 left: floor y2361 into 1157-1550 y2338 h24',
+    +   '4-1 seed 18 x1200 right: floor y6733 into 1200-1598 y6709 h24',
+    +   '4-1 seed 18 x2044 left: floor y5472 into 1769-2044 y5446 h24',
+    +   '4-1 seed 18 x502 right: floor y3552 into 502-888 y3526 h24',
+    +   '4-1 seed 19 x2850 left: floor y5135 into 2598-2850 y5109 h24',
+    +   '4-1 seed 19 x1303 left: floor y1768 into 909-1303 y1744 h24',
+    +   '4-1 seed 21 x2305 left: floor y4615 into 1988-2305 y4589 h24',
+    +   '4-1 seed 21 x2467 left: floor y1702 into 2077-2467 y1681 h24',
+    +   '4-1 seed 21 x2129 left: floor y720 into 1755-2129 y700 h24',
+    +   '4-1 seed 22 x1200 right: floor y6441 into 1200-1596 y6418 h24',
+    +   '4-1 seed 22 x2587 left: floor y5542 into 2310-2587 y5522 h24',
+    +   '4-1 seed 23 x1159 right: floor y6425 into 1159-1538 y6401 h24',
+    +   '4-1 seed 23 x2850 left: floor y5490 into 2523-2850 y5466 h24',
+    +   '4-1 seed 23 x1907 right: floor y2871 into 1907-2268 y2849 h24',
+    +   '4-1 seed 23 x2268 right: floor y2849 into 2268-2631 y2825 h24',
+    +   '4-1 seed 24 x2850 left: floor y5729 into 2534-2850 y5705 h24',
+    +   '4-1 seed 24 x462 left: floor y3483 into 96-462 y3460 h24',
+    +   '4-1 seed 24 x814 right: floor y3136 into 814-1183 y3112 h24',
+    +   '4-1 seed 24 x669 left: floor y1731 into 284-669 y1707 h24',
+    +   '4-6 seed 1 x1938 right: floor y7482 into 1938-2255 y7456 h24',
+    +   '4-6 seed 3 x1410 left: floor y6865 into 1127-1410 y6843 h24',
+    +   '4-6 seed 4 x1504 left: floor y7979 into 1190-1504 y7957 h24',
+    +   '4-6 seed 5 x1406 left: floor y8005 into 1125-1406 y7980 h24',
+    +   '4-6 seed 8 x1542 left: floor y8295 into 1231-1542 y8275 h24',
+    +   '4-6 seed 9 x2212 left: floor y7176 into 1906-2212 y7154 h24',
+    +   '4-6 seed 12 x697 left: floor y8859 into 407-697 y8834 h24',
+    +   '4-6 seed 14 x2038 left: floor y7085 into 1741-2038 y7061 h24',
+    +   '4-6 seed 15 x1862 right: floor y7672 into 1862-2178 y7650 h24',
+    +   '4-6 seed 18 x1501 left: floor y9118 into 1195-1501 y9095 h24',
+    +   '4-6 seed 18 x2275 left: floor y7076 into 2017-2275 y7050 h24',
+    +   '4-6 seed 22 x717 left: floor y8953 into 437-717 y8928 h24',
+    +   '4-6 seed 22 x2212 left: floor y7179 into 1941-2212 y7157 h24',
+    +   '4-6 seed 23 x1501 right: floor y8054 into 1501-1786 y8031 h24',
+    +   '4-6 seed 24 x1967 left: floor y6779 into 1709-1967 y6754 h24'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '4-1 seed 1 x2044 left: floor y4569 into 1677-2044 y4545 h24'
+    1: '4-1 seed 1 x928 right: floor y1709 into 928-1341 y1687 h24'
+    2: '4-1 seed 1 x1224 left: floor y764 into 864-1224 y744 h24'
+    3: '4-1 seed 3 x1153 right: floor y6485 into 1153-1523 y6465 h24'
+    4: '4-1 seed 3 x2582 left: floor y5534 into 2275-2582 y5508 h24'
+    5: '4-1 seed 3 x1552 left: floor y761 into 1138-1552 y739 h24'
+    6: '4-1 seed 4 x2850 left: floor y5102 into 2587-2850 y5079 h24'
+    7: '4-1 seed 4 x2302 left: floor y4733 into 1985-2302 y4707 h24'
+    8: '4-1 seed 5 x1156 right: floor y6703 into 1156-1516 y6683 h24'
+    9: '4-1 seed 5 x2850 left: floor y5737 into 2556-2850 y5714 h24'
+    10: '4-1 seed 5 x2556 left: floor y5714 into 2260-2556 y5694 h24'
+    11: '4-1 seed 5 x2028 left: floor y5386 into 1730-2028 y5365 h24'
+    12: '4-1 seed 5 x1036 right: floor y2032 into 1036-1413 y2007 h24'
+    13: '4-1 seed 6 x1132 right: floor y6245 into 1132-1527 y6221 h24'
+    14: '4-1 seed 6 x2593 left: floor y5257 into 2345-2593 y5235 h24'
+    15: '4-1 seed 6 x1399 right: floor y2789 into 1399-1778 y2769 h24'
+    16: '4-1 seed 7 x1116 right: floor y6787 into 1116-1506 y6766 h24'
+    17: '4-1 seed 7 x2571 left: floor y5831 into 2263-2571 y5810 h24'
+    18: '4-1 seed 8 x2586 left: floor y5042 into 2316-2586 y5018 h24'
+    19: '4-1 seed 9 x2329 left: floor y5210 into 2041-2329 y5186 h24'
+    20: '4-1 seed 10 x2276 left: floor y4724 into 2005-2276 y4699 h24'
+    21: '4-1 seed 11 x524 left: floor y2918 into 154-524 y2895 h24'
+    22: '4-1 seed 11 x989 left: floor y1713 into 624-989 y1688 h24'
+    23: '4-1 seed 12 x2850 left: floor y5215 into 2561-2850 y5195 h24'
+    24: '4-1 seed 14 x2566 left: floor y5853 into 2255-2566 y5828 h24'
+    25: '4-1 seed 14 x1978 left: floor y5517 into 1696-1978 y5495 h24'
+    26: '4-1 seed 14 x1979 left: floor y2508 into 1604-1979 y2482 h24'
+    27: '4-1 seed 16 x1158 right: floor y6860 into 1158-1538 y6834 h24'
+    28: '4-1 seed 16 x2365 left: floor y4625 into 1983-2365 y4604 h24'
+    29: '4-1 seed 16 x1983 left: floor y4604 into 1601-1983 y4579 h24'
+    30: '4-1 seed 16 x430 right: floor y3630 into 430-827 y3605 h24'
+    31: '4-1 seed 17 x1550 left: floor y2361 into 1157-1550 y2338 h24'
+    32: '4-1 seed 18 x1200 right: floor y6733 into 1200-1598 y6709 h24'
+    33: '4-1 seed 18 x2044 left: floor y5472 into 1769-2044 y5446 h24'
+    34: '4-1 seed 18 x502 right: floor y3552 into 502-888 y3526 h24'
+    35: '4-1 seed 19 x2850 left: floor y5135 into 2598-2850 y5109 h24'
+    36: '4-1 seed 19 x1303 left: floor y1768 into 909-1303 y1744 h24'
+    37: '4-1 seed 21 x2305 left: floor y4615 into 1988-2305 y4589 h24'
+    38: '4-1 seed 21 x2467 left: floor y1702 into 2077-2467 y1681 h24'
+    39: '4-1 seed 21 x2129 left: floor y720 into 1755-2129 y700 h24'
+    40: '4-1 seed 22 x1200 right: floor y6441 into 1200-1596 y6418 h24'
+    41: '4-1 seed 22 x2587 left: floor y5542 into 2310-2587 y5522 h24'
+    42: '4-1 seed 23 x1159 right: floor y6425 into 1159-1538 y6401 h24'
+    43: '4-1 seed 23 x2850 left: floor y5490 into 2523-2850 y5466 h24'
+    44: '4-1 seed 23 x1907 right: floor y2871 into 1907-2268 y2849 h24'
+    45: '4-1 seed 23 x2268 right: floor y2849 into 2268-2631 y2825 h24'
+    46: '4-1 seed 24 x2850 left: floor y5729 into 2534-2850 y5705 h24'
+    47: '4-1 seed 24 x462 left: floor y3483 into 96-462 y3460 h24'
+    48: '4-1 seed 24 x814 right: floor y3136 into 814-1183 y3112 h24'
+    49: '4-1 seed 24 x669 left: floor y1731 into 284-669 y1707 h24'
+    50: '4-6 seed 1 x1938 right: floor y7482 into 1938-2255 y7456 h24'
+    51: '4-6 seed 3 x1410 left: floor y6865 into 1127-1410 y6843 h24'
+    52: '4-6 seed 4 x1504 left: floor y7979 into 1190-1504 y7957 h24'
+    53: '4-6 seed 5 x1406 left: floor y8005 into 1125-1406 y7980 h24'
+    54: '4-6 seed 8 x1542 left: floor y8295 into 1231-1542 y8275 h24'
+    55: '4-6 seed 9 x2212 left: floor y7176 into 1906-2212 y7154 h24'
+    56: '4-6 seed 12 x697 left: floor y8859 into 407-697 y8834 h24'
+    57: '4-6 seed 14 x2038 left: floor y7085 into 1741-2038 y7061 h24'
+    58: '4-6 seed 15 x1862 right: floor y7672 into 1862-2178 y7650 h24'
+    59: '4-6 seed 18 x1501 left: floor y9118 into 1195-1501 y9095 h24'
+    60: '4-6 seed 18 x2275 left: floor y7076 into 2017-2275 y7050 h24'
+    61: '4-6 seed 22 x717 left: floor y8953 into 437-717 y8928 h24'
+    62: '4-6 seed 22 x2212 left: floor y7179 into 1941-2212 y7157 h24'
+    63: '4-6 seed 23 x1501 right: floor y8054 into 1501-1786 y8031 h24'
+    64: '4-6 seed 24 x1967 left: floor y6779 into 1709-1967 y6754 h24'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/224460825557/scratchpad/wt-base/src/game/walkUnder.test.ts:65:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 1-1's finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4)
+not ok 4 - 1-1's finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4)
+  ---
+  duration_ms: 228.128143
+  type: 'test'
+  location: '/tmp/claude-0/s/224460825557/scratchpad/wt-base/src/game/walkUnder.test.ts:78:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    1-1 normal L3
+    + actual - expected
+    
+    + [
+    +   'x28670 left: floor y606 into 28042-28670 y584 h24'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'x28670 left: floor y606 into 28042-28670 y584 h24'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/224460825557/scratchpad/wt-base/src/game/walkUnder.test.ts:79:70)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 2
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6790.440204
+EXIT 1

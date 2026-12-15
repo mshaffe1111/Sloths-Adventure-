@@ -1,0 +1,7 @@
+# ENG-42A P3 planted: the spray left out of the engine's warm air (proto.w4 without updrafts), Sat Dec 12 19:32:35 EST 2026
+0
+not ok 1 - a spray is World 4's warm air: one list for the engine and the level check
+not ok 6 - normal: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+not ok 7 - easy: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+# pass 4
+# fail 3

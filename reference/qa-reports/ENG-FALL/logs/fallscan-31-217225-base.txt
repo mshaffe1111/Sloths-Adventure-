@@ -1,0 +1,7 @@
+RULE normal L217225 3-1|x504|left|shelf 324-504 y8070
+BAND 3-1 normal L217225 x504 left floor y8095 shelf 324-504 y8070
+RULE easy L217225 3-1|x600|left|shelf 420-600 y8079
+BAND 3-1 easy L217225 x600 left floor y8104 shelf 420-600 y8079
+stage 3-1: 2 rule slots, 2 band joints
+fallScan: 2 builds (1 stages, layouts 217225-217225, both settings) in 5 s; 2 rule slots, 2 band joints, 0 errors
+EXIT 1

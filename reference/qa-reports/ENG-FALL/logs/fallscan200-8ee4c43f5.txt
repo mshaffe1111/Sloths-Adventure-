@@ -1,0 +1,5 @@
+stage 1-1: 0 rule slots, 0 band joints
+stage 4-1: 0 rule slots, 0 band joints
+stage 4-6: 0 rule slots, 0 band joints
+fallScan: 1200 builds (3 stages, layouts 1-200, both settings) in 255 s; 0 rule slots, 0 band joints, 0 errors
+EXIT 0

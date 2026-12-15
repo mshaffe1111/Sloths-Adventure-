@@ -1,0 +1,15 @@
+# rows of castBots 3-9 s1-12 on eb918b9faa7c9d8ae9fb43ead79b2092a3ac85ce (floor 120 s from castBots' own line)
+3-9 adult  easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 12 under-120s 0 time min 157.3 median 158.0 unlit-rows 0
+3-9 adult  normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 25 under-120s 0 time min 168.8 median 171.1 unlit-rows 0
+3-9 child  easy   runs 12 shrine 12 pass 12 rescues 0 lives 1 hits 21 under-120s 0 time min 268.1 median 285.5 unlit-rows 0
+3-9 child  normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 9 under-120s 0 time min 387.0 median 419.2 unlit-rows 0
+3-9 expert normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 17 under-120s 0 time min 182.8 median 191.2 unlit-rows 0
+3-9 kid    easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 16 under-120s 0 time min 164.3 median 166.7 unlit-rows 0
+3-9 kid    normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 33 under-120s 0 time min 180.0 median 181.7 unlit-rows 0
+3-9 middle easy   runs 12 shrine 12 pass 12 rescues 0 lives 2 hits 23 under-120s 0 time min 186.1 median 197.9 unlit-rows 0
+3-9 middle normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 16 under-120s 0 time min 215.6 median 220.2 unlit-rows 0
+# rows 108; lives rows 3; RED rows 0
+  LIVES (('3-9', 'middle', 'easy'), 7, 1, {'foe:pangolinMum': 7}, [])
+  LIVES (('3-9', 'child', 'easy'), 10, 1, {'foe:pangolinMum': 6, 'foe:jaguar': 1}, [])
+  LIVES (('3-9', 'middle', 'easy'), 2, 1, {'foe:pangolinMum': 7}, [])
+EXIT 0

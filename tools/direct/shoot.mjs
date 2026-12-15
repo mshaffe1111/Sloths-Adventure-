@@ -5,6 +5,7 @@
  * `stand`: Pokey set on the highest floor under x and the game left running a moment. `hang`: he is held hanging on the root over x
  * (rope.ts: his feet HANG_DROP under it), the game running, and the shot waits (up to 40 s) for a prowler to walk within 150 px, so the
  * still shows the beat's question: the root, the prowler, the light. Prints what each still caught. No stage is named in this file.
+ * SHOOT_ANY=1: any stage the game builds (a generated one too: a before/after of a live stage's look), not only a direct level.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -43,7 +44,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   for (let tries = 0; tries < 6 && !ok; tries++) {
     await page.evaluate((s) => typeof window.__play === 'function' && window.__play(s, 1), stage).catch(() => {});
     await sleep(5000);
-    ok = await page.evaluate((s) => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!(e && e.currentStage?.config?.id === s && e.currentStage.direct); }, stage).catch(() => false);
+    ok = await page.evaluate(([s, any]) => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!(e && e.currentStage?.config?.id === s && (any || e.currentStage.direct)); }, [stage, !!process.env.SHOOT_ANY]).catch(() => false);
   }
   if (!ok) { console.log(stage, setting, o.id, 'NOT BUILT as a direct level'); bad++; await ctx.close(); continue; }
   await page.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 30000 }).catch(() => {});

@@ -1,0 +1,119 @@
+ENG-41A P2 RED on base db2b3351a (storyWorlds untouched, the panel data + the test copied in)
+TAP version 13
+# Subtest: no line a stage panel plays is also said in any scene the game plays
+not ok 1 - no line a stage panel plays is also said in any scene the game plays
+  ---
+  duration_ms: 12.862884
+  type: 'test'
+  location: '/tmp/claude-0/s/678170252513/scratchpad/wt-base/src/game/storyNoTwice.test.ts:21:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a line moved into a stage panel comes out of its chapter
+    + actual - expected
+    
+    + [
+    +   `open4: "I'm looking down."`,
+    +   `open4: "Don't look at the down! Look at the up! The up is nice! Hold on, I've got you, I've got you—"`,
+    +   `open4: "Dot. Let go. If I fall, I'm not taking you with me."`,
+    +   `open4: "Don't you dare say that. Don't you dare."`,
+    +   `open4: "She didn't let go. It took Pokey the better part of an hour to climb up, and she held on to that claw the whole way, as if she was the one doing the climbing. At the top she sat down hard."`,
+    +   `open4: "That wasn't the Prowler. That was the General. He used the Prowler like a hand."`,
+    +   'open4: "I know."',
+    +   'open4: "The Prowler said sorry. He was still saying it when the ledge went."',
+    +   'open4: "That was a loud horn."',
+    +   'open4: "It was a horn, Pokey. A horn has somebody on the other end. I always listen for which one it is."'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: `open4: "I'm looking down."`
+    1: `open4: "Don't look at the down! Look at the up! The up is nice! Hold on, I've got you, I've got you—"`
+    2: `open4: "Dot. Let go. If I fall, I'm not taking you with me."`
+    3: `open4: "Don't you dare say that. Don't you dare."`
+    4: `open4: "She didn't let go. It took Pokey the better part of an hour to climb up, and she held on to that claw the whole way, as if she was the one doing the climbing. At the top she sat down hard."`
+    5: `open4: "That wasn't the Prowler. That was the General. He used the Prowler like a hand."`
+    6: 'open4: "I know."'
+    7: 'open4: "The Prowler said sorry. He was still saying it when the ledge went."'
+    8: 'open4: "That was a loud horn."'
+    9: 'open4: "It was a horn, Pokey. A horn has somebody on the other end. I always listen for which one it is."'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/678170252513/scratchpad/wt-base/src/game/storyNoTwice.test.ts:31:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+ok 2 - a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+  ---
+  duration_ms: 0.494973
+  type: 'test'
+  ...
+# Subtest: the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+not ok 3 - the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+  ---
+  duration_ms: 0.707166
+  type: 'test'
+  location: '/tmp/claude-0/s/678170252513/scratchpad/wt-base/src/game/storyNoTwice.test.ts:47:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      [
+        'The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.',
+    +   "I'm looking down.",
+    +   "Don't look at the down! Look at the up! The up is nice! Hold on, I've got you, I've got you—",
+        "She had hold of one of his claws and was pulling with everything she had. The vine didn't notice.",
+    +   "Dot. Let go. If I fall, I'm not taking you with me.",
+    +   "Don't you dare say that. Don't you dare.",
+    +   "She didn't let go. It took Pokey the better part of an hour to climb up, and she held on to that claw the whole way, as if she was the one doing the climbing. At the top she sat down hard.",
+    +   "That wasn't the Prowler. That was the General. He used the Prowler like a hand.",
+    +   'I know.',
+    +   'The Prowler said sorry. He was still saying it when the ledge went.',
+    +   'That was a loud horn.',
+    +   'It was a horn, Pokey. A horn has somebody on the other end. I always listen for which one it is.'
+      ]
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.'
+    1: "She had hold of one of his claws and was pulling with everything she had. The vine didn't notice."
+  actual:
+    0: 'The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.'
+    1: "I'm looking down."
+    2: "Don't look at the down! Look at the up! The up is nice! Hold on, I've got you, I've got you—"
+    3: "She had hold of one of his claws and was pulling with everything she had. The vine didn't notice."
+    4: "Dot. Let go. If I fall, I'm not taking you with me."
+    5: "Don't you dare say that. Don't you dare."
+    6: "She didn't let go. It took Pokey the better part of an hour to climb up, and she held on to that claw the whole way, as if she was the one doing the climbing. At the top she sat down hard."
+    7: "That wasn't the Prowler. That was the General. He used the Prowler like a hand."
+    8: 'I know.'
+    9: 'The Prowler said sorry. He was still saying it when the ledge went.'
+    10: 'That was a loud horn.'
+    11: 'It was a horn, Pokey. A horn has somebody on the other end. I always listen for which one it is.'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/678170252513/scratchpad/wt-base/src/game/storyNoTwice.test.ts:49:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 377.709955
+EXIT 1

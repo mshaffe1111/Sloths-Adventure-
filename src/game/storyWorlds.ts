@@ -171,29 +171,17 @@ const W3_MID = chapter({ name: MID[3], w: 3, m: 'night', cue: 'comedy', i: 0.35,
 // ═════════════════════════════════ ACT II · THE COST ═════════════════════════════════
 
 // ART HOOK: Dot hanging on to one of Pokey's claws over the gorge, pulling with everything she has (reference/ART-TO-GET.md)
+// (the act card's climb is PLAYED: its lines are 4-1's story panels, storyStage.ts 'cost.*', taken out of here so none is said twice)
 const W4_ACT = chapter({ name: 'ACT II · THE COST', w: 4, m: 'day', cue: 'dread', i: 0.4, base: { particles: 'sparkles' } }, [
   N('The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.', '', { sting: 'cliffhanger', p: { plate: 'gorge', ...pan(1.0, 0.5, 0.5, 1.08, 0.5, 0.3, 6) } }),
-  P('I\'m looking down.', '', { p: { plate: 'gorge', zoom: 1.08, focusX: 0.5, focusY: 0.3 } }),
-  D('Don\'t look at the down! Look at the up! The up is nice! Hold on, I\'ve got you, I\'ve got you—', '', { cue: 'chase', i: 0.5, p: { plate: 'gorge', zoom: 1.05, focusX: 0.48, focusY: 0.4 } }),
   N('She had hold of one of his claws and was pulling with everything she had. The vine didn\'t notice.', '', { p: { plate: 'gorge', ...pan(1.08, 0.5, 0.45, 1.0, 0.5, 0.3, 6) } }),
-  P('Dot. Let go. If I fall, I\'m not taking you with me.', '', { cue: 'hush', i: 0.25, p: { plate: 'gorge', zoom: 1.1, focusX: 0.52, focusY: 0.3 } }),
-  D('Don\'t you dare say that. Don\'t you dare.', '', { cue: 'sorrow', i: 0.4, p: { plate: 'gorge', zoom: 1.08, focusX: 0.46, focusY: 0.38 } }),
-  N('She didn\'t let go. It took Pokey the better part of an hour to climb up, and she held on to that claw the whole way, as if she was the one doing the climbing. At the top she sat down hard.',
-    'P:tired@.4 D:dizzy@.64^.5', { cue: 'tender', i: 0.4 }),
-  P('That wasn\'t the Prowler. That was the General. He used the Prowler like a hand.', 'P:talk@.3 D@.64^.45', { cue: 'dread', i: 0.4 }),
-  D('I know.', 'P:worried@.3 D:sad@.64^.45', { cue: 'hush', i: 0.2 }),
-  P('The Prowler said sorry. He was still saying it when the ledge went.', 'P:worried@.3 D@.64^.45', { cue: 'sorrow', i: 0.35 }),
-  P('That was a loud horn.', 'P:duck@.3 D@.64^.45', { cue: 'dread', i: 0.35 }),
-  D('It was a horn, Pokey. A horn has somebody on the other end. I always listen for which one it is.', 'P:duck@.3 D:perch@.64^.45', { cue: 'tender', i: 0.35 }),
 ]);
 
+// (the falls scene is PLAYED on 4-2: the feather's line where it lands and the Sovereign's three are its story panels, storyStage.ts
+//  'falls.*', taken out of here so none is said twice; ENG-42A, World 4's mix ruling 3)
 const W4 = chapter({ name: C4, w: 4, m: 'day', cue: 'journey', i: 0.5, base: { particles: 'sparkles' } }, [
   N('Waterfalls as tall as the sky. The water ran cloudy, which the old sloths say happens when the Heartbloom has stayed closed too long.',
     'P:idle@.3 D@.64^.35', { cue: 'journey', i: 0.5, p: pan(1.2, 0.5, 0.7, 1.1, 0.5, 0.2, 6) }),
-  N('A feather drifted down out of the mist, as long as Pokey\'s whole arm.', 'P:surprised@.3 D@.64^.35'),
-  D('That\'s Her Majesty the Sky Sovereign, so please, please be polite. She hates being interrupted in the middle of a dive.', 'P:idle@.3 D@.64^.35 B4~@.82<'),
-  P('I\'ll wait till she\'s done.', 'P:happy@.3 D@.64^.35 B4~@.82<'),
-  D('She started it this morning. It\'s a very long way down.', '=', { sting: 'laugh' }),
 ]);
 
 const W4_MID = chapter({ name: MID[4], w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'petals' } }, [

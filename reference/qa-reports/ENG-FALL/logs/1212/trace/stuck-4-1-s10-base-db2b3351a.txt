@@ -1,0 +1,6 @@
+shrine 425.8 rescues 2
+{"x":2726,"y":5298,"t":18.2,"what":"the puzzle \"knot-pulley\", in a dip 294 px deep, a trunk beside him, the way on is 118 px up","rescued":false}
+{"x":801,"y":6655,"t":33.4,"what":"nothing in the way the bot can see","rescued":false}
+{"x":556,"y":2909,"t":155,"what":"fell back down from here 8 times","rescued":true}
+{"x":2165,"y":2209,"t":215,"what":"on a vine at 2165,2209 with no way on","rescued":false}
+{"x":2044,"y":400,"t":425.3,"what":"fell back down from here 8 times","rescued":true}

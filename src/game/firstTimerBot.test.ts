@@ -17,6 +17,10 @@ import type { Pad } from './realPlay.ts';
 import type { Platform } from './types.ts';
 import { EASY_GOAL_59, GEN2_STAGES, KID_RUNS_59 } from './gen2/game.ts';
 import { kidMedian, kidReaches } from './goals.ts';
+import { withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 
 const Y = 580;
 const ground = (id: number, x: number, width: number): Platform => ({ id, x, y: Y, width, height: 90, type: 'solid' }) as Platform;
@@ -122,41 +126,48 @@ test("put past a puzzle room he goes on from there, not back into it: 6-3's sees
   }
 });
 
-test("a room starts again only when he has fallen back down into it, never while he stands on its top (4-1's knot pulley lift)", () => {
+test("a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)", () => {
   // (a lift room puts him on its own top, inside its box, and the way on crosses back over it: standing there 12 s later started the
-  // room again, every 12 s until the cap. Found on 1-4's squirrel lift; that stage is the vine field now (B14, 11-13), and the same lift
-  // room (protoStage.ts liftRoom) is 4-1's knot pulley, so the case is held there)
+  // room again, every 12 s until the cap. Found on 1-4's squirrel lift, then held on 4-1's knot pulley (protoStage.ts liftRoom); the
+  // direct 4-1 has no lift room, so the same room, piece for piece, is held on its toy (direct/liftHarness.ts, 4-80; ENG-W4 1d))
   type Room = { box: { x0: number; x1: number; y0: number; y1: number }; beyond?: { x: number; y: number } };
-  for (const who of [FT_KID, FT_ADULT]) {
-    for (const seed of [1, 2, 3]) {
-      freshPhone(who.setting);
-      const r = new FirstTimerRun('4-1', seed, who, { cap: 200 });
-      const rooms = ((r.e as unknown as { kit?: { rooms: Room[] } }).kit?.rooms ?? []).filter((q) => q.beyond);
-      assert.ok(rooms.length > 0, '4-1 has its lift room');
-      const bad: string[] = [];
-      const seen = new Set<number>();
-      let starts = 0;
-      // (judged where he stands as the room starts: a lift can carry him up during the moment he waits there)
-      const host = r as unknown as { puzzleWait: { room: number } | null };
-      const frame = r.sim.frame.bind(r.sim);
-      let was: unknown = null;
-      r.sim.frame = (pad?: Pad) => {
-        frame(pad);
-        const w = host.puzzleWait;
-        if (w && w !== was) {
-          starts++;
-          const room = ((r.e as unknown as { kit: { rooms: Room[] } }).kit.rooms)[w.room];
-          // (a room's first start is judged by nothing here: only its starting again)
-          const again = seen.has(w.room);
-          seen.add(w.room);
-          if (again && room.beyond && r.sim.p.y < room.beyond.y + 40) bad.push(`at ${Math.round(r.sim.t)} s from y ${Math.round(r.sim.p.y)} (its top ${room.beyond.y})`);
-        }
-        was = w;
-      };
-      r.play();
-      assert.ok(starts >= 1, `${who.name} seed ${seed}: never worked a room`);
-      assert.deepEqual(bad, [], `${who.name} seed ${seed}: the room started again while he stood on it`);
+  DIRECT_LEVELS[LIFT_TOY] = { id: LIFT_TOY, layouts: [{ normal: liftToyLayout('normal'), easy: liftToyLayout('easy') }], rooms: liftToyRooms };
+  try {
+    for (const who of [FT_KID, FT_ADULT]) {
+      for (const seed of [1, 2, 3]) {
+        freshPhone(who.setting);
+        withFixtureConfig(threadFixtureLevel(LIFT_TOY), () => {
+          const r = new FirstTimerRun(LIFT_TOY, seed, who, { cap: 200 });
+          const rooms = ((r.e as unknown as { kit?: { rooms: Room[] } }).kit?.rooms ?? []).filter((q) => q.beyond);
+          assert.ok(rooms.length > 0, 'the toy has its lift room');
+          const bad: string[] = [];
+          const seen = new Set<number>();
+          let starts = 0;
+          // (judged where he stands as the room starts: a lift can carry him up during the moment he waits there)
+          const host = r as unknown as { puzzleWait: { room: number } | null };
+          const frame = r.sim.frame.bind(r.sim);
+          let was: unknown = null;
+          r.sim.frame = (pad?: Pad) => {
+            frame(pad);
+            const w = host.puzzleWait;
+            if (w && w !== was) {
+              starts++;
+              const room = ((r.e as unknown as { kit: { rooms: Room[] } }).kit.rooms)[w.room];
+              // (a room's first start is judged by nothing here: only its starting again)
+              const again = seen.has(w.room);
+              seen.add(w.room);
+              if (again && room.beyond && r.sim.p.y < room.beyond.y + 40) bad.push(`at ${Math.round(r.sim.t)} s from y ${Math.round(r.sim.p.y)} (its top ${room.beyond.y})`);
+            }
+            was = w;
+          };
+          r.play();
+          assert.ok(starts >= 1, `${who.name} seed ${seed}: never worked a room`);
+          assert.deepEqual(bad, [], `${who.name} seed ${seed}: the room started again while he stood on it`);
+        });
+      }
     }
+  } finally {
+    delete DIRECT_LEVELS[LIFT_TOY];
   }
 });
 

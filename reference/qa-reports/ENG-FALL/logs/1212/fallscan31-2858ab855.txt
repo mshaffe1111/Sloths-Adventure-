@@ -1,0 +1,4 @@
+# fallScan 3-1 layouts 1-40 on 2858ab8552e608278d8e569fbe1caf5e7f5e25fa
+stage 3-1: 0 rule slots, 0 band joints
+fallScan: 80 builds (1 stages, layouts 1-40, both settings) in 39 s; 0 rule slots, 0 band joints, 0 errors
+EXIT 0

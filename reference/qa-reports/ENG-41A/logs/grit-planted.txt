@@ -1,0 +1,4 @@
+ENG-41A planted fault on 31a3eaac8 (clean worktree): the grit's raw index back
+not ok 2 - w4Grit.ts indexes its frame lists only through gritOf (a raw `% length` index reads past the list for a negative cycle)
+# pass 1
+# fail 1

@@ -1,0 +1,36 @@
+# ENG-42A validateStage on the toys, both settings, head 8b16f2061, clean worktree, Sat Dec 12 20:07:35 EST 2026
+4-84 normal: validateStage []
+4-84 easy: validateStage []
+4-85 normal: validateStage []
+4-85 easy: validateStage []
+4-86 normal: validateStage []
+4-86 easy: validateStage []
+4-87 normal: validateStage []
+4-87 easy: validateStage []
+4-89 normal: validateStage []
+4-89 easy: validateStage []
+EXIT 0
+## the same toys judged where a stage may not need the leaf (mini 6): the leaf's toys must FAIL
+4-84 normal without the leaf: validateStage ["exit platform 3 is not reachable","checkpoint at x=1920 is not on a reachable platform"]
+4-84 easy without the leaf: validateStage ["exit platform 3 is not reachable","checkpoint at x=1920 is not on a reachable platform"]
+4-85 normal without the leaf: validateStage ["exit platform 7 is not reachable","checkpoint at x=2480 is not on a reachable platform","checkpoint at x=3400 is not on a reachable platform"]
+4-85 easy without the leaf: validateStage ["exit platform 7 is not reachable","checkpoint at x=3380 is not on a reachable platform"]
+4-86 normal without the leaf: validateStage ["exit platform 3 is not reachable","checkpoint at x=1560 is not on a reachable platform"]
+4-86 easy without the leaf: validateStage ["exit platform 3 is not reachable","checkpoint at x=1560 is not on a reachable platform"]
+4-87 normal without the leaf: validateStage []
+4-87 easy without the leaf: validateStage []
+4-89 normal without the leaf: validateStage ["exit platform 5 is not reachable","checkpoint at x=1880 is not on a reachable platform","checkpoint at x=880 is not on a reachable platform"]
+4-89 easy without the leaf: validateStage ["exit platform 5 is not reachable","checkpoint at x=1900 is not on a reachable platform","checkpoint at x=900 is not on a reachable platform"]
+EXIT 1
+## paintcheck's judge on the toys
+4-84 normal: 0 breaches
+4-84 easy: 0 breaches
+4-85 normal: 0 breaches
+4-85 easy: 0 breaches
+4-86 normal: 0 breaches
+4-86 easy: 0 breaches
+4-87 normal: 0 breaches
+4-87 easy: 0 breaches
+4-89 normal: 0 breaches
+4-89 easy: 0 breaches
+EXIT 0

@@ -1,0 +1,240 @@
+ENG-41A P2 GREEN: storyNoTwice + the story tests, head db2b3351a+wip
+TAP version 13
+# Subtest: a panel that names a cue plays that cue's own piece, at the cue's own fullness unless the script says otherwise
+ok 1 - a panel that names a cue plays that cue's own piece, at the cue's own fullness unless the script says otherwise
+  ---
+  duration_ms: 8.478784
+  type: 'test'
+  ...
+# Subtest: two panels with the same cue play the same piece (so it carries on rather than restarting), whatever their fullness
+ok 2 - two panels with the same cue play the same piece (so it carries on rather than restarting), whatever their fullness
+  ---
+  duration_ms: 0.130122
+  type: 'test'
+  ...
+# Subtest: a panel with no cue is scored as it always was (chapter and mood)
+ok 3 - a panel with no cue is scored as it always was (chapter and mood)
+  ---
+  duration_ms: 0.567395
+  type: 'test'
+  ...
+# Subtest: the default fullness of each cue fits what it is: the hush and the dread are low, the chase and the finale high, all in range
+ok 4 - the default fullness of each cue fits what it is: the hush and the dread are low, the chase and the finale high, all in range
+  ---
+  duration_ms: 0.252819
+  type: 'test'
+  ...
+# Subtest: every panel of the story has music that exists, and the script's cues and stings are all ones the score can play
+ok 5 - every panel of the story has music that exists, and the script's cues and stings are all ones the score can play
+  ---
+  duration_ms: 9.607844
+  type: 'test'
+  ...
+# Subtest: a piece is held: a new cue does not take over until it has played a while, but the fullness follows each panel
+ok 6 - a piece is held: a new cue does not take over until it has played a while, but the fullness follows each panel
+  ---
+  duration_ms: 0.203871
+  type: 'test'
+  ...
+# Subtest: a new scene, and the big cues, change the piece without waiting (but not twice in a breath)
+ok 7 - a new scene, and the big cues, change the piece without waiting (but not twice in a breath)
+  ---
+  duration_ms: 0.19713
+  type: 'test'
+  ...
+# Subtest: read at eight seconds a panel, the story's music changes piece every few scenes' worth of panels, not every two
+ok 8 - read at eight seconds a panel, the story's music changes piece every few scenes' worth of panels, not every two
+  ---
+  duration_ms: 1.232752
+  type: 'test'
+  ...
+# Subtest: a sting waits for the title card to go and for the picture to begin showing its words, and a changed panel's first pass never fires it
+ok 9 - a sting waits for the title card to go and for the picture to begin showing its words, and a changed panel's first pass never fires it
+  ---
+  duration_ms: 0.271296
+  type: 'test'
+  ...
+# Subtest: there is a sting for each of the nine names the script can use, and the old stingers are still there
+ok 10 - there is a sting for each of the nine names the script can use, and the old stingers are still there
+  ---
+  duration_ms: 0.510347
+  type: 'test'
+  ...
+# Subtest: the story stings are valid notation, between one and three seconds, and gentle
+ok 11 - the story stings are valid notation, between one and three seconds, and gentle
+  ---
+  duration_ms: 1.871697
+  type: 'test'
+  ...
+# Subtest: the stings are made of the story's tunes
+ok 12 - the stings are made of the story's tunes
+  ---
+  duration_ms: 0.64263
+  type: 'test'
+  ...
+# Subtest: the storm pictures of the story have the storm around them (the thunderstorm ambience)
+ok 13 - the storm pictures of the story have the storm around them (the thunderstorm ambience)
+  ---
+  duration_ms: 2.698945
+  type: 'test'
+  ...
+# Subtest: the story is long: hundreds of pictures, ten worlds, a halfway scene in every one
+ok 14 - the story is long: hundreds of pictures, ten worlds, a halfway scene in every one
+  ---
+  duration_ms: 3.84072
+  type: 'test'
+  ...
+# Subtest: every panel is well formed
+ok 15 - every panel is well formed
+  ---
+  duration_ms: 5.338775
+  type: 'test'
+  ...
+# Subtest: a scene opens with a title card, and a card is only shown when the chapter changes
+ok 16 - a scene opens with a title card, and a card is only shown when the chapter changes
+  ---
+  duration_ms: 1.060471
+  type: 'test'
+  ...
+# Subtest: the three acts open with their own title cards, in order
+ok 17 - the three acts open with their own title cards, in order
+  ---
+  duration_ms: 0.1766
+  type: 'test'
+  ...
+# Subtest: photographs in the story are real keepsake photos
+ok 18 - photographs in the story are real keepsake photos
+  ---
+  duration_ms: 1.795983
+  type: 'test'
+  ...
+# Subtest: the scenes that follow a guardian are ordered and complete
+ok 19 - the scenes that follow a guardian are ordered and complete
+  ---
+  duration_ms: 2.236569
+  type: 'test'
+  ...
+# Subtest: the three Tower scenes keep Pokey out of the room
+ok 20 - the three Tower scenes keep Pokey out of the room
+  ---
+  duration_ms: 0.263454
+  type: 'test'
+  ...
+# Subtest: the saved list of seen scenes survives bad data
+ok 21 - the saved list of seen scenes survives bad data
+  ---
+  duration_ms: 0.20378
+  type: 'test'
+  ...
+# Subtest: the ending shows three keepsakes, plants the seeds, and keeps every other keepsake for the satchel
+ok 22 - the ending shows three keepsakes, plants the seeds, and keeps every other keepsake for the satchel
+  ---
+  duration_ms: 24.458013
+  type: 'test'
+  ...
+# Subtest: the story keeps its promises: the lullaby, the letter, the bell, the seam
+ok 23 - the story keeps its promises: the lullaby, the letter, the bell, the seam
+  ---
+  duration_ms: 1.234319
+  type: 'test'
+  ...
+# Subtest: the 2026-10-29 story report: slowness costs once, the motive in three layers, the reunion, the answer, Flicker
+ok 24 - the 2026-10-29 story report: slowness costs once, the motive in three layers, the reunion, the answer, Flicker
+  ---
+  duration_ms: 0.383469
+  type: 'test'
+  ...
+# Subtest: boss lines are short enough to read, and Pokey never speaks for a guardian
+ok 25 - boss lines are short enough to read, and Pokey never speaks for a guardian
+  ---
+  duration_ms: 0.197477
+  type: 'test'
+  ...
+# Subtest: no line of the story is said twice word for word
+ok 26 - no line of the story is said twice word for word
+  ---
+  duration_ms: 0.935727
+  type: 'test'
+  ...
+# Subtest: the story files carry no stray placeholder text
+ok 27 - the story files carry no stray placeholder text
+  ---
+  duration_ms: 0.772816
+  type: 'test'
+  ...
+# Subtest: the plates listed are the plates painted, and each has a floor to stand on
+ok 28 - the plates listed are the plates painted, and each has a floor to stand on
+  ---
+  duration_ms: 0.430412
+  type: 'test'
+  ...
+# Subtest: the ending cards listed are the cards painted, and the finale shows each once, in order (S-7)
+ok 29 - the ending cards listed are the cards painted, and the finale shows each once, in order (S-7)
+  ---
+  duration_ms: 1.369815
+  type: 'test'
+  ...
+# Subtest: every stage has a real name and line of its own (no generic mission names to fall back on, polish report ST-8)
+ok 30 - every stage has a real name and line of its own (no generic mission names to fall back on, polish report ST-8)
+  ---
+  duration_ms: 16.477287
+  type: 'test'
+  ...
+# Subtest: every hand-directed line still matches a line of the script (a changed line would lose its direction silently)
+ok 31 - every hand-directed line still matches a line of the script (a changed line would lose its direction silently)
+  ---
+  duration_ms: 1.482516
+  type: 'test'
+  ...
+# Subtest: pages keep every word, in order, and none is a wall of text
+ok 32 - pages keep every word, in order, and none is a wall of text
+  ---
+  duration_ms: 2.608874
+  type: 'test'
+  ...
+# Subtest: every picture gets a sane delivery: a beat under 1.6 s, a reading pace, a camera that never zooms past the cap
+ok 33 - every picture gets a sane delivery: a beat under 1.6 s, a reading pace, a camera that never zooms past the cap
+  ---
+  duration_ms: 35.327819
+  type: 'test'
+  ...
+# Subtest: a scene in one place cuts instead of blinking to black on every line
+ok 34 - a scene in one place cuts instead of blinking to black on every line
+  ---
+  duration_ms: 0.80806
+  type: 'test'
+  ...
+# Subtest: the big silences are silent, and the lullaby is sung, not babbled
+ok 35 - the big silences are silent, and the lullaby is sung, not babbled
+  ---
+  duration_ms: 5.338032
+  type: 'test'
+  ...
+# Subtest: no line a stage panel plays is also said in any scene the game plays
+ok 36 - no line a stage panel plays is also said in any scene the game plays
+  ---
+  duration_ms: 5.305131
+  type: 'test'
+  ...
+# Subtest: a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+ok 37 - a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+  ---
+  duration_ms: 1.340757
+  type: 'test'
+  ...
+# Subtest: the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+ok 38 - the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+  ---
+  duration_ms: 0.291207
+  type: 'test'
+  ...
+1..38
+# tests 38
+# suites 0
+# pass 38
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 427.568091
+EXIT 0

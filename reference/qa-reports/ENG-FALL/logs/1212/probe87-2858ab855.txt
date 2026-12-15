@@ -1,0 +1,4 @@
+# finishProbe 3-1 seed 87 both settings on 2858ab8552e608278d8e569fbe1caf5e7f5e25fa
+3-1 87 normal refuse [] climbDown a closed floor whose only way down is a climb down (normal): the floor at y 1808 (piece #79), 21 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1808 to 2155)
+3-1 87 easy refuse [] climbDown a closed floor whose only way down is a climb down (easy): the floor at y 1808 (piece #77), 21 pieces reached with the taught moves; its way on is the trunk at x 1236 (top 1808 to 2155)
+EXIT 0

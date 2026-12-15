@@ -1,0 +1,4 @@
+# seedlist 3-1 --check on 7b9eff36fca7834287baa631a401d35973ad620c; start Mon Dec 14 23:48:28 EST 2026
+seedlist 3-1: the finish probe (the real engine, from the start, the climb down allowed; R-165.662): 0 of 102 listed seeds refused ('no way to the exit'), 720 s
+seedlist 3-1: REPORTED, 'a closed floor whose only way down is a climb down': 102 of 102 (normal), 102 of 102 (easy)
+KILLED at Tue Dec 15 00:45:33 EST 2026 (Matt's 12:45 AM stop): no PASS/FAIL line yet; the finish probe line above was printed, the rest of the check had not ended. NOT a pass.

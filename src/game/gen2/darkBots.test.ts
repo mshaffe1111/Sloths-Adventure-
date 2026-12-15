@@ -237,18 +237,24 @@ test("a RUN off a lit edge in the dark whose touchdown lies within his slide of 
   assert.deepEqual(r.dark.unlit.filter((u) => u.includes('the rim at x 673, y 3850')), [], 'the rim his run lands near was lit');
 }));
 
-/** roll 6's seam: a way-on point under a 22 px gap from 271-451 (y 5914) to 473-708, 15 px lower, a step he walks over both ways (box 14:
- *  on ENG-DOWNBOT's lay roll 32's 35 px seam no longer has the way on under it; rolls 6, 11 and 35 looped 17-30 times at such a seam with
- *  the 8 px test, probes/seamscan.mts) */
+/** roll 29's seam: a way-on point (the run 386-948 at y 6016) under a 25 px gap from 413-593 (y 5857) to 618-834, 11 px lower, a step
+ *  he walks over both ways (box 14: on ENG-DOWNBOT's lay roll 32's 35 px seam no longer has the way on under it; rolls 6, 11 and 35 looped
+ *  17-30 times at such a seam with the 8 px test, probes/seamscan.mts). ENG-FALL2 (12-13): roll 6's seam was a walk-under joint (rise 16
+ *  across 20 px, rise 20 across 9 px), which the walk-under band (walkBand.ts) now refuses, so the plant lost its case there (worst rim 1).
+ *  Re-pointed BY PROPERTY with reference/qa-reports/ENG-FALL/probes/seamscanToy.mts (this toy, adult Normal, rolls 1-120): only rolls 29
+ *  and 81 bite; 81 (a 14 px step across 1 px) fails the GREEN bar unplanted (loop 10). On 29 the plant goes over the rim at 593 33 times,
+ *  unplanted 29 crossings, all lit, loop 1, the shrine at 163.4 s. CARRIED, named plainly (the lead's list, not caught here): unplanted he
+ *  stands turning at x 527-550 on 413-593 from t 71.5 for 20 s and is RESCUED ('in a dip 173 px deep, the way on is 96 px down'); no
+ *  assertion here reads it */
 async function seamRun(noSeamWalk: boolean) {
   rollByNumber(DRAFT);
   const { firstTimer, FT_ADULT } = await import('../../../tools/inspect/firsttimer.ts');
-  return firstTimer(DRAFT, 6, { ...FT_ADULT, setting: 'normal', noSeamWalk }, { cap: 200 });
+  return firstTimer(DRAFT, 29, { ...FT_ADULT, setting: 'normal', noSeamWalk }, { cap: 200 });
 }
 /** the most times one rim was gone over with its landing dark */
 const worstRim = (unlit: readonly string[]) => Math.max(0, ...[...unlit.reduce((m, u) => m.set(u.replace(/ at [\d.]+ s .*$/, ''), (m.get(u.replace(/ at [\d.]+ s .*$/, '')) ?? 0) + 1), new Map<string, number>()).values()]);
 
-test("a seam he walks over is no way down: over roll 6's 22 px seam (a 15 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)", () => onDarkToy(async () => {
+test("a seam he walks over is no way down: over roll 29's 25 px seam (an 11 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)", () => onDarkToy(async () => {
   const r = await seamRun(false);
   assert.ok(r.dark && r.dark.crossed >= 20, `he went over dark rims (${r.dark?.crossed})`);
   assert.deepEqual(r.dark.unlit, []);
@@ -259,7 +265,7 @@ test("a seam he walks over is no way down: over roll 6's 22 px seam (a 15 px ste
 test("a seam read as a way down (noSeamWalk, the plant): both sides of the seam point him at the way on under it, and he walks back and forth over one dark rim (RED)", () => onDarkToy(async () => {
   const r = await seamRun(true);
   assert.ok(r.dark, 'the drafted 3-1 has a lit dark (FTRun.dark)');
-  // (box 14, roll 6: 30 times over one rim with the plant, lit; box 12's roll 32 on its lay: 31, unplanted 3)
+  // (box 14, roll 6: 30 times over one rim with the plant, lit; box 12's roll 32 on its lay: 31, unplanted 3; ENG-FALL2, roll 29: 33)
   assert.ok(Math.max(r.dark.loop, worstRim(r.dark.unlit)) >= 10, `one rim gone over again and again (the most over one rim: ${r.dark.loop}; unlit ${JSON.stringify(r.dark.unlit.slice(0, 3))})`);
 }));
 

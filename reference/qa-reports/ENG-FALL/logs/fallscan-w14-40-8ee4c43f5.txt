@@ -1,0 +1,78 @@
+stage 1-1: 0 rule slots, 0 band joints
+stage 1-2: 0 rule slots, 0 band joints
+stage 1-3: 0 rule slots, 0 band joints
+stage 1-4: 0 rule slots, 0 band joints
+stage 1-5: 0 rule slots, 0 band joints
+stage 1-6: 0 rule slots, 0 band joints
+stage 1-7: 0 rule slots, 0 band joints
+stage 1-8: 0 rule slots, 0 band joints
+stage 1-9: 0 rule slots, 0 band joints
+stage 1-10: 0 rule slots, 0 band joints
+stage 2-1: 0 rule slots, 0 band joints
+stage 2-2: 0 rule slots, 0 band joints
+stage 2-3: 0 rule slots, 0 band joints
+stage 2-4: 0 rule slots, 0 band joints
+stage 2-5: 0 rule slots, 0 band joints
+stage 2-6: 0 rule slots, 0 band joints
+stage 2-7: 0 rule slots, 0 band joints
+stage 2-8: 0 rule slots, 0 band joints
+stage 2-9: 0 rule slots, 0 band joints
+stage 2-10: 0 rule slots, 0 band joints
+BAND 3-1 normal L9 x685 left floor y9541 shelf 505-685 y9523
+BAND 3-1 normal L11 x772 right floor y8812 shelf 772-952 y8795
+BAND 3-1 normal L13 x502 left floor y8047 shelf 322-502 y8032
+BAND 3-1 normal L14 x600 left floor y7994 shelf 420-600 y7975
+BAND 3-1 normal L14 x512 left floor y10485 shelf 332-512 y10465
+BAND 3-1 normal L19 x893 left floor y9375 shelf 713-893 y9354
+BAND 3-1 normal L21 x395 right floor y10012 shelf 395-575 y9996
+RULE normal L25 3-1|x504|left|shelf 324-504 y8070
+BAND 3-1 normal L25 x504 left floor y8095 shelf 324-504 y8070
+RULE normal L26 3-1|x397|right|shelf 397-577 y7582
+BAND 3-1 normal L26 x397 right floor y7605 shelf 397-577 y7582
+BAND 3-1 normal L26 x518 right floor y10115 shelf 518-698 y10095
+RULE normal L31 3-1|x906|left|shelf 726-906 y9504
+BAND 3-1 normal L31 x906 left floor y9529 shelf 726-906 y9504
+RULE normal L32 3-1|x842|left|shelf 662-842 y9072
+BAND 3-1 normal L32 x842 left floor y9097 shelf 662-842 y9072
+RULE normal L34 3-1|x698|left|shelf 518-698 y8020
+BAND 3-1 normal L34 x698 left floor y8044 shelf 518-698 y8020
+BAND 3-1 normal L38 x891 right floor y8681 shelf 891-1071 y8661
+BAND 3-1 normal L38 x609 left floor y9332 shelf 429-609 y9316
+BAND 3-1 easy L11 x676 right floor y8755 shelf 676-856 y8738
+BAND 3-1 easy L13 x598 left floor y8056 shelf 418-598 y8041
+BAND 3-1 easy L14 x600 left floor y7982 shelf 420-600 y7963
+BAND 3-1 easy L17 x700 left floor y6964 shelf 520-700 y6943
+BAND 3-1 easy L21 x539 right floor y10000 shelf 539-719 y9984
+RULE easy L23 3-1|x854|left|shelf 674-854 y2229
+BAND 3-1 easy L23 x854 left floor y2254 shelf 674-854 y2229
+RULE easy L25 3-1|x600|left|shelf 420-600 y8079
+BAND 3-1 easy L25 x600 left floor y8104 shelf 420-600 y8079
+RULE easy L26 3-1|x541|right|shelf 541-721 y7591
+BAND 3-1 easy L26 x541 right floor y7614 shelf 541-721 y7591
+RULE easy L32 3-1|x890|left|shelf 710-890 y9060
+BAND 3-1 easy L32 x890 left floor y9085 shelf 710-890 y9060
+RULE easy L38 3-1|x1003|left|shelf 823-1003 y9414
+BAND 3-1 easy L38 x1003 left floor y9438 shelf 823-1003 y9414
+stage 3-1: 10 rule slots, 25 band joints
+stage 3-2: 0 rule slots, 0 band joints
+stage 3-3: 0 rule slots, 0 band joints
+stage 3-4: 0 rule slots, 0 band joints
+stage 3-5: 0 rule slots, 0 band joints
+stage 3-6: 0 rule slots, 0 band joints
+stage 3-7: 0 rule slots, 0 band joints
+stage 3-8: 0 rule slots, 0 band joints
+stage 3-9: 0 rule slots, 0 band joints
+stage 3-10: 0 rule slots, 0 band joints
+stage 4-1: 0 rule slots, 0 band joints
+stage 4-2: 0 rule slots, 0 band joints
+stage 4-3: 0 rule slots, 0 band joints
+stage 4-4: 0 rule slots, 0 band joints
+stage 4-5: 0 rule slots, 0 band joints
+stage 4-D: 0 rule slots, 0 band joints
+stage 4-6: 0 rule slots, 0 band joints
+stage 4-7: 0 rule slots, 0 band joints
+stage 4-8: 0 rule slots, 0 band joints
+stage 4-9: 0 rule slots, 0 band joints
+stage 4-10: 0 rule slots, 0 band joints
+fallScan: 3280 builds (41 stages, layouts 1-40, both settings) in 1039 s; 10 rule slots, 25 band joints, 0 errors
+EXIT 1

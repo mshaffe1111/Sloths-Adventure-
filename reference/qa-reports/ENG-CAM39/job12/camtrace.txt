@@ -1,0 +1,44 @@
+# camera trace (camTrace12.mts): base 764d498af vs fix 497352194, and the fix with no shape gate (scratch), right held, a jump every 45 frames, 600 frames
+== base vs fix
+1-1 390x844: 600 frames, 0 differ -- identical
+1-1 844x390: 600 frames, 0 differ -- identical
+3-9 390x844: 600 frames, 0 differ -- identical
+3-9 844x390: 600 frames, 0 differ -- identical
+4-82@950 390x844: 600 frames, 0 differ -- identical
+4-82@950 844x390: 600 frames, 219 differ (frames 0..219)
+4-83 390x844: 600 frames, 0 differ -- identical
+4-83 844x390: 600 frames, 0 differ -- identical
+== base vs ungated
+1-1 390x844: 600 frames, 0 differ -- identical
+1-1 844x390: 600 frames, 0 differ -- identical
+3-9 390x844: 600 frames, 0 differ -- identical
+3-9 844x390: 600 frames, 0 differ -- identical
+4-82@950 390x844: 600 frames, 224 differ (frames 9..294)
+4-82@950 844x390: 600 frames, 219 differ (frames 0..219)
+4-83 390x844: 600 frames, 0 differ -- identical
+4-83 844x390: 600 frames, 0 differ -- identical
+== 4-1 (scratch with DIRECT-41) gated vs ungated
+4-1@1500 390x844: 600 frames, 234 differ (frames 0..256)
+4-1@1500 844x390: 600 frames, 0 differ -- identical
+4-1@17600 390x844: 600 frames, 171 differ (frames 0..187)
+4-1@17600 844x390: 600 frames, 0 differ -- identical
+# base vs fix
+fix ('4-82@950', '844x390'): 219 frames differ; max |camX| 184.3, max |camY| 257.3, max |zoom| 0.1298; first frame 0 (he x 953), last 219 (he x 2966)
+# fix (gated) vs ungated, upright: how far the upright camera would move without the shape gate
+ungated ('4-82@950', '390x844'): 224 frames differ; max |camX| 163.1, max |camY| 322.1, max |zoom| 0.2240; first frame 9 (he x 1032), last 294 (he x 3657)
+ungated ('4-1@1500', '390x844'): 234 frames differ; max |camX| 119.9, max |camY| 287.3, max |zoom| 0.3223; first frame 0 (he x 1503), last 256 (he x 2497)
+ungated ('4-1@17600', '390x844'): 171 frames differ; max |camX| 19.8, max |camY| 41.0, max |zoom| 0.0930; first frame 0 (he x 17652), last 187 (he x 17652)
+# sideways 4-1, base-equal check not possible here (the base has no 4-1); gated vs ungated sideways identical (same rule)
+# the camera's biggest step in one frame (px of world; zoom), base vs fix: no jolt means the fix's steps are of the base's kind
+1-1 390x844: base max step x 10.1, y 0.0, zoom 0.0000 | fix max step x 10.1, y 0.0, zoom 0.0000
+1-1 844x390: base max step x 9.2, y 0.5, zoom 0.0000 | fix max step x 9.2, y 0.5, zoom 0.0000
+3-9 390x844: base max step x 10.9, y 0.0, zoom 0.0000 | fix max step x 10.9, y 0.0, zoom 0.0000
+3-9 844x390: base max step x 9.2, y 11.0, zoom 0.0000 | fix max step x 9.2, y 11.0, zoom 0.0000
+4-82@950 390x844: base max step x 15.4, y 0.0, zoom 0.0000 | fix max step x 15.4, y 0.0, zoom 0.0000
+4-82@950 844x390: base max step x 36.8, y 22.6, zoom 0.0000 | fix max step x 28.1, y 33.7, zoom 0.0063
+4-83 390x844: base max step x 10.9, y 0.0, zoom 0.0000 | fix max step x 10.9, y 0.0, zoom 0.0000
+4-83 844x390: base max step x 9.2, y 0.5, zoom 0.0000 | fix max step x 9.2, y 0.5, zoom 0.0000
+4-1 (fix, scratch with DIRECT-41) 4-1@1500 390x844: max step x 11.4, y 6.5, zoom 0.0000
+4-1 (fix, scratch with DIRECT-41) 4-1@1500 844x390: max step x 9.2, y 11.0, zoom 0.0000
+4-1 (fix, scratch with DIRECT-41) 4-1@17600 390x844: max step x 3.5, y 6.6, zoom 0.0000
+4-1 (fix, scratch with DIRECT-41) 4-1@17600 844x390: max step x 3.7, y 3.3, zoom 0.0000

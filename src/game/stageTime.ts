@@ -21,8 +21,9 @@
  * Three players are modelled: `typical` (takes the safe lane of every fork), `fast` (quick hands, takes the quickest lane), `slow`.
  */
 import type { GeneratedStage } from './stageGenerator.ts';
-import type { LaneFork, LaneRoute, ObjectiveType } from './types.ts';
-import { PHYS } from './physics.ts';
+import type { LaneFork, LaneRoute, ObjectiveType, Platform } from './types.ts';
+import { validateStage, type CheckGraph } from './levelCheck.ts';
+import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
 import { stretchLen } from './gait.ts';
@@ -162,7 +163,18 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   // (a gen2 tower, gen2/tower.ts, a stage laid up or down storey by storey: its route's walked px stand where a run's x span does,
   // and its vines, animals and items cost what they cost anywhere, below. The old generator's ascents keep their own chain model)
   const towerWalk = (stage as { gen2?: { tower?: { route?: { walk?: number } } } }).gen2?.tower?.route?.walk;
-  if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) return modelAscent(stage, P);
+  // (a stage whose builder recorded no route to time it by, laid by hand, is timed by the route it is PLAYED on, over the level check's
+  // own reach graph (playedRoute): a climb with no chain by that route's own step costs, as the chain's are (4-1, a direct climb, read
+  // 1 s on its empty chain); any other laid direct level by that route's walked px where a run's x span stands (4-2, a loop: east, back
+  // west, east again, read by its spawn-to-exit x). Never a stage the generators build: they record a chain, a tower route, or neither
+  // and are not laid. Where the graph does not reach the exit, the old reading stands (the level check fails such a stage))
+  const laid = playedOnly(stage);
+  const played = laid ? playedRoute(stage, P) : null;
+  if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) {
+    if (!played) return modelAscent(stage, P);
+    const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
+    return { total: played.seconds + fight, walk: played.seconds, special: 0, zone: 0, fight, collect: 0, forks: [] };
+  }
   const v = walkSpeed(P);
   const forks = stage.lanes ?? [];
   const inLane = { vines: new Set<number>(), plats: new Set<number>(), ropes: new Set<number>(), foes: new Set<number>() };
@@ -184,7 +196,7 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
     laneTotal += P.lanes === 'safe' ? safe : quick;
     laneSpan += f.x1 - f.x0;
   }
-  const route = towerWalk ?? stage.exitTotemX - stage.spawnX;
+  const route = towerWalk ?? played?.px ?? stage.exitTotemX - stage.spawnX;
   // (behind a walking giant he is no quicker than its script: over each giant's stretch, the longer of his walk there and its own time)
   const walk = Math.max(0, route - laneSpan) / v + laneTotal + gaitFloor(stage.gaits, (g) => stretchLen(g) / v);
 
@@ -265,4 +277,106 @@ function modelAscent(stage: GeneratedStage, P: ModelParams): TimeBreakdown {
 /** all three players at once */
 export function modelAll(stage: GeneratedStage) {
   return { fast: modelStage(stage, MODEL_FAST), typical: modelStage(stage, MODEL_TYPICAL), slow: modelStage(stage, MODEL_SLOW) };
+}
+
+/**
+ * Is this stage timed by the route it is played on (modelStage, playedRoute)? One its builder recorded no route for and that is laid by
+ * hand: a climb with no chain of steps and no gen2 tower (a laid climb: a direct one, or the hand-built ones of protoStage.ts), or any other
+ * DIRECT level (direct/lay.ts: laid row by row, its way not spawn-to-exit in x). The generators' stages never are
+ */
+export function playedOnly(stage: GeneratedStage): boolean {
+  if ((stage as { gen2?: { tower?: unknown } }).gen2?.tower !== undefined) return false;
+  if (stage.config.objectiveType === 'ascent') return !stage.meta?.ascentChain?.length;
+  return !!stage.direct;
+}
+
+/** how far the exit's piece may stand from the totem's foot (px) */
+const EXIT_ON = 40;
+
+/**
+ * The quickest route of a stage from its start to its exit over the level check's OWN reach graph (levelCheck.ts validateStage,
+ * opts.inspect: the jumps, vines and reach the check accepts), each step costed as the old builder's chain costs its own (TIME.ascent: a
+ * hop, a hop a double jump needs, a climb at the climb speed and its overhead, a swing) and the walk at the model's pace: its seconds, and
+ * the px walked along it (from the start across each piece to where he leaves it, the gaps between; a vine's foot). Null when the graph
+ * does not reach the exit. Moved here from climbTime.ts (ENG-GROW 12-09), which reads it still; ENG-43A job 3 added the px
+ */
+export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): { seconds: number; px: number } | null {
+  let g: CheckGraph | null = null;
+  validateStage(stage, { inspect: (x) => { g = x; }, rooms: false, slots: false });
+  const graph = g as CheckGraph | null;
+  if (!graph) return null;
+  const v = walkSpeed(P);
+  const k = MODEL_TYPICAL.alpha / P.alpha;
+  const A = TIME.ascent;
+  const byKey = new Map<string, Platform>(graph.plats.map((p) => [graph.key(p), p]));
+  const vines = new Map(stage.vines.map((q) => [`v${q.id}`, q]));
+  const spans = (p: Platform, x: number) => x >= p.x - 4 && x <= p.x + p.width + 4;
+  // (he starts on the piece under his spawn; the exit is the piece the totem stands on, or any piece across its x when it has no height)
+  const under = (x: number, y: number) => graph.plats.filter((p) => spans(p, x) && p.y >= y - 4).sort((p, q) => p.y - q.y)[0];
+  const start = under(stage.spawnX, stage.spawnY);
+  const exitY = (stage as { exitTotemY?: number }).exitTotemY;
+  // (the totem stands ON its piece, at its top: a piece further under it is somewhere else, not the exit; 12-09, every climb: 0 px)
+  const goals = new Set(exitY !== undefined
+    ? graph.plats.filter((p) => spans(p, stage.exitTotemX) && Math.abs(p.y - exitY) <= EXIT_ON)
+    : graph.plats.filter((p) => spans(p, stage.exitTotemX)));
+  if (!start || !goals.size) return null;
+  const gapX = (p: Platform, q: Platform) => Math.max(0, q.x - (p.x + p.width), p.x - (q.x + q.width));
+  const off = (p: Platform, x: number) => Math.max(0, p.x - x, x - (p.x + p.width));
+  /** a jump or a drop from p to q: the old chain's hop (a hop2 where one jump, physics.ts JUMP_RISE, does not lift him that high), half a second for a step
+   *  down, and the walk across the gap and half the landing (the chain walks half of each landing) */
+  const hop = (p: Platform, q: Platform) => {
+    const rise = p.y - q.y;
+    return (rise > JUMP_RISE ? A.hop2 * k : rise > 0 ? A.hop * k : 0.5 * k) + (gapX(p, q) + 0.5 * q.width) / v;
+  };
+  const dist = new Map<string, number>([[graph.key(start), 0]]);
+  /** how each piece was reached: the piece before it, and the vine on the way (if any) */
+  const prev = new Map<string, { from: string; vine?: number }>();
+  const done = new Set<string>();
+  let end: string | null = null;
+  for (;;) {
+    let at: string | null = null;
+    for (const [key, d] of dist) if (!done.has(key) && (at === null || d < dist.get(at)!)) at = key;
+    if (at === null) return null;
+    const p = byKey.get(at)!;
+    if (goals.has(p)) { end = at; break; }
+    done.add(at);
+    const base = dist.get(at)!;
+    const relax = (key: string, c: number, vine?: number) => {
+      if (byKey.has(key) && base + c < (dist.get(key) ?? Infinity)) {
+        dist.set(key, base + c);
+        prev.set(key, { from: at!, ...(vine !== undefined ? { vine } : {}) });
+      }
+    };
+    for (const n of graph.adj.get(at) ?? []) {
+      const q = byKey.get(n);
+      if (q) { relax(n, hop(p, q)); continue; }
+      const vn = vines.get(n);
+      if (!vn) continue;
+      // (a vine: walk to it, climb from where he grabs it to the piece he leaves it for, or swing across)
+      for (const m of graph.adj.get(n) ?? []) {
+        const r = byKey.get(m);
+        if (!r) continue;
+        relax(m, vn.vineType === 'swing_liana'
+          ? A.swing * k + (gapX(p, r) + 0.5 * r.width) / v
+          : off(p, vn.x) / v + Math.max(0, Math.min(p.y, vn.bottomY) - r.y) / TIME.climbSpeed + A.climbOverhead * k + (0.5 * r.width) / v, vn.x);
+      }
+    }
+  }
+  // the px he walks along it: from where he stands on each piece to where he leaves it for the next (its nearest point to the next, or
+  // the vine he takes), and across each gap; from the start, to the exit
+  const path: Array<{ key: string; vine?: number }> = [{ key: end! }];
+  for (let c = end!; prev.has(c); c = prev.get(c)!.from) path.unshift({ key: prev.get(c)!.from, vine: prev.get(c)!.vine });
+  const clampTo = (p: Platform, x: number) => Math.max(p.x, Math.min(p.x + p.width, x));
+  let x = stage.spawnX;
+  let px = 0;
+  for (let i = 0; i < path.length - 1; i++) {
+    const p = byKey.get(path[i].key)!, q = byKey.get(path[i + 1].key)!;
+    const via = path[i].vine;
+    const leave = via !== undefined ? clampTo(p, via) : clampTo(p, clampTo(q, x));
+    const land = via !== undefined ? clampTo(q, via) : clampTo(q, leave);
+    px += Math.abs(leave - x) + Math.abs(land - leave);
+    x = land;
+  }
+  px += Math.abs(stage.exitTotemX - x);
+  return { seconds: A.hop * k + dist.get(end!)!, px };
 }

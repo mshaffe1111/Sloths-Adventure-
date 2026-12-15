@@ -1,0 +1,34 @@
+# find4dNormal.mts 0-100 on db26fe4ae + the TEMP __towerDump hook (wt-mid only), Sat Dec 12 19:28:40 EST 2026
+entry 0 seed 11955: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 1 seed 9: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 2 seed 19018: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 3 seed 22045: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 4 seed 18: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 5 seed 34153: as dumped: easy 4d 0, normal 4d 0; mirrored: THROWS tower: unmendable miss: catch end over a hurt bed: the catch 598-778 @
+entry 6 seed 36171: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 7 seed 41216: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 8 seed 36: as dumped: easy 4d 1, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 9 seed 43: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 10 seed 46: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 11 seed 58369: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 12 seed 61396: as dumped: easy 4d 1, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 13 seed 56: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 14 seed 92522: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 15 seed 81: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 16 seed 84: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 17 seed 95702: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 18 seed 98729: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 19 seed 293: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 20 seed 94: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 21 seed 129: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 22 seed 132: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 23 seed 133: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 24 seed 134: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 25 seed 142: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 26 seed 145: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 27 seed 147: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 28 seed 155: as dumped: easy 4d 0, normal 4d 0; mirrored: THROWS tower: unmendable miss: catch end over a hurt bed: the catch 611-791 @
+entry 29 seed 160: as dumped: easy 4d 0, normal 4d 0; mirrored: easy 4d 0, normal 4d 0
+entry 30 seed 164: as dumped: easy 4d 1, normal 4d 0; mirrored: easy 4d 1, normal 4d 0  <== FITS
+FIND4D counts: 31 listed Normal builds tried, entry 30 dumped -> /tmp/claude-0/s/210670570626/scratchpad/fix4d/entry.json
+EXIT 0

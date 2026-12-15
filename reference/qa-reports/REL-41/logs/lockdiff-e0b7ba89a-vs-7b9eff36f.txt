@@ -1,0 +1,12 @@
+lockdiff e0b7ba89a vs 7b9eff36f
+builds: 3264 vs 3264; stages 102 vs 102; keys only in first: 0, only in second: 0
+stages unchanged: 98/102
+  1-1: 8 builds moved; parts: collectibles, platforms, proto.dress
+    e.g. 1-1 easy 11
+  3-1: 19 builds moved; parts: gen2, platforms, proto.gen2, vines, zones
+    e.g. 3-1 easy 1
+  4-1: 32 builds moved; parts: checkpoints, claw, collectibles, direct, enemies, exitTotemX, gorge, horns, kit, panels, platforms, proto.beats, proto.catches, proto.dress, proto.hints, proto.hollows, proto.kitDecor, proto.movedPickups, proto.ownPetals, proto.w4, ropes, size, spawnX, spawnY, trees, vines
+    e.g. 4-1 easy 1
+  4-6: 18 builds moved; parts: platforms, proto.catches
+    e.g. 4-6 easy 1
+EXIT 0

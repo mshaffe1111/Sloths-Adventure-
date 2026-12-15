@@ -1,0 +1,1 @@
+lockcmp: 3264 base builds, 3264 head builds; 98/102 stages unchanged; moved: 1-1 (8 builds: collectibles, platforms, proto.dress), 3-1 (19 builds: gen2, platforms, proto.gen2, vines, zones), 4-1 (26 builds: platforms, proto.catches, proto.dress, proto.kitDecor), 4-6 (18 builds: platforms, proto.catches)

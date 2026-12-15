@@ -1,0 +1,6 @@
+# ENG-42A P1 planted: the feathers left off the stage (lay.ts), Sat Dec 12 19:41:31 EST 2026
+not ok 2 - scenery only: the ground is the same with the feather or without it, and the level check is too
+not ok 4 - normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+not ok 5 - easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+# pass 2
+# fail 3

@@ -109,7 +109,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   ],
   // ACT II · THE COST
   4: [
-    S('ascent', 'The Broken Ledge', 'The ledge fell away. Climb back up out of the mist.'),
+    // (4-1 is a direct level (direct/level41.ts): the climb out of the gorge, Dot on his claw, the story on the ledges)
+    S('ascent', 'Out of the Gorge', 'The ledge fell away. Climb back up out of the mist.'),
     S('sprint', 'First Glide', 'Open your leaf and drift across the falls to the shrine.'),
     S('ascent', 'Waterfall Steps', 'Climb the wet steps beside the waterfall.'),
     S('vine_runner', 'Crosswind', 'Swing across the gaps while the wind pushes you.'),

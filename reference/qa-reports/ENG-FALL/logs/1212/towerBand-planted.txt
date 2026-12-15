@@ -1,0 +1,61 @@
+# towerBand.test.ts PLANTED: the band rule taken out of tower.ts slotted (return false && ...), 105060ce1 + the uncommitted fix
+TAP version 13
+# Subtest: 3-1's down tower lays no catch in the walk-under band (the builds that carried one on main)
+not ok 1 - 3-1's down tower lays no catch in the walk-under band (the builds that carried one on main)
+  ---
+  duration_ms: 5800.81277
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/gen2/towerBand.test.ts:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'normal L9: floor 688-892 @9541 -> shelf 505-685 @9523',
+    +   'normal L11: floor 623-769 @8812 -> shelf 772-952 @8795',
+    +   'normal L13: floor 502-679 @8047 -> shelf 322-502 @8032',
+    +   'normal L14: floor 602-763 @7994 -> shelf 420-600 @7975',
+    +   'normal L14: floor 132-312 @8425 -> shelf 343-527 @8402',
+    +   'normal L14: floor 517-697 @10485 -> shelf 332-512 @10465',
+    +   'easy L11: floor 479-673 @8755 -> shelf 676-856 @8738',
+    +   'easy L13: floor 598-823 @8056 -> shelf 418-598 @8041',
+    +   'easy L14: floor 602-811 @7982 -> shelf 420-600 @7963',
+    +   'roll ?layout=217225: floor 224-393 @7605 -> shelf 397-577 @7582',
+    +   'roll ?layout=217225: floor 338-518 @10115 -> shelf 518-698 @10095'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'normal L9: floor 688-892 @9541 -> shelf 505-685 @9523'
+    1: 'normal L11: floor 623-769 @8812 -> shelf 772-952 @8795'
+    2: 'normal L13: floor 502-679 @8047 -> shelf 322-502 @8032'
+    3: 'normal L14: floor 602-763 @7994 -> shelf 420-600 @7975'
+    4: 'normal L14: floor 132-312 @8425 -> shelf 343-527 @8402'
+    5: 'normal L14: floor 517-697 @10485 -> shelf 332-512 @10465'
+    6: 'easy L11: floor 479-673 @8755 -> shelf 676-856 @8738'
+    7: 'easy L13: floor 598-823 @8056 -> shelf 418-598 @8041'
+    8: 'easy L14: floor 602-811 @7982 -> shelf 420-600 @7963'
+    9: 'roll ?layout=217225: floor 224-393 @7605 -> shelf 397-577 @7582'
+    10: 'roll ?layout=217225: floor 338-518 @10115 -> shelf 518-698 @10095'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/gen2/towerBand.test.ts:51:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6450.384019
+EXIT 1

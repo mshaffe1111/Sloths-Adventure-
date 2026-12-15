@@ -1,0 +1,8 @@
+1d PLANTED: firsttimer.ts:3986 without its 'never while he stands on its top' clause (room.beyond && p.y < room.beyond.y + 40); the case re-hosted on toy 4-80 (working tree over 40facce95) Mon Dec 14 22:18:49 UTC 2026
+not ok 1 - a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)
+  error: |-
+    KID seed 1: the room started again while he stood on it
+    +   'at 14 s from y 640 (its top 640)'
+    0: 'at 14 s from y 640 (its top 640)'
+# pass 0
+# fail 1

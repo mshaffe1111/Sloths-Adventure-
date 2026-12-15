@@ -3,7 +3,10 @@
  * w4Kit, capuchin, eaglet, w4Nests, w4Play), and these check the running game does it, on the stages themselves (layout roll 1).
  * Also: Dot's hints show up before each new thing is met, and the flags keep him where they should.
  */
-import { RealPlay, DT } from './realPlay.ts';
+import { RealPlay, DT, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rockAt } from './rockfall.ts';
@@ -51,8 +54,17 @@ test('rocks (4-1): standing where one lands, the falling rock hurts him once a f
   }
 });
 
-test('the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it', () => {
-  const sim = new RealPlay('4-1', 1);
+// (on its own toy, direct/frondHarness.ts 4-34: 4-1 is a direct level with no frond now; the frond's runtime is the same. ENG-43A job 2)
+test('the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it', () => {
+  DIRECT_LEVELS[FROND_TOY] = { id: FROND_TOY, layouts: [{ normal: frondToyLayout('normal'), easy: frondToyLayout('easy') }], patience: frondToyPatience };
+  try {
+    withFixtureConfig(threadFixtureLevel(FROND_TOY), () => frondOnItsSpot(new RealPlay(FROND_TOY, 1)));
+  } finally {
+    delete DIRECT_LEVELS[FROND_TOY];
+  }
+});
+
+function frondOnItsSpot(sim: RealPlay) {
   const s = w4Of(sim).patience.find((q: { kind: string }) => q.kind === 'frond');
   const bridge = sim.platforms.find((q) => q.id === s.platformId)!;
   const spot = floorAt(sim, (s.x0 + s.x1) / 2, s.y, PATIENCE.reach)!;
@@ -68,7 +80,7 @@ test('the frond (4-1): standing still on its spot unrolls the bridge; leaving ha
   // and he can walk out onto it
   for (let f = 0; f < 40 && sim.standingOn !== bridge.id; f++) sim.frame(s.dir === 1 ? { right: true } : { left: true });
   assert.equal(sim.standingOn, bridge.id);
-});
+}
 
 test('a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks', () => {
   const sim = new RealPlay('4-3', 1);
@@ -333,7 +345,9 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     const along = (q: { x: number; y: number }) => (climb ? -q.y : descent ? q.y : q.x);
     // where he is when he comes to the piece (a climb's hint shows as he steps up onto its ledge)
     const before = (q: { x: number; y: number }) => (climb || descent ? q : { x: q.x - 40, y: q.y });
-    const fires = (h: (typeof hints)[number], q: { x: number; y: number }) => q.x >= h.x && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY);
+    // (a hint with a height band (StageHint.band, engine.ts: his feet inside it; a direct level's banded line, 4-1's teach line) fires only there)
+    const inBand = (h: (typeof hints)[number], y: number) => h.band === undefined || (y >= h.band[0] && y <= h.band[1]);
+    const fires = (h: (typeof hints)[number], q: { x: number; y: number }) => q.x >= h.x && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY) && inBand(h, q.y);
     for (const piece of PIECES) {
       const all = piece.at(w4, st);
       if (!all.length) continue;
@@ -344,7 +358,7 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     // each hint shows when he stands where it is meant to show (on a ledge in its trigger area), once
     for (const h of hints) {
       const spot = sim.platforms
-        .filter((q) => !q.broken && q.x + q.width > h.x + 4 && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY))
+        .filter((q) => !q.broken && q.x + q.width > h.x + 4 && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY) && inBand(h, q.y))
         .sort((a, b) => Math.abs(a.y - st.spawnY) - Math.abs(b.y - st.spawnY))[0];
       assert.ok(spot, `${id}: nowhere to stand where "${h.text}" shows`);
       // (only this one is due: when several come due in one frame the game says just the furthest, engine.ts, so each is checked alone)
