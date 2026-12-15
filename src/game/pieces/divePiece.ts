@@ -22,12 +22,15 @@ import type { Zone } from '../zones.ts';
 import { drawFallsBit, fallsArtReady } from '../w4FallsArt.ts';
 import { featherPic, warmFeatherArt, FEATHER_ART } from '../featherArt.ts';
 import { sovereignSprite } from '../sovereignSprite.ts';
-import { DIVE, bodyMeets, diveBody, divePhase, underLip, wakeAt, wakeGust, type DivePhase, type DiveRow } from '../dive.ts';
+import { SOVEREIGN_FRAMES } from '../sovereignAtlasData.ts';
+import { DIVE, bodyMeets, diveBody, divePhase, underLip, wakeAt, wakeGust, wakeShift, type DivePhase, type DiveRow } from '../dive.ts';
 
 export type { DiveRow, WakeBox } from '../dive.ts';
 
 /** the painted frames she is drawn with (the Sovereign's sheet, sovereignSprite.ts), by moment */
 const FRAME = { perch: 'divestart', dive: 'diveplunge', pull: 'up', away: 'bank' } as const;
+/** the scale her sheet draws its frames at (sovereignSprite.ts createPaintedBoss k) */
+const FRAME_K = 0.85;
 
 export class DivePiece implements StagePiece {
   readonly kind = 'dive';
@@ -152,10 +155,16 @@ function drawLane(ctx: CanvasRenderingContext2D, d: DiveRow, a: number, t: numbe
 function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: number, t: number) {
   const w = d.wake.x1 - d.wake.x0, a = Math.min(1, u * 6) * Math.min(1, (1 - u) * 4);
   const step = w * 1.1, rise = (t * 160) % step;
+  // (only between its foot and a little over its top: a plume never shows under the floor it rises from)
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(Math.min(d.wake.x0, d.wake.x0 + wakeShift(d, g, d.wake.top)) - 300, d.wake.top - 60, w + 600 + Math.abs(wakeShift(d, g, d.wake.top)), d.wake.bottom - d.wake.top + 60);
+  ctx.clip();
   for (let b = d.wake.bottom + rise; b > d.wake.top; b -= step) {
     const box = wakeAt(d, g, b - step / 2);
     drawFallsBit(ctx, 'plume', (box.x0 + box.x1) / 2, b, w, { h: step * 1.2, alpha: 0.6 * a * Math.min(1, (b - d.wake.top) / step) });
   }
+  ctx.restore();
 }
 
 /** a feather riding the wake up from its foot to its top (the wake shown first, with no danger) */
@@ -182,7 +191,8 @@ function drawHer(ctx: CanvasRenderingContext2D, d: DiveRow, ph: { phase: DivePha
   } else if (ph.phase === 'dive') {
     ({ x, y } = diveBody(d, ph.u));
     name = FRAME.dive;
-    rot = Math.atan2(d.to.y - d.from.y, Math.abs(d.to.x - d.from.x)) - Math.PI / 4;
+    // (the plunge frame flies level: turned down her line)
+    rot = Math.atan2(d.to.y - d.from.y, Math.abs(d.to.x - d.from.x));
   } else if (ph.phase === 'wake' && ph.since < DIVE.pull) {
     const s = ph.since / DIVE.pull, goal = d.once ? d.once.spire : d.from;
     x = d.to.x + (goal.x - d.to.x) * s;
@@ -196,6 +206,10 @@ function drawHer(ctx: CanvasRenderingContext2D, d: DiveRow, ph: { phase: DivePha
   ctx.translate(x, y);
   ctx.scale(face * DIVE.k, DIVE.k);
   ctx.rotate(rot);
+  // (the frame's own middle on her body's middle: a painted frame is anchored at her feet, sovereignAtlasData.ts ax/ay, drawn at the
+  //  sheet's own scale FRAME_K, sovereignSprite.ts k)
+  const f = SOVEREIGN_FRAMES[name];
+  if (f) ctx.translate((f.ax - f.w / 2) * FRAME_K, (f.ay - f.h / 2) * FRAME_K);
   sovereignSprite.still(ctx, name);
   ctx.restore();
 }
