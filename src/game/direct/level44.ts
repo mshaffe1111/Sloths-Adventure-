@@ -71,7 +71,7 @@ export const CATCH = { swing: 66, broken: 130 } as const;
 /** the lines' lengths (px; ROPE_SPEED 120 px/s): stretched to time with longer lines only, never waits (the lead, 5:26 PM). A line on a
  *  winch stays the horn toy's 450: crossed in one quiet spell (Easy's 5.7 s); at 800 the bots hung at its start with no way on (castBots) */
 export const LEN = {
-  teach: 320, l1: 520, l2: 500, l3: 3000, l4: 800, l5: 800, l6: 1800, l7: 1100, l8: 450, l9: 1000, l10: 310, l11: 1800, l12: 450, l13: 1500, l14: 1100,
+  teach: 320, l1: 520, l2: 500, l3: 3400, l4: 800, l5: 800, l6: 2100, l7: 1500, l8: 450, l9: 1000, l10: 310, l11: 1800, l12: 450, l13: 700, l14: 1100,
 } as const;
 
 /** the soldiers' bar (a hanging line swings the bar; a winch is held to it): the toys' (linesHarness.ts LINE_TEMPO), its own copy */
@@ -123,13 +123,9 @@ function smallDecks(lines: readonly LineRow[], nope: readonly Span[], flags: rea
   return out;
 }
 
-function layout(setting: Setting): DirectLayout {
-  const easy = setting === 'easy';
+/** the level's lines, lanes and spots on a setting (Easy's broken gap is shorter: everything past it sits that much nearer) */
+function geometry(setting: Setting) {
   const at = (x0: number, len: number, extra: Partial<LineRow> = {}): LineRow => ({ x0, x1: x0 + len, y: Y.line, ...extra });
-  const hung = (d: Span) => ({ ...d, y: Y.deck, line: Y.line });
-  const mid = (d: Span) => Math.round((d.x0 + d.x1) / 2);
-  const swing = (x: number): LianaRow => ({ x, top: SWING.top, bottom: SWING.bottom, line: true });
-
   // 1 the works
   const teach = at(WORKS.teach, LEN.teach, { foot: Y.floor });
   // 2 off the edge: L1 starts over the ledge's end (he jumps up to it), the hanging line, L2
@@ -164,11 +160,22 @@ function layout(setting: Setting): DirectLayout {
   const width = cliff + 1100, exit = cliff + 800;
   const firstFlag = WORKS.ledge - 40, restFlag = rest.x0 + SMALL.flagIn, lastFlag = cliff + 120;
 
-  // the small decks, the same on both settings (their spots read off Normal's lines: Easy's broken gap is shorter, never its decks moved
-  // into a lane)
-  const plain = [l3, l4, l5, l6, l7, l9, l11, l13];
-  const nope: Span[] = [lane1, lane2, lane3, { x0: h1 - SMALL.swing, x1: h1 + SMALL.swing }, { x0: h2 - SMALL.swing, x1: h2 + SMALL.swing }, rest];
-  const small = smallDecks(plain, nope, [firstFlag, restFlag, lastFlag]);
+  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, l12, h2, l13, lane3, l14, cliff, width, exit, firstFlag, restFlag, lastFlag };
+}
+
+function layout(setting: Setting): DirectLayout {
+  const easy = setting === 'easy';
+  const hung = (d: Span) => ({ ...d, y: Y.deck, line: Y.line });
+  const mid = (d: Span) => Math.round((d.x0 + d.x1) / 2);
+  const swing = (x: number): LianaRow => ({ x, top: SWING.top, bottom: SWING.bottom, line: true });
+  const { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, l12, h2, l13, lane3, l14, cliff, width, exit, firstFlag, restFlag, lastFlag } = geometry(setting);
+
+  // the small decks: laid on Normal's lines and carried to this setting (past the broken gap, nearer by Easy's shorter gap), so Easy has
+  // every deck and flag Normal has (Easy never harder: its own spacing laid one deck fewer)
+  const N = geometry('normal'), shift = l11.x0 - N.l11.x0;
+  const nope: Span[] = [N.lane1, N.lane2, N.lane3, { x0: N.h1 - SMALL.swing, x1: N.h1 + SMALL.swing }, { x0: N.h2 - SMALL.swing, x1: N.h2 + SMALL.swing }, N.rest];
+  const small = smallDecks([N.l3, N.l4, N.l5, N.l6, N.l7, N.l9, N.l11, N.l13], nope, [N.firstFlag, N.restFlag, N.lastFlag])
+    .map((d) => (d.x0 > N.l10.x1 ? { x0: d.x0 + shift, x1: d.x1 + shift } : d));
   const inBeat = (b: Span) => small.filter((d) => d.x0 >= b.x0 && d.x0 < b.x1);
 
   // Easy's catch lines: under each hanging line's two gaps, and low under the broken gap, its left end over the rest deck's end side
