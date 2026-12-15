@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -88,15 +88,13 @@ Briefs: reference/handoffs/briefs-1215/.
   plan first; story in a box 'hands.rest' (P "Hanging IS resting. Every sloth knows that." D "Then rest fast. The storm won't wait.");
   teach lines (teach: true): "Soldiers' ropes! Grab on. Tap once to let go." / "Hear a horn? Hang still till the rope settles."; first horn
   "Somebody's on the other end of that."; row 'Both Hands' / 'No ground below. Just the soldiers' ropes, and the storm.' 2 h, hard stop 4 h.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): the find ACCEPTED (lead's accept.ts PASS 8f0e4c1f0: 210 files 1674/1673/0 + 1 todo,
-  lock 102/102). t-eng-43a-all d3f0aa8e8 runs ~5:05 PM, then accept --base 419951bf1. NEXT: ENG-43A-TOYS (1 h): toy rows for the pieces the
-  new 4-3 orphaned (plugged-fall pool, plain surge, #4's pouring water; the thief RETIRED with its test if nothing can lay it), handed to
-  DIRECT-43. Hard stop 6:30 PM.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' (head d0c3b8c52+). By property, each throwing on an
-  empty find (REPORTED): badges 27/0, stageSheets 9/0 ('4-3' out of W4_FALL_STAGES), w4Runtime swaps via w4With(). Dot's fern line at x 620
-  (stills looked at by it). RULED 4:55 PM: mist line (the lead's) "Thick mist! Maybe it settles for sloths who wait." before x 6840; fern +
-  mist rows `teach: true`; w4Runtime #14 judges what TIPS shows (plant: drop the fern's flag -> red); #3/#4/#5/#7 wait for ENG-43A's toy
-  rows. Lock 99/102 (4-3, and 4-2 + 4-6 from the two 4-2 lines it took): intended. Holds for job 8 and t-eng-43a-all.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): find, settle, mist row, pad ACCEPTED; INTEGRATION HEAD ACCEPTED (lead's accept.ts PASS
+  d3f0aa8e8 --base 419951bf1: 212 files 1698/1697/0 + chaseBots' old todo, lock 102/102) -> DIRECT-43 merges it by hash. TOYS 5008aae64
+  (t-eng-43a-toys, base d3f0aa8e8; the thief kept on toy 4-35): lock running, then its accept and mine. Hard stop 6:30 PM.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' (head 2c4763b7f). Fern line x 620 + mist line x 6100, both
+  `teach: true`, both SEEN on the real card (REPORTED); #14 judges Tips, DIRECT levels only (ACCEPTED). Lock 99/102 intended. ORDER: merge
+  d3f0aa8e8 now (GO 5:19 PM); then the toys head (re-point #3/#4/#5/#7 to toy 4-35); then ENG-WIND job 8's range + job 6 (6fae6bce3,
+  db2960184) after its accept; then castBots 1-40, seedlist, lines trace, lock, stills.
 - ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): NEW 4:52 PM. CORRECTION 5:02 PM: the sideways card fault is NOT the game's.
   Our page bot breaks the page it plays in: tools/inspect/firsttimer.ts:360-363 replaces window.matchMedia (only pointer:coarse true;
   dotPace.ts:27-28 answers true for all), and the pagebots import it into the live page, so useShortScreen/useUpright read false.
@@ -352,3 +350,5 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:02 PM CORRECTION told to Matt: the sideways Stage Cleared card is NOT broken for players. The page bot's matchMedia override (firsttimer.ts:360-363, CHECKED in code) made the page pick the tall card. REL-42 drops the PR-BODY line and fixes its harness; ENG-CARD fixes the bot at the cause, with a check.
 - 5:03 PM ENG-WIND job 8 accept.ts FAIL on 3 base reds (REPORTED): stillSpot.test rows 1/2/4 pin 4-6 as built, and 4-6 moves on this line (the glide required from 4-2). RULED (b): toy rows of their own (or found by property), test-only, before 8b; then accept again --base 59994ee60 and the lead's own accept. Lock 102/102, the rest of the touched run green (REPORTED).
 - 5:15 PM ENG-44A ACCEPTED by hand at 3d07379e7 (4 inherited validate reds, names CHECKED identical on base). DIRECT-44 STARTED (4-4 level, its words in the brief). ENG-WIND stillSpot rows on toy 4-36 (2b8e9f964), gates ~5:55 PM. ENG-43A toys 4-35 (5008aae64; the thief kept on the toy: retiring it orphans 3 packed props poses, a repack job, carried); integration head ~5:40 PM. ENG-45A (c) bots 135/135, page 90/90; the double Dot fixed for every knot.
+- 5:19 PM ENG-43A-ALL ACCEPTED (lead's accept.ts, CHECKED): "accept: PASS ENG-43A-ALL engine head d3f0aa8e8: touched touched-d3f0aa8e8.txt
+  (212 files, # tests 1698 # pass 1697 # fail 0); lock lock-d3f0aa8e8.txt (lock: 102/102 stages unchanged)". DIRECT-43 told to merge it by hash.
