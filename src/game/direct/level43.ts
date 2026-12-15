@@ -53,18 +53,21 @@ export const LINES_43 = { note: note(), shut: "A Heartbloom! And it's sitting ri
 export const FERN_SAY_X = 620;
 /** where Dot names the mist (x): on the upper floor after the bud's storey, well before the mist's stand (6880), over 10 s of walking after
  *  the fern's line (the lead's ruling 12-15 4:51 PM) */
-export const MIST_SAY_X = 6100;
+export const MIST_SAY_X = 7400;
 /** the panel after the note (storyStage.ts STAGE_PANELS) */
 export const PANEL_43 = 'bloom.hurry' as const;
 
-/** the floors (y of a top: y grows down). G the first rooms' ground; S the shelf up the little climb; U one storey over S (the rest of
- *  the level); HIGH the order room's petal shelf, one storey over U */
+/** the floors (y of a top: y grows down). G the first rooms' ground; S the shelf up the little climb; M one storey over S (the bud's
+ *  first lift); U one storey over M (the rest of the level, from the bud's second lift); HIGH the order room's petal shelf over U */
 export const STOREY = 260;
 const G = 1500, S = 1340;
-const U = S - STOREY, HIGH = U - STOREY;
-/** a catch floor under a frond's gap or the mist this far under its stand (px: out of a double jump back up its far face) */
+const M = S - STOREY, U = M - STOREY, HIGH = U - STOREY;
+/** a catch floor under a frond's gap this far under its stand (px: out of a double jump back up its far face) */
 const CATCH = 300;
-export const Y = { g: G, s: S, u: U, high: HIGH, height: 2000 } as const;
+/** the soft water's surface under the mist (lay.ts softWater: a splash that costs nothing and sets him back at the mist's stand), under
+ *  every floor of the level (levelCheck: no floor under the waterline) */
+const WATER = G + CATCH + 80;
+export const Y = { g: G, s: S, m: M, u: U, high: HIGH, height: 2000 } as const;
 
 /** a frond's gap (px: ENG-43A's Learned, 600 or more; over the model's leaf double jump, physics.ts reachGlide 543, by 150) and the crumble room's */
 export const GAP = 700, CRUMBLE_GAP = 700;
@@ -76,24 +79,25 @@ export const X = {
   spawn: 200,
   /** 1: the first frond's edge; its gap */
   edge1: 1100,
-  /** 2: the little climb's step and the shelf; the shelf's edge (the frond's spot) */
-  step: 3300, shelf: 3500, edge2: 3900,
-  /** 3: the face the bud lifts him up */
-  face3: 5500,
+  /** 2: the little climb's step and the shelf; the shelf's edge (the first frond's spot); the mid ledge the first frond lands on (the
+   *  second frond's spot at its end): the two-frond chain (the lead's ruling 12-15 5:58 PM: each room used, then turned) */
+  step: 3300, shelf: 3500, edge2: 3900, mid2: [4600, 4820] as const,
+  /** 3: the face the bud lifts him up, two storeys (S to U) */
+  face3: 7100,
   /** 4: the mist's stand ends here (the upper floor's end); its hidden ledges [x0, x1, y]; the far floor */
-  edge4: 7000, far4: 8100,
+  edge4: 8700, far4: 10460,
   /** 5: the leaf's stand; the panel */
-  leaf: [8500, 8620] as const, panel: 9700,
+  leaf: [10860, 10980] as const, panel: 12060,
   /** 6: bud B's pad, its shelf's end; frond A's edge */
-  padB: 10050, shelfB: 10600, edgeA: 10900,
+  padB: 12410, shelfB: 12960, edgeA: 13260,
   /** 7: the crumbling shelf; bud r7b's pad (against the far face) */
-  crumble: [12400, 12560] as const, far7: 12400 + 160 + CRUMBLE_GAP,
+  crumble: [14760, 14920] as const, far7: 14920 + CRUMBLE_GAP,
   /** 8: the exit */
-  exit: 15700, width: 16000,
+  exit: 18060, width: 18360,
 } as const;
-/** the mist's hidden ledges [x0, x1, y]: 220 wide, 110 apart (the 4-32 toy's short hops: a jump he makes from memory, never a long one),
- *  the whole span 1220 (over any leaf crossing) */
-const HIDDEN: ReadonlyArray<readonly [number, number, number]> = [[7110, 7330, U], [7440, 7660, U], [7770, 7990, U]];
+/** the mist's hidden ledges [x0, x1, y]: five, 220 wide, 110 apart (the 4-32 toy's short hops: a jump he makes from memory, never a long
+ *  one), with one turn up (the middle two 70 higher), the whole span 1760 (over any leaf crossing) */
+const HIDDEN: ReadonlyArray<readonly [number, number, number]> = [[8810, 9030, U], [9140, 9360, U], [9470, 9690, U - 70], [9800, 10020, U - 70], [10130, 10350, U]];
 export const MIST_LEDGES = HIDDEN;
 
 /** fills (s of stillness): Normal; Easy is faster (never harder in any number) */
@@ -105,13 +109,13 @@ const FILL = { frond: { normal: 3, easy: 2 }, bud: { normal: 2.5, easy: 1.5 }, g
  */
 export const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [400, 2, G], [2200, 2, G],
-  [2600, 2, G], [3540, 1, S], [4950, 2, S],
-  [5700, 2, U],
-  [6100, 3, U],
-  [8260, 1, U], [9020, 2, U],
-  [10220, 3, HIGH], [10650, 1, U],
-  [11800, 2, U], [12880, 2, S],
-  [13700, 3, U], [14300, 3, U], [14900, 2, U],
+  [2600, 2, G], [3540, 1, S], [5950, 2, S],
+  [6200, 2, S],
+  [7600, 3, U],
+  [10620, 1, U], [11380, 2, U],
+  [12580, 3, HIGH], [13010, 1, U],
+  [14160, 2, U], [15240, 2, M],
+  [16060, 3, U], [16660, 3, U], [17260, 2, U],
 ];
 
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
@@ -123,12 +127,12 @@ function layout(s: Setting): DirectLayout {
   const r7 = X.crumble, far7 = X.far7;
   const flags = {
     r1: [...(easy ? [f(700, G)] : []), f(2000, G)],
-    r2: [f(4700, S)],
-    r4: [f(6600, U)],
-    r5: [f(9400, U)],
-    r6: easy ? [f(9900, U)] : [],
-    r7: [f(11650, U)],
-    r8: [f(13450, U), ...(easy ? [f(15350, U)] : [])],
+    r2: [f(5700, S)],
+    r4: [f(7250, U)],
+    r5: [f(11760, U)],
+    r6: easy ? [f(12260, U)] : [],
+    r7: [f(14010, U)],
+    r8: [f(15810, U), ...(easy ? [f(17710, U)] : [])],
   };
   const hearts = (q: Spot[], always = false) => (easy || always ? q.map((h) => ({ x: h.x + 80, floor: h.floor })) : []);
   const spot = (r: PatienceRow): PatienceRow => r;
@@ -143,24 +147,32 @@ function layout(s: Setting): DirectLayout {
       flags: flags.r1, hearts: hearts(flags.r1),
     },
     {
-      name: '2 the spot is somewhere else', x0: X.edge1 + GAP, x1: X.edge2 + GAP,
+      name: '2 the spot is somewhere else, then a chain', x0: X.edge1 + GAP, x1: X.mid2[1] + GAP,
       floors: [
         ground(X.edge1 + GAP, X.step, G), ground(X.step, X.shelf, G - 80), ground(X.shelf, X.edge2, S),
-        ground(X.edge2, X.edge2 + GAP, S + CATCH + 80),
+        ground(X.edge2, X.mid2[0], S + CATCH + 80), ground(X.mid2[0], X.mid2[1], S), ground(X.mid2[1], X.mid2[1] + GAP, S + CATCH + 80),
       ],
-      climbs: [{ x: X.edge2 + 24, top: S, bottom: S + CATCH + 80 }],
-      patience: [spot({ id: 'r2', kind: 'frond', x0: X.edge2 - STAND, x1: X.edge2, floor: S, fill: fill('frond'), span: GAP })],
+      // (a slip from either frond: a vine back up to that frond's own stand, never past it)
+      climbs: [{ x: X.edge2 + 24, top: S, bottom: S + CATCH + 80 }, { x: X.mid2[1] + 24, top: S, bottom: S + CATCH + 80 }],
+      patience: [
+        spot({ id: 'r2', kind: 'frond', x0: X.edge2 - STAND, x1: X.edge2, floor: S, fill: fill('frond'), span: X.mid2[0] - X.edge2 }),
+        spot({ id: 'r2b', kind: 'frond', x0: X.mid2[1] - STAND, x1: X.mid2[1], floor: S, fill: fill('frond'), span: GAP }),
+      ],
       flags: flags.r2, hearts: hearts(flags.r2),
     },
     {
-      name: '3 the bud', x0: X.edge2 + GAP, x1: X.face3,
-      floors: [ground(X.edge2 + GAP, X.face3, S)],
-      patience: [spot({ id: 'r3', kind: 'bud', x0: X.face3 - 150, x1: X.face3, floor: S, fill: fill('bud'), rise: STOREY })],
+      name: '3 the bud, two storeys', x0: X.mid2[1] + GAP, x1: X.face3,
+      floors: [ground(X.mid2[1] + GAP, X.face3, S)],
+      // (one bud lifts him the two storeys up the face, S to U: two buds stacked made the soft-lock search read a walk back off the lower
+      //  one's risen pad as a lock, so the lift is one bud's, twice the rise)
+      patience: [spot({ id: 'r3', kind: 'bud', x0: X.face3 - 150, x1: X.face3, floor: S, fill: fill('bud'), rise: 2 * STOREY })],
     },
     {
       name: '4 the mist', x0: X.face3, x1: X.far4,
-      floors: [ground(X.face3, X.edge4, U), ground(X.edge4, X.far4, U + CATCH)],
-      climbs: [{ x: X.edge4 + 24, top: U, bottom: U + CATCH }, ...[HIDDEN[0], HIDDEN[2]].map(([x0, x1]) => ({ x: (x0 + x1) / 2, top: U, bottom: U + CATCH }))],
+      floors: [ground(X.face3, X.edge4, U)],
+      // (no catch floor: a slip splashes into soft water and he is set back on the mist's stand, the room's START, never past the mist and
+      //  never at a dead wall (the lead's ruling 12-15 5:58 PM))
+      softWater: [{ x0: X.edge4, x1: X.far4, back: f(X.edge4 - STAND / 2, U) }],
       // (the first mist taught by name, never the trick: the lead's words, 12-15 4:51 PM; a teach line, so Tips shows it)
       says: [{ x: MIST_SAY_X, text: LINES_43.mist, teach: true, story: 'Dot' }],
       patience: [spot({
@@ -168,7 +180,7 @@ function layout(s: Setting): DirectLayout {
         hides: HIDDEN.map(([x0, x1, y]) => ({ x0, x1, y })),
         // (one bank over the whole room, ledges and vines in it, so it never gives a ledge away; the view drifts to the way's middle, so the
         //  whole way fits one upright screen while he stands: ENG-43A's mist row a20a39071)
-        area: { top: U - 220, bottom: U + CATCH + 40, x0: X.edge4 - 200, x1: X.far4 + 150 }, view: { x: (X.edge4 + X.far4) / 2, y: U - 40 },
+        area: { top: U - 220, bottom: U + CATCH, x0: X.edge4 - 200, x1: X.far4 + 150 }, view: { x: (X.edge4 + X.far4) / 2, y: U - 60 },
       })],
       flags: flags.r4, hearts: hearts(flags.r4),
     },
@@ -195,11 +207,11 @@ function layout(s: Setting): DirectLayout {
       name: '7 the crumble', x0: X.edgeA + GAP, x1: far7,
       floors: [
         ground(X.edgeA + GAP, r7[0], U), { x0: r7[0], x1: r7[1], y: U, thin: 30, style: 'moss_stone', crumble: true },
-        ground(r7[0], far7, S),
+        ground(r7[0], far7, U + STOREY),
       ],
       patience: [
         ...(easy ? [] : [spot({ id: 'r7', kind: 'frond', x0: r7[0] + 20, x1: r7[1] - 20, floor: U, fill: fill('frond'), span: far7 - (r7[1] - 20) })]),
-        spot({ id: 'r7b', kind: 'bud', x0: far7 - 150, x1: far7, floor: S, fill: fill('bud'), rise: STOREY }),
+        spot({ id: 'r7b', kind: 'bud', x0: far7 - 150, x1: far7, floor: U + STOREY, fill: fill('bud'), rise: STOREY }),
       ],
       flags: flags.r7, hearts: hearts(flags.r7),
     },
@@ -215,7 +227,7 @@ function layout(s: Setting): DirectLayout {
     if (!b) throw new Error(`4-3: no beat under the petal at x ${x}`);
     (b.petals ??= []).push({ x, floor, n, apart: floor === HIGH ? 110 : 170 });
   }
-  return { width: X.width, height: Y.height, spawn: f(X.spawn, G), exit: f(X.exit, U), beats };
+  return { width: X.width, height: Y.height, spawn: f(X.spawn, G), exit: f(X.exit, U), waterY: WATER, beats };
 }
 
 export const LEVEL_43: DirectLevel = { id: '4-3', layouts: [{ normal: layout('normal'), easy: layout('easy') }] };
