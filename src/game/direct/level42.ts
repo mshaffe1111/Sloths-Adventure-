@@ -82,7 +82,7 @@ export interface Door { kind: DoorKind; x0: number; w: number }
  * of the top stands at least 240 over whatever is under it (out of a double jump's flown climb, 214), the high path 600 over the low road
  * (out of every low gust lane's push: GUST.up 560). The keepsake's ledge is the highest
  */
-export const Y = { low: 1950, h0: 1100, top0: 560, keep: 300, basin: 1600, height: 2600 } as const;
+export const Y = { low: 1980, h0: 1100, top0: 560, keep: 300, basin: 1630, height: 2600 } as const;
 
 /** where each piece stands (x, Normal; Easy moves only what EASY names) */
 export const X = {
@@ -108,8 +108,9 @@ export const X = {
   gusts: [{ chime: 5950, lane: [5990, 7280] }, { chime: 8950, lane: [8990, 10270] }, { chime: 12050, lane: [12090, 13380] }] as const,
   /** 1: the rock where the low road ends (its top H0), the vine up its face */
   rock: 14230, vine: 14206,
-  /** the fence: on H0 at gap A's east lip, this wide and this tall (waist-high) */
-  fence: { w: 80, h: 80 },
+  /** the fence: on H0 at gap A's east lip, this wide and this tall (waist-high; 4-1's painted curb is 50: the moss_stone painter draws
+   *  1-50 and 90-420 tall, and an 80 tall fence drew as code: paintcheck) */
+  fence: { w: 80, h: 50 },
   /** Dot's show: from the fence's top to this far short of gap A's west edge */
   showLand: 90,
   /** 2: the way back's doors, east to west (he comes from the east side; x0 the west edge): each over a hollow or a gust lane below */
