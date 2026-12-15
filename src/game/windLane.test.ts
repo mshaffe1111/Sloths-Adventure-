@@ -14,6 +14,7 @@ import { generateAllLevels } from './worldsData.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { validateStage, type WindLaneRead } from './levelCheck.ts';
 import { SAFE } from './physics.ts';
+import { buildProtoStage } from './protoStage.ts';
 import type { LevelConfig } from './types.ts';
 
 const cfg = (): LevelConfig => ({ ...generateAllLevels().find((l) => l.id === '4-2')!, unlocked: true });
@@ -89,4 +90,24 @@ test("a gust row's own `up` lays its box that tall over its floor", () => {
 test('the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it', () => {
   assert.ok(windErrs(check({ lowUp: 100 }).errors).some((e) => /x=1200: its box stops \d+px under the top of his jump/.test(e)), 'up 100: the fault');
   assert.deepEqual(windErrs(check({ lowUp: 200 }).errors), [], 'up 200: no fault');
+});
+
+test("4-4's own headwind (its taught lane, dir -1, crossed going east): cut a plain jump's gap into its footing and the headwind fault stands", () => {
+  const cfg44 = { worldIndex: 4, miniIndex: 4, id: '4-4', name: 'Crosswind', objectiveType: 'vine_runner', targetCount: 1, timeLimit: 0, levelWidth: 9000,
+    levelHeight: 900, description: '', unlocked: true, completed: false, stars: 0, highScore: 0, bestTime: 0 } as LevelConfig;
+  for (const seed of [1, 38, 75]) {
+    const st = buildProtoStage(cfg44, seed, '4-4');
+    const z = st.zones!.find((q) => q.kind === 'wind' && q.dir === -1)!;
+    // (its footing in the box: the stone at the lane's floor, 4-4's Learn; laid here as two stones a plain jump's gap apart)
+    const p = st.platforms.find((q) => q.type === 'solid' && q.x < z.x1 && q.x + q.width > z.x0 && q.y > z.top && q.y < z.bottom + 20)!;
+    assert.ok(p, `seed ${seed}: the headwind lane's footing`);
+    const mid = Math.round((z.x0 + z.x1) / 2);
+    const stones = [{ ...p, x: z.x0 + 40, width: mid - z.x0 - 40 }, { ...p, id: 99999, x: mid + GAP_A, width: z.x1 - 40 - mid - GAP_A }];
+    const cut = { ...st, platforms: [...st.platforms.filter((q) => q !== p), ...stones] };
+    let rows: WindLaneRead[] = [];
+    const errs = windErrs(validateStage(cut, { windLanes: (r) => (rows = r) }).errors);
+    const g = rows.find((r) => r.x0 === z.x0)!.gaps[0];
+    assert.equal(g.travel, 1, `seed ${seed}: crossed going east (hops W ${g.hopsWest} E ${g.hopsEast})`);
+    assert.ok(errs.some((e) => e.startsWith(`wind zone at x=${Math.round(z.x0)}: a headwind of ${z.force} makes the ${GAP_A}px gap too far`)), `seed ${seed}: ${errs.join(' / ')}`);
+  }
 });
