@@ -1,0 +1,18 @@
+# The Stage Cleared card SIDEWAYS (844x390, isMobile, touch) after a real flawless clear: its buttons start BELOW the screen (Tue Dec 15 16:32:20 EST 2026)
+## real play, the page player (REL-41's pagebot + 4 shots and measures after the shrine), 4-2 adult Normal sideways, freeze 1 code 6341276d1 (= freeze 2's app)
+CARD 2000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
+CARD 4000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
+CARD 8000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
+CARD 12000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"sideways","wall":175,"end":"shrine","g":145.4,"x":15362,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! TIME 2:25 SCORE 4,650 BEST New! PETALS 35/36 FOES 0 HITS TAKEN 0 Meeca's trail: A Long F"}
+## the SAME on main a8cc5b746 (0.10.12, live; its old generated 4-2)
+CARD 2000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
+CARD 4000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
+CARD 8000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
+CARD 12000 {"vh":390,"card":"34-468","cls":"clr-card clr-won","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"],"sc":"clr-scrim select-none 480/390"}
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"sideways","wall":229,"end":"shrine","g":211,"x":32201,"exitX":32232.328459745273,"lost":[],"hits":0,"rescues":3,"rescueWhy":[{"t":77.5,"x":10994,"y":597,"stuck":"{\"x\":11151,\"y\":580,\"t\":57.5,\"dur\":20,\"what\":\"the way on is 110 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":134.6,"x":19552,
+  SAID 150.4s x23377: FIND CARD closed
+## the dev hook window.__win (what clipcheck judges: a menu-page card), made a flawless clear with a medal by a temporary local edit (heartsLost 0; undone), main and freeze 2: the buttons ON screen
+(main and freeze 2 both:) {"vh":390,"card":{"top":34,"bottom":387},"btns":[..."top":309,"bottom":355 x4],"scroller":"clr-scrim 399/390"}
+## why the two differ (CHECKED by reading the code): StageCleared.tsx:161 useShortScreen() (ClrParts.tsx:5, '(max-height: 520px)') picks the one-row sideways card; after a real play it reads NOT short at 390 px tall (the card shows two rows of chips, 'HITS TAKEN', the medal under the stars); from the menu page it reads short. The card's code is unchanged in this release (git diff a8cc5b746 6f4d441e9 -- src/components = StagePanel.tsx, DotGuide.tsx, dotGuide.css only).
+EXIT 0
