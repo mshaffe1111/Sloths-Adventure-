@@ -76,8 +76,10 @@ export const HORN_LINE_ROW = {
   /** (B is short enough to cross in Easy's calm: 450 px at 120 px/s is 3.75 s, the calm 5.7 s on Easy, 5.85 on Normal) */
   b: { x0: 1350, x1: 1800, y: 554 },
   far: 1720, exit: 2500, mistTop: 820,
-  /** the winch on B: every 3 bars (8.55 s Normal, 9.9 s Easy), the horn 1.5 s (3 s on Easy), the jerk 1.2 s, a bar into the cycle */
-  winch: { every: 3, warn: 1.5, jerk: 1.2, shift: 1 },
+  /** the winch on B: every 3 bars (8.55 s Normal, 9.9 s Easy), the horn 1.5 s (3 s on Easy), the jerk 1.2 s; its first horn (2.6 bars
+   *  in) comes as he reaches A's end, so the one who goes straight on is on B when it jerks, and the one who waits on A goes in the calm
+   *  (a bar in, the bots crossed in the calm by luck and the skill's plant did not bite, ENG-44A) */
+  winch: { every: 3, warn: 1.5, jerk: 1.2, shift: 2.6 },
 } as const;
 
 export function hornLineToyLayout(_setting: Setting): DirectLayout {
