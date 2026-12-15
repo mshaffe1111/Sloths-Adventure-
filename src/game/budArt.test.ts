@@ -4,7 +4,7 @@
  *     world size, sized against Pokey (pokey_scale = its drawn height / his 89.1, inside its layer's range);
  *   - no code stand-in is left for 4-3 (all eight painted, the open buds by spec-43e): each spot cross-fades its closed picture to its open
  *     one as it opens, never see-through on the way; w4Play.ts drawBud, drawn on a recording canvas, draws every state from its pictures
- *     and no code shape but the pad;
+ *     and no code shape at all: the pad he rides is painted too (spec-43p), the spot's width + 20 wide, his walk line 12 under its top;
  *   - World 4's keepsake is the knotted half ribbon, its pickup and its card in the build (World 9's thread keeps the first ribbon);
  *   - a stage that holds a bud asks for the paintings before its first frame (stageManifest.ts 'w4-43', stagePreload.ts); one without never does;
  *   - the great bud holding the shrine shut is drawn over the shrine's door (W4Play.drawOverShrine, after the door), never behind it; open,
@@ -13,7 +13,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BUD_ART, budFade, budLook, type BudPiece } from './budArt.ts';
+import { BUD_ART, PAD_OVER, PAD_WALK, budFade, budLook, type BudPiece } from './budArt.ts';
 import { newPatience, type PatienceSpot } from './patience.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { drawBud, W4Play } from './w4Play.ts';
@@ -43,7 +43,9 @@ test('every painted piece is in the inventory, its file in the build at 2x its w
     const px = webpSize(r!.file as string);
     assert.deepEqual([px.w, px.h, r!.w, r!.h], [2 * a.w, 2 * a.h, 2 * a.w, 2 * a.h], `${k}: the picture is 2x its world size`);
     assert.ok(Math.abs((r!.pokey_scale as number) - a.h / pu) <= 0.01, `${k}: pokey_scale ${r!.pokey_scale} is its drawn ${a.h} over Pokey's ${pu}`);
-    assert.equal(r!.layer, 'decor near');
+    // (the pad is a platform he stands on, its walk line 2x PAD_WALK down the file; the rest stand behind and beside him)
+    assert.equal(r!.layer, k === 'pad' ? 'platform' : 'decor near');
+    if (k === 'pad') assert.deepEqual([r!.walk_y, r!.walk_x0 !== null, r!.walk_x1 !== null], [2 * PAD_WALK, true, true], 'the pad: its walk line measured');
     // (the stalk is stretched to the lift: no verdict on its scale; every other piece is inside its layer's range)
     assert.equal(r!.scale_ok, k === 'budStalk' ? null : true, `${k}: scale_ok`);
   }
@@ -80,13 +82,18 @@ test("World 4's keepsake is the knotted half ribbon: its pickup and its card in 
   assert.ok(fs.existsSync('src/assets/pickups/ribbon.webp') && fs.existsSync('src/assets/items/ribbon.webp'), 'the first ribbon stays');
 });
 
-test('drawBud draws every state from its pictures, closed, cross-fading and open, and no code shape but the pad', () => {
+test('drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all', () => {
   // (pictures that load at once, and a canvas that writes down what it is asked to draw)
   class Img { onload: (() => void) | null = null; decoding = ''; private u = ''; get src() { return this.u; } set src(v: string) { this.u = v; this.onload?.(); } }
   (globalThis as { Image?: unknown }).Image = Img;
   let calls: string[] = [];
+  let padAt: number[] = [];
   const ctx = new Proxy({ globalAlpha: 1 } as Record<string, unknown>, {
-    get: (o, k) => (k in o ? o[k as string] : (...a: unknown[]) => { calls.push(k === 'drawImage' ? `pic:${String((a[0] as Img).src).split('/').pop()}` : String(k)); }),
+    get: (o, k) => (k in o ? o[k as string] : (...a: unknown[]) => {
+      const pic = k === 'drawImage' ? String((a[0] as Img).src).split('/').pop() : '';
+      if (pic === 'pad.webp') padAt = (a.slice(1) as number[]).map((n) => +n.toFixed(2));
+      calls.push(pic ? `pic:${pic}` : String(k));
+    }),
     set: (o, k, v) => { o[k as string] = v; return true; },
   }) as unknown as CanvasRenderingContext2D;
   const run = (s: PatienceSpot, level: number, lift = 0, shade = false) => {
@@ -96,9 +103,12 @@ test('drawBud draws every state from its pictures, closed, cross-fading and open
   };
   const spot = (o: Partial<PatienceSpot>): PatienceSpot => ({ kind: 'bud', x0: 0, x1: 120, y: 900, fill: 2, platformId: 1, ...o });
   const bud = spot({ rise: 240 });
-  assert.deepEqual(run(bud, 0), { pics: ['bud-closed.webp'], shapes: ['ellipse'] }, 'a closed bud: its picture on its pad (the pad the one code shape)');
-  assert.deepEqual(run(bud, 0.5, 0, true), { pics: ['bud-closed.webp', 'bud-open.webp'], shapes: ['ellipse'] }, 'in shade, half open: the two pictures');
-  assert.deepEqual(run(bud, 1, 80), { pics: ['bud-stalk.webp', 'bud-open.webp'], shapes: ['ellipse'] }, 'open and lifted: its painted stalk under the pad, the open bud');
+  assert.deepEqual(run(bud, 0), { pics: ['pad.webp', 'bud-closed.webp'], shapes: [] }, 'a closed bud: its painted pad, its picture on it, no code shape');
+  // (the pad: the spot's width + 2 PAD_OVER wide about its middle, its height kept, his walk line PAD_WALK under its top)
+  assert.deepEqual(padAt, [bud.x0 - PAD_OVER, bud.y - PAD_WALK, bud.x1 - bud.x0 + 2 * PAD_OVER, BUD_ART.pad.h], 'the pad: where he stands');
+  assert.deepEqual(run(bud, 0.5, 0, true), { pics: ['pad.webp', 'bud-closed.webp', 'bud-open.webp'], shapes: [] }, 'in shade, half open: the two pictures');
+  assert.deepEqual(run(bud, 1, 80), { pics: ['bud-stalk.webp', 'pad.webp', 'bud-open.webp'], shapes: [] }, 'open and lifted: the stalk, over it the pad, on it the open bud');
+  assert.deepEqual(padAt[1], bud.y - 80 - PAD_WALK, 'lifted: the pad rides up with him, its walk line under his feet');
   const great = spot({ exit: true, look: 'great', say: 'x' });
   assert.deepEqual(run(great, 0), { pics: ['great-closed.webp'], shapes: [] }, 'the great bud closed: its picture alone');
   assert.deepEqual(run(great, 0.6), { pics: ['great-closed.webp', 'great-open.webp'], shapes: [] }, 'the great bud opening: the two pictures');
