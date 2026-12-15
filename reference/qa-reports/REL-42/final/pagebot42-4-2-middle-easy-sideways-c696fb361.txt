@@ -1,0 +1,63 @@
+# pagebot42-4-2-middle-easy-sideways on c696fb36112b285c3f9e3e78298158fabbb5361f (FREEZE 3; vite dev in wt-main; REL-42/tools/pagebot42.mjs: every card tapped after its read time, the page's own matchMedia; a fresh save: only sloth_difficulty and sloth_story_w3 stored; ?autostart=1&level=4-2&layout=1; out /tmp/claude-0/s/062640158831/scratchpad/plays42/pagebot42-4-2-middle-easy-sideways-c696fb361-1797375590)
+Tue Dec 15 17:59:50 EST 2026
+{"stage":"4-2","bot":"middle","setting":"easy","orient":"sideways","wall":232,"end":"shrine","g":214.8,"x":15362,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":8,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Easy NEW MEDALS Not a scratch! TIME 3:35 SCORE 4,550 BEST New! PETALS 34/36 FOES 0 HITS 0 Meeca's trail: A Long Feather A"}
+  SAID 2.6s x1346: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.1s x1502: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 6.2s x2071: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 11.8s x3085: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 12.4s x3088: Dot+1A flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 14s x3526: DotFlick up to hop up or over.
+  SAID 14.6s x3683: Dot+2Flick up to hop up or over.
+  SAID 16.1s x4025: DotI've got you.
+  SAID 16.7s x4139: Dot+1I've got you.
+  SAID 17.7s x4424: Dot+2I've got you.
+  SAID 19.7s x4948: DotGusts blow on a beat. Watch the leaves.
+  SAID 20.2s x5095: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 21.8s x5529: DotHear the chimes? A gust is coming. Ride it!
+  SAID 22.4s x5685: Dot+3Hear the chimes? A gust is coming. Ride it!
+  SAID 29.2s x7057: DotGusts blow on a beat. Watch the leaves.
+  SAID 29.7s x7185: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 31.3s x7483: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 32.9s x7840: DotSlide your thumb down to climb down.
+  SAID 33.5s x8004: Dot+2Slide your thumb down to climb down.
+  SAID 39.2s x9084: DotGusts blow on a beat. Watch the leaves.
+  SAID 39.8s x9194: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 53.3s x12160: The leaf is bigger than he is. He stepped off anyway.
+  SAID 62.2s x14169: DotFlick up into the trunk to grab it.
+  SAID 64.8s x14012: DotSlide your thumb up to climb.
+  SAID 89.5s x8752: DotWarm air off the spray! Glide into it and up you go.
+  SAID 213.2s x15109: DotReach the shrine to finish the stage.
+EXIT 0
+Tue Dec 15 18:03:46 EST 2026
+# said (the lines on the card, as read off the page):
+   2.6s x1346: DotFlick up, keep your thumb on the glass.Skip tips
+   3.1s x1502: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   6.2s x2071: Dot+1Flick up, keep your thumb on the glass.Skip tips
+   11.8s x3085: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+   12.4s x3088: Dot+1A flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+   14s x3526: DotFlick up to hop up or over.
+   14.6s x3683: Dot+2Flick up to hop up or over.
+   16.1s x4025: DotI've got you.
+   16.7s x4139: Dot+1I've got you.
+   17.7s x4424: Dot+2I've got you.
+   19.7s x4948: DotGusts blow on a beat. Watch the leaves.
+   20.2s x5095: Dot+1Gusts blow on a beat. Watch the leaves.
+   21.8s x5529: DotHear the chimes? A gust is coming. Ride it!
+   22.4s x5685: Dot+3Hear the chimes? A gust is coming. Ride it!
+   29.2s x7057: DotGusts blow on a beat. Watch the leaves.
+   29.7s x7185: Dot+2Gusts blow on a beat. Watch the leaves.
+   31.3s x7483: Dot+1Gusts blow on a beat. Watch the leaves.
+   32.9s x7840: DotSlide your thumb down to climb down.
+   33.5s x8004: Dot+2Slide your thumb down to climb down.
+   39.2s x9084: DotGusts blow on a beat. Watch the leaves.
+   39.8s x9194: Dot+1Gusts blow on a beat. Watch the leaves.
+   53.3s x12160: The leaf is bigger than he is. He stepped off anyway.
+   62.2s x14169: DotFlick up into the trunk to grab it.
+   64.8s x14012: DotSlide your thumb up to climb.
+   89.5s x8752: DotWarm air off the spray! Glide into it and up you go.
+   213.2s x15109: DotReach the shrine to finish the stage.
+# page errors 0 []
+# console errors 0 []
+# lives [] hits 0 respawns 0 rescueWhy None
+# GUST LINE ON THE CARD: YES, first at 21.8s x5529: DotHear the chimes? A gust is coming. Ride it! (x 5529); frame card-06-x5529.png -> stills/pagebot42-4-2-middle-easy-sideways-gust-card-x5529-c696fb361.png
+# WARM LINE ON THE CARD: YES, first at 89.5s x8752: DotWarm air off the spray! Glide into it and up you go. (x 8752); frame card-13-x8752.png -> stills/pagebot42-4-2-middle-easy-sideways-warm-card-x8752-c696fb361.png
