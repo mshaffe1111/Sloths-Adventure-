@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -67,10 +67,10 @@ Briefs: reference/handoffs/briefs-1215/.
   adult N x 8732, kid E x 8734, REPORTED). NEW 5:39 PM: the gust teach row 'hint.4-2.gust' (the lead's words "Hear the chimes? A gust is
   coming. Ride it!", teach: true, laid from ~5500 before the first chime 5950), pin + plant, page plays (one kid Easy with the story card
   untapped, one Help play for a double chime line), full hash to the lead and REL-42. Hard stop 6:30 PM.
-- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 8 head 2b8e9f964 on t-eng-bot43b (= 9ae9d8889 + dc8402434 + db01706c3 + the
-  stillSpot rows on toy 4-36); gates running, then the lead's accept --base 59994ee60; DIRECT-43 cherry-picks the range with job 6. 8b RULED
-  (a): the process guard only; the vine rule HELD (VINE_BACK 10 still +1 on 6-6 kid N, 6-8 adult E, 8-5 adult N, noVineUp-confirmed) ->
-  traced next session; 4-3 keeps 3 bot rescues (kid E s1, expert s1), named. Hard stop 6:30 PM.
+- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): JOB 8 ACCEPTED (lead's accept.ts PASS 2b8e9f964 --base 59994ee60: 59 files 634/633/0 +
+  the ENG-B4 todo, lock 102/102); 8b = db01706c3 (process guard) in it; the vine rule held (job8b/NOTES.md). DONE for today; archive.
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): NEW 5:47 PM in ENG-WIND's slot (brief briefs-1215/eng-46a.txt): 4-6 Mid-Dive's
+  pieces (the dive pass + tell + cover, the wake column, let go early, crosswind, bots, toys), PLAN FIRST within 45 min; base 6f4d441e9.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): checkpoint (b) DONE (REPORTED): pieces 1-6 green with plants (head 9fb5437c1,
@@ -400,3 +400,7 @@ Briefs: reference/handoffs/briefs-1215/.
   tests 76/3. RULED: storyNoTwice pin + the knot re-found by property (data); #14's chime miss -> the KIT'S OWN line (dotTips ZONE_LINE
   .windChimes, read not retyped) laid teach: true before the first chimed gust (FIRST_OF skips the fallback: said once; proved on the
   real page, Tips + Help). Its messages carry wrong times twice (told to paste `date`).
+- 5:47 PM ENG-WIND JOB 8 ACCEPTED (lead's accept.ts, CHECKED): "accept: PASS ENG-WIND engine head 2b8e9f964: touched
+  job8/gates2/touched-2b8e9f964-assembled.txt (59 files, # tests 634 # pass 633 # fail 0); lock job8/gates2/lock-2b8e9f964.txt (lock: 102/102
+  stages unchanged)". DIRECT-43 cherry-picks job 6 + job 8 (6 commits). ENG-46A STARTED in the freed slot (4-6's pieces, plan first).
+  (The lead's check worktree had been left on 5008aae64 after a grep, so the first try could not find accept.ts: put back on b70dfd33d.)
