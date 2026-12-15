@@ -1,0 +1,254 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "rope-taut-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long straight thick twisted hemp rope stretched taut and level across the whole picture from the left edge to the right edge, tightly braided strands, pale tan and warm brown, weathered, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1664,
+   "h": 384,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "rope-taut-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long straight thick twisted hemp rope stretched taut and level across the whole picture from the left edge to the right edge, tightly braided strands, pale tan and warm brown, weathered, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1664,
+   "h": 384,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "rope-taut-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one long straight thick twisted hemp rope stretched taut and level across the whole picture from the left edge to the right edge, tightly braided strands, pale tan and warm brown, weathered, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1664,
+   "h": 384,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "post-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tall weathered wooden soldiers' post, a squared dark timber pole with iron bands, an iron cleat bolted near its top with rope wound round it, the lower end of the post fading into soft white mist, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "post-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tall weathered wooden soldiers' post, a squared dark timber pole with iron bands, an iron cleat bolted near its top with rope wound round it, the lower end of the post fading into soft white mist, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "post-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one tall weathered wooden soldiers' post, a squared dark timber pole with iron bands, an iron cleat bolted near its top with rope wound round it, the lower end of the post fading into soft white mist, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "peg-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one stout iron peg hammered into a small chunk of grey rock, a round iron ring through the peg's head, a little rust, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "peg-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one stout iron peg hammered into a small chunk of grey rock, a round iron ring through the peg's head, a little rust, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "peg-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one stout iron peg hammered into a small chunk of grey rock, a round iron ring through the peg's head, a little rust, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 768,
+   "h": 768,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "pulley-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one old wooden pulley block with iron straps, an iron hook on top, a thick hemp rope running over its grooved wheel, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 768,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "pulley-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one old wooden pulley block with iron straps, an iron hook on top, a thick hemp rope running over its grooved wheel, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 768,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "pulley-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one old wooden pulley block with iron straps, an iron hook on top, a thick hemp rope running over its grooved wheel, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 768,
+   "h": 1024,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "rope-hang-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one thick twisted hemp rope hanging straight down from the top edge of the picture, ending at the bottom in a knotted hand loop, pale tan and warm brown, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "rope-hang-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one thick twisted hemp rope hanging straight down from the top edge of the picture, ending at the bottom in a knotted hand loop, pale tan and warm brown, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "rope-hang-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one thick twisted hemp rope hanging straight down from the top edge of the picture, ending at the bottom in a knotted hand loop, pale tan and warm brown, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "rope-frayed-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the snapped frayed end of a thick twisted hemp rope lying level, the rope coming in from the left edge, its loose strands splayed and torn at the right end, pale tan and warm brown, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "rope-frayed-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the snapped frayed end of a thick twisted hemp rope lying level, the rope coming in from the left edge, its loose strands splayed and torn at the right end, pale tan and warm brown, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "rope-frayed-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, the snapped frayed end of a thick twisted hemp rope lying level, the rope coming in from the left edge, its loose strands splayed and torn at the right end, pale tan and warm brown, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, grey background, white background, more than one"
+  },
+  {
+   "name": "deck-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small hanging platform of six rough wooden planks lashed side by side with rope, seen exactly from the side so it is thin and long with a flat walkable top, rope lashings at both ends, two short ropes rising up from its two ends, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1536,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "deck-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small hanging platform of six rough wooden planks lashed side by side with rope, seen exactly from the side so it is thin and long with a flat walkable top, rope lashings at both ends, two short ropes rising up from its two ends, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1536,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "deck-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, one small hanging platform of six rough wooden planks lashed side by side with rope, seen exactly from the side so it is thin and long with a flat walkable top, rope lashings at both ends, two short ropes rising up from its two ends, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1536,
+   "h": 512,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, scenery behind, ground, grass floor, tree, sloth, animal, people, cropped, grey background, white background, more than one"
+  },
+  {
+   "name": "storm-sky-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game background, wide view, rich deep colour, painterly detail, a stormy sky over a deep misty gorge, heavy dark grey and violet rolling storm clouds in the upper half, slanting rain streaks, a faint pale glow behind the clouds, the lower half fading into soft white mist with no land and no ground, no horizon line",
+   "seed": 11,
+   "w": 1664,
+   "h": 928,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, ground, land, hills, trees, mountains, cliffs, buildings, people, animals, sun, moon, lightning"
+  },
+  {
+   "name": "bolt-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D game effect, one jagged bright white and pale blue lightning bolt from the top edge to the bottom edge, with two small side branches, a soft glow around it, isolated on a flat plain solid black background",
+   "seed": 11,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "text, letters, watermark, frame, border, photo, 3d render, clouds, sky, ground, scenery, more than one bolt, grey background, blue background"
+  },
+  {
+   "name": "storm-sky-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game background, wide view, rich deep colour, painterly detail, a stormy sky over a deep misty gorge, heavy dark grey and violet rolling storm clouds in the upper half, slanting rain streaks, a faint pale glow behind the clouds, the lower half fading into soft white mist with no land and no ground, no horizon line",
+   "seed": 23,
+   "w": 1664,
+   "h": 928,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, ground, land, hills, trees, mountains, cliffs, buildings, people, animals, sun, moon, lightning"
+  },
+  {
+   "name": "bolt-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D game effect, one jagged bright white and pale blue lightning bolt from the top edge to the bottom edge, with two small side branches, a soft glow around it, isolated on a flat plain solid black background",
+   "seed": 23,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "text, letters, watermark, frame, border, photo, 3d render, clouds, sky, ground, scenery, more than one bolt, grey background, blue background"
+  },
+  {
+   "name": "storm-sky-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook game background, wide view, rich deep colour, painterly detail, a stormy sky over a deep misty gorge, heavy dark grey and violet rolling storm clouds in the upper half, slanting rain streaks, a faint pale glow behind the clouds, the lower half fading into soft white mist with no land and no ground, no horizon line",
+   "seed": 37,
+   "w": 1664,
+   "h": 928,
+   "lora": "style",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, ground, land, hills, trees, mountains, cliffs, buildings, people, animals, sun, moon, lightning"
+  },
+  {
+   "name": "bolt-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D game effect, one jagged bright white and pale blue lightning bolt from the top edge to the bottom edge, with two small side branches, a soft glow around it, isolated on a flat plain solid black background",
+   "seed": 37,
+   "w": 512,
+   "h": 1536,
+   "lora": "style",
+   "neg": "text, letters, watermark, frame, border, photo, 3d render, clouds, sky, ground, scenery, more than one bolt, grey background, blue background"
+  }
+ ]
+}

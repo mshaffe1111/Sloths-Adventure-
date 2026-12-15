@@ -1,0 +1,31 @@
+{
+ "tag": "43e",
+ "edits": [
+  {
+   "name": "great-open",
+   "src": "gh:COMMIT:reference/art/hf43/takes/great-closed-s37-src.png",
+   "w": 1024,
+   "h": 1024,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "The same giant flower bud, now fully opened in bloom: its long pink and white petals spread wide open and curl outward, a softly glowing golden heart shape at its centre, two or three loose petals drifting down. The same ring of large dark green leaves at its base and the same stem. Keep the same hand-painted storybook style, colours, clean dark outline and side view, and the same flat plain solid cobalt blue background. Nothing behind it.",
+   "neg": "dark background, black shape behind, dark halo, badge, circle, round frame, vignette, border, text, letters, watermark, photo, 3d render, scenery, sky, ground, perspective, seen from above"
+  },
+  {
+   "name": "bud-open",
+   "src": "gh:COMMIT:reference/art/hf43/takes/bud-closed-s11-src.png",
+   "w": 1024,
+   "h": 1024,
+   "seeds": [
+    11,
+    23,
+    37
+   ],
+   "prompt": "The same squat bud, now opened into a wide low flower: plump pink petals spread out flat and wide like a cushion, its broad flat centre a soft fuzzy mound of pale yellow and orange pollen stamens, matte and soft. The same green leaves at its base and the same short thick stem. Keep the same hand-painted storybook style, colours, clean dark outline and side view, and the same flat plain solid cobalt blue background. Nothing behind it.",
+   "neg": "dark background, black shape behind, dark halo, badge, circle, round frame, vignette, border, text, letters, watermark, photo, 3d render, scenery, sky, ground, perspective, seen from above, coin, metal, gold disc, shiny, glossy, plate"
+  }
+ ]
+}
