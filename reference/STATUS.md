@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:19 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:21 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -233,3 +233,6 @@ Briefs: reference/handoffs/briefs-1215/.
 - 11:19 AM ENG-WIND STOPPED (final REPORT 6605260d8). ENG-CAM39 job 21 plan RULED A (ROOM_UP: sideways, grounded, a shelf over him out of
   a plain jump but within ~265 px: the view looks up so its top sits under the HUD; skyLook's pattern, no stretch) + a dwell so it
   never bobs (measured), before/after stills for Matt before it lands, upright pinned byte for byte.
+- 11:21 AM 4-1 CI 49576203929 on FREEZE 2 16c682c73: COMPLETED SUCCESS, 31/31 (CHECKED via the runs API). REPORTED: 5,684 tests, 0 fail,
+  3 todo; +114/-4 by name, all located. Left for REL-41: after #88 merges, main's tip by hash ([skip ci], empty code diff), test link
+  build + smoke, timecheck on the final head, REPORT + PR-BODY. 4-1 is READY FOR "push" once #88 is in and those end.
