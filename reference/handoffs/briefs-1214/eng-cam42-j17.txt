@@ -1,0 +1,24 @@
+ENG-CAM39 job 17: at rest on a gap's edge, he can see where he will land. Owner ENG-CAM39 (Opus 5.5 high). One page.
+Starts after job 15b is reported. Base: 15b's code head on t-eng-cam41 (9c482c0cc + 15b). Code on top of it.
+
+Why (DIRECT-42's stills 7f9ab4133 and the kid frames trace/run2/4-2-kid-easy-sideways-loff/w-0062.7, LOOKED by the lead): standing still
+at a way-back door on 4-2, sideways, facing west across a glide gap (Easy 385 wide, 190 down), the far landing is off the left edge or
+only a sliver at the bottom corner. In every flight still it is in view, because the run lead only grows when he moves
+(cameraFollow.ts camRun; at rest only CAM.lookAhead 90, camLook). A player stops at an edge to look before a leap; that is the
+moment he must see the landing.
+
+Do. When he stands (or creeps) at a ledge's edge FACING a gap or a drop, the view eases further his facing way, and down by the
+drop, enough to show the near part of the landing he can reach from there (the reach the level check already knows, or a jump/glide
+arc from physics.ts; name the numbers), both shapes. It eases back when he turns or walks away. Generic: every stage, no stage id.
+Never past the stage's camera bounds; never a jolt (ease rates from the camera's own constants); the HUD keep-outs and Dot's card as
+now. On a tower or climb stage (towerLead) nothing changes unless the gap is across his travel.
+
+Bar.
+- RED on base, GREEN after, on the real page: 4-2's way-back doors (t-direct-42 at its head, merged in a scratch) and one existing
+  stage's gap of your choice, at rest on the edge, both shapes: the landing's near edge on screen (measured, px from the edge).
+- Plants: the edge lead never set -> red; reverted.
+- Pictures (the lead looks first): at rest on the edge, before and after, sideways and upright; turning away eases back (3 frames).
+- The camera tests whole (cameraLead, cameraFollow, w5SpiderView, shelterCamera...), drawcheck on the 2 stages both ways, tsc 0,
+  the touched set chunked, the lock vs base 102/102 (a camera change moves no layout and no bot plan; if it does, stop and say).
+Budget 1 h 15, stop 2 h. Report the code head for `accept --kind engine --base <15b's code head>`.
+Not yours: 4-2's rows (DIRECT-42), the wind rule and the leaf input (ENG-WIND), the art.
