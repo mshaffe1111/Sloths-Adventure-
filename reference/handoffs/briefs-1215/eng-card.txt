@@ -1,0 +1,24 @@
+ENG-CARD: THE STAGE CLEARED CARD SIDEWAYS. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+Read reference/RULES.md, reference/cards/engine.md and this brief. Nothing else unless named here.
+
+THE FAULT (found by REL-42 12-15, LIVE since at least 0.10.12; the lead LOOKED at its still): on a phone held sideways (844x390,
+touch) after a REAL clear, the Stage Cleared card is the tall layout (34-468 px) and its four buttons (Next stage, Previous, Play
+again, World map) sit at 390-436: entirely BELOW the screen. A player must scroll to find them. From the menu-page dev hook
+(window.__win, what clipcheck judges) the same card is the short one-row layout with the buttons on screen (309-355). REL-42's read
+of the code: StageCleared.tsx:161 useShortScreen() ('(max-height: 520px)', ClrParts.tsx:5) reads NOT short after a real play.
+Evidence: `git show origin/release-0.10.13:reference/qa-reports/REL-42/found-card/card-sideways-buttons-below.txt` and its 4 stills.
+
+GOAL: after a real clear, on every phone size we judge, upright and sideways, every button of the card is on screen with no scroll,
+and the card still shows what it shows today (stars, medal, chips, the find). Find the real cause first (why the short check differs
+after a play) and fix it there, once. Then a CHECK IN CODE so it cannot come back: clipcheck (or a test beside it) judges the card in
+the state a player reaches after a real clear (not only the menu-page hook), RED on the base, GREEN on your head, with a plant.
+
+BASE 6f4d441e9e0bf1f0058bc5964bce5ac08dd597df (release-0.10.13's freeze 2; the next release unions from it). BRANCH t-eng-card
+(checked free 12-15). Push every commit with [skip ci].
+THE BAR: tsc 0; the whole test file of everything you change; ONE touched run on the code head (tools/team/touched.ts's list, first
+line `# touched <hash> base 6f4d441e9...`, ending `# fail 0`); lock 102/102 (a card fix moves no stage); clipcheck PASS; stills of
+the card after a real clear, base and head, 844x390 and 390x844, plus the smallest phone clipcheck judges, LOOKED AT by you.
+Acceptance: `npx tsx tools/team/accept.ts t-eng-card <hash> --kind engine --lane ENG-CARD --base 6f4d441e9`.
+BUDGET 1 h 30 (hard stop 3 h). CHECKPOINTS (message the lead each time, with counts lines): (a) the cause, file:line, before any fix;
+(b) the fix + the check red/green + plant; (c) touched + lock + stills, the head.
+NOT YOURS: the card's look or contents beyond fitting it (a wish goes to the lead); any stage; the release branch (never push there).
