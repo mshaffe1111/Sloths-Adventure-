@@ -1,0 +1,8 @@
+# PLANT 1: the look never starts (upTop always null), 11:21 AM ET
+not ok 1 - sideways, standing under a shelf just out of reach: its top comes out from under the HUD into the clear view, his feet kept in
+  error: "844x390: after 3 s still, the shelf's top 56 css px from the top, under the HUD band 112"
+ok 2 - sideways, walking on at a run under a row of such shelves: the view does not move for them (no bobbing)
+ok 3 - upright, nothing changes: standing under that shelf, the view is exactly what it is with no shelf there
+# pass 2
+# fail 1
+EXIT 1

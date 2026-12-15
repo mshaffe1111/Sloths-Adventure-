@@ -1,0 +1,8 @@
+# PLANT 2: the dwell counts while he walks (still = true): the run of shelves bobs the view, 11:22 AM ET
+ok 1 - sideways, standing under a shelf just out of reach: its top comes out from under the HUD into the clear view, his feet kept in
+not ok 2 - sideways, walking on at a run under a row of such shelves: the view does not move for them (no bobbing)
+  error: |-
+ok 3 - upright, nothing changes: standing under that shelf, the view is exactly what it is with no shelf there
+# pass 2
+# fail 1
+EXIT 1

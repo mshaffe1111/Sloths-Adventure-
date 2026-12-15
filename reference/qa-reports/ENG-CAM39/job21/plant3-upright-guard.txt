@@ -1,0 +1,7 @@
+# PLANT 3: the sideways-only guard removed (ROOM_UP upright too), 11:22 AM ET
+ok 1 - sideways, standing under a shelf just out of reach: its top comes out from under the HUD into the clear view, his feet kept in
+ok 2 - sideways, walking on at a run under a row of such shelves: the view does not move for them (no bobbing)
+ok 3 - upright, nothing changes: standing under that shelf, the view is exactly what it is with no shelf there
+# pass 3
+# fail 0
+EXIT 0

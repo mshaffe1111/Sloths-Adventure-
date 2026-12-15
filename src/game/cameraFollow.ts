@@ -11,7 +11,7 @@
  *
  * Pure: the engine feeds it each frame (engine.ts updateCamera); the tests check the rules.
  */
-import { PHYS } from './physics.ts';
+import { DOUBLE_RISE, JUMP_RISE, PHYS } from './physics.ts';
 import { rollAheadMax, rollRadius, type RollSpec } from './rolling.ts';
 import type { ChaseLay } from './chase.ts';
 
@@ -374,6 +374,38 @@ export interface Box {
  *  view is only 440 wide: a 300 px gap, Pokey and this much of the far side are about all that fit) */
 export const landingBox = (x: number, y: number, facing: number): Box =>
   facing >= 0 ? { x0: x - 20, x1: x + 40, y0: y - 80, y1: y + 4 } : { x0: x - 40, x1: x + 20, y0: y - 80, y1: y + 4 };
+/**
+ * ROOM UP (ENG-CAM39 job 21; DIRECT-42's way back: sideways the view keeps only ~140 px clear over his feet under the HUD band, so a shelf
+ * just out of a jump's reach, the way up a spray or a double jump takes him, was under the HUD or off the top). Sideways, when he has stood
+ * (or slowed) `dwell` s under or facing such a shelf, the view LOOKS UP till its top is `gap` px under the HUD band: the glowworm roof's
+ * way (glowSky.ts skyLook), never a pull-out, so painted art and Pokey keep their size; his feet stay `feet` of the view over its foot.
+ * A shelf counts from more than a plain jump's rise over his feet (JUMP_RISE: lower ones are in view already) to a double jump's rise and
+ * `margin` (DOUBLE_RISE: 4-2's spray door lifts 220 to its far shelf); "over him" is over his feet or starting within `ahead` the way he
+ * faces. Upright the view is twice as tall: nothing changes there.
+ */
+export const ROOM_UP = { margin: 80, ahead: 200, gap: 20, feet: 0.14, dwell: 0.4, still: 30, rate: 4 } as const;
+export function roomUpShelf(px: number, py: number, facing: number, plats: readonly Ledge[]): number | null {
+  const f = facing < 0 ? -1 : 1;
+  let top: number | null = null;
+  for (const q of plats) {
+    if (q.broken || q.width <= 0 || (q as { art?: string }).art === 'hidden') continue;
+    const up = py - q.y;
+    if (up <= JUMP_RISE || up > DOUBLE_RISE + ROOM_UP.margin) continue;
+    const near = f > 0 ? q.x - px : px - (q.x + q.width);
+    const over = px >= q.x && px <= q.x + q.width;
+    if (!over && (near < 0 || near > ROOM_UP.ahead)) continue;
+    // (the first one up: the way up is the nearest shelf over him)
+    if (top === null || q.y > top) top = q.y;
+  }
+  return top;
+}
+/** the view's top, looked up `pull` (0..1) of the way to show a shelf top `top` under the HUD band `band`, his feet `feet` kept in */
+export function roomUpY(camY: number, top: number, feet: number, vh: number, band: number, pull: number): number {
+  if (pull <= 0) return camY;
+  const look = Math.max(top - band - ROOM_UP.gap, feet - (1 - ROOM_UP.feet) * vh);
+  return look >= camY ? camY : camY + (look - camY) * Math.min(1, pull);
+}
+
 /**
  * AT REST ON THE EDGE (ENG-CAM39 job 17; DIRECT-42's 4-2 way-back stills, sideways: standing still at a door facing the gap, the far
  * landing was a sliver in the bottom corner, its 60 px lip (landingBox) all the view was asked to show). A player stops at an edge to look

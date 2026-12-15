@@ -182,7 +182,7 @@ import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, ROOM_UP, roomUpShelf, roomUpY, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -6812,6 +6812,8 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.camUpPull = 0;
+    this.camUpStill = 0;
     this.bar!.putBack(p.x, p.y, this.gameTime);
     if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
   }
@@ -6860,6 +6862,8 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.camUpPull = 0;
+    this.camUpStill = 0;
     if (this.help) this.helpPutBack(fellX);
     else this.rungPutBack(fellX);
     if (ledge) {
@@ -7047,6 +7051,8 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.camUpPull = 0;
+    this.camUpStill = 0;
     this.camRunK = 0;
     this.camRunSlow = 0;
     // a put-back is a cut under the shut iris: nothing the last life left on the screen is there when it opens (FIX-284b: the world
@@ -7692,6 +7698,19 @@ export class GameEngine {
       if (fx1 - fx0 > room) { if (p.x - fx0 <= fx1 - p.x) fx1 = fx0 + room; else fx0 = fx1 - room; }
       this.camera.targetX = keepInView(this.camera.targetX, vw, fx0, fx1, GIANT_FRAME.padX);
     }
+    // sideways, a shelf just out of his reach over him (the way up a spray or a double jump takes him): once he has stood there
+    // ROOM_UP.dwell, the view looks up till its top is under the HUD band (cameraFollow.ts ROOM_UP: never while he walks on, so a run of
+    // shelves never bobs it; never upright, whose view is twice as tall)
+    if (this.viewCssH <= this.viewCssW && p.grounded && !p.climbing && !p.hanging) {
+      const still = Math.abs(p.vx) < ROOM_UP.still;
+      this.camUpStill = still && this.camUpOn === this.standingOnId ? this.camUpStill + dt : still ? dt : 0;
+      this.camUpOn = this.standingOnId;
+    } else this.camUpStill = 0;
+    const upTop = this.camUpStill >= ROOM_UP.dwell ? roomUpShelf(p.x, p.y, facing, this.platforms) : null;
+    if (upTop !== null) this.camUpTop = upTop;
+    this.camUpPull += ((upTop !== null ? 1 : 0) - this.camUpPull) * Math.min(1, dt * ROOM_UP.rate);
+    if (this.camUpPull < 0.001) this.camUpPull = 0;
+    if (this.camUpPull > 0 && Number.isFinite(this.camUpTop)) this.camera.targetY = roomUpY(this.camera.targetY, this.camUpTop, p.y, vh, band, this.camUpPull);
     // sideways, a woken glowworm sky: the view looks up at its roof (his feet kept well inside the view's foot), eased as the pull-out is
     if (this.skyLookPull > 0 && this.skyLookAt) this.camera.targetY = skyLook(this.camera.targetY, this.skyLookAt, p.y, vh, this.skyLookPull);
 
@@ -7767,6 +7786,11 @@ export class GameEngine {
   private camLand: Box | null = null;
   /** the landing shown is the at-rest one (REST_LAND): upright, him and its near part are framed (restFrame) */
   private camLandRest = false;
+  /** ROOM UP (cameraFollow.ts): how long he has stood still on `camUpOn` (s), how far the view has looked up (0..1) and at which shelf top */
+  private camUpStill = 0;
+  private camUpOn = -1;
+  private camUpPull = 0;
+  private camUpTop = NaN;
   /** how long he has stood still on `camStillOn` (s): the at-rest look waits REST_LAND.dwell */
   private camStill = 0;
   private camStillOn = -1;
