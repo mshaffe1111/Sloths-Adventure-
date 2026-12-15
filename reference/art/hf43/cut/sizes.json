@@ -1,0 +1,76 @@
+{
+ "bud-closed": {
+  "file": [
+   192,
+   178
+  ],
+  "world": [
+   96,
+   89
+  ],
+  "note": "keyed; the small bud CLOSED, one Pokey tall (89), sitting on its pad: its stem's foot on the pad's top at the pad's middle; take bud-closed-s11; dim it in shade (ENG-43A's shade look)"
+ },
+ "bud-stalk": {
+  "file": [
+   88,
+   240
+  ],
+  "world": [
+   44,
+   120
+  ],
+  "note": "keyed; the stalk under a lifted pad, from the pad down to where it grew: stretch in y (or repeat its middle 60%); centred under the pad; take bud-stalk-s23"
+ },
+ "great-closed": {
+  "file": [
+   252,
+   356
+  ],
+  "world": [
+   126,
+   178
+  ],
+  "note": "keyed; the great bud at the exit CLOSED, two Pokeys tall, standing over the shrine's way (the shrine stays shut until it opens); take great-closed-s37"
+ },
+ "leaf-closed": {
+  "file": [
+   180,
+   176
+  ],
+  "world": [
+   90,
+   88
+  ],
+  "note": "keyed; Meeca's broad leaf ROLLED, on its curled stalk, one Pokey tall, before he stands at it; take leaf-closed-s11"
+ },
+ "leaf-open": {
+  "file": [
+   300,
+   198
+  ],
+  "world": [
+   150,
+   99
+  ],
+  "note": "keyed; the same leaf OPEN with Meeca's folded note tied on it (the card Dot reads word for word); cross-fade from leaf-closed as it opens; take leaf-open-s23"
+ },
+ "ribbon-knot": {
+  "file": [
+   108,
+   96
+  ],
+  "world": [
+   54,
+   48
+  ],
+  "note": "keyed; the knotted half ribbon as the WORLD pickup (the keepsake), like pickups/ribbon.webp; take ribbon-knot-s37, its painted teal shadow removed and graded to the first ribbon's dusty rose"
+ },
+ "ribbon-knot-card": {
+  "file": [
+   534,
+   450
+  ],
+  "world": null,
+  "note": "opaque; its keepsake CARD (534x450, like items/ribbon.webp): the same knotted half ribbon on the items' parchment (fitted to items/ribbon.webp and items/petal.webp)"
+ }
+}

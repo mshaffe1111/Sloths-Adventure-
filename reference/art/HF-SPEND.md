@@ -201,3 +201,15 @@ style 0.8, stillsgpu.py at 7e4628832, mint ground). Sandbox limit 25 min. Balanc
 |---|---|---|---|---|
 | 5:00 PM | sandbox 6b2066ef83f78225c4a7a207 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 25 min): spec-41c 8 takes; cut and both sheets made in the sandbox; TERMINATED 5:07 PM (~8 min) | the lead (Matt 12-12 11:42 PM: art is the lead's call) | ~$0.37 (ESTIMATED from ~8 min at ~$2.75/hour; not read from the bill) | reference/art/hf41/cut/lip-root.webp (knot-s37), takes-41c.jpg, check-41c.jpg; balance ~$21.05 ESTIMATED |
 
+## 2026-12-15 (4-3's paintings, then 4-4's: the LEAD, Matt 12-15 11:37 AM "we still have 25% to use today")
+Decided by the lead (11:45 AM ET): 4-3's pieces are built (ENG-43A, accepted 12-14) and wait only on their art; PAINT spec-43a (24 takes:
+the bud closed/open, its stalk, the great bud closed/open, Meeca's leaf rolled/open, the knotted half ribbon). Then (1:10 PM) ONE more
+run: spec-44a (27 takes: ENG-44A's art list, its plan 12:08 PM: the taut and hanging soldiers' lines, the post, peg, pulley, frayed end,
+hung deck, storm sky, lightning) and spec-43e (6 image edits: the open bud and the open great bud re-taken from the kept closed ones).
+Balance before: ~$21.05 (ESTIMATED).
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 11:56 AM | sandbox 6b217120382910e4f0251f35 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 40 min): spec-43a 24 takes (done ~12:13 PM); cut in the sandbox (cut43.py); kept takes brought back by cat; TERMINATED ~12:25 PM (~29 min: two restarts of this session held the terminate ~10 min) | the lead (Matt 12-12 11:42 PM: art is the lead's call) | ~$1.33 (ESTIMATED from ~29 min at ~$2.75/hour; not read from the bill) | 6 pieces in reference/art/hf43/cut/ (README there): the bud closed, its stalk, the great bud closed, the leaf rolled and open, the knotted ribbon (pickup + card). The open bud (a coin-like gold disc) and the open great bud (a badge) were not kept: re-taken by spec-43e |
+| 1:18 PM | sandbox 6b218767382910e4f0253c3c (limit 55 min): spec-44a + spec-43e; at 1:35 PM still waiting for hardware (no GPU free) | the lead | pending | pending |
+Balance after the first: ~$19.72 (ESTIMATED; ~$10 stays in reserve). Logged 1:35 PM.
+
