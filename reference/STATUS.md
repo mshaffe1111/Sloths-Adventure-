@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:01 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:05 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -109,3 +109,6 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   DIRECT-42 (REPORTED, fa6a8a678): castBots 4-2 1-40 both 359/360, 0 under 2:00, least 143.4 s, 1 rescue (kid N s9 x 6920, way back);
   a skip found and closed (spray basin 180 over the low road; now 240+). RULED the spray door A: kept, one ~500 px stretch of far shelf
   out of the sideways view, named; the room-above camera item covers it later. HOLD re-sent (its message crossed mine).
+- 12:05 AM REL-41 FROZEN: release-0.10.12 = 7b9eff36f (package.json 0.10.12, CHECKED); CI candidate 49468104602 queued on 7b9eff36f
+  (CHECKED via the runs API); 127 files +6580 -515 vs d0d425734 outside reference/. seedlist 1-1 PASS 161 seeds (REPORTED); 3-1's check
+  still running (it froze before it ended; if 3-1 is stale it rebuilds once and re-freezes, cancelling this run). Its local set next.
