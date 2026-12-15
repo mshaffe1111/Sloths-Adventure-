@@ -1,5 +1,40 @@
 # ENG-WIND job 2: the kid's lost leaf on the real page
 
+## TUE 12-15 (resumed 9:46 AM ET): ruled and committed
+**Code head: fdb709ba5**, ONE code commit, ruled by the lead at 10:28 AM: (a) + (b2) + the fly fix + toy 4-79 + stepToy.test.ts.
+- **(a)** `src/game/realPlay.ts` `jumpHold`: a Jump hold begins only with a press. ONE helper for both branches of `RealPlay.frame`.
+- **(b2)** `tools/inspect/firsttimer.ts` `pad()`: where the bot wants the leaf and his thumb keeps no hold, he flicks.
+  - Only over a real drop: `overDeep()`, LEAF_DEEP 180.
+  - Mid-hop, the leaf's flick IS his planned second flick (`pressed2`).
+- **The fly fix**: `RealPlay.fly` with a rising vy is a take-off, so the hold after it is kept.
+
+**The morning order, answered (CHECKED by me; logs in job2/day/ and job2/):**
+1. **4-2's four new rescues** were every one the BOT: the first version of (b) flicked where no thumb would, and the engine spent the flick as a jump (`day/firstdiff-4-2-rescues.txt`).
+   - child N s1 (132.77 s): off the vine top, 16 px over the shelf.
+   - child N s22 (74.97 s) and s35 (38.67 s): mid-hop, his double spent early.
+   - middle E s5 (15.67 s): 15 px over the ground.
+   - b' (wait for the planned second flick) was tried and rejected: child N s28 then misses and loops to the time cap.
+   - With b2, 4-2 at seeds 1-40, every tier: **360/360, 0 rescues** (`day-ab3-4-2-40-summary.txt`).
+2. **4-7 and 8-6, seeds 1-12, base vs (a)+(b2)** (`day-table-b2.txt`):
+   - **8-6**: pass 78 -> 94, rescues 41 -> 14. Traced: kid N s7, a fast fall over a deep drop. b2 flicks (air jump, then the leaf) and he passes clean, where base needed a rescue.
+   - **4-7**: pass 0 -> 0, rescues 563 -> 1075. Traced: adult E s1 (`day/traces-4-7-8-6.txt`). See the carried item below.
+   - Every other leaf stage, seeds 1-2: 62 stages, 1,116 rows, pass 450 -> 450, rescues 3760 -> 3760, **0 moved** (`day-ab3-others-table.txt`).
+3. **hopJudged's 2 reds**: the test flies him up with `RealPlay.fly` (no press) and holds `{jump:true}`; under jumpHold that hold was dropped. The fly fix keeps the test's meaning: hopJudged 35/35.
+
+**b2's two rules pinned** (the lead's condition 1): stepToy.test.ts tests 14 and 15. Plants (`day/plants-b2.txt`), all reverted to 15/15:
+- r1, the flick over any fall: not ok 14.
+- r2, pressed2 not marked: not ok 15.
+- r2b, b-prime's wait: not ok 15.
+
+**CARRIED BOT ITEM (named, not fixed here; the lead's list): 4-7's stall at short drops on the way down.**
+- Traced on adult E s1 (`day/traces-4-7-8-6.txt`). At 3.87 s he walks off the start ledge over the long drop. b2's flick inside the coyote window is a real jump (vy -577), the same on a phone, and the leaf then carries him farther east than base did.
+- He lands at (13540, 2907), where the way on is back west and 94 px down. The bot stands 20 s and is rescued: "the way on is 94 px down".
+- Most of 4-7's added rescues are that stall ("the way on is N px down" or "an open drop ahead", 20 s at a drop's edge). That is the bot's existing behaviour, which longer flights now expose more often. 4-7 is 0/108 at base.
+
+**Gates at fdb709ba5:** GATES_LINES
+
+---
+
 ## STOPPED 12:45 AM ET (Matt, 12:07 AM: "call it a night at 12:45"). The clock pauses here.
 **Code: NOT committed** (the lead's ruling). (a)+(b)+the step toy are the patch `job2/wip-a-b-toy.patch.txt`, on t-eng-wind. They apply to the code
 at 964987e89: `git apply reference/qa-reports/ENG-WIND/job2/wip-a-b-toy.patch.txt`.
