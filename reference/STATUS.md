@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:30 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:31 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -145,3 +145,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   at 173.8 s, 0 rescues, 2 hits, 0 page/console errors, 42 lines said; 12 stills + the end card LOOKED (CHECKED). Test link rebuilt from
   d0d425734 (smoke OK: title, 1-1, 2-5, 0 problems) and PUBLISHED in place (1797312626-aea9). CI 49460573502: 29 success, 0 red, 2 left
   (rolled 5 and 8). 3-9 is ready for Matt's "push" once those two end green.
+- 12:31 AM ENG-CAM39 JOB 17 ACCEPTED (the lead's accept.ts, CHECKED): "accept: PASS ENG-CAM39 engine head 8a21a3b3f: touched
+  job17/touched-8a21a3b3f.txt (46 files, # tests 264 # pass 264 # fail 0); lock job17/lock-8a21a3b3f.txt (lock: 102/102 stages
+  unchanged)". Camera tests 243/243, restLanding 3/3, drawcheck 2-2 + 1-3 PASS (REPORTED). ENG-CAM39 stopped.
+  DIRECT-42 STOPPED (eae915094): lines trace run3 all to the shrine, the past-tense story line after both panels; unit shards 1-7 done,
+  8 killed by the runner's limit, 9-12 not run. Morning: merge job 17 (8a21a3b3f) + job 2 once accepted, then its checks once.
