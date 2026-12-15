@@ -1,0 +1,65 @@
+DIRECT-43: 4-3 "NOT IN A HURRY", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. More than one level at a time (Matt 12-14): 4-2's release
+(REL-42) and 4-4's pieces (ENG-44A) run beside you. Touch only 4-3's files and rows. Every push carries [skip ci] (the lead, 12-15).
+
+BASE: branch t-direct-43 (check it is free). The lead sends the base with the GO: main after 4-2 (release-0.10.13's freeze) merged with
+ENG-43A's accepted pad head (t-eng-43a-pad: all nine 4-3 paintings wired, the pad included). UNTIL THEN, READ AND PLAN ONLY, on
+t-eng-43a-art bd2691aa0 (the pieces and eight paintings; the pad is still a code ellipse there). Later the lead may send ENG-CAM39's
+job 25 head (realReach: a claimed target missed after perTarget gets the deep budget once more; a tool, not the game): merge it when told.
+A merge conflict or a red that is not your data: STOP, tell the lead.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/art/hf43/README.md and cut/sizes.json (every 4-3 painting and
+where it stands). The design: FETCH_HEAD's reference/design/v2/w4-mix.md, "Rulings across the world" and "4-3 Not in a Hurry: Braid".
+On t-eng-43a-art: reference/qa-reports/ENG-43A/REPORT.md (pieces 1-6, Learned) and reference/qa-reports/ENG-43A-ART/ (the art, its
+stills). On your base: patience.ts (kinds frond, bud, leaf; rise, shades), direct/lay.ts Beat.patience + PatienceRow, layPatience and
+patienceFaults, puzzleCheck.ts patienceLocks (no soft lock), the toys 4-30..4-33 (budHarness, shadeHarness, stillHarness, noteHarness),
+and level41.ts / level42.ts for how a direct level is written, its panels and its story cards.
+
+THE LEVEL ("the one where the ferns only unroll into a bridge while you stand still"): eight rooms, about 2:20 quick, Normal target 33.
+ 1 Room 1: one frond, one gap, nothing can hurt. Dot says nothing: a puzzle never gives the answer.
+ 2 The spot is somewhere else: past a little climb.
+ 3 A bud lifts him a storey while he stands (the same rule: slow is not stopped; it never sinks).
+ 4 The mist room: standing still shows hidden ledges, moving brings the mist back, so the way must be remembered.
+ 5 Meeca's note on her broad leaf, which opens only if he stands before it; Dot reads it word for word (the leaf piece's say, from
+   finds.ts: never retype it). Then the rest after it: a pool, a heart, a flag.
+ 6 Order: growing A's frond shades B's bud, so B first, then A; the low road is always there, so nobody is ever stuck.
+ 7 The hardest room: a lone spot on a crumbling ledge; find a second spot. A fall lands in the room below, never a life.
+ 8 The exit: the great bud opens while he stands before it (under 4 s, petals falling) and the shrine opens with it; no words.
+ The keepsake (the knotted half ribbon, its card and pickup are cut) hides where the grown-up's eye finds it; say where at (a).
+ EASY (never harder in any number): fewer spots per room and a faster fill, a silent sparkle on the right spot.
+ Left out (the design's): any curl-back, any gust room, any grow-under-a-rock room. ENG-43A Learned: with the leaf, a run-up double jump
+ crosses about 420 px, so a frond's gap must be about 600 px or more for the frond to be needed; ride the bud up and he can never go
+ back down for a frond (the soft-lock search catches it; lay so the order never strands him).
+ ENG-CAM39 found 4-3's old final stair tight (its first 130 px step lands from only a few take-offs): no step of yours may be that tight.
+UPRIGHT and SIDEWAYS: each spot, what it grows and him, in one screen.
+
+STORY IN A BOX (Matt 12-15: "the story in a box as we went ... may be the best innovation we've had"): 4-3 tells its story in boxes on
+its own ledges, as 4-1 did with stagePanel's panels and story cards. Here: (i) Meeca's note on the leaf is the box (room 5); (ii) ONE
+new panel 'bloom.hurry' right after it, where he is safe, laid by id; its two lines go in storyStage.ts ONLY (one row, by the lead's
+hand; storyNoTwice must stay green), on the plate the note's room shows (name the plate at (a)):
+   P: "Not in a hurry. I can do that."
+   D: "Pokey, you were BORN for this."
+THE OTHER WORDS (the lead's, Matt 12-11; verbatim; held in ONE place each and in directLevel43.test.ts): room 1 Dot silent; no line
+at the exit; the stage row: stagePlan.ts world 4 row 3 keeps its name and line as they are (quote them at (a)); its kind as a direct
+level needs. The old 4-3's hint rows go dead as 3-8's/3-9's did; none may show. Invent no other line: if a beat seems to need one, ask.
+
+THE JOB (data only): src/game/direct/level43.ts, its line in direct/registry.ts (beside 4-1's and 4-2's), directLevel43.test.ts, the
+panel row in storyStage.ts, the rows above. An engine or piece fault STOPS you: one line to the lead with the log; never patch it here.
+CHECKPOINTS (evidence each): (a) 20 min: the plan (each room with x and y ranges; every spot, its kind, its fill and what it grows, both
+settings; the shade order; the mist's hidden ledges; the leaf; the panel's spot and plate; the crumbling ledge and the room below; the
+great bud and shrine; each flag and heart; the keepsake's place) and WAIT FOR GO; (b) the whole level playable: castBots' counts line;
+(c) final.
+THE BAR (the level card, plus): your FIRST full run right after it is laid: the whole unit suite in the background (every red read) AND,
+by name: rollGuard.test.ts, groundwork.test.ts, thread.test.ts, storyNoTwice, `npx tsx tools/difficulty/coveragecheck.ts`,
+`node tools/perf/knowncheck.mjs`, registrycheck. Then: tsc; layDirect's checks clean on 4-3 both settings (patienceFaults and the
+soft-lock search: patienceLocks finds no stranding state); directLevel43.test.ts green; w4RealReach on 4-3; castBots 4-3 seeds 1-40
+both settings: every tier to the exit, NO RUN UNDER 2:00, quick median >= 2:20, 0 strands, rescues named; seedlist --check both
+settings; paintcheck on 4-3 (--known: the old 4-3's ids your level fixed come OFF); the lock vs your base: ONLY 4-3 moved (named);
+drawcheck 4-3 ALONE both ways; the lines trace on 4-3 (LEAD-1209/says.mts + trace.py, lessons off, a fresh save): every line ok;
+stills of every beat from the real game, 390x844 and 844x390 (each spot filling and grown; the bud lifting; the mist hiding and
+showing; the leaf opening and Dot reading; the panel; the shade order; the crumbling room; the great bud opening; the exit). Look at
+each; say plainly what looks rough.
+BUDGET 2 h from GO, hard stop 4 h. If you stop, push, and write the exact next step at the top of your REPORT.
+Not yours: the words (the lead), the art (the lead), any engine piece (the engine line), the release (REL).
