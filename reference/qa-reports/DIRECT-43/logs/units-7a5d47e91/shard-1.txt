@@ -615,3 +615,4 @@ ok 102 - back at a flag: whatever was after him stands down with a full beat bef
   duration_ms: 1.030944
   type: 'test'
   ...
+exit 1
