@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:39 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -386,3 +386,7 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:38 PM 4-2's FIRST GUST UNTAUGHT on Tips with cards tapped (REL-42 STOP): freeze 3 becomes warm + a gust teach row (the lead's words
   "Hear the chimes? A gust is coming. Ride it!"); 4-2 moves to ~9:15 PM. ENG-MUST (a): the 4-3 case was a never-sent line, not a hold;
   the real hold is must-behind-must (11.5 s) -> fixed with the bud's lock line. ENG-43A woken for the find tests.
+- 5:39 PM ENG-MUST (b) ACCEPTED as described (35cad4e58: GuideQueue.mustOver, dotGuide.ts only; base RED "came 11500 ms after it was
+  due", head GREEN, 2 plants red; on base a must line due early in a must card is DROPPED). Added: a queue guard that a stage teach comes
+  in over an untapped story card (DIRECT-42's page play could not hold the card up at the window; RED on base = STOP). REL-42 set aside
+  the unpushed warm-only freeze 3, waits for the warm+gust head.
