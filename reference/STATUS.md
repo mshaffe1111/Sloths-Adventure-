@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:55 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:10 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -51,8 +51,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Lanes (at most 4 working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
 - REL-41 session_01FhBbYLwFoFiM2gX3qnyKJR (release, xhigh): 4-1's two CI reds (title word; job 18's test), local batches, re-freeze; hard stop 1:30 PM.
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 18 rescueWait's fixture (t-eng-rw41 from 7b9eff36f, 45 min), then job 19
-  the boulder wall check (t-eng-wall43 from 8a21a3b3f, plan first, 2 h).
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 18 + 19 ACCEPTED; job 20 the boulder's drawn place vs its box (t-eng-wall43
+  from c80536218, 1 h 30).
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 2's traces (4-2's 4 rescues, 4-7 and 8-6, hopJudged) -> the lead rules -> commit.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh): plan ACCEPTED 10:58 AM; job 2 the build on t-eng-route2 from 0597afad6, hard stop 4:00 PM; lands after 4-1 + 4-2 ship.
 - HOLDING: DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2) until job 2 is accepted; then it merges 17 + 2 and runs its checks once.
@@ -214,3 +214,8 @@ Briefs: reference/handoffs/briefs-1215/.
   (139 left), 1-6 needs 4 new seeds (a level job), 4-6 sweep overflow + 2-2 side move through a log go into the build; in flight 4-1
   and 4-2 do not move. BUILD job 2 now (3 h, hard stop 4:00 PM); it lands only after 4-1 and 4-2 ship. ENG-TIME later (the time model
   scatters -56%..+27% vs the bots).
+- 11:10 AM ENG-CAM39 JOB 19 ACCEPTED (the lead's accept.ts, CHECKED): "accept: PASS ENG-CAM39 engine head c80536218: touched
+  job19/touched-c80536218.txt (4 files, # tests 34 # pass 34 # fail 0); lock job19/lock-c80536218.txt (lock: 102/102 stages
+  unchanged)" (realReach.ts move order; 4-3 out of OPEN; the boulder todo a plain test; targets LOST 0, REPORTED). Both FRAMED stills
+  LOOKED: approved. JOB 20 sent: the boulder is DRAWN ~150 px left of its box (its finding), an engine draw fix before 4-3; base
+  c80536218, 1 h 30. ENG-WIND: 12/16 chunks, only validate 40-43 red, identical on base; lock 102/102 (REPORTED).
