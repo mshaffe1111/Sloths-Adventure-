@@ -1,0 +1,12 @@
+# testlink-build on c696fb36112b285c3f9e3e78298158fabbb5361f (FREEZE 3; wt-main)
+Tue Dec 15 18:18:02 EST 2026
+  - plugin vite:asset load (1194 calls)
+  - plugin vite:css transform (10 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+test link: 430 files (limit 480, 50 free; largest file 7.8 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+429 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+EXIT 0
+Tue Dec 15 18:18:10 EST 2026

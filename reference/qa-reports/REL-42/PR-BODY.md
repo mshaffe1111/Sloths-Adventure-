@@ -61,7 +61,7 @@ job 16, 4-1 after the base, ENG-43A): 27 files, each named in REPORT.md.
 | the rolled job's 50 short tool units (freeze 2; freeze 3) | "# tests 428 # pass 427 # fail 0 # todo 1" each | EXIT 0 |
 | freeze 3: tsc; the tests naming '4-2' + directLevel42, dotLines, playerText, dotTips, w4Runtime | tsc EXIT 0; "# tests 239 # pass 238 # fail 0 # todo 1" | EXIT 0 |
 | page plays on freeze 3 (fresh saves; every Dot card tapped after its read time; kid Easy leaves its story card untapped): 4-2 adult Normal upright, adult Normal sideways, kid Easy upright, middle Easy sideways | all four to the SHRINE (145-182 s), 0 lives lost, 0 hits, 0 rescues, 0 page errors, 0 console errors; the gust line and the warm line on Dot's card, on screen, in every play | EXIT 0 x4 |
-| test page build + smoke | "test link: 430 files (limit 480, 50 free)"; "smoke: OK" | EXIT 0 x2; NOT published (the lead publishes) |
+| test page build + smoke (freeze 3) | "test link: 430 files (limit 480, 50 free)"; "smoke: OK" | EXIT 0 x2; NOT published (the lead publishes) |
 | sayspage 4-2; seedlist 4-2, 4-3, 4-6 | no closing giant; no seed list (a hand-made level; 4-3, 4-6 have none) | CANNOT RUN, not a pass; the page plays and registrycheck stand in |
 
 ## Found, not shipped as a fault (the lead's rulings)
