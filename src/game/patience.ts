@@ -50,6 +50,11 @@ export interface PatienceSpot {
   say?: string;
   /** bud: how it is drawn ('bud' unset: a bud; 'great': the great bud at the exit; 'leaf': Meeca's broad leaf) */
   look?: 'bud' | 'great' | 'leaf';
+  /**
+   * bud: a find (finds.ts: a note of the stage's world) kept SILENTLY into the satchel as it opens: no Keeper's Bell to touch, no card,
+   * because Dot reads its words off the leaf (`say`) as it opens. Kept once (the app keeps a find it already holds as it is)
+   */
+  find?: string;
   /** the spots this one shades once it is full (their places in the stage's patience list): a spot in shade no longer fills */
   shades?: number[];
 }

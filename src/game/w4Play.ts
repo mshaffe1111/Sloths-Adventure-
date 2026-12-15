@@ -133,6 +133,8 @@ export interface W4Host {
   tip(key: string, text: string, seconds: number): void;
   /** a Dot line, every time (a note she reads aloud) */
   say?(text: string, seconds: number): void;
+  /** keep a find in the satchel SILENTLY (a note Dot has just read off a leaf): no bell, no burst, no card */
+  keep?(findId: string): void;
   float(text: string, x: number, y: number, color: string): void;
   /** a lookout called the Sovereign */
   screech(x: number): void;
@@ -348,6 +350,8 @@ export class W4Play {
           h.sfx('frond');
           // (a leaf's note: Dot reads it, word for word, as it opens)
           if (s.say && s.look === 'leaf') h.say?.(s.say, Math.max(4, s.say.length / 14));
+          // (and the find it carries goes into the satchel as it is read: silently, no card to read the same words again)
+          if (s.find) h.keep?.(s.find);
         }
       }
       // the mist rising again after it has shown him the way: Dot says to remember it (once)
