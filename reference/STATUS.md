@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:27 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:28 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -186,3 +186,7 @@ Briefs: reference/handoffs/briefs-1215/.
 - 10:27 AM ENG-CAM39 JOB 18 ACCEPTED (the lead's accept.ts, CHECKED): "accept: PASS ENG-CAM39 engine head e4909c3c5: touched
   job18/touched-e4909c3c5.txt (1 files, # tests 1 # pass 1 # fail 0); lock job18/lock-e4909c3c5.txt (lock: 102/102 stages unchanged)".
   REL-41 told to merge it --no-ff, prove the diff, re-freeze, CI on the final head.
+- 10:28 AM ENG-WIND code head fdb709ba5 (the lead READ the diff: realPlay.ts jumpHold, one helper for both drivers; fly() with a rising vy
+  keeps the thumb on; firsttimer.ts pad() b2 with overDeep + pressed2; the step toy + stepToy.test.ts 15/15 with 3 plants, REPORTED).
+  Its touched set is 304 files (threadFixtureStage.ts carries the toy): NOT CUT (the lead); gates to 12:45 PM, a line every 4 chunks.
+  PLAN: DIRECT-42 starts when ENG-ROUTE stops (~12:15 PM) on 8a21a3b3f + fdb709ba5, provisional until fdb709ba5 is accepted.
