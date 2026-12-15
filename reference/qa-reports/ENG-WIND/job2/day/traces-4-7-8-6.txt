@@ -1,0 +1,102 @@
+4-7 adult easy s1 and 8-6 kid normal s7: base (f2c08d442) vs (a)+(b2) in the same tree: the first frame each run's place differs, and the rescues
+[4-7 adult easy s1] first POSITION diff at line 115
+[4-7 adult easy s1] BASE t 3.67 x 1223 y 400 g1 vx 285 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] AB   t 3.67 x 1223 y 400 g1 vx 285 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] BASE t 3.70 x 1232 y 400 g1 vx 268 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] AB   t 3.70 x 1232 y 400 g1 vx 268 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] BASE t 3.73 x 1242 y 400 g1 vx 285 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] AB   t 3.73 x 1242 y 400 g1 vx 285 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] BASE t 3.77 x 1251 y 400 g1 vx 268 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] AB   t 3.77 x 1251 y 400 g1 vx 268 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] BASE t 3.80 x 1260 y 400 g1 vx 285 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] AB   t 3.80 x 1260 y 400 g1 vx 285 vy 0 jl 2 on 1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] BASE t 3.83 x 1269 y 403 g0 vx 268 vy 83 jl 2 on -1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] AB   t 3.83 x 1269 y 403 g0 vx 268 vy 83 jl 2 on -1 | pad {"right":true} | held 0 leaf 0
+[4-7 adult easy s1] BASE t 3.87 x 1278 y 408 g0 vx 285 vy 143 jl 2 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[4-7 adult easy s1] AB   t 3.87 x 1278 y 384 g0 vx 285 vy -577 jl 1 on -1 | pad {"right":true,"jump":true,"press":true} | held 1 leaf 0
+[4-7 adult easy s1] BASE t 3.90 x 1287 y 415 g0 vx 268 vy 227 jl 2 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[4-7 adult easy s1] AB   t 3.90 x 1287 y 366 g0 vx 268 vy -513 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[4-7 adult easy s1] BASE t 3.93 x 1297 y 421 g0 vx 285 vy 170 jl 2 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[4-7 adult easy s1] AB   t 3.93 x 1297 y 351 g0 vx 285 vy -450 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[4-7 adult easy s1] BASE t 3.97 x 1306 y 425 g0 vx 268 vy 125 jl 2 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[4-7 adult easy s1] AB   t 3.97 x 1306 y 339 g0 vx 268 vy -387 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[4-7 adult easy s1] ['=== RESCUE at t 67.80 x 13495 y 2895 stuck {"x":13523,"y":2907,"t":47.8,"dur":20,"what":"the way on is 94 px down","step":null,"dip":null,"puzzle":false,"rescued":false}', '=== RESCUE at t 88.73 x 13300 y 3391 stuck {"x":13454,"y":3470,"t":68.7,"dur":20,"what":"an open drop ahead, the way on is 60 px down","step":null,"dip":null,"puzzle":false,"rescued":false}', '=== RESCUE at t 124.37 x 8700 y 4466 stuck {"x":13454,"y":3470,"t":68.7,"dur":20,"what":"an open drop ahead, the way on is 60 px down","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 144.33 x 8397 y 4509 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":false}', '=== RESCUE at t 152.20 x 8700 y 4466 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 159.60 x 8700 y 4466 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 173.83 x 10792 y 5357 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 188.30 x 12490 y 5419 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 208.93 x 13279 y 5745 stuck {"x":13234,"y":5745,"t":188.9,"dur":20,"what":"the way on is 120 px down","step":null,"dip":null,"puzzle":false,"rescued":false}', '=== RESCUE at t 229.47 x 13056 y 6306 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":false}', '=== RESCUE at t 243.93 x 11622 y 6457 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 258.03 x 9919 y 6514 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 272.30 x 8203 y 6588 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 286.80 x 6538 y 7044 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 321.30 x 11557 y 8121 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 332.97 x 13099 y 8175 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 340.67 x 13099 y 8175 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 347.73 x 13099 y 8175 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 359.53 x 14869 y 8821 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 371.33 x 15840 y 9143 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 382.77 x 16805 y 9471 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', '=== RESCUE at t 394.53 x 17776 y 9789 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}', 'END 4-7 adult easy s1: end shrine time 401 rescues 22']
+[4-7 adult easy s1] base rescues:
+=== RESCUE at t 80.70 x 8700 y 4466 stuck null
+=== RESCUE at t 147.53 x 13204 y 5745 stuck {"x":13159,"y":5745,"t":127.5,"dur":20,"what":"the way on is 120 px down","step":null,"dip":null,"puzzle":false,"rescued":false}
+=== RESCUE at t 181.73 x 6538 y 7044 stuck {"x":13159,"y":5745,"t":127.5,"dur":20,"what":"the way on is 120 px down","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 214.73 x 11557 y 8121 stuck {"x":13159,"y":5745,"t":127.5,"dur":20,"what":"the way on is 120 px down","step":null,"dip":null,"puzzle":false,"rescued":true}
+[4-7 adult easy s1] b2 rescues:
+=== RESCUE at t 67.80 x 13495 y 2895 stuck {"x":13523,"y":2907,"t":47.8,"dur":20,"what":"the way on is 94 px down","step":null,"dip":null,"puzzle":false,"rescued":false}
+=== RESCUE at t 88.73 x 13300 y 3391 stuck {"x":13454,"y":3470,"t":68.7,"dur":20,"what":"an open drop ahead, the way on is 60 px down","step":null,"dip":null,"puzzle":false,"rescued":false}
+=== RESCUE at t 124.37 x 8700 y 4466 stuck {"x":13454,"y":3470,"t":68.7,"dur":20,"what":"an open drop ahead, the way on is 60 px down","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 144.33 x 8397 y 4509 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":false}
+=== RESCUE at t 152.20 x 8700 y 4466 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 159.60 x 8700 y 4466 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 173.83 x 10792 y 5357 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 188.30 x 12490 y 5419 stuck {"x":8124,"y":4613,"t":124.3,"dur":20,"what":"an open drop ahead, the way on is 98 px down","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 208.93 x 13279 y 5745 stuck {"x":13234,"y":5745,"t":188.9,"dur":20,"what":"the way on is 120 px down","step":null,"dip":null,"puzzle":false,"rescued":false}
+=== RESCUE at t 229.47 x 13056 y 6306 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":false}
+=== RESCUE at t 243.93 x 11622 y 6457 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 258.03 x 9919 y 6514 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 272.30 x 8203 y 6588 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 286.80 x 6538 y 7044 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 321.30 x 11557 y 8121 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 332.97 x 13099 y 8175 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 340.67 x 13099 y 8175 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 347.73 x 13099 y 8175 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 359.53 x 14869 y 8821 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 371.33 x 15840 y 9143 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 382.77 x 16805 y 9471 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+=== RESCUE at t 394.53 x 17776 y 9789 stuck {"x":13219,"y":6393,"t":209.5,"dur":20,"what":"an open drop ahead","step":null,"dip":null,"puzzle":false,"rescued":true}
+[4-7 adult easy s1] b2, the first rescue's lead-in (46.5-49 s):
+t 46.50 x 13070 y 2644 g0 vx 268 vy -24 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+t 46.60 x 13098 y 2652 g0 vx 285 vy 141 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+t 46.70 x 13125 y 2665 g0 vx 268 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 46.80 x 13153 y 2677 g0 vx 285 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 46.90 x 13181 y 2690 g0 vx 268 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.00 x 13209 y 2702 g0 vx 285 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.10 x 13236 y 2715 g0 vx 268 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.20 x 13264 y 2727 g0 vx 285 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.30 x 13291 y 2740 g0 vx 268 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.40 x 13319 y 2752 g0 vx 285 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.50 x 13347 y 2765 g0 vx 268 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.60 x 13374 y 2777 g0 vx 285 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.70 x 13402 y 2790 g0 vx 268 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.80 x 13430 y 2802 g0 vx 285 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 47.90 x 13457 y 2815 g0 vx 268 vy 125 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+t 48.00 x 13485 y 2830 g0 vx 285 vy 208 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+t 48.10 x 13512 y 2867 g0 vx 268 vy 458 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+t 48.20 x 13540 y 2907 g1 vx 268 vy 0 jl 2 on 17 | pad {"jump":true} | held 1 leaf 0
+t 48.30 x 13546 y 2907 g1 vx 0 vy 0 jl 2 on 17 | pad {} | held 0 leaf 0
+t 48.40 x 13543 y 2907 g1 vx -87 vy 0 jl 2 on 17 | pad {"left":true} | held 0 leaf 0
+t 48.50 x 13519 y 2907 g1 vx -285 vy 0 jl 2 on 17 | pad {"left":true} | held 0 leaf 0
+t 48.60 x 13492 y 2907 g1 vx -268 vy 0 jl 2 on 17 | pad {"left":true} | held 0 leaf 0
+t 48.70 x 13464 y 2907 g1 vx -285 vy 0 jl 2 on 17 | pad {"left":true} | held 0 leaf 0
+t 48.80 x 13437 y 2907 g1 vx -268 vy 0 jl 2 on 17 | pad {"left":true} | held 0 leaf 0
+t 48.90 x 13409 y 2907 g1 vx -285 vy 0 jl 2 on 17 | pad {"left":true} | held 0 leaf 0
+t 49.00 x 13381 y 2907 g1 vx -268 vy 0 jl 2 on 17 | pad {"left":true} | held 0 leaf 0
+[8-6 kid normal s7] first POSITION diff at line 285
+[8-6 kid normal s7] BASE t 9.33 x 2145 y 714 g0 vx 268 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] AB   t 9.33 x 2145 y 714 g0 vx 268 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] BASE t 9.37 x 2154 y 745 g0 vx 285 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] AB   t 9.37 x 2154 y 745 g0 vx 285 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] BASE t 9.40 x 2163 y 777 g0 vx 268 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] AB   t 9.40 x 2163 y 777 g0 vx 268 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] BASE t 9.43 x 2173 y 809 g0 vx 285 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] AB   t 9.43 x 2173 y 809 g0 vx 285 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] BASE t 9.47 x 2182 y 840 g0 vx 268 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] AB   t 9.47 x 2182 y 840 g0 vx 268 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] BASE t 9.50 x 2191 y 872 g0 vx 285 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] AB   t 9.50 x 2191 y 872 g0 vx 285 vy 950 jl 1 on -1 | pad {"right":true} | held 0 leaf 0
+[8-6 kid normal s7] BASE t 9.53 x 2200 y 899 g0 vx 268 vy 810 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[8-6 kid normal s7] AB   t 9.53 x 2200 y 856 g0 vx 268 vy -477 jl 0 on -1 | pad {"right":true,"jump":true,"press":true} | held 1 leaf 0
+[8-6 kid normal s7] BASE t 9.57 x 2210 y 924 g0 vx 285 vy 753 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[8-6 kid normal s7] AB   t 9.57 x 2210 y 842 g0 vx 285 vy -413 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[8-6 kid normal s7] BASE t 9.60 x 2219 y 947 g0 vx 268 vy 697 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[8-6 kid normal s7] AB   t 9.60 x 2219 y 831 g0 vx 268 vy -350 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[8-6 kid normal s7] BASE t 9.63 x 2228 y 969 g0 vx 285 vy 640 jl 1 on -1 | pad {"right":true,"jump":true} | held 1 leaf 1
+[8-6 kid normal s7] AB   t 9.63 x 2228 y 821 g0 vx 285 vy -287 jl 0 on -1 | pad {"right":true,"jump":true} | held 1 leaf 0
+[8-6 kid normal s7] ['END 8-6 kid normal s7: end shrine time 140 rescues 0']
+[8-6 kid normal s7] base === RESCUE at t 116.07 x 27196 y 525 stuck null
+EXIT 0
