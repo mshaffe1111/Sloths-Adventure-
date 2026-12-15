@@ -112,7 +112,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('ascent', 'The Broken Ledge', 'The ledge fell away. Climb back up out of the mist.'),
     S('sprint', 'First Glide', 'Open your leaf and drift across the falls to the shrine.'),
     S('ascent', 'Waterfall Steps', 'Climb the wet steps beside the waterfall.'),
-    S('vine_runner', 'Crosswind', 'Swing across the gaps while the wind pushes you.'),
+    // (4-4 is a direct level (direct/level44.ts): no ground, only the soldiers' lines in the storm)
+    S('vine_runner', 'Both Hands', 'No ground below. Just the soldiers\' ropes, and the storm.'),
     S('stealth', "The Sovereign's Dive", 'The Sky Sovereign is hunting. Stay under cover.'),
     S('ascent', 'Above the Mist', 'Climb above the mist to the eagle nests.'),
     { ...S('sprint', 'The Long Drop', 'Glide down the long drops to the shrine.'), travel: 'down' },
