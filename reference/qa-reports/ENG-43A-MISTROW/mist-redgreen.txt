@@ -1,0 +1,27 @@
+RED/GREEN, 3:40 PM ET. mistRow.test.ts (the head's, a20a39071071774b667daa9140a3e805cfc05a38) on the base 419951bf1cbda60cc6f60b33b04e4e1868b097ff in a clean worktree, then on the head.
+
+== A. the base (a direct mist row lays no band), the head's test file copied in
+not ok 1 - the builder's check: a band only on a mist spot, top over bottom, in the world, its stretch whole, every hidden ledge in it
+  error: 'Missing expected exception.'
+  expected:
+not ok 2 - laid, the mist spot carries its band and view: ONE bank over the ledges, no puff over each (the 4-32 toy)
+  error: "Cannot read properties of undefined (reading 'over')"
+# tests 2
+# pass 0
+# fail 2
+
+== B. the head a20a39071071774b667daa9140a3e805cfc05a38
+ok 1 - the builder's check: a band only on a mist spot, top over bottom, in the world, its stretch whole, every hidden ledge in it
+ok 2 - laid, the mist spot carries its band and view: ONE bank over the ledges, no puff over each (the 4-32 toy)
+# tests 2
+# pass 2
+# fail 0
+
+== plant: layPatience drops the band again (lay.ts: the mist spot laid without area and view)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - the builder's check: a band only on a mist spot, top over bottom, in the world, its stretch whole, every hidden ledge in it
+not ok 2 - laid, the mist spot carries its band and view: ONE bank over the ledges, no puff over each (the 4-32 toy)
+# tests 2
+# pass 1
+# fail 1
+put back: 0 files changed; ended 3:40 PM ET
