@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:45 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:46 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -7,7 +7,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Matt's rulings (standing)
 - 3-9 HOLDS FOR THE PUP (Matt 12-14 10:14 PM: "we need to highlight or something the food ... I literally could not find it. It took me
   10 minutes"). Asked A) hold until the baby is easy to find (the lead's pick, what is happening) / B) push now; NO ANSWER yet, so A goes
-  ahead. Every message to Matt ends with that question in its own paragraph until he answers. He has NOT said "push" or "paint".
+  ahead. 12:46 AM: the fix is IN and 3-9 is fully green, so the question became: A) push 3-9 now (the lead opens the PR, Matt
+  merges) / B) push in the morning. Asked; no answer yet. He has NOT said "push" or "paint".
 - USE THE WEEK (Matt 12-15 12:10 AM: "So tomorrow we'll have 30% left, and I don't like to waste tokens, so we'll be able to go a lot
   more out so that I use the rest of my weekly tokens before it resets."): tomorrow four lanes full from the start, every lane refilled the
   moment it frees (the four-lane cap stays: RULES rule 8), work picked so nothing is done twice. Ask him for "paint" when he is on.
@@ -154,3 +155,11 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   464 -> 459, rescues 3852 -> 3979; ONLY 4-7 (rescues 87 -> 194) and 8-6 (passes 14 -> 9, rescues 5 -> 25) moved, plus 4-2's 4 new
   child/middle rescues. realInput tests 327/329: hopJudged's 2 reds come from (a) through RealPlay.fly. Morning: trace 4-2's 4, 4-7 and
   8-6 alone at 1-12, hopJudged; then the lead rules before any commit.
+- 12:46 AM STOP CHECK (the lead, CHECKED): all five lanes stopped and pushed (release-0.10.11 057775220, release-0.10.12 18a85f00a,
+  t-eng-wind d2b7a7137, t-eng-cam41 67f1cfe36, t-direct-42 eae915094); no lane check-ins left; the lead's trigger deleted. 3-9 CI
+  49460573502 COMPLETED SUCCESS (31/31) on d0d425734; release-0.10.11's head = d0d425734 outside reference/ (0 diff lines); 0 PRs open.
+  3-9 READY FOR "push". 4-1 CI 49468104602: 5 success, 7 running, 19 queued, 0 red (left running).
+  MORNING, in order: (1) 3-9 PR on "push" (PR-BODY at release-0.10.11 reference/qa-reports/REL-1213/PR-BODY.md; not a draft) -> deploy +
+  APK; (2) REL-41 resumes (CI 49468104602 first, then its batches; 1 h 24 of 5 h used); (3) ENG-WIND: trace 4-2's 4 rescues, 4-7 and
+  8-6 alone at 1-12, hopJudged's 2 reds -> the lead rules -> commit, accept; (4) DIRECT-42 merges 8a21a3b3f (job 17) + job 2, checks
+  once -> REL-42; (5) ENG-CAM39 next: the boulder wall check (before 4-3), then room above; (6) ask Matt for "paint".
