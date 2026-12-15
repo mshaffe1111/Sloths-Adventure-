@@ -3,10 +3,11 @@
 **NEXT STEP (if I stop):** see the bottom line of this page; the bar's state is in the proof table.
 
 **State, plainly:** all five pieces are built, each on its toy row (4-70 .. 4-74), each with a test RED on the base and GREEN after, and a
-plant that bites. The level check flies the lines (the lead's ruling 1). The bots cross every toy (P6). **NOT READY until the lead's
-paintings land:** every line, post, peg, pulley, hanger and the deck are drawn by CODE STAND-INS (World 2's rope and posts; a brown
-stroke for the hangers); the storm sky and lightning do not exist yet. Dot's look-up: her atlas 'gasp' frame tilted up, KEPT (the lead, 1:43 PM, from
-4-71-normal-warnA-upright.jpg). **Route option A** (route.ts lineChains) is its own commit, awaiting the lead's ruling.
+plant that bites. The level check flies the lines (the lead's ruling 1). The bots cross every toy (P6), the route by option A (the lead
+ruled it kept, 1:18 PM). **The paintings are in** (the lead's Hugging Face cut, 3e4dc3321, wired at 09cf78e13): lineArt.ts draws the
+taut lines, posts, frayed end, hanging lines (pulley, rope, stopper knot), the hung deck and hangers, the storm sky and the far bolts; the
+code stand-ins remain only as the moment before a picture loads. Dot's look-up: her atlas 'gasp' frame tilted up, KEPT (the lead, 1:43 PM,
+from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (no toy ties a line to rock).
 
 ## What changed (file:line on the code head)
 - **P1 the soldiers' lines.** direct/lay.ts LineRow, LINE, lineFaults, Beat.lines (a Rope with look 'line', required); barRows.ts
@@ -35,6 +36,11 @@ stroke for the hangers); the storm sky and lightning do not exist yet. Dot's loo
   (the leaf treated as known there where skills.ts says everyone holds it). Two small reads: a soldiers' hanging line counts as holding
   a line for the route's rope points (after(), pastLiana), and the 2-9 "let go on the drum's ONE" rule is off on one. Route OPTION A:
   tools/inspect/route.ts `lineChains` (its own function, beside the shimmy-rope links).
+- **The paintings.** lineArt.ts (LINE_ART: each at the cut's world size; LINE_FIT: the cleat 38 px under a post's top, the pulley's wheel
+  48 px under its hook, the knot over the rope's foot, the frayed end 40 px back; STORM: a bolt every 5.3 s, 0.35 s). ropeArt.ts draws a
+  'line' rope painted; pieces/linePiece.ts the hanging lines ('world') and the storm ('under'); pieces/hungPiece.ts the deck; engine.ts
+  leaves line vines out of drawnVines and swingVines; types.ts Platform.art 'deck'; direct/lay.ts DirectLayout.sky. Catalog: 12 rows
+  w4-44#* in reference/art/CATALOG-MASTER.csv (part ENG-44A), `python3 tools/art/catalog_master.py --emit` (w4.json 8, cast.json 4).
 - **Toys.** direct/linesHarness.ts: 4-70 lines, 4-71 horn, 4-72 storm, 4-73 broken, 4-74 hung, in threadFixtureStage.ts TOYS; the sweep
   tools/inspect/linesBots.ts and toys44.ts.
 
@@ -59,9 +65,11 @@ stroke for the hangers); the storm sky and lightning do not exist yet. Dot's loo
 | tsc | 0 errors | (run at every commit) |
 
 ## Polish check (I looked at every still)
-- Every toy: the lines, posts and hangers are CODE STAND-INS. NOT READY.
-- The backdrop's painted rocks read as ground under the lines ("over the white" does not read yet): the storm sky and posts that fade
-  into the mist are what makes it read. The level's mist band can also sit higher than the toys' (820).
+- Before the paintings (stills/): World 2's rope and posts stood in, and the world's backdrop rocks read as ground under the lines.
+- With the paintings (stills-art/): the storm sky, the painted rope and the posts read as "over the white" at last.
+- ROUGH, named: the posts' painted mist feet end about 100 px above the toys' mist band (its top 820; a post's foot is the line's y + 162):
+  the level should put its mist's top at the posts' foot.
+- ROUGH, named: upright, the storm sky's distant cliff tops show low in the frame behind the mist.
 - 4-72: the chime's own frame stands on the soldiers' post (a post on a post).
 - 4-72: Dot's existing gust line "Gusts blow on a beat. Watch the leaves." does not fit chimes (the words are the lead's).
 - The stills tool pins him 70 px under a rope (HANG_DROP is 86): he hangs a little high in the stills, not in play.
