@@ -154,10 +154,13 @@ export function brokenFaults(r: Rope, all: HopTargets, winds: readonly Zone[], e
     if (!((lane.active ?? 0) >= BROKEN.flight)) out.push(`${at}: its gust blows ${lane.active} s, under a let-go's flight (${BROKEN.flight} s)`);
   }
   if (easy) {
-    const miss = lineHop(r, end, dir, { hold: 0, leaf, wind: 0 }, all);
-    const net = miss && 'rope' in miss && miss.rope.y > r.y + 1 ? miss.rope : null;
-    if (!net) out.push(`${at}: on Easy no catch line under the gap catches a missed let-go`);
-    else if (!([-1, 1] as const).some((d) => { const h = lineHop(net, d > 0 ? net.x1 : net.x0, d, { hold: 0.4, leaf, wind: 0 }, all); return !!h && ('ledge' in h || h.rope !== net); })) out.push(`${at}: on Easy its catch line leads nowhere (a hop off either end lands on no ledge and catches no other line)`);
+    // (every miss in the calm, tapped or held, the leaf open: each is caught by a lower line, and that line leads on)
+    for (const hold of holds) {
+      const miss = lineHop(r, end, dir, { hold, leaf, wind: 0 }, all);
+      const net = miss && 'rope' in miss && miss.rope.y > r.y + 1 ? miss.rope : null;
+      if (!net) { out.push(`${at}: on Easy no catch line under the gap catches a missed let-go (Jump held ${hold} s)`); break; }
+      if (!([-1, 1] as const).some((d) => { const h = lineHop(net, d > 0 ? net.x1 : net.x0, d, { hold: 0.4, leaf, wind: 0 }, all); return !!h && ('ledge' in h || h.rope !== net); })) { out.push(`${at}: on Easy its catch line leads nowhere (a hop off either end lands on no ledge and catches no other line)`); break; }
+    }
   }
   return out;
 }

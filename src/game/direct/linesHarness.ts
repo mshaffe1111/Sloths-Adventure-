@@ -122,15 +122,20 @@ export function stormToyLayout(setting: Setting, dir: 1 | -1 = 1): DirectLayout 
 /**
  * the broken-line toy: the near ledge, line A broken at its right end, the gap (Normal 360 px: a held hop with the leaf makes 280 in the
  * calm and 400 with the gust behind, flown, lineReach.ts; Easy 320), line B, the far ledge; a gust lane over the gap, its chime on A's
- * post. Easy's catch line hangs under the gap, its left end 60 px off the near ledge's lip (a hop back lands on it)
+ * post. Easy's catch line hangs LOW under the gap (146 px under A: from it no hop reaches line B, so the gust is still the way on, Easy
+ * softens and never removes), on under B to catch a held let-go's glide too, its left end 20 px off a low step beside the near ledge: a hop back lands on the step, and a jump from
+ * the step takes him back up to the ledge and line A. (A first cut hung it 66 px under A and on under B's start: a hop off its end
+ * caught B, and Easy needed no gust; levelLines.test.ts caught it)
  */
 export const BROKEN_ROW = {
-  width: 3200, height: 1100, floor: 700, spawn: 140, flag: 300, ledge: 1000,
-  a: { x0: 1000, x1: 1300, y: 554 },
+  width: 3200, height: 1100, floor: 700, spawn: 140, flag: 300, ledge: 860,
+  /** the low step beside the near ledge, under the catch line's left end */
+  step: { x1: 1000, y: 760 },
+  a: { x0: 800, x1: 1300, y: 554 },
   gap: { normal: 360, easy: 320 },
   bEnd: 2300, far: 2220, exit: 3000, mistTop: 820,
-  lane: { x0: 1250, x1: 2300 },
-  catch: { x0: 1060, x1: 1700, y: 620 },
+  lane: { x0: 1200, x1: 2300 },
+  catch: { x0: 1020, x1: 1900, y: 700 },
 } as const;
 
 export function brokenToyLayout(setting: Setting): DirectLayout {
@@ -140,14 +145,14 @@ export function brokenToyLayout(setting: Setting): DirectLayout {
     beats: [
       {
         name: 'A the ledge and the broken line', x0: 0, x1: T.a.x1,
-        floors: [{ x0: 0, x1: T.ledge, y: T.floor, style: 'moss_stone' }],
+        floors: [{ x0: 0, x1: T.ledge, y: T.floor, style: 'moss_stone' }, { x0: T.ledge, x1: T.step.x1, y: T.step.y, style: 'moss_stone' }],
         flags: [{ x: T.flag, floor: T.floor }],
         lines: [{ ...T.a, foot: T.floor, broken: 'right' }],
         mist: { x0: 0, x1: T.width, top: T.mistTop },
       },
       {
         name: 'B the gap, line B', x0: T.a.x1, x1: T.far,
-        lines: [{ x0: bx, x1: T.bEnd, y: T.a.y, foot: T.floor }, ...(setting === 'easy' ? [{ ...T.catch, foot: T.floor }] : [])],
+        lines: [{ x0: bx, x1: T.bEnd, y: T.a.y, foot: T.floor }, ...(setting === 'easy' ? [{ ...T.catch, foot: T.step.y + 60 }] : [])],
         gusts: [{ x0: T.lane.x0, x1: T.lane.x1, floor: T.mistTop, dir: 1, chimes: [T.a.x0] }],
       },
       {
