@@ -19,6 +19,21 @@ import type { ProtoExtras } from './protoStage.ts';
 
 type W4 = Record<string, any>;
 const w4Of = (sim: RealPlay): W4 => sim.w4!.w4;
+/**
+ * the first World 4 stage (4-1 .. 4-9, seed 1) whose running game has what a test is about, found by the property, never by its id (the
+ * old 4-3's falls, boulder and thief were pinned by id; 4-3 became the direct level 'Not in a Hurry', DIRECT-43, the lead's ruling 12-15).
+ * Throws when no stage has it, so a test never passes on nothing
+ */
+const W4_IDS = ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8', '4-9'];
+function w4With(what: string, has: (sim: RealPlay, w4: W4) => boolean): RealPlay {
+  for (const id of W4_IDS) {
+    const sim = new RealPlay(id, 1);
+    const w4 = sim.w4?.w4;
+    if (w4 && has(sim, w4)) return sim;
+  }
+  throw new Error(`no World 4 stage has ${what}`);
+}
+type Fall = { id: number; veil?: boolean; surge?: unknown; plug?: { platformId: number; atX: number } };
 /** the platform whose top is at y under x */
 const floorAt = (sim: RealPlay, x: number, y: number, reach = 8): Platform | undefined =>
   sim.platforms.find((q) => !q.broken && x >= q.x - 8 && x <= q.x + q.width + 8 && Math.abs(q.y - y) <= reach);
@@ -70,10 +85,11 @@ test('the frond (4-1): standing still on its spot unrolls the bridge; leaving ha
   assert.equal(sim.standingOn, bridge.id);
 });
 
-test('a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks', () => {
-  const sim = new RealPlay('4-3', 1);
+test('a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks', () => {
+  const fedByPlug = (w4: W4) => (w4.pools ?? []).find((p: { fedBy: number }) => (w4.falls ?? []).some((f: Fall) => f.id === p.fedBy && f.plug));
+  const sim = w4With('a pool fed by a plugged fall', (_, w4) => !!fedByPlug(w4));
   const w4 = w4Of(sim);
-  const pool = w4.pools[0];
+  const pool = fedByPlug(w4);
   const fi = w4.falls.findIndex((w: { id: number }) => w.id === pool.fedBy);
   const fall = w4.falls[fi];
   const boulder = sim.platforms.find((q) => q.id === fall.plug.platformId)!;
@@ -90,8 +106,8 @@ test('a plugged fall (4-3): sliding the boulder into its channel dries the fall,
   assert.ok(Math.abs(log.y - pool.emptyY) < 1, `the log sank (${log.y})`);
 });
 
-test('pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens', () => {
-  const sim = new RealPlay('4-3', 1);
+test('pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens', () => {
+  const sim = w4With('a plain pouring fall', (_, w4) => (w4.falls ?? []).some((w: Fall) => !w.veil && !w.surge));
   const w4 = w4Of(sim);
   const fi = w4.falls.findIndex((w: { veil?: boolean; surge?: unknown }) => !w.veil && !w.surge);
   const w = w4.falls[fi];
@@ -117,8 +133,8 @@ test('pouring water (4-3): it pushes him down in the air and folds the leaf; out
   assert.ok(!inside.leaf && outside.leaf, 'the leaf folds in the water and opens out of it');
 });
 
-test('a surging fall (4-3) pours and goes quiet on its own beat, in the running game', () => {
-  const sim = new RealPlay('4-3', 1);
+test('a surging fall pours and goes quiet on its own beat, in the running game', () => {
+  const sim = w4With('a surging fall with no plug', (_, w4) => (w4.falls ?? []).some((w: Fall) => w.surge && !w.plug));
   const w4 = w4Of(sim);
   const fi = w4.falls.findIndex((w: { surge?: unknown; plug?: unknown }) => w.surge && !w.plug);
   const w = w4.falls[fi];
@@ -150,8 +166,8 @@ test('Dot\'s knot (4-4): standing still under it, she flies up and picks it, and
   assert.ok(sim.said.some((s) => /tied up|knot/i.test(s.text)), 'Dot says so');
 });
 
-test('the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his', () => {
-  const sim = new RealPlay('4-3', 1);
+test('the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his', () => {
+  const sim = w4With('a thief', (_, w4) => (w4.monkeys ?? []).some((m: { job: string }) => m.job === 'thief'));
   const w4 = w4Of(sim);
   const i = w4.monkeys.findIndex((m: { job: string }) => m.job === 'thief');
   const m = w4.monkeys[i];
@@ -391,8 +407,9 @@ test('the flags (World 4): a flag further on replaces the last one, an earlier o
 
 // (the wall check's bottom: physics.ts blockBeside, engine.ts's side pass; planted out, the boulder moves 2478 -> 2656: ENG-43A)
 test('walking along the floor under a boulder never moves it, and it is no wall down there', () => {
-  const sim = new RealPlay('4-3', 1);
-  const b = sim.platforms.find((q) => q.push && sim.platforms.some((f) => f !== q && f.y > q.y + q.height + 48 && f.x < q.x && f.x + f.width > q.x + q.width))!;
+  const over = (sim: RealPlay) => sim.platforms.find((q) => q.push && sim.platforms.some((f) => f !== q && f.y > q.y + q.height + 48 && f.x < q.x && f.x + f.width > q.x + q.width));
+  const sim = w4With('a boulder over a floor', (sim) => !!over(sim));
+  const b = over(sim)!;
   const floor = sim.platforms.filter((f) => f !== b && f.y > b.y + b.height + 48 && f.x < b.x && f.x + f.width > b.x + b.width).sort((p, q) => p.y - q.y)[0];
   const x0 = b.x;
   sim.stand(b.x - 120, floor.y);

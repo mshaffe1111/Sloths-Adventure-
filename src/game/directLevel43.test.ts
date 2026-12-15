@@ -13,7 +13,8 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type PatienceRow, type Setting } from './direct/lay.ts';
-import { GAP, LEVEL_43, LINES_43, PANEL_43, STOREY, X, Y } from './direct/level43.ts';
+import { FERN_SAY_X, GAP, LEVEL_43, LINE_IDS_43, LINES_43, PANEL_43, STOREY, X, Y } from './direct/level43.ts';
+import { DOT_LINES } from './dotLinesData.ts';
 import { validateStage } from './levelCheck.ts';
 import { DOT_HINTS, FIND_BY_ID, findStage } from './finds.ts';
 import { DOUBLE_RISE, reachGlide } from './physics.ts';
@@ -30,6 +31,7 @@ const WORDS = {
   panel: [['Pokey', 'Not in a hurry. I can do that.'], ['Dot', 'Pokey, you were BORN for this.']],
   row: ['sprint', 'Not in a Hurry', 'Take your time: the ferns grow for anyone who waits.'],
   hint: 'Not in a Hurry. Wait by the rolled leaf. Pink bells!',
+  fern: 'A curled fern! Ferns open for a sloth who waits.',
 } as const;
 
 test('the registry: 4-3 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it', () => {
@@ -43,22 +45,27 @@ test('the registry: 4-3 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
 });
 
-test("the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; nothing else said, nothing in room 1", () => {
+test("the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern line the one laid line", () => {
   assert.equal(LINES_43.note, FIND_BY_ID.w4_note.pages[0].text, "the leaf's note is finds.ts's own page");
   assert.equal(LINES_43.shut, WORDS.shut);
+  const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_43.fern);
+  assert.equal(rows.length, 1, 'the fern line is one row');
+  assert.deepEqual([rows[0][1], rows[0][5]], ['4-3', WORDS.fern]);
+  assert.equal(LINES_43.fern, WORDS.fern);
   assert.equal(PANEL_43, 'bloom.hurry');
   assert.deepEqual(STAGE_PANELS[PANEL_43].map((p) => [p.speaker, p.text]), WORDS.panel);
   assert.equal(DOT_HINTS.w4_note, WORDS.hint);
   assert.equal(findStage(4, 'note'), 3, "Grandma's note belongs to 4-3");
   assert.equal(findStage(4, 'keepsake'), 2, "World 4's keepsake is 4-2's, never laid here");
   for (const s of SETTINGS) {
-    assert.deepEqual(all(s, 'says'), [], `${s}: no line laid but the spots' own`);
+    // (the one laid line: Dot names the fern in room 1, before the first frond's stand, on its floor)
+    assert.deepEqual(all(s, 'says').map((q) => [q.x, q.text, q.story]), [[FERN_SAY_X, WORDS.fern, 'Dot']], `${s}: the one laid line`);
+    assert.ok(FERN_SAY_X < spots(s)[0].x0 - 200 && FERN_SAY_X > L(s).spawn.x + 300, `${s}: past the opening seconds, before the fern`);
     assert.deepEqual(all(s, 'finds').filter((f) => f.id === 'w4_keepsake'), [], `${s}: no keepsake`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_43], `${s}: the one panel`);
     const said = spots(s).filter((q) => q.say).map((q) => [q.id, q.look ?? (q.exit ? 'great' : 'bud'), q.say]);
     assert.deepEqual(said, [['r5', 'leaf', LINES_43.note], ['great', 'great', WORDS.shut]], `${s}: the leaf's note and the great bud's words only`);
-    const room1 = L(s).beats[0];
-    assert.ok(!room1.says?.length && !room1.panels?.length, `${s}: room 1 says nothing`);
+    assert.ok(!L(s).beats[0].panels?.length, `${s}: no panel in room 1`);
     // (the panel after the note, on the same floor, nothing between)
     const leaf = spots(s).find((q) => q.id === 'r5')!, panel = all(s, 'panels')[0];
     assert.ok(panel.x > leaf.x1 + 150 && panel.floor === leaf.floor, `${s}: the panel after the leaf, where he is safe`);

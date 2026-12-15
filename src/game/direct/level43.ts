@@ -3,7 +3,8 @@
  * hand-made. One idea: "the one where the ferns only unroll into a bridge while you stand still". Eight rooms, left to right, each one
  * patience spot or two (patience.ts: a spot fills while he stands still on it, stops where it is if he moves, and what it has done stays):
  *
- *   1 one frond      one gap, nothing can hurt (a catch floor under it, a vine back up). Dot says nothing: a puzzle never gives the answer
+ *   1 one frond      one gap, nothing can hurt (a catch floor under it, a vine back up). Dot names the fern (Matt's teach-first rule),
+ *                    never the trick: a puzzle never gives the answer
  *   2 somewhere else the gap's edge has no spot: the spot is up a little climb, on the shelf over the gap, and its frond bridges from there
  *   3 the bud        a face no jump climbs; a bud at its foot opens while he waits on it, then its pad lifts him one storey while he keeps
  *                    still (slow is not stopped; it never sinks)
@@ -24,11 +25,21 @@
  * 420), every storey 260 (over the double jump's 214 flown climb), and no needed spot stands below a bud he has ridden up.
  *
  * The words: Meeca's note is finds.ts's own (FIND_BY_ID w4_note); the great bud's line (the stage rule: Dot explains any locked exit) is
- * the lead's, held here once; the panel 'bloom.hurry' by id (storyStage.ts STAGE_PANELS). Room 1 and the exit say nothing else.
+ * the lead's, held here once; Dot's fern line in room 1 is ONE row in dotLinesData.ts ('say.4-3.fern'); the panel 'bloom.hurry' by id
+ * (storyStage.ts STAGE_PANELS). Nothing else is said.
  * directLevel43.test.ts holds them verbatim.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, PatienceRow, Setting, Spot } from './lay.ts';
 import { FIND_BY_ID } from '../finds.ts';
+import { DOT_LINES } from '../dotLinesData.ts';
+
+/** the level's own line by its dotLinesData id (the lead's words, 12-15: a change is a text edit in that one row) */
+export const LINE_IDS_43 = { fern: 'say.4-3.fern' } as const;
+const line = (id: string): string => {
+  const r = DOT_LINES.find((q) => q[0] === id);
+  if (!r?.[5]) throw new Error(`4-3: no line '${id}' in dotLinesData.ts`);
+  return r[5];
+};
 
 /** Meeca's note on her broad leaf, read word for word as it opens: the find's own page (finds.ts), never retyped */
 const note = (): string => {
@@ -37,7 +48,9 @@ const note = (): string => {
   return t;
 };
 /** the level's words: the note (the find's) and the great bud's (the lead's, 12-15 3:34 PM: Dot explains the shut shrine) */
-export const LINES_43 = { note: note(), shut: "A Heartbloom! And it's sitting right on the shrine door." } as const;
+export const LINES_43 = { note: note(), shut: "A Heartbloom! And it's sitting right on the shrine door.", fern: line(LINE_IDS_43.fern) } as const;
+/** where Dot names the fern in room 1 (x): past the opening seconds, on safe ground, a read before the first frond's stand */
+export const FERN_SAY_X = 620;
 /** the panel after the note (storyStage.ts STAGE_PANELS) */
 export const PANEL_43 = 'bloom.hurry' as const;
 
@@ -122,6 +135,8 @@ function layout(s: Setting): DirectLayout {
       floors: [ground(0, X.edge1, G), ground(X.edge1, X.edge1 + GAP, G + CATCH)],
       climbs: [{ x: X.edge1 + 24, top: G, bottom: G + CATCH }],
       patience: [spot({ id: 'r1', kind: 'frond', x0: X.edge1 - STAND, x1: X.edge1, floor: G, fill: fill('frond'), span: GAP })],
+      // (Matt's rule, the first of everything taught: Dot names the fern, never the trick; the lead's ruling 12-15 4:16 PM)
+      says: [{ x: FERN_SAY_X, text: LINES_43.fern, story: 'Dot' }],
       flags: flags.r1, hearts: hearts(flags.r1),
     },
     {
