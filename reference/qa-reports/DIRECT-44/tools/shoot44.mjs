@@ -119,6 +119,9 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     await page.screenshot({ path: f, type: 'jpeg', quality: 72 });
     console.log('shot', f, JSON.stringify(at), near ? '' : 'NO PROWLER CAME NEAR (40 s)');
     // (after the arrival's still, Dot's tips are skipped as a player may: the later stills show the stage, not her card)
+    // (DIRECT-44, the lead 12-15: Dot's card that waits for a tap is tapped away after the arrival's still, as a reader would, so it
+    //  never sits over a later frame)
+    await page.evaluate(() => { const b = document.querySelector('.dg-bub'); if (b) b.click(); }).catch(() => {});
     if (first) { const skip = page.getByText('Skip tips'); if (await skip.count().catch(() => 0)) await skip.first().click({ timeout: 3000 }).catch(() => {}); await sleep(500); }
     first = false;
   }

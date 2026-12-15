@@ -75,16 +75,18 @@ export const CATCH = { swing: 66, broken: 130 } as const;
 
 /** the lines' lengths (px; ROPE_SPEED 120 px/s). No line longer than L3's (the lead, 12-15 5:29 PM: the time comes as new beats of the
  *  level's own taught pieces, never plain shimmy). A line on a winch stays the horn toy's 450: crossed in one quiet spell (Easy's 5.7 s; at
- *  800 the bots hung at its start with no way on, castBots). The broken line with its chime behind him is short, so the chime on its start
- *  post is in view at its broken end */
+ *  800 the bots hung at its start with no way on, castBots). The second broken line's chime stands on its own start post, behind him at
+ *  its broken end (in a sideways view; upright it is heard, and seen as he passes it) */
 export const LEN = {
   teach: 320, l1: 520, l2: 500, l3: 1300, l4: 600, l5: 600, l6: 700, l7: 1100, l8: 450, l9: 800, l10: 310, l11: 800,
   /** 8 the horn into the swing: a plain line, the winch line, the hanging line, a plain line */
   a1: 500, aw: 450, a2: 700,
-  /** 9 the chime behind: the short broken line, the line he must reach */
-  b1: 160, b2: 700,
-  /** 10 two horns: a plain line, two winch lines in a row, a plain line */
-  c1: 500, cw: 450, c2: 700,
+  /** 9 the chime behind: the broken line (as long as the first: at 160 a held hop flew over it into the gap, castBots), the line he must
+   *  reach */
+  b1: 480, b2: 700,
+  /** 10 two horns: a plain line, a winch line, a short plain line to wait on (off a winch line before its jerk: waiting for the second
+   *  horn on the first winch line, every bot tier was shaken off it, castBots), the second winch line, a plain line */
+  c1: 500, cw: 450, cs: 240, c2: 700,
   l12: 450, l12b: 360, l13: 800, l14: 900,
 } as const;
 /** the longest a line may be (px: the plan's long line, the lead's ruling) */
@@ -141,10 +143,8 @@ function smallDecks(lines: readonly LineRow[], nope: readonly Span[], flags: rea
   return out;
 }
 
-/** the second of two horns in a row: its cycle this many bars after the first's, so a crossing begun as the first falls quiet finds the
- *  second quiet too (the first's quiet starts 2.7 s into its cycle on Normal, 4.2 s on Easy; crossing it and hopping on takes ~4.3 s,
- *  crossing the second 3.75 s: the second's quiet must cover 7.0..10.75 s on Normal and 8.5..12.25 s on Easy, so it lags 2.2..4.3 s on both:
- *  1.1 bars is 3.1 s on Normal, 3.6 s on Easy) */
+/** the second of two horns in a row: its cycle this many bars after the first's, so the two horns sound apart (he waits out each at the
+ *  end of the line before it) */
 export const TWO_HORNS = { lag: 1.1 } as const;
 
 /** the level's lines, lanes and spots on a setting (Easy's broken gaps are shorter: everything past each sits that much nearer) */
@@ -178,12 +178,12 @@ function geometry(setting: Setting) {
   const a2 = at(h3 + GAP.swing, LEN.a2);
   // 9 the chime behind: a soldiers' deck under A2's end (the second broken gap's Easy catch line leads back to it), the short broken line
   //  whose chime stands on its own start post behind him, the gap, the line he must reach
-  const back = deckAt(a2.x1 - DECK_W - 30);
+  const back = deckAt(a2.x1 - DECK_W - 330);
   const b1 = next(a2, LEN.b1, { broken: 'right' });
   const b2 = at(b1.x1 + BROKEN_GAP[setting], LEN.b2);
   const lane4 = { x0: b1.x1 - 100, x1: b2.x0 + 100 };
   // 10 two horns: a plain line, two winch lines in a row, a plain line
-  const c1 = next(b2, LEN.c1), cw1 = next(c1, LEN.cw), cw2 = next(cw1, LEN.cw), c2 = next(cw2, LEN.c2);
+  const c1 = next(b2, LEN.c1), cw1 = next(c1, LEN.cw), cs = next(cw1, LEN.cs), cw2 = next(cs, LEN.cw), c2 = next(cw2, LEN.c2);
   // 11 the master: a winch line, a short plain line (he leaves the winch line before its jerk and waits there for the swing's moment), a
   //  hanging line, a line with the chime on its end post and a lane over the hop, the last line
   const l12 = next(c2, LEN.l12), l12b = next(l12, LEN.l12b);
@@ -199,7 +199,7 @@ function geometry(setting: Setting) {
   const plain = [l3, l4, l5, l6, l7, l9, l11, a1, a2, b2, c1, c2, l12b, l13];
   /** where no small deck goes: the lanes (the wind pushes him on a deck), the swings, the fixed decks */
   const nope: Span[] = [lane1, lane2, lane3, lane4, ...[h1, h2, h3].map((x) => ({ x0: x - SMALL.swing, x1: x + SMALL.swing })), rest, back];
-  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag, plain, nope };
+  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cs, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag, plain, nope };
 }
 
 function layout(setting: Setting): DirectLayout {
@@ -208,7 +208,7 @@ function layout(setting: Setting): DirectLayout {
   const mid = (d: Span) => Math.round((d.x0 + d.x1) / 2);
   const swing = (x: number): LianaRow => ({ x, top: SWING.top, bottom: SWING.bottom, line: true });
   const G = geometry(setting);
-  const { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag } = G;
+  const { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cs, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag } = G;
   const flagOn = (d: Span): Spot => ({ x: d.x0 + SMALL.flagIn, floor: Y.deck });
   const heart = (d: Span): Spot => ({ x: d.x1 - 50, floor: Y.deck });
 
@@ -284,7 +284,7 @@ function layout(setting: Setting): DirectLayout {
       gusts: [{ x0: lane4.x0, x1: lane4.x1, floor: Y.mist, dir: 1, chimes: [b1.x0] }],
     },
     {
-      name: '10 two horns', ...B.twoHorns, ...decks(B.twoHorns), lines: [c1, cw1, cw2, c2],
+      name: '10 two horns', ...B.twoHorns, ...decks(B.twoHorns), lines: [c1, cw1, cs, cw2, c2],
       winches: [{ x: mid(cw1), y: Y.line, ...WINCH }, { x: mid(cw2), y: Y.line, ...WINCH, shift: TWO_HORNS.lag }],
     },
     {
