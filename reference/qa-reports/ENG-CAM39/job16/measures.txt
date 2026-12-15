@@ -1,0 +1,9 @@
+# job 16 on the real page of 3-9 (layout 1, normal; m16.mjs: one frame's canvas calls with their call sites). pupOnScreen: the pup's
+# painting drawn in the world inside the screen; marker: the want's thing's edge marker drawn (edgeMarker.ts drawThingMark); glow: the
+# want glow drawn on screen (readable.ts drawAura from puzzlePlay.ts drawBack). Moments: by the mum (5560, 1070), on the bank (6360, 890),
+# carried by the mum.
+# RED: e0b7ba89a
+[{"shape":"upright","mum":{"pupOnScreen":false,"marker":false,"glow":false},"bank":{"pupOnScreen":true,"marker":false,"glow":false},"carried":{"pupOnScreen":true,"marker":false,"glow":false}},{"shape":"sideways","mum":{"pupOnScreen":false,"marker":false,"glow":false},"bank":{"pupOnScreen":true,"marker":false,"glow":false},"carried":{"pupOnScreen":true,"marker":false,"glow":false}}]
+# GREEN: the code committed with this file
+[{"shape":"upright","mum":{"pupOnScreen":false,"marker":true,"glow":false},"bank":{"pupOnScreen":true,"marker":false,"glow":true},"carried":{"pupOnScreen":true,"marker":false,"glow":false}},{"shape":"sideways","mum":{"pupOnScreen":false,"marker":true,"glow":false},"bank":{"pupOnScreen":true,"marker":false,"glow":true},"carried":{"pupOnScreen":true,"marker":false,"glow":false}}]
+# the pup's drawn size against Pokey's (89 world px tall): lying 26 x 14 = 0.16 -> 52 x 28 = 0.31; carried curl 22 x 16 -> 33 x 24
