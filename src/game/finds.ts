@@ -421,7 +421,7 @@ export const DOT_HINTS: Record<string, string> = {
   w3_keepsake: 'Sleeping Vines: where the glowworms are still awake.',
   w3_book: "Throw the Light: after the pits, rest where it's quiet.",
   w3_snail: 'Footprints in a Circle? Some of those prints are very slow.',
-  w4_note: 'Not in a Hurry. Wait by the big rolled leaf. Pink bells!',
+  w4_note: 'Not in a Hurry. Wait by the rolled leaf. Pink bells!',
   w4_keepsake: 'First Glide. Ride the spray up, leaf open. Way up!',
   w4_book: 'Nests on the Cliff hide more than eggs. Peek everywhere.',
   w4_pocket: 'Above the Mist. I dropped it flying, it could be anywhere!',

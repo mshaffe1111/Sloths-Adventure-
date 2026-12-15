@@ -138,7 +138,7 @@ export const WAYSIDE: Record<number, WorldWay> = {
   4: {
     stages: {
       2: petal('start', 'The leaf is bigger than he is. He holds it over his head and steps off the edge before he can think about it.'),
-      3: dot('start', 'Don\'t look at my tail. It\'s molting season. That\'s a real season. I looked it up.'),
+      3: dot('half', 'Don\'t look at my tail. It\'s molting season. That\'s a real season. I looked it up.'),
       5: dot('start', 'The mist got into the notes. Meeca\'s last one is now mostly weather.'),
       6: pokey('start', 'Dot\'s flying lower than yesterday. I\'m pretending I haven\'t noticed. She\'s pretending I haven\'t.'),
       7: petal('half', 'Dot flies with her bare patch to the wind, so it won\'t show. It shows.'),

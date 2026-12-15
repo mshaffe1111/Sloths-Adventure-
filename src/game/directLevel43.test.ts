@@ -29,7 +29,7 @@ const WORDS = {
   shut: "A Heartbloom! And it's sitting right on the shrine door.",
   panel: [['Pokey', 'Not in a hurry. I can do that.'], ['Dot', 'Pokey, you were BORN for this.']],
   row: ['sprint', 'Not in a Hurry', 'Take your time: the ferns grow for anyone who waits.'],
-  hint: 'Not in a Hurry. Wait by the big rolled leaf. Pink bells!',
+  hint: 'Not in a Hurry. Wait by the rolled leaf. Pink bells!',
 } as const;
 
 test('the registry: 4-3 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it', () => {
