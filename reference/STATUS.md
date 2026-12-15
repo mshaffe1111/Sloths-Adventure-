@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:45 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:55 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -165,3 +165,9 @@ Briefs: reference/handoffs/briefs-1215/.
   tests 86/86 with it, the lead's run); (b) gates/rolled (4) rescueWait.test.ts:16 null rooms: it pins the OLD 4-1's knot-pulley room
   -> ENG-CAM39 job 18 fixes the fixture at its root. 4-1 moves to late afternoon. Lanes briefed: REL-41, ENG-CAM39 (18 then 19),
   ENG-WIND (job 2 traces), ENG-ROUTE (new, plan).
+- 9:55 AM REL-41 title on release-0.10.12 = eb918b9fa (CHECKED: diff vs 7b9eff36f outside reference/ is whatsNew.ts line 25 only); its local
+  batches running on eb918b9fa. ENG-ROUTE checkpoint (a) ACCEPTED (4 causes with file:line; route.ts:295 FALLS only for down towers,
+  CHECKED); RULED: test 42 restated on the game's own deep-fall rules, not dropped. ENG-CAM39 job 18 e4909c3c5 (REPORTED: fixture =
+  first stage with a kit room, 2-8 room 0; plant red; gates running). Job 19 (REPORTED): the wall check's bottom is in since c5018680a
+  (12-05), the w4Runtime todo already passes, 4-3's real-reach todo fails on realReach.ts's move ORDER (first 8 all double-jump at frame
+  10); RULED A (reorder) with no target lost on any reader, todos to plain tests with plants.
