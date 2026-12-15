@@ -166,13 +166,18 @@ function layout(s: Setting): DirectLayout {
       patience: [spot({
         id: 'r4', kind: 'mist', x0: X.edge4 - STAND, x1: X.edge4, floor: U, fill: fill('bud'),
         hides: HIDDEN.map(([x0, x1, y]) => ({ x0, x1, y })),
+        // (one bank over the whole room, ledges and vines in it, so it never gives a ledge away; the view drifts to the way's middle, so the
+        //  whole way fits one upright screen while he stands: ENG-43A's mist row a20a39071)
+        area: { top: U - 220, bottom: U + CATCH + 40, x0: X.edge4 - 200, x1: X.far4 + 150 }, view: { x: (X.edge4 + X.far4) / 2, y: U - 40 },
       })],
       flags: flags.r4, hearts: hearts(flags.r4),
     },
     {
       name: "5 Meeca's note", x0: X.far4, x1: X.padB - 250,
       floors: [ground(X.far4, X.edgeA, U)],
-      patience: [spot({ id: 'r5', kind: 'bud', look: 'leaf', x0: X.leaf[0], x1: X.leaf[1], floor: U, fill: fill('bud'), say: LINES_43.note })],
+      // (Grandma's note: kept silently into the satchel as the leaf opens, its words read once by Dot off the leaf, no bell, no card: ENG-43A's
+      //  find 8f0e4c1f0; the lead's ruling Q4)
+      patience: [spot({ id: 'r5', kind: 'bud', look: 'leaf', x0: X.leaf[0], x1: X.leaf[1], floor: U, fill: fill('bud'), say: LINES_43.note, find: 'w4_note' })],
       panels: [{ id: PANEL_43, x: X.panel, floor: U }],
       flags: flags.r5, hearts: hearts(flags.r5, true),
     },

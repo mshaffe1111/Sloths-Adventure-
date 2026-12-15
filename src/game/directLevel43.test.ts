@@ -61,13 +61,20 @@ test("the words, verbatim: Meeca's note the find's own page, the great bud's lin
   assert.equal(findStage(4, 'note'), 3, "Grandma's note belongs to 4-3");
   assert.equal(findStage(4, 'keepsake'), 2, "World 4's keepsake is 4-2's, never laid here");
   for (const s of SETTINGS) {
+    // (Grandma's note is kept off the leaf as it opens, silently; never also a bell: ENG-43A's find)
+    assert.deepEqual(spots(s).filter((q) => q.find).map((q) => [q.id, q.find]), [['r5', 'w4_note']], `${s}: the note on the leaf`);
+    assert.deepEqual(all(s, 'finds'), [], `${s}: no bell, no keepsake`);
+    // (the mist is one band over the room, every hidden ledge in it, and the view drifts to the way's middle)
+    const m = spots(s).find((q) => q.kind === 'mist')!;
+    assert.ok(m.area && m.view && (m.hides ?? []).every((h) => h.x0 >= (m.area!.x0 ?? 0) && h.x1 <= (m.area!.x1 ?? Infinity) && h.y > m.area!.top && h.y < m.area!.bottom), `${s}: the mist's band`);
+  }
+  for (const s of SETTINGS) {
     // (the two laid lines, each its stage's TEACH line (so Tips shows it, dotGuideHelp.ts helpAllows): Dot names the fern in room 1 and
     //  the mist in room 4, each before its first spot, on its floor, the mist's over 10 s of walking after the fern's)
     assert.deepEqual(all(s, 'says').map((q) => [q.x, q.text, q.story, q.teach]), [[FERN_SAY_X, WORDS.fern, 'Dot', true], [MIST_SAY_X, WORDS.mist, 'Dot', true]], `${s}: the two laid lines`);
     assert.ok(FERN_SAY_X < spots(s)[0].x0 - 200 && FERN_SAY_X > L(s).spawn.x + 300, `${s}: past the opening seconds, before the fern`);
     const mist = spots(s).find((q) => q.kind === 'mist')!;
     assert.ok(MIST_SAY_X < mist.x0 - 200 && MIST_SAY_X > X.face3 && (MIST_SAY_X - FERN_SAY_X) / PHYS.maxRun >= 10, `${s}: the mist's line before its stand, after the bud`);
-    assert.deepEqual(all(s, 'finds').filter((f) => f.id === 'w4_keepsake'), [], `${s}: no keepsake`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_43], `${s}: the one panel`);
     const said = spots(s).filter((q) => q.say).map((q) => [q.id, q.look ?? (q.exit ? 'great' : 'bud'), q.say]);
     assert.deepEqual(said, [['r5', 'leaf', LINES_43.note], ['great', 'great', WORDS.shut]], `${s}: the leaf's note and the great bud's words only`);
