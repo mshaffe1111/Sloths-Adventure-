@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 4:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 4:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -70,9 +70,10 @@ Briefs: reference/handoffs/briefs-1215/.
   1 h 30. Hard stop 6:30 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high, NEW): 4-5 'Together' pieces (climbable net, Dot's knot on a net, hold-open,
-  Dot caught, her scouting, timed trips, the bots), base 6341276d1 (4-2's freeze), t-eng-45a; brief briefs-1215/eng-45a.txt; PLAN by 5:15 PM,
-  with the art list for the lead to paint.
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): PLAN accepted (t-eng-45a 7de65da23, PLAN.md); GO 4:20 PM, order net, knot on a
+  net, Dot caught, hold-open slit, timed trips, scouting; budget to 7:20 PM, hard stop 9:20 PM. Rulings: p.climbing + netId; netBot.ts +
+  one firsttimer hook; Dot never struck (she ducks back from a rock, flaps back in a gust). Art: the lead paints the net set tonight
+  (taut tile 256x256 ~32 px cells, rope strip, peg, slack bundle, torn holes x3, slit closed/held); character frames after its (b) still.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
@@ -93,7 +94,7 @@ Briefs: reference/handoffs/briefs-1215/.
   exact list of W3-4 laid climbs (stricter), or the row becomes 'ascent' if 4-3 is a climb.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
-- The lead carries: 3-8's dark shrine at its exit; 4-3's open-bud re-paints; 4-4's paintings.
+- The lead carries: 4-5's net set painting (tonight, HF; ~$6 above the reserve); World 4's thin shelf painting; 3-8's dark shrine at its exit.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 0. New 12-14 night: ENG-ROUTE (plan only, xhigh, briefs-1214/eng-route.txt incl. item 5: the time model reads laid levels HIGH) when a
@@ -331,3 +332,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 4:01 PM ENG-CAM39 JOB 25 ACCEPTED (lead's accept.ts: "accept: PASS ENG-CAM39 engine head b82a7ba44: touched job25/touched-b82a7ba44.txt (4 files, # tests 19 # pass 19 # fail 0); lock job25/lock-b82a7ba44.txt (lock: 102/102 stages unchanged)"); session archived. The freed slot -> NEW lane ENG-45A (4-5's pieces, plan first; base 6341276d1 so it joins the release line without squash conflicts).
 - 4:03 PM BAD NEWS for 4-2's timing, CHECKED by REL-42's log: on the freeze 6341276d1 the rolled short units go RED 1 (tools/difficulty/coveragecheck.test.ts:71 pins the OLD 4-2's 'zone:wind'; the hand-made 4-2's first unpriced piece is 'move:draft'); the candidate run will go red on that shard. RULED (A): REL-42 rewrites the test to find its subject by property (plants: a priced piece, an accepted stage), freeze 2 = that file only, pushed without [skip ci] -> a new candidate (~1 h 30). 4-2 ready for "push" moves to ~6:30-7 PM. Prevention: DIRECT-43 runs every test file naming '4-3' or 'Waterfall Steps'. ENG-WIND: 4-3's last 3 rescues are the bots (stillPlan never takes a spot just behind him; no climb-back by a trunk whose top meets the way ahead) -> job 8b after job 8's accept. ENG-44A (4) = B: the chime line only where a gust crosses the soldiers' lines ("Hold tight!" is line advice; 4-2's gusts are tailwinds); shipped stages unchanged.
 - 4:03 PM ENG-WIND job 8 head 9ae9d8889 REJECTED by its own step 4 (REPORTED): 109 of 594 leaf-stage rows worse (4-6 expert 366 -> 1016 s), stillRow red: the route's slant over a bud's lift read as a let-down. Gate added (off the way only past 120 px); re-running rows + 4-3; a follow-up commit only if clean. Its own check caught it before mine: the row step works.
+- 4:08 PM ENG-45A plan READ and GO (see Lanes).
