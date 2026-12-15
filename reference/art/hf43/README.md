@@ -13,3 +13,10 @@ NOT KEPT, RE-TAKEN as image edits of the kept closed pieces (spec-43e.json, so o
 - every bud-open take: its broad centre is a shiny gold DISC that reads as a coin to a child; the edit asks for a soft pollen centre.
 - every great-open take: painted as a badge (a dark circle or blob behind it); cutting the blob away left ring fragments (tried twice).
 Until those land, ENG-43A wires the six kept pieces and leaves the open bud and the open great bud as NOT ready.
+
+## The open buds (re-taken 12-15 as image edits, spec-43e; kept 1:58 PM)
+- bud-open.webp = bud-open-s11: a pink bloom with a soft matte pollen centre on the SAME leaves as bud-closed (no coin).
+- great-open.webp = great-open-s11: the great bud bloomed, a soft golden heart in its centre.
+Both cut by cut43e.py at their closed cut's scale, so closed and open line up on the pad for a cross-fade. sizes.json has both.
+All eight 4-3 pieces are now painted.
+

@@ -72,5 +72,27 @@
   ],
   "world": null,
   "note": "opaque; its keepsake CARD (534x450, like items/ribbon.webp): the same knotted half ribbon on the items' parchment (fitted to items/ribbon.webp and items/petal.webp)"
+ },
+ "bud-open": {
+  "file": [
+   192,
+   167
+  ],
+  "world": [
+   96,
+   84
+  ],
+  "note": "keyed; the small bud OPEN: a pink bloom with a soft matte pollen centre on the SAME leaves as bud-closed, cut at bud-closed's scale so the two line up on the pad (cross-fade closed -> open). Not kept: s23 (alternate), s37; take bud-open-s11 (spec-43e)"
+ },
+ "great-open": {
+  "file": [
+   358,
+   354
+  ],
+  "world": [
+   179,
+   177
+  ],
+  "note": "keyed; the great bud OPEN at the exit: the same bud bloomed, a soft golden heart in its centre; cut at great-closed's scale so they line up (cross-fade); the shrine opens with it. Not kept: s23 (a stray petal), s37 (busy); take great-open-s11 (spec-43e)"
  }
 }

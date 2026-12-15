@@ -210,6 +210,7 @@ Balance before: ~$21.05 (ESTIMATED).
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
 | 11:56 AM | sandbox 6b217120382910e4f0251f35 (rtx-pro-6000, ostris/aitoolkit, --forward-hf-token, limit 40 min): spec-43a 24 takes (done ~12:13 PM); cut in the sandbox (cut43.py); kept takes brought back by cat; TERMINATED ~12:25 PM (~29 min: two restarts of this session held the terminate ~10 min) | the lead (Matt 12-12 11:42 PM: art is the lead's call) | ~$1.33 (ESTIMATED from ~29 min at ~$2.75/hour; not read from the bill) | 6 pieces in reference/art/hf43/cut/ (README there): the bud closed, its stalk, the great bud closed, the leaf rolled and open, the knotted ribbon (pickup + card). The open bud (a coin-like gold disc) and the open great bud (a badge) were not kept: re-taken by spec-43e |
-| 1:18 PM | sandbox 6b218767382910e4f0253c3c (limit 55 min): spec-44a + spec-43e; at 1:35 PM still waiting for hardware (no GPU free) | the lead | pending | pending |
+| 1:18-1:41 PM | sandbox 6b218767 (rtx-pro-6000) never got a GPU (20 min SCHEDULING), terminated unstarted; a100-large 6b218964 the same, terminated unstarted | the lead | $0 expected (never ran; not read from the bill) | nothing |
+| 1:41-1:58 PM | sandbox 6b21898a382910e4f0253de5 (h200, ostris/aitoolkit, --forward-hf-token, limit 55 min): spec-44a 27 takes (370 s), spec-43e 6 edits, spec-44b 6 re-takes (the rope's foot, the deck); cut, finished and brought back by cat; TERMINATED 1:58 PM (~17 min) | the lead | ~$1.45 (ESTIMATED from ~17 min at ~$5/hour for an h200; not read from the bill) | 4-4: 12 pieces in reference/art/hf44/cut/ (README there); 4-3: bud-open + great-open (all 8 of 4-3's pieces painted) |
 Balance after the first: ~$19.72 (ESTIMATED; ~$10 stays in reserve). Logged 1:35 PM.
-
+Balance after the second: ~$18.27 (ESTIMATED; ~$10 stays in reserve). Logged 1:58 PM.

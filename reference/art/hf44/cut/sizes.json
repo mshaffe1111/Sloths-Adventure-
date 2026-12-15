@@ -1,0 +1,143 @@
+{
+ "rope-taut": {
+  "file": [
+   278,
+   32
+  ],
+  "world": [
+   139,
+   16
+  ],
+  "kind": "tile",
+  "note": "the soldiers' TAUT line: tiles across (seamless by a cross-fade of its ends), drawn along the sag; 16 world thick with its outline; take rope-taut-s37"
+ },
+ "post": {
+  "file": [
+   122,
+   400
+  ],
+  "world": [
+   61,
+   200
+  ],
+  "kind": "keyed",
+  "note": "the soldiers' line post (squared timber, iron bands, the line wound round its cleat); its foot fades into the mist; 61 x 200 world (the shaft ~40, the cleat and rope wider); take post-s37"
+ },
+ "peg": {
+  "file": [
+   55,
+   64
+  ],
+  "world": [
+   28,
+   32
+  ],
+  "kind": "keyed",
+  "note": "iron peg with a ring in a chunk of rock: a line's end on a cliff face; take peg-s23"
+ },
+ "pulley": {
+  "file": [
+   58,
+   128
+  ],
+  "world": [
+   29,
+   64
+  ],
+  "kind": "keyed",
+  "note": "pulley block with its hook, a rope over its wheel: the top of every hanging line and the hung deck's hangers; take pulley-s37"
+ },
+ "rope-hang": {
+  "file": [
+   32,
+   266
+  ],
+  "world": [
+   16,
+   133
+  ],
+  "kind": "tile",
+  "note": "the HANGING line: tiles DOWN (seamless), 16 world wide; take rope-hang-s37"
+ },
+ "rope-knot": {
+  "file": [
+   95,
+   92
+  ],
+  "world": [
+   48,
+   46
+  ],
+  "kind": "keyed",
+  "note": "the hanging line's FOOT: a stopper knot and a short tassel (NO hand-loop: every loop take read as a noose; the lead's call). Its top ~9 world px overlaps the hanging tile's foot; he holds the rope above the knot; from spec-44b rope-knot-s11, trimmed and faded at the tassel"
+ },
+ "rope-frayed": {
+  "file": [
+   128,
+   36
+  ],
+  "world": [
+   64,
+   18
+  ],
+  "kind": "keyed",
+  "note": "the broken line's frayed end, lying level, the rope from the left; take rope-frayed-s37"
+ },
+ "deck": {
+  "file": [
+   480,
+   46
+  ],
+  "world": [
+   240,
+   23
+  ],
+  "kind": "keyed",
+  "note": "the hung platform: planks lashed with rope, seen from the side; the walk top is its top edge; 240 x 23 world (plan 240 x 30); hangers use rope-hang + pulley; from spec-44b deck2-s23 (the first deck takes were purple)"
+ },
+ "storm-sky": {
+  "file": [
+   2048,
+   1152
+  ],
+  "world": null,
+  "kind": "opaque",
+  "note": "the storm sky over the mist cascades: backdrop; its lower half pushed back into the mist (the takes drew cliff tops that read as ground under the lines; final44.py); take storm-sky-s11"
+ },
+ "bolt-1": {
+  "file": [
+   256,
+   807
+  ],
+  "world": [
+   128,
+   404
+  ],
+  "kind": "keyed",
+  "note": "lightning bolt shape 1, keyed from black (alpha by brightness); its foot fades out (the takes drew twigs there; cut by final44.py); far back, a brief flash; ~128 x 400 world as cut: scale up to the plan's ~180 x 700 if wanted (soft edges allow it); take bolt-s11"
+ },
+ "bolt-2": {
+  "file": [
+   256,
+   814
+  ],
+  "world": [
+   128,
+   407
+  ],
+  "kind": "keyed",
+  "note": "lightning bolt shape 2, as bolt-1; take bolt-s23"
+ },
+ "bolt-3": {
+  "file": [
+   256,
+   624
+  ],
+  "world": [
+   128,
+   312
+  ],
+  "kind": "keyed",
+  "note": "lightning bolt shape 3 (a side branch up top), as bolt-1; take bolt-s37"
+ }
+}
