@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -490,3 +490,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   drawcheck all 48/48 PASS; drawcheck 3-9 PASS; castBots 3-9 s1-40 360/360, 0 rescues, 0 under 120, row for row identical to freeze 2;
   2-1 + 2-7 216/216 identical; validate+world1 41/50, the known 9; BASE_PATH build + chunkcheck PASS; build:store PASS. Running: clipcheck,
   sayspage, registrycheck, lock, then the test link smoke + job 16's page measures.
+- 11:46 PM ENG-CAM39 JOB 17 pictures LOOKED (4 sheets, t-eng-cam41 8ac969bac) + code READ (cameraFollow.ts REST_LAND {into 200, over 130,
+  under 40, still 30, frame 100}}, restLandingBox, restFrame; engine.ts camLandRest, not on tower stages): upright the landing comes on
+  screen (fence door -78 -> 73, door 3 32 -> 90, 2-2 -11 -> 46), Pokey ~65% size at the 1.54x frame (GIANT_FRAME.max cap); sideways the
+  fence door 95 -> 161; turning away eases back over 1.5 s. 1.54x KEPT. SENT BACK for one change: a 0.4 s dwell before the at-rest look
+  (a short stop at an edge must not pump the zoom), with a test (0.25 s stop: zoom moves < 0.01; 1 s stop frames as now). Then gates.
