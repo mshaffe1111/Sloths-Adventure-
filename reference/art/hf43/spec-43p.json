@@ -1,0 +1,65 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ]
+ },
+ "items": [
+  {
+   "name": "pad-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen from the side and only slightly above, rich deep colour, clean dark outline, painterly detail, one giant round flat plant leaf pad held perfectly level, like a broad lily leaf but growing high on a plant, its flat walkable top seen as a wide shallow oval, a thick rim curled a little upward all round, pale veins radiating from its centre, fresh mid green with a lighter sunlit top and a darker green underside, a short stub of thick green stem under its centre, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "three-quarter view, isometric, seen from straight above, top-down, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, pond, ripples, reflection, flower, bud, petals, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one, purple, violet"
+  },
+  {
+   "name": "pad-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen from the side and only slightly above, rich deep colour, clean dark outline, painterly detail, one giant round flat plant leaf pad held perfectly level, like a broad lily leaf but growing high on a plant, its flat walkable top seen as a wide shallow oval, a thick rim curled a little upward all round, pale veins radiating from its centre, fresh mid green with a lighter sunlit top and a darker green underside, a short stub of thick green stem under its centre, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "three-quarter view, isometric, seen from straight above, top-down, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, pond, ripples, reflection, flower, bud, petals, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one, purple, violet"
+  },
+  {
+   "name": "pad-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen from the side and only slightly above, rich deep colour, clean dark outline, painterly detail, one giant round flat plant leaf pad held perfectly level, like a broad lily leaf but growing high on a plant, its flat walkable top seen as a wide shallow oval, a thick rim curled a little upward all round, pale veins radiating from its centre, fresh mid green with a lighter sunlit top and a darker green underside, a short stub of thick green stem under its centre, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "three-quarter view, isometric, seen from straight above, top-down, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, pond, ripples, reflection, flower, bud, petals, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one, purple, violet"
+  },
+  {
+   "name": "padb-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen from the side and only slightly above, rich deep colour, clean dark outline, painterly detail, one wide flat cushion of three broad round green leaves overlapping and splayed level like a saucer, a sturdy platform a small animal could stand on, its flat top seen as a wide shallow oval, softly curled leaf edges, pale veins, fresh mid green with a lighter sunlit top and a darker green underside, a short stub of thick green stem under its centre, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "three-quarter view, isometric, seen from straight above, top-down, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, pond, ripples, reflection, flower, bud, petals, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one, purple, violet"
+  },
+  {
+   "name": "padb-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen from the side and only slightly above, rich deep colour, clean dark outline, painterly detail, one wide flat cushion of three broad round green leaves overlapping and splayed level like a saucer, a sturdy platform a small animal could stand on, its flat top seen as a wide shallow oval, softly curled leaf edges, pale veins, fresh mid green with a lighter sunlit top and a darker green underside, a short stub of thick green stem under its centre, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "three-quarter view, isometric, seen from straight above, top-down, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, pond, ripples, reflection, flower, bud, petals, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one, purple, violet"
+  },
+  {
+   "name": "padb-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen from the side and only slightly above, rich deep colour, clean dark outline, painterly detail, one wide flat cushion of three broad round green leaves overlapping and splayed level like a saucer, a sturdy platform a small animal could stand on, its flat top seen as a wide shallow oval, softly curled leaf edges, pale veins, fresh mid green with a lighter sunlit top and a darker green underside, a short stub of thick green stem under its centre, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1536,
+   "h": 384,
+   "lora": "style",
+   "neg": "three-quarter view, isometric, seen from straight above, top-down, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, pond, ripples, reflection, flower, bud, petals, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one, purple, violet"
+  }
+ ]
+}

@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 2:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 2:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -59,7 +59,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
-- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2) from main a8cc5b746; M1's diff list first (the lead's word).
+- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2). M1 = 355911025 (squash of 5678caf35 onto main a8cc5b746) ACCEPTED;
+  registrycheck PASS (ca056ad66); w4Runtime hint plants RED, baselines green (b04aecc22). Next: lock, counts, What's New (the lead approves the words).
 - DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): DONE 1:51 PM, final 5678caf35 ($64.81); idle, answers REL-42's questions.
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): jobs 3, 4, 5 ACCEPTED (3: accept PASS 422016f6c, 57 files 624/625; 4 and 5 by
   reading: 5 = 22026f463, skills.ts lastStageBefore, no literal stage). Job 6, 4-6's pacing (plan first by 2:45 PM: stage, bots or time
@@ -74,7 +75,9 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine, high): 4-4's pieces on t-eng-44a; P1-P5 green with plants (toys 4-70..4-74);
   route option A (16772b722) kept; bots 18/18 per toy on seeds 1-2, seeds 1-12 sweep running; owes the Dot "gasp tilted"; P4's deck
   hangers are a code stand-in until the painting; hard stop 5:40 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art GO (sent ~1:40 PM).
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art, all 8 paintings wired (3ad6c3163); small bud BUD_IN beside him, great bud
+  over the shrine door while shut (both accepted pending its stills); report ~3:15 PM. Next job: the painted bud PAD (the lead paints spec-43p now;
+  pad 140-150 x 24-30 world, walk line ~12 px down, lifts only).
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: 3-8's dark shrine at its exit; 4-3's open-bud re-paints; 4-4's paintings.
@@ -290,3 +293,4 @@ Briefs: reference/handoffs/briefs-1215/.
   STARTED. ENG-CAM39 'job 23' = job 19 (stale todo text) -> job 24. HF h200: 4-4's 12 + 4-3's 2 open buds kept (3e4dc3321), sandbox
   terminated 1:58 PM; ENG-44A and ENG-43A told to wire them.
 - 2:10 PM ENG-44A (d) ART WIRED accepted as described; proof is (e). Rulings: post feet vs mist band is a PIECE default (band top = post foot; a level's mist top is clamped to it; art-green assertion, RED first). Upright cliff tops: no code change; ENG-44A sends the worst upright still, the lead decides any re-blend of storm-sky (final44.py). Matt's 0.10.12 APK download sits at 100% in the Claude app's in-app browser: the file is CHECKED whole here and is the same size as the last seven he installed (~193 MB); told him to open it in Chrome itself and tap Keep / Download anyway (cause on his phone NOT checked).
+- 2:22 PM Lane look (branches opened): ENG-44A 19efbf31b mist clamp done RED->green (MIST_SINK 24; 4-73 Easy catch line now in the band: it checks in stills); ENG-WIND job 6 step 2 two commits 6fae6bce3 + db2960184, RED/GREEN/plants, touched+lock+bot rows running, accept ~3:45 PM; ENG-CAM39 job 24 working (no push yet); ENG-ROUTE waiting on 3-1's base check, 142 files 511/0 so far; REL-42 as above. CI: main's Publish run 49619867974 for 4-1 is starved by lane Candidate runs (candidate.yml runs on every t-* push, ~31 jobs each): every lane told [skip ci] on every push; no run cancelled. The lead paints 4-3's bud pad (spec-43p, 6 takes, h200 sandbox 6b219308382910e4f02547ca).
