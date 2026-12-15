@@ -55,7 +55,9 @@ export function ropeDip(r: Pick<Rope, 'x0' | 'x1'>, x: number, at: number, amt: 
 
 /** where the rope is drawn at x: its sag (rope.ts) and the give under him */
 export function ropeDrawY(r: Rope, x: number, dip?: RopeLoad): number {
-  return ropeYAt(r, x) + (dip && dip.id === r.id ? ropeDip(r, x, dip.x, dip.amt) : 0);
+  // (a line a winch is jerking sags along its length, most at the middle: Rope.jerk, pieces/winchPiece.ts)
+  const jerk = r.jerk ? r.jerk * 4 * ((x - r.x0) / Math.max(1, r.x1 - r.x0)) * (1 - (x - r.x0) / Math.max(1, r.x1 - r.x0)) : 0;
+  return ropeYAt(r, x) + jerk + (dip && dip.id === r.id ? ropeDip(r, x, dip.x, dip.amt) : 0);
 }
 
 /** Pokey's weight on a rope: which rope, where his hands are, how much of his weight it has taken (eases in as he grabs, out as he lets go) */

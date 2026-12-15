@@ -6228,6 +6228,8 @@ export class GameEngine {
         // (from beside a post, over the ledge it stands on, counts: a jump straight up next to the post catches the rope's end, and he
         // is slid onto it. Play-testers jumped up beside the post and missed, by a body's width)
         if (p.x < r.x0 - ROPE_GRAB || p.x > r.x1 + ROPE_GRAB) continue;
+        // (a line a winch is jerking cannot be caught: pieces/winchPiece.ts, Rope.jerk)
+        if (r.jerk) continue;
         const ry = ropeYAt(r, p.x);
         // his hands are on the rope: rising through it, or falling past it with Up held. A rope over a gap (`required`) that he jumped
         // for from its own ledge is caught falling too: a flick a little early tops out short of the rope's end, and on the way down his
@@ -6266,6 +6268,15 @@ export class GameEngine {
     }
 
     // hanging
+    // (the line he hangs from jerks under a winch: he is shaken off, straight down, pieces/winchPiece.ts)
+    if (rope.jerk) {
+      p.hanging = false;
+      this.ropeCooldown = 0.6;
+      p.vx = 0;
+      p.vy = 60;
+      p.jumpsLeft = 1;
+      return false;
+    }
     this.ropeGrace = Math.max(0, this.ropeGrace - dt);
     if (this.ropeGrace > 0) inp.jumpPressed = false;
     const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);

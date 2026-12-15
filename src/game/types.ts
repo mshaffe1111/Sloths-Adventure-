@@ -537,6 +537,9 @@ export interface Rope {
    *  roof creeps at ROOT_SPEED (85, Matt's B 'slower and tense', R-165.452). The hand-over-hand cycle is paced by distance (heroRope.ts),
    *  so it slows with it */
   speed?: number;
+  /** a winch is working it NOW (pieces/winchPiece.ts, 4-4): its drawn sag at the middle (px). While it is over 0 the rope shakes off whoever
+   *  hangs from it and cannot be caught (engine.ts updateRope); 0 or unset, a rope as any other */
+  jerk?: number;
 }
 
 export interface Collectible {

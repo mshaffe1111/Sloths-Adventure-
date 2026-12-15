@@ -24,7 +24,8 @@ import { checkBeatScript, type BeatScript } from '../beatScript.ts';
 import { beatWriterFaults } from '../footBeat.ts';
 import { capPlatform, dripPod, layBar, lianaVine, type CapRow, type DripRow, type LianaRow } from '../barRows.ts';
 import type { ListeningLedge } from '../phrase.ts';
-import type { TempoSpec } from '../tempo.ts';
+import { tempoBar, type TempoSpec } from '../tempo.ts';
+import type { Winch } from '../pieces/winchPiece.ts';
 import type { PodColumn } from '../podfall.ts';
 import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts';
 import { backdropFaults, type Backdrop } from '../backdrop.ts';
@@ -102,6 +103,29 @@ export interface Climb { x: number; top: number; bottom: number }
 export interface LineRow { x0: number; x1: number; y: number; foot?: number }
 /** a taut line's numbers: its posts show this far down under it when it names no foot (px, 2.2 Pokey), and it is at least this long */
 export const LINE = { post: 200, min: 120 } as const;
+/**
+ * A WINCH ON A LINE (World 4, 4-4; ENG-44A P2, pieces/winchPiece.ts): the soldiers work the line through (`x`, `y`): a point on one of the
+ * level's taut lines (LineRow) on a clock HELD TO THE BAR (the layout's tempo is needed): every `every` bars (a whole number), `warn` s of
+ * the horn first (doubled on Easy: the horn warns twice as long), then `jerk` s of the line jerking and sagging (whoever hangs from it is
+ * shaken off, and it cannot be caught), then calm; `shift` bars into the cycle at the stage's start. Checked (winchFaults)
+ */
+export interface WinchRow { x: number; y: number; every: number; warn: number; jerk: number; shift?: number }
+/** a winch's numbers: its jerk is at least this long (s), and a quiet spell this long (s) is left in every cycle, on both settings */
+export const WINCH_ROW = { jerkMin: 0.5, quiet: 1 } as const;
+/** a laid winch's faults on its setting (none: it may be played): on a line, on the bar in whole bars, a warn of a second at the least,
+ *  a jerk, and a quiet spell left in the cycle */
+export function winchFaults(w: WinchRow & { beat: string }, lines: ReadonlyArray<{ x0: number; x1: number; y: number }>, tempo: TempoSpec | undefined, easy: boolean): string[] {
+  const out: string[] = [];
+  const at = `winch in beat '${w.beat}' at (${w.x}, ${w.y})`;
+  if (!lines.some((l) => w.x >= l.x0 && w.x <= l.x1 && Math.abs(l.y - w.y) < 1)) out.push(`${at} is on no taut line`);
+  if (!tempo) { out.push(`${at}: a winch is held to the bar, and the level names no tempo`); return out; }
+  if (!(Number.isInteger(w.every) && w.every >= 1)) out.push(`${at}: its cycle (${w.every} bars) is not a whole number of bars`);
+  if (!(w.warn >= 1)) out.push(`${at}: its horn warns ${w.warn} s, under 1 s`);
+  if (!(w.jerk >= WINCH_ROW.jerkMin)) out.push(`${at}: its jerk (${w.jerk} s) is under ${WINCH_ROW.jerkMin} s`);
+  const period = w.every * tempoBar(tempo, easy), warn = w.warn * (easy ? 2 : 1);
+  if (!(period - warn - w.jerk >= WINCH_ROW.quiet)) out.push(`${at}: no quiet spell on ${easy ? 'Easy' : 'Normal'} (cycle ${period.toFixed(2)} s, warn ${warn} s, jerk ${w.jerk} s)`);
+  return out;
+}
 /** a laid taut line's faults (none: it may be played): long enough, inside the world, its foot under it */
 export function lineFaults(rows: ReadonlyArray<LineRow & { beat: string }>, world: { width: number; height: number }): string[] {
   const out: string[] = [];
@@ -201,6 +225,8 @@ export interface Beat {
   /** SOLDIERS' TAUT LINES (LineRow, ENG-44A P1): the ropes he hangs from and shimmies along over the white. A hanging line he swings on
    *  is a liana with `line` (Beat.lianas, on the bar) */
   lines?: LineRow[];
+  /** WINCHES on the level's taut lines (WinchRow, ENG-44A P2): the horn, then the line jerks and sags */
+  winches?: WinchRow[];
   /** roof-rail hunters, each on its rail (RailRow) */
   rails?: RailRow[];
   /** a painted BACKDROP stood in the world behind everything he touches (backdrop.ts): its kind (the 'grotto', the fall home's tall shaft),
@@ -431,6 +457,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
   const lineRows: Array<LineRow & { beat: string }> = [];
+  const winchRows: Array<WinchRow & { beat: string }> = [];
   const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
   const letDowns: Array<NonNullable<GeneratedStage['letDowns']>[number] & { bi: number }> = [], flagBeat: Array<{ x: number; y: number; bi: number }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
@@ -453,6 +480,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       ropes.push({ id: ropes.length + 1, x0: l.x0, x1: l.x1, y: l.y, g0: foot, g1: foot, required: true, look: 'line' });
       lineRows.push({ ...l, beat: b.name });
     }
+    for (const w of b.winches ?? []) winchRows.push({ ...w, beat: b.name });
     for (const d of b.letDowns ?? []) {
       const R = (b.roots ?? []).find((r) => d.knot > r.x0 && d.knot < r.x1);
       if (!R) throw new Error(`direct level ${config.id}: let-down root in beat '${b.name}': its knot (x ${d.knot}) is on no root of the beat`);
@@ -696,6 +724,14 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (the soldiers' taut lines: long enough, in the world, lineFaults)
   const badTaut = lineFaults(lineRows, { width: L.width, height: L.height });
   if (badTaut.length) throw new Error(`direct level ${config.id}: ${badTaut.join('; ')}`);
+  // (the winches: on a taut line, held to the bar, a horn and a quiet spell on this setting, winchFaults)
+  const badWinch = winchRows.flatMap((w) => winchFaults(w, lineRows, L.tempo, easy));
+  if (badWinch.length) throw new Error(`direct level ${config.id}: ${badWinch.join('; ')}`);
+  const winches: Winch[] = winchRows.map((w) => {
+    const bar = tempoBar(L.tempo!, easy);
+    const rope = ropes.find((r) => r.look === 'line' && w.x >= r.x0 && w.x <= r.x1 && Math.abs(r.y - w.y) < 1)!;
+    return { rope: rope.id, period: w.every * bar, warn: w.warn * (easy ? 2 : 1), jerk: w.jerk, offset: (w.shift ?? 0) * bar };
+  });
   // (the gusts: each shown first by its chimes, on a floor, with a warn and a quiet spell, gustFaults)
   const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms).map((f) => `gust in beat '${g.beat}': ${f}`));
   if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);
@@ -771,7 +807,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
