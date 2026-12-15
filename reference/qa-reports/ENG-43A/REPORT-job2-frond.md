@@ -24,7 +24,7 @@ carry 4-3's pieces.
 | plant: the frond never unrolls (patience.ts) | `not ok 1 ...` `error: 'the rest of the wait unrolled it'` | frond-redgreen.txt |
 | generality | `generality check: 103 engine files ..., 26 literals, 26 known` `PASS` | frond-redgreen.txt |
 | touched set (89 files, 3 chunks run two at a time, each appended when green) | `# tests 246 # pass 246 # fail 0`, `# tests 275 # pass 275 # fail 0`, `# tests 313 # pass 312 # fail 0` (1 todo), each EXIT 0; 89 `# file` lines | touched-ac8e3fde7.txt |
-| lock vs ae51d398c's own record | PENDING | lock-head-ac8e3fde7.txt |
+| lock vs ae51d398c's own record (one run on ac8e3fde7, --check lock-base-ae51d398c.json) | `lock: 102/102 stages unchanged` EXIT 0: a toy moves no stage | lock-head-ac8e3fde7.txt |
 
 ## Found, not mine
 - None new. Job 1's chunk 5 named four inherited reds in tools/validate/validate.test.ts; that file is not in this job's touched list.
