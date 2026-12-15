@@ -4,7 +4,7 @@
 every local check below is run on it (or on freeze 1, which differs from it only in one tools test). ONE item is open by the lead's ruling (b):
 4-2's warm-air line must reach Dot's card. DIRECT-42 fixes the level data (`teach: true` on the warm row; and traces why Easy missed it);
 REL-42 merges that head by hash = FREEZE 3, pushes it without [skip ci] (nothing is running on the branch now), and runs on it: the rolled
-short units, directLevel42, w4Runtime, dotLines, playerText, dotTips, and the four page plays on `tools/pagebot42.mjs` (every card tapped
+short units, directLevel42, w4Runtime, dotLines, playerText, dotTips, and the four page plays on `reference/qa-reports/REL-42/tools/pagebot42.mjs` (every card tapped
 after its read time; the page's own matchMedia): the warm line must show on the card in each Normal play (its x and frame named). Then the
 lead plays the built page to the shrine and, on Matt's word "push", opens the PR `release-0.10.13` -> `main` with `PR-BODY.md` (not a draft).
 
@@ -94,6 +94,10 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
   short one with its buttons on screen (ENG-CARD's probe: 293-339). Players never saw it. The harness is fixed (pagebot42.mjs keeps the
   page's own matchMedia and puts it back after the import with only pointer:coarse forced); `found-card/` is kept as the record of the
   artifact, not a finding. My page plays on freeze 1 and REL-41's ran with the broken media queries (layout only: the bot plays the engine).
+- **With Dot's cards tapped after their read time (pagebot42, freeze 2: adult Normal upright and sideways), the gust line "Gusts blow on a
+  beat. Watch the leaves." did NOT show** (all four untapped plays on freeze 1 showed it, x 4808-7858), and the story line way.4-2 did (x
+  14123-14206); "Slide your thumb up to climb." also missing upright. A player who taps her cards may miss the first gust's line: NOT traced;
+  re-read on freeze 3's plays and named to the lead (`logs/pagebot42-*.txt`).
 - **4-6 re-laid by the glide move; its bot rows are read again when ENG-WIND job 6 lands** (the lead). castBots s1-12 beside main: shrine
   51 -> 47, out of time 57 -> 61 (its 1200 s cap), rescues 429 -> 370, lives 21 -> 16. Shrine -> out of time on the candidate: child Easy s3
   (the mist still spot x 2344, the way on 830 up; fall-backs x 2592, 810), s8 (the pinwheel-lift puzzle x 2230, way on 860 up; fall-backs x
