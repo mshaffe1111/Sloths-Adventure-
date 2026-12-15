@@ -8,8 +8,8 @@ import { GLIDE, glideLift, glideStep, newGlide } from './glide.ts';
 import { ventLift, type Zone } from './zones.ts';
 
 const levels = generateAllLevels();
-/** the same stage, judged as if the glide could not be relied on yet (the rules of stage 4-6) */
-const withoutGlide = (s: ReturnType<typeof generateStage>) => validateStage({ ...s, config: { ...s.config, worldIndex: 4, miniIndex: 6 } });
+/** the same stage, judged as if the glide could not be relied on yet (the rules of stage 4-1: the leaf is required from 4-2, DIRECT-42) */
+const withoutGlide = (s: ReturnType<typeof generateStage>) => validateStage({ ...s, config: { ...s.config, worldIndex: 4, miniIndex: 1 } });
 
 test('the leaf carries a falling jump much further than a double jump', () => {
   // off a ledge into a drop, a plain jump with the leaf beats a double jump by far; on the level, a double jump with the leaf does

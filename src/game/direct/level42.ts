@@ -1,28 +1,32 @@
 /**
  * 4-2 "First Glide" (The Falls; World 4's second stage; the lead's mix, reference/design/v2/w4-mix.md "4-2 The Falls", Matt's pick): the
  * whole level, hand-made. One idea: "the one where you walk past the gaps you can't cross, a feather shows you how, and then every gap you
- * walked past is a way across". A loop (DirectLayout.flagsMet: the flags carry the order he meets them in):
+ * walked past is a way across". Three passes, a loop (DirectLayout.flagsMet: the flags carry the order he meets them in):
  *
- *   1 the low path   east along the foot of the sky-tall falls, under the high path and its three gaps (too wide for any jump); the
- *                    kit's own leaf lesson on screen long before the first gap
- *   2 the feather    as he nears the first moss hollow a feather lets go ahead of him and drifts down across it onto the far side; Dot:
- *                    "I've got you."; the step-off, the leaf's first time; 'falls.feather' where the feather lies, he beside it, and
- *                    'falls.sovereign' on, a fall behind
- *   3 the hollows    a wider one, then a real gap, each over soft moss with a vine back up (never a life)
- *   4 the first gust a tailwind on flat moss, its chime swinging first; no gap
- *   5 the vine up    the low road ends at rock; a vine up to the high path, where a plain rock fence stands at the first gap's lip
- *   6 the way back   west along the high path: every gap he walked under is now a door; Dot flies the first one ahead of him, once, from
- *                    the fence (the launch); a miss lands soft on the low road and goes round by the vine
- *   7 the spray      (optional, the grown-up's route) at the high path's west end a fall lands in a moss basin; spray off its foot lifts a
- *                    held leaf to the highest ledge: World 4's keepsake, half a pink ribbon; a vine back out of the basin
- *   8 the top        a vine up to the top of the falls, and east along it over more doors to the last gap and the exit
+ *   1 THE LOW ROAD (east)  along the foot of the sky-tall falls, under the high path and its doors (too wide for any jump). The kit's own
+ *                          leaf lesson; a feather lets go ahead of him and drifts across the first moss hollow (Dot: "I've got you."); the
+ *                          step-off, the leaf's first time; 'falls.feather' where the feather lies and 'falls.sovereign' on. A wider
+ *                          hollow; the first gust, a tailwind on flat moss, its chime swinging first; a real gap; the gust carrying him
+ *                          over another; a last hollow; a third gust; the low road ends at rock, a vine up
+ *   2 THE WAY BACK (west)  seven doors along the high path, each right over a hollow or gust lane he crossed below: the fence's door
+ *                          (the plain rock fence at the vine top is the launch; Dot flies it ahead of him once), a gust door, a plain
+ *                          door, a spray door (spray off a fall's foot lifts the held leaf UP to a higher shelf: the way back climbs), a
+ *                          plain door, a gust door, a plain door. A miss lands soft (the low road, or the spray door's basin with a vine)
+ *   3 THE SPRAY (optional) at the high path's west end a fall lands in a moss basin; its spray lifts a held leaf to the highest ledge:
+ *                          World 4's keepsake, half a pink ribbon (the grown-up's route); a vine back out of the basin
+ *   4 THE TOP (east)       a vine up to the top of the falls and east over seven doors in their own order (plain, spray, gust, plain,
+ *                          spray, plain, gust), each over a soft catch or basin with a vine back up, then a tailwind lane over the rock
+ *                          to the exit
+ *
+ * Door kinds (the level's own taught pieces, in combination): PLAIN (the leaf, the far side STEP lower: 4-85's shape), GUST (a real gap,
+ * STEP lower, with a tailwind lane over it and its chime first: the leaf crosses it with a double jump without the gust, the gust carries a
+ * plain jump over: data only, no bot skill the toys did not fly), SPRAY (a basin under the gap, its spray lifting the held leaf to a far
+ * shelf SPRAY_UP higher: 4-86's lift), FENCE (gap A, launched from the fence's top, the far shelf FENCE_DROP under it). No shelf between
+ * two doors is over SHELF_MAX; no two neighbouring doors are of one kind (the lead's ruling 12-14).
  *
  * This file IS the level. The mechanics are the engine's own FROZEN pieces (ENG-42A, ENG-W4): the drifting feather
  * (pieces/featherPiece.ts), the falls and the spray lift (pieces/fallsPiece.ts), the gust and its chimes (zones.ts, w4Kit.ts), Dot's show
- * (pieces/showPiece.ts), the in-stage panel (stagePanel.ts). Its shapes are the toys', flown: the feather and the panels (4-84,
- * featherHarness.ts), the leaf over moss hollows (4-85, leafHarness.ts: every far side 60 px under its near side, the bots read it), the
- * spray lift (4-86), the first gust (4-87) and the way back (4-89, backHarness.ts: the shelves stepping 60 down westward, a miss down onto
- * the low road).
+ * (pieces/showPiece.ts), the in-stage panel (stagePanel.ts).
  *
  * The words: the two panels by id (storyStage.ts STAGE_PANELS, never retyped); Dot's line is ONE row in dotLinesData.ts ('say.4-2.got');
  * the leaf's lesson is the kit's own (leafHarness.ts LEAF_TEACH, the game's 'Learn: the leaf' touch wording). directLevel42.test.ts holds
@@ -46,71 +50,82 @@ export const PANEL_IDS_42 = ['falls.feather', 'falls.sovereign'] as const;
 /** a shelf of the high path and the top is this deep (px: 4-89's), so the layers under it show */
 const THIN = 40;
 /** a moss hollow's floor this far under its far side (4-85: past a double jump up), its vine this far in from the near wall */
-const HOLLOW = { deep: 250, vineIn: 30 } as const;
-/** a top door's soft catch: this far under its far side (past a double jump up: the door still needs the leaf), its vine back up the near wall;
- *  it reaches TOP_CATCH_PAST beyond the far edge (a glide that just misses the far shelf drops past the edge: the kid fell to the low road) */
-export const TOP_CATCH = 220;
-export const TOP_CATCH_PAST = 120;
+export const HOLLOW = { deep: 250, vineIn: 30 } as const;
+/** no shelf between two doors is longer than this (px: the lead's ruling 12-14, "no dead walking") */
+export const SHELF_MAX = 1400;
+/** a door's far side under its near side (px: 4-85's step; the bots read a far side up to 200 lower), a spray door's far side OVER it */
+export const STEP = 60;
+export const SPRAY_UP = 160;
+/** gap A: the far shelf this far under the fence's top (a double jump reaches 377 px there, physics.ts reachJump; a step off the fence's
+ *  edge with the leaf open sinks about 0.45 px a px, the bots' flown glides: so 400 is past any jump and inside the step-off glide) */
+export const FENCE_DROP = 190;
+/** a top door's soft catch: this far under its far side (past a double jump up: the door still needs the leaf), its vine back up the
+ *  near wall; it reaches CATCH_PAST on under the far shelf (the top's shelves are thin: a glide that sinks under the far side's level
+ *  passes under its shelf, and with 120 the kid flew past the catch's end onto the high path) */
+export const CATCH = 220;
+export const CATCH_PAST = 400;
+/** a spray door's basin this far under its near side (4-86: 250), its spray's top this far over its far side (4-86: 140), the spray
+ *  `sprayIn` short of the near wall (the vine there, `vineIn` in) */
+export const BASIN = { deep: 250, over: 140, vineIn: 24, sprayIn: 50 } as const;
+/** a gust door's lane: from this far before the near edge to this far past the far edge (the run-up and the landing), its chime this far
+ *  before the lane (in the wind's way) */
+export const LANE = { before: 300, past: 100, chime: 40 } as const;
+
+export type DoorKind = 'fence' | 'gust' | 'plain' | 'spray';
+export interface Door { kind: DoorKind; x0: number; w: number }
 
 /**
- * The floors (y of a top). LOW: the low road; its hollows' far sides step 60 down each. The high path, east to west, H[0] (the vine top)
- * to H[3], each under the last (the leaf's gaps are crossed going west): H[1] 190 under the fence's top (gap A is launched from it), then 60
- * a step. TOP: the top of the falls, its doors stepping 60 down going
- * east; every stretch of it at least 240 over what stands under it (the fence's top included: over a double jump's flown climb, 214, the
- * first probe's skip). Its doors step 60 down (4-85's step), each over a soft catch TOP_CATCH under its far side (a vine back up its near wall), every
- * catch at least 230 over the high path under it, and no door east of 12,500 (over the rock and the vine top a catch would be in a
- * jump's reach from below; a catch over gap A's landing on H[1] drew every tier bot into jumping for it). The keepsake's ledge is the highest, 120 over the top's west end (out of a jump and a glide from it)
+ * The floors (y of a top). LOW: the low road; each hollow's far side STEP under its near side. The high path from H0 (the vine top; the
+ * fence stands on it) west, each shelf set by its door. TOP: the top of the falls from its vine, each shelf set by its door. Every stretch
+ * of the top stands at least 240 over whatever is under it (out of a double jump's flown climb, 214), the high path 600 over the low road
+ * (out of every low gust lane's push: GUST.up 560). The keepsake's ledge is the highest
  */
-export const Y = {
-  low: 1620, far: [1680, 1740, 1800, 1860, 1920] as const,
-  high: [1100, 1210, 1270, 1330] as const,
-  top: [460, 520, 580, 640, 700, 760] as const,
-  keep: 340, basin: 1580, height: 2400,
-} as const;
+export const Y = { low: 1950, h0: 1100, top0: 560, keep: 300, basin: 1600, height: 2600 } as const;
 
 /** where each piece stands (x, Normal; Easy moves only what EASY names) */
 export const X = {
-  width: 14500, spawn: 1150, exit: 14150,
-  /** 7: the keepsake's rock (its top the keepsake ledge), the basin, the rock column at the high path's west end (the low road's west wall),
-   *  the vine back out of the basin up the column's face */
+  width: 15840, spawn: 1150, exit: 15400,
+  /** 3: the keepsake's rock (its top the keepsake ledge), the basin, the rock column at the high path's west end (the low road's west
+   *  wall), the vine back out of the basin up the column's face; the spray in the basin, the fall over it */
   keepRock: [0, 400] as const, basin: [400, 760] as const, column: [760, 900] as const, basinVine: 736, keepsake: 220,
-  /** the spray: its column in the basin (clear of both walls), its top this far over the keepsake ledge (4-86: 140); the fall over it */
-  spray: [420, 710] as const, sprayOver: 140, fall: [380, 780] as const,
-  /** 8: the kids' vine up from the high path's west end to the top (24 before the top's west end) */
-  topVine: 1000,
+  spray: [420, 710] as const, fall: [380, 780] as const,
+  /** 4: the kids' vine up from the high path's west shelf to the top (24 before the top's west end) */
+  topVine: 1800,
   /** 1: the leaf's lesson */
   teach: 1250,
-  /** the three gaps above, west to east: C (H[3]..H[2]), B (H[2]..H[1]), A (H[1]..H[0]); each [west edge, east edge] on Normal */
-  gapC: [1700, 2100] as const, gapB: [7600, 8000] as const, gapA: [13200, 13600] as const,
-  /** 2-3: the moss hollows (near edge, Normal width): the step-off, a wider one, a real gap (4-85's 260 / 360, and its 480 less 20:
-   *  the kid landed 20 short of 480 four times running from the vine's top), and one more real
-   *  gap the second gust carries him over, and a last wider one before the rock */
-  hollows: [{ at: 2700, w: 260 }, { at: 4600, w: 360 }, { at: 6200, w: 460 }, { at: 9600, w: 460 }, { at: 11600, w: 360 }] as const,
-  /** 2: the feather: let go as he passes `let`, from over the step-off's near edge, `up` over his feet; it lands `land` past the far
+  /** 1: the moss hollows (near edge, Normal width): the step-off, a wider one, a real gap, the real gap under the second gust, a last
+   *  wider one (4-85's 260 / 360 / 480 less 20: the kid landed 20 short of 480 four times running from a hollow's vine top) */
+  hollows: [{ at: 3100, w: 260 }, { at: 4920, w: 360 }, { at: 7810, w: 460 }, { at: 9420, w: 460 }, { at: 11020, w: 360 }] as const,
+  /** 1: the feather: let go as he passes `let`, from over the step-off's near edge, `up` over his feet; it lands `land` past the far
    *  edge. Dot's line `got` before the edge */
-  feather: { let: 2500, up: 200, land: 90 }, got: 150,
+  feather: { let: 2900, up: 200, land: 90 }, got: 150,
   /** the panels: 'falls.feather' this far past where the feather lies (he beside it, never on it: 4-84's 130), 'falls.sovereign' further
    *  on, the fall behind it */
-  beside: 130, sovereign: 3500, fall2: [3650, 3950] as const,
-  /** 4: the gusts (tailwinds, east), each its chime 40 before its lane: the first on flat moss (no gap), the second over hollow 4, the
-   *  third on the run to the rock */
-  gusts: [{ chime: 7160, lane: [7200, 8400] }, { chime: 9160, lane: [9200, 10400] }, { chime: 12360, lane: [12400, 13600] }] as const,
-  /** 5: the rock where the low road ends (its top the high path's east end), the vine up its face */
-  rock: 14000, vine: 13976,
-  /** the fence: on H[0] at gap A's east lip, this wide and this tall (waist-high) */
+  beside: 130, sovereign: 3960, fall2: [4120, 4440] as const,
+  /** 1: the low road's gusts (tailwinds, east): the first on flat moss (no gap), the second over hollow 4, the third on the run to the rock */
+  gusts: [{ chime: 5950, lane: [5990, 7280] }, { chime: 8950, lane: [8990, 10270] }, { chime: 12050, lane: [12090, 13380] }] as const,
+  /** 1: the rock where the low road ends (its top H0), the vine up its face */
+  rock: 14230, vine: 14206,
+  /** the fence: on H0 at gap A's east lip, this wide and this tall (waist-high) */
   fence: { w: 80, h: 80 },
-  /** Dot's show: from the fence's top to this far short of gap A's west edge, on H[1] */
+  /** Dot's show: from the fence's top to this far short of gap A's west edge */
   showLand: 90,
-  /** 8: the top's doors going east (near edge, Normal width), the last one the last gap; a tailwind between the second and the third */
-  topGaps: [{ at: 3400, w: 340 }, { at: 5400, w: 340 }, { at: 7800, w: 340 }, { at: 10000, w: 340 }, { at: 12000, w: 380 }] as const,
-  topGust: { chime: 6260, lane: [6300, 7400] },
+  /** 2: the way back's doors, east to west (he comes from the east side; x0 the west edge): each over a hollow or a gust lane below */
+  back: [
+    { kind: 'fence', x0: 12630, w: 400 }, { kind: 'gust', x0: 10970, w: 420 }, { kind: 'plain', x0: 9470, w: 380 }, { kind: 'spray', x0: 7810, w: 400 },
+    { kind: 'plain', x0: 6420, w: 380 }, { kind: 'gust', x0: 4870, w: 420 }, { kind: 'plain', x0: 3150, w: 380 },
+  ] as readonly Door[],
+  /** 4: the top's doors, west to east (he comes from the west side, x0), then the tailwind over the rock (its chime, its lane) */
+  top: [
+    { kind: 'plain', x0: 2890, w: 360 }, { kind: 'spray', x0: 4280, w: 400 }, { kind: 'gust', x0: 5780, w: 420 }, { kind: 'plain', x0: 7280, w: 360 },
+    { kind: 'spray', x0: 8670, w: 400 }, { kind: 'plain', x0: 10170, w: 360 }, { kind: 'gust', x0: 11660, w: 420 },
+  ] as readonly Door[],
+  rockGust: { chime: 13440, lane: [13480, 14980] as const },
 } as const;
 
-/** Easy (never harder in any number): every gap narrower by this, the landing side wider by the same (the shelf he lands on reaches further) */
-export const EASY = { gap: 40, gapA: 15, hollow: 20, top: 40 } as const;
-// (gap A is crossed from the fence's top, 190 over the far shelf: a double jump reaches 377 px there (physics.ts reachJump), so Easy takes
-//  only 15 off its 400 and it stays the leaf's; a step off the fence's edge with the leaf open sinks about 0.45 px a px (the bots' flown
-//  glides), so its 190 carries him about 420 px: the far shelf is H[1], 110 under H[0], for that)
+/** Easy (never harder in any number): every gap narrower by its kind's number, the landing side wider by the same */
+export const EASY = { hollow: 20, fence: 15, gust: 40, plain: 20, spray: 40 } as const;
+// (a plain door is 360-380 at STEP down: Easy takes 20, so it stays past a double jump, 332 px, physics.ts reachJump: the leaf's)
 
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
 const shelf = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: THIN });
@@ -119,113 +134,161 @@ const f = (x: number, floor: number) => ({ x, floor });
 /** the hollows as laid on a setting: near edge, far edge, near floor, far floor, the hollow's floor */
 export function hollows42(s: Setting): Array<{ x0: number; x1: number; near: number; far: number; hollow: number }> {
   const e = s === 'easy' ? EASY.hollow : 0;
-  return X.hollows.map((h, i) => ({ x0: h.at, x1: h.at + h.w - e, near: i ? Y.far[i - 1] : Y.low, far: Y.far[i], hollow: Y.far[i] + HOLLOW.deep }));
+  return X.hollows.map((h, i) => ({ x0: h.at, x1: h.at + h.w - e, near: Y.low + i * STEP, far: Y.low + (i + 1) * STEP, hollow: Y.low + (i + 1) * STEP + HOLLOW.deep }));
 }
-/** the three gaps above as laid on a setting (west edge, east edge), C, B, A: Easy moves each west shelf's east end east (a wider landing) */
-export function gaps42(s: Setting): { C: [number, number]; B: [number, number]; A: [number, number] } {
-  const e = s === 'easy' ? EASY.gap : 0;
-  const a = s === 'easy' ? EASY.gapA : 0;
-  return { C: [X.gapC[0] + e, X.gapC[1]], B: [X.gapB[0] + e, X.gapB[1]], A: [X.gapA[0] + a, X.gapA[1]] };
+
+/** a door as laid: its kind, its edges (x0 < x1), the near and far floors (near: the side he comes from), the way he crosses it */
+export interface LaidDoor { kind: DoorKind; x0: number; x1: number; near: number; far: number; dir: 1 | -1 }
+const farOf = (kind: DoorKind, near: number) => (kind === 'spray' ? near - SPRAY_UP : kind === 'fence' ? near - X.fence.h + FENCE_DROP : near + STEP);
+/** the way back's doors as laid on a setting (east to west): Easy moves each west shelf's east end east (the landing wider) */
+export function back42(s: Setting): LaidDoor[] {
+  let near: number = Y.h0;
+  return X.back.map((d) => {
+    const e = s === 'easy' ? EASY[d.kind] : 0;
+    const far = farOf(d.kind, near);
+    const out: LaidDoor = { kind: d.kind, x0: d.x0 + e, x1: d.x0 + d.w, near, far, dir: -1 };
+    near = far;
+    return out;
+  });
 }
-/** the top's gaps as laid on a setting (near edge, far edge, near floor, far floor): Easy moves each far shelf's west end west */
-export function topGaps42(s: Setting): Array<{ x0: number; x1: number; near: number; far: number }> {
-  const e = s === 'easy' ? EASY.top : 0;
-  return X.topGaps.map((g, i) => ({ x0: g.at, x1: g.at + g.w - e, near: Y.top[i], far: Y.top[i + 1] }));
+/** the top's doors as laid on a setting (west to east): Easy moves each east shelf's west end west (the landing wider) */
+export function top42(s: Setting): LaidDoor[] {
+  let near: number = Y.top0;
+  return X.top.map((d) => {
+    const e = s === 'easy' ? EASY[d.kind] : 0;
+    const far = farOf(d.kind, near);
+    const out: LaidDoor = { kind: d.kind, x0: d.x0, x1: d.x0 + d.w - e, near, far, dir: 1 };
+    near = far;
+    return out;
+  });
 }
+/** where a door's soft ground is: a top door's catch or any spray door's basin */
+export function softUnder(d: LaidDoor): { x0: number; x1: number; y: number } {
+  // (both reach CATCH_PAST on under the far shelf: a kid who crossed a spray without its lift slid under the thin far shelf, past a
+  //  basin as wide as the gap, down to the low road)
+  const [x0, x1] = d.dir > 0 ? [d.x0, d.x1 + CATCH_PAST] : [d.x0 - CATCH_PAST, d.x1];
+  return { x0, x1, y: d.kind === 'spray' ? d.near + BASIN.deep : d.far + CATCH };
+}
+
+type Rows = Required<Pick<Beat, 'floors' | 'climbs' | 'sprays' | 'cascades' | 'gusts'>>;
+/** a door's rows: its soft ground (a top door's catch, any spray door's basin; the way back's other doors land soft on the low road under
+ *  them), its climb back up the near wall, its spray and fall, its gust lane and chime */
+function doorRows(d: LaidDoor, onTop: boolean): Rows {
+  const nearX = d.dir > 0 ? d.x0 : d.x1;
+  const rows: Rows = { floors: [], climbs: [], sprays: [], cascades: [], gusts: [] };
+  if (d.kind === 'spray' || onTop) {
+    const soft = softUnder(d);
+    rows.floors.push(shelf(soft.x0, soft.x1, soft.y));
+    rows.climbs.push({ x: nearX + d.dir * (d.kind === 'spray' ? BASIN.vineIn : HOLLOW.vineIn), top: d.near, bottom: soft.y });
+  }
+  if (d.kind === 'spray') {
+    // (the spray from the far wall to BASIN.sprayIn short of the near wall, clear of the vine; a sky-tall fall over the basin)
+    const [s0, s1] = d.dir > 0 ? [d.x0 + BASIN.sprayIn, d.x1] : [d.x0, d.x1 - BASIN.sprayIn];
+    rows.sprays.push({ x0: s0, x1: s1, top: d.far - BASIN.over, floor: d.near + BASIN.deep });
+    rows.cascades.push({ x0: d.x0 - 20, x1: d.x1 + 20, top: 0, floor: d.near + BASIN.deep });
+  }
+  if (d.kind === 'gust') {
+    const lane: [number, number] = d.dir > 0 ? [d.x0 - LANE.before, d.x1 + LANE.past] : [d.x0 - LANE.past, d.x1 + LANE.before];
+    rows.gusts.push({ x0: lane[0], x1: lane[1], floor: d.near, dir: d.dir, chimes: [d.dir > 0 ? lane[0] - LANE.chime : lane[1] + LANE.chime] });
+  }
+  return rows;
+}
+const merge = (rs: Rows[]): Rows => ({
+  floors: rs.flatMap((r) => r.floors), climbs: rs.flatMap((r) => r.climbs), sprays: rs.flatMap((r) => r.sprays),
+  cascades: rs.flatMap((r) => r.cascades), gusts: rs.flatMap((r) => r.gusts),
+});
 
 function layout(s: Setting): DirectLayout {
   const easy = s === 'easy';
   const H = hollows42(s);
-  const G = gaps42(s);
-  const T = topGaps42(s);
+  const B = back42(s);
+  const T = top42(s);
+  const N = { H: hollows42('normal'), B: back42('normal'), T: top42('normal') };
   const [h1, h2, h3, h4, h5] = H;
-  // (the flags stand where Normal's do on both settings: Easy has every Normal flag)
-  const N = hollows42('normal');
-  const fenceTop = Y.high[0] - X.fence.h;
   const [g1, g2, g3] = X.gusts;
-  // (the flags, in the order he meets them; Easy: a heart by every flag, Normal: one at the vine top and one at the top's start)
+  const fenceTop = Y.h0 - X.fence.h;
+  const A = B[0];
+  const westBack = B.at(-1)!.far;
+  const topEnd = T.at(-1)!.far;
+  // (the flags, in the order he meets them, each where Normal's stands (Easy has every Normal flag) and clear of every gust lane; Easy: a
+  //  heart by every flag, Normal: one at the vine top, one at the top's start)
   const flags = {
-    low: [f(1500, Y.low)],
-    panels: [f(X.sovereign + 300, h1.far)],
-    hollows: [f(N[1].x1 + 200, h2.far), f(N[2].x1 + 200, h3.far)],
-    gusts: [f(g1.lane[1] + 200, h3.far), f(N[3].x1 + 300, h4.far), f(N[4].x1 + 300, h5.far), f(g3.lane[1] + 150, h5.far)],
-    vineTop: [f(X.rock + 150, Y.high[0])],
-    back: [f(X.gapA[0] - 400, Y.high[1]), f(X.gapA[0] - 2200, Y.high[1]), f(X.gapB[1] + 2000, Y.high[1]), f(X.gapB[1] + 300, Y.high[1]), f(X.gapB[0] - 400, Y.high[2]), f(X.gapB[0] - 2200, Y.high[2]), f(X.gapC[1] + 1500, Y.high[2]), f(X.gapC[1] + 300, Y.high[2]), f(X.gapC[0] - 200, Y.high[3])],
-    top: [f(X.topVine + 300, Y.top[0]), ...X.topGaps.slice(0, -1).map((g, i) => f(g.at + g.w + 300, T[i].far)), f(T.at(-1)!.x0 - 250, T.at(-1)!.near), f(X.exit - 250, T.at(-1)!.far)],
+    low: [f(1500, Y.low), f(X.sovereign + 300, h1.far), f(N.H[1].x1 + 200, h2.far), f(g1.lane[1] + 200, h2.far), f(N.H[2].x1 + 300, h3.far), f(g2.lane[1] + 200, h4.far), f(N.H[4].x1 + 300, h5.far), f(g3.lane[1] + 200, h5.far)],
+    vineTop: [f(X.rock - 400, Y.h0)],
+    // (one on each shelf of the way back, a little west of the door before it, past any gust lane there)
+    back: N.B.slice(0, -1).map((d, i) => f(N.B[i + 1].x1 + (N.B[i + 1].kind === 'gust' ? LANE.before + 300 : 400), d.far)),
+    top: [f(X.topVine + 300, Y.top0), ...N.T.slice(0, -1).map((d, i) => f(d.x1 + (d.kind === 'gust' ? LANE.past + 200 : 300), T[i].far)), f(N.T.at(-1)!.x0 - LANE.before - 150, T.at(-1)!.near), f(N.T.at(-1)!.x1 + 400, topEnd), f(X.exit - 250, topEnd)],
   };
   const hearts = (q: Array<{ x: number; floor: number }>, normal = false) => (easy || normal ? q.map((h) => ({ x: h.x + 60, floor: h.floor })) : []);
   const hollowFloor = (h: (typeof H)[number]): Floor => ground(h.x0, h.x1, h.hollow);
   const hollowVine = (h: (typeof H)[number]) => ({ x: h.x0 + HOLLOW.vineIn, top: h.near, bottom: h.hollow });
-  const gust = (g: { chime: number; lane: readonly [number, number] }, floor: number) => ({ x0: g.lane[0], x1: g.lane[1], floor, dir: 1 as const, chimes: [g.chime] });
-  const topAt = (x: number) => { let y: number = Y.top[0]; for (const g of T) if (x >= g.x1) y = g.far; return y; };
+  const lowGust = (g: { chime: number; lane: readonly [number, number] }, floor: number) => ({ x0: g.lane[0], x1: g.lane[1], floor, dir: 1 as const, chimes: [g.chime] });
+  // (the way back's shelves: each from the next door's east edge (or the column) to its own door's west edge, at its own door's far side)
+  const backShelves: Floor[] = B.map((d, i) => shelf(i + 1 < B.length ? B[i + 1].x1 : X.column[1], d.x0, d.far));
+  const topShelves: Floor[] = [shelf(X.topVine + 24, T[0].x0, Y.top0), ...T.map((d, i) => shelf(d.x1, i + 1 < T.length ? T[i + 1].x0 : X.width, d.far))];
+  const backRows = merge(B.map((d) => doorRows(d, false)));
+  const topRows = merge(T.map((d) => doorRows(d, true)));
   return {
-    width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.low }, exit: { x: X.exit, floor: T.at(-1)!.far }, flagsMet: true,
+    width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.low }, exit: { x: X.exit, floor: topEnd }, flagsMet: true,
     beats: [
       {
-        name: '1 the low path', x0: X.column[1], x1: h1.x0,
+        name: '1a the low path', x0: X.column[1], x1: h1.x0,
         floors: [ground(X.column[1], h1.x0, Y.low)],
         says: [{ x: X.teach, text: LINES_42.teach, teach: true }],
-        flags: flags.low, hearts: hearts(flags.low),
+        flags: flags.low.slice(0, 1), hearts: hearts(flags.low.slice(0, 1)),
       },
       {
-        name: '2 the feather and the step-off', x0: h1.x0, x1: h2.x0,
+        name: '1b the feather and the step-off', x0: h1.x0, x1: h2.x0,
         floors: [hollowFloor(h1), ground(h1.x1, h2.x0, h1.far)],
         climbs: [hollowVine(h1)],
         feathers: [{ x: X.feather.let, from: { x: h1.x0, y: Y.low - X.feather.up }, to: { x: h1.x1 + X.feather.land, floor: h1.far } }],
         says: [{ x: h1.x0 - X.got, text: LINES_42.got, story: 'Dot' }],
         panels: [{ id: PANEL_IDS_42[0], x: h1.x1 + X.feather.land + X.beside, floor: h1.far }, { id: PANEL_IDS_42[1], x: X.sovereign, floor: h1.far }],
         cascades: [{ x0: X.fall2[0], x1: X.fall2[1], top: 0, floor: h1.far }],
-        flags: flags.panels, hearts: hearts(flags.panels),
+        flags: flags.low.slice(1, 2), hearts: hearts(flags.low.slice(1, 2)),
       },
       {
-        name: '3 the hollows', x0: h2.x0, x1: h3.x1,
-        floors: [hollowFloor(h2), ground(h2.x1, h3.x0, h2.far), hollowFloor(h3)],
-        climbs: [hollowVine(h2), hollowVine(h3)],
-        flags: flags.hollows, hearts: hearts(flags.hollows),
-      },
-      {
-        name: '4 the gusts and the last hollow', x0: h3.x1, x1: X.rock,
-        floors: [ground(h3.x1, h4.x0, h3.far), hollowFloor(h4), ground(h4.x1, h5.x0, h4.far), hollowFloor(h5), ground(h5.x1, X.rock, h5.far)],
-        climbs: [hollowVine(h4), hollowVine(h5)],
-        gusts: [gust(g1, h3.far), gust(g2, h3.far), gust(g3, h5.far)],
-        flags: flags.gusts, hearts: hearts(flags.gusts),
-      },
-      {
-        name: '5 the vine up and the fence', x0: X.rock, x1: X.width,
+        name: '1c the hollows and the gusts', x0: h2.x0, x1: X.rock,
         floors: [
-          ground(X.rock, X.width, Y.high[0]),
-          shelf(G.A[1], X.rock, Y.high[0]),
-          // (the fence: a plain waist-high rock wall at gap A's east lip, standing on the shelf)
-          { x0: G.A[1], x1: G.A[1] + X.fence.w, y: fenceTop, style: 'moss_stone', thin: X.fence.h },
+          hollowFloor(h2), ground(h2.x1, h3.x0, h2.far), hollowFloor(h3), ground(h3.x1, h4.x0, h3.far), hollowFloor(h4),
+          ground(h4.x1, h5.x0, h4.far), hollowFloor(h5), ground(h5.x1, X.rock, h5.far),
         ],
-        climbs: [{ x: X.vine, top: Y.high[0], bottom: h5.far }],
+        climbs: [hollowVine(h2), hollowVine(h3), hollowVine(h4), hollowVine(h5)],
+        gusts: [lowGust(g1, h2.far), lowGust(g2, h3.far), lowGust(g3, h5.far)],
+        flags: flags.low.slice(2), hearts: hearts(flags.low.slice(2)),
+      },
+      {
+        name: '1d the vine up and the fence', x0: X.rock, x1: X.width,
+        floors: [
+          ground(X.rock, X.width, Y.h0),
+          // (the fence: a plain waist-high rock wall at gap A's east lip, standing on H0)
+          { x0: A.x1, x1: A.x1 + X.fence.w, y: fenceTop, style: 'moss_stone', thin: X.fence.h },
+        ],
+        climbs: [{ x: X.vine, top: Y.h0, bottom: h5.far }],
         flags: flags.vineTop, hearts: hearts(flags.vineTop, true),
       },
       {
-        name: '6 the way back', x0: X.column[1], x1: G.A[1],
-        floors: [shelf(G.B[1], G.A[0], Y.high[1]), shelf(G.C[1], G.B[0], Y.high[2]), shelf(X.column[1], G.C[0], Y.high[3])],
+        name: '2 the way back', x0: X.column[1], x1: X.rock,
+        floors: [shelf(A.x1, X.rock, Y.h0), ...backShelves, ...backRows.floors],
+        climbs: backRows.climbs, sprays: backRows.sprays, cascades: backRows.cascades, gusts: backRows.gusts,
         // (Dot flies gap A ahead of him once, from the fence's top to where he will land)
-        shows: [{ x: G.A[1] + X.fence.w / 2, floor: fenceTop, to: { x: G.A[0] - X.showLand, floor: Y.high[1] } }],
+        shows: [{ x: A.x1 + X.fence.w / 2, floor: fenceTop, to: { x: A.x0 - X.showLand, floor: A.far } }],
         flags: flags.back, hearts: hearts(flags.back),
       },
       {
-        name: '7 the spray (the grown-up\'s route)', x0: 0, x1: X.column[1],
-        floors: [ground(X.keepRock[0], X.keepRock[1], Y.keep), ground(X.basin[0], X.basin[1], Y.basin), ground(X.column[0], X.column[1], Y.high[3])],
-        climbs: [{ x: X.basinVine, top: Y.high[3], bottom: Y.basin }],
+        name: '3 the spray (the grown-up\'s route)', x0: 0, x1: X.column[1],
+        floors: [ground(X.keepRock[0], X.keepRock[1], Y.keep), ground(X.basin[0], X.basin[1], Y.basin), ground(X.column[0], X.column[1], westBack)],
+        climbs: [{ x: X.basinVine, top: westBack, bottom: Y.basin }],
         cascades: [{ x0: X.fall[0], x1: X.fall[1], top: 0, floor: Y.basin }],
-        sprays: [{ x0: X.spray[0], x1: X.spray[1], top: Y.keep - X.sprayOver, floor: Y.basin }],
+        sprays: [{ x0: X.spray[0], x1: X.spray[1], top: Y.keep - BASIN.over, floor: Y.basin }],
         finds: [{ id: 'w4_keepsake', x: X.keepsake, floor: Y.keep }],
       },
       {
-        name: '8 the top', x0: X.topVine, x1: X.width,
-        floors: [
-          shelf(X.topVine + 24, T[0].x0, Y.top[0]),
-          ...T.map((g, i) => shelf(g.x1, i + 1 < T.length ? T[i + 1].x0 : X.width, g.far)),
-          // (a soft catch under every door, a vine back up its near wall: a miss costs a climb, never the way round)
-          ...T.map((g) => shelf(g.x0, g.x1 + TOP_CATCH_PAST, g.far + TOP_CATCH)),
-        ],
-        climbs: [{ x: X.topVine, top: Y.top[0], bottom: Y.high[3] }, ...T.map((g) => ({ x: g.x0 + HOLLOW.vineIn, top: g.near, bottom: g.far + TOP_CATCH }))],
-        gusts: [gust(X.topGust, topAt(X.topGust.chime))],
+        name: '4 the top', x0: X.topVine, x1: X.width,
+        floors: [...topShelves, ...topRows.floors],
+        climbs: [{ x: X.topVine, top: Y.top0, bottom: westBack }, ...topRows.climbs],
+        sprays: topRows.sprays, cascades: topRows.cascades,
+        gusts: [...topRows.gusts, lowGust(X.rockGust, topEnd)],
         flags: flags.top, hearts: hearts(flags.top, true).filter((_, i) => easy || i === 0),
       },
     ],
