@@ -1,0 +1,102 @@
+{"id":"2-8","set":"normal","seed":1,"quick":189.1,"used":189.1,"traced":"check","beats":103,"botT":98.8,"botTr":"check","meterRaw":12.7}
+{"id":"2-8","set":"normal","seed":2,"quick":186.1,"used":186.1,"traced":"check","beats":87,"botT":80,"botTr":"check","meterRaw":13.8}
+{"id":"2-8","set":"normal","seed":3,"quick":198.6,"used":198.6,"traced":"check","beats":97,"botT":91.3,"botTr":"check","meterRaw":14.4}
+{"id":"2-8","set":"easy","seed":1,"quick":188,"used":188,"traced":"check","beats":99,"botT":97.6,"botTr":"check","meterRaw":3.1}
+{"id":"2-8","set":"easy","seed":2,"quick":181.2,"used":181.2,"traced":"check","beats":82,"botT":79.2,"botTr":"check","meterRaw":3.4}
+{"id":"2-8","set":"easy","seed":3,"quick":196.9,"used":196.9,"traced":"check","beats":93,"botT":89.5,"botTr":"check","meterRaw":3}
+{"id":"3-2","set":"normal","seed":1,"quick":152.1,"used":152.1,"traced":"check","beats":31,"botT":131.3,"botTr":"check","meterErr":"unpriced piece move:creep (3-2 x 4666): the meter has no channel for it; price i"}
+{"id":"3-2","set":"normal","seed":2,"quick":152.1,"used":152.1,"traced":"check","beats":31,"botT":131.3,"botTr":"check","meterErr":"unpriced piece move:creep (3-2 x 4666): the meter has no channel for it; price i"}
+{"id":"3-2","set":"normal","seed":3,"quick":152.1,"used":152.1,"traced":"check","beats":31,"botT":131.3,"botTr":"check","meterErr":"unpriced piece move:creep (3-2 x 4666): the meter has no channel for it; price i"}
+{"id":"3-2","set":"easy","seed":1,"quick":146.1,"used":146.1,"traced":"check","beats":28,"botT":131.3,"botTr":"check","meterErr":"unpriced piece move:creep (3-2 x 4666): the meter has no channel for it; price i"}
+{"id":"3-2","set":"easy","seed":2,"quick":146.1,"used":146.1,"traced":"check","beats":28,"botT":131.3,"botTr":"check","meterErr":"unpriced piece move:creep (3-2 x 4666): the meter has no channel for it; price i"}
+{"id":"3-2","set":"easy","seed":3,"quick":146.1,"used":146.1,"traced":"check","beats":28,"botT":131.3,"botTr":"check","meterErr":"unpriced piece move:creep (3-2 x 4666): the meter has no channel for it; price i"}
+{"id":"3-3","set":"normal","seed":1,"quick":147.2,"used":147.2,"traced":"check","beats":2,"botT":52.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-3 x 250: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-3","set":"normal","seed":2,"quick":147.2,"used":147.2,"traced":"check","beats":2,"botT":52.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-3 x 250: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-3","set":"normal","seed":3,"quick":147.2,"used":147.2,"traced":"check","beats":2,"botT":52.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-3 x 250: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-3","set":"easy","seed":1,"quick":147.2,"used":147.2,"traced":"check","beats":2,"botT":52.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-3 x 250: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-3","set":"easy","seed":2,"quick":147.2,"used":147.2,"traced":"check","beats":2,"botT":52.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-3 x 250: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-3","set":"easy","seed":3,"quick":147.2,"used":147.2,"traced":"check","beats":2,"botT":52.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-3 x 250: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-4","set":"normal","seed":1,"quick":159.4,"used":159.4,"traced":"check","beats":25,"botT":151.4,"botTr":"check","meterErr":"unpriced piece zone:dark (3-4 x 150: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-4","set":"normal","seed":2,"quick":159.4,"used":159.4,"traced":"check","beats":25,"botT":151.4,"botTr":"check","meterErr":"unpriced piece zone:dark (3-4 x 150: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-4","set":"normal","seed":3,"quick":159.4,"used":159.4,"traced":"check","beats":25,"botT":151.4,"botTr":"check","meterErr":"unpriced piece zone:dark (3-4 x 150: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-4","set":"easy","seed":1,"quick":159.4,"used":159.4,"traced":"check","beats":25,"botT":151.4,"botTr":"check","meterErr":"unpriced piece zone:dark (3-4 x 150: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-4","set":"easy","seed":2,"quick":159.4,"used":159.4,"traced":"check","beats":25,"botT":151.4,"botTr":"check","meterErr":"unpriced piece zone:dark (3-4 x 150: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-4","set":"easy","seed":3,"quick":159.4,"used":159.4,"traced":"check","beats":25,"botT":151.4,"botTr":"check","meterErr":"unpriced piece zone:dark (3-4 x 150: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-5","set":"normal","seed":1,"quick":136.9,"used":136.9,"traced":"check","beats":5,"botT":101,"botTr":"check","meterErr":"unpriced piece zone:dark (3-5 x 160: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-5","set":"normal","seed":2,"quick":136.9,"used":136.9,"traced":"check","beats":5,"botT":101,"botTr":"check","meterErr":"unpriced piece zone:dark (3-5 x 160: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-5","set":"normal","seed":3,"quick":136.9,"used":136.9,"traced":"check","beats":5,"botT":101,"botTr":"check","meterErr":"unpriced piece zone:dark (3-5 x 160: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-5","set":"easy","seed":1,"quick":136.9,"used":136.9,"traced":"check","beats":5,"botT":101,"botTr":"check","meterErr":"unpriced piece zone:dark (3-5 x 160: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-5","set":"easy","seed":2,"quick":136.9,"used":136.9,"traced":"check","beats":5,"botT":101,"botTr":"check","meterErr":"unpriced piece zone:dark (3-5 x 160: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-5","set":"easy","seed":3,"quick":136.9,"used":136.9,"traced":"check","beats":5,"botT":101,"botTr":"check","meterErr":"unpriced piece zone:dark (3-5 x 160: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-6","set":"normal","seed":1,"quick":167.9,"used":167.9,"traced":"check","beats":46,"botT":149.1,"botTr":"check","meterErr":"unpriced piece zone:dark (3-6 x 1214: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-6","set":"normal","seed":2,"quick":167.9,"used":167.9,"traced":"check","beats":46,"botT":149.1,"botTr":"check","meterErr":"unpriced piece zone:dark (3-6 x 1214: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-6","set":"normal","seed":3,"quick":167.9,"used":167.9,"traced":"check","beats":46,"botT":149.1,"botTr":"check","meterErr":"unpriced piece zone:dark (3-6 x 1214: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-6","set":"easy","seed":1,"quick":166.8,"used":166.8,"traced":"check","beats":46,"botT":148,"botTr":"check","meterErr":"unpriced piece zone:dark (3-6 x 1214: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-6","set":"easy","seed":2,"quick":166.8,"used":166.8,"traced":"check","beats":46,"botT":148,"botTr":"check","meterErr":"unpriced piece zone:dark (3-6 x 1214: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-6","set":"easy","seed":3,"quick":166.8,"used":166.8,"traced":"check","beats":46,"botT":148,"botTr":"check","meterErr":"unpriced piece zone:dark (3-6 x 1214: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-7","set":"normal","seed":1,"quick":159,"used":159,"traced":"check","beats":17,"botT":155,"botTr":"check","meterErr":"unpriced piece zone:dark (3-7 x 8650: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-7","set":"normal","seed":2,"quick":159,"used":159,"traced":"check","beats":17,"botT":155,"botTr":"check","meterErr":"unpriced piece zone:dark (3-7 x 8650: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-7","set":"normal","seed":3,"quick":159,"used":159,"traced":"check","beats":17,"botT":155,"botTr":"check","meterErr":"unpriced piece zone:dark (3-7 x 8650: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-7","set":"easy","seed":1,"quick":159,"used":159,"traced":"check","beats":17,"botT":155,"botTr":"check","meterErr":"unpriced piece zone:dark (3-7 x 8650: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-7","set":"easy","seed":2,"quick":159,"used":159,"traced":"check","beats":17,"botT":155,"botTr":"check","meterErr":"unpriced piece zone:dark (3-7 x 8650: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-7","set":"easy","seed":3,"quick":159,"used":159,"traced":"check","beats":17,"botT":155,"botTr":"check","meterErr":"unpriced piece zone:dark (3-7 x 8650: a glowworm dark on a stage gen2 did not la"}
+{"id":"3-8","set":"normal","seed":1,"quick":139.2,"used":139.2,"traced":"check","beats":50,"botT":80.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-8 x 520: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-8","set":"normal","seed":2,"quick":139.2,"used":139.2,"traced":"check","beats":50,"botT":80.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-8 x 520: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-8","set":"normal","seed":3,"quick":139.2,"used":139.2,"traced":"check","beats":50,"botT":80.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-8 x 520: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-8","set":"easy","seed":1,"quick":139.2,"used":139.2,"traced":"check","beats":50,"botT":80.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-8 x 520: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-8","set":"easy","seed":2,"quick":139.2,"used":139.2,"traced":"check","beats":50,"botT":80.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-8 x 520: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-8","set":"easy","seed":3,"quick":139.2,"used":139.2,"traced":"check","beats":50,"botT":80.6,"botTr":"check","meterErr":"unpriced piece zone:dark (3-8 x 520: a glowworm dark on a stage gen2 did not lay"}
+{"id":"3-9","set":"normal","seed":1,"quick":130.2,"used":130.2,"traced":"check","beats":14,"botT":85.3,"botTr":"check","meterErr":"unpriced piece zone:dark (3-9 x 19003: a glowworm dark on a stage gen2 did not l"}
+{"id":"3-9","set":"normal","seed":2,"quick":130.2,"used":130.2,"traced":"check","beats":14,"botT":85.3,"botTr":"check","meterErr":"unpriced piece zone:dark (3-9 x 19003: a glowworm dark on a stage gen2 did not l"}
+{"id":"3-9","set":"normal","seed":3,"quick":130.2,"used":130.2,"traced":"check","beats":14,"botT":85.3,"botTr":"check","meterErr":"unpriced piece zone:dark (3-9 x 19003: a glowworm dark on a stage gen2 did not l"}
+{"id":"3-9","set":"easy","seed":1,"quick":130.2,"used":130.2,"traced":"check","beats":14,"botT":85.3,"botTr":"check","meterErr":"unpriced piece zone:dark (3-9 x 19003: a glowworm dark on a stage gen2 did not l"}
+{"id":"3-9","set":"easy","seed":2,"quick":130.2,"used":130.2,"traced":"check","beats":14,"botT":85.3,"botTr":"check","meterErr":"unpriced piece zone:dark (3-9 x 19003: a glowworm dark on a stage gen2 did not l"}
+{"id":"3-9","set":"easy","seed":3,"quick":130.2,"used":130.2,"traced":"check","beats":14,"botT":85.3,"botTr":"check","meterErr":"unpriced piece zone:dark (3-9 x 19003: a glowworm dark on a stage gen2 did not l"}
+{"id":"4-3","set":"normal","seed":1,"quick":219.5,"used":219.5,"traced":"check","beats":105,"botT":168,"botTr":"check","meterErr":"unpriced piece beat:falling rocks (4-3 x 12186): the meter has no channel for it"}
+{"id":"4-3","set":"normal","seed":2,"quick":217.4,"used":217.4,"traced":"check","beats":105,"botT":166.8,"botTr":"check","meterErr":"unpriced piece beat:falling rocks (4-3 x 12101): the meter has no channel for it"}
+{"id":"4-3","set":"normal","seed":3,"quick":211.4,"used":211.4,"traced":"check","beats":107,"botT":159.3,"botTr":"check","meterErr":"unpriced piece beat:falling rocks (4-3 x 12118): the meter has no channel for it"}
+{"id":"4-3","set":"easy","seed":1,"quick":219.5,"used":219.5,"traced":"check","beats":105,"botT":168,"botTr":"check","meterErr":"unpriced piece beat:falling rocks (4-3 x 12186): the meter has no channel for it"}
+{"id":"4-3","set":"easy","seed":2,"quick":217.4,"used":217.4,"traced":"check","beats":105,"botT":166.8,"botTr":"check","meterErr":"unpriced piece beat:falling rocks (4-3 x 12101): the meter has no channel for it"}
+{"id":"4-3","set":"easy","seed":3,"quick":211.4,"used":211.4,"traced":"check","beats":107,"botT":159.3,"botTr":"check","meterErr":"unpriced piece beat:falling rocks (4-3 x 12118): the meter has no channel for it"}
+{"id":"4-4","set":"normal","seed":1,"quick":168.6,"used":171.6,"traced":"extended","beats":86,"botT":146.5,"botTr":"extended","meterErr":"unpriced piece zone:wind (4-4 x 1554): the meter has no channel for it; price it"}
+{"id":"4-4","set":"normal","seed":2,"quick":172.3,"used":180.5,"traced":"extended","beats":91,"botT":150.9,"botTr":"extended","meterErr":"unpriced piece zone:wind (4-4 x 1944): the meter has no channel for it; price it"}
+{"id":"4-4","set":"normal","seed":3,"quick":172.8,"used":183.2,"traced":"extended","beats":86,"botT":139.7,"botTr":"extended","meterErr":"unpriced piece zone:wind (4-4 x 1996): the meter has no channel for it; price it"}
+{"id":"4-4","set":"easy","seed":1,"quick":168.6,"used":171.6,"traced":"extended","beats":86,"botT":146.5,"botTr":"extended","meterErr":"unpriced piece zone:wind (4-4 x 1554): the meter has no channel for it; price it"}
+{"id":"4-4","set":"easy","seed":2,"quick":172.3,"used":180.5,"traced":"extended","beats":91,"botT":150.9,"botTr":"extended","meterErr":"unpriced piece zone:wind (4-4 x 1944): the meter has no channel for it; price it"}
+{"id":"4-4","set":"easy","seed":3,"quick":173.2,"used":183.1,"traced":"extended","beats":86,"botT":140.1,"botTr":"extended","meterErr":"unpriced piece zone:wind (4-4 x 1996): the meter has no channel for it; price it"}
+{"id":"4-5","set":"normal","seed":1,"quick":156.7,"used":166.5,"traced":"check","beats":91,"botT":138.4,"botTr":"check","meterErr":"unpriced piece beat:watched stretches (4-5 x 1102): the meter has no channel for"}
+{"id":"4-5","set":"normal","seed":2,"quick":163.1,"used":163.1,"traced":"extended","beats":84.5,"botT":136.4,"botTr":"extended","meterErr":"unpriced piece beat:watched stretches (4-5 x 1113): the meter has no channel for"}
+{"id":"4-5","set":"normal","seed":3,"quick":154.8,"used":161.3,"traced":"check","beats":86.5,"botT":135,"botTr":"check","meterErr":"unpriced piece beat:watched stretches (4-5 x 1146): the meter has no channel for"}
+{"id":"4-5","set":"easy","seed":1,"quick":155.2,"used":165,"traced":"check","beats":90,"botT":138.4,"botTr":"check","meterErr":"unpriced piece beat:watched stretches (4-5 x 1102): the meter has no channel for"}
+{"id":"4-5","set":"easy","seed":2,"quick":161.6,"used":161.6,"traced":"extended","beats":83.5,"botT":136.4,"botTr":"extended","meterErr":"unpriced piece beat:watched stretches (4-5 x 1113): the meter has no channel for"}
+{"id":"4-5","set":"easy","seed":3,"quick":151.8,"used":158.3,"traced":"check","beats":84.5,"botT":135,"botTr":"check","meterErr":"unpriced piece beat:watched stretches (4-5 x 1146): the meter has no channel for"}
+{"id":"4-6","set":"normal","seed":1,"quick":199.6,"used":199.6,"traced":"check","beats":80,"botT":156.7,"botTr":"check","meterErr":"unpriced piece zone:wind (4-6 x 1298): the meter has no channel for it; price it"}
+{"id":"4-6","set":"normal","seed":2,"quick":207.6,"used":207.6,"traced":"check","beats":82,"botT":160.7,"botTr":"check","meterErr":"unpriced piece zone:wind (4-6 x 1304): the meter has no channel for it; price it"}
+{"id":"4-6","set":"normal","seed":3,"quick":196.9,"used":196.9,"traced":"check","beats":79,"botT":151.9,"botTr":"check","meterErr":"unpriced piece zone:wind (4-6 x 1292): the meter has no channel for it; price it"}
+{"id":"4-6","set":"easy","seed":1,"quick":197.6,"used":197.6,"traced":"check","beats":79,"botT":156.7,"botTr":"check","meterErr":"unpriced piece zone:wind (4-6 x 1298): the meter has no channel for it; price it"}
+{"id":"4-6","set":"easy","seed":2,"quick":207.6,"used":207.6,"traced":"check","beats":82,"botT":160.7,"botTr":"check","meterErr":"unpriced piece zone:wind (4-6 x 1304): the meter has no channel for it; price it"}
+{"id":"4-6","set":"easy","seed":3,"quick":194.9,"used":194.9,"traced":"check","beats":78,"botT":151.9,"botTr":"check","meterErr":"unpriced piece zone:wind (4-6 x 1292): the meter has no channel for it; price it"}
+{"id":"4-7","set":"normal","seed":1,"quick":202.5,"used":244.5,"traced":"presumed","beats":75,"botT":201.7,"botTr":"check","meterErr":"unpriced piece move:draft (4-7 x 8139): the meter has no channel for it; price i"}
+{"id":"4-7","set":"normal","seed":2,"quick":200.7,"used":226.2,"traced":"presumed","beats":67,"botT":200.7,"botTr":"check","meterErr":"unpriced piece move:draft (4-7 x 8031): the meter has no channel for it; price i"}
+{"id":"4-7","set":"normal","seed":3,"quick":188.4,"used":214.7,"traced":"presumed","beats":64,"botT":188.4,"botTr":"check","meterErr":"unpriced piece move:draft (4-7 x 8034): the meter has no channel for it; price i"}
+{"id":"4-7","set":"easy","seed":1,"quick":202.5,"used":244.5,"traced":"presumed","beats":75,"botT":201.7,"botTr":"check","meterErr":"unpriced piece move:draft (4-7 x 8139): the meter has no channel for it; price i"}
+{"id":"4-7","set":"easy","seed":2,"quick":200.7,"used":226.2,"traced":"presumed","beats":67,"botT":200.7,"botTr":"check","meterErr":"unpriced piece move:draft (4-7 x 8031): the meter has no channel for it; price i"}
+{"id":"4-7","set":"easy","seed":3,"quick":188.4,"used":214.7,"traced":"presumed","beats":64,"botT":188.4,"botTr":"check","meterErr":"unpriced piece move:draft (4-7 x 8034): the meter has no channel for it; price i"}
+{"id":"4-8","set":"normal","seed":1,"quick":292,"used":292,"traced":"presumed","beats":100.5,"botT":139,"botTr":"check","meterErr":"unpriced piece zone:wind (4-8 x 7183): the meter has no channel for it; price it"}
+{"id":"4-8","set":"normal","seed":2,"quick":306.3,"used":306.3,"traced":"presumed","beats":108,"botT":144.2,"botTr":"check","meterErr":"unpriced piece zone:wind (4-8 x 5269): the meter has no channel for it; price it"}
+{"id":"4-8","set":"normal","seed":3,"quick":306.9,"used":306.9,"traced":"presumed","beats":108,"botT":133.6,"botTr":"check","meterErr":"unpriced piece zone:wind (4-8 x 6888): the meter has no channel for it; price it"}
+{"id":"4-8","set":"easy","seed":1,"quick":292,"used":292,"traced":"presumed","beats":100.5,"botT":139,"botTr":"check","meterErr":"unpriced piece zone:wind (4-8 x 7183): the meter has no channel for it; price it"}
+{"id":"4-8","set":"easy","seed":2,"quick":306.3,"used":306.3,"traced":"presumed","beats":108,"botT":144.2,"botTr":"check","meterErr":"unpriced piece zone:wind (4-8 x 5269): the meter has no channel for it; price it"}
+{"id":"4-8","set":"easy","seed":3,"quick":306.9,"used":306.9,"traced":"presumed","beats":108,"botT":133.6,"botTr":"check","meterErr":"unpriced piece zone:wind (4-8 x 6888): the meter has no channel for it; price it"}
+{"id":"4-9","set":"normal","seed":1,"quick":0,"used":0,"traced":"failed","beats":0,"botT":0,"botTr":"failed","meterRaw":0}
+{"id":"4-9","set":"normal","seed":2,"quick":0,"used":0,"traced":"failed","beats":0,"botT":0,"botTr":"failed","meterRaw":0}
+{"id":"4-9","set":"normal","seed":3,"quick":0,"used":0,"traced":"failed","beats":0,"botT":0,"botTr":"failed","meterRaw":0}
+{"id":"4-9","set":"easy","seed":1,"quick":0,"used":0,"traced":"failed","beats":0,"botT":0,"botTr":"failed","meterRaw":0}
+{"id":"4-9","set":"easy","seed":2,"quick":0,"used":0,"traced":"failed","beats":0,"botT":0,"botTr":"failed","meterRaw":0}
+{"id":"4-9","set":"easy","seed":3,"quick":0,"used":0,"traced":"failed","beats":0,"botT":0,"botTr":"failed","meterRaw":0}
+{"id":"4-10","set":"normal","seed":1,"quick":5.4,"used":5.4,"traced":"check","beats":0,"botT":5.4,"botTr":"check","meterRaw":0}
+{"id":"4-10","set":"normal","seed":2,"quick":5.4,"used":5.4,"traced":"check","beats":0,"botT":5.4,"botTr":"check","meterRaw":0}
+{"id":"4-10","set":"normal","seed":3,"quick":5.4,"used":5.4,"traced":"check","beats":0,"botT":5.4,"botTr":"check","meterRaw":0}
+{"id":"4-10","set":"easy","seed":1,"quick":5.4,"used":5.4,"traced":"check","beats":0,"botT":5.4,"botTr":"check","meterRaw":0}
+{"id":"4-10","set":"easy","seed":2,"quick":5.4,"used":5.4,"traced":"check","beats":0,"botT":5.4,"botTr":"check","meterRaw":0}
+{"id":"4-10","set":"easy","seed":3,"quick":5.4,"used":5.4,"traced":"check","beats":0,"botT":5.4,"botTr":"check","meterRaw":0}

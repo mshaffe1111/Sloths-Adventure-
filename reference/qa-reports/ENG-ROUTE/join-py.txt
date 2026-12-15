@@ -1,0 +1,26 @@
+import json, sys, statistics as S
+base = {}
+for l in open(sys.argv[1]):
+    r = json.loads(l)
+    if 'quick' in r: base[(r['id'], r['set'], r['seed'])] = r
+build = [json.loads(l) for l in open(sys.argv[2]) if l.strip()]
+by = {}
+for b in build:
+    k = (b['id'], b['set'], b['seed'])
+    if k in base and 'quick' in b: by.setdefault(b['id'], []).append((base[k], b))
+def rng(v):
+    if not v: return '-'
+    a, c = min(v), max(v)
+    return f"{a:+.1f}" if abs(a - c) < 0.05 else f"{a:+.1f}..{c:+.1f}"
+print("| stage | rows | quick s, head - base | (trial - base) | worst quiet N base -> head | meter N mean, head vs base | bots' route s, head - base | traced |")
+print("|---|---|---|---|---|---|---|---|")
+for k, v in by.items():
+    dq = [b['quick'] - a['quick'][0] for a, b in v]
+    dt = [a['quick'][1] - a['quick'][0] for a, b in v]
+    qn = [(a['quiet'][0], b.get('quiet')) for a, b in v if a['set'] == 'normal' and a['quiet'][0] is not None and b.get('quiet') is not None]
+    quiet = f"{max(x for x, y in qn):.1f} -> {max(y for x, y in qn):.1f}" if qn else '-'
+    mn = [(a['meterRaw'][0], b['meterRaw']) for a, b in v if a['set'] == 'normal' and a.get('meterRaw') and b.get('meterRaw') is not None]
+    meter = f"{(S.mean(y for x, y in mn) / max(1e-9, S.mean(x for x, y in mn)) - 1) * 100:+.1f}%" if mn and S.mean(x for x, y in mn) > 0 else ('refused on base' if any('error' in a for a, b in v) or not mn else '0 both')
+    db = [b['botT'] - a['botT'][0] for a, b in v]
+    tr = sorted(set(f"{a['traced'][0]}>{b['traced']}" for a, b in v))
+    print(f"| {k} | {len(v)} | {rng(dq)} | {rng(dt)} | {quiet} | {meter} | {rng(db)} | {' '.join(tr)} |")

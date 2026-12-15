@@ -259,3 +259,39 @@ import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
 setDifficulty('normal');
 const st = new RealPlay('4-6', 1).stage as any;
 for (const t of [false, true]) { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; try { const R = pickRoute(st.config.objectiveType, withGoals({ ...st }) as never); console.log(t ? 'trial' : 'base', 'quick', R.quick.time.toFixed(1), R.quick.route.traced); } catch (e) { console.log(t ? 'trial' : 'base', 'ERROR', String((e as Error).stack).split('\n').slice(0, 12).join(' || ')); } }
+// ENG-ROUTE job 2 probe (never committed): the readers of the route on THIS tree's code, one JSON line per stage, setting and layout,
+// in routeTrial.ts's fields (quick, used, quiet, beats, botT, meterRaw), so a base run's lines and this one's join by id/set/seed.
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { withGoals } from '../../../src/game/goals.ts';
+import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
+import { findRoute } from '../../../tools/inspect/route.ts';
+import { deadTime, NORMAL_GAP } from '../../../tools/inspect/analyze.ts';
+import { scoreStage } from '../../../tools/difficulty/score.ts';
+const [idsArg, seedsArg, setArg = 'both'] = process.argv.slice(2);
+const [s0, s1] = seedsArg.split('-').map(Number);
+const sets = setArg === 'both' ? (['normal', 'easy'] as const) : ([setArg] as const);
+const r1 = (v: number) => Math.round(v * 10) / 10;
+for (const id of idsArg.split(',')) for (const set of sets) for (let seed = s0; seed <= (s1 ?? s0); seed++) {
+  const out: Record<string, unknown> = { id, set, seed };
+  try {
+    setDifficulty(set);
+    const st = new RealPlay(id, seed).stage as any;
+    const R = pickRoute(st.config.objectiveType, withGoals({ ...st }) as never);
+    out.quick = r1(R.quick.time); out.used = r1(R.used.time); out.traced = R.used.route.traced;
+    if (set === 'normal' && st.gen2?.sections) {
+      const goal = st.gen2.sections.filter((q: any) => q.phase === 'goal').pop();
+      const dn = deadTime(R.used.br.beats, R.used.br.total, NORMAL_GAP, R.used.samples);
+      const gx = goal ? goal.x0 : Infinity;
+      let worst = 0;
+      for (const d of dn.list) { const lo = Math.min(d.x0, d.x1), hi = Math.max(d.x0, d.x1); if (lo >= gx) continue; worst = Math.max(worst, d.counted * (hi > gx ? (gx - lo) / Math.max(1, hi - lo) : 1)); }
+      out.quiet = r1(worst);
+    }
+    out.beats = R.used.br.beats.reduce((s: number, b: any) => s + b.count, 0);
+    const bot = findRoute(st, [], { spurs: true });
+    out.botT = r1(bot.segs.reduce((a: number, g: any) => a + g.dt, 0)); out.botTr = bot.traced;
+    try { out.meterRaw = r1(scoreStage(id, set, seed, new Map()).raw); } catch (e) { out.meterErr = String((e as Error).message).slice(0, 80); }
+  } catch (e) { out.error = String((e as Error).message).slice(0, 160); }
+  console.log(JSON.stringify(out));
+}
