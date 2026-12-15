@@ -23,7 +23,9 @@ import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { chimeLean, dotAtKnot, DOT_HELP, KNOT_TEACH, knotMark, knotSpotX, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState } from './w4Kit.ts';
+import { chimeLean, dotAtKnot, KNOT_TEACH, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
+import { stillOnNet, type Net } from './net.ts';
+import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
 import { nestWind, type CliffNest } from './w4Nests.ts';
 import { TIMED } from './physics.ts';
@@ -136,6 +138,8 @@ export interface W4Host {
   /** a nudge of the camera (0..1 of trauma), for a rock landing close by */
   shake?(amount: number): void;
   sfx(kind: 'rock' | 'rockWarn' | 'chime' | 'monkey' | 'frond' | 'knot' | 'splash' | 'gust' | 'cry'): void;
+  /** the stage's climbable nets (net.ts): a knot may free one tied up out of reach */
+  nets?: Net[];
   /** he fell into the mist (deepFall) */
   fellOff?(): void;
   /** 4-9: a guard he was close to was blown off its ledge (the aerie's goal counts them) */
@@ -180,6 +184,8 @@ export class W4Play {
   private vineSwing = new Map<number, number>();
   /** the host's clock at the last step (s) */
   private clock = 0;
+  /** Dot's knot times on this setting (w4Kit.ts knotTimes: Easy picks faster) */
+  private readonly kt: KnotTimes = knotTimes(isEasy());
   private vineFull = new Map<number, number>();
   private vineTied = new Map<number, number>();
   private monkeys: CapState[];
@@ -429,15 +435,21 @@ export class W4Play {
     // Dot and the knots: stand still under one and she flies up and picks it loose
     (w4.knots ?? []).forEach((k, i) => {
       const was = this.knots[i];
-      const asking = underKnot(k, p.x, p.y) && still;
+      // (standing still on its spot, or hanging still on a net there: net.ts stillOnNet)
+      const asking = underKnot(k, p.x, p.y) && (still || stillOnNet(p));
       if (was.phase === 'tied' && underKnot(k, p.x, p.y)) h.tip('w4:knot', KNOT_TEACH, 3.6);
-      const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt);
+      const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt, this.kt);
       if (now.phase === 'free' && was.phase !== 'free') {
         now.freedAt = h.t;
         h.sfx('knot');
         h.float('DOT PICKED THE KNOT!', k.x, k.y - 30, '#a7f3d0');
       } else if (was.freedAt !== undefined) now.freedAt = was.freedAt;
       this.knots[i] = now;
+      // a net tied up out of reach unrolls as she frees it (net.ts Net.off)
+      if (now.freedAt !== undefined && k.releases.kind === 'net') {
+        const n = h.nets?.find((q) => q.id === k.releases.id);
+        if (n?.off) n.off = false;
+      }
       if (now.freedAt !== undefined && k.releases.kind === 'vine') {
         const v = h.vines.find((q) => q.id === k.releases.id);
         const full = this.vineFull.get(k.releases.id);
@@ -584,7 +596,7 @@ export class W4Play {
       if (s.kind === 'frond' && near(s.x1)) drawFrond(ctx, s, this.patience[i], platforms);
     });
     for (const v of this.vines) if (v.rope && near(v.x)) drawCliffVine(ctx, v, t);
-    (w4.knots ?? []).forEach((k, i) => near(k.x) && drawKnot(ctx, k, this.knots[i], t));
+    (w4.knots ?? []).forEach((k, i) => near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
     // a fall's plug: the boulder he rolls under its water (the push platform; painted over the log the scene would draw), the spout
     // the water pours from, and the water running off the boulder once it is in
     (w4.falls ?? []).forEach((w, i) => {
@@ -741,7 +753,7 @@ export class W4Play {
     (this.w4.knots ?? []).forEach((k, i) => {
       const st = this.knots[i];
       if (!underKnot(k, px, feetY) || (st.phase === 'free' && (st.freedAt === undefined || this.clock - st.freedAt > 1.2))) return;
-      const u = st.phase === 'tied' ? Math.min(1, st.t / DOT_HELP.ask) : 1;
+      const u = st.phase === 'tied' ? Math.min(1, st.t / this.kt.ask) : 1;
       // (aimed a little below the knot rather than halfway down to him: held upright, Dot's speech bubble covers the top of the screen,
       // and the knot and her flight up to it must show below it; the engine keeps his feet in view. Held sideways there is no room
       // under the bubble, so `leftX`: the view puts the knot near its left edge, beside the bubble in the middle)
@@ -1229,7 +1241,7 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
   ctx.restore();
 }
 
-function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number) {
+function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes) {
   ctx.save();
   // the spot he waits on: a soft glow on the ground with Dot's little landing mark in it, and a ring round it that fills as he keeps still
   const mark = knotMark(st, st.freedAt === undefined ? 0 : t - st.freedAt);
@@ -1238,7 +1250,7 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
     const rx = Math.max(34, (k.x1 - k.x0) / 2 + 16);
     const gy = k.ground - 2;
     const pulse = 0.75 + 0.25 * Math.sin(t * 3.2);
-    const lit = st.phase === 'tied' ? Math.min(1, st.t / DOT_HELP.ask) : 1;
+    const lit = st.phase === 'tied' ? Math.min(1, st.t / T.ask) : 1;
     ctx.globalAlpha = mark;
     const g = ctx.createRadialGradient(cx, gy, 2, cx, gy, rx);
     g.addColorStop(0, `rgba(190, 255, 220, ${0.7 * pulse + 0.25 * lit})`);
@@ -1277,7 +1289,7 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
   if (st.phase !== 'free') {
     // the knot: it shakes while she picks at it, and comes loose a strand at a time
     const shake = st.phase === 'picking' ? Math.sin(t * 40) * 2.5 : 0;
-    const left = st.phase === 'picking' ? 1 - 0.5 * Math.min(1, st.t / DOT_HELP.pick) : 1;
+    const left = st.phase === 'picking' ? 1 - 0.5 * Math.min(1, st.t / T.pick) : 1;
     ctx.strokeStyle = '#7c4a1e';
     ctx.lineWidth = 6;
     ctx.beginPath();
@@ -1293,11 +1305,11 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
     }
   }
   // Dot: out by his head while he waits, flying up to the knot, then pecking it loose
-  const d = dotAtKnot(k, st, t);
+  const d = dotAtKnot(k, st, t, T);
   if (d) {
     if (st.phase === 'flying') {
       // a faint trail behind her, so the flight reads
-      const back = dotAtKnot(k, { phase: 'flying', t: Math.max(0, st.t - 0.12) }, t);
+      const back = dotAtKnot(k, { phase: 'flying', t: Math.max(0, st.t - 0.12) }, t, T);
       if (back) {
         // (soft glows along her path, fading behind her: no drawn line)
         const pic = glowPic('#a7f3d0', 'fly');

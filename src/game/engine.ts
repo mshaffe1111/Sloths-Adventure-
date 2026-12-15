@@ -74,6 +74,8 @@ import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
 import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
+import { NET, netBeside, netGrab, netVault, stepNetStill, stepOnNet, type Net } from './net.ts';
+import { drawNets } from './netArt.ts';
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
@@ -560,6 +562,9 @@ export class GameEngine {
   private platforms: Platform[];
   private vines: Vine[];
   private ropes: Rope[];
+  /** climbable nets (net.ts): held anywhere, climbed any way (updateNet) */
+  private nets: Net[] = [];
+  private netCooldown = 0;
   /** the skills Pokey has (worked out from the stages he has cleared) */
   private skills: Set<SkillId>;
   /** Leaf Glide: the rules' state, and how far the leaf is spread (0 folded .. 1 open) */
@@ -1319,6 +1324,8 @@ export class GameEngine {
     // each liana's own swing: its size (neighbours' swings never meet) and its place in the swing (physics.ts swingSetup)
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
+    // (the engine's own copies: a knot unties one in play, net.ts Net.off, and the stage as built keeps them as laid)
+    this.nets = (this.currentStage.nets ?? []).map((n) => ({ ...n, ...(n.holes ? { holes: n.holes.map((h) => ({ ...h })) } : {}) }));
     this.ropesHung.clear();
     this.ropesTaught = null;
     this.ropeLoad = { id: -1, x: 0, amt: 0 };
@@ -2165,6 +2172,7 @@ export class GameEngine {
       this.input.onVine = p.climbing || !!p.isVineSwinging;
       this.input.onSwing = !!p.isVineSwinging;
       this.input.onRope = !!p.hanging;
+      this.input.onNet = p.netId !== undefined;
     }
     // (Meeca never kicks: a sideways flick is a run, unless her hands are full: then it throws)
     if (this.mc) this.input.kickNear = !!this.kit?.holding;
@@ -2601,8 +2609,12 @@ export class GameEngine {
     }
     const onRope = this.updateRope(dt);
     this.updateRopeLoad(dt);
+    // (on a net the vine's climb below is skipped: updateNet has done all the moving, net.ts)
+    const onNet = !onRope && this.updateNet(dt, wantGrab);
     if (onRope) {
       // hanging from a rope: updateRope has done all the moving
+    } else if (onNet) {
+      // holding a net: updateNet has done all the moving
     } else if (p.swim && !(nearTreeVine && wantGrab) && this.swimMove(dt)) {
       // swimming in calm water: swimMove (swim.ts) has done all the moving
     } else if (nearTreeVine && (p.climbing || wantGrab) && (p.climbing || downAtTop || !(p.grounded && p.y <= nearTreeVine.topY + 14))) {
@@ -6222,6 +6234,121 @@ export class GameEngine {
    * Grab: jump up so his hands reach the rope (or press Up under it). Move: Left/Right at a deliberate creep.
    * Let go: Down drops him, Jump hops off, and walking off either end lets go onto the ledge there.
    */
+  /**
+   * the climbable net (net.ts): a grab (up, or down in the air, as a trunk is grabbed: `wantGrab`) with his hands inside a net takes it;
+   * on it he climbs up, down and across at the net's slow speeds and stops wherever his thumb stops; a jump leaps off as off a trunk, up
+   * at its top vaults onto a ledge there, down at its bottom steps off. Wind does not move him while he holds (it acts only in the air).
+   * `climbing` is true on it (the camera, gravity and every "holding" check read that) and `netId` says it is a net, not a vine.
+   */
+  private updateNet(dt: number, wantGrab: boolean): boolean {
+    const p = this.player;
+    this.netCooldown = Math.max(0, this.netCooldown - dt);
+    // (let go by something else: a hurt, a respawn, the stage's own moves)
+    if (p.netId !== undefined && !p.climbing) p.netId = undefined;
+    let net = p.netId !== undefined ? this.nets.find((n) => n.id === p.netId) : undefined;
+    if (net?.off) net = undefined;
+    if (!net) {
+      if (p.netId !== undefined) {
+        p.netId = undefined;
+        p.climbing = false;
+      }
+      p.netStill = 0;
+      if (!this.nets.length || !wantGrab || this.netCooldown > 0 || p.climbing || p.isVineSwinging || p.hanging || this.kit?.holding || this.knocked > 0 || this.isGameOver) return false;
+      const g = netGrab(this.nets, p.x, p.y);
+      if (!g) return false;
+      net = g.net;
+      p.netId = net.id;
+      p.netTravel = 0;
+      p.x = g.x;
+      p.climbing = true;
+      p.isVineSwinging = false;
+      p.ducking = false;
+      p.jumpsLeft = 2;
+      p.isDoubleJumping = false;
+      p.somersaultAngle = 0;
+      this.hands = null;
+      this.climbGrace = 0.3;
+      this.climbAssist = 0;
+      this.upIntent = 0;
+      this.jumpBufferTimer = 0;
+      this.input.state.jumpPressed = false;
+      sound.playVineGrab();
+    }
+    const inp = this.input.state;
+    this.climbGrace = Math.max(0, this.climbGrace - dt);
+    if (this.climbGrace > 0) inp.jumpPressed = false;
+    p.climbing = true;
+    p.grounded = false;
+    p.vx = 0;
+    p.vy = 0;
+    const dx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+    const dy = (inp.down ? 1 : 0) - (inp.up ? 1 : 0);
+    let r = stepOnNet(net, p.x, p.y, dx, dy, dt);
+    // across the side of one net onto another hung beside it: he takes the next one in the leading hand (net.ts netBeside)
+    if (r.atSide !== 0 && r.atSide === dx) {
+      const next = netBeside(this.nets, net, r.x, r.y, dx);
+      if (next) {
+        net = next;
+        p.netId = next.id;
+        r = { ...r, ...stepOnNet(next, r.x, r.y, dx, 0, dt) };
+      }
+    }
+    p.x = r.x;
+    p.y = r.y;
+    p.netTravel = (p.netTravel ?? 0) + r.moved;
+    // (holding still is his thumb off it too: pushing against a net's side, he is not moving but not waiting either)
+    p.netStill = stepNetStill(p.netStill ?? 0, true, dx !== 0 || dy !== 0 ? 1 : r.moved, dt);
+    if (dx !== 0) p.facing = dx as 1 | -1;
+    if (r.moved > 0 && this.treeClimbAudioTimer <= 0) {
+      sound.playTreeClimb();
+      this.treeClimbAudioTimer = rustleGap({ climbSpeed: NET.up }, Math.random());
+    }
+    const off = (cool: number) => {
+      p.climbing = false;
+      p.netId = undefined;
+      p.netStill = 0;
+      this.netCooldown = cool;
+    };
+    if (inp.jumpPressed) {
+      // a jump leaps off, as off a trunk (Natural Exit C of the climb)
+      inp.jumpPressed = false;
+      off(0.42);
+      const jumpDir = this.leapDir(p.facing);
+      p.facing = jumpDir;
+      p.vx = jumpDir * 330;
+      p.vy = -PHYS.treeLeapV;
+      this.launched = true;
+      p.jumpsLeft = 2;
+      p.squashX = 0.8;
+      p.squashY = 1.3;
+      sound.playJump();
+      return true;
+    }
+    // (not on the grab itself, nor before he has climbed: a grab at a net's top from the ledge beside it vaulted him straight back onto it)
+    if (p.y <= net.top + NET.hands + 0.5 && (dy < 0 || dx !== 0) && this.climbGrace <= 0 && (p.netTravel ?? 0) > 4) {
+      // up at the top, or across toward a ledge there: onto it, as off a trunk's top (Natural Exit A)
+      const ledge = netVault(this.platforms, p.x, p.y);
+      const toward = ledge ? (p.x < ledge.x ? 1 : p.x > ledge.x + ledge.width ? -1 : 0) : 0;
+      if (ledge && (dy < 0 || (toward !== 0 && toward === dx))) {
+        off(0.35);
+        const dir = p.x < ledge.x + 8 ? 1 : p.x > ledge.x + ledge.width - 8 ? -1 : dx || p.facing;
+        p.y = Math.min(p.y, ledge.y) - 12;
+        p.vy = -190;
+        p.vx = dir * 160;
+        p.facing = dir as 1 | -1;
+        p.jumpsLeft = 2;
+        sound.playJump();
+        return true;
+      }
+    }
+    if (r.atBottom && dy > 0) {
+      // down at the bottom: he lets go and drops the last bit (as off a trunk's foot, Natural Exit B)
+      off(0.3);
+      return true;
+    }
+    return true;
+  }
+
   private updateRope(dt: number): boolean {
     const p = this.player;
     this.ropeCooldown = Math.max(0, this.ropeCooldown - dt);
@@ -8953,6 +9080,9 @@ export class GameEngine {
     drawZoneBases(ctx, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
     if (lair && this.currentStage.arena) drawLairWorld(ctx, lair, this.currentStage.arena, lairView, this.gameTime);
 
+    // climbable nets (behind the hero; netArt.ts: a code stand-in until the painted set lands)
+    if (this.nets.length) drawNets(ctx, this.nets, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+
     // Shimmy ropes (behind the hero)
     if (this.ropes.length) {
       drawRopes(ctx, this.ropes, this.gameTime, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
@@ -10790,6 +10920,7 @@ export class GameEngine {
       vines: this.vines,
       collectibles: this.collectibles,
       zones: this.currentStage.zones ?? [],
+      nets: this.nets,
       punch: p.punching && (p.attackU ?? 1) < 0.6 ? { x: p.x + p.facing * 40, y: p.y - 40 } : null,
       hidden: hidden(this.proto?.bushes ?? [], me) || this.w4!.behindFall(p.x, p.y),
       hurt: (dir) => {

@@ -284,6 +284,12 @@ export interface GestureEnv {
    */
   onRope?(): boolean;
   /**
+   * he holds a climbable net (net.ts; onVine is true too). With refined controls a slide there climbs ANY way: across as readily as up and
+   * down, and both at once (a trunk's guards against a drifting sideways stroke would pin him to straight up and down on a mesh). A quick
+   * flick up and over still lets go, as off a trunk
+   */
+  onNet?(): boolean;
+  /**
    * he stands inside a bush or fern that hides him from a watcher (1-7's eagle, 3-2's eyes, 4-5's Sovereign). There a slide down hides
    * him even while the thumb is still running: QA's thumb ran into the bush and slid down without lifting, and only a lift and a fresh
    * slide down ducked (2026-10-28). The running duck's stricter slant (meant to keep a rolling thumb from stopping him dead) is off there.
@@ -366,6 +372,10 @@ export class TouchGestures {
   /** refined controls are on and he is on a vine or trunk: vertical slides climb */
   private vine(): boolean {
     return !!this.env?.refined?.() && !!this.env.onVine?.();
+  }
+  /** refined controls are on and he holds a climbable net */
+  private net(): boolean {
+    return !!this.env?.refined?.() && !!this.env.onNet?.();
   }
   /** refined controls are on and he is hanging from a rope */
   private rope(): boolean {
@@ -883,7 +893,7 @@ export class TouchGestures {
     const stop = TUNING.moveDead * 0.6;
     // on a trunk a steer (which, held, hops him off) starts only on a fresh, clearly sideways stroke: a climbing stroke drifts sideways
     // too, and that steer dropped him off the trunk the moment the thumb stopped (CT-4)
-    if (this.vine() && !this.env?.onSwing?.() && !this.trunkSide(f)) {
+    if (this.vine() && !this.env?.onSwing?.() && !this.net() && !this.trunkSide(f)) {
       if (this.heldDir === 'none') dx = Math.max(-TUNING.moveDead, Math.min(TUNING.moveDead, dx));
       else if ((this.heldDir === 'right' ? -dx : dx) > TUNING.moveDead) dx = 0;
     }
@@ -1036,7 +1046,7 @@ export class TouchGestures {
     const climb = dy < -16 ? -1 : dy > 16 ? 1 : 0;
     // on a trunk a climb that starts re-centres the sideways anchor: a climbing stroke a little off vertical used to leave a steer held
     // after it (it only lets go well back inside the dead zone), and a held steer with no climb hopped him off the trunk (CT-4)
-    if (climb !== 0 && this.climbDir === 0 && !this.env?.onSwing?.()) {
+    if (climb !== 0 && this.climbDir === 0 && !this.env?.onSwing?.() && !this.net()) {
       f.ax = f.x;
       this.setDir('none');
     }

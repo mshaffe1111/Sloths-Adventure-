@@ -1,0 +1,155 @@
+/**
+ * net — the CLIMBABLE NET (4-5 "Together" in World 4's mix: "the soldiers' rope nets strung across a cascade: knotted rope ... The mesh
+ * is a ladder, climbed any way, slow; taught over solid ground"). A stage piece any world may lay (GeneratedStage.nets): no stage id here.
+ *
+ * Unlike a trunk (up and down only, engine.ts the climb) or a rope (along only, rope.ts), a net is a SURFACE: he holds it by his hands
+ * anywhere inside its box and climbs up, down and sideways at once, slowly, and stops wherever his thumb stops. A hole torn in it is not
+ * held (he climbs round it). A net tied up out of reach (`off`) is not there to hold until Dot picks its knot (w4Kit.ts DotKnot).
+ *
+ * Pure: the engine (engine.ts updateNet) calls these with its own state; tests call them straight (net.test.ts).
+ */
+
+export interface NetHole { x0: number; x1: number; y0: number; y1: number }
+
+export interface Net {
+  id: number;
+  /** the mesh's box (world px): his hands hold anywhere inside it, his feet never below `bottom` */
+  x0: number;
+  x1: number;
+  top: number;
+  bottom: number;
+  /** torn places: not held (his hands never go in one) */
+  holes?: NetHole[];
+  /** tied up out of reach (a bundle under its knot): not held until a knot frees it (w4Play.ts) */
+  off?: boolean;
+}
+
+export const NET = {
+  /** his speeds on it (px/s): slow, a trunk is 220 (CLIMB_SPEED), a rope 120 (rope.ts ROPE_SPEED) */
+  up: 110,
+  down: 130,
+  side: 90,
+  /** his hands are this far over his feet (as on a rope, rope.ts HAND_REACH) */
+  hands: 70,
+  /** a grab this far past the net's side still takes it (he is slid onto it) */
+  grabSide: 18,
+  /** how far into a hole's edge his hands may not go (px) */
+  holeMargin: 6,
+  /** seconds of no movement on it before he counts as holding still (for Dot: a knot, a slit) */
+  still: 0.1,
+} as const;
+
+/** his hands' point for feet at (x, y) */
+export const handsOf = (x: number, y: number): { x: number; y: number } => ({ x, y: y - NET.hands });
+
+const inHole = (n: Net, hx: number, hy: number): boolean =>
+  (n.holes ?? []).some((h) => hx > h.x0 - NET.holeMargin && hx < h.x1 + NET.holeMargin && hy > h.y0 - NET.holeMargin && hy < h.y1 + NET.holeMargin);
+
+/** can his hands hold the net here (feet at x, y)? Inside its box, his feet not under its bottom, not in a hole, not tied up */
+export function holdable(n: Net, x: number, y: number): boolean {
+  if (n.off) return false;
+  const h = handsOf(x, y);
+  return h.x >= n.x0 && h.x <= n.x1 && h.y >= n.top && y <= n.bottom && !inHole(n, h.x, h.y);
+}
+
+/** the net he takes with a grab from feet at (x, y), and where it puts him (slid onto it from just past a side), or null */
+export function netGrab(nets: readonly Net[], x: number, y: number): { net: Net; x: number } | null {
+  for (const n of nets) {
+    if (n.off || x < n.x0 - NET.grabSide || x > n.x1 + NET.grabSide) continue;
+    const sx = Math.max(n.x0, Math.min(n.x1, x));
+    if (holdable(n, sx, y)) return { net: n, x: sx };
+  }
+  return null;
+}
+
+export interface NetStep {
+  x: number;
+  y: number;
+  /** how far he moved this frame (px; the climb clip's cycle runs on it, heroClips.ts climbU) */
+  moved: number;
+  /** pressing up at the top, down at the bottom, or sideways at a side (where an exit may take him: engine.ts updateNet) */
+  atTop: boolean;
+  atBottom: boolean;
+  atSide: -1 | 0 | 1;
+}
+
+/**
+ * one frame on the net: `dx` -1/0/1 (left/right) and `dy` -1/0/1 (up/down) held. Each way is taken on its own, so a push into a hole or
+ * past an edge stops that way only (up and across a hole's side, he still goes up). Never leaves the box or enters a hole.
+ */
+export function stepOnNet(n: Net, x: number, y: number, dx: number, dy: number, dt: number): NetStep {
+  let nx = x;
+  let ny = y;
+  let atSide: -1 | 0 | 1 = 0;
+  let atTop = false;
+  let atBottom = false;
+  if (dy !== 0) {
+    const want = y + dy * (dy < 0 ? NET.up : NET.down) * dt;
+    // (his feet between the top his hands allow and the bottom)
+    const lo = n.top + NET.hands;
+    const cl = Math.max(lo, Math.min(n.bottom, want));
+    if (cl !== want) {
+      if (dy < 0) atTop = true;
+      else atBottom = true;
+    }
+    if (holdable(n, nx, cl)) ny = cl;
+    else {
+      // into a hole: as close to its edge as he can get
+      let s = y;
+      const stepPx = dy;
+      while (Math.abs(s - y) < Math.abs(cl - y) && holdable(n, nx, s + stepPx)) s += stepPx;
+      ny = s;
+    }
+    if (dy < 0 && ny <= lo + 0.01) atTop = true;
+    if (dy > 0 && ny >= n.bottom - 0.01) atBottom = true;
+  }
+  if (dx !== 0) {
+    const want = x + dx * NET.side * dt;
+    const cl = Math.max(n.x0, Math.min(n.x1, want));
+    if (cl !== want || cl === (dx < 0 ? n.x0 : n.x1)) atSide = dx < 0 ? -1 : 1;
+    if (holdable(n, cl, ny)) nx = cl;
+    else {
+      let s = x;
+      while (Math.abs(s - x) < Math.abs(cl - x) && holdable(n, s + dx, ny)) s += dx;
+      nx = s;
+    }
+  }
+  return { x: nx, y: ny, moved: Math.abs(nx - x) + Math.abs(ny - y), atTop, atBottom, atSide };
+}
+
+/** a net hung beside `from` that his hands reach across its side this way (dir), at feet (x, y): he takes it, or null */
+export function netBeside(nets: readonly Net[], from: Net, x: number, y: number, dir: -1 | 1 | number): Net | null {
+  for (const n of nets) {
+    if (n === from || n.off) continue;
+    const nx = x + dir * 2;
+    if (nx >= n.x0 - 2 && nx <= n.x1 + 2 && holdable(n, Math.max(n.x0, Math.min(n.x1, nx)), y)) return n;
+  }
+  return null;
+}
+
+/** his seconds of holding still on a net (engine.ts keeps it on PlayerState.netStill): 0 the moment he moves or lets go */
+export const stepNetStill = (heldFor: number, onNet: boolean, moved: number, dt: number): number => (onNet && moved < 0.01 ? heldFor + dt : 0);
+
+/** is he holding still on a net (for Dot: a knot, a slit, a caught Dot)? */
+export const stillOnNet = (p: { climbing: boolean; netId?: number; netStill?: number }): boolean =>
+  p.climbing && p.netId !== undefined && (p.netStill ?? 0) >= NET.still;
+
+/**
+ * the ledge a climb up off the net's top vaults him onto (feet at x, y at the top): a standable floor whose top is between his hands
+ * and a little under his feet, within reach of his side. Null: there is none, he stays at the top.
+ */
+export function netVault<P extends { x: number; y: number; width: number; broken?: boolean }>(platforms: readonly P[], x: number, y: number): P | null {
+  let best: P | null = null;
+  let bd = Infinity;
+  for (const p of platforms) {
+    if (p.broken) continue;
+    if (p.y < y - NET.hands - 24 || p.y > y + 12) continue;
+    const d = x < p.x ? p.x - x : x > p.x + p.width ? x - (p.x + p.width) : 0;
+    if (d > 44) continue;
+    if (d < bd) {
+      bd = d;
+      best = p;
+    }
+  }
+  return best;
+}
