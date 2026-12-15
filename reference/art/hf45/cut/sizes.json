@@ -1,0 +1,104 @@
+{
+ "net-taut": {
+  "world": [
+   256,
+   256
+  ],
+  "kind": "tile",
+  "note": "the climbable net: tiles both ways with no seam; 8 x 8 cells of 32 world; its cords run at half cells (16 + 32k world from the tile's edges), a lashed knot at every crossing; composed from 4-4's painted rope (hf44 rope-taut), wet (darker)",
+  "file": [
+   512,
+   512
+  ]
+ },
+ "net-hole-80": {
+  "world": [
+   128,
+   128
+  ],
+  "kind": "patch",
+  "note": "a torn hole ~80 across, 4 x 4 cells: drawn IN PLACE of the mesh in its box (the mesh is not drawn there); the box's left and top sit on the net's cell lines (x0 + 32k), so its cords meet the mesh's",
+  "file": [
+   256,
+   256
+  ]
+ },
+ "net-hole-120": {
+  "world": [
+   160,
+   160
+  ],
+  "kind": "patch",
+  "note": "a torn hole ~120 across, 5 x 5 cells; as net-hole-80",
+  "file": [
+   320,
+   320
+  ]
+ },
+ "net-hole-160": {
+  "world": [
+   192,
+   192
+  ],
+  "kind": "patch",
+  "note": "a torn hole ~160 across, 6 x 6 cells; as net-hole-80",
+  "file": [
+   384,
+   384
+  ]
+ },
+ "net-slit-closed": {
+  "world": [
+   128,
+   160
+  ],
+  "kind": "patch",
+  "note": "the slit, closed: 4 x 5 cells, the level cords cut down its middle line in rows 1-3 (frayed ends nearly meeting, ~96 tall); drawn in place of the mesh like a hole",
+  "file": [
+   256,
+   320
+  ]
+ },
+ "net-slit-held": {
+  "world": [
+   128,
+   160
+  ],
+  "kind": "patch",
+  "note": "the slit HELD OPEN: the same box, the cords either side pulled apart, ~76 world between them at the middle, none at the box's edges (it meets the mesh); cross-fade from net-slit-closed",
+  "file": [
+   256,
+   320
+  ]
+ },
+ "net-bundle": {
+  "world": [
+   220,
+   90
+  ],
+  "kind": "keyed",
+  "note": "the net tied up: a sagging roll with two lashings, its knot on top centre (~24 world: the bit Dot picks); the roll's foot is the file's bottom",
+  "file": [
+   440,
+   180
+  ]
+ },
+ "border rope (reuse)": {
+  "file": "reference/art/hf44/cut/rope-taut.webp",
+  "world": [
+   139,
+   16
+  ],
+  "kind": "tile",
+  "note": "the net's edge rope: 4-4's taut line, same rope"
+ },
+ "peg (reuse)": {
+  "file": "reference/art/hf44/cut/peg.webp",
+  "world": [
+   28,
+   32
+  ],
+  "kind": "keyed",
+  "note": "where the net is tied to rock: 4-4's peg"
+ }
+}
