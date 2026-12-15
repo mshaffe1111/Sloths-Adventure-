@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:55 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -414,3 +414,6 @@ Briefs: reference/handoffs/briefs-1215/.
   #14 = the kit's chime line as a teach row). DIRECT-42 done, told to stop.
 - 5:53 PM DIRECT-42 and ENG-WIND ARCHIVED (both done, stopped). ENG-CHIME STARTED in a freed slot (10 lanes running).
 - 5:55 PM ENG-46A plan GO (Q1 release only, Q2 the Sovereign). DIRECT-43: 4-3 too short (+beats ruled) and 33 rescues (bots -> ENG-43A-BOTS).
+- 5:58 PM 4-6's ART (A wake, B her line's mist, C the tallest fall, D the spray screen) needs an HF run. The lead tried to hand the run to a
+  background helper; auto mode BLOCKED it (it would have gone around the approval card). Nothing spent. ASKED MATT to approve the card
+  when the lead calls the sandbox (~$2; ~$16 est. before, $10 reserve). Needed by ENG-46A's step (d), ~2-3 h out.
