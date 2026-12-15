@@ -1,0 +1,1322 @@
+code 422016f6c (tree at 06e4ca61c, logs only after) touched chunk 0: src/game/beadCamera.test.ts src/game/directLevel33.test.ts src/game/directLevel34.test.ts src/game/directLevel35.test.ts src/game/directLevel36.test.ts src/game/directLevel37.test.ts src/game/directLevel38.test.ts src/game/directLevel39.test.ts src/game/eagleGlance.test.ts src/game/eyes.test.ts src/game/fallsBots.test.ts src/game/fernBots.test.ts src/game/firstTimerBot.test.ts src/game/frogLine.test.ts src/game/gaitTime.test.ts src/game/gen2/darkBots.test.ts src/game/gen2/lureBots.test.ts src/game/gen2/moonBots.test.ts src/game/gen2/pacerLay.test.ts 
+TAP version 13
+# Subtest: P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 1 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 1677.173148
+  type: 'test'
+  ...
+# Subtest: P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 2 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 1069.237431
+  type: 'test'
+  ...
+# Subtest: the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 3 - the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+  ---
+  duration_ms: 13.978917
+  type: 'test'
+  ...
+# Subtest: Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines; the rule in Matt's words, his pick 12:56 PM 12-07, in place of the threads line, ENG-33Q), each laid once where the file puts it, as its kind; the rule is said again on his put-backs by every giant (GaitDef.remind); the miss line is not laid
+ok 4 - Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines; the rule in Matt's words, his pick 12:56 PM 12-07, in place of the threads line, ENG-33Q), each laid once where the file puts it, as its kind; the rule is said again on his put-backs by every giant (GaitDef.remind); the miss line is not laid
+  ---
+  duration_ms: 3.479453
+  type: 'test'
+  ...
+# Subtest: played: each of 3-3's lines is said once, where the file put it, on both settings
+ok 5 - played: each of 3-3's lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 105.101269
+  type: 'test'
+  ...
+# Subtest: the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall
+ok 6 - the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall
+  ---
+  duration_ms: 0.307809
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number (the giant: checkGait, which the lay runs; beyond it: every stop no shorter on Normal than its grace allows, hearts on Easy by every flag)
+ok 7 - Easy is never harder in any number (the giant: checkGait, which the lay runs; beyond it: every stop no shorter on Normal than its grace allows, hearts on Easy by every flag)
+  ---
+  duration_ms: 0.302779
+  type: 'test'
+  ...
+# Subtest: the giant's numbers are the toy's flown sets (gaitHarness.ts; the closing at the toy's Easy pace on both); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly
+ok 8 - the giant's numbers are the toy's flown sets (gaitHarness.ts; the closing at the toy's Easy pace on both); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly
+  ---
+  duration_ms: 0.217557
+  type: 'test'
+  ...
+# Subtest: one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather only, then walks off into the dark; bodies 2 and 3 come out of the dark and go back into it; the closing is nose to nose
+ok 9 - one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather only, then walks off into the dark; bodies 2 and 3 come out of the dark and go back into it; the closing is nose to nose
+  ---
+  duration_ms: 3.742283
+  type: 'test'
+  ...
+# Subtest: its stretch ends behind its hindmost foot (he is never asked to pass under one marking time), and the closing's last footfall lands at the wall (the toy's rule, section 2)
+ok 10 - its stretch ends behind its hindmost foot (he is never asked to pass under one marking time), and the closing's last footfall lands at the wall (the toy's rule, section 2)
+  ---
+  duration_ms: 1.213865
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every petal and heart keeps the pickup rules (both settings)
+ok 11 - the game's own checks on the stage as built: the level check finds no fault, and every petal and heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 24.384133
+  type: 'test'
+  ...
+# Subtest: played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing's stamp breaks the wall and he walks out; never under 2 minutes
+ok 12 - played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing's stamp breaks the wall and he walks out; never under 2 minutes
+  ---
+  duration_ms: 6144.967406
+  type: 'test'
+  ...
+# Subtest: played: one giant at a time: at every frame of every tier, upright and sideways, never two of its bodies drawn at all (ENG-33J: a dark body comes only once the one before is gone)
+ok 13 - played: one giant at a time: at every frame of every tier, upright and sideways, never two of its bodies drawn at all (ENG-33J: a dark body comes only once the one before is gone)
+  ---
+  duration_ms: 4291.757199
+  type: 'test'
+  ...
+# Subtest: can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant), every tier is stamped back on the follow and under the belly, and no tier reaches the shrine on its own feet: only the harness's rescue carries it on (both settings)
+ok 14 - can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant), every tier is stamped back on the follow and under the belly, and no tier reaches the shrine on its own feet: only the harness's rescue carries it on (both settings)
+  ---
+  duration_ms: 4746.593401
+  type: 'test'
+  ...
+# Subtest: without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back; and one who runs on past where the closing's old mark was, to the wall, and stands there knowing nothing, is NOT at a dead end (ENG-33R; on the base he stood there for good): it comes to him at the wall, stands its head over him, and its stamp breaks the wall with no foot on him; he walks out; both settings, both shapes
+ok 15 - without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back; and one who runs on past where the closing's old mark was, to the wall, and stands there knowing nothing, is NOT at a dead end (ENG-33R; on the base he stood there for good): it comes to him at the wall, stands its head over him, and its stamp breaks the wall with no foot on him; he walks out; both settings, both shapes
+  ---
+  duration_ms: 273.003331
+  type: 'test'
+  ...
+# Subtest: played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (red before ENG-33L: it stayed in his view and walked on; green on t-eng-33i cb9795b77)
+ok 16 - played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (red before ENG-33L: it stayed in his view and walked on; green on t-eng-33i cb9795b77)
+  ---
+  duration_ms: 493.532051
+  type: 'test'
+  ...
+# Subtest: flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frames in, never heard, one frame later heard; down again in its last `shut` s, never heard
+ok 17 - flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frames in, never heard, one frame later heard; down again in its last `shut` s, never heard
+  ---
+  duration_ms: 2427.923672
+  type: 'test'
+  ...
+# Subtest: flown: the closing nose to nose, both settings: he waits at the mark; it comes out of the dark from behind him and stands, its head over him; still for the hold and it sniffs, walks on over him, and its last footfall breaks the wall; a twitch a second before the hold ends is a miss, spared (a rumble, nothing taken), and the whole hold starts again
+ok 18 - flown: the closing nose to nose, both settings: he waits at the mark; it comes out of the dark from behind him and stands, its head over him; still for the hold and it sniffs, walks on over him, and its last footfall breaks the wall; a twitch a second before the hold ends is a miss, spared (a rumble, nothing taken), and the whole hold starts again
+  ---
+  duration_ms: 332.66582
+  type: 'test'
+  ...
+# phrase check normal: 19 notes on their beats from 6 ledges; latest slack -0.03 s
+# phrase check easy: 19 notes on their beats from 6 ledges; latest slack -0.03 s
+# bots to the shrine: 20/20; the quickest 150.6 s
+# KEEP THE BEAT and the drips: 80/80 runs reach the shrine with no drip landing on him
+# PLANT (drip read off): 6/20 runs found by a drip
+# Subtest: the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 19 - the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+  ---
+  duration_ms: 26.6061
+  type: 'test'
+  ...
+# Subtest: Matt's words, verbatim (his answer "A", 3:33 PM 12-09): the stage's name and goal, the lines, the find, the journal; each line laid once where the file puts it, as its kind; the old sinkhole texts gone
+ok 20 - Matt's words, verbatim (his answer "A", 3:33 PM 12-09): the stage's name and goal, the lines, the find, the journal; each line laid once where the file puts it, as its kind; the old sinkhole texts gone
+  ---
+  duration_ms: 0.520689
+  type: 'test'
+  ...
+# Subtest: played: each of 3-4's lines is said once, where the file put it, on both settings
+ok 21 - played: each of 3-4's lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 178.964349
+  type: 'test'
+  ...
+# Subtest: the ten beats in order, end to end with no hole, both settings the same stretches
+ok 22 - the ten beats in order, end to end with no hole, both settings the same stretches
+  ---
+  duration_ms: 0.362978
+  type: 'test'
+  ...
+# Subtest: the phrases: six listening ledges, each a checkpoint, in the order the tune is played; every note on its beat at full pace (phraseCheck, both settings); every first appearance after its teach line
+ok 23 - the phrases: six listening ledges, each a checkpoint, in the order the tune is played; every note on its beat at full pace (phraseCheck, both settings); every first appearance after its teach line
+  ---
+  duration_ms: 4.507605
+  type: 'test'
+  ...
+# Subtest: one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor (the lead's ruling B: no pool on a higher floor, where the one water line reads as a black pit); height follows the tune: three climbs up, one fall home
+ok 24 - one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor (the lead's ruling B: no pool on a higher floor, where the one water line reads as a black pit); height follows the tune: three climbs up, one fall home
+  ---
+  duration_ms: 3.576072
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the bar no quicker, the creep roots no higher, no drip costs a heart, no more drips, as many caps and lianas, a heart by every flag
+ok 25 - Easy is never harder in any number: the bar no quicker, the creep roots no higher, no drip costs a heart, no more drips, as many caps and lianas, a heart by every flag
+  ---
+  duration_ms: 0.368526
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, never under 2:10, no hit
+ok 26 - played: every bot reaches the shrine on its own feet, both settings, never under 2:10, no hit
+  ---
+  duration_ms: 10784.268367
+  type: 'test'
+  ...
+# Subtest: the lip-drip proof (the lead, 3:38 PM 12-09): a player keeping the phrase's beat (KEEP THE BEAT, with his drip read) is never under a drip when it lands, every bot, seeds 1-8, both settings; the PLANT: with the drip read off, drips find him
+ok 27 - the lip-drip proof (the lead, 3:38 PM 12-09): a player keeping the phrase's beat (KEEP THE BEAT, with his drip read) is never under a drip when it lands, every bot, seeds 1-8, both settings; the PLANT: with the drip read off, drips find him
+  ---
+  duration_ms: 51612.172926
+  type: 'test'
+  ...
+# bots to the shrine: 20/20; the quickest 246.9 s
+# Subtest: the registry: 3-5 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 28 - the registry: 3-5 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+  ---
+  duration_ms: 14.321976
+  type: 'test'
+  ...
+# Subtest: Matt's words, verbatim (his answer "A", 4:08 PM 12-09), each laid once where the file puts it, as its kind; the name, goal, journal and approved rows kept
+ok 29 - Matt's words, verbatim (his answer "A", 4:08 PM 12-09), each laid once where the file puts it, as its kind; the name, goal, journal and approved rows kept
+  ---
+  duration_ms: 0.491871
+  type: 'test'
+  ...
+# Subtest: played: each of 3-5's lines is said once, where the file put it, on both settings
+ok 30 - played: each of 3-5's lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 114.115044
+  type: 'test'
+  ...
+# Subtest: the ten beats in order, end to end with no hole, both settings the same stretches; one floor, water only under the gap
+ok 31 - the ten beats in order, end to end with no hole, both settings the same stretches; one floor, water only under the gap
+  ---
+  duration_ms: 0.318889
+  type: 'test'
+  ...
+# Subtest: the hunted ground: the border before every head; a lantern between every two heads, their sleeping loops more than a view apart; every curtain hangs from a root right over it; every chase has its next lantern within 600 px of its leaves
+ok 32 - the hunted ground: the border before every head; a lantern between every two heads, their sleeping loops more than a view apart; every curtain hangs from a root right over it; every chase has its next lantern within 600 px of its leaves
+  ---
+  duration_ms: 0.557463
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the same heads, lanterns, leaves and hearts; as many curtains or more
+ok 33 - Easy is never harder in any number: the same heads, lanterns, leaves and hearts; as many curtains or more
+  ---
+  duration_ms: 0.273144
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 34 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 23.851116
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue
+ok 35 - played: every bot reaches the shrine on its own feet, both settings, no rescue
+  ---
+  duration_ms: 25700.012172
+  type: 'test'
+  ...
+# bots to the shrine: 20/20; the quickest 148.7 s
+# Subtest: the registry: 3-6 is its hand-made file on both settings, the same stage on every build; the exit waits on the two door things only
+ok 36 - the registry: 3-6 is its hand-made file on both settings, the same stage on every build; the exit waits on the two door things only
+  ---
+  duration_ms: 35.128869
+  type: 'test'
+  ...
+# Subtest: Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the name, goal, journal and approved rows kept
+ok 37 - Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the name, goal, journal and approved rows kept
+  ---
+  duration_ms: 1.534596
+  type: 'test'
+  ...
+# Subtest: Grandma's things: thimble, spectacles and button tin on the path, brooch and locket hidden; the yarn and the hairpin not in 3-6; names from fernPiece's THINGS
+ok 38 - Grandma's things: thimble, spectacles and button tin on the path, brooch and locket hidden; the yarn and the hairpin not in 3-6; names from fernPiece's THINGS
+  ---
+  duration_ms: 2.431766
+  type: 'test'
+  ...
+# Subtest: Dot's light from just past the doorway to the end; the dark starts at the doorway; nothing hurts before it
+ok 39 - Dot's light from just past the doorway to the end; the dark starts at the doorway; nothing hurts before it
+  ---
+  duration_ms: 9.071658
+  type: 'test'
+  ...
+# Subtest: the ten beats in order, end to end with no hole, both settings the same stretches
+ok 40 - the ten beats in order, end to end with no hole, both settings the same stretches
+  ---
+  duration_ms: 0.452644
+  type: 'test'
+  ...
+# Subtest: flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax
+ok 41 - flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax
+  ---
+  duration_ms: 0.286779
+  type: 'test'
+  ...
+# Subtest: the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, flag, petal and heart by 60 px
+ok 42 - the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, flag, petal and heart by 60 px
+  ---
+  duration_ms: 1.084133
+  type: 'test'
+  ...
+# Subtest: Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings
+ok 43 - Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings
+  ---
+  duration_ms: 29.236164
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a heart by every flag; the pit has a floor; the root lower
+ok 44 - Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a heart by every flag; the pit has a floor; the root lower
+  ---
+  duration_ms: 1.991063
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 45 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 98.350833
+  type: 'test'
+  ...
+# Subtest: played: each of 3-6's says lines is said once, where the file put it, on both settings
+ok 46 - played: each of 3-6's says lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 209.355876
+  type: 'test'
+  ...
+# Subtest: played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)
+ok 47 - played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)
+  ---
+  duration_ms: 72.534749
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds the two door things
+ok 48 - played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds the two door things
+  ---
+  duration_ms: 24996.441837
+  type: 'test'
+  ...
+# bots to the exit: 8/8; the quickest 146.5 s
+# Subtest: the registry: 3-7 is its hand-made file on both settings, the same stage on every build, a loop
+ok 49 - the registry: 3-7 is its hand-made file on both settings, the same stage on every build, a loop
+  ---
+  duration_ms: 29.006513
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and wayside rows replaced; the old relic-hunt rows say nothing laid
+ok 50 - the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and wayside rows replaced; the old relic-hunt rows say nothing laid
+  ---
+  duration_ms: 11.529209
+  type: 'test'
+  ...
+# Subtest: the lines: laid by speaker, height band and beforeX where the plan put them; none said at the start but the start line
+ok 51 - the lines: laid by speaker, height band and beforeX where the plan put them; none said at the start but the start line
+  ---
+  duration_ms: 9.823692
+  type: 'test'
+  ...
+# Subtest: the loop: the flags in the order he meets them; each let-down's knot 8 px past its roll, caught before it; roof roots end well over their ledges
+ok 52 - the loop: the flags in the order he meets them; each let-down's knot 8 px past its roll, caught before it; roof roots end well over their ledges
+  ---
+  duration_ms: 2.444253
+  type: 'test'
+  ...
+# Subtest: the hum: at the door, heard from the spawn (a murmur), louder over the hub roof and loudest at the mouth; the places in loop order
+ok 53 - the hum: at the door, heard from the spawn (a murmur), louder over the hub roof and loudest at the mouth; the places in loop order
+  ---
+  duration_ms: 0.491782
+  type: 'test'
+  ...
+# Subtest: the hidden door: the mouth on the far ledge, the tunnel within one stop of the lip, its line on the wall specks, the river past it
+ok 54 - the hidden door: the mouth on the far ledge, the tunnel within one stop of the lip, its line on the wall specks, the river past it
+  ---
+  duration_ms: 10.174177
+  type: 'test'
+  ...
+# Subtest: a missed roof catch is cheap (the lead, 1:40 PM): with the let-down roots DOWN, the level check walks the Hall up to the middle ledge, the hub up to the roof, and a Hall spawn to the exit; without the roots the Hall is a dead end
+ok 55 - a missed roof catch is cheap (the lead, 1:40 PM): with the let-down roots DOWN, the level check walks the Hall up to the middle ledge, the hub up to the roof, and a Hall spawn to the exit; without the roots the Hall is a dead end
+  ---
+  duration_ms: 121.654161
+  type: 'test'
+  ...
+# Subtest: played: a missed R2 catch, the real engine: in the Hall at the second root's foot (down) he climbs it, steps onto the middle ledge and reaches its flag (both settings)
+ok 56 - played: a missed R2 catch, the real engine: in the Hall at the second root's foot (down) he climbs it, steps onto the middle ledge and reaches its flag (both settings)
+  ---
+  duration_ms: 102.71314
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the same floors, threads, flags and lines; a heart by every flag; the crawl roots no higher
+ok 57 - Easy is never harder in any number: the same floors, threads, flags and lines; a heart by every flag; the crawl roots no higher
+  ---
+  duration_ms: 0.643278
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 58 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 22.223978
+  type: 'test'
+  ...
+# Subtest: played: the floor lines (start, dead end, first thread, river, Pokey's) each said once, where the file put it, on both settings
+ok 59 - played: the floor lines (start, dead end, first thread, river, Pokey's) each said once, where the file put it, on both settings
+  ---
+  duration_ms: 113.41707
+  type: 'test'
+  ...
+# Subtest: played: the bots reach the exit, both settings, every run over 2:00; a rescue only for the named R2 miss (the bots do not climb a let-down root: the recovery tests above prove a player does)
+ok 60 - played: the bots reach the exit, both settings, every run over 2:00; a rescue only for the named R2 miss (the bots do not climb a let-down root: the recovery tests above prove a player does)
+  ---
+  duration_ms: 5786.339143
+  type: 'test'
+  ...
+# bots to the shrine: 10/10; the quickest 149.9 s
+# Subtest: the registry: 3-8 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-8
+ok 61 - the registry: 3-8 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-8
+  ---
+  duration_ms: 22162.704943
+  type: 'test'
+  ...
+# Subtest: the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the wayside line replaced
+ok 62 - the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the wayside line replaced
+  ---
+  duration_ms: 2.075244
+  type: 'test'
+  ...
+# Subtest: the one bead room: one drip, every light-only ledge, three cradles and their gates, the last gate the way on; its box holds every floor and flag
+ok 63 - the one bead room: one drip, every light-only ledge, three cradles and their gates, the last gate the way on; its box holds every floor and flag
+  ---
+  duration_ms: 9420.461076
+  type: 'test'
+  ...
+# Subtest: the twist: the cradle on an island in pit C, past any jump; a throw from the near lip comes down in its mouth; nothing else reaches it
+ok 64 - the twist: the cradle on an island in pit C, past any jump; a throw from the near lip comes down in its mouth; nothing else reaches it
+  ---
+  duration_ms: 5944.228338
+  type: 'test'
+  ...
+# Subtest: the shaft: eight ledges, the 3-82 toy's numbers (each a double jump up, a toss lands on the next), the shelf over the last
+ok 65 - the shaft: eight ledges, the 3-82 toy's numbers (each a double jump up, a toss lands on the next), the shelf over the last
+  ---
+  duration_ms: 0.260409
+  type: 'test'
+  ...
+# Subtest: the eye pairs: the first far back and staying; the others leave in the bead's light (lit), none with a hit box
+ok 66 - the eye pairs: the first far back and staying; the others leave in the bead's light (lit), none with a hit box
+  ---
+  duration_ms: 4.531022
+  type: 'test'
+  ...
+# Subtest: the nine beats in order, end to end with no hole, both settings the same stretches
+ok 67 - the nine beats in order, end to end with no hole, both settings the same stretches
+  ---
+  duration_ms: 0.340824
+  type: 'test'
+  ...
+# Subtest: flags every 1,500-1,900 px of path (a climb counts), one just before the shaft
+ok 68 - flags every 1,500-1,900 px of path (a climb counts), one just before the shaft
+  ---
+  duration_ms: 0.281387
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the same floors, ledges, cradles, eyes, flags and lines; a heart by every flag
+ok 69 - Easy is never harder in any number: the same floors, ledges, cradles, eyes, flags and lines; a heart by every flag
+  ---
+  duration_ms: 0.302511
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 70 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 16982.016315
+  type: 'test'
+  ...
+# Subtest: played: each of 3-8's says lines is said once, where the file put it, on both settings
+ok 71 - played: each of 3-8's says lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 6366.774131
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue, the bead thrown and tossed
+ok 72 - played: every bot reaches the shrine on its own feet, both settings, no rescue, the bead thrown and tossed
+  ---
+  duration_ms: 91495.01896
+  type: 'test'
+  ...
+# bots to the door: 10/10; the quickest 157.3 s
+# Subtest: the registry: 3-9 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-9
+ok 73 - the registry: 3-9 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-9
+  ---
+  duration_ms: 34.996418
+  type: 'test'
+  ...
+# Subtest: the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the wayside line replaced
+ok 74 - the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the wayside line replaced
+  ---
+  duration_ms: 1.266491
+  type: 'test'
+  ...
+# Subtest: every creature wants something: five wants, each a different act; every wall between the spawn and the chimney's foot
+ok 75 - every creature wants something: five wants, each a different act; every wall between the spawn and the chimney's foot
+  ---
+  duration_ms: 0.274794
+  type: 'test'
+  ...
+# Subtest: the friends' chimney: the step on the mum's want, the root on the bat's, the light on the salamander's; the parades; the door inside the hall mouth
+ok 76 - the friends' chimney: the step on the mum's want, the root on the bat's, the light on the salamander's; the parades; the door inside the hall mouth
+  ---
+  duration_ms: 0.195619
+  type: 'test'
+  ...
+# Subtest: the ten beats in order, end to end with no hole, both settings the same stretches
+ok 77 - the ten beats in order, end to end with no hole, both settings the same stretches
+  ---
+  duration_ms: 0.188126
+  type: 'test'
+  ...
+# Subtest: flags under 2,300 px apart from the start, one before the cub and one at the chimney's foot
+ok 78 - flags under 2,300 px apart from the start, one before the cub and one at the chimney's foot
+  ---
+  duration_ms: 0.242482
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: the same floors, wants, leads, rollers, chimney, flags and lines; a heart by every flag
+ok 79 - Easy is never harder in any number: the same floors, wants, leads, rollers, chimney, flags and lines; a heart by every flag
+  ---
+  duration_ms: 0.290197
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every pickup keeps the pickup rules (both settings)
+ok 80 - the game's own checks on the stage as built: the level check finds no fault, and every pickup keeps the pickup rules (both settings)
+  ---
+  duration_ms: 73.983409
+  type: 'test'
+  ...
+# Subtest: played: each of 3-9's says lines is said once, where the file put it, on both settings
+ok 81 - played: each of 3-9's says lines is said once, where the file put it, on both settings
+  ---
+  duration_ms: 266.368417
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the door on its own feet, both settings, no rescue, every want calmed, no run under 2 minutes
+ok 82 - played: every bot reaches the door on its own feet, both settings, no rescue, every want calmed, no run under 2 minutes
+  ---
+  duration_ms: 13863.812732
+  type: 'test'
+  ...
+# Subtest: its pass starts from the end of its stretch farther from him: its eye crosses toward him, from either side
+ok 83 - its pass starts from the end of its stretch farther from him: its eye crosses toward him, from either side
+  ---
+  duration_ms: 1.639528
+  type: 'test'
+  ...
+# Subtest: the glance: seeded (every run of a post the same), uneven, every turn told for its whole tell, a share of fake-outs
+ok 84 - the glance: seeded (every run of a post the same), uneven, every turn told for its whole tell, a share of fake-outs
+  ---
+  duration_ms: 64.03704
+  type: 'test'
+  ...
+# Subtest: Easy glances slower, tells longer, never fakes (Easy is never harder)
+ok 85 - Easy glances slower, tells longer, never fakes (Easy is never harder)
+  ---
+  duration_ms: 17.110187
+  type: 'test'
+  ...
+# Subtest: in its look: moving in its view starts its dive's tell; still, out of reach, or in its head-cock, nothing
+ok 86 - in its look: moving in its view starts its dive's tell; still, out of reach, or in its head-cock, nothing
+  ---
+  duration_ms: 3.921097
+  type: 'test'
+  ...
+# Subtest: the fairness check holds a glance to its dials; one act, one heart
+ok 87 - the fairness check holds a glance to its dials; one act, one heart
+  ---
+  duration_ms: 0.613147
+  type: 'test'
+  ...
+# Subtest: 1-7 on the real engine: walking forward through every stretch past the lesson costs hearts (Normal)
+ok 88 - 1-7 on the real engine: walking forward through every stretch past the lesson costs hearts (Normal)
+  ---
+  duration_ms: 2858.438881
+  type: 'test'
+  ...
+# Subtest: 1-7 on the real engine: out of cover the moment its look ends, he is caught by its glance, told first (seeds 1-8)
+ok 89 - 1-7 on the real engine: out of cover the moment its look ends, he is caught by its glance, told first (seeds 1-8)
+  ---
+  duration_ms: 10308.028897
+  type: 'test'
+  ...
+# Subtest: the re-check: after a look that saw nobody, and after a pass, its head comes round quickly, always a real look; then a full away
+ok 90 - the re-check: after a look that saw nobody, and after a pass, its head comes round quickly, always a real look; then a full away
+  ---
+  duration_ms: 32.957965
+  type: 'test'
+  ...
+# Subtest: the tier bots freeze on the glance's tell: without the freeze the same bot loses more to the eagle (the toy), and a dive is counted as the eagle's
+ok 91 - the tier bots freeze on the glance's tell: without the freeze the same bot loses more to the eagle (the toy), and a dive is counted as the eagle's
+  ---
+  duration_ms: 10595.921238
+  type: 'test'
+  ...
+# eyes at rest 'open', a blink every 2.4 s, 5 cycles at 30 fps: frames open 325 / half 20 / shut 15; at rest 320/360; blinks 5
+# eyes at rest 'half', a blink every 2.4 s, 5 cycles at 30 fps: frames open 0 / half 335 / shut 25; at rest 320/360; blinks 5
+# eyes over a walk past at 100 px/s: frames hidden 78 / there 68 / leaving 33 / gone 181; poses while leaving: open, half, shut
+# eyes, no hit box (normal): adult bot shrine in 17.6 s with the pairs, shrine in 17.6 s with none; 527 frames compared
+# eyes, no hit box (easy): adult bot shrine in 16.9 s with the pairs, shrine in 16.9 s with none; 507 frames compared
+# eyes far back: 24 px wide, 12.6 px tall = 0.14 of Pokey (near, the catalog's row: 0.42); scrolls at 0.5 of his ground; drawn 0.82 solid
+# Subtest: open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)
+ok 92 - open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)
+  ---
+  duration_ms: 3.154597
+  type: 'test'
+  ...
+# Subtest: it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame
+ok 93 - it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame
+  ---
+  duration_ms: 0.751382
+  type: 'test'
+  ...
+# Subtest: on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back
+ok 94 - on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back
+  ---
+  duration_ms: 43.596604
+  type: 'test'
+  ...
+# Subtest: NO HIT BOX, measured: a bot's run over the toy with the pairs laid is the same run, frame for frame, as with none
+ok 95 - NO HIT BOX, measured: a bot's run over the toy with the pairs laid is the same run, frame for frame, as with none
+  ---
+  duration_ms: 576.82864
+  type: 'test'
+  ...
+# Subtest: in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids
+ok 96 - in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids
+  ---
+  duration_ms: 14.100931
+  type: 'test'
+  ...
+# Subtest: sized from the catalog against Pokey, and FAR BACK: a third of the catalog's near size, on a layer that scrolls slower than his ground
+ok 97 - sized from the catalog against Pokey, and FAR BACK: a third of the catalog's near size, on a layer that scrolls slower than his ground
+  ---
+  duration_ms: 130.689303
+  type: 'test'
+  ...
+# Subtest: on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place
+ok 98 - on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place
+  ---
+  duration_ms: 1.680395
+  type: 'test'
+  ...
+# Subtest: the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+ok 99 - the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+  ---
+  duration_ms: 1.269219
+  type: 'test'
+  ...
+# Subtest: 4-85: the expert on normal plays it through with no rescue
+ok 100 - 4-85: the expert on normal plays it through with no rescue
+  ---
+  duration_ms: 321.951207
+  type: 'test'
+  ...
+# Subtest: 4-85: the kid on easy plays it through with no rescue
+ok 101 - 4-85: the kid on easy plays it through with no rescue
+  ---
+  duration_ms: 124.797719
+  type: 'test'
+  ...
+# Subtest: 4-85: the middle on normal plays it through with no rescue
+ok 102 - 4-85: the middle on normal plays it through with no rescue
+  ---
+  duration_ms: 116.787413
+  type: 'test'
+  ...
+# Subtest: 4-86: the kid on normal plays it through with no rescue
+ok 103 - 4-86: the kid on normal plays it through with no rescue
+  ---
+  duration_ms: 81.415006
+  type: 'test'
+  ...
+# Subtest: 4-86: the middle on easy plays it through with no rescue
+ok 104 - 4-86: the middle on easy plays it through with no rescue
+  ---
+  duration_ms: 83.089291
+  type: 'test'
+  ...
+# Subtest: 4-89: the adult on normal plays it through with no rescue
+ok 105 - 4-89: the adult on normal plays it through with no rescue
+  ---
+  duration_ms: 106.753178
+  type: 'test'
+  ...
+# Subtest: 4-89: the child on easy plays it through with no rescue
+ok 106 - 4-89: the child on easy plays it through with no rescue
+  ---
+  duration_ms: 195.327133
+  type: 'test'
+  ...
+# Subtest: the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+ok 107 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+  ---
+  duration_ms: 936.221793
+  type: 'test'
+  ...
+# Subtest: the careful player searches the glinting fern and walks through its door, never stuck, both settings
+ok 108 - the careful player searches the glinting fern and walks through its door, never stuck, both settings
+  ---
+  duration_ms: 166.442786
+  type: 'test'
+  ...
+# Subtest: planted: the fern skill off, the kid is held at the shut fern door
+ok 109 - planted: the fern skill off, the kid is held at the shut fern door
+  ---
+  duration_ms: 246.382928
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): on flat ground he walks, never hops, and never "stops dead"
+ok 110 - the adult (Normal): on flat ground he walks, never hops, and never "stops dead"
+  ---
+  duration_ms: 1037.882881
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): at a ledge's end he takes off within edgeAim of it, once, and gets across
+ok 111 - the adult (Normal): at a ledge's end he takes off within edgeAim of it, once, and gets across
+  ---
+  duration_ms: 1073.559123
+  type: 'test'
+  ...
+# Subtest: the adult (Normal): he stops dead only where something really blocks him, and that is where he jumps
+ok 112 - the adult (Normal): he stops dead only where something really blocks him, and that is where he jumps
+  ---
+  duration_ms: 372.690781
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): on flat ground he walks, never hops, and never "stops dead"
+ok 113 - the kid (Easy): on flat ground he walks, never hops, and never "stops dead"
+  ---
+  duration_ms: 401.979856
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): at a ledge's end he takes off within edgeAim of it, once, and gets across
+ok 114 - the kid (Easy): at a ledge's end he takes off within edgeAim of it, once, and gets across
+  ---
+  duration_ms: 501.378839
+  type: 'test'
+  ...
+# Subtest: the kid (Easy): he stops dead only where something really blocks him, and that is where he jumps
+ok 115 - the kid (Easy): he stops dead only where something really blocks him, and that is where he jumps
+  ---
+  duration_ms: 373.585865
+  type: 'test'
+  ...
+# Subtest: a climb he keeps falling back down: after the third fall from the same spot he is put past it, not left looping to the cap
+ok 116 - a climb he keeps falling back down: after the third fall from the same spot he is put past it, not left looping to the cap
+  ---
+  duration_ms: 1591.754108
+  type: 'test'
+  ...
+# Subtest: put past a puzzle room he goes on from there, not back into it: 6-3's seesaw reaches the shrine (the kid, every roll)
+ok 117 - put past a puzzle room he goes on from there, not back into it: 6-3's seesaw reaches the shrine (the kid, every roll)
+  ---
+  duration_ms: 12413.978549
+  type: 'test'
+  ...
+# Subtest: a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)
+ok 118 - a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)
+  ---
+  duration_ms: 875.230551
+  type: 'test'
+  ...
+# Subtest: a rescue from no further on than the last one puts him further on, never back on the spot he just failed
+ok 119 - a rescue from no further on than the last one puts him further on, never back on the spot he just failed
+  ---
+  duration_ms: 383.180034
+  type: 'test'
+  ...
+# Subtest: 5-9's Easy goal rests on the kid's runs: re-measured, they are still the ones recorded (gen2/game.ts KID_RUNS_59)
+ok 120 - 5-9's Easy goal rests on the kid's runs: re-measured, they are still the ones recorded (gen2/game.ts KID_RUNS_59)
+  ---
+  duration_ms: 14396.758528
+  type: 'test'
+  ...
+# Subtest: 5-9's Easy goal is Matt's 5 of 18 and only has to be in the kid's reach; no re-record of the kid's runs moves it (R-165.496)
+ok 121 - 5-9's Easy goal is Matt's 5 of 18 and only has to be in the kid's reach; no re-record of the kid's runs moves it (R-165.496)
+  ---
+  duration_ms: 0.213708
+  type: 'test'
+  ...
+# cave frog: 30.4 x 22.3 px sitting = 0.25 of Pokey (89.1)
+# frog line (normal): 10 footfalls, hops on the footfall's own frame 40 (4 frogs: 4 4 4 4 4 4 4 4 4 4), hops on any other frame 0; stop frames 203: hops 0, frames a frog moved 0; stamps 1, bounces 4
+# frog line (easy): 10 footfalls, hops on the footfall's own frame 40 (4 frogs: 4 4 4 4 4 4 4 4 4 4), hops on any other frame 0; stop frames 205: hops 0, frames a frog moved 0; stamps 1, bounces 4
+# frog line stamp (normal): 4 frogs bounced 43.8 px up, down and sitting in 0.67 s; frames off its own print 0; hops counted 0
+# frog line stamp (easy): 4 frogs bounced 43.8 px up, down and sitting in 0.67 s; frames off its own print 0; hops counted 0
+# frog line scatter (normal): 3 frogs left at frames 0 / 2 / 5, gone at 36 / 40 / 43 (1.43 s); 1 stayed
+# frog line scatter (easy): 3 frogs left at frames 0 / 2 / 5, gone at 36 / 40 / 43 (1.43 s); 1 stayed
+# frogs in the prints (a beat by hand): 7 footfalls, 3 new prints, 6 hops of 2 frogs; frames a frog was not in the air 258, on a print 258
+# frog line, no hit box (KID normal): shrine in 10.4 s through the line, shrine in 10.4 s with none; 312 frames compared
+# frog line, no hit box (KID easy): shrine in 10.4 s through the line, shrine in 10.4 s with none; 312 frames compared
+# frog line, no hit box (ADULT normal): shrine in 10.4 s through the line, shrine in 10.4 s with none; 312 frames compared
+# frog line, no hit box (ADULT easy): shrine in 10.4 s through the line, shrine in 10.4 s with none; 312 frames compared
+# Subtest: the scripted walker keeps all eight fields of the beat true: a landing a footfall on its next print, `next` counting down to it, not walking in a stop, a stamp of weight 2
+ok 122 - the scripted walker keeps all eight fields of the beat true: a landing a footfall on its next print, `next` counting down to it, not walking in a stop, a stamp of weight 2
+  ---
+  duration_ms: 2.093744
+  type: 'test'
+  ...
+# Subtest: ONE writer a beat: the lay refuses two walkers on one beat name, and a second writer is refused at the start (the plant: two on one name)
+ok 123 - ONE writer a beat: the lay refuses two walkers on one beat name, and a second writer is refused at the start (the plant: two on one name)
+  ---
+  duration_ms: 4.5387
+  type: 'test'
+  ...
+# Subtest: a frog: its place is its slot behind the walker; a hop is higher the longer it is, within bounds; a line that cannot work is refused in words
+ok 124 - a frog: its place is its slot behind the walker; a hop is higher the longer it is, within bounds; a line that cannot work is refused in words
+  ---
+  duration_ms: 0.9297
+  type: 'test'
+  ...
+# Subtest: sized against Pokey from the catalog: the sitting frog (frog-atlas\#idle) is drawn a quarter of his height
+ok 125 - sized against Pokey from the catalog: the sitting frog (frog-atlas\#idle) is drawn a quarter of his height
+  ---
+  duration_ms: 530.280639
+  type: 'test'
+  ...
+# Subtest: ONE hop a footfall, each frog, the frame it lands; ZERO hops in a stop, every frog frozen on its print: counted frame by frame, both settings
+ok 126 - ONE hop a footfall, each frog, the frame it lands; ZERO hops in a stop, every frog frozen on its print: counted frame by frame, both settings
+  ---
+  duration_ms: 98.108897
+  type: 'test'
+  ...
+# Subtest: a STAMP bounces every frog straight up and back down on its own print, unhurt; it is no hop; before a footfall each frog crouches
+ok 127 - a STAMP bounces every frog straight up and back down on its own print, unhurt; it is no hop; before a footfall each frog crouches
+  ---
+  duration_ms: 25.614716
+  type: 'test'
+  ...
+# Subtest: the SCATTER: as the walker's landing reaches the line's mark the frogs go to the pool in turn and are gone; the ones its row keeps stay and hop on; a cue does the same
+ok 128 - the SCATTER: as the walker's landing reaches the line's mark the frogs go to the pool in turn and are gone; the ones its row keeps stay and hop on; a cue does the same
+  ---
+  duration_ms: 40.990632
+  type: 'test'
+  ...
+# Subtest: a beat that starts over re-forms the line at once, as the stage started (the scattered frogs too); at its next new print every frog is in its place behind the walker
+ok 129 - a beat that starts over re-forms the line at once, as the stage started (the scattered frogs too); at its next new print every frog is in its place behind the walker
+  ---
+  duration_ms: 13.995134
+  type: 'test'
+  ...
+# Subtest: THE FROGS LIVE IN THE PRINTS: a frog hops only when a NEW print is laid; a landing on a print already made (a hind foot's, a half-step's, one marking time) is no hop, even for a frog short of its place; every frame a frog sits still it sits on a print
+ok 130 - THE FROGS LIVE IN THE PRINTS: a frog hops only when a NEW print is laid; a landing on a print already made (a hind foot's, a half-step's, one marking time) is no hop, even for a frog short of its place; every frame a frog sits still it sits on a print
+  ---
+  duration_ms: 0.962818
+  type: 'test'
+  ...
+# Subtest: NO HIT BOX, measured: a bot's run over the toy with the line and its walker laid is the same run, frame for frame, as with neither
+ok 131 - NO HIT BOX, measured: a bot's run over the toy with the line and its walker laid is the same run, frame for frame, as with neither
+  ---
+  duration_ms: 350.308327
+  type: 'test'
+  ...
+# Subtest: the toy is a DEV fixture only, and no stage of the game lays a frog line or a walker
+ok 132 - the toy is a DEV fixture only, and no stage of the game lays a frog line or a walker
+  ---
+  duration_ms: 7007.276293
+  type: 'test'
+  ...
+# Subtest: gaitSeconds is read off the script: a closing is its walk in, his hold, its sniff and its steps to the wall; one that walks toward him holds him by no pace; one he follows holds him until its hindmost foot is past his stretch; a body that slept gets up first
+ok 133 - gaitSeconds is read off the script: a closing is its walk in, his hold, its sniff and its steps to the wall; one that walks toward him holds him by no pace; one he follows holds him until its hindmost foot is past his stretch; a body that slept gets up first
+  ---
+  duration_ms: 12.892475
+  type: 'test'
+  ...
+# Subtest: modelStage on the first toy row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his plain walk, to the bit
+ok 134 - modelStage on the first toy row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his plain walk, to the bit
+  ---
+  duration_ms: 17.85731
+  type: 'test'
+  ...
+# Subtest: the roll guard's quick route on the first toy row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+ok 135 - the roll guard's quick route on the first toy row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+  ---
+  duration_ms: 96.843809
+  type: 'test'
+  ...
+# Subtest: never more than the bots measure, on the first toy row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route are no more than the quickest bot's whole run (and within a fifth of it)
+ok 136 - never more than the bots measure, on the first toy row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route are no more than the quickest bot's whole run (and within a fifth of it)
+  ---
+  duration_ms: 995.778094
+  type: 'test'
+  ...
+# Subtest: modelStage on the rest-and-wake row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his plain walk, to the bit
+ok 137 - modelStage on the rest-and-wake row: every player's time is his walk with, over each giant's stretch, the longer of his walk there and the giant's own time; the same stage with no giant: his plain walk, to the bit
+  ---
+  duration_ms: 13.811065
+  type: 'test'
+  ...
+# Subtest: the roll guard's quick route on the rest-and-wake row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+ok 138 - the roll guard's quick route on the rest-and-wake row: its time is the route's own with, over each giant's stretch, the longer of the route's time there and the giant's
+  ---
+  duration_ms: 12.282945
+  type: 'test'
+  ...
+# Subtest: never more than the bots measure, on the rest-and-wake row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route are no more than the quickest bot's whole run (and within a fifth of it)
+ok 139 - never more than the bots measure, on the rest-and-wake row: on every stretch the giant's own time is no more than the quickest bot took there, and the fast player's model and the quick route are no more than the quickest bot's whole run (and within a fifth of it)
+  ---
+  duration_ms: 520.502636
+  type: 'test'
+  ...
+# HOP RIM counts: found on Normal roll 4 (1 roll(s) tried): the rim at (821, 1572) facing right, its light asleep; rims gone over 1, dark 0
+# WALLED counts: Normal rolls 1-40: 1 catch(es) with one end walled, the other open and the way on past the walled end (roll 32 vine 18); 1 more whose other end is at the tower's side (roll 36 vine 15 run 959-1280 y 7407)
+# TWO RIMS counts: found on Normal roll 22 (1 roll(s) tried): the end at (963, 753) facing left, its own rim's light lit by hand, the met rim's asleep
+# DIP counts: found on child Normal roll 38 (rolls 1-38 tried): the dip's lip at (793, 5466); unplanted read 'single', stuck lines there 0; planted read 'double', stuck lines 1
+# HOP TOY counts: 3 runs, 0 over dark
+#   as he is: stop 94 px out, press 10 px out, over 1, dark 0
+#   glowJump not read: stop 94 px out, press 29 px out, over 1, dark 0
+#   the planned flight not read: stop 94 px out, press 10 px out, over 1, dark 0
+# HOP TOY counts: planted, press 100 px out, over 1, dark 1
+# Subtest: the dark's skill: he stands at a dark rim until its landing is lit, then goes: every rim he went over was lit 1 s ahead (GREEN)
+ok 140 - the dark's skill: he stands at a dark rim until its landing is lit, then goes: every rim he went over was lit 1 s ahead (GREEN)
+  ---
+  duration_ms: 24721.640888
+  type: 'test'
+  ...
+# Subtest: the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into the dark (RED)
+ok 141 - the dark's skill REMOVED (noGlowWait, rule 21's plant): he walks off into the dark (RED)
+  ---
+  duration_ms: 16834.49403
+  type: 'test'
+  ...
+# Subtest: the dark's skill holds a running JUMP too, on a real row: the expert running at a hop rim whose landing is dark goes over nothing dark (GREEN; its plant is the hand-built hop toy's, below)
+ok 142 - the dark's skill holds a running JUMP too, on a real row: the expert running at a hop rim whose landing is dark goes over nothing dark (GREEN; its plant is the hand-built hop toy's, below)
+  ---
+  duration_ms: 14469.923973
+  type: 'test'
+  ...
+# Subtest: the dark's stop FACES the rim: the child's stop, taken facing away 40 px in from a rim, turns him to it and its light wakes (GREEN; planted: the turn removed)
+ok 143 - the dark's stop FACES the rim: the child's stop, taken facing away 40 px in from a rim, turns him to it and its light wakes (GREEN; planted: the turn removed)
+  ---
+  duration_ms: 11779.325072
+  type: 'test'
+  ...
+# Subtest: a dark give-up ends with the visit: with the turn removed (noGlowTurn) he waits out the same rim facing away on BOTH visits (GREEN; planted: the give-up kept for the run)
+ok 144 - a dark give-up ends with the visit: with the turn removed (noGlowTurn) he waits out the same rim facing away on BOTH visits (GREEN; planted: the give-up kept for the run)
+  ---
+  duration_ms: 11198.785607
+  type: 'test'
+  ...
+# Subtest: the dark's stop reads the THUMB: the KID's held steer that carries him toward a dark rim stops him there (GREEN; planted: glowSteer not read)
+ok 145 - the dark's stop reads the THUMB: the KID's held steer that carries him toward a dark rim stops him there (GREEN; planted: glowSteer not read)
+  ---
+  duration_ms: 11858.752128
+  type: 'test'
+  ...
+# Subtest: the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child takes it with up and climbs down past the ledge (GREEN; planted: the one-sided top test back, the mid-trunk grab removed)
+ok 146 - the way down a trunk he stands beside MID-WAY (roll 33 Easy): the child takes it with up and climbs down past the ledge (GREEN; planted: the one-sided top test back, the mid-trunk grab removed)
+  ---
+  duration_ms: 19649.175554
+  type: 'test'
+  ...
+# Subtest: a RUN off a lit edge in the dark whose touchdown lies within his slide of a sleeping rim: he stops at that edge until that rim's light is lit, then runs on, and goes over it lit (adult Normal roll 1: x 556, y 3672 onto x 673, y 3850) (GREEN; planted: runOffRims not read)
+ok 147 - a RUN off a lit edge in the dark whose touchdown lies within his slide of a sleeping rim: he stops at that edge until that rim's light is lit, then runs on, and goes over it lit (adult Normal roll 1: x 556, y 3672 onto x 673, y 3850) (GREEN; planted: runOffRims not read)
+  ---
+  duration_ms: 18943.541727
+  type: 'test'
+  ...
+# Subtest: a seam he walks over is no way down: over roll 29's 25 px seam (an 11 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+ok 148 - a seam he walks over is no way down: over roll 29's 25 px seam (an 11 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+  ---
+  duration_ms: 19787.980215
+  type: 'test'
+  ...
+# Subtest: a seam read as a way down (noSeamWalk, the plant): both sides of the seam point him at the way on under it, and he walks back and forth over one dark rim (RED)
+ok 149 - a seam read as a way down (noSeamWalk, the plant): both sides of the seam point him at the way on under it, and he walks back and forth over one dark rim (RED)
+  ---
+  duration_ms: 23168.706665
+  type: 'test'
+  ...
+# Subtest: the way on under a seam run comes out past its far end: the adult on Normal roll 29 reaches the shrine, no rim gone over again and again (GREEN; planted: seamByFacing; R-165.432: was roll 11)
+ok 150 - the way on under a seam run comes out past its far end: the adult on Normal roll 29 reaches the shrine, no rim gone over again and again (GREEN; planted: seamByFacing; R-165.432: was roll 11)
+  ---
+  duration_ms: 18133.901838
+  type: 'test'
+  ...
+# Subtest: the seam run's end picked by his facing (seamByFacing, the plant): turned on the low side, the adult on Normal roll 29 walks to and fro over one rim (RED; R-165.432: was roll 11)
+ok 151 - the seam run's end picked by his facing (seamByFacing, the plant): turned on the low side, the adult on Normal roll 29 walks to and fro over one rim (RED; R-165.432: was roll 11)
+  ---
+  duration_ms: 12475.41974
+  type: 'test'
+  ...
+# Subtest: the way on straight under a run that ends at a side wall: on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine steps off its open end and reaches the shrine, no stall on that run (GREEN; planted: noOpenEnd)
+ok 152 - the way on straight under a run that ends at a side wall: on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine steps off its open end and reaches the shrine, no stall on that run (GREEN; planted: noOpenEnd)
+  ---
+  duration_ms: 54786.303538
+  type: 'test'
+  ...
+# Subtest: at the lip over the way on's first point, he steps off that end: at the first expert Normal lip, by its shape, where the plant decides it, the expert stands at most 3 s at the lip and never stalls there, walked and stood (GREEN; planted: noLipEnd; was roll 15's lip at 367)
+ok 153 - at the lip over the way on's first point, he steps off that end: at the first expert Normal lip, by its shape, where the plant decides it, the expert stands at most 3 s at the lip and never stalls there, walked and stood (GREEN; planted: noLipEnd; was roll 15's lip at 367)
+  ---
+  duration_ms: 78886.165209
+  type: 'test'
+  ...
+# Subtest: the lip read as straight under him (noLipEnd, the plant): stood where his walk meets that run, the expert goes to and fro at the lip found by its shape (RED; was roll 15's lip at 367)
+ok 154 - the lip read as straight under him (noLipEnd, the plant): stood where his walk meets that run, the expert goes to and fro at the lip found by its shape (RED; was roll 15's lip at 367)
+  ---
+  duration_ms: 10313.189745
+  type: 'test'
+  ...
+# Subtest: no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)
+ok 155 - no end picked under that run (noOpenEnd, the plant): on a toy roll found by its shape, the expert stood on wood by the right wall over the shrine stays there until stranded (RED)
+  ---
+  duration_ms: 0.260862
+  type: 'test'
+  ...
+# Subtest: landed ahead on the way's own floor: on the toy way down (roll 26's shape) the middle on Normal walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)
+ok 156 - landed ahead on the way's own floor: on the toy way down (roll 26's shape) the middle on Normal walks on from where he came down, never back up the trunk (GREEN; planted: noLandAhead)
+  ---
+  duration_ms: 12817.099171
+  type: 'test'
+  ...
+# Subtest: followed by the point over his head (noLandAhead, the plant): on the toy way down the middle climbs the trunk back up from the way's floor and falls again, twice or more (RED)
+ok 157 - followed by the point over his head (noLandAhead, the plant): on the toy way down the middle climbs the trunk back up from the way's floor and falls again, twice or more (RED)
+  ---
+  duration_ms: 13753.860589
+  type: 'test'
+  ...
+# Subtest: the dark stop's turn is never pressed at the rim's very edge: stood 2 px in from a sleeping rim facing away, he steps back, then turns, and no rim is gone over dark (GREEN; planted: noTurnRoom)
+ok 158 - the dark stop's turn is never pressed at the rim's very edge: stood 2 px in from a sleeping rim facing away, he steps back, then turns, and no rim is gone over dark (GREEN; planted: noTurnRoom)
+  ---
+  duration_ms: 7742.580858
+  type: 'test'
+  ...
+# Subtest: the turn pressed at the rim's very edge (noTurnRoom + noLipHold, the plant): the press that turns him carries him off that rim into the dark (RED)
+ok 159 - the turn pressed at the rim's very edge (noTurnRoom + noLipHold, the plant): the press that turns him carries him off that rim into the dark (RED)
+  ---
+  duration_ms: 12831.414838
+  type: 'test'
+  ...
+# Subtest: the lip hold alone holds at the rim's very edge: the turn room off (noTurnRoom), the press at the edge carries his middle past the end, the engine still stands him on the piece, the stop holds, and no rim is gone over dark (GREEN; planted: noLipHold, the toy before)
+ok 160 - the lip hold alone holds at the rim's very edge: the turn room off (noTurnRoom), the press at the edge carries his middle past the end, the engine still stands him on the piece, the stop holds, and no rim is gone over dark (GREEN; planted: noLipHold, the toy before)
+  ---
+  duration_ms: 7622.206308
+  type: 'test'
+  ...
+# Subtest: the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)
+ok 161 - the way down off a walled catch goes off its OPEN end: every vine foot on a catch with one end walled and the way on past it, Normal rolls 1-40, is left by the open end (GREEN; planted: dropTo without walledEnd)
+  ---
+  duration_ms: 239471.191926
+  type: 'test'
+  ...
+# Subtest: no rescue at the walled catch: the kid on every walled catch found by its shape (on this head roll 32, vine 18) goes from the vine's top past the catch by himself (GREEN; planted: noVineDown)
+ok 162 - no rescue at the walled catch: the kid on every walled catch found by its shape (on this head roll 32, vine 18) goes from the vine's top past the catch by himself (GREEN; planted: noVineDown)
+  ---
+  duration_ms: 270103.14086
+  type: 'test'
+  ...
+# Subtest: the climb vine down read through the seam rule (noVineDown, the plant): the kid on the walled catch's roll stands turning at the vine's top until rescued (RED)
+ok 163 - the climb vine down read through the seam rule (noVineDown, the plant): the kid on the walled catch's roll stands turning at the vine's top until rescued (RED)
+  ---
+  duration_ms: 261008.662576
+  type: 'test'
+  ...
+# Subtest: a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim lit, the run's rim asleep: he goes only once that rim's light is lit DARK_AHEAD (GREEN; planted: glowWait takes the first rim)
+ok 164 - a dark stop at an end that is two rims waits for the rim not yet lit: Normal roll 22's piece 106, its own rim lit, the run's rim asleep: he goes only once that rim's light is lit DARK_AHEAD (GREEN; planted: glowWait takes the first rim)
+  ---
+  duration_ms: 11238.628678
+  type: 'test'
+  ...
+# Subtest: every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)
+ok 165 - every ledge over him read as a step up (noLevelRead, the plant): at the first child Normal dip, by its shape, where the plant decides it, the child reads a double and stands at its lip; unplanted a single and no stand (RED; R-165.637: was roll 2 by x 458, roll 19 before)
+  ---
+  duration_ms: 554343.368155
+  type: 'test'
+  ...
+# Subtest: going down, a ledge over him is a step up only where the way rises: at the first child Normal dip found by its shape, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead; was pinned to roll 19's dip)
+ok 166 - going down, a ledge over him is a step up only where the way rises: at the first child Normal dip found by its shape, the way level across it, the child reads a single, and crosses without a stand at its lip (GREEN; planted: noLevelRead; was pinned to roll 19's dip)
+  ---
+  duration_ms: 0.998355
+  type: 'test'
+  ...
+# Subtest: going down, a ledge over him is a step up only where the way rises: the SHAPE hand-built (a 97 px dip, a bough 188 px over its lip): the way level across it, a single; the way rising 120 px past it, a double (GREEN; planted: noLevelRead)
+ok 167 - going down, a ledge over him is a step up only where the way rises: the SHAPE hand-built (a 97 px dip, a bough 188 px over its lip): the way level across it, a single; the way rising 120 px past it, a double (GREEN; planted: noLevelRead)
+  ---
+  duration_ms: 14521.873352
+  type: 'test'
+  ...
+# Subtest: every ledge over him read as a step up (noLevelRead, the plant): the SHAPE hand-built, the way level across the dip, reads a double (RED)
+ok 168 - every ledge over him read as a step up (noLevelRead, the plant): the SHAPE hand-built, the way level across the dip, reads a double (RED)
+  ---
+  duration_ms: 7667.594106
+  type: 'test'
+  ...
+# Subtest: a dark stop holds at the lip: the toy's child on Easy slides his middle past the dark rim's end while the engine still stands him on its piece; he stands there until its landing is lit, and does not go over it dark (GREEN; planted: noLipHold)
+ok 169 - a dark stop holds at the lip: the toy's child on Easy slides his middle past the dark rim's end while the engine still stands him on its piece; he stands there until its landing is lit, and does not go over it dark (GREEN; planted: noLipHold)
+  ---
+  duration_ms: 17411.56164
+  type: 'test'
+  ...
+# Subtest: the stop read by the piece's span alone (noLipHold, the plant): the toy's lip: his middle past the rim's end, the stop drops and he walks over it before its landing is lit (RED)
+ok 170 - the stop read by the piece's span alone (noLipHold, the plant): the toy's lip: his middle past the rim's end, the stop drops and he walks over it before its landing is lit (RED)
+  ---
+  duration_ms: 18196.32286
+  type: 'test'
+  ...
+# Subtest: a dark stop taken from the air holds: the toy's child on Easy comes down onto the dark rim's floor at a full run, inside his own stopping distance of the rim; he stands short of it, or at its lip, until its landing is lit, and does not go over it dark (R-165.580, GREEN; RED on 4f49571e0 and 7a580aefc; planted: noAirStop)
+ok 171 - a dark stop taken from the air holds: the toy's child on Easy comes down onto the dark rim's floor at a full run, inside his own stopping distance of the rim; he stands short of it, or at its lip, until its landing is lit, and does not go over it dark (R-165.580, GREEN; RED on 4f49571e0 and 7a580aefc; planted: noAirStop)
+  ---
+  duration_ms: 8006.585411
+  type: 'test'
+  ...
+# Subtest: no dark stop from the air (noAirStop, the plant): the toy's child on Easy comes down at a full run inside his stopping distance of the rim, his stop taken only on landing, and his late lift-off and the slide run him over it dark (RED)
+ok 172 - no dark stop from the air (noAirStop, the plant): the toy's child on Easy comes down at a full run inside his stopping distance of the rim, his stop taken only on landing, and his late lift-off and the slide run him over it dark (RED)
+  ---
+  duration_ms: 7798.877427
+  type: 'test'
+  ...
+# Subtest: the bot's own put-back (placeAt: a rescue, a room's put-back) starts the dark's rim watch again: a teleport is no crossing (dark.test's put-back toy; GREEN; planted: placeAt without RimWatch.put)
+ok 173 - the bot's own put-back (placeAt: a rescue, a room's put-back) starts the dark's rim watch again: a teleport is no crossing (dark.test's put-back toy; GREEN; planted: placeAt without RimWatch.put)
+  ---
+  duration_ms: 6956.041749
+  type: 'test'
+  ...
+# Subtest: one line for one lesson: the dark's fallback waits while the stage's own teach of the dark ahead is unshown, so only the teach is said
+ok 174 - one line for one lesson: the dark's fallback waits while the stage's own teach of the dark ahead is unshown, so only the teach is said
+  ---
+  duration_ms: 11407.16414
+  type: 'test'
+  ...
+# Subtest: a dark stop's light that has WOKEN is waited for, never given up: the child on Easy toy roll 23 waits at the run-off rim at x 876, y 5509 until its light is lit, and goes over lit (GREEN; planted: noWokeWait)
+ok 175 - a dark stop's light that has WOKEN is waited for, never given up: the child on Easy toy roll 23 waits at the run-off rim at x 876, y 5509 until its light is lit, and goes over lit (GREEN; planted: noWokeWait)
+  ---
+  duration_ms: 13181.49066
+  type: 'test'
+  ...
+# Subtest: the give-up taken on a WOKEN light too (noWokeWait, the plant): on the toy rim (R-165.601's shape: the light woken inside the give-up's window, lit his lead after it) the child on Easy gives the woken light up (RED; R-165.637: was roll 23's rim at x 876, y 5509)
+ok 176 - the give-up taken on a WOKEN light too (noWokeWait, the plant): on the toy rim (R-165.601's shape: the light woken inside the give-up's window, lit his lead after it) the child on Easy gives the woken light up (RED; R-165.637: was roll 23's rim at x 876, y 5509)
+  ---
+  duration_ms: 27222.405514
+  type: 'test'
+  ...
+# Subtest: a woken light is waited for on the same toy rim: the child on Easy waits past the give-up's moment and goes over it lit (GREEN; planted: noWokeWait)
+ok 177 - a woken light is waited for on the same toy rim: the child on Easy waits past the give-up's moment and goes over it lit (GREEN; planted: noWokeWait)
+  ---
+  duration_ms: 12917.698002
+  type: 'test'
+  ...
+# Subtest: the hop toy: the expert, running at a hop rim 100 px out with a jump on his thumb and its landing dark, stops before the press and goes over lit (GREEN; and with EITHER jump hold alone, glowJump or the planned flight)
+ok 178 - the hop toy: the expert, running at a hop rim 100 px out with a jump on his thumb and its landing dark, stops before the press and goes over lit (GREEN; and with EITHER jump hold alone, glowJump or the planned flight)
+  ---
+  duration_ms: 35477.891442
+  type: 'test'
+  ...
+# Subtest: both jump holds not read (noGlowJump + noJumpFlight, the plant): the expert's jump, pressed 100 px from the dark hop rim, carries him over it dark (RED)
+ok 179 - both jump holds not read (noGlowJump + noJumpFlight, the plant): the expert's jump, pressed 100 px from the dark hop rim, carries him over it dark (RED)
+  ---
+  duration_ms: 12975.691218
+  type: 'test'
+  ...
+# Subtest: a DOUBLE pressed past GLOW_JUMP toward a dark rim is judged by its planned flight: the middle on Easy, 208 px from the rim, his double planted, stops until the landing is lit and goes over lit (GREEN; planted: noJumpFlight)
+ok 180 - a DOUBLE pressed past GLOW_JUMP toward a dark rim is judged by its planned flight: the middle on Easy, 208 px from the rim, his double planted, stops until the landing is lit and goes over lit (GREEN; planted: noJumpFlight)
+  ---
+  duration_ms: 7645.110527
+  type: 'test'
+  ...
+# Subtest: the planned flight not read (noJumpFlight, the plant): the middle on Easy's double, pressed 208 px from the dark rim, carries him over it dark (RED)
+ok 181 - the planned flight not read (noJumpFlight, the plant): the middle on Easy's double, pressed 208 px from the dark rim, carries him over it dark (RED)
+  ---
+  duration_ms: 7698.559858
+  type: 'test'
+  ...
+# Subtest: the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+ok 182 - the spore span flips with its section: on a leftward storey the cloud still covers its patch (planted RED: patch 956, cloud 356-656)
+  ---
+  duration_ms: 22742.002228
+  type: 'test'
+  ...
+# Subtest: RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+ok 183 - RING TO CALL: the adult rings the stone as the patch puffs, the ocelot is chased off, he passes unhurt; PLANT skill off -> no ring, no clear
+  ---
+  duration_ms: 6279.77329
+  type: 'test'
+  ...
+# Subtest: RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+ok 184 - RING TO CALL, every tier on Normal (the kid's thumb never lets go: he rings on the move, then backs off); PLANT skill off -> none clears
+  ---
+  duration_ms: 13194.763301
+  type: 'test'
+  ...
+# Subtest: RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+ok 185 - RING TO CALL, every tier on Easy (the toy read off the Easy build): each RINGS and passes the call unhurt with its ocelot cleared first (a clear by luck, his own hop calling it, is a red: level.md row 6, the lesson is used); PLANT skill off -> none rings
+  ---
+  duration_ms: 13842.05695
+  type: 'test'
+  ...
+# Subtest: THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Easy still clears it, its own hunt of him bringing it in (RED); the toy as laid (ROUND short of the patch's reach) clears none with the skill off
+ok 186 - THE CALL's rule, PLANTED: the luck clear (lureHarness.ts luckSection: the toy's prowler's round the whole floor, over the cloud): with the skill off a tier on Easy still clears it, its own hunt of him bringing it in (RED); the toy as laid (ROUND short of the patch's reach) clears none with the skill off
+  ---
+  duration_ms: 11916.613411
+  type: 'test'
+  ...
+# Subtest: BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+ok 187 - BAIT AND CLIMB, every tier on Normal: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+  ---
+  duration_ms: 10494.54529
+  type: 'test'
+  ...
+# Subtest: BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+ok 188 - BAIT AND CLIMB, every tier on Easy: he drops loud as the patch glows, the ocelot comes to his landing and the patch sends it home; PLANT (the clear COUNT, the lead's ruling) skill off -> fewer tiers clear than skill on
+  ---
+  duration_ms: 8269.18614
+  type: 'test'
+  ...
+# \# moon toy {"on":{"through":0,"waits":239,"end":"time","progress":0.28,"topY":8414.333333333332},"off":{"through":1,"waits":0,"end":"time","progress":0.271,"topY":8386}}
+# Subtest: the moon stair in the real engine: with waitForLight he waits on stone for the bloom and climbs in the light; planted: the skill off, he steps into a closed flower and falls through (RED)
+ok 189 - the moon stair in the real engine: with waitForLight he waits on stone for the bloom and climbs in the light; planted: the skill off, he steps into a closed flower and falls through (RED)
+  ---
+  duration_ms: 6246.719285
+  type: 'test'
+  ...
+# Subtest: pacer: laid on the race leg by the design's rule, every roll and both settings; RED when its time breaks either bound
+ok 190 - pacer: laid on the race leg by the design's rule, every roll and both settings; RED when its time breaks either bound
+  ---
+  duration_ms: 1742.157475
+  type: 'test'
+  ...
+# Subtest: pacer (planted): a river on the race leg that no flown row matches is refused by name, and a stage with no race leg lays none
+ok 191 - pacer (planted): a river on the race leg that no flown row matches is refused by name, and a stage with no race leg lays none
+  ---
+  duration_ms: 178.835401
+  type: 'test'
+  ...
+# Subtest: pacer: it waits, sets off as he steps onto the race leg, docks, and a fall never pays: a respawn puts him on his first pass's margin less the beat, and the excess back at the fall is eased off
+ok 192 - pacer: it waits, sets off as he steps onto the race leg, docks, and a fall never pays: a respawn puts him on his first pass's margin less the beat, and the excess back at the fall is eased off
+  ---
+  duration_ms: 215.483497
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the careful middle player (SKILLS.race) beats it, normal seed 1
+ok 193 - pacer race (the bots): the careful middle player (SKILLS.race) beats it, normal seed 1
+  ---
+  duration_ms: 3705.812223
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins, by 2 s or more, normal seed 1
+ok 194 - pacer race (the bots): the ride-only player never wins, by 2 s or more, normal seed 1
+  ---
+  duration_ms: 2271.0254
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the careful middle player (SKILLS.race) beats it, normal seed 2
+ok 195 - pacer race (the bots): the careful middle player (SKILLS.race) beats it, normal seed 2
+  ---
+  duration_ms: 1584.990675
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins, by 2 s or more, normal seed 2
+ok 196 - pacer race (the bots): the ride-only player never wins, by 2 s or more, normal seed 2
+  ---
+  duration_ms: 1707.089219
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the careful middle player (SKILLS.race) beats it, normal seed 3
+ok 197 - pacer race (the bots): the careful middle player (SKILLS.race) beats it, normal seed 3
+  ---
+  duration_ms: 1451.862823
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins, by 2 s or more, normal seed 3
+ok 198 - pacer race (the bots): the ride-only player never wins, by 2 s or more, normal seed 3
+  ---
+  duration_ms: 1287.134551
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the careful middle player (SKILLS.race) beats it, easy seed 1
+ok 199 - pacer race (the bots): the careful middle player (SKILLS.race) beats it, easy seed 1
+  ---
+  duration_ms: 1408.017202
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins, by 2 s or more, easy seed 1
+ok 200 - pacer race (the bots): the ride-only player never wins, by 2 s or more, easy seed 1
+  ---
+  duration_ms: 1340.021387
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the careful middle player (SKILLS.race) beats it, easy seed 2
+ok 201 - pacer race (the bots): the careful middle player (SKILLS.race) beats it, easy seed 2
+  ---
+  duration_ms: 1865.287728
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins, by 2 s or more, easy seed 2
+ok 202 - pacer race (the bots): the ride-only player never wins, by 2 s or more, easy seed 2
+  ---
+  duration_ms: 978.806341
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the careful middle player (SKILLS.race) beats it, easy seed 3
+ok 203 - pacer race (the bots): the careful middle player (SKILLS.race) beats it, easy seed 3
+  ---
+  duration_ms: 1762.731667
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins, by 2 s or more, easy seed 3
+ok 204 - pacer race (the bots): the ride-only player never wins, by 2 s or more, easy seed 3
+  ---
+  duration_ms: 1654.715035
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins the post's race, by 2 s or more, normal seed 4
+ok 205 - pacer race (the bots): the ride-only player never wins the post's race, by 2 s or more, normal seed 4
+  ---
+  duration_ms: 1765.946695
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins the post's race, by 2 s or more, normal seed 5
+ok 206 - pacer race (the bots): the ride-only player never wins the post's race, by 2 s or more, normal seed 5
+  ---
+  duration_ms: 1573.668109
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins the post's race, by 2 s or more, easy seed 4
+ok 207 - pacer race (the bots): the ride-only player never wins the post's race, by 2 s or more, easy seed 4
+  ---
+  duration_ms: 1428.065078
+  type: 'test'
+  ...
+# Subtest: pacer race (the bots): the ride-only player never wins the post's race, by 2 s or more, easy seed 5
+ok 208 - pacer race (the bots): the ride-only player never wins the post's race, by 2 s or more, easy seed 5
+  ---
+  duration_ms: 1601.315366
+  type: 'test'
+  ...
+# Subtest: bot: he reads a gap from where he takes off, and the careful middle player wins post Normal seed 4 (its RED: firsttimer.test's laid pond)
+ok 209 - bot: he reads a gap from where he takes off, and the careful middle player wins post Normal seed 4 (its RED: firsttimer.test's laid pond)
+  ---
+  duration_ms: 1267.075715
+  type: 'test'
+  ...
+# Subtest: bot: he reads a gap from where he takes off, and the careful middle player wins post Normal seed 5 (its RED: firsttimer.test's laid pond)
+ok 210 - bot: he reads a gap from where he takes off, and the careful middle player wins post Normal seed 5 (its RED: firsttimer.test's laid pond)
+  ---
+  duration_ms: 1558.700233
+  type: 'test'
+  ...
+# Subtest: bot (planted): a log drifting his way, still mostly under the lip, is boarded by a hop, so the careful middle player wins home Easy seed 1
+ok 211 - bot (planted): a log drifting his way, still mostly under the lip, is boarded by a hop, so the careful middle player wins home Easy seed 1
+  ---
+  duration_ms: 1007.098484
+  type: 'test'
+  ...
+# Subtest: bot: the racing hop off a log lands where it was judged to, so the bank 28 px up is reached, not fallen short of
+ok 212 - bot: the racing hop off a log lands where it was judged to, so the bank 28 px up is reached, not fallen short of
+  ---
+  duration_ms: 2616.281526
+  type: 'test'
+  ...
+1..212
+# tests 212
+# suites 0
+# pass 212
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2123937.246758
+EXIT 0
