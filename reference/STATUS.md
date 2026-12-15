@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 6:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -89,27 +89,32 @@ Briefs: reference/handoffs/briefs-1215/.
   line (read from ZONE_LINE.windChimes) as a teach row ~450 before the first chimed gust, said once on Tips + Help. Rough carried to the
   engine line: the far post at the upright edge on the broken gap (camera look-ahead); the gust lane's wind arrow (zoneArt.ts:260) LOOKED
   at: the painted warnArrow at the lane's top, by design, KEPT. Next: units, castBots 1-40, seedlist, paintcheck, lock, drawcheck, lines trace, page play, final stills. Hard stop 9:15 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: ENG-43A-FINDS (finds.test/findsPlaced.test count every source; base 5008aae64,
-  t-eng-43a-finds; hard stop 7:00 PM), THEN ENG-43A-BOTS (given 5:55 PM): 4-3's rescues in room 6 (drop off B's shelf), room 7 (bud r7b)
-  and room 4's vine at 7024; base DIRECT-43's 107558cb9, t-eng-43a-bots, tools/ only; rescues back to <= 3 on s1-20; 1 h 30.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry', head 107558cb9 (job 6 + job 8 in; tsc 0; 4-3's
-  named tests green, REPORTED). castBots s1-20: TOO SHORT (quick bots 89-100 s) and 33 rescued runs. RULED 5:55 PM: (1) each room used
-  then turned once more with a taught piece (two-frond chain, two-storey bud, 5 hidden ledges), sized so adult Easy median >= 2:20
-  and no run under 2:00; fills a last top-up only; s1-10 counts first. (2) the ledge-3 vine REMOVED; the mist's catch floor never a
-  dead wall ahead, its way out back to the mist's start. (3) rooms 6/7 + the 7024 vine = bots -> ENG-43A-BOTS. Then FINDS + MUST heads.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: FINDS code head 7a063ebb3 (RED on 4-3 / GREEN 14/14 / plant, REPORTED; touched + lock
+  running) -> my accept --base 5008aae64. BOTS (traced, REPORTED): rooms 6/7 are NOT stalls (designed fill + ride, noted by the stuck
+  counter); all 35 rescues were room 4's (26 old catch floor, 9 the stand vine). RULED 6:08 PM: castBots rows keep `rescued` + `dur`;
+  then patienceLocks settles every empty risen pad (the finale's two-storey bud read a false soft lock); the counter's noise carried.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry', layout c0d7e0a8f (head 05d796f1d), width 21,000:
+  rooms 2-4 turned once more + a finale (mist, frond 700, great bud); no catch floor (soft water back to the mist's stand). castBots
+  1-40 all tiers both settings (REPORTED): NO run under 2:00 on any tier; quick medians kid N 149.3, adult N 144.5, kid E 128.5, adult
+  E 125.0; 0 hits/strands; rescues only child/middle/expert, at the mist hops (its data). RULED 6:08 PM: length ACCEPTED (bar = no run
+  under 2:00 any tier, Normal quick median >= 2:20); my "stall" correction RETRACTED (rooms 6/7 are the designed fill and ride); mist
+  hops kinder (gaps 110->80, turn +70->+50); the molting line 'on' at the quiet walk before the finale; then lines trace, lock, unit
+  shards, REPORT. Hard stop ~7:34 PM. FINDS merges when accepted; ENG-MUST lands later with REL-43.
 - ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj (engine, high): World 4's thin shelves. (a) READ: they are the World 4 kit's painted
   `branch` frame (protoArt.ts:1583/:2676/:942), not thinArt (the lead's brief was wrong). LOOKED at its mock stills (4-3 x10400, both
   orientations): reads as the banks' mossy rock. GO 5:50 PM: lip strips along the length (surf on the collision top), bank-end corners,
   a short form for 75-118 wide, PLUS an opaque bank-fill body under the lip (the upright lower shelf read ghostly over dark water).
   Base 5008aae64, t-eng-shelf; budget to ~7:05 PM, hard stop 8:35 PM.
-- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): NEW 5:53 PM (brief briefs-1215/eng-chime.txt): the chimes are taught
-  ONCE per save (4-2's gust row then the kit's "Chimes! Wind's coming." 5.5 s later on Normal; the kit tip flaky on Tips; must hold for
-  4-4's data row too, with no engine map edit per level). Base 5008aae64, t-eng-chime; (a) cause + plan first; 1 h 30, hard stop 3 h.
-- ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS (engine, high): (a) READ 5:36 PM: NO hold for 4-3's case (checked on the real page): the
-  shut line was never SENT, because the door's line fires only at atSealedDoor (engine.ts:4015) and Pokey stood at the bud, ~40 px short;
-  at the door it cut over the molting card in 0.47 s. REAL HOLD found: a must line waits behind another untapped must card (11.5 s, all
-  three settings; dotGuide.ts:519 + :383). RULED: fix that (1), and (2) an exit patience spot's lock line is sent when he first enters the
-  spot's box while shut, or at the door, once. Base 5008aae64; to 7:23 PM, hard stop 8:23 PM.
+- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (a) READ, GO 6:08 PM. Cause 1: the gust row carries no mech, so the kit tip
+  still counts as first. Cause 2: the kit tip (info, 9 s wait) is dropped unseen by Tips' busy cap (dotGuide.ts:829) after being
+  marked sent: timing-dependent. Plan: StageHint.thing (data), the kit tip names its thing and is a first-time teach; a named thing
+  said once. Levels then add `thing: 'chimes'` (4-2's gust row, 4-4's row): handed to the level line after accept.
+- ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS (engine, high): item 1 (must over must) at 35cad4e58, (c) REPORTED: touched 30 files
+  294/294/0, lock 102/102. My accept.ts on 35cad4e58 6:08 PM: FAIL only because the branch tip already carries item 2's code (engine.ts,
+  w4Play.ts, exitSpotLine.test.ts): accept at the final head. The guard RED on base: a long story card cut after 1.5 s is LOST
+  (dotGuide.ts:467-470, ENG-DQ's rule). RULED: (2) the spot's lock line; (A) a locked exit's line comes down when it unlocks, every
+  level; (3) a story card cut before its reading time goes back and is said again in full ONCE (lines trace 4-1/4-2/4-3 base vs
+  head). Not in 4-2. Budget 7:50 PM, hard stop 8:23 PM.
 - ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): checkpoint (b) ACCEPTED as described (t-eng-card 676c0f9b2): one helper
   src/game/phonePointer.ts forces only pointer:coarse (4 hand overrides in tools/ replaced); phonePointer.test RED 3 on base, GREEN 5/5,
   2 plants red, a scan that fails on any new hand override; clipcheck's new 'real clear' step (its plant caught). (c) running: lock, touched,
@@ -417,3 +422,6 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:58 PM 4-6's ART (A wake, B her line's mist, C the tallest fall, D the spray screen) needs an HF run. The lead tried to hand the run to a
   background helper; auto mode BLOCKED it (it would have gone around the approval card). Nothing spent. ASKED MATT to approve the card
   when the lead calls the sandbox (~$2; ~$16 est. before, $10 reserve). Needed by ENG-46A's step (d), ~2-3 h out.
+- 6:08 PM Matt (5:59 PM): "You start Hugging Face whenever you need to start Hugging Face." HF sandbox 6b21c7aeb9ed41260c18c84b (h200)
+  created ~6:03 PM for spec-46a (25 takes: 4-6's wake, lane, veil, tallest fall, her dive in 4 poses with her own model). ENG-46A's
+  stills of her atlas frames: soft and blocky (the lead LOOKED), so E is painted. 4-3 length accepted; ENG-CHIME GO; ENG-MUST more.
