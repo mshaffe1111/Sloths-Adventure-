@@ -1,0 +1,68 @@
+REL-41: THE RELEASE FOR 4-1 "OUT OF THE GORGE" (World 4's first level on the new maker), version 0.10.12. Release work, Opus 5.5
+xhigh. You make the candidate head and run the full set once on it. You open no PR: the lead does, only on Matt's word "push".
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now always).
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq` and read from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR", steps 0-6b), reference/methods/gates.md, reference/STAGE-RULES.md line 84 (climbs).
+`git fetch --unshallow origin` if the clone is shallow. Your model is the last release: reference/qa-reports/REL-1213/REPORT.md and
+PR-BODY.md on origin/release-0.10.11. Read its report first: it names every trap it met (sayspage, the pictures, the shards).
+
+FACTS (CHECKED by the lead): main is db2b3351a66747d12f98b99d6ea5dae50279aa42 (0.10.10, live). 0.10.11 (3-9) is READY on
+release-0.10.11 bb9a3f0114f88dee4a6d1187ae55906bfd3b8d54 (frozen e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2, CI 31/31; only reference/
+above it) and waits on Matt's "push". Every 4-1 branch already holds e0b7ba89a, and Matt merges with merge commits, so 0.10.12 is cut
+FROM bb9a3f011, not from main. If main has merged 0.10.11 when you start, cut from that merge commit instead and say so.
+NEVER dispatch deploy.yml (its publish job has no main-only guard). candidate.yml runs the full set on every release-* push: push
+[skip ci] until the freeze; the freeze push goes WITHOUT it (that is the one CI run). Branch release-0.10.12 is free (checked).
+t-direct-41's history carries about 200 MiB of report pictures over 1 MiB each (ENG-39B, ENG-41A, ENG-FALL, ENG-W4 pics): they must
+never reach main, so the level comes in by SQUASH, as REL-1213's M3 did.
+
+THE CANDIDATE: new branch release-0.10.12 from bb9a3f011. `npx tsc --noEmit -p .` after each merge. In order:
+  M1 (ONLY when the lead sends the hash): t-direct-41's FINAL head, by SQUASH (`git merge --squash <hash>`, one commit naming it).
+     Its tree: 4-1's level (level41.ts and its rows); the World 4 base t-eng-w4base ae51d398c (4-1's story panel and Dot on his claw,
+     4-2's pieces (unused until 4-2), ENG-FALL's ledge splits, the mist's foot, the skill card header, route39's gusts reader);
+     ENG-CAM39 jobs 12-14 (the shelter camera, Dot's card off the shelter roof, the lip-root caps, the mist band ends, the lip rocks).
+     Then: `git diff <hash> HEAD -- . ':!reference'` EMPTY (say so), and a size scan: no file over 1 MiB added outside public/ vs
+     bb9a3f011; report pictures that are, leave out with STILLS-OFF-MAIN.md naming their commits (REL-1213's way).
+  M2 (ONLY if the lead sends it before the freeze): ENG-CAM39 job 14b's head (a seam under 4-1's lip caps), by squash the same way.
+  THE FREEZE also waits for the lead's word that ENG-W4 job 1 (ae51d398c) is accepted (due about 10 PM; it is in M1's tree).
+
+THE JOB, in order:
+1. After M1: registrycheck, tsc; checkpoint.
+2. LOCK vs e0b7ba89a's own lock (release.md's way): EXPECTED moved: 4-1 (the new level) and 1-1, 3-1, 4-6 (ENG-FALL's ledge
+   splits: the short end of 62 split pieces lowered 10-13 px), NOTHING ELSE; 3-9 identical. Anything else: STOP, tell the lead.
+3. `npx tsx tools/engine/seedlist.ts <stage> --check` for 1-1, 3-1, 4-1, 4-6 both settings; a moved list is rebuilt ONCE, after
+   every merge is in; then release.md step 6 (every test pinning a roll or a seed).
+4. VERSION AND WHAT'S NEW: package.json 0.10.12; a new top entry in src/game/whatsNew.ts in the same voice (Pokey's "I", short,
+   plain): one line for 4-1 and at most two for fixes a player feels, each checked against the code (file:line). SEND the lead the
+   whole entry and WAIT for his word.
+5. FREEZE: commit and push WITHOUT [skip ci]; send the lead the head and the candidate.yml run id.
+6. THE FULL SET on the frozen head, every check by name:
+   a. candidate.yml's run: head_sha IS the frozen head; every job's result; each shard's '# tests / # pass / # fail'; the total and a
+      name-by-name diff against REL-1213's suite (5,574): every added or removed test named, each in a file a merge changed. knowncheck
+      names the only allowed fails (validate.test 40-43 and world1's are the known list, owner ENG-ROUTE: name them, do not touch them).
+   b. ONLY if candidate.yml does not start within 10 minutes: the same set here (release.md 5b). Never cut it with a timeout.
+   c. castBots 4-1 seeds 1-40 both settings, every tier: 0 rescues, 0 strands; 4-1 is a CLIMB, so no run under 100 s and the quick
+      median >= 1:50 (STAGE-RULES.md:84; the lead's ruling). castBots 1-1, 3-1, 4-6 seeds 1-12 both (ENG-FALL moved them; 4-6 runs
+      near its 1200 s cap: any out-of-time named with seed and cause, beside main's own run of that seed). castBots 3-9 seeds 1-12 both.
+      release.md step 6's pinned-roll list and the files CI does not run.
+   d. `node tools/engine/sayspage.mjs 4-1` and `all` (if it cannot run, say why: not a pass). e. `node tools/perf/drawcheck.mjs` ALONE.
+   f. clipcheck; `BASE_PATH=/Sloths-Adventure-/ npx vite build` then chunkcheck; `npm run build:store`; PLAY-STORE-RULES.md section 6.
+7. A red: fix it at its root on the candidate if it is small and yours (then step 5's rule); otherwise stop and tell the lead with the
+   log. Never loosen, skip, todo or re-pin.
+8. The test page: `python3 tools/testlink/build.py "0.10.12 candidate: 4-1"`, `node tools/testlink/smoke.mjs` ('smoke: OK'). The page
+   player (reference/qa-reports/DIRECT-36/trace/pagebot.mjs) on vite dev at the frozen head: 4-1 in four shapes (adult Normal upright,
+   adult Normal sideways, kid Easy upright, middle Easy sideways) and 1-1 adult Normal upright once (ENG-FALL moved the first stage),
+   fresh saves (say how the save reaches 4-1). Each reaches the shrine with 0 rescues, 0 page and 0 console errors; lives, hits and the
+   lines said reported; a still each. Do NOT publish the test page: the lead does.
+9. PR-BODY: reference/qa-reports/REL-41/PR-BODY.md in REL-1213's shape; its first line says 0.10.11 merges first (or this carries 3-9).
+
+CHECKPOINTS to the lead (priority now): M1 merged, step 2, step 4 (the entry; wait), step 5 (head + run id), every 30 minutes one line
+of counts, the end. READ YOUR MESSAGE QUEUE between steps. REPORT: reference/qa-reports/REL-41/REPORT.md on release-0.10.12, one page,
+the exact next step at the top: the check table (each check, its counts line, EXIT n or the job's result), the head, the stills. Every
+log's first line names the exact head it ran on. Every claim CHECKED (how) or NOT RUN. A run cut short is CUT.
+CONTAINERS RESTART ABOUT HOURLY TONIGHT: run long local checks in chunks, each to its own log; only a finished chunk (its counts line,
+EXIT 0) is appended verbatim to the one log; a killed chunk is kept as -KILLED and re-run. Commit and push each finished log at once.
+CLOCK: until M1's hash comes, cut the branch, take e0b7ba89a's lock and REL-1213's name list (prep only), send one line and wait (no
+polling). M1 to step 2: 45 minutes; the frozen head within 40 minutes of the lead's word on step 4; the report within 2 h 30 of the
+freeze; hard stop 5 h from M1. No foreground wait over 4 minutes; never two long runs side by side. Every time you write comes from
+`TZ=America/New_York date`, never typed. Every hash you write is pasted from git, never typed.
