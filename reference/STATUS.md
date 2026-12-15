@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -359,3 +359,8 @@ Briefs: reference/handoffs/briefs-1215/.
   (96 files, # tests 861 # pass 861 # fail 0); lock lock-5008aae64.txt (lock: 102/102 stages unchanged)". DIRECT-43 merges 5008aae64 (carries
   d3f0aa8e8). ENG-43A done. ENG-WIND 8b RULED (a): process guard only, vine rule held to next session (3 rows still +1 rescue).
 - 5:22 PM ENG-MUST STARTED (ENG-43A's slot): the must line held behind an untapped wayside card (Next 4, found by DIRECT-43), on 5008aae64 so it merges onto 4-3.
+- 5:23 PM DIRECT-42 warm fix IN (t-direct-42-warm: code 9c211a6da = level42.ts + directLevel42.test.ts only vs 6f4d441e9, CHECKED; tip d1d1dc458):
+  Easy's miss on the freeze = an untapped wayside story card held the queue (REPORTED). REL-42 was watching t-direct-42: told the right branch.
+  Asked: DIRECT-42 one play on 9c211a6da, kid Easy, story card UNTAPPED (dotGuide.ts:307: a stage teach comes in over a wayside line);
+  a miss goes to ENG-MUST. REL-42's missing gust line = the zone FALLBACK (dotTips.ts:215, skipped where the stage taught it): it checks
+  the chime line (w4Play.ts:425) in each play; neither = STOP. CI 49652434550 30/31 success, 1 running (CHECKED 5:22 PM).
