@@ -2,7 +2,12 @@
 
 NEXT STEP (if I stop): HOLD (the lead, 12:01 AM). When the lead says ENG-WIND job 2 and ENG-CAM39 job 17 are accepted: merge both by hash
 (--no-ff), and ENG-CAM 15b at the final; then ONCE: castBots 4-2 seeds 1-40 both settings, the lines trace both shapes (trace/traces42.sh),
-the full stills set, kid N seed 9's rescue traced. (Done before the hold: ENG-WIND job 1 merged, the way back lowered into view.) Older
+the full stills set, kid N seed 9's rescue traced. ALSO OWED (the unit suite's reds on af757349d, read at 12:10 AM, none fixed
+in the hold): shard 2 "no stage before 4-7 needs the leaf" and shard 3 #403 "4-6 ... judged without the leaf (4-7 is the first ...)"
+hold the leaf's old requiredFromStage (the data move: update to 4-2, as the mini-6 tests were); shard 3 #110 finds placement (read
+it: the keepsake up the spray / the note now on 4-3); shard 3 #322 "at most 2 screens without a petal": 4-2 lays NO petals yet (level
+data owed: Beat.petals along each pass); shard 6 w4Stages.test.ts:149 tests the OLD generated 4-2 (retire or move it, as 3-8/3-9's
+were); shards 1 and 4 are fixed since (ENG-WIND's check; the fern stage). Shards 7-12 not run before the stop. (Done before the hold: ENG-WIND job 1 merged, the way back lowered into view.) Older
 list, re-run in order:
 directLevel42.test.ts, castBots 4-2 seeds 1-40 both settings (tools: /tmp scripts are not kept: `npx tsx tools/inspect/castBots.ts
 --stage 4-2 --seeds 1-10 --par 3`, four chunks), the unit suite (12 shards), the lock vs 9c482c0cc, then the lead's ruling on the
