@@ -1,7 +1,7 @@
 # ENG-44A: 4-4 "Both Hands"'s pieces. Branch t-eng-44a, base ae51d398c (World 4's shared base)
 
-**FINAL CODE HEAD: 3d07379e7** (nothing outside reference/ changes after it). **NEXT STEP (if I stop):** read logs/touched.txt's
-counts lines into the proof table's touched row; everything else on the bar is in.
+**FINAL CODE HEAD: 3d07379e7** (nothing outside reference/ changes after it). **DONE:** every row of the bar is in on it (touched
+ended 5:12 PM ET); checkpoint (e) sent.
 
 **Hours and cost (get_session, 4:35 PM ET):** session from 12:00 PM ET, about 4 h 35 m; $75.39 so far (output 439k tokens).
 
@@ -92,6 +92,8 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
 | route option A: route diff on 2-2, 1-6, 3-4, 8-2, both settings | `route diff: EMPTY (8/8 routes identical)` | route-diff.txt |
 | drawcheck on every toy, both ways, on the final head 3d07379e7 (PASS 262 s on 45394bc13; it FAILED at 87216ca45, kept) | `PASS (278 s)` | drawcheck.txt (drawcheck-87216ca45-FAIL.txt) |
 | lock on the final head 3d07379e7 vs the base record (3264 builds, 102 stages; 45394bc13 the same) | `lock: 102/102 stages unchanged` (its "gen2 gained verdicts and drops" line is the base's own, R-165.61, the same on 45394bc13) | lock-head.txt |
+| touched on the final head 3d07379e7, base ae51d398c, 473 files | `# tests 3798 # pass 3790 # fail 4 # todo 4` | touched.txt |
+| its 4 fails are INHERITED, the same 4 on the base (validate.test.ts: route down onto ground / jump down past ground / a fall deeper than a fall zone / rotten wood); the lead named and accepted them, 4:12 PM | base `# pass 39 # fail 4`, head the same | validate-base.txt, validate-head.txt (45394bc13's touched: the same 4, touched-45394bc13.txt) |
 | generalitycheck | `PASS` (26 literals, 26 known) | (run at every commit) |
 | tsc | 0 errors | (run at every commit) |
 
