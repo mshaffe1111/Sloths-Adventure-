@@ -93,6 +93,42 @@ Eight rooms, x 0..16000, ground G 1500, shelf S 1340, upper floor U 1080 (one st
 5. Old 4-3 words still elsewhere: pokeyJournal '4-3' (wet steps, the fall plug) and journalMet capuchin '4-3'. These are the lead's
    words files.
 
+## Changes after the first report (the lead's rulings, 3:58-4:51 PM ET by his clock)
+- Words, each the lead's:
+  - Dot's molting wayside line moved from 'start' to 'near'. It comes up at about x 13,500, clear of the crumble room. Stills:
+    stills/4-3-normal-near-line-*.
+  - The w4_note hint is 11 words.
+  - The journal's '4-3' row is the new level's line.
+  - The capuchin is out of the 4-3 road stages.
+  - Dot's fern line (say.4-3.fern) is at x 620 in room 1, and her mist line (say.4-3.mist) at x 6100 in room 4. Each is one row in
+    dotLinesData.ts with teach: true, and each is pinned in directLevel43.
+- Tests that pinned the OLD 4-3 by id now find their subject by property (old pin -> new property). Each one throws when it finds nothing:
+  - badges.test:164: '4-3' -> ROAD_STAGES.capuchin[0];
+  - stageSheets.test:22: lvl('4-3') -> the first of W4_FALL_STAGES. stageSheets.ts W4_FALL_STAGES loses '4-3' (data; :75 green);
+  - w4Runtime #3, #4, #5, #7, #16: RealPlay('4-3') -> w4With(what, has), the first of 4-1..4-9 (seed 1) with the piece. #16 (a boulder
+    over a floor) is green.
+- STILL RED, "waiting on ENG-43A's toy rows" (the lead's ruling):
+  - w4Runtime #3 (pool fed by a plugged fall), #5 (plain surge) and #7 (thief): no World 4 stage has these pieces any more;
+  - w4Runtime #4 (pouring water): the test's own spacing fails on 4-8's fall.
+- w4Runtime #14 judges a direct level's laid lines by what Tips lets up (RealPlay.shows 'reminders').
+  - Plant: drop teach and story from the fern row -> '4-3: nothing Tips shows says "fern"...' RED. Restored.
+  - Dropping teach alone stays green: a laid story line is said with laid: true, which Tips lets up.
+  - The generated W4 stages on this base miss 10 lines on Tips: 4-1 rock and fern; 4-2 chime; 4-4 rock and chime; 4-6 rock and
+    eaglet; 4-8 water, monkey and chime. The check is scoped to direct levels; those 10 belong to the engine line.
+- The tests naming '4-3' / 'Waterfall Steps', each run alone (logs/tests-naming-4-3.txt): 11 files in src/. tools/ has no test that
+  names them. Tool data that names the old 4-3 (moveladder, propsupport, e3known, inventory, catalog-map json; shot-painted-swaps.mjs)
+  is run by no workflow.
+- Lock vs 38e7b6f0d: `lock: 99/102 stages unchanged`.
+  - 4-3 (the new level).
+  - 4-2: collectibles (the keepsake's FIND_STAGE_IN line).
+  - 4-6: platforms, catches, dress, kitDecor (glide required from 4-2).
+  - The lead accepted all three as intended (logs/lock-head.txt).
+- The real page (LEAD-1209 pagebot, adult, Normal, upright): both teach lines are on Dot's card (fern 2.5 s x 659; mist 37.6 s x 6213).
+  - The panel comes up under Dot's still-open note card (s04). ENG-CAM39 15/15b fix that on the union; I skipped them here because of
+    the conflict.
+  - The run ended at 68 s, x 10155 on a bot-tool error: firsttimer.ts:9563 `process` in the browser, room 6, job 8's case.
+  - 0 page errors, 0 console errors, 0 hits.
+
 ## Learned
 - Run the bots on every toy shape a level reuses. The 4-31 shade toy (a bonus bud) was never botted. Its gap cost this level its
   first pass.
