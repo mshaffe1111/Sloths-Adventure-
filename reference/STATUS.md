@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:11 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:15 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -135,3 +135,7 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   (~12:30), then REPORT/PR-BODY. CI 14/14 green so far. Its check-in trigger deleted.
 - 12:11 AM MATT 12:10 AM: "So tomorrow we'll have 30% left, and I don't like to waste tokens, so we'll be able to go a lot more out so that I
   use the rest of my weekly tokens before it resets." Recorded as a standing ruling; the day's lanes written in Today item 5.
+- 12:15 AM ENG-WIND job 2 table (REPORTED, job2/ab-*.txt): 4-2 with (a)+(b) seeds 1-40 356/360 (kid, adult, expert 40/40 both; child N s1, s22,
+  s35 and middle E s5 now end with 1 rescue each); other leaf stages seeds 1-2 unchanged (4-3, 4-4, 4-5, 4-6, 4-8 so far) EXCEPT 4-7:
+  rescues 87 -> 194 (passes 0 -> 0, every run already failed at base). Morning order sent: trace the 4 new 4-2 rescues; 4-7 alone at
+  1-12; finish the batches; no commit until the lead rules.
