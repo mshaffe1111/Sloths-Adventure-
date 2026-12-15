@@ -1,0 +1,18 @@
+# lipShelf.test.ts on the code head (uncommitted tree before commit)
+TAP version 13
+# Subtest: a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
+ok 1 - a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
+  ---
+  duration_ms: 82.718569
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 163.314743
+EXIT 0
