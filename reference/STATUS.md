@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:32 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -476,3 +476,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   d0d425734 alone, never M2 after M1. RULED A: M2 = `git diff --binary ae51d398c 243d75e68 | git apply --index --3way`, one commit naming
   both hashes, tree == 3083bc201 (CHECKED by the lead: merge-base(de0212a0e, 243d75e68) = ae51d398c; merge-tree with that base = 3083bc201).
   DIRECT-41 CLOSED: lock on de0212a0e "101/102 stages unchanged", only 4-1 platforms + collectibles (lip-rock marks, petals); END, $48.78.
+- 11:32 PM REL-41 checkpoint 2 (REPORTED): M2 2372c48dd, tree == 3083bc201, 13 files +5754 -77, tsc 0; pushed 252e97067. e0b7ba89a's lock
+  record building; quick sight running. WHAT'S NEW 0.10.12 (the lead's words): 'Out of the gorge', date 2026-12-15: (1) 'New stage: Out of
+  the Gorge. I climb out of the mist with Dot hanging on my claw.' (2) "Where a low ledge meets a higher one, I step up. I don't slip under
+  it and fall." (3) 'When I learn a new skill, its sign sits on a carved log and is easy to read.' 0.10.11's entry unchanged (wants are new
+  in 3-9; the pup line covers the glow). seedlist for 4-1/4-6: CANNOT RUN (no list), logged as such, not a pass.
