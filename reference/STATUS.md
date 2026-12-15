@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -396,3 +396,7 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:40 PM DIRECT-42 GUST ROW IN: code head 0e53142d6 on t-direct-42-warm (the lead READ its diff: hint.4-2.gust, laid teach: true x 5500,
   beforeX 5950, pinned with its place; vs freeze 2 = level42.ts, directLevel42.test.ts, dotLinesData.ts, REL-42 CHECKED). REL-42: freeze 3
   = 0e53142d6 merged --no-ff by hash (its 5.1 MB of DIRECT-42 reports come along), pushed without [skip ci].
+- 5:44 PM DIRECT-44 (REPORTED, 53617013a): laid with the new beats, castBots s1-2 every tier PASS, 0 strands, medians 143-165 s; named
+  tests 76/3. RULED: storyNoTwice pin + the knot re-found by property (data); #14's chime miss -> the KIT'S OWN line (dotTips ZONE_LINE
+  .windChimes, read not retyped) laid teach: true before the first chimed gust (FIRST_OF skips the fallback: said once; proved on the
+  real page, Tips + Help). Its messages carry wrong times twice (told to paste `date`).
