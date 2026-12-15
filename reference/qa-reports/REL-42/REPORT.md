@@ -65,6 +65,10 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
 ## The check table (on freeze 2 unless named; every log's first line names its head)
 | Check | Counts line | Result |
 |---|---|---|
+| CI candidate 49666795489 (freeze 3) | @@F3CIROW@@ | @@F3CIR@@ |
+| freeze 3's code (== 0e53142d6 outside reference): tsc; the tests naming '4-2' + directLevel42, dotLines, playerText, dotTips, w4Runtime (16 files) | tsc EXIT 0; "# tests 239 # pass 238 # fail 0 # todo 1" (`final/f3b-tests-0e53142d6.txt`) | EXIT 0 |
+| the rolled job's 50 short units (freeze 3's code) | "# tests 428 # pass 427 # fail 0 # todo 1" | EXIT 0 |
+| page plays on freeze 3 (vite dev in wt-main at c696fb361; `tools/pagebot42.mjs`: every Dot card tapped after its read time, the page's own matchMedia, a second frame 1.5 s after each new card; kid Easy leaves its story card UNTAPPED; fresh saves) | adult N upright SHRINE 144.7 s, adult N sideways 145.5 s, kid E upright 147.4 s, middle E sideways 182.4 s: 0 lost, 0 hits, 0 rescues, 0 page / 0 console errors each. THE GUST LINE and THE WARM LINE ON THE CARD IN EVERY PLAY, opacity 1, inside the view: gust said x 5554 / 5563 / 5581 / 5621, warm said x 8741 / 8741 / 8669 / 8700 (`final/plays-r2-cards-c696fb361.txt`, the frames `stills/*-r2-{gust,warm}-card-shown-*`, each looked at: the card reads cleanly and covers neither Pokey nor the way on). The first run of the same plays (5:51-6:03 PM) read the same lines (gust x 5526 / 5646 / 5516 / 5529, warm x 8677 / 8658 / 8669 / 8752) but its frames were taken as Dot flew in, the card not yet shown: re-run for the frames | SHRINE x4; gust + warm x4 |
 | CI candidate 49652434550 (freeze 2) | "completed success", 31 of 31 jobs (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7), 4:31-5:23 PM ET; test shards 926 / 941 / 994 / 918 / 939 / 1016 = 5,734, "# fail 0" each; rolled (5) "# tests 105 # fail 0" (the coveragecheck test green); every job log in `ci-49652434550/` | success |
 | CI candidate 49638616680 (freeze 1 `6341276d1`) | "completed failure", 30 of 31 jobs success (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-4 and 6-10, seedplan, seedlists 1-7); rolled (5) "# tests 105 # pass 104 # fail 1" = the coveragecheck pin (fixed in freeze 2). Gates job: tsc; "art check: 1096 images"; "chunkcheck: PASS"; knowncheck; "generality check: ... 26 literals, 26 known"; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck "PASS" (a8cc5b746..HEAD, 20 commits, 35 stamps); clipcheck "PASS (83 known) (488 s)"; kbdcheck "PASS (117 s)". drawcheck "played 48 of 48", "PASS (1129 s)". paintcheck 0/1/2 "PASS" (2218/2196/2100 builds). slotcheck "3264 builds ... 0 slots". seedlists 1-7: every listed stage PASS (1-1 161 seeds, 1-5 150, 3-1 102 in 4 parts, the rest 100). Every job log in `ci-49638616680/` | 30/31; the 1 red fixed |
 | CI suite by name (freeze 1's 6 test shards; freeze 2 changes no file they run) vs REL-41's 5,684 | "# tests" 926 / 941 / 994 / 918 / 939 / 1016 = **5,734**, "# fail 0" each, 3 todo (the boulder wall twice, R-165.312's, as REL-41). **+54 / -4**, all 58 located in a test file this release changed (`logs/namediff-located-6341276d1.txt`: directLevel42 18, stepToy 16, windLane 6, dotStoryPanel 4, restLanding 3, skills 3, featherArt 2, w4Stage46 2, w4Stages 2, wayside 2); the 4 removed are renames (skills, w4Stage46, w4Stages, wayside: each has its new name among the +) | every name located |
@@ -94,13 +98,14 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
 | timecheck --range origin/main..HEAD (this report's commit) | "time-stamp check over origin/main..HEAD: 48 commits, 8 files, 672 lines they wrote, 49 stamps" / "PASS" (on `4526207e9`; `logs/timecheck-branch.txt`; re-run on the final commit) | EXIT 0 |
 
 ## Found, not shipped as a fault (the lead's rulings, reached me 3:07 PM by `date`)
-- **4-2's warm-air line never reached Dot's card on the real page** (hint.4-2.warm, the lead's words "Warm air off the spray! Glide into it and up
-  you go."): 0 of 4 page plays. Each crossed its window going west on the way back's shelf (x 8859 -> 8216, y 1800, 70-72 s); the adult
-  cards were empty there, the kid's held the story line way.4-2, the middle's "A flag!". CAUSE on Normal (CHECKED in code): the guide reads it
-  (dotLines.ts:199 engineGuideLine, its row dotLinesData.ts:316 kind 'info') as `{"kind":"info","topic":"controls","skill":"glide"}`, and on
-  Tips, Normal's default, dotGuideHelp.ts helpAllows drops an info line that is not the stage's own teach line (line 142: chatter);
-  level42.ts:371 lays it without `teach: true` (4-1's teach line has it: line 123 shows it on Tips). On Easy (Help) the filter allows it; the
-  cause there is NOT traced. The past-tense story line way.4-2 showed on the two Easy plays only. The lead's ruling (b), reached me 4:52 PM: it must reach the card; DIRECT-42 fixes the level data (`teach: true`, pinned) and traces Easy; freeze 3 merges it. (`found-warm/`)
+- **FIXED IN FREEZE 3: 4-2's warm-air line never reached Dot's card on the real page** (on freeze 1: 0 of 4 plays). On Normal's Tips the
+  guide read it (dotLines.ts:199, its row kind 'info') as information chatter (dotGuideHelp.ts helpAllows line 142) because level42.ts laid
+  it without `teach: true`; on Easy my first harness never tapped the untagged story card, and the queued warm line was gone once he passed
+  (DIRECT-42's trace). The lead's ruling (b): the row laid `teach: true` (9c211a6da). On freeze 3 it is on the card in all 4 plays (above).
+- **FIXED IN FREEZE 3: 4-2's first gust was untaught on the page with Dot's cards tapped** (the lead's STOP rule). The kit's chime tip
+  (w4Play.ts:425, row w4.chime kind 'info') is dropped on Tips as chatter, and the zone's fallback gust line (dotTips.ts:215 ZONE_LINE.wind)
+  did not show when cards were tapped. The lead's ruling: a gust teach row in 4-2 in his words, "Hear the chimes? A gust is coming. Ride it!"
+  (hint.4-2.gust, `teach: true`, the low road x 5500 to the first chime; 0e53142d6). On freeze 3 it is on the card in all 4 plays.
 - **WITHDRAWN (my harness, not the game): "sideways, after a real clear, the Stage Cleared card's buttons start below the screen."** I
   reported it at 4:33 PM as pre-existing and live; the lead and ENG-CARD found the cause (the lead CHECKED it in the code, and so did I):
   tools/inspect/firsttimer.ts:360-363 replaces `window.matchMedia` so only pointer:coarse answers true, and the page player imports
@@ -108,10 +113,6 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
   short one with its buttons on screen (ENG-CARD's probe: 293-339). Players never saw it. The harness is fixed (pagebot42.mjs keeps the
   page's own matchMedia and puts it back after the import with only pointer:coarse forced); `found-card/` is kept as the record of the
   artifact, not a finding. My page plays on freeze 1 and REL-41's ran with the broken media queries (layout only: the bot plays the engine).
-- **With Dot's cards tapped after their read time (pagebot42, freeze 2: adult Normal upright and sideways), the gust line "Gusts blow on a
-  beat. Watch the leaves." did NOT show** (all four untapped plays on freeze 1 showed it, x 4808-7858), and the story line way.4-2 did (x
-  14123-14206); "Slide your thumb up to climb." also missing upright. A player who taps her cards may miss the first gust's line: NOT traced;
-  re-read on freeze 3's plays and named to the lead (`logs/pagebot42-*.txt`).
 - **CARRIED ENGINE ITEM: the World 4 kit's chime tip never reaches the card on Tips.** w4Play.ts:425 says "Hear the chimes? The wind is
   coming, and they swing the way it blows" (row w4.chime, dotLinesData.ts:317, kind 'info') in a gust's warn phase; on Tips an info line
   that is no stage teach line is chatter (dotGuideHelp.ts helpAllows line 142). It showed in none of my 6 plays. With cards tapped, the
