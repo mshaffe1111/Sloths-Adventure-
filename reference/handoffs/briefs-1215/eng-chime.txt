@@ -1,0 +1,34 @@
+ENG-CHIME: THE CHIMES ARE TAUGHT ONCE. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+Read reference/RULES.md, reference/cards/engine.md and this brief. Nothing else unless named here.
+
+THE FAULT (REPORTED by DIRECT-42 and REL-42 on 4-2's release line, release-0.10.13, page plays on the real page):
+1. DOUBLE LINE. 4-2 now teaches the gust with its own stage row 'hint.4-2.gust' ("Hear the chimes? A gust is coming. Ride it!",
+   teach: true, laid ~450 before the first chimed gust). On Normal (Tips), the World 4 kit's own chime tip 'w4.chime' ("Chimes! Wind's
+   coming.", kind info, w4Play.ts ~:425 h.tip) then came 5.5 s later at x 7306: the same thing said twice. Cause to confirm: dotTips.ts
+   FIRST_OF maps 'w4.chime' -> 'chimes' but not the stage's teach row, so the kit still counts its tip as the first time.
+2. FLAKY KIT TIP. Before 4-2 had its own row, the kit's chime tip reached the card on Tips in 0 of 6 plays with the cards tapped
+   (REL-42). Where no stage teaches the chimes (a generated World 4 stage, 4-9), the kit's tip is the only teach, so it must arrive.
+3. 4-4 (DIRECT-44, data) is laying the kit's own words ZONE_LINE.windChimes as its teach row the same way, so the fix must hold for any
+   stage, not only 4-2.
+
+GOAL: the chimes are taught ONCE per save, by whichever comes first: a stage's own teach row, the kit's tip, or the zone fallback.
+After that, on Tips nothing more is said about the chimes; on Help the kit's reminder may come back, but never inside the same gust's
+warning as a teach that was just said. A LEVEL MARKS ITS TEACH ROW WITH DATA ONLY: no engine map edit per level (a level is data). Say in
+your plan how a stage row names the thing it teaches (a field on the says row, or the row's target column, or the FIRST_OF map read by
+topic), and keep every existing World 1-3 teach working as today.
+CHECKPOINT (a) FIRST, before any code: the cause of 1 and 2 (file:line, with the queue's own words: dropped where, by which rule), and
+your plan in under 15 lines. Then the lead says go.
+
+A CHECK IN CODE: a test RED on the base and GREEN on your head: on 4-2, Tips, cards tapped, the chimes are said exactly once before the
+first chimed gust ends; a stage with no chime row (a generated World 4 stage) still gets the kit's tip on Tips once; Help gets no
+second chime line inside the first gust's warning. Plus a plant (break the fix, see it red).
+
+BASE 5008aae6453e9d44f63b6c3920771a517f111a15 (the 4-3 line). BRANCH t-eng-chime (checked free 12-15). Push every commit with [skip ci].
+THE BAR: tsc 0; the whole test file of everything you change; ONE touched run on the code head (tools/team/touched.ts's list, first line
+`# touched <hash> base 5008aae64...`, ending `# fail 0`); lock 102/102 (a words fix moves no stage); page plays on the real page (the
+page bot keeps the real matchMedia, force only pointer:coarse): 4-2 adult Normal Tips cards tapped, 4-2 kid Easy Help, and one
+generated World 4 stage with gusts on Tips, each with the lines trace pasted (what Dot said, at what x).
+Acceptance (the lead runs it): accept.ts t-eng-chime <hash> --kind engine --lane ENG-CHIME --base 5008aae64.
+BUDGET 1 h 30 (hard stop 3 h). Paste every time from `TZ=America/New_York date`, never typed. CHECKPOINTS (message the lead each time,
+with counts lines): (a) as above; (b) the fix + the test red/green + plant; (c) touched + lock + page plays, the head.
+NOT YOURS: any stage's layout or rows; the line words; the gust lane's look (its painted arrow stays as it is); the release branches.
