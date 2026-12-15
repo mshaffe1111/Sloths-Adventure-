@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:41 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:43 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -203,3 +203,7 @@ Briefs: reference/handoffs/briefs-1215/.
   `node tools/timecheck.mjs --range main..<PR head>` before every release PR. ENG-WIND: two w4Runtime tests held Jump with no press
   (ruled: they begin with a flick; acceptance by hand). ENG-ROUTE plan logs pushed (e841477ab). ENG-CAM39 job 19: targets table
   13 stages LOST 0, 4-3 reaches the shrine (c80536218, REPORTED).
+- 10:43 AM PR #88 OPENED (fix-0.10.11-stamp edcbe8724 -> main, not a draft): REL-1213 REPORT.md line 3 only (CHECKED: diff; the lead's
+  timecheck on origin/main..edcbe8724 PASS). Waits for Matt's merge; then the deploy reruns. 0.10.12: RULED A (REL-41 merges main's tip
+  by hash after #88, code-identical, then the test link). ENG-WIND new head 7275bc1c8 (w4Runtime.test.ts only, CHECKED by its diff
+  log REPORTED); the right plant (flick kept, leaf taken away) asked for.
