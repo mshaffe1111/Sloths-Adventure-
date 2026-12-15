@@ -1,0 +1,7 @@
+# 4-1 alone, 16 layouts x 2 settings: parts that moved, before -> after
+builds 32 32
+platforms 32 builds ['4-1 normal 1', '4-1 normal 2', '4-1 normal 3']
+
+# the platforms part, field by field (plats41.ts on the scratch, before vs after, 16 layouts x 2 settings): 32 builds, platforms differing in anything but art: 0
+# art gained (id, x, y, w, h): 3 1916 5560 180x30, 4 2096 5554 60x124, 14 6418 3088 60x124, 19 7894 3088 60x124, 64 17936 1360 180x30, 65 18116 1354 60x124: all 'lipRock'
+# collectibles (petals and all) and every other part: unchanged

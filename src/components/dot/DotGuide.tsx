@@ -41,6 +41,7 @@ import {
   placeBubble,
   cardOnHim,
   cardOnWant,
+  wantRects,
   popupRects,
   weakSpotRect,
   cornerBubble,
@@ -227,6 +228,8 @@ class GuideRun {
   airMs = 0;
   /** the camera was showing something last frame */
   wasReveal = false;
+  /** a story panel was holding play last frame (GuideView.storyPanel): the frame it comes, a card up steps aside */
+  wasStory = false;
   /** he was in a puzzle room last frame */
   wasInRoom = false;
   /** inside a puzzle room, what waits (made once: no new function each frame) */
@@ -285,6 +288,8 @@ class GuideRun {
   soft: Rect[] = [];
   /** the pickups on screen (dotGuidePerch.ts pickupRects): kept clear when another spot is free */
   pick: Rect[] = [];
+  /** what the card is about (dotGuidePerch.ts wantRects: the wants, the shelter's roof): covered last of all the law (job 12c) */
+  must: Rect[] = [];
   touching = 0;
   coachWas: CoachStep = null;
   goalDone = false;
@@ -938,6 +943,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       softAhead(v, run.soft, mv);
       run.pick.length = 0;
       pickupRects(v, run.pick);
+      run.must.length = 0;
+      wantRects(v, run.must);
       run.hard.length = 0;
       run.hard.push(pokeyRect(v, POKEY_ROOM));
       safeNow();
@@ -1000,7 +1007,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const order = p.mode === 'perch' ? (['above', 'left', 'right', 'below'] as const) : hoverOrder(v);
       hardNow(p);
       // (Pokey himself, never under it while anywhere else is free: QA v200 upright)
-      p.bub = placeBubble(spot.x, my, run.bw, run.bh, safe, rects, order, frame ? frame.w / 2 + 6 : 28, run.hard, frame ? frame.h / 2 : 18, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick);
+      p.bub = placeBubble(spot.x, my, run.bw, run.bh, safe, rects, order, frame ? frame.w / 2 + 6 : 28, run.hard, frame ? frame.h / 2 : 18, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
       // (once it is up, it moves and she stays: flying off her perch took it down and put it up again elsewhere, a blink in the reading,
       // 8-2 sideways as he walked up to the rope post)
       if (p.mode === 'perch' && (p.bub.cost ?? 0) > 0 && !moving) {
@@ -1096,7 +1103,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const dt = run.lastT < 0 ? 0 : Math.max(0, Math.min(100, (v.t - run.lastT) * 1000));
       run.lastT = v.t;
       if (dt > 0) {
-        if (!v.hurt) run.clock += dt;
+        // (and while a story panel holds play: a card waiting under it keeps its time, ENG-CAM39 job 15)
+        if (!v.hurt && !v.storyPanel) run.clock += dt;
         run.moves.step(v);
         if (!v.flight) perceive(dt);
       }
@@ -1110,7 +1118,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
 
       // the queue
       // (no line starts while the stage-start goal card is up: the two share the top-centre lane, QA v189)
-      const cardUp = document.documentElement.dataset.hudCard === '1';
+      // (nor while a story panel holds play: the story's words are never under her card. A card up when the panel comes WAITS: hidden at
+      //  once, in the frame the panel comes (dotGuide.css .dg-root[data-story]: a fade would lie over its words, her layer being over the
+      //  panel's), its clock standing still, and shown again as it was when the panel closes; it is not dropped. ENG-CAM39 job 15, 4-84's
+      //  narrator line cut by "Flick up, keep your thumb on the glass.")
+      const story = !!v.storyPanel;
+      if (story !== run.wasStory && rootRef.current) rootRef.current.dataset.story = story ? '1' : '';
+      run.wasStory = story;
+      const cardUp = document.documentElement.dataset.hudCard === '1' || story;
       // (and not mid-jump: a line that can wait waits until he is down, or has been in the air under 0.3 s, DOT-17)
       const holding = v.climbing || v.swinging || v.hanging || v.gliding;
       run.airMs = v.grounded || holding ? 0 : run.airMs + dt;
@@ -1451,7 +1466,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const order: Parameters<typeof placeBubble>[6] = held ? ['below', side, 'above'] : ['above', side, 'below'];
         // (held, the bubble hangs from his feet: measured from his head, every spot under him lies on him)
         const ay = held ? pokeyRect(v, 0).y1 - 10 : p.sy;
-        p.bub = placeBubble(p.sx, ay, run.bw, run.bh, safe, rects, order, 26, run.hard, 26, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick);
+        p.bub = placeBubble(p.sx, ay, run.bw, run.bh, safe, rects, order, 26, run.hard, 26, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
         p.bubHeld = held;
         p.bubAt = now;
       }
@@ -1486,7 +1501,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.awayAt = now;
           const far = onWant ? safeNow() : awayHalf(v, safeNow(), pr);
           hardNow();
-          const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick);
+          const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick, run.must);
           // (its new place: it glides there from the next frame, ENG-36K)
           if (p.mode === 'perch') {
             p.bubDx = nb.x - run.dsx;

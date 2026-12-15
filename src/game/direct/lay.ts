@@ -42,7 +42,7 @@ import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
 import type { FeatherRow } from '../pieces/featherPiece.ts';
-import { GORGE_ART } from '../gorgeArt.ts';
+import { GORGE_ART, LIP_ROOT } from '../gorgeArt.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { leadFaults, type LeadRow } from '../lead.ts';
 import { beadFaults } from '../beadCheck.ts';
@@ -411,9 +411,11 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
+  const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
     for (const f of b.floors ?? []) {
       platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log' } as Platform);
+      floorPlats.push(platforms[platforms.length - 1]);
       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
     }
     for (const r of b.roots ?? []) {
@@ -724,6 +726,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     const bad = friendsFaults(f, { platforms, zones, wants: wantRows.map((w) => ({ id: w.id, ...(w.opens ? { opens: { x: w.opens.x } } : {}) })), spawnX: L.spawn.x, width: L.width }, f.beat);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // (a floor a laid lip's picture covers is the lip's own rock: its art, never a bank of earth; lipRocks)
+  for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
   // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
   const updrafts = sprays.map((u) => ({ x0: u.x0, x1: u.x1, top: u.top, bottom: u.bottom }));
   const proto = {
@@ -958,10 +962,25 @@ export function rockRowFaults(rocks: readonly RockDrop[], platforms: ReadonlyArr
   return out;
 }
 
-/** a lip's ROOT END (the end away from its break) sits in rock: a solid within this far of it across, standing from at most `top` px
- *  under the lip's top to at least `foot` px over its underside (the lead, 12-12: "the level line lays each lip with its root end against
- *  rock at its height", never floating in air) */
-export const LIP_ROOT = { across: 12, top: 24, foot: 24 } as const;
+/** the floors a laid lip's picture covers (ENG-CAM39 job 14, the lead's ruling 12-14): a floor whose whole x span lies inside the lips'
+ *  drawn spans (a lip pair meeting over it counts as one) and whose top lies inside one of those lips' band (its top to its bottom). That
+ *  floor is the lip's own ROCK (4-1's chunk: the rock a lip pair's root ends sit in), drawn by the lip's picture: a direct row has no other
+ *  way to lay it than as a floor, and as a floor 90 or more deep it was a bank of earth to the ground painter (w1Pits.ts paintedBank), soil
+ *  under the picture and a WALL to the pit finder, whose shade then stood beside it as a dark see-through box with a hard top over the plain
+ *  ledge. A floor no lip covers stays a floor. */
+export function lipRocks<T extends { x: number; y: number; width: number }>(floors: readonly T[], lips: ReadonlyArray<{ x: number; y: number; w?: number }>): T[] {
+  const H = GORGE_ART.lip.h;
+  return floors.filter((f) => {
+    const band = lips.filter((l) => f.y >= l.y && f.y <= l.y + H).map((l) => [l.x, l.x + (l.w ?? GORGE_ART.lip.w)] as const).sort((a, b) => a[0] - b[0]);
+    // (the floor's span walked left to right through the lips' spans, which may meet or overlap)
+    let at = f.x;
+    for (const [a, b] of band) if (a <= at + 0.5 && b > at) at = b;
+    return band.length > 0 && at >= f.x + f.width - 0.5;
+  });
+}
+
+/** a lip's ROOT END rule (gorgeArt.ts LIP_ROOT, where the root cap reads it too) */
+export { LIP_ROOT };
 
 /** the builder's check on 4-1's painted gorge: every piece inside the world (a face box, a lip's box, a mist band's span), and each lip's
  *  root end in rock at its height (`platforms` given) */

@@ -1,0 +1,19 @@
+# drawcheck 4-1 on scratch f6e8e99ce (= 2e2f92cc6 + t-direct-41 fab249f38) + 575099f29's lay.ts, types.ts, gorgeArt.ts, gorgePiece.ts (uncommitted there, never pushed)
+#  M src/game/direct/lay.ts
+#  M src/game/gorgeArt.ts
+#  M src/game/pieces/gorgePiece.ts
+#  M src/game/types.ts
+draw check: 4-1 at q0, upright and sideways, 4 spots each
+[land 02:26:42] 4-1 land 46s 4 spots, 32 counted frames, 92 sites 
+[port 02:26:43] 4-1 port 47s 4 spots, 32 counted frames, 72 sites 
+
+✓ 4-1 port
+✓ 4-1 land
+  note shrunkOver2_5x 3.00 at spot 2 (x 13506) (reported; fails over 32)
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (68 s; raw results in /tmp/drawcheck-B3oUMj)
+EXIT 0

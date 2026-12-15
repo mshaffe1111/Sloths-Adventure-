@@ -1,0 +1,11 @@
+# job 14b: the crop line at the lips' root ends (caps 2 and 3), measured on the real page of 4-1 (measure14b.mjs): mean |luminance step|
+# across the root x (3 px each side) over the underside's rows y 3182..3218 under the cap's rock; `control`: the same 40 px off it.
+# scratch = 2e2f92cc6 + t-direct-41 fab249f38 + job 14's code (RED) / + job 14b's gorgeArt.ts, gorgePiece.ts (GREEN)
+# RED
+{"orient":"upright","errs":[],"cap2":{"atRoot":23.8,"control":3.9},"cap3":{"atRoot":23.8,"control":7.6}}
+{"orient":"sideways","errs":[],"cap2":{"atRoot":34,"control":4.5},"cap3":{"atRoot":39.7,"control":9.3}}
+# GREEN
+{"orient":"upright","errs":[],"cap2":{"atRoot":4.1,"control":5.7},"cap3":{"atRoot":7,"control":7.5}}
+{"orient":"sideways","errs":[],"cap2":{"atRoot":5.9,"control":6.7},"cap3":{"atRoot":14.3,"control":9.3}}
+# (sideways cap 3: at this spot the camera puts the lip above the screen's top and these rows at the HUD bar's bottom edge: not a clean
+#  read either way; cap 3 is judged upright and in the sideways stills)

@@ -114,6 +114,7 @@ export const StagePanel: React.FC<{ view: StagePanelView; onTap: () => void }> =
       <div className="stage-panel-tap" style={{ position: 'fixed', inset: 0, zIndex: 32, touchAction: 'none' }} onPointerDown={(e) => { e.preventDefault(); onTap(); }} />
       <div
         className="stage-panel"
+        data-hud-keepout="panel"
         data-panel={view.id}
         data-side={side}
         role="dialog"
