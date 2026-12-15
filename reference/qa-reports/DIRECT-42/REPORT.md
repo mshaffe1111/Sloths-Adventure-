@@ -53,7 +53,9 @@ guard). Old 4-2's three paintcheck known ids off the list.
   sheets registered" (logs/named-r1.txt). tsc EXIT 0.
 - paintcheck 4-2 PASS, 0 unpainted, old ids off (logs/paintcheck42.txt). drawcheck 4-2 alone PASS both ways (logs/drawcheck42.txt).
 - seedlist: none (a hand-made level, as 4-1).
-- Lock vs a record I made at 9c482c0cc (git archive export, not a worktree): (pending: logs/lock-vs-9c482c0cc.txt).
+- Lock vs a record I made at 9c482c0cc (git archive export, not a worktree; logs/lock-vs-9c482c0cc.txt, at f501d8fe9): `lock: 99/102
+  stages unchanged`; moved ONLY 4-2 (the level), 4-3 (platforms: the leaf required from 4-2, the keepsake/note swap) and 4-6 (platforms,
+  catches, dress, kitDecor: the leaf required from 4-2). EXIT 1 only because those three are not passed as --intended.
 - Unit suite at af757349d (12 shards): (pending: logs/unit.txt).
 - Lines trace (LEAD-1209 pagebot + trace.py, lessons off, fresh save; trace/run1): (pending).
 
