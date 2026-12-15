@@ -1,0 +1,153 @@
+# merge origin/main's tip c34c423bab107694ce6f383e6a6dc1270fbb256d (PR #87 0.10.11 + PR #88 the stamp fix) --no-ff into release-0.10.12 at 46359fb5b3281fa9171d4d3622709d9e247659fc (Tue Dec 15 11:38:24 EST 2026)
+a0fed2e2a (PR #87) is in it
+edcbe8724 (PR #88's commit) is in it
+== main's tip vs freeze 3 d0d425734 outside reference:
+(end)
+Merge made by the 'ort' strategy.
+ reference/qa-reports/REL-1213/PR-BODY.md           |   34 +-
+ reference/qa-reports/REL-1213/REPORT.md            |   54 +-
+ .../gates_drawcheck-152256316940.txt               |  844 +++
+ .../ci-49460573502/gates_gates-152256316639.txt    | 3135 +++++++++
+ .../gates_paintcheck_0_-152256316858.txt           |  267 +
+ .../gates_paintcheck_1_-152256317015.txt           |  262 +
+ .../gates_paintcheck_2_-152256316797.txt           |  265 +
+ .../gates_rolledplan-152256328134.txt              |  269 +
+ .../ci-49460573502/gates_seedplan-152256316698.txt |  272 +
+ .../gates_slotcheck-152256316950.txt               |  258 +
+ .../ci-49460573502/test_1_-152256316775.txt        | 5561 ++++++++++++++++
+ .../ci-49460573502/test_2_-152256316693.txt        | 5765 ++++++++++++++++
+ .../ci-49460573502/test_3_-152256316722.txt        | 6864 +++++++++++++++++++
+ .../ci-49460573502/test_4_-152256316391.txt        | 5090 ++++++++++++++
+ .../ci-49460573502/test_5_-152256316779.txt        | 5859 ++++++++++++++++
+ .../ci-49460573502/test_6_-152256316764.txt        | 6982 ++++++++++++++++++++
+ .../REL-1213/final/batch3-done-d0d425734.txt       |    1 +
+ .../REL-1213/final/build-chunk-d0d425734.txt       |   30 +
+ .../REL-1213/final/buildstore-d0d425734.txt        |   19 +
+ .../final/castBots-2-1-s1-12-d0d425734.txt         |   14 +
+ .../final/castBots-2-1-s1-12-rows-d0d425734.jsonl  |  108 +
+ .../castBots-2-1-s1-12-rowsread-d0d425734.txt      |   22 +
+ .../final/castBots-2-7-s1-12-d0d425734.txt         |   14 +
+ .../final/castBots-2-7-s1-12-rows-d0d425734.jsonl  |  108 +
+ .../castBots-2-7-s1-12-rowsread-d0d425734.txt      |   38 +
+ .../final/castBots-3-9-s1-40-d0d425734.txt         |   14 +
+ .../final/castBots-3-9-s1-40-rows-d0d425734.jsonl  |  360 +
+ .../castBots-3-9-s1-40-rowsread-d0d425734.txt      |   15 +
+ .../REL-1213/final/clipcheck-d0d425734.txt         |  188 +
+ .../REL-1213/final/drawcheck-3-9-d0d425734.txt     |   20 +
+ .../REL-1213/final/drawcheck-d0d425734.txt         |  274 +
+ .../REL-1213/final/lock-d0d425734.json.gz          |  Bin 0 -> 313689 bytes
+ .../qa-reports/REL-1213/final/lock-d0d425734.txt   |   10 +
+ .../REL-1213/final/lockdiff-d0d425734.txt          |   12 +
+ .../REL-1213/final/measures-d0d425734.txt          |    5 +
+ .../final/namediff-e0b7ba89a-vs-d0d425734.txt      |    4 +
+ ...pagebot-3-9-adult-normal-sideways-d0d425734.txt |   50 +
+ .../pagebot-3-9-adult-normal-upright-d0d425734.txt |   47 +
+ .../pagebot-3-9-kid-easy-upright-d0d425734.txt     |   50 +
+ .../pagebot-3-9-middle-easy-sideways-d0d425734.txt |   41 +
+ .../REL-1213/final/registry-d0d425734.txt          |    5 +
+ .../REL-1213/final/sayspage-3-9-all-d0d425734.txt  |   12 +
+ .../REL-1213/final/sayspage-3-9-d0d425734.txt      |   10 +
+ .../REL-1213/final/spots-3-9-d0d425734.json.txt    |    1 +
+ .../REL-1213/final/testlink-build-d0d425734.txt    |  574 ++
+ .../REL-1213/final/testlink-smoke-d0d425734.txt    |    8 +
+ .../trace-3-9-adult-normal-sideways-d0d425734.txt  |   13 +
+ .../trace-3-9-adult-normal-upright-d0d425734.txt   |   13 +
+ .../final/trace-3-9-kid-easy-upright-d0d425734.txt |   13 +
+ .../trace-3-9-middle-easy-sideways-d0d425734.txt   |   13 +
+ .../REL-1213/final/validate-world1-d0d425734.txt   |  466 ++
+ .../final/validate-world1-fails-d0d425734.txt      |    9 +
+ .../qa-reports/REL-1213/logs/freeze3-merge.txt     |   59 +
+ .../3-9-adult-normal-sideways-end-d0d425734.jpg    |  Bin 0 -> 49943 bytes
+ .../3-9-adult-normal-sideways-sheet-d0d425734.jpg  |  Bin 0 -> 99001 bytes
+ .../3-9-adult-normal-upright-end-d0d425734.jpg     |  Bin 0 -> 64254 bytes
+ .../3-9-adult-normal-upright-sheet-d0d425734.jpg   |  Bin 0 -> 85332 bytes
+ .../stills/3-9-kid-easy-upright-end-d0d425734.jpg  |  Bin 0 -> 26462 bytes
+ .../3-9-kid-easy-upright-sheet-d0d425734.jpg       |  Bin 0 -> 80526 bytes
+ .../3-9-middle-easy-sideways-end-d0d425734.jpg     |  Bin 0 -> 52918 bytes
+ .../3-9-middle-easy-sideways-sheet-d0d425734.jpg   |  Bin 0 -> 111669 bytes
+ .../measures-3-9-bank-sideways-d0d425734.jpg       |  Bin 0 -> 172771 bytes
+ .../stills/measures-3-9-bank-upright-d0d425734.jpg |  Bin 0 -> 141755 bytes
+ .../measures-3-9-carried-sideways-d0d425734.jpg    |  Bin 0 -> 162699 bytes
+ .../measures-3-9-carried-upright-d0d425734.jpg     |  Bin 0 -> 137203 bytes
+ .../stills/measures-3-9-mum-sideways-d0d425734.jpg |  Bin 0 -> 152260 bytes
+ .../stills/measures-3-9-mum-upright-d0d425734.jpg  |  Bin 0 -> 122052 bytes
+ reference/qa-reports/REL-1213/tools/batch3.sh      |   51 +
+ 68 files changed, 44454 insertions(+), 18 deletions(-)
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/gates_drawcheck-152256316940.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/gates_gates-152256316639.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/gates_paintcheck_0_-152256316858.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/gates_paintcheck_1_-152256317015.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/gates_paintcheck_2_-152256316797.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/gates_rolledplan-152256328134.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/gates_seedplan-152256316698.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/gates_slotcheck-152256316950.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/test_1_-152256316775.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/test_2_-152256316693.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/test_3_-152256316722.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/test_4_-152256316391.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/test_5_-152256316779.txt
+ create mode 100644 reference/qa-reports/REL-1213/ci-49460573502/test_6_-152256316764.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/batch3-done-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/build-chunk-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/buildstore-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-2-1-s1-12-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-2-1-s1-12-rows-d0d425734.jsonl
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-2-1-s1-12-rowsread-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-2-7-s1-12-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-2-7-s1-12-rows-d0d425734.jsonl
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-2-7-s1-12-rowsread-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-3-9-s1-40-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-3-9-s1-40-rows-d0d425734.jsonl
+ create mode 100644 reference/qa-reports/REL-1213/final/castBots-3-9-s1-40-rowsread-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/clipcheck-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/drawcheck-3-9-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/drawcheck-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/lock-d0d425734.json.gz
+ create mode 100644 reference/qa-reports/REL-1213/final/lock-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/lockdiff-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/measures-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/namediff-e0b7ba89a-vs-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/pagebot-3-9-adult-normal-sideways-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/pagebot-3-9-adult-normal-upright-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/pagebot-3-9-kid-easy-upright-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/pagebot-3-9-middle-easy-sideways-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/registry-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/sayspage-3-9-all-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/sayspage-3-9-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/spots-3-9-d0d425734.json.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/testlink-build-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/testlink-smoke-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/trace-3-9-adult-normal-sideways-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/trace-3-9-adult-normal-upright-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/trace-3-9-kid-easy-upright-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/trace-3-9-middle-easy-sideways-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/validate-world1-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/final/validate-world1-fails-d0d425734.txt
+ create mode 100644 reference/qa-reports/REL-1213/logs/freeze3-merge.txt
+ create mode 100644 reference/qa-reports/REL-1213/stills/3-9-adult-normal-sideways-end-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/3-9-adult-normal-sideways-sheet-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/3-9-adult-normal-upright-end-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/3-9-adult-normal-upright-sheet-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/3-9-kid-easy-upright-end-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/3-9-kid-easy-upright-sheet-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/3-9-middle-easy-sideways-end-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/3-9-middle-easy-sideways-sheet-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/measures-3-9-bank-sideways-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/measures-3-9-bank-upright-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/measures-3-9-carried-sideways-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/measures-3-9-carried-upright-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/measures-3-9-mum-sideways-d0d425734.jpg
+ create mode 100644 reference/qa-reports/REL-1213/stills/measures-3-9-mum-upright-d0d425734.jpg
+ create mode 100755 reference/qa-reports/REL-1213/tools/batch3.sh
+merge EXIT 0
+new head a7092955413f306086e6d5b8d8452502286a77ce; parents: 46359fb5b3281fa9171d4d3622709d9e247659fc c34c423bab107694ce6f383e6a6dc1270fbb256d
+== the ruled proof: git diff --stat 16c682c73 a7092955413f306086e6d5b8d8452502286a77ce -- . ':!reference'
+(end: empty = code identical to freeze 2)
+git diff --quiet EXIT 0
+== size scan: added over 1 MiB outside public/ vs 16c682c73:
+  (end)
+To https://github.com/mshaffe1111/Sloths-Adventure-
+   46359fb5b..a70929554  release-0.10.12 -> release-0.10.12
+branch 'release-0.10.12' set up to track 'origin/release-0.10.12'.
+pushed: a7092955413f306086e6d5b8d8452502286a77ce	refs/heads/release-0.10.12
+EXIT 0 (Tue Dec 15 11:38:30 EST 2026)

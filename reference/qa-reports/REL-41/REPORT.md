@@ -1,14 +1,14 @@
 # REL-41: the 0.10.12 candidate (4-1 "Out of the Gorge", World 4's first level on the new maker)
 
-**NEXT STEP (REL-41, then the lead):** __NEXT__
+**NEXT STEP (REL-41, then the lead):** every check is run and the CI run is green on freeze 2 `16c682c73`; the branch tip holds main (`c34c423ba`, PR #87 + #88) with the code unchanged. The lead plays the built page to the shrine (my test link is built and smoke-tested at `a70929554`, NOT published: the lead publishes), then, on Matt's word "push", opens the PR `release-0.10.12` -> `main` with `reference/qa-reports/REL-41/PR-BODY.md` (not a draft). Nothing else is open against main from this release.
 
 **FROZEN HEAD (freeze 2): `16c682c73432d762297cdfdae24fbe884f97b0e4`** on `release-0.10.12`, pushed 10:27:55 AM ET 12-15 (from `date`), no
 [skip ci]. Its candidate run: **49576203929** (head_sha 16c682c73, CHECKED via the runs API): **completed success, 31 of 31 jobs** (15:28:00Z-16:19:40Z; test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7; every log in `ci-49576203929/`).
-Every commit after it is report-only, [skip ci] (CHECKED: the branch's runs list holds no run after 49576203929)__MAINMERGE__.
+Every commit after it is report-only, [skip ci] (CHECKED: the branch's runs list holds no run after 49576203929); then **main's tip `c34c423ba`** (PR #87 0.10.11 + PR #88 the stamp fix; report files only) merged by hash with [skip ci] = `a70929554` (11:38 AM, the lead's ruling A): `git diff --stat 16c682c73 a70929554 -- . ':!reference'` is EMPTY (`git diff --quiet` EXIT 0; `logs/mainmerge-a70929554.txt`), so freeze 2's run stands for it.
 **0.10.11 is merged (PR #87, `a0fed2e2a`, 10:03 AM ET 12-15)**; its deploy's timecheck red is fixed by PR #88 (`edcbe8724`, below).
 
 **Clock** (all from `date`): cut 11:20 PM 12-14; M1 11:21; freeze 1 12:05 AM 12-15; the night stop (Matt) 12:45 AM: 1 h 24 used; resumed
-9:46 AM; title 9:47; the local set 9:48-10:41 AM; freeze 2 10:27; the page plays 10:49-11:07; __CLOCK__
+9:46 AM; title 9:47; the local set 9:48-10:41 AM; freeze 2 10:27; the page plays 10:49-11:07; held for #88 11:33-11:39 (the lead: the clock paused); main merged 11:38; test link + smoke 11:38-11:39. About 3 h 10 of the 5 h used.
 
 ## Freeze 1's two reds (CI 49468104602 on `7b9eff36f`: FAILURE, 29 of 31 jobs green; every job log in `ci-49468104602/`)
 | # | Where | The line | Fix (the lead's ruling) | On freeze 2 |
@@ -64,7 +64,7 @@ release-0.10.11 FREEZE 3 `d0d425734` (= PR #87's tree outside reference/) ->
 | npm run build:store | "Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses." | EXIT 0 |
 | clipcheck | "PASS (83 known) (450 s)" | EXIT 0 |
 | Play Store §6 diff scan d0d425734..16c682c73 -- src | 101 files; fetch, XHR, beacon, socket, http(s), wake lock, visibility, back/history, indexedDB, localStorage, AudioContext, navigator: 0 hits each | 1-7 by the diff and the checks; 4 and 8 NOT RUN (no phone) |
-| test link build + smoke | __LINK__ | __LINKRES__ |
+| test link build + smoke | "test link: 430 files (limit 480, 50 free; largest file 7.8 MB, limit 13)", "429 new/changed, 0 removed"; "smoke: OK" (title, 1-1, 2-5: load 590-761 ms, 0 problems each) | EXIT 0 x2 at `a70929554` (the merge of main, code = freeze 2); NOT published (the lead publishes) |
 | timecheck --range origin/main..HEAD | __TIME__ | __TIMERES__ |
 | page plays (vite dev at eb918b9fa, fresh saves: `?autostart=1&level=<stage>&layout=1`, only sloth_difficulty and World 3's story flag stored) | 4-1 adult N upright SHRINE 121.7 s (lost 0, hits 2, rescues 0); adult N sideways 122.1 s (0, 3, 0); kid E upright 118.0 s (0, 0, 0); middle E sideways 145.5 s (0, 1, 0); each 0 page errors, 0 console errors. 1-1 adult N upright SHRINE, 1 rescue (see "Found, not shipped") | 4-1 x4 PASS |
 

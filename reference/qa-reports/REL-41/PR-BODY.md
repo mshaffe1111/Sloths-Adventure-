@@ -1,8 +1,8 @@
 # Release 0.10.12: World 4's first level, Out of the Gorge (4-1)
 
-**0.10.11 is already merged (PR #87, `a0fed2e2a`); this PR carries only 0.10.12.** __MAINLINE__
+**0.10.11 is already merged (PR #87, `a0fed2e2a`); this PR carries only 0.10.12.** This branch holds main's tip `c34c423ba` (0.10.11 and PR #88), merged by hash; its code is freeze 2's exactly.
 
-**Candidate:** `release-0.10.12`, frozen at `16c682c73432d762297cdfdae24fbe884f97b0e4` (FREEZE 2). __HEADLINE__
+**Candidate:** `release-0.10.12`, frozen at `16c682c73432d762297cdfdae24fbe884f97b0e4` (FREEZE 2). Commits after it are report-only (`[skip ci]`), and main's tip `c34c423ba` merged by hash = `a70929554` (report files only: `git diff --stat 16c682c73 a70929554 -- . ':!reference'` is EMPTY).
 Its full candidate run: **49576203929, success, 31 of 31 jobs**, with head_sha = that commit. Freeze 1 (`7b9eff36f`, run 49468104602: 29 of 31
 jobs green) found two reds, each fixed at its root before freeze 2 (below).
 
@@ -28,7 +28,7 @@ release-0.10.11 FREEZE 3 `d0d425734` (= PR #87's tree) -> t-direct-41 `de0212a0e
 ENG-CAM39 12-14 and 14b, ENG-W4 job 1; its history carries ~266 MiB of report pictures, not brought in) -> 57 report files over 1 MiB that
 its tree brought back left out (each named in its folder's `STILLS-OFF-MAIN.md`) -> ENG-43A (t-eng-frond41) as its own change
 `ae51d398c..243d75e68` (the lead's ruling: a `--no-ff` conflicted after the squash) -> What's New = freeze 1 `7b9eff36f` -> the title
-`eb918b9fa` -> ENG-CAM39 job 18 `e4909c3c5` `--no-ff` = freeze 2 `16c682c73`__MAINMERGE__. No file over 1 MiB is added outside public/.
+`eb918b9fa` -> ENG-CAM39 job 18 `e4909c3c5` `--no-ff` = freeze 2 `16c682c73` -> main's tip `c34c423ba` by hash, [skip ci] = `a70929554` (report files only). No file over 1 MiB is added outside public/.
 
 ## Fixed on the candidate, at its root (freeze 1's reds; the lead's rulings)
 | What | Found by | Fix |
@@ -52,7 +52,7 @@ its tree brought back left out (each named in its folder's `STILLS-OFF-MAIN.md`)
 | validate + world1 (not in CI, on its known list) | 41/50, the 9 ENG-CI named | known |
 | page plays (fresh saves): 4-1 adult Normal upright, adult Normal sideways, kid Easy upright, middle Easy sideways | all four to the SHRINE (118-146 s), 0 lives lost, 0 rescues, 0 page errors, 0 console errors | EXIT 0 x4 |
 | page play 1-1 adult Normal upright | SHRINE with 1 rescue at its opening climb: IDENTICAL on 0.10.11's code | main's own (the lead's ruling) |
-| test page build + smoke | __LINK__ | __LINKRES__ |
+| test page build + smoke | "test link: 430 files (limit 480, 50 free; largest file 7.8 MB, limit 13)", "429 new/changed, 0 removed"; "smoke: OK" (title, 1-1, 2-5: load 590-761 ms, 0 problems each) | EXIT 0 x2 at `a70929554` (the merge of main, code = freeze 2); NOT published (the lead publishes) |
 | sayspage 4-1; seedlist 4-1, 4-6 | no closing giant; no seed list (a hand-made level; 4-6 has none) | CANNOT RUN, not a pass; the page plays and registrycheck stand in |
 
 ## Found, not shipped as a fault (the lead's rulings)
