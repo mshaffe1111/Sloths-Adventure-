@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -58,15 +58,13 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
-- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2). FREEZE 2 6f4d441e9 GREEN 31/31 (REPORTED). STOP 5:31 PM (right):
-  with cards tapped, 4-2's FIRST GUST is met with nothing said on Tips (the kit's chime tip, kind info, reached the card in 0 of 6 plays;
-  the zone fallback only untapped); 4-1 has no gusts (CHECKED: level41.ts 0 'gust'), so 4-2 must teach it. RULED: freeze 3 (made locally
-  as 98536d360, NOT pushed) is redone as warm + gust from DIRECT-42's next head; then push, CI, local set, 4 page plays (gust + warm on
-  the card in each, one with the story card untapped). Hard stop 8:45 PM. 4-2 ready for "push" ~9:15 PM.
-- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): warm fix DONE (d59a6ec1f; code 9c211a6da; page plays on its head: the line on the card,
-  adult N x 8732, kid E x 8734, REPORTED). NEW 5:39 PM: the gust teach row 'hint.4-2.gust' (the lead's words "Hear the chimes? A gust is
-  coming. Ride it!", teach: true, laid from ~5500 before the first chime 5950), pin + plant, page plays (one kid Easy with the story card
-  untapped, one Help play for a double chime line), full hash to the lead and REL-42. Hard stop 6:30 PM.
+- REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): 0.10.13 (4-2). FREEZE 3 = c696fb361 (warm + gust: DIRECT-42's 0e53142d6
+  merged --no-ff by hash), pushed 5:46 PM; candidate CI 49666795489 queued (REPORTED: diff vs 6f4d441e9 = level42.ts, directLevel42.test.ts,
+  dotLinesData.ts; 16 test files 239/238/0 + 1 todo). Next: short units, then 4 page plays (gust + warm on the card in each, one kid Easy
+  with the story card untapped). Named, carried: the kit's chime tip dropped on Tips; on Normal the kit's "Chimes! Wind's coming." comes
+  5.5 s after the gust teach (engine item: SAME_TIP topic). Hard stop 8:45 PM. 4-2 ready for "push" ~9:15 PM.
+- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): DONE. Gust row 0e53142d6 (in freeze 3); page plays REPORTED: gust line on the card
+  x 5793 (adult N), x 5572 (kid E, Help, story untapped); warm line x 8677/8754. Told to stop 5:50 PM; archive on its "stopped".
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): JOB 8 ACCEPTED (lead's accept.ts PASS 2b8e9f964 --base 59994ee60: 59 files 634/633/0 +
   the ENG-B4 todo, lock 102/102); 8b = db01706c3 (process guard) in it; the vine rule held (job8b/NOTES.md). DONE for today; archive.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): NEW 5:47 PM in ENG-WIND's slot (brief briefs-1215/eng-46a.txt): 4-6 Mid-Dive's
@@ -85,10 +83,12 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): ACCEPTED at 3d07379e7 (CHECKED: lead's accept.ts FAIL only on `# fail 4` = validate.test
   40-43, the same four names as on base ae51d398c, `# pass 39 # fail 4`; lock 102/102; nothing outside reference/ after the head).
   REPORTED: touched 3798/3790/4/4 todo, drawcheck 4-70..4-74 PASS, bots 540/540, page bot 4/4, generality PASS. ~5 h 10, $75+. STOPPED.
-- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 'Both Hands' on 3d07379e7, t-direct-44. PLAN GO 5:26 PM (9 beats, 14 taut
-  lines + 2 hanging + 2 horn + 1 broken; ~12,300 px). RULED: three small hung decks D1-D3 for the flags (the soldiers' decks; the design's
-  'second flag on a post-top' = D3); Dot landing on the chime posts and 'both hands a beat too long': no piece, named, not built; panel plate
-  = World 4's storm mood with rain. Checkpoint (b): laid + castBots s1-2 + beat stills. Hard stop 9:15 PM.
+- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 'Both Hands', t-direct-44 head 5990c0510 (REPORTED): laid, playable
+  both settings, width 19,080; castBots s1-2 every tier 2/2, medians 144-167 s, 0 rescues, 0 strands; directLevel44.test 8/0. RULED 5:50 PM:
+  keep skills.ts glide requiredFromStage '4-2' (w4-mix ruling 4; lock movers 4-3/4-6 named); w4Runtime #14 = (C) the kit's own chime
+  line (read from ZONE_LINE.windChimes) as a teach row ~450 before the first chimed gust, said once on Tips + Help. Rough carried to the
+  engine line: the far post at the upright edge on the broken gap (camera look-ahead); the gust lane's wind arrow floating mid-air
+  (zoneArt.ts:260). Next: units, castBots 1-40, seedlist, paintcheck, lock, drawcheck, lines trace, page play, final stills. Hard stop 9:15 PM.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: UNARCHIVED 5:40 PM for ENG-43A-FINDS: finds.test.ts:36 + findsPlaced.test.ts:17 count only
   collectibles, so 4-3's patience-spot find reads 0 (DIRECT-43 REPORTED); both count every source the engine lays, toy proof, plant; base
   5008aae64, t-eng-43a-finds; 45 min, hard stop 7:00 PM.
@@ -96,9 +96,11 @@ Briefs: reference/handoffs/briefs-1215/.
   as one band 6800..8250; the leaf's row carries find 'w4_note'; 15 test files naming 4-3 green; w4Runtime 12/4 = #3/#4/#5/#7 waiting
   on toy 4-35). finds.test + findsPlaced.test red = the find piece's (-> ENG-43A-FINDS). Next: the toys head 5008aae64, re-point the
   four, then job 8 + job 6, ENG-43A-FINDS, ENG-MUST; its suite in shards (the 2-hour background limit cut the last).
-- ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj (engine, high): NEW 5:36 PM (brief briefs-1215/eng-shelf.txt): World 4's thin shelves (a
-  code slab: grey plank + fringe) drawn from World 4's own PAINTED ground sheet (w4.webp's three lip strips + the bank end's corner), no
-  new painting, World 4 only. Base 5008aae64, t-eng-shelf; checkpoint (a) with one shelf drawn for the lead's look, then go; 1 h 30.
+- ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj (engine, high): World 4's thin shelves. (a) READ: they are the World 4 kit's painted
+  `branch` frame (protoArt.ts:1583/:2676/:942), not thinArt (the lead's brief was wrong). LOOKED at its mock stills (4-3 x10400, both
+  orientations): reads as the banks' mossy rock. GO 5:50 PM: lip strips along the length (surf on the collision top), bank-end corners,
+  a short form for 75-118 wide, PLUS an opaque bank-fill body under the lip (the upright lower shelf read ghostly over dark water).
+  Base 5008aae64, t-eng-shelf; budget to ~7:05 PM, hard stop 8:35 PM.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS (engine, high): (a) READ 5:36 PM: NO hold for 4-3's case (checked on the real page): the
   shut line was never SENT, because the door's line fires only at atSealedDoor (engine.ts:4015) and Pokey stood at the bud, ~40 px short;
   at the door it cut over the molting card in 0.47 s. REAL HOLD found: a must line waits behind another untapped must card (11.5 s, all
@@ -404,3 +406,5 @@ Briefs: reference/handoffs/briefs-1215/.
   job8/gates2/touched-2b8e9f964-assembled.txt (59 files, # tests 634 # pass 633 # fail 0); lock job8/gates2/lock-2b8e9f964.txt (lock: 102/102
   stages unchanged)". DIRECT-43 cherry-picks job 6 + job 8 (6 commits). ENG-46A STARTED in the freed slot (4-6's pieces, plan first).
   (The lead's check worktree had been left on 5008aae64 after a grep, so the first try could not find accept.ts: put back on b70dfd33d.)
+- 5:50 PM REL-42 freeze 3 c696fb361 pushed, CI 49666795489. ENG-SHELF GO (+ a bank-fill body). DIRECT-44 ruled (glide line kept;
+  #14 = the kit's chime line as a teach row). DIRECT-42 done, told to stop.
