@@ -1,0 +1,1 @@
+# ENG-44B lock, code 4793bc3c7, vs the base record (ENG-44A logs/lock-base-ae51d398c.json; 3d07379e7 matched it 102/102), clean worktree, Tue Dec 15 18:58:42 EST 2026

@@ -1,0 +1,48 @@
+# ENG-44B: the bot, respawned on a soldiers' hung deck, goes back instead of up. Branch t-eng-44b, base 3d07379e7
+
+**CODE HEAD: 4793bc3c7** (bot code and its test only; no engine or stage file). **State:** the fix, its test (RED on the base, GREEN,
+four plants, three bite) are in; touched, lock and castBots 1-40 on a scratch merge of t-direct-44 are running (rows below).
+
+## (a) The cause, file:line on the base 3d07379e7
+- **tools/inspect/firsttimer.ts:871** (Progress.relocate, run after every respawn and set-down): his place along the way may be any
+  route point EXCEPT a rope's (`!this.pts[i].rope`, FIX-22: a kid on a step under 2-2's rope was followed onto the rope). On 4-4 every
+  route point over the white is a rope point (the route is one long rope edge from the works' ledge to the far cliff, route.ts
+  lineChains), so a respawn on the small deck under L11 (x 10,210) put him at point 54, x 1,436, the works' ledge 8,800 px back
+  (traced: `RELOC at 10210,720 -> 54 {"x":1436,"y":700}`).
+- **firsttimer.ts:919** (Progress.target): off a rope, a rope point sends him to where its run of rope points starts, "its ledge's end".
+  From the deck that is back along the line.
+- The run that showed it (DIRECT-44's castBots, expert Normal 8, on db6baaa8f): respawned on the deck, he jumped up, caught L11, and
+  shimmied BACK to its start at x 9,650 and hopped off it into the gust gap; four times, five lives, a rescue (logs/trace-before.txt). The same blind spot also put a relocate at x 12,842 onto the far cliff's point (x 19,970): the "fell back down
+  from here 8 times" at x 19,970 in five other failing rows (child N 29, middle N 26, 13, 37, expert N 8).
+- linePlan (the brief's word) is read only while he hangs; there was no step for "on ground under a line: up to it".
+
+**Is the respawn spot fair to a person? Yes.** The deck's flag stands under L11, the line in plain view 166 px over his feet; a plain
+jump catches it from the deck (hungRow.test.ts: a jump held 0.2 s from the deck catches line A), and the way on along it is the way he
+was going. Nothing about the spot needs a change; the bot was wrong.
+
+## (b) The fix (firsttimer.ts on 4793bc3c7)
+- **lineOverhead()** (:6014): a soldiers' line ('line' rope) straight over him, its rope at most LINE_JUMP 190 px over his feet (:779).
+  Set as **Progress.overLine** every frame (:8758) and before every relocate (the five calls).
+- **Progress.relocate** (:883): under a line (overLine), his place is the nearest of that line's rope points straight over him
+  (LINE_OVER: 60 across, 40 up or down, :776; rope points lie at the ledges' height, the deck 20 under it).
+- **Progress.target** (:941): under a line, its points are followed as if he hung, never back to the run's start.
+- **lineUp()** (:6025, called first on the ground, :4332): on ground under a soldiers' line whose points are his way on, he jumps
+  STRAIGHT up to it (the bot's own jump-up-overhead, climbJump steered to his own x; its hold memory holds longer after a short tap).
+
+## Proof (logs/ under this folder)
+| bar | counts | log |
+|---|---|---|
+| the test (hopJudged.test.ts:864): two layouts (the hung toy 4-74, and it with line A run out to 2,600 so no ledge is within a relocate's reach, as on 4-4), every tier, both settings, seeds 1-2: a REAL death (dropped off line B into the mist, the engine's loseLife) with the deck's flag as the checkpoint; then he must catch line A from the deck, never fall off it, never go back past the flag - 60 before he hangs on line B, lose no other life, and reach the shrine unrescued | RED on the base: `# pass 0 # fail 1` (54 lines: every tier went back toward the ledge) / GREEN: `# pass 1 # fail 0` (36 runs) | red-base.txt, green.txt |
+| plants: lineUp off / relocate's line branch off / target's line branch off | `# pass 0 # fail 1` each (39, 34, 24 lines) | plant-lineup.txt, plant-relocate.txt, plant-target.txt |
+| plant: jump toward the route's point, not straight up | `# pass 1 # fail 0`: DOES NOT BITE. The straight-up jump is kept as the plain way a person goes up to a line over his head, not as proven necessary | plant-straight.txt |
+| the 8 failing rows of DIRECT-44's castBots, re-run on its head with the fix (scratch) | all 8 PASS, 0 lives (child Easy 8 names two "on a vine with no way on" moments and still passes) | (in this report; the full sweep below) |
+| castBots 4-4 seeds 1-40, every bot, both settings, on the scratch merge (t-direct-44 db6baaa8f + 4793bc3c7) | RUNNING | castbots-1-40.txt / .jsonl |
+| touched on 4793bc3c7, base 3d07379e7 | RUNNING | touched.txt |
+| lock on 4793bc3c7 | RUNNING | lock-head.txt |
+| tsc, generalitycheck | 0 errors; PASS (26 literals, 26 known) | (run at the commit) |
+
+## Learned
+- A "place along the way" rule written for one kind of ground (FIX-22: never put him on a rope's line while he stands under it) is wrong
+  where the rope IS the only ground: the soldiers' lines over the white. The deck case shows first because a respawn lands there.
+- Test the respawn as the game does it: killing him with loseLife while he hung carried his next planned hop through the respawn, a
+  failure the game never makes; a real fall into the mist (and on Easy, the life taken while he falls) is the honest test.
