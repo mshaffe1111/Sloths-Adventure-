@@ -39,6 +39,32 @@ test('the level check walks back off a risen pad: pads that never settle are a d
   }
 });
 
+test("the level check settles every pad he leaves: a two-storey bud up to the exit, grown, then a bud back before it, is no soft lock (DIRECT-43's finale)", () => {
+  // (DIRECT-43, 12-15: 4-3's finale bud lifts him two storeys to the way out; grown, then r7b's back in room 7, the search kept the first
+  //  pad at its top for good, out of reach from the floor: "growing spot 12 (bud at x 19550..19700), then spot 9 (bud at x 15470..15620)
+  //  leaves him unable to reach the exit". In the game the pad he left is empty and sinks back to its floor, and a second wait lifts him)
+  const low = 900, high = 420;
+  const L: DirectLayout = {
+    width: 2400, height: 1400, spawn: { x: 160, floor: low }, exit: { x: 2200, floor: high },
+    beats: [
+      {
+        name: 'Q, a bud back on the floor', x0: 0, x1: 1000,
+        floors: [{ x0: 0, x1: 1520, y: low, style: 'moss_stone' }],
+        patience: [{ id: 'Q', kind: 'bud', x0: 500, x1: 620, floor: low, fill: 2.5, rise: 240 }],
+      },
+      {
+        name: 'P, two storeys up to the way out', x0: 1000, x1: 2400,
+        floors: [{ x0: 1520, x1: 2400, y: high, style: 'moss_stone' }],
+        patience: [{ id: 'P', kind: 'bud', x0: 1400, x1: 1520, floor: low, fill: 2.5, rise: low - high }],
+      },
+    ],
+  };
+  const laid = layDirect(threadFixtureLevel(BUD_TOY), L, 'normal');
+  const kept = patienceLocks(laid, graphFor(laid), { settles: false });
+  assert.ok(kept.some((e) => /growing spot 1 \(bud at x 1400\.\.1520\), then spot 0 \(bud at x 500\.\.620\)/.test(e)), `pads kept up: P, then Q, is a lock, named (${JSON.stringify(kept)})`);
+  assert.deepEqual(patienceLocks(laid, graphFor(laid)), [], "with the engine's settle, every pad he leaves sinks back: no soft lock");
+});
+
 for (const s of ['normal', 'easy'] as const) {
   test(`${s}: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine`, (t) => {
     setDifficulty(s);
