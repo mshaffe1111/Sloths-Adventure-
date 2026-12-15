@@ -1,0 +1,14 @@
+ENG-44B (engine, the lead 12-15 evening). Owner: ENG-44A's session (it built linePlan). One job.
+READ: reference/RULES.md, reference/cards/engine.md, this brief.
+BASE: 3d07379e7 (your accepted 4-4 pieces). BRANCH: t-eng-44b. Budget 1 h 15, hard stop 2 h 30 from GO.
+THE FAULT (DIRECT-44, castBots 1-40 on t-direct-44 db6baaa8f, logs reference/qa-reports/DIRECT-44/logs/ on t-direct-44):
+after a respawn on a soldiers' hung deck, the bot walks off the deck's end into the white instead of jumping up to the line over
+it ("no jump, ground 12613,720 -> LIFE LOST", repeated to game over; the restart then reads as 'fell back down 8 times' at the far
+cliff and a rescue). Lives cluster at x 10210 (the small deck under L11). linePlan has no 'on a hung deck under a line: jump up'
+step; your 4-74 toy never respawned the bot on its deck.
+JOB: (a) cause with file:line, and is the respawn spot fair to a person (does the line over the deck show, in reach, on both
+ways up)? If the respawn spot itself is wrong, that is the engine's fix, not the bot's. (b) the fix + a test that respawns the bot
+on a hung deck (your 4-74 toy or a new toy): RED on base, GREEN on head, a plant that bites. (c) touched run, lock 102/102,
+castBots 1-40 on a scratch merge of t-direct-44 (DIRECT-44's numbers before/after).
+NOT YOUR JOB: 4-4's data, words, art. Acceptance: tools/team/accept.ts t-eng-44b <head> --kind engine --lane ENG-44B --base 3d07379e7
+Paste date for every time you send. Report at each checkpoint.
