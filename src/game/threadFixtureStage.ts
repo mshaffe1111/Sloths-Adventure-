@@ -254,7 +254,7 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own World 4 falls pieces, no row lays them (the falls toy's) */ w4?: (platforms: readonly Platform[], firstId: number) => ToyW4; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own World 4 pieces no row lays (the falls toy's falls and thief) */ w4?: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -289,7 +289,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   note: { id: NOTE_TOY, layout: noteToyLayout, from: '4-1', cfg: { asides: false } },
   // (the mist's foot seen from above in a tall world, ENG-W4 1b)
   mist: { id: MIST_TOY, layout: mistToyLayout, from: '4-1', cfg: { asides: false } },
-  // (World 4's falls pieces no level lays now 4-3 is hand-made: a pouring fall, a plugged fall and its pool, a surge, ENG-43A-toys)
+  // (World 4's pieces no level lays now 4-3 is hand-made: a pouring fall, a plugged fall and its pool, a surge, the thief; ENG-43A-toys)
   falls: { id: FALLS_TOY, layout: fallsToyLayout, w4: fallsToyW4, from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
   lift: { id: LIFT_TOY, layout: liftToyLayout, rooms: liftToyRooms, from: '4-1', cfg: { asides: false } },

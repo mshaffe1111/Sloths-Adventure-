@@ -4,6 +4,9 @@
  * only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id. On World 4's own config (4-1's look).
  * No row lays a fall, a boulder plug or a pool (lay.ts has none), so they are the toy's own (threadFixtureStage.ts ToyW4, withToyW4):
  *
+ *   T 'the thief'         on the floor before the step: a capuchin sits by a petal; it grabs it as he comes near and runs to its posts,
+ *                         teasing at each; caught there it drops the petal (capuchin.ts). It stays in the game: its poses are on World 4's
+ *                         props sheet, which artUse.test.ts holds drawn (the lead's retirement, 12-15, met that wall: ENG-43A-toys REPORT)
  *   A 'the plugged fall'  a shelf with a boulder on it; pushed along into the channel at its end, it stops the fall that pours off it, and
  *                         the pool that fall keeps full drains, so the log floating on it sinks (a pouring fall is a wall of water till then)
  *   B 'the surge'         a fall on its own beat (no plug): it pours, eases and goes quiet, over and over
@@ -11,7 +14,8 @@
  *                         in the stage's list, with open air in it and FALLS_ROW.pour.clear px before it: in it the water pushes him down
  *                         and folds the leaf; out of it, the leaf opens
  */
-import type { Platform } from '../types.ts';
+import type { Collectible, Platform } from '../types.ts';
+import type { Capuchin } from '../capuchin.ts';
 import type { Pool, Waterfall } from '../waterfalls.ts';
 import type { DirectLayout, Setting } from './lay.ts';
 
@@ -22,6 +26,8 @@ export const FALLS_ROW = {
    *  nothing to stand on within `clear` px before it, nor in it. As wide as 4-3's (WET.margin + 2 treads): its water washes him out
    *  sideways (waterfalls.ts fallWall), and from its middle that takes long enough to see the push and the folded leaf */
   pour: { x: 3300, w: 500, top: 480, clear: 200 },
+  /** T: where the thief sits (on the floor) and the posts it runs to (on the floor too), before the step up to the shelf */
+  thief: { x: 420, posts: [760, 980] },
   /** A: the step up to the shelf, the shelf (its left end and height), the boulder's start, and the channel's end (the fall's left edge) */
   plug: { step0: 1080, stepY: 800, shelf0: 1200, shelfY: 700, boulder: 1350, c0: 1700, fallW: 260 },
   /** A's pool: the log on it (its left end and width), and how far over the floor its top is with the pool full, and drained (4-3's) */
@@ -47,8 +53,9 @@ export function fallsToyLayout(_setting: Setting): DirectLayout {
   };
 }
 
-/** the toy's own World 4 falls pieces: the boulder and the log (platforms, ids from `firstId` on), the three falls and the pool */
-export function fallsToyW4(_platforms: readonly Platform[], firstId: number): { platforms: Platform[]; falls: Waterfall[]; pools: Pool[] } {
+/** the toy's own World 4 pieces: the boulder and the log (platforms, ids from `firstId` on), the thief's petal (`firstCid`), the three
+ *  falls, the pool and the thief */
+export function fallsToyW4(_platforms: readonly Platform[], firstId: number, firstCid: number): { platforms: Platform[]; collectibles: Collectible[]; falls: Waterfall[]; pools: Pool[]; monkeys: Array<Capuchin & { petalId: number }> } {
   const T = FALLS_ROW, B = T.plug, O = T.boulder, fullY = T.floor - T.pool.full, emptyY = T.floor - T.pool.empty;
   const boulder = { id: firstId, x: B.boulder, y: B.shelfY - O.h, width: O.w, height: O.h, type: 'solid', style: 'moss_stone', art: 'boulder', push: { min: B.shelf0 + 60, max: B.c0 } } as Platform;
   const log = { id: firstId + 1, x: T.pool.log, y: fullY, width: T.pool.logW, height: 30, type: 'solid', style: 'log', art: 'poolLog' } as Platform;
@@ -58,5 +65,7 @@ export function fallsToyW4(_platforms: readonly Platform[], firstId: number): { 
     { id: 2, x: B.c0, width: B.fallW, top: B.shelfY, bottom: T.floor, plug: { platformId: boulder.id, atX: B.c0 - O.w } },
     { id: 3, x: T.surge.x, width: T.surge.w, top: T.surge.top, bottom: T.floor, surge: { pour: T.surge.pour, ease: T.surge.ease, quiet: T.surge.quiet, offset: 0 } },
   ];
-  return { platforms: [boulder, log], falls, pools: [{ fedBy: 2, platformId: log.id, fullY, emptyY }] };
+  const petal: Collectible = { id: firstCid, type: 'flower', botanicalVariant: 'hibiscus', x: T.thief.x + 46, y: T.floor - 30, collected: false, bobPhase: 0 };
+  const thief = { job: 'thief' as const, x: T.thief.x, y: T.floor, petalId: petal.id, path: T.thief.posts.map((x) => ({ x, y: T.floor })) };
+  return { platforms: [boulder, log], collectibles: [petal], falls, pools: [{ fedBy: 2, platformId: log.id, fullY, emptyY }], monkeys: [thief] };
 }

@@ -1,9 +1,10 @@
 /**
- * THE FALLS TOY (ENG-43A-toys, direct/fallsHarness.ts, 4-35): World 4's falls pieces that no level lays now 4-3 is hand-made, held on a toy
+ * THE FALLS TOY (ENG-43A-toys, direct/fallsHarness.ts, 4-35): World 4's pieces that no level lays now 4-3 is hand-made (its falls, the thief), held on a toy
  * so their runtime checks have a subject (w4Runtime.test.ts's own checks, word for word, on the toy; DIRECT-43 re-points those tests to it):
  *   - a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks;
  *   - pouring water: it pushes him down in the air and folds the leaf; out of it (160 px before it), the leaf opens;
- *   - a surging fall pours and goes quiet on its own beat.
+ *   - a surging fall pours and goes quiet on its own beat;
+ *   - the thief takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his.
  * And the toy is a stage the level check passes, on both settings.
  */
 import test from 'node:test';
@@ -11,6 +12,8 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { RealPlay, withFixtureConfig, DT } from './realPlay.ts';
 import { FALLS, surgeFlow } from './waterfalls.ts';
+import { CAP } from './capuchin.ts';
+import type { Platform } from './types.ts';
 import { threadFixtureLevel, buildThreadFixtureStage } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
@@ -18,6 +21,9 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 
 type W4 = Record<string, any>;
 const w4Of = (sim: RealPlay): W4 => sim.w4!.w4;
+/** the platform whose top is at y under x (as w4Runtime.test.ts's) */
+const floorAt = (sim: RealPlay, x: number, y: number, reach = 8): Platform | undefined =>
+  sim.platforms.find((q) => !q.broken && x >= q.x - 8 && x <= q.x + q.width + 8 && Math.abs(q.y - y) <= reach);
 /** the toy as the game builds it (the registry: its rows, then its own World 4 falls pieces, lay.ts DirectLevel.w4) */
 const onToy = (f: () => void) => {
   DIRECT_LEVELS[FALLS_TOY] = { id: FALLS_TOY, layouts: [{ normal: fallsToyLayout('normal'), easy: fallsToyLayout('easy') }], w4: fallsToyW4 };
@@ -30,6 +36,7 @@ test('the falls toy lays: its three falls (the pouring one first) and its pool, 
     const w4 = st.proto.w4;
     assert.deepEqual(w4.falls.map((w: W4) => [!!w.plug, !!w.surge, !!w.veil]), [[false, false, false], [true, false, false], [false, true, false]], s);
     assert.equal(w4.pools.length, 1);
+    assert.deepEqual(w4.monkeys.map((m: W4) => m.job), ['thief'], 'and the thief');
     const v = validateStage(st as never);
     assert.ok(v.ok, `${s}: ${v.errors.join('; ')}`);
   }
@@ -100,5 +107,32 @@ test('a surging fall (the falls toy) pours and goes quiet on its own beat, in th
     else pour++;
   }
   assert.ok(quiet > 30 && pour > 30, `both: quiet ${quiet}, pouring ${pour} frames`);
+  });
+});
+
+test('the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his', () => {
+  onToy(() => {
+  const sim = new RealPlay(FALLS_TOY, 1);
+  const w4 = w4Of(sim);
+  const i = w4.monkeys.findIndex((m: { job: string }) => m.job === 'thief');
+  const m = w4.monkeys[i];
+  const petal = sim.collectibles.find((c) => c.id === m.petalId)!;
+  const s = () => sim.w4!.monkeys[i];
+  const home = floorAt(sim, m.x, m.y, 30) ?? floorAt(sim, m.x - 100, m.y, 30)!;
+  sim.stand(m.x - CAP.snatch + 30, home.y);
+  sim.frame();
+  assert.ok(petal.collected && s().carrying, 'it grabbed the petal');
+  // to the post it runs to: wait there for it
+  for (let f = 0; f < 300 && s().mode !== 'tease'; f++) sim.frame();
+  assert.equal(s().mode, 'tease');
+  const post = { x: s().x, y: s().y };
+  const at = floorAt(sim, post.x - 20, post.y, 30)!;
+  assert.ok(at, 'the post is on ground');
+  const before = sim.p.fruitsCollected;
+  sim.stand(post.x - 20, at.y);
+  sim.frame();
+  // (it drops the petal right at him, so he has it at once)
+  assert.ok(!s().carrying && s().mode === 'dropped', 'caught: it dropped the petal');
+  assert.ok(petal.collected && sim.p.fruitsCollected === before + 1, 'and the petal is his');
   });
 });
