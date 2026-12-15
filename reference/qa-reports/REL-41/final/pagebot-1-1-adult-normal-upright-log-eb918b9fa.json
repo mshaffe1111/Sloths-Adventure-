@@ -1,0 +1,4779 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 140,
+   "y": 1608,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 146,
+   "y": 1608,
+   "g": 1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 10,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 20,
+   "y": 1535,
+   "g": 1.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 25,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 65,
+   "y": 1608,
+   "g": 2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 40,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 203,
+   "y": 1518,
+   "g": 2.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 55,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 351,
+   "y": 1455,
+   "g": 3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 71,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 396,
+   "y": 1608,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 86,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 259,
+   "y": 1535,
+   "g": 4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 101,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 251,
+   "y": 1608,
+   "g": 4.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 116,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 397,
+   "y": 1548,
+   "g": 5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 132,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 388,
+   "y": 1608,
+   "g": 5.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 147,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 232,
+   "y": 1425,
+   "g": 6.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 164,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 106,
+   "y": 1608,
+   "g": 6.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 179,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 216,
+   "y": 1518,
+   "g": 7.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 194,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 354,
+   "y": 1432,
+   "g": 7.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 209,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 462,
+   "y": 1608,
+   "g": 8.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 224,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 31973
+  },
+  {
+   "x": 324,
+   "y": 1463,
+   "g": 8.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 240,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 31973
+  },
+  {
+   "x": 186,
+   "y": 1531,
+   "g": 9.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 255,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 31973
+  },
+  {
+   "x": 215,
+   "y": 1544,
+   "g": 9.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 270,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 31973
+  },
+  {
+   "x": 353,
+   "y": 1424,
+   "g": 10.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 285,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 31973
+  },
+  {
+   "x": 469,
+   "y": 1608,
+   "g": 10.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 302,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 334,
+   "y": 1493,
+   "g": 11.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 317,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 196,
+   "y": 1487,
+   "g": 11.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 332,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 197,
+   "y": 1572,
+   "g": 12.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 348,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 335,
+   "y": 1423,
+   "g": 12.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 363,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 453,
+   "y": 1608,
+   "g": 13.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 378,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 334,
+   "y": 1477,
+   "g": 13.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 393,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 196,
+   "y": 1508,
+   "g": 14.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 408,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 208,
+   "y": 1557,
+   "g": 14.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 423,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 355,
+   "y": 1424,
+   "g": 15.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 439,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 464,
+   "y": 1608,
+   "g": 15.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 454,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 337,
+   "y": 1511,
+   "g": 16.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 469,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 198,
+   "y": 1457,
+   "g": 16.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 484,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 154,
+   "y": 1608,
+   "g": 17.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 499,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 303,
+   "y": 1424,
+   "g": 17.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 515,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 25793,
+   "y": 609,
+   "g": 18.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 529,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 25793,
+   "y": 505,
+   "g": 18.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 546,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 25793,
+   "y": 481,
+   "g": 19.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 561,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 25793,
+   "y": 635,
+   "g": 19.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 576,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 25913,
+   "y": 474,
+   "g": 20.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 591,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 26012,
+   "y": 651,
+   "g": 20.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 607,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 26094,
+   "y": 651,
+   "g": 21.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 623,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 26232,
+   "y": 578,
+   "g": 21.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 638,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 26379,
+   "y": 784,
+   "g": 22.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 654,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 26517,
+   "y": 748,
+   "g": 22.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 669,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 26655,
+   "y": 758,
+   "g": 23.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 684,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 26699,
+   "y": 803,
+   "g": 23.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 699,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 26836,
+   "y": 708,
+   "g": 24.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 715,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 26974,
+   "y": 855,
+   "g": 25,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 730,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 27020,
+   "y": 855,
+   "g": 25.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 746,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 27113,
+   "y": 782,
+   "g": 26,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 761,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 27139,
+   "y": 802,
+   "g": 26.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 776,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973
+  },
+  {
+   "x": 27267,
+   "y": 719,
+   "g": 27,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 792,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 27350,
+   "y": 855,
+   "g": 27.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 807,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 27388,
+   "y": 758,
+   "g": 28,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 822,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 27450,
+   "y": 775,
+   "g": 28.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 837,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 27596,
+   "y": 678,
+   "g": 29.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 853,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 27705,
+   "y": 801,
+   "g": 29.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 868,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 27759,
+   "y": 801,
+   "g": 30.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 883,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 27898,
+   "y": 706,
+   "g": 30.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 898,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28036,
+   "y": 855,
+   "g": 31.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 913,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28128,
+   "y": 972,
+   "g": 31.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 929,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28031,
+   "y": 855,
+   "g": 32.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 944,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28106,
+   "y": 764,
+   "g": 32.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 959,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28203,
+   "y": 904,
+   "g": 33.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 974,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28341,
+   "y": 904,
+   "g": 33.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 989,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28488,
+   "y": 904,
+   "g": 34.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1005,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28626,
+   "y": 840,
+   "g": 34.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1020,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28764,
+   "y": 828,
+   "g": 35.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1035,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 28903,
+   "y": 828,
+   "g": 35.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1050,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 29059,
+   "y": 828,
+   "g": 36.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1067,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 29197,
+   "y": 733,
+   "g": 36.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1082,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 29345,
+   "y": 751,
+   "g": 37.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1098,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 29483,
+   "y": 751,
+   "g": 37.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1113,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 29621,
+   "y": 656,
+   "g": 38.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1128,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 29731,
+   "y": 754,
+   "g": 38.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1143,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 29859,
+   "y": 754,
+   "g": 39.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1158,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 29997,
+   "y": 754,
+   "g": 39.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1173,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 30145,
+   "y": 664,
+   "g": 40.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1189,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 30261,
+   "y": 751,
+   "g": 40.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1204,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 30380,
+   "y": 751,
+   "g": 41.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1219,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 30517,
+   "y": 751,
+   "g": 41.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1234,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 30656,
+   "y": 667,
+   "g": 42.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1249,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 30798,
+   "y": 801,
+   "g": 42.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1265,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 30909,
+   "y": 801,
+   "g": 43.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1280,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 31048,
+   "y": 801,
+   "g": 43.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1295,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 31185,
+   "y": 801,
+   "g": 44.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1310,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 31324,
+   "y": 801,
+   "g": 44.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1325,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 31480,
+   "y": 801,
+   "g": 45.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1342,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 31619,
+   "y": 801,
+   "g": 45.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1357,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 31757,
+   "y": 801,
+   "g": 46.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1372,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 31895,
+   "y": 801,
+   "g": 46.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1387,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  },
+  {
+   "x": 31941,
+   "y": 801,
+   "g": 47.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1392,
+   "done": "shrine",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 18.2,
+     "x": 413,
+     "y": 1580,
+     "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973
+  }
+ ],
+ "said": [
+  "STORY (Next): Morning came down through the canopy one branch at a time. Pokey's branch was usually last.",
+  "STORY (Next): I'm sorry, I'm so sorry I'm late. I have letters. Important letters.",
+  "STORY (Next): I wanted to have them here this morning, first thing, I promised myself first thing in the morning—",
+  "STORY (Next): Well. It seems to me that it's still morning.",
+  "STORY (Next): Yesterday morning. I meant yesterday morning.",
+  "STORY (Next): Oh. Well, you're really late then.",
+  "STORY (Next): There was a headwind over the river, I hit it head on, and then there was another one right behind it,",
+  "STORY (Next): a completely different one, I don't even know where it came from, and you know I hate being late, you KNOW I—",
+  "STORY (Next): She stopped and looked at him properly.",
+  "STORY (Next): You look thin. Have you lost weight? Have you been eating?",
+  "STORY (Next): Dot. If I've told you once, I've told you twice. It's fine. It's just mail. Come here, both of you, come look. LOOK. It's opening!",
+  "STORY (Next): I'm looking. I'm looking.",
+  "STORY (Next): It's never opened for me. Not once. Not since Grandma. Everybody sit down. Sit, sit, I'll go get the tea, everybody gets tea, nobody's going anywhere—",
+  "STORY (Next): The Heartbloom is older than the oldest tree here. While it stays open, the ten realms stay green and the thorns stay asleep.",
+  "STORY (Next): It opens for one keeper at a time. For fifty years that was Meeca's grandmother. Now it was Meeca.",
+  "STORY (Next): How long are we gonna sit here and watch it?",
+  "STORY (Next): All day, if it takes all day.",
+  "STORY (Next): I'm happy for you. I really am. But sitting here staring at it isn't gonna make it grow any faster.",
+  "STORY (Next): You once sat and watched a snail win a race.",
+  "STORY (Next): Of course I did. He trained for it.",
+  "STORY (Next): Well, you can't watch a flower all day on an empty stomach. I'll go get snacks. Don't let it open without me.",
+  "STORY (Next): She was already lifting off the branch when the birds went quiet. Every one of them, all at once.",
+  "STORY (Next): Dot stopped in the air. And way off in the distance, up in the Highlands, thunder.",
+  "STORY (Next): Did I just hear thunder? You know how I feel about thunder.",
+  "STORY (Next): His hands were already on the branch. Both of them.",
+  "STORY (Next): It's only weather. It's only weather.",
+  "STORY (Next): Meeca looked at his hands. Then, to be kind, she looked at the sky. Dot's wing went to the pouch at her side.",
+  "STORY (Next): That's not weather. Inside. Both of you, inside, right now. Meeca, leave the flower. Pokey, I need you to let go of the branch.",
+  "STORY (Next): The Heartbloom closed up, petal over petal, and its light went out.",
+  "STORY (Next): Soldiers came, in two straight lines. The one in front was bigger than the rest.",
+  "STORY (Next): The General does not knock.",
+  "STORY (Next): It's a garden. There's no door.",
+  "STORY (Next): That one. She's the keeper. Bring her to me.",
+  "STORY (Next): Excuse me? You're blocking my flower.",
+  "STORY (Next): Come, little bloom. You're coming with me.",
+  "STORY (Next): Who told you that?",
+  "STORY (Next): Grab her. We're leaving.",
+  "STORY (Next): Excuse me, sir? I think there's been some kind of misunderstanding here.",
+  "STORY (Next): Are you feeling okay? You seem a little grumpy.",
+  "STORY (Next): The General has flattened forts for less.",
+  "STORY (Next): One.",
+  "STORY (Next): Pokey looked over at Meeca, and he moved faster than he had ever moved in his life.",
+  "STORY (Next): Two.",
+  "STORY (Next): He threw his arms out toward her, reaching for her hand.",
+  "STORY (Next): Three.",
+  "STORY (Next): Pokey! Pokey, help me! Follow the petals! Follow the petals, Pokey!",
+  "STORY (Next): Him? Save you? He's too slow. He was always too slow. He'll never make it. Nothing slow has ever reached the General.",
+  "STORY (Next): Pokey. Pokey, look at me. Look at me. I'm the fast one. I'll follow them. I'll see where.",
+  "STORY (Next): And I'll come straight back. Straight back, do you hear me? Don't you go anywhere without me.",
+  "STORY (Next): And she was gone.",
+  "STORY (Next): Pokey ran.",
+  "STORY (Next): The soldiers weren't even hurrying, and they pulled away from him anyway.",
+  "STORY (Next): He tripped over the old root he said good morning to every day, and this time he didn't say anything to it.",
+  "STORY (Next): When he looked up, they were a line along the ridge. Then they were only rain.",
+  "STORY (Next): He stood there alone in the rain. And for a second, by the closed-up Heartbloom, he could have sworn he saw someone.",
+  "STORY (Next): An old sloth in a gardening apron, looking right at him.",
+  "STORY (Next): Follow the petals, Pokey.",
+  "STORY (Next): He blinked the rain out of his eyes. There was nobody there.",
+  "STORY (Next): Was that Meeca's grandma?",
+  "STORY (Next): On his wrist, the faded petal Meeca had tied there years ago began to warm, and slowly, all by itself, it turned to the north.",
+  "STORY (Next): Hang on, Meeca. I'm coming. I'm slow, but I'm coming.",
+  "STORY (Next): Ten realms lay between Pokey and the Highland Fortress. Each one had a guardian, and every guardian answered to the General.",
+  "8.1s x462: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+  "20.9s x26012: DotFlick up onto the mushroom to bounce."
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "rescueWhy": [
+   {
+    "t": 18.2,
+    "x": 413,
+    "y": 1580,
+    "stuck": "{\"x\":447,\"y\":1608,\"t\":7.8,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}",
+    "lives": 0
+   }
+  ],
+  "respawns": 0,
+  "t0": 0.6333333333333333,
+  "text": "WORLD 1 · EMERALD CANOPY\nSKIP\nWORLD 1\nEmerald Canopy\nTAP TO CONTINUE"
+ }
+}
