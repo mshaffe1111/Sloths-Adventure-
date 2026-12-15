@@ -1,0 +1,2 @@
+# artcheck on 09cf78e13 (the w4-44 paintings: none over 4096 px)
+PASS
