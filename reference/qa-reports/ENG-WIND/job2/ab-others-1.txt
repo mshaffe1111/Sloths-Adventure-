@@ -1,0 +1,686 @@
+AB f2c08d442 + (a)+(b): seeds 1-2 all bots both, leaf stages batch 1: 4-3,4-4,4-5,4-6,4-7,4-8,4-9,6-3,6-4,6-5,6-6,6-7,6-8,6-9,7-1,7-2,7-3,7-4,7-5,7-6,7-7,7-8,7-9,8-7,8-8,8-9,9-1,9-2,9-3,9-4,9-5,9-6,9-7,9-8,9-9,9-10,10-1,10-2
+{"stage":"4-3","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":799,"lives":0,"rescues":25,"wall":9663}
+{"stage":"4-3","bot":"kid","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"shrine","time":775,"lives":0,"rescues":26,"wall":5574}
+{"stage":"4-3","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":734,"lives":0,"rescues":25,"wall":4858}
+{"stage":"4-3","bot":"kid","setting":"easy","seed":2,"leaf":1,"pass":false,"end":"shrine","time":755,"lives":0,"rescues":25,"wall":4652}
+{"stage":"4-3","bot":"adult","setting":"normal","seed":1,"leaf":13,"pass":false,"end":"shrine","time":846,"lives":0,"rescues":27,"wall":4542}
+{"stage":"4-3","bot":"adult","setting":"normal","seed":2,"leaf":3,"pass":false,"end":"shrine","time":792,"lives":0,"rescues":26,"wall":4232}
+{"stage":"4-3","bot":"adult","setting":"easy","seed":1,"leaf":4,"pass":false,"end":"shrine","time":808,"lives":0,"rescues":26,"wall":5232}
+{"stage":"4-3","bot":"adult","setting":"easy","seed":2,"leaf":3,"pass":false,"end":"shrine","time":764,"lives":0,"rescues":25,"wall":4547}
+{"stage":"4-3","bot":"child","setting":"normal","seed":1,"leaf":2,"pass":false,"end":"time","time":1200,"lives":0,"rescues":39,"wall":9701}
+{"stage":"4-3","bot":"child","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"time","time":1200,"lives":0,"rescues":36,"wall":8201}
+{"stage":"4-3","bot":"child","setting":"easy","seed":1,"leaf":244,"pass":false,"end":"shrine","time":977,"lives":0,"rescues":31,"wall":6741}
+{"stage":"4-3","bot":"child","setting":"easy","seed":2,"leaf":585,"pass":false,"end":"shrine","time":989,"lives":0,"rescues":34,"wall":6729}
+{"stage":"4-3","bot":"middle","setting":"normal","seed":1,"leaf":15,"pass":false,"end":"shrine","time":895,"lives":1,"rescues":30,"wall":5463}
+{"stage":"4-3","bot":"middle","setting":"normal","seed":2,"leaf":24,"pass":false,"end":"shrine","time":899,"lives":0,"rescues":27,"wall":6930}
+{"stage":"4-3","bot":"middle","setting":"easy","seed":1,"leaf":75,"pass":false,"end":"shrine","time":783,"lives":0,"rescues":26,"wall":6590}
+{"stage":"4-3","bot":"middle","setting":"easy","seed":2,"leaf":58,"pass":false,"end":"shrine","time":775,"lives":0,"rescues":26,"wall":4690}
+{"stage":"4-3","bot":"expert","setting":"normal","seed":1,"leaf":253,"pass":false,"end":"shrine","time":810,"lives":0,"rescues":26,"wall":3985}
+{"stage":"4-3","bot":"expert","setting":"normal","seed":2,"leaf":279,"pass":false,"end":"shrine","time":804,"lives":0,"rescues":26,"wall":3950}
+{"stage":"4-4","bot":"kid","setting":"normal","seed":1,"leaf":4,"pass":false,"end":"shrine","time":235,"lives":32,"rescues":7,"wall":5153}
+{"stage":"4-4","bot":"kid","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"shrine","time":223,"lives":24,"rescues":6,"wall":4906}
+{"stage":"4-4","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":255,"lives":23,"rescues":3,"wall":4126}
+{"stage":"4-4","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":213,"lives":15,"rescues":3,"wall":3209}
+{"stage":"4-4","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":223,"lives":23,"rescues":5,"wall":3015}
+{"stage":"4-4","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":190,"lives":18,"rescues":5,"wall":2703}
+{"stage":"4-4","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":238,"lives":19,"rescues":3,"wall":2265}
+{"stage":"4-4","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":201,"lives":11,"rescues":2,"wall":2487}
+{"stage":"4-4","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":518,"lives":30,"rescues":2,"wall":6632}
+{"stage":"4-4","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":395,"lives":13,"rescues":0,"wall":6431}
+{"stage":"4-4","bot":"child","setting":"easy","seed":1,"leaf":516,"pass":false,"end":"shrine","time":354,"lives":15,"rescues":1,"wall":3959}
+{"stage":"4-4","bot":"child","setting":"easy","seed":2,"leaf":432,"pass":true,"end":"shrine","time":273,"lives":6,"rescues":0,"wall":3924}
+{"stage":"4-4","bot":"middle","setting":"normal","seed":1,"leaf":8,"pass":false,"end":"shrine","time":365,"lives":26,"rescues":2,"wall":5412}
+{"stage":"4-4","bot":"middle","setting":"normal","seed":2,"leaf":3,"pass":false,"end":"shrine","time":260,"lives":22,"rescues":2,"wall":4421}
+{"stage":"4-4","bot":"middle","setting":"easy","seed":1,"leaf":63,"pass":false,"end":"shrine","time":296,"lives":15,"rescues":1,"wall":4510}
+{"stage":"4-4","bot":"middle","setting":"easy","seed":2,"leaf":58,"pass":false,"end":"shrine","time":253,"lives":18,"rescues":2,"wall":4117}
+{"stage":"4-4","bot":"expert","setting":"normal","seed":1,"leaf":258,"pass":false,"end":"shrine","time":390,"lives":34,"rescues":3,"wall":5227}
+{"stage":"4-4","bot":"expert","setting":"normal","seed":2,"leaf":263,"pass":false,"end":"shrine","time":272,"lives":24,"rescues":2,"wall":3310}
+{"stage":"4-5","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":185,"lives":0,"rescues":0,"wall":3155}
+{"stage":"4-5","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":256,"lives":14,"rescues":1,"wall":3383}
+{"stage":"4-5","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":179,"lives":0,"rescues":0,"wall":2707}
+{"stage":"4-5","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":217,"lives":10,"rescues":0,"wall":3013}
+{"stage":"4-5","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":177,"lives":0,"rescues":0,"wall":2442}
+{"stage":"4-5","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":227,"lives":6,"rescues":0,"wall":3263}
+{"stage":"4-5","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":170,"lives":0,"rescues":0,"wall":2020}
+{"stage":"4-5","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":218,"lives":10,"rescues":0,"wall":2339}
+{"stage":"4-5","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":466,"lives":1,"rescues":0,"wall":5301}
+{"stage":"4-5","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":439,"lives":4,"rescues":0,"wall":4310}
+{"stage":"4-5","bot":"child","setting":"easy","seed":1,"leaf":449,"pass":true,"end":"shrine","time":345,"lives":0,"rescues":0,"wall":3980}
+{"stage":"4-5","bot":"child","setting":"easy","seed":2,"leaf":459,"pass":true,"end":"shrine","time":319,"lives":3,"rescues":0,"wall":3044}
+{"stage":"4-5","bot":"middle","setting":"normal","seed":1,"leaf":5,"pass":true,"end":"shrine","time":245,"lives":0,"rescues":0,"wall":2342}
+{"stage":"4-5","bot":"middle","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":235,"lives":0,"rescues":0,"wall":1641}
+{"stage":"4-5","bot":"middle","setting":"easy","seed":1,"leaf":60,"pass":true,"end":"shrine","time":221,"lives":0,"rescues":0,"wall":2582}
+{"stage":"4-5","bot":"middle","setting":"easy","seed":2,"leaf":31,"pass":true,"end":"shrine","time":230,"lives":1,"rescues":0,"wall":1880}
+{"stage":"4-5","bot":"expert","setting":"normal","seed":1,"leaf":261,"pass":true,"end":"shrine","time":197,"lives":0,"rescues":0,"wall":2071}
+{"stage":"4-5","bot":"expert","setting":"normal","seed":2,"leaf":309,"pass":true,"end":"shrine","time":229,"lives":2,"rescues":0,"wall":1794}
+{"stage":"4-6","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":2,"wall":12041}
+{"stage":"4-6","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":5,"wall":11105}
+{"stage":"4-6","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":1,"wall":7265}
+{"stage":"4-6","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":5,"wall":7678}
+{"stage":"4-6","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":4,"wall":8956}
+{"stage":"4-6","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":6,"wall":7807}
+{"stage":"4-6","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":2,"wall":7618}
+{"stage":"4-6","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":848,"lives":0,"rescues":10,"wall":5387}
+{"stage":"4-6","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":3,"wall":8944}
+{"stage":"4-6","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":3,"wall":10112}
+{"stage":"4-6","bot":"child","setting":"easy","seed":1,"leaf":300,"pass":false,"end":"shrine","time":839,"lives":0,"rescues":2,"wall":8312}
+{"stage":"4-6","bot":"child","setting":"easy","seed":2,"leaf":493,"pass":false,"end":"shrine","time":996,"lives":0,"rescues":2,"wall":8110}
+{"stage":"4-6","bot":"middle","setting":"normal","seed":1,"leaf":3,"pass":false,"end":"time","time":1200,"lives":3,"rescues":1,"wall":9115}
+{"stage":"4-6","bot":"middle","setting":"normal","seed":2,"leaf":2,"pass":false,"end":"time","time":1200,"lives":0,"rescues":0,"wall":7678}
+{"stage":"4-6","bot":"middle","setting":"easy","seed":1,"leaf":41,"pass":false,"end":"shrine","time":375,"lives":0,"rescues":1,"wall":4527}
+{"stage":"4-6","bot":"middle","setting":"easy","seed":2,"leaf":41,"pass":true,"end":"shrine","time":661,"lives":0,"rescues":0,"wall":4519}
+{"stage":"4-6","bot":"expert","setting":"normal","seed":1,"leaf":141,"pass":false,"end":"time","time":1200,"lives":2,"rescues":1,"wall":7510}
+{"stage":"4-6","bot":"expert","setting":"normal","seed":2,"leaf":140,"pass":false,"end":"time","time":1200,"lives":0,"rescues":0,"wall":7491}
+{"stage":"4-7","bot":"kid","setting":"normal","seed":1,"leaf":4093,"pass":false,"end":"shrine","time":340,"lives":21,"rescues":9,"wall":2379}
+{"stage":"4-7","bot":"kid","setting":"normal","seed":2,"leaf":4755,"pass":false,"end":"shrine","time":417,"lives":30,"rescues":15,"wall":2339}
+{"stage":"4-7","bot":"kid","setting":"easy","seed":1,"leaf":4666,"pass":false,"end":"shrine","time":383,"lives":0,"rescues":16,"wall":2844}
+{"stage":"4-7","bot":"kid","setting":"easy","seed":2,"leaf":5428,"pass":false,"end":"shrine","time":435,"lives":0,"rescues":19,"wall":2698}
+{"stage":"4-7","bot":"adult","setting":"normal","seed":1,"leaf":5051,"pass":false,"end":"shrine","time":412,"lives":47,"rescues":18,"wall":2524}
+{"stage":"4-7","bot":"adult","setting":"normal","seed":2,"leaf":4869,"pass":false,"end":"shrine","time":410,"lives":39,"rescues":18,"wall":1994}
+{"stage":"4-7","bot":"adult","setting":"easy","seed":1,"leaf":4856,"pass":false,"end":"shrine","time":402,"lives":0,"rescues":22,"wall":2444}
+{"stage":"4-7","bot":"adult","setting":"easy","seed":2,"leaf":5859,"pass":false,"end":"shrine","time":464,"lives":0,"rescues":20,"wall":2622}
+{"stage":"4-7","bot":"child","setting":"normal","seed":1,"leaf":3434,"pass":false,"end":"shrine","time":475,"lives":23,"rescues":2,"wall":2661}
+{"stage":"4-7","bot":"child","setting":"normal","seed":2,"leaf":4498,"pass":false,"end":"shrine","time":765,"lives":45,"rescues":7,"wall":4026}
+{"stage":"4-7","bot":"child","setting":"easy","seed":1,"leaf":4765,"pass":false,"end":"shrine","time":534,"lives":0,"rescues":5,"wall":3034}
+{"stage":"4-7","bot":"child","setting":"easy","seed":2,"leaf":3932,"pass":false,"end":"shrine","time":478,"lives":0,"rescues":7,"wall":2689}
+{"stage":"4-7","bot":"middle","setting":"normal","seed":1,"leaf":4332,"pass":false,"end":"shrine","time":456,"lives":41,"rescues":5,"wall":3359}
+{"stage":"4-7","bot":"middle","setting":"normal","seed":2,"leaf":4071,"pass":false,"end":"shrine","time":435,"lives":34,"rescues":6,"wall":2366}
+{"stage":"4-7","bot":"middle","setting":"easy","seed":1,"leaf":4090,"pass":false,"end":"shrine","time":357,"lives":0,"rescues":6,"wall":2112}
+{"stage":"4-7","bot":"middle","setting":"easy","seed":2,"leaf":4220,"pass":false,"end":"shrine","time":396,"lives":0,"rescues":6,"wall":2426}
+{"stage":"4-7","bot":"expert","setting":"normal","seed":1,"leaf":4993,"pass":false,"end":"shrine","time":496,"lives":49,"rescues":7,"wall":2681}
+{"stage":"4-7","bot":"expert","setting":"normal","seed":2,"leaf":4431,"pass":false,"end":"shrine","time":458,"lives":36,"rescues":6,"wall":2549}
+{"stage":"4-8","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":244,"lives":0,"rescues":4,"wall":4483}
+{"stage":"4-8","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":271,"lives":0,"rescues":6,"wall":3805}
+{"stage":"4-8","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":240,"lives":0,"rescues":4,"wall":2817}
+{"stage":"4-8","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":271,"lives":0,"rescues":6,"wall":3388}
+{"stage":"4-8","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":237,"lives":0,"rescues":4,"wall":2967}
+{"stage":"4-8","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":265,"lives":0,"rescues":6,"wall":3568}
+{"stage":"4-8","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":236,"lives":0,"rescues":4,"wall":3434}
+{"stage":"4-8","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":266,"lives":0,"rescues":6,"wall":3331}
+{"stage":"4-8","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":459,"lives":0,"rescues":4,"wall":5234}
+{"stage":"4-8","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":553,"lives":0,"rescues":6,"wall":6038}
+{"stage":"4-8","bot":"child","setting":"easy","seed":1,"leaf":184,"pass":false,"end":"sealed door","time":353,"lives":0,"rescues":4,"wall":3571}
+{"stage":"4-8","bot":"child","setting":"easy","seed":2,"leaf":256,"pass":false,"end":"sealed door","time":407,"lives":0,"rescues":6,"wall":4536}
+{"stage":"4-8","bot":"middle","setting":"normal","seed":1,"leaf":8,"pass":false,"end":"sealed door","time":278,"lives":0,"rescues":4,"wall":2872}
+{"stage":"4-8","bot":"middle","setting":"normal","seed":2,"leaf":4,"pass":false,"end":"sealed door","time":326,"lives":0,"rescues":6,"wall":3882}
+{"stage":"4-8","bot":"middle","setting":"easy","seed":1,"leaf":37,"pass":false,"end":"sealed door","time":256,"lives":0,"rescues":4,"wall":3519}
+{"stage":"4-8","bot":"middle","setting":"easy","seed":2,"leaf":22,"pass":false,"end":"sealed door","time":320,"lives":0,"rescues":6,"wall":4622}
+{"stage":"4-8","bot":"expert","setting":"normal","seed":1,"leaf":89,"pass":false,"end":"sealed door","time":243,"lives":0,"rescues":4,"wall":3018}
+{"stage":"4-8","bot":"expert","setting":"normal","seed":2,"leaf":72,"pass":false,"end":"sealed door","time":296,"lives":0,"rescues":6,"wall":3954}
+{"stage":"4-9","bot":"kid","setting":"normal","seed":1,"leaf":47,"pass":false,"end":"time","time":1200,"lives":0,"rescues":12,"wall":10921}
+{"stage":"4-9","bot":"kid","setting":"normal","seed":2,"leaf":67,"pass":false,"end":"time","time":1200,"lives":0,"rescues":17,"wall":10217}
+{"stage":"4-9","bot":"kid","setting":"easy","seed":1,"leaf":68,"pass":false,"end":"shrine","time":928,"lives":0,"rescues":11,"wall":7566}
+{"stage":"4-9","bot":"kid","setting":"easy","seed":2,"leaf":56,"pass":false,"end":"time","time":1200,"lives":0,"rescues":18,"wall":11554}
+{"stage":"4-9","bot":"adult","setting":"normal","seed":1,"leaf":37,"pass":false,"end":"shrine","time":415,"lives":0,"rescues":12,"wall":4811}
+{"stage":"4-9","bot":"adult","setting":"normal","seed":2,"leaf":118,"pass":false,"end":"shrine","time":766,"lives":0,"rescues":33,"wall":9524}
+{"stage":"4-9","bot":"adult","setting":"easy","seed":1,"leaf":34,"pass":false,"end":"shrine","time":456,"lives":0,"rescues":12,"wall":5173}
+{"stage":"4-9","bot":"adult","setting":"easy","seed":2,"leaf":317,"pass":false,"end":"shrine","time":885,"lives":0,"rescues":33,"wall":11613}
+{"stage":"4-9","bot":"child","setting":"normal","seed":1,"leaf":16,"pass":false,"end":"shrine","time":775,"lives":0,"rescues":9,"wall":8349}
+{"stage":"4-9","bot":"child","setting":"normal","seed":2,"leaf":186,"pass":false,"end":"shrine","time":1165,"lives":0,"rescues":22,"wall":15305}
+{"stage":"4-9","bot":"child","setting":"easy","seed":1,"leaf":861,"pass":false,"end":"shrine","time":618,"lives":0,"rescues":9,"wall":7337}
+{"stage":"4-9","bot":"child","setting":"easy","seed":2,"leaf":1365,"pass":false,"end":"shrine","time":1115,"lives":0,"rescues":22,"wall":15571}
+{"stage":"4-9","bot":"middle","setting":"normal","seed":1,"leaf":28,"pass":false,"end":"shrine","time":437,"lives":0,"rescues":10,"wall":5691}
+{"stage":"4-9","bot":"middle","setting":"normal","seed":2,"leaf":178,"pass":false,"end":"shrine","time":974,"lives":0,"rescues":30,"wall":11995}
+{"stage":"4-9","bot":"middle","setting":"easy","seed":1,"leaf":74,"pass":false,"end":"shrine","time":412,"lives":0,"rescues":9,"wall":4858}
+{"stage":"4-9","bot":"middle","setting":"easy","seed":2,"leaf":544,"pass":false,"end":"shrine","time":1001,"lives":0,"rescues":29,"wall":12131}
+{"stage":"4-9","bot":"expert","setting":"normal","seed":1,"leaf":399,"pass":false,"end":"shrine","time":388,"lives":0,"rescues":9,"wall":4182}
+{"stage":"4-9","bot":"expert","setting":"normal","seed":2,"leaf":1199,"pass":false,"end":"shrine","time":989,"lives":0,"rescues":21,"wall":12230}
+{"stage":"6-3","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":249,"lives":15,"rescues":4,"wall":6674}
+{"stage":"6-3","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":186,"lives":7,"rescues":1,"wall":3941}
+{"stage":"6-3","bot":"kid","setting":"easy","seed":1,"leaf":2,"pass":false,"end":"shrine","time":232,"lives":6,"rescues":1,"wall":4243}
+{"stage":"6-3","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":155,"lives":2,"rescues":0,"wall":2214}
+{"stage":"6-3","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":225,"lives":8,"rescues":2,"wall":3475}
+{"stage":"6-3","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":183,"lives":12,"rescues":3,"wall":2796}
+{"stage":"6-3","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":205,"lives":4,"rescues":1,"wall":3153}
+{"stage":"6-3","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":154,"lives":1,"rescues":0,"wall":2016}
+{"stage":"6-3","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":389,"lives":2,"rescues":0,"wall":5157}
+{"stage":"6-3","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":344,"lives":4,"rescues":0,"wall":3592}
+{"stage":"6-3","bot":"child","setting":"easy","seed":1,"leaf":674,"pass":false,"end":"shrine","time":320,"lives":0,"rescues":1,"wall":3703}
+{"stage":"6-3","bot":"child","setting":"easy","seed":2,"leaf":407,"pass":false,"end":"shrine","time":256,"lives":2,"rescues":1,"wall":2664}
+{"stage":"6-3","bot":"middle","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":230,"lives":0,"rescues":0,"wall":2936}
+{"stage":"6-3","bot":"middle","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":202,"lives":0,"rescues":0,"wall":2688}
+{"stage":"6-3","bot":"middle","setting":"easy","seed":1,"leaf":57,"pass":false,"end":"shrine","time":232,"lives":0,"rescues":1,"wall":3297}
+{"stage":"6-3","bot":"middle","setting":"easy","seed":2,"leaf":66,"pass":false,"end":"shrine","time":210,"lives":0,"rescues":2,"wall":3327}
+{"stage":"6-3","bot":"expert","setting":"normal","seed":1,"leaf":226,"pass":false,"end":"shrine","time":219,"lives":0,"rescues":1,"wall":2569}
+{"stage":"6-3","bot":"expert","setting":"normal","seed":2,"leaf":184,"pass":true,"end":"shrine","time":170,"lives":0,"rescues":0,"wall":1330}
+{"stage":"6-4","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":162,"lives":0,"rescues":0,"wall":1217}
+{"stage":"6-4","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":160,"lives":0,"rescues":0,"wall":1214}
+{"stage":"6-4","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":161,"lives":0,"rescues":0,"wall":1093}
+{"stage":"6-4","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":150,"lives":0,"rescues":0,"wall":1025}
+{"stage":"6-4","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":171,"lives":0,"rescues":0,"wall":971}
+{"stage":"6-4","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":150,"lives":0,"rescues":0,"wall":998}
+{"stage":"6-4","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":160,"lives":0,"rescues":0,"wall":1284}
+{"stage":"6-4","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":144,"lives":0,"rescues":0,"wall":964}
+{"stage":"6-4","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":381,"lives":0,"rescues":0,"wall":2276}
+{"stage":"6-4","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":378,"lives":0,"rescues":0,"wall":2389}
+{"stage":"6-4","bot":"child","setting":"easy","seed":1,"leaf":485,"pass":true,"end":"shrine","time":253,"lives":0,"rescues":0,"wall":1379}
+{"stage":"6-4","bot":"child","setting":"easy","seed":2,"leaf":394,"pass":true,"end":"shrine","time":261,"lives":0,"rescues":0,"wall":1701}
+{"stage":"6-4","bot":"middle","setting":"normal","seed":1,"leaf":3,"pass":true,"end":"shrine","time":213,"lives":0,"rescues":0,"wall":1320}
+{"stage":"6-4","bot":"middle","setting":"normal","seed":2,"leaf":6,"pass":true,"end":"shrine","time":223,"lives":0,"rescues":0,"wall":1473}
+{"stage":"6-4","bot":"middle","setting":"easy","seed":1,"leaf":51,"pass":true,"end":"shrine","time":183,"lives":0,"rescues":0,"wall":1116}
+{"stage":"6-4","bot":"middle","setting":"easy","seed":2,"leaf":60,"pass":true,"end":"shrine","time":176,"lives":0,"rescues":0,"wall":1244}
+{"stage":"6-4","bot":"expert","setting":"normal","seed":1,"leaf":267,"pass":true,"end":"shrine","time":192,"lives":0,"rescues":0,"wall":1140}
+{"stage":"6-4","bot":"expert","setting":"normal","seed":2,"leaf":271,"pass":true,"end":"shrine","time":187,"lives":0,"rescues":0,"wall":1210}
+{"stage":"6-5","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":112,"lives":2,"rescues":0,"wall":692}
+{"stage":"6-5","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":142,"lives":1,"rescues":0,"wall":1005}
+{"stage":"6-5","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":107,"lives":0,"rescues":0,"wall":552}
+{"stage":"6-5","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":117,"lives":0,"rescues":0,"wall":757}
+{"stage":"6-5","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":107,"lives":1,"rescues":0,"wall":594}
+{"stage":"6-5","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":130,"lives":0,"rescues":0,"wall":770}
+{"stage":"6-5","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":99,"lives":0,"rescues":0,"wall":752}
+{"stage":"6-5","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":115,"lives":0,"rescues":0,"wall":856}
+{"stage":"6-5","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":252,"lives":1,"rescues":0,"wall":1228}
+{"stage":"6-5","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":333,"lives":1,"rescues":0,"wall":2168}
+{"stage":"6-5","bot":"child","setting":"easy","seed":1,"leaf":313,"pass":false,"end":"sealed door","time":166,"lives":0,"rescues":0,"wall":775}
+{"stage":"6-5","bot":"child","setting":"easy","seed":2,"leaf":345,"pass":false,"end":"sealed door","time":236,"lives":0,"rescues":0,"wall":1173}
+{"stage":"6-5","bot":"middle","setting":"normal","seed":1,"leaf":3,"pass":false,"end":"sealed door","time":136,"lives":0,"rescues":0,"wall":691}
+{"stage":"6-5","bot":"middle","setting":"normal","seed":2,"leaf":2,"pass":false,"end":"sealed door","time":185,"lives":0,"rescues":0,"wall":1019}
+{"stage":"6-5","bot":"middle","setting":"easy","seed":1,"leaf":32,"pass":false,"end":"sealed door","time":123,"lives":0,"rescues":0,"wall":827}
+{"stage":"6-5","bot":"middle","setting":"easy","seed":2,"leaf":56,"pass":false,"end":"sealed door","time":150,"lives":0,"rescues":0,"wall":874}
+{"stage":"6-5","bot":"expert","setting":"normal","seed":1,"leaf":122,"pass":false,"end":"sealed door","time":123,"lives":0,"rescues":0,"wall":714}
+{"stage":"6-5","bot":"expert","setting":"normal","seed":2,"leaf":222,"pass":false,"end":"sealed door","time":146,"lives":0,"rescues":0,"wall":881}
+{"stage":"6-6","bot":"kid","setting":"normal","seed":1,"leaf":1,"pass":false,"end":"shrine","time":428,"lives":5,"rescues":2,"wall":4648}
+{"stage":"6-6","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":214,"lives":9,"rescues":2,"wall":2338}
+{"stage":"6-6","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":202,"lives":3,"rescues":1,"wall":1664}
+{"stage":"6-6","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":208,"lives":7,"rescues":1,"wall":1694}
+{"stage":"6-6","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":226,"lives":8,"rescues":2,"wall":1639}
+{"stage":"6-6","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":203,"lives":6,"rescues":0,"wall":1426}
+{"stage":"6-6","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":205,"lives":5,"rescues":1,"wall":1675}
+{"stage":"6-6","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":216,"lives":8,"rescues":1,"wall":1693}
+{"stage":"6-6","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":388,"lives":4,"rescues":1,"wall":2733}
+{"stage":"6-6","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":311,"lives":3,"rescues":0,"wall":2282}
+{"stage":"6-6","bot":"child","setting":"easy","seed":1,"leaf":396,"pass":false,"end":"shrine","time":282,"lives":0,"rescues":1,"wall":2368}
+{"stage":"6-6","bot":"child","setting":"easy","seed":2,"leaf":399,"pass":false,"end":"shrine","time":262,"lives":1,"rescues":1,"wall":2183}
+{"stage":"6-6","bot":"middle","setting":"normal","seed":1,"leaf":5,"pass":false,"end":"shrine","time":273,"lives":0,"rescues":2,"wall":2160}
+{"stage":"6-6","bot":"middle","setting":"normal","seed":2,"leaf":4,"pass":true,"end":"shrine","time":208,"lives":0,"rescues":0,"wall":1489}
+{"stage":"6-6","bot":"middle","setting":"easy","seed":1,"leaf":68,"pass":false,"end":"shrine","time":219,"lives":0,"rescues":1,"wall":1763}
+{"stage":"6-6","bot":"middle","setting":"easy","seed":2,"leaf":77,"pass":false,"end":"shrine","time":218,"lives":0,"rescues":1,"wall":1687}
+{"stage":"6-6","bot":"expert","setting":"normal","seed":1,"leaf":202,"pass":false,"end":"shrine","time":216,"lives":1,"rescues":2,"wall":1551}
+{"stage":"6-6","bot":"expert","setting":"normal","seed":2,"leaf":237,"pass":false,"end":"shrine","time":201,"lives":0,"rescues":1,"wall":1498}
+{"stage":"6-7","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":190,"lives":4,"rescues":0,"wall":2744}
+{"stage":"6-7","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":224,"lives":9,"rescues":1,"wall":2315}
+{"stage":"6-7","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":183,"lives":7,"rescues":0,"wall":2117}
+{"stage":"6-7","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":201,"lives":7,"rescues":0,"wall":1879}
+{"stage":"6-7","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":213,"lives":9,"rescues":2,"wall":1868}
+{"stage":"6-7","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":193,"lives":4,"rescues":0,"wall":1653}
+{"stage":"6-7","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":182,"lives":6,"rescues":0,"wall":1760}
+{"stage":"6-7","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":191,"lives":7,"rescues":0,"wall":1817}
+{"stage":"6-7","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":388,"lives":4,"rescues":0,"wall":2915}
+{"stage":"6-7","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":335,"lives":4,"rescues":0,"wall":2578}
+{"stage":"6-7","bot":"child","setting":"easy","seed":1,"leaf":527,"pass":true,"end":"shrine","time":279,"lives":0,"rescues":0,"wall":2376}
+{"stage":"6-7","bot":"child","setting":"easy","seed":2,"leaf":487,"pass":true,"end":"shrine","time":299,"lives":2,"rescues":0,"wall":2509}
+{"stage":"6-7","bot":"middle","setting":"normal","seed":1,"leaf":2,"pass":true,"end":"shrine","time":230,"lives":0,"rescues":0,"wall":2343}
+{"stage":"6-7","bot":"middle","setting":"normal","seed":2,"leaf":3,"pass":true,"end":"shrine","time":209,"lives":1,"rescues":0,"wall":1719}
+{"stage":"6-7","bot":"middle","setting":"easy","seed":1,"leaf":63,"pass":true,"end":"shrine","time":233,"lives":1,"rescues":0,"wall":2309}
+{"stage":"6-7","bot":"middle","setting":"easy","seed":2,"leaf":85,"pass":true,"end":"shrine","time":213,"lives":3,"rescues":0,"wall":1873}
+{"stage":"6-7","bot":"expert","setting":"normal","seed":1,"leaf":237,"pass":true,"end":"shrine","time":218,"lives":1,"rescues":0,"wall":1963}
+{"stage":"6-7","bot":"expert","setting":"normal","seed":2,"leaf":207,"pass":true,"end":"shrine","time":178,"lives":0,"rescues":0,"wall":1486}
+{"stage":"6-8","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":307,"lives":8,"rescues":5,"wall":2351}
+{"stage":"6-8","bot":"kid","setting":"normal","seed":2,"leaf":2,"pass":false,"end":"shrine","time":386,"lives":12,"rescues":5,"wall":1830}
+{"stage":"6-8","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":406,"lives":1,"rescues":5,"wall":1743}
+{"stage":"6-8","bot":"kid","setting":"easy","seed":2,"leaf":3,"pass":false,"end":"shrine","time":561,"lives":10,"rescues":10,"wall":2032}
+{"stage":"6-8","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":243,"lives":3,"rescues":3,"wall":905}
+{"stage":"6-8","bot":"adult","setting":"normal","seed":2,"leaf":7,"pass":false,"end":"shrine","time":381,"lives":6,"rescues":7,"wall":1334}
+{"stage":"6-8","bot":"adult","setting":"easy","seed":1,"leaf":1,"pass":false,"end":"shrine","time":282,"lives":1,"rescues":3,"wall":894}
+{"stage":"6-8","bot":"adult","setting":"easy","seed":2,"leaf":3,"pass":false,"end":"shrine","time":545,"lives":4,"rescues":7,"wall":1666}
+{"stage":"6-8","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":320,"lives":3,"rescues":2,"wall":1090}
+{"stage":"6-8","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":652,"lives":11,"rescues":5,"wall":2057}
+{"stage":"6-8","bot":"child","setting":"easy","seed":1,"leaf":115,"pass":true,"end":"shrine","time":216,"lives":0,"rescues":0,"wall":756}
+{"stage":"6-8","bot":"child","setting":"easy","seed":2,"leaf":226,"pass":false,"end":"shrine","time":249,"lives":0,"rescues":1,"wall":895}
+{"stage":"6-8","bot":"middle","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":188,"lives":2,"rescues":1,"wall":720}
+{"stage":"6-8","bot":"middle","setting":"normal","seed":2,"leaf":4,"pass":true,"end":"shrine","time":333,"lives":6,"rescues":0,"wall":1152}
+{"stage":"6-8","bot":"middle","setting":"easy","seed":1,"leaf":12,"pass":true,"end":"shrine","time":139,"lives":0,"rescues":0,"wall":542}
+{"stage":"6-8","bot":"middle","setting":"easy","seed":2,"leaf":65,"pass":true,"end":"shrine","time":220,"lives":0,"rescues":0,"wall":848}
+{"stage":"6-8","bot":"expert","setting":"normal","seed":1,"leaf":173,"pass":true,"end":"shrine","time":192,"lives":3,"rescues":0,"wall":662}
+{"stage":"6-8","bot":"expert","setting":"normal","seed":2,"leaf":107,"pass":false,"end":"shrine","time":164,"lives":1,"rescues":1,"wall":599}
+{"stage":"6-9","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":144,"lives":3,"rescues":0,"wall":865}
+{"stage":"6-9","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":151,"lives":2,"rescues":0,"wall":861}
+{"stage":"6-9","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":117,"lives":0,"rescues":0,"wall":632}
+{"stage":"6-9","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":155,"lives":0,"rescues":0,"wall":819}
+{"stage":"6-9","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":122,"lives":0,"rescues":0,"wall":692}
+{"stage":"6-9","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":131,"lives":0,"rescues":0,"wall":710}
+{"stage":"6-9","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":112,"lives":0,"rescues":0,"wall":626}
+{"stage":"6-9","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":113,"lives":0,"rescues":0,"wall":666}
+{"stage":"6-9","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":286,"lives":1,"rescues":0,"wall":1616}
+{"stage":"6-9","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":335,"lives":1,"rescues":0,"wall":1712}
+{"stage":"6-9","bot":"child","setting":"easy","seed":1,"leaf":292,"pass":false,"end":"sealed door","time":202,"lives":0,"rescues":0,"wall":1013}
+{"stage":"6-9","bot":"child","setting":"easy","seed":2,"leaf":365,"pass":false,"end":"sealed door","time":193,"lives":0,"rescues":0,"wall":966}
+{"stage":"6-9","bot":"middle","setting":"normal","seed":1,"leaf":7,"pass":false,"end":"sealed door","time":159,"lives":1,"rescues":0,"wall":869}
+{"stage":"6-9","bot":"middle","setting":"normal","seed":2,"leaf":7,"pass":false,"end":"sealed door","time":168,"lives":0,"rescues":0,"wall":886}
+{"stage":"6-9","bot":"middle","setting":"easy","seed":1,"leaf":61,"pass":false,"end":"sealed door","time":125,"lives":0,"rescues":0,"wall":725}
+{"stage":"6-9","bot":"middle","setting":"easy","seed":2,"leaf":25,"pass":true,"end":"shrine","time":129,"lives":0,"rescues":0,"wall":752}
+{"stage":"6-9","bot":"expert","setting":"normal","seed":1,"leaf":241,"pass":false,"end":"sealed door","time":153,"lives":2,"rescues":0,"wall":867}
+{"stage":"6-9","bot":"expert","setting":"normal","seed":2,"leaf":167,"pass":false,"end":"sealed door","time":157,"lives":1,"rescues":0,"wall":946}
+{"stage":"7-1","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":166,"lives":2,"rescues":0,"wall":1476}
+{"stage":"7-1","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":174,"lives":1,"rescues":0,"wall":1362}
+{"stage":"7-1","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":146,"lives":0,"rescues":0,"wall":1423}
+{"stage":"7-1","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":164,"lives":0,"rescues":0,"wall":1276}
+{"stage":"7-1","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":165,"lives":3,"rescues":0,"wall":1233}
+{"stage":"7-1","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":163,"lives":0,"rescues":0,"wall":1157}
+{"stage":"7-1","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":145,"lives":0,"rescues":0,"wall":1285}
+{"stage":"7-1","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":160,"lives":0,"rescues":0,"wall":1398}
+{"stage":"7-1","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":565,"lives":15,"rescues":1,"wall":4007}
+{"stage":"7-1","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":489,"lives":7,"rescues":0,"wall":3040}
+{"stage":"7-1","bot":"child","setting":"easy","seed":1,"leaf":308,"pass":true,"end":"shrine","time":297,"lives":0,"rescues":0,"wall":2660}
+{"stage":"7-1","bot":"child","setting":"easy","seed":2,"leaf":365,"pass":true,"end":"shrine","time":301,"lives":1,"rescues":0,"wall":2160}
+{"stage":"7-1","bot":"middle","setting":"normal","seed":1,"leaf":8,"pass":false,"end":"shrine","time":316,"lives":15,"rescues":1,"wall":2121}
+{"stage":"7-1","bot":"middle","setting":"normal","seed":2,"leaf":4,"pass":true,"end":"shrine","time":259,"lives":4,"rescues":0,"wall":1712}
+{"stage":"7-1","bot":"middle","setting":"easy","seed":1,"leaf":89,"pass":true,"end":"shrine","time":192,"lives":0,"rescues":0,"wall":1660}
+{"stage":"7-1","bot":"middle","setting":"easy","seed":2,"leaf":35,"pass":true,"end":"shrine","time":193,"lives":0,"rescues":0,"wall":1480}
+{"stage":"7-1","bot":"expert","setting":"normal","seed":1,"leaf":313,"pass":true,"end":"shrine","time":226,"lives":6,"rescues":0,"wall":1726}
+{"stage":"7-1","bot":"expert","setting":"normal","seed":2,"leaf":356,"pass":true,"end":"shrine","time":247,"lives":7,"rescues":0,"wall":1566}
+{"stage":"7-2","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":322,"lives":4,"rescues":7,"wall":1583}
+{"stage":"7-2","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":498,"lives":0,"rescues":19,"wall":2135}
+{"stage":"7-2","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":211,"lives":0,"rescues":4,"wall":1104}
+{"stage":"7-2","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":498,"lives":0,"rescues":17,"wall":1852}
+{"stage":"7-2","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":209,"lives":1,"rescues":3,"wall":919}
+{"stage":"7-2","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":340,"lives":1,"rescues":10,"wall":1274}
+{"stage":"7-2","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":203,"lives":0,"rescues":4,"wall":870}
+{"stage":"7-2","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":338,"lives":0,"rescues":6,"wall":1326}
+{"stage":"7-2","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":5,"rescues":10,"wall":4801}
+{"stage":"7-2","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":992,"lives":2,"rescues":12,"wall":3731}
+{"stage":"7-2","bot":"child","setting":"easy","seed":1,"leaf":1227,"pass":false,"end":"shrine","time":805,"lives":3,"rescues":10,"wall":2588}
+{"stage":"7-2","bot":"child","setting":"easy","seed":2,"leaf":1994,"pass":false,"end":"shrine","time":952,"lives":0,"rescues":8,"wall":3355}
+{"stage":"7-2","bot":"middle","setting":"normal","seed":1,"leaf":14,"pass":false,"end":"shrine","time":458,"lives":3,"rescues":4,"wall":1735}
+{"stage":"7-2","bot":"middle","setting":"normal","seed":2,"leaf":28,"pass":false,"end":"shrine","time":485,"lives":1,"rescues":5,"wall":1750}
+{"stage":"7-2","bot":"middle","setting":"easy","seed":1,"leaf":95,"pass":false,"end":"shrine","time":326,"lives":1,"rescues":3,"wall":1221}
+{"stage":"7-2","bot":"middle","setting":"easy","seed":2,"leaf":107,"pass":true,"end":"shrine","time":202,"lives":0,"rescues":0,"wall":776}
+{"stage":"7-2","bot":"expert","setting":"normal","seed":1,"leaf":363,"pass":false,"end":"shrine","time":328,"lives":1,"rescues":5,"wall":1166}
+{"stage":"7-2","bot":"expert","setting":"normal","seed":2,"leaf":1039,"pass":false,"end":"shrine","time":639,"lives":0,"rescues":3,"wall":2579}
+{"stage":"7-3","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":185,"lives":2,"rescues":0,"wall":1679}
+{"stage":"7-3","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":164,"lives":1,"rescues":0,"wall":1202}
+{"stage":"7-3","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":165,"lives":0,"rescues":0,"wall":1631}
+{"stage":"7-3","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":162,"lives":0,"rescues":0,"wall":1295}
+{"stage":"7-3","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":171,"lives":0,"rescues":0,"wall":1360}
+{"stage":"7-3","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":171,"lives":1,"rescues":0,"wall":1162}
+{"stage":"7-3","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":158,"lives":0,"rescues":0,"wall":1571}
+{"stage":"7-3","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":154,"lives":0,"rescues":0,"wall":1419}
+{"stage":"7-3","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":617,"lives":11,"rescues":0,"wall":4039}
+{"stage":"7-3","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":537,"lives":8,"rescues":0,"wall":3399}
+{"stage":"7-3","bot":"child","setting":"easy","seed":1,"leaf":373,"pass":true,"end":"shrine","time":279,"lives":0,"rescues":0,"wall":2110}
+{"stage":"7-3","bot":"child","setting":"easy","seed":2,"leaf":438,"pass":true,"end":"shrine","time":293,"lives":1,"rescues":0,"wall":1881}
+{"stage":"7-3","bot":"middle","setting":"normal","seed":1,"leaf":9,"pass":true,"end":"shrine","time":335,"lives":5,"rescues":0,"wall":2179}
+{"stage":"7-3","bot":"middle","setting":"normal","seed":2,"leaf":3,"pass":true,"end":"shrine","time":288,"lives":7,"rescues":0,"wall":1855}
+{"stage":"7-3","bot":"middle","setting":"easy","seed":1,"leaf":48,"pass":true,"end":"shrine","time":196,"lives":0,"rescues":0,"wall":1567}
+{"stage":"7-3","bot":"middle","setting":"easy","seed":2,"leaf":78,"pass":false,"end":"sealed door","time":202,"lives":1,"rescues":0,"wall":1394}
+{"stage":"7-3","bot":"expert","setting":"normal","seed":1,"leaf":311,"pass":true,"end":"shrine","time":215,"lives":2,"rescues":0,"wall":1867}
+{"stage":"7-3","bot":"expert","setting":"normal","seed":2,"leaf":377,"pass":true,"end":"shrine","time":230,"lives":5,"rescues":0,"wall":1652}
+{"stage":"7-4","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":243,"lives":8,"rescues":18,"wall":162}
+{"stage":"7-4","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"stranded","time":275,"lives":9,"rescues":18,"wall":171}
+{"stage":"7-4","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"stranded","time":217,"lives":6,"rescues":18,"wall":194}
+{"stage":"7-4","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":184,"lives":4,"rescues":12,"wall":140}
+{"stage":"7-4","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":204,"lives":6,"rescues":18,"wall":156}
+{"stage":"7-4","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"stranded","time":247,"lives":12,"rescues":18,"wall":144}
+{"stage":"7-4","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"stranded","time":291,"lives":10,"rescues":18,"wall":233}
+{"stage":"7-4","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"stranded","time":224,"lives":6,"rescues":18,"wall":232}
+{"stage":"7-4","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":509,"lives":17,"rescues":18,"wall":387}
+{"stage":"7-4","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"stranded","time":513,"lives":16,"rescues":18,"wall":445}
+{"stage":"7-4","bot":"child","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"stranded","time":455,"lives":17,"rescues":18,"wall":389}
+{"stage":"7-4","bot":"child","setting":"easy","seed":2,"leaf":18,"pass":false,"end":"stranded","time":408,"lives":16,"rescues":18,"wall":306}
+{"stage":"7-4","bot":"middle","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":335,"lives":11,"rescues":18,"wall":204}
+{"stage":"7-4","bot":"middle","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"stranded","time":379,"lives":12,"rescues":18,"wall":248}
+{"stage":"7-4","bot":"middle","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"stranded","time":374,"lives":13,"rescues":18,"wall":224}
+{"stage":"7-4","bot":"middle","setting":"easy","seed":2,"leaf":7,"pass":false,"end":"stranded","time":302,"lives":9,"rescues":18,"wall":241}
+{"stage":"7-4","bot":"expert","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":359,"lives":12,"rescues":18,"wall":245}
+{"stage":"7-4","bot":"expert","setting":"normal","seed":2,"leaf":5,"pass":false,"end":"stranded","time":264,"lives":8,"rescues":18,"wall":210}
+{"stage":"7-5","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":126,"lives":2,"rescues":0,"wall":1697}
+{"stage":"7-5","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":168,"lives":5,"rescues":0,"wall":1556}
+{"stage":"7-5","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":129,"lives":0,"rescues":0,"wall":1336}
+{"stage":"7-5","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":142,"lives":0,"rescues":0,"wall":1082}
+{"stage":"7-5","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":141,"lives":3,"rescues":0,"wall":1087}
+{"stage":"7-5","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":155,"lives":3,"rescues":0,"wall":984}
+{"stage":"7-5","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":118,"lives":0,"rescues":0,"wall":1173}
+{"stage":"7-5","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":132,"lives":0,"rescues":0,"wall":1027}
+{"stage":"7-5","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":375,"lives":11,"rescues":0,"wall":2366}
+{"stage":"7-5","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":360,"lives":7,"rescues":0,"wall":1868}
+{"stage":"7-5","bot":"child","setting":"easy","seed":1,"leaf":378,"pass":false,"end":"sealed door","time":204,"lives":0,"rescues":0,"wall":1518}
+{"stage":"7-5","bot":"child","setting":"easy","seed":2,"leaf":328,"pass":false,"end":"sealed door","time":230,"lives":2,"rescues":0,"wall":1519}
+{"stage":"7-5","bot":"middle","setting":"normal","seed":1,"leaf":2,"pass":false,"end":"sealed door","time":168,"lives":3,"rescues":0,"wall":1347}
+{"stage":"7-5","bot":"middle","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":198,"lives":6,"rescues":0,"wall":1148}
+{"stage":"7-5","bot":"middle","setting":"easy","seed":1,"leaf":51,"pass":true,"end":"shrine","time":150,"lives":0,"rescues":0,"wall":1196}
+{"stage":"7-5","bot":"middle","setting":"easy","seed":2,"leaf":42,"pass":false,"end":"sealed door","time":158,"lives":0,"rescues":0,"wall":1076}
+{"stage":"7-5","bot":"expert","setting":"normal","seed":1,"leaf":204,"pass":false,"end":"sealed door","time":186,"lives":11,"rescues":0,"wall":1341}
+{"stage":"7-5","bot":"expert","setting":"normal","seed":2,"leaf":225,"pass":true,"end":"shrine","time":175,"lives":3,"rescues":0,"wall":1023}
+{"stage":"7-6","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":130,"lives":0,"rescues":0,"wall":1186}
+{"stage":"7-6","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":141,"lives":1,"rescues":0,"wall":1375}
+{"stage":"7-6","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":132,"lives":0,"rescues":0,"wall":1253}
+{"stage":"7-6","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":129,"lives":0,"rescues":0,"wall":958}
+{"stage":"7-6","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":129,"lives":0,"rescues":0,"wall":1026}
+{"stage":"7-6","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":127,"lives":0,"rescues":0,"wall":957}
+{"stage":"7-6","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":127,"lives":0,"rescues":0,"wall":1205}
+{"stage":"7-6","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":128,"lives":0,"rescues":0,"wall":1031}
+{"stage":"7-6","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":459,"lives":6,"rescues":0,"wall":3321}
+{"stage":"7-6","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":443,"lives":4,"rescues":0,"wall":2778}
+{"stage":"7-6","bot":"child","setting":"easy","seed":1,"leaf":278,"pass":true,"end":"shrine","time":251,"lives":1,"rescues":0,"wall":2036}
+{"stage":"7-6","bot":"child","setting":"easy","seed":2,"leaf":266,"pass":true,"end":"shrine","time":240,"lives":0,"rescues":0,"wall":1506}
+{"stage":"7-6","bot":"middle","setting":"normal","seed":1,"leaf":2,"pass":true,"end":"shrine","time":201,"lives":2,"rescues":0,"wall":1609}
+{"stage":"7-6","bot":"middle","setting":"normal","seed":2,"leaf":8,"pass":true,"end":"shrine","time":289,"lives":8,"rescues":0,"wall":1785}
+{"stage":"7-6","bot":"middle","setting":"easy","seed":1,"leaf":52,"pass":true,"end":"shrine","time":166,"lives":0,"rescues":0,"wall":1595}
+{"stage":"7-6","bot":"middle","setting":"easy","seed":2,"leaf":63,"pass":true,"end":"shrine","time":159,"lives":1,"rescues":0,"wall":1183}
+{"stage":"7-6","bot":"expert","setting":"normal","seed":1,"leaf":138,"pass":true,"end":"shrine","time":186,"lives":2,"rescues":0,"wall":1563}
+{"stage":"7-6","bot":"expert","setting":"normal","seed":2,"leaf":153,"pass":true,"end":"shrine","time":172,"lives":2,"rescues":0,"wall":1122}
+{"stage":"7-7","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":182,"lives":3,"rescues":0,"wall":1335}
+{"stage":"7-7","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":164,"lives":1,"rescues":0,"wall":1073}
+{"stage":"7-7","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":150,"lives":0,"rescues":0,"wall":1049}
+{"stage":"7-7","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":156,"lives":0,"rescues":0,"wall":1162}
+{"stage":"7-7","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":150,"lives":0,"rescues":0,"wall":1109}
+{"stage":"7-7","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":153,"lives":0,"rescues":0,"wall":1034}
+{"stage":"7-7","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":148,"lives":0,"rescues":0,"wall":1082}
+{"stage":"7-7","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":153,"lives":0,"rescues":0,"wall":1107}
+{"stage":"7-7","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":475,"lives":7,"rescues":0,"wall":3005}
+{"stage":"7-7","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":547,"lives":13,"rescues":0,"wall":3380}
+{"stage":"7-7","bot":"child","setting":"easy","seed":1,"leaf":416,"pass":true,"end":"shrine","time":289,"lives":2,"rescues":0,"wall":2054}
+{"stage":"7-7","bot":"child","setting":"easy","seed":2,"leaf":517,"pass":true,"end":"shrine","time":317,"lives":3,"rescues":0,"wall":2143}
+{"stage":"7-7","bot":"middle","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":262,"lives":5,"rescues":0,"wall":2202}
+{"stage":"7-7","bot":"middle","setting":"normal","seed":2,"leaf":7,"pass":true,"end":"shrine","time":239,"lives":5,"rescues":0,"wall":1814}
+{"stage":"7-7","bot":"middle","setting":"easy","seed":1,"leaf":37,"pass":true,"end":"shrine","time":181,"lives":0,"rescues":0,"wall":1596}
+{"stage":"7-7","bot":"middle","setting":"easy","seed":2,"leaf":63,"pass":true,"end":"shrine","time":188,"lives":0,"rescues":0,"wall":1733}
+{"stage":"7-7","bot":"expert","setting":"normal","seed":1,"leaf":335,"pass":true,"end":"shrine","time":217,"lives":4,"rescues":0,"wall":1577}
+{"stage":"7-7","bot":"expert","setting":"normal","seed":2,"leaf":277,"pass":true,"end":"shrine","time":243,"lives":7,"rescues":0,"wall":1776}
+{"stage":"7-8","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":590,"lives":2,"rescues":19,"wall":2323}
+{"stage":"7-8","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":255,"lives":1,"rescues":6,"wall":1094}
+{"stage":"7-8","bot":"kid","setting":"easy","seed":1,"leaf":1,"pass":false,"end":"shrine","time":453,"lives":1,"rescues":13,"wall":2303}
+{"stage":"7-8","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":341,"lives":0,"rescues":7,"wall":1503}
+{"stage":"7-8","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":545,"lives":2,"rescues":16,"wall":2136}
+{"stage":"7-8","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"stranded","time":294,"lives":1,"rescues":8,"wall":1621}
+{"stage":"7-8","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":334,"lives":0,"rescues":10,"wall":1584}
+{"stage":"7-8","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"stranded","time":270,"lives":0,"rescues":7,"wall":1150}
+{"stage":"7-8","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":1032,"lives":3,"rescues":14,"wall":3784}
+{"stage":"7-8","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":2,"rescues":21,"wall":4503}
+{"stage":"7-8","bot":"child","setting":"easy","seed":1,"leaf":1638,"pass":false,"end":"time","time":1200,"lives":1,"rescues":13,"wall":4378}
+{"stage":"7-8","bot":"child","setting":"easy","seed":2,"leaf":2180,"pass":false,"end":"time","time":1200,"lives":2,"rescues":18,"wall":4637}
+{"stage":"7-8","bot":"middle","setting":"normal","seed":1,"leaf":8,"pass":false,"end":"shrine","time":462,"lives":1,"rescues":3,"wall":1807}
+{"stage":"7-8","bot":"middle","setting":"normal","seed":2,"leaf":21,"pass":false,"end":"shrine","time":496,"lives":1,"rescues":5,"wall":2027}
+{"stage":"7-8","bot":"middle","setting":"easy","seed":1,"leaf":126,"pass":true,"end":"shrine","time":309,"lives":0,"rescues":0,"wall":1291}
+{"stage":"7-8","bot":"middle","setting":"easy","seed":2,"leaf":133,"pass":true,"end":"shrine","time":309,"lives":0,"rescues":0,"wall":1274}
+{"stage":"7-8","bot":"expert","setting":"normal","seed":1,"leaf":1533,"pass":false,"end":"time","time":1200,"lives":1,"rescues":7,"wall":4225}
+{"stage":"7-8","bot":"expert","setting":"normal","seed":2,"leaf":1081,"pass":false,"end":"shrine","time":783,"lives":4,"rescues":7,"wall":2758}
+{"stage":"7-9","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":165,"lives":2,"rescues":0,"wall":1106}
+{"stage":"7-9","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":178,"lives":7,"rescues":1,"wall":2001}
+{"stage":"7-9","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":139,"lives":0,"rescues":0,"wall":962}
+{"stage":"7-9","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":173,"lives":0,"rescues":1,"wall":1737}
+{"stage":"7-9","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":158,"lives":2,"rescues":0,"wall":1006}
+{"stage":"7-9","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":210,"lives":8,"rescues":1,"wall":1472}
+{"stage":"7-9","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":137,"lives":0,"rescues":0,"wall":865}
+{"stage":"7-9","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":163,"lives":0,"rescues":0,"wall":1453}
+{"stage":"7-9","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":340,"lives":5,"rescues":0,"wall":2043}
+{"stage":"7-9","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":378,"lives":7,"rescues":0,"wall":2823}
+{"stage":"7-9","bot":"child","setting":"easy","seed":1,"leaf":432,"pass":false,"end":"sealed door","time":196,"lives":0,"rescues":0,"wall":1224}
+{"stage":"7-9","bot":"child","setting":"easy","seed":2,"leaf":398,"pass":false,"end":"sealed door","time":277,"lives":0,"rescues":1,"wall":2421}
+{"stage":"7-9","bot":"middle","setting":"normal","seed":1,"leaf":6,"pass":false,"end":"sealed door","time":217,"lives":4,"rescues":0,"wall":1474}
+{"stage":"7-9","bot":"middle","setting":"normal","seed":2,"leaf":4,"pass":false,"end":"sealed door","time":236,"lives":7,"rescues":0,"wall":1671}
+{"stage":"7-9","bot":"middle","setting":"easy","seed":1,"leaf":49,"pass":true,"end":"shrine","time":154,"lives":0,"rescues":0,"wall":1069}
+{"stage":"7-9","bot":"middle","setting":"easy","seed":2,"leaf":58,"pass":false,"end":"sealed door","time":190,"lives":0,"rescues":0,"wall":1594}
+{"stage":"7-9","bot":"expert","setting":"normal","seed":1,"leaf":148,"pass":false,"end":"sealed door","time":161,"lives":1,"rescues":0,"wall":970}
+{"stage":"7-9","bot":"expert","setting":"normal","seed":2,"leaf":261,"pass":false,"end":"sealed door","time":213,"lives":5,"rescues":0,"wall":1396}
+{"stage":"8-7","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":403,"lives":3,"rescues":9,"wall":1766}
+{"stage":"8-7","bot":"kid","setting":"normal","seed":2,"leaf":2,"pass":false,"end":"shrine","time":437,"lives":3,"rescues":17,"wall":1965}
+{"stage":"8-7","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":238,"lives":0,"rescues":5,"wall":1050}
+{"stage":"8-7","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":361,"lives":1,"rescues":7,"wall":1595}
+{"stage":"8-7","bot":"adult","setting":"normal","seed":1,"leaf":1,"pass":false,"end":"shrine","time":297,"lives":2,"rescues":7,"wall":1210}
+{"stage":"8-7","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":342,"lives":1,"rescues":12,"wall":1423}
+{"stage":"8-7","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":181,"lives":0,"rescues":1,"wall":843}
+{"stage":"8-7","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":292,"lives":0,"rescues":7,"wall":1247}
+{"stage":"8-7","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":3,"rescues":16,"wall":4813}
+{"stage":"8-7","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":5,"rescues":14,"wall":5136}
+{"stage":"8-7","bot":"child","setting":"easy","seed":1,"leaf":2655,"pass":false,"end":"time","time":1200,"lives":0,"rescues":17,"wall":4928}
+{"stage":"8-7","bot":"child","setting":"easy","seed":2,"leaf":1802,"pass":false,"end":"shrine","time":814,"lives":2,"rescues":12,"wall":3430}
+{"stage":"8-7","bot":"middle","setting":"normal","seed":1,"leaf":60,"pass":false,"end":"time","time":1200,"lives":1,"rescues":17,"wall":4797}
+{"stage":"8-7","bot":"middle","setting":"normal","seed":2,"leaf":23,"pass":false,"end":"shrine","time":809,"lives":6,"rescues":3,"wall":3718}
+{"stage":"8-7","bot":"middle","setting":"easy","seed":1,"leaf":488,"pass":false,"end":"shrine","time":1052,"lives":1,"rescues":5,"wall":4140}
+{"stage":"8-7","bot":"middle","setting":"easy","seed":2,"leaf":195,"pass":false,"end":"shrine","time":384,"lives":1,"rescues":5,"wall":1511}
+{"stage":"8-7","bot":"expert","setting":"normal","seed":1,"leaf":766,"pass":false,"end":"shrine","time":454,"lives":1,"rescues":6,"wall":1847}
+{"stage":"8-7","bot":"expert","setting":"normal","seed":2,"leaf":929,"pass":false,"end":"shrine","time":597,"lives":4,"rescues":6,"wall":2354}
+{"stage":"8-8","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":150,"lives":2,"rescues":0,"wall":1163}
+{"stage":"8-8","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":167,"lives":3,"rescues":0,"wall":1136}
+{"stage":"8-8","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":130,"lives":0,"rescues":0,"wall":872}
+{"stage":"8-8","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":142,"lives":0,"rescues":0,"wall":901}
+{"stage":"8-8","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":123,"lives":0,"rescues":0,"wall":891}
+{"stage":"8-8","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":144,"lives":1,"rescues":0,"wall":962}
+{"stage":"8-8","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":true,"end":"shrine","time":123,"lives":0,"rescues":0,"wall":850}
+{"stage":"8-8","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":137,"lives":0,"rescues":0,"wall":859}
+{"stage":"8-8","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":418,"lives":7,"rescues":0,"wall":2511}
+{"stage":"8-8","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":379,"lives":6,"rescues":0,"wall":2314}
+{"stage":"8-8","bot":"child","setting":"easy","seed":1,"leaf":414,"pass":false,"end":"sealed door","time":221,"lives":0,"rescues":0,"wall":1461}
+{"stage":"8-8","bot":"child","setting":"easy","seed":2,"leaf":258,"pass":false,"end":"sealed door","time":223,"lives":0,"rescues":0,"wall":1408}
+{"stage":"8-8","bot":"middle","setting":"normal","seed":1,"leaf":2,"pass":false,"end":"sealed door","time":184,"lives":1,"rescues":0,"wall":1457}
+{"stage":"8-8","bot":"middle","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"sealed door","time":213,"lives":3,"rescues":0,"wall":1393}
+{"stage":"8-8","bot":"middle","setting":"easy","seed":1,"leaf":54,"pass":false,"end":"sealed door","time":167,"lives":0,"rescues":0,"wall":1124}
+{"stage":"8-8","bot":"middle","setting":"easy","seed":2,"leaf":41,"pass":true,"end":"shrine","time":147,"lives":0,"rescues":0,"wall":894}
+{"stage":"8-8","bot":"expert","setting":"normal","seed":1,"leaf":217,"pass":false,"end":"sealed door","time":178,"lives":6,"rescues":0,"wall":1135}
+{"stage":"8-8","bot":"expert","setting":"normal","seed":2,"leaf":170,"pass":false,"end":"sealed door","time":168,"lives":1,"rescues":0,"wall":1060}
+{"stage":"8-9","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":209,"lives":4,"rescues":0,"wall":1602}
+{"stage":"8-9","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":353,"lives":20,"rescues":12,"wall":3739}
+{"stage":"8-9","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":171,"lives":0,"rescues":0,"wall":1501}
+{"stage":"8-9","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":241,"lives":0,"rescues":0,"wall":3505}
+{"stage":"8-9","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":183,"lives":2,"rescues":0,"wall":1584}
+{"stage":"8-9","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":336,"lives":16,"rescues":13,"wall":3387}
+{"stage":"8-9","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":171,"lives":0,"rescues":0,"wall":1434}
+{"stage":"8-9","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":228,"lives":0,"rescues":0,"wall":2895}
+{"stage":"8-9","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":392,"lives":3,"rescues":0,"wall":2980}
+{"stage":"8-9","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":48,"rescues":11,"wall":10109}
+{"stage":"8-9","bot":"child","setting":"easy","seed":1,"leaf":398,"pass":false,"end":"sealed door","time":314,"lives":3,"rescues":0,"wall":2307}
+{"stage":"8-9","bot":"child","setting":"easy","seed":2,"leaf":677,"pass":false,"end":"sealed door","time":347,"lives":0,"rescues":0,"wall":4029}
+{"stage":"8-9","bot":"middle","setting":"normal","seed":1,"leaf":1,"pass":false,"end":"sealed door","time":272,"lives":4,"rescues":0,"wall":2264}
+{"stage":"8-9","bot":"middle","setting":"normal","seed":2,"leaf":28,"pass":false,"end":"sealed door","time":666,"lives":28,"rescues":8,"wall":6182}
+{"stage":"8-9","bot":"middle","setting":"easy","seed":1,"leaf":56,"pass":false,"end":"sealed door","time":204,"lives":0,"rescues":0,"wall":1773}
+{"stage":"8-9","bot":"middle","setting":"easy","seed":2,"leaf":152,"pass":false,"end":"sealed door","time":248,"lives":0,"rescues":0,"wall":3098}
+{"stage":"8-9","bot":"expert","setting":"normal","seed":1,"leaf":233,"pass":false,"end":"sealed door","time":193,"lives":1,"rescues":0,"wall":1573}
+{"stage":"8-9","bot":"expert","setting":"normal","seed":2,"leaf":766,"pass":false,"end":"sealed door","time":518,"lives":20,"rescues":0,"wall":5055}
+{"stage":"9-1","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":194,"lives":7,"rescues":5,"wall":1201}
+{"stage":"9-1","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":160,"lives":9,"rescues":3,"wall":1038}
+{"stage":"9-1","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":202,"lives":11,"rescues":6,"wall":1151}
+{"stage":"9-1","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":147,"lives":5,"rescues":2,"wall":816}
+{"stage":"9-1","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":184,"lives":9,"rescues":5,"wall":1014}
+{"stage":"9-1","bot":"adult","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"shrine","time":150,"lives":4,"rescues":2,"wall":846}
+{"stage":"9-1","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":203,"lives":10,"rescues":6,"wall":1180}
+{"stage":"9-1","bot":"adult","setting":"easy","seed":2,"leaf":1,"pass":false,"end":"shrine","time":143,"lives":6,"rescues":3,"wall":787}
+{"stage":"9-1","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":351,"lives":11,"rescues":0,"wall":2039}
+{"stage":"9-1","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":454,"lives":21,"rescues":1,"wall":2746}
+{"stage":"9-1","bot":"child","setting":"easy","seed":1,"leaf":247,"pass":true,"end":"shrine","time":242,"lives":9,"rescues":0,"wall":1366}
+{"stage":"9-1","bot":"child","setting":"easy","seed":2,"leaf":181,"pass":true,"end":"shrine","time":248,"lives":3,"rescues":0,"wall":1339}
+{"stage":"9-1","bot":"middle","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":191,"lives":4,"rescues":0,"wall":1115}
+{"stage":"9-1","bot":"middle","setting":"normal","seed":2,"leaf":1,"pass":true,"end":"shrine","time":167,"lives":2,"rescues":0,"wall":1107}
+{"stage":"9-1","bot":"middle","setting":"easy","seed":1,"leaf":51,"pass":true,"end":"shrine","time":197,"lives":10,"rescues":0,"wall":1257}
+{"stage":"9-1","bot":"middle","setting":"easy","seed":2,"leaf":32,"pass":false,"end":"shrine","time":176,"lives":9,"rescues":1,"wall":1007}
+{"stage":"9-1","bot":"expert","setting":"normal","seed":1,"leaf":167,"pass":false,"end":"shrine","time":172,"lives":9,"rescues":1,"wall":939}
+{"stage":"9-1","bot":"expert","setting":"normal","seed":2,"leaf":79,"pass":true,"end":"shrine","time":175,"lives":5,"rescues":0,"wall":1034}
+{"stage":"9-2","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":410,"lives":2,"rescues":14,"wall":1886}
+{"stage":"9-2","bot":"kid","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"shrine","time":594,"lives":3,"rescues":20,"wall":2549}
+{"stage":"9-2","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":299,"lives":1,"rescues":8,"wall":1385}
+{"stage":"9-2","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":488,"lives":1,"rescues":16,"wall":2253}
+{"stage":"9-2","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":326,"lives":1,"rescues":10,"wall":1447}
+{"stage":"9-2","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":293,"lives":3,"rescues":8,"wall":1386}
+{"stage":"9-2","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":363,"lives":0,"rescues":7,"wall":1758}
+{"stage":"9-2","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":409,"lives":1,"rescues":10,"wall":1898}
+{"stage":"9-2","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":5,"rescues":17,"wall":4628}
+{"stage":"9-2","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":0,"rescues":15,"wall":5425}
+{"stage":"9-2","bot":"child","setting":"easy","seed":1,"leaf":964,"pass":false,"end":"shrine","time":814,"lives":2,"rescues":9,"wall":3812}
+{"stage":"9-2","bot":"child","setting":"easy","seed":2,"leaf":1624,"pass":false,"end":"shrine","time":830,"lives":1,"rescues":6,"wall":3440}
+{"stage":"9-2","bot":"middle","setting":"normal","seed":1,"leaf":8,"pass":false,"end":"shrine","time":320,"lives":0,"rescues":3,"wall":1320}
+{"stage":"9-2","bot":"middle","setting":"normal","seed":2,"leaf":20,"pass":false,"end":"shrine","time":789,"lives":6,"rescues":5,"wall":4412}
+{"stage":"9-2","bot":"middle","setting":"easy","seed":1,"leaf":131,"pass":false,"end":"shrine","time":522,"lives":0,"rescues":2,"wall":2230}
+{"stage":"9-2","bot":"middle","setting":"easy","seed":2,"leaf":280,"pass":false,"end":"shrine","time":625,"lives":2,"rescues":2,"wall":2845}
+{"stage":"9-2","bot":"expert","setting":"normal","seed":1,"leaf":702,"pass":false,"end":"shrine","time":783,"lives":1,"rescues":11,"wall":3014}
+{"stage":"9-2","bot":"expert","setting":"normal","seed":2,"leaf":914,"pass":false,"end":"shrine","time":624,"lives":3,"rescues":4,"wall":3057}
+{"stage":"9-3","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":127,"lives":4,"rescues":1,"wall":902}
+{"stage":"9-3","bot":"kid","setting":"normal","seed":2,"leaf":1,"pass":true,"end":"shrine","time":147,"lives":8,"rescues":0,"wall":824}
+{"stage":"9-3","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":159,"lives":5,"rescues":3,"wall":901}
+{"stage":"9-3","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":115,"lives":1,"rescues":0,"wall":671}
+{"stage":"9-3","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":176,"lives":10,"rescues":2,"wall":1006}
+{"stage":"9-3","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":123,"lives":3,"rescues":0,"wall":673}
+{"stage":"9-3","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":155,"lives":5,"rescues":3,"wall":1084}
+{"stage":"9-3","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":129,"lives":2,"rescues":0,"wall":731}
+{"stage":"9-3","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":344,"lives":12,"rescues":0,"wall":1898}
+{"stage":"9-3","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":363,"lives":13,"rescues":0,"wall":1901}
+{"stage":"9-3","bot":"child","setting":"easy","seed":1,"leaf":427,"pass":true,"end":"shrine","time":257,"lives":7,"rescues":0,"wall":1329}
+{"stage":"9-3","bot":"child","setting":"easy","seed":2,"leaf":164,"pass":true,"end":"shrine","time":223,"lives":3,"rescues":0,"wall":1583}
+{"stage":"9-3","bot":"middle","setting":"normal","seed":1,"leaf":1,"pass":true,"end":"shrine","time":185,"lives":9,"rescues":0,"wall":1109}
+{"stage":"9-3","bot":"middle","setting":"normal","seed":2,"leaf":4,"pass":true,"end":"shrine","time":172,"lives":4,"rescues":0,"wall":858}
+{"stage":"9-3","bot":"middle","setting":"easy","seed":1,"leaf":61,"pass":true,"end":"shrine","time":162,"lives":3,"rescues":0,"wall":822}
+{"stage":"9-3","bot":"middle","setting":"easy","seed":2,"leaf":30,"pass":true,"end":"shrine","time":151,"lives":1,"rescues":0,"wall":1030}
+{"stage":"9-3","bot":"expert","setting":"normal","seed":1,"leaf":80,"pass":true,"end":"shrine","time":144,"lives":3,"rescues":0,"wall":998}
+{"stage":"9-3","bot":"expert","setting":"normal","seed":2,"leaf":137,"pass":true,"end":"shrine","time":139,"lives":1,"rescues":0,"wall":975}
+{"stage":"9-4","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":179,"lives":0,"rescues":3,"wall":1248}
+{"stage":"9-4","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":138,"lives":5,"rescues":0,"wall":872}
+{"stage":"9-4","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":202,"lives":5,"rescues":5,"wall":1326}
+{"stage":"9-4","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":123,"lives":0,"rescues":0,"wall":864}
+{"stage":"9-4","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":179,"lives":1,"rescues":3,"wall":1366}
+{"stage":"9-4","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":129,"lives":1,"rescues":0,"wall":710}
+{"stage":"9-4","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":181,"lives":1,"rescues":3,"wall":1220}
+{"stage":"9-4","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":true,"end":"shrine","time":123,"lives":0,"rescues":0,"wall":800}
+{"stage":"9-4","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":323,"lives":4,"rescues":0,"wall":1895}
+{"stage":"9-4","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":368,"lives":6,"rescues":0,"wall":2252}
+{"stage":"9-4","bot":"child","setting":"easy","seed":1,"leaf":310,"pass":true,"end":"shrine","time":267,"lives":4,"rescues":0,"wall":1944}
+{"stage":"9-4","bot":"child","setting":"easy","seed":2,"leaf":188,"pass":true,"end":"shrine","time":246,"lives":0,"rescues":0,"wall":1647}
+{"stage":"9-4","bot":"middle","setting":"normal","seed":1,"leaf":7,"pass":true,"end":"shrine","time":225,"lives":16,"rescues":0,"wall":2106}
+{"stage":"9-4","bot":"middle","setting":"normal","seed":2,"leaf":8,"pass":true,"end":"shrine","time":191,"lives":2,"rescues":0,"wall":1245}
+{"stage":"9-4","bot":"middle","setting":"easy","seed":1,"leaf":70,"pass":true,"end":"shrine","time":192,"lives":8,"rescues":0,"wall":1266}
+{"stage":"9-4","bot":"middle","setting":"easy","seed":2,"leaf":38,"pass":true,"end":"shrine","time":161,"lives":2,"rescues":0,"wall":1098}
+{"stage":"9-4","bot":"expert","setting":"normal","seed":1,"leaf":137,"pass":true,"end":"shrine","time":160,"lives":1,"rescues":0,"wall":1048}
+{"stage":"9-4","bot":"expert","setting":"normal","seed":2,"leaf":78,"pass":true,"end":"shrine","time":155,"lives":2,"rescues":0,"wall":1033}
+{"stage":"9-5","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":130,"lives":7,"rescues":1,"wall":797}
+{"stage":"9-5","bot":"kid","setting":"normal","seed":2,"leaf":2,"pass":false,"end":"shrine","time":136,"lives":7,"rescues":3,"wall":902}
+{"stage":"9-5","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":108,"lives":3,"rescues":1,"wall":656}
+{"stage":"9-5","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":127,"lives":3,"rescues":2,"wall":745}
+{"stage":"9-5","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":133,"lives":12,"rescues":3,"wall":834}
+{"stage":"9-5","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":130,"lives":6,"rescues":3,"wall":808}
+{"stage":"9-5","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":129,"lives":11,"rescues":3,"wall":706}
+{"stage":"9-5","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":144,"lives":3,"rescues":2,"wall":863}
+{"stage":"9-5","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":289,"lives":2,"rescues":0,"wall":1726}
+{"stage":"9-5","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":365,"lives":12,"rescues":1,"wall":2002}
+{"stage":"9-5","bot":"child","setting":"easy","seed":1,"leaf":257,"pass":true,"end":"shrine","time":202,"lives":0,"rescues":0,"wall":1045}
+{"stage":"9-5","bot":"child","setting":"easy","seed":2,"leaf":92,"pass":true,"end":"shrine","time":207,"lives":1,"rescues":0,"wall":1215}
+{"stage":"9-5","bot":"middle","setting":"normal","seed":1,"leaf":4,"pass":true,"end":"shrine","time":164,"lives":5,"rescues":0,"wall":897}
+{"stage":"9-5","bot":"middle","setting":"normal","seed":2,"leaf":3,"pass":true,"end":"shrine","time":155,"lives":5,"rescues":0,"wall":893}
+{"stage":"9-5","bot":"middle","setting":"easy","seed":1,"leaf":13,"pass":false,"end":"shrine","time":170,"lives":17,"rescues":2,"wall":938}
+{"stage":"9-5","bot":"middle","setting":"easy","seed":2,"leaf":30,"pass":true,"end":"shrine","time":137,"lives":1,"rescues":0,"wall":901}
+{"stage":"9-5","bot":"expert","setting":"normal","seed":1,"leaf":158,"pass":true,"end":"shrine","time":142,"lives":6,"rescues":0,"wall":837}
+{"stage":"9-5","bot":"expert","setting":"normal","seed":2,"leaf":94,"pass":true,"end":"shrine","time":124,"lives":1,"rescues":0,"wall":736}
+{"stage":"9-6","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":113,"lives":2,"rescues":0,"wall":751}
+{"stage":"9-6","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":166,"lives":4,"rescues":2,"wall":1061}
+{"stage":"9-6","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":107,"lives":0,"rescues":0,"wall":654}
+{"stage":"9-6","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":143,"lives":0,"rescues":2,"wall":821}
+{"stage":"9-6","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":117,"lives":1,"rescues":0,"wall":804}
+{"stage":"9-6","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":153,"lives":2,"rescues":2,"wall":882}
+{"stage":"9-6","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":108,"lives":0,"rescues":0,"wall":648}
+{"stage":"9-6","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":148,"lives":2,"rescues":2,"wall":805}
+{"stage":"9-6","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":367,"lives":9,"rescues":0,"wall":2338}
+{"stage":"9-6","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":361,"lives":11,"rescues":1,"wall":2097}
+{"stage":"9-6","bot":"child","setting":"easy","seed":1,"leaf":157,"pass":false,"end":"sealed door","time":210,"lives":3,"rescues":0,"wall":1450}
+{"stage":"9-6","bot":"child","setting":"easy","seed":2,"leaf":170,"pass":false,"end":"sealed door","time":181,"lives":1,"rescues":0,"wall":1020}
+{"stage":"9-6","bot":"middle","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":165,"lives":2,"rescues":0,"wall":1014}
+{"stage":"9-6","bot":"middle","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":152,"lives":2,"rescues":0,"wall":1656}
+{"stage":"9-6","bot":"middle","setting":"easy","seed":1,"leaf":25,"pass":false,"end":"sealed door","time":136,"lives":2,"rescues":0,"wall":1214}
+{"stage":"9-6","bot":"middle","setting":"easy","seed":2,"leaf":14,"pass":true,"end":"shrine","time":138,"lives":1,"rescues":0,"wall":902}
+{"stage":"9-6","bot":"expert","setting":"normal","seed":1,"leaf":117,"pass":false,"end":"sealed door","time":142,"lives":1,"rescues":0,"wall":1204}
+{"stage":"9-6","bot":"expert","setting":"normal","seed":2,"leaf":48,"pass":false,"end":"sealed door","time":130,"lives":0,"rescues":0,"wall":771}
+{"stage":"9-7","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":645,"lives":4,"rescues":23,"wall":3095}
+{"stage":"9-7","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":359,"lives":4,"rescues":11,"wall":1797}
+{"stage":"9-7","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":330,"lives":0,"rescues":5,"wall":1869}
+{"stage":"9-7","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":172,"lives":0,"rescues":5,"wall":932}
+{"stage":"9-7","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":330,"lives":2,"rescues":11,"wall":1481}
+{"stage":"9-7","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":199,"lives":1,"rescues":3,"wall":1113}
+{"stage":"9-7","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":191,"lives":0,"rescues":3,"wall":1038}
+{"stage":"9-7","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":188,"lives":0,"rescues":1,"wall":1128}
+{"stage":"9-7","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"time","time":1200,"lives":2,"rescues":18,"wall":6651}
+{"stage":"9-7","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":7,"rescues":20,"wall":5080}
+{"stage":"9-7","bot":"child","setting":"easy","seed":1,"leaf":2325,"pass":false,"end":"time","time":1200,"lives":1,"rescues":23,"wall":5470}
+{"stage":"9-7","bot":"child","setting":"easy","seed":2,"leaf":1239,"pass":false,"end":"shrine","time":819,"lives":8,"rescues":9,"wall":3125}
+{"stage":"9-7","bot":"middle","setting":"normal","seed":1,"leaf":36,"pass":false,"end":"shrine","time":693,"lives":3,"rescues":9,"wall":2800}
+{"stage":"9-7","bot":"middle","setting":"normal","seed":2,"leaf":17,"pass":false,"end":"shrine","time":681,"lives":7,"rescues":6,"wall":2835}
+{"stage":"9-7","bot":"middle","setting":"easy","seed":1,"leaf":120,"pass":false,"end":"shrine","time":247,"lives":0,"rescues":1,"wall":1179}
+{"stage":"9-7","bot":"middle","setting":"easy","seed":2,"leaf":216,"pass":false,"end":"shrine","time":526,"lives":1,"rescues":6,"wall":2033}
+{"stage":"9-7","bot":"expert","setting":"normal","seed":1,"leaf":1003,"pass":false,"end":"shrine","time":673,"lives":1,"rescues":12,"wall":2942}
+{"stage":"9-7","bot":"expert","setting":"normal","seed":2,"leaf":676,"pass":false,"end":"shrine","time":503,"lives":6,"rescues":7,"wall":2316}
+{"stage":"9-8","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":194,"lives":4,"rescues":3,"wall":1249}
+{"stage":"9-8","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":210,"lives":0,"rescues":3,"wall":1399}
+{"stage":"9-8","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":191,"lives":3,"rescues":3,"wall":1537}
+{"stage":"9-8","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":191,"lives":0,"rescues":3,"wall":1601}
+{"stage":"9-8","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":175,"lives":4,"rescues":3,"wall":1299}
+{"stage":"9-8","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":210,"lives":0,"rescues":2,"wall":1299}
+{"stage":"9-8","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":169,"lives":3,"rescues":3,"wall":934}
+{"stage":"9-8","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":228,"lives":0,"rescues":3,"wall":1391}
+{"stage":"9-8","bot":"child","setting":"normal","seed":1,"leaf":6,"pass":true,"end":"shrine","time":292,"lives":2,"rescues":0,"wall":2101}
+{"stage":"9-8","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":367,"lives":3,"rescues":0,"wall":2338}
+{"stage":"9-8","bot":"child","setting":"easy","seed":1,"leaf":200,"pass":true,"end":"shrine","time":229,"lives":0,"rescues":0,"wall":1475}
+{"stage":"9-8","bot":"child","setting":"easy","seed":2,"leaf":72,"pass":true,"end":"shrine","time":217,"lives":0,"rescues":0,"wall":1334}
+{"stage":"9-8","bot":"middle","setting":"normal","seed":1,"leaf":5,"pass":true,"end":"shrine","time":161,"lives":1,"rescues":0,"wall":1026}
+{"stage":"9-8","bot":"middle","setting":"normal","seed":2,"leaf":6,"pass":true,"end":"shrine","time":172,"lives":1,"rescues":0,"wall":1419}
+{"stage":"9-8","bot":"middle","setting":"easy","seed":1,"leaf":11,"pass":true,"end":"shrine","time":155,"lives":2,"rescues":0,"wall":1323}
+{"stage":"9-8","bot":"middle","setting":"easy","seed":2,"leaf":37,"pass":true,"end":"shrine","time":153,"lives":0,"rescues":0,"wall":1080}
+{"stage":"9-8","bot":"expert","setting":"normal","seed":1,"leaf":83,"pass":true,"end":"shrine","time":131,"lives":0,"rescues":0,"wall":807}
+{"stage":"9-8","bot":"expert","setting":"normal","seed":2,"leaf":68,"pass":true,"end":"shrine","time":140,"lives":0,"rescues":0,"wall":862}
+{"stage":"9-9","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":130,"lives":2,"rescues":0,"wall":930}
+{"stage":"9-9","bot":"kid","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"sealed door","time":182,"lives":9,"rescues":2,"wall":1638}
+{"stage":"9-9","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":115,"lives":0,"rescues":0,"wall":734}
+{"stage":"9-9","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":144,"lives":3,"rescues":1,"wall":1244}
+{"stage":"9-9","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":128,"lives":2,"rescues":0,"wall":844}
+{"stage":"9-9","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":165,"lives":4,"rescues":1,"wall":1184}
+{"stage":"9-9","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":109,"lives":0,"rescues":0,"wall":608}
+{"stage":"9-9","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":145,"lives":3,"rescues":1,"wall":1056}
+{"stage":"9-9","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"sealed door","time":371,"lives":6,"rescues":0,"wall":2199}
+{"stage":"9-9","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"sealed door","time":543,"lives":22,"rescues":1,"wall":3915}
+{"stage":"9-9","bot":"child","setting":"easy","seed":1,"leaf":161,"pass":false,"end":"sealed door","time":256,"lives":3,"rescues":0,"wall":1595}
+{"stage":"9-9","bot":"child","setting":"easy","seed":2,"leaf":212,"pass":false,"end":"sealed door","time":269,"lives":1,"rescues":0,"wall":1799}
+{"stage":"9-9","bot":"middle","setting":"normal","seed":1,"leaf":2,"pass":false,"end":"sealed door","time":176,"lives":3,"rescues":0,"wall":1451}
+{"stage":"9-9","bot":"middle","setting":"normal","seed":2,"leaf":7,"pass":false,"end":"sealed door","time":188,"lives":2,"rescues":0,"wall":1829}
+{"stage":"9-9","bot":"middle","setting":"easy","seed":1,"leaf":12,"pass":false,"end":"sealed door","time":152,"lives":2,"rescues":0,"wall":1100}
+{"stage":"9-9","bot":"middle","setting":"easy","seed":2,"leaf":42,"pass":false,"end":"sealed door","time":194,"lives":2,"rescues":0,"wall":1433}
+{"stage":"9-9","bot":"expert","setting":"normal","seed":1,"leaf":50,"pass":false,"end":"sealed door","time":144,"lives":1,"rescues":0,"wall":1020}
+{"stage":"9-9","bot":"expert","setting":"normal","seed":2,"leaf":112,"pass":false,"end":"sealed door","time":194,"lives":6,"rescues":0,"wall":1650}
+{"stage":"9-10","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":24,"lives":0,"rescues":1,"wall":40}
+{"stage":"9-10","bot":"kid","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"stranded","time":24,"lives":0,"rescues":1,"wall":36}
+{"stage":"9-10","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"stranded","time":24,"lives":0,"rescues":1,"wall":37}
+{"stage":"9-10","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"stranded","time":24,"lives":0,"rescues":1,"wall":34}
+{"stage":"9-10","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":23,"lives":0,"rescues":1,"wall":33}
+{"stage":"9-10","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"stranded","time":23,"lives":0,"rescues":1,"wall":30}
+{"stage":"9-10","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"stranded","time":24,"lives":0,"rescues":1,"wall":27}
+{"stage":"9-10","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"stranded","time":23,"lives":0,"rescues":1,"wall":27}
+{"stage":"9-10","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"stranded","time":120,"lives":5,"rescues":1,"wall":152}
+{"stage":"9-10","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"stranded","time":96,"lives":4,"rescues":1,"wall":115}
+{"stage":"9-10","bot":"child","setting":"easy","seed":1,"leaf":41,"pass":false,"end":"stranded","time":57,"lives":2,"rescues":1,"wall":67}
+{"stage":"9-10","bot":"child","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"stranded","time":66,"lives":3,"rescues":1,"wall":76}
+{"stage":"9-10","bot":"middle","setting":"normal","seed":1,"leaf":2,"pass":false,"end":"stranded","time":46,"lives":2,"rescues":1,"wall":56}
+{"stage":"9-10","bot":"middle","setting":"normal","seed":2,"leaf":3,"pass":false,"end":"stranded","time":43,"lives":2,"rescues":1,"wall":51}
+{"stage":"9-10","bot":"middle","setting":"easy","seed":1,"leaf":9,"pass":false,"end":"stranded","time":45,"lives":2,"rescues":1,"wall":52}
+{"stage":"9-10","bot":"middle","setting":"easy","seed":2,"leaf":3,"pass":false,"end":"stranded","time":35,"lives":1,"rescues":1,"wall":41}
+{"stage":"9-10","bot":"expert","setting":"normal","seed":1,"leaf":15,"pass":false,"end":"stranded","time":35,"lives":1,"rescues":1,"wall":48}
+{"stage":"9-10","bot":"expert","setting":"normal","seed":2,"leaf":8,"pass":false,"end":"stranded","time":27,"lives":0,"rescues":1,"wall":38}
+{"stage":"10-1","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":218,"lives":10,"rescues":2,"wall":1569}
+{"stage":"10-1","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":218,"lives":6,"rescues":6,"wall":1540}
+{"stage":"10-1","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":183,"lives":7,"rescues":1,"wall":1032}
+{"stage":"10-1","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":215,"lives":3,"rescues":5,"wall":1426}
+{"stage":"10-1","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":190,"lives":3,"rescues":2,"wall":1046}
+{"stage":"10-1","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":227,"lives":9,"rescues":6,"wall":1505}
+{"stage":"10-1","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":191,"lives":4,"rescues":2,"wall":1204}
+{"stage":"10-1","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":211,"lives":3,"rescues":5,"wall":1374}
+{"stage":"10-1","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":true,"end":"shrine","time":451,"lives":20,"rescues":0,"wall":2542}
+{"stage":"10-1","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":true,"end":"shrine","time":363,"lives":9,"rescues":0,"wall":2042}
+{"stage":"10-1","bot":"child","setting":"easy","seed":1,"leaf":449,"pass":true,"end":"shrine","time":298,"lives":11,"rescues":0,"wall":1685}
+{"stage":"10-1","bot":"child","setting":"easy","seed":2,"leaf":253,"pass":true,"end":"shrine","time":243,"lives":3,"rescues":0,"wall":1361}
+{"stage":"10-1","bot":"middle","setting":"normal","seed":1,"leaf":1,"pass":true,"end":"shrine","time":210,"lives":6,"rescues":0,"wall":1275}
+{"stage":"10-1","bot":"middle","setting":"normal","seed":2,"leaf":5,"pass":true,"end":"shrine","time":208,"lives":7,"rescues":0,"wall":1209}
+{"stage":"10-1","bot":"middle","setting":"easy","seed":1,"leaf":50,"pass":true,"end":"shrine","time":187,"lives":2,"rescues":0,"wall":1063}
+{"stage":"10-1","bot":"middle","setting":"easy","seed":2,"leaf":70,"pass":true,"end":"shrine","time":203,"lives":10,"rescues":0,"wall":1219}
+{"stage":"10-1","bot":"expert","setting":"normal","seed":1,"leaf":234,"pass":true,"end":"shrine","time":218,"lives":8,"rescues":0,"wall":1288}
+{"stage":"10-1","bot":"expert","setting":"normal","seed":2,"leaf":172,"pass":true,"end":"shrine","time":161,"lives":2,"rescues":0,"wall":971}
+{"stage":"10-2","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":377,"lives":1,"rescues":20,"wall":1577}
+{"stage":"10-2","bot":"kid","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":657,"lives":4,"rescues":19,"wall":2728}
+{"stage":"10-2","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":290,"lives":1,"rescues":3,"wall":1223}
+{"stage":"10-2","bot":"kid","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":398,"lives":1,"rescues":10,"wall":1802}
+{"stage":"10-2","bot":"adult","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":311,"lives":1,"rescues":9,"wall":1309}
+{"stage":"10-2","bot":"adult","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"shrine","time":365,"lives":5,"rescues":10,"wall":1596}
+{"stage":"10-2","bot":"adult","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":161,"lives":0,"rescues":3,"wall":706}
+{"stage":"10-2","bot":"adult","setting":"easy","seed":2,"leaf":0,"pass":false,"end":"shrine","time":270,"lives":2,"rescues":6,"wall":1213}
+{"stage":"10-2","bot":"child","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":869,"lives":2,"rescues":11,"wall":3563}
+{"stage":"10-2","bot":"child","setting":"normal","seed":2,"leaf":0,"pass":false,"end":"time","time":1200,"lives":1,"rescues":18,"wall":4667}
+{"stage":"10-2","bot":"child","setting":"easy","seed":1,"leaf":2682,"pass":false,"end":"shrine","time":1179,"lives":0,"rescues":20,"wall":4336}
+{"stage":"10-2","bot":"child","setting":"easy","seed":2,"leaf":2175,"pass":false,"end":"shrine","time":1177,"lives":4,"rescues":10,"wall":4470}
+{"stage":"10-2","bot":"middle","setting":"normal","seed":1,"leaf":43,"pass":false,"end":"time","time":1200,"lives":2,"rescues":14,"wall":4449}
+{"stage":"10-2","bot":"middle","setting":"normal","seed":2,"leaf":49,"pass":false,"end":"shrine","time":1086,"lives":3,"rescues":15,"wall":4287}
+{"stage":"10-2","bot":"middle","setting":"easy","seed":1,"leaf":237,"pass":false,"end":"shrine","time":492,"lives":0,"rescues":4,"wall":2070}
+{"stage":"10-2","bot":"middle","setting":"easy","seed":2,"leaf":297,"pass":false,"end":"shrine","time":541,"lives":1,"rescues":7,"wall":2158}
+{"stage":"10-2","bot":"expert","setting":"normal","seed":1,"leaf":656,"pass":false,"end":"shrine","time":439,"lives":0,"rescues":8,"wall":1726}
+{"stage":"10-2","bot":"expert","setting":"normal","seed":2,"leaf":898,"pass":false,"end":"shrine","time":668,"lives":7,"rescues":6,"wall":2581}
+EXIT 0
