@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:18 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:19 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -230,3 +230,6 @@ Briefs: reference/handoffs/briefs-1215/.
   w4Runtime.test.ts at 7275bc1c8 16/15/0, 1 todo; diff fdb709ba5..7275bc1c8 outside reference/ = w4Runtime.test.ts only; tip logs only).
   ENG-WIND DONE. DIRECT-42 GO 11:24 AM: the lead trial-merged 8a21a3b3f then 7275bc1c8 onto eae915094: clean, tsc 0 (CHECKED). Its
   steps: merges, castBots 4-2 1-40, kid N s9 trace, lines trace both shapes, the unit suite, stills once; hard stop 4:24 PM.
+- 11:19 AM ENG-WIND STOPPED (final REPORT 6605260d8). ENG-CAM39 job 21 plan RULED A (ROOM_UP: sideways, grounded, a shelf over him out of
+  a plain jump but within ~265 px: the view looks up so its top sits under the HUD; skyLook's pattern, no stretch) + a dwell so it
+  never bobs (measured), before/after stills for Matt before it lands, upright pinned byte for byte.
