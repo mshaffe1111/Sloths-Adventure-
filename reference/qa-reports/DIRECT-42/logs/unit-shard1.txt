@@ -228,3 +228,642 @@ ok 38 - 10-10: the phase-3 arena hazard is still there after a lost life
   duration_ms: 10.604075
   type: 'test'
   ...
+# Subtest: a hop does not move the camera: in the air it holds the ground height
+ok 39 - a hop does not move the camera: in the air it holds the ground height
+  ---
+  duration_ms: 0.825526
+  type: 'test'
+  ...
+# Subtest: landing on a higher ledge moves the camera up to it; a fall is followed down
+ok 40 - landing on a higher ledge moves the camera up to it; a fall is followed down
+  ---
+  duration_ms: 0.147456
+  type: 'test'
+  ...
+# Subtest: a high bounce is followed once he is well above the ground
+ok 41 - a high bounce is followed once he is well above the ground
+  ---
+  duration_ms: 0.063221
+  type: 'test'
+  ...
+# Subtest: on a swinging vine the camera keeps level with the bottom of the arc, whatever the swing is doing
+ok 42 - on a swinging vine the camera keeps level with the bottom of the arc, whatever the swing is doing
+  ---
+  duration_ms: 0.182882
+  type: 'test'
+  ...
+# Subtest: climbing and hanging follow him; a respawn far away moves the anchor at once
+ok 43 - climbing and hanging follow him; a respawn far away moves the anchor at once
+  ---
+  duration_ms: 0.08805
+  type: 'test'
+  ...
+# Subtest: turning round eases the look-ahead across instead of jumping it
+ok 44 - turning round eases the look-ahead across instead of jumping it
+  ---
+  duration_ms: 0.175638
+  type: 'test'
+  ...
+# Subtest: at the end of a ledge, the view shows the far side of the gap, upright and sideways (testers, 4-4 and 4-7)
+ok 45 - at the end of a ledge, the view shows the far side of the gap, upright and sideways (testers, 4-4 and 4-7)
+  ---
+  duration_ms: 0.439843
+  type: 'test'
+  ...
+# Subtest: the next vine past the end of a ledge is shown whole upright, not cut off at the edge (4-4)
+ok 46 - the next vine past the end of a ledge is shown whole upright, not cut off at the edge (4-4)
+  ---
+  duration_ms: 0.140276
+  type: 'test'
+  ...
+# Subtest: swinging on a vine, the view shows where letting go throws him: the next vine or ledge the way he faces (1-8)
+ok 47 - swinging on a vine, the view shows where letting go throws him: the next vine or ledge the way he faces (1-8)
+  ---
+  duration_ms: 0.336233
+  type: 'test'
+  ...
+# Subtest: no look across where there is no gap, or he is still far from the end
+ok 48 - no look across where there is no gap, or he is still far from the end
+  ---
+  duration_ms: 0.230242
+  type: 'test'
+  ...
+# Subtest: Pokey's head stays under the HUD band, in every stage and both ways up; the look across or down gives way first
+ok 49 - Pokey's head stays under the HUD band, in every stage and both ways up; the look across or down gives way first
+  ---
+  duration_ms: 0.236876
+  type: 'test'
+  ...
+# Subtest: the camera snaps to whole device pixels
+ok 50 - the camera snaps to whole device pixels
+  ---
+  duration_ms: 0.63515
+  type: 'test'
+  ...
+# Subtest: the climb camera: on a stage that leads up his feet sit low, so the storey over him shows under the HUD, both ways round
+ok 51 - the climb camera: on a stage that leads up his feet sit low, so the storey over him shows under the HUD, both ways round
+  ---
+  duration_ms: 0.246178
+  type: 'test'
+  ...
+# Subtest: the climb camera: on a stage that leads down his feet sit high, so the landing under him shows; a run keeps its framing
+ok 52 - the climb camera: on a stage that leads down his feet sit high, so the landing under him shows; a run keeps its framing
+  ---
+  duration_ms: 0.181606
+  type: 'test'
+  ...
+# Subtest: the cast reports a freeze: beaten by his stillness in its rear, him inside its strike (128 px), once; frozen outside its reach, beaten but no moment; never stopping, struck
+ok 53 - the cast reports a freeze: beaten by his stillness in its rear, him inside its strike (128 px), once; frozen outside its reach, beaten but no moment; never stopping, struck
+  ---
+  duration_ms: 4.687888
+  type: 'test'
+  ...
+# Subtest: a stage that teaches the freeze (CastData.teachStill, from its brief): its FIRST freeze is the moment wherever he stands; later ones only inside the reach (1-9 beat 2)
+ok 54 - a stage that teaches the freeze (CastData.teachStill, from its brief): its FIRST freeze is the moment wherever he stands; later ones only inside the reach (1-9 beat 2)
+  ---
+  duration_ms: 2.619951
+  type: 'test'
+  ...
+# Subtest: the brief says it: a cast stage whose brief teaches 'still' carries teachStill; any other brief, none (so no stage moves)
+ok 55 - the brief says it: a cast stage whose brief teaches 'still' carries teachStill; any other brief, none (so no stage moves)
+  ---
+  duration_ms: 0.201313
+  type: 'test'
+  ...
+# Subtest: the cast says when a sweeper's eye is out: its pass, its dive and its climb back; never perched between passes
+ok 56 - the cast says when a sweeper's eye is out: its pass, its dive and its climb back; never perched between passes
+  ---
+  duration_ms: 0.604589
+  type: 'test'
+  ...
+# Subtest: in the real engine: frozen in a boa's rear inside its reach, 0.6 s of slow motion, the view kept (no push-in); he is not hurt
+ok 57 - in the real engine: frozen in a boa's rear inside its reach, 0.6 s of slow motion, the view kept (no push-in); he is not hurt
+  ---
+  duration_ms: 271.725378
+  type: 'test'
+  ...
+# Subtest: in the real engine: never while the eagle's eye is out, and cut short the step one comes out
+ok 58 - in the real engine: never while the eagle's eye is out, and cut short the step one comes out
+  ---
+  duration_ms: 236.15258
+  type: 'test'
+  ...
+# Subtest: the plan is layered: a made-up graph, with a planted breach (planted)
+ok 59 - the plan is layered: a made-up graph, with a planted breach (planted)
+  ---
+  duration_ms: 1.436521
+  type: 'test'
+  ...
+# Subtest: the game's own plan: no layer imports the main script or a later layer; the top of the game stays in the main script
+ok 60 - the game's own plan: no layer imports the main script or a later layer; the top of the game stays in the main script
+  ---
+  duration_ms: 452.68223
+  type: 'test'
+  ...
+# Subtest: the gate's build is the deploy's build: gates.yml builds with deploy.yml's BASE_PATH before chunkcheck (D45; planted)
+ok 61 - the gate's build is the deploy's build: gates.yml builds with deploy.yml's BASE_PATH before chunkcheck (D45; planted)
+  ---
+  duration_ms: 0.531979
+  type: 'test'
+  ...
+# Subtest: chunkcheck fails a build that is not the one that ships, a start file tied to the main script, and a file over budget (planted)
+ok 62 - chunkcheck fails a build that is not the one that ships, a start file tied to the main script, and a file over budget (planted)
+  ---
+  duration_ms: 382.971939
+  type: 'test'
+  ...
+# Subtest: a climb whose foot stands on the dressed floor inside the box is a foot; a liana, a climb outside or hanging high is not
+ok 63 - a climb whose foot stands on the dressed floor inside the box is a foot; a liana, a climb outside or hanging high is not
+  ---
+  duration_ms: 1.32989
+  type: 'test'
+  ...
+# Subtest: its foot: solid to rise over the floor, then strips fading out (each fainter) that end over the floor: nothing in the pool
+ok 64 - its foot: solid to rise over the floor, then strips fading out (each fainter) that end over the floor: nothing in the pool
+  ---
+  duration_ms: 0.256741
+  type: 'test'
+  ...
+# Subtest: the foot's bake is kept, and baked again when the phone took the copy back (LESSONS D6)
+ok 65 - the foot's bake is kept, and baked again when the phone took the copy back (LESSONS D6)
+  ---
+  duration_ms: 0.398298
+  type: 'test'
+  ...
+# Subtest: LV-3 in the real engine, on 1-1 (the living double teach): one jump drops safe, the second lands on the far bank, long and short holds
+ok 66 - LV-3 in the real engine, on 1-1 (the living double teach): one jump drops safe, the second lands on the far bank, long and short holds
+  ---
+  duration_ms: 1477.023191
+  type: 'test'
+  ...
+# bots to the shrine: 10/10; the quickest 144.7 s
+# Subtest: the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line
+ok 67 - the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line
+  ---
+  duration_ms: 29.736644
+  type: 'test'
+  ...
+# Subtest: the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the leaf's lesson the kit's own; the two falls panels by id, in order
+ok 68 - the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the leaf's lesson the kit's own; the two falls panels by id, in order
+  ---
+  duration_ms: 1.510492
+  type: 'test'
+  ...
+# Subtest: the leaf lesson is up long enough before the first step-off; the feather lets go ahead of him and lands across it; the panels where it lies, on firm ground
+ok 69 - the leaf lesson is up long enough before the first step-off; the feather lets go ahead of him and lands across it; the panels where it lies, on firm ground
+  ---
+  duration_ms: 1.621089
+  type: 'test'
+  ...
+# Subtest: the leaf taught over soft hollows: a step-off, a wider one, a real gap, each by its own move, each over moss deeper than a jump with a vine back up
+ok 70 - the leaf taught over soft hollows: a step-off, a wider one, a real gap, each by its own move, each over moss deeper than a jump with a vine back up
+  ---
+  duration_ms: 23.702229
+  type: 'test'
+  ...
+# Subtest: the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first, in the wind's way
+ok 71 - the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first, in the wind's way
+  ---
+  duration_ms: 0.252308
+  type: 'test'
+  ...
+# Subtest: the doors: seven on the way back and seven on the top, kinds mixed (no two neighbours alike), the two orders not one copy, no shelf between two doors over SHELF_MAX
+ok 72 - the doors: seven on the way back and seven on the top, kinds mixed (no two neighbours alike), the two orders not one copy, no shelf between two doors over SHELF_MAX
+  ---
+  duration_ms: 0.498712
+  type: 'test'
+  ...
+# Subtest: every way-back door is a gap he walked under: right over a hollow or a gust lane of the low road
+ok 73 - every way-back door is a gap he walked under: right over a hollow or a gust lane of the low road
+  ---
+  duration_ms: 0.249885
+  type: 'test'
+  ...
+# Subtest: each door by its kind: past any jump without the leaf; a plain door STEP down; a gust door a real gap the leaf crosses without the gust; a spray door lifts to a higher shelf; the fence's door from the fence's top
+ok 74 - each door by its kind: past any jump without the leaf; a plain door STEP down; a gust door a real gap the leaf crosses without the gust; a spray door lifts to a higher shelf; the fence's door from the fence's top
+  ---
+  duration_ms: 4.537314
+  type: 'test'
+  ...
+# Subtest: the fence: a waist-high wall on the vine top's shelf at the fence door's lip; Dot shows that door from it, once
+ok 75 - the fence: a waist-high wall on the vine top's shelf at the fence door's lip; Dot shows that door from it, once
+  ---
+  duration_ms: 1.611466
+  type: 'test'
+  ...
+# Subtest: a miss is soft: the low road under the way back (and no climb up from it but the rock's); a catch or basin under every top door and spray door, reaching on under the far shelf, with a climb back
+ok 76 - a miss is soft: the low road under the way back (and no climb up from it but the rock's); a catch or basin under every top door and spray door, reaching on under the far shelf, with a climb back
+  ---
+  duration_ms: 10.757942
+  type: 'test'
+  ...
+# Subtest: no way up skips a pass: every ledge of the top and the way back stands out of a double jump over whatever is under it (the fence's top too)
+ok 77 - no way up skips a pass: every ledge of the top and the way back stands out of a double jump over whatever is under it (the fence's top too)
+  ---
+  duration_ms: 1.719831
+  type: 'test'
+  ...
+# Subtest: the spray doors and the grown-up's route: each spray stands on its basin, clear, rising past the shelf it lifts him to; the keepsake on the highest ledge; the keepsake and the leaf moved here
+ok 78 - the spray doors and the grown-up's route: each spray stands on its basin, clear, rising past the shelf it lifts him to; the keepsake on the highest ledge; the keepsake and the leaf moved here
+  ---
+  duration_ms: 6.596968
+  type: 'test'
+  ...
+# Subtest: the leaf is needed: without it (the level check as 4-1, a stage where the leaf is not yet required) the shrine is out of reach
+ok 79 - the leaf is needed: without it (the level check as 4-1, a stage where the leaf is not yet required) the shrine is out of reach
+  ---
+  duration_ms: 50.221547
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: every gap narrower by its kind's EASY, every Normal flag and heart, a heart by every flag; flags before the last door and the exit
+ok 80 - Easy is never harder in any number: every gap narrower by its kind's EASY, every Normal flag and heart, a heart by every flag; flags before the last door and the exit
+  ---
+  duration_ms: 4.901332
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 81 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 48.643882
+  type: 'test'
+  ...
+# Subtest: petals spread out on EACH pass of the loop (Matt 10-30: at most 2 screens + 400 px without one, petals.test), the same on both settings
+ok 82 - petals spread out on EACH pass of the loop (Matt 10-30: at most 2 screens + 400 px without one, petals.test), the same on both settings
+  ---
+  duration_ms: 8.792375
+  type: 'test'
+  ...
+# Subtest: played: the leaf's lesson and Dot's line are each said once, where the file put them, on both settings
+ok 83 - played: the leaf's lesson and Dot's line are each said once, where the file put them, on both settings
+  ---
+  duration_ms: 119.541032
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue, none under the 2-minute floor
+ok 84 - played: every bot reaches the shrine on its own feet, both settings, no rescue, none under the 2-minute floor
+  ---
+  duration_ms: 7370.733951
+  type: 'test'
+  ...
+# PLACE normal: ring:creep > thread:4 > thread:5 > thread:6 > thread:7 > thread:8 > thread:9; on the road to the climb she waited up to 341 px behind his middle
+# PLACE easy: ring:creep > thread:4 > thread:5 > thread:6 > thread:7 > thread:8; on the road to the climb she waited up to 227 px behind his middle
+# PUT-BACK normal: at the third thread x 2141, put back to x 1585: her place x 1537 (the ring)
+# PUT-BACK easy: at the third thread x 2217, put back to x 1585: her place x 1537 (the ring)
+# COUNT-IN normal: B 0.9500 s; 48 beats k 6..53 each flashed on its k x B, 16 ONEs bigger; the phrase's count-in flashed 19 frames, off once it played
+# COUNT-IN easy: B 1.1000 s; 48 beats k 6..53 each flashed on its k x B, 16 ONEs bigger; the phrase's count-in flashed 20 frames, off once it played
+# FLIGHT normal: from t 13.300 for 86 frames; out as far back as x 1979 (the creep's first thread 1979); home 1 when the replay ended
+# FLIGHT easy: from t 13.767 for 115 frames; out as far back as x 2030 (the creep's first thread 2030); home 1 when the replay ended
+# Subtest: 1 her place stays on LIT things at or behind him: the ledge ring, each thread as he plays it, the ring after a put-back, the finished phrase's road (both settings)
+ok 85 - 1 her place stays on LIT things at or behind him: the ledge ring, each thread as he plays it, the ring after a put-back, the finished phrase's road (both settings)
+  ---
+  duration_ms: 151.575635
+  type: 'test'
+  ...
+# Subtest: 1b a put-back mid-phrase (a soft fall into the creep's water): she goes back to the ledge's ring with him (both settings)
+ok 86 - 1b a put-back mid-phrase (a soft fall into the creep's water): she goes back to the ledge's ring with him (both settings)
+  ---
+  duration_ms: 34.681587
+  type: 'test'
+  ...
+# Subtest: 2 the count-in: her wings flash on the stage's beats BY INDEX for 16 bars, bigger on ONE (Normal and Easy's stretch); on while he listens after the score and while the phrase counts in, off once it plays
+ok 87 - 2 the count-in: her wings flash on the stage's beats BY INDEX for 16 bars, bigger on ONE (Normal and Easy's stretch); on while he listens after the score and while the phrase counts in, off once it plays
+  ---
+  duration_ms: 137.911392
+  type: 'test'
+  ...
+# Subtest: 3 the exit flight: it starts with the replay, flies the lit path, and is home at his shoulder before the card; with no thread played, no flight (both settings)
+ok 88 - 3 the exit flight: it starts with the replay, flies the lit path, and is home at his shoulder before the card; with no thread played, no flight (both settings)
+  ---
+  duration_ms: 37.36218
+  type: 'test'
+  ...
+# Subtest: 4 the open door's "Touch the door!" goes at the door touch, on every stage (the hum toy, and the bar toy: no hum)
+ok 89 - 4 the open door's "Touch the door!" goes at the door touch, on every stage (the hum toy, and the bar toy: no hum)
+  ---
+  duration_ms: 12.761742
+  type: 'test'
+  ...
+# Subtest: C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 90 - C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+  ---
+  duration_ms: 345.379431
+  type: 'test'
+  ...
+# Subtest: C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 91 - C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+  ---
+  duration_ms: 169.588851
+  type: 'test'
+  ...
+# Subtest: C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+ok 92 - C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+  ---
+  duration_ms: 4.022765
+  type: 'test'
+  ...
+# Subtest: its pass starts from the end of its stretch farther from him: its eye crosses toward him, from either side
+ok 93 - its pass starts from the end of its stretch farther from him: its eye crosses toward him, from either side
+  ---
+  duration_ms: 1.68495
+  type: 'test'
+  ...
+# Subtest: the glance: seeded (every run of a post the same), uneven, every turn told for its whole tell, a share of fake-outs
+ok 94 - the glance: seeded (every run of a post the same), uneven, every turn told for its whole tell, a share of fake-outs
+  ---
+  duration_ms: 83.552017
+  type: 'test'
+  ...
+# Subtest: Easy glances slower, tells longer, never fakes (Easy is never harder)
+ok 95 - Easy glances slower, tells longer, never fakes (Easy is never harder)
+  ---
+  duration_ms: 18.340101
+  type: 'test'
+  ...
+# Subtest: in its look: moving in its view starts its dive's tell; still, out of reach, or in its head-cock, nothing
+ok 96 - in its look: moving in its view starts its dive's tell; still, out of reach, or in its head-cock, nothing
+  ---
+  duration_ms: 2.018206
+  type: 'test'
+  ...
+# Subtest: the fairness check holds a glance to its dials; one act, one heart
+ok 97 - the fairness check holds a glance to its dials; one act, one heart
+  ---
+  duration_ms: 0.661922
+  type: 'test'
+  ...
+# Subtest: 1-7 on the real engine: walking forward through every stretch past the lesson costs hearts (Normal)
+ok 98 - 1-7 on the real engine: walking forward through every stretch past the lesson costs hearts (Normal)
+  ---
+  duration_ms: 1979.356923
+  type: 'test'
+  ...
+# Subtest: 1-7 on the real engine: out of cover the moment its look ends, he is caught by its glance, told first (seeds 1-8)
+ok 99 - 1-7 on the real engine: out of cover the moment its look ends, he is caught by its glance, told first (seeds 1-8)
+  ---
+  duration_ms: 7973.682253
+  type: 'test'
+  ...
+# Subtest: the re-check: after a look that saw nobody, and after a pass, its head comes round quickly, always a real look; then a full away
+ok 100 - the re-check: after a look that saw nobody, and after a pass, its head comes round quickly, always a real look; then a full away
+  ---
+  duration_ms: 44.633647
+  type: 'test'
+  ...
+# Subtest: the tier bots freeze on the glance's tell: without the freeze the same bot loses more to the eagle (the toy), and a dive is counted as the eagle's
+ok 101 - the tier bots freeze on the glance's tell: without the freeze the same bot loses more to the eagle (the toy), and a dive is counted as the eagle's
+  ---
+  duration_ms: 8108.449274
+  type: 'test'
+  ...
+# Subtest: the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+ok 102 - the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+  ---
+  duration_ms: 1.116894
+  type: 'test'
+  ...
+# Subtest: 4-85: the expert on normal plays it through with no rescue
+ok 103 - 4-85: the expert on normal plays it through with no rescue
+  ---
+  duration_ms: 180.95645
+  type: 'test'
+  ...
+# Subtest: 4-85: the kid on easy plays it through with no rescue
+ok 104 - 4-85: the kid on easy plays it through with no rescue
+  ---
+  duration_ms: 55.789781
+  type: 'test'
+  ...
+# Subtest: 4-85: the middle on normal plays it through with no rescue
+ok 105 - 4-85: the middle on normal plays it through with no rescue
+  ---
+  duration_ms: 71.421371
+  type: 'test'
+  ...
+# Subtest: 4-86: the kid on normal plays it through with no rescue
+ok 106 - 4-86: the kid on normal plays it through with no rescue
+  ---
+  duration_ms: 39.255275
+  type: 'test'
+  ...
+# Subtest: 4-86: the middle on easy plays it through with no rescue
+ok 107 - 4-86: the middle on easy plays it through with no rescue
+  ---
+  duration_ms: 37.921965
+  type: 'test'
+  ...
+# Subtest: 4-89: the adult on normal plays it through with no rescue
+ok 108 - 4-89: the adult on normal plays it through with no rescue
+  ---
+  duration_ms: 64.839614
+  type: 'test'
+  ...
+# Subtest: 4-89: the child on easy plays it through with no rescue
+ok 109 - 4-89: the child on easy plays it through with no rescue
+  ---
+  duration_ms: 159.538962
+  type: 'test'
+  ...
+# Subtest: a find picked up while he blinks from a hit is kept when that run then ends in a Game Over and a restart
+ok 110 - a find picked up while he blinks from a hit is kept when that run then ends in a Game Over and a restart
+  ---
+  duration_ms: 318.379993
+  type: 'test'
+  ...
+# Subtest: floodFaults: GREEN on the flown leg (2,000 + 1,400 px) both settings; RED with T_CLOSE 3 s early, by name
+ok 111 - floodFaults: GREEN on the flown leg (2,000 + 1,400 px) both settings; RED with T_CLOSE 3 s early, by name
+  ---
+  duration_ms: 1.47873
+  type: 'test'
+  ...
+# Subtest: FloodClock: only the start cage starts it, once; the dip stops at paddling depth, the low road turns deep at the close; no reset
+ok 112 - FloodClock: only the start cage starts it, once; the dip stops at paddling depth, the low road turns deep at the close; no reset
+  ---
+  duration_ms: 0.402402
+  type: 'test'
+  ...
+# Subtest: highRoadFaults: steps of 60 px are walkable by the line; a 100 px step or a missing road is refused
+ok 113 - highRoadFaults: steps of 60 px are walkable by the line; a 100 px step or a missing road is refused
+  ---
+  duration_ms: 0.257691
+  type: 'test'
+  ...
+# Subtest: highRoadFaults: the first piece is a WALL-STEP on the near bank he walks into and climbs; a bare edge hop up is refused by name
+ok 114 - highRoadFaults: the first piece is a WALL-STEP on the near bank he walks into and climbs; a bare edge hop up is refused by name
+  ---
+  duration_ms: 0.322024
+  type: 'test'
+  ...
+# Subtest: forkFaults: the fork at the wall-step, both halves by name: RED on the toy (W 60 + gap 60: every tier walks off, the adult as traced) and the brick (W 60 flush: no way down); GREEN on the shape it finds (W 150 + gap 60)
+ok 115 - forkFaults: the fork at the wall-step, both halves by name: RED on the toy (W 60 + gap 60: every tier walks off, the adult as traced) and the brick (W 60 flush: no way down); GREEN on the shape it finds (W 150 + gap 60)
+  ---
+  duration_ms: 0.52571
+  type: 'test'
+  ...
+# Subtest: followers meet the flood: one mid-dip at the close is set on the near bank and rejoins; none walks into deep water
+ok 116 - followers meet the flood: one mid-dip at the close is set on the near bank and rejoins; none walks into deep water
+  ---
+  duration_ms: 0.846883
+  type: 'test'
+  ...
+# Subtest: the wall: a following one stops on the bank before deep water and goes on once it is not deep (RED with the wall off)
+ok 117 - the wall: a following one stops on the bank before deep water and goes on once it is not deep (RED with the wall off)
+  ---
+  duration_ms: 1.6828
+  type: 'test'
+  ...
+# Subtest: a step down of 60 px he walks off is a walk for the line, never a wait (2-8.md Pushback 5)
+ok 118 - a step down of 60 px he walks off is a walk for the line, never a wait (2-8.md Pushback 5)
+  ---
+  duration_ms: 0.441501
+  type: 'test'
+  ...
+# Subtest: the engine meets the flood (FollowPlay + FloodClock on a toy floor): at the close the tail in the low road is set on its near bank, none left in deep water
+ok 119 - the engine meets the flood (FollowPlay + FloodClock on a toy floor): at the close the tail in the low road is set on its near bank, none left in deep water
+  ---
+  duration_ms: 14.35505
+  type: 'test'
+  ...
+# Subtest: the engine meets the flood, planted: without floodClosed the tail is left paddling in the low road as it turns deep, so the toy goes RED
+ok 120 - the engine meets the flood, planted: without floodClosed the tail is left paddling in the low road as it turns deep, so the toy goes RED
+  ---
+  duration_ms: 18.192548
+  type: 'test'
+  ...
+# Subtest: the close sets back only the ones IN the low road: one up on the high road over its water stays with him (RED: the span alone set it back)
+ok 121 - the close sets back only the ones IN the low road: one up on the high road over its water stays with him (RED: the span alone set it back)
+  ---
+  duration_ms: 0.276045
+  type: 'test'
+  ...
+# Subtest: the wall is where he stood in deep water, never his hop over it: the line follows his hop up off the near bank (RED: air points as the wall)
+ok 122 - the wall is where he stood in deep water, never his hop over it: the line follows his hop up off the near bank (RED: air points as the wall)
+  ---
+  duration_ms: 0.339332
+  type: 'test'
+  ...
+# Subtest: the high road over a flood is no paddle: his hop between two pieces above the banks stays his arc; at or under the banks the line paddles (RED: no lip, the arc is snapped to the water)
+ok 123 - the high road over a flood is no paddle: his hop between two pieces above the banks stays his arc; at or under the banks the line paddles (RED: no lip, the arc is snapped to the water)
+  ---
+  duration_ms: 0.137454
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 60 Hz, steady (the baseline: must be exact)
+ok 124 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 60 Hz, steady (the baseline: must be exact)
+  ---
+  duration_ms: 307.763339
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 90 Hz, steady
+ok 125 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 90 Hz, steady
+  ---
+  duration_ms: 127.71391
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 120 Hz, steady
+ok 126 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 120 Hz, steady
+  ---
+  duration_ms: 101.863105
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 144 Hz, steady
+ok 127 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 144 Hz, steady
+  ---
+  duration_ms: 116.438179
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 59.94 Hz, steady (most "60 Hz" screens)
+ok 128 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 59.94 Hz, steady (most "60 Hz" screens)
+  ---
+  duration_ms: 88.445925
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 60 Hz screen, each frame takes 50 ms (a struggling phone at 20 fps)
+ok 129 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 60 Hz screen, each frame takes 50 ms (a struggling phone at 20 fps)
+  ---
+  duration_ms: 74.951993
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 60 Hz screen, frame work 36-60 ms at random (the APK today: R-3.1 says under 20 fps)
+ok 130 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 60 Hz screen, frame work 36-60 ms at random (the APK today: R-3.1 says under 20 fps)
+  ---
+  duration_ms: 93.985845
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 60 Hz screen, frame work 20-40 ms at random (a phone that mostly holds 30, some frames late)
+ok 131 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 60 Hz screen, frame work 20-40 ms at random (a phone that mostly holds 30, some frames late)
+  ---
+  duration_ms: 73.397336
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 48 Hz screen (a variable-refresh phone at its 48 Hz step)
+ok 132 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 48 Hz screen (a variable-refresh phone at its 48 Hz step)
+  ---
+  duration_ms: 67.464439
+  type: 'test'
+  ...
+# Subtest: A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 75 Hz screen
+ok 133 - A-01 game time keeps real time, in 1/30 s steps, at most 30 frames a second: 75 Hz screen
+  ---
+  duration_ms: 101.768106
+  type: 'test'
+  ...
+# Subtest: A-01b one late frame on a 30 fps phone must not leave the game at 1.5x speed with the governor reading 50 ms
+ok 134 - A-01b one late frame on a 30 fps phone must not leave the game at 1.5x speed with the governor reading 50 ms
+  ---
+  duration_ms: 57.479124
+  type: 'test'
+  ...
+# Subtest: a stall is caught up in three steps at most and the rest is dropped, never played back in a burst
+ok 135 - a stall is caught up in three steps at most and the rest is dropped, never played back in a burst
+  ---
+  duration_ms: 67.517199
+  type: 'test'
+  ...
+# Subtest: the lay: one giant row with `then` is three stretches of ONE body, each starting where the one before ends; a body of its own for every other row
+ok 136 - the lay: one giant row with `then` is three stretches of ONE body, each starting where the one before ends; a body of its own for every other row
+  ---
+  duration_ms: 13.305835
+  type: 'test'
+  ...
+# Subtest: ONE BODY, start to finish: he follows it, it walks to its path's end, lies down and sleeps, gets up as he comes on, walks its second stretch, and its closing breaks the wall: one giant on the screen every frame, nothing taken
+ok 137 - ONE BODY, start to finish: he follows it, it walks to its path's end, lies down and sleeps, gets up as he comes on, walks its second stretch, and its closing breaks the wall: one giant on the screen every frame, nothing taken
+  ---
+  duration_ms: 413.10659
+  type: 'test'
+  ...
+# Subtest: it walks on from the stance it lay down in: its feet where they stood, the foot whose turn it was lifting first, every landing on the one line of prints
+ok 138 - it walks on from the stance it lay down in: its feet where they stood, the foot whose turn it was lifting first, every landing on the one line of prints
+  ---
+  duration_ms: 29.610792
+  type: 'test'
+  ...
+# Subtest: asleep it is scenery: he walks along it, jumps and runs beside it for five seconds, and nothing is heard, no foot falls, nothing is taken; its back is low and its paws are tucked in by its joints
+ok 139 - asleep it is scenery: he walks along it, jumps and runs beside it for five seconds, and nothing is heard, no foot falls, nothing is taken; its back is low and its paws are tucked in by its joints
+  ---
+  duration_ms: 53.042057
+  type: 'test'
+  ...
+# Subtest: a life lost on its second stretch before he has won a print there: he is back in the breather, it is asleep where it lay, its beat starts over, and its frogs sit behind it THERE, not back where their line began; he comes on and it gets up again
+ok 140 - a life lost on its second stretch before he has won a print there: he is back in the breather, it is asleep where it lay, its beat starts over, and its frogs sit behind it THERE, not back where their line began; he comes on and it gets up again
+  ---
+  duration_ms: 35.29278
+  type: 'test'
+  ...
+# Subtest: its frogs live in its prints through the sleep: they follow it to its bed, sit 5 and 7 prints behind the print it sleeps on, never hop while it sleeps, and go on with it when it gets up
+ok 141 - its frogs live in its prints through the sleep: they follow it to its bed, sit 5 and 7 prints behind the print it sleeps on, never hop while it sleeps, and go on with it when it gets up
+  ---
+  duration_ms: 109.953094
+  type: 'test'
+  ...
+# Subtest: a stage the old builder laid is judged by the closed form even when its id has a JUDGED row; a gen2-built stage by the arcs
+ok 142 - a stage the old builder laid is judged by the closed form even when its id has a JUDGED row; a gen2-built stage by the arcs
+  ---
+  duration_ms: 5972.020368
+  type: 'test'
+  ...
+# Subtest: 1-1 as Play builds it is still judged on its arcs (nothing moves)
+ok 143 - 1-1 as Play builds it is still judged on its arcs (nothing moves)
+  ---
+  duration_ms: 159.508377
+  type: 'test'
+  ...

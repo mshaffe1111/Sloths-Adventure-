@@ -312,6 +312,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.4-2.head", "4-2", "stage hint", "info", "The chimes swing back at you: the wind will blow against you. Wait for it to drop", "Chimes swinging at you? That's a headwind.", null, null, "chimes"],
   ["hint.4-2.open", "4-2", "stage hint", "info", "Across the falls to the shrine!", null, null, null, null],
   ["hint.4-2.turn", "4-2", "stage hint", "info", "The wind turns halfway across! The chimes on the big stone tell you the second gust", "The wind turns halfway! The big stone's chimes warn you.", null, null, "chimes on the big stone"],
+  ["hint.4-2.warm", "4-2", "stage hint", "info", "Warm air off the spray! Glide into it and up you go.", "Warm air off the spray! Glide into it and up you go.", null, null, "warm air"],
   ["w4.chime", "4-2", "guide", "info", "Hear the chimes? The wind is coming, and they swing the way it blows", "Chimes! Wind's coming.", null, null, "chimes"],
   ["hint.4-3.another", "4-3", "stage hint", "info", "Another fall over the steps. Hop up the ledges beside it, and stop this one too", null, null, null, "ledges beside the fall"],
   ["hint.4-3.comes", "4-3", "stage hint", "info", "This one comes and goes as well. Climb up beside it in a quiet spell, to the boulder above the next fall", "This one comes and goes.", null, null, "the fall"],

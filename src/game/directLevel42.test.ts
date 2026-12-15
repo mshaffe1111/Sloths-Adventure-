@@ -37,7 +37,7 @@ const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_MIDDLE, FT_EXPERT];
 const FLOWN_UP = 214;
 
 /** the lead's words for 4-2, verbatim (the brief, 12-14): the one place a test holds them */
-const WORDS = { got: "I've got you.", teach: 'Your leaf! Flick up, then keep your thumb on the glass as you fall' } as const;
+const WORDS = { got: "I've got you.", warm: 'Warm air off the spray! Glide into it and up you go.', teach: 'Your leaf! Flick up, then keep your thumb on the glass as you fall' } as const;
 
 test('the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line', () => {
   for (const s of SETTINGS) {
@@ -62,12 +62,16 @@ test("the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the lea
   assert.equal(DOT_LINES.filter((r) => r[4] === WORDS.got || r[5] === WORDS.got || r[6] === WORDS.got).length, 1, WORDS.got);
   for (const s of SETTINGS) {
     const said = all(s, 'says').sort((a, b) => a.x - b.x);
-    assert.deepEqual(said.map((q) => [q.text, q.story, q.teach]), [[WORDS.teach, undefined, true], [WORDS.got, 'Dot', undefined]], `${s}: the two lines laid`);
+    assert.deepEqual(said.map((q) => [q.text, q.story, q.teach]), [[WORDS.teach, undefined, true], [WORDS.got, 'Dot', undefined], [WORDS.warm, undefined, undefined]], `${s}: the three lines laid`);
+    // (warm air where he first meets it, going west: on the way back's spray door's near shelf only, never at the start)
+    const sb = back42(s).find((d) => d.kind === 'spray')!;
+    const warm = said.find((q) => q.text === WORDS.warm)!;
+    assert.ok(warm.x > sb.x1 && warm.beforeX! > warm.x && warm.beforeX! < sb.x1 + 700 && warm.band![0] < sb.near && warm.band![1] > sb.near && warm.band![1] < Y.low, `${s}: the warm-air line's place`);
     const panels = all(s, 'panels').sort((a, b) => a.x - b.x);
     assert.deepEqual(panels.map((p) => p.id), [...PANEL_IDS_42], `${s}: the two panels, in order`);
     for (const p of panels) assert.ok(STAGE_PANELS[p.id]?.length, `${p.id}: a panel storyStage.ts holds`);
     // (no old 4-2 line: the stage's hints are exactly the two lines laid)
-    assert.deepEqual((generateStage(cfg(), s) as unknown as { proto: { hints: Array<{ text: string }> } }).proto.hints.map((h) => h.text), [WORDS.teach, WORDS.got], `${s}: the stage's hints`);
+    assert.deepEqual((generateStage(cfg(), s) as unknown as { proto: { hints: Array<{ text: string }> } }).proto.hints.map((h) => h.text), [WORDS.teach, WORDS.got, WORDS.warm], `${s}: the stage's hints`);
   }
 });
 
@@ -282,7 +286,7 @@ test('petals spread out on EACH pass of the loop (Matt 10-30: at most 2 screens 
   assert.equal(laid('normal').length, Object.values(X.petals).flat().reduce((n, [, k]) => n + k, 0), 'every listed petal is laid');
 });
 
-test("played: the leaf's lesson and Dot's line are each said once, where the file put them, on both settings", () => {
+test("played: the leaf's lesson, Dot's line and the warm-air line are each said once, where the file put them, on both settings", () => {
   try {
     for (const s of SETTINGS) {
       setDifficulty(s);
@@ -293,6 +297,14 @@ test("played: the leaf's lesson and Dot's line are each said once, where the fil
         assert.equal(said.length, 1, `${s}: '${w}' said ${said.length} times`);
         assert.ok(said[0].x >= x - 40, `${s}: '${w}' said at x ${Math.round(said[0].x)}`);
       }
+      // (the warm-air line: walking west along the way back's spray door's near shelf, said once, before the door)
+      const sb = back42(s).find((d) => d.kind === 'spray')!;
+      const back = new RealPlay('4-2', 1, cfg());
+      back.stand(sb.x1 + X.warmTo + 30, sb.near);
+      for (let i = 0; i < 30 * 8 && back.p.x > sb.x1 + 20; i++) back.frame({ left: true });
+      const warm = back.said.filter((q) => q.text === WORDS.warm);
+      assert.equal(warm.length, 1, `${s}: the warm-air line said ${warm.length} times`);
+      assert.ok(warm[0].x > sb.x1 && Math.abs(warm[0].y - sb.near) < 2, `${s}: the warm-air line said at (${Math.round(warm[0].x)}, ${Math.round(warm[0].y)})`);
     }
   } finally { setDifficulty('normal'); }
 });

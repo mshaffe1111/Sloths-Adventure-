@@ -1,0 +1,8 @@
+# the tests reading dotLinesData (grep -l), + w4Runtime, on 8372a0be2+the warm-air row, started 12:02 PM
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+not ok 248 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-2: nothing says "warm air" before the first of warm air at (420, 1045)'
+# tests 259
+# pass 257
+# fail 1
+# EXIT 12:05 PM

@@ -37,7 +37,7 @@ import { DOT_LINES } from '../dotLinesData.ts';
 import { LEAF_TEACH } from './leafHarness.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-14: a change is a text edit in that one row) */
-export const LINE_IDS_42 = { got: 'say.4-2.got' } as const;
+export const LINE_IDS_42 = { got: 'say.4-2.got', warm: 'hint.4-2.warm' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-2: no line '${id}' in dotLinesData.ts`);
@@ -114,6 +114,9 @@ export const X = {
   /** 1: the feather: let go as he passes `let`, from over the step-off's near edge, `up` over his feet; it lands `land` past the far
    *  edge. Dot's line `got` before the edge */
   feather: { let: 3600, up: 200, land: 90 }, got: 150,
+  /** Dot's warm-air line (the lead's words, hint.4-2.warm) on the way back's spray door's near shelf, from `warm` past its east edge to
+   *  `warmTo` (met going west: beforeX). (The chimes are the kit's own: w4Play.ts says w4.chime as the first chimes ring, before the gust) */
+  warm: 40, warmTo: 590,
   /** the panels: 'falls.feather' this far past where the feather lies (he beside it, never on it: 4-84's 130), 'falls.sovereign' further
    *  on, the fall behind it */
   beside: 130, sovereign: 4560, fall2: [4400, 4700] as const,
@@ -275,6 +278,7 @@ function layout(s: Setting): DirectLayout {
   const [g1, g2, g3] = X.gusts;
   const fenceTop = P.h0 - X.fence.h;
   const A = B[0];
+  const sprayBack = B.find((d) => d.kind === 'spray')!;
   const westBack = P.west;
   /** the way back's walk at x (the top of the shelf under it) */
   const backAt = (x: number) => [...P.shelves, shelf(A.x1, X.rock, P.h0)].find((q) => q.x0 <= x && q.x1 >= x)!.y;
@@ -358,6 +362,8 @@ function layout(s: Setting): DirectLayout {
         climbs: backRows.climbs, sprays: backRows.sprays, cascades: backRows.cascades, gusts: backRows.gusts,
         // (Dot flies gap A ahead of him once, from the fence's top to where he will land)
         shows: [{ x: A.x1 + X.fence.w / 2, floor: fenceTop, to: { x: A.x0 - X.showLand, floor: A.far } }],
+        // (warm air where he first meets it: the way back's spray door, met going west on its near shelf; never at the start)
+        says: [{ x: sprayBack.x1 + X.warm, beforeX: sprayBack.x1 + X.warmTo, text: LINES_42.warm, band: [sprayBack.near - 50, sprayBack.near + 50] }],
         petals: petals('back', X.column[1], X.rock),
         flags: flags.back, hearts: hearts(flags.back),
       },
