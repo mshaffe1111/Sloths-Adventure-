@@ -51,17 +51,29 @@ All runs are in clean worktrees unless the row says otherwise.
 |---|---|---|
 | piece 1 (i): the twin surges climbed in RealPlay, both settings | `normal: CLIMBED p89 -> p94; ... frames pushed back while pressing on 0 ...; died false` / `easy: CLIMBED p89 -> p94; ... pushed back ... 0; died false`; the tool's own search: `shrine reached true; missed 0; traps 0` both | p1-surge-replay.txt |
 | piece 1 (ii): 4-3, 16 rolls | base `# pass 0 # fail 0 # todo 1` (9 rolls fail: 1,38,149,223,297,408,482,519,556), head `# pass 1 # fail 0` | rr16-base-4-3.txt, rr16-head-4-3.txt |
-| piece 1 (ii): other W4 stages, 16 rolls | 4-1, 4-2, 4-5, 4-6, 4-7: `# pass 1 # fail 0`, base and head; 4-4: `# fail 1` on both, the same 336 problems word for word, INHERITED; 4-8: PENDING | rr16-*.txt, rr16-4-4-inherited.txt |
-| piece 1 (iii): the plant | PENDING (plants log) | plants-2640f6e8c.txt |
+| piece 1 (ii): other W4 stages, 16 rolls | 4-1, 4-2, 4-5, 4-6, 4-7: `# pass 1 # fail 0`, base and head; 4-8: `# pass 1 # fail 0`, base and head; 4-4: `# fail 1` on both, the same 336 problems word for word, INHERITED. Head runs on dec929206 (realReach.ts unchanged since) | rr16-*.txt, rr16-4-4-inherited.txt |
+| piece 1 (iii): the plant | the todo flag is removed and the test text is unchanged. With blockBeside's bottom removed: `not ok 1 - walking along the floor under a boulder ...` `the boulder above moved` | plants-2640f6e8c.txt |
 | touched set (434 files) | PENDING | touched-2640f6e8c.txt |
 | lock vs ae51d398c | PENDING | lock-head-2640f6e8c.txt |
 | tsc | `TSC 0` (in my tree; the touched worktree builds the same head) | - |
 | generality | `generality check: 103 engine files ..., 26 literals, 26 known` `PASS` | - |
-| drawcheck, the four toys both ways | PENDING | drawcheck-2640f6e8c.txt |
-| plants | PENDING | plants-2640f6e8c.txt |
+| drawcheck, the four toys both ways | `played 8 of 8 asked (scenario x orientation)` `PASS (243 s ...)` EXIT 0; its only notes are on paintedScenery.ts:102, not mine | drawcheck-2640f6e8c.txt |
+| plants: each planted alone, its test run, then put back | 9 of 9 RED: the wall's bottom; pickFloor ignores `rises`; the great bud holds nothing; the shade ignored; the soft-lock search finds nothing; the note not read; the bud never lifts; the note as a plain line; STILL_SKILL off (the kid held at the gap) | plants-2640f6e8c.txt |
 
-## Pictures (real game, 390x844 and 844x390 at 2x; pics/)
-PENDING
+## Pictures (real game, 390x844 and 844x390 at 2x; pics/, 26 stills, log pics/shoot-2640f6e8c.txt; script shoot43.mjs)
+- 4-30: the bud closed, opening, lifting (he rides the pad, its stalk under it), and at the top level with the high floor; the great bud
+  with Dot's line on screen ("The big bud is closed over the way. Maybe if we wait with it?"), then open.
+- 4-31: the frond unrolled, then the bud in its shade.
+- 4-32: the frond's bridge, the mist settled with the hidden ledges shown, then the mist coming back with Dot's line.
+- 4-33: the leaf shut, then open with Dot reading Meeca's note word for word in her card.
+- **What looks rough (named plainly; for ENG-43A-art and the level):**
+  - every bud and leaf is a CODE STAND-IN (a flat green ellipse and pink petals), not ready;
+  - the small bud is drawn at the pad's right edge, half over the face;
+  - the great bud stands beside the shrine door, not closed over it, and Dot's card and Pokey hide most of it;
+  - the leaf is an oval behind Pokey, so the note's page is hidden by him;
+  - a shaded bud does not READ as shaded: in 4-31 the frond that shades it is 700 px away, and the stand-in only dims it a little. The
+    painting needs a shaded look, or a leaf-shadow over it, and the level should put the frond over the bud;
+  - under load the 4-31 frond still was taken at 0.90 open in the first run; in the second run it was full.
 
 ## Found, not mine
 - 4-4: 16-roll realReach fails rolls 149, 334 and 408 on the base and the head, with identical problems (rr16-4-4-inherited.txt). The lead
