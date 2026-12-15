@@ -2,29 +2,29 @@ TAP version 13
 # Subtest: the dive kind is registered, and a stage with no dives runs no dive piece
 ok 1 - the dive kind is registered, and a stage with no dives runs no dive piece
   ---
-  duration_ms: 0.902263
+  duration_ms: 0.980642
   type: 'test'
   ...
 # Subtest: normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
 ok 2 - normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
   ---
-  duration_ms: 47.469662
+  duration_ms: 63.078858
   type: 'test'
   ...
-# normal: in her line 1 hits, out of it 0, under the lip at x 1460 0; told 1.63 s
+# normal: in her line 1 hits, out of it 0, under the lip at x 2110 0; told 1.57 s
 # Subtest: easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
 ok 3 - easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
   ---
-  duration_ms: 32.753997
+  duration_ms: 37.321237
   type: 'test'
   ...
-# easy: in her line 1 hits, out of it 0, under the lip at x 1460 0; told 2.43 s
+# easy: in her line 1 hits, out of it 0, under the lip at x 2110 0; told 2.40 s
 # Subtest: normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
 not ok 4 - normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
   ---
-  duration_ms: 19.582359
+  duration_ms: 32.779009
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:129:3'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:130:3'
   failureType: 'testCodeFailure'
   error: 'he landed on the high ledge'
   code: 'ERR_ASSERTION'
@@ -33,7 +33,7 @@ not ok 4 - normal: jumped into as it blows, the wake lifts his open leaf to the 
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:142:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:143:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -45,9 +45,9 @@ not ok 4 - normal: jumped into as it blows, the wake lifts his open leaf to the 
 # Subtest: easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
 not ok 5 - easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
   ---
-  duration_ms: 10.51497
+  duration_ms: 17.837703
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:129:3'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:130:3'
   failureType: 'testCodeFailure'
   error: 'he landed on the high ledge'
   code: 'ERR_ASSERTION'
@@ -56,7 +56,7 @@ not ok 5 - easy: jumped into as it blows, the wake lifts his open leaf to the hi
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:142:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:143:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -68,39 +68,39 @@ not ok 5 - easy: jumped into as it blows, the wake lifts his open leaf to the hi
 # Subtest: the wake lifts only while it blows, inside its column
 ok 6 - the wake lifts only while it blows, inside its column
   ---
-  duration_ms: 6.440703
+  duration_ms: 5.933911
   type: 'test'
   ...
 # Subtest: the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, out of reach)
 ok 7 - the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, out of reach)
   ---
-  duration_ms: 40.412588
+  duration_ms: 65.911426
   type: 'test'
   ...
 # Subtest: Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
 ok 8 - Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
   ---
-  duration_ms: 1.444993
+  duration_ms: 1.331457
   type: 'test'
   ...
 # Subtest: the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
 ok 9 - the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
   ---
-  duration_ms: 2.148941
+  duration_ms: 2.106675
   type: 'test'
   ...
 # Subtest: her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
 ok 10 - her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
   ---
-  duration_ms: 0.492888
+  duration_ms: 0.439315
   type: 'test'
   ...
 # Subtest: normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
 not ok 11 - normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
   ---
-  duration_ms: 16.989003
+  duration_ms: 31.507917
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:220:3'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:221:3'
   failureType: 'testCodeFailure'
   error: 'he was well up the wake when he let go'
   code: 'ERR_ASSERTION'
@@ -109,7 +109,7 @@ not ok 11 - normal: her first wake would carry him through her second line: let 
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:243:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:244:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -121,9 +121,9 @@ not ok 11 - normal: her first wake would carry him through her second line: let 
 # Subtest: easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
 not ok 12 - easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
   ---
-  duration_ms: 12.843878
+  duration_ms: 35.341989
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:220:3'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:221:3'
   failureType: 'testCodeFailure'
   error: 'he was well up the wake when he let go'
   code: 'ERR_ASSERTION'
@@ -132,7 +132,7 @@ not ok 12 - easy: her first wake would carry him through her second line: let go
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:243:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:244:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -144,9 +144,9 @@ not ok 12 - easy: her first wake would carry him through her second line: let go
 # Subtest: the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
 not ok 13 - the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
   ---
-  duration_ms: 6.49275
+  duration_ms: 8.157535
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:251:1'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:252:1'
   failureType: 'testCodeFailure'
   error: 'Jump and Down held, he still rises: vy 125'
   code: 'ERR_ASSERTION'
@@ -155,11 +155,11 @@ not ok 13 - the lead's Q1: Down does nothing to the leaf in a wake; letting go d
   actual: false
   operator: '=='
   stack: |-
-    <anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:259:12)
+    <anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:260:12)
     <anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:48:14)
     withFixtureConfig (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/realPlay.ts:132:16)
     play (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:43:12)
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:253:3)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:254:3)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -169,9 +169,9 @@ not ok 13 - the lead's Q1: Down does nothing to the leaf in a wake; letting go d
 # Subtest: normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
 not ok 14 - normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
   ---
-  duration_ms: 12.639458
+  duration_ms: 13.005088
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:272:3'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:273:3'
   failureType: 'testCodeFailure'
   error: 'he landed on the far high shelf'
   code: 'ERR_ASSERTION'
@@ -180,7 +180,7 @@ not ok 14 - normal: a gust over the wake leans it with the wind; jumped in upwin
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:285:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:286:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -192,9 +192,9 @@ not ok 14 - normal: a gust over the wake leans it with the wind; jumped in upwin
 # Subtest: easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
 not ok 15 - easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
   ---
-  duration_ms: 8.613297
+  duration_ms: 19.384159
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:272:3'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:273:3'
   failureType: 'testCodeFailure'
   error: 'he landed on the far high shelf'
   code: 'ERR_ASSERTION'
@@ -203,7 +203,7 @@ not ok 15 - easy: a gust over the wake leans it with the wind; jumped in upwind,
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:285:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:286:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -215,15 +215,15 @@ not ok 15 - easy: a gust over the wake leans it with the wind; jumped in upwind,
 # Subtest: the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
 ok 16 - the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
   ---
-  duration_ms: 6.184481
+  duration_ms: 17.736453
   type: 'test'
   ...
 # Subtest: normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
 not ok 17 - normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
   ---
-  duration_ms: 22.807105
+  duration_ms: 38.270369
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:305:3'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:306:3'
   failureType: 'testCodeFailure'
   error: 'he landed above the mist'
   code: 'ERR_ASSERTION'
@@ -232,7 +232,7 @@ not ok 17 - normal: her great dive: armed at its mark, its wake lands him above 
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:327:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:328:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -240,13 +240,13 @@ not ok 17 - normal: her great dive: armed at its mark, its wake lands him above 
     Test.run (node:internal/test_runner/test:1101:12)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-# normal: landed {"x":1583.299999999999,"y":1400}, done false, then gone and gone, 0 hits
+# normal: landed {"x":1583.299999999999,"y":1400}, done false, then tell and gone, 2 hits
 # Subtest: easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
 not ok 18 - easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
   ---
-  duration_ms: 20.950609
+  duration_ms: 41.302947
   type: 'test'
-  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:305:3'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:306:3'
   failureType: 'testCodeFailure'
   error: 'he landed above the mist'
   code: 'ERR_ASSERTION'
@@ -255,7 +255,7 @@ not ok 18 - easy: her great dive: armed at its mark, its wake lands him above th
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:327:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:328:12)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -263,25 +263,31 @@ not ok 18 - easy: her great dive: armed at its mark, its wake lands him above th
     Test.run (node:internal/test_runner/test:1101:12)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-# easy: landed {"x":1583.299999999999,"y":1400}, done false, then gone and gone, 0 hits
-# Subtest: her great dive is whole again on a respawn until he has stood above the mist
-ok 19 - her great dive is whole again on a respawn until he has stood above the mist
+# easy: landed {"x":1583.299999999999,"y":1400}, done false, then gone and dive, 1 hits
+# Subtest: her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is at its mark
+ok 19 - her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is at its mark
   ---
-  duration_ms: 7.160124
+  duration_ms: 17.149591
+  type: 'test'
+  ...
+# Subtest: her great dive is whole again on a respawn until he has stood above the mist
+ok 20 - her great dive is whole again on a respawn until he has stood above the mist
+  ---
+  duration_ms: 32.802031
   type: 'test'
   ...
 # Subtest: every dive toy lays on both settings and passes the stage check
-ok 20 - every dive toy lays on both settings and passes the stage check
+ok 21 - every dive toy lays on both settings and passes the stage check
   ---
-  duration_ms: 7.269873
+  duration_ms: 13.044592
   type: 'test'
   ...
-1..20
-# tests 20
+1..21
+# tests 21
 # suites 0
-# pass 11
+# pass 12
 # fail 9
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1287.600962
+# duration_ms 2002.99357

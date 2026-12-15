@@ -1,3 +1,6 @@
+// ENG-46A COPY of REL-41's pagebot41.mjs: one change, for the dive TOYS (direct/diveHarness.ts 4-90..4-94, in no world's list): the bot's
+// own model finds the toy's config by its id while it is built and while it steps (realPlay.ts withFixtureConfig, threadFixtureStage.ts
+// threadFixtureLevel), as the node bots do (tools/inspect/diveBots.ts). The page itself plays the toy by ?fixture=<name> (PB_Q).
 // REL-41 COPY of reference/qa-reports/DIRECT-36/trace/pagebot.mjs (harness only, 12-15): a fresh save opens World 4's story first (the
 // story player, StoryPlayer.tsx, before 4-1: "Act II, The Cost"), and DIRECT-36's player taps no story card, so it stood on the first card
 // until its wall limit. This copy READS each story card as a player would: the card's words go into `said` as "STORY: ...", and 2 s after
@@ -34,7 +37,9 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           const W = { kid: ft.FT_KID, adult: ft.FT_ADULT, child: setting === 'easy' ? ft.FT_CHILD_EASY : ft.FT_CHILD, middle: setting === 'easy' ? ft.FT_MIDDLE_EASY : ft.FT_MIDDLE, expert: ft.FT_EXPERT }[bot];
           const who = bot === 'kid' || bot === 'adult' ? { ...W, setting } : W;
           if (!globalThis.__headlessCtx) { const cv = document.createElement('canvas'); cv.width = 800; cv.height = 450; globalThis.__headlessCtx = cv.getContext('2d'); }
-          const r = new ft.FirstTimerRun(stage, +seed, who, { realInput: true });
+          const tfs = await import('/src/game/threadFixtureStage.ts');
+          PB.fix = tfs.threadFixtureFor(stage) ? (fn) => rpm.withFixtureConfig(tfs.threadFixtureLevel(stage), fn) : (fn) => fn();
+          const r = PB.fix(() => new ft.FirstTimerRun(stage, +seed, who, { realInput: true }));
           const s = Object.create(rpm.RealPlay.prototype);
           Object.assign(s, { e: P, input: P.input, stage: P.currentStage, said: [], passed: [], safe: false, died: false, placed: false, real: { inp: P.input, holdMs: undefined, last: { dir: 0, climb: 0, jump: false } } });
           P.input.last ??= { dir: 0, down: false, up: false, hold: false, touchHold: false };
@@ -96,7 +101,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
             return U.call(this, dt);
           }
           inBot = true;
-          try { step(this); } catch (e) { PB.err = String(e?.stack ?? e).slice(0, 600); PB.done = 'error'; } finally { inBot = false; }
+          try { PB.fix(() => step(this)); } catch (e) { PB.err = String(e?.stack ?? e).slice(0, 600); PB.done = 'error'; } finally { inBot = false; }
         };
         PB.hooked = true;
       } catch (e) { await new Promise((r) => setTimeout(r, 50)); }
