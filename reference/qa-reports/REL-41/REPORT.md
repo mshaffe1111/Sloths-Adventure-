@@ -1,84 +1,109 @@
 # REL-41: the 0.10.12 candidate (4-1 "Out of the Gorge", World 4's first level on the new maker)
 
-## STOPPED 12:45 AM ET 12-15 (Matt, 12:07 AM: "let's call it a night at 12:45"; the lead's stop order). The 5 h clock paused at 12:45.
-**THE EXACT FIRST STEP TO RESUME:** on `release-0.10.12` at the freeze `7b9eff36f` (nothing to merge or rebuild first):
-1. Read CI **49468104602** whole (`tools/` has REL-1213's cifetch.sh: `reference/qa-reports/REL-1213/tools/cifetch.sh 49468104602
-   reference/qa-reports/REL-41/ci-49468104602`): head_sha, every job's result, each shard's `# tests / # pass / # fail`; then the name
-   diff `tools/names.sh` + `tools/namediff.py` against `logs/names-rel1213-e0b7ba89a.txt` (5,574), every added/removed name located.
-   **Its `seedlists` jobs run 3-1's list in 4 parts: that is the 3-1 --check killed here.** Green there = 3-1's list is current. Red there
-   = rebuild 3-1 ONCE and freeze again, on the lead's word only (his rule tonight: no rebuild or refreeze without it).
-2. Then, one at a time in a worktree at 7b9eff36f: `tools/batch-final41.sh <worktree>` then `tools/batch-page41.sh <worktree> 5399`.
-   **First change the `DL=` line in both (it is tonight's 12:45 AM stop) to the new day's hard stop.** They skip any step already logged.
-   Before them: `seedlist 4-1 --check` and `4-6 --check` (log CANNOT RUN: no list, the lead's ruling) and playerText.test (chain1.sh's tail).
-3. PR-BODY.md (REL-1213's shape; first line: 0.10.11 merges first, or this carries 3-9), this report's table, the stills; send the lead.
-The clock: M1 11:21 PM, stop 12:45 AM = 1 h 24 min of the 5 h used; 3 h 36 min left.
+**NEXT STEP (REL-41, then the lead):** __NEXT__
 
-**Done (each CHECKED, its log in `logs/`):**
-- Branch cut from freeze 3 `d0d425734`; M1 (squash de0212a0e) `2ac88b9aa`; M1b (57 files over 1 MiB left out) `7c02ac6b0`; M2 (the
-  lead's ruling A) `2372c48dd`, tree == 3083bc201; What's New (the lead's words) = **the freeze `7b9eff36f`, pushed 12:05 AM, CI 49468104602**.
-- tsc EXIT 0 after M1, M2 and on the freeze; registrycheck PASS (9 hand-made sheets with 4-1).
-- Lock vs e0b7ba89a's own record: **98/102 unchanged, only 1-1, 3-1, 4-6 and 4-1 moved, 3-9 identical**, EXIT 0.
-- Quick sight on M2's code: 61 tests, 60 pass, **0 fail**, 1 todo (known); whatsNew.test 4/4.
-- seedlist 1-1 --check: **PASS (161 seeds, each clean on both settings)**, no rebuild.
-- CI 49468104602 at 12:45 (left alone, the lead's word; `logs/ci-49468104602-at-1245.tsv`): **5 jobs success** (gates/gates, test (3),
-  rolledplan, seedplan, slotcheck), 6 running (test 1, 2, 4, 5, 6; drawcheck), 20 queued (the shared runners). No red so far.
+**FROZEN HEAD (freeze 2): `16c682c73432d762297cdfdae24fbe884f97b0e4`** on `release-0.10.12`, pushed 10:27:55 AM ET 12-15 (from `date`), no
+[skip ci]. Its candidate run: **49576203929** (head_sha 16c682c73, CHECKED via the runs API): __CI2__
+Every commit after it is report-only, [skip ci] (CHECKED: the branch's runs list holds no run after 49576203929)__MAINMERGE__.
+**0.10.11 is merged (PR #87, `a0fed2e2a`, 10:03 AM ET 12-15)**; its deploy's timecheck red is fixed by PR #88 (`edcbe8724`, below).
 
-**Stopped, and where:**
-- **seedlist 3-1 --check**, KILLED at 12:45 after 57 min (started 11:48 PM). Its finish-probe line had printed: "0 of 102 listed seeds
-  refused ('no way to the exit'), 720 s"; it had not printed PASS or FAIL: **NOT a pass** (`logs/seedlist-3-1-7b9eff36f-KILLED.txt`).
-  CI's seedlists jobs run the same list (step 1 of the resume).
+**Clock** (all from `date`): cut 11:20 PM 12-14; M1 11:21; freeze 1 12:05 AM 12-15; the night stop (Matt) 12:45 AM: 1 h 24 used; resumed
+9:46 AM; title 9:47; the local set 9:48-10:41 AM; freeze 2 10:27; the page plays 10:49-11:07; __CLOCK__
 
-**Not started tonight (would not end by 12:45; the lead's rule):** seedlist 4-1 / 4-6 (CANNOT RUN: no list), playerText.test; castBots 4-1
-s1-40 and 1-1, 3-1, 4-6, 3-9 s1-12; validate + world1; sayspage 4-1 (+ all); drawcheck alone; the deploy build + chunkcheck; build:store;
-clipcheck; the test page build + smoke; the five page plays; the CI name diff; PR-BODY.md. Each is queued in `tools/` in the brief's order.
+## Freeze 1's two reds (CI 49468104602 on `7b9eff36f`: FAILURE, 29 of 31 jobs green; every job log in `ci-49468104602/`)
+| # | Where | The line | Fix (the lead's ruling) | On freeze 2 |
+|---|---|---|---|---|
+| a | test (2), src/game/playerText.test.ts:220 | "player text: What's New items: differ only in a number or name": the title 'Out of the gorge' is the stage's name, masked like 0.9.9's 'Down to the river' | the lead's words: title 'Up out of the mist' (`eb918b9fa`, whatsNew.ts line 25 only); playerText + whatsNew "# tests 86 # pass 86 # fail 0" | __A__ |
+| b | gates / rolled (4), tools/inspect/rescueWait.test.ts:16 | "Cannot read properties of null (reading 'rooms')": it pinned the OLD 4-1's seed-10 knot-pulley room; the hand-made 4-1 lays none | ENG-CAM39 job 18 `e4909c3c5` (accepted 10:29 AM: touched 1/1, lock 102/102), merged `--no-ff` = freeze 2; rescueWait on 16c682c73 "# tests 1 # pass 1 # fail 0" | __B__ |
 
-## The head
-**FROZEN HEAD: `7b9eff36fca7834287baa631a401d35973ad620c`** on `release-0.10.12`, pushed 12:05:00 AM ET 12-15 (from `date`), no [skip ci]
-(0 skip words in its message). Every commit after it is report-only, [skip ci]. Its candidate run: **49468104602** (head_sha 7b9eff36f,
-CHECKED via the runs API). Main is `db2b3351a` (0.10.10); 0.10.11 (`release-0.10.11` freeze 3 `d0d425734`) is NOT merged, so **0.10.11
-merges first, or this release carries 3-9**.
+**Why my local set and DIRECT-41's touched set missed them (CHECKED by the workflows and the logs):** (a) needs 0.10.12's What's New entry,
+which only the release adds (DIRECT-41's branch had none); I ran whatsNew.test alone (4/4), and the cross-release "differ only in a name"
+rule lives in playerText.test.ts, which my chain queued after 3-1's seed list and the night stop killed before it ran. (b) rescueWait.test.ts
+is a unit of gates.yml's `rolled` job (tools/engine/rolledplan.ts), not of deploy.yml's six shards; DIRECT-41 ran the six shards (deploy.yml's
+src globs) and its touched files; I did not run the CI tool line in the first wave (release.md 4c says to), and left it to CI.
 
-## What is in it (never rebased; each step by hash; `git log d0d425734..7b9eff36f`)
-release-0.10.11 FREEZE 3 `d0d425734` (cut 11:20 PM 12-14) ->
+## What is in it (never rebased; each step by hash; `git log d0d425734..16c682c73`)
+release-0.10.11 FREEZE 3 `d0d425734` (= PR #87's tree outside reference/) ->
 - **M1** `2ac88b9aa`: `git merge --squash de0212a0e` (t-direct-41's final code head: 4-1, the World 4 base ae51d398c, ENG-FALL, ENG-CAM39
-  12-14 and 14b, ENG-W4 job 1). One parent; clean (engine.ts auto-merged). The brief's diff check `git diff --name-only de0212a0e HEAD --
-  . ':!reference'` = EXACTLY job 16's six files (edgeMarker.ts, engine.ts, pangolinArt.ts, puzzlePlay.ts, w39Art.ts, wantThing.test.ts),
-  nothing else; five byte-equal to 97199bd24's, engine.ts the same +/- lines (`logs/m1-log.txt`). t-direct-41's tip 2e9d28ded (one 21 KB
-  petals-map.png, report only) is NOT in it.
-- **M1b** `7c02ac6b0`: 57 files over 1 MiB that M1's tree brought back outside public/ are left out, each named with size and source
-  commit in its folder's `STILLS-OFF-MAIN.md`: the 30 ENG-39A/B stills REL-1213 already left out (its notes name exactly these 30), and 27
-  new: ENG-41A pics 9, pics-claw 12, logs 2 (lock JSONs); ENG-42A logs 1 (lock JSON); ENG-FALL logs/1212 1 (touched txt); ENG-W4 logs 2
-  (lock JSONs). Identity: the candidate == de0212a0e's tree outside job 16, freeze 3's own reports and the 57 + notes: `git diff --quiet`
-  EXIT 0; size scan: no file over 1 MiB ADDED outside public/ (`logs/m1b-identity.txt`).
-- **M2** `2372c48dd`: t-eng-frond41's own change over its real base, `git diff --binary ae51d398c 243d75e68 | git apply --index --3way`
-  (the lead's ruling A, 11:28 PM). `git merge --no-ff 243d75e68` CONFLICTED in 10 files after M1's squash (git's merge base e0b7ba89a, not
-  ae51d398c; aborted, `logs/m2-noff-attempt-conflicts.txt`) and would have brought 292 commits carrying 266 MiB of files over 1 MiB. Its
-  tree == `git merge-tree --write-tree --merge-base ae51d398c <pre-M2 head> 243d75e68` = `3083bc201` (CHECKED); 13 files, 5754+/77-
-  (`logs/m2-delta.txt`).
-- **What's New** = the freeze `7b9eff36f`: package.json 0.10.12; the top entry (the lead's words, 11:32 PM): "Out of the gorge":
-  'New stage: Out of the Gorge. I climb out of the mist with Dot hanging on my claw.' / "Where a low ledge meets a higher one, I step up.
-  I don't slip under it and fall." / 'When I learn a new skill, its sign sits on a carved log and is easy to read.'
+  12-14 and 14b, ENG-W4 job 1). The brief's diff check `git diff --name-only de0212a0e HEAD -- . ':!reference'` = EXACTLY job 16's six files,
+  nothing else (`logs/m1-log.txt`). t-direct-41's tip 2e9d28ded (one 21 KB petals-map.png, report only) is not in it.
+- **M1b** `7c02ac6b0`: 57 files over 1 MiB that M1's tree brought back outside public/ are left out, each named with its size and source
+  commit in its folder's `STILLS-OFF-MAIN.md` (30 ENG-39A/B stills REL-1213 already named; 27 new: ENG-41A pics 9, pics-claw 12, logs 2;
+  ENG-42A logs 1; ENG-FALL logs/1212 1; ENG-W4 logs 2; 7 of the 27 are lock/log files). Identity vs de0212a0e: `git diff --quiet` EXIT 0
+  outside job 16, freeze 3's own reports and the 57 (`logs/m1b-identity.txt`).
+- **M2** `2372c48dd`: ENG-43A's own change `git diff --binary ae51d398c 243d75e68 | git apply --index --3way` (the lead's ruling A, 11:28 PM
+  12-14: `--no-ff 243d75e68` conflicted in 10 files after M1's squash and would have carried 292 commits / 266 MiB of pictures); its tree ==
+  `git merge-tree --write-tree --merge-base ae51d398c <pre-M2> 243d75e68` = `3083bc201` (`logs/m2-delta.txt`).
+- **What's New** (package.json 0.10.12) = freeze 1 `7b9eff36f`; the title `eb918b9fa`; **ENG-CAM39 job 18** `--no-ff` = **freeze 2 `16c682c73`**.
+- **The ruled diff proof** (the lead: the batches on the title head stand for the final head): `git diff --stat eb918b9fa 16c682c73 -- .
+  ':!reference'` = ` tools/inspect/rescueWait.test.ts | 59 ... 1 file changed, 45 insertions(+), 14 deletions(-)` ONLY (`logs/freeze2-16c682c73.txt`).
 
-## The check table (on the freeze `7b9eff36f` unless named; every log's first line names its head)
+## The check table (on the title head `eb918b9fa` = freeze 2's code but rescueWait.test.ts, unless named; every log's first line names its head)
 | Check | Counts line | Result |
 |---|---|---|
-| tsc after M1, M2, the freeze | M1 2ac88b9aa, M2 2372c48dd, 7b9eff36f | EXIT 0 each |
-| registrycheck (7c02ac6b0 = M1 + M1b) | "PASS (18 stages ...; 9 hand-made levels' sheets: 3-2 ... 3-9, 4-1; 18 lists checked in CI; 172 s)" | EXIT 0 |
-| lock vs e0b7ba89a's own record (built here, 3264 builds, EXIT 0) --intended 4-1,1-1,3-1,4-6 | "lock: 98/102 stages unchanged"; 1-1 8 builds (platforms, collectibles, proto.dress); 3-1 19 (platforms, zones, gen2, proto.gen2, vines); 4-6 18 (platforms, proto.catches); 4-1 32 (the new level); 3-9 IDENTICAL; nothing else | EXIT 0 |
-| quick sight (252e97067 = M2's code): w4Runtime, stageQuality, climbTime, stageTimeLaid, directLevel41 | "# tests 61 # pass 60 # fail 0 # todo 1" (the todo: the known boulder wall-check); DIRECT-41's three reds (the frond, stageQuality x2) GREEN | EXIT 0 |
-| whatsNew.test | "# tests 4 # pass 4 # fail 0" | EXIT 0 |
-| seedlist 1-1 --check | "the verdicts refuse 0 of 161 listed seeds"; "PASS (161 seeds, each clean on both settings)" | EXIT 0 |
-| seedlist 3-1 --check | finish probe "0 of 102 listed seeds refused"; no verdict line | **KILLED at 12:45 (CUT), not a pass** |
-| seedlist 4-1, 4-6 --check | (not run tonight) | CANNOT RUN (no list): the lead's ruling, to log tomorrow |
-| CI candidate 49468104602 | at 12:45: 5 success, 6 running, 20 queued | **RUNNING** (left alone) |
-| everything in step 6 and 8 | | **NOT RUN** (stopped at 12:45) |
+| CI candidate 49576203929 (freeze 2) | __CI2ROW__ | __CI2RES__ |
+| CI suite by name vs REL-1213's 5,574 | __NAMEDIFF__ | __NAMERES__ |
+| tsc after M1, M2, freeze 1, freeze 2 | 2ac88b9aa, 2372c48dd, 7b9eff36f, 16c682c73 | EXIT 0 each |
+| registrycheck (7c02ac6b0; eb918b9fa) | "PASS (18 stages ...; 9 hand-made levels' sheets: 3-2, ..., 3-9, 4-1; 18 lists checked in CI; 172 s / 206 s)" | EXIT 0 x2 |
+| lock vs e0b7ba89a's own record (built here, 3264 builds) --intended 4-1,1-1,3-1,4-6 (7b9eff36f; eb918b9fa) | "lock: 98/102 stages unchanged" both; 1-1 8 builds (platforms, collectibles, proto.dress; layouts 3, 4, 11, 14), 3-1 19, 4-6 18, 4-1 32; 3-9 IDENTICAL | EXIT 0 x2 |
+| quick sight on M2's code: w4Runtime, stageQuality, climbTime, stageTimeLaid, directLevel41 | "# tests 61 # pass 60 # fail 0 # todo 1" (the known boulder wall-check todo) | EXIT 0 |
+| whatsNew.test + playerText.test (the title) | "# tests 86 # pass 86 # fail 0" | EXIT 0 |
+| rescueWait.test.ts (16c682c73) | "# tests 1 # pass 1 # fail 0" | EXIT 0 |
+| seedlist 1-1 --check (7b9eff36f) | "the verdicts refuse 0 of 161 listed seeds"; "PASS (161 seeds, each clean on both settings)" | EXIT 0 |
+| seedlist 3-1 | CI 49468104602 seedlists: "seedlist 3-1 part 1/4 ... 4/4: PASS" (102 seeds); the local run was KILLED at the night stop (`logs/seedlist-3-1-7b9eff36f-KILLED.txt`) | PASS (CI) |
+| seedlist 4-1, 4-6 --check | 'seedlist: no listed stage "4-1"' / '"4-6"' | CANNOT RUN (no list; the lead's ruling), not a pass |
+| castBots 4-1 s1-40 both, every tier | 360/360 to the shrine, 0 rescues, 0 strands, 0 under 100 s, every tier's median >= 110 (quickest adult Easy 114.7 s); 9 runs lost a life (child Normal, rocks) | EXIT 0 (RED 0) |
+| castBots 3-9 s1-12 both | 108/108, 0 rescues, RED 0; lives 3 rows | EXIT 0 |
+| castBots 1-1 s1-12 both | 7 rescues: kid N s1, 7, 11; kid E, adult N, adult E s11; child N s1 = EXACTLY main's own seeds (ENG-FALL's db2b3351a run; `final/castBots-1-1-vs-main-eb918b9fa.txt`) | main's own (ruled) |
+| castBots 3-1 s1-12 both, BESIDE main db2b3351a | every run rescued on both trees (main 497 rescues, candidate 474), 0 off the shrine either side (`final/castBots-3-1-vs-main-eb918b9fa.txt`) | main's own (ruled) |
+| castBots 4-6 s1-12 both, BESIDE main db2b3351a | out of time 51 main / 52 candidate (its 1200 s cap); see "Found, not shipped" (`final/castBots-4-6-vs-main-eb918b9fa.txt`) | about even (ruled) |
+| validate + world1 (the files CI does not run) | "# tests 50", 41 pass, 9 fail: IDENTICAL to REL-1213's known list (ENG-ROUTE) | known |
+| sayspage 4-1 and `all` | "no engine, or the stage's last giant is no closing" x4 / x6 | CANNOT RUN (as 3-9), not a pass; the page plays stand in |
+| drawcheck ALONE, the gate's 24 scenarios (4-1 among them) | "played 48 of 48 asked", "PASS (1058 s)" | EXIT 0 |
+| BASE_PATH vite build + chunkcheck | "chunkcheck: PASS" (68 JS, 22 at the start; largest cast 1,809,786 B, 2,184,518 spare) | EXIT 0 |
+| npm run build:store | "Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses." | EXIT 0 |
+| clipcheck | "PASS (83 known) (450 s)" | EXIT 0 |
+| Play Store §6 diff scan d0d425734..16c682c73 -- src | 101 files; fetch, XHR, beacon, socket, http(s), wake lock, visibility, back/history, indexedDB, localStorage, AudioContext, navigator: 0 hits each | 1-7 by the diff and the checks; 4 and 8 NOT RUN (no phone) |
+| test link build + smoke | __LINK__ | __LINKRES__ |
+| timecheck --range origin/main..HEAD | __TIME__ | __TIMERES__ |
+| page plays (vite dev at eb918b9fa, fresh saves: `?autostart=1&level=<stage>&layout=1`, only sloth_difficulty and World 3's story flag stored) | 4-1 adult N upright SHRINE 121.7 s (lost 0, hits 2, rescues 0); adult N sideways 122.1 s (0, 3, 0); kid E upright 118.0 s (0, 0, 0); middle E sideways 145.5 s (0, 1, 0); each 0 page errors, 0 console errors. 1-1 adult N upright SHRINE, 1 rescue (see "Found, not shipped") | 4-1 x4 PASS |
+
+**The page player (harness only):** a fresh save opens World 4's story (Act II, "The Cost") before 4-1, and DIRECT-36's player taps no story
+card: play 1 stood on the first card 6.5 min (KILLED, kept: `final/pagebot-4-1-adult-normal-upright-eb918b9fa-KILLED.txt`). The plays ran
+on `tools/pagebot41.mjs` = DIRECT-36's player + it reads each story card 2 s and taps its own Next/Continue (12 lines added; the game is
+not touched). Lines said (4-1): the three World 4 story cards; Dot's tips ("Grit falling means a rock's coming. Under the ledge, quick!" at
+x536-617, the climb tips, "A flag! Fall, and you start again here.", "Shaky branches drop. Don't stop on them!", "Reach the shrine...");
+each play ends on the NEW SKILL! card (Leaf Glide), its sign on the carved log (sideways the card drops its footnote by design: index.css:583,
+on main since 10-19).
+
+## Found, not shipped as a fault (the lead's rulings, 9:59 AM and 11:20 AM ET)
+- **4-6, castBots s1-12, main db2b3351a vs the candidate:** out of time 51 / 52 (the stage's 1200 s cap; ENG-FALL's s1-40 read it "about
+  even" the same way). Shrine -> out of time on the candidate: adult Easy s1 (fall-backs at x782, x1668, x2403), kid Easy s8 and kid Normal
+  s12 (the pinwheel-lift puzzle at x2320-2706 and fall-backs). Out of time -> shrine: child Easy and middle Easy (one each). Rescues per tier
+  in `final/castBots-4-6-vs-main-eb918b9fa.txt`.
+- **3-1:** every bot run is rescued on main too (its tower; on the carried list).
+- **1-1, castBots:** the 7 rescues are main's own seeds.
+- **1-1 page play (adult Normal upright, layout 1):** the page bot stuck at 1-1's opening climb (x447, "the way on is 298 px up", 7.8 s);
+  its put-past jumped him to x25793; shrine at 47.4 s of play. The SAME play on main's 0.10.11 code `a0fed2e2a` (a 2nd worktree): IDENTICAL
+  (stuck x447 at 7.9 s, the same rescue, 47.4 s); 1-1 Normal layout 1 is identical in the lock (ENG-FALL moved layouts 3, 4, 11, 14 only).
+  The live game's own (`final/pagebot-1-1-adult-normal-upright-eb918b9fa.txt`, `-main-a0fed2e2a.txt`).
+
+## 0.10.11's deploy (the lead's urgent job, 10:50 AM)
+Deploy run 49570793192 on main `a0fed2e2a` failed gates at timecheck ("REL-1213/REPORT.md:3 "12:45 AM" is 21:49 after its commit"). Branch
+`fix-0.10.11-stamp` from `a0fed2e2a`: ONE commit `edcbe87246c3a8cbd7d1174f9651de4a3330dd62`, that line only; `timecheck --range
+a0fed2e2a..HEAD` and plain: "1 commits, 1 files, 1 lines they wrote, 2 stamps" / "PASS" both. The lead opened PR #88; Matt merges.
+
+## Stills (`stills/`, the page plays at 390x844 / 844x390; each looked at)
+`pagebot-<shape>-sheet-eb918b9fa.jpg` (every 15 s) and `-end-` for 4-1 x4 and 1-1: World 4's story card, Dot's tips above Pokey, the
+in-stage panels low and to the side clear of the climb, the horn panel, the NEW SKILL! card upright and sideways.
 
 ## Owned
-- The brief said M2 `--no-ff` by hash; after M1's squash that cannot work (conflicts, and the pictures' history). Caught on the first try,
-  aborted, sent to the lead before anything moved; the lead ruled A in 2 minutes.
-- My first `bash -c` page-batch launch ran an `rm -rf` of a scratch out folder; the safety check stopped it (nothing removed). The batch
-  now writes a new out folder per attempt.
-- I froze before 3-1's local seed-list check ended (CI's own 3-1 takes 4 parts of 7-15 min), told the lead at once: candidate.yml cancels
-  a run on a new push, so a stale list would only cost a refreeze.
-Read: RULES.md, cards/release.md, methods/release.md (steps 0-6b), methods/gates.md, STAGE-RULES.md:84, REL-1213's REPORT.md and PR-BODY.md
-(all from the brief's FETCH_HEAD / origin/release-0.10.11).
+- The brief's M2 `--no-ff` could not work after M1's squash; caught on the first try, aborted, ruled by the lead in 2 minutes.
+- Freeze 1 went red twice in CI where my local set had not reached: playerText (queued, killed by the night stop) and the CI tool line (I
+  did not start it in the first wave, release.md 4c). Next release: the CI tool line and the full playerText/whatsNew pair run before the freeze.
+- My first launch of the page batch ran an `rm -rf` of a scratch folder; the safety check stopped it (nothing removed); new folder per attempt since.
+- The batch's own log commits read "on the freeze eb918b9fa": eb918b9fa is the title head, not a freeze.
+- I froze freeze 1 before 3-1's local seed-list check ended (told the lead at once); CI's seedlists passed it.
+- I pushed `fix-0.10.11-stamp`, a branch outside release-0.10.12, on the lead's explicit order (10:50 AM).
+Read: RULES.md, cards/release.md, methods/release.md (steps 0-6b), methods/gates.md, STAGE-RULES.md:84, REL-1213's REPORT.md and PR-BODY.md,
+the day brief briefs-1215/rel-41-day.txt.
