@@ -1,0 +1,3 @@
+accept.ts (t-eng-accept, run from a scratch copy with its own touched.ts) at 5:45 PM ET:
+accept: PASS ENG-WIND engine head 2b8e9f964: touched job8/gates2/touched-2b8e9f964-assembled.txt (59 files, # tests 634 # pass 633 # fail 0); lock job8/gates2/lock-2b8e9f964.txt (lock: 102/102 stages unchanged)
+EXIT 0
