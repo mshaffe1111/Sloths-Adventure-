@@ -7,6 +7,7 @@
  */
 import './headlessDom.ts';
 import { test } from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
 import { generateStage } from './stageGenerator.ts';
 import { generateAllLevels } from './worldsData.ts';
@@ -16,7 +17,7 @@ import { STAGE_PANELS } from './storyStage.ts';
 import { typedSecs, PANEL } from './stagePanel.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, featherFaults, sprayFaults, showFaults, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { EASY, LEVEL_42, LINES_42, LINE_IDS_42, PANEL_IDS_42, TOP_CATCH, TOP_CATCH_PAST, X, Y, gaps42, hollows42, topGaps42 } from './direct/level42.ts';
+import { CATCH, EASY, FENCE_DROP, HOLLOW, LEVEL_42, LINES_42, LINE_IDS_42, PANEL_IDS_42, SHELF_MAX, SPRAY_UP, STEP, X, Y, back42, hollows42, softUnder, top42, type LaidDoor } from './direct/level42.ts';
 import { LEAF_TEACH } from './direct/leafHarness.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
@@ -24,7 +25,7 @@ import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
 import { PHYS, reachGlide, reachJump } from './physics.ts';
 import { SKILL_BY_ID } from './skills.ts';
-import { findStage } from './finds.ts';
+import { DOT_HINTS, FINDS, findStage } from './finds.ts';
 import { firstTimer, FT_ADULT, FT_CHILD, FT_EXPERT, FT_KID, FT_MIDDLE, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -103,71 +104,135 @@ test('the leaf taught over soft hollows: a step-off, a wider one, a real gap, ea
   }
 });
 
-test('the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first', () => {
+test('the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first, in the wind\'s way', () => {
   for (const s of SETTINGS) {
     const gusts = all(s, 'gusts');
-    const first = gusts.sort((a, b) => a.x0 - b.x0).find((g) => g.floor > Y.high[3])!;
-    for (const g of gusts) assert.ok(g.chimes.length && g.chimes.every((x) => x < g.x0), `${s}: the gust at ${g.x0} has its chime before it`);
+    const first = gusts.filter((g) => g.floor >= Y.low).sort((a, b) => a.x0 - b.x0)[0];
+    for (const g of gusts) assert.ok(g.chimes.length && g.chimes.every((x) => (g.dir > 0 ? x < g.x0 : x > g.x1)), `${s}: the gust at ${g.x0} has its chime before it`);
     assert.ok(!hollows42(s).some((h) => h.x1 > first.x0 && h.x0 < first.x1), `${s}: no hollow in the first gust's lane`);
+    assert.ok(first.x0 > hollows42(s)[1].x1, `${s}: the first gust after the leaf is taught`);
   }
 });
 
-test('the way back: three gaps above, too wide for any jump, a step down each going west; the fence at gap A\'s lip; Dot shows gap A from it, once', () => {
+const kindsOf = (ds: LaidDoor[]) => ds.map((d) => d.kind);
+const shelvesBetween = (ds: LaidDoor[]) => ds.slice(1).map((d, i) => (d.dir > 0 ? d.x0 - ds[i].x1 : ds[i].x0 - d.x1));
+
+test('the doors: seven on the way back and seven on the top, kinds mixed (no two neighbours alike), the two orders not one copy, no shelf between two doors over SHELF_MAX', () => {
   for (const s of SETTINGS) {
-    const G = gaps42(s);
-    const st = generateStage(cfg(), s);
-    const fence = st.platforms.find((p) => p.x === G.A[1] && p.width === X.fence.w)!;
-    assert.ok(fence && fence.y === Y.high[0] - X.fence.h, `${s}: the fence stands on the shelf at gap A's east lip`);
-    for (const [g, dy] of [[G.A, Y.high[1] - (Y.high[0] - X.fence.h)], [G.B, Y.high[2] - Y.high[1]], [G.C, Y.high[3] - Y.high[2]]] as const) {
-      const w = g[1] - g[0];
-      assert.ok(dy > 0, `${s}: each gap a step down going west`);
-      assert.ok(w > reachJump(-dy, true) && w <= 400, `${s}: the gap at ${g[0]} (${w} px) past any jump, within the toy's 400`);
+    const B = back42(s), T = top42(s);
+    assert.equal(B.length, 7);
+    assert.equal(T.length, 7);
+    assert.equal(B[0].kind, 'fence', 'the fence\'s door first');
+    for (const ds of [B, T]) {
+      ds.slice(1).forEach((d, i) => assert.notEqual(d.kind, ds[i].kind, `${s}: two ${d.kind} doors side by side at ${d.x0}`));
+      for (const k of ['plain', 'gust', 'spray'] as const) assert.ok(ds.some((d) => d.kind === k), `${s}: a ${k} door`);
+      for (const w of shelvesBetween(ds)) assert.ok(w > 0 && w <= SHELF_MAX, `${s}: a ${w} px shelf between doors`);
     }
+    assert.notDeepEqual(kindsOf(T), kindsOf(B), 'the top is not the way back\'s order');
+    assert.notDeepEqual(kindsOf(T), [...kindsOf(B)].reverse(), 'nor its order backwards');
+    assert.ok(X.top.at(-1)!.x0 < X.rockGust.lane[0] && X.rockGust.lane[1] < X.exit, 'the top ends with the tailwind over the rock');
+  }
+});
+
+test('every way-back door is a gap he walked under: right over a hollow or a gust lane of the low road', () => {
+  for (const s of SETTINGS) {
+    const under = [...hollows42(s).map((h) => [h.x0, h.x1]), ...X.gusts.map((g) => [...g.lane])];
+    for (const d of back42(s)) assert.ok(under.some(([a, b]) => a < d.x1 && b > d.x0), `${s}: the ${d.kind} door at ${d.x0} is over nothing he crossed`);
+  }
+});
+
+test('each door by its kind: past any jump without the leaf; a plain door STEP down; a gust door a real gap the leaf crosses without the gust; a spray door lifts to a higher shelf; the fence\'s door from the fence\'s top', () => {
+  for (const s of SETTINGS) {
+    for (const d of [...back42(s), ...top42(s)]) {
+      const w = d.x1 - d.x0, dy = d.far - d.near;
+      const at = `${s}: the ${d.kind} door at ${d.x0} (${w} px)`;
+      if (d.kind === 'spray') {
+        assert.equal(dy, -SPRAY_UP, at);
+        continue;
+      }
+      if (d.kind === 'fence') {
+        assert.equal(d.far - (d.near - X.fence.h), FENCE_DROP, at);
+        assert.ok(w > reachJump(-FENCE_DROP, true) && w < reachGlide(-FENCE_DROP, false), `${at}: past a double jump from the fence's top, a jump and the leaf`);
+        continue;
+      }
+      assert.equal(dy, STEP, at);
+      assert.ok(w > reachJump(-dy, true), `${at}: past any jump`);
+      if (d.kind === 'gust') assert.ok(w < reachGlide(-dy, true), `${at}: the leaf crosses it with a double jump, gust or no gust`);
+      else assert.ok(w < reachGlide(-dy, false), `${at}: a jump and the leaf`);
+    }
+  }
+});
+
+test('the fence: a waist-high wall on the vine top\'s shelf at the fence door\'s lip; Dot shows that door from it, once', () => {
+  for (const s of SETTINGS) {
+    const A = back42(s)[0];
+    const st = generateStage(cfg(), s);
+    const fence = st.platforms.find((p) => p.x === A.x1 && p.width === X.fence.w);
+    assert.ok(fence && fence.y === Y.h0 - X.fence.h && fence.height === X.fence.h, `${s}: the fence stands on H0 at the door's east lip`);
     const shows = all(s, 'shows');
     assert.equal(shows.length, 1, `${s}: one show`);
-    assert.ok(shows[0].x >= G.A[1] && shows[0].x <= G.A[1] + X.fence.w && shows[0].to.x < G.A[0], `${s}: from the fence, across gap A`);
+    assert.ok(shows[0].x >= A.x1 && shows[0].x <= A.x1 + X.fence.w && shows[0].to.x < A.x0 && shows[0].to.floor === A.far, `${s}: from the fence, across its door`);
     assert.deepEqual(showFaults(shows, st.platforms), []);
-    // (the low road lies under the high path deeper than a double jump: a miss lands soft on it, and no climb leads up from it but the one at the rock)
-    assert.ok(Y.low - Y.high[3] > FLOWN_UP + 40);
-    const up = st.vines.filter((v) => v.bottomY >= Y.low && v.topY <= Y.high[3]);
-    assert.deepEqual(up.map((v) => v.x), [X.vine], `${s}: the only climb from the low road up is at the rock`);
   }
 });
 
-test('no way up skips the way back: the top stands out of a double jump over everything under it (the fence too); every top door over a soft catch with a climb back', () => {
+test('a miss is soft: the low road under the way back (and no climb up from it but the rock\'s); a catch or basin under every top door and spray door, reaching on under the far shelf, with a climb back', () => {
   for (const s of SETTINGS) {
     const st = generateStage(cfg(), s);
-    const T = topGaps42(s);
-    const tops = st.platforms.filter((p) => p.y <= Y.top.at(-1)! + TOP_CATCH && p.x >= X.topVine);
-    const under = st.platforms.filter((p) => p.y >= Y.high[0] - X.fence.h && p.x + p.width > X.column[1]);
-    for (const t of tops) for (const u of under) {
-      if (u.x < t.x + t.width && u.x + u.width > t.x) assert.ok(u.y - t.y > FLOWN_UP + 10, `${s}: the top's ledge at x ${t.x} y ${t.y} is ${u.y - t.y} px over the ledge at x ${u.x} y ${u.y}`);
-    }
-    for (const g of T) {
-      assert.ok(g.x1 + TOP_CATCH_PAST < gaps42(s).A[0] - 400, `${s}: the door at ${g.x0} well west of gap A (no catch over the vine top or over gap A's landing)`);
-      assert.ok(st.platforms.some((p) => p.x === g.x0 && p.x + p.width === g.x1 + TOP_CATCH_PAST && p.y === g.far + TOP_CATCH), `${s}: the catch under the door at ${g.x0}, reaching past its far edge`);
-      assert.equal(reachJump(TOP_CATCH, true), -1, `${s}: the door still needs the leaf`);
-      assert.ok(st.vines.some((v) => v.x === g.x0 + 30 && v.topY === g.near && v.bottomY === g.far + TOP_CATCH), `${s}: the climb back at ${g.x0}`);
+    const lowest = Math.max(...back42(s).map((d) => d.far));
+    assert.ok(Y.low - lowest >= 600, `${s}: the way back ${Y.low - lowest} px over the low road (out of every low gust's push)`);
+    const up = st.vines.filter((v) => v.bottomY >= Y.low && v.topY < Y.low - 300);
+    assert.deepEqual(up.map((v) => v.x), [X.vine], `${s}: the only climb from the low road up is at the rock`);
+    for (const d of [...top42(s), ...back42(s).filter((q) => q.kind === 'spray')]) {
+      const soft = softUnder(d);
+      assert.ok(st.platforms.some((p) => p.x === soft.x0 && p.x + p.width === soft.x1 && p.y === soft.y), `${s}: soft ground under the ${d.kind} door at ${d.x0}`);
+      assert.ok(d.dir > 0 ? soft.x1 >= d.x1 + 300 : soft.x0 <= d.x0 - 300, `${s}: it reaches on under the far shelf`);
+      if (d.kind !== 'spray') assert.equal(reachJump(CATCH, true), -1, `${s}: no jump from the catch to the far side`);
+      const nearX = d.dir > 0 ? d.x0 : d.x1;
+      assert.ok(st.vines.some((v) => Math.abs(v.x - nearX) <= 40 && v.topY === d.near && v.bottomY === soft.y), `${s}: the climb back at the ${d.kind} door at ${d.x0}`);
     }
   }
 });
 
-test('the grown-up\'s route: spray at a fall\'s foot rises past the highest ledge, where the keepsake is; a vine back out of the basin; the keepsake and the leaf moved here', () => {
+test('no way up skips a pass: every ledge of the top and the way back stands out of a double jump over whatever is under it (the fence\'s top too)', () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    const P = st.platforms.filter((p) => p.type !== 'fragile');
+    for (const t of P) for (const u of P) {
+      if (u === t || !(u.x < t.x + t.width && u.x + u.width > t.x) || u.y <= t.y) continue;
+      // (a block standing on a ledge (the fence on H0) is one with it)
+      if (Math.abs(t.y + t.height - u.y) < 1) continue;
+      // (a ledge he may climb to from u is fine: the same pass, joined by a vine)
+      const joined = st.vines.some((v) => v.topY === t.y && v.bottomY >= u.y && v.x >= Math.max(t.x, u.x) - 40 && v.x <= Math.min(t.x + t.width, u.x + u.width) + 40);
+      if (joined) continue;
+      assert.ok(u.y - t.y > FLOWN_UP + 5 || u.y - t.y < 1, `${s}: the ledge at x ${t.x} y ${t.y} is ${u.y - t.y} px over the ledge at x ${u.x} y ${u.y}`);
+    }
+  }
+});
+
+test('the spray doors and the grown-up\'s route: each spray stands on its basin, clear, rising past the shelf it lifts him to; the keepsake on the highest ledge; the keepsake and the leaf moved here', () => {
   for (const s of SETTINGS) {
     const st = layDirect(cfg(), L(s), s);
     const sprays = all(s, 'sprays');
-    assert.equal(sprays.length, 1);
-    assert.ok(sprays[0].top < Y.keep && sprays[0].floor === Y.basin, `${s}: the spray rises over the keepsake's ledge`);
+    assert.equal(sprays.length, 1 + [...back42(s), ...top42(s)].filter((d) => d.kind === 'spray').length);
     assert.deepEqual(sprayFaults(all(s, 'cascades').map((c) => ({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor })), sprays.map((c) => ({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor })), st.platforms, { width: X.width, height: Y.height }), []);
+    for (const d of [...back42(s), ...top42(s)].filter((q) => q.kind === 'spray')) assert.ok(sprays.some((p) => p.top < d.far && p.x0 < d.x1 && p.x1 > d.x0), `${s}: the spray at ${d.x0} rises past the shelf it lifts him to`);
     assert.ok(Math.min(...st.platforms.map((p) => p.y)) === Y.keep, `${s}: the keepsake's ledge is the highest`);
     assert.deepEqual(all(s, 'finds').map((f) => [f.id, f.floor]), [['w4_keepsake', Y.keep]]);
-    assert.ok(st.vines.some((v) => v.x === X.basinVine && v.bottomY === Y.basin && v.topY === Y.high[3]), `${s}: the vine out of the basin`);
+    assert.ok(st.vines.some((v) => v.x === X.basinVine && v.bottomY === Y.basin), `${s}: the vine out of the keepsake's basin`);
   }
   assert.equal(findStage(4, 'keepsake'), 2, "World 4's keepsake is on 4-2");
+  assert.equal(findStage(4, 'note'), 3, "World 4's note moved to 4-3 (the lead's ruling 12-14)");
   assert.equal(SKILL_BY_ID.glide.requiredFromStage, '4-2', 'the leaf is required from 4-2, the stage that teaches it');
+  // (the lead's words for the two finds, verbatim)
+  assert.equal(DOT_HINTS.w4_note, 'Waterfall Steps. Look up while you climb. Pink bells!');
+  assert.equal(DOT_HINTS.w4_keepsake, 'First Glide. Ride the spray up, leaf open. Way up!');
+  // (the keepsake's card hint as finds.ts writes it; at load a find with a tip shows the tip as its hint, finds.ts DOT_HINTS)
+  assert.ok(readFileSync(new URL('./finds.ts', import.meta.url), 'utf8').includes("hint: 'World 4, hidden. Up where the spray goes.',"));
+  assert.ok(FINDS.some((f) => f.id === 'w4_keepsake'));
 });
 
-test('the leaf is needed: without it (the level check as a stage before the leaf may be required) the shrine is out of reach', () => {
+test('the leaf is needed: without it (the level check as 4-1, a stage where the leaf is not yet required) the shrine is out of reach', () => {
   for (const s of SETTINGS) {
     setDifficulty(s);
     try {
@@ -177,16 +242,15 @@ test('the leaf is needed: without it (the level check as a stage before the leaf
   }
 });
 
-test('Easy is never harder in any number: every gap narrower by EASY, every Normal flag and heart, a heart by every flag', () => {
-  const pairs = [[hollows42('normal'), hollows42('easy')], [topGaps42('normal'), topGaps42('easy')]] as const;
+test('Easy is never harder in any number: every gap narrower by its kind\'s EASY, every Normal flag and heart, a heart by every flag; flags before the last door and the exit', () => {
+  const pairs = [[hollows42('normal'), hollows42('easy')], [back42('normal'), back42('easy')], [top42('normal'), top42('easy')]] as const;
   for (const [n, e] of pairs) n.forEach((g, i) => assert.ok(e[i].x1 - e[i].x0 < g.x1 - g.x0, `Easy's gap at ${g.x0} is not narrower`));
-  for (const k of ['A', 'B', 'C'] as const) assert.equal((gaps42('normal')[k][1] - gaps42('normal')[k][0]) - (gaps42('easy')[k][1] - gaps42('easy')[k][0]), k === 'A' ? EASY.gapA : EASY.gap);
+  back42('normal').forEach((d, i) => assert.equal((d.x1 - d.x0) - (back42('easy')[i].x1 - back42('easy')[i].x0), EASY[d.kind]));
   for (const f of all('normal', 'flags')) assert.ok(all('easy', 'flags').some((q) => q.x === f.x), `Easy lacks the flag at ${f.x}`);
   for (const h of all('normal', 'hearts')) assert.ok(all('easy', 'hearts').some((q) => q.x === h.x), `Easy lacks the heart at ${h.x}`);
   for (const c of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => Math.abs(h.x - c.x) < 260 && h.floor === c.floor), `Easy: no heart by the flag at ${c.x}`);
-  // (flags before the last gap and the exit)
-  const T = topGaps42('normal').at(-1)!;
-  assert.ok(all('normal', 'flags').some((f) => f.x < T.x0 && f.x > T.x0 - 400 && f.floor === T.near), 'a flag before the last gap');
+  const T = top42('normal').at(-1)!;
+  assert.ok(all('normal', 'flags').some((f) => f.x < T.x0 && f.x > T.x0 - 600 && f.floor === T.near), 'a flag before the last door');
   assert.ok(all('normal', 'flags').some((f) => f.x < X.exit && f.x > X.exit - 400), 'a flag before the exit');
 });
 
