@@ -62,7 +62,7 @@ test("the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the lea
   assert.equal(DOT_LINES.filter((r) => r[4] === WORDS.got || r[5] === WORDS.got || r[6] === WORDS.got).length, 1, WORDS.got);
   for (const s of SETTINGS) {
     const said = all(s, 'says').sort((a, b) => a.x - b.x);
-    assert.deepEqual(said.map((q) => [q.text, q.story, q.teach]), [[WORDS.teach, undefined, true], [WORDS.got, 'Dot', undefined], [WORDS.warm, undefined, undefined]], `${s}: the three lines laid`);
+    assert.deepEqual(said.map((q) => [q.text, q.story, q.teach]), [[WORDS.teach, undefined, true], [WORDS.got, 'Dot', undefined], [WORDS.warm, undefined, true]], `${s}: the three lines laid (the warm-air line a teach line: on Tips, Normal's default, too)`);
     // (warm air where he first meets it, going west: on the way back's spray door's near shelf only, never at the start)
     const sb = back42(s).find((d) => d.kind === 'spray')!;
     const warm = said.find((q) => q.text === WORDS.warm)!;
@@ -71,7 +71,10 @@ test("the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the lea
     assert.deepEqual(panels.map((p) => p.id), [...PANEL_IDS_42], `${s}: the two panels, in order`);
     for (const p of panels) assert.ok(STAGE_PANELS[p.id]?.length, `${p.id}: a panel storyStage.ts holds`);
     // (no old 4-2 line: the stage's hints are exactly the two lines laid)
-    assert.deepEqual((generateStage(cfg(), s) as unknown as { proto: { hints: Array<{ text: string }> } }).proto.hints.map((h) => h.text), [WORDS.teach, WORDS.got, WORDS.warm], `${s}: the stage's hints`);
+    const hints = (generateStage(cfg(), s) as unknown as { proto: { hints: Array<{ text: string; teach?: boolean }> } }).proto.hints;
+    assert.deepEqual(hints.map((h) => h.text), [WORDS.teach, WORDS.got, WORDS.warm], `${s}: the stage's hints`);
+    // (the pin, REL-42 12-15: laid without `teach` the warm-air line was dropped on Tips as chatter, dotGuideHelp.ts helpAllows; never on the card)
+    assert.equal(hints.find((h) => h.text === WORDS.warm)?.teach, true, `${s}: the warm-air line is a teach line (said on Tips)`);
   }
 });
 

@@ -367,8 +367,10 @@ function layout(s: Setting): DirectLayout {
         climbs: backRows.climbs, sprays: backRows.sprays, cascades: backRows.cascades, gusts: backRows.gusts,
         // (Dot flies gap A ahead of him once, from the fence's top to where he will land)
         shows: [{ x: A.x1 + X.fence.w / 2, floor: fenceTop, to: { x: A.x0 - X.showLand, floor: A.far } }],
-        // (warm air where he first meets it: the way back's spray door, met going west on its near shelf; never at the start)
-        says: [{ x: sprayBack.x1 + X.warm, beforeX: sprayBack.x1 + X.warmTo, text: LINES_42.warm, band: [sprayBack.near - 50, sprayBack.near + 50] }],
+        // (warm air where he first meets it: the way back's spray door, met going west on its near shelf; never at the start. A stage's own
+        //  teach line (StageHint.teach): said on Tips, Normal's default, as on Help; without it Tips drops it as chatter, dotGuideHelp.ts
+        //  helpAllows: REL-42 found it never on the card, 12-15)
+        says: [{ x: sprayBack.x1 + X.warm, beforeX: sprayBack.x1 + X.warmTo, text: LINES_42.warm, teach: true, band: [sprayBack.near - 50, sprayBack.near + 50] }],
         petals: petals('back', X.column[1], X.rock),
         flags: flags.back, hearts: hearts(flags.back),
       },
