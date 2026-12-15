@@ -22,6 +22,14 @@ const SHOTS = {
     { name: 'c-net2-gap', x: 1600, y: 520, net: 2, wait: 800 },
     { name: 'd-net2-low', x: 1900, y: 860, net: 2, wait: 800 },
   ],
+  // (one run of shots: he hangs still on the knot's patch, Dot goes, picks it, the net unrolls)
+  '4-51': [
+    { name: 'a-spot', x: 880, y: 300, net: 1, wait: 300 },
+    { name: 'b-dot-up', x: 880, y: 300, net: 1, wait: 1000 },
+    { name: 'c-picking', x: 880, y: 300, net: 1, wait: 900 },
+    { name: 'd-unrolled', x: 880, y: 300, net: 1, wait: 1800 },
+    { name: 'e-across', x: 1100, y: 300, net: 2, wait: 600 },
+  ],
 };
 fs.mkdirSync(outDir, { recursive: true });
 const port = Number(process.env.PORT || 5197);
