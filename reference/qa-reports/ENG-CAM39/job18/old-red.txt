@@ -1,0 +1,6 @@
+# rescueWait.test.ts on 7b9eff36f's OLD test (the CI red), 9:49 AM ET
+not ok 1 - a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+  error: "Cannot read properties of null (reading 'rooms')"
+# pass 0
+# fail 1
+EXIT 1
