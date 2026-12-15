@@ -6,7 +6,8 @@
  *     one as it opens, never see-through on the way; w4Play.ts drawBud, drawn on a recording canvas, draws every state from its pictures
  *     and no code shape but the pad;
  *   - World 4's keepsake is the knotted half ribbon, its pickup and its card in the build (World 9's thread keeps the first ribbon);
- *   - a stage that holds a bud asks for the paintings before its first frame (stageManifest.ts 'w4-43', stagePreload.ts); one without never does.
+ *   - a stage that holds a bud asks for the paintings before its first frame (stageManifest.ts 'w4-43', stagePreload.ts); one without never does;
+ *   - the great bud holding the shrine shut is drawn over the shrine's door (W4Play.drawOverShrine, after the door), behind it once open.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,7 +15,7 @@ import fs from 'node:fs';
 import { BUD_ART, budFade, budLook, type BudPiece } from './budArt.ts';
 import { newPatience, type PatienceSpot } from './patience.ts';
 import { FIND_BY_ID } from './finds.ts';
-import { drawBud } from './w4Play.ts';
+import { drawBud, W4Play } from './w4Play.ts';
 import { builtStageKeys } from './stageManifest.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
@@ -123,4 +124,27 @@ test('a stage that holds a bud asks for the paintings before its first frame; a 
     setLayoutVariant(null);
     if (!had) delete g.location;
   }
+});
+
+test("the great bud holding the shrine shut stands over its door, under Pokey; open, it goes back behind the door and frames it", () => {
+  class Img { onload: (() => void) | null = null; decoding = ''; private u = ''; get src() { return this.u; } set src(v: string) { this.u = v; this.onload?.(); } }
+  (globalThis as { Image?: unknown }).Image = Img;
+  let calls: string[] = [];
+  const ctx = new Proxy({ globalAlpha: 1 } as Record<string, unknown>, {
+    get: (o, k) => (k in o ? o[k as string] : (...a: unknown[]) => { if (k === 'drawImage') calls.push(String((a[0] as Img).src).split('/').pop()!); }),
+    set: (o, k, v) => { o[k as string] = v; return true; },
+  }) as unknown as CanvasRenderingContext2D;
+  const great: PatienceSpot = { kind: 'bud', x0: 400, x1: 520, y: 900, fill: 2, platformId: 1, exit: true, look: 'great', say: 'x' };
+  const w = new W4Play({ patience: [great] } as never, [], []);
+  const back = () => { calls = []; w.drawBack(ctx, 1, { x0: 0, x1: 1200 }, [], []); return calls.filter((c) => c.startsWith('great')); };
+  const over = (t = 1) => { calls = []; w.drawOverShrine(ctx, t); return calls; };
+  assert.deepEqual([back(), over()], [[], ['great-closed.webp']], 'closed: over the door, not behind it');
+  w.spot(0).level = 0.6;
+  assert.deepEqual([back(), over()], [[], ['great-closed.webp', 'great-open.webp']], 'opening: still over the door');
+  w.spot(0).level = 1;
+  assert.deepEqual([back(), over(5)], [['great-open.webp'], ['great-open.webp']], 'just open (the shrine opens with it): behind the door, and over it still');
+  assert.deepEqual(over(5.5), ['great-open.webp'], 'settling back behind the door: never gone in a frame');
+  assert.deepEqual([back(), over(6)], [['great-open.webp'], []], 'settled: behind the door alone, framing it');
+  assert.equal(w.exitShut(), null);
+  delete (globalThis as { Image?: unknown }).Image;
 });

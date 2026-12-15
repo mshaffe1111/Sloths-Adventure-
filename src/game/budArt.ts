@@ -1,8 +1,9 @@
 /**
  * budArt — 4-3's painted patience pieces (ENG-43A-art; the lead's Hugging Face cut, reference/art/hf43/cut, its sizes.json; catalog rows
  * w4-43#*), drawn by w4Play.ts drawBud for a patience spot of kind 'bud' (patience.ts). All eight are painted (spec-43e's open buds 12-15):
- *   - 'budClosed' / 'budOpen'      the small bud, one Pokey tall, sitting on its pad (its stem's foot on the pad's top at the pad's middle),
- *                                  CLOSED, then OPEN as he waits: the two cross-fade as it opens; dimmed in shade (it will not open now)
+ *   - 'budClosed' / 'budOpen'      the small bud, one Pokey tall, sitting on its pad near its far end (`BUD_IN`: beside him as he waits on
+ *                                  the pad, never a halo behind his head, as its foot at the pad's middle drew it, 12-15 stills), CLOSED,
+ *                                  then OPEN as he waits: the two cross-fade as it opens; dimmed in shade (it will not open now)
  *   - 'budStalk'                   the stalk under a lifted pad, from the pad down to where it grew: stretched in y, its foot under the pad
  *   - 'greatClosed' / 'greatOpen'  the great bud, two Pokeys tall, standing over the shrine's way, cross-fading open (the shrine opens with it)
  *   - 'leafClosed' / 'leafOpen'    Meeca's broad leaf beside him, ROLLED on its curled stalk, then OPEN with her folded note tied on it
@@ -36,6 +37,8 @@ export const BUD_URLS: readonly string[] = (Object.keys(BUD_ART) as BudPiece[]).
 
 /** how far past the stand's far end Meeca's leaf stands (world px): beside him, never behind him (its note shows) */
 export const LEAF_BESIDE = 40;
+/** how far in from its pad's far end (x1, the face it lifts him up) the small bud's foot stands (world px): beside him, not behind him */
+export const BUD_IN = 10;
 
 /** a spot's look: its closed and open pictures, where it stands, and how far it sways in the air (radians, about its foot) */
 const LOOKS = {

@@ -8883,6 +8883,8 @@ export class GameEngine {
       if ((item.mark === 'letter' || item.mark === 'reply') && !item.collected && this.currentStage.post && drawPostItem(ctx, item, this.gameTime, this.currentStage.post.art)) return;
       drawCollectible(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex);
     });
+    // (a great bud holding the shrine shut stands over its door, under him: w4Play.ts drawOverShrine)
+    this.w4?.drawOverShrine(ctx, this.gameTime);
 
     // Render Meeca if present in level
     if (this.currentStage.daisyX !== undefined && this.currentStage.daisyY !== undefined) {
