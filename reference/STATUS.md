@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -63,10 +63,6 @@ Briefs: reference/handoffs/briefs-1215/.
   dotLinesData.ts; 16 test files 239/238/0 + 1 todo). Next: short units, then 4 page plays (gust + warm on the card in each, one kid Easy
   with the story card untapped). Named, carried: the kit's chime tip dropped on Tips; on Normal the kit's "Chimes! Wind's coming." comes
   5.5 s after the gust teach (engine item: SAME_TIP topic). Hard stop 8:45 PM. 4-2 ready for "push" ~9:15 PM.
-- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): DONE. Gust row 0e53142d6 (in freeze 3); page plays REPORTED: gust line on the card
-  x 5793 (adult N), x 5572 (kid E, Help, story untapped); warm line x 8677/8754. Told to stop 5:50 PM; archive on its "stopped".
-- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): JOB 8 ACCEPTED (lead's accept.ts PASS 2b8e9f964 --base 59994ee60: 59 files 634/633/0 +
-  the ENG-B4 todo, lock 102/102); 8b = db01706c3 (process guard) in it; the vine rule held (job8b/NOTES.md). DONE for today; archive.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): NEW 5:47 PM in ENG-WIND's slot (brief briefs-1215/eng-46a.txt): 4-6 Mid-Dive's
   pieces (the dive pass + tell + cover, the wake column, let go early, crosswind, bots, toys), PLAN FIRST within 45 min; base 6f4d441e9.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
@@ -87,8 +83,8 @@ Briefs: reference/handoffs/briefs-1215/.
   both settings, width 19,080; castBots s1-2 every tier 2/2, medians 144-167 s, 0 rescues, 0 strands; directLevel44.test 8/0. RULED 5:50 PM:
   keep skills.ts glide requiredFromStage '4-2' (w4-mix ruling 4; lock movers 4-3/4-6 named); w4Runtime #14 = (C) the kit's own chime
   line (read from ZONE_LINE.windChimes) as a teach row ~450 before the first chimed gust, said once on Tips + Help. Rough carried to the
-  engine line: the far post at the upright edge on the broken gap (camera look-ahead); the gust lane's wind arrow floating mid-air
-  (zoneArt.ts:260). Next: units, castBots 1-40, seedlist, paintcheck, lock, drawcheck, lines trace, page play, final stills. Hard stop 9:15 PM.
+  engine line: the far post at the upright edge on the broken gap (camera look-ahead); the gust lane's wind arrow (zoneArt.ts:260) LOOKED
+  at: the painted warnArrow at the lane's top, by design, KEPT. Next: units, castBots 1-40, seedlist, paintcheck, lock, drawcheck, lines trace, page play, final stills. Hard stop 9:15 PM.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: UNARCHIVED 5:40 PM for ENG-43A-FINDS: finds.test.ts:36 + findsPlaced.test.ts:17 count only
   collectibles, so 4-3's patience-spot find reads 0 (DIRECT-43 REPORTED); both count every source the engine lays, toy proof, plant; base
   5008aae64, t-eng-43a-finds; 45 min, hard stop 7:00 PM.
@@ -101,6 +97,9 @@ Briefs: reference/handoffs/briefs-1215/.
   orientations): reads as the banks' mossy rock. GO 5:50 PM: lip strips along the length (surf on the collision top), bank-end corners,
   a short form for 75-118 wide, PLUS an opaque bank-fill body under the lip (the upright lower shelf read ghostly over dark water).
   Base 5008aae64, t-eng-shelf; budget to ~7:05 PM, hard stop 8:35 PM.
+- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): NEW 5:53 PM (brief briefs-1215/eng-chime.txt): the chimes are taught
+  ONCE per save (4-2's gust row then the kit's "Chimes! Wind's coming." 5.5 s later on Normal; the kit tip flaky on Tips; must hold for
+  4-4's data row too, with no engine map edit per level). Base 5008aae64, t-eng-chime; (a) cause + plan first; 1 h 30, hard stop 3 h.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS (engine, high): (a) READ 5:36 PM: NO hold for 4-3's case (checked on the real page): the
   shut line was never SENT, because the door's line fires only at atSealedDoor (engine.ts:4015) and Pokey stood at the bud, ~40 px short;
   at the door it cut over the molting card in 0.47 s. REAL HOLD found: a must line waits behind another untapped must card (11.5 s, all
@@ -408,3 +407,4 @@ Briefs: reference/handoffs/briefs-1215/.
   (The lead's check worktree had been left on 5008aae64 after a grep, so the first try could not find accept.ts: put back on b70dfd33d.)
 - 5:50 PM REL-42 freeze 3 c696fb361 pushed, CI 49666795489. ENG-SHELF GO (+ a bank-fill body). DIRECT-44 ruled (glide line kept;
   #14 = the kit's chime line as a teach row). DIRECT-42 done, told to stop.
+- 5:53 PM DIRECT-42 and ENG-WIND ARCHIVED (both done, stopped). ENG-CHIME STARTED in a freed slot (10 lanes running).
