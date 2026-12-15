@@ -19,7 +19,7 @@ import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
-import { budArtLoad, budLook, drawBudArt, LEAF_BESIDE } from './budArt.ts';
+import { budArtLoad, budFade, budLook, drawBudArt, LEAF_BESIDE } from './budArt.ts';
 import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
@@ -1277,10 +1277,9 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
 
 /**
  * A bud (patience.ts) as painted (budArt.ts): its pad (the leaf he stands on, as high as it has lifted), the stalk under a lifted pad down
- * to where it grew, and the bud on it, closed until it has opened; the great bud standing over the shrine's way; Meeca's broad leaf beside
- * him, rolled, cross-fading to open with her note on it. In shade, a bud that has not opened is drawn dimmer: it will not open now.
- * The OPEN bud and the OPEN great bud are not painted yet (budArt.ts OPEN_SLOTS): those two states keep the code stand-in below
- * (drawBudOpenStandIn) until spec-43e's pictures land. The pad is code-drawn: there is no painting of it
+ * to where it grew, and the bud on it, cross-fading from closed to open as he waits; the great bud standing over the shrine's way, opening
+ * the same way; Meeca's broad leaf beside him, rolled, cross-fading to open with her note on it. Each sways a little about its foot. In
+ * shade, one that has not opened is drawn dimmer: it will not open now. The pad is code-drawn: there is no painting of it
  */
 export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, shade: boolean, t: number) {
   const u = budOpen(st);
@@ -1292,7 +1291,7 @@ export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: Pati
   // the stalk under a lifted pad, from where it grew up to the pad's middle
   if (look.stalk && s.y - (y + 12) > 4) drawBudArt(ctx, 'budStalk', cx, s.y + 4, { h: s.y + 4 - (y + 12) });
   // the pad he rides (a bud that lifts): a broad leaf, code-drawn
-  if ((s.look ?? 'bud') === 'bud') {
+  if (look.at === 'pad') {
     ctx.save();
     ctx.fillStyle = '#4d7c0f';
     ctx.strokeStyle = '#1a2e05';
@@ -1303,40 +1302,12 @@ export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: Pati
     ctx.stroke();
     ctx.restore();
   }
-  switch (look.body) {
-    case 'budClosed': drawBudArt(ctx, 'budClosed', cx, y + 2, { alpha: dim }); return;
-    case 'greatClosed': drawBudArt(ctx, 'greatClosed', s.x1, y + 2, { alpha: dim }); return;
-    case 'leafClosed': drawBudArt(ctx, 'leafClosed', s.x1 + LEAF_BESIDE, y + 2); return;
-    case 'leafOpen':
-      drawBudArt(ctx, 'leafClosed', s.x1 + LEAF_BESIDE, y + 2, { alpha: 1 - (look.fade ?? 1) });
-      drawBudArt(ctx, 'leafOpen', s.x1 + LEAF_BESIDE, y + 2, { alpha: look.fade ?? 1 });
-      return;
-    default: drawBudOpenStandIn(ctx, s, u, y, cx, w, t);
-  }
-}
-
-/** the OPEN bud and the OPEN great bud, code-drawn until their paintings land (budArt.ts OPEN_SLOTS; spec-43e). NOT READY */
-function drawBudOpenStandIn(ctx: CanvasRenderingContext2D, s: PatienceSpot, u: number, y: number, cx: number, w: number, t: number) {
-  const big = s.look === 'great' ? 2.2 : 1;
-  const h = 54 * big;
-  ctx.save();
-  ctx.translate(s.look === 'great' ? s.x1 : cx, y - 2);
-  ctx.rotate(Math.sin(t * 1.3 + cx * 0.01) * 0.04);
-  ctx.strokeStyle = '#1a2e05';
-  ctx.lineWidth = 3;
-  for (const side of [-1, 1]) {
-    ctx.fillStyle = side < 0 ? '#db2777' : '#ec4899';
-    ctx.beginPath();
-    ctx.ellipse(side * (4 + 16 * u) * big, -h / 2, (10 + 6 * u) * big, h / 2, side * u * 0.7, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-  }
-  ctx.fillStyle = '#fde047';
-  ctx.beginPath();
-  ctx.arc(0, -h * 0.45, 7 * big * u, 0, Math.PI * 2);
-  ctx.fill();
-  ctx.restore();
-  void w;
+  // the bud itself: closed, cross-fading to open (budFade), its foot on the pad, at the far end, or beside the stand
+  const x = look.at === 'pad' ? cx : look.at === 'far' ? s.x1 : s.x1 + LEAF_BESIDE;
+  const rot = Math.sin(t * 1.3 + x * 0.01) * look.sway;
+  const f = budFade(look.fade);
+  if (f.closed > 0) drawBudArt(ctx, look.closed, x, y + 2, { rot, alpha: f.closed * dim });
+  if (f.open > 0) drawBudArt(ctx, look.open, x, y + 2, { rot, alpha: f.open * dim });
 }
 
 function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number) {

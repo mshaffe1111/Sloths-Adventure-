@@ -2,16 +2,16 @@
  * 4-3's PAINTED PATIENCE PIECES (ENG-43A-art; budArt.ts, w4Play.ts drawBud; the lead's cut reference/art/hf43/cut and its sizes.json):
  *   - every piece is in the art inventory (src/game/art/inventory, from the catalog rows w4-43#*), its file in the build, its picture 2x its
  *     world size, sized against Pokey (pokey_scale = its drawn height / his 89.1, inside its layer's range);
- *   - the code stand-in is gone for the six painted states: a closed bud, its stalk, the great bud closed, the leaf rolled and open; only
- *     the OPEN bud and the OPEN great bud still wait on their paintings (OPEN_SLOTS, the lead's spec-43e); w4Play.ts drawBud, drawn on a
- *     recording canvas, draws each painted state from its picture and no code shape but the pad;
+ *   - no code stand-in is left for 4-3 (all eight painted, the open buds by spec-43e): each spot cross-fades its closed picture to its open
+ *     one as it opens, never see-through on the way; w4Play.ts drawBud, drawn on a recording canvas, draws every state from its pictures
+ *     and no code shape but the pad;
  *   - World 4's keepsake is the knotted half ribbon, its pickup and its card in the build (World 9's thread keeps the first ribbon);
  *   - a stage that holds a bud asks for the paintings before its first frame (stageManifest.ts 'w4-43', stagePreload.ts); one without never does.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { BUD_ART, OPEN_SLOTS, budLook, type BudPiece } from './budArt.ts';
+import { BUD_ART, budFade, budLook, type BudPiece } from './budArt.ts';
 import { newPatience, type PatienceSpot } from './patience.ts';
 import { FIND_BY_ID } from './finds.ts';
 import { drawBud } from './w4Play.ts';
@@ -47,21 +47,21 @@ test('every painted piece is in the inventory, its file in the build at 2x its w
   }
 });
 
-test('the code stand-in is gone for the six painted states; only the open bud and the open great bud wait on their paintings', () => {
+test('every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left', () => {
   const spot = (o: Partial<PatienceSpot>): PatienceSpot => ({ kind: 'bud', x0: 0, x1: 120, y: 900, fill: 2, platformId: 1, ...o });
   const st = (level: number, lift = 0) => ({ ...newPatience(), level, lift });
   const bud = spot({ rise: 240 });
-  assert.deepEqual(budLook(bud, st(0)), { body: 'budClosed', stalk: false });
-  assert.deepEqual(budLook(bud, st(0.6)), { body: 'budClosed', stalk: false }, 'opening, it is still the closed painting');
-  assert.deepEqual(budLook(bud, st(1, 80)), { body: 'budOpen', stalk: true }, 'lifting: its stalk is painted; the open bud is the pending slot');
+  assert.deepEqual(budLook(bud, st(0)), { closed: 'budClosed', open: 'budOpen', fade: 0, at: 'pad', sway: 0.035, stalk: false });
+  assert.deepEqual(budLook(bud, st(1, 80)), { closed: 'budClosed', open: 'budOpen', fade: 1, at: 'pad', sway: 0.035, stalk: true }, 'lifting: its stalk is painted');
   const great = spot({ exit: true, look: 'great', say: 'x' });
-  assert.deepEqual(budLook(great, st(0.5)), { body: 'greatClosed', stalk: false });
-  assert.deepEqual(budLook(great, st(1)), { body: 'greatOpen', stalk: false });
+  assert.deepEqual(budLook(great, st(0.5)), { closed: 'greatClosed', open: 'greatOpen', fade: 0.5, at: 'far', sway: 0.015, stalk: false });
   const leaf = spot({ look: 'leaf', say: 'x' });
-  assert.deepEqual(budLook(leaf, st(0)), { body: 'leafClosed', stalk: false });
-  assert.deepEqual(budLook(leaf, st(0.4)), { body: 'leafOpen', fade: 0.4, stalk: false }, 'opening, it cross-fades');
-  assert.deepEqual(budLook(leaf, st(1)), { body: 'leafOpen', fade: 1, stalk: false });
-  assert.deepEqual([...OPEN_SLOTS], ['budOpen', 'greatOpen'], 'the two slots still to be painted');
+  assert.deepEqual(budLook(leaf, st(0.4)), { closed: 'leafClosed', open: 'leafOpen', fade: 0.4, at: 'beside', sway: 0.025, stalk: false });
+  // (the open one comes in over the closed one in the first half, the closed one goes out under it in the second: both whole at the middle)
+  assert.deepEqual([0, 0.25, 0.5, 0.75, 1].map(budFade), [{ closed: 1, open: 0 }, { closed: 1, open: 0.5 }, { closed: 1, open: 1 }, { closed: 0.5, open: 1 }, { closed: 0, open: 1 }]);
+  for (const k of Object.keys(BUD_ART) as BudPiece[]) assert.ok(BUD_ART[k].foot > 0 && BUD_ART[k].foot < 2 * BUD_ART[k].w, `${k}: its foot is on its picture`);
+  // (closed and open cut at the same scale on the same foot: the lead's spec-43e, measured on the cuts)
+  assert.equal(BUD_ART.budOpen.foot, BUD_ART.budClosed.foot, 'the bud: open and closed stand on the same foot');
 });
 
 test("World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first", () => {
@@ -75,7 +75,7 @@ test("World 4's keepsake is the knotted half ribbon: its pickup and its card in 
   assert.ok(fs.existsSync('src/assets/pickups/ribbon.webp') && fs.existsSync('src/assets/items/ribbon.webp'), 'the first ribbon stays');
 });
 
-test('drawBud draws each painted state from its picture, no code shape but the pad; the two open states still draw the stand-in', () => {
+test('drawBud draws every state from its pictures, closed, cross-fading and open, and no code shape but the pad', () => {
   // (pictures that load at once, and a canvas that writes down what it is asked to draw)
   class Img { onload: (() => void) | null = null; decoding = ''; private u = ''; get src() { return this.u; } set src(v: string) { this.u = v; this.onload?.(); } }
   (globalThis as { Image?: unknown }).Image = Img;
@@ -92,16 +92,16 @@ test('drawBud draws each painted state from its picture, no code shape but the p
   const spot = (o: Partial<PatienceSpot>): PatienceSpot => ({ kind: 'bud', x0: 0, x1: 120, y: 900, fill: 2, platformId: 1, ...o });
   const bud = spot({ rise: 240 });
   assert.deepEqual(run(bud, 0), { pics: ['bud-closed.webp'], shapes: ['ellipse'] }, 'a closed bud: its picture on its pad (the pad the one code shape)');
-  assert.deepEqual(run(bud, 0.5, 0, true), { pics: ['bud-closed.webp'], shapes: ['ellipse'] }, 'in shade, opening: still its picture');
-  assert.deepEqual(run(bud, 0.9, 80), { pics: ['bud-stalk.webp', 'bud-closed.webp'], shapes: ['ellipse'] }, 'lifted: its painted stalk under the pad');
+  assert.deepEqual(run(bud, 0.5, 0, true), { pics: ['bud-closed.webp', 'bud-open.webp'], shapes: ['ellipse'] }, 'in shade, half open: the two pictures');
+  assert.deepEqual(run(bud, 1, 80), { pics: ['bud-stalk.webp', 'bud-open.webp'], shapes: ['ellipse'] }, 'open and lifted: its painted stalk under the pad, the open bud');
   const great = spot({ exit: true, look: 'great', say: 'x' });
-  assert.deepEqual(run(great, 0.5), { pics: ['great-closed.webp'], shapes: [] }, 'the great bud closed: its picture alone');
+  assert.deepEqual(run(great, 0), { pics: ['great-closed.webp'], shapes: [] }, 'the great bud closed: its picture alone');
+  assert.deepEqual(run(great, 0.6), { pics: ['great-closed.webp', 'great-open.webp'], shapes: [] }, 'the great bud opening: the two pictures');
+  assert.deepEqual(run(great, 1), { pics: ['great-open.webp'], shapes: [] }, 'the great bud open: its picture alone');
   const leaf = spot({ look: 'leaf', say: 'x' });
   assert.deepEqual(run(leaf, 0), { pics: ['leaf-closed.webp'], shapes: [] }, 'the leaf rolled: its picture alone');
-  assert.deepEqual(run(leaf, 0.5), { pics: ['leaf-closed.webp', 'leaf-open.webp'], shapes: [] }, 'the leaf opening: the two pictures cross-fading');
-  // (the two states still to be painted keep their code stand-in: petals, more than the pad)
-  assert.ok(run(bud, 1, 80).shapes.length > 1, 'the open bud: its stand-in until spec-43e');
-  assert.ok(run(great, 1).shapes.length > 0, 'the open great bud: its stand-in until spec-43e');
+  assert.deepEqual(run(leaf, 0.5), { pics: ['leaf-closed.webp', 'leaf-open.webp'], shapes: [] }, 'the leaf opening: the two pictures');
+  assert.deepEqual(run(leaf, 1), { pics: ['leaf-open.webp'], shapes: [] }, 'the leaf open: its picture alone');
   delete (globalThis as { Image?: unknown }).Image;
 });
 
