@@ -1,0 +1,8 @@
+=== shard 1
+# unit shard 1/12 on af757349d, started 10:23 PM
+# tests 483
+# pass 482
+# fail 1
+# cancelled 0
+# EXIT 1 10:35 PM
+not ok 81 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
