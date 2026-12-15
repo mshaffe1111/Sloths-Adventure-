@@ -20,7 +20,7 @@
  * direct/lay.ts turns the rows into the engine's stage; the mechanics are the engine's own FROZEN pieces (ENG-43A: patience.ts's frond,
  * bud, mist and leaf; the shade; puzzleCheck.ts patienceLocks, the no-soft-lock search; the bots' stillPlan). Its shapes are the toys',
  * flown: the frond, the bud, the mist and the great bud (direct/stillHarness.ts, 4-32), the shade order (shadeHarness.ts, 4-31) and the
- * leaf (noteHarness.ts, 4-33). ENG-43A's Learned, kept: every frond's gap is 650 px or more (a run-up leaf double jump crosses about
+ * leaf (noteHarness.ts, 4-33). ENG-43A's Learned, kept: every frond's gap is 700 px or more (a run-up leaf double jump crosses about
  * 420), every storey 260 (over the double jump's 214 flown climb), and no needed spot stands below a bud he has ridden up.
  *
  * The words: Meeca's note is finds.ts's own (FIND_BY_ID w4_note); the great bud's line (the stage rule: Dot explains any locked exit) is
@@ -50,8 +50,8 @@ const U = S - STOREY, HIGH = U - STOREY;
 const CATCH = 300;
 export const Y = { g: G, s: S, u: U, high: HIGH, height: 2000 } as const;
 
-/** a frond's gap (px: ENG-43A's Learned, 600 or more) and the crumble room's */
-export const GAP = 650, CRUMBLE_GAP = 700;
+/** a frond's gap (px: ENG-43A's Learned, 600 or more; over the model's leaf double jump, physics.ts reachGlide 543, by 150) and the crumble room's */
+export const GAP = 700, CRUMBLE_GAP = 700;
 /** a spot's stand (px wide) */
 const STAND = 120;
 
