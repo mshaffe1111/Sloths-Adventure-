@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 1:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 2:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -289,3 +289,4 @@ Briefs: reference/handoffs/briefs-1215/.
   LESSON: a link Matt needs goes in the LAST message of the turn (and a push), never only mid-turn. DIRECT-42 DONE 5678caf35 -> REL-42
   STARTED. ENG-CAM39 'job 23' = job 19 (stale todo text) -> job 24. HF h200: 4-4's 12 + 4-3's 2 open buds kept (3e4dc3321), sandbox
   terminated 1:58 PM; ENG-44A and ENG-43A told to wire them.
+- 2:10 PM ENG-44A (d) ART WIRED accepted as described; proof is (e). Rulings: post feet vs mist band is a PIECE default (band top = post foot; a level's mist top is clamped to it; art-green assertion, RED first). Upright cliff tops: no code change; ENG-44A sends the worst upright still, the lead decides any re-blend of storm-sky (final44.py). Matt's 0.10.12 APK download sits at 100% in the Claude app's in-app browser: the file is CHECKED whole here and is the same size as the last seven he installed (~193 MB); told him to open it in Chrome itself and tap Keep / Download anyway (cause on his phone NOT checked).
