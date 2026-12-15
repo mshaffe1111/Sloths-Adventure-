@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -53,8 +53,7 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
    4-2 by squash from base 575099f29: 2 conflicts, registry.ts + w4Runtime.test.ts). Release tonight.
 4. 4-3: ALL EIGHT paintings in (6aeafabc4 six; 3e4dc3321 bud-open + great-open, cut at the closed scale for a cross-fade); ENG-43A
    wiring all eight (hard stop 4:15 PM). Then DIRECT-43 builds 4-3 (ENG-CAM39 job 24 (1) proves 4-3's real reach on 16 rolls first).
-5. 4-4: ENG-44A's pieces green; its 12 paintings in (3e4dc3321, reference/art/hf44/cut/: no hand-loop, it read as a noose; a stopper knot);
-   ENG-44A wires them (hard stop 5:40 PM).
+5. 4-4: pieces ACCEPTED (ENG-44A 3d07379e7, paintings wired); DIRECT-44 building the level from 5:15 PM (release tomorrow).
 6. HF: h200 6b21898a ran 1:41-1:58 PM (~$1.45 ESTIMATED), terminated; the rtx and a100 requests never started. Balance ~$18.27 ESTIMATED.
 
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
@@ -82,11 +81,13 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
-- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): code head 3d07379e7 = the post-foot fix (cc98fce66) + the chime line ruling B (Dot's
-  chime line only where a chimed gust lane crosses the soldiers' lines; 4-2's lanes and every shipped stage keep the leaves' line, pinned).
-  The lead LOOKED at stills-fix346 (0054c22b4): 4-72 sideways the chime on its own crossbar, Dot's line up on a crossing lane; 4-70
-  upright the teach post's foot under the grass, no puff. Good. Its touched/lock/bots running on 3d07379e7; then accept --base ae51d398c.
-  Hard stop 5:40 PM.
+- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): ACCEPTED at 3d07379e7 (CHECKED: lead's accept.ts FAIL only on `# fail 4` = validate.test
+  40-43, the same four names as on base ae51d398c, `# pass 39 # fail 4`; lock 102/102; nothing outside reference/ after the head).
+  REPORTED: touched 3798/3790/4/4 todo, drawcheck 4-70..4-74 PASS, bots 540/540, page bot 4/4, generality PASS. ~5 h 10, $75+. STOPPED.
+- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): NEW (brief briefs-1215/direct44.txt): 4-4 'Both Hands' on 3d07379e7, t-direct-44,
+  plan first; story in a box 'hands.rest' (P "Hanging IS resting. Every sloth knows that." D "Then rest fast. The storm won't wait.");
+  teach lines (teach: true): "Soldiers' ropes! Grab on. Tap once to let go." / "Hear a horn? Hang still till the rope settles."; first horn
+  "Somebody's on the other end of that."; row 'Both Hands' / 'No ground below. Just the soldiers' ropes, and the storm.' 2 h, hard stop 4 h.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): the find ACCEPTED (lead's accept.ts PASS 8f0e4c1f0: 210 files 1674/1673/0 + 1 todo,
   lock 102/102). t-eng-43a-all d3f0aa8e8 runs ~5:05 PM, then accept --base 419951bf1. NEXT: ENG-43A-TOYS (1 h): toy rows for the pieces the
   new 4-3 orphaned (plugged-fall pool, plain surge, #4's pouring water; the thief RETIRED with its test if nothing can lay it), handed to
@@ -350,3 +351,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 4:59 PM DIRECT-43 (REPORTED, 2c4763b7f): mist line at x 6100, fern + mist teach: true pinned; #14 judges what Tips shows, scoped to DIRECT levels (ACCEPTED; the generated stages' 10 Tips misses named, carried: each goes when its stage is hand-made); both lines SEEN on the real card (x 659, x 6213). ENG-43A retires the thief (only the generated 4-3 lays one; lock 101/102 with 4-3 intended). ENG-44A touched on 3d07379e7 running, ends ~5:20 PM with the 4 inherited validate reds. ENG-WIND 8b also guards firsttimer.ts's process reads (the page bot crashed at :9563 on 4-3).
 - 5:02 PM CORRECTION told to Matt: the sideways Stage Cleared card is NOT broken for players. The page bot's matchMedia override (firsttimer.ts:360-363, CHECKED in code) made the page pick the tall card. REL-42 drops the PR-BODY line and fixes its harness; ENG-CARD fixes the bot at the cause, with a check.
 - 5:03 PM ENG-WIND job 8 accept.ts FAIL on 3 base reds (REPORTED): stillSpot.test rows 1/2/4 pin 4-6 as built, and 4-6 moves on this line (the glide required from 4-2). RULED (b): toy rows of their own (or found by property), test-only, before 8b; then accept again --base 59994ee60 and the lead's own accept. Lock 102/102, the rest of the touched run green (REPORTED).
+- 5:15 PM ENG-44A ACCEPTED by hand at 3d07379e7 (4 inherited validate reds, names CHECKED identical on base). DIRECT-44 STARTED (4-4 level, its words in the brief). ENG-WIND stillSpot rows on toy 4-36 (2b8e9f964), gates ~5:55 PM. ENG-43A toys 4-35 (5008aae64; the thief kept on the toy: retiring it orphans 3 packed props poses, a repack job, carried); integration head ~5:40 PM. ENG-45A (c) bots 135/135, page 90/90; the double Dot fixed for every knot.
