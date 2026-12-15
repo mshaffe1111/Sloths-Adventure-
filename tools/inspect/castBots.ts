@@ -39,9 +39,31 @@ export const CAST_BOTS: Record<string, Partial<Record<Setting, FirstTimer>>> = {
   expert: { normal: FT_EXPERT },
 };
 
+/** a stuck note on a run's row: where, what the bot read, how long (s), and whether a rescue ended it (ENG-43A-BOTS, the lead 12-15:
+ *  the rows kept only x and what, so a rescue's own note could not be told from the notes beside it. On 4-3, every run's 9 s petal-shelf
+ *  ride (a bud lifting him off a way that runs under the shelf) was read as the rescues' cause: 33 rescued runs pinned on rooms 6 and 7,
+ *  where not one fired; all 35 were room 4's) */
+export interface CastStuck { x: number; what: string; dur: number; rescued?: true }
+/** a run's stuck notes as its row keeps them */
+export const castStuck = (stuck: FTRun['stuck']): CastStuck[] =>
+  stuck.map((s) => {
+    const q = s as { x: number; what?: string; dur?: number; rescued?: boolean };
+    return { x: Math.round(q.x), what: String(q.what ?? ''), dur: +(q.dur ?? 0).toFixed(1), ...(q.rescued ? { rescued: true as const } : {}) };
+  });
+/** where a bot's rescues fired, the most first: each note a rescue ended, by its x and what (the summary's 'rescued at' line) */
+export function rescuePlaces(rows: readonly CastRun[]): string {
+  const at = new Map<string, number>();
+  for (const r of rows) for (const s of r.stuck) if (s.rescued) { const k = `x ${s.x} (${s.what.slice(0, 60)})`; at.set(k, (at.get(k) ?? 0) + 1); }
+  // (a rescue with no note open: by its x alone)
+  for (const r of rows) { const n = r.stuck.filter((s) => s.rescued).length; for (const x of (r.rescueXs ?? []).slice(n)) { const k = `x ${x} (no note open)`; at.set(k, (at.get(k) ?? 0) + 1); } }
+  return [...at].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join('; ');
+}
+
 export interface CastRun {
   bot: string; setting: Setting; stage: string; seed: number; end: FTRun['end']; pass: boolean; time: number; goal: FTRun['goal'];
-  rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: Array<{ x: number; what: string }>;
+  rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: CastStuck[];
+  /** where each rescue put him from (his x as he was put on: FTRun.rescueXs; absent: no rescue) */
+  rescueXs?: number[];
   /** the glow-bead's moves (FTRun.beads; absent: none) */
   beads?: FTRun['beads'];
   /** the led little ones (FTRun.leads; absent: none) */
@@ -78,7 +100,8 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
     hits: r.harms.filter((h) => h.kind === 'hit').length, lives: r.harms.filter((h) => h.kind === 'life').length, hitBy, cast: r.cast ?? null,
     ...(r.catches ? { catches: r.catches } : {}),
     ...(r.railHeld ? { railHeld: r.railHeld } : {}),
-    stuck: r.stuck.map((s) => ({ x: Math.round((s as { x: number }).x), what: String((s as { what?: string }).what ?? '') })),
+    stuck: castStuck(r.stuck),
+    ...(r.rescues ? { rescueXs: r.rescueXs } : {}),
     ...(r.dark ? { dark: r.dark } : {}),
     ...(r.beads ? { beads: r.beads } : {}),
     ...(r.leads ? { leads: r.leads } : {}),
@@ -158,6 +181,8 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.met
       const times = P.map((r) => r.time).sort((a, b) => a - b);
       console.log(`${bot.padEnd(6)} ${setting.padEnd(6)} PASS ${P.length}/${R.length}; under the floor ${P.filter((r) => !runHolds(r, floor)).length}; time median ${times.length ? times[times.length >> 1] : '-'} s (min ${times[0] ?? '-'}); hits ${sum((r) => r.hits)} lives ${sum((r) => r.lives)} (${[...hitBy].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}); cleared ${[...ways].map(([k, v]) => `${k} ${v}`).join(', ') || 'none'}; told of traps ${R.filter((r) => r.cast?.told).length}/${R.length}; first trap sprung ${R.filter((r) => r.cast?.firstSprung).length}/${R.length}; traps sprung ${sum((r) => r.cast?.sprung ?? 0)}/${sum((r) => r.cast?.traps ?? 0)}; turned back ${sum((r) => r.turnBacks)}; left ${sum((r) => r.cast?.left ?? 0)}`);
       for (const [k, v] of [...ends].sort((a, b) => b[1] - a[1])) console.log(`        fail ${v}: ${k}  (seeds ${R.filter((r) => !r.pass && (r.error ? `error ${r.error.slice(0, 80)}` : `${r.end}${r.goal && r.goal.got < r.goal.need ? ` goal ${r.goal.got}/${r.goal.need}` : ''}${r.rescues ? ` rescued x${r.rescues}` : ''}`) === k).map((r) => r.seed).join(',')})`);
+      const places = rescuePlaces(R);
+      if (places) console.log(`        rescued at: ${places}`);
     }
   }
 }
