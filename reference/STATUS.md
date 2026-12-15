@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -68,16 +68,17 @@ Briefs: reference/handoffs/briefs-1215/.
   the bots re-anchor to the route after a ride or a fall takes them off it (4-3's rooms 6 + 7; the carried "castBots re-plans on a
   let-down"), firsttimer-only on t-eng-bot43 from db2960184, toys RED first, castBots 4-3 s1-2 rescues 0, leaf/patience rows not down;
   1 h 30. Hard stop 6:30 PM.
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 24 part 2 ACCEPTED (flags drawn after the 'under' pieces; lead's accept.ts PASS
-  d009ba7c3, 40 files 169/169, lock 102/102; looked: flag 12 now in front of the cave). Job 25 = part 1, option A: realReach gives a claimed
-  target missed after perTarget the deep budget once more (4-3 fails 6 of 16 rolls at its final stair: the search budget, not the engine);
-  note to DIRECT-43: the stair is tight. Hard stop 4:30 PM.
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 24 part 2 ACCEPTED (d009ba7c3). Job 25 (MOMENTS, tools only, t-eng-reach43
+  b82a7ba44): 4-3 x16 15/16 (was 10/16), LOST 0, touched 19/19 (REPORTED); lock running; then my accept.ts. Roll 186 found: realReach
+  pushes boulders only in its first loop -> job 26 for a FRESH lane (this session is at ~706k context; it stops after job 25).
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
-- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): art wired; mist band sinks the post feet (MIST_SINK 95, the picture's cloud depth);
-  a hung deck keeps a clear rest (option A, 45394bc13, the lead's word); storm sky skips the world's strips (drawcheck PASS all ten).
-  Checkpoint (e) on 45394bc13 running. Hard stop 5:40 PM.
+- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine): checkpoint (e) on 45394bc13 (page bot 10/10 shrine, bots 540/540, REPORTED). The lead
+  LOOKED: upright sky KEPT (far cliff tops read as a horizon); teach-line posts on grass show a white puff at each foot: FIX (a ground
+  post sinks its painted foot under the grass line, clipped); a chime on a post hangs from its top, no frame of its own; Dot's chime
+  line (the lead): "When the chimes ring, a gust is coming. Hold tight!". Named rough accepted: band-top spray, small frayed end, deck
+  posts in clear air. Hard stop 5:40 PM (a 5:00 PM word if it won't fit).
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art ACCEPTED (38e7b6f0d). ENG-43A-pad ACCEPTED (f57c53649, 10 files 114/114,
   lock 102/102; looked). Order now: (1) shade commit (pushed 419951bf1, not yet accepted); (2) NEW FAULT, the bud SETTLE: a done bud
   stays up for good, so a walk back off the risen pad is a dead end (4-3 rooms 3 + 7, the 4-32 toy; found by DIRECT-43) -> an empty
@@ -316,3 +317,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:34 PM DIRECT-43 STOP (REPORTED, traced): castBots 4-3 s1-2 reach the shrine with 1-4 rescues each; two bot causes (off-route after a bonus ride; turning back after a fall). RULED: the engine line (ENG-WIND job 8), no level workaround; climbTime's >= 3 floor NOT lowered: replaced by the exact list (stricter).
 - 3:36 PM DIRECT-43 found a DEAD END in the bud piece (REPORTED, traced in patience.ts): a done bud stays up, so stepping back off the risen pad leaves him with no way up (Restart only); 4-3 rooms 3 + 7 and the 4-32 toy. RULED (a) the engine: an empty done pad settles back + patienceLocks walks back after a ride (ENG-43A, ahead of the mist row); (b) a block in the air in the level REFUSED. 4-3 is not a climb (420 up over 15,700 across): 'sprint' stays, climbTime gets the exact list.
 - 3:37 PM ENG-WIND job 7 closed for today (SLOTS.md with the head scan, t-eng-slot12 02d5aadbd: 285 -> 152; left 6-8 64, 8-3 52, 5-M 36). Job 8 step 1 (REPORTED, t-eng-bot43 6bc92933b): castBots 4-3 s1-2 both 27 rescues in 18 runs, job 6 moves 0 of 18. Base for the fix = a6df18687 + job 6 (the toys need DIRECT-43's lay.ts). Its context self-estimate 75-80% was wrong: CHECKED 400,063 of 1,000,000 (compaction at 784k) -> goes on.
+- 3:41 PM LANE LOOK (trigger). 4-1 site already told (3:24). ACCEPTED the pad's shade commit (lead's accept.ts PASS 419951bf1, 10 files 114/114, lock 102/102) -> DIRECT-43 merges it. ENG-44A (e) judged from its stills (above). REL-42: clipcheck PASS (83 known), drawcheck next ~18 min, PR-BODY drafted with placeholders; Candidate 49638616680 at 2 success / 3 running / 26 queued, 0 red (CHECKED). ENG-CAM39 job 25 report read in its session. HF sandbox 6b219308: NOT re-tried (its status calls hung 3 times); its own 25-min timeout bounds it: NOT CHECKED that it ended.
