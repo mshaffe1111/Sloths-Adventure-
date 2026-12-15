@@ -1,6 +1,6 @@
 # ENG-WIND: the level check reads a gust lane the way he crosses it
 
-Engine line. Base 0597afad6f94d733f03b954278a4275145790a49, branch t-eng-wind. Code head: **854ce2464** (for `accept --kind engine --base 0597afad6`).
+Engine line. Base 0597afad6f94d733f03b954278a4275145790a49, branch t-eng-wind. Code head: **854ce2464** (the firsttimer guard rides on top: 964987e89) (for `accept --kind engine --base 0597afad6`).
 Brief: reference/handoffs/briefs-1214/eng-wind.txt (d72c88424, with the 10:45 PM ADDED item). Plan v1 and v2 went to the lead before any code. The lead said GO at 10:43 PM.
 
 ## What changed
@@ -29,7 +29,7 @@ Brief: reference/handoffs/briefs-1214/eng-wind.txt (d72c88424, with the 10:45 PM
 | Every stage's verdict, before vs after (all worlds, 16 layouts x both settings) | `TOTAL builds=3264 differingLines=0 throws=0` (W4: 1922 wind lanes; W8: 432) | logs/verdict-diff.txt, verdicts-{base,after}-wN.txt |
 | Lock vs 0597afad6's record | `lock: 102/102 stages unchanged` (head 854ce2464 vs the base record written on 0597afad6, both `--layouts 16`) | logs/lock-base-0597afad6.txt, logs/lock-head.txt |
 | tsc / generality | `TSC 0`; `generality check: … 26 literals, 26 known` `PASS` | (run inline) |
-| Touched set (every test file importing levelCheck, zones, engine or direct/lay: 179 files in 12 chunks, + validate/world1 as chunk 12) | TOUCHED | logs/touched-head-00..12.txt |
+| Touched set (every test file importing levelCheck, zones, engine or direct/lay: 179 files in 12 chunks, + validate/world1 as chunk 12) | All at head 854ce2464. Chunks 00-11: 67+131+105+134+222+115+138+92+112+125+149+178 = **1568 pass, 0 fail** (chunk 10 also has 2 `# todo` that were already there: the boulder wall check). Chunk 12 (validate/world1): `# tests 50 # pass 41 # fail 9`, exactly validate 40-43 and world1 45-49. The **same 9 on base 0597afad6** (`touched-base-12.txt`: `# fail 9`; the `not ok` lines diff empty). Chunk 00's first run started mid-checkout and is kept as touched-RACED-checkout-00.txt, not counted | logs/touched-head-00..12.txt, touched-base-12.txt |
 | firsttimer guard (own commit 964987e89) | `# tests 18` `# pass 18` `# fail 0` | logs/firsttimer-test.txt |
 | 4-2 `up` range for a low lane under the high path (lead's ask), at t-direct-42 f501d8fe9 | Normal and Easy: lane 5990-7280 Δ 840, clean up range [138, 840]; lane 8990-10270 Δ 800, range [138, 800]; lane 12090-13380 Δ 1040, range [138, 1040]. Rule: up >= 138 (the check: body point 30 + jump peak 108), up <= Δ keeps the shelf out of the box, Δ + 29 is the edge where the box reaches his body standing on the shelf | logs/up-range-42.txt |
 
@@ -53,4 +53,9 @@ Hops = how many links from the spawn's platform on the check's own graph. A tie 
 - A background `cd X && git checkout … && nohup … &` puts the whole chain in the background. A second job started on the next line can read the old HEAD. Check out first, in the foreground.
 
 ## Hours and cost
-TODO
+10:37 PM to 11:50 PM ET: **1 h 13** of the 2 h budget. Session cost **$12.51** (get_session `cost_usd`, at 11:48 PM).
+Most of the time went to the long runs: the verdict dumps, the lock and 13 test chunks of about 13 min each, with chunks 07-12 split over both worktrees once they ran slow.
+
+## Commits
+- Wind work: 1cc8ba370 (the code), 3992b278c (the 4-4 plant, plants log), **854ce2464 (the code head: the lip's height read from the gap's own record)**; the later commits are logs and this report only ([skip ci]).
+- firsttimer guard, separate (the lead's ask): **964987e89**, `tools/inspect/firsttimer.ts:8444` `${typeof process !== 'undefined' && process.env.FT_BROKEN ? …`; firsttimer.test.ts 18/18.
