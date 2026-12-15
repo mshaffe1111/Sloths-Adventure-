@@ -12,7 +12,7 @@ const [file, ledgeS, targetS, setting = 'normal'] = process.argv.slice(2);
 setDifficulty(setting as never);
 const st = JSON.parse(fs.readFileSync(file, 'utf8'));
 const ledge = st.platforms.find((p: any) => p.id === Number(ledgeS)), target = st.platforms.find((p: any) => p.id === Number(targetS));
-const r = new RealPlay('3-1', 1);
+const r = new RealPlay(st.config?.id ?? '3-1', 1);
 const inp = new InputEngine(); inp.source = 'pad'; r.e.input = inp;
 const under: string[] = [], tally = new Map<string, number>();
 let n = 0;
@@ -29,8 +29,9 @@ for (const dir of [1, -1]) for (const press of ['hold', 'tap', 'none'] as const)
   n++;
   const k = `${dir > 0 ? 'right' : 'left'} ${press}: ${land === String(target.id) ? 'TARGET' : land ? 'piece ' + land : 'stays up'}`;
   tally.set(k, (tally.get(k) ?? 0) + 1);
-  if (land === String(target.id) && lx >= Math.max(ledge.x, target.x) - 11 && lx <= Math.min(ledge.x + ledge.width, target.x + target.width) + 11) under.push(`${k} from x ${x0} at x ${lx}`);
+  // (under the ledge = strictly inside its span: a step off an end lands just past it, his footing, and is no drop through it)
+  if (land === String(target.id) && lx > Math.max(ledge.x, target.x) && lx < Math.min(ledge.x + ledge.width, target.x + target.width)) under.push(`${k} from x ${x0} at x ${lx}`);
 }
 console.log(`${setting}: ledge ${ledge.id} (${ledge.x}-${ledge.x + ledge.width} @${ledge.y}), target ${target.id} (${target.x}-${target.x + target.width} @${target.y}); ${n} flights`);
 for (const [k, c] of tally) console.log(`  ${k}: ${c}`);
-console.log(`  landed on the target UNDER the ledge (x ${Math.max(ledge.x, target.x)}-${Math.min(ledge.x + ledge.width, target.x + target.width)}, his footing either side): ${under.length}${under.length ? ' ' + under.slice(0, 5).join('; ') : ''}`);
+console.log(`  landed on the target UNDER the ledge (strictly inside x ${Math.max(ledge.x, target.x)}-${Math.min(ledge.x + ledge.width, target.x + target.width)}): ${under.length}${under.length ? ' ' + under.slice(0, 5).join('; ') : ''}`);

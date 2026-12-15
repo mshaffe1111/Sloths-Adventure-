@@ -38,6 +38,15 @@ const replayOf = (seed: number, kit: () => WorldKit = row.kit) => {
   assert.deepEqual(n.gen2.errors ?? [], [], `seed ${seed} lays cleanly`);
   return { seed: n.gen2.seed, rerolls: n.gen2.rerolls, plan: n.gen2.plan, foes: [...keptFoes(n)] };
 };
+/** replayOf for a search BY PROPERTY: a seed whose roll does not lay cleanly cannot be the found roll, so it is null (skipped), never a
+ *  failure of the search (the lead's ruling 12:40 PM 12-15: on the route that takes only the ways the game allows, 3-1's seed 3 on the
+ *  kit before beat 2 ends on a roll over the quiet line, 4.3 s; the route that read it under was crediting drops through his own wood,
+ *  flown 0/84, reference/qa-reports/ENG-ROUTE/probeUnder-212.txt). Every other caller keeps replayOf's own assertion */
+const cleanReplayOf = (seed: number, kit: () => WorldKit = row.kit): ReturnType<typeof replayOf> | null => {
+  const also = listJudge(cfg, (st, d) => playFinish(row, st, d), QUIET_MAX, kit);
+  const n = buildGen2Stage({ config: cfg, kit: kit(), seed, difficulty: 'normal', also });
+  return (n.gen2.errors ?? []).length ? null : { seed: n.gen2.seed, rerolls: n.gen2.rerolls, plan: n.gen2.plan, foes: [...keptFoes(n)] };
+};
 /** 3-1's kit as it was before KIT-W3a-ak (beat 2: the shared two roots, its foot a branch), its window kept */
 const kitBefore = (): WorldKit => {
   const k = kitLib31();
@@ -104,7 +113,8 @@ test("RED (the introduce): a roll of 3-1's kit before beat 2's stone floor whose
   const N = 20;
   let found: { seed: number; rep: ReturnType<typeof replayOf>; bed: { x0: number; x1: number; y?: number }; x: number; y: number } | undefined;
   for (let seed = 1; seed <= N && !found; seed++) {
-    const rep = replayOf(seed, kitBefore);
+    const rep = cleanReplayOf(seed, kitBefore);
+    if (!rep) continue;
     const [down, taught] = withKit(kitBefore, () => [finishProbe(levelConfig(ID), rep, 'normal', { climbDown: true }), finishProbe(levelConfig(ID), rep, 'normal')]);
     if (!down.finished || taught.finished) continue;
     const first = down.way.find((w) => w.move.startsWith('CLIMB DOWN') && taught.reached.has(w.from));

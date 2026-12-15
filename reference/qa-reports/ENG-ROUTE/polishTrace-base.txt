@@ -1,0 +1,34 @@
+easy search, judged #1: roll 34137344 (normal): the quiet line: 4.9 s with nothing to do at x 23231, over 4 s (the goal run-out excluded) [slot 8]
+easy search, judged #2: roll 34137344 (easy): passes
+easy search, judged #3: roll 34137344 (normal): the quiet line: 4.6 s with nothing to do at x 19602, over 4 s (the goal run-out excluded) [slot 6]
+easy search, judged #4: roll 34137344 (easy): passes
+easy search, judged #5: roll 34137344 (normal): the quiet line: 4.6 s with nothing to do at x 19379, over 4 s (the goal run-out excluded) [slot 6]
+easy search, judged #6: roll 34137344 (easy): passes
+easy search, judged #7: roll 34145263 (normal): the quiet line: 4.9 s with nothing to do at x 833, over 4 s (the goal run-out excluded) [slot 0]
+easy search, judged #8: roll 34145263 (easy): passes
+easy search, judged #9: roll 34145263 (normal): the quiet line: 4.4 s with nothing to do at x 23579, over 4 s (the goal run-out excluded) [slot 9]
+easy search, judged #10: roll 34145263 (easy): passes
+easy search, judged #11: roll 34153182 (normal): the quiet line: 5.6 s with nothing to do at x 21734, over 4 s (the goal run-out excluded) [slot 7]
+easy search, judged #12: roll 34153182 (easy): passes
+easy search, judged #13: roll 34161101 (normal): passes
+easy search, judged #14: roll 34161101 (easy): passes
+easy search, judged #15: roll 34161101 (normal): passes
+easy search, judged #16: roll 34161101 (easy): passes
+easy search lays 34161101
+normal search, judged #17: roll 34137344 (normal): the quiet line: 4.9 s with nothing to do at x 23231, over 4 s (the goal run-out excluded) [slot 8]
+normal search, judged #18: roll 34137344 (easy): passes
+normal search, judged #19: roll 34137344 (normal): the quiet line: 4.6 s with nothing to do at x 19602, over 4 s (the goal run-out excluded) [slot 6]
+normal search, judged #20: roll 34137344 (easy): passes
+normal search, judged #21: roll 34137344 (normal): the quiet line: 4.6 s with nothing to do at x 19379, over 4 s (the goal run-out excluded) [slot 6]
+normal search, judged #22: roll 34137344 (easy): passes
+normal search, judged #23: roll 34145263 (normal): the quiet line: 4.9 s with nothing to do at x 833, over 4 s (the goal run-out excluded) [slot 0]
+normal search, judged #24: roll 34145263 (easy): passes
+normal search, judged #25: roll 34145263 (normal): the quiet line: 4.4 s with nothing to do at x 23579, over 4 s (the goal run-out excluded) [slot 9]
+normal search, judged #26: roll 34145263 (easy): passes
+normal search, judged #27: roll 34153182 (normal): the quiet line: 5.6 s with nothing to do at x 21734, over 4 s (the goal run-out excluded) [slot 7]
+normal search, judged #28: roll 34153182 (easy): passes
+normal search, judged #29: roll 34161101 (normal): passes
+normal search, judged #30: roll 34161101 (easy): passes
+normal search, judged #31: roll 34161101 (normal): passes
+normal search lays 34161101
+EXIT 0

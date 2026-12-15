@@ -1,0 +1,46 @@
+# ENG-ROUTE job 2: 1-1 seed 33825's list search, the repaired roll it judges third (34137344, its slot 8 repaired), where base and head part: base's pickups route drops through these ledges; flown on that stage, 12:42 PM ET
+normal: ledge 6 (1429-1561 @1203), target 3 (878-1711 @1262); 60 flights
+  right hold: TARGET: 6
+  right hold: piece 7: 4
+  right tap: TARGET: 10
+  right none: TARGET: 10
+  left hold: piece 5: 9
+  left hold: TARGET: 1
+  left tap: piece 5: 4
+  left tap: TARGET: 6
+  left none: TARGET: 10
+  landed on the target UNDER the ledge (strictly inside x 1429-1561): 0
+normal: ledge 17 (3828-4046 @1209), target 16 (3713-4190 @1262); 102 flights
+  right hold: TARGET: 13
+  right hold: piece 18: 4
+  right tap: TARGET: 17
+  right none: TARGET: 17
+  left hold: piece 15: 7
+  left hold: TARGET: 10
+  left tap: piece 15: 3
+  left tap: TARGET: 14
+  left none: TARGET: 17
+  landed on the target UNDER the ledge (strictly inside x 3828-4046): 0
+easy: ledge 6 (1429-1561 @1203), target 3 (878-1711 @1262); 60 flights
+  right hold: TARGET: 6
+  right hold: piece 7: 4
+  right tap: TARGET: 10
+  right none: TARGET: 10
+  left hold: piece 5: 9
+  left hold: TARGET: 1
+  left tap: piece 5: 4
+  left tap: TARGET: 6
+  left none: TARGET: 10
+  landed on the target UNDER the ledge (strictly inside x 1429-1561): 0
+easy: ledge 17 (3828-4046 @1209), target 16 (3713-4190 @1262); 102 flights
+  right hold: TARGET: 13
+  right hold: piece 18: 4
+  right tap: TARGET: 17
+  right none: TARGET: 17
+  left hold: piece 15: 7
+  left hold: TARGET: 10
+  left tap: piece 15: 3
+  left tap: TARGET: 14
+  left none: TARGET: 17
+  landed on the target UNDER the ledge (strictly inside x 3828-4046): 0
+EXIT 0

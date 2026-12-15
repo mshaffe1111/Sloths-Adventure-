@@ -75,7 +75,7 @@ test('searchYield: per graph, seeds tried and kept, and how many each refusing r
 // (POLISH-9b, R-165.228, the lead's ruling 8:21 AM 11-14: the list's judge and the relay test's (b) disagreed, so POLISH-7's relist
 // listed 4 Easy 1-1 layouts with a rise the help ladder had no room for. The rule is now the judge's own: listRules.ts helpRoomBreaches,
 // ONE definition with the test, src/game/gen2/helpRoom.ts)
-test('room for help is the list judge\'s own rule: planted on 1-1 seed 33825 Easy, as the list\'s search lays it (dropped by the relist that added it)', async () => {
+test('room for help is the list judge\'s own rule: planted BY PROPERTY on the first 1-1 search seed whose list-search roll breaches it on Easy and not on Normal', async (t) => {
   await import('../../src/game/headlessDom.ts');
   const { buildGen2Stage } = await import('../../src/game/gen2/pipeline.ts');
   const { listedStage, playFinish } = await import('../../src/game/gen2/listed.ts');
@@ -84,16 +84,25 @@ test('room for help is the list judge\'s own rule: planted on 1-1 seed 33825 Eas
   const { FIRST_RUN_11 } = await import('../../src/game/gen2/firstRun11.ts');
   const { helpRoomBreaches, listJudge } = await import('./listRules.ts');
   const cfg = generateAllLevels().find((l) => l.id === '1-1')!;
-  // (the list's own judge and the row's whole finish, as seedlist.ts holds them: listJudge, ENG-DR (1); the roll below did not move)
+  // (the list's own judge and the row's whole finish, as seedlist.ts holds them: listJudge, ENG-DR (1))
   const played = (st: Parameters<typeof helpRoomBreaches>[0], d: 'normal' | 'easy') => playFinish(listedStage('1-1')!, st, d);
   const lay = (seed: number, difficulty: 'normal' | 'easy') => buildGen2Stage({ config: cfg, kit: listedStage('1-1')!.kit(), seed, difficulty, also: listJudge(cfg, played) });
-  // (the planted roll: the search with the list's own quiet rule lays it as POLISH-7's relist listed it, 4 rerolls, seed 34161101)
-  const bad = lay(33825, 'easy');
-  assert.equal(bad.gen2.seed, 34161101, 'the roll POLISH-7 listed');
-  const lines = helpRoomBreaches(bad, 'easy', played);
-  assert.ok(lines.some((l) => /rise at x 26674, 221 px \(thin\): room 17 px of 320/.test(l)), lines.join('; '));
-  assert.deepEqual(helpRoomBreaches(lay(33825, 'normal'), 'normal', played), [], 'Normal has the room');
-  assert.ok(!provenSeeds('1-1').includes(33825), 'and it is no longer listed');
+  // (the plant was seed 33825, whose search laid POLISH-7's roll 34161101. The list's search judges each roll it lays on the route, and on
+  //  the route that takes only the ways the game allows (ENG-ROUTE 12-15) that search stops at roll 34137344, which has room: the old route
+  //  had read the roll before it over the quiet line only by crediting drops through his own ledges, flown 0/60 and 0/102 a setting,
+  //  reference/qa-reports/ENG-ROUTE/probeUnder-33825.txt. So the plant is found BY PROPERTY, never pinned: the lead's ruling 12:40 PM 12-15)
+  const N = 200;
+  let found: { seed: number; roll: number; lines: string[] } | undefined;
+  for (let seed = 1; seed <= N && !found; seed++) {
+    const bad = lay(seed, 'easy');
+    const lines = helpRoomBreaches(bad, 'easy', played);
+    if (!lines.length || helpRoomBreaches(lay(seed, 'normal'), 'normal', played).length) continue;
+    found = { seed, roll: bad.gen2.seed, lines };
+  }
+  assert.ok(found, `no 1-1 search seed in 1-${N} whose list-search roll breaches room for help on Easy and not on Normal: widen the search, never pin a roll`);
+  t.diagnostic(`planted on 1-1 search seed ${found.seed} (roll ${found.roll}): ${found.lines[0]}`);
+  assert.ok(found.lines.some((l) => /^room for help \(easy\): rise at x \d+, \d+ px( \(thin\))?: room \d+ px of \d+/.test(l)), `seed ${found.seed}: ${found.lines.join('; ')}`);
+  assert.ok(!provenSeeds('1-1').includes(found.seed), `seed ${found.seed}: the list never keeps a roll its own judge refuses`);
   // (the first run, as listed, has room on both settings)
   for (const d of ['normal', 'easy'] as const) assert.deepEqual(helpRoomBreaches(lay(FIRST_RUN_11.seed, d), d, played), [], `first run ${d}`);
 });
