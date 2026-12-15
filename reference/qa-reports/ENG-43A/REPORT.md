@@ -1,5 +1,8 @@
 # ENG-43A: 4-3 "Not in a Hurry"'s engine pieces (code head 2640f6e8c, base ae51d398c)
 
+**JOB 1 ACCEPTED by the lead, by hand, at 2640f6e8c (9:48 PM ET).** The art part (ENG-43A-art, --base 2640f6e8c) waits on Matt's
+approval of the paintings. Job 2, the frond toy, is on t-eng-frond41; its logs are on that branch.
+
 **EXACT NEXT STEP (if this session has stopped):**
 1. If `touched-2640f6e8c.txt` has no `EXIT` line, its run died. Run it again in a clean worktree at 2640f6e8c:
    `npx tsx --test --test-concurrency=3 $(npx tsx tools/team/touched.ts ae51d398c | grep -v '^#')`, logged with the same first line and
@@ -58,7 +61,7 @@ All runs are in clean worktrees unless the row says otherwise.
 | piece 1 (ii): 4-3, 16 rolls | base `# pass 0 # fail 0 # todo 1` (9 rolls fail: 1,38,149,223,297,408,482,519,556), head `# pass 1 # fail 0` | rr16-base-4-3.txt, rr16-head-4-3.txt |
 | piece 1 (ii): other W4 stages, 16 rolls | 4-1, 4-2, 4-5, 4-6, 4-7: `# pass 1 # fail 0`, base and head; 4-8: `# pass 1 # fail 0`, base and head; 4-4: `# fail 1` on both, the same 336 problems word for word, INHERITED. Head runs on dec929206 (realReach.ts unchanged since) | rr16-*.txt, rr16-4-4-inherited.txt |
 | piece 1 (iii): the plant | the todo flag is removed and the test text is unchanged. With blockBeside's bottom removed: `not ok 1 - walking along the floor under a boulder ...` `the boulder above moved` | plants-2640f6e8c.txt |
-| touched set (434 files) | PENDING: restarted at 7:44 PM ET after a container restart killed the first run at 823 results, 0 not ok (touched-2640f6e8c-LOST.txt) | touched-2640f6e8c.txt |
+| touched set (434 files: every `# file` once; 6 chunks, two at a time, each appended verbatim) | chunks 0-4: `# tests 508/535/600/628/498` with `# fail 0` each (1 todo, R-165.312); chunk 5: `# tests 773 # pass 768 # fail 4`. All 4 are tools/validate/validate.test.ts 40-43, identical on base ae51d398c (`# tests 43 # pass 39 # fail 4`): INHERITED. The lead ruled (A) and accepted job 1 by hand, 9:48 PM ET. The first whole run was stopped and the second lost to a container restart; both are kept as history | touched-2640f6e8c.txt, chunk5-inherited.txt, chunk5-2640f6e8c.txt |
 | lock vs ae51d398c (one run on the head, --check the base's record; first line names 2640f6e8c6b7...) | `lock: wrote 3264 builds of 102 stages` `lock: 102/102 stages unchanged` EXIT 0. No mover: 4-3 and 4-8 did not move either, since piece 1 has no engine change. The base record: `lock: wrote 3264 builds of 102 stages` EXIT 0 | lock-head-2640f6e8c.txt, lock-base-ae51d398c.txt |
 | tsc | `TSC 0` (in my tree; the touched worktree builds the same head) | - |
 | generality | `generality check: 103 engine files ..., 26 literals, 26 known` `PASS` | - |
