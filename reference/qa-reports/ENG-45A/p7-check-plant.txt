@@ -1,0 +1,182 @@
+TAP version 13
+# Subtest: a net joins the ledge under it to the ledge at its top, both ways only where he can take it; side by side nets are one way
+ok 1 - a net joins the ledge under it to the ledge at its top, both ways only where he can take it; side by side nets are one way
+  ---
+  duration_ms: 1.395858
+  type: 'test'
+  ...
+# Subtest: 4-50: the level check passes with its nets, both settings; without them it does not
+not ok 2 - 4-50: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 95.666803
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:37:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-50 normal
+    + actual - expected
+    
+    + [
+    +   'exit platform 4 is not reachable',
+    +   'checkpoint at x=2300 is not on a reachable platform'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'exit platform 4 is not reachable'
+    1: 'checkpoint at x=2300 is not on a reachable platform'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:41:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 4-51: the level check passes with its nets, both settings; without them it does not
+not ok 3 - 4-51: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 1.766793
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:37:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-51 normal
+    + actual - expected
+    
+    + [
+    +   'exit platform 2 is not reachable',
+    +   'checkpoint at x=1400 is not on a reachable platform'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'exit platform 2 is not reachable'
+    1: 'checkpoint at x=1400 is not on a reachable platform'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:41:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4-52: the level check passes with its nets, both settings; without them it does not
+not ok 4 - 4-52: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 2.392233
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:37:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-52 normal
+    + actual - expected
+    
+    + [
+    +   'exit platform 2 is not reachable',
+    +   'checkpoint at x=1550 is not on a reachable platform'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'exit platform 2 is not reachable'
+    1: 'checkpoint at x=1550 is not on a reachable platform'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:41:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4-53: the level check passes with its nets, both settings; without them it does not
+not ok 5 - 4-53: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 2.704723
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:37:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-53 normal
+    + actual - expected
+    
+    + [
+    +   'exit platform 2 is not reachable',
+    +   'checkpoint at x=1400 is not on a reachable platform'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'exit platform 2 is not reachable'
+    1: 'checkpoint at x=1400 is not on a reachable platform'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:41:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4-54: the level check passes with its nets, both settings; without them it does not
+not ok 6 - 4-54: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 2.795315
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:37:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-54 normal
+    + actual - expected
+    
+    + [
+    +   'exit platform 2 is not reachable',
+    +   'checkpoint at x=1450 is not on a reachable platform'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'exit platform 2 is not reachable'
+    1: 'checkpoint at x=1450 is not on a reachable platform'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netCheck.test.ts:41:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 1
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 953.819722
+EXIT 1
