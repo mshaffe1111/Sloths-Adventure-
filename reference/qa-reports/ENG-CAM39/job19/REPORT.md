@@ -2,7 +2,7 @@
 
 Branch t-eng-wall43. Code head **c80536218** (code as 70938f9ac; the logs after it), accept vs base **8a21a3b3f** (job 17, accepted). Brief
 reference/handoffs/briefs-1215/eng-cam39-j18-19.txt (the lead's). Read from 9:51 AM ET; checkpoint (a) to the lead 9:56; ruled A with three
-conditions 9:57; report written 10:45 AM ET; gates ended 11:09 AM ET.
+conditions 9:57; report drafted 10:38 AM ET; gates ended 11:09 AM ET.
 
 **The wall check's bottom has been in since c5018680a (12-05), so STATUS's item was stale.** physics.ts blockBeside
 (`feetY > block.y + 6 && feetY - height < block.y + block.height`) is what engine.ts's side-wall pass (:3135) reads, and every other
