@@ -60,7 +60,7 @@ job 16, 4-1 after the base, ENG-43A): 27 files, each named in REPORT.md.
 ## Found, not shipped as a fault (the lead's rulings)
 - **4-2's warm-air line never reached Dot's card in the 4 page plays** ("Warm air off the spray! Glide into it and up you go."): on Normal's
   Tips the guide reads it as information chatter (dotGuideHelp.ts helpAllows) because the level lays it without the teach flag; on Easy the
-  cause is not traced. @@WARMRULING@@
+  cause is not traced. The lead: it must reach the card; the level's fix lands as freeze 3 before this PR opens.
 - **4-6 re-laid by the glide move; its bot rows are read again when ENG-WIND job 6 lands.** castBots s1-12 beside main: shrine 51 ->
   47, out of time 57 -> 61 (its 1200 s cap), rescues 429 -> 370, lives 21 -> 16. Shrine -> out of time on the candidate: child Easy
   s3, s8, s10, s11; expert Normal s7; kid Easy s2; kid Normal s9; middle Easy s8 (the pinwheel-lift puzzle x 1472-2734, the mist

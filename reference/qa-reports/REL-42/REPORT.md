@@ -1,6 +1,12 @@
 # REL-42: the 0.10.13 candidate (4-2 "First Glide", World 4's second level on the new maker)
 
-**NEXT STEP (REL-42, then the lead):** DRAFT (4:36 PM ET): freeze 2 `6f4d441e9` is pushed and its candidate run 49652434550 is running; two findings wait on the lead's ruling (the warm-air line; the sideways clear card, pre-existing). This page is final when the run ends.
+**NEXT STEP (REL-42, then the lead), as of 5:24 PM ET:** FREEZE 2 `6f4d441e9` is GREEN on GitHub (candidate 49652434550, 31 of 31 jobs) and
+every local check below is run on it (or on freeze 1, which differs from it only in one tools test). ONE item is open by the lead's ruling (b):
+4-2's warm-air line must reach Dot's card. DIRECT-42 fixes the level data (`teach: true` on the warm row; and traces why Easy missed it);
+REL-42 merges that head by hash = FREEZE 3, pushes it without [skip ci] (nothing is running on the branch now), and runs on it: the rolled
+short units, directLevel42, w4Runtime, dotLines, playerText, dotTips, and the four page plays on `tools/pagebot42.mjs` (every card tapped
+after its read time; the page's own matchMedia): the warm line must show on the card in each Normal play (its x and frame named). Then the
+lead plays the built page to the shrine and, on Matt's word "push", opens the PR `release-0.10.13` -> `main` with `PR-BODY.md` (not a draft).
 
 **FROZEN HEAD (freeze 2): `6f4d441e9e0bf1f0058bc5964bce5ac08dd597df`** on `release-0.10.13`, pushed 4:31:33 PM ET 12-15 (from `date`), no [skip ci].
 Its candidate run: **49652434550, "completed success", 31 of 31 jobs (head_sha 6f4d441e9, CHECKED via the runs API)**. Freeze 1 `6341276d14190c68eb352b2d1ab0b46e0d6e983b` (pushed 3:22:15 PM after main's publish 49619867974
@@ -80,7 +86,7 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
   (dotLines.ts:199 engineGuideLine, its row dotLinesData.ts:316 kind 'info') as `{"kind":"info","topic":"controls","skill":"glide"}`, and on
   Tips, Normal's default, dotGuideHelp.ts helpAllows drops an info line that is not the stage's own teach line (line 142: chatter);
   level42.ts:371 lays it without `teach: true` (4-1's teach line has it: line 123 shows it on Tips). On Easy (Help) the filter allows it; the
-  cause there is NOT traced. The past-tense story line way.4-2 showed on the two Easy plays only. @@WARMRULING@@ (`found-warm/`)
+  cause there is NOT traced. The past-tense story line way.4-2 showed on the two Easy plays only. The lead's ruling (b), reached me 4:52 PM: it must reach the card; DIRECT-42 fixes the level data (`teach: true`, pinned) and traces Easy; freeze 3 merges it. (`found-warm/`)
 - **WITHDRAWN (my harness, not the game): "sideways, after a real clear, the Stage Cleared card's buttons start below the screen."** I
   reported it at 4:33 PM as pre-existing and live; the lead and ENG-CARD found the cause (the lead CHECKED it in the code, and so did I):
   tools/inspect/firsttimer.ts:360-363 replaces `window.matchMedia` so only pointer:coarse answers true, and the page player imports
