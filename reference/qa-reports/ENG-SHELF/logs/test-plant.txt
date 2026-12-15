@@ -1,11 +1,11 @@
-# PLANT: protoArt.ts drawBranchArt's drawLipShelf call switched off (`&& false &&`), on the code head's tree
+# PLANT on 57665a8a07dce4dc8350bf683624f25ce487bdf7: protoArt.ts drawBranchArt's drawLipShelf call switched off (`&& false &&`), scratch tree, restored after
 TAP version 13
 # Subtest: a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
 not ok 1 - a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
   ---
-  duration_ms: 156.260529
+  duration_ms: 182.062648
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/lipShelf.test.ts:15:1'
+  location: '/tmp/claude-0/s/175465633006/scratchpad/wt-head/src/game/lipShelf.test.ts:15:1'
   failureType: 'testCodeFailure'
   error: |-
     15 misses:
@@ -66,7 +66,7 @@ not ok 1 - a World 4 thin shelf is drawn from the World 4 ground sheet (lip, ban
     14: 'World 4 shelf 12 (220 wide): no soil body in its sprite'
   operator: 'deepStrictEqual'
   stack: |-
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/lipShelf.test.ts:104:10)
+    TestContext.<anonymous> (/tmp/claude-0/s/175465633006/scratchpad/wt-head/src/game/lipShelf.test.ts:104:10)
     async Test.run (node:internal/test_runner/test:1054:7)
     async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
   ...
@@ -78,5 +78,5 @@ not ok 1 - a World 4 thin shelf is drawn from the World 4 ground sheet (lip, ban
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 240.566381
+# duration_ms 295.87127
 EXIT 1

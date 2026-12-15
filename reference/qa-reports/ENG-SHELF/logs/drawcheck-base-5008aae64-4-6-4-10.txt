@@ -1,0 +1,53 @@
+# drawcheck on BASE 5008aae6453e9d44f63b6c3920771a517f111a15: 4-6 and 4-10 alone (the head's breaches), clean tree
+draw check: 4-6, 4-10 at q0, upright and sideways, 4 spots each
+[land 23:44:06] 4-6 land 39s 4 spots, 32 counted frames, 173 sites 
+[port 23:44:08] 4-6 port 40s 4 spots, 32 counted frames, 169 sites 
+[land 23:44:40] 4-10 land 34s 4 spots, 32 counted frames, 176 sites 
+[port 23:44:42] 4-10 port 34s 4 spots, 32 counted frames, 174 sites 
+
+✓ 4-6 port
+  note shrunkOver2_5x 6.00 at spot 2 (x 1604) (reported; fails over 32)
+      src/game/w4Play.ts:916 (drawSettleGlow) 1.25/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
+      src/game/sheetBake.ts:125 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✗ 4-10 port
+  ✗ gradients 10.00 at spot 2 (x 1600) > limit 2
+      src/game/lairSovereign.ts:158 (drawSovereignWorld) 1.50/frame  | const eg = ctx.createRadialGradient(gx - 6, gy - 12, 3, gx, gy, 26);
+      src/game/lairSovereignObjects.ts:60 (drawCliffFloor) 1.00/frame  | const sand = ctx.createLinearGradient(0, top, 0, top + 62);
+      src/game/lairSovereignObjects.ts:64 (drawCliffFloor) 1.00/frame  | const rock = ctx.createLinearGradient(0, top + 58, 0, top + 130);
+      src/game/lairSovereignObjects.ts:68 (drawCliffFloor) 1.00/frame  | const deep = ctx.createLinearGradient(0, top + 126, 0, top + 200);
+      src/game/lairSovereignObjects.ts:95 (drawCliffFloor) 1.00/frame  | const grass = ctx.createLinearGradient(0, top - 4, 0, top + 12);
+  ✗ shadowOrFilter 1.00 at spot 2 (x 1600) > limit 0
+      src/game/sovereignArt.ts:96 (drawSkyPillar) 0.25/frame  | ctx.shadowBlur = 14;
+  ✗ shrunkOver2_5x 36.25 at spot 3 (x 1980) > limit 32
+      src/game/bossFx.ts:150 (drawFxWave) 28.28/frame  | ctx.drawImage(src ?? img, sx, sy, sw + (i < N - 1 ? 1 : 0), f.h, x + u0 * w, y - h / 2 + d
+      src/game/sheetBake.ts:124 (drawSheet) 1.00/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/stageArt.ts:96 (blitAt) 1.00/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/sheetBake.ts:124 (drawSheet) 0.75/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+      src/game/ropeArt.ts:108 (layRope) 0.25/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+✗ 4-6 land
+  ✗ gradients 7.00 at spot 2 (x 1604) > limit 2
+      src/game/w4Play.ts:900 (drawSettleGlow) 5.25/frame  | const g = ctx.createRadialGradient(0, 0, 4, 0, 0, half);
+      src/game/w4Play.ts:715 (drawBank) 0.25/frame  | const g = ctx.createLinearGradient(0, top, 0, bottom);
+  note shrunkOver2_5x 9.00 at spot 2 (x 1604) (reported; fails over 32)
+      src/game/w4Play.ts:916 (drawSettleGlow) 1.25/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
+      src/game/sheetBake.ts:125 (drawSheet) 1.00/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✗ 4-10 land
+  ✗ gradients 12.00 at spot 2 (x 1600) > limit 2
+      src/game/lairSovereign.ts:158 (drawSovereignWorld) 3.00/frame  | const eg = ctx.createRadialGradient(gx - 6, gy - 12, 3, gx, gy, 26);
+      src/game/lairSovereignObjects.ts:290 (drawSpire) 1.75/frame  | const g = ctx.createLinearGradient(t.x - half, 0, t.x + half, 0);
+      src/game/lairSovereignObjects.ts:60 (drawCliffFloor) 1.00/frame  | const sand = ctx.createLinearGradient(0, top, 0, top + 62);
+      src/game/lairSovereignObjects.ts:64 (drawCliffFloor) 1.00/frame  | const rock = ctx.createLinearGradient(0, top + 58, 0, top + 130);
+      src/game/lairSovereignObjects.ts:68 (drawCliffFloor) 1.00/frame  | const deep = ctx.createLinearGradient(0, top + 126, 0, top + 200);
+  ✗ shadowOrFilter 1.00 at spot 2 (x 1600) > limit 0
+      src/game/sovereignArt.ts:96 (drawSkyPillar) 0.25/frame  | ctx.shadowBlur = 14;
+  ✗ shrunkOver2_5x 66.63 at spot 2 (x 1600) > limit 32
+      src/game/bossFx.ts:150 (drawFxWave) 56.00/frame  | ctx.drawImage(src ?? img, sx, sy, sw + (i < N - 1 ? 1 : 0), f.h, x + u0 * w, y - h / 2 + d
+      src/game/stageArt.ts:96 (blitAt) 1.25/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+      src/game/sheetBake.ts:125 (drawSheet) 0.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/sheetBake.ts:125 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/ropeArt.ts:108 (layRope) 0.16/frame  | ctx.drawImage(im, t.x + at / k, t.y, part / k, t.h, done, -t.mid * k, part + over, t.h * k
+
+played 4 of 4 asked (scenario x orientation)
+
+FAIL: 7 breach(es) (93 s; raw results in /tmp/drawcheck-MctSNx)
+EXIT 1

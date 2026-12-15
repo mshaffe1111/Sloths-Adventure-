@@ -1,0 +1,5 @@
+BUILT upright {"stage":"4-3","easy":false,"roots":0,"animals":0,"width":16000}
+shot /tmp/claude-0/s/175465633006/scratchpad/ev43-base/4-3-normal-24-r6-shelf-upright.jpg {"x":10400,"y":820,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-3","easy":false,"roots":0,"animals":0,"width":16000}
+shot /tmp/claude-0/s/175465633006/scratchpad/ev43-base/4-3-normal-24-r6-shelf-sideways.jpg {"x":10400,"y":820,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 0
