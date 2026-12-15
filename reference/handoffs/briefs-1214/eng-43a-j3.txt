@@ -1,0 +1,21 @@
+ENG-43A JOB 3: THE STAGE TIME MODEL TIMES A DIRECT LEVEL BY ITS PLAYED ROUTE (it rides 4-1's release). Engine line, Opus 5.5 high.
+Starts the moment job 2 (t-eng-frond41 ac8e3fde7) is accepted. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now).
+WHY (REPORTED by DIRECT-41 and DIRECT-42 tonight, in their unit suites):
+ - 4-1 (a direct CLIMB, row kind 'ascent'): stageQuality.test.ts:83 "every ordinary stage takes the typical player at least 125 s"
+   -> "4-1@null: typical 1 s, fast 1 s"; :246 "ascents take at least 2:10" -> "4-1@null: climbs in 1 s". Cause: src/game/stageTime.ts:165
+   modelStage sends any 'ascent' that is not a gen2 tower to modelAscent, which walks the OLD builder's stage.meta.ascentChain
+   (stageTime.ts:252); a direct level has no chain, so 1 s. climbTime.ts:90 modelPlayed already times the same 4-1 at 163.0 s.
+ - 4-2 (a direct LOOP level: east, back west, east again): the same model reads spawn-to-exit x as its length: 104 s for ~35k px walked.
+Changing 4-1's kind to 'sprint' is ruled OUT (it would drop the climb floor STAGE-RULES.md:84 gives a climb: 100 -> 120 s).
+THE JOB: modelStage times a stage that has no chain and no tower route (a laid direct level, climb or loop) by the route it is played
+on, the way climbTime.ts modelPlayed does, so the stageQuality floors judge it as what it is. Generic: no stage id. stageTime.ts is
+read by gen2's pipeline (generation), so NOTHING the old generator or gen2 builds may change: prove it.
+BASE: ac8e3fde7 on t-eng-frond41 (job 2's head; the same branch, one release merge for both). If job 2 is not yet accepted when you
+start, build on it anyway and say so.
+BAR: RED on a scratch of your base + t-direct-41 a6dadf329 (the two stageQuality reds above, verbatim); GREEN with your head merged;
+4-2 shown too: on a scratch with t-direct-42 1ea28b6ae, its modelled time before (104 s) and after, beside castBots' quick median
+(147.9 s); stageQuality.test.ts whole file GREEN on your head alone; a table of modelStage's typical/fast seconds for EVERY stage on
+the base vs your head: only stages with no chain and no tower route may move (name each; 3-6..3-9's direct levels must still pass);
+a plant (a direct level timed by x span again: RED); tsc; generality; the lock vs ae51d398c's record 102/102; touched (chunked from the
+start, df first) in accept form; accept --kind engine --lane ENG-43A --base ac8e3fde7.
+CLOCK: 45 min from your GO, hard stop 1 h 30. It is on 4-1's release path tonight: send the code head the moment RED/GREEN is in.
