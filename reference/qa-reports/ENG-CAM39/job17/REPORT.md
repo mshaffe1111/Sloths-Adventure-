@@ -28,7 +28,7 @@ fence door needs 1.54x). Sideways the view already holds it, so only the aim mov
 | camera tests whole, at the dwell (37 files: every src/game test named cam / view / frame / landing / swing / shelter / lead / ahead / zoom / follow) | 243/243, EXIT 0 (camera-tests-dwell.txt) |
 | tsc / generalitycheck | 0 / PASS (tsc-generality.txt) |
 | touched vs abd765d62, chunked (4 chunks, 46 files) | 264 pass, 0 fail, every chunk EXIT 0 (touched-8a21a3b3f.txt) |
-| lock vs the record on abd765d62 | PENDING |
+| lock vs the record on abd765d62 | lock: 102/102 stages unchanged, EXIT 0 (lock-8a21a3b3f.txt, lock-record-abd765d62.txt; the "gen2 gained verdicts" note is the same as on 15b's accepted lock) |
 | drawcheck 2-2 and 1-3, both ways | PENDING |
 
 ### The swing test (the lead's option A)
