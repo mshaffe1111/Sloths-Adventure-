@@ -1,0 +1,10 @@
+# ENG-WIND job 8b: the vine rule at VINE_BACK 10 (vine-back10.diff), single castBots runs (one.mts), 5:19 PM ET; job 8's head counts in brackets
+5-8 child easy s1: rescues 2 (2)
+5-8 expert normal s1: rescues 1 (2)
+6-1 adult normal s1: rescues 0 (1)
+6-6 kid normal s1: rescues 3 (2)   noVineUp plant: 2
+6-8 adult easy s1: rescues 4 (3)   noVineUp plant: 3
+8-5 adult normal s1: rescues 3 (2) noVineUp plant: 2
+4-3 kid easy s1: rescues 0 (2)
+4-3 expert normal s1: rescues 0 (1)
+toy 4-37, every tier s1-2: rescues 0 (3)
