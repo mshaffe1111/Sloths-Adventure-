@@ -52,6 +52,7 @@ import type { WantRow } from '../wants/types.ts';
 import { WANT_KINDS } from '../wants/kinds.ts';
 import { wantFaults } from '../wants/check.ts';
 import { wantMomentNames, type WantLaid } from '../wantPlay.ts';
+import type { PatienceSpot } from '../patience.ts';
 import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
 import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
 
@@ -360,6 +361,21 @@ export interface DirectLevel {
   /** a TOY's own kit rooms, laid on its floors after everything its rows lay (a room no row lays: the lift toy's, direct/liftHarness.ts,
    *  ENG-W4 1d). Never a level's: a level lays only rows */
   rooms?: (platforms: readonly Platform[]) => RoomSpec[];
+  /** a TOY's own World 4 patience spots (patience.ts) and the platforms they make (a frond's bridge), laid after everything its rows lay
+   *  (no row lays one on this base: the frond toy's, direct/frondHarness.ts). Never a level's: a level lays only rows */
+  patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience;
+}
+/** what a toy's patience hook lays: the platforms its spots make (their ids from `firstId` on) and the spots */
+export interface ToyPatience { platforms: Platform[]; spots: PatienceSpot[] }
+
+/** a stage with a toy's own patience spots added after its rows (DirectLevel.patience): their platforms, and the spots in its World 4 extras */
+export function withPatience(st: GeneratedStage, make: (platforms: readonly Platform[], firstId: number) => ToyPatience): GeneratedStage {
+  const firstId = st.platforms.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+  const { platforms, spots } = make(st.platforms, firstId);
+  st.platforms.push(...platforms);
+  const proto = (st as GeneratedStage & { proto?: { w4?: { patience?: PatienceSpot[] } } }).proto!;
+  proto.w4 = { ...(proto.w4 ?? {}), patience: [...(proto.w4?.patience ?? []), ...spots] };
+  return st;
 }
 
 /** a stage with a toy's own kit rooms added after the rooms its rows laid (theirs keep their indices, and so their kit platforms' ids) */

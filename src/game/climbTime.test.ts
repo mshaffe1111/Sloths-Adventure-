@@ -50,9 +50,11 @@ test('a laid climb is timed along its route, not as a second: every played climb
   const laid = ids.map((id) => asPlayed(() => build(id))).filter(isLaidClimb);
   assert.ok(laid.length >= 3, `played laid climbs in Worlds 3-4: ${laid.length}`);
   for (const st of laid) {
-    assert.ok(modelStage(st, MODEL_TYPICAL).total < 20, `${st.config.id}: the chain model reads it as seconds (why this file exists)`);
     const t = modelPlayed(st, MODEL_TYPICAL);
     assert.ok(Number.isFinite(t) && t > 100, `${st.config.id} as played: ${t.toFixed(1)} s`);
+    // (until ENG-43A job 3 the time model itself read such a climb as seconds, on its empty chain (why this file exists): it now times it
+    //  along the same route, stageTime.ts playedRoute, so the two agree)
+    assert.ok(Math.abs(modelStage(st, MODEL_TYPICAL).total - t) < 1e-6, `${st.config.id}: the time model reads ${modelStage(st, MODEL_TYPICAL).total.toFixed(1)} s, as played ${t.toFixed(1)} s`);
   }
 });
 
