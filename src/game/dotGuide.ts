@@ -493,10 +493,23 @@ export class GuideQueue {
     } else if (firstTime(l) && !this.again.has(l.key)) {
       this.again.add(l.key);
       this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true });
+    } else if (this.storyBack(l, now - cur.startedAt)) {
+      // (ENG-MUST (3), the lead 12-15 6:07 PM: a story card cut before its whole reading time is said again in full, once, after the
+      //  level's line: 4-2's wayside card cut at 1.5 s of its 14 s was lost)
+      this.waiting.push({ line: l, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(l)), seq: -++this.seq, back: true });
     }
     this.cur = null;
     this.clearCur = false;
     this.begin(w.line, now, w.line.move ? env.moveCount(w.line.move) : 0);
+    return true;
+  }
+  /** story cards cut short that have come back once (ENG-MUST (3): a second cut does not bring one back again) */
+  private storyCut = new Set<string>();
+  /** (ENG-MUST (3)) a story card cut after `up` ms comes back to be read in full: cut before its whole reading time (a scene's line, before
+   *  its heard share, GUIDE.sceneHeard), and the first time it is cut short. Marks it come back */
+  private storyBack(l: GuideLine, up: number): boolean {
+    if (l.kind !== 'story' || this.storyCut.has(l.key) || up >= readMs(l.text) * (l.scene ? GUIDE.sceneHeard : 1)) return false;
+    this.storyCut.add(l.key);
     return true;
   }
   /** first-time lessons a level's line has come in over once (they come back once, not again) */
@@ -538,7 +551,7 @@ export class GuideQueue {
       const floor = this.readFloor(cur);
       const heard = (cur.line.scene && up >= readMs(cur.line.text) * GUIDE.sceneHeard) || (lessonCut && up >= floor) || (this.calm && up >= floor && !cur.line.move);
       // (on the phone it waits longer: the cards ahead of it stay till tapped, up to 3x their reading time, and it is being finished)
-      if (!heard) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}) });
+      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}) });
       this.cur = null;
       this.begin(line, now, 0);
       return;
