@@ -13,11 +13,11 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type PatienceRow, type Setting } from './direct/lay.ts';
-import { FERN_SAY_X, GAP, LEVEL_43, LINE_IDS_43, LINES_43, PANEL_43, STOREY, X, Y } from './direct/level43.ts';
+import { FERN_SAY_X, MIST_SAY_X, GAP, LEVEL_43, LINE_IDS_43, LINES_43, PANEL_43, STOREY, X, Y } from './direct/level43.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { validateStage } from './levelCheck.ts';
 import { DOT_HINTS, FIND_BY_ID, findStage } from './finds.ts';
-import { DOUBLE_RISE, reachGlide } from './physics.ts';
+import { DOUBLE_RISE, PHYS, reachGlide } from './physics.ts';
 
 const SETTINGS: Setting[] = ['normal', 'easy'];
 const cfg = () => ({ ...generateAllLevels().find((l) => l.id === '4-3')!, unlocked: true });
@@ -32,6 +32,7 @@ const WORDS = {
   row: ['sprint', 'Not in a Hurry', 'Take your time: the ferns grow for anyone who waits.'],
   hint: 'Not in a Hurry. Wait by the rolled leaf. Pink bells!',
   fern: 'A curled fern! Ferns open for a sloth who waits.',
+  mist: 'Thick mist! Maybe it settles for sloths who wait.',
 } as const;
 
 test('the registry: 4-3 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it', () => {
@@ -45,22 +46,27 @@ test('the registry: 4-3 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
 });
 
-test("the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern line the one laid line", () => {
+test("the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern and mist lines the two laid teach lines", () => {
   assert.equal(LINES_43.note, FIND_BY_ID.w4_note.pages[0].text, "the leaf's note is finds.ts's own page");
   assert.equal(LINES_43.shut, WORDS.shut);
-  const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_43.fern);
-  assert.equal(rows.length, 1, 'the fern line is one row');
-  assert.deepEqual([rows[0][1], rows[0][5]], ['4-3', WORDS.fern]);
-  assert.equal(LINES_43.fern, WORDS.fern);
+  for (const k of ['fern', 'mist'] as const) {
+    const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_43[k]);
+    assert.equal(rows.length, 1, `the ${k} line is one row`);
+    assert.deepEqual([rows[0][1], rows[0][5]], ['4-3', WORDS[k]]);
+    assert.equal(LINES_43[k], WORDS[k]);
+  }
   assert.equal(PANEL_43, 'bloom.hurry');
   assert.deepEqual(STAGE_PANELS[PANEL_43].map((p) => [p.speaker, p.text]), WORDS.panel);
   assert.equal(DOT_HINTS.w4_note, WORDS.hint);
   assert.equal(findStage(4, 'note'), 3, "Grandma's note belongs to 4-3");
   assert.equal(findStage(4, 'keepsake'), 2, "World 4's keepsake is 4-2's, never laid here");
   for (const s of SETTINGS) {
-    // (the one laid line: Dot names the fern in room 1, before the first frond's stand, on its floor)
-    assert.deepEqual(all(s, 'says').map((q) => [q.x, q.text, q.story]), [[FERN_SAY_X, WORDS.fern, 'Dot']], `${s}: the one laid line`);
+    // (the two laid lines, each its stage's TEACH line (so Tips shows it, dotGuideHelp.ts helpAllows): Dot names the fern in room 1 and
+    //  the mist in room 4, each before its first spot, on its floor, the mist's over 10 s of walking after the fern's)
+    assert.deepEqual(all(s, 'says').map((q) => [q.x, q.text, q.story, q.teach]), [[FERN_SAY_X, WORDS.fern, 'Dot', true], [MIST_SAY_X, WORDS.mist, 'Dot', true]], `${s}: the two laid lines`);
     assert.ok(FERN_SAY_X < spots(s)[0].x0 - 200 && FERN_SAY_X > L(s).spawn.x + 300, `${s}: past the opening seconds, before the fern`);
+    const mist = spots(s).find((q) => q.kind === 'mist')!;
+    assert.ok(MIST_SAY_X < mist.x0 - 200 && MIST_SAY_X > X.face3 && (MIST_SAY_X - FERN_SAY_X) / PHYS.maxRun >= 10, `${s}: the mist's line before its stand, after the bud`);
     assert.deepEqual(all(s, 'finds').filter((f) => f.id === 'w4_keepsake'), [], `${s}: no keepsake`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_43], `${s}: the one panel`);
     const said = spots(s).filter((q) => q.say).map((q) => [q.id, q.look ?? (q.exit ? 'great' : 'bud'), q.say]);

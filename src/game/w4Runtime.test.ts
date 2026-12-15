@@ -350,14 +350,10 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     // where he is when he comes to the piece (a climb's hint shows as he steps up onto its ledge)
     const before = (q: { x: number; y: number }) => (climb || descent ? q : { x: q.x - 40, y: q.y });
     const fires = (h: (typeof hints)[number], q: { x: number; y: number }) => q.x >= h.x && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY);
-    for (const piece of PIECES) {
-      const all = piece.at(w4, st);
-      if (!all.length) continue;
-      const first = all.reduce((a, b) => (along(b) < along(a) ? b : a));
-      const ok = hints.some((h) => piece.words.test(h.text) && fires(h, before(first)));
-      assert.ok(ok, `${id}: nothing says "${piece.words.source}" before the first of ${piece.what} at (${Math.round(first.x)}, ${Math.round(first.y)})`);
-    }
-    // each hint shows when he stands where it is meant to show (on a ledge in its trigger area), once
+    // each hint shows when he stands where it is meant to show (on a ledge in its trigger area), once; and which of them TIPS (Normal's
+    // default, 'reminders') lets up on the card: a laid line Tips drops as chatter teaches nobody on Normal (REL-42: 4-2's warm-air line
+    // was said and never shown; a teach line carries its stage's teach flag, dotGuideHelp.ts helpAllows stageTeach)
+    const onTips = new Set<(typeof hints)[number]>();
     for (const h of hints) {
       const spot = sim.platforms
         .filter((q) => !q.broken && q.x + q.width > h.x + 4 && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY))
@@ -369,7 +365,18 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
       sim.stand(Math.max(h.x + 2, spot.x + 12), spot.y);
       sim.frame();
       // (it may have shown already, standing for an earlier one: each shows once)
-      assert.ok(sim.said.some((s) => s.text === h.text || s.text === h.pad || s.text === h.keys), `${id}: "${h.text}" did not show`);
+      const heard = sim.said.filter((s) => s.text === h.text || s.text === h.pad || s.text === h.keys);
+      assert.ok(heard.length, `${id}: "${h.text}" did not show`);
+      if (heard.some((s) => sim.shows(s, 'reminders'))) onTips.add(h);
+    }
+    for (const piece of PIECES) {
+      const all = piece.at(w4, st);
+      if (!all.length) continue;
+      const first = all.reduce((a, b) => (along(b) < along(a) ? b : a));
+      // (judged on Tips for a DIRECT level's laid lines, its own words; a generated stage's hints are the engine's, judged as said: their
+      //  Tips gap is the engine line's, DIRECT-43 4:58 PM to the lead)
+      const ok = hints.some((h) => piece.words.test(h.text) && fires(h, before(first)) && (!st.direct || onTips.has(h)));
+      assert.ok(ok, `${id}: nothing Tips shows says "${piece.words.source}" before the first of ${piece.what} at (${Math.round(first.x)}, ${Math.round(first.y)})`);
     }
   }
 });

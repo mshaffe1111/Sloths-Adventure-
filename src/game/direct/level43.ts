@@ -34,7 +34,7 @@ import { FIND_BY_ID } from '../finds.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's own line by its dotLinesData id (the lead's words, 12-15: a change is a text edit in that one row) */
-export const LINE_IDS_43 = { fern: 'say.4-3.fern' } as const;
+export const LINE_IDS_43 = { fern: 'say.4-3.fern', mist: 'say.4-3.mist' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-3: no line '${id}' in dotLinesData.ts`);
@@ -48,9 +48,12 @@ const note = (): string => {
   return t;
 };
 /** the level's words: the note (the find's) and the great bud's (the lead's, 12-15 3:34 PM: Dot explains the shut shrine) */
-export const LINES_43 = { note: note(), shut: "A Heartbloom! And it's sitting right on the shrine door.", fern: line(LINE_IDS_43.fern) } as const;
+export const LINES_43 = { note: note(), shut: "A Heartbloom! And it's sitting right on the shrine door.", fern: line(LINE_IDS_43.fern), mist: line(LINE_IDS_43.mist) } as const;
 /** where Dot names the fern in room 1 (x): past the opening seconds, on safe ground, a read before the first frond's stand */
 export const FERN_SAY_X = 620;
+/** where Dot names the mist (x): on the upper floor after the bud's storey, well before the mist's stand (6880), over 10 s of walking after
+ *  the fern's line (the lead's ruling 12-15 4:51 PM) */
+export const MIST_SAY_X = 6100;
 /** the panel after the note (storyStage.ts STAGE_PANELS) */
 export const PANEL_43 = 'bloom.hurry' as const;
 
@@ -136,7 +139,7 @@ function layout(s: Setting): DirectLayout {
       climbs: [{ x: X.edge1 + 24, top: G, bottom: G + CATCH }],
       patience: [spot({ id: 'r1', kind: 'frond', x0: X.edge1 - STAND, x1: X.edge1, floor: G, fill: fill('frond'), span: GAP })],
       // (Matt's rule, the first of everything taught: Dot names the fern, never the trick; the lead's ruling 12-15 4:16 PM)
-      says: [{ x: FERN_SAY_X, text: LINES_43.fern, story: 'Dot' }],
+      says: [{ x: FERN_SAY_X, text: LINES_43.fern, teach: true, story: 'Dot' }],
       flags: flags.r1, hearts: hearts(flags.r1),
     },
     {
@@ -158,6 +161,8 @@ function layout(s: Setting): DirectLayout {
       name: '4 the mist', x0: X.face3, x1: X.far4,
       floors: [ground(X.face3, X.edge4, U), ground(X.edge4, X.far4, U + CATCH)],
       climbs: [{ x: X.edge4 + 24, top: U, bottom: U + CATCH }, ...[HIDDEN[0], HIDDEN[2]].map(([x0, x1]) => ({ x: (x0 + x1) / 2, top: U, bottom: U + CATCH }))],
+      // (the first mist taught by name, never the trick: the lead's words, 12-15 4:51 PM; a teach line, so Tips shows it)
+      says: [{ x: MIST_SAY_X, text: LINES_43.mist, teach: true, story: 'Dot' }],
       patience: [spot({
         id: 'r4', kind: 'mist', x0: X.edge4 - STAND, x1: X.edge4, floor: U, fill: fill('bud'),
         hides: HIDDEN.map(([x0, x1, y]) => ({ x0, x1, y })),
