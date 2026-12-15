@@ -360,3 +360,4 @@ ok 57 - CT-27: a standing flick leaning 35 degrees or more carries him that way 
 # phrase check normal: 19 notes on their beats from 6 ledges; latest slack -0.03 s
 # phrase check easy: 19 notes on their beats from 6 ledges; latest slack -0.03 s
 # bots to the shrine: 20/20; the quickest 150.6 s
+# KEEP THE BEAT and the drips: 80/80 runs reach the shrine with no drip landing on him
