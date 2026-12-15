@@ -1,3 +1,7 @@
+STOPPED 12:23 AM ET 12-15 (Matt 12:07 AM: "let's call it a night at 12:45"). FINISHED: the lines trace run3 (pre-job-2/17, all three to the
+shrine); unit shards 1-7 of 12 on af757349d (pre-job-2/17; reds named below). KILLED: unit shard 8 (the runner's 2-hour limit at
+12:23 AM; logs/unit-shard8-KILLED.txt); shards 9-12 never ran. Nothing else was running. No check-in was ever scheduled. Shard 7's reds: none.
+
 # DIRECT-42: 4-2 "First Glide" (The Falls), the whole level as data
 
 NEXT STEP (if I stop): HOLD (the lead, 12:01 AM). When the lead says ENG-WIND job 2 and ENG-CAM39 job 17 are accepted: merge both by hash

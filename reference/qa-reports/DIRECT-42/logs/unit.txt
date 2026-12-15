@@ -47,3 +47,10 @@ not ok 484 - only the stages that hide a fern (a keepsake in 5, or 3 in World 4;
 # cancelled 0
 # EXIT 1 12:01 AM
 not ok 415 - 4-2 in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+=== shard 7
+# unit shard 7/12 on af757349d, started 12:01 AM
+# tests 476
+# pass 476
+# fail 0
+# cancelled 0
+# EXIT 0 12:21 AM
