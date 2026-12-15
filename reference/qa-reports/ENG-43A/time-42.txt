@@ -1,0 +1,11 @@
+# ENG-43A job 3: 4-2 (t-direct-42 1ea28b6ae, a direct loop level) timed before and after, 10:12 PM ET; castBots' quick median 147.9 s is REPORTED by DIRECT-42
+## before: a scratch of ac8e3fde7 + 1ea28b6ae
+Auto-merging src/game/direct/registry.ts
+e6028e687 Merge commit '1ea28b6ae' into HEAD
+4-2@null: direct true; x span 13000 px; route -; typical 114.7 s (walk 70.2), fast 97.9 s
+4-2@1: direct true; x span 13000 px; route -; typical 114.7 s (walk 70.2), fast 97.9 s
+## after: the same scratch with eb66d4189 merged
+d138f6cfb Merge commit 'eb66d4189' into HEAD
+4-2@null: direct true; x span 13000 px; route 38952 px; typical 254.8 s (walk 210.3), fast 211.7 s
+4-2@1: direct true; x span 13000 px; route 38952 px; typical 254.8 s (walk 210.3), fast 211.7 s
+EXIT 0

@@ -1,0 +1,37 @@
+# ENG-43A job 3, the time model for laid stages: RED / GREEN on head eb66d4189 (base ac8e3fde7, job 2's head), 10:08 PM ET
+## 1. RED: a scratch of ac8e3fde7 + t-direct-41 a6dadf329 (the new 4-1, a direct climb)
+Auto-merging src/game/w4Runtime.test.ts
+cbba4d2ab Merge commit 'a6dadf329' into HEAD
+not ok 1 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  error: |-
+    + actual - expected
+    + [
+    +   '4-1@null: typical 1 s',
+    +   '4-1@null: fast 1 s',
+    +   '4-1@371001: typical 1 s',
+    +   '4-1@371001: fast 1 s',
+    +   '4-1@664213: typical 1 s',
+    +   '4-1@664213: fast 1 s'
+    + ]
+    - []
+    0: '4-1@null: typical 1 s'
+    1: '4-1@null: fast 1 s'
+    2: '4-1@371001: typical 1 s'
+    3: '4-1@371001: fast 1 s'
+    4: '4-1@664213: typical 1 s'
+    5: '4-1@664213: fast 1 s'
+not ok 2 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+  error: '4-1@null: climbs in 1 s'
+# tests 2
+# pass 0
+# fail 2
+## 2. GREEN: the same scratch with eb66d4189 merged
+Auto-merging src/game/climbTime.test.ts
+82aca95a3 Merge commit 'eb66d4189' into HEAD
+tsc EXIT 0
+ok 1 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 2 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+# tests 2
+# pass 2
+# fail 0
+EXIT 0

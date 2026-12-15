@@ -1,0 +1,77 @@
+# ENG-43A job 3 checks on code head 243d75e68e700f642d93d56703258ebfa016b369 (clean worktree), 10:14 PM ET
+## 1. stageQuality.test.ts, the whole file, on this head alone
+ok 1 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 2 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 3 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+ok 4 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 5 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 6 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+ok 7 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 8 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 9 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 10 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 11 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 12 - the lane check catches a lane that cannot be crossed
+ok 13 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 14 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 15 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 16 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 17 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 18 - animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 19 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 20 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 21 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 22 - a row or an arc of flowers is one species
+ok 23 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 24 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 25 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 26 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+# tests 26
+# pass 26
+# fail 0
+# cancelled 0
+# todo 0
+## 2. climbTime.test.ts and stageTimeLaid.test.ts, whole
+# ROUTE vs CHAIN: n 15, mean -4.1%, worst 9.3%
+ok 1 - asPlayed turns the played stages on for its call only: off after it returns, off after it throws, and a browser is unchanged
+ok 2 - the played list is the game's: the extra stages (4-D, 5-M) and the hand-built ones, built by their own builders
+ok 3 - a laid climb is timed along its route, not as a second: every played climb of Worlds 3 and 4 takes over 100 s
+ok 4 - the route model agrees with the old chain model on the old builder's own climbs: within 10% each, and reads short on average
+ok 5 - a climb the route does not reach reads NaN, never a short number (planted: the exit piece cut off)
+ok 6 - a laid loop is timed by the px walked along its route, not its spawn-to-exit x (the x span would read it a third as long)
+ok 7 - a laid climb with no chain is timed along its route, as played, never as a second
+ok 8 - the generators' stages are never timed by a played route (they record a chain, a tower route, or are not laid)
+# tests 8
+# pass 8
+# fail 0
+## 3. PLANT: a laid direct level timed by its x span again (stageTime.ts: played?.px left out)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - a laid loop is timed by the px walked along its route, not its spawn-to-exit x (the x span would read it a third as long)
+  error: "the walk is the route's px at the model's pace (14.3 s)"
+ok 2 - a laid climb with no chain is timed along its route, as played, never as a second
+ok 3 - the generators' stages are never timed by a played route (they record a chain, a tower route, or are not laid)
+# tests 3
+# pass 2
+# fail 1
+(put back: 0 files differ)
+## 4. PLANT: a laid climb with no chain on the old chain model again (stageTime.ts: played left out for an ascent)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - asPlayed turns the played stages on for its call only: off after it returns, off after it throws, and a browser is unchanged
+ok 2 - the played list is the game's: the extra stages (4-D, 5-M) and the hand-built ones, built by their own builders
+not ok 3 - a laid climb is timed along its route, not as a second: every played climb of Worlds 3 and 4 takes over 100 s
+  error: '4-1: the time model reads 1.2 s, as played 146.3 s'
+ok 4 - the route model agrees with the old chain model on the old builder's own climbs: within 10% each, and reads short on average
+ok 5 - a climb the route does not reach reads NaN, never a short number (planted: the exit piece cut off)
+ok 6 - a laid loop is timed by the px walked along its route, not its spawn-to-exit x (the x span would read it a third as long)
+not ok 7 - a laid climb with no chain is timed along its route, as played, never as a second
+  error: 'timed along its route: 1.2 s'
+ok 8 - the generators' stages are never timed by a played route (they record a chain, a tower route, or are not laid)
+# tests 8
+# pass 6
+# fail 2
+(put back: 0 files differ)
+## 5. tsc and generality
+tsc EXIT 0
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
