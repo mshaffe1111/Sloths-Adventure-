@@ -1,0 +1,152 @@
+# located 118 names; by file:
+  +  11 src/game/directLevel41.test.ts (changed)
+  +   9 src/game/stagePanel.test.ts (changed)
+  +   8 src/game/fallsBots.test.ts (changed)
+  +   8 src/game/shelterCamera.test.ts (changed)
+  +   7 src/game/clawPitch.test.ts (changed)
+  +   7 src/game/sprayRow.test.ts (changed)
+  +   5 src/game/featherRow.test.ts (changed)
+  +   5 src/game/gorgeArt.test.ts (changed)
+  +   5 src/game/gustRow.test.ts (changed)
+  +   5 src/game/leafRow.test.ts (changed)
+  +   5 src/game/storyNoTwice.test.ts (changed)
+  +   5 src/game/w4FallsSeam.test.ts (changed)
+  +   4 src/game/dotShow.test.ts (changed)
+  +   4 src/game/gorgeEdges.test.ts (changed)
+  +   4 src/game/walkUnder.test.ts (changed)
+  +   3 src/game/hornRow.test.ts (changed)
+  +   3 src/game/lipRootCap.test.ts (changed)
+  +   3 src/game/stageTimeLaid.test.ts (changed)
+  +   3 src/game/wantThing.test.ts (changed)
+  +   2 src/components/skillCardRibbon.test.ts (changed)
+  +   2 src/game/mistEnds.test.ts (changed)
+  +   1 src/game/firstTimerBot.test.ts (changed)
+  +   1 src/game/gen2/darkBots.test.ts (changed)
+  +   1 src/game/gen2/towerBand.test.ts (changed)
+  +   1 src/game/rockClimb.test.ts (changed)
+  +   1 src/game/w4Puzzles.test.ts (changed)
+  +   1 src/game/w4Runtime.test.ts (changed)
+  -   1 src/game/firstTimerBot.test.ts (changed)
+  -   1 src/game/gen2/darkBots.test.ts (changed)
+  -   1 src/game/w4Puzzles.test.ts (changed)
+  -   1 src/game/w4Runtime.test.ts (changed)
+# not located: 0
+# every name:
+   + 1x [src/game/walkUnder.test.ts (changed, 138 chars)] 1-1's finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4, Normal L126, Easy L133)
+   + 1x [src/game/gen2/towerBand.test.ts (changed, 91 chars)] 3-1's down tower lays no catch in the walk-under band (the builds that carried one on main)
+   + 1x [src/game/shelterCamera.test.ts (changed, 120 chars)] 4-82 easy 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+   + 1x [src/game/shelterCamera.test.ts (changed, 120 chars)] 4-82 easy 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+   + 1x [src/game/shelterCamera.test.ts (changed, 120 chars)] 4-82 normal 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+   + 1x [src/game/shelterCamera.test.ts (changed, 120 chars)] 4-82 normal 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+   + 1x [src/game/fallsBots.test.ts (changed, 31 chars)] 4-85: the expert on normal plays it through with no rescue
+   + 1x [src/game/fallsBots.test.ts (changed, 31 chars)] 4-85: the kid on easy plays it through with no rescue
+   + 1x [src/game/fallsBots.test.ts (changed, 31 chars)] 4-85: the middle on normal plays it through with no rescue
+   + 1x [src/game/fallsBots.test.ts (changed, 31 chars)] 4-86: the kid on normal plays it through with no rescue
+   + 1x [src/game/fallsBots.test.ts (changed, 31 chars)] 4-86: the middle on easy plays it through with no rescue
+   + 1x [src/game/fallsBots.test.ts (changed, 31 chars)] 4-89: the adult on normal plays it through with no rescue
+   + 1x [src/game/fallsBots.test.ts (changed, 31 chars)] 4-89: the child on easy plays it through with no rescue
+   + 1x [src/game/directLevel41.test.ts (changed, 156 chars)] Easy is never harder in any number: shallower catches, a lower root, half the rocks with longer warnings, every Normal flag and heart, a heart by ever
+   + 1x [src/game/clawPitch.test.ts (changed, 74 chars)] P3: his claw's place by what he does; the tug once, toward the overhang, never moving him
+   + 1x [src/game/clawPitch.test.ts (changed, 74 chars)] P5: the leaf's skill card comes after the stage named 4-1, whatever made it (by stage id)
+   + 1x [src/game/clawPitch.test.ts (changed, 95 chars)] P5: the rock row's check refuses a cycle with no room, no floor under it, and a column under an overhang (planted)
+   + 1x [src/game/walkUnder.test.ts (changed, 60 chars)] STEP_WALK is the engine's own landing catch at no assist (engine.ts onFloor catchDrop)
+   + 1x [src/game/walkUnder.test.ts (changed, 88 chars)] World 4's climbs (4-1, 4-6): no closed hop gap leaves a walk-under joint (closeGap), 24 rolls each
+   + 1x [src/game/w4FallsSeam.test.ts (changed, 60 chars)] a fall 160 px wide: no spray edge inside it, its outer edges as painted
+   + 1x [src/game/w4FallsSeam.test.ts (changed, 60 chars)] a fall 300 px wide: no spray edge inside it, its outer edges as painted
+   + 1x [src/game/w4FallsSeam.test.ts (changed, 60 chars)] a fall 340 px wide: no spray edge inside it, its outer edges as painted
+   + 1x [src/game/w4FallsSeam.test.ts (changed, 60 chars)] a fall 520 px wide: no spray edge inside it, its outer edges as painted
+   + 1x [src/game/w4FallsSeam.test.ts (changed, 60 chars)] a fall 900 px wide: no spray edge inside it, its outer edges as painted
+   + 1x [src/game/directLevel41.test.ts (changed, 92 chars)] a flag at the start of every pitch, none FLAG_SPAN or more apart; Easy a flag by every panel
+   + 1x [src/game/lipRootCap.test.ts (changed, 107 chars)] a floating lip gets its cap at its root; back-to-back lips one cap at their joint; a root a face holds none
+   + 1x [src/game/gorgeEdges.test.ts (changed, 122 chars)] a floor a laid lip's picture covers is the lip's rock (no bank of earth, no pit wall); a floor no lip covers stays a floor
+   + 1x [src/game/stageTimeLaid.test.ts (changed, 81 chars)] a laid climb with no chain is timed along its route, as played, never as a second
+   + 1x [src/game/stageTimeLaid.test.ts (changed, 121 chars)] a laid loop is timed by the px walked along its route, not its spawn-to-exit x (the x span would read it a third as long)
+   + 1x [src/game/stagePanel.test.ts (changed, 77 chars)] a line is up for its typing and a moment to read, never under 3 s or over 9 s
+   + 1x [src/game/gorgeArt.test.ts (changed, 61 chars)] a lip's root end sits in rock at its height, never floating (planted)
+   + 1x [src/game/gorgeEdges.test.ts (changed, 134 chars)] a lip's underside fades out toward its root end too (no crop line under the cap), along an uneven, smooth edge; its face is as painted
+   + 1x [src/game/directLevel41.test.ts (changed, 117 chars)] a miss costs a little, never a life: a catch ledge under every gap, the creep catch with a stair back to the near lip
+   + 1x [src/game/firstTimerBot.test.ts (changed, 130 chars)] a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)
+   + 1x [src/game/gen2/darkBots.test.ts (changed, 179 chars)] a seam he walks over is no way down: over roll 29's 25 px seam (an 11 px step) with the way on under it, he goes on and every rim he went over was lit
+   + 1x [src/game/sprayRow.test.ts (changed, 53 chars)] a spray is World 4's warm air: one list for the engine and the level check
+   + 1x [src/game/storyNoTwice.test.ts (changed, 101 chars)] a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+   + 1x [src/game/stagePanel.test.ts (changed, 73 chars)] due at a spot within reach, once; the card goes on the side away from him
+   + 1x [src/game/gorgeArt.test.ts (changed, 81 chars)] each piece is drawn at the world size the cut gives, and its file is in the build
+   + 1x [src/game/clawPitch.test.ts (changed, 127 chars)] easy: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+   + 1x [src/game/clawPitch.test.ts (changed, 147 chars)] easy: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-b
+   + 1x [src/game/stagePanel.test.ts (changed, 80 chars)] easy: a panel never opens over the stage's intro card: the hold waits for it to finish
+   + 1x [src/game/leafRow.test.ts (changed, 57 chars)] easy: a step-off, a wider one, a real gap: each by its own move
+   + 1x [src/game/sprayRow.test.ts (changed, 97 chars)] easy: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+   + 1x [src/game/featherRow.test.ts (changed, 110 chars)] easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+   + 1x [src/game/gustRow.test.ts (changed, 83 chars)] easy: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+   + 1x [src/game/dotShow.test.ts (changed, 100 chars)] easy: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+   + 1x [src/game/hornRow.test.ts (changed, 106 chars)] easy: the horn sounds once as he passes it; never before, never again (a re-cross, a respawn); no words, no hurt
+   + 1x [src/game/leafRow.test.ts (changed, 71 chars)] easy: the leaf toy passes the level check with the leaf, and fails without it
+   + 1x [src/game/sprayRow.test.ts (changed, 92 chars)] easy: the level check rides the spray to the high ledge; without it the high ledge is out of reach
+   + 1x [src/game/stagePanel.test.ts (changed, 113 chars)] easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+   + 1x [src/game/leafRow.test.ts (changed, 112 chars)] every hollow is soft: under its gap, deeper than a double jump up to the far side, a climb back up its near wall
+   + 1x [src/components/skillCardRibbon.test.ts (changed, 70 chars)] every skill card heads with the result cards' one ribbon, ClrRibbon: a single carved-log h2, nothing drawn beside it
+   + 1x [src/game/dotShow.test.ts (changed, 104 chars)] her flight: out from his head to over the landing, a moment there, and back to him; then she is with him
+   + 1x [src/game/featherRow.test.ts (changed, 69 chars)] it drifts down the leaf's line, rocking both ways, and lands still where he will land, for good
+   + 1x [src/game/shelterCamera.test.ts (changed, 97 chars)] job 12b, 4-82 390x844: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+   + 1x [src/game/shelterCamera.test.ts (changed, 97 chars)] job 12b, 4-82 844x390: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+   + 1x [src/game/shelterCamera.test.ts (changed, 90 chars)] job 12c, 4-82 780x360: under the shelf, her card covers neither the roof nor him, though the law fills the screen
+   + 1x [src/game/shelterCamera.test.ts (changed, 90 chars)] job 12c, 4-82 844x390: under the shelf, her card covers neither the roof nor him, though the law fills the screen
+   + 1x [src/game/storyNoTwice.test.ts (changed, 68 chars)] no line a stage panel plays is also said in any scene the game plays
+   + 1x [src/game/wantThing.test.ts (changed, 58 chars)] no marker on the screen, carried, or outside its room; off Dot's card when it can be, none when it cannot
+   + 1x [src/game/clawPitch.test.ts (changed, 127 chars)] normal: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+   + 1x [src/game/clawPitch.test.ts (changed, 147 chars)] normal: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set
+   + 1x [src/game/stagePanel.test.ts (changed, 80 chars)] normal: a panel never opens over the stage's intro card: the hold waits for it to finish
+   + 1x [src/game/leafRow.test.ts (changed, 57 chars)] normal: a step-off, a wider one, a real gap: each by its own move
+   + 1x [src/game/sprayRow.test.ts (changed, 97 chars)] normal: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+   + 1x [src/game/featherRow.test.ts (changed, 110 chars)] normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+   + 1x [src/game/gustRow.test.ts (changed, 83 chars)] normal: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+   + 1x [src/game/dotShow.test.ts (changed, 100 chars)] normal: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+   + 1x [src/game/hornRow.test.ts (changed, 106 chars)] normal: the horn sounds once as he passes it; never before, never again (a re-cross, a respawn); no words, no hurt
+   + 1x [src/game/leafRow.test.ts (changed, 71 chars)] normal: the leaf toy passes the level check with the leaf, and fails without it
+   + 1x [src/game/sprayRow.test.ts (changed, 92 chars)] normal: the level check rides the spray to the high ledge; without it the high ledge is out of reach
+   + 1x [src/game/stagePanel.test.ts (changed, 113 chars)] normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+   + 1x [src/game/mistEnds.test.ts (changed, 102 chars)] past a band end the mist fades with no hard step, along an uneven edge, and is whole at the end itself
+   + 1x [src/game/directLevel41.test.ts (changed, 78 chars)] played: 4-1's teach line is said once, where the file put it, on both settings
+   + 1x [src/game/directLevel41.test.ts (changed, 78 chars)] played: every bot reaches the shrine on its own feet, both settings, no rescue
+   + 1x [src/game/wantThing.test.ts (changed, 110 chars)] real engine, the pangolin toy: the kit lists the pup with its room until it is given; it glows lying, not held
+   + 1x [src/game/featherRow.test.ts (changed, 95 chars)] scenery only: the ground is the same with the feather or without it, and the level check is too
+   + 1x [src/game/lipRootCap.test.ts (changed, 99 chars)] the World 4 piece draws the cap over each bare root, once at a joint, at its size, and lays nothing
+   + 1x [src/game/storyNoTwice.test.ts (changed, 88 chars)] the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+   + 1x [src/game/mistEnds.test.ts (changed, 90 chars)] the band's middle draws as today and its soft ends lie wholly past its ends, over the rock
+   + 1x [src/game/rockClimb.test.ts (changed, 83 chars)] the broken top is never flat: teeth at uneven depths, no level step, inside the cap
+   + 1x [src/game/stagePanel.test.ts (changed, 113 chars)] the builder's check refuses a spot in the air, on a crumbling floor, by a foe, under a rock, an unknown or doubled id (planted)
+   + 1x [src/game/featherRow.test.ts (changed, 85 chars)] the builder's check: a landing on no floor, a let-go too low, or let go past its start does not lay
+   + 1x [src/game/dotShow.test.ts (changed, 62 chars)] the builder's check: a landing on no floor, or out of his view, does not lay
+   + 1x [src/game/sprayRow.test.ts (changed, 81 chars)] the builder's check: a spray on no floor, too short, or with a shelf in its column does not lay
+   + 1x [src/game/gustRow.test.ts (changed, 80 chars)] the builder's check: no chime, a chime on no floor or behind the lane, or no warn does not lay
+   + 1x [src/game/gorgeArt.test.ts (changed, 69 chars)] the check refuses a face, a lip or a mist outside the world (planted)
+   + 1x [src/game/gustRow.test.ts (changed, 83 chars)] the chimes swing first, then the gust blows the way they leaned, then a quiet spell
+   + 1x [src/game/lipRootCap.test.ts (changed, 76 chars)] the claw toy (4-82) as laid: every lip root sits in the rock mass, so no cap
+   + 1x [src/game/wantThing.test.ts (changed, 128 chars)] the edge marker: in the room with the thing off the screen, at the edge on its side and its height, clear of the HUD and the pad
+   + 1x [src/game/sprayRow.test.ts (changed, 65 chars)] the falls piece: the fall behind the ground, the spray behind him
+   + 1x [src/game/storyNoTwice.test.ts (changed, 107 chars)] the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+   + 1x [src/game/directLevel41.test.ts (changed, 154 chars)] the first loose rock, taught safe: the line read in full before its warning can reach him at a run; her tug toward the overhang; the overhang out of r
+   + 1x [src/game/fallsBots.test.ts (changed, 89 chars)] the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+   + 1x [src/game/w4Runtime.test.ts (changed, 124 chars)] the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+   + 1x [src/game/directLevel41.test.ts (changed, 131 chars)] the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+   + 1x [src/game/stageTimeLaid.test.ts (changed, 94 chars)] the generators' stages are never timed by a played route (they record a chain, a tower route, or are not laid)
+   + 1x [src/game/stagePanel.test.ts (changed, 69 chars)] the hold: no tap needed; a tap finishes the typing, the next moves on
+   + 1x [src/game/hornRow.test.ts (changed, 89 chars)] the horn is a sound of its own: the synthesized far horn, no recorded effect in its place
+   + 1x [src/game/directLevel41.test.ts (changed, 99 chars)] the horn once, far above, half way up the master; the top panels on firm ground past the last climb
+   + 1x [src/game/w4Puzzles.test.ts (changed, 66 chars)] the knot pulley lift (the old 4-1's, on its toy 4-80) in the real engine: a stone from the heap, set in Dot's basket from the lift, winds him up to th
+   + 1x [src/game/gustRow.test.ts (changed, 51 chars)] the lane is a wind zone and its chime listens to it
+   + 1x [src/game/directLevel41.test.ts (changed, 132 chars)] the lead's words, verbatim: the teach line ONE row in dotLinesData.ts, laid once by Dot before the first rock; the five panels by id
+   + 1x [src/game/stagePanel.test.ts (changed, 68 chars)] the level's own check: a toy with a panel laid in the air does not lay (planted)
+   + 1x [src/game/gorgeEdges.test.ts (changed, 107 chars)] the lip's underside fades out up from its bottom edge, along an uneven, smooth edge, and only its underside
+   + 1x [src/game/gorgeArt.test.ts (changed, 151 chars)] the mist's foot is read from its picture: its body's last dense row and that row's own white (ENG-W4 1b; the drawn check is tools/inspect/mistFoot.mjs
+   + 1x [src/game/storyNoTwice.test.ts (changed, 79 chars)] the panels are the act card lines, in its order, with the pictures it gave them
+   + 1x [src/game/gorgeEdges.test.ts (changed, 93 chars)] the piece draws the faded lip, and a band's soft end lays the fill only under the band's rows
+   + 1x [src/game/directLevel41.test.ts (changed, 127 chars)] the registry: 4-1 is its hand-made file on both settings, the same stage on every build; the name is the new 4-1, its line kept
+   + 1x [src/game/directLevel41.test.ts (changed, 83 chars)] the seven beats in order, end to end with no hole, both settings the same stretches
+   + 1x [src/game/gorgeArt.test.ts (changed, 48 chars)] the toys lay the gorge, the lip just over the creep's root, and the engine runs it on its three layers
+   + 1x [src/components/skillCardRibbon.test.ts (changed, 27 chars)] the words stay "NEW SKILL!"
+   + 1x [src/game/walkUnder.test.ts (changed, 124 chars)] walkUnder: the band on a 24 px plank is a rise of 15-26 px (RealPlay, ENG-FALL rise probe); a wall or a walk-up is not in it
+   - 1x [src/game/w4Puzzles.test.ts (changed, 53 chars)] 4-1 in the real engine: a stone from the heap, set in Dot's basket from the lift, winds him up to the ledge above
+   - 1x [src/game/firstTimerBot.test.ts (changed, 120 chars)] a room starts again only when he has fallen back down into it, never while he stands on its top (4-1's knot pulley lift)
+   - 1x [src/game/gen2/darkBots.test.ts (changed, 177 chars)] a seam he walks over is no way down: over roll 6's 22 px seam (a 15 px step) with the way on under it, he goes on and every rim he went over was lit (
+   - 1x [src/game/w4Runtime.test.ts (changed, 120 chars)] the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
