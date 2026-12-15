@@ -26,6 +26,8 @@ import { capPlatform, dripPod, layBar, lianaVine, type CapRow, type DripRow, typ
 import type { ListeningLedge } from '../phrase.ts';
 import { tempoBar, type TempoSpec } from '../tempo.ts';
 import type { Winch } from '../pieces/winchPiece.ts';
+import { lineHop, type HopTargets } from '../lineReach.ts';
+import { missionOf, skillHeldAt } from '../skills.ts';
 import type { PodColumn } from '../podfall.ts';
 import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts';
 import { backdropFaults, type Backdrop } from '../backdrop.ts';
@@ -100,7 +102,11 @@ export interface Climb { x: number; top: number; bottom: number }
  * line, taut or hanging (LianaRow.line): a hop from one line to the next needs no thumb on Up. `foot`: the y its posts stand on (a ledge
  * under a line over ground; over the white, how far down its posts show; default LINE.post under it). Checked (lineFaults)
  */
-export interface LineRow { x0: number; x1: number; y: number; foot?: number }
+export interface LineRow { x0: number; x1: number; y: number; foot?: number;
+  /** a BROKEN LINE (ENG-44A P5): it ends short at this end, frayed, no post; the way on from it is a long let-go with the gust behind.
+   *  Checked (brokenFaults): the hop off its end reaches the next catch only with the gust behind, never in the calm; on Easy a catch line
+   *  under the gap catches the miss and leads back to a ledge */
+  broken?: 'left' | 'right' }
 /** a taut line's numbers: its posts show this far down under it when it names no foot (px, 2.2 Pokey), and it is at least this long */
 export const LINE = { post: 200, min: 120 } as const;
 /**
@@ -126,6 +132,37 @@ export function winchFaults(w: WinchRow & { beat: string }, lines: ReadonlyArray
   if (!(period - warn - w.jerk >= WINCH_ROW.quiet)) out.push(`${at}: no quiet spell on ${easy ? 'Easy' : 'Normal'} (cycle ${period.toFixed(2)} s, warn ${warn} s, jerk ${w.jerk} s)`);
   return out;
 }
+/**
+ * A laid BROKEN LINE's faults on its setting (none: it may be played), every hop flown by the engine's steps (lineReach.ts): off its
+ * broken end, the way on (`dir`: the way the break faces),
+ *   - in the CALM no hop (tapped or held, the leaf open) reaches a line or a ledge beyond the break: the gap is a long one;
+ *   - with a GUST behind him at full force (a wind lane over the gap, blowing the way on, its gust as long as the flight) a hop reaches one;
+ *   - on Easy a CATCH LINE lies under the gap: the calm hop is caught by a lower line, and a hop off that line's end (either way) lands on a
+ *     ledge or catches another line (back onto the broken one): a miss costs a try again, never a life.
+ */
+export function brokenFaults(r: Rope, all: HopTargets, winds: readonly Zone[], easy: boolean, leaf: boolean): string[] {
+  const out: string[] = [];
+  const dir: -1 | 1 = r.broken === 'left' ? -1 : 1, end = dir > 0 ? r.x1 : r.x0;
+  const at = `the broken line at x ${r.x0}..${r.x1} (its end at ${end})`;
+  const beyond = (h: ReturnType<typeof lineHop>) => !!h && ('rope' in h ? (dir > 0 ? h.rope.x0 > end : h.rope.x1 < end) && h.rope.y <= r.y + 1 : (dir > 0 ? h.ledge.x > end : h.ledge.x + h.ledge.width < end));
+  const holds = [0, 0.2, 0.4, 0.6, 3];
+  if (holds.some((hold) => beyond(lineHop(r, end, dir, { hold, leaf, wind: 0 }, all)))) out.push(`${at}: a hop in the calm reaches beyond the break (it needs no gust)`);
+  const lane = winds.find((z) => z.dir === dir && end >= z.x0 && end <= z.x1 && r.y >= z.top && r.y <= z.bottom);
+  if (!lane) out.push(`${at}: no gust lane over its end blowing the way on`);
+  else {
+    if (!holds.some((hold) => beyond(lineHop(r, end, dir, { hold, leaf, wind: dir * lane.force }, all)))) out.push(`${at}: even with the gust behind him no hop reaches beyond the break`);
+    if (!((lane.active ?? 0) >= BROKEN.flight)) out.push(`${at}: its gust blows ${lane.active} s, under a let-go's flight (${BROKEN.flight} s)`);
+  }
+  if (easy) {
+    const miss = lineHop(r, end, dir, { hold: 0, leaf, wind: 0 }, all);
+    const net = miss && 'rope' in miss && miss.rope.y > r.y + 1 ? miss.rope : null;
+    if (!net) out.push(`${at}: on Easy no catch line under the gap catches a missed let-go`);
+    else if (!([-1, 1] as const).some((d) => { const h = lineHop(net, d > 0 ? net.x1 : net.x0, d, { hold: 0.4, leaf, wind: 0 }, all); return !!h && ('ledge' in h || h.rope !== net); })) out.push(`${at}: on Easy its catch line leads nowhere (a hop off either end lands on no ledge and catches no other line)`);
+  }
+  return out;
+}
+/** a broken line's gust blows at least this long (s): a let-go's flight off its end to the next catch */
+export const BROKEN = { flight: 1.2 } as const;
 /** a laid taut line's faults (none: it may be played): long enough, inside the world, its foot under it */
 export function lineFaults(rows: ReadonlyArray<LineRow & { beat: string }>, world: { width: number; height: number }): string[] {
   const out: string[] = [];
@@ -477,7 +514,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     }
     for (const l of b.lines ?? []) {
       const foot = l.foot ?? l.y + LINE.post;
-      ropes.push({ id: ropes.length + 1, x0: l.x0, x1: l.x1, y: l.y, g0: foot, g1: foot, required: true, look: 'line' });
+      ropes.push({ id: ropes.length + 1, x0: l.x0, x1: l.x1, y: l.y, g0: foot, g1: foot, required: true, look: 'line', ...(l.broken ? { broken: l.broken } : {}) });
       lineRows.push({ ...l, beat: b.name });
     }
     for (const w of b.winches ?? []) winchRows.push({ ...w, beat: b.name });
@@ -727,6 +764,12 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (the winches: on a taut line, held to the bar, a horn and a quiet spell on this setting, winchFaults)
   const badWinch = winchRows.flatMap((w) => winchFaults(w, lineRows, L.tempo, easy));
   if (badWinch.length) throw new Error(`direct level ${config.id}: ${badWinch.join('; ')}`);
+  // (the broken lines: the way on only with the gust behind, and on Easy a catch line under the gap, brokenFaults; flown)
+  const hopTo: HopTargets = { ropes: ropes.filter((r) => r.look === 'line'), ledges: platforms.filter((p) => p.type === 'solid' || p.type === 'fragile') };
+  // (the leaf flies a held hop where everyone who reaches this stage has learned it: skills.ts skillHeldAt)
+  const leaf = skillHeldAt('glide', missionOf(config.id));
+  const badBroken = ropes.filter((r) => r.broken).flatMap((r) => brokenFaults(r, hopTo, zones.filter((z) => z.kind === 'wind'), easy, leaf));
+  if (badBroken.length) throw new Error(`direct level ${config.id}: ${badBroken.join('; ')}`);
   const winches: Winch[] = winchRows.map((w) => {
     const bar = tempoBar(L.tempo!, easy);
     const rope = ropes.find((r) => r.look === 'line' && w.x >= r.x0 && w.x <= r.x1 && Math.abs(r.y - w.y) < 1)!;
@@ -734,7 +777,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   });
   // (the gusts: each shown first by its chimes, on a floor, with a warn and a quiet spell, gustFaults)
   // (a chime with no floor under it, at a soldiers' line's end, stands on that line's post: at the line's height, CHIME_POST)
-  const posts = lineRows.flatMap((l) => [{ x: l.x0, y: l.y }, { x: l.x1, y: l.y }]);
+  const posts = lineRows.flatMap((l) => [...(l.broken === 'left' ? [] : [{ x: l.x0, y: l.y }]), ...(l.broken === 'right' ? [] : [{ x: l.x1, y: l.y }])]);
   for (const c of chimes) {
     if (platforms.some((p) => p.x <= c.x && p.x + p.width >= c.x && Math.abs(p.y - c.y) < 1)) continue;
     const post = posts.find((q) => Math.abs(q.x - c.x) <= CHIME_POST);

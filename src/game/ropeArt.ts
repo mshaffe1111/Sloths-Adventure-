@@ -203,8 +203,9 @@ export function drawRopes(
       layRope(ctx, im, pts);
       // (a post off to the side of the screen is skipped)
       const postOn = (x: number) => !flat || (m.a * (x + POST_W * 3) + m.e >= 0 && m.a * (x - POST_W * 3) + m.e <= W);
-      if (postOn(r.x0)) paintedPost(ctx, im, r.x0, r.g0, r.y);
-      if (postOn(r.x1)) paintedPost(ctx, im, r.x1, r.g1, r.y);
+      // (a broken soldiers' line has no post at its broken end: it just stops, Rope.broken)
+      if (postOn(r.x0) && r.broken !== 'left') paintedPost(ctx, im, r.x0, r.g0, r.y);
+      if (postOn(r.x1) && r.broken !== 'right') paintedPost(ctx, im, r.x1, r.g1, r.y);
     } else {
       // (the painted pieces are still on their way: a plain rope (or vine) for a moment, so it never vanishes)
       ctx.strokeStyle = vine || root ? '#7d8a36' : '#9a7656';

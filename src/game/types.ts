@@ -540,6 +540,8 @@ export interface Rope {
   /** a winch is working it NOW (pieces/winchPiece.ts, 4-4): its drawn sag at the middle (px). While it is over 0 the rope shakes off whoever
    *  hangs from it and cannot be caught (engine.ts updateRope); 0 or unset, a rope as any other */
   jerk?: number;
+  /** a BROKEN soldiers' line (4-4, direct/lay.ts LineRow.broken): it ends short at this end, frayed, with no post (drawing only) */
+  broken?: 'left' | 'right';
 }
 
 export interface Collectible {

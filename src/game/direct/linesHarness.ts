@@ -10,6 +10,9 @@
  *   4-72 STORM  (P3): the lines toy's way with a gust lane over the white, its chime on line A's end post. Holding on (a line, a swing)
  *               through a gust is safe (wind pushes him only in the air); a let-go with the wind behind goes further, into it falls short.
  *               Read by stormRow.test.ts and the bots.
+ *   4-73 BROKEN (P5): line A ends short (broken); the only way on is a long let-go with the gust behind (no hop makes it in the calm),
+ *               onto line B, the far ledge. Easy: the gap is shorter and a catch line under it leads back to the near ledge. Read by
+ *               brokenRow.test.ts and the bots.
  */
 import type { DirectLayout, Setting } from './lay.ts';
 import type { TempoSpec } from '../tempo.ts';
@@ -17,6 +20,7 @@ import type { TempoSpec } from '../tempo.ts';
 export const LINES_TOY = '4-70';
 export const HORN_LINE_TOY = '4-71';
 export const STORM_TOY = '4-72';
+export const BROKEN_TOY = '4-73';
 
 /** the lines toy: the near ledge's floor and end, the teach line, the three lines over the white, the far ledge (x, and their y) */
 export const LINES_ROW = {
@@ -110,4 +114,43 @@ export function stormToyLayout(setting: Setting, dir: 1 | -1 = 1): DirectLayout 
   const L = linesToyLayout(setting), T = LINES_ROW, S = STORM_ROW;
   const chime = dir > 0 ? S.chime : T.b.x0;
   return { ...L, beats: L.beats.map((b, i) => (i === 1 ? { ...b, gusts: [{ x0: S.lane.x0, x1: S.lane.x1, floor: T.mistTop, dir, chimes: [chime], offset: S.offset }] } : b)) };
+}
+
+/**
+ * the broken-line toy: the near ledge, line A broken at its right end, the gap (Normal 360 px: a held hop with the leaf makes 280 in the
+ * calm and 400 with the gust behind, flown, lineReach.ts; Easy 320), line B, the far ledge; a gust lane over the gap, its chime on A's
+ * post. Easy's catch line hangs under the gap, its left end 60 px off the near ledge's lip (a hop back lands on it)
+ */
+export const BROKEN_ROW = {
+  width: 3200, height: 1100, floor: 700, spawn: 140, flag: 300, ledge: 1000,
+  a: { x0: 1000, x1: 1300, y: 554 },
+  gap: { normal: 360, easy: 320 },
+  bEnd: 2300, far: 2220, exit: 3000, mistTop: 820,
+  lane: { x0: 1250, x1: 2300 },
+  catch: { x0: 1060, x1: 1700, y: 620 },
+} as const;
+
+export function brokenToyLayout(setting: Setting): DirectLayout {
+  const T = BROKEN_ROW, bx = T.a.x1 + T.gap[setting];
+  return {
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor },
+    beats: [
+      {
+        name: 'A the ledge and the broken line', x0: 0, x1: T.a.x1,
+        floors: [{ x0: 0, x1: T.ledge, y: T.floor, style: 'moss_stone' }],
+        flags: [{ x: T.flag, floor: T.floor }],
+        lines: [{ ...T.a, foot: T.floor, broken: 'right' }],
+        mist: { x0: 0, x1: T.width, top: T.mistTop },
+      },
+      {
+        name: 'B the gap, line B', x0: T.a.x1, x1: T.far,
+        lines: [{ x0: bx, x1: T.bEnd, y: T.a.y, foot: T.floor }, ...(setting === 'easy' ? [{ ...T.catch, foot: T.floor }] : [])],
+        gusts: [{ x0: T.lane.x0, x1: T.lane.x1, floor: T.mistTop, dir: 1, chimes: [T.a.x0] }],
+      },
+      {
+        name: 'C the far ledge', x0: T.far, x1: T.width,
+        floors: [{ x0: T.far, x1: T.width, y: T.floor, style: 'moss_stone' }],
+      },
+    ],
+  };
 }
