@@ -37,7 +37,7 @@ jobs:
       - run: git fetch --no-tags --depth=1 origin art-director:refs/remotes/origin/art-director art-raw-2026-11-07:refs/remotes/origin/art-raw-2026-11-07 || echo "art branches not fetched"
       # (ENG-CI 12-12: the mixer's tests, tools/engine/rulers and eight tools/inspect tests were on src/game/ciTests.known.json, run by no
       # workflow; they pass and run here, about 80 s over the 6 shards. validate.test.ts and world1.test.ts stay on the list, named there)
-      - run: npx tsx --test --test-shard=${{ matrix.shard }}/6 src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts src/game/mixer/*.test.ts tools/engine/rulers.test.ts tools/inspect/analyze.test.ts tools/inspect/bands.test.ts tools/inspect/c1judge.test.ts tools/inspect/dotRooms.test.ts tools/inspect/lookalike.test.ts tools/inspect/pacing.test.ts tools/inspect/routeWalls.test.ts
+      - run: npx tsx --test --test-shard=${{ matrix.shard }}/6 src/audio/*.test.ts src/game/*.test.ts src/components/*.test.ts src/components/**/*.test.ts src/game/gen2/*.test.ts src/game/gen2/worlds/*.test.ts src/game/art/*.test.ts src/game/mixer/*.test.ts tools/engine/rulers.test.ts tools/inspect/analyze.test.ts tools/inspect/bands.test.ts tools/inspect/c1judge.test.ts tools/inspect/dotRooms.test.ts tools/inspect/lookalike.test.ts tools/inspect/pacing.test.ts tools/inspect/routeWalls.test.ts tools/validate/validate.test.ts
 
   # The other gates (artcheck, knowncheck, clipcheck, drawcheck: reference/methods/gates.md), side by side with the tests. A failing
   # gate blocks the publish like a failing test (LAWS.md law 5).

@@ -2,10 +2,6 @@
   "_note": "Test files no CI workflow runs (src/game/ciTests.test.ts). Shrink-only: tools/perf/knowncheck.mjs fails on any added entry; ciTests.test.ts fails on an entry CI now runs or that is gone. Owner: R-165.143.",
   "known": [
     {
-      "file": "tools/validate/validate.test.ts",
-      "why": "ENG-CI 12-12: 39 of 43 pass; tests 40, 41, 42 (route) and 43 (rotten wood) FAIL and have never passed on main: they came in with 9b6c244bc (11-05) but the route rules they hold, engine-mixer abd5a588b + d272601f3 (tools/inspect/route.ts, tools/inspect/beats.ts), never did. The route draws moves the game cannot make: on t40's fixture it drops straight through the branch he stands on (drop 150,380->150,580), on t41's it jumps through the 640-760 ledge (jump 600,280->700,580); t42 ignores a fall zone; t43 gets no hop over rotten wood that goes before a run gets across. Owner: ENG-ROUTE (the lead's ruling 12-12: after 3-9's release, as a route fix moves the meter, the bots' planning, seed lists and the tierBots calibration); then into CI."
-    },
-    {
       "file": "tools/validate/world1.test.ts",
       "why": "ENG-CI 12-12: rewritten as the AFTER (World 1 is rebuilt, the file's own header); 2 of 7 pass, 5 FAIL honestly on World 1 layout 1 Normal (the lead's ruling 12-12): test 2 and 3, 1-1 nothing bites (33 free, 0 setback, 1 life; its high branches no longer bite) and test 5, 8 of 9 stages never get tight (all but 1-8), and test 6, 1-5's breaking branches outrun by holding right (9 of 11 runs, none gave way under him): level findings, owner the lead / the level line. Test 4: the padding reader judges nothing on a gen2 stage (tools/validate/mechanics.ts padding() reads the mixer's Finish beat): owner ENG-ROUTE (the fun validator's dead readers on gen2)."
     }
