@@ -1,12 +1,21 @@
-# castBots 4-2 seeds 11-20 on fa6a8a678 (tree clean: 0 changed src files), started 12:00 AM
+# castBots 4-2 seeds 11-20 on b3bd26dec (tree clean: 0 changed src files), started 11:19 AM
 castBots 4-2, seeds 11-20; the floor 120 s (STAGE-RULES.md:77)
-kid    normal PASS 10/10; under the floor 0; time median 173.9 s (min 145.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-kid    easy   PASS 10/10; under the floor 0; time median 153.4 s (min 146.6); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-adult  normal PASS 10/10; under the floor 0; time median 144.4 s (min 143.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-adult  easy   PASS 10/10; under the floor 0; time median 144.3 s (min 143.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-child  normal PASS 10/10; under the floor 0; time median 397.9 s (min 368.6); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-child  easy   PASS 10/10; under the floor 0; time median 327.9 s (min 254.6); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-middle normal PASS 10/10; under the floor 0; time median 197.1 s (min 188.8); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-middle easy   PASS 10/10; under the floor 0; time median 188.3 s (min 181.2); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-expert normal PASS 10/10; under the floor 0; time median 173.9 s (min 162.6); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
-# EXIT 0 12:00 AM
+kid    normal PASS 0/10; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 10: shrine rescued x1  (seeds 12,15,18,13,16,19,11,14,17,20)
+kid    easy   PASS 2/10; under the floor 0; time median 154 s (min 148.2); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 12,15,18,13,16,11,14,20)
+adult  normal PASS 1/10; under the floor 0; time median 143.5 s (min 143.5); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 9: shrine rescued x1  (seeds 12,15,13,16,19,11,14,17,20)
+adult  easy   PASS 1/10; under the floor 0; time median 144.9 s (min 144.9); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 9: shrine rescued x1  (seeds 12,18,13,16,19,11,14,17,20)
+child  normal PASS 2/10; under the floor 0; time median 393.7 s (min 382.2); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 12,15,18,16,19,11,14,20)
+child  easy   PASS 9/10; under the floor 0; time median 260.2 s (min 243.2); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 19)
+middle normal PASS 3/10; under the floor 0; time median 198.4 s (min 195.6); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x1  (seeds 12,15,18,13,16,11,20)
+middle easy   PASS 6/10; under the floor 0; time median 185 s (min 178.3); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x1  (seeds 13,19,17,20)
+expert normal PASS 4/10; under the floor 0; time median 171.1 s (min 165.7); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 6: shrine rescued x1  (seeds 13,16,19,11,14,17)
+# EXIT 0 11:19 AM
