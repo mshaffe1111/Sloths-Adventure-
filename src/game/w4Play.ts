@@ -1327,9 +1327,10 @@ export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: Pati
   const look = budLook(s, st);
   const dim = shade && u < 1 ? 0.55 : 1;
   // the stalk under a lifted pad, from where it grew up to the pad's middle
-  if (look.stalk && s.y - (y + 12) > 4) drawBudArt(ctx, 'budStalk', cx, s.y + 4, { h: s.y + 4 - (y + 12) });
-  // the pad he rides (a bud that lifts), painted: over the stalk, under the bud; his feet on its walk line
-  if (look.at === 'pad') drawBudPad(ctx, cx, y, w + 2 * PAD_OVER);
+  if (look.stalk && s.y - (y + 12) > 4) drawBudArt(ctx, 'budStalk', cx, s.y + 4, { h: s.y + 4 - (y + 12), alpha: dim });
+  // the pad he rides (a bud that lifts), painted: over the stalk, under the bud; his feet on its walk line. In shade it dims WITH its bud,
+  // the same amount: one plant in one light (the lead 12-15)
+  if (look.at === 'pad') drawBudPad(ctx, cx, y, w + 2 * PAD_OVER, dim);
   // the bud itself: closed, cross-fading to open (budFade), its foot on the pad near its far end, at the stand's far end, or beside it
   const x = look.at === 'pad' ? s.x1 - BUD_IN : look.at === 'far' ? s.x1 : s.x1 + LEAF_BESIDE;
   const rot = Math.sin(t * 1.3 + x * 0.01) * look.sway;

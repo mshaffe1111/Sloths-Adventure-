@@ -123,10 +123,14 @@ export function drawBudArt(ctx: CanvasRenderingContext2D, k: BudPiece, x: number
 
 /**
  * Draw the pad he stands on, its middle at x and his walk line on `walkY`: stretched in x to `width` (the spot's width + 2 PAD_OVER), its
- * height kept. False (nothing drawn) until its picture has loaded
+ * height kept; `alpha` dims it with its bud in shade (one plant in one light: the lead 12-15). False (nothing drawn) until its picture
+ * has loaded
  */
-export function drawBudPad(ctx: CanvasRenderingContext2D, x: number, walkY: number, width: number): boolean {
+export function drawBudPad(ctx: CanvasRenderingContext2D, x: number, walkY: number, width: number, alpha = 1): boolean {
   if (!budArtReady('pad')) return false;
+  ctx.save();
+  ctx.globalAlpha *= alpha;
   ctx.drawImage(pics.pad!, x - width / 2, walkY - PAD_WALK, width, BUD_ART.pad.h);
+  ctx.restore();
   return true;
 }
