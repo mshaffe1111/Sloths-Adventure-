@@ -28,6 +28,11 @@ THE PLAN (one page, reference/qa-reports/ENG-ROUTE/PLAN.md on t-eng-route2), eac
  3. HOW IT LANDS without re-proving a level in flight: the order (after 4-1's and 4-2's releases?), what is rebuilt once (lists,
     calibration), the full set that proves it, and its clock. Then validate.test.ts comes OFF the known list and INTO CI's lines.
  4. Risks, and what you would NOT change.
+ 5. THE TIME MODEL'S CALIBRATION (added by the lead): ENG-43A job 3 (t-eng-frond41 243d75e68) now times a laid level by the
+    route it is played on (stageTime.ts playedRoute). It reads laid levels HIGH against the bots: 4-2 typical 254.8 s vs castBots'
+    quick median 147.9; 4-1 146.3 vs the lines trace's 120.1; 3-7 moved 126.5 -> 214.5 (qa-reports/ENG-43A/time-table.txt).
+    A model that reads high cannot catch a short level. In the plan: how the route timer is calibrated to the bots, measured per
+    laid level, and in what order it lands.
 CHECKPOINTS: (a) 30 min: the 4 causes with file:line; (b) the PLAN with the moved-numbers table; then STOP and wait for the lead.
 CLOCK: plan 1 h 30, hard stop 2 h 30. Containers restart about hourly tonight: chunk long runs, each to its own log; push every
 finished log at once; df first; at most 2 worktrees. If you stop, write the exact next step at the top of PLAN.md and push.
