@@ -1,0 +1,47 @@
+
+/**
+ * The lead's guard (12-15, DIRECT-42 could not see it on the page: the story card left by itself first): a STAGE TEACH line (the level's
+ * own teach row, `teach: true`: 4-2's warm-air form) due while an untapped wayside story card is up comes in over it (ownLine, ownCutIn:
+ * once the card has had its minimum time), on Tips, on the phone; the story card comes back once after it.
+ */
+test("a stage teach line due while an untapped wayside story card is up comes in over it on Tips, and the story card comes back once", async () => {
+  const { DotSay, gapFor } = await import('./dotSay.ts');
+  const { engineGuideLine } = await import('./dotLines.ts');
+  const teachRows: Array<[string, string]> = [['4-2', 'Warm air off the spray! Glide into it and up you go.'], ['4-7', 'Warm air rising out of the mist! Glide into it and it lifts you']];
+  for (const [stage, text] of teachRows) for (const dueIn of [500, 3000]) {
+    const name = `${stage} '${text.slice(0, 20)}...', due ${dueIn} ms into the card`;
+    const q = new GuideQueue(true, gapFor('reminders'));
+    q.readDone = true;
+    q.fadeK = 3;
+    q.seesScreen = true;
+    const say = new DotSay(q, 'reminders', new Set(), new Set());
+    const story: GuideLine = { key: `story:${stage}`, text: 'The leaf is bigger than he is. He holds it over his head and steps off the edge before he can think about it.', kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 };
+    const starts: Array<[string, number]> = [];
+    const tickTo = (t0: number, t1: number) => {
+      for (let t = t0; t <= t1; t += 1000 / 30) {
+        q.tick(t, env());
+        for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, t]);
+        // (her card lands at once: the view reports it on screen)
+        if (q.cur && !q.cur.onScreen) q.onScreen(t);
+      }
+    };
+    tickTo(0, 5000);
+    say.say(story, 5000);
+    tickTo(5000, 5000 + dueIn);
+    assert.equal(starts.find(([k]) => k === story.key)?.[1] !== undefined, true, `${name}: the story card came up`);
+    const due = 5000 + dueIn;
+    const l = engineGuideLine(text, stage, { dot: true, ms: 4000, teach: true });
+    assert.ok(l && l.kind === 'teach' && l.stageTeach, `${name}: a stage teach line (${l?.kind})`);
+    assert.ok(say.allows(l!), `${name}: Tips says it`);
+    say.say(l!, due);
+    for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, due]);
+    tickTo(due, due + 90000);
+    const story0 = starts.find(([k]) => k === story.key)![1];
+    const at = starts.find(([k]) => k === l!.key)?.[1] ?? Infinity;
+    const by = Math.max(due, story0 + GUIDE.minShowMs) + 100;
+    assert.ok(at <= by, `${name}: the teach line came at ${Math.round(at - due)} ms after it was due (by ${Math.round(by - due)} ms)`);
+    const back = starts.filter(([k]) => k === story.key);
+    assert.equal(back.length, 2, `${name}: the story card came back once after (${back.length} starts)`);
+    assert.ok(back[1][1] > at, `${name}: after the teach line`);
+  }
+});
