@@ -1,0 +1,8 @@
+# the tests reading dotLinesData and the wayside lines, on 70b45e025+the past-tense line, 11:02 PM
+not ok 27 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+not ok 347 - only the stages that hide a fern (a keepsake in 5, or 3 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and it never says where
+# tests 350
+# pass 348
+# fail 2
+# EXIT 1 11:03 PM
+# after wayside.test.ts's World 4 fern stage moved 3 -> 2 (the keepsake's move): wayside.test.ts 17/17 pass; the one red left above is ENG-WIND's level check

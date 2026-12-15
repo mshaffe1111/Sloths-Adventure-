@@ -10,7 +10,7 @@ import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, ty
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
-import { countedText, FADE_K, GuideQueue, isUrgent, noteSaid, roomMaySay, readMs, wordCount, type GuideLine, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+import { countedText, FADE_K, GuideQueue, isUrgent, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
@@ -228,6 +228,10 @@ class GuideRun {
   airMs = 0;
   /** the camera was showing something last frame */
   wasReveal = false;
+  /** her card was waiting for a story panel last frame (GuideView.storyPanel, and the breath after it: dotGuide.ts storyWaits) */
+  wasStory = false;
+  /** the game time (s) a story panel was last up, -1 never: the breath after it is counted from here */
+  storyEnd = -1;
   /** he was in a puzzle room last frame */
   wasInRoom = false;
   /** inside a puzzle room, what waits (made once: no new function each frame) */
@@ -1097,11 +1101,16 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         perchPose = '';
       }
 
+      // (a story panel up, or closed under a breath ago: her card waits, hidden, and comes back after the breath with its own fade,
+      //  never a snap; dotGuide.ts storyWaits, STORY_BREATH_MS; ENG-CAM39 job 15b)
+      if (v.storyPanel) run.storyEnd = v.t;
+      const storyWait = storyWaits(!!v.storyPanel, run.storyEnd, v.t);
       // the guide's clock: milliseconds of play (it stands still while paused, and holds while he is hurt)
       const dt = run.lastT < 0 ? 0 : Math.max(0, Math.min(100, (v.t - run.lastT) * 1000));
       run.lastT = v.t;
       if (dt > 0) {
-        if (!v.hurt) run.clock += dt;
+        // (and while a story panel holds play, and a breath after it: a card waiting keeps its time, ENG-CAM39 jobs 15 and 15b)
+        if (!v.hurt && !storyWait) run.clock += dt;
         run.moves.step(v);
         if (!v.flight) perceive(dt);
       }
@@ -1115,7 +1124,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
 
       // the queue
       // (no line starts while the stage-start goal card is up: the two share the top-centre lane, QA v189)
-      const cardUp = document.documentElement.dataset.hudCard === '1';
+      // (nor while a story panel holds play: the story's words are never under her card. A card up when the panel comes WAITS: hidden at
+      //  once, in the frame the panel comes (dotGuide.css .dg-root[data-story]: a fade would lie over its words, her layer being over the
+      //  panel's), its clock standing still, and shown again as it was when the panel closes; it is not dropped. ENG-CAM39 job 15, 4-84's
+      //  narrator line cut by "Flick up, keep your thumb on the glass.")
+      const story = storyWait;
+      if (story !== run.wasStory && rootRef.current) rootRef.current.dataset.story = story ? '1' : '';
+      run.wasStory = story;
+      const cardUp = document.documentElement.dataset.hudCard === '1' || story;
       // (and not mid-jump: a line that can wait waits until he is down, or has been in the air under 0.3 s, DOT-17)
       const holding = v.climbing || v.swinging || v.hanging || v.gliding;
       run.airMs = v.grounded || holding ? 0 : run.airMs + dt;

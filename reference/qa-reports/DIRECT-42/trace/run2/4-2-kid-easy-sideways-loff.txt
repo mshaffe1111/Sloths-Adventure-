@@ -1,0 +1,11 @@
+{"stage":"4-2","bot":"kid","setting":"easy","orient":"sideways","wall":121,"end":"error","g":98.7,"x":12980,"exitX":15400,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"ReferenceError: process is not defined\n    at FirstTimerRun.after (http://127.0.0.1:5242/tools/inspect/firsttimer.ts:9503:61)\n    at step (<anonymous>:66:13)\n    at em.GameEngine.update (<anonymous>:81:17)\n    at GameEngine.loop (http://127.0.0.1:5242/src/game/engine.ts:1174:12)","plats":[40,40],"endText":"×3"}
+  SAID 2.5s x1554: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.5s x1831: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 11.1s x3930: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 11.6s x4068: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 15.8s x5157: DotChimes! Wind's coming.
+  SAID 16.3s x5295: Dot+1Chimes! Wind's coming.
+  SAID 17.8s x5719: Dot+2Chimes! Wind's coming.
+  SAID 26.4s x8049: Dot+1Chimes! Wind's coming.
+  SAID 36.6s x9728: The leaf is bigger than he is. He steps off anyway.
+EXIT 0

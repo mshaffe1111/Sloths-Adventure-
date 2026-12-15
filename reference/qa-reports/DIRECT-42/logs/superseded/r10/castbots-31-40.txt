@@ -1,0 +1,14 @@
+# castBots 4-2 seeds 31-40 on 0a05836c0 (tree clean: 0 changed src files), started 11:57 PM
+castBots 4-2, seeds 31-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 10/10; under the floor 3; time median 163.1 s (min 108.2); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 10/10; under the floor 3; time median 147 s (min 107.8); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 10/10; under the floor 0; time median 145 s (min 143.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 10/10; under the floor 0; time median 144.2 s (min 143.6); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 10/10; under the floor 0; time median 417.9 s (min 261.3); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 8/10; under the floor 0; time median 187.7 s (min 178.5); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 34,40)
+middle normal PASS 10/10; under the floor 0; time median 196.4 s (min 129.9); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 10/10; under the floor 0; time median 134.5 s (min 126.5); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 9/10; under the floor 1; time median 171.8 s (min 118); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 34)
+# EXIT 0 11:57 PM

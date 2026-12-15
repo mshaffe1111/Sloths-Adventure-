@@ -1,0 +1,17 @@
+working tree (a)+(b2)+fly fix+toy: stepToy.test.ts
+ok 1 - jumpHold: a hold begins only with a press; a hold kept from a press carries on; a let-go ends it
+ok 2 - the step toy, kid easy, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+ok 3 - the step toy, kid normal, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+ok 4 - the step toy, adult easy, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+ok 5 - the step toy, adult normal, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+ok 6 - the step toy, kid easy, FakeInput: off the raised stone the leaf opens and he lands across
+ok 7 - the step toy, kid normal, FakeInput: off the raised stone the leaf opens and he lands across
+ok 8 - the step toy, adult easy, FakeInput: off the raised stone the leaf opens and he lands across
+ok 9 - the step toy, adult normal, FakeInput: off the raised stone the leaf opens and he lands across
+ok 10 - the drivers, touch: walked off the stone, a hold with no flick opens nothing
+ok 11 - the drivers, touch: walked off the stone, a hold begun with a flick opens the leaf
+ok 12 - the drivers, fake: walked off the stone, a hold with no flick opens nothing
+ok 13 - the drivers, fake: walked off the stone, a hold begun with a flick opens the leaf
+# pass 13
+# fail 0
+EXIT

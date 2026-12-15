@@ -1,0 +1,1314 @@
+head fdb709ba5 touched chunk 15 (wbase): tools/inspect/pacerRespawn.test.ts tools/inspect/padRide.test.ts tools/inspect/pitClimb.test.ts tools/inspect/plainBots.test.ts tools/inspect/posted.test.ts tools/inspect/rescueWait.test.ts tools/inspect/riverRide.test.ts tools/inspect/routeHumps.test.ts tools/inspect/rowWheels.test.ts tools/inspect/snapRide.test.ts tools/inspect/snapperBonk.test.ts tools/inspect/snapperTaught.test.ts tools/inspect/sweeper.test.ts tools/inspect/tierBots.test.ts tools/inspect/travelBots.test.ts tools/inspect/wheelBoard.test.ts tools/inspect/wheelRide.test.ts tools/inspect/wheelStepOff.test.ts tools/validate/validate.test.ts 
+TAP version 13
+# \# home: 7 race-leg falls judged; 29 frames of ease on the grid; 6 re-placements of the boat on a respawn and 0 on a Game Over continue, every one inside the iris's shut frame
+# \# post: 5 race-leg falls judged; 29 frames of ease on the grid; 5 re-placements of the boat on a respawn and 0 on a Game Over continue, every one inside the iris's shut frame
+# Subtest: 2-7 home: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+ok 1 - 2-7 home: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+  ---
+  duration_ms: 41512.503726
+  type: 'test'
+  ...
+# Subtest: 2-7 post: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+ok 2 - 2-7 post: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+  ---
+  duration_ms: 27128.537866
+  type: 'test'
+  ...
+# Subtest: the keep fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 3 - the keep fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+  ---
+  duration_ms: 142.218918
+  type: 'test'
+  ...
+# Subtest: keep: middle, normal crosses the pads and reaches the shrine
+ok 4 - keep: middle, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1986.886396
+  type: 'test'
+  ...
+# Subtest: keep: middle, easy crosses the pads and reaches the shrine
+ok 5 - keep: middle, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1889.458354
+  type: 'test'
+  ...
+# Subtest: keep: child, normal crosses the pads and reaches the shrine
+ok 6 - keep: child, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 2198.254282
+  type: 'test'
+  ...
+# Subtest: keep: child, easy crosses the pads and reaches the shrine
+ok 7 - keep: child, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1598.627645
+  type: 'test'
+  ...
+# Subtest: planted: with keepHopping off, the keep pond takes a bot the skill carries across
+ok 8 - planted: with keepHopping off, the keep pond takes a bot the skill carries across
+  ---
+  duration_ms: 34200.728897
+  type: 'test'
+  ...
+# Subtest: the rise fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 9 - the rise fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+  ---
+  duration_ms: 36.713824
+  type: 'test'
+  ...
+# Subtest: rise: middle, normal crosses the pads and reaches the shrine
+ok 10 - rise: middle, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1243.242118
+  type: 'test'
+  ...
+# Subtest: rise: middle, easy crosses the pads and reaches the shrine
+ok 11 - rise: middle, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 974.114985
+  type: 'test'
+  ...
+# Subtest: rise: child, normal crosses the pads and reaches the shrine
+ok 12 - rise: child, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1253.186792
+  type: 'test'
+  ...
+# Subtest: rise: child, easy crosses the pads and reaches the shrine
+ok 13 - rise: child, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1178.677642
+  type: 'test'
+  ...
+# Subtest: the breath fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 14 - the breath fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+  ---
+  duration_ms: 58.126971
+  type: 'test'
+  ...
+# Subtest: breath: middle, normal crosses the pads and reaches the shrine
+ok 15 - breath: middle, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 833.843166
+  type: 'test'
+  ...
+# Subtest: breath: middle, easy crosses the pads and reaches the shrine
+ok 16 - breath: middle, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 765.306996
+  type: 'test'
+  ...
+# Subtest: breath: child, normal crosses the pads and reaches the shrine
+ok 17 - breath: child, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1991.99118
+  type: 'test'
+  ...
+# Subtest: breath: child, easy crosses the pads and reaches the shrine
+ok 18 - breath: child, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1025.142095
+  type: 'test'
+  ...
+# Subtest: planted: with breath off, the breath pond takes a bot the skill carries across
+ok 19 - planted: with breath off, the breath pond takes a bot the skill carries across
+  ---
+  duration_ms: 21165.712816
+  type: 'test'
+  ...
+# Subtest: the spur fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+ok 20 - the spur fixture: one pond of sinking pads (deep water; the spur splash-back, as 2-2's X), rolled clean and fair (padFaults)
+  ---
+  duration_ms: 13.960604
+  type: 'test'
+  ...
+# Subtest: spur: middle, normal crosses the pads and reaches the shrine
+ok 21 - spur: middle, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 833.524582
+  type: 'test'
+  ...
+# Subtest: spur: middle, easy crosses the pads and reaches the shrine
+ok 22 - spur: middle, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 604.05038
+  type: 'test'
+  ...
+# Subtest: spur: child, normal crosses the pads and reaches the shrine
+ok 23 - spur: child, normal crosses the pads and reaches the shrine
+  ---
+  duration_ms: 1339.206116
+  type: 'test'
+  ...
+# Subtest: spur: child, easy crosses the pads and reaches the shrine
+ok 24 - spur: child, easy crosses the pads and reaches the shrine
+  ---
+  duration_ms: 777.619479
+  type: 'test'
+  ...
+# Subtest: planted: with outBack off, the spur pond takes a bot the skill carries across
+ok 25 - planted: with outBack off, the spur pond takes a bot the skill carries across
+  ---
+  duration_ms: 22175.019882
+  type: 'test'
+  ...
+# Subtest: planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)
+ok 26 - planted: with waitRise off, 2-2 costs the child on Normal more lives on the seeds the skill carries (1, 4, 6, 15, 19, 20, 39: more lives lost without it on each)
+  ---
+  duration_ms: 29973.959459
+  type: 'test'
+  ...
+# Subtest: OUT-AND-BACK's pin: he is followed out to the stone first, and once he has stood there never back out to it from the way back (FIX-22: 2-2 Easy seed 12, a middle bot hopped stone to pad and back for 20 s)
+ok 27 - OUT-AND-BACK's pin: he is followed out to the stone first, and once he has stood there never back out to it from the way back (FIX-22: 2-2 Easy seed 12, a middle bot hopped stone to pad and back for 20 s)
+  ---
+  duration_ms: 0.850024
+  type: 'test'
+  ...
+# Subtest: OUT-AND-BACK's pin and a respawn: set down beside the way back he stays on it; set down behind the spur his place is found there and the stone is his to stand at again
+ok 28 - OUT-AND-BACK's pin and a respawn: set down beside the way back he stays on it; set down behind the spur his place is found there and the stone is his to stand at again
+  ---
+  duration_ms: 5.546919
+  type: 'test'
+  ...
+# Subtest: the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+ok 29 - the breath toy: put back again and again, the breathing row has just risen as he comes to it, at his own pace (FIX-284)
+  ---
+  duration_ms: 516.398682
+  type: 'test'
+  ...
+# Subtest: in the pit under the far wall, he climbs the stair back to the bank he left from, then goes on over the ledge: no rescue
+ok 30 - in the pit under the far wall, he climbs the stair back to the bank he left from, then goes on over the ledge: no rescue
+  ---
+  duration_ms: 683.072853
+  type: 'test'
+  ...
+# Subtest: he climbs back only out of a pit: on the route he goes on as before, and a pit he can jump out of forward is left forward
+ok 31 - he climbs back only out of a pit: on the route he goes on as before, and a pit he can jump out of forward is left forward
+  ---
+  duration_ms: 219.54576
+  type: 'test'
+  ...
+# Subtest: off a lip he stands, watches and catches a swinging liana at every phase of its swing (the engine's own catch)
+ok 32 - off a lip he stands, watches and catches a swinging liana at every phase of its swing (the engine's own catch)
+  ---
+  duration_ms: 945.940262
+  type: 'test'
+  ...
+# Subtest: the hop model: a hop off the lip as the liana swings toward him is caught; as it swings away, not
+ok 33 - the hop model: a hop off the lip as the liana swings toward him is caught; as it swings away, not
+  ---
+  duration_ms: 0.543367
+  type: 'test'
+  ...
+# Subtest: in a shallow pit whose route is inside a double but whose far wall is over one (1-7's SHORT liana pit), he climbs back: no rescue
+ok 34 - in a shallow pit whose route is inside a double but whose far wall is over one (1-7's SHORT liana pit), he climbs back: no rescue
+  ---
+  duration_ms: 332.559665
+  type: 'test'
+  ...
+# Subtest: a vine snake on his liana: up from the foot -> he climbs high; down from the anchor -> he slides low; past him or none -> neither
+ok 35 - a vine snake on his liana: up from the foot -> he climbs high; down from the anchor -> he slides low; past him or none -> neither
+  ---
+  duration_ms: 0.466109
+  type: 'test'
+  ...
+# Subtest: caught by a liana while he climbs back out of a pit, the climb back is over: the route steers him on, never back
+ok 36 - caught by a liana while he climbs back out of a pit, the climb back is over: the route steers him on, never back
+  ---
+  duration_ms: 89.277056
+  type: 'test'
+  ...
+# Subtest: on a liana 7 s, the let-go comes as it carries him out in front, never at the back of the swing: he lands on the far bank
+ok 37 - on a liana 7 s, the let-go comes as it carries him out in front, never at the back of the swing: he lands on the far bank
+  ---
+  duration_ms: 250.034482
+  type: 'test'
+  ...
+# Subtest: on a liana the steer is the way on past it: a route point on its swing behind him never turns him back, and he lands on the far bank
+ok 38 - on a liana the steer is the way on past it: a route point on its swing behind him never turns him back, and he lands on the far bank
+  ---
+  duration_ms: 447.696988
+  type: 'test'
+  ...
+# Subtest: on a liana after a climb back, a stale way back never turns him round: from every place in the swing he lands on the far bank
+ok 39 - on a liana after a climb back, a stale way back never turns him round: from every place in the swing he lands on the far bank
+  ---
+  duration_ms: 371.965595
+  type: 'test'
+  ...
+# Subtest: out of a pit under a liana, the climb ends on the stair step the liana is caught from most often (the top), not the nearest
+ok 40 - out of a pit under a liana, the climb ends on the stair step the liana is caught from most often (the top), not the nearest
+  ---
+  duration_ms: 101.911634
+  type: 'test'
+  ...
+# Subtest: in a pit under a swinging liana, its foot within a double's rise is no ledge: he climbs back out by the stair
+ok 41 - in a pit under a swinging liana, its foot within a double's rise is no ledge: he climbs back out by the stair
+  ---
+  duration_ms: 83.407564
+  type: 'test'
+  ...
+# Subtest: a tier bot at a plain step's face jumps it though his thumb lifts now and then (no cast on the stage)
+ok 42 - a tier bot at a plain step's face jumps it though his thumb lifts now and then (no cast on the stage)
+  ---
+  duration_ms: 363.965918
+  type: 'test'
+  ...
+# Subtest: in the pit past a crumbled creaky limb, the stair top under the NEXT liana beats the walk back to the first: he climbs to it
+ok 43 - in the pit past a crumbled creaky limb, the stair top under the NEXT liana beats the walk back to the first: he climbs to it
+  ---
+  duration_ms: 286.505873
+  type: 'test'
+  ...
+# Subtest: in the pit past a crumbled creaky limb he climbs the stair, takes the next liana and lands on the far bank: no rescue
+ok 44 - in the pit past a crumbled creaky limb he climbs the stair, takes the next liana and lands on the far bank: no rescue
+  ---
+  duration_ms: 476.965105
+  type: 'test'
+  ...
+# Subtest: set down by the game, he finds his place where he stands and a stale climb back is dropped: he goes on, never back
+ok 45 - set down by the game, he finds his place where he stands and a stale climb back is dropped: he goes on, never back
+  ---
+  duration_ms: 111.456318
+  type: 'test'
+  ...
+# \# new player, bar toy, normal: put-backs by place {"2700-3150":86,"3700-4150":107,"6130-6800":2}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 26 (2700-3150, seed 1)
+# \# new player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 195, slowest 122.6 s
+# \# new player, bar toy, easy: put-backs by place {"6130-6800":12,"2700-3150":28,"3700-4150":60}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 14 (3700-4150, seed 13)
+# \# new player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 7, splashes 100, slowest 80.7 s
+# \# new player, hum toy, normal: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# new player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 26.3 s
+# \# new player, hum toy, easy: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# new player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 27.1 s
+# \# new player: runs of 3 or more onto a phrase's ledge (listed for the help ladder, not a failure): none
+# \# careful player, bar toy, normal: put-backs by place {"3700-4150":16,"2700-3150":4}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 1 (3700-4150, seed 1)
+# \# careful player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 20, slowest 35.5 s
+# \# careful player, bar toy, easy: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# careful player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 33.4 s
+# \# careful player, hum toy, normal: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# careful player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 33.5 s
+# \# careful player, hum toy, easy: put-backs by place {}; onto a phrase's ledge {} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 0 (, seed 0)
+# \# careful player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 0, slowest 35 s
+# \# careful player: runs of 3 or more onto a phrase's ledge (listed for the help ladder, not a failure): none
+# \# new child player, bar toy, normal: put-backs by place {"2700-3150":89,"3700-4150":144,"6130-6800":28,"1000-1080":1}; onto a phrase's ledge {} (and 1 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 24 (3700-4150, seed 9)
+# \# new child player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 262, slowest 99.7 s
+# \# new child player, bar toy, easy: put-backs by place {"2700-3150":39,"3700-4150":64,"6130-6800":51,"1000-1080":11}; onto a phrase's ledge {} (and 11 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 17 (6130-6800, seed 9)
+# \# new child player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 6, splashes 165, slowest 80.1 s
+# \# new child player, hum toy, normal, phrase 'creep': set back 4 of 20 attempts (20.0%), the longest run 1
+# \# new child player, hum toy, normal: put-backs by place {"1700-2500":4}; onto a phrase's ledge {"creep":4} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 1 ('creep', seed 7); the longest run from one place 1 (1700-2500, seed 7)
+# \# new child player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 4, slowest 28.1 s
+# \# new child player, hum toy, easy, phrase 'creep': set back 10 of 26 attempts (38.5%), the longest run 2
+# \# new child player, hum toy, easy: put-backs by place {"1700-2529":10}; onto a phrase's ledge {"creep":10} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 2 ('creep', seed 7); the longest run from one place 2 (1700-2529, seed 7)
+# \# new child player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 10, slowest 29.3 s
+# \# new child player: runs of 3 or more onto a phrase's ledge (listed for the help ladder, not a failure): none
+# \# careful child player, bar toy, normal: put-backs by place {"3700-4150":29,"6130-6800":15,"2700-3150":14,"1000-1080":1}; onto a phrase's ledge {} (and 1 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 10 (6130-6800, seed 11)
+# \# careful child player, bar toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 59, slowest 58.1 s
+# \# careful child player, bar toy, easy: put-backs by place {"1000-1080":11,"6130-6800":23,"2700-3150":1,"3700-4150":2}; onto a phrase's ledge {} (and 11 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 0; the longest run from one place 6 (1000-1080, seed 3)
+# \# careful child player, bar toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 37, slowest 59.9 s
+# \# careful child player, hum toy, normal, phrase 'creep': set back 4 of 20 attempts (20.0%), the longest run 1
+# \# careful child player, hum toy, normal: put-backs by place {"1700-2500":4}; onto a phrase's ledge {"creep":4} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 1 ('creep', seed 7); the longest run from one place 1 (1700-2500, seed 7)
+# \# careful child player, hum toy, normal, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 4, slowest 35.9 s
+# \# careful child player, hum toy, easy, phrase 'creep': set back 10 of 26 attempts (38.5%), the longest run 4
+# \# careful child player, hum toy, easy: put-backs by place {"1700-2529":10}; onto a phrase's ledge {"creep":10} (and 0 from a stretch its ledge names as the intent, exempt), the longest run onto one ledge 4 ('creep', seed 3); the longest run from one place 4 (1700-2529, seed 3)
+# \# careful child player, hum toy, easy, 16 seeds: exit 16, rescues 0, lives 0, still spans 0; counted: hits 0, drip knocks 0, splashes 10, slowest 36.6 s
+# \# careful child player: runs of 3 or more onto a phrase's ledge (listed for the help ladder, not a failure): careful child player, hum easy seed 3: 4 running onto 'creep'
+# \# planted stand (bar, normal): time; bar x 1519: nothing changed for 235 s from 5 s (on the ground; PLANT: stands for good)
+# \# planted stand (bar, easy): time; bar x 1519: nothing changed for 235 s from 5 s (on the ground; PLANT: stands for good)
+# \# planted stand (hum, normal): time; hum x 333: nothing changed for 236.7 s from 3.3 s (on the ground; PLANT: stands for good)
+# \# planted stand (hum, easy): time; hum x 333: nothing changed for 236.7 s from 3.3 s (on the ground; PLANT: stands for good)
+# Subtest: THE NEW PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 46 - THE NEW PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 2363.084427
+  type: 'test'
+  ...
+# Subtest: THE CAREFUL PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 47 - THE CAREFUL PLAYER, both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 1646.34262
+  type: 'test'
+  ...
+# Subtest: THE NEW PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 48 - THE NEW PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 2052.104666
+  type: 'test'
+  ...
+# Subtest: THE CAREFUL PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+ok 49 - THE CAREFUL PLAYER WITH THE CHILD'S THUMB (castBots CAST_BOTS.child), both toys, both settings, seeds 1-16, no rescue: every run reaches the exit, no life lost, the guard finds no span
+  ---
+  duration_ms: 1854.086276
+  type: 'test'
+  ...
+# Subtest: PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
+ok 50 - PLANTED: a player who stands for good past a point: the never-stuck guard (bound 8 s) names the span with the toy, his x and his phase, both toys, both settings
+  ---
+  duration_ms: 530.866196
+  type: 'test'
+  ...
+# Subtest: the reading follows the kit row: the boa is posted and still-beaten, the snake walks
+ok 51 - the reading follows the kit row: the boa is posted and still-beaten, the snake walks
+  ---
+  duration_ms: 0.961959
+  type: 'test'
+  ...
+# Subtest: a posted animal stillness beats reads as the freeze (L), never a fight (normal)
+ok 52 - a posted animal stillness beats reads as the freeze (L), never a fight (normal)
+  ---
+  duration_ms: 170.985165
+  type: 'test'
+  ...
+# Subtest: a walking animal still reads as a fight or its trick, never the freeze (normal)
+ok 53 - a walking animal still reads as a fight or its trick, never the freeze (normal)
+  ---
+  duration_ms: 209.598364
+  type: 'test'
+  ...
+# Subtest: a posted animal stillness beats reads as the freeze (L), never a fight (easy)
+ok 54 - a posted animal stillness beats reads as the freeze (L), never a fight (easy)
+  ---
+  duration_ms: 206.720862
+  type: 'test'
+  ...
+# Subtest: a walking animal still reads as a fight or its trick, never the freeze (easy)
+ok 55 - a walking animal still reads as a fight or its trick, never the freeze (easy)
+  ---
+  duration_ms: 155.649199
+  type: 'test'
+  ...
+# Subtest: the move letter: a posted animal stillness beats is L, a plain animal F
+ok 56 - the move letter: a posted animal stillness beats is L, a plain animal F
+  ---
+  duration_ms: 4.468858
+  type: 'test'
+  ...
+# Subtest: enemy by a landing: a posted boa is measured from its body, a walking snake from its patrol span
+ok 57 - enemy by a landing: a posted boa is measured from its body, a walking snake from its patrol span
+  ---
+  duration_ms: 390.817121
+  type: 'test'
+  ...
+# Subtest: a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+ok 58 - a rescue inside a puzzle room's 3 s wait is not undone by the wait (4-1 expert Normal seed 10)
+  ---
+  duration_ms: 418.074251
+  type: 'test'
+  ...
+# Subtest: the fixture: one deep log river, rolled clean
+ok 59 - the fixture: one deep log river, rolled clean
+  ---
+  duration_ms: 72.004647
+  type: 'test'
+  ...
+# Subtest: middle, normal: rides the logs across the river and reaches the shrine
+ok 60 - middle, normal: rides the logs across the river and reaches the shrine
+  ---
+  duration_ms: 1087.156026
+  type: 'test'
+  ...
+# Subtest: middle, easy: rides the logs across the river and reaches the shrine
+ok 61 - middle, easy: rides the logs across the river and reaches the shrine
+  ---
+  duration_ms: 777.438104
+  type: 'test'
+  ...
+# Subtest: child, normal: rides the logs across the river and reaches the shrine
+ok 62 - child, normal: rides the logs across the river and reaches the shrine
+  ---
+  duration_ms: 1371.80795
+  type: 'test'
+  ...
+# Subtest: child, easy: rides the logs across the river and reaches the shrine
+ok 63 - child, easy: rides the logs across the river and reaches the shrine
+  ---
+  duration_ms: 736.029673
+  type: 'test'
+  ...
+# Subtest: the ride plant's roll: one deep log river, rolled clean
+ok 64 - the ride plant's roll: one deep log river, rolled clean
+  ---
+  duration_ms: 56.802376
+  type: 'test'
+  ...
+# Subtest: planted: with the ride skill off, the middle and child bots drown in the river
+ok 65 - planted: with the ride skill off, the middle and child bots drown in the river
+  ---
+  duration_ms: 7087.172632
+  type: 'test'
+  ...
+# Subtest: middle, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 66 - middle, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+  ---
+  duration_ms: 596.839721
+  type: 'test'
+  ...
+# Subtest: middle, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 67 - middle, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+  ---
+  duration_ms: 522.007418
+  type: 'test'
+  ...
+# Subtest: middle, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 68 - middle, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+  ---
+  duration_ms: 617.688608
+  type: 'test'
+  ...
+# Subtest: middle, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 69 - middle, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+  ---
+  duration_ms: 604.822194
+  type: 'test'
+  ...
+# Subtest: child, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 70 - child, normal: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+  ---
+  duration_ms: 1219.504501
+  type: 'test'
+  ...
+# Subtest: child, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 71 - child, normal: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+  ---
+  duration_ms: 1082.089431
+  type: 'test'
+  ...
+# Subtest: child, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+ok 72 - child, easy: against the flow (W2_RIVERS.back), hops log to log off each front end and reaches the shrine
+  ---
+  duration_ms: 835.080072
+  type: 'test'
+  ...
+# Subtest: child, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+ok 73 - child, easy: the long log (W2_RIVERS.long, laid deep) rides him in and hands him onto the far bank
+  ---
+  duration_ms: 762.710037
+  type: 'test'
+  ...
+# Subtest: planted: with the handed-to-the-bank skill off, the child on Normal hops at the water off the long log and drowns over the bar
+ok 74 - planted: with the handed-to-the-bank skill off, the child on Normal hops at the water off the long log and drowns over the bar
+  ---
+  duration_ms: 2501.722698
+  type: 'test'
+  ...
+# Subtest: 2-1, against the flow and up the far bank on: the child on Normal (16, 15, 39, 6, 40, 11) and the adult on Normal (16) cross clean
+ok 75 - 2-1, against the flow and up the far bank on: the child on Normal (16, 15, 39, 6, 40, 11) and the adult on Normal (16) cross clean
+  ---
+  duration_ms: 18718.222103
+  type: 'test'
+  ...
+# Subtest: 2-1, a refused hop leaves a way on: the child on Normal (1) is never stood at the far bank until a rescue
+ok 76 - 2-1, a refused hop leaves a way on: the child on Normal (1) is never stood at the far bank until a rescue
+  ---
+  duration_ms: 2567.826427
+  type: 'test'
+  ...
+# Subtest: 2-4, a bot that refuses a hop is never ridden into a rescue: the adult on Normal (30) is never carried under on a log he stands on
+ok 77 - 2-4, a bot that refuses a hop is never ridden into a rescue: the adult on Normal (30) is never carried under on a log he stands on
+  ---
+  duration_ms: 1778.262397
+  type: 'test'
+  ...
+# Subtest: 2-4, every hop off a log is judged: the adult on Normal (6) is never sent back onto a log going under
+ok 78 - 2-4, every hop off a log is judged: the adult on Normal (6) is never sent back onto a log going under
+  ---
+  duration_ms: 1193.045068
+  type: 'test'
+  ...
+# Subtest: 2-1, he never runs off the front of the log he just landed on: the child on Normal (11) stops on it
+ok 79 - 2-1, he never runs off the front of the log he just landed on: the child on Normal (11) stops on it
+  ---
+  duration_ms: 3011.036149
+  type: 'test'
+  ...
+# Subtest: planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (17) and loses 5+ more lives (15, 39, 6)
+ok 80 - planted: with the against-the-flow skill off, the child on Normal is rescued on 2-1 (17) and loses 5+ more lives (15, 39, 6)
+  ---
+  duration_ms: 16277.212807
+  type: 'test'
+  ...
+# Subtest: in the real engine: on a log flowing AT him, a held hop the upstream gate refuses is aimed again after his reaction, never held for the whole ride back (SKILLS.reAim; RED with it off)
+ok 81 - in the real engine: on a log flowing AT him, a held hop the upstream gate refuses is aimed again after his reaction, never held for the whole ride back (SKILLS.reAim; RED with it off)
+  ---
+  duration_ms: 1017.823794
+  type: 'test'
+  ...
+# Subtest: SKILLS.reAim keeps the honest aim (D121, the lead's two conditions): on a log a re-draw never comes inside his stopReact, and the press is decided on the aimed hop alone, never its drawn thumb noise
+ok 82 - SKILLS.reAim keeps the honest aim (D121, the lead's two conditions): on a log a re-draw never comes inside his stopReact, and the press is decided on the aimed hop alone, never its drawn thumb noise
+  ---
+  duration_ms: 861.293732
+  type: 'test'
+  ...
+# Subtest: SKILLS.reAim is the CHILD bot's alone (ENG-BOT27b, the lead's ruling 11-23): with it on, every other cast bot holds the refused aim exactly as with it off, frame for frame (RED if the switch leaks past FirstTimer.reAim)
+ok 83 - SKILLS.reAim is the CHILD bot's alone (ENG-BOT27b, the lead's ruling 11-23): with it on, every other cast bot holds the refused aim exactly as with it off, frame for frame (RED if the switch leaks past FirstTimer.reAim)
+  ---
+  duration_ms: 6926.363272
+  type: 'test'
+  ...
+# Subtest: 2-7 middle Easy 11: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+ok 84 - 2-7 middle Easy 11: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+  ---
+  duration_ms: 1063.85687
+  type: 'test'
+  ...
+# Subtest: 2-7 expert Normal 29: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+ok 85 - 2-7 expert Normal 29: no floor is handed back to twice by a log, and no rescue (the hand-back loop, B+C)
+  ---
+  duration_ms: 634.006723
+  type: 'test'
+  ...
+# Subtest: on the race leg, a log running his way: every tier walks to its front and stands there, never off it, never into the water (the front stand)
+ok 86 - on the race leg, a log running his way: every tier walks to its front and stands there, never off it, never into the water (the front stand)
+  ---
+  duration_ms: 4548.618798
+  type: 'test'
+  ...
+# Subtest: no route jump passes over a hump, a stair or a shallow dip (1-1, 1-2, 1-3, both settings)
+ok 87 - no route jump passes over a hump, a stair or a shallow dip (1-1, 1-2, 1-3, both settings)
+  ---
+  duration_ms: 5620.964678
+  type: 'test'
+  ...
+# Subtest: inspectJumps reads 1-2's hump as a hop of its own height, a retry, never a pit
+ok 88 - inspectJumps reads 1-2's hump as a hop of its own height, a retry, never a pit
+  ---
+  duration_ms: 7.203678
+  type: 'test'
+  ...
+# Subtest: the inspector builds 1-1, 1-2 and 1-3 as the game does on entry, on both settings (engine.ts:901)
+ok 89 - the inspector builds 1-1, 1-2 and 1-3 as the game does on entry, on both settings (engine.ts:901)
+  ---
+  duration_ms: 565.954698
+  type: 'test'
+  ...
+# Subtest: the route is the check's own on 1-1, 1-2 and 1-3, both settings: no presumed hop (1-1's double test gap is judged on its flown arcs)
+ok 90 - the route is the check's own on 1-1, 1-2 and 1-3, both settings: no presumed hop (1-1's double test gap is judged on its flown arcs)
+  ---
+  duration_ms: 1003.486909
+  type: 'test'
+  ...
+# Subtest: rideWheel ON, 2-6's row: every tier reaches the shrine, rides every wheel both ways round, no pond, across inside a turn
+ok 91 - rideWheel ON, 2-6's row: every tier reaches the shrine, rides every wheel both ways round, no pond, across inside a turn
+  ---
+  duration_ms: 6090.231326
+  type: 'test'
+  ...
+# Subtest: PLANTED: rideWheel OFF, every tier scrambles bucket to bucket on 2-6's row instead of riding (RED)
+ok 92 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket on 2-6's row instead of riding (RED)
+  ---
+  duration_ms: 5511.599816
+  type: 'test'
+  ...
+# Subtest: the meter's wheel channel prices every wheel on 2-6's row: a board each (every moment boards: 0 bits), a step-off each but the 'in' streets
+ok 93 - the meter's wheel channel prices every wheel on 2-6's row: a board each (every moment boards: 0 bits), a step-off each but the 'in' streets
+  ---
+  duration_ms: 342.107103
+  type: 'test'
+  ...
+# Subtest: the tower's turns, 2-6's row: the middle and the expert finish with NO rescue, seeds 1, 2, 20 and 28 (ENG-26e)
+ok 94 - the tower's turns, 2-6's row: the middle and the expert finish with NO rescue, seeds 1, 2, 20 and 28 (ENG-26e)
+  ---
+  duration_ms: 7834.968135
+  type: 'test'
+  ...
+# Subtest: PLANTED: trunkCatch OFF, a double that grabs a trunk or turn vine straight off the ground flicks him off it: rescues come back (RED)
+ok 95 - PLANTED: trunkCatch OFF, a double that grabs a trunk or turn vine straight off the ground flicks him off it: rescues come back (RED)
+  ---
+  duration_ms: 2698.172687
+  type: 'test'
+  ...
+# Subtest: the step fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+ok 96 - the step fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+  ---
+  duration_ms: 110.81649
+  type: 'test'
+  ...
+# Subtest: planted: the step pond with a bar that bites without its creak is refused by the stage's verdict
+ok 97 - planted: the step pond with a bar that bites without its creak is refused by the stage's verdict
+  ---
+  duration_ms: 61.358306
+  type: 'test'
+  ...
+# Subtest: step: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 98 - step: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 2534.531703
+  type: 'test'
+  ...
+# Subtest: step: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 99 - step: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 1873.117568
+  type: 'test'
+  ...
+# Subtest: step: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 100 - step: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 2562.934278
+  type: 'test'
+  ...
+# Subtest: planted: with offBefore4 off, the step pond bites a bot the skill carried across unbitten
+ok 101 - planted: with offBefore4 off, the step pond bites a bot the skill carried across unbitten
+  ---
+  duration_ms: 6247.257333
+  type: 'test'
+  ...
+# Subtest: the wave fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+ok 102 - the wave fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+  ---
+  duration_ms: 79.563204
+  type: 'test'
+  ...
+# Subtest: planted: the wave pond with a bar that bites without its creak is refused by the stage's verdict
+ok 103 - planted: the wave pond with a bar that bites without its creak is refused by the stage's verdict
+  ---
+  duration_ms: 32.038659
+  type: 'test'
+  ...
+# Subtest: wave: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 104 - wave: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 1829.563146
+  type: 'test'
+  ...
+# Subtest: wave: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 105 - wave: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 1646.684677
+  type: 'test'
+  ...
+# Subtest: wave: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+ok 106 - wave: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 2334.633728
+  type: 'test'
+  ...
+# Subtest: planted: with offBefore4 off, the wave pond bites a bot the skill carried across unbitten
+ok 107 - planted: with offBefore4 off, the wave pond bites a bot the skill carried across unbitten
+  ---
+  duration_ms: 5533.814885
+  type: 'test'
+  ...
+# Subtest: the snapper-asleep fixture: one snapper laid by gen2 on its stones' clock, in the cast, asleep (both settings)
+ok 108 - the snapper-asleep fixture: one snapper laid by gen2 on its stones' clock, in the cast, asleep (both settings)
+  ---
+  duration_ms: 157.505841
+  type: 'test'
+  ...
+# Subtest: snapper-asleep: middle, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 109 - snapper-asleep: middle, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 3095.68589
+  type: 'test'
+  ...
+# Subtest: snapper-asleep: middle, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 110 - snapper-asleep: middle, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 1870.940688
+  type: 'test'
+  ...
+# Subtest: snapper-asleep: child, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 111 - snapper-asleep: child, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 2685.892912
+  type: 'test'
+  ...
+# Subtest: snapper-asleep: expert, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 112 - snapper-asleep: expert, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 1533.138862
+  type: 'test'
+  ...
+# Subtest: planted: with bonkAfterSnap off, the snapper-asleep is never chased off (the runs the skill cleared)
+ok 113 - planted: with bonkAfterSnap off, the snapper-asleep is never chased off (the runs the skill cleared)
+  ---
+  duration_ms: 4386.177275
+  type: 'test'
+  ...
+# Subtest: the snapper fixture: one snapper laid by gen2 on its stones' clock, in the cast, awake (both settings)
+ok 114 - the snapper fixture: one snapper laid by gen2 on its stones' clock, in the cast, awake (both settings)
+  ---
+  duration_ms: 101.200367
+  type: 'test'
+  ...
+# Subtest: snapper: middle, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 115 - snapper: middle, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 2178.025891
+  type: 'test'
+  ...
+# Subtest: snapper: middle, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 116 - snapper: middle, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 2127.483447
+  type: 'test'
+  ...
+# Subtest: snapper: child, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 117 - snapper: child, easy chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 2915.99415
+  type: 'test'
+  ...
+# Subtest: snapper: expert, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+ok 118 - snapper: expert, normal chases it off with a kick, unhurt, and reaches the shrine (variants 1, 2, 3, 4)
+  ---
+  duration_ms: 1542.84134
+  type: 'test'
+  ...
+# Subtest: planted: with bonkAfterSnap off, the snapper is never chased off (the runs the skill cleared)
+ok 119 - planted: with bonkAfterSnap off, the snapper is never chased off (the runs the skill cleared)
+  ---
+  duration_ms: 4651.560484
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: child normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 120 - (a) bonkBrake: child normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 7102.681273
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: child easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 121 - (a) bonkBrake: child easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 4370.064604
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: middle normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 122 - (a) bonkBrake: middle normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 3033.137652
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: middle easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 123 - (a) bonkBrake: middle easy bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 3414.286348
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: expert normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 124 - (a) bonkBrake: expert normal bonks once and keeps his side (never over 38 px past its middle, never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 2583.731273
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: adult normal bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 125 - (a) bonkBrake: adult normal bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 2316.109506
+  type: 'test'
+  ...
+# Subtest: (a) bonkBrake: adult easy bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+ok 126 - (a) bonkBrake: adult easy bonks once and keeps his side (never down on its far side), variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 2034.736656
+  type: 'test'
+  ...
+# Subtest: (b) letItSnap: child normal lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+ok 127 - (b) letItSnap: child normal lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 5899.433193
+  type: 'test'
+  ...
+# Subtest: (b) letItSnap: child easy lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+ok 128 - (b) letItSnap: child easy lets it snap and kicks it while it recovers, no bonk, variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 4095.778556
+  type: 'test'
+  ...
+# Subtest: (b) letItSnap: kid normal never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+ok 129 - (b) letItSnap: kid normal never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 2411.767621
+  type: 'test'
+  ...
+# Subtest: (b) letItSnap: kid easy never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+ok 130 - (b) letItSnap: kid easy never bonks it by choice, is never hurt by it, kicks only in its recovery, variants 1, 2, 3, 4, 5, 6
+  ---
+  duration_ms: 2228.300594
+  type: 'test'
+  ...
+# Subtest: planted (a): with bonkBrake off, the child's bounce carries him to its far side again (2-5's loop)
+ok 131 - planted (a): with bonkBrake off, the child's bounce carries him to its far side again (2-5's loop)
+  ---
+  duration_ms: 10414.862521
+  type: 'test'
+  ...
+# Subtest: planted (b): with letItSnap off, the child and the kid bonk it by choice (as BUILD-25 saw), at least half the runs
+ok 132 - planted (b): with letItSnap off, the child and the kid bonk it by choice (as BUILD-25 saw), at least half the runs
+  ---
+  duration_ms: 14078.61132
+  type: 'test'
+  ...
+# Subtest: a kit sweeper reads as its watched stretch (E), never a fight (normal)
+ok 133 - a kit sweeper reads as its watched stretch (E), never a fight (normal)
+  ---
+  duration_ms: 102.041963
+  type: 'test'
+  ...
+# Subtest: a kit sweeper reads as its watched stretch (E), never a fight (easy)
+ok 134 - a kit sweeper reads as its watched stretch (E), never a fight (easy)
+  ---
+  duration_ms: 240.442339
+  type: 'test'
+  ...
+# Subtest: child easy: every mapped number is its profile field
+ok 135 - child easy: every mapped number is its profile field
+  ---
+  duration_ms: 2.090579
+  type: 'test'
+  ...
+# Subtest: child normal: every mapped number is its profile field
+ok 136 - child normal: every mapped number is its profile field
+  ---
+  duration_ms: 0.385459
+  type: 'test'
+  ...
+# Subtest: middle easy: every mapped number is its profile field
+ok 137 - middle easy: every mapped number is its profile field
+  ---
+  duration_ms: 0.947074
+  type: 'test'
+  ...
+# Subtest: middle normal: every mapped number is its profile field
+ok 138 - middle normal: every mapped number is its profile field
+  ---
+  duration_ms: 0.339738
+  type: 'test'
+  ...
+# Subtest: expert normal: every mapped number is its profile field
+ok 139 - expert normal: every mapped number is its profile field
+  ---
+  duration_ms: 0.476189
+  type: 'test'
+  ...
+# Subtest: the committed calibration runs, judged again, give the committed table
+ok 140 - the committed calibration runs, judged again, give the committed table
+  ---
+  duration_ms: 3.225788
+  type: 'test'
+  ...
+# Subtest: every tier and setting in the table has its 40 variants committed, once each
+ok 141 - every tier and setting in the table has its 40 variants committed, once each
+  ---
+  duration_ms: 0.20254
+  type: 'test'
+  ...
+# Subtest: the replay check (planted, R-165.317): one moved run among 200, outside the first three variants, is named, and every run is replayed
+ok 142 - the replay check (planted, R-165.317): one moved run among 200, outside the first three variants, is named, and every run is replayed
+  ---
+  duration_ms: 12.948643
+  type: 'test'
+  ...
+# Subtest: every committed run (all 200) replays exactly as committed
+ok 143 - every committed run (all 200) replays exactly as committed
+  ---
+  duration_ms: 205357.851318
+  type: 'test'
+  ...
+# Subtest: along and reached: the travel axis and its direction
+ok 144 - along and reached: the travel axis and its direction
+  ---
+  duration_ms: 0.966445
+  type: 'test'
+  ...
+# Subtest: the first-timer on an up stage (1-4): his furthest on is the best height, not the furthest right
+ok 145 - the first-timer on an up stage (1-4): his furthest on is the best height, not the furthest right
+  ---
+  duration_ms: 1120.760679
+  type: 'test'
+  ...
+# Subtest: the first-timer on a run (1-1): furthest on is still the furthest right
+ok 146 - the first-timer on a run (1-1): furthest on is still the furthest right
+  ---
+  duration_ms: 301.448793
+  type: 'test'
+  ...
+# Subtest: the tier bots on a leftward fixture: the pieces he entered and the piece he is in are counted from the right
+ok 147 - the tier bots on a leftward fixture: the pieces he entered and the piece he is in are counted from the right
+  ---
+  duration_ms: 0.402412
+  type: 'test'
+  ...
+# Subtest: boardWatch ON, way -1 (the great toy, child Normal v1): he waits for a bucket, no pond, no scramble
+ok 148 - boardWatch ON, way -1 (the great toy, child Normal v1): he waits for a bucket, no pond, no scramble
+  ---
+  duration_ms: 3820.080919
+  type: 'test'
+  ...
+# Subtest: boardWatch PLANTED OFF, way -1 (the great toy, child Normal v1): the blind hop from near the lip falls in the pond (RED)
+ok 149 - boardWatch PLANTED OFF, way -1 (the great toy, child Normal v1): the blind hop from near the lip falls in the pond (RED)
+  ---
+  duration_ms: 2010.327957
+  type: 'test'
+  ...
+# Subtest: boardWatch ON, way +1 (2-6's row seed 29, the cast child on Easy, the wheel it holds him at): no scramble, no pond
+ok 150 - boardWatch ON, way +1 (2-6's row seed 29, the cast child on Easy, the wheel it holds him at): no scramble, no pond
+  ---
+  duration_ms: 1550.774123
+  type: 'test'
+  ...
+# Subtest: boardWatch PLANTED OFF, way +1 (2-6's row seed 29, the cast child on Easy, the same wheel): the blind hop scrambles (RED)
+ok 151 - boardWatch PLANTED OFF, way +1 (2-6's row seed 29, the cast child on Easy, the same wheel): the blind hop scrambles (RED)
+  ---
+  duration_ms: 0.187591
+  type: 'test'
+  ...
+# Subtest: rideWheel ON: every tier boards, rides and steps off the wheel: no scramble, no pond, across in about half a turn
+ok 152 - rideWheel ON: every tier boards, rides and steps off the wheel: no scramble, no pond, across in about half a turn
+  ---
+  duration_ms: 19712.481591
+  type: 'test'
+  ...
+# Subtest: PLANTED: rideWheel OFF, every tier scrambles bucket to bucket instead of riding (RED)
+ok 153 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket instead of riding (RED)
+  ---
+  duration_ms: 17916.52583
+  type: 'test'
+  ...
+# Subtest: stepOff ON, way +1 (2-6 adult Easy seed 39): it refuses the short hop off a way +1 bucket, then the shrine, no rescue
+ok 154 - stepOff ON, way +1 (2-6 adult Easy seed 39): it refuses the short hop off a way +1 bucket, then the shrine, no rescue
+  ---
+  duration_ms: 1076.571826
+  type: 'test'
+  ...
+# Subtest: stepOff PLANTED OFF, way +1 (2-6 adult Easy seed 39): the step-off off a way +1 bucket falls short, a rescue (RED)
+ok 155 - stepOff PLANTED OFF, way +1 (2-6 adult Easy seed 39): the step-off off a way +1 bucket falls short, a rescue (RED)
+  ---
+  duration_ms: 669.905729
+  type: 'test'
+  ...
+# Subtest: every beat the inspector names maps to its move letter
+ok 156 - every beat the inspector names maps to its move letter
+  ---
+  duration_ms: 1.16773
+  type: 'test'
+  ...
+# Subtest: dead walk: a 4 s stretch with no move is flagged, 2 s stretches are not
+ok 157 - dead walk: a 4 s stretch with no move is flagged, 2 s stretches are not
+  ---
+  duration_ms: 0.405101
+  type: 'test'
+  ...
+# Subtest: dead walk: a fight is the player busy, not walking (the lead's ruling (b), 2026-11-05: 1-5's teach boa, a 2 s fight, read as dead)
+ok 158 - dead walk: a fight is the player busy, not walking (the lead's ruling (b), 2026-11-05: 1-5's teach boa, a 2 s fight, read as dead)
+  ---
+  duration_ms: 0.202605
+  type: 'test'
+  ...
+# Subtest: dead walk: time climbing a trunk or on a rope is not walking (1-4: its climbs read as 3.7 s dead walks)
+ok 159 - dead walk: time climbing a trunk or on a rope is not walking (1-4: its climbs read as 3.7 s dead walks)
+  ---
+  duration_ms: 0.129465
+  type: 'test'
+  ...
+# Subtest: dead walk, in the real engine: a 1,500 px flat walk to the shrine reads as dead; gaps every 300 px do not
+ok 160 - dead walk, in the real engine: a 1,500 px flat walk to the shrine reads as dead; gaps every 300 px do not
+  ---
+  duration_ms: 305.98083
+  type: 'test'
+  ...
+# Subtest: repeats: a hop-hop-jump run back to back is flagged; a varied string is not
+ok 161 - repeats: a hop-hop-jump run back to back is flagged; a varied string is not
+  ---
+  duration_ms: 0.601453
+  type: 'test'
+  ...
+# Subtest: similarity: the same moves in a new stage read alike; different moves do not
+ok 162 - similarity: the same moves in a new stage read alike; different moves do not
+  ---
+  duration_ms: 0.349435
+  type: 'test'
+  ...
+# Subtest: similarity keeps the hop, the jump and the double jump apart (the lead, 2026-11-04: a thumb feels them differently)
+ok 163 - similarity keeps the hop, the jump and the double jump apart (the lead, 2026-11-04: a thumb feels them differently)
+  ---
+  duration_ms: 0.209759
+  type: 'test'
+  ...
+# Subtest: similarity reads each move with its way, up, down or flat (the lead's ruling (a), 2026-11-04: a snap twig dropped onto and a limb climbed up to are both B)
+ok 164 - similarity reads each move with its way, up, down or flat (the lead's ruling (a), 2026-11-04: a snap twig dropped onto and a limb climbed up to are both B)
+  ---
+  duration_ms: 1.289689
+  type: 'test'
+  ...
+# Subtest: pacing: a burst as the research defines it is tight (the lead's ruling 2026-11-05: Normal 8 actions within 14 s, Easy 3 within 8 s)
+ok 165 - pacing: a burst as the research defines it is tight (the lead's ruling 2026-11-05: Normal 8 actions within 14 s, Easy 3 within 8 s)
+  ---
+  duration_ms: 1.529492
+  type: 'test'
+  ...
+# Subtest: pacing: a dense 5 s is tight, an empty 5 s a rest, a slow start an intro; a flat stage is flagged as never tight
+ok 166 - pacing: a dense 5 s is tight, an empty 5 s a rest, a slow start an intro; a flat stage is flagged as never tight
+  ---
+  duration_ms: 0.467754
+  type: 'test'
+  ...
+# Subtest: branches: a run of today's 1.1 s branches is outrun by holding right; snap twigs (0.15 s) give way under him
+ok 167 - branches: a run of today's 1.1 s branches is outrun by holding right; snap twigs (0.15 s) give way under him
+  ---
+  duration_ms: 283.307658
+  type: 'test'
+  ...
+# Subtest: branches: a run holding right never gets across, with nothing giving way, is "not judged", never "bites" (1-6's label)
+ok 168 - branches: a run holding right never gets across, with nothing giving way, is "not judged", never "bites" (1-6's label)
+  ---
+  duration_ms: 121.130002
+  type: 'test'
+  ...
+# Subtest: eagle: a short stretch with a long calm is outrun by holding right; a long stretch with a short calm catches him
+ok 169 - eagle: a short stretch with a long calm is outrun by holding right; a long stretch with a short calm catches him
+  ---
+  duration_ms: 1171.067084
+  type: 'test'
+  ...
+# Subtest: eagle: a hit after the 2 s screech reads as warned; a 0.1 s screech (no half second of shadow before the sweep) does not
+ok 170 - eagle: a hit after the 2 s screech reads as warned; a 0.1 s screech (no half second of shadow before the sweep) does not
+  ---
+  duration_ms: 1009.273469
+  type: 'test'
+  ...
+# Subtest: chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+ok 171 - chase: on open ground holding right pulls away (outrun); a wall that stops him lets it catch him
+  ---
+  duration_ms: 180.628344
+  type: 'test'
+  ...
+# Subtest: camera: upright shows a narrow view (a ledge 700 px ahead is off screen) and sideways a wide one (it is on)
+ok 172 - camera: upright shows a narrow view (a ledge 700 px ahead is off screen) and sideways a wide one (it is on)
+  ---
+  duration_ms: 88.135113
+  type: 'test'
+  ...
+# Subtest: miss cost: a jump over open air costs a life; one over soft moss or ground below is a free retry
+ok 173 - miss cost: a jump over open air costs a life; one over soft moss or ground below is a free retry
+  ---
+  duration_ms: 114.980327
+  type: 'test'
+  ...
+# Subtest: enemy jobs: a snake where a jump lands is flagged; one in the middle of a long flat is not
+ok 174 - enemy jobs: a snake where a jump lands is flagged; one in the middle of a long flat is not
+  ---
+  duration_ms: 156.840066
+  type: 'test'
+  ...
+# Subtest: tempo: breaking branches are hurry, the eagle and waits are patience, a plain jump is neither
+ok 175 - tempo: breaking branches are hurry, the eagle and waits are patience, a plain jump is neither
+  ---
+  duration_ms: 0.298207
+  type: 'test'
+  ...
+# Subtest: hazards matter: a stage whose only hazard is outrun on every run scores 0 (1-5 read 5); one that bites on all scores 10
+ok 176 - hazards matter: a stage whose only hazard is outrun on every run scores 0 (1-5 read 5); one that bites on all scores 10
+  ---
+  duration_ms: 0.127384
+  type: 'test'
+  ...
+# Subtest: something new: an outrun breaking branch the way to the shrine passes under is not new (1-5 read 10); one it needs and that bites is
+ok 177 - something new: an outrun breaking branch the way to the shrine passes under is not new (1-5 read 10); one it needs and that bites is
+  ---
+  duration_ms: 0.193502
+  type: 'test'
+  ...
+# Subtest: looks the same: two stages built of the same pieces and art read alike whatever their moves; different art reads apart
+ok 178 - looks the same: two stages built of the same pieces and art read alike whatever their moves; different art reads apart
+  ---
+  duration_ms: 0.330993
+  type: 'test'
+  ...
+# Subtest: clumsy thumb: only jumps toward the shrine count against the floor (1-2's 0% jumps were hops back the way he came)
+ok 179 - clumsy thumb: only jumps toward the shrine count against the floor (1-2's 0% jumps were hops back the way he came)
+  ---
+  duration_ms: 0.148052
+  type: 'test'
+  ...
+# Subtest: looks the same: the chase's sections and crowns are keyed by the art the engine draws them with, not an empty style (1-8 read 0-4%)
+ok 180 - looks the same: the chase's sections and crowns are keyed by the art the engine draws them with, not an empty style (1-8 read 0-4%)
+  ---
+  duration_ms: 0.055073
+  type: 'test'
+  ...
+# Subtest: fun gate: a flag on more layouts than known, or a new one, fails as worse; fewer, or gone, fails until the entry is lowered; equal passes
+ok 181 - fun gate: a flag on more layouts than known, or a new one, fails as worse; fewer, or gone, fails until the entry is lowered; equal passes
+  ---
+  duration_ms: 0.219579
+  type: 'test'
+  ...
+# Subtest: fun gate, in the real engine: World 1 layout 1 judged against its own counts passes; one entry less, it fails
+ok 182 - fun gate, in the real engine: World 1 layout 1 judged against its own counts passes; one entry less, it fails
+  ---
+  duration_ms: 6635.744298
+  type: 'test'
+  ...
+# Subtest: moves alike: the same terrain with its petals moved reads as alike (the terrain route decides); new terrain reads as new
+ok 183 - moves alike: the same terrain with its petals moved reads as alike (the terrain route decides); new terrain reads as new
+  ---
+  duration_ms: 0.135164
+  type: 'test'
+  ...
+# Subtest: gated flags: a rebuilt stage (listed, or built on the beat) is held to the truer rules; one not yet rebuilt to the old rules
+ok 184 - gated flags: a rebuilt stage (listed, or built on the beat) is held to the truer rules; one not yet rebuilt to the old rules
+  ---
+  duration_ms: 0.155262
+  type: 'test'
+  ...
+# Subtest: truer beside: for a stage on the old rule, a move rule whose truer count differs is printed; rebuilt stages and other rules are not
+ok 185 - truer beside: for a stage on the old rule, a move rule whose truer count differs is printed; rebuilt stages and other rules are not
+  ---
+  duration_ms: 0.213262
+  type: 'test'
+  ...
+# Subtest: nothing bites: a fall of over 200 px bites; a missed hop back onto the ground he left does not; a long way out of a pit bites
+ok 186 - nothing bites: a fall of over 200 px bites; a missed hop back onto the ground he left does not; a long way out of a pit bites
+  ---
+  duration_ms: 0.093865
+  type: 'test'
+  ...
+# Subtest: tempo: a ride or a moving hop is patience only with a real wait (over 1 s); one always in reach is not patience
+ok 187 - tempo: a ride or a moving hop is patience only with a real wait (over 1 s); one always in reach is not patience
+  ---
+  duration_ms: 0.282142
+  type: 'test'
+  ...
+# Subtest: pacing: a dense finale may run tight for 15-20 s; the same burst mid-stage, or a 22 s finale, is flagged
+ok 188 - pacing: a dense finale may run tight for 15-20 s; the same burst mid-stage, or a 22 s finale, is flagged
+  ---
+  duration_ms: 0.153516
+  type: 'test'
+  ...
+# Subtest: pairs: both things in one move; a plain jump is not run+jump, a trunk climb is not vines, a crumbling floor is not slow
+ok 189 - pairs: both things in one move; a plain jump is not run+jump, a trunk climb is not vines, a crumbling floor is not slow
+  ---
+  duration_ms: 0.188571
+  type: 'test'
+  ...
+# Subtest: templates (§0c.2-3): twice in a row, over twice a stage, and a repeat with the same numbers are flagged; a changed repeat is not
+ok 190 - templates (§0c.2-3): twice in a row, over twice a stage, and a repeat with the same numbers are flagged; a changed repeat is not
+  ---
+  duration_ms: 0.337874
+  type: 'test'
+  ...
+# Subtest: tempo and map shape against the stage before: the same BPM and beat feel play alike; a climb is not a flat walk
+ok 191 - tempo and map shape against the stage before: the same BPM and beat feel play alike; a climb is not a flat walk
+  ---
+  duration_ms: 0.226093
+  type: 'test'
+  ...
+# Subtest: rests (STAGE-RULES §2 pacing, the lead 11-04): a pause of 1.0 s with no hard input is a rest on Normal wherever it falls; on Easy it takes 2.0 s
+ok 192 - rests (STAGE-RULES §2 pacing, the lead 11-04): a pause of 1.0 s with no hard input is a rest on Normal wherever it falls; on Easy it takes 2.0 s
+  ---
+  duration_ms: 0.25281
+  type: 'test'
+  ...
+# Subtest: repeat on a traced stage: the same four moves on the same notes the same way 4 times fail; the same letters on varied notes and heights pass
+ok 193 - repeat on a traced stage: the same four moves on the same notes the same way 4 times fail; the same letters on varied notes and heights pass
+  ---
+  duration_ms: 0.313567
+  type: 'test'
+  ...
+# Subtest: miss cost: a vine snake (G) bites a grab of its liana, a heart: a setback, never free
+ok 194 - miss cost: a vine snake (G) bites a grab of its liana, a heart: a setback, never free
+  ---
+  duration_ms: 103.977768
+  type: 'test'
+  ...
+# Subtest: route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+not ok 195 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+  ---
+  duration_ms: 109.616837
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/validate/validate.test.ts:539:1'
+  failureType: 'testCodeFailure'
+  error: 'down at x 150: through the branch or past the trunk, not off its open left end'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/validate/validate.test.ts:546:32)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: route: a jump down past ground in between lands on that ground first
+not ok 196 - route: a jump down past ground in between lands on that ground first
+  ---
+  duration_ms: 86.114898
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/validate/validate.test.ts:549:1'
+  failureType: 'testCodeFailure'
+  error: 'the middle ledge is on the way: walk 150,280->600,280 | jump 600,280->700,580 | walk 700,580->2200,580'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/validate/validate.test.ts:554:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+not ok 197 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+  ---
+  duration_ms: 74.541944
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/validate/validate.test.ts:557:1'
+  failureType: 'testCodeFailure'
+  error: 'down at x 700, inside the fall zone'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/validate/validate.test.ts:564:32)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+not ok 198 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+  ---
+  duration_ms: 74.551206
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/validate/validate.test.ts:570:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    a 160 px stretch that holds 0.25 s (0.56 s to run it) is a hop
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/validate/validate.test.ts:575:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..198
+# tests 198
+# suites 0
+# pass 194
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 415365.426208
+EXIT 1

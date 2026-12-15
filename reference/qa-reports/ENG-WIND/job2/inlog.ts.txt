@@ -1,0 +1,19 @@
+// ENG-WIND job 2 scratch: the kid bot on 4-2 Easy, headless, FakeInput vs the game's InputEngine (realInput): every frame at the fence door
+import './src/game/headlessDom.ts';
+import { firstTimer, FT_KID } from './tools/inspect/firsttimer.ts';
+import { RealPlay } from './src/game/realPlay.ts';
+let lastPad: any = {};
+const F = RealPlay.prototype.frame;
+RealPlay.prototype.frame = function (pad: any = {}) { lastPad = pad; return F.call(this, pad); };
+const mode = process.argv[2] ?? 'real', seed = Number(process.argv[3] ?? 1);
+const [X0, X1, Y0, Y1] = (process.env.BOX ?? '12500,13400,900,2300').split(',').map(Number);
+let falls = 0, glided = 0;
+const res = firstTimer('4-2', seed, { ...FT_KID, setting: 'easy' }, {
+  ...(mode === 'real' ? { realInput: true as const } : {}), cap: Number(process.env.CAP ?? 200),
+  onFrame: (sim: any, run: any) => {
+    const p = sim.p, e = sim.e, inp = e.input, g = e.glide;
+    if (p.x < X0 || p.x > X1 || p.y < Y0 || p.y > Y1) return;
+        console.log(`t ${run.t.toFixed(2)} x ${Math.round(p.x)} y ${Math.round(p.y)} g${+p.grounded} vy ${Math.round(p.vy)} | pad ${JSON.stringify(lastPad)} | jumpHeld ${+!!inp.state.jumpHeld} touchHold ${(inp.touchHold ?? 0).toFixed(3)} relWanted ${+!!inp.releaseWanted} | leaf on ${+!!g.on} fallT ${(g.fallT ?? 0).toFixed(2)} learned ${+run.learned.has('glide')}`);
+  },
+});
+console.log(`END ${mode} seed ${seed}: end ${res.end ?? ''} t ${res.t ?? ''} lives ${JSON.stringify((res as any).livesLost ?? (res as any).lost ?? '')}`);

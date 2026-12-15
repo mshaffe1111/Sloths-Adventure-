@@ -28,7 +28,7 @@
  * loseLife and damagePlayer (the harness stubs them), and sizes the view to a phone held sideways (844 x 390).
  */
 import { FRIENDS } from '../../src/game/friends.ts';
-import { DT, RealPlay, levelConfig, type Pad } from '../../src/game/realPlay.ts';
+import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
 import { glanceView, glancing, hurt, reachBox, sparedPass, tellOf, touches } from '../../src/game/predators/core.ts';
 import type { PredatorDef, PredatorState } from '../../src/game/predators/types.ts';
 import { LEAD, leashOf, type Led, type LeadRow } from '../../src/game/lead.ts';
@@ -4141,7 +4141,7 @@ export class FirstTimerRun {
         const h2 = flickHold(this.r, who, j.needs || j.bounced ? (who.readHold ?? 0) : 0);
         j.hold = age + (j.hold2 !== undefined && !j.bounced ? j.hold2 : h2);
       }
-      if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep())) out.jump = true;
+      if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep())) out.jump = this.leafWant = true;
       return out;
     }
 
@@ -4284,7 +4284,7 @@ export class FirstTimerRun {
       const out = this.overSmall(fdir) ? {} : side(fdir);
       if (e.nearTreeVine && up) out.up = true;
       // (a late press still to come, lateArmed: his thumb is off the glass until it, or the press is no press and the jump is lost)
-      if (this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = true;
+      if (this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = this.leafWant = true;
       return out;
     }
 
@@ -7922,10 +7922,11 @@ export class FirstTimerRun {
 
   private pad(): Pad {
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
-    if (this.fuseWaiting) return {};
+    if (this.fuseWaiting) return this.thumbOn({});
     const hum = HUM_SKILL.keepBeat ? this.humHold() : null;
     this.humWaiting = !!hum;
-    if (hum) return hum;
+    if (hum) return this.thumbOn(hum);
+    this.leafWant = false;
     this.figTap = false;
     this.rollHeld = false;
     this.steady = false;
@@ -7938,7 +7939,28 @@ export class FirstTimerRun {
     this.glowSteer(out);
     this.liftHold(out);
     this.wasOnTrunk = !!this.sim.p.climbing;
+    // (the leaf as a thumb opens it, "Flick up, keep your thumb on the glass": Jump held only begins with a flick (realPlay.ts jumpHold, the
+    //  touch layer's rule on both drivers), so a leaf hold his thumb is not already keeping from a press starts with his press: off a lip
+    //  he walked off, or in the air after letting go, a flick (his air jump if he has one, as on the glass) and then the hold. ENG-WIND j2)
+    // (only over a real drop (overDeep): no thumb flicks for a leaf over a floor he is about to land on, and a flick just off a vine or a
+    //  ledge is spent as his jump. Mid-hop, with his own second flick still to come, the leaf's flick IS that second flick (on the glass a
+    //  hold before it opens nothing): it comes now and is not pressed again. 4-2's four new rescues, ENG-WIND j2 day: flicks spent there)
+    // (inside a lift (a spray or warm air), whatever the depth: the leaf is how it carries him up, and a lift can stand over a shallow
+    //  basin: 4-2's way-back spray door, 60 over its basin, every bot rescued there, ENG-WIND job 3)
+    if (this.leafWant && out.jump && !out.press && !this.jumpOn && (this.overDeep() || this.inLift())) {
+      out.press = true;
+      if (this.jump && this.jump.kind === 'double' && !this.jump.pressed2) this.jump.pressed2 = true;
+    }
     if (out.press) this.lastPress = this.t;
+    return this.thumbOn(out);
+  }
+
+  /** he wants the leaf this frame (LEAF_HOLD, liftHold): its hold starts with a press if his thumb is not keeping Jump already */
+  private leafWant = false;
+  /** his thumb keeps Jump held (realPlay.ts jumpHold over his pads) */
+  private jumpOn = false;
+  private thumbOn(out: Pad): Pad {
+    this.jumpOn = jumpHold(this.jumpOn, out);
     return out;
   }
 
@@ -8012,12 +8034,18 @@ export class FirstTimerRun {
     return !!(this.e as unknown as { glide?: { on?: boolean } }).glide?.on;
   }
 
+  /** he is inside a lift now (World 4's spray and mist updrafts, w4Play.ts inUpdraft), as liftHold reads it */
+  private inLift(): boolean {
+    const p = this.sim.p;
+    const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
+    return !!w4?.inUpdraft?.(p.x, p.y - 32);
+  }
+
   private liftHold(out: Pad): void {
     const p = this.sim.p;
     const e = this.e as unknown as { skills?: { has: (k: string) => boolean } };
-    const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
-    if (!this.learned.has('glide') || !e.skills?.has('glide') || p.grounded || p.climbing || !w4?.inUpdraft?.(p.x, p.y - 32)) return;
-    out.jump = true;
+    if (!this.learned.has('glide') || !e.skills?.has('glide') || p.grounded || p.climbing || !this.inLift()) return;
+    out.jump = this.leafWant = true;
     // (still rising: whatever floor his steer makes for is still over him; let the lift carry him clear of it first)
     if (p.vy < -LIFT_STEADY && (out.left || out.right)) {
       const dir = out.right ? 1 : -1;
@@ -8441,7 +8469,7 @@ export class FirstTimerRun {
         if (this.fallBacks >= this.tries3 && this.prog.best <= top) {
           this.fallBacks = 0;
           const at = this.prog.pts[top];
-          this.stuck.push({ x: Math.round(at.x), y: Math.round(at.y), t: +t.toFixed(1), dur: 0, what: `fell back down from here ${this.tries3} times${process.env.FT_BROKEN ? ' broken:' + this.sim.platforms.filter((q) => q.broken).map((q) => `${Math.round(q.x)},${Math.round(q.y)}`).join(' ') : ''}`, step: null, dip: null, puzzle: false, rescued: true });
+          this.stuck.push({ x: Math.round(at.x), y: Math.round(at.y), t: +t.toFixed(1), dur: 0, what: `fell back down from here ${this.tries3} times${typeof process !== 'undefined' && process.env.FT_BROKEN ? ' broken:' + this.sim.platforms.filter((q) => q.broken).map((q) => `${Math.round(q.x)},${Math.round(q.y)}`).join(' ') : ''}`, step: null, dip: null, puzzle: false, rescued: true });
           this.prog.hi = Math.max(this.prog.hi, top);
           if (!this.rescue()) this.end = 'stranded';
         }

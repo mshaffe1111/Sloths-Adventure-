@@ -1,0 +1,16 @@
+=== shard 1
+# unit shard 1/12 on b3bd26dec, started 11:23 AM
+# tests 492
+# pass 489
+# fail 2
+# cancelled 0
+# EXIT 1 11:35 AM
+not ok 83 - played: every bot reaches the shrine on its own feet, both settings, no rescue, none under the 2-minute floor
+not ok 448 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+=== shard 7
+# unit shard 7/12 on b3bd26dec, started 11:23 AM
+# tests 432
+# pass 432
+# fail 0
+# cancelled 0
+# EXIT 0 11:42 AM

@@ -1,0 +1,20 @@
+// ENG-WIND job 2 scratch: castBots' run (castRun's own call) with a count of the frames his leaf is open; one JSON line a run
+//   npx tsx leafscan.ts <stage,stage...> <bots> <seeds a-b> [settings both]
+import './src/game/headlessDom.ts';
+import { firstTimer } from './tools/inspect/firsttimer.ts';
+import { CAST_BOTS } from './tools/inspect/castBots.ts';
+const [stagesA, botsA, seedsA, setA = 'both'] = process.argv.slice(2);
+const [s0, s1] = seedsA.split('-').map(Number);
+for (const stage of stagesA.split(',')) for (const bot of botsA.split(',')) for (const setting of (setA === 'both' ? ['normal', 'easy'] : [setA]) as Array<'normal' | 'easy'>) {
+  const who = CAST_BOTS[bot]?.[setting];
+  if (!who) continue;
+  for (let seed = s0; seed <= (s1 ?? s0); seed++) {
+    let leaf = 0;
+    const t0 = Date.now();
+    try {
+      const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, onFrame: (sim: any) => { if (sim.e.glide?.on) leaf++; } });
+      const goalFull = !r.goal || r.goal.got >= r.goal.need;
+      console.log(JSON.stringify({ stage, bot, setting, seed, leaf, pass: r.end === 'shrine' && goalFull && r.rescues === 0, end: r.end, time: Math.round(r.time), lives: r.harms.filter((h: any) => h.kind === 'life').length, rescues: r.rescues, wall: Date.now() - t0 }));
+    } catch (e) { console.log(JSON.stringify({ stage, bot, setting, seed, error: String(e).slice(0, 100) })); }
+  }
+}

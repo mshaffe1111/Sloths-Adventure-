@@ -1,0 +1,7 @@
+job 2b halo: featherArt.test.ts GREEN, final halo (255,226,160; 0.45 -> 0.36 at 0.6 -> 0) (working tree over bcad6bcd6) Tue Dec 15 00:20:25 UTC 2026
+ok 1 - the feather is drawn from its painting, 64 x 16, turned both ways as it drifts and still on the far ledge (never the boss dart)
+ok 2 - a soft warm halo is drawn UNDER the feather, 1.6 x its box, turned with it, baked once: cream, alpha 0.45 at most, no hard edge (the lead 12-14)
+# tests 2
+# pass 2
+# fail 0
+EXIT 0

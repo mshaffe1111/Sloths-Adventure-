@@ -1,0 +1,7 @@
+head 854ce2464: plant (a) on 4-4's own headwind lane, the reads (a print-only copy of windLane.test.ts test 6, not committed)
+# 4-4 seed 1 lane 4165-4800 dir -1 force 140: gap 140 (35->99999) hops W 9 E 10 travel EAST; errors ["wind zone at x=4165: a headwind of 140 makes the 140px gap too far even for a double jump"]
+# 4-4 seed 38 lane 4455-5106 dir -1 force 140: gap 140 (29->99999) hops W 9 E 10 travel EAST; errors ["wind zone at x=4455: a headwind of 140 makes the 140px gap too far even for a double jump"]
+# 4-4 seed 75 lane 4165-4803 dir -1 force 140: gap 140 (35->99999) hops W 9 E 10 travel EAST; errors ["wind zone at x=4165: a headwind of 140 makes the 140px gap too far even for a double jump"]
+# pass 1
+# fail 0
+EXIT 0

@@ -21,9 +21,9 @@ const RUN = 285;
 /** a wide ledge, the kind at the foot of a column of the mist (protoStage.ts MIST_FOOT) */
 const MIST_WIDE = 500;
 
-test('4-6 is hand-built, and is judged without the leaf (4-7 is the first stage that needs it)', () => {
+test('4-6 is hand-built, and comes after the leaf is taught (4-2 First Glide is the first stage that needs it, DIRECT-42)', () => {
   assert.equal(HAND_STAGES['4-6'], '4-6');
-  assert.equal(skillGuaranteedAt('glide', 36), false);
+  assert.equal(skillGuaranteedAt('glide', 36), true);
 });
 
 test('4-6: every roll can be finished, has one exit, and takes a quick climber its four minutes', () => {

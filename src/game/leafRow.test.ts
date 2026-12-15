@@ -2,7 +2,8 @@
  * THE LEAF IN A HAND-MADE LEVEL (ENG-42A P2; direct/leafHarness.ts, 4-85): leaf gaps over soft moss hollows, laid by a direct level from the
  * rows it already has (floors, a hollow's floor, a climb), on both settings:
  *   - the level check passes it where a stage may need the leaf (the toy's place, mini 9: skills.ts skillGuaranteedAt), and FAILS it
- *     where a stage may not (mini 6: before 4-7): the wider gaps need the leaf;
+ *     where a stage may not (mini 1, 4-1: before 4-2, where the leaf is first required since DIRECT-42): the wider
+ *     gaps need the leaf;
  *   - the first gap a double jump crosses (the step-off), the second only the leaf, the third a double jump and the leaf, each far side
  *     lower, on Easy narrower but still the leaf's;
  *   - every hollow is soft: its floor under the gap, deep under the far side (no jump out forward), with a climb back up its near wall.
@@ -22,7 +23,7 @@ for (const s of ['normal', 'easy'] as const) {
     setDifficulty(s);
     const cfg = threadFixtureLevel(LEAF_TOY);
     assert.deepEqual(validateStage(layDirect(cfg, leafToyLayout(s), s)).errors, []);
-    const without = validateStage(layDirect({ ...cfg, miniIndex: 6 }, leafToyLayout(s), s));
+    const without = validateStage(layDirect({ ...cfg, miniIndex: 1 }, leafToyLayout(s), s));
     assert.ok(without.errors.some((e) => /exit platform .* not reachable/.test(e)), `${s}: without the leaf the exit is out of reach: ${JSON.stringify(without.errors)}`);
     setDifficulty('normal');
   });

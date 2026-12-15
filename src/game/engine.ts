@@ -131,7 +131,7 @@ import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFo
 import { drawGlowSky } from './glowSkyArt.ts';
 import { glowView } from './glow.ts';
 import { zoneState } from './zones.ts';
-import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
+import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing, ZONE_BODY_UP } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
 import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
@@ -148,7 +148,7 @@ import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
-import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -182,7 +182,7 @@ import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -2247,6 +2247,14 @@ export class GameEngine {
       const cf = this.camFrame as Box | null;
       if (sb) this.camFrame = cf ? { x0: Math.min(cf.x0, sb.x0), x1: Math.max(cf.x1, sb.x1), y0: Math.min(cf.y0, sb.y0), y1: Math.max(cf.y1, sb.y1) } : sb;
     }
+    // (upright, at rest on an edge with a landing across that the narrow view cannot hold beside him: him and the landing's near part
+    //  framed, the view widening for it as a piece's frame does, eased, capped at GIANT_FRAME.max; ENG-CAM39 job 17, cameraFollow.ts
+    //  REST_LAND, restFrame. Sideways the view already holds it)
+    if (this.camLandRest && this.camLand && this.viewCssH > this.viewCssW && this.player.grounded) {
+      const rb = restFrame(this.player.x, this.player.y, this.player.facing, this.camLand);
+      const cf = this.camFrame as Box | null;
+      this.camFrame = cf ? { x0: Math.min(cf.x0, rb.x0), x1: Math.max(cf.x1, rb.x1), y0: Math.min(cf.y0, rb.y0), y1: Math.max(cf.y1, rb.y1) } : rb;
+    }
     for (const plat of this.platforms) {
       if (plat.type !== 'moving' || plat.broken || plat.ride || plat.pad || plat.wheel) continue;
       if (plat.lift) {
@@ -2345,7 +2353,7 @@ export class GameEngine {
     // --- Spore clouds and wind gusts (Worlds 3 and 4, see zones.ts) ---
     const zones = this.currentStage.zones;
     if (zones?.length) {
-      const bodyY = p.y - 30;
+      const bodyY = p.y - ZONE_BODY_UP;
       const level = drowsyLevel(zoneEffect(zones, 'spore', p.x, bodyY, this.gameTime).strength);
       if (level > 0 && this.drowsy <= 0) {
         this.zoneHinted.sleepy = true;
@@ -7599,6 +7607,10 @@ export class GameEngine {
         landX = v.x - this.camera.targetX;
         landY = v.y - this.camera.targetY;
       }
+    } else {
+      // (no landing look here: no at-rest frame either, and the dwell starts again when it is back)
+      this.camLandRest = false;
+      this.camStill = 0;
     }
     // (the shift that shows the landing eases in and out, never all at once: a turn on a stone between two gaps, or a turn on a swing,
     // swapped the landing from one side to the other and the view jumped 130-200 px in a frame, QA 2026-10-28 `camjump`; a landing
@@ -7754,6 +7766,11 @@ export class GameEngine {
   private abyssLip = NaN;
   private camLedge: Platform | null = null;
   private camLand: Box | null = null;
+  /** the landing shown is the at-rest one (REST_LAND): upright, him and its near part are framed (restFrame) */
+  private camLandRest = false;
+  /** how long he has stood still on `camStillOn` (s): the at-rest look waits REST_LAND.dwell */
+  private camStill = 0;
+  private camStillOn = -1;
   private camLandKeep = 0;
   /**
    * The landing the view should show as well as him. A stage that runs along a set path (4-7 down the cliff: w4.route) shows the next
@@ -7762,6 +7779,8 @@ export class GameEngine {
    */
   private landingToShow(dt: number): Box | null {
     const p = this.player;
+    // (set again below only where the at-rest landing is the one shown)
+    this.camLandRest = false;
     if (p.grounded && this.standingOnId >= 0) {
       if (this.camLedge?.id !== this.standingOnId) this.camLedge = this.platforms.find((q) => q.id === this.standingOnId) ?? null;
     }
@@ -7773,9 +7792,11 @@ export class GameEngine {
       // (upright, the WHOLE perch, so the swing camera widens and leads to show where it ends: cameraFollow.ts SWING_CAM)
       this.camLand = landingAhead(sv.x, this.camFacing, hang, this.platforms, this.vines.filter((v) => v !== sv), this.viewCssH > this.viewCssW);
       this.camLandKeep = 1.2;
+      this.camStill = 0;
       return this.camLand;
     }
     if (p.climbing || p.hanging) {
+      this.camStill = 0;
       this.camLand = null;
       return null;
     }
@@ -7785,6 +7806,7 @@ export class GameEngine {
     const mcRoute = this.mc?.route;
     const route = this.proto?.w4?.route ?? (mcRoute && ledge && mcRoute.indexOf(ledge.id) >= 0 && mcRoute.indexOf(ledge.id) + 1 < mcRoute.length ? mcRoute : undefined);
     if (route && ledge) {
+      this.camStill = 0;
       const i = route.indexOf(ledge.id);
       const next = i >= 0 && i + 1 < route.length ? this.platforms.find((q) => q.id === route[i + 1]) : undefined;
       if (!next) return null;
@@ -7803,9 +7825,19 @@ export class GameEngine {
       return landingBox(x, next.y, Math.sign(next.x + next.width / 2 - p.x) || p.facing);
     }
     if (p.grounded && ledge && Math.abs(p.y - ledge.y) < 4) {
-      this.camLand = landingAhead(p.x, p.facing, ledge, this.platforms, this.vines);
+      // (at rest on the edge, the near part of the landing and the air over it: cameraFollow.ts REST_LAND; not on a tower stage, whose
+      //  view is its climb's, towerLead.
+      //  It waits REST_LAND.dwell of standing still on this ledge, so a short stop at the edge between hops moves nothing)
+      const still = Math.abs(p.vx) < REST_LAND.still;
+      this.camStill = still && this.camStillOn === ledge.id ? this.camStill + dt : still ? dt : 0;
+      this.camStillOn = ledge.id;
+      const rest = this.camStill >= REST_LAND.dwell && !(this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower;
+      this.camLand = landingAhead(p.x, p.facing, ledge, this.platforms, this.vines, false, rest);
+      this.camLandRest = rest && !!this.camLand;
       this.camLandKeep = 1.2;
     } else if (!p.grounded) {
+      this.camLandRest = false;
+      this.camStill = 0;
       this.camLandKeep -= dt;
       if (this.camLandKeep <= 0) this.camLand = null;
     }
@@ -8186,13 +8218,17 @@ export class GameEngine {
     //  never covers the roof: cameraFollow.ts shelterRoof, the roof of the shelter the sideways view frames; ENG-CAM39 job 12b)
     const rockDrops = this.proto?.w4?.rocks;
     const shelter = rockDrops?.length ? shelterRoof(this.platforms, rockDrops, this.player.x, this.shelterFeetY ?? this.player.y, this.camera.viewportWidth) : null;
-    if (shelter) {
-      const keep = this.guideKeep;
-      keep.length = 0;
+    // (and what a piece shows that the stage is about right now, 4-2's feather while it drifts: pieces/featherPiece.ts guideWants; job 15)
+    const keep = this.guideKeep;
+    keep.length = 0;
+    if (this.pieces.length) piecesGuideWants(this.pieces, keep);
+    if (shelter || keep.length) {
       for (const b of wantsOut) keep.push(b);
-      keep.push(shelter);
+      if (shelter) keep.push(shelter);
       out.wants = keep;
     } else out.wants = wantsOut;
+    // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
+    out.storyPanel = !!this.panelHold;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;

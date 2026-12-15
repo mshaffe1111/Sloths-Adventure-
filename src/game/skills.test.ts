@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { missionOf, skillsFrom, skillGuaranteedAt, newlyLearned, SKILLS } from './skills.ts';
+import { lastStageBefore, missionOf, skillsFrom, skillGuaranteedAt, newlyLearned, SKILLS } from './skills.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateAsJudged, validateStage } from './levelCheck.ts';
@@ -63,10 +63,20 @@ test('the validator refuses a required rope in a stage entered before the skill 
   assert.ok(res.errors.some((e) => /rope #999/.test(e)), res.errors.join('; '));
 });
 
-test('Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-7 (The Long Drop)', () => {
+test('Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-2 (First Glide, DIRECT-42; it was 4-7 The Long Drop)', () => {
   assert.ok(skillsFrom((id) => id === '4-1').has('glide'));
   assert.ok(!skillsFrom((id) => id === '1-5' || id === '3-10').has('glide'));
   assert.equal(newlyLearned('4-1', new Set(['shimmy'])).map((s) => s.id).join(), 'glide');
-  assert.equal(skillGuaranteedAt('glide', 36), false);
-  assert.equal(skillGuaranteedAt('glide', 37), true);
+  assert.equal(skillGuaranteedAt('glide', 31), false);
+  assert.equal(skillGuaranteedAt('glide', 32), true);
+});
+
+test('lastStageBefore: the last stage before each skill may be required, moving with its requiredFromStage (no stage of its own)', () => {
+  for (const s of SKILLS) {
+    const at = lastStageBefore(s.id);
+    const m = (at.worldIndex - 1) * 10 + at.miniIndex;
+    assert.equal(m, missionOf(s.requiredFromStage) - 1, `${s.id}: the stage before ${s.requiredFromStage}`);
+    assert.ok(!skillGuaranteedAt(s.id, m) && skillGuaranteedAt(s.id, m + 1), `${s.id}: not yet needed there, needed the stage after`);
+    assert.ok(at.miniIndex >= 1 && at.miniIndex <= 10, `${s.id}: a real place in its world`);
+  }
 });

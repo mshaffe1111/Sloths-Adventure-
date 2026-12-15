@@ -1,0 +1,6 @@
+head: working tree of M1 (merge-tree 23518a420 + 2 resolutions) on a8cc5b746
+
+real	0m6.392s
+user	0m17.101s
+sys	0m3.543s
+EXIT 0

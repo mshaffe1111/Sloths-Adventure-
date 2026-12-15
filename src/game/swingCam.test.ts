@@ -8,7 +8,7 @@
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { AHEAD, landingAhead, perchBox, showBoth, SWING_CAM, SWING_SEEN, swingHeroBox, swingWideEase, swingWideTarget, type Box } from './cameraFollow.ts';
+import { AHEAD, landingAhead, perchBox, restFrame, showBoth, SWING_CAM, SWING_SEEN, swingHeroBox, swingWideEase, swingWideTarget, type Box } from './cameraFollow.ts';
 import { VINE_FRAMES, VINE_BODY_PX } from './heroVineData.ts';
 import { VINE_HANG, vinePose, vineTrail } from './heroVine.ts';
 import { LETGO_FLIGHTS, pressWindow, setTimedSwing, type AirBody } from './physics.ts';
@@ -168,10 +168,25 @@ test('the real engine, upright: swinging toward a FAR perch, the view eases out 
     assert.equal(bodyOut, '', `${w}x${h}: his drawn swing pose went out at the back edge`);
     assert.equal(sweetMissed, '', `${w}x${h}: the whole perch was out of view where SWING_SEEN says he sees it (${sweetMissed})`);
     assert.ok(sweetSeen >= 20, `${w}x${h}: only ${sweetSeen} seeing frames (the test proves nothing)`);
-    // down on the perch: back in to the usual view (95% in a second, settled within two)
+    // down on the perch: the SWING's widening is gone (95% in a second, settled within two). Facing ledge 3, 560 px across, the view
+    // then reads the at-rest frame instead (ENG-CAM39 job 17, REST_LAND: at rest on a gap's edge he sees where he will land), so the
+    // zoom at 2 s is exactly the usual one opened only by restFrame's ask, never by the swing's
+    const view = e as unknown as { swingWide: number; frameWide: number; camFrame: Box | null; camLand: Box | null; camLandRest: boolean };
     r.stand(1300 + 470, FLOOR);
     for (let i = 0; i < 60; i++) r.frame();
-    assert.ok(Math.abs(e.zoom - usual) < 1e-6, `${w}x${h}: still widened after landing (zoom ${e.zoom.toFixed(3)})`);
+    assert.equal(view.swingWide, 1, `${w}x${h}: the swing's widening is still on after landing (${view.swingWide.toFixed(3)})`);
+    assert.ok(view.camLandRest && view.camLand, `${w}x${h}: at rest facing ledge 3 the at-rest look is on`);
+    assert.deepEqual(view.camFrame, restFrame(r.p.x, r.p.y, r.p.facing, view.camLand!), `${w}x${h}: the frame is restFrame's, him and the landing's near part`);
+    assert.ok(Math.abs(e.zoom - usual / view.frameWide) < 1e-6, `${w}x${h}: zoom ${e.zoom.toFixed(3)}, not the usual ${usual.toFixed(3)} opened only by the frame (${view.frameWide.toFixed(3)})`);
+    // down where nothing is in reach (the middle of ledge 3, past AHEAD.near from either end; facing back from the perch, the bough
+    // he swung from is 620 px across, in reach too): back in to the usual view exactly, as before job 17
+    const again = setup(w, h, [ledge(1, 0, 1100), perch, ledge(3, 2400, 2000)], [vine]);
+    again.r.swing(vine as Vine, { angle: -0.4, omega: 0.5, len: 400 });
+    for (let i = 0; i < 240; i++) again.r.frame({ right: true });
+    assert.ok(again.e.zoom < usual / 1.29, `${w}x${h}: the second swing eased out too`);
+    again.r.stand(3400, FLOOR);
+    for (let i = 0; i < 60; i++) again.r.frame();
+    assert.ok(Math.abs(again.e.zoom - usual) < 1e-6, `${w}x${h}: still widened after landing (zoom ${again.e.zoom.toFixed(3)})`);
   }
 });
 

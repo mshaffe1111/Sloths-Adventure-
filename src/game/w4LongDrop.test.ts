@@ -27,8 +27,8 @@ test('4-7: every roll can be finished on the leaf, and cannot be without it', ()
     const res = validateStage(st);
     assert.ok(res.ok, `seed ${s}: ${res.errors.join('; ')}`);
     assert.equal(st.collectibles.filter((c) => c.type === 'exit_totem').length, 1);
-    // judged as a stage before the leaf can be counted on (4-6), it must fail: the leaf is needed here
-    const without = validateStage({ ...st, config: { ...st.config, miniIndex: 6 } });
+    // judged as a stage before the leaf can be counted on (4-1: required from 4-2, DIRECT-42), it must fail: the leaf is needed here
+    const without = validateStage({ ...st, config: { ...st.config, miniIndex: 1 } });
     assert.equal(without.ok, false, `seed ${s}: 4-7 can be finished without the leaf`);
     assert.ok(st.meta!.timing!.layoutSeconds >= stageSeconds('4-7'), `seed ${s}: ${Math.round(st.meta!.timing!.layoutSeconds)} s`);
     assert.ok(st.meta!.timing!.layoutSeconds <= stageSeconds('4-7') + 30, `seed ${s}: ${Math.round(st.meta!.timing!.layoutSeconds)} s is far over`);

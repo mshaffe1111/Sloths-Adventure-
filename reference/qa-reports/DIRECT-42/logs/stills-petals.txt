@@ -1,0 +1,22 @@
+# petal stills at c2d093878, started 11:55 AM
+BUILT upright {"stage":"4-2","easy":false,"roots":0,"animals":0,"width":15840}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p1-low-2050-upright.jpg {"x":2100,"y":1980,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p2-low-3300-upright.jpg {"x":3350,"y":1980,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p3-low-lane-7000-upright.jpg {"x":7000,"y":2100,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p4-back-13400-upright.jpg {"x":13450,"y":1900,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p5-back-9100-upright.jpg {"x":9150,"y":1920,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p6-back-3100-upright.jpg {"x":3150,"y":1740,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p7-top-3900-upright.jpg {"x":3950,"y":620,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p8-top-8250-upright.jpg {"x":8300,"y":580,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p9-top-tailwind-14200-upright.jpg {"x":14150,"y":540,"panel":false}
+BUILT sideways {"stage":"4-2","easy":false,"roots":0,"animals":0,"width":15840}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p1-low-2050-sideways.jpg {"x":2100,"y":1980,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p2-low-3300-sideways.jpg {"x":3350,"y":1980,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p3-low-lane-7000-sideways.jpg {"x":7000,"y":2100,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p4-back-13400-sideways.jpg {"x":13450,"y":1900,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p5-back-9100-sideways.jpg {"x":9150,"y":1920,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p6-back-3100-sideways.jpg {"x":3150,"y":1740,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p7-top-3900-sideways.jpg {"x":3950,"y":620,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p8-top-8250-sideways.jpg {"x":8300,"y":580,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-petals/4-2-normal-p9-top-tailwind-14200-sideways.jpg {"x":14150,"y":540,"panel":false}
+# EXIT 0 11:57 AM

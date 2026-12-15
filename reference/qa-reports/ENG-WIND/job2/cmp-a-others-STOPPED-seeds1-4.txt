@@ -1,0 +1,15 @@
+A-ONLY f2c08d442+jumpHold: seeds 1-4 all bots both: 4-3,4-4,4-5,6-3,6-4,6-5,6-6,6-7,6-8,6-9,7-1,7-2,8-7,8-8,8-9,9-1,9-2,9-3,9-4
+{"stage":"4-3","bot":"kid","setting":"normal","seed":1,"leaf":0,"pass":false,"end":"shrine","time":799,"lives":0,"rescues":25,"wall":7453}
+{"stage":"4-3","bot":"kid","setting":"normal","seed":2,"leaf":1,"pass":false,"end":"shrine","time":775,"lives":0,"rescues":26,"wall":4936}
+{"stage":"4-3","bot":"kid","setting":"normal","seed":3,"leaf":0,"pass":false,"end":"shrine","time":791,"lives":0,"rescues":26,"wall":4090}
+{"stage":"4-3","bot":"kid","setting":"normal","seed":4,"leaf":6,"pass":false,"end":"shrine","time":762,"lives":0,"rescues":25,"wall":5245}
+{"stage":"4-3","bot":"kid","setting":"easy","seed":1,"leaf":0,"pass":false,"end":"shrine","time":734,"lives":0,"rescues":25,"wall":5758}
+{"stage":"4-3","bot":"kid","setting":"easy","seed":2,"leaf":1,"pass":false,"end":"shrine","time":755,"lives":0,"rescues":25,"wall":4483}
+{"stage":"4-3","bot":"kid","setting":"easy","seed":3,"leaf":4,"pass":false,"end":"shrine","time":791,"lives":0,"rescues":26,"wall":3995}
+{"stage":"4-3","bot":"kid","setting":"easy","seed":4,"leaf":14,"pass":false,"end":"shrine","time":752,"lives":0,"rescues":25,"wall":4101}
+{"stage":"4-3","bot":"adult","setting":"normal","seed":1,"leaf":13,"pass":false,"end":"shrine","time":846,"lives":0,"rescues":27,"wall":3857}
+{"stage":"4-3","bot":"adult","setting":"normal","seed":2,"leaf":3,"pass":false,"end":"shrine","time":792,"lives":0,"rescues":26,"wall":4073}
+{"stage":"4-3","bot":"adult","setting":"normal","seed":3,"leaf":6,"pass":false,"end":"shrine","time":762,"lives":0,"rescues":25,"wall":3750}
+{"stage":"4-3","bot":"adult","setting":"normal","seed":4,"leaf":0,"pass":false,"end":"shrine","time":790,"lives":0,"rescues":26,"wall":4815}
+{"stage":"4-3","bot":"adult","setting":"easy","seed":1,"leaf":4,"pass":false,"end":"shrine","time":808,"lives":0,"rescues":26,"wall":4902}
+{"stage":"4-3","bot":"adult","setting":"easy","seed":2,"leaf":3,"pass":false,"end":"shrine","time":764,"lives":0,"rescues":25,"wall":4080}

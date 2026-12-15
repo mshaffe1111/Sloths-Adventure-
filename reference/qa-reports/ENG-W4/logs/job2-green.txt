@@ -1,0 +1,6 @@
+job 2 featherArt.test.ts GREEN on the painting (working tree over 83434b764) Tue Dec 15 00:14:31 UTC 2026
+ok 1 - the feather is drawn from its painting, 64 x 16, turned both ways as it drifts and still on the far ledge (never the boss dart)
+# tests 1
+# pass 1
+# fail 0
+EXIT 0

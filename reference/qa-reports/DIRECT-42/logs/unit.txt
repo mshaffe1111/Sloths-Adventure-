@@ -1,0 +1,93 @@
+=== shard 1
+# unit shard 1/12 on 4f268c084, started 11:58 AM
+# tests 493
+# pass 491
+# fail 1
+# cancelled 0
+# EXIT 1 12:11 PM
+not ok 449 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+=== shard 7
+# unit shard 7/12 on 4f268c084, started 11:58 AM
+# tests 432
+# pass 432
+# fail 0
+# cancelled 0
+# EXIT 0 12:17 PM
+=== shard 8
+# unit shard 8/12 on 4f268c084, started 12:17 PM
+# tests 522
+# pass 521
+# fail 1
+# cancelled 0
+# EXIT 1 12:33 PM
+not ok 340 - 5-M's trails: the high way is the only way on: no section's floor gets her through, and no section with a trunk can be done without it
+=== shard 2
+# unit shard 2/12 on 4f268c084, started 12:11 PM
+# tests 416
+# pass 416
+# fail 0
+# cancelled 0
+# EXIT 0 12:43 PM
+=== shard 3
+# unit shard 3/12 on 4f268c084, started 12:43 PM
+# tests 479
+# pass 479
+# fail 0
+# cancelled 0
+# EXIT 0 12:50 PM
+=== shard 9
+# unit shard 9/12 on 4f268c084, started 12:33 PM
+# tests 436
+# pass 436
+# fail 0
+# cancelled 0
+# EXIT 0 12:51 PM
+=== shard 10
+# unit shard 10/12 on 4f268c084, started 12:51 PM
+# tests 534
+# pass 532
+# fail 1
+# cancelled 0
+# EXIT 1 12:57 PM
+not ok 283 - R-165.312: raw seed 1 keeps the roost boa on its roost (flag placer) # TODO R-165.312: the flag placer, an engine job after release 1
+not ok 393 - Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-7 (The Long Drop)
+=== shard 11
+# unit shard 11/12 on 4f268c084, started 12:57 PM
+# tests 464
+# pass 464
+# fail 0
+# cancelled 0
+# EXIT 0 1:06 PM
+=== shard 4
+# unit shard 4/12 on 4f268c084, started 12:50 PM
+# tests 488
+# pass 488
+# fail 0
+# cancelled 0
+# EXIT 0 1:20 PM
+=== shard 5
+# unit shard 5/12 on 4f268c084, started 1:20 PM
+# tests 471
+# pass 471
+# fail 0
+# cancelled 0
+# EXIT 0 1:26 PM
+=== shard 12
+# unit shard 12/12 on 4f268c084, started 1:06 PM
+# tests 527
+# pass 524
+# fail 2
+# cancelled 0
+# EXIT 1 1:27 PM
+not ok 314 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+not ok 317 - validator rejects a wide swing gap with no liana
+not ok 468 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool's log is never reached (the boulder fixer)
+ALLDONE 7-12
+=== shard 6
+# unit shard 6/12 on 4f268c084, started 1:26 PM
+# tests 454
+# pass 454
+# fail 0
+# cancelled 0
+# EXIT 0 1:45 PM
+ALLDONE 1-6

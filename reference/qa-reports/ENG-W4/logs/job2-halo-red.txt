@@ -1,0 +1,8 @@
+job 2b halo test RED on aa9c544b2's piece (no halo) Tue Dec 15 00:16:43 UTC 2026
+ok 1 - the feather is drawn from its painting, 64 x 16, turned both ways as it drifts and still on the far ledge (never the boss dart)
+not ok 2 - a soft warm halo is drawn UNDER the feather, 1.6 x its box, turned with it, baked once: cream, alpha 0.45 at most, no hard edge (the lead 12-14)
+  error: 'at 0.6 s: nothing drawn under the feather (file:///home/user/Sloths-Adventure-/src/assets/w4-42/feather.webp)'
+# tests 2
+# pass 1
+# fail 1
+EXIT 1

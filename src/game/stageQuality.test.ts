@@ -340,7 +340,8 @@ test('some forks run the other way round: a quick hollow below, the scenic high 
 });
 
 test('the lane check catches a lane that cannot be crossed', () => {
-  const l = horizontal.find((x) => x.worldIndex === 4)!;
+  // (World 4's first old-generator stage with a fork: 4-2 left for a direct file, DIRECT-42, and has no lanes)
+  const l = oldGen.find((x) => x.worldIndex === 4 && stage(x, null).lanes?.length)!;
   const s = stage(l, null);
   assert.deepEqual(checkLanes(s), []);
   const f = s.lanes![0];
@@ -469,9 +470,9 @@ test('a row or an arc of flowers is one species', () => {
   // flowers laid in one go share a y-line within a row; here: neighbours closer than 80 px on nearly the same height are one species
   let pairs = 0;
   let mixed = 0;
-  // (each world's first four stages: with three, 2-1's few petals (the keeper's number) left 148 neighbours, under the guard; with four,
-  //  201, the share judged on more rows, never a lower guard: INT-11 11-15)
-  for (const l of horizontal.filter((x) => x.miniIndex <= 4)) {
+  // (each world's first five stages: with three, 2-1's few petals (the keeper's number) left 148 neighbours, under the guard; with four,
+  //  201, the share judged on more rows, never a lower guard: INT-11 11-15; 4-2 going direct, DIRECT-42, left 149 with four: five)
+  for (const l of horizontal.filter((x) => x.miniIndex <= 5)) {
     const s = stage(l, null);
     const fl = s.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf').sort((a, b) => a.x - b.x);
     for (let i = 1; i < fl.length; i++) {
