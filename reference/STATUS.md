@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:26 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:40 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -8,16 +8,18 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 - 3-9 GOES LIVE (Matt 12-15 9:35 AM: "We can merge it now, and then I want you to start again. We have 30% to use. So let's make
   today a big day."): the lead opened PR #87 release-0.10.11 -> main (not a draft, head 057775220 = d0d425734 outside reference/,
   CI 49460573502 success 31/31, both CHECKED). Matt merges; then the lead checks the deploy and the APK.
-- A BIG DAY (same words): four lanes full all day, refilled the moment one frees; the cap stays at four.
+- LANES ARE THE LEAD'S (Matt 12-15 11:37 AM: "I'm going to let you manage how many lanes we have. I just did the merge again. We're at
+  74 right now. So we still have 25% to use today."): the four-lane cap is gone (RULES rule 8, CLAUDE.md); the lead sets the count,
+  every lane still looked at every 30 minutes. A BIG DAY (9:35 AM): lanes full all day, refilled the moment one frees.
 - USE THE WEEK (Matt 12-15 12:10 AM: "So tomorrow we'll have 30% left, and I don't like to waste tokens, so we'll be able to go a lot
-  more out so that I use the rest of my weekly tokens before it resets."): tomorrow four lanes full from the start, every lane refilled the
-  moment it frees (the four-lane cap stays: RULES rule 8), work picked so nothing is done twice. Ask him for "paint" when he is on.
+  more out so that I use the rest of my weekly tokens before it resets."): lanes full from the start, every lane refilled the
+  moment it frees, work picked so nothing is done twice. Ask him for "paint" when he is on.
 - NO TUNNEL VISION (Matt 11-18; restated 12-11 10:06-10:08 PM): design choices come from FRESH helpers who decide for themselves. The lead
   gives them the story and the rules, NEVER a game, a pair to choose from or his own picks. Three helpers argue, then write the directions;
   Matt and the lead take only the best parts. Matt 10:15 PM: "make sure they use the list" (PLATFORMER-100-MATT.md).
 - MORE THAN ONE LEVEL AT A TIME (Matt 12-14 2:33 PM: "Lets start working on more than just 1 at a time."; it replaces 12-04's one at a
   time). Each level still goes pieces (engine line) -> the level (direct, data only) -> its release, and each level's pieces are frozen
-  while it is built; levels built side by side share ONE base (World 4: t-eng-w4base). Four lanes at most.
+  while it is built; levels built side by side share ONE base (World 4: t-eng-w4base).
 - WORDS: Matt 12-11 10:28 AM: "Going forward you can make these decisions." The LEAD decides each level's new Dot and Pokey lines (12-word
   cap per card; from the board's or raters' pitches; in character) and names them to Matt in a line when the level ships. Only "push" is his.
 - Builders on Opus 5.5 (engine high, xhigh for the hardest; levels high; release xhigh); Fable 5.2 an ADVISOR only.
@@ -37,18 +39,21 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Today, Tue 12-15: what reaches Matt, and by when
 1. 3-9 (0.10.11): MERGED by Matt 10:03 AM (a0fed2e2a); APK v0.10.11-55 on Releases (CHECKED). The SITE did NOT publish: timecheck
-   red on a report line. Fix branch fix-0.10.11-stamp (REL-41) -> small PR -> Matt merges -> the deploy reruns (~35 min).
+   red on a report line. Fix PR #88 MERGED by Matt 11:36 AM (main c34c423ba); the deploy reruns (APK 49591362301, Publish
+   49591362586, queued; ~35 min): the site shows 0.10.11 about 12:15 PM.
 2. 4-1 (0.10.12), REL-41: FREEZE 2 16c682c73 (the title 'Up out of the mist' + job 18's test); CI 49576203929 running; local set
    mostly green (REPORTED). Ready for "push" when CI ends green and the page plays are in (early afternoon).
 3. 4-2 (First Glide): DIRECT-42 holds for ENG-WIND job 2 (the bots' leaf press) and ENG-CAM39 job 17 (the resting camera at a gap); then
    its checks once, then REL-42 (must re-prove the live 4-3 and 4-6). Release later today.
-4. On "paint": spec-43a (24 items incl. the knotted ribbon) + World 4's thin shelf art + the soil seam art (every world). Not before.
+4. 4-3's ART NOW (art is the lead's call, 12-12; Matt is on to tap Allow): the lead paints spec-43a (24 takes incl. the knotted
+   ribbon) in an HF sandbox, cuts and sizes against Pokey; ENG-43A wires it; then DIRECT-43 builds 4-3 (may ride REL-42 tonight).
+   New lane ENG-44A: 4-4's pieces, plan first. Later: World 4's thin shelf art + the soil seam art (every world).
 5. THE DAY'S LANES (Matt 12:10 AM, use the week): (1) REL-1213 -> 3-9 push; then REL-42. (2) REL-41 -> 4-1's set, push after 0.10.11.
    (3) ENG-WIND job 2 -> accepted -> DIRECT-42 merges jobs 2 + 17, checks once -> REL-42. (4) ENG-CAM39 job 17 -> accepted -> the
    boulder wall check (fix before 4-3; the two todos become tests) -> sideways room above. Refills, in order: ENG-ROUTE (plan, xhigh),
    ENG-BAT 5+6, 4-6's pacing, the carried engine items (Next 3); on "paint": the art round, then 4-3's level (DIRECT-43).
 
-## Lanes (at most 4 working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
+## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
 - REL-41 session_01FhBbYLwFoFiM2gX3qnyKJR (release, xhigh): FREEZE 2 16c682c73 CI success 31/31; HOLDING until #88 merges (then main's tip,
   test link, timecheck, REPORT + PR-BODY).
@@ -251,3 +256,7 @@ Briefs: reference/handoffs/briefs-1215/.
   READ the diff: inLift() one helper with liftHold, the leaf's flick inside a lift whatever the depth; stepToy test 16 + plant). 4-2
   s1-40 both on b3bd26dec + fix: 360/360, 0 rescues (the lead OPENED the summary). Gates running (touched 57 files). DIRECT-42 merges
   422016f6c provisionally and resumes steps 2-4 + 6; its hard stop now 4:45 PM.
+- 11:40 AM MATT 11:37 AM: lanes are the lead's to set; merged #88 (c34c423ba, CHECKED); 74% used, 25% left today. RULES rule 8 and
+  CLAUDE.md rewritten (version 5). WIDENED: the lead paints 4-3's art now (spec-43a, HF sandbox), then ENG-43A wires it; new lane
+  ENG-44A (4-4's pieces, plan first). REL-41 resumed on main's tip. ENG-CAM39 job 21 ROOM UP built (f5ec3c4fa, REPORTED: test red on
+  base, 2 plants red, upright pinned, no bobbing on 1-1/1-4/2-7/3-1, stills at job21/stills); its gates running.

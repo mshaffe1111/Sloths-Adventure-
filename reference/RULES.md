@@ -1,4 +1,4 @@
-# How we work (version 4, 2026-12-14: more than one level at a time, Matt 12-14). One page.
+# How we work (version 5, 2026-12-15: the lead sets the lane count, Matt 12-15). One page.
 
 Matt, 12-03: "Everything that's been established to this point, consider it broken. It doesn't work." This page replaces every
 law, lesson list, playbook, role card and lead manual written before it. If an older file disagrees with this page, this page wins.
@@ -40,7 +40,8 @@ Levels in players' hands, at a steady pace, at Matt's polish bar. Three numbers,
    set green on the exact release head and Matt's "push". A failing check is fixed, never loosened or skipped.
 7. **Done means polished on a phone.** Look at the real screen, upright and sideways, before saying done. The lead looks at
    every picture before Matt sees it. A rough spot is fixed or named plainly, never hidden.
-8. **Four lanes at most, each one looked at.** Every 30 minutes while a helper runs, the lead opens the work itself
+8. **The lead sets the number of lanes, each one looked at** (Matt 12-15: "I'm going to let you manage how many lanes we have";
+   it replaced "four at most"). Every 30 minutes while a helper runs, the lead opens the work itself
    (pictures, the check's own output), not the summary, and sends rough work back with exactly what to redo.
 9. **Clock and cost on every job.** Each job has a budget; at twice the budget the lead stops it and re-decides.
 10. **Matt.** Plain words, Eastern time, one multiple-choice question at a time, pictures before big changes, honest
