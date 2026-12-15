@@ -1,0 +1,182 @@
+// ENG-ROUTE scratch probe (never committed): test 41's fixture flown in the real engine (InputEngine, 30 fps), as flight.ts flies.
+// A: a ledge 100..600 at y 280 (24 px); M: a ledge 640..760 at y 430; F: the floor 700..2400 at y 580 (200 px). He runs right on A at
+// full speed and presses Jump (hold / tap) on a frame near A's lip, or walks off; where does he come down: M or F, and at what x?
+import '../../../src/game/headlessDom.ts';
+import { RealPlay, DT } from '../../../src/game/realPlay.ts';
+import { InputEngine } from '../../../src/game/inputEngine.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { PHYS } from '../../../src/game/physics.ts';
+import type { Platform } from '../../../src/game/types.ts';
+const setting = (process.argv[2] ?? 'normal') as 'normal' | 'easy';
+setDifficulty(setting);
+const pl = (id: number, x: number, y: number, w: number, h: number): Platform => ({ id, x, y, width: w, height: h, type: 'solid', style: id === 3 ? 'log' : 'branch' }) as Platform;
+const W = [pl(1, 100, 280, 500, 24), pl(2, 640, 430, 120, 24), pl(3, 700, 580, 1700, 200)];
+const r = new RealPlay('1-1', 1);
+const inp = new InputEngine(); inp.source = 'pad'; r.e.input = inp;
+const out: string[] = [];
+for (const press of ['hold', 'tap', 'none'] as const) {
+  for (let x0 = 420; x0 <= 600; x0 += 10) {
+    r.bare(W.map((q) => ({ ...q })));
+    r.stand(300, 280);
+    inp.clearAll();
+    Object.assign(r.p, { vx: PHYS.maxRun, facing: 1 });
+    inp.triggerTouchMove('right');
+    let pressed = false, lift = -1, land = '';
+    for (let f = 0; f < 200; f++) {
+      if (!pressed && press !== 'none' && r.p.x >= x0) { inp.triggerTouchUp(0, press === 'tap' ? 80 : 220); lift = press === 'tap' ? f + 2 : -1; pressed = true; }
+      if (lift === f) inp.releaseTouchUp();
+      r.p.invincibleTimer = 1e9;
+      r.e.update(DT);
+      if (r.p.grounded && r.standingOn !== 1 && r.standingOn >= 0) { land = `id ${r.standingOn} at x ${Math.round(r.p.x)}`; break; }
+    }
+    out.push(`${setting} ${press.padEnd(4)} press at x ${x0}: lands ${land || 'nowhere'}`);
+    if (press === 'none') break;
+  }
+}
+console.log(out.join('\n'));
+// ENG-ROUTE scratch probe (never committed): every reader of the route, base against the trial (ROUTE_TRIAL), on the same built stage.
+//   npx tsx reference/specs/sims/routeTrial.ts <ids,comma> <seeds e.g. 1-8> <normal|easy|both> [noMeter]
+// Per stage, setting and seed, one JSON line: the quick and used route times (eraRoll.pickRoute: the validator's, the quiet line's and
+// rollGuard's route), the quiet line (listRules.quietOf's own reading, Normal, gen2 only), the bots' route (firsttimer.ts:2501's call),
+// and the meter (score.ts scoreStage raw / bits / minutes). `same` = the route's moves are identical.
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { withGoals } from '../../../src/game/goals.ts';
+import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
+import { findRoute, type Route } from '../../../tools/inspect/route.ts';
+import { deadTime, NORMAL_GAP } from '../../../tools/inspect/analyze.ts';
+import { scoreStage } from '../../../tools/difficulty/score.ts';
+const [idsArg, seedsArg, setArg = 'both', noMeter] = process.argv.slice(2);
+const ids = idsArg.split(',');
+const [s0, s1] = seedsArg.split('-').map(Number);
+const sets = setArg === 'both' ? (['normal', 'easy'] as const) : ([setArg] as const);
+const sig = (r: Route) => r.segs.map((g) => `${g.kind}:${Math.round(g.x0)},${Math.round(g.y0)}>${Math.round(g.x1)},${Math.round(g.y1)}`).join('|');
+const tot = (r: Route) => Math.round(r.segs.reduce((t, g) => t + g.dt, 0) * 10) / 10;
+const r1 = (v: number) => Math.round(v * 10) / 10;
+const on = (t: boolean) => { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; };
+for (const id of ids) for (const set of sets) for (let seed = s0; seed <= (s1 ?? s0); seed++) {
+  const t0 = Date.now();
+  const out: Record<string, unknown> = { id, set, seed };
+  try {
+    setDifficulty(set);
+    const rp = new RealPlay(id, seed);
+    const st = rp.stage as any;
+    const type = st.config.objectiveType;
+    const per = [false, true].map((t) => {
+      on(t);
+      const R = pickRoute(type, withGoals({ ...st }) as never);
+      let quiet: number | null = null;
+      if (set === 'normal' && st.gen2?.sections) {
+        const goal = st.gen2.sections.filter((q: any) => q.phase === 'goal').pop();
+        const dn = deadTime(R.used.br.beats, R.used.br.total, NORMAL_GAP, R.used.samples);
+        const gx = goal ? goal.x0 : Infinity;
+        let worst = 0;
+        for (const d of dn.list) {
+          const lo = Math.min(d.x0, d.x1), hi = Math.max(d.x0, d.x1);
+          if (lo >= gx) continue;
+          const share = hi > gx ? (gx - lo) / Math.max(1, hi - lo) : 1;
+          worst = Math.max(worst, d.counted * share);
+        }
+        quiet = r1(worst);
+      }
+      const bot = findRoute(st, [], { spurs: true });
+      const beats = R.used.br.beats.reduce((s: number, b: any) => s + b.count, 0);
+      return { quick: r1(R.quick.time), used: r1(R.used.time), traced: R.used.route.traced, quiet, beats, bot: sig(bot), botT: tot(bot), botTr: bot.traced, usedSig: sig(R.used.route) };
+    });
+    on(false);
+    out.quick = [per[0].quick, per[1].quick];
+    out.used = [per[0].used, per[1].used];
+    out.traced = [per[0].traced, per[1].traced];
+    out.quiet = [per[0].quiet, per[1].quiet];
+    out.beats = [per[0].beats, per[1].beats];
+    out.botT = [per[0].botT, per[1].botT];
+    out.botTr = [per[0].botTr, per[1].botTr];
+    out.botSame = per[0].bot === per[1].bot;
+    out.usedSame = per[0].usedSig === per[1].usedSig;
+    if (!noMeter) {
+      const m = [false, true].map((t) => { on(t); const s = scoreStage(id, set, seed, new Map()); return { raw: r1(s.raw), bits: r1(s.bits), min: Math.round(s.minutes * 100) / 100, tr: s.traced }; });
+      on(false);
+      out.meterRaw = [m[0].raw, m[1].raw];
+      out.meterMin = [m[0].min, m[1].min];
+      out.meterTr = [m[0].tr, m[1].tr];
+    }
+  } catch (e) {
+    out.error = String((e as Error).message ?? e).slice(0, 200);
+  }
+  out.ms = Date.now() - t0;
+  console.log(JSON.stringify(out));
+}
+// ENG-ROUTE scratch probe (never committed): rollGuard.test.ts's rows (10 rolls of every stage of Worlds 1-4, rollVariants(10, 1028)),
+// the quick time eraRoll.guardRoll reads, base against the trial (ROUTE_TRIAL). One JSON line per stage.
+import '../../../src/game/headlessDom.ts';
+import { generateAllLevels } from '../../../src/game/worldsData.ts';
+import { guardRoll } from '../../../tools/inspect/eraRoll.ts';
+import { rollVariants } from '../../../tools/inspect/era.ts';
+const ROLLS = rollVariants(10, 1028);
+const only = process.argv[2]?.split(',');
+const STAGES = generateAllLevels().filter((c) => c.worldIndex <= 4 && (!only || only.includes(c.id)));
+const on = (t: boolean) => { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; };
+for (const c of STAGES) {
+  const row: Record<string, unknown> = { id: c.id, rolls: [] as unknown[] };
+  for (const v of ROLLS) {
+    try {
+      const g = [false, true].map((t) => { on(t); return guardRoll(c, v); });
+      on(false);
+      (row.rolls as unknown[]).push([v, Math.round(g[0].quick * 10) / 10, Math.round(g[1].quick * 10) / 10, g[0].floor, g[0].ok, g[1].ok]);
+    } catch (e) { (row.rolls as unknown[]).push([v, 'error', String((e as Error).message).slice(0, 120)]); }
+  }
+  console.log(JSON.stringify(row));
+}
+// ENG-ROUTE scratch probe (never committed): the down moves that differ base vs trial on one stage, with what lies under the base move's landing
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { withGoals } from '../../../src/game/goals.ts';
+import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
+const [id, seedS, set = 'normal'] = process.argv.slice(2);
+setDifficulty(set as never);
+const st = new RealPlay(id, Number(seedS)).stage as any;
+const on = (t: boolean) => { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; };
+const f = (g: any) => `${g.kind} ${Math.round(g.x0)},${Math.round(g.y0)}->${Math.round(g.x1)},${Math.round(g.y1)}`;
+const segs = [false, true].map((t) => { on(t); return pickRoute(st.config.objectiveType, withGoals({ ...st }) as never).used.route.segs.filter((g: any) => g.kind !== 'walk'); });
+const B = new Set(segs[1].map(f)), A = new Set(segs[0].map(f));
+for (const g of segs[0]) if (!B.has(f(g)) && g.y1 > g.y0 + 8) {
+  // what solid piece lies between the take-off and the landing, over the landing x (the first top a fall from there meets)
+  const mid = st.platforms.filter((p: any) => !p.broken && p !== g.plat && p !== g.from && p.y > g.y0 + 3 && p.y < g.y1 - 3 && p.x - 11 < g.x1 && p.x + p.width + 11 > g.x1);
+  const own = g.from && g.y1 > g.y0 && g.from.x < g.x1 && g.from.x + g.from.width > g.x1 && Math.abs(g.x1 - g.x0) < 12;
+  console.log(`BASE only: ${f(g)}  ${own ? 'THROUGH its own ledge' : ''} ${mid.length ? 'under ' + mid.map((p: any) => `${p.type}/${p.style} ${p.x}-${p.x + p.width}@${p.y}`).join(',') : ''}`);
+}
+for (const g of segs[1]) if (!A.has(f(g)) && g.y1 > g.y0 + 8) console.log(`TRIAL only: ${f(g)}`);
+// ENG-ROUTE scratch probe (never committed): every move of the used route that differs base vs trial
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { withGoals } from '../../../src/game/goals.ts';
+import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
+const [id, seedS, set = 'normal'] = process.argv.slice(2);
+setDifficulty(set as never);
+const st = new RealPlay(id, Number(seedS)).stage as any;
+const on = (t: boolean) => { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; };
+const f = (g: any) => `${g.kind} ${Math.round(g.x0)},${Math.round(g.y0)}->${Math.round(g.x1)},${Math.round(g.y1)} ${g.dt.toFixed(2)}s`;
+const s = [false, true].map((t) => { on(t); return pickRoute(st.config.objectiveType, withGoals({ ...st }) as never).used.route.segs.map(f); });
+const A = new Set(s[0]), B = new Set(s[1]);
+console.log('base only:', s[0].filter((x) => !B.has(x)).slice(0, 12).join(' | '));
+console.log('trial only:', s[1].filter((x) => !A.has(x)).slice(0, 12).join(' | '));
+// ENG-ROUTE scratch probe (never committed): the beats base vs trial on one stage, by kind (what), and the route's moves by kind
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { withGoals } from '../../../src/game/goals.ts';
+import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
+const [id, seedS, set = 'normal'] = process.argv.slice(2);
+setDifficulty(set as never);
+const rp = new RealPlay(id, Number(seedS));
+const st = rp.stage as any;
+const on = (t: boolean) => { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; };
+const per = [false, true].map((t) => { on(t); const R = pickRoute(st.config.objectiveType, withGoals({ ...st }) as never).used; const w = new Map<string, number>(); for (const b of R.br.beats) w.set(b.what, (w.get(b.what) ?? 0) + b.count); const k = new Map<string, number>(); for (const g of R.route.segs) k.set(g.kind, (k.get(g.kind) ?? 0) + 1); return { w, k, fr: st.platforms.filter((p: any) => p.type === 'fragile').map((p: any) => `${p.width}/${p.crumbleAfter ?? p.creak ?? 1.1}`) }; });
+const keys = new Set([...per[0].w.keys(), ...per[1].w.keys()]);
+for (const k of keys) { const a = per[0].w.get(k) ?? 0, b = per[1].w.get(k) ?? 0; if (a !== b) console.log(`beat ${k}: ${a} -> ${b}`); }
+const ks = new Set([...per[0].k.keys(), ...per[1].k.keys()]);
+for (const k of ks) { const a = per[0].k.get(k) ?? 0, b = per[1].k.get(k) ?? 0; if (a !== b) console.log(`move ${k}: ${a} -> ${b}`); }
+console.log('fragile (width/hold):', per[0].fr.join(' '));

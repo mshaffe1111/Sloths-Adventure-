@@ -1,0 +1,96 @@
+diff --git a/tools/inspect/beats.ts b/tools/inspect/beats.ts
+index 25ce157fa..487f1a19c 100644
+--- a/tools/inspect/beats.ts
++++ b/tools/inspect/beats.ts
+@@ -126,6 +126,7 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
+   // ---- moves ----
+   let t = 0;
+   let prevFragile = false;
++  let lastRot: Seg['plat'] = undefined;
+   for (let si = 0; si < route.segs.length; si++) {
+     const s = route.segs[si];
+     // a move keeps him busy while it lasts; a climb only for its first 2.5 s (a long plain climb past that is quiet)
+@@ -153,6 +154,13 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
+       case 'draft': raw.push({ ...at, letter: 'V', what: 'ride the warm air' }); break;
+       default: break;
+     }
++    // (ENG-ROUTE trial: walked onto rotten wood that goes before a run crosses it, engine.ts's hold against PHYS.maxRun: a hop over it)
++    const before = route.segs[si - 1], rp = s.plat;
++    if (process.env.ROUTE_TRIAL && s.kind === 'walk' && before?.kind === 'walk' && before.plat !== rp && before.plat?.type !== 'fragile' && rp?.type === 'fragile' && rp !== lastRot
++      && (rp.crumbleAfter ?? rp.creak ?? 1.1) < rp.width / RUN) {
++      raw.push({ ...at, fam: 'move:hop', letter: 'h', what: 'small hop over rotten wood' });
++      lastRot = rp;
++    }
+     t += s.dt;
+     const fragile = !!s.plat && s.plat.type === 'fragile' && s.kind !== 'walk';
+     if (fragile && !prevFragile) raw.push({ base: t, dur: 0, act: 0, x: s.x1, y: s.y1, count: 1, letter: 'Z', what: 'crumbling branch', fam: 'beat:crumbling branches' });
+diff --git a/tools/inspect/route.ts b/tools/inspect/route.ts
+index 3e14933c0..e9185d447 100644
+--- a/tools/inspect/route.ts
++++ b/tools/inspect/route.ts
+@@ -254,6 +254,9 @@ const FALL_MIN = 8;
+ const VINE_STEP = 25;
+ /** each ledge's falls on the stage the route is being traced on (findRoute fills it; move reads where a fall takes off and lands) */
+ const FALLS = new WeakMap<Stage, Map<Platform, Lands>>();
++/** ENG-ROUTE trial (scratch only): the sweep on every stage; DOWN keeps the way-down clock to laid towers */
++export const ROUTE_TRIAL = () => !!process.env.ROUTE_TRIAL;
++const DOWN = new WeakSet<Stage>();
+ 
+ /**
+  * `steps`: the route steps onto a hump, down a stair and into a shallow dip instead of jumping over them (stepBetween). The meter asks for it
+@@ -292,10 +295,12 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
+   // over the far end of the next ledge, at the very end of the check's reach: a move no flight has proven, so never credited. Every
+   // other stage keeps the check's links and the clock its routes were read on (ENG-ROUTE-a's REPORT.md: what would move, measured).
+   FALLS.delete(stage);
++  DOWN.delete(stage);
+   const laid = g && (stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down' ? towerCorners(stage as never, { x: stage.spawnX, y: stage.spawnY }) : null;
+-  if (g && laid) {
++  if (g && (laid || ROUTE_TRIAL())) {
+     const falls = new Map<Platform, Lands>();
+     FALLS.set(stage, falls);
++    if (laid) DOWN.add(stage);
+     for (const [a, list] of edges) {
+       const A = nodes.get(a)?.plat;
+       if (!A || !still(A) || !list.some((ed) => (nodes.get(ed.to)?.plat?.y ?? -Infinity) > A.y + FALL_MIN)) continue;
+@@ -654,7 +659,7 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step
+     // own floor, at once, with none of it walked: the toy tower's 12 floors read 10.6 s. Where he stood is kept wherever the fall can
+     // land there (a ledge's end over the next one: the same walk, the same time), so no other drop moves)
+     let walkOff = false;
+-    const down = FALLS.has(stage);
++    const down = ROUTE_TRIAL() ? DOWN.has(stage) : FALLS.has(stage);
+     const zones = kind === 'graph' && B.y > A.y + FALL_MIN && !(bx0 >= ax1) && !(bx1 <= ax0) ? FALLS.get(stage)?.get(A)?.get(B) : undefined;
+     if (zones && ![...zones.L, ...zones.R].some(([z0, z1]) => lx >= z0 - 2 && lx <= z1 + 2)) {
+       let best: { tx: number; lx: number; d: number } | undefined;
+@@ -664,6 +669,17 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step
+       }
+       if (best) { tx = best.tx; lx = best.lx; walkOff = Math.abs(lx - tx) <= HANG.fall + 1; }
+     }
++    if (ROUTE_TRIAL() && kind === 'graph' && B.y > A.y + FALL_MIN && (bx0 >= ax1 || bx1 <= ax0) && still(A) && still(B)) {
++      const side = FALLS.get(stage)?.get(A)?.get(B);
++      const zs = side ? (bx0 >= ax1 ? side.R : side.L) : undefined;
++      if (zs && zs.length && !zs.some(([z0, z1]) => lx >= z0 - 2 && lx <= z1 + 2)) {
++        let bl = lx, bd = Infinity;
++        for (const [z0, z1] of zs) { const c = clamp(lx, z0, z1), d = Math.abs(c - lx); if (d < bd) { bd = d; bl = c; } }
++        lx = bl;
++        // (held only to the footing past the end he steps off, HANG.fall: a step off the end, as the overlap case reads it)
++        walkOff = Math.abs(lx - tx) <= HANG.fall + 1;
++      }
++    }
+     walkTo(tx, A.y);
+     const gap = Math.abs(lx - tx);
+     const rise = A.y - B.y;
+@@ -731,12 +747,12 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step
+       segs.push({ kind: 'climb', x0: at.x, y0: at.y, x1: v.x, y1: top, dt: climb / CLIMB + TIME.climbOverhead * K, plat: wall[0] });
+       segs.push({ kind: 'walk', x0: v.x, y0: top, x1: far, y1: top, dt: Math.abs(far - v.x) / RUN, plat: wall[0] });
+       const ex = lx > v.x ? Math.max(far + 4, lx) : Math.min(far - 4, lx);
+-      segs.push({ kind: 'drop', x0: far, y0: top, x1: ex, y1: B.y, dt: Math.abs(ex - far) / RUN + fallSec(B.y - top, FALLS.has(stage)), plat: B, from: wall[0] });
++      segs.push({ kind: 'drop', x0: far, y0: top, x1: ex, y1: B.y, dt: Math.abs(ex - far) / RUN + fallSec(B.y - top, ROUTE_TRIAL() ? DOWN.has(stage) : FALLS.has(stage)), plat: B, from: wall[0] });
+       return { segs, at: { x: ex, y: B.y }, cost: sum(segs) };
+     }
+     const climb = Math.abs(at.y - clamp(B.y, v.topY, v.bottomY));
+     // (on a way down, a ledge under the vine's foot he falls to: the leap off brings him down a jump's rise, as a hop does; deeper he falls)
+-    const under = Math.max(0, B.y - v.bottomY), fall = FALLS.has(stage) ? fallSec(under) - fallSec(Math.min(under, JUMP_RISE)) : 0;
++    const under = Math.max(0, B.y - v.bottomY), fall = (ROUTE_TRIAL() ? DOWN.has(stage) : FALLS.has(stage)) ? fallSec(under) - fallSec(Math.min(under, JUMP_RISE)) : 0;
+     segs.push({ kind: 'climb', x0: at.x, y0: at.y, x1: lx, y1: B.y, dt: climb / CLIMB + TIME.climbOverhead * K + Math.abs(lx - v.x) / RUN + fall, plat: B });
+     return { segs, at: { x: lx, y: B.y }, cost: sum(segs) };
+   }
