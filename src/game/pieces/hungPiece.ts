@@ -1,35 +1,30 @@
 /**
- * pieces/hungPiece — THE HUNG PLATFORM's hangers (ENG-44A P4; 4-4 "Both Hands": "a soldiers' platform hung under a rope, a flag, a heart,
- * Dot beside him"): for each hung platform the stage lays (GeneratedStage.hung, from direct/lay.ts Beat.hung) two ropes go up from its
- * deck's ends to the taut line it hangs from. The deck is a thin shelf the engine draws and he stands on (lay.ts).
- * NOT READY: a CODE-DRAWN STAND-IN until the lead's paintings land (the hung deck, the hanging rope tile); it never ships as it is.
- * No stage id, world number, seed or x of its own: all of it from the stage's data.
+ * pieces/hungPiece — THE HUNG PLATFORM (ENG-44A P4; 4-4 "Both Hands": "a soldiers' platform hung under a rope, a flag, a heart, Dot beside
+ * him"): for each hung platform the stage lays (GeneratedStage.hung, from direct/lay.ts Beat.hung) the painted deck over its platform (its
+ * walk top the deck's top edge) and two hangers up to pulleys on the taut line over it (lineArt.ts drawHungDeck, the lead's Hugging Face
+ * cut). The engine draws no platform look for it (Platform.art 'deck'). Until the pictures have loaded a plain deck and hangers stand in
+ * for that moment. No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
-import type { PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { PieceKind, PieceHost, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
+import { drawHungDeck, warmLineArt } from '../lineArt.ts';
 
 type Hung = NonNullable<GeneratedStage['hung']>[number];
-/** a hanger stands this far in from the deck's end (px), this thick (px) */
-const HANGER = { inset: 14, thick: 4 } as const;
 
 class HungPiece implements StagePiece {
   readonly kind = 'hung';
-  readonly layers: readonly PieceLayer[] = ['back'];
-  constructor(private readonly rows: readonly Hung[]) {}
+  readonly layers: readonly PieceLayer[] = ['world'];
+  constructor(private readonly rows: readonly Hung[]) {
+    warmLineArt();
+  }
   step(): void {}
-  draw(ctx: CanvasRenderingContext2D): void {
-    ctx.save();
-    ctx.strokeStyle = '#8a6a3f';
-    ctx.lineWidth = HANGER.thick;
+  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
     for (const h of this.rows) {
-      ctx.beginPath();
-      for (const x of [h.x0 + HANGER.inset, h.x1 - HANGER.inset]) {
-        ctx.moveTo(x, h.y);
-        ctx.lineTo((h.x0 + h.x1) / 2 + (x - (h.x0 + h.x1) / 2) * 0.4, h.line);
-      }
-      ctx.stroke();
+      const p = host.platforms.find((q) => q.x === h.x0 && q.y === h.y) ?? { x: h.x0, y: h.y, width: h.x1 - h.x0 };
+      if (drawHungDeck(ctx, p, h.line)) continue;
+      ctx.fillStyle = '#7a5a34';
+      ctx.fillRect(p.x, p.y, p.width, 20);
     }
-    ctx.restore();
   }
 }
 

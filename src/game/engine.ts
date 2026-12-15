@@ -1421,7 +1421,8 @@ export class GameEngine {
     if (this.kit && this.wants) this.kit.wantOut = (id) => this.wants!.output(id);
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
     this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
-    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v));
+    // (a soldiers' hanging line is drawn by its piece, pieces/linePiece.ts: never as a liana)
+    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line);
     this.feel = this.currentStage.feelRoom ? new FeelRoom(this.currentStage.feelRoom, this.vines, !!this.currentStage.pods?.length) : null;
     this.clusters = (this.currentStage.clusters ?? []).map((c) => ({ ...c }));
     this.clustersFreed = 0;
@@ -1470,7 +1471,7 @@ export class GameEngine {
     if (this.paintKit) {
       const painted = paintedPlatforms(this.platforms);
       this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art);
-      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v));
+      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line);
       this.protoScene = { brokeAt: new Map(), movedAt: new Map(), pillars: !!this.proto?.w4?.pillarTrunks, ...(this.currentStage.gorge?.faces.length ? { faces: this.currentStage.gorge.faces } : {}) };
       protoArtReady(); // start loading the props
     }

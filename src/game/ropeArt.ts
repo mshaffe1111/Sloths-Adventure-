@@ -1,4 +1,5 @@
 import type { Rope } from './types.ts';
+import { drawTautLine } from './lineArt.ts';
 import { ropeYAt } from './rope.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { ROPE_KIT } from './ropeKitData.ts';
@@ -184,6 +185,8 @@ export function drawRopes(
       const i = pts.findIndex(([x]) => x > ld.x);
       if (i > 0) pts.splice(i, 0, [ld.x, ropeDrawY(r, ld.x, ld)]);
     }
+    // (a soldiers' line, 4-4: its own painted rope, posts and frayed end, lineArt.ts; World 2's rope only while those load)
+    if (r.look === 'line' && drawTautLine(ctx, r, pts, layRope)) continue;
     const v = vine || root ? vineTile() : null;
     if (v && root) layRope(ctx, v.src, pts, ROPE_THICK, v.tile);
     else if (v) {

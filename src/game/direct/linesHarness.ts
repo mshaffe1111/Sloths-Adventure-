@@ -47,7 +47,7 @@ const LINE_TEMPO: TempoSpec = { beats: 4, bar: 2.85, easyStretch: 3.3 / 2.85, lo
 export function linesToyLayout(_setting: Setting): DirectLayout {
   const T = LINES_ROW;
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor }, tempo: LINE_TEMPO,
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor }, sky: 'storm', tempo: LINE_TEMPO,
     beats: [
       {
         name: 'A the ledge and the teach line', x0: 0, x1: T.ledge,
@@ -85,7 +85,7 @@ export const HORN_LINE_ROW = {
 export function hornLineToyLayout(_setting: Setting): DirectLayout {
   const T = HORN_LINE_ROW;
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor }, tempo: LINE_TEMPO,
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor }, sky: 'storm', tempo: LINE_TEMPO,
     beats: [
       {
         name: 'A the ledge and line A, the rest', x0: 0, x1: T.a.x1,
@@ -144,7 +144,7 @@ export const BROKEN_ROW = {
 export function brokenToyLayout(setting: Setting): DirectLayout {
   const T = BROKEN_ROW, bx = T.a.x1 + T.gap[setting];
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor },
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor }, sky: 'storm',
     beats: [
       {
         name: 'A the ledge and the broken line', x0: 0, x1: T.a.x1,
@@ -180,7 +180,7 @@ export const HUNG_ROW = {
 export function hungToyLayout(_setting: Setting): DirectLayout {
   const T = HUNG_ROW;
   return {
-    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor },
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor }, sky: 'storm',
     // (the toy plays on 4-1's config, a climb, where a further flag is a HIGHER one: the deck's flag is under the spawn's floor, so the
     //  flags count in the order he meets them, as on a run)
     flagsMet: true,
