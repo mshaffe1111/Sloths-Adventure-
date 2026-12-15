@@ -64,6 +64,8 @@ export const FENCE_DROP = 190;
  *  passes under its shelf, and with 120 the kid flew past the catch's end onto the high path) */
 export const CATCH = 220;
 export const CATCH_PAST = 400;
+/** a spray door's basin reaches this far on under the far shelf (a kid who crossed the spray without its lift slid 500 under it) */
+export const BASIN_PAST = 600;
 /** a spray door's basin this far under its near side (4-86: 250), its spray's top this far over its far side (4-86: 140), the spray
  *  `sprayIn` short of the near wall (the vine there, `vineIn` in) */
 export const BASIN = { deep: 250, over: 140, vineIn: 24, sprayIn: 50 } as const;
@@ -124,8 +126,9 @@ export const X = {
 } as const;
 
 /** Easy (never harder in any number): every gap narrower by its kind's number, the landing side wider by the same */
-export const EASY = { hollow: 20, fence: 15, gust: 40, plain: 20, spray: 40 } as const;
-// (a plain door is 360-380 at STEP down: Easy takes 20, so it stays past a double jump, 332 px, physics.ts reachJump: the leaf's)
+export const EASY = { hollow: 20, fence: 15, gust: 40, plain: 20, backPlain: 40, spray: 40 } as const;
+// (a top plain door is 360 at STEP down: Easy takes 20, the way back's 380 takes 40 (a miss there costs the loop round: the kid on Easy
+//  missed one three times), so each stays past a double jump, 332 px, physics.ts reachJump: the leaf's)
 
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
 const shelf = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone', thin: THIN });
@@ -144,7 +147,7 @@ const farOf = (kind: DoorKind, near: number) => (kind === 'spray' ? near - SPRAY
 export function back42(s: Setting): LaidDoor[] {
   let near: number = Y.h0;
   return X.back.map((d) => {
-    const e = s === 'easy' ? EASY[d.kind] : 0;
+    const e = s === 'easy' ? EASY[d.kind === 'plain' ? 'backPlain' : d.kind] : 0;
     const far = farOf(d.kind, near);
     const out: LaidDoor = { kind: d.kind, x0: d.x0 + e, x1: d.x0 + d.w, near, far, dir: -1 };
     near = far;
@@ -166,7 +169,8 @@ export function top42(s: Setting): LaidDoor[] {
 export function softUnder(d: LaidDoor): { x0: number; x1: number; y: number } {
   // (both reach CATCH_PAST on under the far shelf: a kid who crossed a spray without its lift slid under the thin far shelf, past a
   //  basin as wide as the gap, down to the low road)
-  const [x0, x1] = d.dir > 0 ? [d.x0, d.x1 + CATCH_PAST] : [d.x0 - CATCH_PAST, d.x1];
+  const past = d.kind === 'spray' ? BASIN_PAST : CATCH_PAST;
+  const [x0, x1] = d.dir > 0 ? [d.x0, d.x1 + past] : [d.x0 - past, d.x1];
   return { x0, x1, y: d.kind === 'spray' ? d.near + BASIN.deep : d.far + CATCH };
 }
 

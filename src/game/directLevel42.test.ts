@@ -245,7 +245,7 @@ test('the leaf is needed: without it (the level check as 4-1, a stage where the 
 test('Easy is never harder in any number: every gap narrower by its kind\'s EASY, every Normal flag and heart, a heart by every flag; flags before the last door and the exit', () => {
   const pairs = [[hollows42('normal'), hollows42('easy')], [back42('normal'), back42('easy')], [top42('normal'), top42('easy')]] as const;
   for (const [n, e] of pairs) n.forEach((g, i) => assert.ok(e[i].x1 - e[i].x0 < g.x1 - g.x0, `Easy's gap at ${g.x0} is not narrower`));
-  back42('normal').forEach((d, i) => assert.equal((d.x1 - d.x0) - (back42('easy')[i].x1 - back42('easy')[i].x0), EASY[d.kind]));
+  back42('normal').forEach((d, i) => assert.equal((d.x1 - d.x0) - (back42('easy')[i].x1 - back42('easy')[i].x0), EASY[d.kind === 'plain' ? 'backPlain' : d.kind]));
   for (const f of all('normal', 'flags')) assert.ok(all('easy', 'flags').some((q) => q.x === f.x), `Easy lacks the flag at ${f.x}`);
   for (const h of all('normal', 'hearts')) assert.ok(all('easy', 'hearts').some((q) => q.x === h.x), `Easy lacks the heart at ${h.x}`);
   for (const c of all('easy', 'flags')) assert.ok(all('easy', 'hearts').some((h) => Math.abs(h.x - c.x) < 260 && h.floor === c.floor), `Easy: no heart by the flag at ${c.x}`);
