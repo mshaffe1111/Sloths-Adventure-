@@ -1,0 +1,13 @@
+{"stage":"4-2","bot":"kid","setting":"easy","orient":"sideways","wall":463,"end":"shrine","g":441.2,"x":15361,"exitX":15400,"lost":[],"hits":0,"rescues":7,"rescueWhy":[{"t":95,"x":13136,"y":2280,"stuck":"{\"x\":12880,\"y\":1954,\"t\":95,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":133.4,"x":8107,"y":1860,"stuck":"{\"x\":8113,\"y\":1860,\"t\":113.4,\"dur\":20,\"what\":\"the way on is 82 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":239.9,"x":12931,"y":2280,"stuck":"{\"x\":4887,\"y\":1800,\"t\":239.9,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":287.7,"x":13270,"y":2280,"stuck":"{\"x\":4794,\"y\":1800,\"t\":287.7,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":313,"x":3830,"y":2107,"stuck":"{\"x\":3830,\"y\":2209,\"t\":293,\"dur\":20,\"what\":\"on a vine at 3830,2209 with no way on\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":364.9,"x":13311,"y":2280,"stuck":"{\"x\":3916,\"y\":1716,\"t\":364.9,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":413.8,"x":8627,"y":580,"stuck":"{\"x\":8691,\"y\":470,\"t\":413.8,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Easy NEW MEDALS Not a scratch! TIME 7:21 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: A Long Feather A feather "}
+  SAID 2.5s x1637: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.5s x1923: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 10.6s x3874: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 11.1s x4013: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 12.6s x4426: Dot+2I've got you.Tap here when you've read it. I'll wait!
+  SAID 13.9s x4724: DotGusts blow on a beat. Watch the leaves.
+  SAID 14.4s x4862: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 15.9s x5286: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 25.1s x7795: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 38.8s x11765: The leaf is bigger than he is. He stepped off anyway.
+  SAID 87.9s x14135: DotThis way, Pokey! Try over here.
+EXIT 0

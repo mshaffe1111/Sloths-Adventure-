@@ -139,3 +139,14 @@ keepsake (21, 22); the top vine and each top door (23-30); the top's first gust 
   at fa6a8a678 kept as logs/castbots-PRE-JOB-2-17.txt; the lines trace run3 (already running) pushed as pre-job-2/17. After both are
   accepted: merge, then castBots 4-2 1-40 both settings, the lines trace both shapes and the full stills ONCE, and kid N seed 9's
   rescue traced on the bots as they will be. My clock is stopped while I hold.
+
+## Lines trace run 3 (PRE-JOB-2/17, for reference; trace/run3 at 53cb2718e, lessons off, fresh save)
+- Adult Normal upright / sideways: SHRINE 191.9 / 194.4 s, 0 hits, 0 page errors. Kid Easy sideways: SHRINE 441.2 s (the
+  firsttimer.ts guard from ENG-WIND held: no crash).
+- The order, both shapes: the leaf lesson (touch wording, trace.py's MISSING is the match artifact) x ~1,500-1,640 -> "I've got you."
+  x 3,874-3,912, as he steps off (lag 224-262, ok) -> the first panel -> Dot's gust line -> THE PAST-TENSE STORY LINE x 11,765-12,744,
+  after both panels, alone (no Dot card up): the lead's bar met.
+- RESCUES in the REAL page (pagebot's touch input; castBots' FakeInput bots cross both): adult 2 each shape, kid 7. Every bot at the
+  FENCE door (falls to the low road at x ~13,250, put across at 12,630) and at the WAY-BACK SPRAY door (put up at 7,810); the kid also
+  at the gust doors and a top door. The same hop-then-hold the kid's fence falls showed: ENG-WIND job 2 (a glide hold begins with a
+  press). Re-run after job 2, as the lead ruled.
