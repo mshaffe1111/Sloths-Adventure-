@@ -84,8 +84,42 @@ A stage teach line due while an untapped wayside story card is up, on Tips:
 - The test is kept aside in d/guard-test.ts.txt, not in the suite. Logs: d/guard-base.txt, d/guard-cases-head.txt. Waiting for the
   lead's ruling.
 
+## The lead's 6:07 PM items, in order
+
+### The note card on 4-3 (h/, CHECKED on the real page)
+Setup: DIRECT-43 head 364e82bb3 merged, base vs head a048bf202, Normal upright and Easy sideways, never tapped. h/logs/page-note-*.txt.
+- Base: standing in the great bud's box sends NOTHING. The note card stays up over the shut bud. Still: h/stills/4-3-base-*.jpg.
+  DIRECT-43's "MISSING" was a line never sent, not a line held.
+- Head: (2) sends the line on entering the box. It cuts the note on the same frame (Normal 17,400 ms, Easy 17,300 ms), with +1.
+  h/stills/4-3-head-*-box1500.jpg is the frame 1.5 s after the card: the great bud's line is on it.
+- On Easy the bud opened at 2.0 s, and (A) took the line down on that frame.
+- STILL OPEN, waiting for the lead: the note card's own untapped hold. It is 3x a 27.5 s reading time = 82.5 s (holdFor, R-165.175).
+  The panel and molting line wait behind it. Options sent: (A-rule) no tap prompt means reading time only; (B) a read card gives way
+  to anything waiting; (C) B plus a cap.
+
+### (A): the locked exit's lines come down (f/)
+- engine.ts sayLock/lockSaid. A great bud's line comes down the frame the bud opens; every lock line comes down once the exit
+  unlocks, quota doors' "Sealed:" included.
+- They are sent as "passed", and Dot's guide takes them down, up or waiting.
+- exitSpotLine.test.ts +3: RED 3 on the head before (A) (f/before-A-red.txt), GREEN 8/8 (f/head-green.txt), plant red 3
+  (f/plant-no-takedown.txt).
+
+### (3): a story card cut short comes back once (g/)
+- dotGuide.ts storyBack covers both cutters, ownCutIn and push. A story card cut before its whole reading time comes back once,
+  in full; cut again, it does not come back. First-time lessons are unchanged.
+- The lead's guard is now in dotGuide.test.ts, plus a second-cut test: RED 2 before (3) (g/before-3-red.txt), GREEN 2
+  (g/head-green.txt), plant 1 red 2, plant 2 red 1 ("not a third time").
+- NOT DONE: the lines trace on 4-1/4-2/4-3. The trace tool is not on this branch; the lead has been asked.
+
+### Checks on a048bf202
+| Item | Counts line | Log |
+|---|---|---|
+| tsc + touched + ciTests.test.ts | `# tsc 0`, `# tests 538 # pass 538 # fail 0` | g/touched-a048bf202.txt |
+| Lock (16 layouts, base record) | `lock: 102/102 stages unchanged` | g/lock-a048bf202.txt |
+| generalitycheck | `PASS` | (inline) |
+
 ## Found, not mine
-1. **The shut line outlives the lock on 4-3 (a rough spot on screen, CHECKED in the stills).**
+1. **FIXED by (A).** The shut line outlived the lock on 4-3 (a rough spot on screen, CHECKED in the stills).
    - The great bud's spot (exit-130..exit-20) takes in the door's stop (exit-35). Standing where the door stops him fills the bud,
      and it opens 1 to 1.5 s after he arrives: c/stills/*-door10 (half open) and *-door20 (open).
    - Dot's "...sitting right on the shrine door." stays up its untapped 3x while the shrine opens and he cheers.
