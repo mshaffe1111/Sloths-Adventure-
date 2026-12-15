@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -508,3 +508,9 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   ENG-WIND JOB 2 GO (the kid's lost leaf; input log first), base 964987e89, 1 h, stop 1 h 45. DIRECT-42 GO: merge 964987e89, bring the
   way back down into view via each low lane's `up` (138 <= up <= 840/800/1040), out of reach from the low road; level check, castBots
   1-40, stills first, lines trace.
+- 11:52 PM ENG-WIND job 2 cause (REPORTED, input logs at 9953797ed job2/inlog-*-seed1.txt): the kid WALKS off 4-2's fence stone, then the bot
+  asks to hold Jump with no press (firsttimer.ts:4144); the real branch forwards only presses (realPlay.ts:361-362: faithful, a thumb that
+  lands mid-fall opens nothing on a phone), FakeInput writes the hold into jumpHeld (realPlay.ts:378) so castBots glides 40/40. RULED:
+  the driver stays faithful; FakeInput gets the touch layer's rule (a hold can only begin with a press; one helper for both branches);
+  the bot flicks as the teach line says; FIRST a table of what the FakeInput rule alone exposes (castBots base vs rule-only, every stage
+  where a bot opens a leaf). Stop if any stage beyond 4-2's kid changes. Budget 1 h 30 from 11:49 PM, stop 2 h 15.
