@@ -874,7 +874,8 @@ async function walk(browser, base, save, size, devBase) {
       await page.evaluate(() => window.__play('4-2'));
       await until('the engine up', () => typeof window.__engine === 'function' && !!window.__engine());
       await running();
-      // (at the door every frame until the card is up; a tap now and then ends the closing lines' wait, as a player's does)
+      // (at the door every frame until the card is up; no tap: the closing lines' wait ends by itself, engine.ts EXIT_LINES_MAX_S, and a
+      // tap in play asks for fullscreen, wideMode.ts, where the phone sizes below cannot be set)
       for (let k = 0; k < 40 && !(await page.locator('.clr-card.clr-won').count()); k++) {
         await page.evaluate(() => new Promise((done) => {
           let n = 0;
@@ -887,7 +888,6 @@ async function walk(browser, base, save, size, devBase) {
           };
           tick();
         }));
-        if (k % 2) await page.touchscreen.tap(size.viewport.width / 2, size.viewport.height / 2).catch(() => {});
       }
       await opens('.clr-card.clr-won');
       fit = '.clr-card.clr-won';

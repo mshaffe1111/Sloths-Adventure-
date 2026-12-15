@@ -1,0 +1,2 @@
+# clipcheck, ONLY the new step 'a real clear' (CLIPCHECK_STEPS: the other steps do not run, so their clipknown entries read stale here; the full run judges those), on the BASE 6f4d441e9 + the new clipcheck.mjs (wt-card-base), all 6 walks, CLIPCHECK_SHOTS=1
+Tue Dec 15 17:12:30 EST 2026
