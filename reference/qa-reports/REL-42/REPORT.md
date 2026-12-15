@@ -1,19 +1,13 @@
 # REL-42: the 0.10.13 candidate (4-2 "First Glide", World 4's second level on the new maker)
 
-**NEXT STEP (REL-42, then the lead), as of 5:38 PM ET:** FREEZE 2 `6f4d441e9` is GREEN on GitHub (candidate 49652434550, 31 of 31 jobs) and
-every local check below is run on it (or on freeze 1, which differs from it only in one tools test). OPEN by the lead's rulings: 4-2's
-first gust and its warm air must each be TAUGHT on Dot's card on Tips (Normal's default). DIRECT-42 lays both as teach rows (the warm row
-`teach: true`; a gust row in the lead's words "Hear the chimes? A gust is coming. Ride it!" before the first chime) and sends its code
-head; REL-42 merges it by hash = FREEZE 3 (diff vs freeze 2 outside reference: level42.ts, dotLinesData.ts, directLevel42.test.ts only),
-runs tsc, the tests naming '4-2' + dotLines + playerText + dotTips + w4Runtime, pushes it without [skip ci], then the rolled short units
-and the four page plays on `reference/qa-reports/REL-42/tools/pagebot42.mjs` (cards tapped after their read time; kid Easy upright leaves
-its story card untapped): the gust line AND the warm line on the card in every play, each with its x and frame. Then the lead plays the
-built page to the shrine and, on Matt's word "push", opens the PR `release-0.10.13` -> `main` with `PR-BODY.md` (not a draft). A first
-freeze 3 (`98536d360`, warm only) was committed and never pushed: set aside by the lead's ruling (warm and gust together).
+**NEXT STEP (the lead), as of 6:33 PM ET:** every check is run and green on FREEZE 3 `c696fb361` (candidate 49666795489, 31 of 31 jobs;
+the local set below). The lead publishes the test page built from freeze 3 (built and smoke-tested here, NOT published), plays it to the
+shrine, and, on Matt's word "push", opens the PR `release-0.10.13` -> `main` with `PR-BODY.md` (not a draft). Nothing else is open against
+main from this release; carried past it: the World 4 kit's chime tip on Tips (an engine item) and 4-6's bot rows (ENG-WIND job 6).
 
 **FROZEN HEAD (freeze 3): `c696fb36112b285c3f9e3e78298158fabbb5361f`** on `release-0.10.13` = `git merge --no-ff 0e53142d6` by hash (DIRECT-42's
 warm + gust fix; the lead's pick (1), reports and all), pushed 5:46:44 PM ET 12-15 (from `date`), no [skip ci]. Its candidate run: **49666795489,
-@@F3CI@@**. `git diff --stat 6f4d441e9 c696fb361 -- . ':!reference'` = src/game/direct/level42.ts, src/game/dotLinesData.ts,
+"completed success", 31 of 31 jobs**. `git diff --stat 6f4d441e9 c696fb361 -- . ':!reference'` = src/game/direct/level42.ts, src/game/dotLinesData.ts,
 src/game/directLevel42.test.ts ONLY (== 0e53142d6 outside reference). The lead's ruling: everything run on freeze 2 stands for freeze 3
 except what reads those files (re-run on freeze 3: tsc, the tests naming '4-2' + dotLines/playerText/dotTips/w4Runtime, the rolled short
 units, the four page plays).
@@ -65,7 +59,7 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
 ## The check table (on freeze 2 unless named; every log's first line names its head)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate 49666795489 (freeze 3) | @@F3CIROW@@ | @@F3CIR@@ |
+| CI candidate 49666795489 (freeze 3) | "completed success", 31 of 31 jobs (head_sha c696fb361, CHECKED via the runs API), 5:46-6:32 PM ET: test shards 926 / 941 / 994 / 918 / 939 / 1016 = 5,734, "# fail 0" each, IDENTICAL by name to freeze 1's (+0 / -0; vs REL-41's 5,684: +54 / -4, all 58 located in changed test files, `logs/namediff-located-c696fb361.txt`); gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7 all success; every job log in `ci-49666795489/` | success |
 | freeze 3's code (== 0e53142d6 outside reference): tsc; the tests naming '4-2' + directLevel42, dotLines, playerText, dotTips, w4Runtime (16 files) | tsc EXIT 0; "# tests 239 # pass 238 # fail 0 # todo 1" (`final/f3b-tests-0e53142d6.txt`) | EXIT 0 |
 | the rolled job's 50 short units (freeze 3's code) | "# tests 428 # pass 427 # fail 0 # todo 1" | EXIT 0 |
 | page plays on freeze 3 (vite dev in wt-main at c696fb361; `tools/pagebot42.mjs`: every Dot card tapped after its read time, the page's own matchMedia, a second frame 1.5 s after each new card; kid Easy leaves its story card UNTAPPED; fresh saves) | adult N upright SHRINE 144.7 s, adult N sideways 145.5 s, kid E upright 147.4 s, middle E sideways 182.4 s: 0 lost, 0 hits, 0 rescues, 0 page / 0 console errors each. THE GUST LINE and THE WARM LINE ON THE CARD IN EVERY PLAY, opacity 1, inside the view: gust said x 5554 / 5563 / 5581 / 5621, warm said x 8741 / 8741 / 8669 / 8700 (`final/plays-r2-cards-c696fb361.txt`, the frames `stills/*-r2-{gust,warm}-card-shown-*`, each looked at: the card reads cleanly and covers neither Pokey nor the way on). The first run of the same plays (5:51-6:03 PM) read the same lines (gust x 5526 / 5646 / 5516 / 5529, warm x 8677 / 8658 / 8669 / 8752) but its frames were taken as Dot flew in, the card not yet shown: re-run for the frames | SHRINE x4; gust + warm x4 |

@@ -1,7 +1,7 @@
 # Release 0.10.13: World 4's second level, First Glide (4-2)
 
 **Candidate:** `release-0.10.13`, frozen at **FREEZE 3 `c696fb36112b285c3f9e3e78298158fabbb5361f`**. Commits after it are report-only (`[skip ci]`).
-Its full candidate run: **49666795489, @@F3CI@@**, with head_sha = that commit. Freeze 1 (`6341276d1`, run 49638616680: 30 of 31 jobs green) and
+Its full candidate run: **49666795489, "completed success", 31 of 31 jobs**, with head_sha = that commit. Freeze 1 (`6341276d1`, run 49638616680: 30 of 31 jobs green) and
 freeze 2 (`6f4d441e9`, run 49652434550: 31 of 31 green) came before it; what each found is fixed at its root (below).
 
 ## What's new for a player, in plain words
@@ -47,7 +47,7 @@ job 16, 4-1 after the base, ENG-43A): 27 files, each named in REPORT.md.
 ## The checks (REPORT.md has every row with its log)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate 49666795489 (freeze 3) | @@F3CIROW@@ | @@F3CIR@@ |
+| CI candidate 49666795489 (freeze 3) | "completed success", 31 of 31 jobs (head_sha c696fb361, CHECKED via the runs API), 5:46-6:32 PM ET: test shards 926 / 941 / 994 / 918 / 939 / 1016 = 5,734, "# fail 0" each, IDENTICAL by name to freeze 1's (+0 / -0; vs REL-41's 5,684: +54 / -4, all 58 located in changed test files, `logs/namediff-located-c696fb361.txt`); gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7 all success; every job log in `ci-49666795489/` | success |
 | CI candidate 49652434550 (freeze 2) | "completed success", 31 of 31 jobs (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7), 4:31-5:23 PM ET; test shards 926 / 941 / 994 / 918 / 939 / 1016 = 5,734, "# fail 0" each; rolled (5) "# tests 105 # fail 0" (the coveragecheck test green); every job log in `ci-49652434550/` | success |
 | CI suite, 6 shards | 926 / 941 / 994 / 918 / 939 / 1016 = **5,734** tests, 0 fail, 3 todo (the same three as 0.10.12); by name vs 0.10.12's 5,684: +54 / -4, all 58 in a test file this release changed | PASS |
 | CI gates (freeze 1; freeze 2 changes one tools test) | tsc; "art check: 1096 images"; "chunkcheck: PASS"; knowncheck; generality 26/26 known; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck; clipcheck "PASS (83 known)"; kbdcheck; drawcheck "48 of 48 PASS"; paintcheck 0-2; slotcheck; seedlists 1-7 (every listed stage) | success |
