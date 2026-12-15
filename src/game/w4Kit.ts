@@ -47,6 +47,11 @@ export interface DotKnot {
   releases: { kind: 'vine' | 'rope' | 'net'; id: number };
   /** his spot is on a net's mesh, not on ground (he hangs still there: net.ts stillOnNet); drawn on the mesh (w4Play.ts drawKnot) */
   mesh?: true;
+  /**
+   * old netting snags her as she picks it (4-5, "the tangle, once"): she is CAUGHT there, never hurt and out of every harm's way, until
+   * he comes beside her and keeps still for CAUGHT's time; then she is free and so is the knot
+   */
+  snag?: true;
 }
 
 export const DOT_HELP = {
@@ -57,11 +62,16 @@ export const DOT_HELP = {
   pick: 1.1,
   /** feet this far from the ground line still count as standing there (px) */
   reach: 40,
+  /** caught (DotKnot.snag): seconds he keeps still beside her before she is out */
+  free: 1.8,
 } as const;
 
 /** her times on Easy (World 4's mix, 4-5: "Easy: Dot picks faster"): asked sooner, up quicker, picked quicker (1.7 s to Normal's 2.6 s) */
-export const DOT_HELP_EASY = { ask: 0.4, fly: 0.6, pick: 0.7, reach: 40 } as const;
-export type KnotTimes = { readonly ask: number; readonly fly: number; readonly pick: number; readonly reach: number };
+export const DOT_HELP_EASY = { ask: 0.4, fly: 0.6, pick: 0.7, reach: 40, free: 1.0 } as const;
+/** `free`: seconds he keeps still beside her, caught (DotKnot.snag), before she is out (Normal 1.8, Easy 1.0) */
+export type KnotTimes = { readonly ask: number; readonly fly: number; readonly pick: number; readonly reach: number; readonly free: number };
+/** how near he must be to a caught Dot (px, from his middle to her) to count as beside her */
+export const CAUGHT = { beside: 72 } as const;
 export const knotTimes = (easy: boolean): KnotTimes => (easy ? DOT_HELP_EASY : DOT_HELP);
 
 /**
@@ -70,7 +80,7 @@ export const knotTimes = (easy: boolean): KnotTimes => (easy ? DOT_HELP_EASY : D
  */
 export const KNOT_TEACH = "That vine is tied up too high! Stand still on the glowing spot beside it, and I'll fly up and untie it. It takes me about three seconds";
 
-export type KnotPhase = 'tied' | 'flying' | 'picking' | 'free';
+export type KnotPhase = 'tied' | 'flying' | 'picking' | 'caught' | 'free';
 
 export interface KnotState {
   phase: KnotPhase;
@@ -81,8 +91,13 @@ export interface KnotState {
 export const newKnot = (): KnotState => ({ phase: 'tied', t: 0 });
 
 /** one frame: `asking` = he stands still in the knot's spot */
-export function stepKnot(k: KnotState, asking: boolean, dt: number, T: KnotTimes = DOT_HELP): KnotState {
+export function stepKnot(k: KnotState, asking: boolean, dt: number, T: KnotTimes = DOT_HELP, o: { snag?: boolean; freeing?: boolean } = {}): KnotState {
   if (k.phase === 'free') return k;
+  if (k.phase === 'caught') {
+    // she is out only once he has kept still beside her for the whole of it (he moves, it starts again)
+    const t = o.freeing ? k.t + dt : 0;
+    return t >= T.free ? { phase: 'free', t: 0 } : { phase: 'caught', t };
+  }
   if (k.phase === 'tied') {
     const t = asking ? k.t + dt : 0;
     return t >= T.ask ? { phase: 'flying', t: 0 } : { phase: 'tied', t };
@@ -90,7 +105,19 @@ export function stepKnot(k: KnotState, asking: boolean, dt: number, T: KnotTimes
   // once she has gone she finishes, whatever he does
   const t = k.t + dt;
   if (k.phase === 'flying') return t >= T.fly ? { phase: 'picking', t: 0 } : { phase: 'flying', t };
-  return t >= T.pick ? { phase: 'free', t: 0 } : { phase: 'picking', t };
+  return t >= T.pick ? (o.snag ? { phase: 'caught', t: 0 } : { phase: 'free', t: 0 }) : { phase: 'picking', t };
+}
+
+/** where a caught Dot is (beside the knot, on his side of it: where she was picking it) */
+export function caughtAt(k: DotKnot): { x: number; y: number } {
+  const face = k.x <= knotSpotX(k) ? -1 : 1;
+  return { x: k.x - face * 26, y: k.y + 4 };
+}
+
+/** is he beside a caught Dot (his middle, feet at feetY, within CAUGHT.beside of her)? */
+export function besideDot(k: DotKnot, px: number, feetY: number): boolean {
+  const d = caughtAt(k);
+  return Math.hypot(px - d.x, feetY - 45 - d.y) <= CAUGHT.beside;
 }
 
 /** is he standing in the knot's spot? */
@@ -113,7 +140,7 @@ export function knotMark(st: KnotState, sinceFree: number): number {
  * where Dot is while she helps (null when she is not out): hovering by his head as he waits on the spot, then flying up in an arc to
  * the knot, then pecking at it from beside it. `face` is the way she looks (toward the knot).
  */
-export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = DOT_HELP): { x: number; y: number; face: -1 | 1; pecking: boolean } | null {
+export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = DOT_HELP): { x: number; y: number; face: -1 | 1; pecking: boolean; caught?: true } | null {
   const sx = knotSpotX(k);
   const face: -1 | 1 = k.x <= sx ? -1 : 1;
   // beside the knot, on his side of it
@@ -134,6 +161,11 @@ export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = D
     const x = hx + (px - hx) * e;
     const y = hy + (py - hy) * Math.sin((e * Math.PI) / 2) - 30 * Math.sin(e * Math.PI);
     return { x, y, face, pecking: false };
+  }
+  if (st.phase === 'caught') {
+    // tangled at the knot: wriggling where she was picking it (never hurt: she tugs and flaps, she does not fall)
+    const c = caughtAt(k);
+    return { x: c.x + Math.sin(t * 17) * 2.5, y: c.y + Math.sin(t * 11) * 1.5, face, pecking: false, caught: true };
   }
   if (st.phase === 'picking') {
     // darting in to peck at the knot and back, a few times a second

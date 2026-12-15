@@ -42,6 +42,7 @@ import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
+import { NET_CAUGHT_TOY, netCaughtToyLayout } from './direct/netCaughtHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
@@ -283,6 +284,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
   net: { id: NET_TOY, layout: netToyLayout, from: '4-1', cfg: { asides: false } },
   netKnot: { id: NET_KNOT_TOY, layout: netKnotToyLayout, from: '4-1', cfg: { asides: false } },
+  netCaught: { id: NET_CAUGHT_TOY, layout: netCaughtToyLayout, from: '4-1', cfg: { asides: false } },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
   back: { id: BACK_TOY, layout: backToyLayout, from: '4-1', cfg: { asides: false } },
   // (the mist's foot seen from above in a tall world, ENG-W4 1b)

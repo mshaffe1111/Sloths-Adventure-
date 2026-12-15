@@ -23,7 +23,7 @@ import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { chimeLean, dotAtKnot, KNOT_TEACH, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
+import { besideDot, chimeLean, dotAtKnot, KNOT_TEACH, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
 import { stillOnNet, type Net } from './net.ts';
 import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
@@ -130,8 +130,8 @@ export interface W4Host {
   /** he is hidden from watchers (in a bush, or behind pouring water) */
   hidden: boolean;
   hurt(dir: number): void;
-  /** a Dot line, once per stage (`key` remembers it) */
-  tip(key: string, text: string, seconds: number): void;
+  /** a Dot line, once per stage (`key` remembers it); `who` another speaker's (Pokey's) */
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey'): void;
   float(text: string, x: number, y: number, color: string): void;
   /** a lookout called the Sovereign */
   screech(x: number): void;
@@ -171,6 +171,9 @@ const POOL_SET_BACK = 14;
 export const GUARD_LEAP = 200;
 /** 4-9: a guard blown off its ledge counts for the goal when he is this close to it (px): any further, and he could not get past it */
 export const BLOWN_NEAR = 1000;
+
+/** a caught Dot (w4Kit.ts DotKnot.snag): the lead's lines for 4-5 (World 4's mix, "The tangle, once"; approved), said once as he reaches her */
+export const CAUGHT_LINES = { pokey: 'Hold still.', dot: 'I AM holding still. This is me holding still.' } as const;
 
 /** where a knotted vine ends while it is tied: at its knot, never shorter than a rolled-up bundle at its top, never longer than itself */
 export const tiedBottom = (topY: number, bottomY: number, knotY: number): number => Math.min(bottomY, Math.max(topY + 24, knotY));
@@ -438,7 +441,14 @@ export class W4Play {
       // (standing still on its spot, or hanging still on a net there: net.ts stillOnNet)
       const asking = underKnot(k, p.x, p.y) && (still || stillOnNet(p));
       if (was.phase === 'tied' && underKnot(k, p.x, p.y)) h.tip('w4:knot', KNOT_TEACH, 3.6);
-      const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt, this.kt);
+      // caught (DotKnot.snag): he frees her by keeping still beside her (on the net or on ground)
+      const by = was.phase === 'caught' && besideDot(k, p.x, p.y);
+      if (by) {
+        // (the lead's lines, 4-5: said once, as he comes to her)
+        h.tip('w4:caughtPokey', CAUGHT_LINES.pokey, 2.4, 'Pokey');
+        h.tip('w4:caughtDot', CAUGHT_LINES.dot, 3.4);
+      }
+      const now: KnotState & { freedAt?: number } = stepKnot(was, asking, dt, this.kt, { snag: !!k.snag, freeing: by && (still || stillOnNet(p)) });
       if (now.phase === 'free' && was.phase !== 'free') {
         now.freedAt = h.t;
         h.sfx('knot');
@@ -1328,7 +1338,32 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
       ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
       ctx.fill();
     }
+    // caught (DotKnot.snag): old netting looped over a wing and a foot. A CODE STAND-IN until the lead's tangled frames (3) land
+    if (d.caught) drawTangle(ctx, d.x, d.y, t);
   }
+  ctx.restore();
+}
+
+/** a few strands of old netting looped round a caught Dot, tugging as she wriggles (stand-in: netArt.ts's rope colours) */
+function drawTangle(ctx: CanvasRenderingContext2D, x: number, y: number, t: number) {
+  ctx.save();
+  ctx.strokeStyle = '#8a6a3f';
+  ctx.lineWidth = 2;
+  ctx.lineCap = 'round';
+  const w = Math.sin(t * 17) * 2;
+  for (const [a, b, c, e] of [[-18, -14, 16, 10], [-14, 8, 18, -6], [-6, -18, 6, 18]] as const) {
+    ctx.beginPath();
+    ctx.moveTo(x + a, y + b);
+    ctx.quadraticCurveTo(x + w, y + (b + e) / 2 + 6, x + c, y + e);
+    ctx.stroke();
+  }
+  // the strands up to the knot's netting she is caught in
+  ctx.beginPath();
+  ctx.moveTo(x - 6, y - 10);
+  ctx.lineTo(x - 2 + w, y - 34);
+  ctx.moveTo(x + 8, y - 6);
+  ctx.lineTo(x + 14 + w, y - 30);
+  ctx.stroke();
   ctx.restore();
 }
 

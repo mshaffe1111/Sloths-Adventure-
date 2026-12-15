@@ -14,7 +14,7 @@ export interface NetRow { x0: number; x1: number; top: number; bottom: number; h
  * must be laid `off`). `spot`: where he waits, his middle within x0..x1 and his feet near `feet`; `mesh` when that spot is on a net (he
  * hangs still there) rather than on ground
  */
-export interface KnotRow { x: number; y: number; spot: { x0: number; x1: number; feet: number }; frees: number; mesh?: true }
+export interface KnotRow { x: number; y: number; spot: { x0: number; x1: number; feet: number }; frees: number; mesh?: true; /** old netting snags her as she picks it: he frees her (w4Kit.ts DotKnot.snag) */ snag?: true }
 
 /** the stage with its beats' nets laid (ids from 1, in beat order); checked: a box with height and width, holes inside it */
 export function withNets(st: GeneratedStage, beats: ReadonlyArray<{ name: string; nets?: NetRow[]; knots?: KnotRow[] }>): GeneratedStage {
@@ -36,7 +36,7 @@ export function withNets(st: GeneratedStage, beats: ReadonlyArray<{ name: string
         const holds = nets.some((n) => !n.off && k.spot.x0 <= n.x1 && k.spot.x1 >= n.x0 && k.spot.feet >= n.top + NET.hands && k.spot.feet <= n.bottom);
         if (!holds) throw new Error(`beat ${b.name}: the knot at ${k.x}: no net he can hold at its spot`);
       }
-      knots.push({ x: k.x, y: k.y, x0: k.spot.x0, x1: k.spot.x1, ground: k.spot.feet, releases: { kind: 'net', id: first + k.frees }, ...(k.mesh ? { mesh: true } : {}) });
+      knots.push({ x: k.x, y: k.y, x0: k.spot.x0, x1: k.spot.x1, ground: k.spot.feet, releases: { kind: 'net', id: first + k.frees }, ...(k.mesh ? { mesh: true } : {}), ...(k.snag ? { snag: true } : {}) });
     }
   }
   if (!nets.length) return st;
