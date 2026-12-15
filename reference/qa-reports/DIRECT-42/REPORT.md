@@ -1,21 +1,38 @@
-STOPPED 12:23 AM ET 12-15 (Matt 12:07 AM: "let's call it a night at 12:45"). FINISHED: the lines trace run3 (pre-job-2/17, all three to the
-shrine); unit shards 1-7 of 12 on af757349d (pre-job-2/17; reds named below). KILLED: unit shard 8 (the runner's 2-hour limit at
-12:23 AM; logs/unit-shard8-KILLED.txt); shards 9-12 never ran. Nothing else was running. No check-in was ever scheduled. Shard 7's reds: none.
-
 # DIRECT-42: 4-2 "First Glide" (The Falls), the whole level as data
 
-NEXT STEP (if I stop): HOLD (the lead, 12:01 AM). When the lead says ENG-WIND job 2 and ENG-CAM39 job 17 are accepted: merge both by hash
-(--no-ff), and ENG-CAM 15b at the final; then ONCE: castBots 4-2 seeds 1-40 both settings, the lines trace both shapes (trace/traces42.sh),
-the full stills set, kid N seed 9's rescue traced. ALSO OWED (the unit suite's reds on af757349d, read at 12:10 AM, none fixed
-in the hold): shard 2 "no stage before 4-7 needs the leaf" and shard 3 #403 "4-6 ... judged without the leaf (4-7 is the first ...)"
-hold the leaf's old requiredFromStage (the data move: update to 4-2, as the mini-6 tests were); shard 3 #110 finds placement (read
-it: the keepsake up the spray / the note now on 4-3); shard 3 #322 "at most 2 screens without a petal": 4-2 lays NO petals yet (level
-data owed: Beat.petals along each pass); shard 6 w4Stages.test.ts:149 tests the OLD generated 4-2 (retire or move it, as 3-8/3-9's
-were); shards 1 and 4 are fixed since (ENG-WIND's check; the fern stage). Shards 7-12 not run before the stop. (Done before the hold: ENG-WIND job 1 merged, the way back lowered into view.) Older
-list, re-run in order:
-directLevel42.test.ts, castBots 4-2 seeds 1-40 both settings (tools: /tmp scripts are not kept: `npx tsx tools/inspect/castBots.ts
---stage 4-2 --seeds 1-10 --par 3`, four chunks), the unit suite (12 shards), the lock vs 9c482c0cc, then the lead's ruling on the
-"doors not seen from the low road" rough spot (below). ENG-CAM 15b merges at the final (the lead's word).
+STATE (12-15, 11:59 AM ET): the lead's GO of 11:24 AM (steps 1-6) worked through; the unit suite is running in full on 4f268c084 (two
+halves of 12 shards, logs/unit-shard*.txt, logs/unit.txt). ONE RED OPEN, NOT MINE TO WORD: w4Runtime.test.ts:326 #448 "Dot explains
+each World 4 piece before he first meets it" (4-2 lays no hint saying "warm air", nor "chime/wind"): asked the lead 11:5x AM for the
+words (the brief: invent no new line). NEXT STEP (if I stop): read logs/unit.txt; lay the lead's words for #448 when they come; re-run
+directLevel42 + w4Runtime; message the lead the final head for REL-42. ENG-CAM 15b merges at the final (the lead's word).
+Cost: $53.17 at 11:59 AM 12-15 (get_session usage.cost_usd). Clock today: from 11:40 AM (the lead's restart), hard stop 4:45 PM.
+
+## Today, 12-15 (the lead's GO 11:24 AM; 11:31 AM run E first; 11:40 AM: the bot at fault, merge 422016f6c provisionally)
+- MERGED by hash, --no-ff: 8a21a3b3f (ENG-CAM39 job 17), 7275bc1c8 (ENG-WIND job 2), 422016f6c (ENG-WIND job 3, PROVISIONAL: if its
+  acceptance changes code, I re-run what it touches). tsc EXIT 0 after each.
+- castBots 4-2 seeds 1-40 both settings at 696e114c3: 360/360, 0 rescues, 0 strands, 0 under 2:00, least 143.4 s
+  (logs/superseded/castbots-696e114c3/). AGAIN at 73e95f07c (the petals; logs/castbots.txt): 360/360, 0 rescues, 0 under 2:00, least
+  143.4 s; all 360 times equal to 696e114c3's. Medians (N / E): adult 144.4 / 144.4, kid 148.1 / 147.7, expert 168.3, middle 195.3 /
+  182.6, child 389.7 / 265.1.
+- Kid Normal seed 9's rescue (last night, x 6920, the top's first gust door): GONE. Shrine 159.2 s, 0 rescues; he crosses the door in
+  one flight. Why: the bots' old leaf hold (a glide began only on a new press); ENG-WIND jobs 2-3 press as a phone's thumb.
+- Lines trace run 4 at 696e114c3, both shapes (trace/run4): all three runs to the shrine (144.9, 144.9, 147.0 s), 0 hits, 0 rescues,
+  0 page errors. The order: the leaf lesson (touch wording; trace.py's MISSING the agreed match artifact) -> "I've got you." x ~3,900 as
+  he steps off -> the panels -> the gust line -> the past-tense story line x 11,854-12,784, alone.
+- Full stills ONCE at 696e114c3 (stills-final/, Normal, upright and sideways, sheets): every beat, the gaps as job 17 frames them, the
+  way back from the low road, every door, both gust flights and the spray flight. Looked at every sheet.
+- The unit suite's reds, read and fixed (data and tests only):
+  - PETALS (petals.test 'spread out'): 4-2 laid none. Now X.petals on EACH pass: low 8 rows, way back 9, top 9 (one or two, 170
+    apart), clear of door edges, hollows, chimes and the feather's/panels' ground, 120+ px from hearts; a new directLevel42 test holds
+    each pass end to end under 2 screens + 400 px, both settings the same. Stills: stills-petals/ (three a pass, both shapes).
+  - w4Stages.test.ts:149 (the OLD generated 4-2 in the real engine): flown under a fixture name, as the ring's (the lead's 12-14
+    ruling). FOUND: the old 4-2 plan (protoStage.ts plan '4-2') is now code no stage plays, like 3-2..3-9's: keep or remove is the lead's.
+  - w4Stage46 "judged without the leaf": skillGuaranteedAt('glide', 36) is true now (4-2 is the first that needs it); updated.
+  - glideStages "no stage before 4-7 needs the leaf": GREEN as is (validateAsJudged); its title is stale (left: not red, not mine).
+  - finds*.test: 7/7 GREEN on my head (last night's #110 was on af757349d).
+  - directLevel42 #83 (the bots test): red only on b3bd26dec (no job 3); GREEN on my head.
+- The suite on b3bd26dec (shards 1 and 7 done: 489/492 with the 2 reds above, 432/432) lacked job 3, the petals and the fixes: kept under
+  logs/superseded/unit-b3bd26dec/; the full suite restarted on 4f268c084.
 
 Branch t-direct-42 from 0597afad6 (checked free). All times from `TZ=America/New_York date`.
 Plan sent 9:33 PM; GO 9:33 PM (12-14). (b) 9:57 PM. The lead's hold for (a)-(c) 9:57-10:01 PM (paused). Rebuilt (c) from 10:01 PM.
