@@ -1,0 +1,597 @@
+# rows at db01706c3 (/tmp/claude-0/s/369611177418/scratchpad/wbase); stages 4-1,4-2,4-3,4-4,4-5,4-6,4-7,4-8,4-9,4-10,5-1,5-2,5-3,5-4,5-5,5-6,5-7,5-8,5-9,6-1,6-2,6-3,6-4,6-5,6-6,6-7,6-8,6-9,7-1,7-2,7-3,7-4,7-5,7-6,7-7,7-8,7-9,8-1,8-2,8-3,8-4,8-5,8-6,8-7,8-8,8-9,9-1,9-2,9-3,9-4,9-5,9-6,9-7,9-8,9-9,9-10,10-1,10-2,10-3,10-4,10-5,10-6,10-7,10-8,10-9,10-10; seeds 1-1; castBots' call, cap 1200
+4-1 kid normal s1: end shrine time 226 rescues 5 lives 2
+4-1 kid easy s1: end shrine time 279 rescues 6 lives 1
+4-1 adult normal s1: end shrine time 372 rescues 11 lives 6
+4-1 adult easy s1: end shrine time 305 rescues 7 lives 5
+4-1 child normal s1: end shrine time 647 rescues 9 lives 5
+4-1 child easy s1: end shrine time 452 rescues 3 lives 2
+4-1 middle normal s1: end shrine time 485 rescues 5 lives 6
+4-1 middle easy s1: end shrine time 226 rescues 2 lives 2
+4-1 expert normal s1: end shrine time 404 rescues 4 lives 4
+4-2 kid normal s1: end shrine time 156 rescues 0 lives 0
+4-2 kid easy s1: end shrine time 146 rescues 0 lives 0
+4-2 adult normal s1: end shrine time 158 rescues 0 lives 0
+4-2 adult easy s1: end shrine time 168 rescues 0 lives 0
+4-2 child normal s1: end shrine time 359 rescues 2 lives 0
+4-2 child easy s1: end shrine time 275 rescues 0 lives 0
+4-2 middle normal s1: end shrine time 217 rescues 0 lives 0
+4-2 middle easy s1: end shrine time 246 rescues 3 lives 0
+4-2 expert normal s1: end shrine time 201 rescues 1 lives 0
+4-3 kid normal s1: end shrine time 101 rescues 0 lives 0
+4-3 kid easy s1: end shrine time 91 rescues 0 lives 0
+4-3 adult normal s1: end shrine time 100 rescues 0 lives 0
+4-3 adult easy s1: end shrine time 90 rescues 0 lives 0
+4-3 child normal s1: end shrine time 256 rescues 0 lives 0
+4-3 child easy s1: end shrine time 150 rescues 0 lives 0
+4-3 middle normal s1: end shrine time 126 rescues 0 lives 0
+4-3 middle easy s1: end shrine time 113 rescues 0 lives 0
+4-3 expert normal s1: end shrine time 116 rescues 0 lives 0
+4-4 kid normal s1: end shrine time 235 rescues 7 lives 32
+4-4 kid easy s1: end shrine time 255 rescues 3 lives 23
+4-4 adult normal s1: end shrine time 223 rescues 5 lives 23
+4-4 adult easy s1: end shrine time 238 rescues 3 lives 19
+4-4 child normal s1: end shrine time 518 rescues 2 lives 30
+4-4 child easy s1: end shrine time 354 rescues 1 lives 15
+4-4 middle normal s1: end shrine time 365 rescues 2 lives 26
+4-4 middle easy s1: end shrine time 296 rescues 1 lives 15
+4-4 expert normal s1: end shrine time 390 rescues 3 lives 34
+4-5 kid normal s1: end shrine time 185 rescues 0 lives 0
+4-5 kid easy s1: end shrine time 179 rescues 0 lives 0
+4-5 adult normal s1: end shrine time 177 rescues 0 lives 0
+4-5 adult easy s1: end shrine time 170 rescues 0 lives 0
+4-5 child normal s1: end shrine time 466 rescues 0 lives 1
+4-5 child easy s1: end shrine time 345 rescues 0 lives 0
+4-5 middle normal s1: end shrine time 245 rescues 0 lives 0
+4-5 middle easy s1: end shrine time 221 rescues 0 lives 0
+4-5 expert normal s1: end shrine time 197 rescues 0 lives 0
+4-6 kid normal s1: end shrine time 379 rescues 6 lives 1
+4-6 kid easy s1: end shrine time 510 rescues 9 lives 0
+4-6 adult normal s1: end shrine time 465 rescues 7 lives 0
+4-6 adult easy s1: end shrine time 423 rescues 7 lives 0
+4-6 child normal s1: end shrine time 697 rescues 3 lives 0
+4-6 child easy s1: end shrine time 594 rescues 4 lives 0
+4-6 middle normal s1: end shrine time 262 rescues 0 lives 0
+4-6 middle easy s1: end shrine time 361 rescues 1 lives 0
+4-6 expert normal s1: end shrine time 366 rescues 0 lives 0
+4-7 kid normal s1: end shrine time 206 rescues 3 lives 10
+4-7 kid easy s1: end shrine time 244 rescues 6 lives 0
+4-7 adult normal s1: end shrine time 238 rescues 4 lives 15
+4-7 adult easy s1: end shrine time 239 rescues 4 lives 0
+4-7 child normal s1: end shrine time 555 rescues 3 lives 26
+4-7 child easy s1: end shrine time 489 rescues 6 lives 0
+4-7 middle normal s1: end shrine time 478 rescues 6 lives 42
+4-7 middle easy s1: end shrine time 322 rescues 4 lives 0
+4-7 expert normal s1: end shrine time 382 rescues 4 lives 31
+4-8 kid normal s1: end sealed door time 244 rescues 4 lives 0
+4-8 kid easy s1: end sealed door time 240 rescues 4 lives 0
+4-8 adult normal s1: end sealed door time 237 rescues 4 lives 0
+4-8 adult easy s1: end sealed door time 236 rescues 4 lives 0
+4-8 child normal s1: end sealed door time 459 rescues 4 lives 0
+4-8 child easy s1: end sealed door time 353 rescues 4 lives 0
+4-8 middle normal s1: end sealed door time 278 rescues 4 lives 0
+4-8 middle easy s1: end sealed door time 256 rescues 4 lives 0
+4-8 expert normal s1: end sealed door time 243 rescues 4 lives 0
+4-9 kid normal s1: end shrine time 881 rescues 12 lives 0
+4-9 kid easy s1: end shrine time 1114 rescues 13 lives 0
+4-9 adult normal s1: end shrine time 440 rescues 13 lives 0
+4-9 adult easy s1: end shrine time 482 rescues 12 lives 0
+4-9 child normal s1: end shrine time 768 rescues 9 lives 0
+4-9 child easy s1: end shrine time 652 rescues 10 lives 0
+4-9 middle normal s1: end shrine time 477 rescues 11 lives 0
+4-9 middle easy s1: end shrine time 486 rescues 9 lives 0
+4-9 expert normal s1: end shrine time 396 rescues 9 lives 0
+4-10 kid normal s1: end stranded time 23 rescues 0 lives 0
+4-10 kid easy s1: end stranded time 22 rescues 0 lives 0
+4-10 adult normal s1: end stranded time 21 rescues 0 lives 0
+4-10 adult easy s1: end stranded time 22 rescues 0 lives 0
+4-10 child normal s1: end stranded time 54 rescues 0 lives 0
+4-10 child easy s1: end stranded time 72 rescues 0 lives 1
+4-10 middle normal s1: end stranded time 34 rescues 0 lives 0
+4-10 middle easy s1: end stranded time 31 rescues 0 lives 0
+4-10 expert normal s1: end stranded time 30 rescues 0 lives 0
+5-1 kid normal s1: end shrine time 183 rescues 0 lives 0
+5-1 kid easy s1: end shrine time 174 rescues 0 lives 0
+5-1 adult normal s1: end shrine time 170 rescues 0 lives 0
+5-1 adult easy s1: end shrine time 162 rescues 0 lives 0
+5-1 child normal s1: end shrine time 506 rescues 0 lives 1
+5-1 child easy s1: end shrine time 316 rescues 0 lives 1
+5-1 middle normal s1: end shrine time 249 rescues 0 lives 0
+5-1 middle easy s1: end shrine time 215 rescues 0 lives 0
+5-1 expert normal s1: end shrine time 197 rescues 0 lives 0
+5-2 kid normal s1: end shrine time 229 rescues 0 lives 0
+5-2 kid easy s1: end shrine time 221 rescues 0 lives 0
+5-2 adult normal s1: end shrine time 221 rescues 0 lives 0
+5-2 adult easy s1: end shrine time 217 rescues 0 lives 0
+5-2 child normal s1: end shrine time 653 rescues 0 lives 0
+5-2 child easy s1: end shrine time 434 rescues 0 lives 0
+5-2 middle normal s1: end shrine time 302 rescues 0 lives 0
+5-2 middle easy s1: end shrine time 280 rescues 0 lives 0
+5-2 expert normal s1: end shrine time 256 rescues 0 lives 0
+5-3 kid normal s1: end sealed door time 200 rescues 0 lives 0
+5-3 kid easy s1: end sealed door time 194 rescues 0 lives 0
+5-3 adult normal s1: end sealed door time 182 rescues 0 lives 0
+5-3 adult easy s1: end sealed door time 181 rescues 0 lives 0
+5-3 child normal s1: end sealed door time 503 rescues 0 lives 0
+5-3 child easy s1: end sealed door time 328 rescues 0 lives 0
+5-3 middle normal s1: end sealed door time 241 rescues 0 lives 0
+5-3 middle easy s1: end shrine time 213 rescues 0 lives 0
+5-3 expert normal s1: end sealed door time 206 rescues 0 lives 0
+5-4 kid normal s1: end shrine time 256 rescues 1 lives 0
+5-4 kid easy s1: end shrine time 260 rescues 0 lives 0
+5-4 adult normal s1: end shrine time 247 rescues 2 lives 0
+5-4 adult easy s1: end shrine time 227 rescues 0 lives 0
+5-4 child normal s1: end shrine time 508 rescues 0 lives 0
+5-4 child easy s1: end shrine time 361 rescues 0 lives 0
+5-4 middle normal s1: end shrine time 243 rescues 0 lives 0
+5-4 middle easy s1: end shrine time 234 rescues 0 lives 0
+5-4 expert normal s1: end shrine time 253 rescues 2 lives 0
+5-5 kid normal s1: end sealed door time 186 rescues 1 lives 0
+5-5 kid easy s1: end sealed door time 180 rescues 1 lives 0
+5-5 adult normal s1: end sealed door time 178 rescues 1 lives 0
+5-5 adult easy s1: end sealed door time 179 rescues 1 lives 0
+5-5 child normal s1: end sealed door time 511 rescues 1 lives 0
+5-5 child easy s1: end sealed door time 345 rescues 1 lives 0
+5-5 middle normal s1: end sealed door time 247 rescues 1 lives 0
+5-5 middle easy s1: end sealed door time 228 rescues 1 lives 0
+5-5 expert normal s1: end sealed door time 204 rescues 1 lives 0
+5-6 kid normal s1: end shrine time 156 rescues 3 lives 4
+5-6 kid easy s1: end shrine time 138 rescues 2 lives 0
+5-6 adult normal s1: end shrine time 137 rescues 2 lives 3
+5-6 adult easy s1: end shrine time 120 rescues 1 lives 0
+5-6 child normal s1: end shrine time 272 rescues 0 lives 8
+5-6 child easy s1: end shrine time 173 rescues 0 lives 0
+5-6 middle normal s1: end shrine time 139 rescues 0 lives 6
+5-6 middle easy s1: end shrine time 113 rescues 0 lives 0
+5-6 expert normal s1: end shrine time 111 rescues 0 lives 0
+5-7 kid normal s1: end shrine time 175 rescues 0 lives 0
+5-7 kid easy s1: end shrine time 162 rescues 0 lives 0
+5-7 adult normal s1: end shrine time 165 rescues 0 lives 0
+5-7 adult easy s1: end shrine time 155 rescues 0 lives 0
+5-7 child normal s1: end shrine time 473 rescues 0 lives 0
+5-7 child easy s1: end shrine time 306 rescues 0 lives 0
+5-7 middle normal s1: end shrine time 225 rescues 0 lives 0
+5-7 middle easy s1: end shrine time 193 rescues 0 lives 0
+5-7 expert normal s1: end shrine time 189 rescues 0 lives 0
+5-8 kid normal s1: end shrine time 358 rescues 10 lives 4
+5-8 kid easy s1: end shrine time 340 rescues 6 lives 1
+5-8 adult normal s1: end shrine time 258 rescues 6 lives 1
+5-8 adult easy s1: end shrine time 246 rescues 5 lives 0
+5-8 child normal s1: end shrine time 910 rescues 13 lives 4
+5-8 child easy s1: end shrine time 568 rescues 6 lives 1
+5-8 middle normal s1: end shrine time 256 rescues 3 lives 2
+5-8 middle easy s1: end shrine time 456 rescues 2 lives 2
+5-8 expert normal s1: end shrine time 365 rescues 4 lives 2
+5-9 kid normal s1: end sealed door time 139 rescues 0 lives 0
+5-9 kid easy s1: end shrine time 115 rescues 0 lives 0
+5-9 adult normal s1: end shrine time 127 rescues 0 lives 0
+5-9 adult easy s1: end shrine time 108 rescues 0 lives 0
+5-9 child normal s1: end sealed door time 343 rescues 1 lives 1
+5-9 child easy s1: end shrine time 219 rescues 0 lives 0
+5-9 middle normal s1: end sealed door time 181 rescues 0 lives 0
+5-9 middle easy s1: end shrine time 147 rescues 0 lives 0
+5-9 expert normal s1: end shrine time 148 rescues 0 lives 0
+6-1 kid normal s1: end shrine time 222 rescues 1 lives 9
+6-1 kid easy s1: end shrine time 191 rescues 1 lives 10
+6-1 adult normal s1: end shrine time 229 rescues 2 lives 11
+6-1 adult easy s1: end shrine time 200 rescues 0 lives 9
+6-1 child normal s1: end shrine time 356 rescues 0 lives 4
+6-1 child easy s1: end shrine time 251 rescues 0 lives 1
+6-1 middle normal s1: end shrine time 208 rescues 0 lives 0
+6-1 middle easy s1: end shrine time 216 rescues 0 lives 2
+6-1 expert normal s1: end shrine time 218 rescues 0 lives 2
+6-2 kid normal s1: end shrine time 214 rescues 0 lives 0
+6-2 kid easy s1: end shrine time 211 rescues 0 lives 0
+6-2 adult normal s1: end shrine time 209 rescues 0 lives 0
+6-2 adult easy s1: end shrine time 209 rescues 0 lives 0
+6-2 child normal s1: end shrine time 586 rescues 0 lives 6
+6-2 child easy s1: end shrine time 403 rescues 0 lives 4
+6-2 middle normal s1: end shrine time 292 rescues 0 lives 2
+6-2 middle easy s1: end shrine time 270 rescues 0 lives 4
+6-2 expert normal s1: end shrine time 251 rescues 0 lives 1
+6-3 kid normal s1: end shrine time 249 rescues 4 lives 15
+6-3 kid easy s1: end shrine time 232 rescues 1 lives 6
+6-3 adult normal s1: end shrine time 225 rescues 2 lives 8
+6-3 adult easy s1: end shrine time 205 rescues 1 lives 4
+6-3 child normal s1: end shrine time 389 rescues 0 lives 2
+6-3 child easy s1: end shrine time 320 rescues 1 lives 0
+6-3 middle normal s1: end shrine time 230 rescues 0 lives 0
+6-3 middle easy s1: end shrine time 232 rescues 1 lives 0
+6-3 expert normal s1: end shrine time 219 rescues 1 lives 0
+6-4 kid normal s1: end shrine time 162 rescues 0 lives 0
+6-4 kid easy s1: end shrine time 161 rescues 0 lives 0
+6-4 adult normal s1: end shrine time 171 rescues 0 lives 0
+6-4 adult easy s1: end shrine time 160 rescues 0 lives 0
+6-4 child normal s1: end shrine time 381 rescues 0 lives 0
+6-4 child easy s1: end shrine time 253 rescues 0 lives 0
+6-4 middle normal s1: end shrine time 213 rescues 0 lives 0
+6-4 middle easy s1: end shrine time 183 rescues 0 lives 0
+6-4 expert normal s1: end shrine time 192 rescues 0 lives 0
+6-5 kid normal s1: end sealed door time 112 rescues 0 lives 2
+6-5 kid easy s1: end sealed door time 107 rescues 0 lives 0
+6-5 adult normal s1: end sealed door time 107 rescues 0 lives 1
+6-5 adult easy s1: end sealed door time 99 rescues 0 lives 0
+6-5 child normal s1: end sealed door time 252 rescues 0 lives 1
+6-5 child easy s1: end sealed door time 166 rescues 0 lives 0
+6-5 middle normal s1: end sealed door time 136 rescues 0 lives 0
+6-5 middle easy s1: end sealed door time 123 rescues 0 lives 0
+6-5 expert normal s1: end sealed door time 123 rescues 0 lives 0
+6-6 kid normal s1: end shrine time 426 rescues 3 lives 6
+6-6 kid easy s1: end shrine time 202 rescues 1 lives 3
+6-6 adult normal s1: end shrine time 201 rescues 0 lives 6
+6-6 adult easy s1: end shrine time 205 rescues 1 lives 5
+6-6 child normal s1: end shrine time 388 rescues 1 lives 4
+6-6 child easy s1: end shrine time 282 rescues 1 lives 0
+6-6 middle normal s1: end shrine time 230 rescues 1 lives 0
+6-6 middle easy s1: end shrine time 219 rescues 1 lives 0
+6-6 expert normal s1: end shrine time 216 rescues 2 lives 1
+6-7 kid normal s1: end shrine time 190 rescues 0 lives 4
+6-7 kid easy s1: end shrine time 183 rescues 0 lives 7
+6-7 adult normal s1: end shrine time 213 rescues 2 lives 9
+6-7 adult easy s1: end shrine time 182 rescues 0 lives 6
+6-7 child normal s1: end shrine time 388 rescues 0 lives 4
+6-7 child easy s1: end shrine time 279 rescues 0 lives 0
+6-7 middle normal s1: end shrine time 230 rescues 0 lives 0
+6-7 middle easy s1: end shrine time 233 rescues 0 lives 1
+6-7 expert normal s1: end shrine time 218 rescues 0 lives 1
+6-8 kid normal s1: end shrine time 307 rescues 5 lives 8
+6-8 kid easy s1: end shrine time 373 rescues 4 lives 1
+6-8 adult normal s1: end shrine time 246 rescues 3 lives 4
+6-8 adult easy s1: end shrine time 289 rescues 4 lives 0
+6-8 child normal s1: end shrine time 349 rescues 2 lives 3
+6-8 child easy s1: end shrine time 216 rescues 0 lives 0
+6-8 middle normal s1: end shrine time 188 rescues 1 lives 2
+6-8 middle easy s1: end shrine time 139 rescues 0 lives 0
+6-8 expert normal s1: end shrine time 192 rescues 0 lives 3
+6-9 kid normal s1: end sealed door time 144 rescues 0 lives 3
+6-9 kid easy s1: end shrine time 117 rescues 0 lives 0
+6-9 adult normal s1: end sealed door time 122 rescues 0 lives 0
+6-9 adult easy s1: end sealed door time 112 rescues 0 lives 0
+6-9 child normal s1: end sealed door time 286 rescues 0 lives 1
+6-9 child easy s1: end sealed door time 202 rescues 0 lives 0
+6-9 middle normal s1: end sealed door time 159 rescues 0 lives 1
+6-9 middle easy s1: end sealed door time 125 rescues 0 lives 0
+6-9 expert normal s1: end sealed door time 153 rescues 0 lives 2
+7-1 kid normal s1: end shrine time 166 rescues 0 lives 2
+7-1 kid easy s1: end shrine time 146 rescues 0 lives 0
+7-1 adult normal s1: end shrine time 165 rescues 0 lives 3
+7-1 adult easy s1: end shrine time 145 rescues 0 lives 0
+7-1 child normal s1: end shrine time 565 rescues 1 lives 15
+7-1 child easy s1: end shrine time 297 rescues 0 lives 0
+7-1 middle normal s1: end shrine time 316 rescues 1 lives 15
+7-1 middle easy s1: end shrine time 192 rescues 0 lives 0
+7-1 expert normal s1: end shrine time 226 rescues 0 lives 6
+7-2 kid normal s1: end shrine time 322 rescues 7 lives 4
+7-2 kid easy s1: end shrine time 211 rescues 4 lives 0
+7-2 adult normal s1: end shrine time 209 rescues 3 lives 1
+7-2 adult easy s1: end shrine time 203 rescues 4 lives 0
+7-2 child normal s1: end time time 1200 rescues 10 lives 5
+7-2 child easy s1: end shrine time 805 rescues 10 lives 3
+7-2 middle normal s1: end shrine time 458 rescues 4 lives 3
+7-2 middle easy s1: end shrine time 326 rescues 3 lives 1
+7-2 expert normal s1: end shrine time 328 rescues 5 lives 1
+7-3 kid normal s1: end shrine time 185 rescues 0 lives 2
+7-3 kid easy s1: end shrine time 165 rescues 0 lives 0
+7-3 adult normal s1: end shrine time 171 rescues 0 lives 0
+7-3 adult easy s1: end shrine time 158 rescues 0 lives 0
+7-3 child normal s1: end shrine time 617 rescues 0 lives 11
+7-3 child easy s1: end shrine time 279 rescues 0 lives 0
+7-3 middle normal s1: end shrine time 335 rescues 0 lives 5
+7-3 middle easy s1: end shrine time 196 rescues 0 lives 0
+7-3 expert normal s1: end shrine time 215 rescues 0 lives 2
+7-4 kid normal s1: end stranded time 243 rescues 18 lives 8
+7-4 kid easy s1: end stranded time 217 rescues 18 lives 6
+7-4 adult normal s1: end stranded time 204 rescues 18 lives 6
+7-4 adult easy s1: end stranded time 291 rescues 18 lives 10
+7-4 child normal s1: end stranded time 509 rescues 18 lives 17
+7-4 child easy s1: end stranded time 455 rescues 18 lives 17
+7-4 middle normal s1: end stranded time 335 rescues 18 lives 11
+7-4 middle easy s1: end stranded time 374 rescues 18 lives 13
+7-4 expert normal s1: end stranded time 359 rescues 18 lives 12
+7-5 kid normal s1: end sealed door time 126 rescues 0 lives 2
+7-5 kid easy s1: end sealed door time 129 rescues 0 lives 0
+7-5 adult normal s1: end sealed door time 141 rescues 0 lives 3
+7-5 adult easy s1: end shrine time 118 rescues 0 lives 0
+7-5 child normal s1: end sealed door time 375 rescues 0 lives 11
+7-5 child easy s1: end sealed door time 204 rescues 0 lives 0
+7-5 middle normal s1: end sealed door time 168 rescues 0 lives 3
+7-5 middle easy s1: end shrine time 150 rescues 0 lives 0
+7-5 expert normal s1: end sealed door time 186 rescues 0 lives 11
+7-6 kid normal s1: end shrine time 130 rescues 0 lives 0
+7-6 kid easy s1: end shrine time 132 rescues 0 lives 0
+7-6 adult normal s1: end shrine time 129 rescues 0 lives 0
+7-6 adult easy s1: end shrine time 127 rescues 0 lives 0
+7-6 child normal s1: end shrine time 459 rescues 0 lives 6
+7-6 child easy s1: end shrine time 251 rescues 0 lives 1
+7-6 middle normal s1: end shrine time 201 rescues 0 lives 2
+7-6 middle easy s1: end shrine time 166 rescues 0 lives 0
+7-6 expert normal s1: end shrine time 186 rescues 0 lives 2
+7-7 kid normal s1: end shrine time 182 rescues 0 lives 3
+7-7 kid easy s1: end shrine time 150 rescues 0 lives 0
+7-7 adult normal s1: end shrine time 150 rescues 0 lives 0
+7-7 adult easy s1: end shrine time 148 rescues 0 lives 0
+7-7 child normal s1: end shrine time 475 rescues 0 lives 7
+7-7 child easy s1: end shrine time 289 rescues 0 lives 2
+7-7 middle normal s1: end shrine time 262 rescues 0 lives 5
+7-7 middle easy s1: end shrine time 181 rescues 0 lives 0
+7-7 expert normal s1: end shrine time 217 rescues 0 lives 4
+7-8 kid normal s1: end shrine time 590 rescues 19 lives 2
+7-8 kid easy s1: end shrine time 453 rescues 13 lives 1
+7-8 adult normal s1: end shrine time 545 rescues 16 lives 2
+7-8 adult easy s1: end shrine time 334 rescues 10 lives 0
+7-8 child normal s1: end shrine time 1032 rescues 14 lives 3
+7-8 child easy s1: end time time 1200 rescues 13 lives 1
+7-8 middle normal s1: end shrine time 462 rescues 3 lives 1
+7-8 middle easy s1: end shrine time 309 rescues 0 lives 0
+7-8 expert normal s1: end time time 1200 rescues 7 lives 1
+7-9 kid normal s1: end sealed door time 165 rescues 0 lives 2
+7-9 kid easy s1: end sealed door time 139 rescues 0 lives 0
+7-9 adult normal s1: end sealed door time 158 rescues 0 lives 2
+7-9 adult easy s1: end sealed door time 137 rescues 0 lives 0
+7-9 child normal s1: end sealed door time 340 rescues 0 lives 5
+7-9 child easy s1: end sealed door time 196 rescues 0 lives 0
+7-9 middle normal s1: end sealed door time 217 rescues 0 lives 4
+7-9 middle easy s1: end shrine time 154 rescues 0 lives 0
+7-9 expert normal s1: end sealed door time 161 rescues 0 lives 1
+8-1 kid normal s1: end shrine time 169 rescues 0 lives 0
+8-1 kid easy s1: end shrine time 175 rescues 0 lives 0
+8-1 adult normal s1: end shrine time 175 rescues 0 lives 0
+8-1 adult easy s1: end shrine time 168 rescues 0 lives 0
+8-1 child normal s1: end shrine time 541 rescues 0 lives 6
+8-1 child easy s1: end shrine time 300 rescues 0 lives 0
+8-1 middle normal s1: end shrine time 317 rescues 0 lives 15
+8-1 middle easy s1: end shrine time 212 rescues 0 lives 0
+8-1 expert normal s1: end shrine time 239 rescues 0 lives 7
+8-2 kid normal s1: end shrine time 163 rescues 0 lives 0
+8-2 kid easy s1: end shrine time 197 rescues 4 lives 0
+8-2 adult normal s1: end shrine time 162 rescues 0 lives 0
+8-2 adult easy s1: end shrine time 196 rescues 5 lives 0
+8-2 child normal s1: end shrine time 347 rescues 0 lives 2
+8-2 child easy s1: end shrine time 300 rescues 2 lives 0
+8-2 middle normal s1: end shrine time 234 rescues 0 lives 2
+8-2 middle easy s1: end shrine time 218 rescues 2 lives 0
+8-2 expert normal s1: end shrine time 205 rescues 0 lives 2
+8-3 kid normal s1: end shrine time 172 rescues 0 lives 0
+8-3 kid easy s1: end shrine time 200 rescues 0 lives 0
+8-3 adult normal s1: end shrine time 172 rescues 0 lives 0
+8-3 adult easy s1: end shrine time 187 rescues 0 lives 0
+8-3 child normal s1: end shrine time 544 rescues 0 lives 13
+8-3 child easy s1: end shrine time 276 rescues 0 lives 0
+8-3 middle normal s1: end shrine time 227 rescues 0 lives 1
+8-3 middle easy s1: end shrine time 216 rescues 0 lives 0
+8-3 expert normal s1: end shrine time 220 rescues 0 lives 3
+8-4 kid normal s1: end shrine time 504 rescues 43 lives 0
+8-4 kid easy s1: end shrine time 185 rescues 0 lives 0
+8-4 adult normal s1: end shrine time 416 rescues 42 lives 0
+8-4 adult easy s1: end shrine time 189 rescues 0 lives 0
+8-4 child normal s1: end time time 1200 rescues 3 lives 0
+8-4 child easy s1: end shrine time 275 rescues 0 lives 0
+8-4 middle normal s1: end shrine time 301 rescues 0 lives 0
+8-4 middle easy s1: end shrine time 217 rescues 0 lives 0
+8-4 expert normal s1: end shrine time 236 rescues 0 lives 0
+8-5 kid normal s1: end shrine time 172 rescues 1 lives 2
+8-5 kid easy s1: end shrine time 156 rescues 1 lives 0
+8-5 adult normal s1: end shrine time 153 rescues 3 lives 1
+8-5 adult easy s1: end shrine time 147 rescues 0 lives 0
+8-5 child normal s1: end shrine time 313 rescues 0 lives 3
+8-5 child easy s1: end shrine time 278 rescues 1 lives 0
+8-5 middle normal s1: end shrine time 204 rescues 0 lives 0
+8-5 middle easy s1: end shrine time 179 rescues 0 lives 0
+8-5 expert normal s1: end shrine time 171 rescues 0 lives 0
+8-6 kid normal s1: end shrine time 167 rescues 0 lives 2
+8-6 kid easy s1: end shrine time 174 rescues 0 lives 0
+8-6 adult normal s1: end shrine time 178 rescues 2 lives 3
+8-6 adult easy s1: end shrine time 145 rescues 0 lives 0
+8-6 child normal s1: end shrine time 377 rescues 0 lives 2
+8-6 child easy s1: end shrine time 215 rescues 0 lives 0
+8-6 middle normal s1: end shrine time 274 rescues 0 lives 3
+8-6 middle easy s1: end shrine time 186 rescues 0 lives 0
+8-6 expert normal s1: end shrine time 228 rescues 0 lives 3
+8-7 kid normal s1: end stranded time 403 rescues 9 lives 3
+8-7 kid easy s1: end shrine time 238 rescues 5 lives 0
+8-7 adult normal s1: end shrine time 297 rescues 7 lives 2
+8-7 adult easy s1: end shrine time 181 rescues 1 lives 0
+8-7 child normal s1: end time time 1200 rescues 16 lives 3
+8-7 child easy s1: end time time 1200 rescues 17 lives 0
+8-7 middle normal s1: end time time 1200 rescues 17 lives 1
+8-7 middle easy s1: end shrine time 1052 rescues 5 lives 1
+8-7 expert normal s1: end shrine time 454 rescues 6 lives 1
+8-8 kid normal s1: end sealed door time 150 rescues 0 lives 2
+8-8 kid easy s1: end sealed door time 130 rescues 0 lives 0
+8-8 adult normal s1: end sealed door time 123 rescues 0 lives 0
+8-8 adult easy s1: end shrine time 123 rescues 0 lives 0
+8-8 child normal s1: end shrine time 418 rescues 0 lives 7
+8-8 child easy s1: end sealed door time 221 rescues 0 lives 0
+8-8 middle normal s1: end sealed door time 184 rescues 0 lives 1
+8-8 middle easy s1: end sealed door time 167 rescues 0 lives 0
+8-8 expert normal s1: end sealed door time 178 rescues 0 lives 6
+8-9 kid normal s1: end sealed door time 209 rescues 0 lives 4
+8-9 kid easy s1: end sealed door time 171 rescues 0 lives 0
+8-9 adult normal s1: end sealed door time 183 rescues 0 lives 2
+8-9 adult easy s1: end sealed door time 171 rescues 0 lives 0
+8-9 child normal s1: end sealed door time 392 rescues 0 lives 3
+8-9 child easy s1: end sealed door time 314 rescues 0 lives 3
+8-9 middle normal s1: end sealed door time 272 rescues 0 lives 4
+8-9 middle easy s1: end sealed door time 204 rescues 0 lives 0
+8-9 expert normal s1: end sealed door time 193 rescues 0 lives 1
+9-1 kid normal s1: end shrine time 194 rescues 5 lives 7
+9-1 kid easy s1: end shrine time 202 rescues 6 lives 11
+9-1 adult normal s1: end shrine time 184 rescues 5 lives 9
+9-1 adult easy s1: end shrine time 203 rescues 6 lives 10
+9-1 child normal s1: end shrine time 351 rescues 0 lives 11
+9-1 child easy s1: end shrine time 242 rescues 0 lives 9
+9-1 middle normal s1: end shrine time 191 rescues 0 lives 4
+9-1 middle easy s1: end shrine time 197 rescues 0 lives 10
+9-1 expert normal s1: end shrine time 172 rescues 1 lives 9
+9-2 kid normal s1: end shrine time 410 rescues 14 lives 2
+9-2 kid easy s1: end shrine time 299 rescues 8 lives 1
+9-2 adult normal s1: end shrine time 326 rescues 10 lives 1
+9-2 adult easy s1: end shrine time 363 rescues 7 lives 0
+9-2 child normal s1: end time time 1200 rescues 17 lives 5
+9-2 child easy s1: end shrine time 814 rescues 9 lives 2
+9-2 middle normal s1: end shrine time 320 rescues 3 lives 0
+9-2 middle easy s1: end shrine time 522 rescues 2 lives 0
+9-2 expert normal s1: end shrine time 783 rescues 11 lives 1
+9-3 kid normal s1: end shrine time 137 rescues 1 lives 7
+9-3 kid easy s1: end shrine time 159 rescues 3 lives 5
+9-3 adult normal s1: end shrine time 131 rescues 1 lives 6
+9-3 adult easy s1: end shrine time 155 rescues 3 lives 5
+9-3 child normal s1: end shrine time 330 rescues 0 lives 7
+9-3 child easy s1: end shrine time 257 rescues 0 lives 7
+9-3 middle normal s1: end shrine time 148 rescues 0 lives 1
+9-3 middle easy s1: end shrine time 162 rescues 0 lives 3
+9-3 expert normal s1: end shrine time 156 rescues 0 lives 4
+9-4 kid normal s1: end shrine time 179 rescues 3 lives 0
+9-4 kid easy s1: end shrine time 202 rescues 5 lives 5
+9-4 adult normal s1: end shrine time 179 rescues 3 lives 1
+9-4 adult easy s1: end shrine time 181 rescues 3 lives 1
+9-4 child normal s1: end shrine time 323 rescues 0 lives 4
+9-4 child easy s1: end shrine time 267 rescues 0 lives 4
+9-4 middle normal s1: end shrine time 225 rescues 0 lives 16
+9-4 middle easy s1: end shrine time 192 rescues 0 lives 8
+9-4 expert normal s1: end shrine time 160 rescues 0 lives 1
+9-5 kid normal s1: end shrine time 130 rescues 1 lives 7
+9-5 kid easy s1: end shrine time 108 rescues 1 lives 3
+9-5 adult normal s1: end shrine time 133 rescues 3 lives 12
+9-5 adult easy s1: end shrine time 129 rescues 3 lives 11
+9-5 child normal s1: end shrine time 289 rescues 0 lives 2
+9-5 child easy s1: end shrine time 202 rescues 0 lives 0
+9-5 middle normal s1: end shrine time 164 rescues 0 lives 5
+9-5 middle easy s1: end shrine time 170 rescues 2 lives 17
+9-5 expert normal s1: end shrine time 142 rescues 0 lives 6
+9-6 kid normal s1: end sealed door time 113 rescues 0 lives 2
+9-6 kid easy s1: end sealed door time 107 rescues 0 lives 0
+9-6 adult normal s1: end sealed door time 117 rescues 0 lives 1
+9-6 adult easy s1: end sealed door time 108 rescues 0 lives 0
+9-6 child normal s1: end sealed door time 367 rescues 0 lives 9
+9-6 child easy s1: end sealed door time 210 rescues 0 lives 3
+9-6 middle normal s1: end sealed door time 165 rescues 0 lives 2
+9-6 middle easy s1: end sealed door time 136 rescues 0 lives 2
+9-6 expert normal s1: end sealed door time 142 rescues 0 lives 1
+9-7 kid normal s1: end shrine time 645 rescues 23 lives 4
+9-7 kid easy s1: end shrine time 330 rescues 5 lives 0
+9-7 adult normal s1: end shrine time 330 rescues 11 lives 2
+9-7 adult easy s1: end shrine time 191 rescues 3 lives 0
+9-7 child normal s1: end time time 1200 rescues 18 lives 2
+9-7 child easy s1: end time time 1200 rescues 23 lives 1
+9-7 middle normal s1: end shrine time 693 rescues 9 lives 3
+9-7 middle easy s1: end shrine time 247 rescues 1 lives 0
+9-7 expert normal s1: end shrine time 673 rescues 12 lives 1
+9-8 kid normal s1: end shrine time 188 rescues 3 lives 5
+9-8 kid easy s1: end shrine time 141 rescues 2 lives 3
+9-8 adult normal s1: end shrine time 193 rescues 3 lives 6
+9-8 adult easy s1: end shrine time 149 rescues 2 lives 3
+9-8 child normal s1: end shrine time 292 rescues 0 lives 2
+9-8 child easy s1: end shrine time 225 rescues 0 lives 2
+9-8 middle normal s1: end shrine time 180 rescues 0 lives 2
+9-8 middle easy s1: end shrine time 155 rescues 0 lives 2
+9-8 expert normal s1: end shrine time 131 rescues 0 lives 0
+9-9 kid normal s1: end sealed door time 130 rescues 0 lives 2
+9-9 kid easy s1: end sealed door time 115 rescues 0 lives 0
+9-9 adult normal s1: end sealed door time 128 rescues 0 lives 2
+9-9 adult easy s1: end sealed door time 109 rescues 0 lives 0
+9-9 child normal s1: end sealed door time 371 rescues 0 lives 6
+9-9 child easy s1: end sealed door time 256 rescues 0 lives 3
+9-9 middle normal s1: end sealed door time 176 rescues 0 lives 3
+9-9 middle easy s1: end sealed door time 152 rescues 0 lives 2
+9-9 expert normal s1: end sealed door time 144 rescues 0 lives 1
+9-10 kid normal s1: end stranded time 24 rescues 1 lives 0
+9-10 kid easy s1: end stranded time 24 rescues 1 lives 0
+9-10 adult normal s1: end stranded time 23 rescues 1 lives 0
+9-10 adult easy s1: end stranded time 24 rescues 1 lives 0
+9-10 child normal s1: end stranded time 120 rescues 1 lives 5
+9-10 child easy s1: end stranded time 57 rescues 1 lives 2
+9-10 middle normal s1: end stranded time 46 rescues 1 lives 2
+9-10 middle easy s1: end stranded time 45 rescues 1 lives 2
+9-10 expert normal s1: end stranded time 35 rescues 1 lives 1
+10-1 kid normal s1: end shrine time 218 rescues 2 lives 10
+10-1 kid easy s1: end shrine time 183 rescues 1 lives 7
+10-1 adult normal s1: end shrine time 190 rescues 2 lives 3
+10-1 adult easy s1: end shrine time 191 rescues 2 lives 4
+10-1 child normal s1: end shrine time 451 rescues 0 lives 20
+10-1 child easy s1: end shrine time 298 rescues 0 lives 11
+10-1 middle normal s1: end shrine time 210 rescues 0 lives 6
+10-1 middle easy s1: end shrine time 187 rescues 0 lives 2
+10-1 expert normal s1: end shrine time 218 rescues 0 lives 8
+10-2 kid normal s1: end shrine time 377 rescues 20 lives 1
+10-2 kid easy s1: end shrine time 290 rescues 3 lives 1
+10-2 adult normal s1: end shrine time 311 rescues 9 lives 1
+10-2 adult easy s1: end shrine time 161 rescues 3 lives 0
+10-2 child normal s1: end shrine time 869 rescues 11 lives 2
+10-2 child easy s1: end shrine time 1179 rescues 20 lives 0
+10-2 middle normal s1: end time time 1200 rescues 14 lives 2
+10-2 middle easy s1: end shrine time 492 rescues 4 lives 0
+10-2 expert normal s1: end shrine time 439 rescues 8 lives 0
+10-3 kid normal s1: end shrine time 186 rescues 3 lives 5
+10-3 kid easy s1: end shrine time 201 rescues 4 lives 6
+10-3 adult normal s1: end shrine time 185 rescues 3 lives 6
+10-3 adult easy s1: end shrine time 169 rescues 2 lives 0
+10-3 child normal s1: end shrine time 351 rescues 0 lives 3
+10-3 child easy s1: end shrine time 231 rescues 0 lives 1
+10-3 middle normal s1: end shrine time 203 rescues 0 lives 9
+10-3 middle easy s1: end shrine time 180 rescues 0 lives 3
+10-3 expert normal s1: end shrine time 152 rescues 0 lives 0
+10-4 kid normal s1: end shrine time 415 rescues 17 lives 2
+10-4 kid easy s1: end shrine time 299 rescues 5 lives 0
+10-4 adult normal s1: end shrine time 421 rescues 12 lives 4
+10-4 adult easy s1: end shrine time 343 rescues 9 lives 1
+10-4 child normal s1: end shrine time 858 rescues 12 lives 5
+10-4 child easy s1: end shrine time 831 rescues 11 lives 3
+10-4 middle normal s1: end stranded time 725 rescues 10 lives 7
+10-4 middle easy s1: end shrine time 297 rescues 1 lives 4
+10-4 expert normal s1: end shrine time 421 rescues 4 lives 4
+10-5 kid normal s1: end shrine time 578 rescues 18 lives 3
+10-5 kid easy s1: end shrine time 393 rescues 12 lives 0
+10-5 adult normal s1: end shrine time 327 rescues 9 lives 2
+10-5 adult easy s1: end shrine time 360 rescues 10 lives 0
+10-5 child normal s1: end shrine time 1030 rescues 14 lives 7
+10-5 child easy s1: end time time 1200 rescues 9 lives 1
+10-5 middle normal s1: end shrine time 993 rescues 15 lives 7
+10-5 middle easy s1: end shrine time 810 rescues 16 lives 3
+10-5 expert normal s1: end shrine time 743 rescues 10 lives 5
+10-6 kid normal s1: end shrine time 166 rescues 2 lives 10
+10-6 kid easy s1: end shrine time 136 rescues 1 lives 2
+10-6 adult normal s1: end shrine time 147 rescues 2 lives 5
+10-6 adult easy s1: end shrine time 142 rescues 1 lives 3
+10-6 child normal s1: end shrine time 325 rescues 0 lives 5
+10-6 child easy s1: end shrine time 211 rescues 0 lives 1
+10-6 middle normal s1: end shrine time 162 rescues 0 lives 2
+10-6 middle easy s1: end shrine time 149 rescues 0 lives 0
+10-6 expert normal s1: end shrine time 140 rescues 0 lives 1
+10-7 kid normal s1: end sealed door time 143 rescues 2 lives 9
+10-7 kid easy s1: end sealed door time 124 rescues 1 lives 3
+10-7 adult normal s1: end sealed door time 138 rescues 1 lives 5
+10-7 adult easy s1: end sealed door time 113 rescues 0 lives 1
+10-7 child normal s1: end sealed door time 428 rescues 1 lives 23
+10-7 child easy s1: end sealed door time 269 rescues 0 lives 10
+10-7 middle normal s1: end sealed door time 169 rescues 0 lives 4
+10-7 middle easy s1: end sealed door time 154 rescues 0 lives 3
+10-7 expert normal s1: end sealed door time 176 rescues 0 lives 9
+10-8 kid normal s1: end shrine time 379 rescues 7 lives 4
+10-8 kid easy s1: end shrine time 384 rescues 6 lives 1
+10-8 adult normal s1: end shrine time 291 rescues 7 lives 4
+10-8 adult easy s1: end shrine time 285 rescues 3 lives 0
+10-8 child normal s1: end time time 1200 rescues 25 lives 4
+10-8 child easy s1: end shrine time 1072 rescues 20 lives 1
+10-8 middle normal s1: end shrine time 960 rescues 18 lives 4
+10-8 middle easy s1: end shrine time 736 rescues 9 lives 1
+10-8 expert normal s1: end shrine time 530 rescues 5 lives 5
+10-9 kid normal s1: end sealed door time 121 rescues 1 lives 3
+10-9 kid easy s1: end sealed door time 138 rescues 1 lives 0
+10-9 adult normal s1: end sealed door time 158 rescues 1 lives 3
+10-9 adult easy s1: end sealed door time 136 rescues 1 lives 0
+10-9 child normal s1: end sealed door time 409 rescues 0 lives 9
+10-9 child easy s1: end sealed door time 217 rescues 0 lives 1
+10-9 middle normal s1: end sealed door time 191 rescues 0 lives 3
+10-9 middle easy s1: end sealed door time 154 rescues 0 lives 0
+10-9 expert normal s1: end sealed door time 148 rescues 0 lives 0
+10-10 kid normal s1: end shrine time 7 rescues 0 lives 0
+10-10 kid easy s1: end shrine time 7 rescues 0 lives 0
+10-10 adult normal s1: end shrine time 7 rescues 0 lives 0
+10-10 adult easy s1: end shrine time 7 rescues 0 lives 0
+10-10 child normal s1: end shrine time 20 rescues 0 lives 0
+10-10 child easy s1: end shrine time 13 rescues 0 lives 0
+10-10 middle normal s1: end shrine time 8 rescues 0 lives 0
+10-10 middle easy s1: end shrine time 9 rescues 0 lives 0
+10-10 expert normal s1: end shrine time 8 rescues 0 lives 0
+DONE
+EXIT 0
