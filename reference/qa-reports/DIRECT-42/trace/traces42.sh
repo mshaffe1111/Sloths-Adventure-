@@ -15,6 +15,7 @@ one() { # bot setting orient
   { echo "# $name on $H (vite dev, the lead's pagebot.mjs, lessons off, fresh save)"; grep -v "^  SAID" $L/$name.txt | head -3; python3 $T/trace.py $L/$name/log.json $L/spots-4-2.json $2; } > $L/trace-$name.txt 2>&1
 }
 one adult normal upright
+one adult normal sideways
 one kid easy sideways
 for p in $(ps -eo pid,args | grep -v grep | grep "vite --port $PORT " | awk '{print $1}'); do kill $p; done
 echo "TRACES DONE on $H" > $L/traces-done.txt
