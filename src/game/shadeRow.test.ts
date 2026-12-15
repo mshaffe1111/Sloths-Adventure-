@@ -108,7 +108,9 @@ for (const s of ['normal', 'easy'] as const) {
         walkTo(r, T.edge - T.stand / 2);
         waitFull(r, 1, 12);
         assert.ok(r.e.w4!.spotFull(1), 'the frond unrolled');
-        assert.ok(r.e.w4!.shaded(0) && r.e.w4!.spotFull(0), 'the bud is in its shade now, and stays open');
+        // (the bud he left is in the frond's shade now: its bloom stays open, its empty pad settled back to its floor, the lead 12-15)
+        for (let k = 0; k < 30 * 10 && r.e.w4!.spot(0).lift > 0; k++) r.frame({});
+        assert.ok(r.e.w4!.shaded(0) && r.e.w4!.spot(0).level === 1 && r.e.w4!.spot(0).lift === 0, 'the bud is in its shade now: open, its pad on its floor');
         walkTo(r, T.exit);
         assert.ok((r.e as unknown as { exitTotemReached: boolean }).exitTotemReached, 'over the bridge to the shrine');
         // A first

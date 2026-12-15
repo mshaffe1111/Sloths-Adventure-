@@ -62,6 +62,14 @@ export interface PatienceRow {
   id: string; kind: 'frond' | 'bud' | 'mist'; x0: number; x1: number; floor: number; fill: number;
   span?: number; dir?: 1 | -1; rise?: number; exit?: true; look?: 'bud' | 'great' | 'leaf'; say?: string;
   hides?: Array<{ x0: number; x1: number; y: number }>; shades?: string[];
+  /** a mist spot's BAND (patience.ts PatienceSpot.area): one bank of mist drawn over everything in it, so the hidden ledges are not given
+   *  away by a puff over each; `x0`/`x1` keep it to one stretch (fading out past its ends). Unset: a puff over each hidden ledge */
+  area?: { top: number; bottom: number; x0?: number; x1?: number };
+  /** a mist spot's view: where the camera drifts while he stands on it (the middle of the way it shows), so the whole way fits */
+  view?: { x: number; y: number };
+  /** a bud's find (a note of this level's world, finds.ts), kept silently into the satchel as it opens: Dot reads its words off the leaf
+   *  (`say`), so there is no bell and no card (patience.ts PatienceSpot.find; patienceFaults) */
+  find?: string;
 }
 
 /** (petals in a row stand 150+ px apart: petals.ts ROW_GAP, the game's rule against solid rows) */
@@ -751,7 +759,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
   // (the patience spots: their pads, bridges and hidden ledges laid as platforms, then checked against the floors; patienceFaults)
-  const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L) : [];
+  const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L, config.worldIndex, L.beats.flatMap((b) => (b.finds ?? []).map((f) => f.id))) : [];
   // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
   const updrafts = sprays.map((u) => ({ x0: u.x0, x1: u.x1, top: u.top, bottom: u.bottom }));
   const proto = {
@@ -1100,9 +1108,9 @@ export const BUD_PAD = { h: 24 } as const;
 export const GREAT_BUD_STAND = { back: 90, door: 30 } as const;
 
 /** the patience rows laid: each spot's platforms (a bud's pad, a frond's bridge, the mist's ledges) and the spots, checked (throws) */
-export function layPatience(id: string, rows: ReadonlyArray<PatienceRow & { beat: string }>, platforms: Platform[], nextId: () => number, L: Pick<DirectLayout, 'width' | 'height' | 'exit'>): PatienceSpot[] {
+export function layPatience(id: string, rows: ReadonlyArray<PatienceRow & { beat: string }>, platforms: Platform[], nextId: () => number, L: Pick<DirectLayout, 'width' | 'height' | 'exit'>, world?: number, laidFinds: readonly string[] = []): PatienceSpot[] {
   const floors = platforms.slice();
-  const bad = patienceFaults(rows, floors, L);
+  const bad = patienceFaults(rows, floors, L, world, laidFinds);
   if (bad.length) throw new Error(`direct level ${id}: ${bad.join('; ')}`);
   const index = new Map(rows.map((r, i) => [r.id, i]));
   return rows.map((r) => {
@@ -1121,19 +1129,22 @@ export function layPatience(id: string, rows: ReadonlyArray<PatienceRow & { beat
         platforms.push(pl);
         return pl.id;
       });
-      return { kind: 'mist', ...base, hides } as PatienceSpot;
+      return { kind: 'mist', ...base, hides, ...(r.area ? { area: { ...r.area } } : {}), ...(r.view ? { view: { ...r.view } } : {}) } as PatienceSpot;
     }
     const pad = { id: nextId(), x: r.x0, y: r.floor, width: r.x1 - r.x0, height: BUD_PAD.h, type: 'solid', style: 'branch', art: 'bud', ...(r.rise ? { rises: true } : {}) } as Platform;
     platforms.push(pad);
     return {
       kind: 'bud', ...base, platformId: pad.id, ...(r.rise ? { rise: r.rise } : {}), ...(r.exit ? { exit: true } : {}),
-      ...(r.say ? { say: r.say } : {}), look: r.look ?? (r.exit ? 'great' : 'bud'),
+      ...(r.say ? { say: r.say } : {}), look: r.look ?? (r.exit ? 'great' : 'bud'), ...(r.find ? { find: r.find } : {}),
     } as PatienceSpot;
   });
 }
 
-/** what is wrong with a level's patience rows, in words (none: they lay). `platforms`: the level's floors, before the rows lay theirs */
-export function patienceFaults(rows: ReadonlyArray<PatienceRow & { beat?: string }>, platforms: readonly Platform[], L: Pick<DirectLayout, 'width' | 'height' | 'exit'>): string[] {
+/**
+ * what is wrong with a level's patience rows, in words (none: they lay). `platforms`: the level's floors, before the rows lay theirs;
+ * `world`: the level's world (a find must be one of its notes); `laidFinds`: the finds the level lays as things to touch (Beat.finds)
+ */
+export function patienceFaults(rows: ReadonlyArray<PatienceRow & { beat?: string }>, platforms: readonly Platform[], L: Pick<DirectLayout, 'width' | 'height' | 'exit'>, world?: number, laidFinds: readonly string[] = []): string[] {
   const out: string[] = [];
   const firm = platforms.filter((q) => q.type === 'solid' || q.type === 'fragile');
   /** a floor whose top is at y (within 2 px) under all of x0..x1 */
@@ -1169,6 +1180,32 @@ export function patienceFaults(rows: ReadonlyArray<PatienceRow & { beat?: string
       if (r.look === 'leaf' && (rise || !r.say?.trim())) say("a leaf only opens (rise 0), and it needs Meeca's note (say)");
     }
     if (r.kind === 'mist' && !(r.hides ?? []).length) say('a mist spot hides at least one ledge');
+    if ((r.area || r.view) && r.kind !== 'mist') say('only a mist spot has a band (area) or a view');
+    if (r.kind === 'mist' && r.area) {
+      const a = r.area;
+      if (!(a.top < a.bottom)) say(`its band's top ${a.top} is not over its bottom ${a.bottom}`);
+      if (a.top < 0 || a.bottom > L.height) say(`its band ${a.top}..${a.bottom} is not inside the world`);
+      if ((a.x0 === undefined) !== (a.x1 === undefined)) say("its band's stretch needs both ends (x0 and x1), or neither");
+      else if (a.x0 !== undefined && !(a.x0 < a.x1!)) say(`its band's stretch ${a.x0}..${a.x1} is empty`);
+      // (the band is what hides the ledges: each hidden ledge's top in it, and under its stretch when it has one)
+      for (const h of r.hides ?? []) {
+        const inY = h.y >= a.top && h.y <= a.bottom, inX = a.x0 === undefined || (h.x0 >= a.x0 && h.x1 <= a.x1!);
+        if (!(inY && inX)) say(`its band does not cover the hidden ledge ${h.x0}..${h.x1} at y ${h.y}: a ledge out of the mist is seen before it is settled`);
+      }
+    }
+    if (r.kind === 'mist' && r.view && (r.view.x < 0 || r.view.x > L.width || r.view.y < 0 || r.view.y > L.height)) say(`its view ${r.view.x},${r.view.y} is not inside the world`);
+    if (r.find !== undefined) {
+      const f = FIND_BY_ID[r.find];
+      if (r.kind !== 'bud') say(`only a bud gives a find as it opens (its find '${r.find}')`);
+      if (!f) say(`its find '${r.find}' is no find (finds.ts)`);
+      else if (f.kind !== 'note' || (world !== undefined && f.world !== world)) say(`its find '${r.find}' is not a note of this world${world !== undefined ? ` (World ${world})` : ''}: a spot gives only a note, silently, as Dot reads it`);
+      if (!r.say?.trim()) say(`its find '${r.find}' is kept with no card, so Dot reads its words as it opens: it needs them (say)`);
+      if (laidFinds.includes(r.find)) say(`its find '${r.find}' is laid as a thing to touch too (Beat.finds): one or the other, never both`);
+    }
+  }
+  {
+    const given = rows.filter((r) => r.find !== undefined).map((r) => r.find!);
+    for (const f of new Set(given)) if (given.filter((g) => g === f).length > 1) out.push(`find '${f}' is given by ${given.filter((g) => g === f).length} patience spots: one`);
   }
   for (const r of rows) for (const n of r.shades ?? []) if (!ids.has(n) || n === r.id) out.push(`patience spot '${r.id}': it shades '${n}', ${n === r.id ? 'itself' : 'no spot of this level'}`);
   return out;

@@ -1725,6 +1725,16 @@ export class GameEngine {
     this.findsWaiting.push(c.findId);
   }
 
+  /**
+   * A find kept SILENTLY (a patience spot's `find`, patience.ts: a note Dot has just read off a leaf, word for word): the app keeps it in
+   * the satchel (onFind), and nothing else: no bell to touch, no burst or line, and no card (it is never queued for onFindShow), so its
+   * words are not shown twice
+   */
+  private keepFindSilently(fid: string) {
+    if (!FIND_BY_ID[fid]) return;
+    this.callbacks.onFind?.(fid);
+  }
+
   /** where Pokey's middle is on the screen, in CSS px (the new HUD flies a pickup from here to its counter); null before the first frame */
   public heroScreenPoint(): { x: number; y: number } | null {
     if (!this.viewCssW) return null;
@@ -10702,6 +10712,8 @@ export class GameEngine {
       // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
       // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
       say: (text, seconds) => this.guide(text, seconds, { who: 'Dot', laid: true }),
+      // (a find a patience spot carries, kept as Dot reads its words off the leaf: keepFindSilently)
+      keep: (fid) => this.keepFindSilently(fid),
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
       screech: () => {
         // the monkey's shout brings the Sovereign: her warning starts now (and is as long as ever, so there is time to hide)

@@ -41,16 +41,18 @@ for (const bot of Object.keys(CAST_BOTS)) {
     test(`${bot} ${s}: onto each spot, still till it is full, and on to the shrine, unrescued`, (t) => {
       onToy(() => {
         // (castRun's own run, castBots.ts, with each spot read as he leaves the stage)
-        // (the mist rises again once he moves on, so its best is kept: it settled while he stood on its spot)
+        // (the mist rises again once he moves on, so its best is kept: it settled while he stood on its spot. So is the bud's: left empty,
+        // its pad settles back to its floor, the lead's ruling 12-15, so it is full while it carries him to the top)
         type Spots = { spotFull(i: number): boolean; spot(i: number): { level: number } };
-        const seen: { w4: Spots | null; mist: number } = { w4: null, mist: 0 };
+        const seen: { w4: Spots | null; mist: number; bud: boolean } = { w4: null, mist: 0, bud: false };
         const run = firstTimer(STILL_TOY, 1, CAST_BOTS[bot][s]!, { cap: 1200, dotSetting: true, onFrame: (sim) => {
           const w4 = sim.w4 as unknown as Spots;
           seen.w4 = w4;
           seen.mist = Math.max(seen.mist, w4.spot(2).level);
+          seen.bud ||= w4.spotFull(1);
         } });
         const r = castRun(bot, s, STILL_TOY, 1);
-        const full = [0, 1, 2, 3].map((i) => (i === 2 ? seen.mist >= 1 : seen.w4!.spotFull(i)));
+        const full = [0, 1, 2, 3].map((i) => (i === 2 ? seen.mist >= 1 : i === 1 ? seen.bud : seen.w4!.spotFull(i)));
         t.diagnostic(`${bot} ${s}: ${r.end} in ${r.time.toFixed(1)} s, rescues ${r.rescues}, stuck ${JSON.stringify(r.stuck.slice(0, 3))}; spots full (frond, bud, mist, great bud) ${JSON.stringify(full)}`);
         assert.equal(r.end, 'shrine', `${bot} ${s}: at the shrine (${r.end}, stuck ${JSON.stringify(r.stuck)})`);
         assert.ok(r.pass && r.rescues === 0, `${bot} ${s}: passed with no rescue (rescues ${r.rescues})`);

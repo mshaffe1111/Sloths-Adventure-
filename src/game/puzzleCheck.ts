@@ -830,6 +830,8 @@ export type PatienceGraphFor = (platforms: Platform[]) => RoomGraph;
 const MAX_GROW = 4096;
 /** the most spots whose order can matter on one stage */
 const MAX_SPOTS = 14;
+/** how far past a risen pad's end he lands when he steps off it (px: past his half width, 19, and the pad's own edge) */
+const WALK_OFF = 30;
 
 /**
  * NO SOFT LOCK: for a stage's patience spots and their shades, no order of growing leaves him unable to reach the exit. A state is which
@@ -838,8 +840,12 @@ const MAX_SPOTS = 14;
  * nothing, so its ledges are no way. The exit is reached when its platform is in reach and a great bud before it is open or can still
  * open (not in shade). Every state he can get to must still have a way to such a state. Only stages where the order can matter are
  * searched: a shade, a bud that lifts (its pad leaves where it rested), or a great bud. Errors in words; none: no soft lock.
+ * THE WALK BACK (the lead 12-15, DIRECT-43's dead end): after any ride, he may walk back across the risen pad and step off either end,
+ * onto whatever ground is under it; from there, too, the exit must still be reached. `settles` (the engine's, PATIENCE.sink): the pad he
+ * left settles back to its floor, so a second wait lifts him again; without it the pad stays at its top.
  */
-export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor): string[] {
+export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor, o: { settles?: boolean } = {}): string[] {
+  const settles = o.settles ?? PATIENCE.sink > 0;
   const spots = spotsOf(stage);
   const shaded = new Set(spots.flatMap((s) => s.shades ?? []));
   if (!spots.some((s, i) => rising(s) || (s.kind === 'bud' && s.exit) || (s.shades ?? []).length || shaded.has(i))) return [];
@@ -883,7 +889,7 @@ export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor)
   const exitBuds = spots.map((s, i) => i).filter((i) => spots[i].kind === 'bud' && spots[i].exit);
   const exitOk = (g: number, G: RoomGraph, R: ReadonlySet<string>) =>
     under(G, stage.exitTotemX, stage.exitTotemX + 1, stage.exitTotemY).some((k) => R.has(k)) && exitBuds.every((i) => (g & (1 << i)) !== 0 || !shadeOf(g, i));
-  interface St { g: number; from: string[]; order: number[]; next: string[]; ok: boolean }
+  interface St { g: number; from: string[]; order: number[]; next: string[]; ok: boolean; back?: string }
   const states = new Map<string, St>();
   const keyOf = (g: number, from: readonly string[]) => `${g}|${[...from].sort().join(',')}`;
   const G0 = graph(0);
@@ -910,6 +916,25 @@ export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor)
         todo.push(k);
       }
     }
+    // the walk back: off either end of a risen pad he can reach, onto the ground under it (the pad then settles, or stays at its top)
+    for (const i of rel) {
+      const sp = spots[i];
+      if (!rising(sp) || (st.g & (1 << i)) === 0 || !standAt(G, i, st.g).some((k) => R.has(k))) continue;
+      const top = sp.y - sp.rise!;
+      const g2 = settles ? st.g & ~(1 << i) : st.g;
+      const G2 = graph(g2);
+      for (const [end, x] of [['near', sp.x0 - WALK_OFF], ['far', sp.x1 + WALK_OFF]] as const) {
+        const land = G2.plats.filter((p) => p.id !== sp.platformId && p.x <= x && p.x + p.width >= x && p.y >= top - 6).sort((a, b) => a.y - b.y)[0];
+        if (!land) continue;
+        const from = [G2.key(land)];
+        const k = keyOf(g2, from);
+        st.next.push(k);
+        if (!states.has(k)) {
+          states.set(k, { g: g2, from, order: st.order, next: [], ok: false, back: `walking back off the ${end === 'near' ? 'start' : 'far'} end of ${name(i)}'s risen pad (x ${Math.round(x)})` });
+          todo.push(k);
+        }
+      }
+    }
   }
   // which states still have a way to the exit (on their own, or by growing on)
   let changed = true;
@@ -920,7 +945,7 @@ export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor)
   const out: string[] = [];
   for (const st of states.values()) {
     if (st.ok) continue;
-    out.push(`patience: soft lock: growing ${st.order.length ? st.order.map(name).join(', then ') : 'nothing'} leaves him unable to reach the exit${st.order.length ? '' : ' (from the start)'}`);
+    out.push(`patience: soft lock: growing ${st.order.length ? st.order.map(name).join(', then ') : 'nothing'}${st.back ? `, then ${st.back},` : ''} leaves him unable to reach the exit${st.order.length ? '' : ' (from the start)'}`);
     if (out.length >= 4) break;
   }
   return out;
