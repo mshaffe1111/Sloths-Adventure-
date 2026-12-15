@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -471,3 +471,8 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   headwind when dir == -travel; a row's own `up` (lay.ts); the box-holds-the-flight check from each lip (ZONE_BODY_UP 30 + JUMP_RISE);
   firsttimer.ts FT_BROKEN typeof guard (Next item 4's page-bot crash: fixed here). Lock at head fe71deb88: 102/102 unchanged (its log);
   touched chunks 03-04 pushed, 05 running. (5) DIRECT-42 idle, waiting on ENG-WIND (kid frames LOOKED earlier, ruled to ENG-WIND job 2).
+- 11:28 PM REL-41 STOPPED on M2: `--no-ff 243d75e68` conflicts in 10 files (add/add) because M1 came by squash (no ae51d398c in the candidate's
+  history), and a --no-ff would bring 292 commits with 162 blobs over 1 MiB. The LEAD'S MISS: my clean merge-trees put each branch on
+  d0d425734 alone, never M2 after M1. RULED A: M2 = `git diff --binary ae51d398c 243d75e68 | git apply --index --3way`, one commit naming
+  both hashes, tree == 3083bc201 (CHECKED by the lead: merge-base(de0212a0e, 243d75e68) = ae51d398c; merge-tree with that base = 3083bc201).
+  DIRECT-41 CLOSED: lock on de0212a0e "101/102 stages unchanged", only 4-1 platforms + collectibles (lip-rock marks, petals); END, $48.78.
