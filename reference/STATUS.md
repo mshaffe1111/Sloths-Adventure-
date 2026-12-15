@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -463,3 +463,11 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   close; fades in ~730-900 ms (whole ~870-930 ms), both shapes; never a snap. Code READ: storyWaits() in dotGuide.ts (STORY_BREATH_MS =
   GUIDE.breathMs 600), the guide clock stands during the breath; 3 files +65 -5. APPROVED; accept waits for its lock + drawcheck 4-84.
   REL-1213 CI 49460573502 on d0d425734: in progress (test 1 + 4, gates running; the rest queued). CHECKED.
+- 11:27 PM LANE LOOK 17. (1) 3-9 HOLDS (no answer from Matt; A goes ahead). (3) REL-41 checkpoint 1 (REPORTED): M1 squash de0212a0e ->
+  2ac88b9aa; the diff vs de0212a0e outside reference/ = exactly job 16's six files; 57 files over 1 MiB left out of the tree (30 known ENG-39A/B
+  stills + 27 new incl. 7 lock/touched logs), each named in STILLS-OFF-MAIN.md (M1b 7c02ac6b0); tsc 0; registrycheck PASS; pushed d7391ea85.
+  Next M2 243d75e68. (4) ENG-WIND code READ by the lead (0597afad6..t-eng-wind, 7 files +204 -9): generic, no stage id: the footing band
+  (p.y >= floor - SAFE.rise2), each gap's travel from hops on the check's own graph (tie/unreached = east), glide pass when dir == travel,
+  headwind when dir == -travel; a row's own `up` (lay.ts); the box-holds-the-flight check from each lip (ZONE_BODY_UP 30 + JUMP_RISE);
+  firsttimer.ts FT_BROKEN typeof guard (Next item 4's page-bot crash: fixed here). Lock at head fe71deb88: 102/102 unchanged (its log);
+  touched chunks 03-04 pushed, 05 running. (5) DIRECT-42 idle, waiting on ENG-WIND (kid frames LOOKED earlier, ruled to ENG-WIND job 2).
