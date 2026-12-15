@@ -144,7 +144,7 @@ test('no way up skips the way back: the top stands out of a double jump over eve
       if (u.x < t.x + t.width && u.x + u.width > t.x) assert.ok(u.y - t.y > FLOWN_UP + 10, `${s}: the top's ledge at x ${t.x} y ${t.y} is ${u.y - t.y} px over the ledge at x ${u.x} y ${u.y}`);
     }
     for (const g of T) {
-      assert.ok(g.x1 < gaps42(s).A[0], `${s}: the door at ${g.x0} west of gap A (no catch over the vine top)`);
+      assert.ok(g.x1 + TOP_CATCH_PAST < gaps42(s).A[0] - 400, `${s}: the door at ${g.x0} well west of gap A (no catch over the vine top or over gap A's landing)`);
       assert.ok(st.platforms.some((p) => p.x === g.x0 && p.x + p.width === g.x1 + TOP_CATCH_PAST && p.y === g.far + TOP_CATCH), `${s}: the catch under the door at ${g.x0}, reaching past its far edge`);
       assert.equal(reachJump(TOP_CATCH, true), -1, `${s}: the door still needs the leaf`);
       assert.ok(st.vines.some((v) => v.x === g.x0 + 30 && v.topY === g.near && v.bottomY === g.far + TOP_CATCH), `${s}: the climb back at ${g.x0}`);

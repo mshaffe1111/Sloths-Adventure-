@@ -58,8 +58,8 @@ export const TOP_CATCH_PAST = 120;
  * a step. TOP: the top of the falls, its doors stepping 60 down going
  * east; every stretch of it at least 240 over what stands under it (the fence's top included: over a double jump's flown climb, 214, the
  * first probe's skip). Its doors step 60 down (4-85's step), each over a soft catch TOP_CATCH under its far side (a vine back up its near wall), every
- * catch at least 230 over the high path under it, and no door east of the fence (over the rock and the vine top a catch would be in a
- * jump's reach from below). The keepsake's ledge is the highest, 120 over the top's west end (out of a jump and a glide from it)
+ * catch at least 230 over the high path under it, and no door east of 12,500 (over the rock and the vine top a catch would be in a
+ * jump's reach from below; a catch over gap A's landing on H[1] drew every tier bot into jumping for it). The keepsake's ledge is the highest, 120 over the top's west end (out of a jump and a glide from it)
  */
 export const Y = {
   low: 1620, far: [1680, 1740, 1800, 1860, 1920] as const,
@@ -102,7 +102,7 @@ export const X = {
   /** Dot's show: from the fence's top to this far short of gap A's west edge, on H[1] */
   showLand: 90,
   /** 8: the top's doors going east (near edge, Normal width), the last one the last gap; a tailwind between the second and the third */
-  topGaps: [{ at: 3400, w: 340 }, { at: 5400, w: 340 }, { at: 7800, w: 340 }, { at: 10200, w: 340 }, { at: 12700, w: 380 }] as const,
+  topGaps: [{ at: 3400, w: 340 }, { at: 5400, w: 340 }, { at: 7800, w: 340 }, { at: 10000, w: 340 }, { at: 12000, w: 380 }] as const,
   topGust: { chime: 6260, lane: [6300, 7400] },
 } as const;
 
