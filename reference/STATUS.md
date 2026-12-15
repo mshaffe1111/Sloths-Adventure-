@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:21 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:22 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -50,12 +50,15 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Lanes (at most 4 working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
-- REL-41 session_01FhBbYLwFoFiM2gX3qnyKJR (release, xhigh): 4-1's two CI reds (title word; job 18's test), local batches, re-freeze; hard stop 1:30 PM.
+- REL-41 session_01FhBbYLwFoFiM2gX3qnyKJR (release, xhigh): FREEZE 2 16c682c73 CI success 31/31; HOLDING until #88 merges (then main's tip,
+  test link, timecheck, REPORT + PR-BODY).
+- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 3 (reopened 11:31 AM): the bot's leaf flick inside a lift over a shallow basin
+  (4-2's way-back spray door); truth on the real page first; hard stop 2:00 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 18 + 19 ACCEPTED, 20 closed (no fault); job 21 sideways room above
   (t-eng-cam42up from c80536218, plan first, 2 h, hard stop 2:50 PM; lands after 4-2).
 - DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): GO 11:24 AM on jobs 17 + 2 (both accepted); checks once; hard stop 4:24 PM. Then REL-42.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh): plan ACCEPTED 10:58 AM; job 2 the build on t-eng-route2 from 0597afad6, hard stop 4:00 PM; lands after 4-1 + 4-2 ship.
-- Idle, done: ENG-WIND (job 2 accepted 11:24 AM), REL-1213 (3-9; archive after the deploy), ENG-43A (art waits: ENG-43A-art --base 2640f6e8c), DIRECT-41, ENG-W4, ENG-FALL2,
+- Idle, done: REL-1213 (3-9; archive after the deploy), ENG-43A (art waits: ENG-43A-art --base 2640f6e8c), DIRECT-41, ENG-W4, ENG-FALL2,
   ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39A/B/C, ENG-41A.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
@@ -236,3 +239,10 @@ Briefs: reference/handoffs/briefs-1215/.
 - 11:21 AM 4-1 CI 49576203929 on FREEZE 2 16c682c73: COMPLETED SUCCESS, 31/31 (CHECKED via the runs API). REPORTED: 5,684 tests, 0 fail,
   3 todo; +114/-4 by name, all located. Left for REL-41: after #88 merges, main's tip by hash ([skip ci], empty code diff), test link
   build + smoke, timecheck on the final head, REPORT + PR-BODY. 4-1 is READY FOR "push" once #88 is in and those end.
+- 11:22 AM 4-2 RED (REPORTED by DIRECT-42, b3bd26dec = eae915094 + 17 + job 2): castBots 4-2 s1-40 both 146/360, 214 RESCUED, all at
+  x 8186-8207, the WAY-BACK SPRAY DOOR (changed last night: a 60-deep basin under a gap rising to a higher shelf; ENG-WIND's 360 was on
+  the older 4-2). Trace: he glides into the spray, the leaf never opens (b2: no flick unless a drop of 180+), no lift. DIRECT-42 asked
+  to change the door (B): REFUSED for now (listing around a bot fault, RULES 3). ENG-WIND JOB 3 (reopened): first, does a phone's flick
+  + hold lift him there on the REAL page driver? yes -> the bot flicks inside a lift whatever the depth (test + plant, castBots 4-2,
+  leaf stages), accept --base 7275bc1c8; no -> the door is the level's fault, DIRECT-42 changes it. DIRECT-42 runs its unit suite
+  meanwhile, holds the rest. REL-41 HOLDS (drafts done) until #88 merges. Working: ENG-WIND, ENG-CAM39, ENG-ROUTE, DIRECT-42 (suite).
