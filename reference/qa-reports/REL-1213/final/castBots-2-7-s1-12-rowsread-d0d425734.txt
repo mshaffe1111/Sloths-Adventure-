@@ -1,0 +1,38 @@
+# rows of castBots 2-7 s1-12 on d0d425734efbf3cc346c3a031dcd0acef5b8f7d6
+2-7 adult  easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 161.5 median 168.5 unlit-rows 0
+2-7 adult  normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 157.7 median 161.6 unlit-rows 0
+2-7 child  easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 241.8 median 255.9 unlit-rows 0
+2-7 child  normal runs 12 shrine 12 pass 12 rescues 0 lives 24 hits 0 under-120s 0 time min 327.4 median 392.1 unlit-rows 0
+2-7 expert normal runs 12 shrine 12 pass 12 rescues 0 lives 11 hits 0 under-120s 0 time min 158.0 median 172.1 unlit-rows 0
+2-7 kid    easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 168.5 median 182.4 unlit-rows 0
+2-7 kid    normal runs 12 shrine 12 pass 12 rescues 0 lives 6 hits 0 under-120s 0 time min 165.5 median 173.4 unlit-rows 0
+2-7 middle easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 179.1 median 186.4 unlit-rows 0
+2-7 middle normal runs 12 shrine 12 pass 12 rescues 0 lives 6 hits 0 under-120s 0 time min 183.8 median 192.3 unlit-rows 0
+# rows 108; lives rows 26; RED rows 0
+  LIVES (('2-7', 'child', 'normal'), 5, 1, {'water': 1}, [])
+  LIVES (('2-7', 'child', 'normal'), 9, 4, {'water': 4}, [])
+  LIVES (('2-7', 'middle', 'normal'), 5, 3, {'water': 3}, [])
+  LIVES (('2-7', 'expert', 'normal'), 1, 1, {'water': 1}, [])
+  LIVES (('2-7', 'expert', 'normal'), 9, 2, {'water': 2}, [])
+  LIVES (('2-7', 'kid', 'normal'), 6, 1, {'water': 1}, [])
+  LIVES (('2-7', 'kid', 'normal'), 10, 1, {'water': 1}, [{'x': 14010, 'what': 'water ahead'}])
+  LIVES (('2-7', 'child', 'normal'), 2, 1, {'water': 1}, [])
+  LIVES (('2-7', 'child', 'normal'), 10, 1, {'water': 1}, [{'x': 13993, 'what': 'water ahead'}])
+  LIVES (('2-7', 'middle', 'normal'), 6, 1, {'water': 1}, [])
+  LIVES (('2-7', 'middle', 'normal'), 10, 1, {'water': 1}, [])
+  LIVES (('2-7', 'expert', 'normal'), 2, 2, {'water': 2}, [])
+  LIVES (('2-7', 'expert', 'normal'), 10, 2, {'water': 2}, [])
+  LIVES (('2-7', 'kid', 'normal'), 7, 1, {'water': 1}, [])
+  LIVES (('2-7', 'child', 'normal'), 3, 2, {'water': 2}, [])
+  LIVES (('2-7', 'child', 'normal'), 7, 3, {'water': 3}, [])
+  LIVES (('2-7', 'child', 'normal'), 11, 2, {'water': 2}, [{'x': 13433, 'what': 'water ahead'}])
+  LIVES (('2-7', 'middle', 'normal'), 3, 1, {'water': 1}, [{'x': 8615, 'what': 'water ahead'}])
+  LIVES (('2-7', 'expert', 'normal'), 7, 2, {'water': 2}, [])
+  LIVES (('2-7', 'kid', 'normal'), 4, 2, {'water': 2}, [{'x': 14449, 'what': 'water ahead'}])
+  LIVES (('2-7', 'kid', 'normal'), 12, 1, {'water': 1}, [{'x': 13754, 'what': 'water ahead'}])
+  LIVES (('2-7', 'child', 'normal'), 4, 3, {'water': 3}, [])
+  LIVES (('2-7', 'child', 'normal'), 8, 4, {'water': 4}, [{'x': 13826, 'what': 'an open drop ahead, water ahead'}])
+  LIVES (('2-7', 'child', 'normal'), 12, 3, {'water': 3}, [])
+  LIVES (('2-7', 'expert', 'normal'), 4, 1, {'water': 1}, [])
+  LIVES (('2-7', 'expert', 'normal'), 12, 1, {'water': 1}, [])
+EXIT 0

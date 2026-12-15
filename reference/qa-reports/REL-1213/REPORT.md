@@ -1,9 +1,55 @@
 # REL-1213: the 0.10.11 candidate (3-9 "Everyone Who Hurried", World 3's last level)
 
-**NEXT STEP (the lead):** the candidate is GREEN on its frozen head `e0b7ba89a` (CI run 49394878716: success, 31 of 31 jobs) and every
-local check below is run on that head. Play the built page to the shrine (my test link is built and smoke-tested on the frozen head,
-NOT published: you publish), and on Matt's word "push" open the PR `release-0.10.11` -> `main` with
-`reference/qa-reports/REL-1213/PR-BODY.md` (not a draft). Nothing else is open against main.
+## STOPPED at the night stop (Matt 12:07 AM: "call it a night at 12:45"); the set ENDED 12:21 AM, before the stop
+- **Done, on freeze 3 `d0d425734`, every check of the set (counts below):** drawcheck 48 ALONE, drawcheck 3-9, castBots 3-9 / 2-1 / 2-7,
+  validate + world1, BASE_PATH build + chunkcheck, build:store, clipcheck, sayspage (CANNOT RUN, named), registrycheck, the lock, the test
+  link + smoke, job 16's page measures, the 4 page plays + traces + stills, Play Store §6. All GREEN; nothing was stopped or cut.
+- **Still running (not mine to touch; the lead reads it in the morning):** CI candidate run **49460573502** on `d0d425734`: at 12:22 AM
+  **22 of 31 jobs success, 0 red**; the 6 test shards (5,577 tests, 0 fail), gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan,
+  seedplan done; the rest of rolled 1-10 and seedlists 1-7 queued/running on GitHub's runners.
+- **The exact first step to resume:** `gh api repos/mshaffe1111/Sloths-Adventure-/actions/runs/49460573502 --jq '.status, .conclusion,
+  .head_sha'` must read `completed`, `success`, `d0d425734efbf3cc346c3a031dcd0acef5b8f7d6`; then fetch its job logs
+  (`tools/cifetch.sh 49460573502 <dir>`), confirm every rolled/seedlists job is success, add the run's line to the table below, and the
+  candidate is ready for the lead's play and Matt's "push" (the PR with PR-BODY.md; I never open it). If any job is red: its log line
+  to the lead, no re-freeze without the lead.
+
+**NEXT STEP (the lead):** when CI 49460573502 ends green (above), publish Matt's test link from freeze 3 (built and smoke-tested here,
+NOT published), let Matt play 3-9, and on his word "push" open the PR `release-0.10.11` -> `main` with
+`reference/qa-reports/REL-1213/PR-BODY.md` (not a draft). REL-41 cuts 4-1's release from freeze 3.
+
+## FREEZE 3: `d0d425734efbf3cc346c3a031dcd0acef5b8f7d6` (the pup fix), pushed 11:08:03 PM ET 12-14 (from `date`), no [skip ci]
+**Why:** Matt played 3-9 at 10:14 PM and could not find the pangolin mum's pup for 10 minutes. ENG-CAM39 job 16 (`97199bd24`, t-eng-pup;
+ACCEPTED by the lead's accept.ts: 55 touched files, # tests 359 # pass 359; lock 102/102): **the pup glows until Pokey picks it up, an
+edge marker points at it while it is off screen, and it is drawn bigger (0.31 of Pokey's height, was 0.16).**
+**How:** on bb9a3f011, `git merge --no-ff 97199bd24` (2 commits, 0 merges, no file over 1 MiB in either); tsc EXIT 0; the brief's check
+`git diff e0b7ba89a HEAD -- . ':!reference'` == `git diff e0b7ba89a 97199bd24 -- . ':!reference'`: cmp IDENTICAL, 406 lines each
+(edgeMarker.ts new, engine.ts, pangolinArt.ts, puzzlePlay.ts, w39Art.ts, wantThing.test.ts) (`logs/freeze3-merge.txt`).
+Every commit after it is report-only ([skip ci]); the branch's runs list holds no run after 49460573502.
+
+| Check on freeze 3 `d0d425734` | Counts line | Result |
+|---|---|---|
+| CI candidate 49460573502 | at 12:22 AM: 22 of 31 jobs success, 0 red; test (1)-(6) "# tests" 859 / 904 / 1087 / 796 / 913 / 1018 = **5,577**, 0 fail, 3 todo (the same three); by name vs freeze 2's 5,574: **+3, -0**, all three in the new `wantThing.test.ts` (`final/namediff-e0b7ba89a-vs-d0d425734.txt`); pupCarry ok 670-672; gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, seedplan success | RUNNING (see STOPPED) |
+| lock vs main db2b3351a --intended 3-9 | "lock: 101/102 stages unchanged", only 3-9; and vs freeze 2's code lock (b2ffa2c67): **102/102 identical** (the pup fix moves no layout) | EXIT 0 |
+| registrycheck | "PASS (18 stages ...; 8 hand-made levels' sheets: 3-2 ... 3-9)" | EXIT 0 |
+| drawcheck ALONE, the gate's 24 scenarios | "played 48 of 48 asked", "PASS (1180 s)" | EXIT 0 |
+| drawcheck 3-9 | "PASS (70 s)" | EXIT 0 |
+| castBots 3-9 s1-40 both, every tier (the only game stage with a want's `gives` row; the other two rows are dev toy harnesses, friendsHarness.ts and pangolinHarness.ts, no stages) | 360/360 shrine, 0 rescues, 0 under 120 s, RED rows 0; **row for row identical to freeze 2** (0 of 360 differ) | EXIT 0 |
+| castBots 2-1 + 2-7 s1-12 both | 216/216 shrine, 0 rescues, RED rows 0; row for row identical to freeze 2 | EXIT 0 |
+| validate + world1 | "# tests 50 # pass 41 # fail 9", fails identical to freeze 2 (the known 9) | known |
+| BASE_PATH vite build + chunkcheck; build:store | vite EXIT 0, "chunkcheck: PASS" (index 893,401 B); "Store build check passed" | EXIT 0 |
+| clipcheck | "PASS (83 known) (510 s)" | EXIT 0 |
+| sayspage 3-9 (+ all) | "no engine, or the stage's last giant is no closing" | CANNOT RUN, not a pass |
+| test link build + smoke | "428 new/changed, 0 removed"; "smoke: OK" | EXIT 0 both; NOT published |
+| job 16's page measures (ENG-CAM39/job16/m16.mjs, vite dev, layout 1 Normal) | upright and sideways, by the mum / on the bank / carried: marker true / glow true / pup on screen, **the SAME as job 16's GREEN in all 6 moments**, 0 page errors | EXIT 0 |
+| page plays (fresh saves, DIRECT-39's taps-on pagebot) | adult N upright 174.2 s / adult N sideways 173.6 s / kid E upright 170.6 s / middle E sideways 200.5 s: all SHRINE, 0 lost, hits 2/2/1/0, 0 rescues, 0 page / 0 console errors; traces **BAR PASS x4** (10/10 lines; the collar reply lag 251-387) | EXIT 0 x4 |
+| Play Store §6 | the pup fix adds draw code only (a glow, a marker, a bigger picture); no network, storage, audio, back or screen change (the 6 files above) | as freeze 2 |
+
+Stills (looked at): `stills/measures-3-9-*-d0d425734.jpg`: by the mum (upright), an orange-ringed pup marker at the screen's right edge
+points at the pup on the bank; on the bank (sideways), the pup lies glowing beside Pokey. `stills/3-9-*-d0d425734.jpg`: the four plays.
+NOTE: kid E upright's end still caught the Stage Cleared card mid slide-in (blank, CARD_IN_MS 420): the shot's timing, not a fault.
+
+---
+# History: freeze 2 (`e0b7ba89a`, green 12-14 5:12 PM) and freeze 1, kept as they were
 
 **FROZEN HEAD (freeze 2): `e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2`** on `release-0.10.11`, pushed 4:16:34 PM ET 12-14 (from `date`),
 no [skip ci]. Every commit after it is report-only ([skip ci]; CHECKED: the branch's runs list shows no run after 49394878716).

@@ -1,8 +1,10 @@
 # Release 0.10.11: World 3's last level, Everyone Who Hurried (3-9)
 
-**Candidate:** `release-0.10.11` @ `e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2` (FREEZE 2). Commits after it on the branch are report-only
-(`reference/qa-reports/REL-1213`, `[skip ci]`). Its full candidate run: **49394878716, success, 31 of 31 jobs**, with head_sha = that commit.
-Freeze 1 (`7e4cb3b59`, run 49367300156: 26 of 31 jobs green) and the local checks found ten reds, each fixed at its root before freeze 2 (below).
+**Candidate:** `release-0.10.11` @ `d0d425734efbf3cc346c3a031dcd0acef5b8f7d6` (FREEZE 3: freeze 2 + the pup fix). Commits after it on the branch are
+report-only (`reference/qa-reports/REL-1213`, `[skip ci]`). Its candidate run: **49460573502** (head_sha = that commit; at 12:22 AM ET 12-15:
+22 of 31 jobs success, 0 red, the rest running: CHECK it reads `completed success` before this PR is opened). Freeze 2 (`e0b7ba89a`, run
+49394878716: success, 31 of 31) is the same code less the pup fix. Freeze 1 (`7e4cb3b59`, run 49367300156: 26 of 31 jobs green) and the local
+checks found ten reds, each fixed at its root before freeze 2 (below).
 
 **Built on 0.10.10** (main `db2b3351a`, PR #86). It carries no other release.
 
@@ -12,6 +14,8 @@ Freeze 1 (`7e4cb3b59`, run 49367300156: 26 of 31 jobs green) and the local check
   to its mother; he walks slowly so a blind salamander can follow his footsteps home past the sleepy spores, and leads its sibling across a
   stranger's rolling lane; he climbs back up and sits beside a scared jaguar cub until it calms (it wears a collar: "He's only little").
   Nothing is beaten, only helped. Then his friends come back for him up the chimney, and he walks on into the dark the others are leaving.
+  **The pup is easy to find:** it glows until Pokey picks it up, an arrow at the screen's edge points to it while it is off screen, and it is
+  drawn bigger (ENG-CAM39 job 16, `edgeMarker.ts`, after Matt could not find it on 12-14).
   (`src/game/direct/level39.ts`; the want kit `src/game/wants/`, `wantPlay.ts`; `lead.ts`, `parade.ts`, `friends.ts`; 19 painted pictures
   in `src/assets/w3-39/`.)
 - **Walking off a ledge's end no longer pulls him back onto it** (ENG-LIP, `engine.ts` lipL/lipR): the step-help hoist used to put him back
@@ -45,26 +49,28 @@ t-direct-39's tree are left out (each named in its folder's `STILLS-OFF-MAIN.md`
 | zones.test did not read a hand-made level's own spore puffs | CI test (3) | ENG-CAM39 11c: the reader reads every zone kind a direct level lays |
 | 3-9's preload asked for 'foe:pangolinMum', which no sprite sheet has; its painted creatures were not preloaded | CI test (6) stageSheets | ENG-CAM39 11e: preload keys 'w39' and 'friends', read from what a stage lays |
 
-## The checks (REPORT.md has every row with its log; on freeze 2 `e0b7ba89a`)
+## The checks (REPORT.md has every row with its log; on freeze 3 `d0d425734` unless the row says freeze 2)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate run 49394878716 | "completed success", 31 of 31 jobs (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, rolled 1-10, seedplan, seedlists 1-7), 4:16-5:12 PM ET | success |
-| CI suite, 6 shards | 870 / 896 / 1080 / 822 / 914 / 992 = **5,574** tests, 0 fail, 3 todo (the same three as 0.10.10); by name vs 0.10.10's 5,374: +201 / -1, all 202 located in a changed test file or one ENG-CI put on CI's line | PASS |
-| CI gates | tsc; "art check: 1091 images"; "chunkcheck: PASS"; knowncheck PASS; generality 26/26 known; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck PASS; clipcheck "PASS (83 known)"; kbdcheck PASS | success |
-| lock vs 0.10.10 (main `db2b3351a`), 16 layouts x both settings | "101/102 stages unchanged", only 3-9 | EXIT 0 |
+| CI candidate run 49460573502 (freeze 3) | at 12:22 AM: 22 of 31 jobs success, 0 red (test 1-6, gates, drawcheck, slotcheck, paintcheck 0-2, rolledplan, seedplan); rolled and seedlists running | RUNNING: check before the PR |
+| CI candidate run 49394878716 (freeze 2, the same code less the pup fix) | "completed success", 31 of 31 jobs | success |
+| CI suite, 6 shards (freeze 3) | 859 / 904 / 1087 / 796 / 913 / 1018 = **5,577** tests, 0 fail, 3 todo (the same three as 0.10.10); by name vs 0.10.10's 5,374: +204 / -1 (freeze 2's +201 / -1, all 202 located, plus the pup fix's 3 in wantThing.test.ts) | PASS |
+| CI gates (freeze 3: success) | tsc; "art check: 1091 images"; "chunkcheck: PASS"; knowncheck PASS; generality 26/26 known; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck PASS; clipcheck "PASS (83 known)"; kbdcheck PASS | success |
+| lock vs 0.10.10 (main `db2b3351a`), 16 layouts x both settings | "101/102 stages unchanged", only 3-9; vs freeze 2: 102/102 identical (the pup fix moves no layout) | EXIT 0 |
 | registrycheck | PASS (8 hand-made levels' sheets, 3-2 ... 3-9) | EXIT 0 |
-| castBots 3-9 seeds 1-40, both settings, every tier | 360/360 to the shrine, 0 rescues, 0 under 120 s, 0 unlit; 3 runs lost a life to the pangolin mum's roll | EXIT 0 |
-| castBots 2-1, 2-7 seeds 1-12 (ENG-LIP moved them) | 216/216 to the shrine, 0 rescues | EXIT 0 |
-| drawcheck alone + 3-9 | "played 48 of 48", "PASS (1071 s)"; "played 2 of 2", PASS | EXIT 0 |
+| castBots 3-9 seeds 1-40, both settings, every tier | 360/360 to the shrine, 0 rescues, 0 under 120 s, 0 unlit; 3 runs lost a life to the pangolin mum's roll; row for row identical to freeze 2 | EXIT 0 |
+| castBots 2-1, 2-7 seeds 1-12 (ENG-LIP moved them) | 216/216 to the shrine, 0 rescues; identical to freeze 2 | EXIT 0 |
+| drawcheck alone + 3-9 | "played 48 of 48", "PASS (1180 s)"; 3-9 "PASS (70 s)" | EXIT 0 |
 | clipcheck; vite build + chunkcheck; build:store | "PASS (83 known)"; "chunkcheck: PASS"; "Store build check passed" | EXIT 0 |
 | validate + world1 (not in CI, on its known list) | 41/50, the 9 ENG-CI named (route rules, World 1 level findings) | known |
-| page plays (fresh saves): adult Normal upright, adult Normal sideways, kid Easy upright, middle Easy sideways | all four to the SHRINE (173-199 s), 0 lives lost, 0 rescues, 0 page errors, 0 console errors; lines traces BAR PASS x4 | EXIT 0 x4 |
+| page plays (fresh saves): adult Normal upright, adult Normal sideways, kid Easy upright, middle Easy sideways | all four to the SHRINE (170.6-200.5 s), 0 lives lost, 0 rescues, 0 page errors, 0 console errors; lines traces BAR PASS x4 | EXIT 0 x4 |
+| the pup, on the page (ENG-CAM39 job 16's measures, upright and sideways) | by the mum: an edge marker points at it; on the bank: it glows; carried: on screen. The same as job 16's green in all 6 moments, 0 errors | EXIT 0 |
 | test page build + smoke | "428 new/changed, 0 removed"; "smoke: OK" | EXIT 0; not published (the lead publishes) |
 | sayspage 3-9; seedlist 3-9 | no closing giant; no seed list (a hand-made level) | CANNOT RUN, not a pass; the page traces and registrycheck stand in |
 
 ## Google Play: PLAY-STORE-RULES §6
-What 0.10.11 changes in the app (`git diff db2b3351a e0b7ba89a -- src`, 114 files, `final/playstore-scan-e0b7ba89a.txt`): one stage and
-its pieces, 19 painted pictures (`src/assets/w3-39`, bundled), Dot's card logic (`DotGuide.tsx`), one `App.tsx` line (a lesson's place).
+What 0.10.11 changes in the app (`git diff db2b3351a e0b7ba89a -- src`, 114 files, `final/playstore-scan-e0b7ba89a.txt`; freeze 3 adds the pup fix's
+6 files, draw code only: a glow, an edge marker, a bigger picture): one stage and its pieces, 19 painted pictures (`src/assets/w3-39`, bundled), Dot's card logic (`DotGuide.tsx`), one `App.tsx` line (a lesson's place).
 A grep of the added lines for fetch, XHR, beacon, socket, http(s) address, wake lock, visibility, back/history, indexedDB, localStorage,
 AudioContext, navigator: **0 hits**.
 | # | Item | Proof / not checked, and why |

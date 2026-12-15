@@ -1,0 +1,59 @@
+# freeze 3 merge on bb9a3f0114f88dee4a6d1187ae55906bfd3b8d54 (Mon Dec 14 23:07:40 EST 2026)
+Merge made by the 'ort' strategy.
+ reference/qa-reports/ENG-CAM39/job16/m16.mjs       |  91 ++++++++++++++++++++
+ reference/qa-reports/ENG-CAM39/job16/measures.txt  |   9 ++
+ .../job16/stills/after-3-9-bank-sideways.jpg       | Bin 0 -> 173362 bytes
+ .../job16/stills/after-3-9-bank-upright.jpg        | Bin 0 -> 137374 bytes
+ .../job16/stills/after-3-9-carried-sideways.jpg    | Bin 0 -> 162676 bytes
+ .../job16/stills/after-3-9-carried-upright.jpg     | Bin 0 -> 135643 bytes
+ .../job16/stills/after-3-9-mum-sideways.jpg        | Bin 0 -> 152257 bytes
+ .../job16/stills/after-3-9-mum-upright.jpg         | Bin 0 -> 120522 bytes
+ .../job16/stills/before-3-9-bank-sideways.jpg      | Bin 0 -> 152431 bytes
+ .../job16/stills/before-3-9-bank-upright.jpg       | Bin 0 -> 129755 bytes
+ .../job16/stills/before-3-9-carried-sideways.jpg   | Bin 0 -> 147907 bytes
+ .../job16/stills/before-3-9-carried-upright.jpg    | Bin 0 -> 128080 bytes
+ .../job16/stills/before-3-9-mum-sideways.jpg       | Bin 0 -> 150295 bytes
+ .../job16/stills/before-3-9-mum-upright.jpg        | Bin 0 -> 117493 bytes
+ .../job16/stills/sheet-sideways-before-top.jpg     | Bin 0 -> 157690 bytes
+ .../job16/stills/sheet-upright-before-top.jpg      | Bin 0 -> 442498 bytes
+ .../qa-reports/ENG-CAM39/job16/wantThing-green.txt |  84 ++++++++++++++++++
+ .../ENG-CAM39/job16/wantThing-plant-glow.txt       |  46 ++++++++++
+ .../ENG-CAM39/job16/wantThing-plant-marker.txt     |  60 +++++++++++++
+ .../ENG-CAM39/job16/wantThing-red-e0b7ba89a.txt    |  33 ++++++++
+ src/game/edgeMarker.ts                             |  94 +++++++++++++++++++++
+ src/game/engine.ts                                 |  49 ++++++++++-
+ src/game/pangolinArt.ts                            |   8 +-
+ src/game/puzzlePlay.ts                             |  59 ++++++++++++-
+ src/game/w39Art.ts                                 |   8 +-
+ src/game/wantThing.test.ts                         |  83 ++++++++++++++++++
+ 26 files changed, 618 insertions(+), 6 deletions(-)
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/m16.mjs
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/measures.txt
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/after-3-9-bank-sideways.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/after-3-9-bank-upright.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/after-3-9-carried-sideways.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/after-3-9-carried-upright.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/after-3-9-mum-sideways.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/after-3-9-mum-upright.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/before-3-9-bank-sideways.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/before-3-9-bank-upright.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/before-3-9-carried-sideways.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/before-3-9-carried-upright.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/before-3-9-mum-sideways.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/before-3-9-mum-upright.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/sheet-sideways-before-top.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/stills/sheet-upright-before-top.jpg
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/wantThing-green.txt
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/wantThing-plant-glow.txt
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/wantThing-plant-marker.txt
+ create mode 100644 reference/qa-reports/ENG-CAM39/job16/wantThing-red-e0b7ba89a.txt
+ create mode 100644 src/game/wantThing.test.ts
+merge EXIT 0
+freeze 3 d0d425734efbf3cc346c3a031dcd0acef5b8f7d6; parents: bb9a3f0114f88dee4a6d1187ae55906bfd3b8d54 97199bd240420c8bef3921ca536fd4a3769ac0af
+skip-ci words in the head message: 0
+== tsc
+tsc EXIT 0
+== the brief's diff check: git diff e0b7ba89a HEAD -- . ':!reference' vs git diff e0b7ba89a 97199bd240420c8bef3921ca536fd4a3769ac0af -- . ':!reference'
+IDENTICAL (406 lines each)
+ 6 files changed, 295 insertions(+), 6 deletions(-)
+EXIT 0
