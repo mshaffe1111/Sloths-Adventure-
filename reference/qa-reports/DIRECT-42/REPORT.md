@@ -89,3 +89,15 @@ keepsake (21, 22); the top vine and each top door (23-30); the top's first gust 
 - Bots step off a raised edge without jumping: a launch from a fence needs the far side ~2x its drop lower (0.45 px/px sink).
 - Rescues move between seeds with any change (retry chaos): judge rescues by cause, not by seed.
 - MY MISS: my commit trailers carried the lead's session id, not mine (session_01FhBbYNK6jbaVcPEQ5J4yxb); pushed, not rewritten.
+
+## Lines trace run 2 (after the ~700 move; trace/run2, at ccabcb0c5, lessons off, fresh save)
+- Adult Normal upright and sideways: SHRINE (178.5 / 178.9 s on screen), 0 hits, 0 rescues, 0 page errors. The order, both shapes:
+  the leaf lesson (touch wording) x ~1500-1630 -> "I've got you." x 3866 / 3875, as he steps off (the near edge 3800; trace.py ok,
+  lag 216 / 225) -> the first panel (4280) -> the story's wayside line way.4-2 at x 8225 / 8075: STILL ~4,400 px after the step-off.
+  STOPPED on it (the lead's ruling 3): no engine moment can place it (GuideView.moments: post:*, want:*, cast:* only); the missing
+  moment is one the feather's let-go or the first leaf glide publishes.
+- Kid Easy sideways: stopped again at its first 3-fall rescue on firsttimer.ts:8444 (rides ENG-WIND). The frames before the falls
+  (my pagebot copy's watch box; kid-fence-fall-1-sheet.jpg, w-*.png): on the vine top's shelf, a hop off the FENCE (13045,1017), then a
+  straight fall with NO LEAF OPEN (12910,1328 -> 12837,1835) to the low road (12990,2280: inside the third low gust lane only by
+  where it lands). Three times (63-64 s, 80 s, 97 s). The real-page kid never opens the leaf at the fence door; castBots' kid
+  (FakeInput) crosses it 40/40.
