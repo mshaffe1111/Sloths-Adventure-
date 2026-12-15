@@ -651,3 +651,55 @@ test('(3) a story card cut short comes back once, in full; cut short again, it d
     assert.ok(starts.some(([k]) => k === cutter.key), `${second}: the second line was said`);
   }
 });
+
+/**
+ * ENG-MUST (B), the lead's ruling 12-15 6:43 PM: on the phone a card that has had its whole reading time gives way to a line waiting (that
+ * may start), and does not come back; it stays its untapped 3x (R-165.175, the slow reader) only while nothing waits. 4-3: Meeca's note
+ * (27.5 s to read) held the panel's line and Dot's molting line 82.5 s, to the shrine (DIRECT-43's trace).
+ */
+test('(B) a card read in full gives way to a line waiting; alone, it keeps its 3x', async () => {
+  const { DotSay, gapFor } = await import('./dotSay.ts');
+  const { engineGuideLine } = await import('./dotLines.ts');
+  const { FADE_K } = await import('./dotGuide.ts');
+  const note = "Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.\n\nGrandma said the Heartbloom only opens for people who aren't in a hurry. I always thought she was being poetic. I'm starting to think she was giving instructions.\n\nLove, M.";
+  const behind: Array<[string, GuideLine]> = [
+    ['a general line (the shrine opening)', { key: 'goal:done', text: 'The shrine is open! On you go.', kind: 'goal', who: 'Dot', source: 'engine', waitMs: 120000 }],
+    ['a wayside story line', { key: 'story:L', text: "Don't look at my tail. It's molting season. That's a real season. I looked it up.", kind: 'story', who: 'Dot', source: 'story', waitMs: 120000 }],
+  ];
+  for (const help of ['reminders', 'teach'] as const) for (const [name, w] of [...behind, ['nothing', null] as const]) {
+    const q = new GuideQueue(true, gapFor(help));
+    q.readDone = true;
+    q.fadeK = FADE_K;
+    q.seesScreen = true;
+    const say = new DotSay(q, help, new Set(), new Set());
+    const ends: Array<[string, number, string]> = [];
+    const starts: Array<[string, number]> = [];
+    const tickTo = (t0: number, t1: number) => {
+      for (let t = t0; t <= t1; t += 1000 / 30) {
+        q.tick(t, env());
+        for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, t]); else ends.push([ev.show.line.key, t, ev.why]);
+        if (q.cur && !q.cur.onScreen) q.onScreen(t);
+      }
+    };
+    tickTo(0, 5000);
+    const n = engineGuideLine(note, '4-3', { dot: true, ms: Math.max(4, note.length / 14) * 1000, who: 'Dot', laid: true })!;
+    say.say(n, 5000);
+    tickTo(5000, 6000);
+    const at0 = starts.find(([k]) => k === n.key)![1];
+    if (w) assert.ok(say.say(w as GuideLine, 8000), `${help}/${name}: the setting lets it through`);
+    tickTo(6000, 5000 + 4 * readMs(note));
+    const end = ends.find(([k]) => k === n.key)!;
+    const tag = `${help}/${name}`;
+    if (!w) {
+      assert.ok(end[1] - at0 >= FADE_K * readMs(note) - 100, `${tag}: alone, the note stays its ${FADE_K}x (${Math.round(end[1] - at0)} ms)`);
+      continue;
+    }
+    // (it goes once read, or once the line waiting may start by the gaps between lines: Tips' 30 s, Help's 15 s from the note's start)
+    const may = Math.max(readMs(note), q.gapMs);
+    assert.equal(end[2], 'read', `${tag}: the note ended read`);
+    assert.ok(end[1] - at0 >= readMs(note) - 50 && end[1] - at0 <= may + 100, `${tag}: the note gave way at ${Math.round(end[1] - at0)} ms (read ${readMs(note)}, may start ${may}), not its ${FADE_K}x ${FADE_K * readMs(note)}`);
+    const next = starts.find(([k]) => k === (w as GuideLine).key)?.[1] ?? Infinity;
+    assert.ok(next - end[1] <= GUIDE.storyGapMs + 100, `${tag}: ${name} came ${Math.round(next - end[1])} ms after the note went`);
+    assert.equal(starts.filter(([k]) => k === n.key).length, 1, `${tag}: the note does not come back`);
+  }
+});

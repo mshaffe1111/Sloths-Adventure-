@@ -1,0 +1,30 @@
+# the (B) test on dotGuide.ts at a048bf202
+TAP version 13
+# Subtest: (B) a card read in full gives way to a line waiting; alone, it keeps its 3x
+not ok 1 - (B) a card read in full gives way to a line waiting; alone, it keeps its 3x
+  ---
+  duration_ms: 50.386545
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotGuide.test.ts:660:1'
+  failureType: 'testCodeFailure'
+  error: 'reminders/a wayside story line: the note gave way at 82533 ms (read 27500, may start 30000), not its 3x 82500'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/dotGuide.test.ts:700:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 186.005854
+EXIT 1

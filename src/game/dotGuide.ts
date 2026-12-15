@@ -512,6 +512,11 @@ export class GuideQueue {
     this.storyCut.add(l.key);
     return true;
   }
+  /** (B) a line is waiting that may start once the card up has gone (the usual breath aside) */
+  private handOff(now: number, env: TickEnv): boolean {
+    const b = this.best(now, env);
+    return !!b && this.mayStart(b, now, env);
+  }
   /** first-time lessons a level's line has come in over once (they come back once, not again) */
   private again = new Set<string>();
 
@@ -794,6 +799,10 @@ export class GuideQueue {
       // (and the level's own warning too, once read: it came in at once, and on the phone, unread, it held 3-3's next line 19 s, sayspage.
       //  A must-know card of the game's own, the locked exit's, still stays: storySeen.test)
       else if ((!isUrgent(l) || ownLine(l)) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && ownOf(this.best(now, env))) why = 'read';
+      // (ENG-MUST (B), the lead 12-15 6:43 PM: on the phone any card that has had its whole reading time gives way to a line waiting that may
+      //  start; it has been read, and does not come back. It stays its untapped 3x (R-165.175, the slow reader) only while nothing waits:
+      //  4-3's note, 27.5 s to read, held the panel and Dot's molting line 82.5 s. A must-know card still stays: storySeen.test)
+      else if (this.fadeK > 1 && !isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.handOff(now, env)) why = 'read';
       else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
         // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing
@@ -840,14 +849,24 @@ export class GuideQueue {
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
     const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
     if (now - this.endedAt < gap) return null;
-    if (env.hold) return null;
-    if (env.danger && !isUrgent(b.line) && !b.line.anyway) return null;
+    if (!this.mayStart(b, now, env)) return null;
+    this.waiting.splice(this.waiting.indexOf(b), 1);
+    this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0);
+    return this.cur;
+  }
+
+  /** may the line waiting `b` start now (all but the breath after the last line): not under the goal card, nor in danger unless it is
+   *  urgent; (calm) not in the stage's first seconds, and the gaps and the busy limit between lines. tick starts it by this; a card read
+   *  in full gives way to it by this too (ENG-MUST (B)) */
+  private mayStart(b: Waiting, now: number, env: TickEnv): boolean {
+    if (env.hold) return false;
+    if (env.danger && !isUrgent(b.line) && !b.line.anyway) return false;
     // (the cards he asked for by tapping: only the breath, R-165.175; on the phone, a card a warning cut short too: it comes back to be
     // read in full, not 30 s later)
     const asked = b.seq <= this.tapSeq || (this.readDone && b.seq < 0);
     if (this.calm && !isUrgent(b.line) && !asked) {
       // (calm) nothing in the stage's first seconds; then the gaps between lines
-      if (now < CALM.startMs) return null;
+      if (now < CALM.startMs) return false;
       const teach = GuideQueue.lessonish(b.line) || b.line.kind === 'teach' || !!b.line.soon;
       // (Tips: only a first-time hazard about to hit, the coach, a lesson's next step or a first move skips the long gap)
       // (and the first line about a new thing: the first appearance of a mechanic is always taught, so it may not be held back past it)
@@ -856,14 +875,12 @@ export class GuideQueue {
       // (on Tips a harmless lesson, the flag's or the heart's, waits too: it is not a hazard about to hit)
       const exempt = this.gapMs >= TIPS_GAP_MS ? tipsFirst : tipsFirst || teach;
       const gap = exempt ? 0 : this.gapMs;
-      if (now - this.startedAt < gap) return null;
+      if (now - this.startedAt < gap) return false;
       // (at most TIPS_BUSY lines start in any 30 s on Tips, HELP_BUSY on Help; only a first-time hazard about to hit may make one more)
       const busy = this.gapMs >= TIPS_GAP_MS ? TIPS_BUSY : HELP_BUSY;
-      if (!b.line.soon && !b.line.laid && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return null;
+      if (!b.line.soon && !b.line.laid && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return false;
     }
-    this.waiting.splice(this.waiting.indexOf(b), 1);
-    this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0);
-    return this.cur;
+    return true;
   }
 
   /**
