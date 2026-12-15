@@ -1,0 +1,13 @@
+diff --git a/tools/engine/seedlist.ts b/tools/engine/seedlist.ts
+index b4d60b90e..dc102470b 100644
+--- a/tools/engine/seedlist.ts
++++ b/tools/engine/seedlist.ts
+@@ -100,7 +100,7 @@ if (process.argv.includes('--check')) {
+   // (a line two rules give in the same words, a repeat inside a part and on the whole list, is said once)
+   const lines = [...new Set(b)];
+   const pass = part ? `${mine.length} of ${all.length} seeds, each clean on both settings; the whole-list checks ${whole ? 'ran here' : 'run in part 1'}` : `${all.length} seeds, each clean on both settings`;
+-  console.log(lines.length ? `seedlist ${id}${tag}: FAIL\n  ${lines.slice(0, 20).join('\n  ')}` : `seedlist ${id}${tag}: PASS (${pass})`);
++  console.log(lines.length ? `seedlist ${id}${tag}: FAIL (${lines.length} lines; seeds named: ${new Set(lines.map((l) => (l.match(/seed (\d+)/) ?? [])[1]).filter(Boolean)).size})\n  ${(process.env.SEEDLIST_ALL ? lines : lines.slice(0, 20)).join('\n  ')}` : `seedlist ${id}${tag}: PASS (${pass})`);
+   process.exit(lines.length ? 1 : 0);
+ }
+ 

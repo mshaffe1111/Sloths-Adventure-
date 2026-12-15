@@ -1,0 +1,6 @@
+1-1: findRoute median 12 ms base, 93 ms trial (x8.03); 154 pieces
+1-6: findRoute median 47 ms base, 311 ms trial (x6.55); 216 pieces
+2-5: findRoute median 22 ms base, 31 ms trial (x1.44); 127 pieces
+3-1: findRoute median 141 ms base, 151 ms trial (x1.07); 178 pieces
+3-6: findRoute median 10 ms base, 36 ms trial (x3.62); 78 pieces
+4-3: findRoute median 89 ms base, 66 ms trial (x0.74); 97 pieces

@@ -1,0 +1,23 @@
+seedlist 1-1: the verdicts refuse 0 of 161 listed seeds
+seedlist 1-1: FAIL
+  1-1 seed 5088 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 5088 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 9013 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 9013 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 9800 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 9800 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 10469 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 10469 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 16181 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 16181 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 16758 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 16758 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 25234 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 25234 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 28634 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 28634 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 28729 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 28729 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 31449 normal: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+  1-1 seed 31449 easy: its replay differs from its search (platforms, collectibles, spawnY, exitTotemX): rebuild the list
+EXIT 1

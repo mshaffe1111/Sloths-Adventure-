@@ -180,3 +180,74 @@ for (const k of keys) { const a = per[0].w.get(k) ?? 0, b = per[1].w.get(k) ?? 0
 const ks = new Set([...per[0].k.keys(), ...per[1].k.keys()]);
 for (const k of ks) { const a = per[0].k.get(k) ?? 0, b = per[1].k.get(k) ?? 0; if (a !== b) console.log(`move ${k}: ${a} -> ${b}`); }
 console.log('fragile (width/hold):', per[0].fr.join(' '));
+// ENG-ROUTE scratch probe (never committed): the longest quiet stretches on Normal, base vs trial, and the route's moves in the worst one
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { withGoals } from '../../../src/game/goals.ts';
+import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
+import { deadTime, NORMAL_GAP } from '../../../tools/inspect/analyze.ts';
+const [id, seedS] = process.argv.slice(2);
+setDifficulty('normal');
+const st = new RealPlay(id, Number(seedS)).stage as any;
+const on = (t: boolean) => { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; };
+for (const t of [false, true]) {
+  on(t);
+  const R = pickRoute(st.config.objectiveType, withGoals({ ...st }) as never).used;
+  const dn = deadTime(R.br.beats, R.br.total, NORMAL_GAP, R.samples);
+  const top = [...dn.list].sort((a: any, b: any) => b.counted - a.counted).slice(0, 3);
+  console.log(t ? 'TRIAL' : 'BASE', top.map((d: any) => `${d.counted.toFixed(1)}s x ${Math.round(d.x0)}-${Math.round(d.x1)}`).join(' | '));
+  const d = top[0]; const lo = Math.min(d.x0, d.x1) - 150, hi = Math.max(d.x0, d.x1) + 150;
+  console.log('  moves:', R.route.segs.filter((g: any) => Math.max(g.x0, g.x1) >= lo && Math.min(g.x0, g.x1) <= hi).map((g: any) => `${g.kind} ${Math.round(g.x0)},${g.y0}->${Math.round(g.x1)},${g.y1}`).join(' | '));
+  console.log('  beats:', R.br.beats.filter((b: any) => b.x >= lo && b.x <= hi).map((b: any) => `${b.letter}@${Math.round(b.x)} ${b.what}`).join(' | '));
+}
+// ENG-ROUTE scratch probe (never committed): the pieces near an x on one stage, and where the sweep lets a fall off each one land
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { fallZones } from '../../../tools/inspect/route.ts';
+const [id, seedS, x0S, x1S] = process.argv.slice(2);
+setDifficulty('normal');
+const st = new RealPlay(id, Number(seedS)).stage as any;
+const x0 = Number(x0S), x1 = Number(x1S);
+const near = st.platforms.filter((p: any) => !p.broken && p.x < x1 && p.x + p.width > x0).sort((a: any, b: any) => a.x - b.x);
+for (const p of near) console.log(`id ${p.id} ${p.type}/${p.style} x ${p.x}-${p.x + p.width} y ${p.y} h ${p.height}`);
+for (const A of near.filter((p: any) => p.type === 'solid' && p.height < 300)) {
+  const z = fallZones(st, st.platforms.filter((p: any) => !p.broken), A);
+  const s = [...z].map(([B, w]) => `${B.id}@${B.y} L[${w.L.map((q) => q.map(Math.round).join('-')).join(',')}] R[${w.R.map((q) => q.map(Math.round).join('-')).join(',')}]`).join('; ');
+  console.log(`fall off ${A.id} (${A.x}-${A.x + A.width}@${A.y}): ${s}`);
+}
+// ENG-ROUTE scratch probe (never committed): findRoute's own time, base vs trial, median of 5, per stage (layout 1, normal)
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { findRoute } from '../../../tools/inspect/route.ts';
+setDifficulty('normal');
+for (const id of process.argv[2].split(',')) {
+  const st = new RealPlay(id, 1).stage as any;
+  const ms = [false, true].map((t) => { if (t) process.env.ROUTE_TRIAL = '1'; else delete process.env.ROUTE_TRIAL; const v: number[] = []; for (let i = 0; i < 5; i++) { const a = performance.now(); findRoute(st, [], { steps: true }); v.push(performance.now() - a); } return v.sort((a, b) => a - b)[2]; });
+  console.log(`${id}: findRoute median ${ms[0].toFixed(0)} ms base, ${ms[1].toFixed(0)} ms trial (x${(ms[1] / ms[0]).toFixed(2)}); ${st.platforms.length} pieces`);
+}
+// ENG-ROUTE scratch probe (never committed): the time model (stageTime.ts modelStage, ENG-43A's playedRoute) against the route clocks
+// the bots plan on, per laid level: model typical/fast/slow, playedRoute px, the x span, the inspector's quick route time (eraRoll pickRoute,
+// a brisk player at full run) and the bots' route time (findRoute spurs, firsttimer.ts:2501). Base route (no ROUTE_TRIAL).
+import '../../../src/game/headlessDom.ts';
+import { RealPlay } from '../../../src/game/realPlay.ts';
+import { setDifficulty } from '../../../src/game/difficulty.ts';
+import { withGoals } from '../../../src/game/goals.ts';
+import { modelStage, playedOnly, playedRoute, MODEL_TYPICAL, MODEL_FAST, MODEL_SLOW } from '../../../src/game/stageTime.ts';
+import { pickRoute } from '../../../tools/inspect/eraRoll.ts';
+import { findRoute } from '../../../tools/inspect/route.ts';
+const ids = process.argv[2].split(',');
+const r1 = (v: number) => Math.round(v * 10) / 10;
+for (const id of ids) for (const set of ['normal', 'easy'] as const) {
+  try {
+    setDifficulty(set);
+    const st = new RealPlay(id, 1).stage as any;
+    const t = modelStage(st, MODEL_TYPICAL), f = modelStage(st, MODEL_FAST), s = modelStage(st, MODEL_SLOW);
+    const pr = playedRoute(st, MODEL_FAST);
+    const q = pickRoute(st.config.objectiveType, withGoals({ ...st }) as never).quick;
+    const bot = findRoute(st, [], { spurs: true });
+    console.log(JSON.stringify({ id, set, laid: playedOnly(st), typ: r1(t.total), typWalk: r1(t.walk), typSpecial: r1(t.special), typFight: r1(t.fight), fast: r1(f.total), slow: r1(s.total), px: pr ? Math.round(pr.px) : null, span: Math.round(st.exitTotemX - st.spawnX), quick: r1(q.time), quickTr: q.route.traced, bot: r1(bot.segs.reduce((a: number, g: any) => a + g.dt, 0)), botTr: bot.traced }));
+  } catch (e) { console.log(JSON.stringify({ id, set, error: String((e as Error).message).slice(0, 160) })); }
+}
