@@ -1,0 +1,9 @@
+=== plant: the flick only over a real drop again (the lift's || inLift() taken out)
+not ok 16 - the leaf flick, in a lift: low in the spray, 50 px over its basin (no real drop under him), he flicks so the spray can lift the leaf
+  error: |-
+# pass 15
+# fail 1
+=== reverted: identical
+# pass 16
+# fail 0
+EXIT 0

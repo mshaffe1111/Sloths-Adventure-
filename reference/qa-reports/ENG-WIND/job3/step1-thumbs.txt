@@ -1,0 +1,10 @@
+b3bd26dec (t-direct-42), 4-2's way-back spray door, the game's InputEngine (RealPlay.useRealInput: the page's touch path), scripted thumbs: run west from x 8500 on the near shelf (y 1800), a flick then the thumb kept on the glass
+normal | flick at the lip: landed y 1640 x 7580; leaf frames 57; highest y 1513 (reached the far shelf height); on far shelf: true
+normal | walk off, flick in the air over the basin: landed y 2100 x 6888; leaf frames 41; highest y 1765 ; on far shelf: false
+normal | flick early: landed y 1640 x 7699; leaf frames 48; highest y 1607 (reached the far shelf height); on far shelf: true
+normal | flick at the lift edge (8170): landed y 1640 x 7515; leaf frames 64; highest y 1517 (reached the far shelf height); on far shelf: true
+easy | flick at the lip: landed y 1640 x 7607; leaf frames 54; highest y 1513 (reached the far shelf height); on far shelf: true
+easy | walk off, flick in the air over the basin: landed y 1640 x 7691; leaf frames 43; highest y 1591 (reached the far shelf height); on far shelf: true
+easy | flick early: landed y 1640 x 7749; leaf frames 45; highest y 1613 (reached the far shelf height); on far shelf: true
+easy | flick at the lift edge (8170): landed y 1640 x 7515; leaf frames 64; highest y 1514 (reached the far shelf height); on far shelf: true
+EXIT 0
