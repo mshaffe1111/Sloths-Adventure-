@@ -1,0 +1,21 @@
+ENG-WIND job 2: on the real page, a kid hopping off a raised step never opens the leaf. Engine line (Opus 5.5 high). One page.
+Starts after job 1 (the wind rule) is accepted by the lead. Base: your job 1 accepted head. Branch t-eng-wind (yours).
+
+What we saw (CHECKED by the lead, 11:05 PM: DIRECT-42's frames trace/run2/4-2-kid-easy-sideways-loff/w-0062.7..w-0064.4 at
+t-direct-42 70b45e025). 4-2, Easy, sideways, the REAL page (pagebot, touch input, the page's own timing), the kid bot:
+on the way back's shelf by the fence (x 13129, y 1100) -> a hop off the fence's raised stone (13045, 1017) -> a straight fall, NO LEAF
+OPEN (12910,1328 -> 12837,1835) -> the low road 1,040 px down (12990, 2280). Three times (63, 80, 97 s). castBots' kid (FakeInput)
+glides that same door 40/40. So the leaf is lost between a hop off a raised step and the glide, on touch only, or in the page driver.
+A real child on a phone may meet the same thing. 4-2's teach line is "Flick up, keep your thumb on the glass."
+
+Do. Find the cause, and fix it there, once:
+- Either the GAME's touch layer (a flick-up that is spent as the hop, so the held thumb never becomes the glide; the hold read
+  only from the ground; anything like it): fix it in the input code, for every stage.
+- Or the PAGE DRIVER (tools/inspect: how the kid bot's touches are sent on the page vs FakeInput): fix the driver, and then show
+  that a real thumb, as the page gets it, does open the leaf there.
+Say which, with the frame-by-frame input log that proves it, before you change anything (checkpoint to the lead).
+Bar. RED then GREEN on the real page: a toy row with a raised step before a glide gap (lay.ts pieces; 4-2's config), the page kid
+bot's touches, sideways and upright: the leaf opens and he lands across. A plant turns it red. If the game changes: the touched set
+chunked, the lock vs your base's record (102/102 unless the input change moves a bot plan: then stop and tell the lead), tsc 0.
+Then DIRECT-42 re-runs its kid Easy sideways trace on its head with yours merged.
+Budget 1 h, stop 1 h 45. Not yours: 4-2's rows, the camera, the art.
