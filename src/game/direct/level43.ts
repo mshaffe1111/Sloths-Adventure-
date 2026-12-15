@@ -65,7 +65,7 @@ export const X = {
   /** 3: the face the bud lifts him up */
   face3: 5500,
   /** 4: the mist's stand ends here (the upper floor's end); its hidden ledges [x0, x1, y]; the far floor */
-  edge4: 7000, far4: 8220,
+  edge4: 7000, far4: 8100,
   /** 5: the leaf's stand; the panel */
   leaf: [8500, 8620] as const, panel: 8950,
   /** 6: bud B's pad, its shelf's end; frond A's edge */
@@ -75,7 +75,9 @@ export const X = {
   /** 8: the exit */
   exit: 15700, width: 16000,
 } as const;
-const HIDDEN: ReadonlyArray<readonly [number, number, number]> = [[7180, 7360, U], [7520, 7700, U - 60], [7860, 8040, U]];
+/** the mist's hidden ledges [x0, x1, y]: 220 wide, 110 apart (the 4-32 toy's short hops: a jump he makes from memory, never a long one),
+ *  the whole span 1220 (over any leaf crossing) */
+const HIDDEN: ReadonlyArray<readonly [number, number, number]> = [[7110, 7330, U], [7440, 7660, U], [7770, 7990, U]];
 export const MIST_LEDGES = HIDDEN;
 
 /** fills (s of stillness): Normal; Easy is faster (never harder in any number) */
@@ -91,8 +93,8 @@ export const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [5700, 2, U],
   [6100, 3, U],
   [8260, 1, U], [9600, 2, U],
-  [10220, 3, HIGH], [10350, 1, U],
-  [11800, 2, U], [12700, 2, S],
+  [10220, 3, HIGH], [10650, 1, U],
+  [11800, 2, U], [12880, 2, S],
   [13700, 3, U], [14300, 3, U], [14900, 2, U],
 ];
 
@@ -140,7 +142,7 @@ function layout(s: Setting): DirectLayout {
     {
       name: '4 the mist', x0: X.face3, x1: X.far4,
       floors: [ground(X.face3, X.edge4, U), ground(X.edge4, X.far4, U + CATCH)],
-      climbs: [{ x: X.edge4 + 24, top: U, bottom: U + CATCH }],
+      climbs: [{ x: X.edge4 + 24, top: U, bottom: U + CATCH }, ...[HIDDEN[0], HIDDEN[2]].map(([x0, x1]) => ({ x: (x0 + x1) / 2, top: U, bottom: U + CATCH }))],
       patience: [spot({
         id: 'r4', kind: 'mist', x0: X.edge4 - STAND, x1: X.edge4, floor: U, fill: fill('bud'),
         hides: HIDDEN.map(([x0, x1, y]) => ({ x0, x1, y })),
@@ -170,7 +172,6 @@ function layout(s: Setting): DirectLayout {
         ground(X.edgeA + GAP, r7[0], U), { x0: r7[0], x1: r7[1], y: U, thin: 30, style: 'moss_stone', crumble: true },
         ground(r7[0], far7, S),
       ],
-      climbs: [{ x: r7[0] + 24, top: U, bottom: S }],
       patience: [
         ...(easy ? [] : [spot({ id: 'r7', kind: 'frond', x0: r7[0] + 20, x1: r7[1] - 20, floor: U, fill: fill('frond'), span: far7 - (r7[1] - 20) })]),
         spot({ id: 'r7b', kind: 'bud', x0: far7 - 150, x1: far7, floor: S, fill: fill('bud'), rise: STOREY }),
