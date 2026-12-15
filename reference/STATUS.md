@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:06 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:08 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -8,6 +8,9 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 - 3-9 HOLDS FOR THE PUP (Matt 12-14 10:14 PM: "we need to highlight or something the food ... I literally could not find it. It took me
   10 minutes"). Asked A) hold until the baby is easy to find (the lead's pick, what is happening) / B) push now; NO ANSWER yet, so A goes
   ahead. Every message to Matt ends with that question in its own paragraph until he answers. He has NOT said "push" or "paint".
+- STOP AT 12:45 AM (Matt 12-15 12:07 AM: "So let's call it a night at 12:45."): every lane stops at 12:45 AM, pushes its logs,
+  writes STOPPED 12:45 AM with the first step to resume, deletes its check-ins and ends. Nothing runs overnight but CI on GitHub. It
+  replaces the night part of 'push harder'. Matt restarts the day (12-14 he did at 1:34 PM: "Go ahead and begin").
 - PUSH HARDER (Matt 12-14 6:15 PM: "We have 40% left over the next day and half... Let push harder"): lanes run through the night,
   four at most, the lead looks every 30 minutes (trigger 'Lane look N', trig_014gms9p7rEsgvFZQQW3EHJz). It is NOT the release "push".
 - NO TUNNEL VISION (Matt 11-18; restated 12-11 10:06-10:08 PM): design choices come from FRESH helpers who decide for themselves. The lead
@@ -35,9 +38,9 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Today, Tue 12-15: what reaches Matt, and by when
 1. 3-9 (0.10.11), FREEZE 3 release-0.10.11 d0d425734 (bb9a3f011 + job 16's pup glow and edge pointer 97199bd24). CI 49460573502 +
    REL-1213's local set running; at 11:57 PM 13 CI jobs success, 0 red (CHECKED). Then the lead plays it, rebuilds Matt's link (pup both
-   shapes), pictures -> Matt's "push" -> PR (not a draft) -> deploy + APK. Ready for his word when he wakes (by ~8 AM).
+   shapes), pictures -> Matt's "push" -> PR (not a draft) -> deploy + APK. With the 12:45 stop, REL-1213's local set (~1 h 30 left) resumes in the morning: ready for "push" ~2 h after we start.
 2. 4-1 (0.10.12), REL-41 on release-0.10.12 cut from d0d425734: M1 (DIRECT-41 de0212a0e, squash), M2 (243d75e68 as its delta), lock
-   98/102 as expected; freeze ~12:30 AM, its 5 h set -> ready for "push" in the morning, after 0.10.11 merges (it sits on top of it).
+   98/102 as expected; FROZEN 7b9eff36f (CI 49468104602); its local set resumes in the morning (~4 h): ready for "push" in the afternoon, after 0.10.11 merges.
 3. 4-2 (First Glide): DIRECT-42 holds for ENG-WIND job 2 (the bots' leaf press) and ENG-CAM39 job 17 (the resting camera at a gap); then
    its checks once, then REL-42 (must re-prove the live 4-3 and 4-6). Release later today.
 4. On "paint": spec-43a (24 items incl. the knotted ribbon) + World 4's thin shelf art + the soil seam art (every world). Not before.
@@ -116,3 +119,7 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   hollow, 0 leaf frames, rescued 27.6 s), GREEN with (a)+(b) (41 leaf frames, far ledge, 0 rescues). It had restarted base-vs-(a) at
   seeds 1-4 on 19 stages (crossed my 12:00 ruling): told to STOP that and run (a)+(b) seeds 1-2 vs the scan's base rows; tell me at
   1:30 if 2:04 is out of reach.
+- 12:08 AM MATT 12:07 AM: "So let's call it a night at 12:45." Sent to all five sessions: stop at 12:45 AM by `date`, start no run that
+  cannot end by then, kill the rest, push every log, STOPPED note with the resume step, delete check-ins, end. No freeze change, no PR,
+  no code commit tonight (ENG-WIND keeps (a)+(b) as its patch; ENG-CAM39's 17 accepted tonight only if every gate ends by 12:45).
+  The lead's trigger turned into 'Stop check 12:48' (one-shot, not re-armed).
