@@ -5,8 +5,8 @@
 **State, plainly:** all five pieces are built, each on its toy row (4-70 .. 4-74), each with a test RED on the base and GREEN after, and a
 plant that bites. The level check flies the lines (the lead's ruling 1). The bots cross every toy (P6). **NOT READY until the lead's
 paintings land:** every line, post, peg, pulley, hanger and the deck are drawn by CODE STAND-INS (World 2's rope and posts; a brown
-stroke for the hangers); the storm sky and lightning do not exist yet; Dot's look-up uses her atlas 'gasp' frame tilted (the lead's
-call whether it fits). **Route option A** (route.ts lineChains) is its own commit, awaiting the lead's ruling.
+stroke for the hangers); the storm sky and lightning do not exist yet. Dot's look-up: her atlas 'gasp' frame tilted up, KEPT (the lead, 1:43 PM, from
+4-71-normal-warnA-upright.jpg). **Route option A** (route.ts lineChains) is its own commit, awaiting the lead's ruling.
 
 ## What changed (file:line on the code head)
 - **P1 the soldiers' lines.** direct/lay.ts LineRow, LINE, lineFaults, Beat.lines (a Rope with look 'line', required); barRows.ts
