@@ -64,7 +64,9 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
 | P5 plants: calm check off / Easy catch line off / let-go window off | `# pass 4 # fail 1` each | p5-plant-calm.txt, p5-plant-catch.txt, p5-plant-window.txt |
 | P4 hung: base / GREEN / plant (no line over it) | cannot load / `# pass 3 # fail 0` / `# pass 2 # fail 1` | p4-p5-red-base.txt, p4-green.txt, p4-plant.txt |
 | level check (lineLinks): base / GREEN / plant (call off) | `# pass 0 # fail 1` / `# pass 9 # fail 0` / `# pass 2 # fail 2` | lines-check-red-base.txt, lines-check-green.txt, lines-check-plant.txt |
-| P6 bots, castBots tiers + first-timers, seeds 1-12, both settings, every toy | `linesBots seeds 1-12: 540/540 PASS` | bots-44.txt |
+| P6 bots on 45394bc13, castBots tiers + first-timers, seeds 1-12, both settings, every toy | `linesBots seeds 1-12: 540/540 PASS` | bots-44.txt |
+| real page on 45394bc13 (pagebot44: the first-timer bot on the REAL page, fresh save, adult Normal upright + kid Easy sideways, each toy) | 10/10 `"end":"shrine"`, every run `"lost":[],"hits":0,"rescues":0`, `"pageErrors":0,"consoleErrors":0` | pagebot.txt |
+| stills on 45394bc13, 390x844 and 844x390, every toy both settings, looked at | 52 shots, every `EXIT ... 0` | stills-art/, stills-art.txt |
 | P6 plant (linePlan off), seeds 1-4 | `linesBots seeds 1-4: 138/180 PASS` (4-70, 4-71, 4-72, 4-73 fail) | bots-44-plant.txt |
 | route option A: route diff on 2-2, 1-6, 3-4, 8-2, both settings | `route diff: EMPTY (8/8 routes identical)` | route-diff.txt |
 | drawcheck on every toy, both ways (45394bc13; it FAILED at 87216ca45, kept) | `PASS (262 s)` | drawcheck.txt (drawcheck-87216ca45-FAIL.txt) |
