@@ -858,6 +858,58 @@ async function walk(browser, base, save, size, devBase) {
     await judge('cards: Game Over, the extra-lives offer');
   });
 
+  // the stage-cleared card as a REAL clear leaves it (ENG-CARD 12-15): the stage played (__play), Pokey put at its door until the engine's
+  // own win opens the card (onVictory: its own stats, medals and find, not the __win hook's), judged with nothing scrolled at this walk's
+  // size and the smaller phone. Then the same clear with the first-timer bot loaded into the page the way a page player loads it
+  // (REL-41's pagebot41.mjs): on 0.10.12-0.10.13 that import replaced the page's matchMedia, the card took its tall layout and its four
+  // buttons sat below an 844x390 screen (REL-42), which no __win card ever showed. (4-2: the stage it was found on; its door is the goal)
+  if (devBase) await tryStep('a real clear', async () => {
+    for (const bot of [false, true]) {
+      const tag = bot ? ', with the bot loaded as a page player loads it' : '';
+      await page.goto(`${devBase}/?lessons=off`);
+      await seed(page, save);
+      await page.goto(`${devBase}/?lessons=off`);
+      await until('the game loaded (window.__play)', () => typeof window.__play === 'function');
+      if (bot) await page.evaluate(() => import('/tools/inspect/firsttimer.ts'));
+      await page.evaluate(() => window.__play('4-2'));
+      await until('the engine up', () => typeof window.__engine === 'function' && !!window.__engine());
+      await running();
+      // (at the door every frame until the card is up; a tap now and then ends the closing lines' wait, as a player's does)
+      for (let k = 0; k < 40 && !(await page.locator('.clr-card.clr-won').count()); k++) {
+        await page.evaluate(() => new Promise((done) => {
+          let n = 0;
+          const tick = () => {
+            const e = window.__engine?.();
+            const s = e?.currentStage, p = e?.player;
+            if (s && p && s.exitTotemX > 0) Object.assign(p, { x: s.exitTotemX - 4, y: s.exitTotemY - p.height, vx: 0, vy: 0 });
+            if (++n >= 30 || document.querySelector('.clr-card.clr-won')) return done();
+            requestAnimationFrame(tick);
+          };
+          tick();
+        }));
+        if (k % 2) await page.touchscreen.tap(size.viewport.width / 2, size.viewport.height / 2).catch(() => {});
+      }
+      await opens('.clr-card.clr-won');
+      fit = '.clr-card.clr-won';
+      await judge(`cards: stage cleared after a real clear${tag}`);
+      for (const ex of FIT_SIZES[size.id] ?? []) {
+        extra = ex;
+        await page.setViewportSize(ex.viewport);
+        await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: ex.insets });
+        await page.evaluate(() => { for (const e of document.querySelectorAll('*')) if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } });
+        await settle();
+        await judge(`cards: stage cleared after a real clear${tag}, at ${ex.viewport.width}x${ex.viewport.height}`);
+      }
+      if (extra) {
+        extra = null;
+        await page.setViewportSize(size.viewport);
+        await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: size.insets });
+        await settle();
+      }
+      fit = '';
+    }
+  });
+
   // the testers' link (?ctest=1, as #ctest): the front page, the "I'm done" badge over the level, the end questions (blank, and with
   // "looked wrong" opened), and the sent screen. On the fresh save only: the link starts from nothing. A 26 px "I'm done" slipped
   // past because these screens were never walked (tester-page, 11-06)
