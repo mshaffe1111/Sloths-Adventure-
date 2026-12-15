@@ -23,7 +23,9 @@ THE CANDIDATE: new branch release-0.10.12 from bb9a3f011. `npx tsc --noEmit -p .
      ENG-CAM39 jobs 12-14 (the shelter camera, Dot's card off the shelter roof, the lip-root caps, the mist band ends, the lip rocks).
      Then: `git diff <hash> HEAD -- . ':!reference'` EMPTY (say so), and a size scan: no file over 1 MiB added outside public/ vs
      bb9a3f011; report pictures that are, leave out with STILLS-OFF-MAIN.md naming their commits (REL-1213's way).
-  (Job 14b, the seam under 4-1's lip caps, 575099f29, is already inside M1: DIRECT-41 merged it. There is no M2.)
+  (Job 14b, the seam under 4-1's lip caps, 575099f29, is already inside M1: DIRECT-41 merged it.)
+  M2 (ONLY when the lead sends the hash): ENG-43A job 2, t-eng-frond41 (the frond's runtime test on its own toy; without it
+     w4Runtime.test.ts's frond test throws with the new 4-1), --no-ff by hash (a short branch from ae51d398c). The freeze waits for it.
   THE FREEZE also waits for the lead's word that ENG-W4 job 1 (ae51d398c) is accepted (due about 10 PM; it is in M1's tree).
 
 THE JOB, in order:

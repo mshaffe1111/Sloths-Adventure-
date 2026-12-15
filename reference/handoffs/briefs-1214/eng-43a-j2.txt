@@ -1,0 +1,16 @@
+ENG-43A JOB 2: THE FROND'S RUNTIME TEST GETS ITS OWN TOY (it rides 4-1's release). Engine line, Opus 5.5 high. Starts after your job 1
+accept (accept.ts on 2640f6e8c). The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now).
+WHY: w4Runtime.test.ts:54 "the frond (4-1): standing still on its spot unrolls the bridge..." plays RealPlay('4-1') and reads its frond.
+The new 4-1 (DIRECT-41, t-direct-41 a6dadf329) is a direct level with no frond, so with it in the test throws "Cannot read properties
+of undefined (reading 'find')" (REPORTED by DIRECT-41 in deploy.yml's shards). The frond's only layer is now the OLD cliff builder
+(protoStage.ts:5234 buildKapok 'cliff'), which no played stage reaches; the frond's runtime (patience) is live engine code that 4-3
+uses. Same class as ENG-W4's 1d (the lift room moved to a toy). The test is moved, never dropped, todo'd, listed or pointed at old 4-1.
+THE JOB: a toy stage that lays one frond (stand, gap, far floor) with no level's data, and the test re-hosted on it, word for word in
+what it checks (half way: not yet; leaving stops it; the rest finishes it; he walks onto the bridge). Generic: no level id in the code.
+BASE: ae51d398c0b65bbc8b778af9b23a509eb3f858a5 (World 4's base, which 4-1 sits on), NEW branch t-eng-frond41 (check it is free). NOT on
+t-eng-43a: 4-1's release must not carry 4-3's pieces. If your job 1 already has a frond toy, it may later replace this one on your
+branch; say so in the report. Use the kit's way that exists on ae51d398c.
+BAR: RED on a scratch of ae51d398c merged with t-direct-41 a6dadf329 (the throw), GREEN on that scratch with your head merged too;
+GREEN on your head alone; a plant (the frond never unrolls: the test fails); tsc; generality; touched (chunked from the start, df first)
++ lock vs ae51d398c's own record (102/102: a toy moves no stage) in accept form; accept --kind engine --lane ENG-43A --base ae51d398c.
+CLOCK: 40 min from your GO, hard stop 1 h 15. Send the lead the code head the moment the RED/GREEN is in; REL-41 merges it.
