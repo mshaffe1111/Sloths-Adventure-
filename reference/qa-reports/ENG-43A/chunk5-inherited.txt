@@ -1,0 +1,30 @@
+# chunk 5's four reds are inherited: tools/validate/validate.test.ts on base ae51d398c (clean worktree) and in chunk 5 on 2640f6e8c, 9:47 PM ET
+## base ae51d398c: tools/validate/validate.test.ts alone
+not ok 40 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+  error: 'down at x 150: through the branch or past the trunk, not off its open left end'
+not ok 41 - route: a jump down past ground in between lands on that ground first
+  error: 'the middle ledge is on the way: walk 150,280->600,280 | jump 600,280->700,580 | walk 700,580->2200,580'
+not ok 42 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+  error: 'down at x 700, inside the fall zone'
+not ok 43 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+  error: |-
+# tests 43
+# pass 39
+# fail 4
+EXIT 1
+## head 2640f6e8c: the same file's reds in chunk 5 (with their errors)
+not ok 770 - route: down onto ground right under his own, he walks off an open end, never through it, and never through a trunk at the end
+  error: 'down at x 150: through the branch or past the trunk, not off its open left end'
+not ok 771 - route: a jump down past ground in between lands on that ground first
+  error: 'the middle ledge is on the way: walk 150,280->600,280 | jump 600,280->700,580 | walk 700,580->2200,580'
+not ok 772 - route: a fall deeper than a fall zone allows, inside the zone, is a respawn, never the way down
+  error: 'down at x 700, inside the fall zone'
+not ok 773 - beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked
+  error: |-
+## chunk 5's counts on 2640f6e8c
+# tests 773
+# pass 768
+# fail 4
+# cancelled 0
+# todo 1
+EXIT 1
