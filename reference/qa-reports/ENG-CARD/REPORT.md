@@ -1,6 +1,6 @@
 # ENG-CARD: the Stage Cleared card sideways (12-15)
 
-Branch `t-eng-card`, base `6f4d441e9` (release-0.10.13 freeze 2), code head `676c0f9b2`. Every commit `[skip ci]`.
+Branch `t-eng-card`, base `6f4d441e9` (release-0.10.13 freeze 2), code head `2a9832329` (676c0f9b2 plus the scan fix below). Every commit `[skip ci]`.
 
 ## The cause (CHECKED by me, reproduced both ways)
 The card was **not** broken for players. The page player's bot broke the page it played in.
@@ -22,7 +22,8 @@ No player's phone loads `firsttimer.ts`, so "live since 0.10.12" is not so: the 
 - `src/game/phonePointer.test.ts` (new; in CI's `src/game/*.test.ts` glob): firsttimer and dotPace imported into a page with a real
   matchMedia leave its answers alone (max-height, orientation, upright, reduced motion) and only force the pointer; Node answers are
   unchanged; and **no file in src/ or tools/ sets matchMedia by hand** except phonePointer.ts and the two no-screen stubs
-  (headlessDom.ts, bossPlayDom.ts). That scan is the check that keeps the pattern from coming back anywhere.
+  (headlessDom.ts, bossPlayDom.ts). That scan is the check that keeps the pattern from coming back anywhere. It reads line by line;
+  only a line marked `(planted)` (a check's own planted failure, on purpose: clipcheck's real-clear step) is skipped.
 - `tools/perf/clipcheck.mjs`, new step "a real clear": 4-2 played (`__play`), Pokey held at its door until the engine's own
   `onVictory` opens the card (its own stats and medals, not `__win`'s), judged with nothing scrolled at the walk's size and at
   390x844 / 844x390, on every save, both ways up. Its planted failure, on every sideways walk: the base bot's exact matchMedia line
@@ -37,10 +38,13 @@ No player's phone loads `firsttimer.ts`, so "live since 0.10.12" is not so: the 
 | phonePointer.test.ts GREEN on the fix | `# tests 5 # pass 5 # fail 0` EXIT 0 | logs/green-head.txt |
 | Plants | P1 helper ignores the real page: `# fail 3`; P2 base's hand line put back in firsttimer: `# fail 2`; both undone | logs/plants.txt |
 | clipcheck real clear on BASE (fresh:side) | `planted (fresh side): ... 4 card buttons caught off the safe area` / `✓ no breaches` / PASS | logs/clipcheck-realclear-base-fresh-side.txt |
-| Touched run on 676c0f9b2 (61 files) | TOUCHED | logs/touched-676c0f9b2.txt |
+| Touched run on 676c0f9b2 (61 files) | `# tests 666 # pass 664 # fail 1` EXIT 1: MY miss, the scan flagged clipcheck's own plant line (I had run only phonePointer.test.ts before that clipcheck commit). Fixed in 2a9832329 | logs/touched-676c0f9b2-RED-scan-vs-clipcheck-plant.txt (an earlier try was stopped by my tool's 30 min limit with no counts: logs/touched-676c0f9b2-try1-KILLED-30min-limit.txt) |
+| The scan fix | phonePointer.test.ts `# tests 5 # pass 5 # fail 0`; plant P3 (the mark removed from clipcheck's plant line): `# fail 1` | logs/green-scanfix.txt |
+| clipcheck real clear on 2a9832329 (fresh:side, fresh:up) | `planted (fresh side): ... 4 card buttons caught off the safe area` / `✓ no breaches` / PASS EXIT 0 | logs/clipcheck-realclear-2a9832329.txt |
+| **Touched run on the code head 2a9832329 (the same 61 files)** | TOUCHED2 | logs/touched-2a9832329.txt |
 | Lock, base record then head check | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head `lock: 102/102 stages unchanged` EXIT 0 | logs/lock-base-6f4d441e9.txt, logs/lock-head-676c0f9b2-vs-base.txt |
 | clipcheck FULL on 676c0f9b2 (all steps, 6 walks; the new step's 12 real-clear shots in clip-realclear-head/, looked at) | `PASS (83 known) (1067 s)` EXIT 0. (My log kept only its last 40 lines, so the sideways plants' own "caught" lines were cut; a missed plant pushes to the could-not-open list and fails the run, so PASS means all three were caught. Base fresh:side printed its line: 4 buttons caught.) | logs/clipcheck-full-676c0f9b2.txt |
-| Acceptance `tools/team/accept.ts` | not run: the file is not on main, release-0.10.13 or the lead's branch ccr-30301e37-pzupmq | |
+| Acceptance `tools/team/accept.ts` | the lead's tool (on b70dfd33d); the lead runs it: `npx tsx tools/team/accept.ts t-eng-card 2a9832329 --kind engine --lane ENG-CARD --base 6f4d441e9` | |
 
 ## Pictures (looked at by me; `stills/`, the card after a real clear of 4-2, probe `stills/probe.mjs`, log `logs/stills.txt`)
 | | 844x390 sideways | 390x844 upright |
@@ -111,5 +115,6 @@ They all `import('/tools/inspect/firsttimer.ts')` from the repo, so each gets th
 ## Learned
 - Before fixing a screen a bot found, reproduce it without the bot: a test tool loaded into the real page can be the fault.
 - Playwright's `page.evaluate` counts as a user gesture: `__play` goes fullscreen, and `setViewportSize` then fails.
+- A scan test that forbids a pattern must allow the checks' own planted copies of it, marked: run it again after every later commit.
 
 Hours and cost: HOURS.

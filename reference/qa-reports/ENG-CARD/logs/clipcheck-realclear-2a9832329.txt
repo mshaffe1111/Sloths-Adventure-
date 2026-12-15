@@ -1,0 +1,12 @@
+# clipcheck CLIPCHECK_WALKS=fresh:side,fresh:up CLIPCHECK_STEPS='a real clear' on 2a9832329 (wt-card-head): the step after its plant line gained the (planted) mark (a comment). with CLIPCHECK_WALKS set no stale entries are judged; the full run on 676c0f9b2 passed
+Tue Dec 15 18:30:57 EST 2026
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+  waits (fresh up): 7 settled still, 0 met 300 frames, 204 frames waited
+  planted (fresh side): the bot's matchMedia before a real clear: 4 card buttons caught off the safe area
+  waits (fresh side): 8 settled still, 0 met 300 frames, 372 frames waited
+
+✓ no breaches
+
+PASS (87 s; contact sheet and breaches.json in /tmp/claude-0/s/935705435233/scratchpad/cc-head2)
+EXIT 0
+Tue Dec 15 18:32:25 EST 2026
