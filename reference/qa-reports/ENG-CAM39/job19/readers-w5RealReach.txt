@@ -1,0 +1,11 @@
+# w5RealReach.test.ts whole on the new order (t-eng-wall43), 10:39 AM ET
+ok 1 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 2 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 3 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 4 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 5 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+# tests 5
+# pass 5
+# fail 0
+# todo 0
+EXIT 0

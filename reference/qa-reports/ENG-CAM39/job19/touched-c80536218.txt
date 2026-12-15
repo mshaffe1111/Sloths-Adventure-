@@ -1,0 +1,221 @@
+# touched c8053621846c776f450481a1e6133e390c60bde0 base 8a21a3b3f0a5796a0afa6618eeac3ba062fe5325 (chunked: each chunk run to its own log, appended here only when it finished)
+# file src/game/stage11.test.ts
+# file src/game/w4RealReach.test.ts
+# file src/game/w4Runtime.test.ts
+# file src/game/w5RealReach.test.ts
+# chunk 00: src/game/stage11.test.ts src/game/w4RealReach.test.ts src/game/w4Runtime.test.ts src/game/w5RealReach.test.ts 
+TAP version 13
+# Subtest: 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+ok 1 - 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+  ---
+  duration_ms: 8942.22919
+  type: 'test'
+  ...
+# Subtest: 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+ok 2 - 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+  ---
+  duration_ms: 8198.98869
+  type: 'test'
+  ...
+# Subtest: 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+ok 3 - 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+  ---
+  duration_ms: 0.490655
+  type: 'test'
+  ...
+# Subtest: the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+ok 4 - the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+  ---
+  duration_ms: 0.475235
+  type: 'test'
+  ...
+# Subtest: in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+ok 5 - in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+  ---
+  duration_ms: 269.458118
+  type: 'test'
+  ...
+# Subtest: 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 6 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 2716.504835
+  type: 'test'
+  ...
+# Subtest: 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 7 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 27800.670466
+  type: 'test'
+  ...
+# Subtest: 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 8 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 12147.483323
+  type: 'test'
+  ...
+# Subtest: 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 9 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 33620.325545
+  type: 'test'
+  ...
+# Subtest: 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 10 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 14178.031327
+  type: 'test'
+  ...
+# Subtest: 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 11 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 6517.638373
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 12 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 7284.069511
+  type: 'test'
+  ...
+# Subtest: 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 13 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 18629.076638
+  type: 'test'
+  ...
+# Subtest: rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 14 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+  ---
+  duration_ms: 521.049955
+  type: 'test'
+  ...
+# Subtest: the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 15 - the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  ---
+  duration_ms: 141.085156
+  type: 'test'
+  ...
+# Subtest: a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 16 - a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  ---
+  duration_ms: 620.690943
+  type: 'test'
+  ...
+# Subtest: pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 17 - pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  ---
+  duration_ms: 87.213321
+  type: 'test'
+  ...
+# Subtest: a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+ok 18 - a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+  ---
+  duration_ms: 192.190214
+  type: 'test'
+  ...
+# Subtest: Dot's knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 19 - Dot's knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not
+  ---
+  duration_ms: 1156.824469
+  type: 'test'
+  ...
+# Subtest: the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 20 - the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  ---
+  duration_ms: 106.141187
+  type: 'test'
+  ...
+# Subtest: a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 21 - a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 254.49951
+  type: 'test'
+  ...
+# Subtest: a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 22 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+  ---
+  duration_ms: 807.896438
+  type: 'test'
+  ...
+# Subtest: the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+ok 23 - the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+  ---
+  duration_ms: 685.24907
+  type: 'test'
+  ...
+# Subtest: warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+ok 24 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+  ---
+  duration_ms: 55.902459
+  type: 'test'
+  ...
+# Subtest: a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+ok 25 - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+  ---
+  duration_ms: 472.125976
+  type: 'test'
+  ...
+# Subtest: the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 26 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+  ---
+  duration_ms: 238.397967
+  type: 'test'
+  ...
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+ok 27 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 1460.217816
+  type: 'test'
+  ...
+# Subtest: the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+ok 28 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  ---
+  duration_ms: 2149.279396
+  type: 'test'
+  ...
+# Subtest: walking along the floor under a boulder never moves it, and it is no wall down there
+ok 29 - walking along the floor under a boulder never moves it, and it is no wall down there
+  ---
+  duration_ms: 41.032504
+  type: 'test'
+  ...
+# Subtest: 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 30 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 8699.051226
+  type: 'test'
+  ...
+# Subtest: 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 31 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4959.396174
+  type: 'test'
+  ...
+# Subtest: 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 32 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 7019.686194
+  type: 'test'
+  ...
+# Subtest: 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 33 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 21471.520745
+  type: 'test'
+  ...
+# Subtest: 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 34 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4481.039236
+  type: 'test'
+  ...
+1..34
+# tests 34
+# suites 0
+# pass 34
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 124297.582478
+EXIT 0

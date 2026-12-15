@@ -1,0 +1,11 @@
+# stage11.test.ts whole on the new order (t-eng-wall43), 10:39 AM ET
+ok 1 - 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+ok 2 - 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+ok 3 - 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+ok 4 - the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+ok 5 - in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+# tests 5
+# pass 5
+# fail 0
+# todo 0
+EXIT 0

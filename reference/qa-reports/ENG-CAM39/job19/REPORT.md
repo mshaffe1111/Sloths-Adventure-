@@ -1,8 +1,8 @@
 # ENG-CAM39 job 19: the boulder wall check (before 4-3)
 
-Branch t-eng-wall43. Code head **70938f9ac**, accept vs base **8a21a3b3f** (job 17, accepted). Brief
+Branch t-eng-wall43. Code head **c80536218** (code as 70938f9ac; the logs after it), accept vs base **8a21a3b3f** (job 17, accepted). Brief
 reference/handoffs/briefs-1215/eng-cam39-j18-19.txt (the lead's). Read from 9:51 AM ET; checkpoint (a) to the lead 9:56; ruled A with three
-conditions 9:57; report written 10:45 AM ET.
+conditions 9:57; report written 10:45 AM ET; gates ended 11:09 AM ET.
 
 **The wall check's bottom has been in since c5018680a (12-05), so STATUS's item was stale.** physics.ts blockBeside
 (`feetY > block.y + 6 && feetY - height < block.y + block.height`) is what engine.ts's side-wall pass (:3135) reads, and every other
@@ -49,10 +49,10 @@ LOST in all: 0. The searches also ran as fast or faster (4-3 32 s → 13 s, 4-2 
 | GREEN A: the boulder test, plain | 1/1 (greenA.txt) |
 | plant B: the old move order (8a21a3b3f's realReach.ts) | 4-3 red: "seed 1: the shrine is never reached", EXIT 1, restored (plantB-old-order.txt) |
 | stage11.test.ts on the old order | 5/5, EXIT 0 (stage11-old.txt) |
-| readers whole on the new order: w4RealReach / w5RealReach / stage11 | PENDING |
+| readers whole on the new order: w4RealReach / w5RealReach / stage11 | 8/8 (4-3 included, no todo) / 5/5 / 5/5, every EXIT 0 (readers-*.txt) |
 | tsc | 0 |
-| touched vs 8a21a3b3f (chunked) | PENDING |
-| lock vs the record on 8a21a3b3f | PENDING |
+| touched vs 8a21a3b3f (chunked; 4 files) | 34 pass, 0 fail, EXIT 0 (touched-c80536218.txt) |
+| lock vs the record on 8a21a3b3f | lock: 102/102 stages unchanged, EXIT 0: no stage moves (a search-tool change) (lock-c80536218.txt, lock-record-8a21a3b3f.txt) |
 
 ## Pictures (stills/): looked at
 m19.mjs plays 4-3 on the real page. It finds a ledge's boulder with a floor 48-400 px under it, stands him 110 px before it and holds
@@ -69,3 +69,9 @@ right. The still is taken as he passes under the boulder's middle: x 10380-10389
 - **Found, not mine (art):** the drawn boulder sits about 150 world px LEFT of its collision box. Box x 10325..10421; drawn ≈ 10175..10341
   in both shapes (from the stills and the camera). Logged for the art / 4-3 lane.
 - The game's own view never shows a boulder 415 px over his head while he walks under it. That is camera framing, not this job's.
+
+## Lessons applied
+Checked the brief's cause against the code before building (it was already fixed: said so at the checkpoint, not patched again); the
+real cause measured in the engine first (the double jump lands), then in the tool; every reader re-run with a before/after table, no
+target lost; a plant for each claim, reverted; pictures looked at and the ones that did not show the boulder named, with framed stills
+labelled as such; long runs one after another, at most 2 worktrees.
