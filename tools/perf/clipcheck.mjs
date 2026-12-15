@@ -860,22 +860,22 @@ async function walk(browser, base, save, size, devBase) {
 
   // the stage-cleared card as a REAL clear leaves it (ENG-CARD 12-15): the stage played (__play), Pokey put at its door until the engine's
   // own win opens the card (onVictory: its own stats, medals and find, not the __win hook's), judged with nothing scrolled at this walk's
-  // size and the smaller phone. Then the same clear with the first-timer bot loaded into the page the way a page player loads it
-  // (REL-41's pagebot41.mjs): on 0.10.12-0.10.13 that import replaced the page's matchMedia, the card took its tall layout and its four
-  // buttons sat below an 844x390 screen (REL-42), which no __win card ever showed. (4-2: the stage it was found on; its door is the goal)
+  // size and the smaller phone. (4-2: the stage REL-42 found the fault on; its door is its goal.) The planted failure, on every sideways
+  // walk: the same clear with the page's matchMedia replaced as the first-timer bot replaced it when a page player loaded it into the game
+  // (0.10.12-0.10.13: the card took its tall layout and all four buttons sat below an 844x390 screen, which no __win card showed); its
+  // buttons off the screen must be caught, or this step is broken
   if (devBase) await tryStep('a real clear', async () => {
-    for (const bot of [false, true]) {
-      const tag = bot ? ', with the bot loaded as a page player loads it' : '';
+    const clear = async (plant) => {
       await page.goto(`${devBase}/?lessons=off`);
       await seed(page, save);
       await page.goto(`${devBase}/?lessons=off`);
       await until('the game loaded (window.__play)', () => typeof window.__play === 'function');
-      if (bot) await page.evaluate(() => import('/tools/inspect/firsttimer.ts'));
+      // (the base's tools/inspect/firsttimer.ts line, word for word)
+      if (plant) await page.evaluate(() => { window.matchMedia = (q) => ({ matches: /coarse/.test(q), addEventListener() {}, removeEventListener() {} }); });
       await page.evaluate(() => window.__play('4-2'));
       await until('the engine up', () => typeof window.__engine === 'function' && !!window.__engine());
       await running();
-      // (at the door every frame until the card is up; no tap: the closing lines' wait ends by itself, engine.ts EXIT_LINES_MAX_S, and a
-      // tap in play asks for fullscreen, wideMode.ts, where the phone sizes below cannot be set)
+      // (at the door every frame until the card is up; no tap: the closing lines' wait ends by itself, engine.ts EXIT_LINES_MAX_S)
       for (let k = 0; k < 40 && !(await page.locator('.clr-card.clr-won').count()); k++) {
         await page.evaluate(() => new Promise((done) => {
           let n = 0;
@@ -890,24 +890,36 @@ async function walk(browser, base, save, size, devBase) {
         }));
       }
       await opens('.clr-card.clr-won');
-      fit = '.clr-card.clr-won';
-      await judge(`cards: stage cleared after a real clear${tag}`);
-      for (const ex of FIT_SIZES[size.id] ?? []) {
-        extra = ex;
-        await page.setViewportSize(ex.viewport);
-        await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: ex.insets });
-        await page.evaluate(() => { for (const e of document.querySelectorAll('*')) if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } });
-        await settle();
-        await judge(`cards: stage cleared after a real clear${tag}, at ${ex.viewport.width}x${ex.viewport.height}`);
-      }
-      if (extra) {
-        extra = null;
-        await page.setViewportSize(size.viewport);
-        await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: size.insets });
-        await settle();
-      }
-      fit = '';
+      // (play takes the whole screen, wideMode.ts, and Playwright's evaluate counts as a tap: out of it, as the card is judged at the walk's
+      // size, and the phone sizes below cannot be set on a fullscreen window)
+      await page.evaluate(() => document.fullscreenElement && document.exitFullscreen().catch(() => {}));
+      await until('out of fullscreen', () => !document.fullscreenElement);
+      await settle();
+    };
+    await clear(false);
+    fit = '.clr-card.clr-won';
+    await judge('cards: stage cleared after a real clear');
+    for (const ex of FIT_SIZES[size.id] ?? []) {
+      extra = ex;
+      await page.setViewportSize(ex.viewport);
+      await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: ex.insets });
+      await page.evaluate(() => { for (const e of document.querySelectorAll('*')) if (e.scrollTop || e.scrollLeft) { e.scrollTop = 0; e.scrollLeft = 0; } });
+      await settle();
+      await judge(`cards: stage cleared after a real clear, at ${ex.viewport.width}x${ex.viewport.height}`);
     }
+    if (extra) {
+      extra = null;
+      await page.setViewportSize(size.viewport);
+      await cdp.send('Emulation.setSafeAreaInsetsOverride', { insets: size.insets });
+      await settle();
+    }
+    if (size.id === 'side' && (!ONLY || 'cards: stage cleared after a real clear, planted'.includes(ONLY))) {
+      await clear(true);
+      const caught = (await page.evaluate(audit, { minTap: MIN_TAP, insets: size.insets, fit })).filter((x) => x.kind === 'inset' && /clr-btn2|pm-go/.test(x.sel));
+      console.log(`  planted (${save} ${size.id}): the bot's matchMedia before a real clear: ${caught.length} card buttons caught off the safe area`);
+      if (!caught.length) missed.push("cards: the planted real clear (the bot's matchMedia) was NOT caught: the real-clear step is broken");
+    }
+    fit = '';
   });
 
   // the testers' link (?ctest=1, as #ctest): the front page, the "I'm done" badge over the level, the end questions (blank, and with

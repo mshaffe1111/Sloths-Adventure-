@@ -1,2 +1,69 @@
 # clipcheck, ONLY the new step 'a real clear' (CLIPCHECK_STEPS: the other steps do not run, so their clipknown entries read stale here; the full run judges those), on the BASE 6f4d441e9 + the new clipcheck.mjs (wt-card-base), all 6 walks, CLIPCHECK_SHOTS=1
-Tue Dec 15 17:12:30 EST 2026
+Tue Dec 15 17:14:42 EST 2026
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+  waits (done up): 3 settled still, 0 met 300 frames, 48 frames waited
+  waits (old side): 3 settled still, 0 met 300 frames, 48 frames waited
+  waits (fresh side): 3 settled still, 0 met 300 frames, 84 frames waited
+  waits (done side): 3 settled still, 0 met 300 frames, 48 frames waited
+  waits (old up): 3 settled still, 0 met 300 frames, 48 frames waited
+  waits (fresh up): 3 settled still, 0 met 300 frames, 84 frames waited
+
+✓ no breaches
+
+could not open:
+  fresh up: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-fresh-up-a_real_clear.png)
+  fresh side: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-fresh-side-a_real_clear.png)
+  old up: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-old-up-a_real_clear.png)
+  old side: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-old-side-a_real_clear.png)
+  done up: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-done-up-a_real_clear.png)
+  done side: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-done-side-a_real_clear.png)
+
+✗ stale known entries: fixed, so delete them from tools/perf/clipknown.json (the list only shrinks):
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Crocus Rex. Watch for the warning before each attack, then hit ba"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face General Iron-Claw. Watch for the warning before each attack, then"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Magma Drake. Watch for the warning before each attack, then hit b"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Marsh Reaver. Watch for the warning before each attack, then hit "
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Night-Wing Monarch. Watch for the warning before each attack, the"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Shadow Prowler. Watch for the warning before each attack, then hi"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Stone Idol Golem. Watch for the warning before each attack, then "
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Face Venom Fang. Watch for the warning before each attack, then hit ba"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Fly Meeca's note through the General's iron netting, to the one gap as"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "Run the high branches of the kapok trees and reach the shrine."
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-desc "The night Meeca got away. Learn each rule the hard way, and carve it o"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Crocus Rex's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "General Iron-Claw's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Magma Drake's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Marsh Reaver's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Night-Wing Monarch's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Shadow Prowler's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Stone Idol Golem's Lair"
+  cut .wm-card > .min-w-0.flex-1 > .wm-card-name "Venom Fang's Lair"
+  inset .wm.fixed > .relative.z-10 > .map-node.done "1"
+  inset .wm.fixed > .relative.z-10 > .map-node.locked "Stage 1-10: Venom Fang's Lair, Boss, locked"
+  inset .wm.fixed > .relative.z-10 > .map-node.ready "1"
+  small .pm-sound > .pm-row > .pm-vol ""
+  small .pm-sound > .pm-sound-h > .pm-mute "Mute all"
+  small .pm-sound > .pm-sound-h > .pm-mute.pm-polish "Off"
+  small .pm-sound-h > .flex.items-center > input "Touch sensitivity"
+  small .pm-sound-h > .pm-seg > button "Easy"
+  small .ui-panel.ui-saveload > .ui-tabs > button "Save"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Orchid Sanctuary"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Stormy Highlands Fortress"
+  cut .wm-name > .kit-plaque.wm-plaque > span "Twilight Treetops"
+  small .fr-card.fr-note > .fr-foot > .fr-btn.fr-close "Close"
+  small .sc-page > .sc-words > .sc-read "What it looks like"
+  inset .jr-main > .jr-grid > .jr-tile "Duck"
+  inset .jr-split > .jr-chapters > .jr-ch "Moving 3/6"
+  inset .jr-split > .jr-chapters > .jr-ch.jr-ch-extra "Stars, lives & saving"
+  inset .ui-panel.jr > .jr-head > .nv-x.nv-inline "Close"
+  small .jr-split > .jr-chapters > .jr-ch "Dangers 0/5"
+  small .jr-split > .jr-chapters > .jr-ch.jr-ch-extra "Stars, lives & saving"
+  cut .nv-card.nv-confirm > .kit-plaque.nv-plaque > span "Start a new game?"
+  overflow .st-row > .st-row-t > small "Created and made by Matt"
+  overflow .st-rows > .st-row > .st-row-t "Sloths Rainforest Adventures"
+  overflow .st-rows > .st-row > .st-row-t "This version"
+  small .st-row-t > small > .title-credit-btn "Shaffer"
+
+FAIL: 44 stale known entries (97 s; contact sheet and breaches.json in /tmp/claude-0/s/935705435233/scratchpad/cc-base)
+EXIT 1
+Tue Dec 15 17:16:20 EST 2026
