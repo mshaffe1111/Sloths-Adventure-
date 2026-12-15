@@ -626,7 +626,15 @@ export class RealReach {
           }
         }
       }
-      if (plain) for (const d of dbls) for (const g of glides) for (const tk of takeoffs) out.push({ start: tk.start, takeoff: tk.takeoff, dir: tk.dir, dbl: d, glide: g, aim: tk.aim ?? aimFor(tk.takeoff ?? tk.start), up });
+      // (in the order a few tries learn most from: the second jump's moment and the take-off spread together, along the diagonals of the
+      // two lists (each moment's own moves keep their order: a plain-jumps-only search tries exactly what it did). Every moment first,
+      // then every take-off, put the first perTarget tries all on one moment: 4-3's 130 px stair to the shrine (platform 90 to 91) was
+      // tried 8 times with the second jump at frame 10 only, all short, and never climbed, while moments 7, 13 and 4 land; ENG-CAM39 job 19)
+      if (plain) {
+        const all: Array<{ k: number; m: MoveSpec }> = [];
+        dbls.forEach((d, di) => glides.forEach((g, gi) => takeoffs.forEach((tk, ti) => all.push({ k: di + gi * takeoffs.length + ti, m: { start: tk.start, takeoff: tk.takeoff, dir: tk.dir, dbl: d, glide: g, aim: tk.aim ?? aimFor(tk.takeoff ?? tk.start), up } }))));
+        for (const { m } of all.sort((p, q) => p.k - q.k)) out.push(m);
+      }
       // by way of warm air: off the end nearer it, gliding all the way
       const viaMoves: MoveSpec[] = [];
       for (const i of via) {

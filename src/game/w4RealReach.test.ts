@@ -18,10 +18,9 @@ const N = Number(process.env.REAL_REACH_SEEDS ?? 1);
 const SEEDS = Array.from({ length: Math.max(1, Math.min(16, N)) }, (_, i) => 1 + i * 37);
 const STAGES = (process.env.REAL_REACH_STAGES ?? '4-1,4-2,4-3,4-4,4-5,4-6,4-7,4-8').split(',');
 /** what is known to be wrong and is being fixed elsewhere (the stage still plays, but these checks would fail) */
-const OPEN: Record<string, string> = {
-  // (with that bottom added the stage is clean on all 16 rolls: every pickup, the shrine, no trap)
-  '4-3': 'the engine\'s wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool\'s log is never reached (the boulder fixer)',
-};
+// (4-3 left it with ENG-CAM39 job 19: the wall check's bottom was in since 12-05; what still failed was this search's own move order
+// (realReach.ts movesFrom), which tried the 130 px stair to the shrine only with the second jump at one moment)
+const OPEN: Record<string, string> = {};
 
 for (const id of STAGES) {
   test(`${id} in the real engine: everything picked up, the shrine reached, nowhere he is stranded`, { todo: OPEN[id] }, () => {

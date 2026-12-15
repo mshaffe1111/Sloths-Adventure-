@@ -1,0 +1,6 @@
+# PLANT A: physics.ts blockBeside without its bottom (feetY > block.y + 6 only), 9:59 AM ET
+not ok 1 - walking along the floor under a boulder never moves it, and it is no wall down there
+    the boulder above moved
+# pass 0
+# fail 1
+EXIT 1

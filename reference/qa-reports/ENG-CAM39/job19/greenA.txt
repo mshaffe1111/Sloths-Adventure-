@@ -1,0 +1,5 @@
+# GREEN A: the plain test, 9:59 AM ET
+ok 1 - walking along the floor under a boulder never moves it, and it is no wall down there
+# pass 1
+# fail 0
+EXIT 0
