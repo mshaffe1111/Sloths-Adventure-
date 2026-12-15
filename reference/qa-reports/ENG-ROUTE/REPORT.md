@@ -31,14 +31,18 @@ Budget 3 h, hard stop 4:00 PM ET. Nothing lands until 4-1 and 4-2 ship; the merg
 | flights | 41: past the middle ledge at 825-880, both settings; the 2-2 log: 0/133 per setting; humps: never "no" where a flight got over | flight41-*.txt, probeBlock.txt, probeHump.txt |
 | tsc | EXIT 0 | (run in the main tree) |
 | generality, knowncheck | PASS, PASS | j2-generality.txt, j2-knowncheck.txt |
-| the 20 test files that import route.ts or beats.ts | TBD | j2-direct.txt |
-| what the build moves (probe, base vs head) | TBD | build-*.jsonl |
+| the 20 test files that import route.ts or beats.ts (whole files) | `# tests 198 # pass 198 # fail 0`, EXIT 0 on 6029d198b (route code the same on the head) | j2-direct-6029d198b.txt |
+| ciTests.test with validate.test.ts on CI's line, off the known list | `# pass 4 # fail 0` | j2-citests.txt |
+| a drop deeper than the stage's deepFall (42's meaning, route-wide) | 4-7, the only stage with one: 0 of 173 moves deeper, both settings | j2-deepfall-stages.txt |
+| what the build moves (probe on the head vs base 0597afad6, the same layouts) | as the trial to 0.2 s everywhere, plus 2-4 +0..+1.7 s (quiet 3.4 -> 3.6, under 4) from the block rule; 4-6's route works (199.6 = base) | build-vs-base-lists.md, build-vs-base-direct.md |
+| tierBots on the head | 29 of 200 calibration runs move (trial 27; base 9/9) | build-tierbots.txt |
+| 1-1's list on the head | FAIL on the SAME 22 seeds as the trial (6 over the quiet line) | lists/build-1-1.txt |
 
 ## Found, not mine (for the lead)
 - **LEVEL JOBS (lists at the minimum of 100; the trial moves them):**
   - 1-6 needs 4 new seeds (19, 35, 38, 40: they no longer replay to their search).
   - 1-7 needs 5 new seeds (8, 23, 37, 53, 80: 4 of them over the quiet line at 4.6-4.7 s).
-  - Both lists' base checks are running.
+  - Both lists PASS on base (100 each), so these are moved by the fix.
 - **3-1's list** may move: libstage.test 308 says seed 2 of its search range is now clean but not listed. Its list check is running.
 - **The meter refuses** 3-2..3-9, 4-1 and 4-2 on base (unpriced pieces: creep, falling rocks, draft). Inherited.
 - **1-4's route** is 'failed' on base and trial alike.
