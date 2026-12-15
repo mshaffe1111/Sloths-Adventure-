@@ -8623,7 +8623,10 @@ export class GameEngine {
     // ENG-26r: the backdrop, its vignette and the rivers' soil were drawn in full and then covered, 4 to 6 screens of image a frame)
     const wallView = { x0: this.camera.x, x1: this.camera.x + vw, y0: this.camera.y, y1: this.camera.y + vh };
     const walled = !!this.proto?.bankWall && earthWallCovers(this.proto.bankWall, wallView, Math.max(Math.abs(shakeX), Math.abs(shakeY)) + 1);
-    if (!ownScene && !walled) {
+    // (a stage with its own sky, 4-4's storm (pieces/linePiece.ts, lineArt.ts drawStorm: it covers the whole view), draws none of the
+    //  world's strips under it: drawn and then covered, they cost about 3 screens of image a frame, drawcheck 4-71/4-73/4-74 land, ENG-44A)
+    const ownSky = !!this.currentStage.sky;
+    if (!ownScene && !walled && !ownSky) {
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       // the falling petals or leaves drift behind the stage, so the ground and its soil hide them (scenery.ts renderDrift; BUILD-24c)
       setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
