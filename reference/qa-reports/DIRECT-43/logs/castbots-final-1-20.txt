@@ -1,0 +1,17 @@
+castBots 4-3, seeds 1-20; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 20/20; under the floor 0; time median 148.9 s (min 144.2); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 20/20; under the floor 0; time median 128.7 s (min 124.8); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 20/20; under the floor 0; time median 144.5 s (min 144.1); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 20/20; under the floor 0; time median 124.9 s (min 124.7); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 16/20; under the floor 0; time median 382.3 s (min 310.8); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 10,13,17)
+        fail 1: shrine rescued x2  (seeds 19)
+child  easy   PASS 14/20; under the floor 0; time median 259.5 s (min 209.6); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 5: shrine rescued x1  (seeds 8,20,15,2,9)
+        fail 1: shrine rescued x2  (seeds 1)
+middle normal PASS 20/20; under the floor 0; time median 203.2 s (min 188); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 18/20; under the floor 0; time median 179.4 s (min 157.9); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 5,13)
+expert normal PASS 19/20; under the floor 0; time median 176.5 s (min 163.8); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 1)
+exit 0
