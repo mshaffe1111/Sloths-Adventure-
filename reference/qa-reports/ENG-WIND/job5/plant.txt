@@ -1,0 +1,11 @@
+=== plant: the literal back (worldIndex 4, miniIndex 6) in meecaCheckStage
++ * filter), so the check walks her as at the last stage before the glide may be required (skills.ts lastStageBefore: it moves with the
++ * glide's requiredFromStage; the second jump and everything else as in World 5).
+not ok 5 - 5-M's trails: the high way is the only way on: no section's floor gets her through, and no section with a trunk can be done without it
+  error: 'seed 1: out into the woods, fallen at 1165: the floor gets her past it'
+# pass 9
+# fail 1
+=== reverted
+# pass 10
+# fail 0
+EXIT 0

@@ -1,0 +1,7 @@
+BASE 5b9548049 (t-direct-42, no change of mine): skills.test.ts
+not ok 7 - Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-7 (The Long Drop)
+  error: |-
+# tests 7
+# pass 6
+# fail 1
+EXIT

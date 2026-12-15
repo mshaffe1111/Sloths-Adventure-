@@ -1,0 +1,7 @@
+RED on 5b9548049 (t-direct-42): meecaStage.test.ts
+not ok 5 - 5-M's trails: the high way is the only way on: no section's floor gets her through, and no section with a trunk can be done without it
+  error: 'seed 1: out into the woods, fallen at 1165: the floor gets her past it'
+# tests 10
+# pass 9
+# fail 1
+EXIT
