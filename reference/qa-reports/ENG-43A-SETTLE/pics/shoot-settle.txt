@@ -1,0 +1,11 @@
+shot 4-30-settle-closed-upright.jpg {"level":0.03,"lift":0}
+shot 4-30-settle-risen-upright.jpg {"level":1,"lift":240}
+shot 4-30-settle-settling-upright.jpg {"level":1,"lift":120}
+shot 4-30-settle-settled-upright.jpg {"level":1,"lift":0}
+shot 4-30-settle-risen-again-upright.jpg {"level":1,"lift":240}
+shot 4-30-settle-closed-sideways.jpg {"level":0.03,"lift":0}
+shot 4-30-settle-risen-sideways.jpg {"level":1,"lift":240}
+shot 4-30-settle-settling-sideways.jpg {"level":1,"lift":120}
+shot 4-30-settle-settled-sideways.jpg {"level":1,"lift":0}
+shot 4-30-settle-risen-again-sideways.jpg {"level":1,"lift":240}
+EXIT 0

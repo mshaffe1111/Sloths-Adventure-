@@ -1,0 +1,21 @@
+RED/GREEN, 3:43 PM ET. budSettle.test.ts (the head's, 7f97dfa552f7726f5dbe8dedc9525db97b6e8b74) on the base 419951bf1cbda60cc6f60b33b04e4e1868b097ff (the shade commit: a pad stays at its top for good), then on the head. In the main tree (clean at the head; nothing else ran in it meanwhile).
+
+== A. the base, the head's test file copied in
+not ok 1 - the level check walks back off a risen pad: pads that never settle are a dead end on both bud toys, named; the settle clears it
+  error: '4-30: a pad that stays up is a dead end, named ([])'
+not ok 2 - normal: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+  error: |-
+not ok 3 - easy: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+  error: |-
+# tests 3
+# pass 0
+# fail 3
+
+== B. the head 7f97dfa552f7726f5dbe8dedc9525db97b6e8b74
+ok 1 - the level check walks back off a risen pad: pads that never settle are a dead end on both bud toys, named; the settle clears it
+ok 2 - normal: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+ok 3 - easy: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+# tests 3
+# pass 3
+# fail 0
+ended 3:43 PM ET

@@ -1,0 +1,21 @@
+Plants on the head 7f97dfa552f7726f5dbe8dedc9525db97b6e8b74, 3:43 PM ET, one at a time in the main tree: plant (checked applied), run budSettle.test.ts, put it back
+
+== plant 1: the pad never settles (patience.ts PATIENCE.sink 60 -> 0)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - the level check walks back off a risen pad: pads that never settle are a dead end on both bud toys, named; the settle clears it
+not ok 2 - normal: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+not ok 3 - easy: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+# tests 3
+# pass 0
+# fail 3
+
+== plant 2: patienceLocks without the walk back (puzzleCheck.ts: the walk-back loop skipped)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - the level check walks back off a risen pad: pads that never settle are a dead end on both bud toys, named; the settle clears it
+ok 2 - normal: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+ok 3 - easy: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+# tests 3
+# pass 2
+# fail 1
+
+put back: 0 files changed; ended 3:43 PM ET
