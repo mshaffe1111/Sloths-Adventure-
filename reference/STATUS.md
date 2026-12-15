@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:43 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:55 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -54,7 +54,7 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 18 rescueWait's fixture (t-eng-rw41 from 7b9eff36f, 45 min), then job 19
   the boulder wall check (t-eng-wall43 from 8a21a3b3f, plan first, 2 h).
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 2's traces (4-2's 4 rescues, 4-7 and 8-6, hopJudged) -> the lead rules -> commit.
-- ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh, NEW 9:47 AM): the plan only, t-eng-route2 from 0597afad6, 1 h 30, hard stop 12:17 PM.
+- ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh): plan ACCEPTED 10:58 AM; job 2 the build on t-eng-route2 from 0597afad6, hard stop 4:00 PM; lands after 4-1 + 4-2 ship.
 - HOLDING: DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2) until job 2 is accepted; then it merges 17 + 2 and runs its checks once.
 - Idle, done: REL-1213 (3-9; archive after the deploy), ENG-43A (art waits: ENG-43A-art --base 2640f6e8c), DIRECT-41, ENG-W4, ENG-FALL2,
   ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39A/B/C, ENG-41A.
@@ -207,3 +207,10 @@ Briefs: reference/handoffs/briefs-1215/.
   timecheck on origin/main..edcbe8724 PASS). Waits for Matt's merge; then the deploy reruns. 0.10.12: RULED A (REL-41 merges main's tip
   by hash after #88, code-identical, then the test link). ENG-WIND new head 7275bc1c8 (w4Runtime.test.ts only, CHECKED by its diff
   log REPORTED); the right plant (flick kept, leaf taken away) asked for.
+- 10:55 AM MATT 10:51 AM: "we're at 72% and I want to get to 100 today, what are we planning to get done?" The lead's plan sent (3-9 site
+  after #88; 4-1 push ~1-2 PM; 4-2 push ~9-10 PM; 4-3 with it if art + level land; route build; 4-4 pieces) and ONE question: A) six
+  lanes today + paint 4-3 now / B) six lanes, no paint yet / C) four lanes. NO ANSWER yet; four lanes hold until he answers.
+  ENG-ROUTE PLAN ACCEPTED (950dcd663; REPORTED tables): test 41 restated (flown proof), 42 restated on deepFall, 1-1 drops 22 seeds
+  (139 left), 1-6 needs 4 new seeds (a level job), 4-6 sweep overflow + 2-2 side move through a log go into the build; in flight 4-1
+  and 4-2 do not move. BUILD job 2 now (3 h, hard stop 4:00 PM); it lands only after 4-1 and 4-2 ship. ENG-TIME later (the time model
+  scatters -56%..+27% vs the bots).
