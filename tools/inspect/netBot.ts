@@ -86,7 +86,9 @@ export function netBotStep(ft: NetBotHost): NetBotPad | null {
   const g = netGrab(nets, p.x, p.y);
   const step = p.x + dir * 30;
   const goesOn = !!under && step >= under.x && step <= under.x + under.width && !!netGrab(nets, step, p.y);
-  if (g && !goesOn && (exit.y < p.y - 60 || (dir > 0 ? g.net.x1 >= p.x - 20 : g.net.x0 <= p.x + 20))) return { pad: { up: true }, wait: false };
+  // (only a net that leads on: the exit above him, or the net going on toward it. Stood on the ledge he has just vaulted onto, beside the
+  //  net's top corner, the net he left is not taken again: 4-52's far ledge, every bot, ENG-45A)
+  if (g && !goesOn && (exit.y < p.y - 60 || (dir > 0 ? g.net.x1 > p.x + 40 : g.net.x0 < p.x - 40))) return { pad: { up: true }, wait: false };
   if (g && goesOn) return { pad: dir > 0 ? { right: true } : { left: true }, wait: false };
   // (a net ahead, its near side over the floor he stands on: walk on to it)
   const next = under && nets.find((n) => !n.off && (dir > 0 ? n.x0 > p.x && n.x0 - NET.grabSide < under.x + under.width : n.x1 < p.x && n.x1 + NET.grabSide > under.x) && p.y - NET.hands >= n.top && p.y <= n.bottom + 2);

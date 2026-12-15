@@ -890,11 +890,14 @@ function netMove(stage: Stage, A: Platform, B: Platform, at: At): Step | null {
   const [ax0, ax1] = ext(A), [bx0, bx1] = ext(B);
   // (the net over his ledge nearest the other ledge; he walks under it as far toward that ledge as his ledge goes, and climbs there)
   const toward = (bx0 + bx1) / 2;
-  const over = (stage.nets ?? []).filter((q) => ax1 > q.x0 - NET.grabSide && ax0 < q.x1 + NET.grabSide);
+  // (only a net he can take from this ledge: its height inside the net's reach, not just under it; 4-52's far net hangs above his floor)
+  const over = (stage.nets ?? []).filter((q) => ax1 > q.x0 - NET.grabSide && ax0 < q.x1 + NET.grabSide && A.y >= q.top + NET.hands && A.y <= q.bottom + 2);
   const n = over.sort((p, q) => Math.abs(clamp(toward, p.x0, p.x1) - toward) - Math.abs(clamp(toward, q.x0, q.x1) - toward))[0];
   if (!n) return null;
   const gx = clamp(toward, Math.max(ax0, n.x0 - NET.grabSide), Math.min(ax1, n.x1 + NET.grabSide));
-  const bx = clamp(clamp(gx, n.x0, n.x1), bx0, bx1);
+  // (onto the other ledge a step in from its edge: the point AT the edge drew the first-timer back to it and off, 4-52's far ledge)
+  const inset = Math.min(40, (bx1 - bx0) / 2);
+  const bx = clamp(clamp(gx, n.x0, n.x1), bx0 + inset, bx1 - inset);
   const segs: Seg[] = [...walkAlong(stage, A, at.x, gx, A.y)];
   segs.push({ kind: 'climb', x0: gx, y0: A.y, x1: bx, y1: B.y, dt: Math.abs(bx - gx) / NET.side + (B.y < A.y ? (A.y - B.y) / NET.up : (B.y - A.y) / NET.down) + TIME.climbOverhead * K, plat: B, from: A, note: 'net' });
   return { segs, at: { x: bx, y: B.y }, cost: sum(segs) };
