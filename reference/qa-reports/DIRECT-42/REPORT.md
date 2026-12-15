@@ -1,0 +1,79 @@
+# DIRECT-42: 4-2 "First Glide" (The Falls), the whole level as data
+
+NEXT STEP (if I stop): merge ENG-WIND's accepted head when the lead sends it (levelCheck's westward-lane fix), then re-run, in order:
+directLevel42.test.ts, castBots 4-2 seeds 1-40 both settings (tools: /tmp scripts are not kept: `npx tsx tools/inspect/castBots.ts
+--stage 4-2 --seeds 1-10 --par 3`, four chunks), the unit suite (12 shards), the lock vs 9c482c0cc, then the lead's ruling on the
+"doors not seen from the low road" rough spot (below). ENG-CAM 15b merges at the final (the lead's word).
+
+Branch t-direct-42 from 0597afad6 (checked free). All times from `TZ=America/New_York date`.
+Plan sent 9:33 PM; GO 9:33 PM (12-14). (b) 9:57 PM. The lead's hold for (a)-(c) 9:57-10:01 PM (paused). Rebuilt (c) from 10:01 PM.
+WAITED ON ENG-WIND from 10:13 PM (the lead's ruling A: levelCheck reads a westward gust lane as a headwind; an engine fault).
+Cost: $2.12 at 10:45 PM (get_session usage.cost_usd).
+
+## What the level is (src/game/direct/level42.ts)
+Three passes, a loop (flagsMet). 1 THE LOW ROAD east: the kit's leaf lesson (leafHarness.ts LEAF_TEACH); the feather lets go ahead of
+him and drifts across the step-off hollow; Dot's "I've got you."; the step-off (the leaf's first time); 'falls.feather' where the feather
+lies, 'falls.sovereign' on, a fall behind; four more moss hollows (360, 460, 460, 360), each 250 deep with a vine back up; three
+tailwind gusts (the first on flat moss, chimes first; the second carrying him over a hollow; the third on the run to the rock); the
+low road ends at rock, a vine up. 2 THE WAY BACK west: seven doors, each right over a hollow or gust lane he crossed below:
+fence (Dot's show from the fence's top) | gust | plain | spray (lifts him 160 UP) | plain | gust | plain. 3 THE SPRAY (optional): at the
+west end a fall's foot, its spray lifts a held leaf to the highest ledge: the keepsake (w4_keepsake, the painted pink ribbon). 4 THE
+TOP east: plain | spray | gust | plain | spray | plain | gust, each over a soft catch or basin with a vine back up; a tailwind over the
+rock; the exit. No shelf between two doors over 1,400 (longest 1,340). World 15,840 x 2,600.
+Picture from the data: layout-rebuild.png (both settings).
+
+## Rulings during the build (the lead's)
+- The fence = the kit's Floor row (as 4-1's CURB); 50 tall (the moss_stone painter's 1-50: at 80 it drew as code, paintcheck).
+- The feather lands across the step-off hollow on the low road (the sideways view is 540 world px tall: a high-path landing let go
+  off-screen). Approved.
+- Keepsake art: the painted ribbon has no knot; the lead's (art and words).
+- (b) -> (c): "4-5k px shelves read as walking": rebuilt with doors every <= 1,400, kinds mixed, the top's order its own.
+- Finds swap (note -> 4-3) and the lead's words in finds.ts verbatim. NOTE: at load a find's tip replaces its card hint
+  (finds.ts:458), so the keepsake's new hint line shows as its tip; the source line is held by the test.
+- stageQuality's time model can't see a loop (stageTime.ts:187): ENGINE (ENG-43A job 3). Left untouched and named.
+- The westward gust doors: levelCheck.ts:1313 reads dir -1 as a headwind, :1300 counts any platform in the lane's box as under it:
+  ENGINE (ENG-WIND). Kept exactly as built; nothing listed around them.
+- Child Normal ~7 min: pace x length (0 misses at the doors, traced). Accepted, named here.
+
+## Data moves (with this level)
+skills.ts glide requiredFromStage '4-7' -> '4-2' (moves 4-3, 4-6); finds.ts FIND_STAGE_IN 4 { keepsake: 2, note: 3, snail: 9 } (moves
+4-3); the tests that judged "a stage before the leaf" at mini 6 now at mini 1 (4-1, where the leaf is unlocked, not required):
+leafRow, glideStages, w4LongDrop, w4Stage48, w4Stage49. Tests that held the OLD 4-2: stageQuality's lane check (now World 4's first
+old-generator stage with a fork) and its flower-row sample (first five stages per world: 149 < the 150 guard with four, never a lower
+guard). Old 4-2's three paintcheck known ids off the list.
+
+## Counts (each log's first line names its head)
+- castBots 4-2 seeds 1-40 both settings (logs/castbots.txt): at af757349d 360/360, 0 rescues; at f501d8fe9 (head of the fence/catch
+  fixes) 358/360, 0 under 2:00, 0 strands, least 148.0 s; 2 RESCUES NAMED: kid Normal seed 14 (a fall past the first top catch's
+  end), seed 31 (a spray retry at the first top spray door); each passed on the head before. Medians: adult 148.8 N / 148.5 E (quick),
+  kid 173.1 / 156.2, expert 173.5, middle 201.6 / 190.1, child 444.6 / 288.6.
+- directLevel42.test.ts 17 tests: green except "the game's own checks" (ENG-WIND's two errors, Normal only).
+- Named: rollGuard/groundwork/thread/storyNoTwice 64/64; coveragecheck PASS; knowncheck PASS; registrycheck "a hand-made level, its
+  sheets registered" (logs/named-r1.txt). tsc EXIT 0.
+- paintcheck 4-2 PASS, 0 unpainted, old ids off (logs/paintcheck42.txt). drawcheck 4-2 alone PASS both ways (logs/drawcheck42.txt).
+- seedlist: none (a hand-made level, as 4-1).
+- Lock vs a record I made at 9c482c0cc (git archive export, not a worktree): (pending: logs/lock-vs-9c482c0cc.txt).
+- Unit suite at af757349d (12 shards): (pending: logs/unit.txt).
+- Lines trace (LEAD-1209 pagebot + trace.py, lessons off, fresh save; trace/run1): (pending).
+
+## Stills (stills/, Normal, 390x844 and 844x390 at 2x; I looked at every one)
+The lesson; the feather letting go, drifting, landing (02-1..6); the step-off; both panels with him beside the feather (04, 05); the
+hollows; gust 1's chimes (07); gust 2 over hollow 4 (09); the vine; Dot's show from the fence (12-1..5); each way-back door (13-19);
+the gust's push over a way-back door, both shapes (20-1..8: he crosses 420 at ~600 px/s and lands); the spray basin and the
+keepsake (21, 22); the top vine and each top door (23-30); the top's first gust door flown (30b); the rock's tailwind; the exit.
+
+## Rough, plainly
+- THE DOORS ABOVE ARE NEVER ON SCREEN FROM THE LOW ROAD (either shape): the way back is 600+ over the low road so no low gust lane's
+  push box (560) reaches it. The level's "walk past the gaps you can't cross" is not seen. Sent to the lead with options (an engine
+  box height per lane / a ruling change / accept).
+- The high path and top are thin moss_stone slabs: plain grey planks with a grass fringe (4-89's look; paintcheck PASS).
+- Standing still at a way-back door sideways, the landing is off the left edge (the camera leads only in motion).
+- Stills tool artifact (mine): teleporting past Dot's line x pops it late at other spots.
+
+## Learned
+- Read the camera's view height (cameraFollow.ts WORLD_VIEW_H 540) before planning vertical layers: it decided the feather's place and
+  is the reason the doors can't be seen from the low road.
+- A thin shelf lets a short glide pass UNDER the far side: every catch must run on under the far shelf (400 here); 600 drew bots in.
+- Bots step off a raised edge without jumping: a launch from a fence needs the far side ~2x its drop lower (0.45 px/px sink).
+- Rescues move between seeds with any change (retry chaos): judge rescues by cause, not by seed.
+- MY MISS: my commit trailers carried the lead's session id, not mine (session_01FhBbYNK6jbaVcPEQ5J4yxb); pushed, not rewritten.
