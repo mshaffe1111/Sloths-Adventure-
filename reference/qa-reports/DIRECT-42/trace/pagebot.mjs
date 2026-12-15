@@ -130,6 +130,9 @@ while (Date.now() - t0 < 1800 * 1000) {
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
   log.push(st);
   if (Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
+  // (DIRECT-42: PB_WATCH="x0,x1,ymin,ymax": a still every poll while he is in that box (the lead: the frames before the kid's falls at
+  //  the fence door), up to 80)
+  if (process.env.PB_WATCH && st.x !== undefined) { const [wx0, wx1, wy0, wy1] = process.env.PB_WATCH.split(',').map(Number); if (st.x >= wx0 && st.x <= wx1 && st.y >= wy0 && st.y <= wy1 && (globalThis.__w = (globalThis.__w ?? 0) + 1) <= 80) await page.screenshot({ path: `${out}/w-${String(st.g).padStart(6, '0')}-x${st.x}-y${st.y}.png` }).catch(() => {}); }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
   if (st.done) { await sleep(4000); break; }
 }
