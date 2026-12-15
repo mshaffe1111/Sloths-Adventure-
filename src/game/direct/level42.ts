@@ -74,7 +74,7 @@ export const BASIN = { deep: 250, over: 140, vineIn: 24, sprayIn: 50 } as const;
 export const LANE = { before: 300, past: 100, chime: 40 } as const;
 
 export type DoorKind = 'fence' | 'gust' | 'plain' | 'spray';
-export interface Door { kind: DoorKind; x0: number; w: number }
+export interface Door { kind: DoorKind; x0: number; w: number; /** its soft ground reaches this far on under the far shelf (default CATCH_PAST / BASIN_PAST) */ past?: number }
 
 /**
  * The floors (y of a top). LOW: the low road; each hollow's far side STEP under its near side. The high path from H0 (the vine top; the
@@ -118,9 +118,11 @@ export const X = {
     { kind: 'fence', x0: 12630, w: 400 }, { kind: 'gust', x0: 10970, w: 420 }, { kind: 'plain', x0: 9470, w: 380 }, { kind: 'spray', x0: 7810, w: 400 },
     { kind: 'plain', x0: 6420, w: 380 }, { kind: 'gust', x0: 4870, w: 420 }, { kind: 'plain', x0: 3150, w: 380 },
   ] as readonly Door[],
-  /** 4: the top's doors, west to east (he comes from the west side, x0), then the tailwind over the rock (its chime, its lane) */
+  /** 4: the top's doors, west to east (he comes from the west side, x0), then the tailwind over the rock (its chime, its lane). The
+   *  fourth's catch reaches on past the way-back spray door's column under it (a child overshot a 400 catch, fell into that spray and
+   *  hovered at its top for good) */
   top: [
-    { kind: 'plain', x0: 2890, w: 360 }, { kind: 'spray', x0: 4280, w: 400 }, { kind: 'gust', x0: 5780, w: 420 }, { kind: 'plain', x0: 7280, w: 360 },
+    { kind: 'plain', x0: 2890, w: 360 }, { kind: 'spray', x0: 4280, w: 400 }, { kind: 'gust', x0: 5780, w: 420 }, { kind: 'plain', x0: 7280, w: 360, past: 600 },
     { kind: 'spray', x0: 8670, w: 400 }, { kind: 'plain', x0: 10170, w: 360 }, { kind: 'gust', x0: 11660, w: 420 },
   ] as readonly Door[],
   rockGust: { chime: 13440, lane: [13480, 14980] as const },
@@ -142,7 +144,7 @@ export function hollows42(s: Setting): Array<{ x0: number; x1: number; near: num
 }
 
 /** a door as laid: its kind, its edges (x0 < x1), the near and far floors (near: the side he comes from), the way he crosses it */
-export interface LaidDoor { kind: DoorKind; x0: number; x1: number; near: number; far: number; dir: 1 | -1 }
+export interface LaidDoor { kind: DoorKind; x0: number; x1: number; near: number; far: number; dir: 1 | -1; past?: number }
 const farOf = (kind: DoorKind, near: number) => (kind === 'spray' ? near - SPRAY_UP : kind === 'fence' ? near - X.fence.h + FENCE_DROP : near + STEP);
 /** the way back's doors as laid on a setting (east to west): Easy moves each west shelf's east end east (the landing wider) */
 export function back42(s: Setting): LaidDoor[] {
@@ -161,7 +163,7 @@ export function top42(s: Setting): LaidDoor[] {
   return X.top.map((d) => {
     const e = s === 'easy' ? EASY[d.kind] : 0;
     const far = farOf(d.kind, near);
-    const out: LaidDoor = { kind: d.kind, x0: d.x0, x1: d.x0 + d.w - e, near, far, dir: 1 };
+    const out: LaidDoor = { kind: d.kind, x0: d.x0, x1: d.x0 + d.w - e, near, far, dir: 1, ...(d.past ? { past: d.past } : {}) };
     near = far;
     return out;
   });
@@ -170,7 +172,7 @@ export function top42(s: Setting): LaidDoor[] {
 export function softUnder(d: LaidDoor): { x0: number; x1: number; y: number } {
   // (both reach CATCH_PAST on under the far shelf: a kid who crossed a spray without its lift slid under the thin far shelf, past a
   //  basin as wide as the gap, down to the low road)
-  const past = d.kind === 'spray' ? BASIN_PAST : CATCH_PAST;
+  const past = d.past ?? (d.kind === 'spray' ? BASIN_PAST : CATCH_PAST);
   const [x0, x1] = d.dir > 0 ? [d.x0, d.x1 + past] : [d.x0 - past, d.x1];
   return { x0, x1, y: d.kind === 'spray' ? d.near + BASIN.deep : d.far + CATCH };
 }
