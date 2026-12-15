@@ -1,1 +1,14 @@
 # ENG-44A stills WITH THE PAINTINGS, code 45394bc13, clean worktree, Tue Dec 15 14:40:48 EST 2026 (the stand-in stills: stills/, logs/stills.txt)
+BUILT upright {"stage":"4-70","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-start-upright.jpg {"x":200,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-teach-upright.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineA-upright.jpg {"x":1250,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineB-upright.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-far-upright.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-70","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-start-sideways.jpg {"x":200,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-teach-sideways.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineA-sideways.jpg {"x":1250,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-lineB-sideways.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-70-normal-far-sideways.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-70 normal 0
