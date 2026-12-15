@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -95,6 +95,9 @@ Briefs: reference/handoffs/briefs-1215/.
   `teach: true`, both SEEN on the real card (REPORTED); #14 judges Tips, DIRECT levels only (ACCEPTED). Lock 99/102 intended. ORDER: merge
   d3f0aa8e8 now (GO 5:19 PM); then the toys head (re-point #3/#4/#5/#7 to toy 4-35); then ENG-WIND job 8's range + job 6 (6fae6bce3,
   db2960184) after its accept; then castBots 1-40, seedlist, lines trace, lock, stills.
+- ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS (engine, high): NEW 5:22 PM in ENG-43A's freed slot (brief briefs-1215/eng-must.txt): a must line
+  is never held back (4-3: the great bud's shrine-door line waits behind Dot's untapped molting card; dotGuide.ts:175's own rule). Base
+  5008aae64, t-eng-must; checkpoint (a) the cause first; 1 h 30, hard stop 3 h.
 - ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): NEW 4:52 PM. CORRECTION 5:02 PM: the sideways card fault is NOT the game's.
   Our page bot breaks the page it plays in: tools/inspect/firsttimer.ts:360-363 replaces window.matchMedia (only pointer:coarse true;
   dotPace.ts:27-28 answers true for all), and the pagebots import it into the live page, so useShortScreen/useUpright read false.
@@ -355,3 +358,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:20 PM ENG-43A-TOYS ACCEPTED (lead's accept.ts, CHECKED): "accept: PASS ENG-43A-TOYS engine head 5008aae64: touched touched-5008aae64.txt
   (96 files, # tests 861 # pass 861 # fail 0); lock lock-5008aae64.txt (lock: 102/102 stages unchanged)". DIRECT-43 merges 5008aae64 (carries
   d3f0aa8e8). ENG-43A done. ENG-WIND 8b RULED (a): process guard only, vine rule held to next session (3 rows still +1 rescue).
+- 5:22 PM ENG-MUST STARTED (ENG-43A's slot): the must line held behind an untapped wayside card (Next 4, found by DIRECT-43), on 5008aae64 so it merges onto 4-3.
