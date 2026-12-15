@@ -195,6 +195,33 @@
    "h": 768,
    "lora": "style",
    "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, more than one"
+  },
+  {
+   "name": "ribbon-knot-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, half of a faded pink cloth ribbon lying in a loose S curve, one end torn ragged straight across, the other end cut, a single small tight knot tied in the middle of the ribbon, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 864,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, bow, two ribbons, more than one"
+  },
+  {
+   "name": "ribbon-knot-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, half of a faded pink cloth ribbon lying in a loose S curve, one end torn ragged straight across, the other end cut, a single small tight knot tied in the middle of the ribbon, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 864,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, bow, two ribbons, more than one"
+  },
+  {
+   "name": "ribbon-knot-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, seen exactly from the side, flat orthographic view, rich deep colour, clean dark outline, painterly detail, half of a faded pink cloth ribbon lying in a loose S curve, one end torn ragged straight across, the other end cut, a single small tight knot tied in the middle of the ribbon, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 864,
+   "lora": "style",
+   "neg": "perspective, three-quarter view, isometric, seen from above, text, letters, numbers, writing, watermark, signature, frame, border, photo, 3d render, blurry, gradient background, cast shadow, sky, clouds, water, scenery behind, ground, grass floor, tree, sloth, animal, people, insect, cropped, cut off, grey background, white background, bow, two ribbons, more than one"
   }
  ]
 }
