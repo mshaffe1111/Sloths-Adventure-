@@ -34,9 +34,33 @@ function meshLine(ctx: CanvasRenderingContext2D, n: Net, x0: number, y0: number,
   ctx.stroke();
 }
 
+/** each net painted once into its own canvas (redrawn only when it changes: tied up, untied), then one drawImage a frame */
+const BAKE_PAD = 8;
+const bakes = new Map<number, { key: string; cv: HTMLCanvasElement }>();
+const bakeKey = (n: Net) => `${n.x0},${n.x1},${n.top},${n.bottom},${n.off ? 1 : 0},${(n.holes ?? []).map((h) => `${h.x0}/${h.x1}/${h.y0}/${h.y1}`).join(';')}`;
+
 export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], view: { x0: number; x1: number }) {
   for (const n of nets) {
     if (n.x1 < view.x0 - 40 || n.x0 > view.x1 + 40) continue;
+    const key = bakeKey(n);
+    let b = bakes.get(n.id);
+    if (!b || b.key !== key) {
+      const cv = b?.cv ?? document.createElement('canvas');
+      cv.width = Math.ceil(n.x1 - n.x0 + BAKE_PAD * 2);
+      cv.height = Math.ceil(n.bottom - n.top + BAKE_PAD * 2);
+      const c = cv.getContext('2d');
+      if (!c) continue;
+      c.translate(BAKE_PAD - n.x0, BAKE_PAD - n.top);
+      paintNet(c, n);
+      b = { key, cv };
+      bakes.set(n.id, b);
+    }
+    ctx.drawImage(b.cv, n.x0 - BAKE_PAD, n.top - BAKE_PAD);
+  }
+}
+
+function paintNet(ctx: CanvasRenderingContext2D, n: Net) {
+  {
     ctx.save();
     if (n.off) {
       // tied up: the net rolled into a bundle under its top, its loose ends hanging
@@ -54,7 +78,7 @@ export function drawNets(ctx: CanvasRenderingContext2D, nets: readonly Net[], vi
         ctx.stroke();
       }
       ctx.restore();
-      continue;
+      return;
     }
     ctx.lineCap = 'round';
     // the mesh: a square lattice, the lines a little slack between knots

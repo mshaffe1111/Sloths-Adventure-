@@ -30,6 +30,28 @@ const SHOTS = {
     { name: 'd-unrolled', x: 880, y: 300, net: 1, wait: 1800 },
     { name: 'e-across', x: 1100, y: 300, net: 2, wait: 600 },
   ],
+  // (he hangs still at the slit: it opens, she slips through, flies on to the far knot, the net beyond unrolls)
+  '4-52': [
+    { name: 'a-at-slit', x: 800, y: 470, net: 1, wait: 700 },
+    { name: 'b-held-wide', x: 800, y: 470, net: 1, wait: 700 },
+    { name: 'c-through', x: 800, y: 470, net: 1, wait: 500 },
+    { name: 'd-far-knot', x: 800, y: 470, net: 1, wait: 1200 },
+    { name: 'e-unrolled', x: 800, y: 470, net: 1, wait: 1800 },
+  ],
+  // (the timed knot under the gust lane and the rock line: a still on its patch while the clock runs; the shots fall where they fall)
+  '4-53': [
+    { name: 'a-spot', x: 880, y: 300, net: 1, wait: 600 },
+    { name: 'b-later', x: 880, y: 300, net: 1, wait: 1500 },
+    { name: 'c-later', x: 880, y: 300, net: 1, wait: 1500 },
+    { name: 'd-later', x: 880, y: 300, net: 1, wait: 1500 },
+  ],
+  // (he waits on the ground spot; she is caught at the high knot; he climbs to her and keeps still; she is out)
+  '4-54': [
+    { name: 'a-waiting', x: 940, y: 700, wait: 1200 },
+    { name: 'b-caught', x: 940, y: 700, wait: 2200 },
+    { name: 'c-beside-her', x: 934, y: 239, net: 1, wait: 600 },
+    { name: 'd-freed', x: 934, y: 239, net: 1, wait: 2200 },
+  ],
 };
 fs.mkdirSync(outDir, { recursive: true });
 const port = Number(process.env.PORT || 5197);
