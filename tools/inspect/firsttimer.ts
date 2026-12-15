@@ -8121,7 +8121,8 @@ export class FirstTimerRun {
     let wait: Pad | null = null;
     for (let i = 0; i < ds.rows.length; i++) {
       const w = ds.rows[i].wake;
-      if (w.top > p.y - 150) continue;
+      // (a great dive not yet armed comes only when he walks on to its mark: he never waits for it)
+      if (w.top > p.y - 150 || ds.phase(i).phase === 'wait') continue;
       const atFoot = Math.abs(p.y - w.bottom) < 4 && p.x >= w.x0 - DIVE_SKILL.reach / 2 && p.x <= w.x1 + DIVE_SKILL.reach / 2;
       const ahead = dir >= 0 ? w.x0 - p.x : p.x - w.x1;
       if (!atFoot && (ahead < 0 || ahead > DIVE_SKILL.reach)) continue;

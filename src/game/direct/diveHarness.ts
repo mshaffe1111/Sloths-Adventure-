@@ -31,12 +31,12 @@ export const DIVE_GREAT_TOY = '4-94';
  *  line's foot; the spots the tests stand him on: in her lane, out of it, under the lip */
 export const LINE_ROW = {
   width: 3300, floor: 800, spawn: 160, flag: 2800, exit: 3000,
-  fromX: 700, fromY: 560, toX: 2300, toY: 770, lineW: 160,
-  lip0: 1700, lip1: 1820, lipUp: 126, lipThin: 30,
+  fromX: 1300, fromY: 450, toX: 2300, toY: 770, lineW: 160,
+  lip0: 2050, lip1: 2170, lipUp: 126, lipThin: 30,
   wake0: 2420, wake1: 2520, wakeTop: 680,
-  inLane: 2000, outLane: 1300, underLip: 1760,
+  inLane: 2250, outLane: 1700, underLip: 2110,
   /** (a short cycle: whoever walks her lane meets her told line, or her dive) */
-  period: 5.2, tell: 1.6, dive: 0.9, wakeT: 1.4, offset: 0.5,
+  period: 6.4, tell: 1.6, dive: 0.9, wakeT: 1.4, offset: 0.5,
 } as const;
 
 /** 4-91: the low path, the basin under her falls (with its vine), the high ledge; her line and the wake over the basin */
@@ -93,7 +93,7 @@ export function lineToyLayout(_setting: Setting): DirectLayout {
   const dive: DiveRow = {
     from: { x: T.fromX, y: T.fromY }, to: { x: T.toX, y: T.toY }, width: T.lineW, ...cycle(T),
     wake: { x0: T.wake0, x1: T.wake1, top: T.wakeTop, bottom: T.floor, time: T.wakeT },
-    say: { x: 600, text: 'She\'s going!' }, // toy words
+    say: { x: 1100, text: 'She\'s going!' }, // toy words
   };
   return {
     width: T.width, height: 1100, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor },
