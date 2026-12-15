@@ -88,3 +88,9 @@ the 75 min budget (hard stop 120 min, 4:41 PM; the overrun was told to the lead 
   sideways let-go behind the HUD's timer board (a level datum: DIRECT-42); Dot's tip card over the narrator's card sideways and over
   the feather mid-drift upright (card law: ENG-CAM39 job 15); the backdrop's own painted feathers (w4-far's: the halo answers it).
 - A container restart at ~7:30 PM killed job 1's accept-form touched run (logs/touched-ae51d398c...-RESTART-KILLED.txt); repeated.
+
+## Closed 9:27 PM ET
+- Job 1 ACCEPTED BY HAND at ae51d398c (the lead, option (a)): touched `# tests 3864 # pass 3849 # fail 11`: 9 the ruled set
+  (logs/inherited.txt), 2 seedlist.test.ts reds my disk's (re-run alone 16/16). Job 2 ACCEPTED at 0597afad6 (accept.ts PASS, 8:16 PM).
+- Learned (the disk): my ~10 scratch git worktrees (40 GB) filled the disk to 96%, and a test that builds its own scratch worktree
+  failed "unable to write file" on a 2-hour run. Keep at most two worktrees, and check `df` before every long run.
