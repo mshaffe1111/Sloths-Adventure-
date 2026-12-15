@@ -1,6 +1,7 @@
 # DIRECT-42: 4-2 "First Glide" (The Falls), the whole level as data
 
-NEXT STEP (if I stop): merge ENG-WIND's accepted head when the lead sends it (levelCheck's westward-lane fix), then re-run, in order:
+NEXT STEP (if I stop): merge ENG-WIND's accepted head when the lead sends it (levelCheck's westward-lane fix AND a gust row's own `up`),
+bring the way back down into view in both shapes (out of reach from the low road), then re-run, in order:
 directLevel42.test.ts, castBots 4-2 seeds 1-40 both settings (tools: /tmp scripts are not kept: `npx tsx tools/inspect/castBots.ts
 --stage 4-2 --seeds 1-10 --par 3`, four chunks), the unit suite (12 shards), the lock vs 9c482c0cc, then the lead's ruling on the
 "doors not seen from the low road" rough spot (below). ENG-CAM 15b merges at the final (the lead's word).
@@ -64,10 +65,13 @@ keepsake (21, 22); the top vine and each top door (23-30); the top's first gust 
 
 ## Rough, plainly
 - THE DOORS ABOVE ARE NEVER ON SCREEN FROM THE LOW ROAD (either shape): the way back is 600+ over the low road so no low gust lane's
-  push box (560) reaches it. The level's "walk past the gaps you can't cross" is not seen. Sent to the lead with options (an engine
-  box height per lane / a ruling change / accept).
-- The high path and top are thin moss_stone slabs: plain grey planks with a grass fringe (4-89's look; paintcheck PASS).
-- Standing still at a way-back door sideways, the landing is off the left edge (the camera leads only in motion).
+  push box (560) reaches it. The level's "walk past the gaps you can't cross" is not seen. The lead's ruling (1), ENGINE: ENG-WIND
+  gives a gust row its own `up`; when its head is merged I bring the way back down into view in both shapes, kept out of reach from the
+  low road (the check's reach and castBots), and re-run castBots and the stills. Until then the way back does not move.
+- The high path and top are thin moss_stone slabs: plain grey planks with a grass fringe (4-89's look; paintcheck PASS). CONFIRMED by
+  the lead: an ART job (a painted World 4 thin shelf, the next painting round). Not mine.
+- Standing still at a way-back door sideways, the landing is off the left edge (the camera leads only in motion). The lead: a CAMERA
+  item, ENG-CAM39 job 17. Not mine.
 - Stills tool artifact (mine): teleporting past Dot's line x pops it late at other spots.
 
 ## Learned
