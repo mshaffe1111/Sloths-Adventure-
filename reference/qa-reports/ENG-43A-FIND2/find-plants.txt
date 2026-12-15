@@ -1,0 +1,43 @@
+Plants on the head 8f0e4c1f083649daa85b42645294d6ff25961085, 3:55 PM ET, one at a time in a clean worktree: plant (checked applied), run patienceFind.test.ts, put it back
+
+== plant 1: the kept find queued for its card too (engine.ts keepFindSilently also pushes it to findsWaiting)
+ 1 file changed, 1 insertion(+)
+ok 1 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 2 - the stage generator never places a find a spot gives (addFinds): one, never two
+not ok 3 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+not ok 4 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 4
+# pass 2
+# fail 2
+
+== plant 2: W4Play never keeps it (w4Play.ts: the keep call taken out)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 2 - the stage generator never places a find a spot gives (addFinds): one, never two
+not ok 3 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+not ok 4 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 4
+# pass 2
+# fail 2
+
+== plant 3: the builder's check takes any find (lay.ts patienceFaults: the note-of-this-world test taken out)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 2 - the stage generator never places a find a spot gives (addFinds): one, never two
+ok 3 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 4 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 4
+# pass 3
+# fail 1
+
+== plant 4: the generator places it again (stageGenerator.ts addFinds: the given-by-a-spot skip taken out)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+not ok 2 - the stage generator never places a find a spot gives (addFinds): one, never two
+ok 3 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 4 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 4
+# pass 3
+# fail 1
+
+put back: 0 files changed; ended 3:55 PM ET

@@ -1,0 +1,9 @@
+finds.ts from 6341276d1 (4-2's freeze: FIND_STAGE_IN 4: keepsake 2, note 3, snail 9) laid over the find's head 8f0e4c1f083649daa85b42645294d6ff25961085 in the main tree (put back after), 3:36 PM ET
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+ok 1 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 2 - the stage generator never places a find a spot gives (addFinds): one, never two
+ok 3 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 4 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 4
+# pass 4
+# fail 0

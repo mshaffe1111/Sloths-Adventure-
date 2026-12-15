@@ -1,0 +1,24 @@
+RED/GREEN, 3:54 PM ET. patienceFind.test.ts (the head's, 8f0e4c1f083649daa85b42645294d6ff25961085) on the base a20a39071071774b667daa9140a3e805cfc05a38 in a clean worktree, then on the head.
+
+== A. the base (no find on a spot), the head's test file copied in
+not ok 1 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+  error: |-
+not ok 2 - the stage generator never places a find a spot gives (addFinds): one, never two
+  error: |-
+not ok 3 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+  error: |-
+not ok 4 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+  error: |-
+# tests 4
+# pass 0
+# fail 4
+
+== B. the head 8f0e4c1f083649daa85b42645294d6ff25961085
+ok 1 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 2 - the stage generator never places a find a spot gives (addFinds): one, never two
+ok 3 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 4 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+# tests 4
+# pass 4
+# fail 0
+ended 3:55 PM ET
