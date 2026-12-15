@@ -17,7 +17,7 @@ import { RealPlay } from './realPlay.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { FADE_K, GuideQueue, readMs, type GuideLine } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
-import { forgetSent } from './tipMemory.ts';
+import { forgetSent, keep } from './tipMemory.ts';
 import { FIRST_OF, REMINDS_OF } from './dotTips.ts';
 import type { DotHelp } from './dotGuideHelp.ts';
 import type { StageHint } from './protoStage.ts';
@@ -40,9 +40,11 @@ const aboutChimes = (s: Said) => {
  * Walk him east from the spawn to `toX` (on the ground under him, about 180 px a second) on a fresh save, with `rows` laid on the stage,
  * Dot's setting `help`, every card tapped once its reading time is up. What Dot started saying, in order, with where he was.
  */
-function play(help: DotHelp, rows: Array<Partial<StageHint> & { x: number; text: string }>, toX: number): { said: Said[]; firstChime: number } {
+function play(help: DotHelp, rows: Array<Partial<StageHint> & { x: number; text: string }>, toX: number, heard: readonly string[] = []): { said: Said[]; firstChime: number } {
   try { localStorage.clear(); } catch { /* none */ }
   forgetSent();
+  // (tips this device heard on an earlier play of the stage: tipMemory.ts)
+  for (const id of heard) keep(STAGE, id);
   const sim = new RealPlay(STAGE, 1);
   const e = sim.e as unknown as E;
   const firstChime = Math.min(...(e.proto.w4.chimes as Array<{ x: number }>).map((c) => c.x));
@@ -105,9 +107,12 @@ test('Tips: the kit\'s chime tip comes first when the level\'s row is laid after
 
 test('Tips: with no chime row and two cards started in the 30 s before the first chime, the kit\'s tip still reaches the card, once', () => {
   const at = play('reminders', [], 0).firstChime;
-  // (two of the level's own teach lines about other things, just before the chimes: Tips' busy cap is full when the first chime rings)
-  const busy = [{ x: at - 1400, text: 'Look up, Pokey. The cliffs go on and on.', teach: true }, { x: at - 1000, text: 'Keep low and keep going.', teach: true }];
-  const { said } = play('reminders', busy as never, at + 2600);
+  // (two of the level's own teach lines about other things, said and read before the chimes: nothing is up or waiting when the first chime
+  //  rings, but Tips' busy cap (2 starts in 30 s) is still full, as on the release line's 4-2: the leaf's row and "I've got you.", then the
+  //  chime at 22 s. The gust zone's fallback was heard on an earlier play here (a card that queues behind a tapped card is waved through,
+  //  GuideQueue tap): the kit's tip is still this stage's only teach of the chimes)
+  const busy = [{ x: at - 2300, text: 'Look up, Pokey. The cliffs go on and on.', teach: true }, { x: at - 2000, text: 'Keep low and keep going.', teach: true }];
+  const { said } = play('reminders', busy as never, at + 2600, ['zone:wind']);
   assert.ok(busy.every((b) => said.some((s) => s.text === b.text)), `the two cards before it were said: ${trace(said)}`);
   const chimes = said.filter(aboutChimes);
   assert.equal(chimes.length, 1, `the kit's chime tip reached the card ${chimes.length} times: ${trace(said)}`);
