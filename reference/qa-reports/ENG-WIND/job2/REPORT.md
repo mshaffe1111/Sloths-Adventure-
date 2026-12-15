@@ -1,5 +1,13 @@
 # ENG-WIND job 2: the kid's lost leaf on the real page
 
+**ACCEPTED BY HAND by the lead, 11:24 AM ET, at code head 7275bc1c8.** The lead checked:
+- the assembled touched log: 2495 tests / 2485 pass / 6 fail, the six = w4Runtime's two + validate 40-43;
+- validate on 964987e89: the same four names (43/39/4);
+- w4Runtime at 7275bc1c8: 16/15/0/1 todo;
+- fdb709ba5..7275bc1c8 = w4Runtime.test.ts only, and the tip adds logs only.
+
+DIRECT-42 merges 7275bc1c8. Lane DONE.
+
 ## TUE 12-15 (resumed 9:46 AM ET): ruled and committed
 **Code head: fdb709ba5**, ONE code commit, ruled by the lead at 10:28 AM: (a) + (b2) + the fly fix + toy 4-79 + stepToy.test.ts.
 - **(a)** `src/game/realPlay.ts` `jumpHold`: a Jump hold begins only with a press. ONE helper for both branches of `RealPlay.frame`.
