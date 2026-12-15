@@ -3,6 +3,7 @@
  * w4Kit, capuchin, eaglet, w4Nests, w4Play), and these check the running game does it, on the stages themselves (layout roll 1).
  * Also: Dot's hints show up before each new thing is met, and the flags keep him where they should.
  */
+import { forgetSent } from './tipMemory.ts';
 import { RealPlay, DT } from './realPlay.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -330,24 +331,91 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     const st = sim.stage;
     const hints = (st as typeof st & { proto: ProtoExtras }).proto.hints;
     const w4 = w4Of(sim);
-    // which way the stage goes: up a climb laid out from left to right is still met by x; a stage that winds down is met going down
+    // HOW FAR ALONG his way a place is. A loop's flags carry the order he meets them in (direct/lay.ts:386, DirectLayout.flagsMet; the
+    // HUD's own met-order bar reads the same route, routeBar.ts:65 MetBar): spawn -> the flags in that order -> the totem, a place taken
+    // on its nearest leg (4-2: low road east, way back west, top east: its keepsake's spray at x 420 is met on the way back, not first).
+    // Every other stage, as before: a climb laid out from left to right still by x, a stage that winds down going down, else by x
     const climb = st.config.objectiveType === 'ascent' && Math.abs(st.exitTotemX - st.spawnX) < 3000;
     const descent = !!w4.descent;
-    const along = (q: { x: number; y: number }) => (climb ? -q.y : descent ? q.y : q.x);
+    const cps = st.checkpoints ?? [];
+    const route = cps.length && cps.every((c) => c.order !== undefined)
+      ? [{ x: st.spawnX, y: st.spawnY }, ...[...cps].sort((a, b) => a.order! - b.order!).map((c) => ({ x: c.x, y: c.y })), { x: st.exitTotemX, y: st.exitTotemY }]
+      : null;
+    const legs = (route ?? []).slice(1).map((b, i) => { const a = route![i]; return { a, b, len: Math.max(1, Math.hypot(b.x - a.x, b.y - a.y)) }; });
+    const metAt = (q: { x: number; y: number }) => {
+      let best = { d: Infinity, s: 0 }, s0 = 0;
+      for (const g of legs) {
+        const t = Math.max(0, Math.min(1, ((q.x - g.a.x) * (g.b.x - g.a.x) + (q.y - g.a.y) * (g.b.y - g.a.y)) / (g.len * g.len)));
+        const d = Math.hypot(g.a.x + t * (g.b.x - g.a.x) - q.x, g.a.y + t * (g.b.y - g.a.y) - q.y);
+        if (d < best.d) best = { d, s: s0 + t * g.len };
+        s0 += g.len;
+      }
+      return best.s;
+    };
+    const along = (q: { x: number; y: number }) => (route ? metAt(q) : climb ? -q.y : descent ? q.y : q.x);
+    // WHAT THE GAME SAYS on his way there, by the real engine (sim.said: the stage's hints AND the World 4 kit's own lines, w4Play.ts h.tip:
+    // the chimes' "Hear the chimes? ..." as the first ones ring). He is stood on the floor at each place along his way, in order (40 px
+    // apart: the engine says only the furthest of several lines due at once), and before each piece's first one he waits a gust's
+    // whole cycle there (a kit line comes with the thing itself: a chime rings as its gust warns)
+    const ways: Array<{ x: number; y: number; s: number }> = [];
+    if (route) {
+      let s0 = 0;
+      for (const g of legs) {
+        for (let d = 0; d < g.len; d += 40) ways.push({ x: g.a.x + (g.b.x - g.a.x) * (d / g.len), y: g.a.y + (g.b.y - g.a.y) * (d / g.len), s: s0 + d });
+        s0 += g.len;
+      }
+    }
+    // (on a loop, a piece is met where his way comes within a screen of it (422 px each way: half the long side of the phone's 844 x 390,
+    //  either way up); one off every leg is a detour, met later: 4-2's keepsake spray, west of the way back's end. A piece only ever met on
+    //  a detour is judged by all its pieces, as before)
+    const onWay = (q: { x: number; y: number }) => ways.some((w) => Math.abs(w.x - q.x) <= 422 && Math.abs(w.y - q.y) <= 422);
+    const firsts = PIECES.map((piece) => {
+      const all = piece.at(w4, st);
+      const met = route ? all.filter(onWay) : all;
+      const pool = met.length ? met : all;
+      return pool.length ? { piece, first: pool.reduce((a, b) => (along(b) < along(a) ? b : a)) } : null;
+    }).filter((f): f is NonNullable<typeof f> => !!f);
+    // (a walker of its own: the check below stands this stage's sim at each hint afresh, as before)
+    const walker = route ? new RealPlay(id, 1) : sim;
+    const floorAt = (q: { x: number; y: number }) => walker.platforms
+      .filter((p) => !p.broken && p.x <= q.x && p.x + p.width >= q.x)
+      .sort((a, b) => Math.abs(a.y - q.y) - Math.abs(b.y - q.y))[0];
+    const heard = new Map<string, boolean>();
+    if (route) {
+      const due = [...firsts].sort((a, b) => along(a.first) - along(b.first));
+      let k = 0;
+      for (const w of ways) {
+        // (each piece whose first one lies here or before: what had been said by now is what explained it)
+        while (k < due.length && along(due[k].first) <= w.s + 40) {
+          const f = due[k++];
+          walker.wait(7);
+          heard.set(f.piece.what, walker.said.some((l) => f.piece.words.test(l.text)));
+        }
+        const fl = floorAt(w);
+        if (!fl) continue;
+        walker.stand(w.x, fl.y);
+        walker.frame();
+      }
+      // (what the walk was told is kept in the save and in this session's memory of sent tips (tipMemory.ts): the check below starts
+      //  from a fresh one of each, as each stage does)
+      localStorage.clear();
+      forgetSent();
+    }
     // where he is when he comes to the piece (a climb's hint shows as he steps up onto its ledge)
     const before = (q: { x: number; y: number }) => (climb || descent ? q : { x: q.x - 40, y: q.y });
     const fires = (h: (typeof hints)[number], q: { x: number; y: number }) => q.x >= h.x && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY);
-    for (const piece of PIECES) {
-      const all = piece.at(w4, st);
-      if (!all.length) continue;
-      const first = all.reduce((a, b) => (along(b) < along(a) ? b : a));
-      const ok = hints.some((h) => piece.words.test(h.text) && fires(h, before(first)));
-      assert.ok(ok, `${id}: nothing says "${piece.words.source}" before the first of ${piece.what} at (${Math.round(first.x)}, ${Math.round(first.y)})`);
+    for (const { piece, first } of firsts) {
+      const ok = route ? !!heard.get(piece.what) : hints.some((h) => piece.words.test(h.text) && fires(h, before(first)));
+      assert.ok(ok, `${id}: nothing says "${piece.words.source}" before the first of ${piece.what} at (${Math.round(first.x)}, ${Math.round(first.y)})${route ? ` (met ${Math.round(along(first))} px along his way)` : ''}`);
     }
     // each hint shows when he stands where it is meant to show (on a ledge in its trigger area), once
     for (const h of hints) {
+      // (where the engine says it, engine.ts:3703: past its x, and short of its beforeX and with his feet inside its band when it has them:
+      //  a loop's way-back line, 4-2's warm air, is said going west on the way back's shelf, not on the low road under it)
+      const feet = (q: { y: number }) => q.y + sim.p.height;
       const spot = sim.platforms
-        .filter((q) => !q.broken && q.x + q.width > h.x + 4 && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY))
+        .filter((q) => !q.broken && q.x + q.width > h.x + 4 && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY)
+          && (h.beforeX === undefined || Math.max(h.x + 2, q.x + 12) <= h.beforeX) && (h.band === undefined || (feet(q) >= h.band[0] && feet(q) <= h.band[1])))
         .sort((a, b) => Math.abs(a.y - st.spawnY) - Math.abs(b.y - st.spawnY))[0];
       assert.ok(spot, `${id}: nowhere to stand where "${h.text}" shows`);
       // (only this one is due: when several come due in one frame the game says just the furthest, engine.ts, so each is checked alone)
