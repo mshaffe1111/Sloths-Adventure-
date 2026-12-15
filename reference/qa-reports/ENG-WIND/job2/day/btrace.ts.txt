@@ -1,0 +1,22 @@
+// ENG-WIND j2 day: one castBots run, every frame inside a box (BOX=x0,x1,y0,y1), and every rescue's line
+import './src/game/headlessDom.ts';
+import { firstTimer, FirstTimerRun } from './tools/inspect/firsttimer.ts';
+import { CAST_BOTS } from './tools/inspect/castBots.ts';
+import { RealPlay } from './src/game/realPlay.ts';
+const [stage, bot, setting, seedA] = process.argv.slice(2);
+const [X0, X1, Y0, Y1] = (process.env.BOX ?? '0,1e9,-1e9,1e9').split(',').map(Number);
+const T0 = Number(process.env.T0 ?? 0), T1 = Number(process.env.T1 ?? 1e9);
+let pad: any = {};
+const F = RealPlay.prototype.frame;
+RealPlay.prototype.frame = function (p: any = {}) { pad = p; return F.call(this, p); };
+const R = (FirstTimerRun.prototype as any).rescue;
+(FirstTimerRun.prototype as any).rescue = function (...a: any[]) { const p = this.sim.p; console.log(`=== RESCUE at t ${this.t.toFixed(2)} x ${Math.round(p.x)} y ${Math.round(p.y)} stuck ${JSON.stringify(this.stuck?.[this.stuck.length - 1] ?? null)}`); return R.apply(this, a); };
+const r = firstTimer(stage, Number(seedA), (CAST_BOTS as any)[bot][setting], {
+  cap: 1200, dotSetting: true,
+  onFrame: (sim: any, run: any) => {
+    const p = sim.p, e = sim.e;
+    if (p.x < X0 || p.x > X1 || p.y < Y0 || p.y > Y1 || run.t < T0 || run.t > T1) return;
+    console.log(`t ${run.t.toFixed(2)} x ${Math.round(p.x)} y ${Math.round(p.y)} g${+p.grounded} vx ${Math.round(p.vx)} vy ${Math.round(p.vy)} jl ${p.jumpsLeft} on ${e.standingOnId ?? '-'} | pad ${JSON.stringify(pad)} | held ${+!!e.input.state.jumpHeld} leaf ${+!!e.glide?.on}`);
+  },
+});
+console.log(`END ${stage} ${bot} ${setting} s${seedA}: end ${r.end} time ${Math.round(r.time)} rescues ${r.rescues}`);

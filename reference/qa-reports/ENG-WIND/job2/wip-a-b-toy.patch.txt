@@ -1,5 +1,5 @@
 diff --git a/src/game/realPlay.ts b/src/game/realPlay.ts
-index b7282252d..5ef366dd0 100644
+index b7282252d..f93d42bb5 100644
 --- a/src/game/realPlay.ts
 +++ b/src/game/realPlay.ts
 @@ -52,6 +52,15 @@ export interface Pad {
@@ -18,7 +18,19 @@ index b7282252d..5ef366dd0 100644
  /** the pad, with the real input's jump buffer: a press waits 0.16 s to be used (inputEngine.ts) */
  class FakeInput {
    state: InputState = {
-@@ -347,6 +356,8 @@ export class RealPlay {
+@@ -283,6 +292,11 @@ export class RealPlay {
+   fly(x: number, y: number, vx = 0, vy = 0, jumpsLeft = 1) {
+     this.settle();
+     Object.assign(this.p, { x, y, vx, vy, grounded: false, jumpsLeft });
++    // (a fly that rises is a take-off: the thumb that flicked it is still on the glass, so Jump held from the next frame is that press kept
++    //  (jumpHold); one that falls keeps nothing: a hold then begins only with a press, as on the glass)
++    const up = vy < 0;
++    this.jumpKept = up;
++    if (this.real) { this.real.last.jump = up; this.real.inp.state.jumpHeld = up; }
+   }
+ 
+   /** on a climbing trunk or vine, at height y */
+@@ -347,6 +361,8 @@ export class RealPlay {
    /** (`taps`: a punch and a kick reach the engine as the touch layer's tap and double tap, triggerTouchPunch / triggerTouchKick; unset,
     *  they are dropped as before, so no run that set none moves: ENG-38A, the glow-bead's tap, toss and throw flown on the InputEngine) */
    private real: { inp: InputEngine; holdMs?: number; taps: boolean; last: { dir: number; climb: number; jump: boolean } } | null = null;
@@ -27,7 +39,7 @@ index b7282252d..5ef366dd0 100644
  
    /** one frame with these controls */
    frame(pad: Pad = {}) {
-@@ -358,9 +369,10 @@ export class RealPlay {
+@@ -358,9 +374,10 @@ export class RealPlay {
        if (climb !== last.climb) inp.triggerTouchClimb(climb as -1 | 0 | 1);
        if (taps && pad.punch) inp.triggerTouchPunch();
        if (taps && pad.kick !== undefined) inp.triggerTouchKick(pad.kick);
@@ -40,7 +52,7 @@ index b7282252d..5ef366dd0 100644
        if (this.safe) this.p.invincibleTimer = Math.max(this.p.invincibleTimer, 1e9);
        this.placed = false;
        this.e.update(DT);
-@@ -376,7 +388,8 @@ export class RealPlay {
+@@ -376,7 +393,8 @@ export class RealPlay {
      s.right = !!pad.right && !pad.left;
      s.down = !!pad.down;
      s.up = !!pad.up || !!pad.jump || !!pad.press;
@@ -72,7 +84,7 @@ index 9b69dfd9a..0fa7ce66f 100644
    gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
    feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
 diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
-index 5a5dd06ea..a1251c171 100644
+index 5a5dd06ea..50da58bfb 100644
 --- a/tools/inspect/firsttimer.ts
 +++ b/tools/inspect/firsttimer.ts
 @@ -28,7 +28,7 @@
@@ -116,14 +128,20 @@ index 5a5dd06ea..a1251c171 100644
      this.figTap = false;
      this.rollHeld = false;
      this.steady = false;
-@@ -7938,7 +7939,20 @@ export class FirstTimerRun {
+@@ -7938,7 +7939,26 @@ export class FirstTimerRun {
      this.glowSteer(out);
      this.liftHold(out);
      this.wasOnTrunk = !!this.sim.p.climbing;
 +    // (the leaf as a thumb opens it, "Flick up, keep your thumb on the glass": Jump held only begins with a flick (realPlay.ts jumpHold, the
 +    //  touch layer's rule on both drivers), so a leaf hold his thumb is not already keeping from a press starts with his press: off a lip
 +    //  he walked off, or in the air after letting go, a flick (his air jump if he has one, as on the glass) and then the hold. ENG-WIND j2)
-+    if (this.leafWant && out.jump && !out.press && !this.jumpOn) out.press = true;
++    // (only over a real drop (overDeep): no thumb flicks for a leaf over a floor he is about to land on, and a flick just off a vine or a
++    //  ledge is spent as his jump. Mid-hop, with his own second flick still to come, the leaf's flick IS that second flick (on the glass a
++    //  hold before it opens nothing): it comes now and is not pressed again. 4-2's four new rescues, ENG-WIND j2 day: flicks spent there)
++    if (this.leafWant && out.jump && !out.press && !this.jumpOn && this.overDeep()) {
++      out.press = true;
++      if (this.jump && this.jump.kind === 'double' && !this.jump.pressed2) this.jump.pressed2 = true;
++    }
      if (out.press) this.lastPress = this.t;
 +    return this.thumbOn(out);
 +  }
@@ -137,7 +155,7 @@ index 5a5dd06ea..a1251c171 100644
      return out;
    }
  
-@@ -8017,7 +8031,7 @@ export class FirstTimerRun {
+@@ -8017,7 +8037,7 @@ export class FirstTimerRun {
      const e = this.e as unknown as { skills?: { has: (k: string) => boolean } };
      const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
      if (!this.learned.has('glide') || !e.skills?.has('glide') || p.grounded || p.climbing || !w4?.inUpdraft?.(p.x, p.y - 32)) return;
