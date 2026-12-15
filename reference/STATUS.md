@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:39 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -393,3 +393,6 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:39 PM DIRECT-43 merged the toys head 5008aae64 (REPORTED: a4db1ed25, tsc 0; w4Runtime 16/0 with #3/#4/#5/#7 on toy 4-35, each asserting
   its piece is there; 15 more test files naming 4-3 green; generalitycheck PASS). Head 40df06ec2; its unit suite running as CI's 6 shards.
   Waits for job 8 + job 6, ENG-43A-FINDS, ENG-MUST.
+- 5:40 PM DIRECT-42 GUST ROW IN: code head 0e53142d6 on t-direct-42-warm (the lead READ its diff: hint.4-2.gust, laid teach: true x 5500,
+  beforeX 5950, pinned with its place; vs freeze 2 = level42.ts, directLevel42.test.ts, dotLinesData.ts, REL-42 CHECKED). REL-42: freeze 3
+  = 0e53142d6 merged --no-ff by hash (its 5.1 MB of DIRECT-42 reports come along), pushed without [skip ci].
