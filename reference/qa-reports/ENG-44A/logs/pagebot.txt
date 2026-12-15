@@ -15,3 +15,17 @@ EXIT 4-71 kid easy sideways 0
 {"stage":"4-72","bot":"adult","setting":"normal","orient":"upright","wall":24,"end":"shrine","g":16.8,"x":3162,"exitX":3200,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":
 EXIT 4-72 adult normal upright 0
 ## 4-72 kid easy sideways
+{"stage":"4-72","bot":"kid","setting":"easy","orient":"sideways","wall":26,"end":"shrine","g":18,"x":3163,"exitX":3200,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAG
+EXIT 4-72 kid easy sideways 0
+## 4-73 adult normal upright
+{"stage":"4-73","bot":"adult","setting":"normal","orient":"upright","wall":27,"end":"shrine","g":19.5,"x":2966,"exitX":3000,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":
+EXIT 4-73 adult normal upright 0
+## 4-73 kid easy sideways
+{"stage":"4-73","bot":"kid","setting":"easy","orient":"sideways","wall":27,"end":"shrine","g":19.7,"x":2960,"exitX":3000,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":"ST
+EXIT 4-73 kid easy sideways 0
+## 4-74 adult normal upright
+{"stage":"4-74","bot":"adult","setting":"normal","orient":"upright","wall":23,"end":"shrine","g":15.9,"x":2664,"exitX":2700,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":
+EXIT 4-74 adult normal upright 0
+## 4-74 kid easy sideways
+{"stage":"4-74","bot":"kid","setting":"easy","orient":"sideways","wall":24,"end":"shrine","g":15.9,"x":2665,"exitX":2700,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":"ST
+EXIT 4-74 kid easy sideways 0

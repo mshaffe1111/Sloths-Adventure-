@@ -43,8 +43,8 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
   w4-44#* in reference/art/CATALOG-MASTER.csv (part ENG-44A), `python3 tools/art/catalog_master.py --emit` (w4.json 8, cast.json 4).
 - **The mist and the sky.** lineArt.ts MIST_SINK 95 and postFoot (the band's picture is clear at its top, 30% cloud 95 world px down,
   measured): lay.ts (line ~799) lifts a mist band's top to a post's painted foot less MIST_SINK, so a post sinks into cloud (the lead's
-  ruling: band top <= post foot + 4, asserted in lineArt.test.ts). OPTION A, its own commit 45394bc13 (awaiting the lead's word; revert
-  that one commit if B or C): over a hung deck the band's top stays HUNG.clear 40 px under the deck, so a rest is never in cloud.
+  ruling: band top <= post foot + 4, asserted in lineArt.test.ts). OPTION A, its own commit 45394bc13 (the lead ruled A, 3:08 PM; the MIST_SINK
+  95 correction and the strips fix accepted as described): over a hung deck the band's top stays HUNG.clear 40 px under the deck, so a rest is never in cloud.
   engine.ts (line ~8628): a stage with its own sky draws none of the world's strips under it (drawcheck: the storm drawn over them
   breached drawImageScreens 7.5 on 4-71/4-73/4-74 land at 87216ca45; fixed at d6206d07e).
 - **Toys.** direct/linesHarness.ts: 4-70 lines, 4-71 horn, 4-72 storm, 4-73 broken, 4-74 hung, in threadFixtureStage.ts TOYS; the sweep
@@ -80,9 +80,11 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
   upright (4-71-*-warnA-upright.jpg).
 - ROUGH, named (option A's trade): the posts beside the hung deck stand in clear air, since the band stays under the deck
   (4-74-*-deck-*.jpg); the deck itself reads clear.
-- ROUGH, named: the teach line's posts on grass (4-70 teach) show a small mist puff at the foot where there is no band.
+- ROUGH, named, for the lead's call at (e): the teach line's posts on grass show the post picture's own painted mist puff at the foot,
+  where there is no band (stills-art/4-70-normal-teach-sideways.jpg, -upright.jpg; Easy the same).
 - ROUGH, named: the frayed end is small and sits behind his paw while he hangs at it (4-73 broken).
-- ROUGH, named: upright, the storm sky's distant cliff tops show low in the frame behind the mist.
+- ROUGH, named: upright, the storm sky's distant cliff tops show low in the frame behind the mist. The lead judges it at (e) from
+  look-mist/4-70-normal-lineA-upright.jpg; no code.
 - 4-72: the chime's own frame stands on the soldiers' post (a post on a post).
 - 4-72: Dot's existing gust line "Gusts blow on a beat. Watch the leaves." does not fit chimes (the words are the lead's).
 - The stills tool pins him 70 px under a rope (HANG_DROP is 86): he hangs a little high in the stills, not in play.

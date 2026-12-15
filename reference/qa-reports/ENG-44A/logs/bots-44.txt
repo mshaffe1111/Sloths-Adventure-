@@ -1,4 +1,4 @@
-# ENG-44A linesBots, code 14e4f2638, seeds 1-12, every bot, both settings, clean worktree (git status empty), Tue Dec 15 13:21:12 EST 2026
+# ENG-44A linesBots, code 45394bc13, seeds 1-12, every bot, both settings, clean worktree (git status empty), Tue Dec 15 15:03:06 EST 2026
 {"toy":"4-70","bot":"kid","setting":"normal","seed":1,"end":"shrine","time":18,"rescues":0,"turnBacks":0,"lives":0,"hits":0,"stuck":[],"verdict":"PASS"}
 {"toy":"4-70","bot":"kid","setting":"normal","seed":2,"end":"shrine","time":17,"rescues":0,"turnBacks":0,"lives":0,"hits":0,"stuck":[],"verdict":"PASS"}
 {"toy":"4-70","bot":"kid","setting":"normal","seed":3,"end":"shrine","time":18,"rescues":0,"turnBacks":0,"lives":0,"hits":0,"stuck":[],"verdict":"PASS"}
