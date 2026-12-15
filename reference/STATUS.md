@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 5:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -362,3 +362,6 @@ Briefs: reference/handoffs/briefs-1215/.
 - 5:25 PM REL-42 FREEZE 2 GREEN (31/31, REPORTED) -> FREEZE 3 GO with 9c211a6da; its stop moved to 7:45 PM. DIRECT-44 plan GO (three rulings).
   ENG-CARD (b) accepted. ENG-WIND 8b = db01706c3 already on job 8's line; the vine rule reverted, resume step pushed (704cd83c4). ENG-43A
   ARCHIVED. Weekly limit resets Wed 2:00 AM ET (ENG-43A's session record; status allowed_warning).
+- 5:28 PM DIRECT-44 laid 9c2ca8c47 (REPORTED: lays clean both settings, registrycheck clean, castBots s1-2 every tier 2/2, 0 strands; medians
+  ~99-118 s, under the 120 floor). RULED: six small soldiers' decks for the flags; the extra time = NEW BEATS from 4-4's own taught pieces
+  in new combinations, each harder, no line longer than L3 (~1,300 px), never plain shimmy or waits. Its message carried a wrong time (told).
