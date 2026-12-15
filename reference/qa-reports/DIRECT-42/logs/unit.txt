@@ -1,0 +1,30 @@
+=== shard 1
+# unit shard 1/12 on 4f268c084, started 11:58 AM
+# tests 493
+# pass 491
+# fail 1
+# cancelled 0
+# EXIT 1 12:11 PM
+not ok 449 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+=== shard 7
+# unit shard 7/12 on 4f268c084, started 11:58 AM
+# tests 432
+# pass 432
+# fail 0
+# cancelled 0
+# EXIT 0 12:17 PM
+=== shard 8
+# unit shard 8/12 on 4f268c084, started 12:17 PM
+# tests 522
+# pass 521
+# fail 1
+# cancelled 0
+# EXIT 1 12:33 PM
+not ok 340 - 5-M's trails: the high way is the only way on: no section's floor gets her through, and no section with a trunk can be done without it
+=== shard 2
+# unit shard 2/12 on 4f268c084, started 12:11 PM
+# tests 416
+# pass 416
+# fail 0
+# cancelled 0
+# EXIT 0 12:43 PM
