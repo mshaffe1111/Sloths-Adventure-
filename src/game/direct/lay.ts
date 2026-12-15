@@ -55,6 +55,7 @@ import { wantMomentNames, type WantLaid } from '../wantPlay.ts';
 import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
 import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
 import type { PatienceSpot } from '../patience.ts';
+import type { Pool, Waterfall } from '../waterfalls.ts';
 
 export type Setting = 'normal' | 'easy';
 /** a patience spot as a level lays it (Beat.patience) */
@@ -392,6 +393,21 @@ export interface DirectLevel {
   /** a TOY's own kit rooms, laid on its floors after everything its rows lay (a room no row lays: the lift toy's, direct/liftHarness.ts,
    *  ENG-W4 1d). Never a level's: a level lays only rows */
   rooms?: (platforms: readonly Platform[]) => RoomSpec[];
+  /** a TOY's own World 4 falls pieces (a fall, a boulder plug, a pool and its log), laid after everything its rows lay (no row lays one:
+   *  the falls toy's, direct/fallsHarness.ts). Never a level's: a level lays only rows */
+  w4?: (platforms: readonly Platform[], firstId: number) => ToyW4;
+}
+
+/** what a toy's World 4 hook lays (DirectLevel.w4): its platforms (ids from `firstId` on), its falls and its pools */
+export interface ToyW4 { platforms: Platform[]; falls?: Waterfall[]; pools?: Pool[] }
+/** a stage with a toy's own World 4 falls pieces added after its rows: their platforms, and the falls and pools in its World 4 extras */
+export function withToyW4(st: GeneratedStage, make: (platforms: readonly Platform[], firstId: number) => ToyW4): GeneratedStage {
+  const firstId = st.platforms.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+  const { platforms, falls = [], pools = [] } = make(st.platforms, firstId);
+  st.platforms.push(...platforms);
+  const proto = (st as GeneratedStage & { proto?: { w4?: { falls?: Waterfall[]; pools?: Pool[] } } }).proto!;
+  proto.w4 = { ...(proto.w4 ?? {}), falls: [...(proto.w4?.falls ?? []), ...falls], pools: [...(proto.w4?.pools ?? []), ...pools] };
+  return st;
 }
 
 /** a stage with a toy's own kit rooms added after the rooms its rows laid (theirs keep their indices, and so their kit platforms' ids) */
