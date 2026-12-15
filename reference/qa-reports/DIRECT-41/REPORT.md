@@ -1,6 +1,7 @@
 # DIRECT-41: 4-1 "Out of the Gorge", the whole level as data
 
-STATUS: FINAL on t-direct-41 b503da277 (= the lead's FINAL merge, 575099f29 ENG-CAM39 job 14b, on a6dadf329; plus 4-1's petals).
+STATUS: FINAL code head t-direct-41 de0212a0e (the lead's word, 11:18 PM): a6dadf329 + 575099f29 (ENG-CAM39 job 14b) + 4-1's petals
+(b503da277) + w4Puzzles' lift test on its toy. REL-41 squashes it (release-0.10.12).
 Plan sent 2:44 PM ET; GO 2:46 PM ET. Branch t-direct-41 from 764d498af (4:01 PM), merged 2b566cb93 (5:26 PM) and ae51d398c (5:39 PM, the
 lead's base: the W4 line plus the frozen 3-9 release; 1b mist foot, 1c skill card, 1d the lift-room toy). The cam41 merge (a4255b204) was
 STOPPED at 6:05 PM: an engine conflict (gorgeArt.ts, gorgePiece.ts: 1b's mist vs job 13's caps), resolved on the engine line. Then
@@ -52,7 +53,7 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
   10 lives lost to rocks in 40 runs (193 rock hits); Easy 0 lives. (The same counts at every head since 874686450: deterministic runs.)
 - directLevel41.test.ts 11/11 (b503da277). petals.test.ts 3/3 (b503da277). registrycheck 4-1: "a hand-made level, its sheets registered".
   paintcheck 4-1 PASS (0 unpainted, 0 known ids). coveragecheck PASS. knowncheck PASS. seedlist: no listed stage "4-1".
-- Lock on b503da277 vs a6dadf329's own record (16 layouts): 101/102 stages unchanged; 4-1 moves in platforms (job 14's lipRock art mark)
+- Lock on de0212a0e (and b503da277, the same) vs a6dadf329's own record (16 layouts): 101/102 stages unchanged; 4-1 moves in platforms (job 14's lipRock art mark)
   and collectibles (its petals), nothing else (logs/lock-final.txt). drawcheck 4-1 alone on b503da277: PASS both ways (logs/drawcheck41.txt).
 - Unit suite: deploy.yml's 6 shards on f059d4f7a (dea185fcf's code), each its own log (logs/shard-*.txt), tests / pass / fail / todo:
   1: 932 / 930 / 1 / 1; 2: 977 / 973 / 2 / 2; 3: 1000 / 999 / 1 / 0; 4: 1011 / 1009 / 2 / 0; 5: 886 / 885 / 1 / 0; 6: 868 / 866 / 2 / 0.
@@ -97,6 +98,6 @@ Normal flag and heart, a flag by every panel, a heart by every flag. The root is
 - Run the suite as deploy.yml's shards, each its own log: a container restart killed a 60-minute single run with nothing to resume.
 
 ## End
-- END: 11:13 PM ET (from `date`): the final's checks all in. GO 2:46 PM, 8 h 27 m on the clock; the level's data was done and green at
-  4:23 PM (1 h 37 m), the petals at 10:23 PM; the rest is the base and engine merges and their re-runs (see the header).
-- Cost (get_session, 11:13 PM): $48.78.
+- END: 11:27 PM ET (from `date`): the lock line on de0212a0e in. GO 2:46 PM: the level's data was done and green at 4:23 PM (1 h 37 m); the
+  petals at 10:23 PM; the lift test's move at 11:15 PM; the rest is the base and engine merges and their re-runs (see the header).
+- Cost (get_session, 11:27 PM): $48.78 (as get_session reports it; it may lag the last turns).
