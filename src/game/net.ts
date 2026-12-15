@@ -22,6 +22,8 @@ export interface Net {
   holes?: NetHole[];
   /** tied up out of reach (a bundle under its knot): not held until a knot frees it (w4Play.ts) */
   off?: boolean;
+  /** the holds Dot scouts for him, in order (his hands' points): she sits on the next one he needs (w4Net.ts stepScout) */
+  scout?: Array<{ x: number; y: number }>;
 }
 
 export const NET = {

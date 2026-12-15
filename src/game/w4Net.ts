@@ -8,6 +8,8 @@
  *   hold it open  a torn SLIT in a net, too tight for her: he hangs still on the net at the slit and holds it wide; she slips through to a
  *                 far knot (one with no place under it for him) and picks it from her side. He lets go before she is through: she backs
  *                 out, unhurt, and waits (only time is lost). Easy: the slit is wider (a shorter hold, a wider place to hold it from).
+ *   she scouts   on a net with a marked way (Net.scout), Dot sits on the next hold he needs and hops on to the one after as his hands
+ *                 reach it (stepScout, scoutAt). Never while she is out on a knot or slipping through a slit.
  *
  * Pure (no canvas, no engine): w4Play.ts runs it, the tests call it straight.
  */
@@ -99,4 +101,47 @@ export function dotAtSlit(s: Slit, st: SlitState, t: number, T: SlitTimes = SLIT
   if (st.phase !== 'through') return null;
   const u = Math.min(1, st.t / T.through);
   return { x: s.x - 22 + 44 * u, y: s.y - 10 + 10 * Math.sin(u * Math.PI), alpha: 1 - 0.7 * u };
+}
+
+// ───────────────────────────── she scouts ─────────────────────────────
+
+/** how near his hands must come to a hold to have reached it (px), and how long her hop to the next takes (s) */
+export const SCOUT = { reach: 44, hop: 0.6 } as const;
+
+export interface ScoutState {
+  /** the next hold he needs (holds.length: the way is done) */
+  i: number;
+  /** where her hop to it set off from, and how far into it she is (s) */
+  from: { x: number; y: number } | null;
+  t: number;
+  /** he held this net the frame before */
+  on: boolean;
+}
+export const newScout = (): ScoutState => ({ i: 0, from: null, t: 0, on: false });
+
+/** one frame: `hands` his hands' point, `onNet` he holds this net now */
+export function stepScout(holds: ReadonlyArray<{ x: number; y: number }>, st: ScoutState, hands: { x: number; y: number }, onNet: boolean, dt: number): ScoutState {
+  if (!onNet) return { ...st, on: false };
+  let { i, from, t } = st;
+  // (taking hold of the net: she flies out from by him to the hold he needs)
+  if (!st.on) {
+    from = { x: hands.x - 20, y: hands.y - 30 };
+    t = 0;
+  }
+  while (i < holds.length && Math.hypot(hands.x - holds[i].x, hands.y - holds[i].y) < SCOUT.reach) {
+    from = { x: holds[i].x, y: holds[i].y };
+    i++;
+    t = 0;
+  }
+  return { i, from, t: t + dt, on: true };
+}
+
+/** where she is (null: not scouting): hopping in an arc from `from` to the next hold, then sitting on it */
+export function scoutAt(holds: ReadonlyArray<{ x: number; y: number }>, st: ScoutState): { x: number; y: number; sitting: boolean } | null {
+  if (!st.on || st.i >= holds.length) return null;
+  const to = holds[st.i];
+  if (!st.from || st.t >= SCOUT.hop) return { x: to.x, y: to.y - 6, sitting: true };
+  const u = st.t / SCOUT.hop;
+  const e = u * u * (3 - 2 * u);
+  return { x: st.from.x + (to.x - st.from.x) * e, y: st.from.y + (to.y - 6 - st.from.y) * e - 30 * Math.sin(e * Math.PI), sitting: false };
 }

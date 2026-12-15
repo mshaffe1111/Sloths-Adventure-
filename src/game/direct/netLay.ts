@@ -8,7 +8,7 @@ import type { DotKnot } from '../w4Kit.ts';
 import type { Slit } from '../w4Net.ts';
 
 /** a net in a beat: its box (world px), its torn holes, and whether it starts tied up out of reach (a knot frees it) */
-export interface NetRow { x0: number; x1: number; top: number; bottom: number; holes?: NetHole[]; off?: true }
+export interface NetRow { x0: number; x1: number; top: number; bottom: number; holes?: NetHole[]; off?: true; /** the holds Dot scouts for him, in order (his hands' points; net.ts Net.scout) */ scout?: Array<{ x: number; y: number }> }
 
 /**
  * a knot Dot picks (w4Kit.ts DotKnot) that frees a net of THIS beat tied up out of reach (`frees`: its index in the beat's nets, which
@@ -33,7 +33,8 @@ export function withNets(st: GeneratedStage, beats: ReadonlyArray<{ name: string
     for (const r of b.nets ?? []) {
       if (!(r.x1 - r.x0 >= 40 && r.bottom - r.top >= 120)) throw new Error(`beat ${b.name}: a net ${r.x0}..${r.x1} x ${r.top}..${r.bottom} is too small to climb`);
       for (const h of r.holes ?? []) if (h.x0 < r.x0 || h.x1 > r.x1 || h.y0 < r.top || h.y1 > r.bottom) throw new Error(`beat ${b.name}: a hole outside its net`);
-      nets.push({ id: nets.length + 1, x0: r.x0, x1: r.x1, top: r.top, bottom: r.bottom, ...(r.holes ? { holes: r.holes.map((h) => ({ ...h })) } : {}), ...(r.off ? { off: true } : {}) });
+      for (const q of r.scout ?? []) if (q.x < r.x0 || q.x > r.x1 || q.y < r.top || q.y > r.bottom - NET.hands) throw new Error(`beat ${b.name}: a scouted hold (${q.x}, ${q.y}) he cannot hold`);
+      nets.push({ id: nets.length + 1, x0: r.x0, x1: r.x1, top: r.top, bottom: r.bottom, ...(r.holes ? { holes: r.holes.map((h) => ({ ...h })) } : {}), ...(r.off ? { off: true } : {}), ...(r.scout ? { scout: r.scout.map((q) => ({ ...q })) } : {}) });
     }
     const firstKnot = before + knots.length;
     for (const k of b.knots ?? []) {
@@ -69,6 +70,11 @@ export function withNets(st: GeneratedStage, beats: ReadonlyArray<{ name: string
   if (knots.length) {
     const proto = (out.proto ??= {} as never);
     proto.w4 = { ...(proto.w4 ?? {}), knots: [...(proto.w4?.knots ?? []), ...knots] };
+  }
+  if (nets.some((n) => n.scout?.length)) {
+    // (Dot's scouting is World 4's play: it runs where the stage has its pieces, w4Play.ts)
+    const proto = (out.proto ??= {} as never) as { w4?: object };
+    proto.w4 = { ...(proto.w4 ?? {}) };
   }
   if (slits.length) {
     const proto = (out.proto ??= {} as never) as { w4?: { slits?: Slit[] } };

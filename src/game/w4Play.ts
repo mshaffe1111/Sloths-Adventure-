@@ -25,7 +25,7 @@ import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
 import { besideDot, chimeLean, dotAtKnot, KNOT_TEACH, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
 import { stillOnNet, type Net } from './net.ts';
-import { atSlit, dotAtSlit, newSlit, slitOpen, slitTimes, stepSlit, tripHazard, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
+import { atSlit, dotAtSlit, newScout, newSlit, scoutAt, slitOpen, slitTimes, stepScout, stepSlit, tripHazard, type ScoutState, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
 import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
 import { nestWind, type CliffNest } from './w4Nests.ts';
@@ -194,6 +194,9 @@ export class W4Play {
   private readonly kt: KnotTimes = knotTimes(isEasy());
   private readonly st: SlitTimes = slitTimes(isEasy());
   private slits: Array<SlitState & { doneAt?: number }> = [];
+  /** her scouting on each net with a marked way (Net.scout), by the net's id; the nets as last seen (drawOverNets) */
+  private scouts = new Map<number, ScoutState>();
+  private nets: readonly Net[] = [];
   private vineFull = new Map<number, number>();
   private vineTied = new Map<number, number>();
   private monkeys: CapState[];
@@ -452,6 +455,14 @@ export class W4Play {
       } else if (was.doneAt !== undefined) now.doneAt = was.doneAt;
       this.slits[i] = now;
     });
+
+    // she scouts: on a net with a marked way she sits on the next hold he needs (w4Net.ts); not while she is out on a knot or a slit
+    this.nets = h.nets ?? [];
+    for (const n of this.nets) {
+      if (!n.scout?.length) continue;
+      const busy = this.knots.some((k) => k.phase === 'flying' || k.phase === 'picking' || k.phase === 'caught' || k.phase === 'back') || this.slits.some((q) => q.phase === 'through' || (q.phase === 'shut' && q.t > 0));
+      this.scouts.set(n.id, stepScout(n.scout, this.scouts.get(n.id) ?? newScout(), { x: p.x, y: p.y - 70 }, p.netId === n.id && !busy, dt));
+    }
 
     // Dot and the knots: stand still under one and she flies up and picks it loose
     (w4.knots ?? []).forEach((k, i) => {
@@ -780,6 +791,18 @@ export class W4Play {
   drawOverNets(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
     const near = (x: number) => x > view.x0 - 300 && x < view.x1 + 300;
     (this.w4.slits ?? []).forEach((s, i) => near(s.x) && drawSlit(ctx, s, this.slits[i], t, this.st));
+    // scouting: Dot on the next hold he needs (her fly frame, settled; a perched frame is the lead's call)
+    for (const n of this.nets) {
+      const st = this.scouts.get(n.id);
+      const d = st && n.scout ? scoutAt(n.scout, st) : null;
+      if (!d || !near(d.x)) continue;
+      if (!drawDotFrame(ctx, flyFrame(t), d.x, d.y + (d.sitting ? Math.sin(t * 5) * 1.5 : 0), 0.6, 1, 0)) {
+        ctx.fillStyle = '#10b981';
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
     (this.w4.knots ?? []).forEach((k, i) => k.releases.kind === 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
   }
 

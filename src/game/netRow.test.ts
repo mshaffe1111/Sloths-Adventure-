@@ -118,3 +118,45 @@ for (const s of ['normal', 'easy'] as const) {
     });
   });
 }
+
+import { SCOUT, newScout, scoutAt, stepScout } from './w4Net.ts';
+
+test('she scouts: sitting on the next hold he needs, hopping on as his hands reach it; not while he is off the net', () => {
+  const holds = [{ x: 100, y: 100 }, { x: 300, y: 100 }];
+  let st = newScout();
+  st = stepScout(holds, st, { x: 0, y: 100 }, false, 1 / 30);
+  assert.equal(scoutAt(holds, st), null, 'off the net: not scouting');
+  for (let i = 0; i < 30; i++) st = stepScout(holds, st, { x: 0, y: 100 }, true, 1 / 30);
+  assert.deepEqual([scoutAt(holds, st)!.x, scoutAt(holds, st)!.sitting], [100, true]);
+  st = stepScout(holds, st, { x: 90, y: 100 }, true, 1 / 30);
+  assert.equal(st.i, 1, 'reached: on to the next');
+  for (let i = 0; i < Math.ceil(SCOUT.hop * 30); i++) st = stepScout(holds, st, { x: 90, y: 100 }, true, 1 / 30);
+  assert.deepEqual([scoutAt(holds, st)!.x, scoutAt(holds, st)!.sitting], [300, true]);
+});
+
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: REAL ENGINE: on the cascade net Dot sits on the hold he needs next, and hops on as he reaches each one`, (t) => {
+    play(s, (r) => {
+      const w = () => (r.e as unknown as { w4: { scouts: Map<number, import('./w4Net.ts').ScoutState> } }).w4;
+      assert.ok(w(), 'the toy runs World 4 play');
+      r.stand(T.shelf.x1 - 20, T.shelf.y);
+      run(r, {}, 15);
+      run(r, { up: true }, 3);
+      assert.equal(r.p.netId, 2);
+      run(r, {}, Math.ceil(SCOUT.hop * 30) + 2);
+      let at = scoutAt(T.scout, w().scouts.get(2)!);
+      assert.ok(at && at.sitting && at.x === T.scout[0].x, `on the first hold (${JSON.stringify(at)})`);
+      const seen: number[] = [];
+      for (let i = 0; i < 30 * 12 && r.p.netId === 2; i++) {
+        r.frame({ right: true });
+        const st = w().scouts.get(2)!;
+        if (!seen.includes(st.i)) seen.push(st.i);
+        // ahead of him, always
+        at = scoutAt(T.scout, st);
+        if (at?.sitting) assert.ok(at.x > r.p.x - SCOUT.reach, 'she sits ahead of him');
+      }
+      t.diagnostic(`${s}: holds she moved on through: ${seen.join(',')}`);
+      assert.ok(seen.includes(3), `she reached the last hold before him (${seen.join(',')})`);
+    });
+  });
+}
