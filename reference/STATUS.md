@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:31 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:45 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -150,3 +150,7 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   unchanged)". Camera tests 243/243, restLanding 3/3, drawcheck 2-2 + 1-3 PASS (REPORTED). ENG-CAM39 stopped.
   DIRECT-42 STOPPED (eae915094): lines trace run3 all to the shrine, the past-tense story line after both panels; unit shards 1-7 done,
   8 killed by the runner's limit, 9-12 not run. Morning: merge job 17 (8a21a3b3f) + job 2 once accepted, then its checks once.
+- 12:45 AM ENG-WIND STOPPED (d2b7a7137; patch only, no code commit). (a)+(b) vs base on 64 leaf stages, 1,152 rows (REPORTED): passes
+  464 -> 459, rescues 3852 -> 3979; ONLY 4-7 (rescues 87 -> 194) and 8-6 (passes 14 -> 9, rescues 5 -> 25) moved, plus 4-2's 4 new
+  child/middle rescues. realInput tests 327/329: hopJudged's 2 reds come from (a) through RealPlay.fly. Morning: trace 4-2's 4, 4-7 and
+  8-6 alone at 1-12, hopJudged; then the lead rules before any commit.
