@@ -3,7 +3,8 @@
  *   - every piece is in the art inventory (src/game/art/inventory, from the catalog rows w4-43#*), its file in the build, its picture 2x its
  *     world size, sized against Pokey (pokey_scale = its drawn height / his 89.1, inside its layer's range);
  *   - the code stand-in is gone for the six painted states: a closed bud, its stalk, the great bud closed, the leaf rolled and open; only
- *     the OPEN bud and the OPEN great bud still wait on their paintings (OPEN_SLOTS, the lead's spec-43e);
+ *     the OPEN bud and the OPEN great bud still wait on their paintings (OPEN_SLOTS, the lead's spec-43e); w4Play.ts drawBud, drawn on a
+ *     recording canvas, draws each painted state from its picture and no code shape but the pad;
  *   - World 4's keepsake is the knotted half ribbon, its pickup and its card in the build (World 9's thread keeps the first ribbon).
  */
 import test from 'node:test';
@@ -12,6 +13,7 @@ import fs from 'node:fs';
 import { BUD_ART, OPEN_SLOTS, budLook, type BudPiece } from './budArt.ts';
 import { newPatience, type PatienceSpot } from './patience.ts';
 import { FIND_BY_ID } from './finds.ts';
+import { drawBud } from './w4Play.ts';
 
 const inv = (f: string) => JSON.parse(fs.readFileSync(new URL(`./art/inventory/${f}.json`, import.meta.url), 'utf8')) as { cols: string[]; rows: unknown[][]; pokey_units: number };
 const rowsOf = (f: string) => { const j = inv(f); return new Map(j.rows.map((r) => [r[0] as string, Object.fromEntries(j.cols.map((c, i) => [c, r[i]])) as Record<string, unknown>])); };
@@ -68,4 +70,34 @@ test("World 4's keepsake is the knotted half ribbon: its pickup and its card in 
     assert.deepEqual(webpSize(file), { w, h }, `${id}: its picture`);
   }
   assert.ok(fs.existsSync('src/assets/pickups/ribbon.webp') && fs.existsSync('src/assets/items/ribbon.webp'), 'the first ribbon stays');
+});
+
+test('drawBud draws each painted state from its picture, no code shape but the pad; the two open states still draw the stand-in', () => {
+  // (pictures that load at once, and a canvas that writes down what it is asked to draw)
+  class Img { onload: (() => void) | null = null; decoding = ''; private u = ''; get src() { return this.u; } set src(v: string) { this.u = v; this.onload?.(); } }
+  (globalThis as { Image?: unknown }).Image = Img;
+  let calls: string[] = [];
+  const ctx = new Proxy({ globalAlpha: 1 } as Record<string, unknown>, {
+    get: (o, k) => (k in o ? o[k as string] : (...a: unknown[]) => { calls.push(k === 'drawImage' ? `pic:${String((a[0] as Img).src).split('/').pop()}` : String(k)); }),
+    set: (o, k, v) => { o[k as string] = v; return true; },
+  }) as unknown as CanvasRenderingContext2D;
+  const run = (s: PatienceSpot, level: number, lift = 0, shade = false) => {
+    calls = [];
+    drawBud(ctx, s, { ...newPatience(), level, lift }, shade, 1.5);
+    return { pics: calls.filter((c) => c.startsWith('pic:')).map((c) => c.slice(4)), shapes: calls.filter((c) => /^(ellipse|arc|lineTo|bezierCurveTo|quadraticCurveTo|rect|fillRect)$/.test(c)) };
+  };
+  const spot = (o: Partial<PatienceSpot>): PatienceSpot => ({ kind: 'bud', x0: 0, x1: 120, y: 900, fill: 2, platformId: 1, ...o });
+  const bud = spot({ rise: 240 });
+  assert.deepEqual(run(bud, 0), { pics: ['bud-closed.webp'], shapes: ['ellipse'] }, 'a closed bud: its picture on its pad (the pad the one code shape)');
+  assert.deepEqual(run(bud, 0.5, 0, true), { pics: ['bud-closed.webp'], shapes: ['ellipse'] }, 'in shade, opening: still its picture');
+  assert.deepEqual(run(bud, 0.9, 80), { pics: ['bud-stalk.webp', 'bud-closed.webp'], shapes: ['ellipse'] }, 'lifted: its painted stalk under the pad');
+  const great = spot({ exit: true, look: 'great', say: 'x' });
+  assert.deepEqual(run(great, 0.5), { pics: ['great-closed.webp'], shapes: [] }, 'the great bud closed: its picture alone');
+  const leaf = spot({ look: 'leaf', say: 'x' });
+  assert.deepEqual(run(leaf, 0), { pics: ['leaf-closed.webp'], shapes: [] }, 'the leaf rolled: its picture alone');
+  assert.deepEqual(run(leaf, 0.5), { pics: ['leaf-closed.webp', 'leaf-open.webp'], shapes: [] }, 'the leaf opening: the two pictures cross-fading');
+  // (the two states still to be painted keep their code stand-in: petals, more than the pad)
+  assert.ok(run(bud, 1, 80).shapes.length > 1, 'the open bud: its stand-in until spec-43e');
+  assert.ok(run(great, 1).shapes.length > 0, 'the open great bud: its stand-in until spec-43e');
+  delete (globalThis as { Image?: unknown }).Image;
 });

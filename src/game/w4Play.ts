@@ -1282,7 +1282,7 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
  * The OPEN bud and the OPEN great bud are not painted yet (budArt.ts OPEN_SLOTS): those two states keep the code stand-in below
  * (drawBudOpenStandIn) until spec-43e's pictures land. The pad is code-drawn: there is no painting of it
  */
-function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, shade: boolean, t: number) {
+export function drawBud(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, shade: boolean, t: number) {
   const u = budOpen(st);
   const y = spotY(s, st);
   const cx = (s.x0 + s.x1) / 2;
