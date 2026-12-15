@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:34 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -63,9 +63,11 @@ Briefs: reference/handoffs/briefs-1215/.
   = INTENDED; 4-6 ships as is (its out-of-time rows are the bots' still-spot fault, ENG-WIND job 6); What's New APPROVED ('Off the edge,
   leaf open', 3 lines). Freeze push waits for main's Publish 49619867974, then without [skip ci] for the Candidate full set.
 - DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): DONE 1:51 PM, final 5678caf35 ($64.81); idle, answers REL-42's questions.
-- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 6 ACCEPTED (lead's accept.ts PASS db2960184, 59 files 647/0; 4-6 54/54 shrine on
-  s1-6, out-of-time 22 -> 0; 4-2/4-4/4-5/4-8 0 of 216 moved); lands after 4-2. Job 7 (the 6 px shelf, SLOT.level): step 1 only today, a
-  sheet of 2/6/12/18/24 px for the lead to pick the number; steps 2-4 next session. 4-8 'sealed door' on every bot run: carried. Hard stop 4:45 PM.
+- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 6 ACCEPTED (db2960184). Job 7 (SLOT.level 12) ruled (c): the scan's list
+  into job7/SLOTS.md (WIP 151a38a1f), the gen2 fix + one 1-1 recalibration after ENG-ROUTE lands. NOW JOB 8 (3:38 PM, ahead of job 7):
+  the bots re-anchor to the route after a ride or a fall takes them off it (4-3's rooms 6 + 7; the carried "castBots re-plans on a
+  let-down"), firsttimer-only on t-eng-bot43 from db2960184, toys RED first, castBots 4-3 s1-2 rescues 0, leaf/patience rows not down;
+  1 h 30. Hard stop 6:30 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 24 part 2 ACCEPTED (flags drawn after the 'under' pieces; lead's accept.ts PASS
   d009ba7c3, 40 files 169/169, lock 102/102; looked: flag 12 now in front of the cave). Job 25 = part 1, option A: realReach gives a claimed
   target missed after perTarget the deep budget once more (4-3 fails 6 of 16 rolls at its final stair: the search budget, not the engine);
@@ -80,10 +82,11 @@ Briefs: reference/handoffs/briefs-1215/.
   10 files 114/114, lock 102/102; looked: feet on the pad top, stalk under its middle). Order now: (1) the pad dims WITH its bud in shade
   (draw-only, 20 min); (2) NEW: the mist row (PatienceRow area/view through layPatience, so a direct level lays the toy's one band, not a
   puff per ledge; t-eng-43a-mistrow, 45 min); (3) the find's report (ac9fc3317, checks running). Hard stop 6:00 PM.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' laid at t-direct-43 8c1da565e (layDirect + level check clean
-  both settings, 33 petals; REPORTED); merging the pad f57c53649. Rulings 3:34 PM: mist laid with puffs until ENG-43A's mist row lands;
-  the POOL DROPPED (no World 4 rest-pool piece; a carried piece); room 7 = bud r7b the one answer (vine gone), a fall there must be
-  proven to cost a life or lead on (bots' rooms-7 rescues 0 + a still); the note find waits for the piece.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' at t-direct-43 a6df18687. STOPPED on a BOT fault
+  (castBots s1-2 both: every run to the shrine, 1-4 rescues each: (A) room 6's bonus bud lifts him off the route, (B) room 7 after
+  a fall he turns back; REPORTED, traced) -> ENG-WIND job 8; NO workaround (both change the design). Meanwhile: suite, room-7 fall
+  proof, stills, pad merge. Rulings: mist puffs until ENG-43A's mist row; POOL DROPPED (carried piece); climbTime.test:47 becomes the
+  exact list of W3-4 laid climbs (stricter), or the row becomes 'ascent' if 4-3 is a climb.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: 3-8's dark shrine at its exit; 4-3's open-bud re-paints; 4-4's paintings.
@@ -309,3 +312,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:26 PM ENG-43A-PAD ACCEPTED by the lead's accept.ts (PASS f57c53649: 10 files 114/114, lock 102/102; LOOKED at 4-30 lifting + 4-31 shade). Ruled: the pad takes the bud's shade (one plant, one light). DIRECT-43 told to merge f57c53649 by hash. ENG-WIND scan: 285 new slots on 7 stages at SLOT.level 12 (4-1 86, 4-6 38, 6-8 64, 8-3 52, 5-M 36, 3-1 5, 1-1 4; REPORTED); already ruled (c).
 - 3:29 PM ENG-43A-find code ac9fc3317 (t-eng-43a-find; REPORTED patienceFind.test 4/4; touched/lock/plants running, report ~4:30 PM). Ruled: w4_note's home is already 4-3 on the release line (6341276d1 finds.ts:48 note: 3), no finds.ts change in the piece; re-run its tests over that finds.ts; no say==note-text rule. DIRECT-43 sent the contract (planning only) and told the new hint turns directLevel42.test.ts:239 red: move that pin into 4-3's test with the new words.
 - 3:31 PM DIRECT-43 laid 4-3 (8c1da565e, REPORTED) and named three kit gaps: the mist band (-> ENG-43A's mist row; the lead LOOKED at the 4-32 toy: one band), the rest pool (DROPPED from 4-3, carried piece), the note find (in hand). Room 7's way back by vine removed (bots stranded at the broken crumble); proof of no dead end after a fall asked.
+- 3:34 PM DIRECT-43 STOP (REPORTED, traced): castBots 4-3 s1-2 reach the shrine with 1-4 rescues each; two bot causes (off-route after a bonus ride; turning back after a fall). RULED: the engine line (ENG-WIND job 8), no level workaround; climbTime's >= 3 floor NOT lowered: replaced by the exact list (stricter).
