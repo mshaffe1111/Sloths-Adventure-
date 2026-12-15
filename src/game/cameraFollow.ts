@@ -375,6 +375,24 @@ export interface Box {
 export const landingBox = (x: number, y: number, facing: number): Box =>
   facing >= 0 ? { x0: x - 20, x1: x + 40, y0: y - 80, y1: y + 4 } : { x0: x - 40, x1: x + 20, y0: y - 80, y1: y + 4 };
 /**
+ * THE OPEN SHRINE IN VIEW (ENG-CAM39 job 22; 3-8, one puzzle room over the whole stage: the room's camera leaned to the puzzle and kept
+ * only him in, so at the exit the shrine was wholly off the right edge, upright and sideways). Once the exit is open and he is near it,
+ * the view's aim keeps its gate (`half` px each side of its middle, its painted width with a little air) in view with him, whatever aimed
+ * it (a room's lean, the plain look), `air` px clear of the screen's side; blended in from `far` to `near` view widths away so it never jumps. A shut gate changes nothing.
+ */
+export const EXIT_VIEW = { half: 110, air: 20, him: 40, near: 0.6, far: 0.9 } as const;
+export function exitViewX(tx: number, vw: number, px: number, exitX: number): number {
+  const d = Math.abs(exitX - px) / vw;
+  if (d >= EXIT_VIEW.far) return tx;
+  const k = d <= EXIT_VIEW.near ? 1 : (EXIT_VIEW.far - d) / (EXIT_VIEW.far - EXIT_VIEW.near);
+  const x0 = Math.min(exitX - EXIT_VIEW.half - EXIT_VIEW.air, px - EXIT_VIEW.him), x1 = Math.max(exitX + EXIT_VIEW.half + EXIT_VIEW.air, px + EXIT_VIEW.him);
+  // (both cannot fit: the aim stays his)
+  if (x1 - x0 > vw) return tx;
+  const kept = Math.min(x0, Math.max(x1 - vw, tx));
+  return tx + (kept - tx) * k;
+}
+
+/**
  * ROOM UP (ENG-CAM39 job 21; DIRECT-42's way back: sideways the view keeps only ~140 px clear over his feet under the HUD band, so a shelf
  * just out of a jump's reach, the way up a spray or a double jump takes him, was under the HUD or off the top). Sideways, when he has stood
  * (or slowed) `dwell` s under or facing such a shelf, the view LOOKS UP till its top is `gap` px under the HUD band: the glowworm roof's

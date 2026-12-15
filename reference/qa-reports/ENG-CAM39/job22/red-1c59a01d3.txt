@@ -1,0 +1,10 @@
+# RED: doorLabel.test.ts + exitView.test.ts on 1c59a01d3 (before job 22), 12:50 PM ET
+not ok 1 - the door's words keep under the HUD band (sideways, the door high on the screen: 3-7 after a pickup); low on the screen they stay put
+  error: "sideways its words' top at css 87, inside the HUD band (112)"
+not ok 2 - a door off the screen says nothing (no words slid in from the edge pointing at nothing: 3-8 upright)
+  error: |-
+not ok 3 - at the open exit of a stage laid as one puzzle room, the shrine is in view with him, upright and sideways
+  error: '3-8 390x844: the shrine at x 16850..17030, the view 16130..16850'
+# pass 0
+# fail 3
+EXIT 1

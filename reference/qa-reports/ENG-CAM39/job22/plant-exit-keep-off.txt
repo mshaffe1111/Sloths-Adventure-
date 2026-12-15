@@ -1,0 +1,6 @@
+# PLANT exit-keep-off, 12:51 PM ET
+not ok 1 - at the open exit of a stage laid as one puzzle room, the shrine is in view with him, upright and sideways
+  error: '3-8 390x844: the shrine at x 16850..17030, the view 16130..16850'
+# pass 0
+# fail 1
+EXIT 1

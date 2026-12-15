@@ -12,7 +12,7 @@
  * Sizes follow the concept art (scratchpad w5art): a chair a little taller than Pokey, the table about as tall as him, a cake the size of a
  * petal, the Butler a head taller than him. Colours from the sheets: rose and lilac velvet, cream silk, china white with gold rims.
  */
-import { safeLabelX } from './labelSafe.ts';
+import { anchorOnScreen, safeLabelX, safeLabelY } from './labelSafe.ts';
 import { drawFx } from './bossFx.ts';
 import { shakyLetters, type Carving } from './w5Kit.ts';
 import { drawButlerPose, type ButlerPose } from './w5Creatures.ts';
@@ -1461,8 +1461,9 @@ export function drawShrineArt(ctx: CanvasRenderingContext2D, x: number, ground: 
   ctx.arc(dx, dy, h * 0.2, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
-  // the prompt, a little over his head (as the plain shrine has it)
-  const y = ground - 118 + Math.sin(t * 5) * 4;
+  // the prompt, a little over his head (as the plain shrine has it), under the HUD band and only with its door on the screen (labelSafe.ts)
+  if (!anchorOnScreen(ctx, dx)) return true;
+  const y = safeLabelY(ctx, ground - 118 + Math.sin(t * 5) * 4, 22);
   ctx.save();
   ctx.font = `bold 15px ${FONT_UI}`;
   ctx.textAlign = 'center';

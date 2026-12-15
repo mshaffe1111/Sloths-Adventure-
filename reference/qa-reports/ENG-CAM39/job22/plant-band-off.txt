@@ -1,0 +1,7 @@
+# PLANT band-off, 12:51 PM ET
+not ok 1 - the door's words keep under the HUD band (sideways, the door high on the screen: 3-7 after a pickup); low on the screen they stay put
+  error: "sideways its words' top at css 87, inside the HUD band (112)"
+ok 2 - a door off the screen says nothing (no words slid in from the edge pointing at nothing: 3-8 upright)
+# pass 1
+# fail 1
+EXIT 1

@@ -1,4 +1,4 @@
-import { safeLabelX } from './labelSafe.ts';
+import { anchorOnScreen, safeLabelX, safeLabelY } from './labelSafe.ts';
 import { FONT_UI } from './fonts.ts';
 /**
  * The way out at the end of a stage: each world's own painted gate (stageArt.ts drawGateArt, hf-art-stage 2026-10-29, VI-10), shut while
@@ -82,6 +82,8 @@ export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, l
     // of the screen.
     return;
   }
+  // (its door off the screen: no label pointing at nothing, labelSafe.ts anchorOnScreen)
+  if (!anchorOnScreen(ctx, 0)) return;
   const bounce = Math.sin(time * 5) * 4;
   ctx.save();
   ctx.font = `bold 15px ${FONT_UI}`;
@@ -93,7 +95,8 @@ export function drawSanctuaryDoor(ctx: CanvasRenderingContext2D, time: number, l
   const text = 'Touch the door!';
   // (inside the way through, a little over his head, not above the gate: on a phone held sideways the top of the gate is up under the
   // HUD when he stands at it, and the prompt was crowded in with it)
-  const y = BASE_Y - GATE_H * 0.62 + bounce;
+  // (and under the HUD band along the top, clear of the score badge: labelSafe.ts safeLabelY)
+  const y = safeLabelY(ctx, BASE_Y - GATE_H * 0.62 + bounce, 22);
   // (kept inside the screen near its edge, the caret still over the door: labelSafe.ts)
   const tx = safeLabelX(ctx, text, 0);
   ctx.strokeText(text, tx, y);

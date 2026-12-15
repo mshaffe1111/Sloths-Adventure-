@@ -1,0 +1,7 @@
+# PLANT offscreen-off, 12:51 PM ET
+ok 1 - the door's words keep under the HUD band (sideways, the door high on the screen: 3-7 after a pickup); low on the screen they stay put
+not ok 2 - a door off the screen says nothing (no words slid in from the edge pointing at nothing: 3-8 upright)
+  error: |-
+# pass 1
+# fail 1
+EXIT 1
