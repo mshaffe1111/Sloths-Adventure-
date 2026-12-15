@@ -1,0 +1,66 @@
+TAP version 13
+# Subtest: a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge; the still-spot toy), does not stop him; on its own ledge it does
+ok 1 - a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge; the still-spot toy), does not stop him; on its own ledge it does
+  ---
+  duration_ms: 73.670419
+  type: 'test'
+  ...
+# Subtest: a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does (the still-spot toy)
+not ok 2 - a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does (the still-spot toy)
+  ---
+  duration_ms: 22.44238
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:112:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the same line (still among Dot's last lines) does not stand him there again (it did 0.03 s after)
+    + actual - expected
+    
+    + 0.033333333333333215
+    - -1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: -1
+  actual: 0.033333333333333215
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:131:10)
+    withFixtureConfig (/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/realPlay.ts:123:16)
+    onToy (/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:55:5)
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:112:175)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+ok 3 - a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+  ---
+  duration_ms: 671.082583
+  type: 'test'
+  ...
+# Subtest: a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands (the still-spot toy)
+ok 4 - a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands (the still-spot toy)
+  ---
+  duration_ms: 6.378698
+  type: 'test'
+  ...
+# Subtest: a stop on a ledge 3000 px under a knot is not "at Dot's knot" (the still-spot toy)
+ok 5 - a stop on a ledge 3000 px under a knot is not "at Dot's knot" (the still-spot toy)
+  ---
+  duration_ms: 5.981895
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1754.1306
+EXIT 1
