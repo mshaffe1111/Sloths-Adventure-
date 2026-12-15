@@ -7290,7 +7290,35 @@ export class GameEngine {
     setGuideKeepOuts(out, this.keepWorld.length);
   }
 
-  private drawWaterAndFlags(ctx: CanvasRenderingContext2D, world: (typeof WORLDS_DATA)[number]) {
+  /**
+   * The stage's flags (checkpoints), drawn over every scenery picture of the stage (the pieces' 'under' and 'back' layers, the kit and
+   * inventory dressing, the rivers) and behind the ground's ledges and every platform: engine.ts render calls it from drawBack, once a frame
+   * in either ground. Drawn first, right after the backdrop, 3-7's river door (its tunnel wall, layer 'under') covered its last two flags,
+   * both ways (ENG-CAM39 job 24, flagOrder.test.ts)
+   */
+  private drawFlags(ctx: CanvasRenderingContext2D, world: (typeof WORLDS_DATA)[number]) {
+    const t = this.gameTime;
+    const x0 = this.camera.x - 20;
+    const x1 = this.camera.x + this.camera.viewportWidth + 20;
+    for (const cp of this.currentStage.checkpoints ?? []) {
+      if (cp.x < x0 - 80 || cp.x > x1 + 80) continue;
+      // (a lantern is its own checkpoint's picture: no pennant over it, hushArt.ts)
+      if (this.currentStage.hush?.lanterns.some((l) => l.x === cp.x && l.y === cp.y)) continue;
+      // World 5: the painted lace pennant
+      if (this.w5?.drawFlag(ctx, cp, t, world.id)) continue;
+      // the painted leaf-pennant post (stageArt.ts): unlit, then lit and fluttering once reached; the unlit one keeps its gold rim
+      // ("yours to use", readable.ts) but no dark pool under it (it read as a black hole on a bright sky: the lead 11-14, on 1-4)
+      if (!cp.reached) {
+        ctx.save();
+        ctx.translate(cp.x + 20, cp.y - 52);
+        drawAura(ctx, 'take', world.id, 30, 40, t, cp.x * 0.01, 1, false);
+        ctx.restore();
+      }
+      drawCheckpointArt(ctx, cp.x, cp.y, cp.reached, t);
+    }
+  }
+
+  private drawStageWater(ctx: CanvasRenderingContext2D, world: (typeof WORLDS_DATA)[number]) {
     const waterY = this.currentStage.waterY;
     const t = this.gameTime;
     const x0 = this.camera.x - 20;
@@ -7308,22 +7336,6 @@ export class GameEngine {
       if (waterArt(this.proto!.water![i].kind) === 'calm') {
         if (!drawCalmWaterBack(ctx, w, t)) drawCalmWaterPlain(ctx, w, false);
       } else this.drawDeadly(ctx, world.id, Math.max(x0, w.x0), Math.min(x1, w.x1), w.surfaceY, Math.min(w.bottomY, this.camera.y + this.camera.viewportHeight + 40), t);
-    }
-    for (const cp of this.currentStage.checkpoints ?? []) {
-      if (cp.x < x0 - 80 || cp.x > x1 + 80) continue;
-      // (a lantern is its own checkpoint's picture: no pennant over it, hushArt.ts)
-      if (this.currentStage.hush?.lanterns.some((l) => l.x === cp.x && l.y === cp.y)) continue;
-      // World 5: the painted lace pennant
-      if (this.w5?.drawFlag(ctx, cp, t, world.id)) continue;
-      // the painted leaf-pennant post (stageArt.ts): unlit, then lit and fluttering once reached; the unlit one keeps its gold rim
-      // ("yours to use", readable.ts) but no dark pool under it (it read as a black hole on a bright sky: the lead 11-14, on 1-4)
-      if (!cp.reached) {
-        ctx.save();
-        ctx.translate(cp.x + 20, cp.y - 52);
-        drawAura(ctx, 'take', world.id, 30, 40, t, cp.x * 0.01, 1, false);
-        ctx.restore();
-      }
-      drawCheckpointArt(ctx, cp.x, cp.y, cp.reached, t);
     }
     // the new generator's water warnings (gen2 proto.gen2.waterWarnings): the painted warning sign at the water's edge (World 5's garden
     // sign, the jungle one in the other worlds: waterSign.ts), a plain post with a wave on it while its sheet loads
@@ -8727,7 +8739,7 @@ export class GameEngine {
     const snap = dpr * this.zoom;
     ctx.translate(-snapCam(this.camera.x, snap) + shakeX, -snapCam(this.camera.y, snap) + shakeY);
 
-    this.drawWaterAndFlags(ctx, world);
+    this.drawStageWater(ctx, world);
     // 6-8: the root wall and the hides and arches behind the climb
     if (this.proto?.stilt) drawStiltDecor(ctx, this.proto.stilt, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth, y0: this.camera.y, y1: this.camera.y + this.camera.viewportHeight });
     // the posts under a plank deck over a river, drawn before the water so its surface covers their feet (porchPosts.ts, DRESS-27); both
@@ -8763,7 +8775,11 @@ export class GameEngine {
     // (the stage's runtime pieces that stand behind the platforms: pieces/index.ts, layer 'back': a water wheel behind its jetty and street,
     //  in front of the earth. Painted ground: drawn by protoArt.ts drawProtoScene over its soil, before its trunks and ledges (the soil of a
     //  bank above runs down through the wheel's sweep); drawn ground: here, before the platforms. Once a frame either way)
-    const drawBack = () => { if (this.pieces.length) drawPieces(this.pieces, ctx, 'back', this.pieceHost); };
+    // (and then the stage's flags, over all of that scenery and behind the ledges: drawFlags)
+    const drawBack = () => {
+      if (this.pieces.length) drawPieces(this.pieces, ctx, 'back', this.pieceHost);
+      this.drawFlags(ctx, world);
+    };
     const paintedGround = this.paintKit && protoArtReady();
     // (layer 'under': over the river's body, BEHIND the ground's earth and every platform, either ground: here, before the drawn
     //  platforms, the water's sheet and the painted ground (drawProtoScene, below). 2-7's mail boat passes behind the banks, ENG-27d)

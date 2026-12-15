@@ -1,0 +1,9 @@
+# PLANT: the flags drawn where they were (right after the backdrop, before every piece layer), 2:17 PM ET
+not ok 1 - 3-7, at its last flag (the river door's wall behind it): the flags are drawn after every scenery piece behind the ground, both ways
+    +   '844x390: drawn over the flags: BackdropPiece:under, RiverDoorPiece:under (order: flags, BackdropPiece:under, RiverDoorPiece:under)',
+    +   '390x844: drawn over the flags: BackdropPiece:under, RiverDoorPiece:under (order: flags, BackdropPiece:under, RiverDoorPiece:under)'
+    0: '844x390: drawn over the flags: BackdropPiece:under, RiverDoorPiece:under (order: flags, BackdropPiece:under, RiverDoorPiece:under)'
+    1: '390x844: drawn over the flags: BackdropPiece:under, RiverDoorPiece:under (order: flags, BackdropPiece:under, RiverDoorPiece:under)'
+# pass 0
+# fail 1
+EXIT 1
