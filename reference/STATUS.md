@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:15 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:30 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -36,7 +36,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Live
 - 0.10.10 LIVE (3-6, 3-7, 3-8) since 12-11 evening: main db2b3351a (PR #86), APK v0.10.10-54 on Releases. World 3 live: 8 of 9.
-- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) holds 3-9 from 7d034fe98 (12-14 2:00 PM), WITHOUT the pup fix.
+- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 3 d0d425734 WITH the pup fix: version 1797312626-aea9,
+  published 12:30 AM by the lead (9 changed + index.html, 9 removed, 429 files; smoke OK; build.py --published run). Before it: e0b7ba89a (1797286808-d46f).
 
 ## Today, Tue 12-15: what reaches Matt, and by when
 1. 3-9 (0.10.11), FREEZE 3 release-0.10.11 d0d425734 (bb9a3f011 + job 16's pup glow and edge pointer 97199bd24). CI 49460573502 +
@@ -139,3 +140,8 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   s35 and middle E s5 now end with 1 rescue each); other leaf stages seeds 1-2 unchanged (4-3, 4-4, 4-5, 4-6, 4-8 so far) EXCEPT 4-7:
   rescues 87 -> 194 (passes 0 -> 0, every run already failed at base). Morning order sent: trace the 4 new 4-2 rescues; 4-7 alone at
   1-12; finish the batches; no commit until the lead rules.
+- 12:30 AM REL-1213 STOPPED: freeze 3's WHOLE local set ENDED ALL GREEN (REPORTED; REPORT + PR-BODY at 057775220): page plays 4/4 shrine,
+  job 16's page measures GREEN in all 6 moments. THE LEAD PLAYED 3-9 on d0d425734 (his pagebot, vite dev, adult Normal upright): SHRINE
+  at 173.8 s, 0 rescues, 2 hits, 0 page/console errors, 42 lines said; 12 stills + the end card LOOKED (CHECKED). Test link rebuilt from
+  d0d425734 (smoke OK: title, 1-1, 2-5, 0 problems) and PUBLISHED in place (1797312626-aea9). CI 49460573502: 29 success, 0 red, 2 left
+  (rolled 5 and 8). 3-9 is ready for Matt's "push" once those two end green.
