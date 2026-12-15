@@ -1,0 +1,56 @@
+
+/** the mist catch toy (4-3's room 4 in small, level43.ts '4 the mist'): the stand's mist spot at the upper floor's end, three hidden
+ *  ledges over a catch floor 300 px down, trunks back up at the stand's end and under ledges 1 and 3 (each topping out at the way), and
+ *  one under ledge 2 that stops 150 px short of it (a trunk the way never meets) */
+const MISTCATCH_TOY = '4-37';
+const MC = { width: 2800, height: 1300, spawn: 160, exit: 2600, up: 640, low: 940, edge: 1000, stand: 120, hid: [1110, 1440, 1770] as const, hidW: 220, far: 2100 } as const;
+function mistCatchToyLayout(setting: Setting): DirectLayout {
+  const easy = setting === 'easy';
+  return {
+    width: MC.width, height: MC.height, spawn: { x: MC.spawn, floor: MC.up }, exit: { x: MC.exit, floor: MC.up },
+    beats: [
+      { name: 'A the stand', x0: 0, x1: MC.edge, floors: [{ x0: 0, x1: MC.edge, y: MC.up, style: 'moss_stone' }] },
+      {
+        name: 'B the mist', x0: MC.edge, x1: MC.far,
+        floors: [{ x0: MC.edge, x1: MC.far, y: MC.low, style: 'moss_stone' }],
+        patience: [{ id: 'r4', kind: 'mist', x0: MC.edge - MC.stand, x1: MC.edge, floor: MC.up, fill: easy ? 1.5 : 2.5, hides: MC.hid.map((x) => ({ x0: x, x1: x + MC.hidW, y: MC.up })) }],
+        climbs: [
+          { x: MC.edge + 24, top: MC.up, bottom: MC.low }, { x: MC.hid[0] + MC.hidW / 2, top: MC.up, bottom: MC.low }, { x: MC.hid[2] + MC.hidW / 2, top: MC.up, bottom: MC.low },
+          { x: MC.hid[1] + MC.hidW / 2, top: MC.up + 150, bottom: MC.low },
+        ],
+      },
+      { name: 'C the far floor', x0: MC.far, x1: MC.width, floors: [{ x0: MC.far, x1: MC.width, y: MC.up, style: 'moss_stone' }], flags: [{ x: MC.far + 200, floor: MC.up }] },
+    ],
+  };
+}
+const mistCatchCfg = () => ({ ...generateAllLevels().find((l) => l.id === '4-1')!, id: MISTCATCH_TOY, miniIndex: 9, unlocked: true, asides: false }) as LevelConfig;
+
+test('off the way, under it, a climbing vine whose top meets the way is a way back up (the mist catch toy: every tier, no rescue)', () => {
+  DIRECT_LEVELS[MISTCATCH_TOY] = { id: MISTCATCH_TOY, layouts: [{ normal: mistCatchToyLayout('normal'), easy: mistCatchToyLayout('easy') }] };
+  try {
+    assert.deepEqual(rescued(MISTCATCH_TOY, mistCatchCfg(), [1, 2]), []);
+  } finally {
+    delete DIRECT_LEVELS[MISTCATCH_TOY];
+  }
+});
+
+test('never any trunk: on the catch floor beside a trunk that stops short of the way, his way up is a trunk that meets it', () => {
+  DIRECT_LEVELS[MISTCATCH_TOY] = { id: MISTCATCH_TOY, layouts: [{ normal: mistCatchToyLayout('normal'), easy: mistCatchToyLayout('easy') }] };
+  try {
+    withFixtureConfig(mistCatchCfg(), () => {
+      type Bot = { sim: { stand(x: number, y: number): void; frame(p?: object): void; p: { x: number; y: number } }; prog: { relocate(p: object): void }; offWayUp(p: object): { x: number; y: number } | null };
+      const b = new FirstTimerRun(MISTCATCH_TOY, 1, CAST_BOTS.middle.normal!) as unknown as Bot;
+      for (let f = 0; f < 150; f++) b.sim.frame({});
+      const short = MC.hid[1] + MC.hidW / 2;
+      b.sim.stand(short + 30, MC.low);
+      b.sim.frame({});
+      b.prog.relocate({ x: short + 30, y: MC.up });
+      const up = b.offWayUp(b.sim.p);
+      assert.ok(up, 'a way back up on his floor');
+      assert.notEqual(Math.round(up.x), short, 'not the trunk that stops short of the way');
+      assert.equal(up.y, MC.up, "the way up's point is a trunk's top at the way's height");
+    });
+  } finally {
+    delete DIRECT_LEVELS[MISTCATCH_TOY];
+  }
+});
