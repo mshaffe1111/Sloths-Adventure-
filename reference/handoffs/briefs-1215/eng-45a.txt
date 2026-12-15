@@ -1,0 +1,55 @@
+ENG-45A: 4-5 "TOGETHER"'S ENGINE PIECES, PLAN FIRST. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`; every hash you send is pasted from git output.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Why now: Matt 12-15, lanes are the lead's and the week's budget
+is to be used today. 4-1 is live, 4-2 is in release, 4-3 is being built, 4-4's pieces are in their checks; 4-5's pieces must be READY
+(RULES flow step 1) before its level starts.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief, and reference/design/v2/w4-mix.md section "4-5 Together" (lines 121-140), "Rulings across the
+world" (lines 9-31) and "What World 4 needs" (lines 233-237). Rater 3's 4-5 sketch (reference/design/v2/w4-sketches/rater-3/) only if a
+picture settles a question.
+
+BASE: 6341276d14190c68eb352b2d1ab0b46e0d6e983b (release-0.10.13's freeze: main 0.10.12 + 4-2 by squash, so 4-1's and 4-2's pieces are in:
+the knot (w4Kit.ts DotKnot), chimes and gusts, the story panel, the drifting feather). Build on it so 4-5 joins the release line without
+the squash conflicts the older World 4 base gives.
+BRANCH: t-eng-45a (new; check it is free). Never force-push. Push with [skip ci] on every push (lane pushes starve main's runs).
+Do not touch what the running lanes own: patience.ts and the bud/mist/find pieces (ENG-43A), tools/inspect/firsttimer.ts's route rules
+(ENG-WIND job 8), 4-4's lines, horn, posts and storm (ENG-44A, t-eng-44a). If a piece NEEDS one of those, say so in the plan; the lead
+decides. A conflict found later means STOP and tell the lead.
+
+THE PIECES 4-5 needs (from the mix; confirm each in the code first with file:line: what exists today, what is new):
+ 1. THE CLIMBABLE NET (new, medium): the soldiers' rope nets strung across a cascade; the mesh is a ladder climbed any way (up, down,
+    sideways), slow; he can stop anywhere on it. Taught first over solid ground. Say what climbing exists today (vines, trunks, walls) and
+    what a net surface reuses.
+ 2. DOT PICKS A KNOT (exists: w4Kit.ts DotKnot): he stands still under a knot and Dot flies up and picks it; the way opens. Confirm it
+    works ON a net (he is holding the mesh, not standing on ground), or name what is missing. Easy: she picks faster.
+ 3. HOLD IT OPEN (new, small): a torn slit too tight for her; he hangs still on the net and holds it wide; she slips through to a far
+    knot. Easy: the slit is wider.
+ 4. SHE SCOUTS: she lands on the hold he needs next (dotGuide.ts or the knot's flight; say which).
+ 5. DOT CAUGHT (new, small): picking a high knot she catches in old netting; he climbs to her and stands still beside her until she is
+    free. Dot is never at risk from the player and nothing can hurt her here. The lines are the lead's: Pokey "Hold still." Dot "I AM
+    holding still. This is me holding still."
+ 6. TIMING HER TRIPS: send her between rocks or after the chimes go quiet (4-2's chimes exist). Say what exists and what is new.
+ 7. THE BOTS: every piece lands with its bot skill (castBots and the page bot): climb a net, stand still under a knot, hold a slit,
+    go to a caught Dot and wait. Proven on a toy row with each piece, both shapes, every bot.
+ Toys: one toy row per new piece, played in the real game (as 4-1's to 4-4's pieces have).
+
+STEP 1, THE PLAN ONLY (no code): by 5:15 PM ET message the lead: for each piece, what exists (file:line), what is new, the test that is RED
+on the base, the plant, the toy, the bot skill, the risks, and the ART LIST with sizes against Pokey's 89 px (the rope nets in three
+states: taut, slack, torn; the slit; Dot tangled, 2-3 frames; Pokey on the mesh, if his climb frames don't read on a net), so the lead can
+paint it while you build. The lead rules on the plan, then says GO.
+
+THE BAR, after GO (the accept form; the lead runs tools/team/accept.ts t-eng-45a <code hash> --kind engine --lane ENG-45A --base 6341276d1):
+- each piece: confirm in code; a test RED on the base and GREEN after; a plant that proves the test bites; no stage id, world number, seed
+  or x in engine code (tools/engine/generalitycheck.ts); reach changes proven by real flight, Easy and Normal.
+- ONE touched run on the code head: first line `# touched <hash> base 6341276d1...`, `# file` lines for touched.ts's whole list, ending
+  `# fail 0` (an inherited red is named with its identical base counts line). ONE runner, in the background, no watcher that kills
+  children. Logs under reference/qa-reports/ENG-45A/.
+- ONE lock run (tools/engine/lockall.ts) on that head vs 6341276d1: `lock: N/M stages unchanged`, every mover named (none expected).
+- tsc 0; drawcheck on each toy both ways; stills of each toy from the real game at 390x844 and 844x390; look at each and say plainly
+  what looks rough. Until a painting lands a piece is NOT ready: say so, never ship a stand-in.
+- Nothing outside reference/ changes after the code hash.
+
+CHECKPOINTS (message the lead each time, with counts lines): (a) 5:15 PM the plan. (b) each piece green with its plant. (c) the bots on
+the toys. (d) art wired. (e) the accept-form logs. BUDGET 3 h from GO, hard stop 5 h from GO. If you stop, push, and write the exact next
+step at the top of your REPORT. Not yours: 4-5's level (a direct helper builds it after your accept), its words (the lead), the art (the lead).
