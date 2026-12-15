@@ -157,6 +157,8 @@ export interface StagePiece {
   respawn?(host: PieceHost): void;
   /** does it hurt him now; null when not. Asked once a step, after every piece has stepped */
   hurts?(host: PieceHost): PieceHurt | null;
+  /** is (x, y) in rising air this piece blows now (4-6's wake, pieces/divePiece.ts): an open leaf there is lifted (engine.ts glideLift) */
+  lifts?(x: number, y: number): boolean;
   /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
    *  veil's strongest strength it allows while it lights (the grotto's faint glow: 1 - LAMP.ambient), or nothing */
   veil?(host: PieceHost, out: import('./lightField.ts').VeilLight[]): number | void;

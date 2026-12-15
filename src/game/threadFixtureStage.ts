@@ -38,6 +38,7 @@ import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
 import { HORN_TOY, hornToyLayout } from './direct/hornHarness.ts';
 import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
 import { STEP_TOY, stepToyLayout } from './direct/stepHarness.ts';
+import { DIVE_CROSS_TOY, DIVE_GREAT_TOY, DIVE_LETGO_TOY, DIVE_LINE_TOY, DIVE_WAKE_TOY, crossToyLayout, greatToyLayout, letGoToyLayout, lineToyLayout, wakeToyLayout } from './direct/diveHarness.ts';
 import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
@@ -281,6 +282,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
   back: { id: BACK_TOY, layout: backToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-6's dive pass, ENG-46A: on 4-1's config too)
+  diveLine: { id: DIVE_LINE_TOY, layout: lineToyLayout, from: '4-1', cfg: { asides: false } },
+  diveWake: { id: DIVE_WAKE_TOY, layout: wakeToyLayout, from: '4-1', cfg: { asides: false } },
+  diveLetGo: { id: DIVE_LETGO_TOY, layout: letGoToyLayout, from: '4-1', cfg: { asides: false } },
+  diveCross: { id: DIVE_CROSS_TOY, layout: crossToyLayout, from: '4-1', cfg: { asides: false } },
+  diveGreat: { id: DIVE_GREAT_TOY, layout: greatToyLayout, from: '4-1', cfg: { asides: false } },
   // (the mist's foot seen from above in a tall world, ENG-W4 1b)
   mist: { id: MIST_TOY, layout: mistToyLayout, from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
