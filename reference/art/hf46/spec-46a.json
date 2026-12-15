@@ -1,0 +1,241 @@
+{
+ "loras": {
+  "style": [
+   "mshaffe111/slothadv-style-lora",
+   "slothadv_style_v1.safetensors",
+   0.8
+  ],
+  "sovereign": [
+   "mshaffe111/sovereign-qwen-lora",
+   "sovereign_qwen_v1.safetensors",
+   1.0
+  ]
+ },
+ "items": [
+  {
+   "name": "wake-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a tall narrow column of white spray and lifted mist rushing straight UP, wisps and droplets streaming upward in long soft streaks, soft ragged edges, thin see-through middle, vertical, filling the picture from the bottom edge to the top edge, thinning out to nothing at the very top, isolated on a flat plain solid pure black background",
+   "seed": 11,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "wake-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a tall narrow column of white spray and lifted mist rushing straight UP, wisps and droplets streaming upward in long soft streaks, soft ragged edges, thin see-through middle, vertical, filling the picture from the bottom edge to the top edge, thinning out to nothing at the very top, isolated on a flat plain solid pure black background",
+   "seed": 23,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "wake-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a tall narrow column of white spray and lifted mist rushing straight UP, wisps and droplets streaming upward in long soft streaks, soft ragged edges, thin see-through middle, vertical, filling the picture from the bottom edge to the top edge, thinning out to nothing at the very top, isolated on a flat plain solid pure black background",
+   "seed": 37,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "lane-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a straight empty lane of clear dark air running from the top edge to the bottom edge down the middle of the picture, with two soft walls of white mist on its left and right sides curling back away from the lane, swirling outward, vertical, isolated on a flat plain solid pure black background",
+   "seed": 11,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "lane-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a straight empty lane of clear dark air running from the top edge to the bottom edge down the middle of the picture, with two soft walls of white mist on its left and right sides curling back away from the lane, swirling outward, vertical, isolated on a flat plain solid pure black background",
+   "seed": 23,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "lane-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a straight empty lane of clear dark air running from the top edge to the bottom edge down the middle of the picture, with two soft walls of white mist on its left and right sides curling back away from the lane, swirling outward, vertical, isolated on a flat plain solid pure black background",
+   "seed": 37,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "veil-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a soft drifting veil of white spray, fine water droplets and thin mist filling the whole picture evenly from edge to edge, see-through, wispy, no shapes, isolated on a flat plain solid pure black background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "veil-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a soft drifting veil of white spray, fine water droplets and thin mist filling the whole picture evenly from edge to edge, see-through, wispy, no shapes, isolated on a flat plain solid pure black background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "veil-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a soft drifting veil of white spray, fine water droplets and thin mist filling the whole picture evenly from edge to edge, see-through, wispy, no shapes, isolated on a flat plain solid pure black background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, rain, rocks, cliff, ground, sky, clouds, moon, stars, trees, plants, animal, bird, people, dark outline, coloured background, blue background, grey background, gradient background"
+  },
+  {
+   "name": "tallfall-s11",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, seen from the side across a deep gorge, an immense waterfall far taller than anything else, pouring in one long white ribbon from under a towering dark stone spire high above in grey storm clouds, a giant eagle's nest of branches on the very top of the spire, small and far away, the waterfall plunges into a deep gorge filled with white mist far below, wet dark teal-green cliffs with moss and hanging ferns on both sides, misty rainforest, soft storm light, distant background scenery, tall vertical view, no characters",
+   "seed": 11,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, bird close up, animal close up, sunny, bright blue sky, desert, snow, city, buildings"
+  },
+  {
+   "name": "tallfall-s23",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, seen from the side across a deep gorge, an immense waterfall far taller than anything else, pouring in one long white ribbon from under a towering dark stone spire high above in grey storm clouds, a giant eagle's nest of branches on the very top of the spire, small and far away, the waterfall plunges into a deep gorge filled with white mist far below, wet dark teal-green cliffs with moss and hanging ferns on both sides, misty rainforest, soft storm light, distant background scenery, tall vertical view, no characters",
+   "seed": 23,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, bird close up, animal close up, sunny, bright blue sky, desert, snow, city, buildings"
+  },
+  {
+   "name": "tallfall-s37",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, seen from the side across a deep gorge, an immense waterfall far taller than anything else, pouring in one long white ribbon from under a towering dark stone spire high above in grey storm clouds, a giant eagle's nest of branches on the very top of the spire, small and far away, the waterfall plunges into a deep gorge filled with white mist far below, wet dark teal-green cliffs with moss and hanging ferns on both sides, misty rainforest, soft storm light, distant background scenery, tall vertical view, no characters",
+   "seed": 37,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, bird close up, animal close up, sunny, bright blue sky, desert, snow, city, buildings"
+  },
+  {
+   "name": "tallfall-s51",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, seen from the side across a deep gorge, an immense waterfall far taller than anything else, pouring in one long white ribbon from under a towering dark stone spire high above in grey storm clouds, a giant eagle's nest of branches on the very top of the spire, small and far away, the waterfall plunges into a deep gorge filled with white mist far below, wet dark teal-green cliffs with moss and hanging ferns on both sides, misty rainforest, soft storm light, distant background scenery, tall vertical view, no characters",
+   "seed": 51,
+   "w": 928,
+   "h": 1664,
+   "lora": "style",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, bird close up, animal close up, sunny, bright blue sky, desert, snow, city, buildings"
+  },
+  {
+   "name": "dive-tuck-s11",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, folding her wings tight against her body and tipping forward to start a dive, head pointing down and forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-tuck-s23",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, folding her wings tight against her body and tipping forward to start a dive, head pointing down and forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-tuck-s37",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, folding her wings tight against her body and tipping forward to start a dive, head pointing down and forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-plunge-s11",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, diving straight down head first like a falling arrow, wings swept back tight along her body, talons tucked under, head down, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-plunge-s23",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, diving straight down head first like a falling arrow, wings swept back tight along her body, talons tucked under, head down, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-plunge-s37",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, diving straight down head first like a falling arrow, wings swept back tight along her body, talons tucked under, head down, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-pullup-s11",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, pulling up out of a steep dive, wings spread wide and curved up, tail fanned out, body levelling out, talons forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-pullup-s23",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, pulling up out of a steep dive, wings spread wide and curved up, tail fanned out, body levelling out, talons forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-pullup-s37",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, pulling up out of a steep dive, wings spread wide and curved up, tail fanned out, body levelling out, talons forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-flap-s11",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, flying away upward with a strong wing beat, wings raised high above her back, body angled up and forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 11,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-flap-s23",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, flying away upward with a strong wing beat, wings raised high above her back, body angled up and forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 23,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  },
+  {
+   "name": "dive-flap-s37",
+   "prompt": "skysovereign, a huge grey harpy eagle with a feathered crest and yellow talons, flying away upward with a strong wing beat, wings raised high above her back, body angled up and forward, side view facing right, painted storybook illustration, clean dark outline, the whole bird inside the picture, isolated on a flat plain solid cobalt blue background",
+   "seed": 37,
+   "w": 1024,
+   "h": 1024,
+   "lora": "sovereign",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, collar, armour, rider, saddle, scenery, sky, clouds, trees, ground, mountains, more than one bird, cropped, cut off, grey background, white background"
+  }
+ ]
+}
