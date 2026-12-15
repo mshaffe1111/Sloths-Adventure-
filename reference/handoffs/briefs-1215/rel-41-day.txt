@@ -1,0 +1,24 @@
+REL-41, TUE 12-15: RESUME. Release, Opus 5.5 xhigh. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now).
+Every time you write comes from `TZ=America/New_York date`. Your first brief: reference/handoffs/briefs-1214/rel-41.txt (unchanged
+except below).
+
+0.10.11 (3-9): Matt said merge it (9:35 AM); the lead opened PR #87 release-0.10.11 -> main (not a draft). Matt merges.
+
+YOUR CANDIDATE RUN 49468104602 on 7b9eff36f ENDED: FAILURE, 29 of 31 jobs green. The lead read both failing logs (CHECKED):
+ a) test (2), src/game/playerText.test.ts:220 "player text: What's New items: differ only in a number or name":
+    0.10.12's title 'Out of the gorge' is the stage's own name, so it masks to "<name>", the same as 0.9.9's 'Down to the river'.
+    THE LEAD'S WORD: title 'Up out of the mist' (items unchanged). The lead ran playerText.test + whatsNew.test with it: 86/86 pass.
+    You commit it on release-0.10.12 (src/game/whatsNew.ts line 25 only).
+ b) gates / rolled (4), tools/inspect/rescueWait.test.ts:16 "Cannot read properties of null (reading 'rooms')": the test pins the OLD
+    4-1 seed 10's knot-pulley room; the hand-made 4-1 lays none. Fixed at its root by ENG-CAM39 job 18 (branch t-eng-rw41 from
+    7b9eff36f). You merge it --no-ff once the lead accepts it. Never edit that test yourself.
+ In your report, one line: why your local set and DIRECT-41's touched set missed (a) and (b) (which files each ran).
+
+ORDER: 1) commit the title; 2) start your local batches on that head NOW (castBots, sayspage, drawcheck, builds, clipcheck, test page
+build + smoke, page plays, the name diff, registrycheck, lock); 3) merge job 18 when the lead says accepted; 4) re-freeze (package.json
+stays 0.10.12) and let CI's candidate run on the final head; 5) REPORT + PR-BODY. RULED: the local batches run on the title head stand
+for the final head IF `git diff --stat <title head> <final head> -- . ':!reference'` shows only tools/inspect/rescueWait.test.ts (paste
+it into the report). Anything else in that diff: re-run what it can affect.
+The PR opens only after 0.10.11 merges and on Matt's "push" (the lead opens it).
+CLOCK: 1 h 24 of 5 h used; hard stop 1:30 PM ET. Chunk long runs, each to its own log; push every finished log at once; df first;
+at most 2 worktrees. Check in with the lead at each step end (one short message: what ended, the counts line, the hash).

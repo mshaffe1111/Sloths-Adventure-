@@ -1,22 +1,17 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:46 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:45 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
 REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 
 ## Matt's rulings (standing)
-- 3-9 HOLDS FOR THE PUP (Matt 12-14 10:14 PM: "we need to highlight or something the food ... I literally could not find it. It took me
-  10 minutes"). Asked A) hold until the baby is easy to find (the lead's pick, what is happening) / B) push now; NO ANSWER yet, so A goes
-  ahead. 12:46 AM: the fix is IN and 3-9 is fully green, so the question became: A) push 3-9 now (the lead opens the PR, Matt
-  merges) / B) push in the morning. Asked; no answer yet. He has NOT said "push" or "paint".
+- 3-9 GOES LIVE (Matt 12-15 9:35 AM: "We can merge it now, and then I want you to start again. We have 30% to use. So let's make
+  today a big day."): the lead opened PR #87 release-0.10.11 -> main (not a draft, head 057775220 = d0d425734 outside reference/,
+  CI 49460573502 success 31/31, both CHECKED). Matt merges; then the lead checks the deploy and the APK.
+- A BIG DAY (same words): four lanes full all day, refilled the moment one frees; the cap stays at four.
 - USE THE WEEK (Matt 12-15 12:10 AM: "So tomorrow we'll have 30% left, and I don't like to waste tokens, so we'll be able to go a lot
   more out so that I use the rest of my weekly tokens before it resets."): tomorrow four lanes full from the start, every lane refilled the
   moment it frees (the four-lane cap stays: RULES rule 8), work picked so nothing is done twice. Ask him for "paint" when he is on.
-- STOP AT 12:45 AM (Matt 12-15 12:07 AM: "So let's call it a night at 12:45."): every lane stops at 12:45 AM, pushes its logs,
-  writes STOPPED 12:45 AM with the first step to resume, deletes its check-ins and ends. Nothing runs overnight but CI on GitHub. It
-  replaces the night part of 'push harder'. Matt restarts the day (12-14 he did at 1:34 PM: "Go ahead and begin").
-- PUSH HARDER (Matt 12-14 6:15 PM: "We have 40% left over the next day and half... Let push harder"): lanes run through the night,
-  four at most, the lead looks every 30 minutes (trigger 'Lane look N', trig_014gms9p7rEsgvFZQQW3EHJz). It is NOT the release "push".
 - NO TUNNEL VISION (Matt 11-18; restated 12-11 10:06-10:08 PM): design choices come from FRESH helpers who decide for themselves. The lead
   gives them the story and the rules, NEVER a game, a pair to choose from or his own picks. Three helpers argue, then write the directions;
   Matt and the lead take only the best parts. Matt 10:15 PM: "make sure they use the list" (PLATFORMER-100-MATT.md).
@@ -41,11 +36,10 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   published 12:30 AM by the lead (9 changed + index.html, 9 removed, 429 files; smoke OK; build.py --published run). Before it: e0b7ba89a (1797286808-d46f).
 
 ## Today, Tue 12-15: what reaches Matt, and by when
-1. 3-9 (0.10.11), FREEZE 3 release-0.10.11 d0d425734 (bb9a3f011 + job 16's pup glow and edge pointer 97199bd24). CI 49460573502 +
-   REL-1213's local set running; at 11:57 PM 13 CI jobs success, 0 red (CHECKED). Then the lead plays it, rebuilds Matt's link (pup both
-   shapes), pictures -> Matt's "push" -> PR (not a draft) -> deploy + APK. With the 12:45 stop, REL-1213's local set (~1 h 30 left) resumes in the morning: ready for "push" ~2 h after we start.
-2. 4-1 (0.10.12), REL-41 on release-0.10.12 cut from d0d425734: M1 (DIRECT-41 de0212a0e, squash), M2 (243d75e68 as its delta), lock
-   98/102 as expected; FROZEN 7b9eff36f (CI 49468104602); its local set resumes in the morning (~4 h): ready for "push" in the afternoon, after 0.10.11 merges.
+1. 3-9 (0.10.11): PR #87 OPEN (Matt 9:35 AM "We can merge it now"); Matt merges; then the lead checks the deploy runs, the live title
+   and the APK on Releases, and rebuilds Matt's link from the merge commit.
+2. 4-1 (0.10.12), REL-41 on release-0.10.12 (freeze 7b9eff36f): CI 49468104602 FAILED 29/31 (two reds, both being fixed: the title
+   word, ENG-CAM39 job 18's test fixture). Then its local set, re-freeze, CI green -> ready for "push" late afternoon, after 0.10.11 merges.
 3. 4-2 (First Glide): DIRECT-42 holds for ENG-WIND job 2 (the bots' leaf press) and ENG-CAM39 job 17 (the resting camera at a gap); then
    its checks once, then REL-42 (must re-prove the live 4-3 and 4-6). Release later today.
 4. On "paint": spec-43a (24 items incl. the knotted ribbon) + World 4's thin shelf art + the soil seam art (every world). Not before.
@@ -55,15 +49,15 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
    ENG-BAT 5+6, 4-6's pacing, the carried engine items (Next 3); on "paint": the art round, then 4-3's level (DIRECT-43).
 
 ## Lanes (at most 4 working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
-- REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5 (release, xhigh): freeze 3 d0d425734, full set; its own counts trigger every 30 min.
-- REL-41 session_01FhBbYLwFoFiM2gX3qnyKJR (release, xhigh, tag content): release-0.10.12; hard stop 5 h from M1 (11:26 PM).
-- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 17 on t-eng-cam41 from abd765d62 (15b, accepted); the 0.4 s dwell + the swing
-  test per ruling A; hard stop 1:38 AM.
-- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 1 ACCEPTED by hand 964987e89; job 2 (the kid's lost leaf: FakeInput gets the
-  touch layer's press rule, the bot flicks), base 964987e89; hard stop 2:04 AM.
-- HOLDING (not working): DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2), way back APPROVED, waits for jobs 2 + 17.
-- Closed tonight: DIRECT-41 ($48.78). Idle, done: ENG-43A (art waits for "paint": ENG-43A-art --base 2640f6e8c), ENG-W4, ENG-FALL2,
-  ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39A/B/C, ENG-41A, ENG-TOOLS (archive after 3-9 ships).
+Briefs: reference/handoffs/briefs-1215/.
+- REL-41 session_01FhBbYLwFoFiM2gX3qnyKJR (release, xhigh): 4-1's two CI reds (title word; job 18's test), local batches, re-freeze; hard stop 1:30 PM.
+- ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 18 rescueWait's fixture (t-eng-rw41 from 7b9eff36f, 45 min), then job 19
+  the boulder wall check (t-eng-wall43 from 8a21a3b3f, plan first, 2 h).
+- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 2's traces (4-2's 4 rescues, 4-7 and 8-6, hopJudged) -> the lead rules -> commit.
+- ENG-ROUTE (engine, xhigh, NEW): the plan only, t-eng-route2 from 0597afad6, 1 h 30.
+- HOLDING: DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2) until job 2 is accepted; then it merges 17 + 2 and runs its checks once.
+- Idle, done: REL-1213 (3-9; archive after the deploy), ENG-43A (art waits: ENG-43A-art --base 2640f6e8c), DIRECT-41, ENG-W4, ENG-FALL2,
+  ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39A/B/C, ENG-41A.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
 0. New 12-14 night: ENG-ROUTE (plan only, xhigh, briefs-1214/eng-route.txt incl. item 5: the time model reads laid levels HIGH) when a
@@ -163,3 +157,11 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
   APK; (2) REL-41 resumes (CI 49468104602 first, then its batches; 1 h 24 of 5 h used); (3) ENG-WIND: trace 4-2's 4 rescues, 4-7 and
   8-6 alone at 1-12, hopJudged's 2 reds -> the lead rules -> commit, accept; (4) DIRECT-42 merges 8a21a3b3f (job 17) + job 2, checks
   once -> REL-42; (5) ENG-CAM39 next: the boulder wall check (before 4-3), then room above; (6) ask Matt for "paint".
+- 9:45 AM MATT 9:35 AM: merge 3-9 now, start again, "make today a big day". PR #87 OPENED by the lead (CHECKED: release-0.10.11
+  057775220 = d0d425734 outside reference/, 0 lines; CI 49460573502 completed success 31/31; main db2b3351a is its ancestor; body =
+  REL-1213's PR-BODY with the CI line made final and the lead's play added). BAD NEWS, CHECKED (logs read): 4-1's CI 49468104602 on
+  7b9eff36f ENDED FAILURE 29/31: (a) test (2) playerText "What's New items: differ only in a number or name": the title 'Out of the
+  gorge' is the stage's name, masked like 0.9.9's 'Down to the river' -> the lead's word 'Up out of the mist' (playerText + whatsNew
+  tests 86/86 with it, the lead's run); (b) gates/rolled (4) rescueWait.test.ts:16 null rooms: it pins the OLD 4-1's knot-pulley room
+  -> ENG-CAM39 job 18 fixes the fixture at its root. 4-1 moves to late afternoon. Lanes briefed: REL-41, ENG-CAM39 (18 then 19),
+  ENG-WIND (job 2 traces), ENG-ROUTE (new, plan).

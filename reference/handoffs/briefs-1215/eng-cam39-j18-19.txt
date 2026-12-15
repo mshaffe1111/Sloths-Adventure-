@@ -1,0 +1,23 @@
+ENG-CAM39, TUE 12-15: JOB 18 (4-1's red test), THEN JOB 19 (THE BOULDER WALL CHECK, before 4-3). Engine, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now). Every time you write comes from `TZ=America/New_York date`.
+Read your card (reference/cards/engine.md) again if your context was compressed. Job 17 is ACCEPTED (8a21a3b3f).
+
+JOB 18: tools/inspect/rescueWait.test.ts goes red on 4-1's release (CI 49468104602, gates / rolled (4), CHECKED by the lead):
+  "Cannot read properties of null (reading 'rooms')" at :16. It proves firsttimer.ts's rule (a rescue inside a puzzle room's 3 s
+  wait is not undone by the wait) on the OLD 4-1 seed 10's knot-pulley room; the hand-made 4-1 lays no puzzle room.
+  BASE 7b9eff36f (release-0.10.12's freeze). BRANCH t-eng-rw41 (checked free 9:44 AM).
+  FIX AT THE ROOT: the test finds its puzzle room by what a stage lays (a stage + seed that lays a kit room with a put-past spot,
+  found by a scan in the test or a toy), never by a stage id whose layout can change. Same assertion, same 3 s wait, same rescue.
+  PROVE IT: plant red (undo firsttimer.ts's guard in a scratch: the new fixture goes red), then green. Gates: tsc; the test file;
+  the rolled shard's file list that holds it; accept.ts --kind engine --lane ENG-CAM39 --base 7b9eff36f. Report the hash.
+  CLOCK: 45 min, hard stop 1 h 30. Not yours: the release branch (REL-41 merges you).
+
+JOB 19: THE ENGINE'S WALL CHECK HAS NO BOTTOM: a boulder (any block 50+ tall) on a ledge acts as a wall on the floor below it.
+  The two todo tests: src/game/w4Runtime.test.ts:406 ('walking along the floor under a boulder never moves it, and it is no wall down
+  there') and src/game/w4RealReach.test.ts:29 (OPEN[id], 4-3 in the real engine). BASE 8a21a3b3f. BRANCH t-eng-wall43 (free 9:44 AM).
+  PLAN FIRST: checkpoint (a) at 30 min: the cause at file:line, the smallest generic change (the wall test reads the block's real
+  top-to-bottom span), and what else reads that check (bots, validateStage, the level check). Wait for the lead's word.
+  Then: the fix; both todos become plain tests (plant red, then green); lock vs 8a21a3b3f (name every stage that moves and why);
+  touched set; accept.ts --base 8a21a3b3f. Pictures: one still upright + one sideways of Pokey walking under a ledge's boulder.
+  CLOCK: 2 h, hard stop 4 h. Not yours: any level's data, 4-3's layout.
+Chunk long runs, each to its own log; push every finished log at once; df first; at most 2 worktrees.

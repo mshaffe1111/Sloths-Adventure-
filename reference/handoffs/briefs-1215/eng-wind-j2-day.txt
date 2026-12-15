@@ -1,0 +1,13 @@
+ENG-WIND, TUE 12-15: JOB 2 RESUMES. Engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message, priority now).
+Every time you write comes from `TZ=America/New_York date`. Your job 2 brief and last night's rulings stand (the driver stays
+faithful; FakeInput gets the touch layer's press rule, one helper for both branches; the bot flicks). Base 964987e89. Your patch:
+reference/qa-reports/ENG-WIND/job2/wip-a-b-toy.patch.txt (d2b7a7137).
+THE MORNING ORDER (nothing else first):
+ 1. 4-2's four new rescues with (a)+(b) (child N s1, s22, s35; middle E s5): trace each frame by frame to its cause. For each: is it
+    the bot asking for a glide it never pressed for (the bot's fault, fixed in the bot), or a leaf the real game would lose too
+    (a level fault: name it, do not fix it), or the engine?
+ 2. 4-7 and 8-6 alone at seeds 1-12, base vs (a)+(b): which runs moved and why (one traced run each).
+ 3. realInput's 2 reds (hopJudged) through RealPlay.fly: the cause, and the fix that keeps the test's meaning.
+ Then ONE message with the table and your proposed fix for each; STOP and wait for the lead's ruling before any code commit.
+ After the ruling: one code commit, the gates, accept.ts --kind engine --lane ENG-WIND --base 964987e89.
+CLOCK: traces 1 h 30, hard stop 2 h 30 to the message. Chunk long runs, each to its own log; push every finished log; df first.
