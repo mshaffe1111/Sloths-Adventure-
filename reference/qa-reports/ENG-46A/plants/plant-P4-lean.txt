@@ -1,0 +1,163 @@
+TAP version 13
+# Subtest: the dive kind is registered, and a stage with no dives runs no dive piece
+ok 1 - the dive kind is registered, and a stage with no dives runs no dive piece
+  ---
+  duration_ms: 0.899497
+  type: 'test'
+  ...
+# Subtest: normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+ok 2 - normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+  ---
+  duration_ms: 53.776961
+  type: 'test'
+  ...
+# normal: in her line 1 hits, out of it 0, under the lip at x 1460 0; told 1.63 s
+# Subtest: easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+ok 3 - easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+  ---
+  duration_ms: 32.965064
+  type: 'test'
+  ...
+# easy: in her line 1 hits, out of it 0, under the lip at x 1460 0; told 2.43 s
+# Subtest: normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
+ok 4 - normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
+  ---
+  duration_ms: 18.654774
+  type: 'test'
+  ...
+# normal: ride: leaf at frame 9, feet rose to 393 (107 px over the ledge), landed {"x":1915.466666666667,"y":500}; early: landed {"x":1626.5888888888892,"y":1000}
+# Subtest: easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
+ok 5 - easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
+  ---
+  duration_ms: 11.926236
+  type: 'test'
+  ...
+# easy: ride: leaf at frame 5, feet rose to 398 (102 px over the ledge), landed {"x":1961.3777777777777,"y":500}; early: landed {"x":1626.5888888888892,"y":1000}
+# Subtest: the wake lifts only while it blows, inside its column
+ok 6 - the wake lifts only while it blows, inside its column
+  ---
+  duration_ms: 9.002538
+  type: 'test'
+  ...
+# Subtest: the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, out of reach)
+ok 7 - the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, out of reach)
+  ---
+  duration_ms: 40.285682
+  type: 'test'
+  ...
+# Subtest: Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
+ok 8 - Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
+  ---
+  duration_ms: 1.463032
+  type: 'test'
+  ...
+# Subtest: the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
+ok 9 - the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
+  ---
+  duration_ms: 2.26896
+  type: 'test'
+  ...
+# Subtest: her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
+ok 10 - her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
+  ---
+  duration_ms: 0.94181
+  type: 'test'
+  ...
+# Subtest: normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
+ok 11 - normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
+  ---
+  duration_ms: 20.388724
+  type: 'test'
+  ...
+# normal: let go at feet 1194: landed {"x":1601.488888888889,"y":1400}; second wake landed {"x":1798.722222222222,"y":450}, 0 hits; held on: feet rose to 345, 1 hits
+# Subtest: easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
+ok 12 - easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
+  ---
+  duration_ms: 20.323691
+  type: 'test'
+  ...
+# easy: let go at feet 1193: landed {"x":1591.988888888889,"y":1400}; second wake landed {"x":1837.100000000002,"y":450}, 0 hits; held on: feet rose to 350, 1 hits
+# Subtest: the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
+ok 13 - the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
+  ---
+  duration_ms: 5.873862
+  type: 'test'
+  ...
+# Subtest: normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+ok 14 - normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+  ---
+  duration_ms: 13.630827
+  type: 'test'
+  ...
+# normal: feet rose to 415, landed {"x":1946.1365079365087,"y":520}
+# Subtest: easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+ok 15 - easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+  ---
+  duration_ms: 9.369147
+  type: 'test'
+  ...
+# easy: feet rose to 414, landed {"x":1963.3920634920646,"y":520}
+# Subtest: the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
+not ok 16 - the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
+  ---
+  duration_ms: 7.879882
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:289:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    its top leans with the wind (x 1787)
+    
+    false !== true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:297:12)
+    <anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:48:14)
+    withFixtureConfig (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:43:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:291:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+ok 17 - normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+  ---
+  duration_ms: 23.931302
+  type: 'test'
+  ...
+# normal: landed {"x":1961.8555555555495,"y":460}, done true, then gone and gone, 0 hits
+# Subtest: easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+ok 18 - easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+  ---
+  duration_ms: 20.791307
+  type: 'test'
+  ...
+# easy: landed {"x":2029.5222222222174,"y":460}, done true, then gone and gone, 0 hits
+# Subtest: her great dive is whole again on a respawn until he has stood above the mist
+ok 19 - her great dive is whole again on a respawn until he has stood above the mist
+  ---
+  duration_ms: 6.209495
+  type: 'test'
+  ...
+# Subtest: every dive toy lays on both settings and passes the stage check
+ok 20 - every dive toy lays on both settings and passes the stage check
+  ---
+  duration_ms: 7.182902
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 19
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1294.385281
