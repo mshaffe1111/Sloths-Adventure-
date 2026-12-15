@@ -43,8 +43,10 @@ export interface FindDef {
 
 /** the stage of each world (1..9) that hides each kind of find; stage 7 hides the Thorn Gate in World 7 and stage 10 is the boss */
 export const FIND_STAGE: Record<FindKind, number> = { note: 2, keepsake: 5, book: 8, pocket: 6, notch: 4, snail: 3 };
-/** a world whose stages hide a find somewhere else, by design (World 4: the ribbon is behind the falls in 4-3, Waterfall Steps) */
-export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 3, snail: 9 }, 5: { snail: 9 } };
+/** a world whose stages hide a find somewhere else, by design (World 4: the ribbon on the highest ledge of 4-2, The Falls, up the spray:
+ *  direct/level42.ts; Grandma's note on 4-3, Not in a Hurry, where its story belongs: the lead's ruling 12-14; on Meeca's leaf,
+ *  direct/level43.ts) */
+export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 2, note: 3, snail: 9 }, 5: { snail: 9 } };
 /** the stage of world `world` that hides each kind of find */
 export const findStage = (world: number, kind: FindKind): number => FIND_STAGE_IN[world]?.[kind] ?? FIND_STAGE[kind];
 
@@ -131,7 +133,7 @@ export const FINDS: FindDef[] = [
   {
     id: 'w4_keepsake', world: 4, kind: 'keepsake', icon: 'ribbon-knot',
     title: 'Half a ribbon',
-    hint: 'World 4, hidden. Crouch beside a fern.',
+    hint: 'World 4, hidden. Up where the spray goes.',
     pages: [{ text: 'Half of a pink ribbon, the end torn clean across. A knot is still tied in it. Somewhere, someone is keeping the other half.' }],
   },
   {
@@ -419,8 +421,8 @@ export const DOT_HINTS: Record<string, string> = {
   w3_keepsake: 'Sleeping Vines: where the glowworms are still awake.',
   w3_book: "Throw the Light: after the pits, rest where it's quiet.",
   w3_snail: 'Footprints in a Circle? Some of those prints are very slow.',
-  w4_note: 'First Glide. Look down while you float. Pink bells!',
-  w4_keepsake: 'Wait in the cave behind the first falls. Check the back.',
+  w4_note: 'Not in a Hurry. Wait by the big rolled leaf. Pink bells!',
+  w4_keepsake: 'First Glide. Ride the spray up, leaf open. Way up!',
   w4_book: 'Nests on the Cliff hide more than eggs. Peek everywhere.',
   w4_pocket: 'Above the Mist. I dropped it flying, it could be anywhere!',
   w4_snail: "Early in The Aerie. He can't have got far.",
