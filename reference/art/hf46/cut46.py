@@ -106,7 +106,7 @@ def save(name, im, q, lossless=False):
 
 w = lum_alpha(load(D, pick['wake']))
 W, H = w.size
-body = w.crop((0, int(H * 0.30), W, H)).resize((400, 860), Image.LANCZOS)
+body = w.crop((0, int(H * 0.22), W, int(H * 0.78))).resize((400, 860), Image.LANCZOS)
 save('wake-tile', wrap_v(body, 60), 82)
 save('wake-crown', w.crop((0, 0, W, int(H * 0.34))).resize((400, 300), Image.LANCZOS), 82)
 l = lum_alpha(load(D, pick['lane'])).resize((320, 860), Image.LANCZOS)

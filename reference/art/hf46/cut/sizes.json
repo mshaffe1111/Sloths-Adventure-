@@ -1,0 +1,99 @@
+{
+ "wake-tile": {
+  "px": [
+   400,
+   800
+  ],
+  "world": [
+   200,
+   400
+  ],
+  "bytes": 48766
+ },
+ "wake-crown": {
+  "px": [
+   400,
+   300
+  ],
+  "world": [
+   200,
+   150
+  ],
+  "bytes": 15524
+ },
+ "lane-tile": {
+  "px": [
+   320,
+   800
+  ],
+  "world": [
+   160,
+   400
+  ],
+  "bytes": 54564
+ },
+ "tallfall": {
+  "px": [
+   1200,
+   2152
+  ],
+  "world": [
+   600,
+   1076
+  ],
+  "bytes": 90164
+ },
+ "dive-tuck": {
+  "px": [
+   360,
+   357
+  ],
+  "world": [
+   180,
+   178
+  ],
+  "bytes": 36230
+ },
+ "dive-plunge": {
+  "px": [
+   247,
+   360
+  ],
+  "world": [
+   124,
+   180
+  ],
+  "bytes": 31060
+ },
+ "dive-pullup": {
+  "px": [
+   351,
+   360
+  ],
+  "world": [
+   176,
+   180
+  ],
+  "bytes": 35356
+ },
+ "dive-flap": {
+  "px": [
+   324,
+   360
+  ],
+  "world": [
+   162,
+   180
+  ],
+  "bytes": 32074
+ },
+ "_picks": {
+  "wake": "wake-s11",
+  "lane": "lane-s23",
+  "tallfall": "tallfallb-s51",
+  "tuck": "dive-tuckb-s23",
+  "plunge": "dive-plungeb-s11",
+  "pullup": "dive-pullupb-s23",
+  "flap": "dive-flap-s11"
+ }
+}

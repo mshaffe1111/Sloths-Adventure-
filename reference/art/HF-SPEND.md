@@ -216,3 +216,12 @@ Balance after the first: ~$19.72 (ESTIMATED; ~$10 stays in reserve). Logged 1:35
 Balance after the second: ~$18.27 (ESTIMATED; ~$10 stays in reserve). Logged 1:58 PM.
 | 2:21-~2:46 PM | sandbox 6b219308382910e4f02547ca (h200, ostris/aitoolkit, --forward-hf-token, limit 25 min): spec-43p 6 takes (painted 2:24, 143 s); cut in the sandbox (cut43p.py), cuts brought back by cat. The three terminate/status calls (from ~2:28 PM) each hung on an unanswered approval prompt and the session's worker restarted; the sandbox's own 25-min limit ends it, NOT CHECKED that it did | the lead | ~$2.10 (ESTIMATED as the full 25 min at ~$5/hour; not read from the bill) | reference/art/hf43/cut/pad.webp (pad-s11), check-43p.jpg |
 Balance after the third: ~$16.17 (ESTIMATED; ~$10 stays in reserve). Logged 3:07 PM.
+
+## 2026-12-15 evening (4-6's paintings: the LEAD; Matt 5:59 PM "You start Hugging Face whenever you need to start Hugging Face")
+Decided by the lead (5:55 PM ET): ENG-46A's pieces need A the wake, B the lane, C the tall fall, D the spray screen, E her dive frames
+(her old frames were pixel-blocky beside Pokey, the lead LOOKED at sovereign-frames-sideways.png). Spec reference/art/hf46/spec-46a.json
+(25 takes), then spec-46b.json (15 re-takes). Balance before: ~$16.17 (ESTIMATED).
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| ~6:03-6:37 PM | sandbox 6b21c7aeb9ed41260c18c84b (h200, ostris/aitoolkit, --forward-hf-token, limit 30 min): spec-46a 25 takes (451 s), spec-46b 15 re-takes (238 s); cut in the sandbox (cut46.py), brought back by cat; terminate called ~6:20 PM, returned 6:37 PM; status CANCELED (CHECKED) | the lead | ~$2.50 (ESTIMATED as ~30 min at ~$5/hour; not read from the bill) | reference/art/hf46/cut/ (README there): A wake tile + crown, B lane tile, C tall fall, E four dive frames. D (the veil) failed twice: not kept, composed from falls.webp instead |
+Balance after: ~$13.67 (ESTIMATED; ~$10 stays in reserve). Logged by the lead.
