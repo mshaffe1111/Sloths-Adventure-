@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 6:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 6:57 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -84,18 +84,19 @@ Briefs: reference/handoffs/briefs-1215/.
   swing, chime behind, two horns), the kit's chime line as the storm's teach (RealPlay test + plant). castBots 1-40: 352/360, 8 rescues
   (REPORTED), cause = the bot walking off a hung deck after a respawn -> ENG-44B. RULED (A): stop tuning, push, REPORT with counts and
   causes (the two other rescues traced), final stills; re-run 1-40 once ENG-44B is accepted. Medians 154-185 s accepted. Hard stop 9:15 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: FINDS ACCEPTED (the lead's accept.ts PASS 7a063ebb3: touched 140 files 1274/1273/0, lock
-  102/102; CHECKED). BOTS a138f268b (base 107558cb9): castBots rows keep rescued + why; patienceLocks settles every risen pad but the
-  growing one; the moment patience:<id>:done; (b) the hold kept apart on t-eng-43a-hold 615291e0b. touched + lock end ~7:15 -> accept.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: FINDS ACCEPTED 7a063ebb3 (CHECKED); DIRECT-43 merged it (0ea9f7754). BOTS a138f268b: lock
+  101/102 with only 4-3's proto.w4 spot ids (ACCEPTED as intended); touched has 7 reds that are DIRECT-43's base (the glide line's
+  companions missing). RULED: DIRECT-43 takes the companion hunks from 355911025 word for word; BOTS merges that head H, re-runs chunks
+  1 and 2, accept --base H.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 3e707de96: the molting line out, its row named in a comment.
   RULED: wayside #9 by property; #6 (the tail plant) red on the branch only until ENG-43A BOTS lands, then the line goes back as
   dotOn('patience:r7b:done', ...), green before REPORT. Merge FINDS 7a063ebb3 now (told), BOTS when accepted, t-eng-must when accepted;
   then the lines trace once. Hard stop 9:15 PM.
-- ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj (engine, high): World 4's thin shelves. (a) READ: they are the World 4 kit's painted
-  `branch` frame (protoArt.ts:1583/:2676/:942), not thinArt (the lead's brief was wrong). LOOKED at its mock stills (4-3 x10400, both
-  orientations): reads as the banks' mossy rock. GO 5:50 PM: lip strips along the length (surf on the collision top), bank-end corners,
-  a short form for 75-118 wide, PLUS an opaque bank-fill body under the lip (the upright lower shelf read ghostly over dark water).
-  Base 5008aae64, t-eng-shelf; budget to ~7:05 PM, hard stop 8:35 PM.
+- ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj: ACCEPTED 57665a8a0 (the lead's accept.ts PASS, touched 23 files 134/134, lock 102/102;
+  stills LOOKED at: mossy rock with drapes for the flat plank; CHECKED). ARCHIVED ($12.96). Carried: drawcheck's 7 inherited breaches
+  (4-6 drawSettleGlow, 4-10 lair); vite outliving npx in tools/direct/shoot.mjs; other worlds' thin looks (lairs, World 5, World 10).
+- ENG-47A session_01FhBbYNvLnUNiSK1rnMUugD (engine, high): NEW, 4-7 Off the Edge's pieces (the moss slide, speed camera, rocks across a
+  slope, the last lip), PLAN FIRST (brief briefs-1215/eng-47a.txt), base 5008aae64, t-eng-47a. Plan due ~7:45 PM.
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (a) READ, GO 6:08 PM. Cause 1: the gust row carries no mech, so the kit tip
   still counts as first. Cause 2: the kit tip (info, 9 s wait) is dropped unseen by Tips' busy cap (dotGuide.ts:829) after being
   marked sent: timing-dependent. Plan: StageHint.thing (data), the kit tip names its thing and is a first-time teach; a named thing
@@ -419,3 +420,4 @@ Briefs: reference/handoffs/briefs-1215/.
   DIRECT-44 (A); ENG-45A (net re-compose by the lead, scale number, slit held from its edge). ENG-44B GO. ENG-43A-FINDS ACCEPTED (CHECKED).
   4-2: timecheck PASS, played by the lead (SHRINE 145 s), PUBLISHED to EnK5 (1797378646-f906): READY FOR "push".
 - 6:53 PM CORRECTION (the lead's miss): ENG-45A's net judged from the stand-in stills; on 715891d1c the painted net reads as rope; re-compose withdrawn, told.
+- 6:57 PM ENG-SHELF ACCEPTED + archived. ENG-47A started (plan). DIRECT-43: companion hunks YES, SHELF in its merge queue. DIRECT-44 idle until ENG-44B + ENG-CHIME. Weekly limit shows 'allowed_warning' (resets 2 AM).
