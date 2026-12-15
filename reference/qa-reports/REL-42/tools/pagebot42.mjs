@@ -120,7 +120,7 @@ const cerrs = [];
 page.on('console', (m) => { if (m.type() === 'error') { cerrs.push(m.text().slice(0, 600)); if (cerrs.length < 6) console.log('CONSOLE.ERROR', m.text().slice(0, 600)); } });
 await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&layout=${layout}${process.env.PB_Q ?? ""}`, { timeout: 300000 });
 const t0 = Date.now();
-let cardText = '', cardSince = 0, cardN = 0, cardTaps = 0;
+let cardText = '', cardSince = 0, cardN = 0, cardTaps = 0, cardShown = false;
 let shot = 0, said = [], lastBub = '', bubSince = 0, taps = 0, findSince = 0, storyText = '', storySince = 0, storyTaps = 0;
 const log = [];
 while (Date.now() - t0 < 600 * 1000) {
@@ -136,7 +136,15 @@ while (Date.now() - t0 < 600 * 1000) {
   }).catch((err) => ({ err: String(err).slice(0, 120) }));
   if (st.bub && st.bub !== lastBub) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`); lastBub = st.bub; }
   { const words = (st.bub || '').replace(/^Dot/, '').replace(/^\+\d+/, '').replace(/Skip tips$/, '').replace(/Tap here when you've read it\. I'll wait!$/, '').trim();
-    if (words && words !== cardText) { cardText = words; cardSince = Date.now(); cardN++; await page.screenshot({ path: `${out}/card-${String(cardN).padStart(2, '0')}-x${st.x ?? 'na'}.png` }).catch(() => {}); }
+    if (words && words !== cardText) { cardText = words; cardSince = Date.now(); cardN++; cardShown = false; await page.screenshot({ path: `${out}/card-${String(cardN).padStart(2, '0')}-x${st.x ?? 'na'}.png` }).catch(() => {}); }
+    // (1.5 s after a new card's words are in the page, a second frame and how the card stands: the first frame catches her flying in, the
+    //  card not yet faded in; this one is the frame a player reads)
+    if (words && words === cardText && !cardShown && Date.now() - cardSince > 1500) {
+      cardShown = true;
+      const vis = await page.evaluate(() => { const b = document.querySelector('.dg-bub'); if (!b) return null; const r = b.getBoundingClientRect(); const cs = getComputedStyle(b); let o = 1; for (let e = b; e; e = e.parentElement) o *= Number(getComputedStyle(e).opacity); return { op: +o.toFixed(2), vis: cs.visibility, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), vw: innerWidth, vh: innerHeight }; }).catch(() => null);
+      said.push(`CARD SHOWN ${cardN} x${st.x ?? '?'}: ${JSON.stringify(vis)} ${words.slice(0, 60)}`);
+      await page.screenshot({ path: `${out}/card-${String(cardN).padStart(2, '0')}-x${st.x ?? 'na'}-shown.png` }).catch(() => {});
+    }
     else if (!words) cardText = '';
     const read = Math.max(4000, 1500 + 500 * words.split(/\s+/).filter(Boolean).length);
     // (PB_NOTAP_STORY=1: a story card (.dg-bub.story, the wayside line) is left on screen untapped, as a player who lets it be: the lead 12-15)
