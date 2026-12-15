@@ -94,5 +94,16 @@
    177
   ],
   "note": "keyed; the great bud OPEN at the exit: the same bud bloomed, a soft golden heart in its centre; cut at great-closed's scale so they line up (cross-fade); the shrine opens with it. Not kept: s23 (a stray petal), s37 (busy); take great-open-s11 (spec-43e)"
+ },
+ "pad": {
+  "file": [
+   300,
+   65
+  ],
+  "world": [
+   150,
+   32.5
+  ],
+  "note": "keyed; 4-3's bud PAD, take pad-s11 (spec-43p, final43p.py): stretch in x to the spot's width + 20 (140-150 world; keep y at 32.5, within +-10% of x's scale); his walk line 12 world px under its top edge (the painted top's middle); the bud-stalk's top tucks under its centre (the painted stem stub is trimmed off, 4 px fade); no bob or tilt, it only lifts; drawn over the stalk and under the bud (the bud 10 px in from the far end)"
  }
 }

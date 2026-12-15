@@ -20,3 +20,11 @@ Until those land, ENG-43A wires the six kept pieces and leaves the open bud and 
 Both cut by cut43e.py at their closed cut's scale, so closed and open line up on the pad for a cross-fade. sizes.json has both.
 All eight 4-3 pieces are now painted.
 
+
+## The bud pad (painted 12-15 2:24 PM, spec-43p; kept by the lead)
+ENG-43A-art wired all eight pieces but the pad he rides was still a code-drawn green ellipse; World 2's lily pads are not World 4's (slate
+and mist, no river life), so 4-3 gets its own. spec-43p: 6 takes (a round leaf pad; a cushion of three leaves), 1536x384, style 0.8.
+cut43p.py keys and sizes them (300 px wide = 150 world) and makes the sheet beside the kept stalk and closed bud with Pokey's box.
+KEPT pad-s11 (the slimmest, closest to the 150 x 24-30 shape the engine draws). NOT KEPT: pad-s23 and pad-s37 (deep notched lily
+pads, too tall); all three cushion takes (padb-*) painted an animal standing on the pad. final43p.py trims the painted stem stub so
+the pad never pokes a stem into the floor when it rests low. pad.webp 300x65 = 150x32.5 world; check-43p.jpg.
