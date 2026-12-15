@@ -85,7 +85,7 @@ export const X = {
   /** 3: the face the bud lifts him up, two storeys (S to U) */
   face3: 7100,
   /** 4: the mist's stand ends here (the upper floor's end); its hidden ledges [x0, x1, y]; the far floor */
-  edge4: 8700, far4: 10460,
+  edge4: 8700, far4: 10280,
   /** 5: the leaf's stand; the panel */
   leaf: [10860, 10980] as const, panel: 12060,
   /** 6: bud B's pad, its shelf's end; frond A's edge */
@@ -94,15 +94,16 @@ export const X = {
   crumble: [14760, 14920] as const, far7: 14920 + CRUMBLE_GAP,
   /** 8: the finale, the idea asked for in full (the lead's bar 12-15: 2:20 on the quickest runs): the mist's stand at the floor's end
    *  (`edge8`), its three hidden ledges, the landing with the frond's stand at its end (`land8`), the frond's far floor (`far8`), the exit */
-  edge8: 16700, land8: [17800, 18100] as const, far8: 18800,
+  edge8: 16700, land8: [17680, 18100] as const, far8: 18800,
   exit: 20700, width: 21000,
 } as const;
-/** the mist's hidden ledges [x0, x1, y]: five, 220 wide, 110 apart (the 4-32 toy's short hops: a jump he makes from memory, never a long
- *  one), with one turn up (the middle two 70 higher), the whole span 1760 (over any leaf crossing) */
-const HIDDEN: ReadonlyArray<readonly [number, number, number]> = [[8810, 9030, U], [9140, 9360, U], [9470, 9690, U - 70], [9800, 10020, U - 70], [10130, 10350, U]];
+/** the mist's hidden ledges [x0, x1, y]: five, 220 wide, 80 apart (short hops he makes from memory, never a long one; kinder than the
+ *  4-32 toy's 110, the lead's ruling 12-15 6:07 PM: the child fell in at 110), with one turn up (the middle two 50 higher), the whole span
+ *  1580 (over any leaf crossing) */
+const HIDDEN: ReadonlyArray<readonly [number, number, number]> = [[8780, 9000, U], [9080, 9300, U], [9380, 9600, U - 50], [9680, 9900, U - 50], [9980, 10200, U]];
 export const MIST_LEDGES = HIDDEN;
-/** the finale's mist ledges: three, as the first room's spacing */
-const HIDDEN8: ReadonlyArray<readonly [number, number, number]> = [[16810, 17030, U], [17140, 17360, U], [17470, 17690, U]];
+/** the finale's mist ledges: three, as the mist room's spacing (80 apart) */
+const HIDDEN8: ReadonlyArray<readonly [number, number, number]> = [[16780, 17000, U], [17080, 17300, U], [17380, 17600, U]];
 
 /** fills (s of stillness): Normal; Easy is faster (never harder in any number) */
 /** (the last top-up to the 2:00 floor, the lead's 12-15 5:58 PM: Normal +1 s, Easy +0.5 s on every spot; the length is the beats') */
