@@ -17,7 +17,12 @@ import { CHIME_POST, GUST, gustFaults, layDirect, type DirectLayout } from './di
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { HANG_DROP } from './rope.ts';
 import { inZone, zoneState, type Zone } from './zones.ts';
+import { zoneLine } from './dotTips.ts';
 import { LINES_ROW as T, STORM_ROW as S, STORM_TOY, linesToyLayout, stormToyLayout } from './direct/linesHarness.ts';
+import { setW4ArtForTest } from './w4Art.ts';
+import { W4_FRAMES } from './w4PropsData.ts';
+import { CHIME_ARM, W4Play, type W4Extras } from './w4Play.ts';
+import { LINE_FIT } from './lineArt.ts';
 
 type Setting = 'normal' | 'easy';
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -39,11 +44,88 @@ const fullFor = (z: Zone, t: number, left: number) => zoneState(z, t).phase === 
 test('a chime over the white stands on line A\'s end post, at the line\'s height, and listens to the lane', () => {
   const st = layDirect(threadFixtureLevel(STORM_TOY), stormToyLayout('normal'), 'normal') as ReturnType<typeof layDirect> & { proto: { w4?: { chimes?: Array<{ x: number; y: number; zone: number }> } } };
   const z = (st.zones ?? []).find((q) => q.kind === 'wind')!;
-  assert.deepEqual(st.proto.w4?.chimes, [{ x: S.chime, y: T.a.y, zone: st.zones!.indexOf(z) }]);
+  assert.deepEqual(st.proto.w4?.chimes, [{ x: S.chime, y: T.a.y, zone: st.zones!.indexOf(z), post: 1 }]);
   const zz = { x0: S.lane.x0, x1: S.lane.x1, baseY: T.mistTop, dir: 1 as const, period: GUST.period, warn: GUST.warn, active: GUST.active, force: GUST.force };
   assert.deepEqual(gustFaults(zz, [S.chime], st.platforms, [{ x: S.chime }]), []);
   assert.match(gustFaults(zz, [S.chime], st.platforms).join(), /on no floor .* and on no line's post/);
   assert.match(gustFaults(zz, [S.chime], st.platforms, [{ x: S.chime + CHIME_POST + 1 }]).join(), /on no line's post/);
+});
+
+// (the lead, 12-15 3:46 PM: "a chime on a post hangs from that post's top with no frame of its own (no post on a post)". RED on the
+//  base: the whole painting, its upright and brace, was drawn standing on the post)
+for (const dir of [1, -1] as const) {
+  test(`a chime on a post (the wind ${dir > 0 ? 'right' : 'left'}) hangs from that post's top, out on the side away from the line, with no upright of its own`, () => {
+    const st = layDirect(threadFixtureLevel(STORM_TOY), stormToyLayout('normal', dir), 'normal') as ReturnType<typeof layDirect> & { proto: { w4: W4Extras } };
+    const c = st.proto.w4.chimes![0];
+    const postX = dir > 0 ? S.chime : T.b.x0, side = dir > 0 ? 1 : -1;
+    assert.equal(c.x, postX, 'at the post');
+    assert.equal(c.post, side, 'its arm out away from the line');
+    const sheet = { width: 4096, height: 4096, naturalWidth: 4096, naturalHeight: 4096, complete: true } as unknown as HTMLImageElement;
+    setW4ArtForTest(sheet);
+    try {
+      const w4 = new W4Play(st.proto.w4, st.platforms, st.vines ?? []);
+      const zones = st.zones ?? [];
+      const z = zones[c.zone];
+      // (still between gusts, and swinging in a gust's warning)
+      for (const t of [0.1, ...Array.from({ length: 80 }, (_, i) => i * 0.1)]) {
+        const calls: Array<{ fn: string; args: unknown[]; m: DOMMatrix2DInit }> = [];
+        let m = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
+        const stack: Array<typeof m> = [];
+        const ctx = new Proxy({ canvas: { width: 3400, height: 1100 } } as Record<string, unknown>, {
+          get(o, k) {
+            if (k in o) return o[k as string];
+            if (k === 'save') return () => stack.push({ ...m });
+            if (k === 'restore') return () => { m = stack.pop() ?? m; };
+            if (k === 'translate') return (x: number, y: number) => { m = { ...m, e: m.e + m.a * x + m.c * y, f: m.f + m.b * x + m.d * y }; };
+            if (k === 'scale') return (x: number, y: number) => { m = { ...m, a: m.a * x, b: m.b * x, c: m.c * y, d: m.d * y }; };
+            if (k === 'rotate') return () => {};
+            if (k === 'getTransform') return () => ({ ...m });
+            return (...args: unknown[]) => { calls.push({ fn: String(k), args, m: { ...m } }); };
+          },
+          set(o, k, v) { o[k as string] = v; return true; },
+        }) as unknown as CanvasRenderingContext2D;
+        w4.drawBack(ctx, t, { x0: postX - 800, x1: postX + 800 }, zones, st.platforms);
+        const chimeDraws = calls.filter((q) => q.fn === 'drawImage' && q.args[0] === sheet).filter((q) => {
+          const sx = q.args[1] as number;
+          return (['chimesStill', 'chimesSwing'] as const).some((n) => sx >= W4_FRAMES[n].x && sx < W4_FRAMES[n].x + W4_FRAMES[n].w);
+        });
+        assert.equal(chimeDraws.length, 1, `t ${t}: the chime is drawn once`);
+        const [, sx, sy, , , dx, dy, dw] = chimeDraws[0].args as number[];
+        const n = (['chimesStill', 'chimesSwing'] as const).find((k) => sx >= W4_FRAMES[k].x && sx < W4_FRAMES[k].x + W4_FRAMES[k].w)!;
+        assert.ok(sx - W4_FRAMES[n].x >= CHIME_ARM.cutX, `t ${t}: no upright (its painting cut from ${sx - W4_FRAMES[n].x} px, the upright ends at ${CHIME_ARM.cutX})`);
+        assert.equal(sy, W4_FRAMES[n].y, `t ${t}: its bar kept`);
+        // (where it lands on the world: its cut end under the post, out on the side away from the line, its bar just under the post's top)
+        const m0 = chimeDraws[0].m;
+        const x0 = m0.e! + m0.a! * dx, x1 = m0.e! + m0.a! * (dx + dw);
+        assert.ok(Math.abs(x0 - postX) < 0.5, `t ${t}: the bar's cut end under the post (${x0} vs ${postX})`);
+        assert.equal(Math.sign(x1 - x0), side, `t ${t}: out on the side away from the line`);
+        const top = m0.f! + m0.d! * dy;
+        assert.ok(top >= c.y - LINE_FIT.cleat - 10 && top <= c.y - LINE_FIT.cleat + 4, `t ${t}: hung from the post's top (${top}; the post's top ${c.y - LINE_FIT.cleat})`);
+        if (z && zoneState(z, t).phase === 'idle') assert.equal(n, 'chimesStill', `t ${t}: still between gusts`);
+      }
+    } finally { setW4ArtForTest(null); }
+  });
+}
+
+// (the lead's words, 12-15 3:46 PM: "When the chimes ring, a gust is coming. Hold tight!" where the chime is taught; the old gust line
+//  stays where gusts have no chimes. RED on the base: the storm toy said "Gusts blow on a beat. Watch the leaves.")
+test('Dot\'s line for a gust lane: its chimes\' line where the lane has chimes, the leaves\' line where it has none', () => {
+  assert.equal(zoneLine({ kind: 'wind' }, [], () => false, true)?.text, 'When the chimes ring, a gust is coming. Hold tight!');
+  assert.equal(zoneLine({ kind: 'wind' }, [], () => false, false)?.text, 'Gusts blow on a beat. Watch the leaves.');
+  assert.equal(zoneLine({ kind: 'wind' }, [], () => false)?.text, 'Gusts blow on a beat. Watch the leaves.');
+  for (const s of SETTINGS) {
+    const said = play(stormToyLayout, s, (r) => {
+      const out: string[] = [];
+      const e = r.e as unknown as { guide: (t: string, sec: number) => void };
+      const guide = e.guide.bind(e);
+      e.guide = (t: string, sec: number) => { out.push(t); guide(t, sec); };
+      r.stand(T.ledge - 30, T.floor);
+      for (let i = 0; i < 90; i++) r.frame({});
+      return out;
+    });
+    assert.ok(said.includes('When the chimes ring, a gust is coming. Hold tight!'), `${s}: the storm toy's lane says the chimes' line (${JSON.stringify(said)})`);
+    assert.ok(!said.includes('Gusts blow on a beat. Watch the leaves.'), `${s}: not the leaves' line`);
+  }
 });
 
 for (const s of SETTINGS) {

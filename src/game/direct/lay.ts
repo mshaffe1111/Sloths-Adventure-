@@ -521,7 +521,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const horns: number[] = [];
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [];
-  const chimes: Array<{ x: number; y: number; zone: number }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
+  const chimes: Array<{ x: number; y: number; zone: number; post?: 1 | -1 }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
@@ -827,11 +827,22 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   });
   // (the gusts: each shown first by its chimes, on a floor, with a warn and a quiet spell, gustFaults)
   // (a chime with no floor under it, at a soldiers' line's end, stands on that line's post: at the line's height, CHIME_POST)
-  const posts = lineRows.flatMap((l) => [...(l.broken === 'left' ? [] : [{ x: l.x0, y: l.y }]), ...(l.broken === 'right' ? [] : [{ x: l.x1, y: l.y }])]);
+  const posts = lineRows.flatMap((l) => [...(l.broken === 'left' ? [] : [{ x: l.x0, y: l.y, side: -1 as const }]), ...(l.broken === 'right' ? [] : [{ x: l.x1, y: l.y, side: 1 as const }])]);
   for (const c of chimes) {
     if (platforms.some((p) => p.x <= c.x && p.x + p.width >= c.x && Math.abs(p.y - c.y) < 1)) continue;
     const post = posts.find((q) => Math.abs(q.x - c.x) <= CHIME_POST);
-    if (post) c.y = post.y;
+    // (it hangs from that post's top on the arm of its own painting, out on the side away from the line; no frame of its own: w4Play.ts)
+    if (post) { c.y = post.y; c.x = post.x; c.post = post.side; }
+  }
+  // (a soldiers' post over a ledge STANDS on it: the ledge's top under the post, at most LINE.post under the line; its painted mist foot
+  //  sinks under that grass line, lineArt.ts drawTautLine. A post over the white has none and keeps its mist foot)
+  for (const r of ropes) {
+    if (r.look !== 'line') continue;
+    for (const [end, x] of [['left', r.x0], ['right', r.x1]] as const) {
+      if (r.broken === end) continue;
+      const under = platforms.filter((p) => p.x <= x && p.x + p.width >= x && p.y > r.y && p.y <= r.y + LINE.post).map((p) => p.y);
+      if (under.length) r[end === 'left' ? 'stand0' : 'stand1'] = Math.min(...under);
+    }
   }
   const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms, posts).map((f) => `gust in beat '${g.beat}': ${f}`));
   if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);

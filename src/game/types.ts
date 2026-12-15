@@ -542,6 +542,10 @@ export interface Rope {
   jerk?: number;
   /** a BROKEN soldiers' line (4-4, direct/lay.ts LineRow.broken): it ends short at this end, frayed, with no post (drawing only) */
   broken?: 'left' | 'right';
+  /** a soldiers' line's post that STANDS ON GROUND (direct/lay.ts): the top of the ledge under its left / right post. Its painted foot (the
+   *  post picture's mist puff) sinks under that grass line and is clipped there (lineArt.ts drawTautLine); a post over the white keeps it */
+  stand0?: number;
+  stand1?: number;
 }
 
 export interface Collectible {

@@ -38,6 +38,11 @@ export const LINE_FIT = { cleat: 38, wheel: 48, knot: 9, frayBack: 40 } as const
  *  picture (gorgeArt.ts 'mist', w4-41/mist-band.webp, drawn 320 tall) is clear at its top and 30% cloud only 95 world px down (measured
  *  from its alpha, row by row: 5% at 72, 30% at 95, 50% at 113). 24 px left the foot in clear air on the stills (ENG-44A, 19efbf31b) */
 export const MIST_SINK = 95;
+/** A POST ON GROUND (Rope.stand0/stand1): the post picture's own painted mist puff begins `mist` of the way down it (measured: its
+ *  rows go pale blue-white from 300 of 400), and its clean shaft runs `shaft` (rows 224..296). On a ledge the post is drawn as painted
+ *  down to the puff, the clean shaft carried on under the grass line, and all of it clipped `sink` px under that line: no puff on ground
+ *  (the lead, 12-15 3:46 PM: "like a splash where there's no water") */
+export const POST_GROUND = { mist: 0.75, shaft: [0.56, 0.74], sink: 4 } as const;
 /** where a post on a line at `y` ends (world px): its painted mist foot (drawTautLine draws it from y - cleat, LINE_ART.post.h tall) */
 export const postFoot = (y: number): number => y - LINE_FIT.cleat + LINE_ART.post.h;
 
@@ -89,9 +94,30 @@ export function drawTautLine(ctx: CanvasRenderingContext2D, r: Rope, pts: ArrayL
       if (end === 'left') ctx.scale(-1, 1);
       ctx.drawImage(fray, 0, -F.h / 2, F.w, F.h);
       ctx.restore();
-    } else ctx.drawImage(post, x - P.w / 2, y - LINE_FIT.cleat, P.w, P.h);
+    } else {
+      const ground = end === 'left' ? r.stand0 : r.stand1;
+      if (ground === undefined) ctx.drawImage(post, x - P.w / 2, y - LINE_FIT.cleat, P.w, P.h);
+      else drawPostOnGround(ctx, post, x, y - LINE_FIT.cleat, ground);
+    }
   }
   return true;
+}
+
+/** a post standing on a ledge whose top is `ground`: painted down to its mist, then its clean shaft, clipped under the grass line */
+function drawPostOnGround(ctx: CanvasRenderingContext2D, post: HTMLImageElement, x: number, top: number, ground: number): void {
+  const P = LINE_ART.post, G = POST_GROUND;
+  const ih = post.naturalHeight || post.height, iw = post.naturalWidth || post.width;
+  const bottom = ground + G.sink;
+  if (bottom <= top) return;
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(x - P.w / 2, top, P.w, bottom - top);
+  ctx.clip();
+  const upper = P.h * G.mist;
+  ctx.drawImage(post, 0, 0, iw, ih * G.mist, x - P.w / 2, top, P.w, upper);
+  const s0 = ih * G.shaft[0], sh = ih * (G.shaft[1] - G.shaft[0]), wh = P.h * (G.shaft[1] - G.shaft[0]);
+  for (let yy = top + upper; yy < bottom; yy += wh) ctx.drawImage(post, 0, s0, iw, sh, x - P.w / 2, yy, P.w, wh);
+  ctx.restore();
 }
 
 /**

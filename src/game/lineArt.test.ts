@@ -15,12 +15,15 @@ import './headlessDom.ts';
 import W4 from './art/inventory/w4.json' with { type: 'json' };
 import CAST from './art/inventory/cast.json' with { type: 'json' };
 import { LINE_ART, STORM, setLineArtForTest, type LinePiece } from './lineArt.ts';
+
+/** where the post picture's painted mist puff begins, from its file (measured: its rows go pale blue-white from 312 of 400) */
+const PUFF_FROM = 312 / 400;
 import { drawRopes } from './ropeArt.ts';
 import { LINE_PIECE } from './pieces/linePiece.ts';
 import { HUNG_PIECE } from './pieces/hungPiece.ts';
 import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { BROKEN_TOY, brokenToyLayout, HUNG_ROW, HUNG_TOY, hungToyLayout, LINES_TOY, linesToyLayout } from './direct/linesHarness.ts';
+import { BROKEN_TOY, brokenToyLayout, HUNG_ROW, HUNG_TOY, hungToyLayout, LINES_ROW, LINES_TOY, linesToyLayout } from './direct/linesHarness.ts';
 import type { PieceHost } from './stagePiece.types.ts';
 
 const POKEY = 89.1;
@@ -133,4 +136,62 @@ test('on every toy a post\'s painted mist foot sinks into the mist band: the ban
       }
     }
   }
+});
+
+// (the lead, 12-15 3:46 PM: a post standing on ground showed its picture's mist puff on the grass, "like a splash where there's no water".
+//  A post on a ledge sinks its painted foot under the grass line and is clipped there; a post over the white keeps it, MIST_SINK. RED on
+//  the base: the whole post was drawn, its puff 34 px over the grass)
+test('a post standing on ground shows no painted mist puff above the grass line; a post over the white keeps its foot', () => {
+  setLineArtForTest(PICS as never);
+  try {
+    for (const s of ['normal', 'easy'] as const) {
+      const st = layDirect(threadFixtureLevel(LINES_TOY), linesToyLayout(s), s);
+      const ropes = st.ropes!.filter((r) => r.look === 'line');
+      const teach = ropes.find((r) => r.x0 === LINES_ROW.teach.x0)!;
+      assert.equal(teach.stand0, LINES_ROW.floor, `${s}: the teach line's left post stands on the ledge`);
+      assert.equal(teach.stand1, LINES_ROW.floor, `${s}: and its right post`);
+      const a = ropes.find((r) => r.x0 === LINES_ROW.a.x0)!;
+      assert.equal(a.stand0, LINES_ROW.floor, `${s}: line A's first post stands on the ledge's end`);
+      assert.equal(a.stand1, undefined, `${s}: line A's far post is over the white`);
+      // what is drawn: each picture of a post, its source rows and where they land, under the clip in force
+      const draws: Array<{ sy: number; sh: number; dy: number; dh: number; dx: number; clipBottom: number }> = [];
+      let clip = Infinity, rect = Infinity;
+      const stack: number[] = [];
+      const ctx = new Proxy({ canvas: { width: 3400, height: 1100 } } as Record<string, unknown>, {
+        get(t, k) {
+          if (k in t) return t[k as string];
+          if (k === 'save') return () => stack.push(clip);
+          if (k === 'restore') return () => { clip = stack.pop() ?? Infinity; };
+          if (k === 'rect') return (_x: number, y: number, _w: number, h: number) => { rect = y + h; };
+          if (k === 'clip') return () => { clip = Math.min(clip, rect); };
+          if (k === 'getTransform') return () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 });
+          if (k === 'drawImage') return (im: { name?: string }, ...a: number[]) => {
+            if (im?.name !== 'post') return;
+            const H = LINE_ART.post.h * 2;
+            const [sy, sh, dx, dy, dh] = a.length === 4 ? [0, H, a[0], a[1], a[3]] : [a[1], a[3], a[4], a[5], a[7]];
+            draws.push({ sy, sh, dy, dh, dx, clipBottom: clip });
+          };
+          return () => {};
+        },
+        set(t, k, v) { t[k as string] = v; return true; },
+      }) as unknown as CanvasRenderingContext2D;
+      drawRopes(ctx, st.ropes!, 0, {});
+      const H = LINE_ART.post.h * 2, puff = H * PUFF_FROM;
+      for (const r of ropes) for (const [x, ground] of [[r.x0, r.stand0], [r.x1, r.stand1]] as const) {
+        if (r.broken === (x === r.x0 ? 'left' : 'right')) continue;
+        const here = draws.filter((d) => Math.abs(d.dx + LINE_ART.post.w / 2 - x) < 1);
+        assert.ok(here.length, `${s}: the post at ${x} is drawn`);
+        // (the highest row of the puff each draw puts on the screen, and the lowest row the clip lets show)
+        const puffTop = Math.min(...here.filter((d) => d.sy + d.sh > puff).map((d) => d.dy + ((Math.max(puff, d.sy) - d.sy) / d.sh) * d.dh));
+        const shown = Math.min(...here.map((d) => d.clipBottom));
+        if (ground !== undefined) {
+          assert.ok(!(puffTop < Math.min(shown, ground)), `${s}: the post on ground at ${x}: no puff over the grass line ${ground} (its puff from ${puffTop.toFixed(1)}, shown to ${shown})`);
+          assert.ok(shown <= ground + 8, `${s}: the post at ${x} is clipped just under the grass line (${shown} vs ${ground})`);
+          assert.ok(Math.max(...here.map((d) => d.dy + d.dh)) >= ground, `${s}: the post at ${x} reaches the grass line (no gap under it)`);
+        } else {
+          assert.ok(puffTop < Infinity && shown === Infinity, `${s}: the post over the white at ${x} keeps its painted mist foot, unclipped`);
+        }
+      }
+    }
+  } finally { setLineArtForTest(null); }
 });
