@@ -1,5 +1,2 @@
-# ENG-44A page bot (tools/pagebot44.mjs: DIRECT-39's pagebot, the first-timer bot playing the REAL page, vite dev, fresh save; the toy opened by its fixture word) on the toys WITH THE PAINTINGS, head 87216ca45, clean worktree, Tue Dec 15 14:35:28 EST 2026
+# ENG-44A page bot (tools/pagebot44.mjs: DIRECT-39's pagebot, the first-timer bot playing the REAL page, vite dev, fresh save; the toy opened by its fixture word) on the toys WITH THE PAINTINGS, head 45394bc13, clean worktree, Tue Dec 15 14:57:48 EST 2026
 ## 4-70 adult normal upright
-{"stage":"4-70","bot":"adult","setting":"normal","orient":"upright","wall":25,"end":"shrine","g":17.4,"x":3164,"exitX":3200,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":
-EXIT 4-70 adult normal upright 0
-## 4-70 kid easy sideways
