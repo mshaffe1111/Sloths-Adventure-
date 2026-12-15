@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:08 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 12:11 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -8,6 +8,9 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 - 3-9 HOLDS FOR THE PUP (Matt 12-14 10:14 PM: "we need to highlight or something the food ... I literally could not find it. It took me
   10 minutes"). Asked A) hold until the baby is easy to find (the lead's pick, what is happening) / B) push now; NO ANSWER yet, so A goes
   ahead. Every message to Matt ends with that question in its own paragraph until he answers. He has NOT said "push" or "paint".
+- USE THE WEEK (Matt 12-15 12:10 AM: "So tomorrow we'll have 30% left, and I don't like to waste tokens, so we'll be able to go a lot
+  more out so that I use the rest of my weekly tokens before it resets."): tomorrow four lanes full from the start, every lane refilled the
+  moment it frees (the four-lane cap stays: RULES rule 8), work picked so nothing is done twice. Ask him for "paint" when he is on.
 - STOP AT 12:45 AM (Matt 12-15 12:07 AM: "So let's call it a night at 12:45."): every lane stops at 12:45 AM, pushes its logs,
   writes STOPPED 12:45 AM with the first step to resume, deletes its check-ins and ends. Nothing runs overnight but CI on GitHub. It
   replaces the night part of 'push harder'. Matt restarts the day (12-14 he did at 1:34 PM: "Go ahead and begin").
@@ -44,6 +47,10 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 3. 4-2 (First Glide): DIRECT-42 holds for ENG-WIND job 2 (the bots' leaf press) and ENG-CAM39 job 17 (the resting camera at a gap); then
    its checks once, then REL-42 (must re-prove the live 4-3 and 4-6). Release later today.
 4. On "paint": spec-43a (24 items incl. the knotted ribbon) + World 4's thin shelf art + the soil seam art (every world). Not before.
+5. THE DAY'S LANES (Matt 12:10 AM, use the week): (1) REL-1213 -> 3-9 push; then REL-42. (2) REL-41 -> 4-1's set, push after 0.10.11.
+   (3) ENG-WIND job 2 -> accepted -> DIRECT-42 merges jobs 2 + 17, checks once -> REL-42. (4) ENG-CAM39 job 17 -> accepted -> the
+   boulder wall check (fix before 4-3; the two todos become tests) -> sideways room above. Refills, in order: ENG-ROUTE (plan, xhigh),
+   ENG-BAT 5+6, 4-6's pacing, the carried engine items (Next 3); on "paint": the art round, then 4-3's level (DIRECT-43).
 
 ## Lanes (at most 4 working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 - REL-1213 session_01FhBbYKGMhEiSFyTNh8tAy5 (release, xhigh): freeze 3 d0d425734, full set; its own counts trigger every 30 min.
@@ -126,3 +133,5 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 - 12:08 AM REL-1213 (REPORTED): clipcheck PASS (83 known); sayspage 3-9 CANNOT RUN (no closing giant, as freeze 2); registrycheck PASS; lock vs
   main 101/102 (only 3-9), vs freeze 2 102/102 identical; test link build + smoke done; left: job 16's page measures + 4 page plays
   (~12:30), then REPORT/PR-BODY. CI 14/14 green so far. Its check-in trigger deleted.
+- 12:11 AM MATT 12:10 AM: "So tomorrow we'll have 30% left, and I don't like to waste tokens, so we'll be able to go a lot more out so that I
+  use the rest of my weekly tokens before it resets." Recorded as a standing ruling; the day's lanes written in Today item 5.
