@@ -54,7 +54,7 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): job 18 rescueWait's fixture (t-eng-rw41 from 7b9eff36f, 45 min), then job 19
   the boulder wall check (t-eng-wall43 from 8a21a3b3f, plan first, 2 h).
 - ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 2's traces (4-2's 4 rescues, 4-7 and 8-6, hopJudged) -> the lead rules -> commit.
-- ENG-ROUTE (engine, xhigh, NEW): the plan only, t-eng-route2 from 0597afad6, 1 h 30.
+- ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh, NEW 9:47 AM): the plan only, t-eng-route2 from 0597afad6, 1 h 30, hard stop 12:17 PM.
 - HOLDING: DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2) until job 2 is accepted; then it merges 17 + 2 and runs its checks once.
 - Idle, done: REL-1213 (3-9; archive after the deploy), ENG-43A (art waits: ENG-43A-art --base 2640f6e8c), DIRECT-41, ENG-W4, ENG-FALL2,
   ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39A/B/C, ENG-41A.
