@@ -62,3 +62,12 @@ Toy rows, every tier, seeds 1-2, rescues:
   - touched: 59 files, 3 chunks on wbase (same list as t-eng-accept's touched.ts).
   - lock record at 59994ee60 after the base rows; then the check at 9ae9d8889.
 - Logs end up on t-eng-bot43b (copied there after the runs) for accept.ts.
+
+## 4:04 PM ET: step 4 caught a regression in 9ae9d8889; the gate
+
+- Step 4 rows (67 stages, every tier, seed 1): base 59994ee60 against 9ae9d8889 gave 109 of 594 rows worse and 49 better. Worst: 4-6, 8-4, 9-1. stillRow.test middle N red.
+- Cause: the route draws a bud's lift or a step as a slant over the floor he walks, so the "no route point on his wood at his height" test fired while he was ON the way.
+- Fix (wbase, uncommitted, job8/fix-gate.diff): also require prog.off(p) > OFF_REANCHOR (120).
+  - Toys: shade 0, crumble 0; the still toy identical to base; stillRow.test 15/15.
+  - Re-running the rows (gates/rows-head2-gate.txt) and 4-3 (step3d).
+- 9ae9d8889 must NOT be cherry-picked alone; the lead has been told.
