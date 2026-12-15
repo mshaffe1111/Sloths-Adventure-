@@ -56,6 +56,10 @@ export const SHELF_MAX = 1400;
 /** a door's far side under its near side (px: 4-85's step; the bots read a far side up to 200 lower), a spray door's far side OVER it */
 export const STEP = 60;
 export const SPRAY_UP = 160;
+/** the way back's spray door lifts him this far: 160, as the top's. Its far shelf stands 460 over the low road (out of a sideways view): at
+ *  100 its basin (which must stay WAY.min over the low road) was only 160 under the far shelf, a hop out of it skipped the spray. The
+ *  lead's call, sent 12-15 */
+export const BACK_SPRAY_UP = 160;
 /** gap A: the far shelf this far under the fence's top (a double jump reaches 377 px there, physics.ts reachJump; a step off the fence's
  *  edge with the leaf open sinks about 0.45 px a px, the bots' flown glides: so 400 is past any jump and inside the step-off glide) */
 export const FENCE_DROP = 190;
@@ -154,7 +158,7 @@ export function hollows42(s: Setting): Array<{ x0: number; x1: number; near: num
 
 /** a door as laid: its kind, its edges (x0 < x1), the near and far floors (near: the side he comes from), the way he crosses it */
 export interface LaidDoor { kind: DoorKind; x0: number; x1: number; near: number; far: number; dir: 1 | -1; past?: number; basin?: number }
-const farOf = (kind: DoorKind, near: number) => (kind === 'spray' ? near - SPRAY_UP : kind === 'fence' ? near - X.fence.h + FENCE_DROP : near + STEP);
+const farOf = (kind: DoorKind, near: number, back = false) => (kind === 'spray' ? near - (back ? BACK_SPRAY_UP : SPRAY_UP) : kind === 'fence' ? near - X.fence.h + FENCE_DROP : near + STEP);
 /** the low road's walks (not the hollows' floors), as laid on Normal (Easy's hollows only end a little sooner) */
 function lowWalks(): Array<{ x0: number; x1: number; y: number }> {
   const H = hollows42('normal');
@@ -172,19 +176,22 @@ export function backPlan(s: Setting): { doors: LaidDoor[]; shelves: Floor[]; h0:
   const spanOf = (i: number) => [i + 1 < X.back.length ? X.back[i + 1].x0 + X.back[i + 1].w : X.column[1], X.back[i].x0] as const;
   const lowOf = (i: number) => lowUnder(...spanOf(i));
   // (a door's drop, near to far: the shelf before it stands high enough that its far side is still WAY.min over the low road)
-  const drop = (k: DoorKind) => farOf(k, 0);
+  const drop = (k: DoorKind) => farOf(k, 0, true);
   const h0 = Math.min(lowUnder(X.back[0].x0 + X.back[0].w, X.rock) - WAY.over, lowOf(0) - WAY.min - drop('fence'));
   const doors: LaidDoor[] = [], shelves: Floor[] = [];
   let near = h0;
   X.back.forEach((d, i) => {
     const e = s === 'easy' ? EASY[d.kind === 'plain' ? 'backPlain' : d.kind] : 0;
-    const far = farOf(d.kind, near);
+    const far = farOf(d.kind, near, true);
     doors.push({ kind: d.kind, x0: d.x0 + e, x1: d.x0 + d.w, near, far, dir: -1, ...(d.kind === 'spray' ? { basin: BASIN.backDeep } : {}) });
     const [xw, xe0] = spanOf(i), xe = xe0 + e;
     const low = lowOf(i);
     const next = X.back[i + 1];
     // (its west half: WAY.over over the low road, never under WAY.min, and high enough for the next door's drop to land WAY.min over it)
-    const cap = Math.min(low - WAY.min, next ? lowOf(i + 1) - WAY.min - drop(next.kind) : Infinity);
+    // (a spray door's basin hangs BASIN.backDeep under its near side and BASIN_PAST on under its far shelf: thin shelves are jumped up
+    //  through, so the basin too stays WAY.min over the low road under all of it, or a jump from the low road rides the spray up: r10)
+    const basinCap = next?.kind === 'spray' ? lowUnder(next.x0 - BASIN_PAST, next.x0 + next.w) - WAY.min - BASIN.backDeep : Infinity;
+    const cap = Math.min(low - WAY.min, next ? lowOf(i + 1) - WAY.min - drop(next.kind) : Infinity, basinCap);
     const west = Math.min(Math.max(far - WAY.step, Math.min(far + WAY.step, low - WAY.over)), cap);
     if (Math.abs(west - far) < 1) shelves.push(shelf(xw, xe, far));
     else {

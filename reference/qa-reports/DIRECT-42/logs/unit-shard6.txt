@@ -1354,3 +1354,11 @@ ok 225 - THE HURT LINE IS AT THE BED (ENG-THORN box 5): on the real engine a sto
   duration_ms: 64379.081454
   type: 'test'
   ...
+# BUILT normal 1 w3-31-sig-curtain-drop: 441-642 y5102 | 650-905 y5384; drops 282
+# BUILT normal 1 w3-31-sig-pool-drop: 742-951 y5731 | 518-731 y5932 | 174-508 y6175; drops 201, 243
+# BUILT easy 1 w3-31-sig-curtain-drop: 1023-1224 y5383 | 712-1015 y5665; drops 282
+# BUILT easy 1 w3-31-sig-pool-drop: 24-233 y6012 | 244-505 y6213 | 515-897 y6456; drops 201, 243
+# BUILT normal 2 w3-31-sig-pool-drop: 737-947 y5813 | 513-725 y6032 | 174-500 y6274; drops 219, 242
+# BUILT normal 2 w3-31-sig-curtain-drop: 848-1050 y7274 | 583-840 y7561; drops 287
+# BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
+# BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287

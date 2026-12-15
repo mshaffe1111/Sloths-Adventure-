@@ -17,7 +17,7 @@ import { STAGE_PANELS } from './storyStage.ts';
 import { typedSecs, PANEL } from './stagePanel.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, featherFaults, sprayFaults, showFaults, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { CATCH, EASY, FENCE_DROP, HOLLOW, LEVEL_42, LINES_42, LINE_IDS_42, PANEL_IDS_42, SHELF_MAX, SPRAY_UP, STEP, WAY, X, Y, back42, backPlan, lowUnder, hollows42, softUnder, top42, type LaidDoor } from './direct/level42.ts';
+import { CATCH, EASY, FENCE_DROP, HOLLOW, LEVEL_42, LINES_42, LINE_IDS_42, PANEL_IDS_42, SHELF_MAX, SPRAY_UP, BACK_SPRAY_UP, STEP, WAY, X, Y, back42, backPlan, lowUnder, hollows42, softUnder, top42, type LaidDoor } from './direct/level42.ts';
 import { LEAF_TEACH } from './direct/leafHarness.ts';
 import { validateStage } from './levelCheck.ts';
 import { pickupCheck } from './petalPass.ts';
@@ -147,7 +147,7 @@ test('each door by its kind: past any jump without the leaf; a plain door STEP d
       const w = d.x1 - d.x0, dy = d.far - d.near;
       const at = `${s}: the ${d.kind} door at ${d.x0} (${w} px)`;
       if (d.kind === 'spray') {
-        assert.equal(dy, -SPRAY_UP, at);
+        assert.equal(dy, d.dir < 0 ? -BACK_SPRAY_UP : -SPRAY_UP, at);
         continue;
       }
       if (d.kind === 'fence') {
@@ -182,11 +182,13 @@ test('a miss is soft: the low road under the way back (and no climb up from it b
     // (the way back in view from the low road, out of his reach from it: each shelf WAY.min..WAY.over+WAY.step over the walk under it)
     for (const q of backPlan(s).shelves) {
       const over = lowUnder(q.x0, q.x1) - q.y;
-      assert.ok(over >= WAY.min && over <= WAY.over + WAY.step, `${s}: the way back's shelf at ${q.x0}..${q.x1} is ${over} px over the low road`);
+      // (the one exception, named: the far shelf of the way back's spray door, lifted BACK_SPRAY_UP over a basin that stays WAY.min over the low road)
+      const afterSpray = back42(s).some((d) => d.kind === 'spray' && Math.abs(q.x1 - d.x0) < 1 && Math.abs(q.y - d.far) < 1);
+      assert.ok(over >= WAY.min && over <= WAY.over + (afterSpray ? BACK_SPRAY_UP : WAY.step), `${s}: the way back's shelf at ${q.x0}..${q.x1} is ${over} px over the low road`);
     }
     // (no low gust lane's box reaches a shelf over it)
     for (const g of all(s, 'gusts').filter((q) => q.floor >= Y.low)) for (const q of backPlan(s).shelves.filter((r) => r.x0 < g.x1 && r.x1 > g.x0)) assert.ok(g.floor - (g.up ?? 560) > q.y, `${s}: the low lane at ${g.x0} reaches the shelf at ${q.x0}`);
-    const up = st.vines.filter((v) => v.bottomY >= Y.low && v.topY < Y.low - 300);
+    const up = st.vines.filter((v) => v.bottomY >= Y.low && v.topY < Y.low);
     assert.deepEqual(up.map((v) => v.x), [X.vine], `${s}: the only climb from the low road up is at the rock`);
     for (const d of [...top42(s), ...back42(s).filter((q) => q.kind === 'spray')]) {
       const soft = softUnder(d);

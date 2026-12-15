@@ -1,0 +1,15 @@
+# castBots 4-2 seeds 1-10 on 0a05836c0 (tree clean: 0 changed src files), started 11:56 PM
+castBots 4-2, seeds 1-10; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 10/10; under the floor 1; time median 174.4 s (min 113.3); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 10/10; under the floor 0; time median 154 s (min 146.1); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 10/10; under the floor 0; time median 144.2 s (min 143.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 10/10; under the floor 0; time median 145 s (min 143.6); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 10/10; under the floor 0; time median 393 s (min 241.9); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 9/10; under the floor 0; time median 270.4 s (min 178); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 10)
+middle normal PASS 9/10; under the floor 0; time median 193 s (min 135.3); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 5)
+middle easy   PASS 10/10; under the floor 0; time median 132.1 s (min 124); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 9/10; under the floor 2; time median 169.1 s (min 115.3); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 3)
+# EXIT 0 11:56 PM
