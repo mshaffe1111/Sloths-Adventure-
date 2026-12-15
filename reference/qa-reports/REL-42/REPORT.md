@@ -11,16 +11,23 @@ its story card untapped): the gust line AND the warm line on the card in every p
 built page to the shrine and, on Matt's word "push", opens the PR `release-0.10.13` -> `main` with `PR-BODY.md` (not a draft). A first
 freeze 3 (`98536d360`, warm only) was committed and never pushed: set aside by the lead's ruling (warm and gust together).
 
-**FROZEN HEAD (freeze 2): `6f4d441e9e0bf1f0058bc5964bce5ac08dd597df`** on `release-0.10.13`, pushed 4:31:33 PM ET 12-15 (from `date`), no [skip ci].
-Its candidate run: **49652434550, "completed success", 31 of 31 jobs (head_sha 6f4d441e9, CHECKED via the runs API)**. Freeze 1 `6341276d14190c68eb352b2d1ab0b46e0d6e983b` (pushed 3:22:15 PM after main's publish 49619867974
-completed success at 3:22:07 PM): candidate run **49638616680**, "completed failure", 30 of 31 jobs success = one red, rolled (5), fixed at its root in freeze 2 (below).
-`git diff --stat 6341276d1 6f4d441e9 -- . ':!reference'` = `tools/difficulty/coveragecheck.test.ts` ONLY; the lead's ruling: everything run on
-freeze 1 stands for freeze 2 except what reads that file (the rolled short units and the coveragecheck gate were re-run on freeze 2).
-Every commit after freeze 2 is report-only, [skip ci].
+**FROZEN HEAD (freeze 3): `c696fb36112b285c3f9e3e78298158fabbb5361f`** on `release-0.10.13` = `git merge --no-ff 0e53142d6` by hash (DIRECT-42's
+warm + gust fix; the lead's pick (1), reports and all), pushed 5:46:44 PM ET 12-15 (from `date`), no [skip ci]. Its candidate run: **49666795489,
+@@F3CI@@**. `git diff --stat 6f4d441e9 c696fb361 -- . ':!reference'` = src/game/direct/level42.ts, src/game/dotLinesData.ts,
+src/game/directLevel42.test.ts ONLY (== 0e53142d6 outside reference). The lead's ruling: everything run on freeze 2 stands for freeze 3
+except what reads those files (re-run on freeze 3: tsc, the tests naming '4-2' + dotLines/playerText/dotTips/w4Runtime, the rolled short
+units, the four page plays).
+**Freeze 2 `6f4d441e9e0bf1f0058bc5964bce5ac08dd597df`** (pushed 4:31:33 PM): candidate 49652434550, "completed success", 31 of 31 jobs
+(head_sha 6f4d441e9, CHECKED via the runs API). **Freeze 1 `6341276d14190c68eb352b2d1ab0b46e0d6e983b`** (pushed 3:22:15 PM after main's publish
+49619867974 completed success at 3:22:07 PM): candidate 49638616680, "completed failure", 30 of 31 jobs = one red, rolled (5), fixed in freeze 2
+(`git diff --stat 6341276d1 6f4d441e9 -- . ':!reference'` = tools/difficulty/coveragecheck.test.ts ONLY). A first freeze 3 (`98536d360`, warm
+only) was committed and never pushed (the lead: warm and gust together). Every commit after freeze 3 is report-only, [skip ci].
 
 **Clock** (all from `date`): start 1:55 PM 12-15; M1 2:00 PM (sent 2:01); the lead's GO 2:05 (accepted M1); step 2 sent 2:37; castBots 2:38-2:52;
 the lead's rulings (4-3/4-6 intended, 4-6 ships, the entry approved) reached me 3:07 PM; held for main's publish 3:10-3:22; freeze 1
-pushed 3:22; the freeze batch 3:22-4:12; the red found 3:59, sent 4:00; the lead's ruling A reached me 4:03; freeze 2 committed 4:12.
+pushed 3:22; the freeze batch 3:22-4:12; the red found 3:59, sent 4:00; the lead's ruling A reached me 4:03; freeze 2 committed 4:12,
+pushed 4:31 (after 49638616680 ended); the warm line found 4:34, ruled 4:52; the gust STOP 5:31, ruled 5:37 (warm + gust together; my hard
+stop moved to 8:45 PM); freeze 3 merged 5:43, pushed 5:46; its plays 5:51-6:03 and again (shown frames) from 6:05.
 
 ## Freeze 1's red (CI 49638616680 rolled (5); the same file locally in the rolled job's short units on 6341276d1)
 | Where | The line | Cause (CHECKED) | Fix (the lead's ruling A) | On freeze 2 |
@@ -50,6 +57,10 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
   (frondHarness, lay, registry, threadFixtureStage, climbTime, stageTime, stageTimeLaid.test, w4Runtime.test). The lead accepted it (2:05 PM).
 - **FREEZE 1** `6341276d1`: package.json 0.10.13 and What's New (the lead's words, approved 3:07 PM by `date`).
 - **FREEZE 2** `6f4d441e9`: the coveragecheck test by property (above).
+- **FREEZE 3** `c696fb361`: `git merge --no-ff 0e53142d6` (DIRECT-42, t-direct-42-warm, on freeze 2): the warm row laid `teach: true`
+  (9c211a6da) and a new row hint.4-2.gust in the lead's words "Hear the chimes? A gust is coming. Ride it!" laid `teach: true` on the low road
+  from x 5500 to the first chime (beforeX 5950), both pinned in directLevel42.test.ts (plant-checked by DIRECT-42); its report commits (58
+  files, 5,115,720 B under reference/qa-reports/DIRECT-42/, none over 1 MiB) come along (the lead's pick).
 
 ## The check table (on freeze 2 unless named; every log's first line names its head)
 | Check | Counts line | Result |
