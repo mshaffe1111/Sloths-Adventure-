@@ -333,7 +333,9 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     const along = (q: { x: number; y: number }) => (climb ? -q.y : descent ? q.y : q.x);
     // where he is when he comes to the piece (a climb's hint shows as he steps up onto its ledge)
     const before = (q: { x: number; y: number }) => (climb || descent ? q : { x: q.x - 40, y: q.y });
-    const fires = (h: (typeof hints)[number], q: { x: number; y: number }) => q.x >= h.x && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY);
+    // (a hint with a height band (StageHint.band, engine.ts: his feet inside it; a direct level's banded line, 4-1's teach line) fires only there)
+    const inBand = (h: (typeof hints)[number], y: number) => h.band === undefined || (y >= h.band[0] && y <= h.band[1]);
+    const fires = (h: (typeof hints)[number], q: { x: number; y: number }) => q.x >= h.x && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY) && inBand(h, q.y);
     for (const piece of PIECES) {
       const all = piece.at(w4, st);
       if (!all.length) continue;
@@ -344,7 +346,7 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     // each hint shows when he stands where it is meant to show (on a ledge in its trigger area), once
     for (const h of hints) {
       const spot = sim.platforms
-        .filter((q) => !q.broken && q.x + q.width > h.x + 4 && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY))
+        .filter((q) => !q.broken && q.x + q.width > h.x + 4 && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY) && inBand(h, q.y))
         .sort((a, b) => Math.abs(a.y - st.spawnY) - Math.abs(b.y - st.spawnY))[0];
       assert.ok(spot, `${id}: nowhere to stand where "${h.text}" shows`);
       // (only this one is due: when several come due in one frame the game says just the furthest, engine.ts, so each is checked alone)
