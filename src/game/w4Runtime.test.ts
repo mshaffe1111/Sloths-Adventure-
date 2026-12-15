@@ -3,7 +3,10 @@
  * w4Kit, capuchin, eaglet, w4Nests, w4Play), and these check the running game does it, on the stages themselves (layout roll 1).
  * Also: Dot's hints show up before each new thing is met, and the flags keep him where they should.
  */
-import { RealPlay, DT } from './realPlay.ts';
+import { RealPlay, DT, withFixtureConfig } from './realPlay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rockAt } from './rockfall.ts';
@@ -32,6 +35,21 @@ function w4With(what: string, has: (sim: RealPlay, w4: W4) => boolean): RealPlay
     if (w4 && has(sim, w4)) return sim;
   }
   throw new Error(`no World 4 stage has ${what}`);
+}
+/**
+ * THE FALLS TOY (4-35, direct/fallsHarness.ts, ENG-43A-toys 5008aae64): the old 4-3's plugged fall with its pool, its plain pouring fall,
+ * its surge and its thief, which no World 4 stage lays any more (the lead's ruling 12-15: the engine line's toy rows prove them). Built as
+ * the game builds it (the registry with its own falls pieces) inside the fixture config, as fallsToy.test.ts does; `fallsToy` checks the
+ * piece is there, so a test never passes on nothing
+ */
+const onFallsToy = (f: () => void) => {
+  DIRECT_LEVELS[FALLS_TOY] = { id: FALLS_TOY, layouts: [{ normal: fallsToyLayout('normal'), easy: fallsToyLayout('easy') }], w4: fallsToyW4 };
+  try { withFixtureConfig(threadFixtureLevel(FALLS_TOY), f); } finally { delete DIRECT_LEVELS[FALLS_TOY]; }
+};
+function fallsToy(what: string, has: (w4: W4) => boolean): RealPlay {
+  const sim = new RealPlay(FALLS_TOY, 1);
+  assert.ok(sim.w4?.w4 && has(sim.w4.w4), `the falls toy ${FALLS_TOY} has ${what}`);
+  return sim;
 }
 type Fall = { id: number; veil?: boolean; surge?: unknown; plug?: { platformId: number; atX: number } };
 /** the platform whose top is at y under x */
@@ -85,9 +103,9 @@ test('the frond (4-1): standing still on its spot unrolls the bridge; leaving ha
   assert.equal(sim.standingOn, bridge.id);
 });
 
-test('a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks', () => {
+test('a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks', () => onFallsToy(() => {
   const fedByPlug = (w4: W4) => (w4.pools ?? []).find((p: { fedBy: number }) => (w4.falls ?? []).some((f: Fall) => f.id === p.fedBy && f.plug));
-  const sim = w4With('a pool fed by a plugged fall', (_, w4) => !!fedByPlug(w4));
+  const sim = fallsToy('a pool fed by a plugged fall', (w4) => !!fedByPlug(w4));
   const w4 = w4Of(sim);
   const pool = fedByPlug(w4);
   const fi = w4.falls.findIndex((w: { id: number }) => w.id === pool.fedBy);
@@ -104,10 +122,10 @@ test('a plugged fall: sliding the boulder into its channel dries the fall, and i
   assert.ok(sim.w4!.flow[fi] <= FALLS.trickle, `the fall dried (${sim.w4!.flow[fi]})`);
   sim.wait(FALLS.drain + 0.2);
   assert.ok(Math.abs(log.y - pool.emptyY) < 1, `the log sank (${log.y})`);
-});
+}));
 
-test('pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens', () => {
-  const sim = w4With('a plain pouring fall', (_, w4) => (w4.falls ?? []).some((w: Fall) => !w.veil && !w.surge));
+test('pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens', () => onFallsToy(() => {
+  const sim = fallsToy('a plain pouring fall', (w4) => (w4.falls ?? []).some((w: Fall) => !w.veil && !w.surge));
   const w4 = w4Of(sim);
   const fi = w4.falls.findIndex((w: { veil?: boolean; surge?: unknown }) => !w.veil && !w.surge);
   const w = w4.falls[fi];
@@ -131,10 +149,10 @@ test('pouring water: it pushes him down in the air and folds the leaf; out of it
   const outside = fallFor(w.x - 160);
   assert.ok(inside.vy > outside.vy + FALLS.push * DT * 0.9, `pushed down: ${Math.round(inside.vy)} against ${Math.round(outside.vy)}`);
   assert.ok(!inside.leaf && outside.leaf, 'the leaf folds in the water and opens out of it');
-});
+}));
 
-test('a surging fall pours and goes quiet on its own beat, in the running game', () => {
-  const sim = w4With('a surging fall with no plug', (_, w4) => (w4.falls ?? []).some((w: Fall) => w.surge && !w.plug));
+test('a surging fall pours and goes quiet on its own beat, in the running game', () => onFallsToy(() => {
+  const sim = fallsToy('a surging fall with no plug', (w4) => (w4.falls ?? []).some((w: Fall) => w.surge && !w.plug));
   const w4 = w4Of(sim);
   const fi = w4.falls.findIndex((w: { surge?: unknown; plug?: unknown }) => w.surge && !w.plug);
   const w = w4.falls[fi];
@@ -146,7 +164,7 @@ test('a surging fall pours and goes quiet on its own beat, in the running game',
     else pour++;
   }
   assert.ok(quiet > 30 && pour > 30, `both: quiet ${quiet}, pouring ${pour} frames`);
-});
+}));
 
 test('Dot\'s knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
   const sim = new RealPlay('4-4', 1);
@@ -166,8 +184,8 @@ test('Dot\'s knot (4-4): standing still under it, she flies up and picks it, and
   assert.ok(sim.said.some((s) => /tied up|knot/i.test(s.text)), 'Dot says so');
 });
 
-test('the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his', () => {
-  const sim = w4With('a thief', (_, w4) => (w4.monkeys ?? []).some((m: { job: string }) => m.job === 'thief'));
+test('the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his', () => onFallsToy(() => {
+  const sim = fallsToy('a thief', (w4) => (w4.monkeys ?? []).some((m: { job: string }) => m.job === 'thief'));
   const w4 = w4Of(sim);
   const i = w4.monkeys.findIndex((m: { job: string }) => m.job === 'thief');
   const m = w4.monkeys[i];
@@ -189,7 +207,7 @@ test('the thief: it takes the petal when he comes near, drops it when he catches
   // (it drops the petal right at him, so he has it at once)
   assert.ok(!s().carrying && s().mode === 'dropped', 'caught: it dropped the petal');
   assert.ok(petal.collected && sim.p.fruitsCollected === before + 1, 'and the petal is his');
-});
+}));
 
 test('a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing', () => {
   const look = (hide: boolean) => {
