@@ -1,12 +1,15 @@
 # REL-42: the 0.10.13 candidate (4-2 "First Glide", World 4's second level on the new maker)
 
-**NEXT STEP (REL-42, then the lead), as of 5:24 PM ET:** FREEZE 2 `6f4d441e9` is GREEN on GitHub (candidate 49652434550, 31 of 31 jobs) and
-every local check below is run on it (or on freeze 1, which differs from it only in one tools test). ONE item is open by the lead's ruling (b):
-4-2's warm-air line must reach Dot's card. DIRECT-42 fixes the level data (`teach: true` on the warm row; and traces why Easy missed it);
-REL-42 merges that head by hash = FREEZE 3, pushes it without [skip ci] (nothing is running on the branch now), and runs on it: the rolled
-short units, directLevel42, w4Runtime, dotLines, playerText, dotTips, and the four page plays on `reference/qa-reports/REL-42/tools/pagebot42.mjs` (every card tapped
-after its read time; the page's own matchMedia): the warm line must show on the card in each Normal play (its x and frame named). Then the
-lead plays the built page to the shrine and, on Matt's word "push", opens the PR `release-0.10.13` -> `main` with `PR-BODY.md` (not a draft).
+**NEXT STEP (REL-42, then the lead), as of 5:38 PM ET:** FREEZE 2 `6f4d441e9` is GREEN on GitHub (candidate 49652434550, 31 of 31 jobs) and
+every local check below is run on it (or on freeze 1, which differs from it only in one tools test). OPEN by the lead's rulings: 4-2's
+first gust and its warm air must each be TAUGHT on Dot's card on Tips (Normal's default). DIRECT-42 lays both as teach rows (the warm row
+`teach: true`; a gust row in the lead's words "Hear the chimes? A gust is coming. Ride it!" before the first chime) and sends its code
+head; REL-42 merges it by hash = FREEZE 3 (diff vs freeze 2 outside reference: level42.ts, dotLinesData.ts, directLevel42.test.ts only),
+runs tsc, the tests naming '4-2' + dotLines + playerText + dotTips + w4Runtime, pushes it without [skip ci], then the rolled short units
+and the four page plays on `reference/qa-reports/REL-42/tools/pagebot42.mjs` (cards tapped after their read time; kid Easy upright leaves
+its story card untapped): the gust line AND the warm line on the card in every play, each with its x and frame. Then the lead plays the
+built page to the shrine and, on Matt's word "push", opens the PR `release-0.10.13` -> `main` with `PR-BODY.md` (not a draft). A first
+freeze 3 (`98536d360`, warm only) was committed and never pushed: set aside by the lead's ruling (warm and gust together).
 
 **FROZEN HEAD (freeze 2): `6f4d441e9e0bf1f0058bc5964bce5ac08dd597df`** on `release-0.10.13`, pushed 4:31:33 PM ET 12-15 (from `date`), no [skip ci].
 Its candidate run: **49652434550, "completed success", 31 of 31 jobs (head_sha 6f4d441e9, CHECKED via the runs API)**. Freeze 1 `6341276d14190c68eb352b2d1ab0b46e0d6e983b` (pushed 3:22:15 PM after main's publish 49619867974
@@ -98,6 +101,11 @@ main `a8cc5b746` (PR #89, 0.10.12) ->
   beat. Watch the leaves." did NOT show** (all four untapped plays on freeze 1 showed it, x 4808-7858), and the story line way.4-2 did (x
   14123-14206); "Slide your thumb up to climb." also missing upright. A player who taps her cards may miss the first gust's line: NOT traced;
   re-read on freeze 3's plays and named to the lead (`logs/pagebot42-*.txt`).
+- **CARRIED ENGINE ITEM: the World 4 kit's chime tip never reaches the card on Tips.** w4Play.ts:425 says "Hear the chimes? The wind is
+  coming, and they swing the way it blows" (row w4.chime, dotLinesData.ts:317, kind 'info') in a gust's warn phase; on Tips an info line
+  that is no stage teach line is chatter (dotGuideHelp.ts helpAllows line 142). It showed in none of my 6 plays. With cards tapped, the
+  zone's fallback gust line (dotTips.ts:215 ZONE_LINE.wind) did not show either, so 4-2's first gust was untaught on the page: the lead's
+  STOP rule; fixed for 4-2 in freeze 3 by a gust teach row; the kit's chime tip stays an engine item (the lead).
 - **4-6 re-laid by the glide move; its bot rows are read again when ENG-WIND job 6 lands** (the lead). castBots s1-12 beside main: shrine
   51 -> 47, out of time 57 -> 61 (its 1200 s cap), rescues 429 -> 370, lives 21 -> 16. Shrine -> out of time on the candidate: child Easy s3
   (the mist still spot x 2344, the way on 830 up; fall-backs x 2592, 810), s8 (the pinwheel-lift puzzle x 2230, way on 860 up; fall-backs x
