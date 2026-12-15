@@ -1,0 +1,7 @@
+# testlink build on eb918b9faa7c9d8ae9fb43ead79b2092a3ac85ce
+Tue Dec 15 10:41:10 EST 2026
+test link: HEAD eb918b9fa; main's last release a0fed2e2a (Merge pull request #87 from mshaffe1111/release-0.10.11); merge-base d0d425734
+test link: FAIL: HEAD lacks main's last release a0fed2e2a: 14 commits of main are not in it (merge-base d0d425734). Merge origin/main by hash first (D174: a test link is built only from a branch that holds main)
+test link: nothing built.
+EXIT 1
+Tue Dec 15 10:41:11 EST 2026
