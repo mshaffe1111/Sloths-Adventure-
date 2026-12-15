@@ -75,11 +75,17 @@ test('validateStage carries the slot errors (once, from its top call); a known l
   // (ENG-FALL, the lead 12-11: 4-1 layout 1's two live slots are fixed where they were made (protoStage closeGap): none now, none refused)
   assert.equal(walkUnderSlotsAll(st).length, 0, '4-1 layout 1: its two slots fixed (ENG-FALL)');
   assert.ok(!validateStage(st).errors.some((e) => e.includes('walk-under slot')), 'fixed: nothing refused');
-  // (planted: a shelf laid with its bottom level with a plank's top, at its end, nothing past it: refused unlisted, passed when listed)
+  // (planted: a shelf laid with its bottom level with a plank's top, at its end, nothing past it: refused unlisted, passed when listed.
+  //  On 4-6 layout 1, the old climb builder's 24 px planks: 4-1 is a direct level since DIRECT-41 and lays no 24 px plank)
+  setLayoutVariant(1);
+  const c6 = generateAllLevels().find((q) => q.id === '4-6')!;
+  const st6 = withGoals(generateStage({ ...c6, unlocked: true }, 'normal'));
+  setLayoutVariant(null);
+  assert.equal(walkUnderSlotsAll(st6).length, 0, '4-6 layout 1: no slot before the planting');
   const end = (p: Platform) => p.x + p.width;
-  const plank = st.platforms.find((p) => p.height === 24 && p.type === 'solid' && !st.platforms.some((q) => q !== p && q.x < end(p) + 300 && q.x + q.width > end(p) && Math.abs(q.y - p.y) < 160))!;
+  const plank = st6.platforms.find((p) => p.height === 24 && p.type === 'solid' && !st6.platforms.some((q) => q !== p && q.x < end(p) + 300 && q.x + q.width > end(p) && Math.abs(q.y - p.y) < 160))!;
   assert.ok(plank, 'a plank with room past its end');
-  const planted = { ...st, platforms: [...st.platforms, { id: 99999, x: end(plank), y: plank.y - 24, width: 200, height: 24, type: 'solid' as const, style: 'branch' as const }] };
+  const planted = { ...st6, platforms: [...st6.platforms, { id: 99999, x: end(plank), y: plank.y - 24, width: 200, height: 24, type: 'solid' as const, style: 'branch' as const }] };
   const ids = walkUnderSlotsAll(planted).map((q) => q.id);
   assert.equal(ids.length, 1, 'the planted slot is found');
   assert.equal(validateStage(planted).errors.filter((e) => e.includes('walk-under slot')).length, 1, 'unlisted: refused (validateStage)');
