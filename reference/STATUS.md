@@ -390,3 +390,6 @@ Briefs: reference/handoffs/briefs-1215/.
   due", head GREEN, 2 plants red; on base a must line due early in a must card is DROPPED). Added: a queue guard that a stage teach comes
   in over an untapped story card (DIRECT-42's page play could not hold the card up at the window; RED on base = STOP). REL-42 set aside
   the unpushed warm-only freeze 3, waits for the warm+gust head.
+- 5:39 PM DIRECT-43 merged the toys head 5008aae64 (REPORTED: a4db1ed25, tsc 0; w4Runtime 16/0 with #3/#4/#5/#7 on toy 4-35, each asserting
+  its piece is there; 15 more test files naming 4-3 green; generalitycheck PASS). Head 40df06ec2; its unit suite running as CI's 6 shards.
+  Waits for job 8 + job 6, ENG-43A-FINDS, ENG-MUST.
