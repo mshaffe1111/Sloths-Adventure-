@@ -1,0 +1,11 @@
+seedlist 1-6: the verdicts refuse 0 of 100 listed seeds
+seedlist 1-6: FAIL (8 lines; seeds named: 4)
+  1-6 seed 19 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-6 seed 19 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-6 seed 35 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-6 seed 35 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-6 seed 38 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-6 seed 38 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-6 seed 40 normal: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+  1-6 seed 40 easy: its replay differs from its search (platforms, vines, collectibles, spawnY): rebuild the list
+EXIT 1

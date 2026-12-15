@@ -1,5 +1,6 @@
 # ENG-ROUTE PLAN: the route takes only the ways the game allows (validate.test.ts 40-43)
-**NEXT (the lead):** rule on (1) test 41's wording, (2) test 42, and (3) 1-1's 22 listed seeds. Then section 3's build job runs.
+**NEXT (the lead):** rule on (1) test 41's wording, (2) test 42, and (3) the listed seeds that move (1-1: 22 of 161; 1-6: 4 of 100).
+Then section 3's build job runs.
 Base 0597afad6 (read and measured there). 4-1 was measured on release-0.10.12 2e68dc509, 4-2 on t-direct-42 eae915094. Nothing under
 src/ or tools/ changes on this branch. The trial (`trial-diff.txt`: route.ts + beats.ts behind ROUTE_TRIAL, so each probe reads base
 and trial on the same built stage) and its probes (`probes-source.txt`) lived in scratch worktrees. Every number below is CHECKED by me,
@@ -31,7 +32,7 @@ and the bots' route (firsttimer.ts:2501).
 | 1-3 | PASS 100 | +0.0 | 3.6 -> 3.6 | +0.0% | +0.0 | 16/16 |
 | 1-4 | PASS 100 | +0.0 | 0.0 -> 0.0 | +0.0% | +0.0 | 0/16 (route 'failed' on base too) |
 | 1-5 | PASS 150 | -2.0..-1.5 | 4.0 -> 4.0 | +0.0% | +0.0..+0.1 | 16/16 |
-| 1-6 | running | +0.0..+0.4 | 3.9 -> 3.9 | -0.4% | +0.0..+0.4 | 16/16 |
+| 1-6 | FAIL 4 of 100 (base: running) | +0.0..+0.4 | 3.9 -> 3.9 | -0.4% | +0.0..+0.4 | 16/16 |
 | 1-7 | running | +0.0..+0.5 | 3.8 -> 3.8 | -0.3% | +0.0..+0.5 | 16/16 |
 | 1-8 | running | +0.0 | 3.4 -> 3.4 | +0.0% | +0.0 | 16/16 |
 | 1-9 | running | +0.0 | 2.7 -> 2.7 | +0.0% | +0.0 | 16/16 |
@@ -45,7 +46,8 @@ and the bots' route (firsttimer.ts:2501).
 | 2-9 | PASS 100 | +0.0..+0.5 | 3.9 -> 3.9 | +0.0% | +0.0..+0.5 | 16/16 |
 | 3-1 | running | -1.0..+2.0 | 3.8 -> 3.8 | +0.1% | -1.1..+2.0 | 15/16 |
 
-- **1-1 is the one list that moves.**
+- **Two lists move so far: 1-1 and 1-6** (1-7, 1-8, 1-9 and 3-1 are still running).
+- **1-1:**
   - 6 seeds go over the quiet line once the moves the game cannot make are gone: 5088 5.0 s, 10469 4.8, 9800 4.7, 73168 4.7,
     49245 4.2, 28729 4.1.
   - Traced on layout 4 (quietDiff): the base route crossed x 25359 with a jump up THROUGH a bough (25488-25948 at y 745). That jump was
@@ -53,6 +55,8 @@ and the bots' route (firsttimer.ts:2501).
   - 16 more are clean layouts whose search, judged on the honest route, now builds something else ("its replay differs from its
     search").
   - Dropping all 22 leaves 139 seeds, above SEED_LIST_MIN 100, and changes no remaining layout. A relist means new layouts (a level job).
+- **1-6:** seeds 19, 35, 38 and 40 no longer replay to their search; none is over the quiet line. The list holds exactly 100, the
+  minimum, so dropping them means 4 new seeds: new layouts, a level job.
 - **The meter** moves under 1% everywhere except 2-1 (-4.9%) and 2-2 (-5.0%).
   - 2-1 is a near-tie flip: two ways were 0.02 s apart, and each step-off now costs 0.04 s more, so the route takes the let-go onto a
     log instead of the swing to the bank.
@@ -84,8 +88,9 @@ and the bots' route (firsttimer.ts:2501).
 - On both, the meter fails on base and trial alike (unpriced: falling rocks; draft).
 
 **rollGuard** (Worlds 1-2, 10 rolls each): no row crosses its floor; quick times move -2.0..+4.1 s. Worlds 3-4 run in rollGuard.test.ts
-in the chunks; I expect its 4-6 rows to hit the crash above.
-**The 142 CI files that read the route** (traced by import from every workflow line; the trial run in 3 chunks): RUNNING at 10:45 AM ET, 0 failed so far (405 tests passed in the 3 chunk logs; libstage, registrycheck, darkBots and rollGuard not yet reached or finished): I send the counts lines when they end.
+in the chunks: its 4-6 test FAILS with the trial ('Maximum call stack size exceeded', the crash above, CHECKED in trial-ci-chunk0.txt).
+**The 142 CI files that read the route** (traced by import from every workflow line; the trial run in 3 chunks): still RUNNING at 10:54 AM ET. 574 tests passed and 1 failed so far (rollGuard 4-6, the crash).
+  libstage, registrycheck and darkBots are not finished yet; I send the counts lines when they end.
 **Found, not in 40-43: a side move straight through a body block.**
 - The trial's 2-2 route glides 6230,611 -> 6490,614 through block 22, a log standing 560-750 high. engine.ts walls stop him at any
   piece 50 px or taller.
@@ -95,8 +100,9 @@ in the chunks; I expect its 4-6 rows to hit the crash above.
 ## 3. How it lands (nothing of mine reaches 4-1 or 4-2 before they ship)
 1. **Until 4-1 (0.10.12) and 4-2 are released, nothing lands.** It does not block them either: their level tests, route clocks and bot
    runs above do not move with the trial.
-2. **You rule on 1-1's 22 seeds.** I recommend dropping them from the list: no new layouts, and the list stays honest. This job never
-   relists a live stage to make room (card rule 6).
+2. **You rule on the seeds that move.** I recommend dropping 1-1's 22 (no new layouts, and the list stays honest). 1-6's 4 cannot just
+   go: the list would fall under 100. They need 4 new seeds, a level job, or its replay rule eased, which I would NOT do. This job
+   never relists a live stage to make room (card rule 6).
 3. **One engine job after both releases, on the release head** (xhigh; budget 3 h, hard stop 5 h):
    - (a) route.ts: the sweep on every stage, computed only for the ledges the search reaches (the trial's eager sweep makes findRoute x0.9-6.5
      slower under load, route-speed*.txt); the span merge; the side-move landing; the body-block rule.
