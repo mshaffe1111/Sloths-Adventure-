@@ -81,3 +81,46 @@ test('an exit spot already open, or a spot that is not an exit, says nothing on 
     assert.equal(r.said.filter((q) => q.o?.lock).length, 0, 'no lock line from a bud that holds no exit');
   });
 });
+
+/**
+ * ENG-MUST (A), the lead 12-15 6:07 PM: once a locked exit unlocks, its locked line comes down (up or waiting: the engine says it has
+ * passed, as a stage hint whose spot he has passed), a great bud's as soon as the bud opens: Dot's "...sitting right on the shrine door."
+ * stayed up its untapped 3x over the open shrine while he cheered (4-3, the stills 12-15). A quota door's "Sealed: ..." too.
+ */
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: the great bud's line comes down the frame the bud opens`, () => {
+    withToy(s, () => {
+      const r = new RealPlay(BUD_TOY, 1);
+      walkTo(r, T.great0 + 25);
+      assert.ok(r.said.some((q) => q.text === T.shut), 'said in the box');
+      let opened = -1;
+      for (let i = 0; i < 30 * 8 && opened < 0; i++) {
+        r.frame({});
+        if (r.e.w4!.exitShut() === null) opened = r.t;
+      }
+      assert.ok(opened > 0, 'the bud opened');
+      const down = r.passed.find((q) => q.text === T.shut);
+      assert.ok(down, `the line was taken down (passed: ${JSON.stringify(r.passed.map((q) => q.text))})`);
+      assert.ok(Math.abs(down!.t - opened) < 0.05, `the frame the bud opened (${down!.t.toFixed(2)} vs ${opened.toFixed(2)})`);
+    });
+  });
+}
+
+test("a quota door's sealed line comes down once the goal is met (1-2, a harvest)", () => {
+  const r = new RealPlay('1-2', 1);
+  const e = r.e as unknown as { currentStage: { exitTotemX: number; exitTotemY: number; config: { targetCount: number } }; player: { fruitsCollected: number } };
+  const dx = e.currentStage.exitTotemX, dy = e.currentStage.exitTotemY + 24;
+  const x = dx - 260;
+  const pl = r.platforms.filter((q) => q.x <= x && q.x + q.width >= x).sort((a, b) => Math.abs(a.y - dy) - Math.abs(b.y - dy))[0];
+  r.stand(x, pl.y);
+  for (let i = 0; i < 90 && !r.said.some((q) => q.o?.lock); i++) r.frame({ right: true });
+  const sealed = r.said.find((q) => q.o?.lock);
+  assert.ok(sealed, 'the sealed line was said at the door');
+  for (let i = 0; i < 10; i++) r.frame({});
+  assert.ok(!r.passed.some((q) => q.text === sealed!.text), 'still sealed: the line stays');
+  e.player.fruitsCollected = e.currentStage.config.targetCount;
+  const at = r.t;
+  r.frame({});
+  const down = r.passed.find((q) => q.text === sealed!.text);
+  assert.ok(down && down.t - at < 0.1, `the goal met: its sealed line came down (passed: ${JSON.stringify(r.passed.map((q) => q.text))})`);
+});
