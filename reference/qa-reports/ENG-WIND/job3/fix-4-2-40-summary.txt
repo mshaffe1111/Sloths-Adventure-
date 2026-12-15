@@ -1,0 +1,10 @@
+child normal 40/40 pass, rescues 0 
+child easy 40/40 pass, rescues 0 
+middle normal 40/40 pass, rescues 0 
+middle easy 40/40 pass, rescues 0 
+expert normal 40/40 pass, rescues 0 
+kid normal 40/40 pass, rescues 0 
+kid easy 40/40 pass, rescues 0 
+adult normal 40/40 pass, rescues 0 
+adult easy 40/40 pass, rescues 0 
+TOTAL 4-2 s1-40 both, every tier, b3bd26dec + the lift fix: 360/360 pass, 0 rescues
