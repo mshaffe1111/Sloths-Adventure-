@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+ok 1 - off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+  ---
+  duration_ms: 788.944542
+  type: 'test'
+  ...
+# Subtest: off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+ok 2 - off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+  ---
+  duration_ms: 549.273841
+  type: 'test'
+  ...
+# Subtest: on the way under a rise's slant (the still toy 4-32's bud floor): no re-anchor
+not ok 3 - on the way under a rise's slant (the still toy 4-32's bud floor): no re-anchor
+  ---
+  duration_ms: 18.571089
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:80:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    no re-anchor on the way (60 px off it, under the slant)
+    + actual - expected
+    
+    + {
+    +   x: 1940,
+    +   y: 900
+    + }
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+    x: 1940
+    y: 900
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:94:14)
+    withFixtureConfig (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/realPlay.ts:123:16)
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:83:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: off the way over it reads only a ride: on the petal shelf with no ride no end is taken; after the bud, the end toward the way
+ok 4 - off the way over it reads only a ride: on the petal shelf with no ride no end is taken; after the bud, the end toward the way
+  ---
+  duration_ms: 6.578536
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2248.458795
+EXIT 1

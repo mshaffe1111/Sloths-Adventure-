@@ -1,0 +1,190 @@
+TAP version 13
+# Subtest: the level check passes the still toy, both settings
+ok 1 - the level check passes the still toy, both settings
+  ---
+  duration_ms: 74.207208
+  type: 'test'
+  ...
+# Subtest: kid normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 2 - kid normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 439.005796
+  type: 'test'
+  ...
+# kid normal: shrine in 34.1 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: kid easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 3 - kid easy: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 250.631161
+  type: 'test'
+  ...
+# kid easy: shrine in 30.0 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: adult normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 4 - adult normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 196.608741
+  type: 'test'
+  ...
+# adult normal: shrine in 34.1 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: adult easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 5 - adult easy: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 194.123853
+  type: 'test'
+  ...
+# adult easy: shrine in 30.0 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: child normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 6 - child normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 776.915529
+  type: 'test'
+  ...
+# child normal: shrine in 67.9 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: child easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 7 - child easy: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 511.30509
+  type: 'test'
+  ...
+# child easy: shrine in 57.0 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: middle normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 8 - middle normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 227.539081
+  type: 'test'
+  ...
+# middle normal: shrine in 41.9 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: middle easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 9 - middle easy: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 353.50986
+  type: 'test'
+  ...
+# middle easy: shrine in 36.5 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: expert normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 10 - expert normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 339.086613
+  type: 'test'
+  ...
+# expert normal: shrine in 37.9 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: kid normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 11 - kid normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 180.382947
+  type: 'test'
+  ...
+# kid normal touch: shrine in 34.1 s, rescues 0, stuck []
+# Subtest: kid easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 12 - kid easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 136.044357
+  type: 'test'
+  ...
+# kid easy touch: shrine in 30.0 s, rescues 0, stuck []
+# Subtest: middle normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 13 - middle normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 153.839382
+  type: 'test'
+  ...
+# middle normal touch: shrine in 39.9 s, rescues 0, stuck []
+# Subtest: middle easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 14 - middle easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 134.378723
+  type: 'test'
+  ...
+# middle easy touch: shrine in 36.6 s, rescues 0, stuck []
+# Subtest: planted: the patience skill off, the kid is held at the frond's gap
+ok 15 - planted: the patience skill off, the kid is held at the frond's gap
+  ---
+  duration_ms: 258.936729
+  type: 'test'
+  ...
+# Subtest: a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge), does not stop him; on its own ledge it does
+not ok 16 - a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge), does not stop him; on its own ledge it does
+  ---
+  duration_ms: 3736.771225
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:57:1'
+  failureType: 'testCodeFailure'
+  error: 'on its own ledge, told to stand still, he stands'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:77:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does
+not ok 17 - a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does
+  ---
+  duration_ms: 615.149039
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:80:1'
+  failureType: 'testCodeFailure'
+  error: 'Dot told him, on the spot: he stands'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:88:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+ok 18 - a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+  ---
+  duration_ms: 621.603989
+  type: 'test'
+  ...
+# Subtest: a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands
+not ok 19 - a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands
+  ---
+  duration_ms: 614.374103
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:127:1'
+  failureType: 'testCodeFailure'
+  error: 'on the mist ledge, under a knot 3000 px up, he stands for the mist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/w42/src/game/stillSpot.test.ts:135:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a stop on a ledge 3000 px under a knot is not "at Dot's knot"
+ok 20 - a stop on a ledge 3000 px under a knot is not "at Dot's knot"
+  ---
+  duration_ms: 612.073225
+  type: 'test'
+  ...
+1..20
+# tests 20
+# suites 0
+# pass 17
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8333.807512
+EXIT 1

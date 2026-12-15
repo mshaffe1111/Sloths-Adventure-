@@ -1,0 +1,14 @@
+castBots 4-3, seeds 1-2; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 2/2; under the floor 2; time median 101.1 s (min 100.3); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 1/2; under the floor 1; time median 90.3 s (min 90.3); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x2  (seeds 1)
+adult  normal PASS 2/2; under the floor 2; time median 99.9 s (min 99.7); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 2/2; under the floor 2; time median 89.5 s (min 89.3); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 2/2; under the floor 0; time median 255.9 s (min 238.3); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 1/2; under the floor 0; time median 141.6 s (min 141.6); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 2)
+middle normal PASS 2/2; under the floor 0; time median 132.6 s (min 126); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 2/2; under the floor 2; time median 119.4 s (min 105.3); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 1/2; under the floor 1; time median 117 s (min 117); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 1)
+EXIT 0

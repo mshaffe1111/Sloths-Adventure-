@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+ok 1 - off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+  ---
+  duration_ms: 723.414389
+  type: 'test'
+  ...
+# Subtest: off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+ok 2 - off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+  ---
+  duration_ms: 488.573559
+  type: 'test'
+  ...
+# Subtest: on the way under a rise's slant (the still toy 4-32's bud floor): no re-anchor
+ok 3 - on the way under a rise's slant (the still toy 4-32's bud floor): no re-anchor
+  ---
+  duration_ms: 15.171224
+  type: 'test'
+  ...
+# Subtest: off the way over it reads only a ride: on the petal shelf with no ride no end is taken; after the bud, the end toward the way
+ok 4 - off the way over it reads only a ride: on the petal shelf with no ride no end is taken; after the bud, the end toward the way
+  ---
+  duration_ms: 5.877094
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1917.002933
+EXIT 0

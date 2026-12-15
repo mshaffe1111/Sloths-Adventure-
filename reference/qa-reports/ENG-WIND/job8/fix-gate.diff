@@ -1,0 +1,35 @@
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 0b2330353..91dc2d898 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -777,6 +777,12 @@ export interface Pt { x: number; y: number; /** a point along a shimmy rope (rou
+ const PIN_AT = 50;
+ /** off the way: further than this from his place along it (Progress.off), he has fallen off it (the fall-back rewind; relocate's pin floor) */
+ const OFF_WAY = 260;
++/** px: off the way for the bots' re-plan on a let-down (FirstTimerRun.offWayUp, downEnd off a tower; ENG-WIND job 8): further than this
++ *  from the point he is at along the way. A route that rises through a bud's lift or a step is drawn as a slant over the floor he walks,
++ *  so its points ahead are over his head while he is ON the way (the still toy 4-32's bud: 32 px off); a ride or a fall sets him a storey
++ *  off it (the shade toy's shelf 168+, the crumble toy's lower floor 182+). Read by the route's points alone, the slant was a let-down:
++ *  on every stage with one, the re-plan sent him at the bud early, ENG-WIND job 8 step 4 (109 of 594 rows worse) */
++export const OFF_REANCHOR = 120;
+ /** px: how far along x a fallen bot's `level` point may be (Progress.relocate); past it, the plain nearest point (ENG-285) */
+ export const LEVEL_REACH = 600;
+ /** px: more than a double's reach under the point he is at along the way: he fell off it (Progress.under, BUILD-26f) */
+@@ -2995,7 +3001,7 @@ export class FirstTimerRun {
+       for (const q of feet) if (q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) { lo = Math.min(lo, q.x); hi = Math.max(hi, q.x + q.width); grew = true; }
+     }
+     const pts = this.prog.pts;
+-    if (pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8)) return null;
++    if (this.prog.off(p) <= OFF_REANCHOR || pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8)) return null;
+     const ups: number[] = [];
+     for (const s of (this.e.proto?.w4?.patience ?? []) as PatienceSpot[]) if (s.kind === 'bud' && Math.abs(s.y - p.y) < 26 && s.x1 >= lo && s.x0 <= hi) ups.push((s.x0 + s.x1) / 2);
+     if (!ups.length) return null;
+@@ -3024,7 +3030,7 @@ export class FirstTimerRun {
+     //  under his wood, so he paced to and fro under that x and never walked off an end: rescued, every tier (the shade toy 4-31). Off
+     //  the way, his wood's end toward the way is his way down, as on a down tower. Wood the way runs along is left as it was)
+     this.offWayDown = false;
+-    if (!tower && (this.who.noOffWayDown || !under.length || pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8))) return 0;
++    if (!tower && (this.who.noOffWayDown || !under.length || this.prog.off(p) <= OFF_REANCHOR || pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8))) return 0;
+     // (and at that end he steps off, as down a tower (the edge's `drops`): a jump off a petal shelf 260 px up carried him past the floor
+     //  under it into the gap beyond, 4-3 child Easy 2's room 6, a rescue)
+     if (!tower) this.offWayDown = true;
