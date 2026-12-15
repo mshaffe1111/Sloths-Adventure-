@@ -81,6 +81,8 @@ Every toy, both shapes: `stills/4-5x-normal-{upright,sideways}-*.png`. What look
   is up. Fixed here for net pieces only (GuideView.dotOut); extending it to every knot is one condition in w4Play.dotOut: the lead's call.
 - KNOT_TEACH ("Stand still on the glowing spot beside it") shows on a net, where he hangs: words are the lead's.
 - No cue line when Dot is caught before he reaches her (the lead's two lines play as he arrives): words are the lead's.
+- netshoot.mjs (built on feathershoot.mjs's pattern) leaves its vite server running after it ends (`vite.kill` stops the npx wrapper,
+  not its child); I stopped mine by PID. feathershoot.mjs has the same pattern.
 
 ## Learned
 - A new climb needs the phone's input layer too: touch and the Pad had trunk-only guards (sideways drift suppressed, a diagonal push =
