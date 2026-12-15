@@ -2308,6 +2308,8 @@ export class FirstTimerRun {
   private visited = new Set<number>();
   private puzzleWait: { until: number; room: number } | null = null;
   private stillSpot: { until: number } | null = null;
+  /** when he last stood at a still spot: only a line put up after it teaches 'still' again (takeIn re-reads the last lines each frame) */
+  private stillUsedAt = -Infinity;
   rescues = 0;
   readonly rescueXs: number[] = [];
   /** times he turned round to climb back out of a pit the way on could not be reached from (pitWayBack; pitClimb.test.ts) */
@@ -3538,10 +3540,11 @@ export class FirstTimerRun {
   /** a puzzle room or a piece Dot teaches near x */
   nearPuzzle(x: number, within: number): string | null {
     const e = this.e;
-    for (const room of e.kit?.rooms ?? []) if (x > room.box.x0 - within && x < room.box.x1 + within) return `the puzzle "${room.spec.id.replace(/-\d+$/, '')}"`;
+    const y = this.sim.p.y;
+    for (const room of e.kit?.rooms ?? []) if (x > room.box.x0 - within && x < room.box.x1 + within && y > room.box.y0 - 40 && y < room.box.y1 + 40) return `the puzzle "${room.spec.id.replace(/-\d+$/, '')}"`;
     const w4 = e.proto?.w4;
     for (const k of w4?.knots ?? []) if (x > k.x0 - within && x < k.x1 + within) return "Dot's knot";
-    for (const s of w4?.patience ?? []) if (x > s.x0 - within && x < s.x1 + within) return `a still spot (${s.kind})`;
+    for (const s of w4?.patience ?? []) if (x > s.x0 - within && x < s.x1 + within && Math.abs(s.y - y) < 60) return `a still spot (${s.kind})`;
     for (const q of this.sim.platforms as Array<Platform & { pushSaved?: unknown }>) if ((q.push || q.pushSaved) && x > q.x - within && x < q.x + q.width + within) return 'a thing to push';
     for (const m of w4?.monkeys ?? []) if (m.job === 'trade' && Math.abs(m.x - x) < within) return "the capuchin's trade";
     return null;
@@ -3823,7 +3826,7 @@ export class FirstTimerRun {
       if (/\bjump twice\b/.test(t)) this.learned.add('double');
       // (1-6's "Hang low, fly far!": a lower grip on a liana throws him further, so he climbs down it before he lets go, swingLow)
       if (/\b(hang|hold on|grip|climb down)\b/.test(t) && /\blow(er)?\b/.test(t)) this.learned.add('low');
-      if (/\b(stand still|stay still|keep still|wait (here|for|under|on)|stand (on|under|here))\b/.test(t)) this.learned.add('still');
+      if (/\b(stand still|stay still|keep still|wait (here|for|under|on)|stand (on|under|here))\b/.test(t) && s.t0 > this.stillUsedAt) this.learned.add('still');
       // (the freeze in a hunter's rear, 1-9's beat 2: told to freeze or not to move. Never 'hold / keep / stand still': 1-7's hide line
       // and the still spots say those, and a still spot's 'still' is used up at the spot (stillSpot), so the freeze has its own words)
       if (/\b(freeze|frozen|don'?t (move|budge|twitch))\b/.test(t)) this.learned.add('freeze');
@@ -4092,6 +4095,7 @@ export class FirstTimerRun {
     } else if (this.learned.has('still') && p.grounded && this.nearPuzzle(p.x, 0)?.startsWith('a still spot')) {
       this.stillSpot = { until: t + 6 };
       this.learned.delete('still');
+      this.stillUsedAt = this.t;
       return {};
     }
 
