@@ -67,7 +67,7 @@ function until(r: RealPlay, piece: DivePiece, i: number, phase: string, max = 30
  * frames to get over the column, rides with the stick alone, and once `steerOut(r)` says so steers right to land; `release(r)` lets go of
  * Jump (the early drop). Up to 14 s. Returns where he landed, his highest feet and the frame the leaf opened
  */
-function ride(r: RealPlay, piece: DivePiece, i: number, from: { x: number; floor: number }, o: { steerIn: number; inDir?: 1 | -1; steerOut: (r: RealPlay) => boolean; release?: (r: RealPlay) => boolean; land: (r: RealPlay) => boolean; early?: boolean }) {
+function ride(r: RealPlay, piece: DivePiece, i: number, from: { x: number; floor: number }, o: { steerIn: number; inDir?: 1 | -1; steerOut: (r: RealPlay) => boolean; release?: (r: RealPlay) => boolean; land: (r: RealPlay) => boolean; early?: boolean; /** he leaves the stick alone while he rides (no keeping to the column's middle) */ hands?: false }) {
   r.stand(from.x, from.floor);
   if (!o.early) assert.ok(until(r, piece, i, 'wake'), 'the wake came');
   let top = Infinity, landed: { x: number; y: number } | null = null, leafAt = -1, let_ = false, out = false;
@@ -77,7 +77,7 @@ function ride(r: RealPlay, piece: DivePiece, i: number, from: { x: number; floor
     if (k < o.steerIn) (o.inDir ?? 1) > 0 ? (pad.right = true) : (pad.left = true);
     // (once he heads for the ledge, he keeps on to it)
     else if (out || (out = o.steerOut(r))) pad.right = true;
-    else if (!r.p.grounded && !let_) {
+    else if (!r.p.grounded && !let_ && o.hands !== false) {
       // (riding: he keeps himself over the middle of the column, as a player's thumb does)
       const mid = piece.wakeMiddle(i, r.p.y - 32);
       if (r.p.x < mid - 15) pad.right = true;
@@ -217,26 +217,38 @@ test('her clock: tell, dive, wake, quiet, then again; a great dive waits, then g
 // ── 3 let go early ──
 
 for (const s of SETTINGS) {
-  test(`${s}: let go of the leaf level with the middle ledge and he drops onto it, clear of her second dive; held on, it meets him`, (t) => {
+  test(`${s}: as her second line is told, letting go of the leaf drops him out of the rising wake, unhurt; held on, it carries him into her line`, (t) => {
     const T = LETGO_ROW;
     const go = (letGo: boolean) => play(DIVE_LETGO_TOY, s, (r, piece) => {
-      r.safe = true;
+      let told = NaN;
       const f = ride(r, piece, 0, { x: T.basin0 - 20, floor: T.low }, {
         steerIn: 10,
-        // (level with the middle ledge he heads for it, and lets go of the leaf a moment later so the wake stops lifting him)
-        release: letGo ? (q) => q.p.y < T.mid - 80 : undefined,
-        steerOut: (q) => (letGo ? q.p.y < T.mid + 10 : false),
-        land: (q) => Math.abs(q.p.y - T.mid) < 1 || Math.abs(q.p.y - T.basin) < 1,
+        // (he lets go once he is up the wake and her second line is told, the mist parting over him)
+        release: letGo ? (q) => { const told2 = piece.phase(1).phase === 'tell' && q.p.y < T.basin - 200; if (told2 && Number.isNaN(told)) told = q.p.y; return told2; } : undefined,
+        steerOut: () => false,
+        land: (q) => Math.abs(q.p.y - T.basin) < 1 || Math.abs(q.p.y - T.mid) < 1,
       });
       // (and on until her second dive is over)
-      if (letGo) r.wait(3);
-      return { ...f, hits: piece.hits };
+      r.wait(3);
+      return { ...f, told, hits: piece.hits };
     });
     const early = go(true), held = go(false);
-    t.diagnostic(`${s}: let go: landed ${JSON.stringify(early.landed)}, ${early.hits} hits; held on: feet rose to ${Math.round(held.top)}, ${held.hits} hits`);
-    assert.ok(early.landed && Math.abs(early.landed.y - T.mid) < 1 && early.landed.x > T.basin1, 'let go early, he lands on the middle ledge');
+    t.diagnostic(`${s}: let go at feet ${Math.round(early.told)}: landed ${JSON.stringify(early.landed)}, ${early.hits} hits; held on: feet rose to ${Math.round(held.top)}, ${held.hits} hits`);
+    assert.ok(early.told < T.basin - 100, 'he was well up the wake when he let go');
+    assert.ok(early.landed && Math.abs(early.landed.y - T.basin) < 1, 'let go, he drops out of the wake into the basin');
     assert.equal(early.hits, 0, 'and her second dive never meets him');
     assert.ok(held.hits >= 1, 'held on, the wake carries him into her second line');
+  });
+  test(`${s}: or level with the middle ledge he steps off the wake onto it`, (t) => {
+    const T = LETGO_ROW;
+    const f = play(DIVE_LETGO_TOY, s, (r, piece) => ride(r, piece, 0, { x: T.basin0 - 20, floor: T.low }, {
+      steerIn: 10,
+      release: (q) => q.p.y < T.mid - 80,
+      steerOut: (q) => q.p.y < T.mid + 10,
+      land: (q) => Math.abs(q.p.y - T.mid) < 1 || Math.abs(q.p.y - T.basin) < 1,
+    }));
+    t.diagnostic(`${s}: landed ${JSON.stringify(f.landed)}`);
+    assert.ok(f.landed && Math.abs(f.landed.y - T.mid) < 1 && f.landed.x > T.basin1, 'he lands on the middle ledge');
   });
 }
 
@@ -264,6 +276,8 @@ for (const s of SETTINGS) {
   test(`${s}: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf`, (t) => {
     const T = CROSS_ROW;
     const f = play(DIVE_CROSS_TOY, s, (r, piece) => {
+      // (he jumps in on the upwind side and keeps to the column's middle as it leans with the gust: the lean is where the lift is,
+      //  'the lean' below; a rider's steer can hold against this gust either way, so the flight proves the ride, not the lean)
       const out = ride(r, piece, 0, { x: T.basin0 - 20, floor: T.low }, {
         steerIn: 8,
         steerOut: (q) => q.p.y < T.high - 40 && q.p.vy >= -20,
