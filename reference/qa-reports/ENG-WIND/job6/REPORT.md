@@ -210,3 +210,10 @@ Every run reaches the shrine: 54/54, against 32 base (22 out of time). 53 of 54 
 - Gates on clean trees only, with no code edit beside a run; each chunk to its own log ending EXIT.
 - The assembled log is the chunks verbatim and nothing added: accept.ts sums every `# tests` line.
 - Every time from `TZ=America/New_York date`.
+
+## Carried item, named (the lead, 3:08 PM ET): 4-8 "sealed door" on every run
+
+- On 4-8, all 54 bot runs (every tier, seeds 1-6) end "sealed door", the same at base 8da6aa4cb and at head db2960184.
+  - The bot reaches the exit totem with it still locked, and stands there over 3 s.
+  - CHECKED: `gates/rows-knots-*.txt` and `gates/rows-knots-compare.txt`.
+- It is a stage or bot fault from before this job, not this change. Not traced here; it is carried for its owner.

@@ -1,0 +1,53 @@
+4-6 normal rise 14 walking right: stepped up max drop 0 | end x1611 y986 on 2
+4-6 normal rise 14 walking left: stepped up max drop 0 | end x789 y986 on 2
+4-6 normal rise 15 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 15 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 20 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 20 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 21 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 21 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 26 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 26 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 28 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 28 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 30 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 30 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 36 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 36 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 42 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 42 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 48 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 48 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 60 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 60 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 72 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 72 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 normal rise 76 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 normal rise 76 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 14 walking right: stepped up max drop 0 | end x1611 y986 on 2
+4-6 easy rise 14 walking left: stepped up max drop 0 | end x789 y986 on 2
+4-6 easy rise 15 walking right: stepped up max drop 0 | end x1611 y985 on 2
+4-6 easy rise 15 walking left: stepped up max drop 0 | end x789 y985 on 2
+4-6 easy rise 20 walking right: stepped up max drop 0 | end x1611 y980 on 2
+4-6 easy rise 20 walking left: stepped up max drop 0 | end x789 y980 on 2
+4-6 easy rise 21 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 21 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 26 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 26 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 28 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 28 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 30 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 30 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 36 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 36 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 42 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 42 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 48 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 48 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 60 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 60 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 72 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 72 walking left: FELL max drop 1007 | end x641 y2007 on -1
+4-6 easy rise 76 walking right: FELL max drop 1007 | end x1759 y2007 on -1
+4-6 easy rise 76 walking left: FELL max drop 1007 | end x641 y2007 on -1
+EXIT 0

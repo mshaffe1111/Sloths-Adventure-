@@ -1,0 +1,12 @@
+upright bottom 2 {"floor":[900,8152,344],"shelf":[594,8126,306,24],"bottomOverFeet":2} him {"x":970,"y":8152,"g":3.8}
+upright bottom 6 {"floor":[900,8152,344],"shelf":[594,8122,306,24],"bottomOverFeet":6} him {"x":970,"y":8152,"g":6.3}
+upright bottom 12 {"floor":[900,8152,344],"shelf":[594,8116,306,24],"bottomOverFeet":12} him {"x":970,"y":8152,"g":8.5}
+upright bottom 18 {"floor":[900,8152,344],"shelf":[594,8110,306,24],"bottomOverFeet":18} him {"x":970,"y":8152,"g":10.8}
+upright bottom 24 {"floor":[900,8152,344],"shelf":[594,8104,306,24],"bottomOverFeet":24} him {"x":970,"y":8152,"g":13.1}
+sideways bottom 2 {"floor":[900,8152,344],"shelf":[594,8126,306,24],"bottomOverFeet":2} him {"x":970,"y":8152,"g":3.8}
+sideways bottom 6 {"floor":[900,8152,344],"shelf":[594,8122,306,24],"bottomOverFeet":6} him {"x":970,"y":8152,"g":6.2}
+sideways bottom 12 {"floor":[900,8152,344],"shelf":[594,8116,306,24],"bottomOverFeet":12} him {"x":970,"y":8152,"g":8.5}
+sideways bottom 18 {"floor":[900,8152,344],"shelf":[594,8110,306,24],"bottomOverFeet":18} him {"x":970,"y":8152,"g":10.8}
+sideways bottom 24 {"floor":[900,8152,344],"shelf":[594,8104,306,24],"bottomOverFeet":24} him {"x":970,"y":8152,"g":13.1}
+DONE
+EXIT 0
