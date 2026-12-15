@@ -129,6 +129,23 @@ Eight rooms, x 0..16000, ground G 1500, shelf S 1340, upper floor U 1080 (one st
   - The run ended at 68 s, x 10155 on a bot-tool error: firsttimer.ts:9563 `process` in the browser, room 6, job 8's case.
   - 0 page errors, 0 console errors, 0 hits.
 
+## Merges since (the lead's GOs, 5:19 and 5:22 PM ET by his clock)
+- t-eng-43a-all **d3f0aa8e8**: the leaf's silent find, the bud settle (an empty risen pad sinks back after 0.8 s, so no dead end) and the
+  mist row. Clean, tsc 0.
+  - Laid with it: room 4's mist as ONE band (area 860..1420 over x 6800..8250, view 7550,1040), and the leaf's row `find: 'w4_note'`.
+  - directLevel43 pins both.
+- t-eng-43a-toys **5008aae64**: the falls toy 4-35. Clean.
+  - w4Runtime #3, #4, #5 and #7 run on it: old pin RealPlay('4-3') -> the toy (onFallsToy, as fallsToy.test does). Each asserts the
+    toy has its piece. w4Runtime is 16/0.
+- After each merge: the tests naming '4-3', with the find, settle, band and toy tests (logs/tests-naming-4-3-d3f0.txt and
+  logs/tests-naming-4-3-5008.txt): every one green, except finds.test:36 and findsPlaced.test:17.
+  - Those two count only collectibles of type 'find', so the leaf's silent find reads as 0. The fix is to count proto.w4.patience[].find
+    too: either a test change on ENG-43A's piece or the lead's call. Asked 5:28 PM.
+- Carried, the bots' fault, not the level's: 3 bot rescues (kid Easy s1, expert s1: the climb-back by a trunk), until ENG-WIND's vine rule
+  8b (the lead, 5:22 PM).
+- The full unit suite started on 8c1da565e was STOPPED at the 2-hour background limit before it finished. It is to be run again in
+  shards after the last merges.
+
 ## Learned
 - Run the bots on every toy shape a level reuses. The 4-31 shade toy (a bonus bud) was never botted. Its gap cost this level its
   first pass.
