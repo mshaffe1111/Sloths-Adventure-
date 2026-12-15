@@ -1,0 +1,36 @@
+ENG-WIND: the level check reads a gust lane the way he actually crosses it. Engine line (Opus 5.5 high, tag engine). One page.
+
+Why. 4-2 (DIRECT-42) is a loop level: east on the low road, then back west along the way back. Its two westward gust doors are
+rejected by the level check, and the engine plays them fine (zones.ts:308 windPush = dir * force, symmetric; the bots cross both
+in 360 runs with 0 misses there). DIRECT-42 STOPPED on it as the rules say (10:13 PM) and did not tune around it. It is a kit
+fault: any loop level's westward lane meets it. You fix it once, in the check.
+
+The fault (CHECKED by the lead in src/game/levelCheck.ts on 0597afad6, the wind block near :1297-1314):
+1. Direction. `z.dir === -1` is always read as a HEADWIND ("a headwind of 120 makes the gap too far even for a double jump"), and
+   the glide-gap pass is only for `z.dir === 1`. The rule assumes play runs east. A lane he crosses going west with dir -1 is a
+   tailwind for him.
+2. "Under". Any solid platform with p.y between the lane's top and bottom+20 counts as under the lane, so a high catch ~510 px over
+   the lane's floor (inside a 560 px box) is read as a stepping stone and a false "gap wider than a plain jump" is made up.
+Errors on 4-2 now: "wind zone at x=10870 (4810 Easy) / 4770: a Npx gap is wider than a plain jump" + the headwind line.
+
+Do.
+- Tell the rule which way HE crosses each lane from the level's own data: the check's own reach (which side of the lane he reaches
+  first from the spawn), not a stage id and not a new flag on the row. If the reach truly cannot tell, say why in the plan first.
+  Head- vs tailwind then follows from that direction and z.dir; a real headwind keeps today's double-jump rule exactly.
+- "Under" = the footing he crosses the lane on (the surfaces at the lane's floor band he walks or lands on), not every platform in
+  the box. Pick the band from numbers the check already uses (jump height); name them.
+- Plan first: 10 lines to the lead (send_message) before code: what reads the direction, the "under" band, what can move. Then build.
+
+Base 0597afad6f94d733f03b954278a4275145790a49 (DIRECT-42's base). Branch t-eng-wind (checked free). DIRECT-42 merges your head.
+Bar.
+- RED on base, GREEN after, on a TOY loop row (lay.ts pieces: east under a dir 1 lane, back west under a dir -1 lane with a high
+  catch inside its box): levelCheck errors on base, none after. Also run levelCheck on 4-2's rows at t-direct-42 f23cbe18f in a
+  scratch with your head merged: its two gust-door errors gone, nothing new.
+- Plants, each turning a test red, reverted: (a) a real eastward headwind with a too-wide gap (4-4's kind: w4Stage44.test.ts) still
+  errors; (b) the high catch counted again; (c) direction forced east.
+- Every stage's levelCheck verdict before vs after, all worlds and the generator's seeds the tests use: identical except toy rows.
+  The lock vs 0597afad6's record: 102/102 unchanged.
+- tsc 0; the touched set chunked, each chunk its own log, appended verbatim; df -h before long runs; at most 2 worktrees.
+  Known reds: validate.test.ts 40-43 (and world1.test.ts 45-49 on the W4 base) are inherited and off CI: show them identical on base.
+Budget 1 h 15, stop 2 h. Report the code head for `accept --kind engine --base 0597afad6`.
+Not yours: 4-2's rows (DIRECT-42), the route checker (ENG-ROUTE plans it; tell it nothing, the lead does), the art, the camera.
