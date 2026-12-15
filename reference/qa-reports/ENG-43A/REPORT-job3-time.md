@@ -33,7 +33,7 @@ Brief: `reference/handoffs/briefs-1214/eng-43a-j3.txt`. It rides 4-1's release w
 | plants | the x span again: `not ok 1 - a laid loop ...` (RED); the chain model again for a laid climb: `'4-1: the time model reads 1.2 s, as played 146.3 s'` (RED) | time-checks.txt |
 | tsc, generality | `tsc EXIT 0`; `generality check: ... 26 literals, 26 known` `PASS` | time-checks.txt |
 | lock vs ae51d398c's own record | PENDING | lock-head-243d75e68.txt |
-| touched set (2 chunks against ac8e3fde7) | PENDING | touched-243d75e68.txt |
+| touched set (18 files against ac8e3fde7, in 2 chunks, each appended when green) | `# tests 133 # pass 133 # fail 0`, `# tests 77 # pass 77 # fail 0`, each EXIT 0; 18 `# file` lines | touched-243d75e68.txt |
 
 ## Rough (named plainly; the lead 10:24 PM ET: not to be tuned tonight)
 - The route timer reads laid levels HIGH against the bots:
