@@ -2,7 +2,7 @@
  * ENG-43A's stills of the four 4-3 toys (4-30 bud and great bud, 4-31 shade, 4-32 the bots' row, 4-33 Meeca's leaf) in the real game:
  * the dev server of the tree it is run in, window.__play(toy), upright 390x844 and sideways 844x390 at 2x. He is set down where each still
  * wants him and the game runs on with no thumb, so a spot fills as it does for a still player.
- *   node reference/qa-reports/ENG-43A/shoot43.mjs <out dir> [normal|easy]     (run from the tree's root)
+ *   node reference/qa-reports/ENG-43A/shoot43.mjs <out dir> [normal|easy]     (run from the tree's root; ONLY=4-30,4-33 picks toys)
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -19,15 +19,15 @@ for (let i = 0; i < 240 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 
 // each still: where he is set down (x; on the floor under it, or `y`), then how long the game runs with no thumb first
 const SHOTS = {
-  '4-30': [['bud-closed', 760, 1.5], ['bud-opening', 1035, 2.4], ['bud-lifting', null, 2.6], ['bud-top', null, 3.5], ['great-shut', 2478, 0.9], ['great-open', 2400, 4.2]],
+  '4-30': [['bud-closed', 760, 1.5], ['bud-opening', 1035, 2.4], ['bud-lifting', null, 2.6], ['bud-top', null, 3.5], ['great-shut', 2478, 2.4], ['great-open', 2400, 4.2]],
   '4-31': [['frond-unrolled', 1240, 4.2], ['bud-in-shade', 580, 3.0]],
   '4-32': [['frond-bridge', 840, 4.2], ['mist-settled', 2860, 3.6], ['mist-ledges', 3150, 0.6]],
-  '4-33': [['leaf-shut', 560, 1.2], ['leaf-open-note', 760, 3.4]],
+  '4-33': [['leaf-shut', 560, 1.2], ['leaf-open-note', 760, 5.0]],
 };
 const browser = await chromium.launch();
 let bad = 0;
 for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }]) {
-  for (const [toy, shots] of Object.entries(SHOTS)) {
+  for (const [toy, shots] of Object.entries(SHOTS).filter(([k]) => !process.env.ONLY || process.env.ONLY.split(',').includes(k))) {
     const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
     await ctx.route(/script\.google\.com/, (r) => r.abort());
     await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, setting);

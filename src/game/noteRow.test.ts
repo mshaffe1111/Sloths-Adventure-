@@ -43,6 +43,9 @@ for (const s of ['normal', 'easy'] as const) {
         t.diagnostic(`${s}: open ${r.e.w4!.spot(0).level}, read ${reads(r)} time(s): ${JSON.stringify(r.said.find((q) => q.text === T.note)?.text)}`);
         assert.equal(r.e.w4!.spot(0).level, 1, 'standing still, it opened');
         assert.equal(reads(r), 1, 'Dot read the note once, word for word');
+        // (as Dot's story line, laid by the level at the leaf: shown on every help setting; a plain line never reached the screen on Tips)
+        const read = r.said.find((q) => q.text === T.note)!;
+        assert.deepEqual(read.o, { who: 'Dot', laid: true }, `the note is Dot's story line (${JSON.stringify(read.o)})`);
         for (let i = 0; i < 30 * 8; i++) r.frame({});
         assert.equal(reads(r), 1, 'read again while he stood on');
         assert.equal(r.e.w4!.exitShut(), null, 'a leaf holds nothing shut');

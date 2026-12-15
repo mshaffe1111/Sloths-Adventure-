@@ -10697,7 +10697,9 @@ export class GameEngine {
         markTipHeard(id, key);
         this.guide(text, seconds);
       },
-      say: (text, seconds) => this.guide(text, seconds),
+      // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
+      // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
+      say: (text, seconds) => this.guide(text, seconds, { who: 'Dot', laid: true }),
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
       screech: () => {
         // the monkey's shout brings the Sovereign: her warning starts now (and is as long as ever, so there is time to hide)
