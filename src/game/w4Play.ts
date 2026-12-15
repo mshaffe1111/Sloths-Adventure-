@@ -25,6 +25,7 @@ import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
 import { besideDot, chimeLean, dotAtKnot, KNOT_TEACH, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
 import { stillOnNet, type Net } from './net.ts';
+import { atSlit, dotAtSlit, newSlit, slitOpen, slitTimes, stepSlit, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
 import { isEasy } from './difficulty.ts';
 import { zoneState, type Zone } from './zones.ts';
 import { nestWind, type CliffNest } from './w4Nests.ts';
@@ -81,6 +82,8 @@ export interface W4Extras {
   pools?: Array<Pool & { art?: { cx: number; b: number; w: number } }>;
   chimes?: Chime[];
   knots?: DotKnot[];
+  /** torn slits in the nets (w4Net.ts): he holds one open, Dot slips through to a far knot */
+  slits?: Slit[];
   monkeys?: Array<Capuchin & { petalId?: number }>;
   fruit?: FruitTree[];
   updrafts?: Updraft[];
@@ -189,6 +192,8 @@ export class W4Play {
   private clock = 0;
   /** Dot's knot times on this setting (w4Kit.ts knotTimes: Easy picks faster) */
   private readonly kt: KnotTimes = knotTimes(isEasy());
+  private readonly st: SlitTimes = slitTimes(isEasy());
+  private slits: Array<SlitState & { doneAt?: number }> = [];
   private vineFull = new Map<number, number>();
   private vineTied = new Map<number, number>();
   private monkeys: CapState[];
@@ -225,6 +230,7 @@ export class W4Play {
     this.fallSide = (w4.falls ?? []).map(() => -1);
     this.pool = (w4.pools ?? []).map(() => 1);
     this.knots = (w4.knots ?? []).map(() => newKnot());
+    this.slits = (w4.slits ?? []).map(() => newSlit());
     this.monkeys = (w4.monkeys ?? []).map((m) => newCapuchin(m));
     this.fruit = (w4.fruit ?? []).map((f) => ({ state: 'hang', x: f.x, y: f.y, vy: 0, at: 0 }));
     this.chimeRang = (w4.chimes ?? []).map(() => -9);
@@ -435,6 +441,18 @@ export class W4Play {
       }
     });
 
+    // a slit in a net: he hangs still at it and holds it wide; once she is through, she flies on to its far knot (w4Net.ts)
+    (w4.slits ?? []).forEach((s, i) => {
+      const was = this.slits[i];
+      const now: SlitState & { doneAt?: number } = stepSlit(was, atSlit(s, p.x, p.y, this.st) && stillOnNet(p), dt, this.st);
+      if (now.phase === 'done' && was.phase !== 'done') {
+        now.doneAt = h.t;
+        const k = this.knots[s.knot];
+        if (k && k.phase === 'tied') this.knots[s.knot] = { phase: 'flying', t: 0 };
+      } else if (was.doneAt !== undefined) now.doneAt = was.doneAt;
+      this.slits[i] = now;
+    });
+
     // Dot and the knots: stand still under one and she flies up and picks it loose
     (w4.knots ?? []).forEach((k, i) => {
       const was = this.knots[i];
@@ -606,7 +624,8 @@ export class W4Play {
       if (s.kind === 'frond' && near(s.x1)) drawFrond(ctx, s, this.patience[i], platforms);
     });
     for (const v of this.vines) if (v.rope && near(v.x)) drawCliffVine(ctx, v, t);
-    (w4.knots ?? []).forEach((k, i) => near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
+    // (a knot that frees a net is drawn over the nets: drawOverNets)
+    (w4.knots ?? []).forEach((k, i) => k.releases.kind !== 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
     // a fall's plug: the boulder he rolls under its water (the push platform; painted over the log the scene would draw), the spout
     // the water pours from, and the water running off the boulder once it is in
     (w4.falls ?? []).forEach((w, i) => {
@@ -748,6 +767,13 @@ export class W4Play {
       }
     }
     ctx.restore();
+  }
+
+  /** over the stage's nets (engine.ts draws them after drawBack): the knots that free a net, with Dot at them, and the slits she slips through */
+  drawOverNets(ctx: CanvasRenderingContext2D, t: number, view: { x0: number; x1: number }) {
+    const near = (x: number) => x > view.x0 - 300 && x < view.x1 + 300;
+    (this.w4.slits ?? []).forEach((s, i) => near(s.x) && drawSlit(ctx, s, this.slits[i], t, this.st));
+    (this.w4.knots ?? []).forEach((k, i) => k.releases.kind === 'net' && near(k.x) && drawKnot(ctx, k, this.knots[i], t, this.kt));
   }
 
   /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1) */
@@ -1340,6 +1366,37 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
     }
     // caught (DotKnot.snag): old netting looped over a wing and a foot. A CODE STAND-IN until the lead's tangled frames (3) land
     if (d.caught) drawTangle(ctx, d.x, d.y, t);
+  }
+  ctx.restore();
+}
+
+/**
+ * a slit torn in a net (w4Net.ts): a ragged dark tear, opened wide as he holds it, and Dot slipping through. A CODE STAND-IN until the
+ * lead's slit (closed 36x120, held 80x120) lands
+ */
+function drawSlit(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState & { doneAt?: number }, t: number, T: SlitTimes) {
+  const open = slitOpen(st, T, st.doneAt === undefined ? 0 : t - st.doneAt);
+  const hw = 6 + 34 * open;
+  ctx.save();
+  ctx.fillStyle = 'rgba(20, 16, 10, 0.55)';
+  ctx.strokeStyle = '#5b4426';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(s.x, s.y - 60);
+  for (let i = 1; i <= 6; i++) ctx.lineTo(s.x + hw * Math.sin((i / 6) * Math.PI) + (i % 2 ? 3 : -3), s.y - 60 + i * 20);
+  for (let i = 5; i >= 0; i--) ctx.lineTo(s.x - hw * Math.sin((i / 6) * Math.PI) + (i % 2 ? -3 : 3), s.y - 60 + i * 20);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  const d = dotAtSlit(s, st, t, T);
+  if (d) {
+    ctx.globalAlpha = d.alpha;
+    if (!drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, 1, 0)) {
+      ctx.fillStyle = '#10b981';
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
   ctx.restore();
 }

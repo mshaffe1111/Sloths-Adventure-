@@ -52,6 +52,8 @@ export interface DotKnot {
    * he comes beside her and keeps still for CAUGHT's time; then she is free and so is the knot
    */
   snag?: true;
+  /** where she sets off from, when not from beside his head (a far knot she reaches through a slit: w4Net.ts) */
+  from?: { x: number; y: number };
 }
 
 export const DOT_HELP = {
@@ -146,8 +148,8 @@ export function dotAtKnot(k: DotKnot, st: KnotState, t: number, T: KnotTimes = D
   // beside the knot, on his side of it
   const px = k.x - face * 26;
   const py = k.y + 4;
-  const hx = sx + face * 22;
-  const hy = k.ground - 92;
+  const hx = k.from ? k.from.x : sx + face * 22;
+  const hy = k.from ? k.from.y : k.ground - 92;
   if (st.phase === 'tied') {
     if (st.t <= 0) return null;
     // she comes out and hovers by his head while he keeps still

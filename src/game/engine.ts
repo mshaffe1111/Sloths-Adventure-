@@ -9081,7 +9081,10 @@ export class GameEngine {
     if (lair && this.currentStage.arena) drawLairWorld(ctx, lair, this.currentStage.arena, lairView, this.gameTime);
 
     // climbable nets (behind the hero; netArt.ts: a code stand-in until the painted set lands)
-    if (this.nets.length) drawNets(ctx, this.nets, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+    if (this.nets.length) {
+      drawNets(ctx, this.nets, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+      this.w4?.drawOverNets(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+    }
 
     // Shimmy ropes (behind the hero)
     if (this.ropes.length) {

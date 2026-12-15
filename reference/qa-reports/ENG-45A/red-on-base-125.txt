@@ -1,0 +1,162 @@
+6341276d14190c68eb352b2d1ab0b46e0d6e983b
+TAP version 13
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/254725671990/base/src/game/net.ts' imported from /tmp/claude-0/s/254725671990/base/src/game/net.test.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at \#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+#     at nextStep (node:internal/modules/customization_hooks:189:26)
+#     at resolveBaseSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+#     at resolveDirectorySync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+#     at resolveTsPathsSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+#     at resolve (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/claude-0/s/254725671990/base/src/game/net.ts'
+# }
+# Node.js v22.23.5
+# Subtest: src/game/net.test.ts
+not ok 1 - src/game/net.test.ts
+  ---
+  duration_ms: 144.230244
+  type: 'test'
+  location: '/tmp/claude-0/s/254725671990/base/src/game/net.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/254725671990/base/src/game/direct/netCaughtHarness.ts' imported from /tmp/claude-0/s/254725671990/base/src/game/netCaughtRow.test.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at \#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+#     at nextStep (node:internal/modules/customization_hooks:189:26)
+#     at resolveBaseSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+#     at resolveDirectorySync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+#     at resolveTsPathsSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+#     at resolve (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/claude-0/s/254725671990/base/src/game/direct/netCaughtHarness.ts'
+# }
+# Node.js v22.23.5
+# Subtest: src/game/netCaughtRow.test.ts
+not ok 2 - src/game/netCaughtRow.test.ts
+  ---
+  duration_ms: 5280.94953
+  type: 'test'
+  location: '/tmp/claude-0/s/254725671990/base/src/game/netCaughtRow.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/254725671990/base/src/game/direct/netKnotHarness.ts' imported from /tmp/claude-0/s/254725671990/base/src/game/netKnotRow.test.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at \#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+#     at nextStep (node:internal/modules/customization_hooks:189:26)
+#     at resolveBaseSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+#     at resolveDirectorySync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+#     at resolveTsPathsSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+#     at resolve (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/claude-0/s/254725671990/base/src/game/direct/netKnotHarness.ts'
+# }
+# Node.js v22.23.5
+# Subtest: src/game/netKnotRow.test.ts
+not ok 3 - src/game/netKnotRow.test.ts
+  ---
+  duration_ms: 5246.863379
+  type: 'test'
+  location: '/tmp/claude-0/s/254725671990/base/src/game/netKnotRow.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/254725671990/base/src/game/direct/netHarness.ts' imported from /tmp/claude-0/s/254725671990/base/src/game/netRow.test.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at \#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+#     at nextStep (node:internal/modules/customization_hooks:189:26)
+#     at resolveBaseSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+#     at resolveDirectorySync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+#     at resolveTsPathsSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+#     at resolve (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/claude-0/s/254725671990/base/src/game/direct/netHarness.ts'
+# }
+# Node.js v22.23.5
+# Subtest: src/game/netRow.test.ts
+not ok 4 - src/game/netRow.test.ts
+  ---
+  duration_ms: 5093.954195
+  type: 'test'
+  location: '/tmp/claude-0/s/254725671990/base/src/game/netRow.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+# node:internal/modules/esm/resolve:275
+#     throw new ERR_MODULE_NOT_FOUND(
+#           ^
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/254725671990/base/src/game/direct/netHarness.ts' imported from /tmp/claude-0/s/254725671990/base/src/game/netTouch.test.ts
+#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)
+#     at moduleResolve (node:internal/modules/esm/resolve:865:10)
+#     at defaultResolve (node:internal/modules/esm/resolve:989:11)
+#     at \#cachedDefaultResolve (node:internal/modules/esm/loader:747:20)
+#     at \#resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:783:38)
+#     at nextStep (node:internal/modules/customization_hooks:189:26)
+#     at resolveBaseSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:11092)
+#     at resolveDirectorySync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:12398)
+#     at resolveTsPathsSync (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:13605)
+#     at resolve (file:///home/user/Sloths-Adventure-/node_modules/tsx/dist/register-nyXW-TH3.mjs:2:16832) {
+#   code: 'ERR_MODULE_NOT_FOUND',
+#   url: 'file:///tmp/claude-0/s/254725671990/base/src/game/direct/netHarness.ts'
+# }
+# Node.js v22.23.5
+# Subtest: src/game/netTouch.test.ts
+not ok 5 - src/game/netTouch.test.ts
+  ---
+  duration_ms: 4793.732933
+  type: 'test'
+  location: '/tmp/claude-0/s/254725671990/base/src/game/netTouch.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 0
+# fail 5
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 10041.680265
+EXIT 1

@@ -319,6 +319,8 @@ export interface Beat {
   nets?: import('./netLay.ts').NetRow[];
   /** DOT'S KNOTS that free a net of this beat tied up out of reach (w4Kit.ts DotKnot; netLay.ts KnotRow) */
   knots?: import('./netLay.ts').KnotRow[];
+  /** SLITS torn in this beat's nets: he holds one open and Dot slips through to its far knot (w4Net.ts; netLay.ts SlitRow) */
+  slits?: import('./netLay.ts').SlitRow[];
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
