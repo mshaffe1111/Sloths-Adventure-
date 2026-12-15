@@ -1,0 +1,4 @@
+old 5574 tests [870, 896, 1080, 822, 914, 992], new 5577 tests [859, 904, 1087, 796, 913, 1018]
+  + 1x no marker on the screen, carried, or outside its room; off Dot's card when it can be, none when it cannot
+  + 1x real engine, the pangolin toy: the kit lists the pup with its room until it is given; it glows lying, not held
+  + 1x the edge marker: in the room with the thing off the screen, at the edge on its side and its height, clear of the HUD and the pad
