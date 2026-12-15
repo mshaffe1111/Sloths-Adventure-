@@ -37,7 +37,7 @@ const BOTS: FirstTimer[] = [FT_ADULT, FT_KID, FT_CHILD, FT_MIDDLE, FT_EXPERT];
 const FLOWN_UP = 214;
 
 /** the lead's words for 4-2, verbatim (the brief, 12-14): the one place a test holds them */
-const WORDS = { got: "I've got you.", warm: 'Warm air off the spray! Glide into it and up you go.', teach: 'Your leaf! Flick up, then keep your thumb on the glass as you fall' } as const;
+const WORDS = { got: "I've got you.", gust: 'Hear the chimes? A gust is coming. Ride it!', warm: 'Warm air off the spray! Glide into it and up you go.', teach: 'Your leaf! Flick up, then keep your thumb on the glass as you fall' } as const;
 
 test('the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line', () => {
   for (const s of SETTINGS) {
@@ -62,7 +62,7 @@ test("the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the lea
   assert.equal(DOT_LINES.filter((r) => r[4] === WORDS.got || r[5] === WORDS.got || r[6] === WORDS.got).length, 1, WORDS.got);
   for (const s of SETTINGS) {
     const said = all(s, 'says').sort((a, b) => a.x - b.x);
-    assert.deepEqual(said.map((q) => [q.text, q.story, q.teach]), [[WORDS.teach, undefined, true], [WORDS.got, 'Dot', undefined], [WORDS.warm, undefined, undefined]], `${s}: the three lines laid`);
+    assert.deepEqual(said.map((q) => [q.text, q.story, q.teach]), [[WORDS.teach, undefined, true], [WORDS.got, 'Dot', undefined], [WORDS.gust, undefined, true], [WORDS.warm, undefined, true]], `${s}: the four lines laid (the warm-air line a teach line: on Tips, Normal's default, too)`);
     // (warm air where he first meets it, going west: on the way back's spray door's near shelf only, never at the start)
     const sb = back42(s).find((d) => d.kind === 'spray')!;
     const warm = said.find((q) => q.text === WORDS.warm)!;
@@ -71,7 +71,14 @@ test("the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the lea
     assert.deepEqual(panels.map((p) => p.id), [...PANEL_IDS_42], `${s}: the two panels, in order`);
     for (const p of panels) assert.ok(STAGE_PANELS[p.id]?.length, `${p.id}: a panel storyStage.ts holds`);
     // (no old 4-2 line: the stage's hints are exactly the two lines laid)
-    assert.deepEqual((generateStage(cfg(), s) as unknown as { proto: { hints: Array<{ text: string }> } }).proto.hints.map((h) => h.text), [WORDS.teach, WORDS.got, WORDS.warm], `${s}: the stage's hints`);
+    const hints = (generateStage(cfg(), s) as unknown as { proto: { hints: Array<{ text: string; teach?: boolean }> } }).proto.hints;
+    assert.deepEqual(hints.map((h) => h.text), [WORDS.teach, WORDS.got, WORDS.gust, WORDS.warm], `${s}: the stage's hints`);
+    // (the pin, REL-42 12-15: the gust's first appearance is taught, on Tips too: a teach line, on the low road before the first chime)
+    assert.equal(hints.find((h) => h.text === WORDS.gust)?.teach, true, `${s}: the gust line is a teach line (said on Tips)`);
+    const gl = said.find((q) => q.text === WORDS.gust)!, c1 = X.gusts[0].chime;
+    assert.ok(gl.x < c1 && gl.x > c1 - 600 && gl.beforeX === c1 && gl.band![0] < hollows42(s)[1].far && gl.band![1] > hollows42(s)[1].far && gl.band![1] < hollows42(s)[1].hollow, `${s}: the gust line's place (${gl.x})`);
+    // (the pin, REL-42 12-15: laid without `teach` the warm-air line was dropped on Tips as chatter, dotGuideHelp.ts helpAllows; never on the card)
+    assert.equal(hints.find((h) => h.text === WORDS.warm)?.teach, true, `${s}: the warm-air line is a teach line (said on Tips)`);
   }
 });
 

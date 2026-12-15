@@ -37,7 +37,7 @@ import { DOT_LINES } from '../dotLinesData.ts';
 import { LEAF_TEACH } from './leafHarness.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-14: a change is a text edit in that one row) */
-export const LINE_IDS_42 = { got: 'say.4-2.got', warm: 'hint.4-2.warm' } as const;
+export const LINE_IDS_42 = { got: 'say.4-2.got', gust: 'hint.4-2.gust', warm: 'hint.4-2.warm' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-2: no line '${id}' in dotLinesData.ts`);
@@ -117,6 +117,9 @@ export const X = {
   /** Dot's warm-air line (the lead's words, hint.4-2.warm) on the way back's spray door's near shelf, from `warm` past its east edge to
    *  `warmTo` (met going west: beforeX). (The chimes are the kit's own: w4Play.ts says w4.chime as the first chimes ring, before the gust) */
   warm: 40, warmTo: 590,
+  /** Dot's gust line (the lead's words, hint.4-2.gust): the gust's first appearance, taught on the low road from `gustSay` before the first
+   *  chime, so it is on the card as the chime rings (the kit's chime tip, w4.chime, is info: Tips drops it; REL-42, 12-15) */
+  gustSay: 450,
   /** two more flags (levels.test: no two flags over 2,300 apart in the order he meets them): on the low road before the step-off, and on
    *  the top before the rock's tailwind (clear of its chime and lane) */
   flagStepOff: 3100, flagRock: 13250,
@@ -348,6 +351,8 @@ function layout(s: Setting): DirectLayout {
         ],
         climbs: [hollowVine(h2), hollowVine(h3), hollowVine(h4), hollowVine(h5)],
         gusts: [lowLane(g1, h2.far), lowLane(g2, h3.far), lowLane(g3, h5.far)],
+        // (the first gust taught going east on the low road, before its chime; a teach line, so Tips (Normal's default) says it too)
+        says: [{ x: g1.chime - X.gustSay, beforeX: g1.chime, text: LINES_42.gust, teach: true, band: [h2.far - 50, h2.far + 50] }],
         petals: petals('low', h2.x0, X.rock),
         flags: flags.low.slice(3), hearts: hearts(flags.low.slice(3)),
       },
@@ -367,8 +372,10 @@ function layout(s: Setting): DirectLayout {
         climbs: backRows.climbs, sprays: backRows.sprays, cascades: backRows.cascades, gusts: backRows.gusts,
         // (Dot flies gap A ahead of him once, from the fence's top to where he will land)
         shows: [{ x: A.x1 + X.fence.w / 2, floor: fenceTop, to: { x: A.x0 - X.showLand, floor: A.far } }],
-        // (warm air where he first meets it: the way back's spray door, met going west on its near shelf; never at the start)
-        says: [{ x: sprayBack.x1 + X.warm, beforeX: sprayBack.x1 + X.warmTo, text: LINES_42.warm, band: [sprayBack.near - 50, sprayBack.near + 50] }],
+        // (warm air where he first meets it: the way back's spray door, met going west on its near shelf; never at the start. A stage's own
+        //  teach line (StageHint.teach): said on Tips, Normal's default, as on Help; without it Tips drops it as chatter, dotGuideHelp.ts
+        //  helpAllows: REL-42 found it never on the card, 12-15)
+        says: [{ x: sprayBack.x1 + X.warm, beforeX: sprayBack.x1 + X.warmTo, text: LINES_42.warm, teach: true, band: [sprayBack.near - 50, sprayBack.near + 50] }],
         petals: petals('back', X.column[1], X.rock),
         flags: flags.back, hearts: hearts(flags.back),
       },
