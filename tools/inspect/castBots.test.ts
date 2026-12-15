@@ -483,7 +483,7 @@ test("a run's row says which stuck note a rescue ended, and the summary where ea
     { x: 8081, what: stuck[0].what, dur: 14.3, rescued: true },
     { x: 10250, what: 'the way on is 260 px down', dur: 10.4 },
   ]);
-  const row = (s: CastRun['stuck'], rescueXs?: number[]) => ({ stuck: s, rescues: rescueXs?.length ?? 0, ...(rescueXs ? { rescueXs } : {}) }) as unknown as CastRun;
+  const row = (s: CastRun['stuck'], rescueXs?: number[], rescueWhat?: string[]) => ({ stuck: s, rescues: rescueXs?.length ?? 0, ...(rescueXs ? { rescueXs } : {}), ...(rescueWhat ? { rescueWhat } : {}) }) as unknown as CastRun;
   assert.equal(
     rescuePlaces([row(kept, [8081]), row(kept, [8081]), row([{ x: 10250, what: 'the way on is 260 px down', dur: 9.3 }])]),
     'x 8081 (a 300 px wall ahead, in a dip 300 px deep, an open drop ahea) 2',
@@ -492,6 +492,9 @@ test("a run's row says which stuck note a rescue ended, and the summary where ea
   // (a rescue with no note open is still named, by its x)
   assert.equal(rescuePlaces([row([], [7024])]), 'x 7024 (no note open) 1');
   assert.equal(rescuePlaces([row(kept.slice(1))]), '', 'no rescue, no line');
+  // (a loop's rescue (a set-down, a fall back, a pit, the same death) says its own words, FTRun.rescueWhat: 4-3's new room 4, the
+  //  mist's stand, read 'no note open' five times before)
+  assert.equal(rescuePlaces([row(kept.slice(1), [8640], ['set down here 3 times']), row([], [8640], ['set down here 3 times'])]), 'x 8640 (set down here 3 times) 2');
 });
 
 test('the length floor is the stage rule\'s: a climb at 105 s holds, a run stage at 105 s does not (STAGE-RULES.md:77)', () => {

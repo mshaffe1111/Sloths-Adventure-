@@ -1380,6 +1380,8 @@ export interface FTRun {
   adopted?: number;
   /** where each rescue picked him up and where each soft fall set him back (x): a gate that limits a move reads these inside a node */
   rescueXs: number[];
+  /** why each rescue fired, in rescueXs' order: the stuck note's own words, or the loop that ended it (ENG-43A-BOTS) */
+  rescueWhat: string[];
   softFallXs: number[];
   dot: DotReport;
   flags: Flag[];
@@ -2354,6 +2356,7 @@ export class FirstTimerRun {
   private stillUsedAt = -Infinity;
   rescues = 0;
   readonly rescueXs: number[] = [];
+  readonly rescueWhat: string[] = [];
   /** times he turned round to climb back out of a pit the way on could not be reached from (pitWayBack; pitClimb.test.ts) */
   climbBacks = 0;
   /** climbing back out of such a pit: the ledges from the pit's floor up to the route, in order, and the way he heads now */
@@ -2516,7 +2519,7 @@ export class FirstTimerRun {
       if (deaths >= this.tries3 && this.prog.best <= best) {
         // (the same death three times: it is noted as a loop, and he is put past it, so the rest of the stage is played)
         this.prog.hi = Math.max(this.prog.hi, this.progAt(p.x, p.y));
-        if (!this.rescue()) this.end = 'stranded';
+        if (!this.rescue(`the same death ${deaths} times`)) this.end = 'stranded';
       }
     };
     if (typeof proto.softFall === 'function') {
@@ -2533,7 +2536,7 @@ export class FirstTimerRun {
         this.respawned();
         if (deaths >= this.tries3 && this.prog.best <= best) {
           this.prog.hi = Math.max(this.prog.hi, this.progAt(p.x, p.y));
-          if (!this.rescue()) this.end = 'stranded';
+          if (!this.rescue(`the same death ${deaths} times`)) this.end = 'stranded';
         }
         return true;
       };
@@ -3202,8 +3205,9 @@ export class FirstTimerRun {
     this.pitFalls.set(from!, n);
     if (n >= this.tries3) {
       this.pitFalls.delete(from!);
-      this.stuck.push({ x: Math.round(p.x), y: Math.round(p.y), t: +this.t.toFixed(1), dur: 0, what: `fell into this pit ${n} times (its far wall ${Math.round(p.y - tgt.y)} px up)`, step: null, dip: null, puzzle: false, rescued: true });
-      if (!this.rescue()) this.end = 'stranded';
+      const note = { x: Math.round(p.x), y: Math.round(p.y), t: +this.t.toFixed(1), dur: 0, what: `fell into this pit ${n} times (its far wall ${Math.round(p.y - tgt.y)} px up)`, step: null, dip: null, puzzle: false, rescued: true };
+      this.stuck.push(note);
+      if (!this.rescue(note)) this.end = 'stranded';
       return 0;
     }
     this.climbBacks++;
@@ -8459,8 +8463,10 @@ export class FirstTimerRun {
     return bi;
   }
 
-  /** stuck too long: on to the next place to stand along the route, a little further on */
-  private rescue(): boolean {
+  /** stuck too long: on to the next place to stand along the route, a little further on. `why`: what ended in it, the note it pushed
+   *  (a loop's: a pit, a fall back, a set-down) or words (the same death three times); none: the no-progress clock's open note
+   *  (ENG-43A-BOTS: each rescue says why, so its note is never taken for one beside it) */
+  private rescue(why?: { what: string; rescued: boolean } | string): boolean {
     const pts = this.prog.pts;
     const p = this.sim.p;
     // (not back to where the last rescue put him when he is no further on than that: he failed the same way from there, and was put
@@ -8473,8 +8479,10 @@ export class FirstTimerRun {
       if (!f || f.type === 'fragile') continue;
       this.rescues++;
       this.rescueXs.push(Math.round(p.x));
+      const note = typeof why === 'object' ? why : typeof why === 'string' ? null : this.stuckOpen;
+      if (note) note.rescued = true;
+      this.rescueWhat.push(typeof why === 'string' ? why : note?.what ?? 'no note open');
       this.lastRescue = i;
-      if (this.stuckOpen) this.stuckOpen.rescued = true;
       this.closeStuck(true);
       this.placeAt(q.x, f.y);
       return true;
@@ -8598,9 +8606,10 @@ export class FirstTimerRun {
         if (this.fallBacks >= this.tries3 && this.prog.best <= top) {
           this.fallBacks = 0;
           const at = this.prog.pts[top];
-          this.stuck.push({ x: Math.round(at.x), y: Math.round(at.y), t: +t.toFixed(1), dur: 0, what: `fell back down from here ${this.tries3} times${typeof process !== 'undefined' && process.env.FT_BROKEN ? ' broken:' + this.sim.platforms.filter((q) => q.broken).map((q) => `${Math.round(q.x)},${Math.round(q.y)}`).join(' ') : ''}`, step: null, dip: null, puzzle: false, rescued: true });
+          const note = { x: Math.round(at.x), y: Math.round(at.y), t: +t.toFixed(1), dur: 0, what: `fell back down from here ${this.tries3} times${typeof process !== 'undefined' && process.env.FT_BROKEN ? ' broken:' + this.sim.platforms.filter((q) => q.broken).map((q) => `${Math.round(q.x)},${Math.round(q.y)}`).join(' ') : ''}`, step: null, dip: null, puzzle: false, rescued: true };
+          this.stuck.push(note);
           this.prog.hi = Math.max(this.prog.hi, top);
-          if (!this.rescue()) this.end = 'stranded';
+          if (!this.rescue(note)) this.end = 'stranded';
         }
       }
     } else this.offRoute = 0;
@@ -8755,9 +8764,10 @@ export class FirstTimerRun {
       if (this.setDowns!.n >= this.tries3) {
         this.setDowns = null;
         const at = this.prog.pts[top] ?? p;
-        this.stuck.push({ x: Math.round(at.x), y: Math.round(at.y), t: +this.t.toFixed(1), dur: 0, what: `set down here ${this.tries3} times`, step: null, dip: null, puzzle: false, rescued: false });
+        const note = { x: Math.round(at.x), y: Math.round(at.y), t: +this.t.toFixed(1), dur: 0, what: `set down here ${this.tries3} times`, step: null, dip: null, puzzle: false, rescued: false };
+        this.stuck.push(note);
         this.prog.hi = Math.max(this.prog.hi, top);
-        if (!this.rescue()) this.end = 'stranded';
+        if (!this.rescue(note)) this.end = 'stranded';
       }
     }
     this.placed = false;
@@ -8970,6 +8980,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     bonkHops: run.bonkHops,
     adopted: run.adopted,
     rescueXs: run.rescueXs,
+    rescueWhat: run.rescueWhat,
     softFallXs: run.softFalls.map((f) => Math.round(f.x)),
     dot,
     flags: [],

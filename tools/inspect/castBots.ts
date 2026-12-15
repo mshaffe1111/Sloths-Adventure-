@@ -50,12 +50,17 @@ export const castStuck = (stuck: FTRun['stuck']): CastStuck[] =>
     const q = s as { x: number; what?: string; dur?: number; rescued?: boolean };
     return { x: Math.round(q.x), what: String(q.what ?? ''), dur: +(q.dur ?? 0).toFixed(1), ...(q.rescued ? { rescued: true as const } : {}) };
   });
-/** where a bot's rescues fired, the most first: each note a rescue ended, by its x and what (the summary's 'rescued at' line) */
+/** where a bot's rescues fired, the most first: each by his x as he was put on and why (its own note's words, or the loop that ended in
+ *  it; a row without the words: the note flagged rescued, else 'no note open'). The summary's 'rescued at' line */
 export function rescuePlaces(rows: readonly CastRun[]): string {
   const at = new Map<string, number>();
-  for (const r of rows) for (const s of r.stuck) if (s.rescued) { const k = `x ${s.x} (${s.what.slice(0, 60)})`; at.set(k, (at.get(k) ?? 0) + 1); }
-  // (a rescue with no note open: by its x alone)
-  for (const r of rows) { const n = r.stuck.filter((s) => s.rescued).length; for (const x of (r.rescueXs ?? []).slice(n)) { const k = `x ${x} (no note open)`; at.set(k, (at.get(k) ?? 0) + 1); } }
+  for (const r of rows) {
+    const flagged = r.stuck.filter((s) => s.rescued);
+    (r.rescueXs ?? []).forEach((x, i) => {
+      const k = `x ${x} (${(r.rescueWhat?.[i] ?? flagged[i]?.what ?? 'no note open').slice(0, 60)})`;
+      at.set(k, (at.get(k) ?? 0) + 1);
+    });
+  }
   return [...at].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${k} ${v}`).join('; ');
 }
 
@@ -64,6 +69,8 @@ export interface CastRun {
   rescues: number; turnBacks: number; hits: number; lives: number; hitBy: Record<string, number>; cast: FTRun['cast'] | null; stuck: CastStuck[];
   /** where each rescue put him from (his x as he was put on: FTRun.rescueXs; absent: no rescue) */
   rescueXs?: number[];
+  /** why each fired, in rescueXs' order: its stuck note's words, or the loop that ended in it (FTRun.rescueWhat) */
+  rescueWhat?: string[];
   /** the glow-bead's moves (FTRun.beads; absent: none) */
   beads?: FTRun['beads'];
   /** the led little ones (FTRun.leads; absent: none) */
@@ -101,7 +108,7 @@ export function castRun(bot: string, setting: Setting, stage: string, seed: numb
     ...(r.catches ? { catches: r.catches } : {}),
     ...(r.railHeld ? { railHeld: r.railHeld } : {}),
     stuck: castStuck(r.stuck),
-    ...(r.rescues ? { rescueXs: r.rescueXs } : {}),
+    ...(r.rescues ? { rescueXs: r.rescueXs, rescueWhat: r.rescueWhat } : {}),
     ...(r.dark ? { dark: r.dark } : {}),
     ...(r.beads ? { beads: r.beads } : {}),
     ...(r.leads ? { leads: r.leads } : {}),
