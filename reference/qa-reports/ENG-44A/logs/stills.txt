@@ -84,3 +84,10 @@ BUILT sideways {"stage":"4-73","easy":true,"roots":3,"animals":0,"width":3200}
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-easy-broken-sideways.jpg {"x":1290,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-easy-lineB-sideways.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 EXIT 4-73 easy 0
+BUILT upright {"stage":"4-74","easy":true,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-easy-deck-upright.jpg {"x":1220,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-easy-lineA-upright.jpg {"x":950,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-74","easy":true,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-easy-deck-sideways.jpg {"x":1220,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-easy-lineA-sideways.jpg {"x":950,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-74 easy 0
