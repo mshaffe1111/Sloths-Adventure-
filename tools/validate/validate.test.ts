@@ -7,6 +7,7 @@ import '../../src/game/headlessDom.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
 import { newWatch } from '../../src/game/watcher.ts';
 import type { Platform } from '../../src/game/types.ts';
 import { cosine, deadWalks, fromStage, grams, moveOf, moveString, pacing, paceFlags, repeats, SIMILAR_MAX, type Step } from './core.ts';
@@ -606,18 +607,21 @@ test('route: a body block across the way that his best jump cannot clear is land
 
 test('route: the x a fall can land at is kept as one span per gap, however tall the climb (no list that doubles every storey)', () => {
   assert.deepEqual(merged([[30, 40], [0, 10], [5, 20], [40, 45], [50, 60]]), [[0, 20], [30, 45], [50, 60]]);
-  // (a tall climb of ledges stepping left and right, each a wall's height over the next: the sweep off the top ledge reaches the
-  // bottom, and every landing is a short list of spans. Unmerged, the widening made copies that each cut split: 4-6, a laid climb,
-  // overflowed the stack in push(...zone))
-  const ps: Platform[] = [floor(0, 3000, 1, 4000)];
-  for (let i = 0; i < 30; i++) ps.push({ ...floor(i % 2 ? 900 : 300, i % 2 ? 1500 : 1100, 10 + i, 3900 - i * 120), height: 60 } as Platform);
-  const r = bare(ps, 2800);
-  Object.assign(r.stage as Stage & Record<string, any>, { spawnX: 1000, spawnY: 3900 - 29 * 120, exitTotemY: 4000 });
-  (r.stage as Stage & Record<string, any>).collectibles[0].y = 4000;
-  const top = ps[ps.length - 1];
-  const lands = fallZones(r.stage as Stage, ps, top);
-  for (const [p, z] of lands) for (const way of [z.L, z.R]) assert.deepEqual(way, merged(way), `piece ${p.id}: spans overlap`);
-  assert.ok([...lands.values()].every((z) => z.L.length + z.R.length <= 8), 'a short list of spans per piece');
+  // (a fall swept off EVERY ledge of 4-6, a laid climb, the stage whose spans doubled storey by storey until push(...zone) overflowed the
+  // stack (ENG-ROUTE 12-15): unmerged it throws after 63 of its 134 ledges; merged, no piece is reached in more than a few spans)
+  setDifficulty('normal');
+  const st = new RealPlay('4-6', 1).stage as Stage;
+  const ps = st.platforms.filter((p) => !p.broken);
+  let most = 0, n = 0;
+  for (const A of ps) {
+    if (A.type !== 'solid') continue;
+    n++;
+    for (const [p, z] of fallZones(st, ps, A)) {
+      for (const way of [z.L, z.R]) assert.deepEqual(way, merged(way), `off piece ${A.id} onto ${p.id}: spans overlap`);
+      most = Math.max(most, z.L.length + z.R.length);
+    }
+  }
+  assert.ok(n > 100 && most <= 8, `${n} ledges swept; at most ${most} spans on one piece`);
 });
 
 test('beats: rotten wood that goes before a run gets across it is a hop; rotten wood that holds a run is walked', () => {
