@@ -1,0 +1,55 @@
+RED/GREEN, 2:20 PM ET. budArt.test.ts (the head's, 38e7b6f0dd5da6442d6cb6e1003afa27eb0d17cc) run on the base 2640f6e8c6b70b7ab70abd8de15c11583877c1ab in a clean worktree, then on the head.
+
+== A. the base as it is, the head's test file copied in (budArt.ts does not exist on the base: the file cannot load)
+#     throw new ERR_MODULE_NOT_FOUND(
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/679261336304/scratchpad/wt-chk/src/game/budArt.ts' imported from /tmp/claude-0/s/679261336304/scratchpad/wt-chk/src/game/budArt.test.ts
+#   code: 'ERR_MODULE_NOT_FOUND',
+not ok 1 - src/game/budArt.test.ts
+# tests 1
+# pass 0
+# fail 1
+
+== B. the base with only the new module budArt.ts copied in and drawBud exported (the base's inventory, finds, drawBud, manifest and W4Play): which tests see the base
+not ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+  error: "w4-43#bud-closed is in World 4's inventory"
+  expected: true
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+not ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+  error: |-
+    + actual - expected
+    + 'ribbon'
+    - 'ribbon-knot'
+  expected: 'ribbon-knot'
+  actual: 'ribbon'
+not ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, and no code shape but the pad
+  error: |-
+    + actual - expected
+    +   pics: [],
+    -   pics: [
+    -     'bud-closed.webp'
+    -   ],
+    +     'ellipse',
+    +     'ellipse'
+  expected:
+  actual:
+not ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+  error: 'a stage with a bud (or a great bud, or the leaf) asks for them'
+  expected: true
+  actual: false
+not ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+  error: 'w.drawOverShrine is not a function'
+# tests 6
+# pass 1
+# fail 5
+
+== C. the head 38e7b6f0dd5da6442d6cb6e1003afa27eb0d17cc
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, and no code shape but the pad
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 6
+# fail 0
+ended 2:20 PM ET

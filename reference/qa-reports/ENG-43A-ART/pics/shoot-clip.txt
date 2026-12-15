@@ -1,0 +1,15 @@
+upright 0.0s set down on the bud's pad (a cut)
+upright 2.9s open (level 1)
+upright 6.9s lifted 240 px, at the top
+upright 8.1s set down on the great bud's stand (a cut)
+upright 11.5s open (level 1)
+upright 13.7s given way to the shrine's light
+clip clip-4-30-buds-normal-upright.mp4 {"stage":"4-30","difficulty":"normal"} 436 frames over 14.9 s (29.2 fps, the real rate), 351458 B
+sideways 0.0s set down on the bud's pad (a cut)
+sideways 2.9s open (level 1)
+sideways 6.8s lifted 240 px, at the top
+sideways 8.1s set down on the great bud's stand (a cut)
+sideways 11.4s open (level 1)
+sideways 13.6s given way to the shrine's light
+clip clip-4-30-buds-normal-sideways.mp4 {"stage":"4-30","difficulty":"normal"} 444 frames over 14.9 s (29.9 fps, the real rate), 703513 B
+EXIT 0

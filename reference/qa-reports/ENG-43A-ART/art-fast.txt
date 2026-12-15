@@ -1,0 +1,10 @@
+fast checks on the head 38e7b6f0dd5da6442d6cb6e1003afa27eb0d17cc (main tree, clean: 0 changed files), 2:21 PM ET
+== npx tsc --noEmit -p .
+EXIT 0
+== node tools/perf/artcheck.mjs (tail)
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+== npx tsx tools/engine/generalitycheck.ts
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0

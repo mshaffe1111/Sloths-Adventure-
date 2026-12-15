@@ -1,0 +1,23 @@
+shot 4-30-bud-closed-upright.jpg {"x":1035,"y":900,"level":0.04,"lift":0,"line":null}
+shot 4-30-bud-mid-upright.jpg {"x":1035,"y":900,"level":0.47,"lift":0,"line":null}
+shot 4-30-bud-open-upright.jpg {"x":1035,"y":882,"level":1,"lift":18,"line":null}
+shot 4-30-bud-lifting-upright.jpg {"x":1035,"y":790,"level":1,"lift":110,"line":null}
+shot 4-30-great-closed-upright.jpg {"x":2400,"y":660,"level":0.02,"lift":0,"line":null}
+shot 4-30-great-mid-upright.jpg {"x":2400,"y":660,"level":0.46,"lift":0,"line":null}
+shot 4-30-great-open-upright.jpg {"x":2400,"y":660,"level":1,"lift":0,"line":null}
+shot 4-30-great-settled-upright.jpg {"x":2400,"y":660,"level":1,"lift":0,"line":null}
+shot 4-33-leaf-closed-upright.jpg {"x":760,"y":900,"level":0.03,"lift":0,"line":null}
+shot 4-33-leaf-mid-upright.jpg {"x":760,"y":900,"level":0.45,"lift":0,"line":null}
+shot 4-33-leaf-open-upright.jpg {"x":760,"y":900,"level":1,"lift":0,"line":"Little one: the ferns are not in a hurry. Stand still, and they will meet you. - M."}
+shot 4-30-bud-closed-sideways.jpg {"x":1035,"y":900,"level":0.03,"lift":0,"line":null}
+shot 4-30-bud-mid-sideways.jpg {"x":1035,"y":900,"level":0.47,"lift":0,"line":null}
+shot 4-30-bud-open-sideways.jpg {"x":1035,"y":882,"level":1,"lift":18,"line":null}
+shot 4-30-bud-lifting-sideways.jpg {"x":1035,"y":790,"level":1,"lift":110,"line":null}
+shot 4-30-great-closed-sideways.jpg {"x":2400,"y":660,"level":0.03,"lift":0,"line":null}
+shot 4-30-great-mid-sideways.jpg {"x":2400,"y":660,"level":0.47,"lift":0,"line":null}
+shot 4-30-great-open-sideways.jpg {"x":2400,"y":660,"level":1,"lift":0,"line":null}
+shot 4-30-great-settled-sideways.jpg {"x":2400,"y":660,"level":1,"lift":0,"line":null}
+shot 4-33-leaf-closed-sideways.jpg {"x":760,"y":900,"level":0.03,"lift":0,"line":null}
+shot 4-33-leaf-mid-sideways.jpg {"x":760,"y":900,"level":0.47,"lift":0,"line":null}
+shot 4-33-leaf-open-sideways.jpg {"x":760,"y":900,"level":1,"lift":0,"line":"Little one: the ferns are not in a hurry. Stand still, and they will meet you. - M."}
+EXIT 0

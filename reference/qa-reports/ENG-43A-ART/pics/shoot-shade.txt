@@ -1,0 +1,5 @@
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-art/reference/qa-reports/ENG-43A-ART/pics/4-31-normal-frond-unrolled-upright.jpg {"x":1240,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-art/reference/qa-reports/ENG-43A-ART/pics/4-31-normal-bud-in-shade-upright.jpg {"x":580,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-art/reference/qa-reports/ENG-43A-ART/pics/4-31-normal-frond-unrolled-sideways.jpg {"x":1240,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-art/reference/qa-reports/ENG-43A-ART/pics/4-31-normal-bud-in-shade-sideways.jpg {"x":580,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+EXIT 0

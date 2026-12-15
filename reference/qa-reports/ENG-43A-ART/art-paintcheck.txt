@@ -1,0 +1,18 @@
+paintcheck on the head 38e7b6f0dd5da6442d6cb6e1003afa27eb0d17cc: --stages 4-3 (every layout), clean worktree, 2:21 PM ET
+paintcheck: stages per part 0/1: 1; this run part 0/1
+4-3 
+paintcheck: 32 builds of 1 stages (listed stages on every listed seed, the rest on layouts 1-16), both settings
+paintcheck: PASS, no new painted style falls through to code terrain (0 known ids seen, R-165.292; 0 known depth steps seen, R-165.487)
+EXIT 0
+
+paintcheck --stages 4-30,4-31,4-32,4-33 (the toys: in its stage list or not)
+paintcheck: stages per part 0/1: 0; this run part 0/1
+
+paintcheck: 0 builds of 0 stages (listed stages on every listed seed, the rest on layouts 1-16), both settings
+EMPTY: --stages 4-30 is no stage: checked nothing
+EMPTY: --stages 4-31 is no stage: checked nothing
+EMPTY: --stages 4-32 is no stage: checked nothing
+EMPTY: --stages 4-33 is no stage: checked nothing
+paintcheck: FAIL, checked nothing: 0 builds of 0 stages, 0 stages with 0 builds, 4 --stages ids that are no stage (R-165.330)
+EXIT 1
+ended 2:21 PM ET
