@@ -1012,6 +1012,8 @@ export class GameEngine {
   private trailOn = false;
   private trailT = 0;
   private barrierMsgCooldown = 0;
+  /** the great bud's lock line has been said (from its box or at the door): its box does not say it again (ENG-MUST) */
+  private exitSpotSaid = false;
   /** the goal hints already shown this stage (start, and late if well short) */
   private goalSaid = { start: false, late: false };
   /** the watching eagle (1-7: watcher.ts): its rhythm, the eagle drawn for it, where it was when it saw him, and rustling bushes */
@@ -4007,6 +4009,16 @@ export class GameEngine {
     }
 
     if (this.barrierMsgCooldown > 0) this.barrierMsgCooldown -= dt;
+    // (the great bud that holds the shrine shut: Dot says why the first time he steps into its box, not only at the door. On 4-3 it sits
+    //  ~40 px short of the door, and a player who stopped at it to wait never heard why. Once, as the locked exit's line; the door's own
+    //  line below is as it was. ENG-MUST, the lead 12-15 5:39 PM)
+    if (budShut !== null && !this.exitSpotSaid && (!isQuotaType || quotaMet) && !this.exitTotemReached) {
+      const said = this.w4?.inExitSpot(p.x, p.y) ?? null;
+      if (said) {
+        this.exitSpotSaid = true;
+        if (this.stageHint?.text !== said) this.guide(said, 3, LOCK_LINE);
+      }
+    }
     // Interactive Exit Totem / Sacred Portal Encounter
     if (!this.exitTotemReached && this.currentStage.exitTotemX > 0) {
       // the door only counts when his body is really at it (rules.atExitDoor): level with it on the screen, past it, or
@@ -4046,6 +4058,7 @@ export class GameEngine {
           // plain lines and waited behind her mark card, BUILD-16b 11-14: 34 s at 1-6's door with no word why. R-165.241, STAGE-RULES:
           // Dot explains any locked exit)
           const said = (budShut !== null && (!isQuotaType || quotaMet) ? budShut : line) || 'Finish the goal to open the sanctuary';
+          if (said === budShut) this.exitSpotSaid = true;
           if (this.stageHint?.text !== said) this.guide(said, 3, LOCK_LINE);
           }
         }
