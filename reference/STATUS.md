@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Mon 12-14, updated 11:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 7, Matt's 10:30 PM stop): `reference/archive/status/2026-12-13.md`.
@@ -523,3 +523,7 @@ Yesterday in full (3-9's Dot cards and camera, ENG-CAM39 jobs 1-10, ENG-BAT job 
   (sheet-sideways, sheet-upright, door 4 spray full): upright plain, a third of the screen up; sideways visible just under the timer board,
   at doors 1-2 at the band's edge. APPROVED for the level. NEXT (engine line, after job 17): sideways, room above him when a shelf over him
   is out of reach (the HUD band takes ~18%). DIRECT-42 on: castBots 1-40, lines trace, full stills. Cost $33.86.
+- 11:58 PM LANE LOOK 18. CI 49460573502 on d0d425734 CHECKED: 13 jobs success, 0 failed, 8 running, 10 queued. REL-1213's castBots 3-9
+  s1-40 log READ on release-0.10.11 (final/castBots-3-9-s1-40-d0d425734.txt): every tier PASS 40/40, under the floor 0, EXIT 0. REL-41 at
+  252e97067 (M1, M1b, M2 in; freeze not yet). Lanes: ENG-CAM39 job 17, ENG-WIND job 2, REL-1213, REL-41 (4) + DIRECT-42 finishing its
+  checks on its own level (the engine fault it waited on is accepted). Re-armed Lane look 19.
