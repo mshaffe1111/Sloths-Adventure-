@@ -1,0 +1,14 @@
+head 854ce2464: the toy's lane reads (a print-only copy of windLane.test.ts's toy, not committed)
+# toy {}: wind errors []
+#   lane 1200-2200 dir 1 footing [1] no gap in footing
+#   lane 2060-2700 dir -1 footing [3,2] gap 140 (3->2) hops W 3 E 2 travel WEST
+#   lane 600-1100 dir -1 footing [3] no gap in footing
+# toy {"lowGap":true,"lowDir":-1}: wind errors ["wind zone at x=1200: a headwind of 120 makes the 140px gap too far even for a double jump","wind zone at x=2060: a headwind of 120 makes the 140px gap too far even for a double jump"]
+#   lane 1200-2200 dir -1 footing [1,2] gap 140 (1->2) hops W 0 E - travel EAST
+#   lane 2060-2700 dir -1 footing [4,3] gap 140 (4->3) hops W - E - travel EAST
+#   lane 600-1100 dir -1 footing [4] no gap in footing
+# Subtest: print: how the check reads each toy lane
+ok 1 - print: how the check reads each toy lane
+# pass 1
+# fail 0
+EXIT 0
