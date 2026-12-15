@@ -1,0 +1,17 @@
+=== plant (pouring water): no flick, the hold with no press
+not ok 1 - pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+# pass 0
+# fail 1
+=== plant (warm air): no flick, the hold with no press
+not ok 1 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+# pass 0
+# fail 1
+=== plant (the right one, the lead 10:47 AM): the flick KEPT, the LEAF taken away (the glide skill deleted right after each stage is built; a scratch copy of w4Runtime.test.ts at 7275bc1c8)
+not ok 1 - pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  error: 'the leaf folds in the water and opens out of it'
+not ok 2 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+  error: 'the leaf rose -805 px'
+# pass 0
+# fail 2
+=== reverted: the scratch copy deleted; w4Runtime.test.ts identical to HEAD
+EXIT 0

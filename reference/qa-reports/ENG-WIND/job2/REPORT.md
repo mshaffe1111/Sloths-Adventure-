@@ -1,5 +1,13 @@
 # ENG-WIND job 2: the kid's lost leaf on the real page
 
+**ACCEPTED BY HAND by the lead, 11:24 AM ET, at code head 7275bc1c8.** The lead checked:
+- the assembled touched log: 2495 tests / 2485 pass / 6 fail, the six = w4Runtime's two + validate 40-43;
+- validate on 964987e89: the same four names (43/39/4);
+- w4Runtime at 7275bc1c8: 16/15/0/1 todo;
+- fdb709ba5..7275bc1c8 = w4Runtime.test.ts only, and the tip adds logs only.
+
+DIRECT-42 merges 7275bc1c8. Lane DONE.
+
 ## TUE 12-15 (resumed 9:46 AM ET): ruled and committed
 **Code head: fdb709ba5**, ONE code commit, ruled by the lead at 10:28 AM: (a) + (b2) + the fly fix + toy 4-79 + stepToy.test.ts.
 - **(a)** `src/game/realPlay.ts` `jumpHold`: a Jump hold begins only with a press. ONE helper for both branches of `RealPlay.frame`.
@@ -31,7 +39,32 @@
 - He lands at (13540, 2907), where the way on is back west and 94 px down. The bot stands 20 s and is rescued: "the way on is 94 px down".
 - Most of 4-7's added rescues are that stall ("the way on is N px down" or "an open drop ahead", 20 s at a drop's edge). That is the bot's existing behaviour, which longer flights now expose more often. 4-7 is 0/108 at base.
 
-**Gates at fdb709ba5:** GATES_LINES
+**Gates:** (the lead's by-hand acceptance, 10:41 / 10:43 AM ET; all CHECKED by me, logs in job2/gates/)
+**Code head: 7275bc1c8** = fdb709ba5 + the w4Runtime test fix. `git diff --stat fdb709ba5 7275bc1c8 -- . ':!reference'` = `src/game/w4Runtime.test.ts | 11 +++++++----` only (`gates/diff-fdb709ba5-7275bc1c8.txt`).
+
+- **Touched set at fdb709ba5**: 304 files (touched.ts's list for 964987e89..fdb709ba5 is 302, all inside), in 16 chunks of 19, each on a clean worktree with its own log (`gates/touched-00..15.txt`). **2495 tests, 2485 pass, 6 fail.** The 6 are exactly the ruled set:
+  - chunk 12: `w4Runtime.test.ts` "pouring water (4-3)" and "warm air (4-7)". Both held Jump with no press, which jumpHold drops. Fixed at 7275bc1c8.
+  - chunk 15: `tools/validate/validate.test.ts` route x3 and beats x1, the inherited 40-43. **The same four on base 964987e89** (`gates/validate-base-964987e89.txt`: # tests 43, # pass 39, # fail 4).
+  - The other `not ok` lines in the chunks are TODOs that were already there (4-3's boulder wall check, R-165.312's flag placer).
+  - The single log accept.ts reads, `gates/touched-fdb709ba5-assembled.txt`, is ASSEMBLED from those 16 chunk logs, each verbatim and in order, under `# touched <fdb709ba5> base 964987e89` with its 304 `# file` lines. Its header says so.
+- **w4Runtime.test.ts, the whole file, at 7275bc1c8**: # tests 16, # pass 15, # fail 0, # todo 1, the existing TODO (`gates/w4Runtime-head-7275bc1c8.txt`).
+- **Plants** (`gates/w4Runtime-plants.txt`):
+  - the flick taken out: both red;
+  - **the flick KEPT and the leaf taken away** (glide skill deleted): both red ("the leaf folds in the water and opens out of it"; "the leaf rose -805 px"). They still prove the leaf.
+  - Reverted, identical to HEAD.
+- **Lock**: `lock: 102/102 stages unchanged` (`gates/lock-7275bc1c8.txt`).
+  - It ran at a948af287, a reference-only commit on top of 7275bc1c8: the code diff between them outside reference/ is empty.
+  - It was checked against the record written on 0597afad6. The stages at 964987e89 = 0597afad6's: job 1's 102/102 at 854ce2464, and 964987e89 added only the firsttimer guard.
+- **realInput set**: 22 of its 23 files are in the touched chunks; the 23rd, `tools/engine/registrycheck.test.ts`, at 7275bc1c8: 15/15 (`gates/registrycheck-7275bc1c8.txt`).
+- **The fly-test run** (every test file calling RealPlay.fly + RealReach's three; the lead's condition 2, darkBots' line included) on the uncommitted (a)+(b2)+fly fix: `# tests 314, # pass 310, # fail 2`, the same two w4Runtime tests, fixed since. **darkBots.test.ts's final line**: its tests are `ok 48`-`ok 53` ("the dark's skill ...") in `day/fly-tests.txt` lines 295-325, and `ok 72`-`ok 77` in `gates/touched-04.txt` at fdb709ba5, all ok.
+- **tsc**: 0 at fdb709ba5 and 7275bc1c8.
+- **accept.ts** (t-eng-accept b70dfd33d, run from a scratch copy, `gates/accept.txt`): FAIL, as expected for a by-hand acceptance. At 7275bc1c8 the touched log names fdb709ba5 and the lock names a948af287. At fdb709ba5 the w4Runtime test fix comes after it:
+  accept.ts (t-eng-accept b70dfd33d, run from a scratch copy) at 11:16 AM ET:
+  accept: FAIL ENG-WIND engine head 7275bc1c8: RED no touched log in reference/qa-reports/ENG-WIND/ whose first line is `# touched 7275bc1c8...`; RED no lock log in reference/qa-reports/ENG-WIND/ naming 7275bc1c8 on its first line with a `lock: N/M stages unchanged` line
+  EXIT 1
+  --- and on fdb709ba5 (the touched log's hash):
+  accept: FAIL ENG-WIND engine head fdb709ba5: the branch tip changes code after fdb709ba5, so no log at that hash covers it: src/game/w4Runtime.test.ts
+  EXIT 1
 
 ---
 

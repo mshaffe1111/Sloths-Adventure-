@@ -1,0 +1,1631 @@
+head fdb709ba5 touched chunk 12 (wbase): src/game/vineTop.test.ts src/game/w1BounceTeach.test.ts src/game/w1DoubleTeach.test.ts src/game/w1NewArt.test.ts src/game/w1Overhang.test.ts src/game/w1Pits.test.ts src/game/w2Puzzles.test.ts src/game/w3Puzzles.test.ts src/game/w4LongDrop.test.ts src/game/w4Puzzles.test.ts src/game/w4RealReach.test.ts src/game/w4Runtime.test.ts src/game/w4Stage48.test.ts src/game/w4Stages.test.ts src/game/w5Fair.test.ts src/game/w5Lips.test.ts src/game/w5Order.test.ts src/game/w5Play.test.ts src/game/w5QA5.test.ts 
+TAP version 13
+# Subtest: the vault finder sees the bough a cleared vine stands CLIMB_CLEAR px off, so straight up at 1-4's turn goes onto the storey above whichever way he faces (planted: the old finder sent him the way he faced)
+ok 1 - the vault finder sees the bough a cleared vine stands CLIMB_CLEAR px off, so straight up at 1-4's turn goes onto the storey above whichever way he faces (planted: the old finder sent him the way he faced)
+  ---
+  duration_ms: 0.748921
+  type: 'test'
+  ...
+# Subtest: wherever wood begins within 10 px of the vine (a trunk under a shelf, 4-3), the finder reads exactly what the old one read
+ok 2 - wherever wood begins within 10 px of the vine (a trunk under a shelf, 4-3), the finder reads exactly what the old one read
+  ---
+  duration_ms: 0.280918
+  type: 'test'
+  ...
+# Subtest: wood that begins past VAULT_GAP is not a place the vault lands, and a far ledge never outweighs the near one
+ok 3 - wood that begins past VAULT_GAP is not a place the vault lands, and a far ledge never outweighs the near one
+  ---
+  duration_ms: 0.136634
+  type: 'test'
+  ...
+# Subtest: the real engine: at 1-4's turn, straight up lands him on the storey above facing either way (planted: facing right, as he walks in, he vaulted off and caught the vine again)
+ok 4 - the real engine: at 1-4's turn, straight up lands him on the storey above facing either way (planted: facing right, as he walks in, he vaulted off and caught the vine again)
+  ---
+  duration_ms: 578.431097
+  type: 'test'
+  ...
+# Subtest: the real engine: VAULT_GAP promises no more than the vault gives, with margin (a bough beginning 12 px past it is still landed)
+ok 5 - the real engine: VAULT_GAP promises no more than the vault gives, with margin (a bough beginning 12 px past it is still landed)
+  ---
+  duration_ms: 69.65106
+  type: 'test'
+  ...
+# Subtest: the bounce teach is the bounce: 1-1, every listed layout, both settings, walked onto the mushroom with no press, he stands on the bank
+ok 6 - the bounce teach is the bounce: 1-1, every listed layout, both settings, walked onto the mushroom with no press, he stands on the bank
+  ---
+  duration_ms: 66523.820013
+  type: 'test'
+  ...
+# \# normal: 161 teach rises, 129-131 px
+# \# easy: 161 teach rises, 129-131 px
+# Subtest: the double teach's rise is 128-132 px: 1-1, every listed layout, both settings
+ok 7 - the double teach's rise is 128-132 px: 1-1, every listed layout, both settings
+  ---
+  duration_ms: 17045.558297
+  type: 'test'
+  ...
+# Subtest: the sheet's cells are the cutter's own (src/assets/w1to4art/w1-new.json), and the squirrels and hollow logs are among them
+ok 8 - the sheet's cells are the cutter's own (src/assets/w1to4art/w1-new.json), and the squirrels and hollow logs are among them
+  ---
+  duration_ms: 1.360585
+  type: 'test'
+  ...
+# Subtest: 1-1's dressing names pieces the sheet has (bar the clue with no art), and 1-1 preloads the sheet
+ok 9 - 1-1's dressing names pieces the sheet has (bar the clue with no art), and 1-1 preloads the sheet
+  ---
+  duration_ms: 204.294682
+  type: 'test'
+  ...
+# Subtest: a hollow log is painted by the kit (its own picture), never as a bank of earth or the drawn ground
+ok 10 - a hollow log is painted by the kit (its own picture), never as a bank of earth or the drawn ground
+  ---
+  duration_ms: 0.197277
+  type: 'test'
+  ...
+# Subtest: a lily pad over a stage's drawn water sits on its surface, wherever its own top is
+ok 11 - a lily pad over a stage's drawn water sits on its surface, wherever its own top is
+  ---
+  duration_ms: 518.713014
+  type: 'test'
+  ...
+# Subtest: 1-1 keeps one sky all stage: its sunrise set, and no climb turns the backdrop (R-164.2, Matt 11-04: 'I'd rather just have one sky')
+ok 12 - 1-1 keeps one sky all stage: its sunrise set, and no climb turns the backdrop (R-164.2, Matt 11-04: 'I'd rather just have one sky')
+  ---
+  duration_ms: 255.927355
+  type: 'test'
+  ...
+# Subtest: a hollow log is two roads: its top over the floor by 120 or more and its inside clear for Pokey (48 tall), from 310 wide (the designer's split rule)
+ok 13 - a hollow log is two roads: its top over the floor by 120 or more and its inside clear for Pokey (48 tall), from 310 wide (the designer's split rule)
+  ---
+  duration_ms: 153.179652
+  type: 'test'
+  ...
+# Subtest: every lily pad a built stage lays is on water: a zone the stage draws, or a river (Matt, 11-05: 'lily pads only on water')
+ok 14 - every lily pad a built stage lays is on water: a zone the stage draws, or a river (Matt, 11-05: 'lily pads only on water')
+  ---
+  duration_ms: 13817.307559
+  type: 'test'
+  ...
+# Subtest: falling into a drawn water zone splashes once, then the fall goes on
+ok 15 - falling into a drawn water zone splashes once, then the fall goes on
+  ---
+  duration_ms: 232.730698
+  type: 'test'
+  ...
+# Subtest: a drawn water zone is a body of water: its fill goes from its surface to below the stage's lowest ground, never a strip over a void
+ok 16 - a drawn water zone is a body of water: its fill goes from its surface to below the stage's lowest ground, never a strip over a void
+  ---
+  duration_ms: 192.875047
+  type: 'test'
+  ...
+# Subtest: nothing sits sunk under a stage's drawn water (Matt, 11-05: 'Why are logs underwater?'): every built stage, and the checker itself
+ok 17 - nothing sits sunk under a stage's drawn water (Matt, 11-05: 'Why are logs underwater?'): every built stage, and the checker itself
+  ---
+  duration_ms: 2175.81795
+  type: 'test'
+  ...
+# Subtest: bank dressing never stands where a hollow log lies (it drew in the log's mouths)
+ok 18 - bank dressing never stands where a hollow log lies (it drew in the log's mouths)
+  ---
+  duration_ms: 0.172968
+  type: 'test'
+  ...
+# Subtest: a drawn water zone's kind picks its art (the designer, 11-05): deadly and teaching are the world's murky pit water, calm the swim water; deadly by default
+ok 19 - a drawn water zone's kind picks its art (the designer, 11-05): deadly and teaching are the world's murky pit water, calm the swim water; deadly by default
+  ---
+  duration_ms: 0.36076
+  type: 'test'
+  ...
+# Subtest: Matt's case planted: 1-1 seed 9652 (layout 17) Easy laid WITHOUT the settle draws the boulder by x 20938 past its lip; with it, nothing
+ok 20 - Matt's case planted: 1-1 seed 9652 (layout 17) Easy laid WITHOUT the settle draws the boulder by x 20938 past its lip; with it, nothing
+  ---
+  duration_ms: 414.161659
+  type: 'test'
+  ...
+# Subtest: settleCut: a stone at a lip moves back, a stone against a rising bank stays, one on too short a ground is named (dx NaN)
+ok 21 - settleCut: a stone at a lip moves back, a stone against a rising bank stays, one on too short a ground is named (dx NaN)
+  ---
+  duration_ms: 0.335888
+  type: 'test'
+  ...
+# Subtest: groundRun: a bank the chase breaks is no bank to lean on (its section falls; a stone drawn in front of it hangs over air), any stage
+ok 22 - groundRun: a bank the chase breaks is no bank to lean on (its section falls; a stone drawn in front of it hangs over air), any stage
+  ---
+  duration_ms: 0.163628
+  type: 'test'
+  ...
+# Subtest: 1-1: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 23 - 1-1: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 16451.933647
+  type: 'test'
+  ...
+# Subtest: 1-2: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 24 - 1-2: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 11873.636638
+  type: 'test'
+  ...
+# Subtest: 1-3: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 25 - 1-3: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 10399.113438
+  type: 'test'
+  ...
+# Subtest: 1-4: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 26 - 1-4: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 29807.798189
+  type: 'test'
+  ...
+# Subtest: 1-5: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 27 - 1-5: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 27702.119957
+  type: 'test'
+  ...
+# Subtest: 1-6: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 28 - 1-6: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 287934.189293
+  type: 'test'
+  ...
+# Subtest: 1-7: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 29 - 1-7: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 73338.066717
+  type: 'test'
+  ...
+# Subtest: 1-8: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 30 - 1-8: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 11084.61045
+  type: 'test'
+  ...
+# Subtest: 1-9: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+ok 31 - 1-9: every listed layout, both settings: no stone or stump drawn more than 6 px past its ground
+  ---
+  duration_ms: 9436.215151
+  type: 'test'
+  ...
+# Subtest: a soft pit (a floor 130 down) is found with its steps; a 75 px sunk step is not a pit; a floorless gap is a fall
+ok 32 - a soft pit (a floor 130 down) is found with its steps; a 75 px sunk step is not a pit; a floorless gap is a fall
+  ---
+  duration_ms: 8.30659
+  type: 'test'
+  ...
+# Subtest: a tall stump standing on the ground is ground, not a gap; a breaking branch over a gap is not a floor
+ok 33 - a tall stump standing on the ground is ground, not a gap; a breaking branch over a gap is not a floor
+  ---
+  duration_ms: 0.282356
+  type: 'test'
+  ...
+# Subtest: the way out of a soft pit: a step in it, or a floor within a sunk step of its lower lip; deeper with no step is a trap
+ok 34 - the way out of a soft pit: a step in it, or a floor within a sunk step of its lower lip; deeper with no step is a trap
+  ---
+  duration_ms: 0.283834
+  type: 'test'
+  ...
+# Subtest: 1-8's long branch: the holes between the chase's sections are falls
+ok 35 - 1-8's long branch: the holes between the chase's sections are falls
+  ---
+  duration_ms: 0.259188
+  type: 'test'
+  ...
+# Subtest: World 1, layout 1: the vault pits are soft pits with steps, 1-3 has none; the only unmarked floorless gaps outside 1-8 are 1-6's water
+ok 36 - World 1, layout 1: the vault pits are soft pits with steps, 1-3 has none; the only unmarked floorless gaps outside 1-8 are 1-6's water
+  ---
+  duration_ms: 4061.360975
+  type: 'test'
+  ...
+# Subtest: 1-1 (layout 1, seed 769, x22604): a 119 px slot between two banks with a block in it is no fall, by realFalls and by findW1Pits
+ok 37 - 1-1 (layout 1, seed 769, x22604): a 119 px slot between two banks with a block in it is no fall, by realFalls and by findW1Pits
+  ---
+  duration_ms: 0.364234
+  type: 'test'
+  ...
+# Subtest: a floorless gap is water unless a builder marks a bank `pit: 'drop'`: then it is a painted drop
+ok 38 - a floorless gap is water unless a builder marks a bank `pit: 'drop'`: then it is a painted drop
+  ---
+  duration_ms: 0.24667
+  type: 'test'
+  ...
+# Subtest: a marked drop is painted only between two banks of earth with nothing standing in it; beside a slab, a branch or with ground in it, it is open air (R-164.6, R-164.8, Matt's stills 03-08)
+ok 39 - a marked drop is painted only between two banks of earth with nothing standing in it; beside a slab, a branch or with ground in it, it is open air (R-164.6, R-164.8, Matt's stills 03-08)
+  ---
+  duration_ms: 0.191989
+  type: 'test'
+  ...
+# Subtest: a drop's dark follows its banks' own painted faces all the way down, and is closed where they meet (R-164.8)
+ok 40 - a drop's dark follows its banks' own painted faces all the way down, and is closed where they meet (R-164.8)
+  ---
+  duration_ms: 1.447545
+  type: 'test'
+  ...
+# Subtest: PLANTED: a hollow's own hurt floor is its bottom, not ground in it; a block standing in that hollow is still caught
+ok 41 - PLANTED: a hollow's own hurt floor is its bottom, not ground in it; a block standing in that hollow is still caught
+  ---
+  duration_ms: 151.407935
+  type: 'test'
+  ...
+# Subtest: World 1, 16 layouts: every painted drop has a bank of earth at both sides and nothing standing in it; only the mixer's stages mark drops (engine-core)
+ok 42 - World 1, 16 layouts: every painted drop has a bank of earth at both sides and nothing standing in it; only the mixer's stages mark drops (engine-core)
+  ---
+  duration_ms: 7885.821689
+  type: 'test'
+  ...
+# Subtest: a marked drop between two banks at any height is judged against its own two banks, not the stage's one ground line (the mixer's 1-5)
+ok 43 - a marked drop between two banks at any height is judged against its own two banks, not the stage's one ground line (the mixer's 1-5)
+  ---
+  duration_ms: 0.325843
+  type: 'test'
+  ...
+# Subtest: a floorless gap inside a soft heartFalls zone is a soft pit, not water; one outside it still counts (planted)
+ok 44 - a floorless gap inside a soft heartFalls zone is a soft pit, not water; one outside it still counts (planted)
+  ---
+  duration_ms: 0.125268
+  type: 'test'
+  ...
+# Subtest: a hollow's torn lips each hang into at most a quarter of it, so over a narrow hollow they never meet as a column of roots (EN-W Rough 1)
+ok 45 - a hollow's torn lips each hang into at most a quarter of it, so over a narrow hollow they never meet as a column of roots (EN-W Rough 1)
+  ---
+  duration_ms: 725.943505
+  type: 'test'
+  ...
+# Subtest: a hollow has two painted walls, World 1's own bank end face (not one mirrored picture), standing at most HOLLOW_JUT into it and rounded into its floor, never a box; its dark and its thorns stay between its walls, so close hollows share a clean bank (the lead 11-12)
+ok 46 - a hollow has two painted walls, World 1's own bank end face (not one mirrored picture), standing at most HOLLOW_JUT into it and rounded into its floor, never a box; its dark and its thorns stay between its walls, so close hollows share a clean bank (the lead 11-12)
+  ---
+  duration_ms: 811.034676
+  type: 'test'
+  ...
+# Subtest: a hollow's banks' sides over it are closed (EN-W Roughs 2, 3)
+ok 47 - a hollow's banks' sides over it are closed (EN-W Roughs 2, 3)
+  ---
+  duration_ms: 711.232875
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: ground laid 5,000 px away does not move a gap here (nodeMix World 1 string 57: its log chain)
+ok 48 - per-gap ruler: ground laid 5,000 px away does not move a gap here (nodeMix World 1 string 57: its log chain)
+  ---
+  duration_ms: 12894.162082
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: a hole between two banks off the stage's commonest top is judged by its own lips
+ok 49 - per-gap ruler: a hole between two banks off the stage's commonest top is judged by its own lips
+  ---
+  duration_ms: 0.132193
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: a log chain over a hole is one gap between the banks, judged against the earth below; the logs are never lips
+ok 50 - per-gap ruler: a log chain over a hole is one gap between the banks, judged against the earth below; the logs are never lips
+  ---
+  duration_ms: 0.193902
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: a hole wider than 1,600 px between two banks is judged (no cap)
+ok 51 - per-gap ruler: a hole wider than 1,600 px between two banks is judged (no cap)
+  ---
+  duration_ms: 0.046699
+  type: 'test'
+  ...
+# Subtest: per-gap ruler: a piece lying on the ground is no pit wall (1-2 layout 3, seed 3, x14136..14684: a 124 px log on a falling stair)
+ok 52 - per-gap ruler: a piece lying on the ground is no pit wall (1-2 layout 3, seed 3, x14136..14684: a 124 px log on a falling stair)
+  ---
+  duration_ms: 0.068822
+  type: 'test'
+  ...
+# Subtest: a hanging cage starts down in the water, rides its rope up as a stone goes in its basket, and opens all the way up
+ok 53 - a hanging cage starts down in the water, rides its rope up as a stone goes in its basket, and opens all the way up
+  ---
+  duration_ms: 120.645757
+  type: 'test'
+  ...
+# Subtest: the check: a cage room is solved only with its cage lifted; a basket the room cannot fill fails it
+ok 54 - the check: a cage room is solved only with its cage lifted; a basket the room cannot fill fails it
+  ---
+  duration_ms: 166.409937
+  type: 'test'
+  ...
+# Subtest: the across room: the stones lie on a reed island over a channel, and only a throw gets them to the basket
+ok 55 - the across room: the stones lie on a reed island over a channel, and only a throw gets them to the basket
+  ---
+  duration_ms: 78.415348
+  type: 'test'
+  ...
+# Subtest: 2-8: every cage in the rising basins hangs off a reed island, and every room is solvable
+ok 56 - 2-8: every cage in the rising basins hangs off a reed island, and every room is solvable
+  ---
+  duration_ms: 234.272399
+  type: 'test'
+  ...
+# Subtest: a hanging cage in play: no punch breaks it; a stone set in its basket lifts it out and frees the little one
+ok 57 - a hanging cage in play: no punch breaks it; a stone set in its basket lifts it out and frees the little one
+  ---
+  duration_ms: 79.042202
+  type: 'test'
+  ...
+# Subtest: 2-8 in play: the water rises while he is in a basin, and drains away once he is back on a bank (a cage left behind can be gone back for)
+ok 58 - 2-8 in play: the water rises while he is in a basin, and drains away once he is back on a bank (a cage left behind can be gone back for)
+  ---
+  duration_ms: 76.743769
+  type: 'test'
+  ...
+# Subtest: every cage in 2-8 opens in play: each stone carried to its basket and flicked up (or tapped) in from under it
+ok 59 - every cage in 2-8 opens in play: each stone carried to its basket and flicked up (or tapped) in from under it
+  ---
+  duration_ms: 1531.009044
+  type: 'test'
+  ...
+# Subtest: World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+ok 60 - World 3: the stages with puzzle rooms are the ones listed (their pieces load with the stage), and each room is fit to learn in
+  ---
+  duration_ms: 1276.274051
+  type: 'test'
+  ...
+# Subtest: 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+ok 61 - 3-2: the mushroom rooms: a ledge there only in the glow, the way up out of the patch's light, and the high one out of any light on the floor
+  ---
+  duration_ms: 797.767114
+  type: 'test'
+  ...
+# Subtest: 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+ok 62 - 3-5: an awake vine never sleeps, and sees whatever moves in its reach unless it is listening to a noise
+  ---
+  duration_ms: 106.842552
+  type: 'test'
+  ...
+# Subtest: 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+ok 63 - 3-7: which fern? one stone by the ferns is the twin of the one by the door, and that fern holds the thing; only the light shows them
+  ---
+  duration_ms: 208.741972
+  type: 'test'
+  ...
+# Subtest: 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+ok 64 - 3-2 in play: the little ledge by the patch is there in its glow; the mushroom carried to the bank and set down there lights the way up
+  ---
+  duration_ms: 79.690689
+  type: 'test'
+  ...
+# Subtest: 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+ok 65 - 3-2 in play: the high room's last ledge stays dark from the floor, and lights once the mushroom is thrown up onto the stone
+  ---
+  duration_ms: 142.634471
+  type: 'test'
+  ...
+# Subtest: 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+ok 66 - 3-5 in play: the awake vine swats him back out of its reach and costs no heart; a rung bell or a thrown pebble lets him by
+  ---
+  duration_ms: 65.091537
+  type: 'test'
+  ...
+# Subtest: 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+ok 67 - 3-5 in play: one pebble between the two awake vines is heard by both, and he walks past the pair
+  ---
+  duration_ms: 48.181233
+  type: 'test'
+  ...
+# Subtest: 3-7 in play is the hidden door: the stage the loader gives is the direct level, with no puzzle room and no relic to find
+ok 68 - 3-7 in play is the hidden door: the stage the loader gives is the direct level, with no puzzle room and no relic to find
+  ---
+  duration_ms: 7.458636
+  type: 'test'
+  ...
+# Subtest: World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+ok 69 - World 3 stone plates: a root gate a plate holds open, a pebble heap by the door; fails without the pebbles, and on some rolls of 3-2, 3-5 and 3-7
+  ---
+  duration_ms: 6367.98451
+  type: 'test'
+  ...
+# Subtest: World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+ok 70 - World 3 stone plate in play: a pebble set on the plate holds the roots open, and he walks through; stepping off without one shuts them
+  ---
+  duration_ms: 114.117921
+  type: 'test'
+  ...
+# Subtest: 4-7: every roll can be finished on the leaf, and cannot be without it
+ok 71 - 4-7: every roll can be finished on the leaf, and cannot be without it
+  ---
+  duration_ms: 584.410654
+  type: 'test'
+  ...
+# Subtest: 4-7: it goes down; rocks drop through the gaps (never onto a ledge), with time to spare; updrafts and close flags
+ok 72 - 4-7: it goes down; rocks drop through the gaps (never onto a ledge), with time to spare; updrafts and close flags
+  ---
+  duration_ms: 13.554875
+  type: 'test'
+  ...
+# Subtest: 4-7: the path runs back and forth across the cliff, every flag lower than the last and close to it, the shrine furthest right
+ok 73 - 4-7: the path runs back and forth across the cliff, every flag lower than the last and close to it, the shrine furthest right
+  ---
+  duration_ms: 12.072804
+  type: 'test'
+  ...
+# Subtest: 4-7: no short cut: a drop that skips ledges is deeper than a fall into the mist
+ok 74 - 4-7: no short cut: a drop that skips ledges is deeper than a fall into the mist
+  ---
+  duration_ms: 19.120832
+  type: 'test'
+  ...
+# Subtest: 4-7: the warm air: a bonus first, then the only way up to a higher ledge, over a gap too wide for the leaf, and with a rock through it
+ok 75 - 4-7: the warm air: a bonus first, then the only way up to a higher ledge, over a gap too wide for the leaf, and with a rock through it
+  ---
+  duration_ms: 175.904573
+  type: 'test'
+  ...
+# Subtest: 4-7 the warm air really carries him: by the engine's rules, a ride up and a drift across lands on the ledge, at both tick rates
+ok 76 - 4-7 the warm air really carries him: by the engine's rules, a ride up and a drift across lands on the ledge, at both tick rates
+  ---
+  duration_ms: 13.268477
+  type: 'test'
+  ...
+# Subtest: 4-7: the caves and the turns are taught where they first come, below the ledges above
+ok 77 - 4-7: the caves and the turns are taught where they first come, below the ledges above
+  ---
+  duration_ms: 6.241529
+  type: 'test'
+  ...
+# Subtest: 4-7 runtime: falling well below the last ledge is a fall into the mist; an updraft lifts the leaf
+ok 78 - 4-7 runtime: falling well below the last ledge is a fall into the mist; an updraft lifts the leaf
+  ---
+  duration_ms: 0.888091
+  type: 'test'
+  ...
+# Subtest: 4-7: every flag stands well back from the edge on a wide ledge; a turn's flag where he lands, on his way back
+ok 79 - 4-7: every flag stands well back from the edge on a wide ledge; a turn's flag where he lands, on his way back
+  ---
+  duration_ms: 6.052507
+  type: 'test'
+  ...
+# Subtest: 4-7: the view follows the path: the ledges in order, a wider view, depth for progress (and flags in that order)
+ok 80 - 4-7: the view follows the path: the ledges in order, a wider view, depth for progress (and flags in that order)
+  ---
+  duration_ms: 6.895853
+  type: 'test'
+  ...
+# Subtest: 4-7: the leaf as Dot teaches it (one jump, thumb held) crosses every leaf gap, where even a double jump falls short
+ok 81 - 4-7: the leaf as Dot teaches it (one jump, thumb held) crosses every leaf gap, where even a double jump falls short
+  ---
+  duration_ms: 6.150964
+  type: 'test'
+  ...
+# Subtest: 4-7 teaches the drop before the first edge, the slip off an edge, and every turn
+ok 82 - 4-7 teaches the drop before the first edge, the slip off an edge, and every turn
+  ---
+  duration_ms: 6.18856
+  type: 'test'
+  ...
+# Subtest: 4-7 runtime: a lower flag counts as further on, whatever its x; a flag only counts once touched
+ok 83 - 4-7 runtime: a lower flag counts as further on, whatever its x; a flag only counts once touched
+  ---
+  duration_ms: 0.614437
+  type: 'test'
+  ...
+# Subtest: 4-7: every drop's landing fits the view under him, sideways and upright, with his head kept under the HUD (turns go by a step)
+ok 84 - 4-7: every drop's landing fits the view under him, sideways and upright, with his head kept under the HUD (turns go by a step)
+  ---
+  duration_ms: 5.519628
+  type: 'test'
+  ...
+# Subtest: 4-7 upright: a crossing too wide for the view shows its warm air from the edge, and the ledge past it from the warm air
+ok 85 - 4-7 upright: a crossing too wide for the view shows its warm air from the edge, and the ledge past it from the warm air
+  ---
+  duration_ms: 4.965941
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: the falling rocks leave a fair line, and a rock that hits him mid-glide costs a heart, never the ledge
+ok 86 - 4-7 in the real engine: the falling rocks leave a fair line, and a rock that hits him mid-glide costs a heart, never the ledge
+  ---
+  duration_ms: 1869.565504
+  type: 'test'
+  ...
+# Subtest: World 4's rooms: the validator solves each on every roll, each fails without its stone, mango or lever, and none can be passed by
+ok 87 - World 4's rooms: the validator solves each on every roll, each fails without its stone, mango or lever, and none can be passed by
+  ---
+  duration_ms: 22354.80853
+  type: 'test'
+  ...
+# Subtest: World 4's rooms: narrow and tall enough for an upright phone, nothing in them that hurts, and each says what it is
+ok 88 - World 4's rooms: narrow and tall enough for an upright phone, nothing in them that hurts, and each says what it is
+  ---
+  duration_ms: 3782.023214
+  type: 'test'
+  ...
+# Subtest: 4-1 in the real engine: a stone from the heap, set in Dot's basket from the lift, winds him up to the ledge above
+ok 89 - 4-1 in the real engine: a stone from the heap, set in Dot's basket from the lift, winds him up to the ledge above
+  ---
+  duration_ms: 101.708245
+  type: 'test'
+  ...
+# Subtest: 4-6 in the real engine: shut, the pinwheel stands still; the lever opens the shutter and the gusts wind the lift up with him on it
+ok 90 - 4-6 in the real engine: shut, the pinwheel stands still; the lever opens the shutter and the gusts wind the lift up with him on it
+  ---
+  duration_ms: 542.003657
+  type: 'test'
+  ...
+# Subtest: 4-8 in the real engine: a mango for the capuchin, its stone back, the stone in the basket, up to the nest, and the chick freed
+ok 91 - 4-8 in the real engine: a mango for the capuchin, its stone back, the stone in the basket, up to the nest, and the chick freed
+  ---
+  duration_ms: 329.737891
+  type: 'test'
+  ...
+# Subtest: 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 92 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 1399.767608
+  type: 'test'
+  ...
+# Subtest: 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 93 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 23317.375954
+  type: 'test'
+  ...
+# Subtest: 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 94 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded # TODO the engine's wall check has no bottom, so a boulder on a ledge is a wall on the floor below it, and walking there pushes it: the pool's log is never reached (the boulder fixer)
+  ---
+  duration_ms: 16199.061053
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/w4RealReach.test.ts:27:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: the shrine is never reached',
+    +   'seed 1: flower #113 at (29700, 950) is never picked up',
+    +   'seed 1: flower #114 at (30035, 820) is never picked up',
+    +   'seed 1: flower #115 at (30255, 690) is never picked up',
+    +   'seed 1: flower #116 at (30591, 472) is never picked up',
+    +   'seed 1: flower #117 at (31111, 386) is never picked up',
+    +   'seed 1: flower #118 at (31465, 386) is never picked up',
+    +   'seed 1: flower #119 at (31580, 386) is never picked up',
+    +   'seed 1: stranded at p1.0 (x 20..303, y 10727)',
+    +   'seed 1: stranded at p2.1 (x 311..524, y 10640)',
+    +   'seed 1: stranded at p3.2 (x 532..745, y 10553)',
+    +   'seed 1: stranded at p4.3 (x 753..1370, y 10466)',
+    +   'seed 1: stranded at v1',
+    +   'seed 1: stranded at p5.4 (x 1386..1699, y 10138)',
+    +   'seed 1: stranded at p8.5 (x 1714..2733, y 10048)',
+    +   'seed 1: stranded at v2',
+    +   'seed 1: stranded at p6.6 (x 2349..2459, y 9449)',
+    +   'seed 1: stranded at p6.7 (x 2593..2758, y 9449)',
+    +   'seed 1: stranded at p7.8 (x 2468..2577, y 9361)',
+    +   'seed 1: stranded at p8.9 (x 1709..2843, y 10048)',
+    +   'seed 1: stranded at p6.10 (x 2350..2637, y 9449)',
+    +   'seed 1: stranded at p6.11 (x 2345..2757, y 9449)',
+    +   'seed 1: stranded at p7.12 (x 2523..2523, y 9361)',
+    +   'seed 1: stranded at p9.13 (x 2853..3063, y 9918)',
+    +   'seed 1: stranded at p7.14 (x 2649..2757, y 9361)',
+    +   'seed 1: stranded at p10.15 (x 3073..3283, y 9788)',
+    +   'seed 1: stranded at p11.16 (x 3291..3503, y 9658)',
+    +   'seed 1: stranded at p12.17 (x 3513..3628, y 9528)',
+    +   'seed 1: stranded at p20.18 (x 3643..4875, y 9432)',
+    +   'seed 1: stranded at p13.19 (x 4274..4456, y 9330)',
+    +   'seed 1: stranded at p14.20 (x 4473..4655, y 9228)',
+    +   'seed 1: stranded at p15.21 (x 4274..4456, y 9126)',
+    +   'seed 1: stranded at p16.22 (x 4473..4655, y 9024)',
+    +   'seed 1: stranded at p18.23 (x 4274..4554, y 8820)',
+    +   'seed 1: stranded at p17.24 (x 4274..4456, y 8922)',
+    +   'seed 1: stranded at p19.25 (x 4562..4680, y 8732)',
+    +   'seed 1: stranded at p18.26 (x 4688..4898, y 8820)',
+    +   'seed 1: stranded at p20.27 (x 3643..4982, y 9432)',
+    +   'seed 1: stranded at p13.28 (x 4274..4456, y 9330)',
+    +   'seed 1: stranded at p14.29 (x 4473..4655, y 9228)',
+    +   'seed 1: stranded at p15.30 (x 4274..4456, y 9126)',
+    +   'seed 1: stranded at p16.31 (x 4473..4655, y 9024)',
+    +   'seed 1: stranded at p18.32 (x 4277..4776, y 8820)',
+    +   'seed 1: stranded at p17.33 (x 4274..4456, y 8922)',
+    +   'seed 1: stranded at p19.34 (x 4621..4621, y 8732)',
+    +   'seed 1: stranded at p18.35 (x 4269..4902, y 8820)',
+    +   'seed 1: stranded at p21.36 (x 4992..5202, y 9302)',
+    +   'seed 1: stranded at p19.37 (x 4791..4900, y 8732)',
+    +   'seed 1: stranded at p22.38 (x 5217..5422, y 9172)',
+    +   'seed 1: stranded at p23.39 (x 5431..5642, y 9042)',
+    +   'seed 1: stranded at p24.40 (x 5652..5774, y 8912)',
+    +   'seed 1: stranded at p25.41 (x 5782..6829, y 8825)',
+    +   'seed 1: stranded at p26.42 (x 6841..7058, y 8732)',
+    +   'seed 1: stranded at p27.43 (x 7070..7578, y 8639)',
+    +   'seed 1: stranded at p28.44 (x 7586..7796, y 8550)',
+    +   'seed 1: stranded at p29.45 (x 7804..8014, y 8461)',
+    +   'seed 1: stranded at p30.46 (x 8022..8545, y 8372)',
+    +   'seed 1: stranded at p31.47 (x 8560..8751, y 8282)',
+    +   'seed 1: stranded at p32.48 (x 8766..9447, y 8192)',
+    +   'seed 1: stranded at p37.49 (x 9459..10709, y 8098)',
+    +   'seed 1: stranded at p34.50 (x 10527..10709, y 7948)',
+    +   'seed 1: stranded at p33.51 (x 10119..10614, y 7808)',
+    +   'seed 1: stranded at v3',
+    +   'seed 1: stranded at p35.52 (x 10151..10398, y 7512)',
+    +   'seed 1: stranded at p36.53 (x 10411..10520, y 7424)',
+    +   'seed 1: stranded at p35.54 (x 10532..10731, y 7512)',
+    +   'seed 1: stranded at p37.55 (x 9459..10819, y 8098)',
+    +   'seed 1: stranded at p34.56 (x 10527..10709, y 7948)',
+    +   'seed 1: stranded at p33.57 (x 10119..10605, y 7808)',
+    +   'seed 1: stranded at p35.58 (x 10147..10613, y 7512)',
+    +   'seed 1: stranded at p36.59 (x 10465..10465, y 7424)',
+    +   'seed 1: stranded at p35.60 (x 10144..10732, y 7512)',
+    +   'seed 1: stranded at p38.61 (x 10829..11039, y 7968)',
+    +   'seed 1: stranded at p36.62 (x 10628..10736, y 7424)',
+    +   'seed 1: stranded at p39.63 (x 11049..11259, y 7838)',
+    +   'seed 1: stranded at p40.64 (x 11269..11479, y 7708)',
+    +   'seed 1: stranded at p41.65 (x 11489..11599, y 7578)',
+    +   'seed 1: stranded at p42.66 (x 11607..12619, y 7489)',
+    +   'seed 1: stranded at v4',
+    +   'seed 1: stranded at p43.67 (x 12635..12947, y 7131)',
+    +   'seed 1: stranded at p44.68 (x 12959..13736, y 7037)',
+    +   'seed 1: stranded at p45.69 (x 13746..13763, y 6907)',
+    +   'seed 1: stranded at p45.70 (x 13745..13799, y 6907)',
+    +   'seed 1: stranded at p46.71 (x 13967..13979, y 6777)',
+    +   'seed 1: stranded at p45.72 (x 13752..13834, y 6907)',
+    +   'seed 1: stranded at p46.73 (x 13971..13997, y 6777)',
+    +   'seed 1: stranded at p45.74 (x 13746..13929, y 6907)',
+    +   'seed 1: stranded at p46.75 (x 13970..14034, y 6777)',
+    +   'seed 1: stranded at p47.76 (x 14187..14496, y 6647)',
+    +   'seed 1: stranded at p46.77 (x 13966..14048, y 6777)',
+    +   'seed 1: stranded at p46.78 (x 13966..14076, y 6777)',
+    +   'seed 1: stranded at p46.79 (x 13965..14103, y 6777)',
+    +   'seed 1: stranded at p46.80 (x 13971..14145, y 6777)',
+    +   'seed 1: stranded at p48.81 (x 14506..14523, y 6517)',
+    +   'seed 1: stranded at p46.82 (x 13965..14176, y 6777)',
+    +   'seed 1: stranded at p48.83 (x 14512..14557, y 6517)',
+    +   'seed 1: stranded at p49.84 (x 14729..14733, y 6387)',
+    +   'seed 1: stranded at p48.85 (x 14509..14591, y 6517)',
+    +   'seed 1: stranded at p49.86 (x 14728..14755, y 6387)',
+    +   'seed 1: stranded at p49.87 (x 14725..14779, y 6387)',
+    +   'seed 1: stranded at p49.88 (x 14727..14799, y 6387)',
+    +   'seed 1: stranded at p49.89 (x 14732..14823, y 6387)',
+    +   'seed 1: stranded at p50.90 (x 14951..15066, y 6257)',
+    +   'seed 1: stranded at p49.91 (x 14853..14948, y 6387)',
+    +   'seed 1: stranded at p51.92 (x 15074..15667, y 6169)',
+    +   'seed 1: stranded at v5',
+    +   'seed 1: stranded at p52.93 (x 15683..16001, y 5800)',
+    +   'seed 1: stranded at p56.94 (x 16009..17259, y 5712)',
+    +   'seed 1: stranded at p54.95 (x 16997..17179, y 5562)',
+    +   'seed 1: stranded at p53.96 (x 16646..17086, y 5422)',
+    +   'seed 1: stranded at v6',
+    +   'seed 1: stranded at p55.97 (x 16678..17164, y 5162)',
+    +   'seed 1: stranded at p57.98 (x 17273..17369, y 5162)',
+    +   'seed 1: stranded at p58.99 (x 17383..18452, y 5066)',
+    +   'seed 1: stranded at v7',
+    +   'seed 1: stranded at p59.100 (x 18468..18769, y 4727)',
+    +   'seed 1: stranded at p60.101 (x 18780..20122, y 4642)',
+    +   'seed 1: stranded at p61.102 (x 20132..20149, y 4512)',
+    +   'seed 1: stranded at p61.103 (x 20131..20185, y 4512)',
+    +   'seed 1: stranded at p62.104 (x 20353..20365, y 4382)',
+    +   'seed 1: stranded at p61.105 (x 20138..20220, y 4512)',
+    +   'seed 1: stranded at p62.106 (x 20357..20383, y 4382)',
+    +   'seed 1: stranded at p61.107 (x 20132..20315, y 4512)',
+    +   'seed 1: stranded at p62.108 (x 20356..20420, y 4382)',
+    +   'seed 1: stranded at p63.109 (x 20573..20882, y 4252)',
+    +   'seed 1: stranded at p62.110 (x 20352..20434, y 4382)',
+    +   'seed 1: stranded at p62.111 (x 20352..20462, y 4382)',
+    +   'seed 1: stranded at p62.112 (x 20351..20489, y 4382)',
+    +   'seed 1: stranded at p62.113 (x 20357..20531, y 4382)',
+    +   'seed 1: stranded at p64.114 (x 20892..20909, y 4122)',
+    +   'seed 1: stranded at p62.115 (x 20351..20562, y 4382)',
+    +   'seed 1: stranded at p64.116 (x 20898..20943, y 4122)',
+    +   'seed 1: stranded at p65.117 (x 21115..21119, y 3992)',
+    +   'seed 1: stranded at p64.118 (x 20895..20977, y 4122)',
+    +   'seed 1: stranded at p65.119 (x 21114..21141, y 3992)',
+    +   'seed 1: stranded at p64.120 (x 20890..21009, y 4122)',
+    +   'seed 1: stranded at p64.121 (x 20890..21083, y 4122)',
+    +   'seed 1: stranded at p65.122 (x 21111..21175, y 3992)',
+    +   'seed 1: stranded at p66.123 (x 21333..21872, y 3862)',
+    +   'seed 1: stranded at p67.124 (x 21880..22077, y 3774)',
+    +   'seed 1: stranded at p68.125 (x 22085..22282, y 3686)',
+    +   'seed 1: stranded at p69.126 (x 22290..22627, y 3598)',
+    +   'seed 1: stranded at p70.127 (x 22642..23240, y 3508)',
+    +   'seed 1: stranded at v8',
+    +   'seed 1: stranded at p65.128 (x 21277..21333, y 3992)',
+    +   'seed 1: stranded at p65.129 (x 21118..21357, y 3992)',
+    +   'seed 1: stranded at p71.130 (x 23256..23577, y 3156)',
+    +   'seed 1: stranded at p72.131 (x 23589..24316, y 3062)',
+    +   'seed 1: stranded at p73.132 (x 24326..24343, y 2932)',
+    +   'seed 1: stranded at p73.133 (x 24325..24379, y 2932)',
+    +   'seed 1: stranded at p74.134 (x 24547..24559, y 2802)',
+    +   'seed 1: stranded at p73.135 (x 24332..24414, y 2932)',
+    +   'seed 1: stranded at p74.136 (x 24551..24577, y 2802)',
+    +   'seed 1: stranded at p73.137 (x 24326..24509, y 2932)',
+    +   'seed 1: stranded at p74.138 (x 24550..24614, y 2802)',
+    +   'seed 1: stranded at p75.139 (x 24767..24776, y 2672)',
+    +   'seed 1: stranded at p74.140 (x 24545..24756, y 2802)',
+    +   'seed 1: stranded at p75.141 (x 24770..24797, y 2672)',
+    +   'seed 1: stranded at p73.142 (x 24325..24536, y 2932)',
+    +   'seed 1: stranded at p75.143 (x 24769..24805, y 2672)',
+    +   'seed 1: stranded at p75.144 (x 24769..24823, y 2672)',
+    +   'seed 1: stranded at p75.145 (x 24765..24856, y 2672)',
+    +   'seed 1: stranded at p76.146 (x 24989..24992, y 2542)',
+    +   'seed 1: stranded at p75.147 (x 24765..24976, y 2672)',
+    +   'seed 1: stranded at p76.148 (x 24991..25017, y 2542)',
+    +   'seed 1: stranded at p76.149 (x 24990..25025, y 2542)',
+    +   'seed 1: stranded at p76.150 (x 24988..25042, y 2542)',
+    +   'seed 1: stranded at p76.151 (x 24989..25053, y 2542)',
+    +   'seed 1: stranded at p76.152 (x 24987..25070, y 2542)',
+    +   'seed 1: stranded at p76.153 (x 24986..25096, y 2542)',
+    +   'seed 1: stranded at p77.154 (x 25205..25350, y 2476)',
+    +   'seed 1: stranded at p78.155 (x 25357..25526, y 2476)',
+    +   'seed 1: stranded at p76.156 (x 24985..25231, y 2542)',
+    +   'seed 1: stranded at v9',
+    +   'seed 1: stranded at p79.157 (x 25534..25652, y 2388)',
+    +   'seed 1: stranded at p80.158 (x 25374..25814, y 3062)',
+    +   'seed 1: stranded at p78.159 (x 25660..25842, y 2476)',
+    +   'seed 1: stranded at p80.160 (x 25374..25828, y 3062)',
+    +   'seed 1: stranded at p83.161 (x 26584..26584, y 2672)',
+    +   'seed 1: stranded at p84.162 (x 26622..26707, y 2542)',
+    +   'seed 1: stranded at p85.163 (x 26718..27300, y 2457)',
+    +   'seed 1: stranded at v10',
+    +   'seed 1: stranded at v11',
+    +   'seed 1: stranded at p80.164 (x 25374..25924, y 3062)',
+    +   'seed 1: stranded at p81.165 (x 25934..26144, y 2932)',
+    +   'seed 1: stranded at p82.166 (x 26157..26364, y 2802)',
+    +   'seed 1: stranded at p83.167 (x 26380..26584, y 2672)',
+    +   'seed 1: stranded at p86.168 (x 27316..27725, y 2120)',
+    +   'seed 1: stranded at p87.169 (x 27741..28037, y 1790)',
+    +   'seed 1: stranded at p88.170 (x 28052..28612, y 1695)',
+    +   'seed 1: stranded at v12',
+    +   'seed 1: stranded at p89.171 (x 28628..29181, y 1374)',
+    +   'seed 1: stranded at p90.172 (x 29191..29208, y 1244)',
+    +   'seed 1: stranded at p48.174 (x 14510..14638, y 6517)',
+    +   'seed 1: stranded at p48.175 (x 14512..14677, y 6517)',
+    +   'seed 1: stranded at p78.176 (x 25364..25718, y 2476)',
+    +   'seed 1: stranded at p84.177 (x 26594..26707, y 2542)',
+    +   'seed 1: stranded at p89.178 (x 28620..29181, y 1374)',
+    +   'seed 1: the level check reaches platform 91 (x 29420..29640, y 1114), the engine never does',
+    +   'seed 1: the level check reaches platform 92 (x 29640..29925, y 984), the engine never does',
+    +   'seed 1: the level check reaches platform 93 (x 29925..30145, y 854), the engine never does',
+    +   'seed 1: the level check reaches platform 94 (x 30145..30365, y 724), the engine never does',
+    +   'seed 1: the level check reaches platform 95 (x 30365..30476, y 594), the engine never does',
+    +   'seed 1: the level check reaches platform 96 (x 30476..31004, y 506), the engine never does',
+    +   'seed 1: the level check reaches platform 97 (x 31004..31660, y 420), the engine never does'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: the shrine is never reached'
+    1: 'seed 1: flower #113 at (29700, 950) is never picked up'
+    2: 'seed 1: flower #114 at (30035, 820) is never picked up'
+    3: 'seed 1: flower #115 at (30255, 690) is never picked up'
+    4: 'seed 1: flower #116 at (30591, 472) is never picked up'
+    5: 'seed 1: flower #117 at (31111, 386) is never picked up'
+    6: 'seed 1: flower #118 at (31465, 386) is never picked up'
+    7: 'seed 1: flower #119 at (31580, 386) is never picked up'
+    8: 'seed 1: stranded at p1.0 (x 20..303, y 10727)'
+    9: 'seed 1: stranded at p2.1 (x 311..524, y 10640)'
+    10: 'seed 1: stranded at p3.2 (x 532..745, y 10553)'
+    11: 'seed 1: stranded at p4.3 (x 753..1370, y 10466)'
+    12: 'seed 1: stranded at v1'
+    13: 'seed 1: stranded at p5.4 (x 1386..1699, y 10138)'
+    14: 'seed 1: stranded at p8.5 (x 1714..2733, y 10048)'
+    15: 'seed 1: stranded at v2'
+    16: 'seed 1: stranded at p6.6 (x 2349..2459, y 9449)'
+    17: 'seed 1: stranded at p6.7 (x 2593..2758, y 9449)'
+    18: 'seed 1: stranded at p7.8 (x 2468..2577, y 9361)'
+    19: 'seed 1: stranded at p8.9 (x 1709..2843, y 10048)'
+    20: 'seed 1: stranded at p6.10 (x 2350..2637, y 9449)'
+    21: 'seed 1: stranded at p6.11 (x 2345..2757, y 9449)'
+    22: 'seed 1: stranded at p7.12 (x 2523..2523, y 9361)'
+    23: 'seed 1: stranded at p9.13 (x 2853..3063, y 9918)'
+    24: 'seed 1: stranded at p7.14 (x 2649..2757, y 9361)'
+    25: 'seed 1: stranded at p10.15 (x 3073..3283, y 9788)'
+    26: 'seed 1: stranded at p11.16 (x 3291..3503, y 9658)'
+    27: 'seed 1: stranded at p12.17 (x 3513..3628, y 9528)'
+    28: 'seed 1: stranded at p20.18 (x 3643..4875, y 9432)'
+    29: 'seed 1: stranded at p13.19 (x 4274..4456, y 9330)'
+    30: 'seed 1: stranded at p14.20 (x 4473..4655, y 9228)'
+    31: 'seed 1: stranded at p15.21 (x 4274..4456, y 9126)'
+    32: 'seed 1: stranded at p16.22 (x 4473..4655, y 9024)'
+    33: 'seed 1: stranded at p18.23 (x 4274..4554, y 8820)'
+    34: 'seed 1: stranded at p17.24 (x 4274..4456, y 8922)'
+    35: 'seed 1: stranded at p19.25 (x 4562..4680, y 8732)'
+    36: 'seed 1: stranded at p18.26 (x 4688..4898, y 8820)'
+    37: 'seed 1: stranded at p20.27 (x 3643..4982, y 9432)'
+    38: 'seed 1: stranded at p13.28 (x 4274..4456, y 9330)'
+    39: 'seed 1: stranded at p14.29 (x 4473..4655, y 9228)'
+    40: 'seed 1: stranded at p15.30 (x 4274..4456, y 9126)'
+    41: 'seed 1: stranded at p16.31 (x 4473..4655, y 9024)'
+    42: 'seed 1: stranded at p18.32 (x 4277..4776, y 8820)'
+    43: 'seed 1: stranded at p17.33 (x 4274..4456, y 8922)'
+    44: 'seed 1: stranded at p19.34 (x 4621..4621, y 8732)'
+    45: 'seed 1: stranded at p18.35 (x 4269..4902, y 8820)'
+    46: 'seed 1: stranded at p21.36 (x 4992..5202, y 9302)'
+    47: 'seed 1: stranded at p19.37 (x 4791..4900, y 8732)'
+    48: 'seed 1: stranded at p22.38 (x 5217..5422, y 9172)'
+    49: 'seed 1: stranded at p23.39 (x 5431..5642, y 9042)'
+    50: 'seed 1: stranded at p24.40 (x 5652..5774, y 8912)'
+    51: 'seed 1: stranded at p25.41 (x 5782..6829, y 8825)'
+    52: 'seed 1: stranded at p26.42 (x 6841..7058, y 8732)'
+    53: 'seed 1: stranded at p27.43 (x 7070..7578, y 8639)'
+    54: 'seed 1: stranded at p28.44 (x 7586..7796, y 8550)'
+    55: 'seed 1: stranded at p29.45 (x 7804..8014, y 8461)'
+    56: 'seed 1: stranded at p30.46 (x 8022..8545, y 8372)'
+    57: 'seed 1: stranded at p31.47 (x 8560..8751, y 8282)'
+    58: 'seed 1: stranded at p32.48 (x 8766..9447, y 8192)'
+    59: 'seed 1: stranded at p37.49 (x 9459..10709, y 8098)'
+    60: 'seed 1: stranded at p34.50 (x 10527..10709, y 7948)'
+    61: 'seed 1: stranded at p33.51 (x 10119..10614, y 7808)'
+    62: 'seed 1: stranded at v3'
+    63: 'seed 1: stranded at p35.52 (x 10151..10398, y 7512)'
+    64: 'seed 1: stranded at p36.53 (x 10411..10520, y 7424)'
+    65: 'seed 1: stranded at p35.54 (x 10532..10731, y 7512)'
+    66: 'seed 1: stranded at p37.55 (x 9459..10819, y 8098)'
+    67: 'seed 1: stranded at p34.56 (x 10527..10709, y 7948)'
+    68: 'seed 1: stranded at p33.57 (x 10119..10605, y 7808)'
+    69: 'seed 1: stranded at p35.58 (x 10147..10613, y 7512)'
+    70: 'seed 1: stranded at p36.59 (x 10465..10465, y 7424)'
+    71: 'seed 1: stranded at p35.60 (x 10144..10732, y 7512)'
+    72: 'seed 1: stranded at p38.61 (x 10829..11039, y 7968)'
+    73: 'seed 1: stranded at p36.62 (x 10628..10736, y 7424)'
+    74: 'seed 1: stranded at p39.63 (x 11049..11259, y 7838)'
+    75: 'seed 1: stranded at p40.64 (x 11269..11479, y 7708)'
+    76: 'seed 1: stranded at p41.65 (x 11489..11599, y 7578)'
+    77: 'seed 1: stranded at p42.66 (x 11607..12619, y 7489)'
+    78: 'seed 1: stranded at v4'
+    79: 'seed 1: stranded at p43.67 (x 12635..12947, y 7131)'
+    80: 'seed 1: stranded at p44.68 (x 12959..13736, y 7037)'
+    81: 'seed 1: stranded at p45.69 (x 13746..13763, y 6907)'
+    82: 'seed 1: stranded at p45.70 (x 13745..13799, y 6907)'
+    83: 'seed 1: stranded at p46.71 (x 13967..13979, y 6777)'
+    84: 'seed 1: stranded at p45.72 (x 13752..13834, y 6907)'
+    85: 'seed 1: stranded at p46.73 (x 13971..13997, y 6777)'
+    86: 'seed 1: stranded at p45.74 (x 13746..13929, y 6907)'
+    87: 'seed 1: stranded at p46.75 (x 13970..14034, y 6777)'
+    88: 'seed 1: stranded at p47.76 (x 14187..14496, y 6647)'
+    89: 'seed 1: stranded at p46.77 (x 13966..14048, y 6777)'
+    90: 'seed 1: stranded at p46.78 (x 13966..14076, y 6777)'
+    91: 'seed 1: stranded at p46.79 (x 13965..14103, y 6777)'
+    92: 'seed 1: stranded at p46.80 (x 13971..14145, y 6777)'
+    93: 'seed 1: stranded at p48.81 (x 14506..14523, y 6517)'
+    94: 'seed 1: stranded at p46.82 (x 13965..14176, y 6777)'
+    95: 'seed 1: stranded at p48.83 (x 14512..14557, y 6517)'
+    96: 'seed 1: stranded at p49.84 (x 14729..14733, y 6387)'
+    97: 'seed 1: stranded at p48.85 (x 14509..14591, y 6517)'
+    98: 'seed 1: stranded at p49.86 (x 14728..14755, y 6387)'
+    99: 'seed 1: stranded at p49.87 (x 14725..14779, y 6387)'
+    100: 'seed 1: stranded at p49.88 (x 14727..14799, y 6387)'
+    101: 'seed 1: stranded at p49.89 (x 14732..14823, y 6387)'
+    102: 'seed 1: stranded at p50.90 (x 14951..15066, y 6257)'
+    103: 'seed 1: stranded at p49.91 (x 14853..14948, y 6387)'
+    104: 'seed 1: stranded at p51.92 (x 15074..15667, y 6169)'
+    105: 'seed 1: stranded at v5'
+    106: 'seed 1: stranded at p52.93 (x 15683..16001, y 5800)'
+    107: 'seed 1: stranded at p56.94 (x 16009..17259, y 5712)'
+    108: 'seed 1: stranded at p54.95 (x 16997..17179, y 5562)'
+    109: 'seed 1: stranded at p53.96 (x 16646..17086, y 5422)'
+    110: 'seed 1: stranded at v6'
+    111: 'seed 1: stranded at p55.97 (x 16678..17164, y 5162)'
+    112: 'seed 1: stranded at p57.98 (x 17273..17369, y 5162)'
+    113: 'seed 1: stranded at p58.99 (x 17383..18452, y 5066)'
+    114: 'seed 1: stranded at v7'
+    115: 'seed 1: stranded at p59.100 (x 18468..18769, y 4727)'
+    116: 'seed 1: stranded at p60.101 (x 18780..20122, y 4642)'
+    117: 'seed 1: stranded at p61.102 (x 20132..20149, y 4512)'
+    118: 'seed 1: stranded at p61.103 (x 20131..20185, y 4512)'
+    119: 'seed 1: stranded at p62.104 (x 20353..20365, y 4382)'
+    120: 'seed 1: stranded at p61.105 (x 20138..20220, y 4512)'
+    121: 'seed 1: stranded at p62.106 (x 20357..20383, y 4382)'
+    122: 'seed 1: stranded at p61.107 (x 20132..20315, y 4512)'
+    123: 'seed 1: stranded at p62.108 (x 20356..20420, y 4382)'
+    124: 'seed 1: stranded at p63.109 (x 20573..20882, y 4252)'
+    125: 'seed 1: stranded at p62.110 (x 20352..20434, y 4382)'
+    126: 'seed 1: stranded at p62.111 (x 20352..20462, y 4382)'
+    127: 'seed 1: stranded at p62.112 (x 20351..20489, y 4382)'
+    128: 'seed 1: stranded at p62.113 (x 20357..20531, y 4382)'
+    129: 'seed 1: stranded at p64.114 (x 20892..20909, y 4122)'
+    130: 'seed 1: stranded at p62.115 (x 20351..20562, y 4382)'
+    131: 'seed 1: stranded at p64.116 (x 20898..20943, y 4122)'
+    132: 'seed 1: stranded at p65.117 (x 21115..21119, y 3992)'
+    133: 'seed 1: stranded at p64.118 (x 20895..20977, y 4122)'
+    134: 'seed 1: stranded at p65.119 (x 21114..21141, y 3992)'
+    135: 'seed 1: stranded at p64.120 (x 20890..21009, y 4122)'
+    136: 'seed 1: stranded at p64.121 (x 20890..21083, y 4122)'
+    137: 'seed 1: stranded at p65.122 (x 21111..21175, y 3992)'
+    138: 'seed 1: stranded at p66.123 (x 21333..21872, y 3862)'
+    139: 'seed 1: stranded at p67.124 (x 21880..22077, y 3774)'
+    140: 'seed 1: stranded at p68.125 (x 22085..22282, y 3686)'
+    141: 'seed 1: stranded at p69.126 (x 22290..22627, y 3598)'
+    142: 'seed 1: stranded at p70.127 (x 22642..23240, y 3508)'
+    143: 'seed 1: stranded at v8'
+    144: 'seed 1: stranded at p65.128 (x 21277..21333, y 3992)'
+    145: 'seed 1: stranded at p65.129 (x 21118..21357, y 3992)'
+    146: 'seed 1: stranded at p71.130 (x 23256..23577, y 3156)'
+    147: 'seed 1: stranded at p72.131 (x 23589..24316, y 3062)'
+    148: 'seed 1: stranded at p73.132 (x 24326..24343, y 2932)'
+    149: 'seed 1: stranded at p73.133 (x 24325..24379, y 2932)'
+    150: 'seed 1: stranded at p74.134 (x 24547..24559, y 2802)'
+    151: 'seed 1: stranded at p73.135 (x 24332..24414, y 2932)'
+    152: 'seed 1: stranded at p74.136 (x 24551..24577, y 2802)'
+    153: 'seed 1: stranded at p73.137 (x 24326..24509, y 2932)'
+    154: 'seed 1: stranded at p74.138 (x 24550..24614, y 2802)'
+    155: 'seed 1: stranded at p75.139 (x 24767..24776, y 2672)'
+    156: 'seed 1: stranded at p74.140 (x 24545..24756, y 2802)'
+    157: 'seed 1: stranded at p75.141 (x 24770..24797, y 2672)'
+    158: 'seed 1: stranded at p73.142 (x 24325..24536, y 2932)'
+    159: 'seed 1: stranded at p75.143 (x 24769..24805, y 2672)'
+    160: 'seed 1: stranded at p75.144 (x 24769..24823, y 2672)'
+    161: 'seed 1: stranded at p75.145 (x 24765..24856, y 2672)'
+    162: 'seed 1: stranded at p76.146 (x 24989..24992, y 2542)'
+    163: 'seed 1: stranded at p75.147 (x 24765..24976, y 2672)'
+    164: 'seed 1: stranded at p76.148 (x 24991..25017, y 2542)'
+    165: 'seed 1: stranded at p76.149 (x 24990..25025, y 2542)'
+    166: 'seed 1: stranded at p76.150 (x 24988..25042, y 2542)'
+    167: 'seed 1: stranded at p76.151 (x 24989..25053, y 2542)'
+    168: 'seed 1: stranded at p76.152 (x 24987..25070, y 2542)'
+    169: 'seed 1: stranded at p76.153 (x 24986..25096, y 2542)'
+    170: 'seed 1: stranded at p77.154 (x 25205..25350, y 2476)'
+    171: 'seed 1: stranded at p78.155 (x 25357..25526, y 2476)'
+    172: 'seed 1: stranded at p76.156 (x 24985..25231, y 2542)'
+    173: 'seed 1: stranded at v9'
+    174: 'seed 1: stranded at p79.157 (x 25534..25652, y 2388)'
+    175: 'seed 1: stranded at p80.158 (x 25374..25814, y 3062)'
+    176: 'seed 1: stranded at p78.159 (x 25660..25842, y 2476)'
+    177: 'seed 1: stranded at p80.160 (x 25374..25828, y 3062)'
+    178: 'seed 1: stranded at p83.161 (x 26584..26584, y 2672)'
+    179: 'seed 1: stranded at p84.162 (x 26622..26707, y 2542)'
+    180: 'seed 1: stranded at p85.163 (x 26718..27300, y 2457)'
+    181: 'seed 1: stranded at v10'
+    182: 'seed 1: stranded at v11'
+    183: 'seed 1: stranded at p80.164 (x 25374..25924, y 3062)'
+    184: 'seed 1: stranded at p81.165 (x 25934..26144, y 2932)'
+    185: 'seed 1: stranded at p82.166 (x 26157..26364, y 2802)'
+    186: 'seed 1: stranded at p83.167 (x 26380..26584, y 2672)'
+    187: 'seed 1: stranded at p86.168 (x 27316..27725, y 2120)'
+    188: 'seed 1: stranded at p87.169 (x 27741..28037, y 1790)'
+    189: 'seed 1: stranded at p88.170 (x 28052..28612, y 1695)'
+    190: 'seed 1: stranded at v12'
+    191: 'seed 1: stranded at p89.171 (x 28628..29181, y 1374)'
+    192: 'seed 1: stranded at p90.172 (x 29191..29208, y 1244)'
+    193: 'seed 1: stranded at p48.174 (x 14510..14638, y 6517)'
+    194: 'seed 1: stranded at p48.175 (x 14512..14677, y 6517)'
+    195: 'seed 1: stranded at p78.176 (x 25364..25718, y 2476)'
+    196: 'seed 1: stranded at p84.177 (x 26594..26707, y 2542)'
+    197: 'seed 1: stranded at p89.178 (x 28620..29181, y 1374)'
+    198: 'seed 1: the level check reaches platform 91 (x 29420..29640, y 1114), the engine never does'
+    199: 'seed 1: the level check reaches platform 92 (x 29640..29925, y 984), the engine never does'
+    200: 'seed 1: the level check reaches platform 93 (x 29925..30145, y 854), the engine never does'
+    201: 'seed 1: the level check reaches platform 94 (x 30145..30365, y 724), the engine never does'
+    202: 'seed 1: the level check reaches platform 95 (x 30365..30476, y 594), the engine never does'
+    203: 'seed 1: the level check reaches platform 96 (x 30476..31004, y 506), the engine never does'
+    204: 'seed 1: the level check reaches platform 97 (x 31004..31660, y 420), the engine never does'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/w4RealReach.test.ts:47:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 95 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 20317.055116
+  type: 'test'
+  ...
+# Subtest: 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 96 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 12332.687061
+  type: 'test'
+  ...
+# Subtest: 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 97 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 5023.699751
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 98 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4877.347753
+  type: 'test'
+  ...
+# Subtest: 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 99 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 14926.384645
+  type: 'test'
+  ...
+# Subtest: rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 100 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+  ---
+  duration_ms: 366.396706
+  type: 'test'
+  ...
+# Subtest: the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 101 - the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  ---
+  duration_ms: 125.027451
+  type: 'test'
+  ...
+# Subtest: a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 102 - a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  ---
+  duration_ms: 494.325757
+  type: 'test'
+  ...
+# Subtest: pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+not ok 103 - pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  ---
+  duration_ms: 58.547649
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/w4Runtime.test.ts:93:1'
+  failureType: 'testCodeFailure'
+  error: 'the leaf folds in the water and opens out of it'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/w4Runtime.test.ts:117:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+ok 104 - a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+  ---
+  duration_ms: 141.755688
+  type: 'test'
+  ...
+# Subtest: Dot's knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 105 - Dot's knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not
+  ---
+  duration_ms: 970.585922
+  type: 'test'
+  ...
+# Subtest: the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 106 - the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  ---
+  duration_ms: 127.72297
+  type: 'test'
+  ...
+# Subtest: a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 107 - a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 251.691009
+  type: 'test'
+  ...
+# Subtest: a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 108 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+  ---
+  duration_ms: 559.77432
+  type: 'test'
+  ...
+# Subtest: the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+ok 109 - the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+  ---
+  duration_ms: 556.313813
+  type: 'test'
+  ...
+# Subtest: warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+not ok 110 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+  ---
+  duration_ms: 60.000411
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/w4Runtime.test.ts:241:1'
+  failureType: 'testCodeFailure'
+  error: 'the leaf rose -813 px'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/w4Runtime.test.ts:248:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+ok 111 - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+  ---
+  duration_ms: 556.342322
+  type: 'test'
+  ...
+# Subtest: the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 112 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+  ---
+  duration_ms: 288.932137
+  type: 'test'
+  ...
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+ok 113 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 1329.095568
+  type: 'test'
+  ...
+# Subtest: the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+ok 114 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  ---
+  duration_ms: 1771.096252
+  type: 'test'
+  ...
+# Subtest: walking along the floor under a boulder never moves it, and it is no wall down there
+ok 115 - walking along the floor under a boulder never moves it, and it is no wall down there # TODO the engine's wall check has no bottom: every block 50+ tall is a wall all the way down, so walking under a boulder on a ledge above pushes it (4-3, 4-8) — for the boulder fixer
+  ---
+  duration_ms: 30.744118
+  type: 'test'
+  ...
+# Subtest: 4-8 is hand-built
+ok 116 - 4-8 is hand-built
+  ---
+  duration_ms: 0.64233
+  type: 'test'
+  ...
+# Subtest: 4-8: every roll can be finished, has one exit, and takes a quick player about three minutes
+ok 117 - 4-8: every roll can be finished, has one exit, and takes a quick player about three minutes
+  ---
+  duration_ms: 3290.760128
+  type: 'test'
+  ...
+# Subtest: 4-8: the goal is the nests, with one and a half times as many on the cliff, every one of them reachable
+ok 118 - 4-8: the goal is the nests, with one and a half times as many on the cliff, every one of them reachable
+  ---
+  duration_ms: 2126.432066
+  type: 'test'
+  ...
+# Subtest: 4-8: each puzzle is needed: the nest cannot be reached without what it teaches
+ok 119 - 4-8: each puzzle is needed: the nest cannot be reached without what it teaches
+  ---
+  duration_ms: 6102.613637
+  type: 'test'
+  ...
+# Subtest: 4-8: each idea is taught where it first comes, and the netting for every control
+ok 120 - 4-8: each idea is taught where it first comes, and the netting for every control
+  ---
+  duration_ms: 1135.72061
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: standing still under a knot, Dot frees the vine and it drops to the ground
+ok 121 - 4-8 runtime: standing still under a knot, Dot frees the vine and it drops to the ground
+  ---
+  duration_ms: 75.188544
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: the fall pushes a jump down and folds the leaf until the boulder is in its channel
+ok 122 - 4-8 runtime: the fall pushes a jump down and folds the leaf until the boulder is in its channel
+  ---
+  duration_ms: 76.228239
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: a guard will not let him by, nor over; a gust knocks it down long enough to pass, on every beat
+ok 123 - 4-8 runtime: a guard will not let him by, nor over; a gust knocks it down long enough to pass, on every beat
+  ---
+  duration_ms: 119.228331
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: a freed chick's parent blows a tailwind ahead of the nest for a while, and only then
+ok 124 - 4-8 runtime: a freed chick's parent blows a tailwind ahead of the nest for a while, and only then
+  ---
+  duration_ms: 66.472271
+  type: 'test'
+  ...
+# Subtest: 4-8 (LV-12): from the plugged boulder the jump to the nest's branch lands with any press in a 7-frame window, a short or a full hold
+ok 125 - 4-8 (LV-12): from the plugged boulder the jump to the nest's branch lands with any press in a 7-frame window, a short or a full hold
+  ---
+  duration_ms: 22219.998088
+  type: 'test'
+  ...
+# Subtest: 4-1 is hand-built
+ok 126 - 4-1 is hand-built
+  ---
+  duration_ms: 0.607399
+  type: 'test'
+  ...
+# Subtest: 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+ok 127 - 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+  ---
+  duration_ms: 1466.10231
+  type: 'test'
+  ...
+# Subtest: 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+ok 128 - 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+  ---
+  duration_ms: 633.585463
+  type: 'test'
+  ...
+# Subtest: 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+ok 129 - 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+  ---
+  duration_ms: 956.240653
+  type: 'test'
+  ...
+# Subtest: 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+ok 130 - 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+  ---
+  duration_ms: 1471.998841
+  type: 'test'
+  ...
+# Subtest: 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+ok 131 - 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+  ---
+  duration_ms: 615.739216
+  type: 'test'
+  ...
+# Subtest: 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+ok 132 - 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+  ---
+  duration_ms: 576.18974
+  type: 'test'
+  ...
+# Subtest: 4-2 in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+ok 133 - 4-2 in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+  ---
+  duration_ms: 667.847338
+  type: 'test'
+  ...
+# Subtest: the second jump adds to the first: rising, its height is the same however soon it comes; falling, it is the second jump's own
+ok 134 - the second jump adds to the first: rising, its height is the same however soon it comes; falling, it is the second jump's own
+  ---
+  duration_ms: 0.919928
+  type: 'test'
+  ...
+# Subtest: a block that needs the second jump is cleared by a double flick from any reasonable start, however quick the second flick
+ok 135 - a block that needs the second jump is cleared by a double flick from any reasonable start, however quick the second flick
+  ---
+  duration_ms: 5603.575554
+  type: 'test'
+  ...
+# Subtest: 5-1 and 5-2 in the real engine: every stump only the second jump climbs is cleared by a quick or slow double flick, from against it
+ok 136 - 5-1 and 5-2 in the real engine: every stump only the second jump climbs is cleared by a quick or slow double flick, from against it
+  ---
+  duration_ms: 2911.905905
+  type: 'test'
+  ...
+# Subtest: World 5's dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-1, 5-2, 5-3, 5-5)
+ok 137 - World 5's dips: with the thumb lifted, one plain flick climbs each step out, with silk on him or not (5-1, 5-2, 5-3, 5-5)
+  ---
+  duration_ms: 10137.281035
+  type: 'test'
+  ...
+# Subtest: the step help is a plain flick's only: at a face taller than one jump, or with the thumb steering away, it does nothing
+ok 138 - the step help is a plain flick's only: at a face taller than one jump, or with the thumb steering away, it does nothing
+  ---
+  duration_ms: 29.372221
+  type: 'test'
+  ...
+# Subtest: the silk is taught before it catches him: the first time he stands still, Dot says so, before any silk is on him (8 words or fewer)
+ok 139 - the silk is taught before it catches him: the first time he stands still, Dot says so, before any silk is on him (8 words or fewer)
+  ---
+  duration_ms: 100.483172
+  type: 'test'
+  ...
+# Subtest: with silk on him a jump sheds a chunk of it at once, and pulling against it (steering, jumping) makes him wobble
+ok 140 - with silk on him a jump sheds a chunk of it at once, and pulling against it (steering, jumping) makes him wobble
+  ---
+  duration_ms: 34.499723
+  type: 'test'
+  ...
+# Subtest: a spider's rush is one way: once he is past it, it must crouch again before it comes back
+ok 141 - a spider's rush is one way: once he is past it, it must crouch again before it comes back
+  ---
+  duration_ms: 0.198102
+  type: 'test'
+  ...
+# Subtest: 5-1 and 5-2 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first
+ok 142 - 5-1 and 5-2 upright at 320 x 782: no spider bites him from behind unless it crouched facing that way, on screen, first
+  ---
+  duration_ms: 2427.364803
+  type: 'test'
+  ...
+# Subtest: the lip's hoist puts a foot on the ledge: caught at its corner with only a pixel over the edge, he stands, never hangs there
+ok 143 - the lip's hoist puts a foot on the ledge: caught at its corner with only a pixel over the edge, he stands, never hangs there
+  ---
+  duration_ms: 2387.195397
+  type: 'test'
+  ...
+# Subtest: at a soft pit's far side, a flick that leans either way climbs: one up each step, two from the floor up onto the bank
+ok 144 - at a soft pit's far side, a flick that leans either way climbs: one up each step, two from the floor up onto the bank
+  ---
+  duration_ms: 5791.095401
+  type: 'test'
+  ...
+# Subtest: a jump into a face carries him over its top with the thumb lifted after it, and steering away still drops him back
+ok 145 - a jump into a face carries him over its top with the thumb lifted after it, and steering away still drops him back
+  ---
+  duration_ms: 771.14627
+  type: 'test'
+  ...
+# Subtest: 5-3 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+ok 146 - 5-3 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+  ---
+  duration_ms: 2790.362455
+  type: 'test'
+  ...
+# Subtest: 5-4 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+ok 147 - 5-4 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+  ---
+  duration_ms: 4382.758847
+  type: 'test'
+  ...
+# Subtest: 5-5 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+ok 148 - 5-5 in the real engine: every lip in the stage (its soft pits' steps and banks, its stumps) is climbed by a flick leaning either way
+  ---
+  duration_ms: 2289.243299
+  type: 'test'
+  ...
+# Subtest: 5-1: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+ok 149 - 5-1: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+  ---
+  duration_ms: 1239.508647
+  type: 'test'
+  ...
+# Subtest: 5-2: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+ok 150 - 5-2: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+  ---
+  duration_ms: 1402.213373
+  type: 'test'
+  ...
+# Subtest: 5-3: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+ok 151 - 5-3: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+  ---
+  duration_ms: 1438.62054
+  type: 'test'
+  ...
+# Subtest: 5-4: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+ok 152 - 5-4: holding right from the start, every first-time line comes before its thing is within reach (old look and new)
+  ---
+  duration_ms: 2442.811636
+  type: 'test'
+  ...
+# Subtest: 5-2: the rules, then the sleeping spiders, then the threads: in that order, in both looks
+ok 153 - 5-2: the rules, then the sleeping spiders, then the threads: in that order, in both looks
+  ---
+  duration_ms: 165.686331
+  type: 'test'
+  ...
+# Subtest: the new look says a tip about a new thing even when its move was done earlier in the stage
+ok 154 - the new look says a tip about a new thing even when its move was done earlier in the stage
+  ---
+  duration_ms: 0.439305
+  type: 'test'
+  ...
+# Subtest: Matt's line rules: World 5's new tips are 8 words or fewer, and the cake and the Butler say what they do
+ok 155 - Matt's line rules: World 5's new tips are 8 words or fewer, and the cake and the Butler say what they do
+  ---
+  duration_ms: 0.550258
+  type: 'test'
+  ...
+# Subtest: 5-1: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it
+ok 156 - 5-1: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it
+  ---
+  duration_ms: 180.255004
+  type: 'test'
+  ...
+# Subtest: 5-2: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it
+ok 157 - 5-2: before the second jump is taught, every step is one plain jump high (1-1's numbers), and the lesson is at the first gap that needs it
+  ---
+  duration_ms: 94.319192
+  type: 'test'
+  ...
+# Subtest: 5-1 in the real engine: each stump before the lesson climbed with one plain jump (no second jump), running up to it
+ok 158 - 5-1 in the real engine: each stump before the lesson climbed with one plain jump (no second jump), running up to it
+  ---
+  duration_ms: 405.735674
+  type: 'test'
+  ...
+# Subtest: World 5: jumping again and again at a step, the stuck-helper speaks, and the silk waits while it does (5-1 and 5-2)
+ok 159 - World 5: jumping again and again at a step, the stuck-helper speaks, and the silk waits while it does (5-1 and 5-2)
+  ---
+  duration_ms: 250.684509
+  type: 'test'
+  ...
+# Subtest: 5-1, 5-2 and 5-3: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up
+ok 160 - 5-1, 5-2 and 5-3: the hearts at the flags float at walking height, and walking under one at 4 of 5 hearts picks it up
+  ---
+  duration_ms: 458.648039
+  type: 'test'
+  ...
+# Subtest: 5-2 upright at 320x782: the first cakes come into view with time to hop them, after their line, and a hop over one lands clear of the next
+ok 161 - 5-2 upright at 320x782: the first cakes come into view with time to hop them, after their line, and a hop over one lands clear of the next
+  ---
+  duration_ms: 651.390697
+  type: 'test'
+  ...
+# Subtest: 5-5: holding right from the start, every first-time line comes before its thing is within reach, the pouch scene and all
+ok 162 - 5-5: holding right from the start, every first-time line comes before its thing is within reach, the pouch scene and all
+  ---
+  duration_ms: 2014.611895
+  type: 'test'
+  ...
+# Subtest: 5-5, strolling in at a reader's pace or running: the cocoons' line is up before the first cocoon is in reach, ahead of the flag's and the fern's
+ok 163 - 5-5, strolling in at a reader's pace or running: the cocoons' line is up before the first cocoon is in reach, ahead of the flag's and the fern's
+  ---
+  duration_ms: 1323.404288
+  type: 'test'
+  ...
+# Subtest: 5-1 in the real engine: the first tall stump after the lesson is climbed by a standing double flick, however quick the second flick, and not by one jump
+ok 164 - 5-1 in the real engine: the first tall stump after the lesson is climbed by a standing double flick, however quick the second flick, and not by one jump
+  ---
+  duration_ms: 998.716099
+  type: 'test'
+  ...
+# Subtest: 5-1 and 5-2: the second jump's tip and the tall stump's go once he is on the ground past their spot, done or not
+ok 165 - 5-1 and 5-2: the second jump's tip and the tall stump's go once he is on the ground past their spot, done or not
+  ---
+  duration_ms: 86.415863
+  type: 'test'
+  ...
+# Subtest: World 5 cakes: the touch box is inside the painted cake, and in the real engine a hop or a double jump over each one, taken in time, never eats it
+ok 166 - World 5 cakes: the touch box is inside the painted cake, and in the real engine a hop or a double jump over each one, taken in time, never eats it
+  ---
+  duration_ms: 2680.696733
+  type: 'test'
+  ...
+# Subtest: 5-3: the first orchid is alone on clear grass, one plain hop up from the path, before any row over a pit; nothing needs a second jump
+ok 167 - 5-3: the first orchid is alone on clear grass, one plain hop up from the path, before any row over a pit; nothing needs a second jump
+  ---
+  duration_ms: 89.758753
+  type: 'test'
+  ...
+# Subtest: 5-3 in the real engine: a row of orchids crossed with plain jumps, starting as the first one opens, never into the pit
+ok 168 - 5-3 in the real engine: a row of orchids crossed with plain jumps, starting as the first one opens, never into the pit
+  ---
+  duration_ms: 132.840606
+  type: 'test'
+  ...
+# Subtest: 5-2: the cakes' line is followed by one cake on its own, with room to try it, and the pair comes after
+ok 169 - 5-2: the cakes' line is followed by one cake on its own, with room to try it, and the pair comes after
+  ---
+  duration_ms: 75.289134
+  type: 'test'
+  ...
+# Subtest: 5-1: the table card is as large on the screen sideways and short as upright at 320x782, where it reads
+ok 170 - 5-1: the table card is as large on the screen sideways and short as upright at 320x782, where it reads
+  ---
+  duration_ms: 10.381076
+  type: 'test'
+  ...
+# Subtest: 5-2: the rules tip names only the rule on the tree (the others come with their carvings), in 8 words or fewer
+ok 171 - 5-2: the rules tip names only the rule on the tree (the others come with their carvings), in 8 words or fewer
+  ---
+  duration_ms: 0.194604
+  type: 'test'
+  ...
+# Subtest: 5-3 upright (320x782, 390x844) and short (640x320): waiting at a row its first orchid is in view, and on each orchid the next
+ok 172 - 5-3 upright (320x782, 390x844) and short (640x320): waiting at a row its first orchid is in view, and on each orchid the next
+  ---
+  duration_ms: 110.909561
+  type: 'test'
+  ...
+# Subtest: 5-3: Dot's ring for the first closing orchid's tip is on the orchid, not on Pokey, upright and sideways
+ok 173 - 5-3: Dot's ring for the first closing orchid's tip is on the orchid, not on Pokey, upright and sideways
+  ---
+  duration_ms: 146.520387
+  type: 'test'
+  ...
+# Subtest: the goal's "Still {n}" line says the count as it is when it is read, not as it was when it was sent (5-3, and every goal)
+ok 174 - the goal's "Still {n}" line says the count as it is when it is read, not as it was when it was sent (5-3, and every goal)
+  ---
+  duration_ms: 1.350766
+  type: 'test'
+  ...
+# Subtest: 5-2: standing still, the silk creeps up him and wraps him for a heart; wiggling keeps it off
+ok 175 - 5-2: standing still, the silk creeps up him and wraps him for a heart; wiggling keeps it off
+  ---
+  duration_ms: 353.583677
+  type: 'test'
+  ...
+# Subtest: 5-1 teaches it gently: the wrap costs no heart, and Dot wakes him
+ok 176 - 5-1 teaches it gently: the wrap costs no heart, and Dot wakes him
+  ---
+  duration_ms: 70.528267
+  type: 'test'
+  ...
+# Subtest: 5-1: the table's soft chairs tug him toward them while he stands beside one
+ok 177 - 5-1: the table's soft chairs tug him toward them while he stands beside one
+  ---
+  duration_ms: 63.934867
+  type: 'test'
+  ...
+# Subtest: 5-2: walking into a cake makes him sleepy and slow for a few seconds
+ok 178 - 5-2: walking into a cake makes him sleepy and slow for a few seconds
+  ---
+  duration_ms: 18.871503
+  type: 'test'
+  ...
+# Subtest: 5-2: a thread's hum wakes the sleeping spiders; each in view crouches for its warning before it comes, one off the screen once it is in view
+ok 179 - 5-2: a thread's hum wakes the sleeping spiders; each in view crouches for its warning before it comes, one off the screen once it is in view
+  ---
+  duration_ms: 20.980883
+  type: 'test'
+  ...
+# Subtest: 5-2: a punch knocks the Butler's tray away, and then there is no cake to eat
+ok 180 - 5-2: a punch knocks the Butler's tray away, and then there is no cake to eat
+  ---
+  duration_ms: 38.527275
+  type: 'test'
+  ...
+# Subtest: 5-2: walking into the Butler's held-out tray is eating its cake (sleepy), and jumping over him is not
+ok 181 - 5-2: walking into the Butler's held-out tray is eating its cake (sleepy), and jumping over him is not
+  ---
+  duration_ms: 64.829039
+  type: 'test'
+  ...
+# Subtest: 5-3: an open orchid holds him and gives up the flowers in its cup; it shivers, then shuts and drops him to the grass; a shut cup gives nothing
+ok 182 - 5-3: an open orchid holds him and gives up the flowers in its cup; it shivers, then shuts and drops him to the grass; a shut cup gives nothing
+  ---
+  duration_ms: 72.985405
+  type: 'test'
+  ...
+# Subtest: 5-5: every cocoon opens to three taps from the ground (or the branch) it hangs over, standing anywhere a fist reaches it
+ok 183 - 5-5: every cocoon opens to three taps from the ground (or the branch) it hangs over, standing anywhere a fist reaches it
+  ---
+  duration_ms: 3690.568332
+  type: 'test'
+  ...
+# Subtest: 5-5: the wrapped chairs read as furniture (wood and cloth showing) and stand well away from the cocoons; none lies there shut
+ok 184 - 5-5: the wrapped chairs read as furniture (wood and cloth showing) and stand well away from the cocoons; none lies there shut
+  ---
+  duration_ms: 76.185795
+  type: 'test'
+  ...
+# Subtest: World 5's jumping spiders: a clean stomp beats one, and a jump over one, crouched or rushing, costs nothing
+ok 185 - World 5's jumping spiders: a clean stomp beats one, and a jump over one, crouched or rushing, costs nothing
+  ---
+  duration_ms: 2259.066573
+  type: 'test'
+  ...
+# Subtest: 5-1: a crouching spider's "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright
+ok 186 - 5-1: a crouching spider's "!" is drawn over the light and the pop-up words, as large on a sideways screen as upright
+  ---
+  duration_ms: 12.205021
+  type: 'test'
+  ...
+# Subtest: the pouch scene's lines are said once: a line that gives way or is cut after it has been mostly read is not said again
+ok 187 - the pouch scene's lines are said once: a line that gives way or is cut after it has been mostly read is not said again
+  ---
+  duration_ms: 2.787057
+  type: 'test'
+  ...
+# Subtest: 5-5: no picture sequence of the pouch follows 5-5 (it plays in the stage); the other worlds keep theirs, World 4 after 4-D
+ok 188 - 5-5: no picture sequence of the pouch follows 5-5 (it plays in the stage); the other worlds keep theirs, World 4 after 4-D
+  ---
+  duration_ms: 116.995557
+  type: 'test'
+  ...
+# Subtest: 5-5: while the pouch scene plays, Dot's bubble keeps off Pokey and off every cocoon still shut
+ok 189 - 5-5: while the pouch scene plays, Dot's bubble keeps off Pokey and off every cocoon still shut
+  ---
+  duration_ms: 22.97318
+  type: 'test'
+  ...
+# Subtest: 5-4: the silk is taught in silk words, and the let-go follows the grab at once, while he swings
+ok 190 - 5-4: the silk is taught in silk words, and the let-go follows the grab at once, while he swings
+  ---
+  duration_ms: 683.57736
+  type: 'test'
+  ...
+# Subtest: 5-4: with the Seamstress's lace on him at her sheet, one slide back and forth frees him as surely as separate short slides
+ok 191 - 5-4: with the Seamstress's lace on him at her sheet, one slide back and forth frees him as surely as separate short slides
+  ---
+  duration_ms: 125.578003
+  type: 'test'
+  ...
+# Subtest: the new HUD's goal counter never fades past reading (over a log it stays at least 60% there)
+ok 192 - the new HUD's goal counter never fades past reading (over a log it stays at least 60% there)
+  ---
+  duration_ms: 3.426995
+  type: 'test'
+  ...
+1..192
+# tests 192
+# suites 0
+# pass 188
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 2
+# duration_ms 517236.652792
+EXIT 1
