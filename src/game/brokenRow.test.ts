@@ -3,8 +3,9 @@
  * chimes"; Easy: "a catch line under each long gap", "the broken line's gap shorter"; direct/lay.ts LineRow.broken and brokenFaults,
  * lineReach.ts; the broken toy direct/linesHarness.ts, 4-73), on both settings:
  *   - lineReach.ts's hop off a line is the real engine's: caught or not, gap by gap, tapped and held, the leaf open (never a formula);
- *   - brokenFaults refuses a gap the calm hop makes, a gap even the gust cannot carry him over, no lane (or one blowing the wrong way) over
- *     the end, and on Easy a gap with no catch line (RED on the base: there was no broken line and no check);
+ *   - brokenFaults refuses a gap the calm hop makes, a gap no moment of the gust's cycle carries him over (it LOOKS for a let-go window in
+ *     3 of the gust's own cycles, the push flown as it rises and dies), no lane (or one blowing the wrong way) over the end, and on Easy a
+ *     gap with no catch line (RED on the base: there was no broken line and no check);
  *   - in the REAL engine at the broken end: a held let-go in the calm falls short (Normal: into the white; Easy: onto the catch line), the
  *     same let-go at the start of a full gust reaches line B.
  */
@@ -59,7 +60,7 @@ for (const s of SETTINGS) {
   });
 }
 
-test('brokenFaults: the toy lays; a calm-made gap, a gap past the gust, no lane, a wrong-way lane and Easy with no catch line do not', () => {
+test('brokenFaults: the toy lays; a calm-made gap, a gap past the gust, a gust too short to fly on, no lane, a wrong-way lane and Easy with no catch line do not', () => {
   for (const s of SETTINGS) assert.doesNotThrow(() => layDirect(threadFixtureLevel(BROKEN_TOY), brokenToyLayout(s), s), s);
   const st = layDirect(threadFixtureLevel(BROKEN_TOY), brokenToyLayout('normal'), 'normal');
   const A = st.ropes!.find((r) => r.broken === 'right')!, B = st.ropes!.find((r) => r !== A)!;
@@ -68,7 +69,10 @@ test('brokenFaults: the toy lays; a calm-made gap, a gap past the gust, no lane,
   const gapOf = (gap: number): { ropes: Rope[]; ledges: typeof ledges } => ({ ropes: [A, { ...B, x0: A.x1 + gap }], ledges });
   assert.deepEqual(brokenFaults(A, gapOf(T.gap.normal), lane, false, true), []);
   assert.match(brokenFaults(A, gapOf(240), lane, false, true).join(), /a hop in the calm reaches beyond the break/);
-  assert.match(brokenFaults(A, gapOf(520), lane, false, true).join(), /even with the gust behind him no hop reaches/);
+  assert.match(brokenFaults(A, gapOf(520), lane, false, true).join(), /no let-go window in 3 gusts/);
+  // (a gust too short for the flight: no moment of its cycle carries the hop over; the refusal names the leaf the gap is built for)
+  const brief = lane.map((z) => ({ ...z, active: 0.3, period: z.period }));
+  assert.match(brokenFaults(A, gapOf(T.gap.normal), brief, false, true).join(), /no let-go window in 3 gusts.*built for the leaf/);
   assert.match(brokenFaults(A, gapOf(T.gap.normal), [], false, true).join(), /no gust lane over its end/);
   assert.match(brokenFaults(A, gapOf(T.gap.normal), lane.map((z) => ({ ...z, dir: -1 as const })), false, true).join(), /no gust lane over its end/);
   assert.match(brokenFaults(A, gapOf(T.gap.easy), lane, true, true).join(), /on Easy no catch line under the gap/);

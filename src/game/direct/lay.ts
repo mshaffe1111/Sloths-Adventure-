@@ -13,7 +13,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Anchor, ItemVariant, KitExtras, RoomSpec } from '../puzzleKit.ts';
 import type { StageHint } from '../protoStage.ts';
 import type { Bush } from '../watcher.ts';
-import type { Zone } from '../zones.ts';
+import { zoneState, type Zone } from '../zones.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
 import { checkGait, gaitsFaults, walkOffFaults, type GaitClosing, type GaitDef } from '../gait.ts';
 import { seatFaults } from '../gaitDraw.ts';
@@ -146,12 +146,16 @@ export function brokenFaults(r: Rope, all: HopTargets, winds: readonly Zone[], e
   const at = `the broken line at x ${r.x0}..${r.x1} (its end at ${end})`;
   const beyond = (h: ReturnType<typeof lineHop>) => !!h && ('rope' in h ? (dir > 0 ? h.rope.x0 > end : h.rope.x1 < end) && h.rope.y <= r.y + 1 : (dir > 0 ? h.ledge.x > end : h.ledge.x + h.ledge.width < end));
   const holds = [0, 0.2, 0.4, 0.6, 3];
-  if (holds.some((hold) => beyond(lineHop(r, end, dir, { hold, leaf, wind: 0 }, all)))) out.push(`${at}: a hop in the calm reaches beyond the break (it needs no gust)`);
+  if (holds.some((hold) => beyond(lineHop(r, end, dir, { hold, leaf, wind: 0 }, all)))) out.push(`${at}: a hop in the calm reaches beyond the break (it needs no gust; a broken gap is built for the leaf, so it is flown held, the leaf open)`);
   const lane = winds.find((z) => z.dir === dir && end >= z.x0 && end <= z.x1 && r.y >= z.top && r.y <= z.bottom);
   if (!lane) out.push(`${at}: no gust lane over its end blowing the way on`);
   else {
-    if (!holds.some((hold) => beyond(lineHop(r, end, dir, { hold, leaf, wind: dir * lane.force }, all)))) out.push(`${at}: even with the gust behind him no hop reaches beyond the break`);
-    if (!((lane.active ?? 0) >= BROKEN.flight)) out.push(`${at}: its gust blows ${lane.active} s, under a let-go's flight (${BROKEN.flight} s)`);
+    // (a LET-GO WINDOW: some moment in BROKEN.cycles of the gust's own cycle (it keeps its own period, never the bar's) from which a hop,
+    //  flown with the gust's push as it really rises and dies over the flight (zones.ts zoneState), reaches beyond the break)
+    const push = (t0: number) => (s: number) => { const st = zoneState(lane, t0 + s); return st.phase === 'active' ? dir * lane.force * st.strength : 0; };
+    let window = false;
+    for (let t0 = 0; t0 < lane.period * BROKEN.cycles && !window; t0 += BROKEN.step) window = holds.some((hold) => beyond(lineHop(r, end, dir, { hold, leaf, wind: push(t0) }, all)));
+    if (!window) out.push(`${at}: no let-go window in ${BROKEN.cycles} gusts: no moment of the gust's cycle carries a hop beyond the break (a broken gap is built for the leaf${leaf ? '' : ', and everyone here may not hold it yet'}: the leaf held, the gust behind)`);
   }
   if (easy) {
     // (every miss in the calm, tapped or held, the leaf open: each is caught by a lower line, and that line leads on)
@@ -164,8 +168,8 @@ export function brokenFaults(r: Rope, all: HopTargets, winds: readonly Zone[], e
   }
   return out;
 }
-/** a broken line's gust blows at least this long (s): a let-go's flight off its end to the next catch */
-export const BROKEN = { flight: 1.2 } as const;
+/** a broken line's let-go window is looked for over this many of its gust's cycles, a let-go tried every `step` s of them */
+export const BROKEN = { cycles: 3, step: 0.1 } as const;
 /**
  * A HUNG PLATFORM (World 4, 4-4; ENG-44A P4): the soldiers' platform hung under a taut line, a rest over the white (a flag, a heart,
  * Dot beside him). Laid as a thin shelf (`thin` deep) from `x0` to `x1`, its top at `y`; its two hangers go up from its ends to the line

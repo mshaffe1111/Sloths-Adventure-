@@ -19,8 +19,9 @@ const DT = 1 / 30;
 /** a hop is flown this long at most (s): longer than any fall onto a line or a ledge in reach */
 const HOP_MAX = 3;
 
-/** how he flies the hop: Jump held this long (s; 0 a tap), the leaf opened when it can (held and learned), the gust's push (px/s, + right) */
-export interface HopHow { hold: number; leaf: boolean; wind: number }
+/** how he flies the hop: Jump held this long (s; 0 a tap), the leaf opened when it can (held and learned), the gust's push (px/s, + right;
+ *  or its push at each moment of the flight, s from the let-go: a gust rising and dying as he flies) */
+export interface HopHow { hold: number; leaf: boolean; wind: number | ((s: number) => number) }
 
 /** what he can catch or land on: the lines (their ropes) and the ledges (platform tops) */
 export interface HopTargets { ropes: readonly Rope[]; ledges: ReadonlyArray<{ x: number; y: number; width: number }> }
@@ -42,7 +43,7 @@ export function lineHop(from: Rope, x: number, dir: -1 | 1, how: HopHow, to: Hop
     const vy = glideBrake(b.vy, cap, DT);
     b.y += (vy - b.vy) * DT;
     b.vy = vy;
-    b.x += how.wind * DT;
+    b.x += (typeof how.wind === 'number' ? how.wind : how.wind(t)) * DT;
     if (b.vy < 0) continue;
     const hand = b.y - HAND_REACH;
     for (const r of to.ropes) {
