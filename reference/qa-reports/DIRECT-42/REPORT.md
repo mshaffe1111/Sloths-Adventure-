@@ -111,3 +111,17 @@ keepsake (21, 22); the top vine and each top door (23-30); the top's first gust 
   (DotGuide.tsx hiddenFindX), and the keepsake (x 220) is west of the spawn (1150). Both traces agree.
 - The kid's fence falls (no leaf after a hop off the raised stone, real page only): NOT 4-2's. WAITING on ENG-WIND job 2 (the touch
   layer or the page driver; briefs-1214/eng-wind-j2.txt).
+
+## After ENG-WIND (merged 964987e89 at 11:49 PM; my clock resumed then)
+- The way back brought DOWN into view (the lead's ruling (1)): each way-back shelf 240-400 over the low-road walk under it (backPlan:
+  WAY.over 300, WAY.min 240, a mid-shelf step where a door's drop and the low road's 60-per-hollow rise part), each low gust lane's own
+  `up` stopping 40 short of the shelf over it, the spray door's basin 60 deep and 240+ over the low road under all of it. Level check
+  errors [] both settings. Stills from the low road, both shapes: stills-low/ (upright: plainly in view; sideways: just under the HUD
+  band, a ~200 px clear band over his feet: more room is a camera frame, ENG-CAM).
+- castBots r10 (0a05836c0, kept): a SKIP: the spray basin hung 180 over the low road and thin shelves are jumped up through, so a jump
+  rode the spray onto the way back: 15 runs under 2:00. Fixed (basinCap).
+- castBots 4-2 seeds 1-40 both settings at fa6a8a678: 359/360, 0 under 2:00, 0 strands, least 143.4; quick median 144.3 / 144.5.
+  1 RESCUE NAMED: kid Normal seed 9: three misses at the top's first gust door (5780-6200) from its catch, then put on (retry, as the
+  earlier named rescues).
+- ROUGH, the lead's call pending: the way-back spray door's far shelf (x 7305-7810) is 460 over the low road (out of a sideways view):
+  its basin must be 220+ under its far shelf and 240+ over the low road. Options sent: keep (named) / a gust door instead / a camera frame.
