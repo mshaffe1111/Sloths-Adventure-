@@ -88,16 +88,23 @@ test('drawBud draws every state from its pictures, closed, cross-fading and open
   (globalThis as { Image?: unknown }).Image = Img;
   let calls: string[] = [];
   let padAt: number[] = [];
+  /** the alpha each picture was drawn at (save and restore keep it, as a canvas does) */
+  let alphaOf: Record<string, number> = {};
+  const kept: number[] = [];
   const ctx = new Proxy({ globalAlpha: 1 } as Record<string, unknown>, {
     get: (o, k) => (k in o ? o[k as string] : (...a: unknown[]) => {
+      if (k === 'save') kept.push(o.globalAlpha as number);
+      if (k === 'restore') o.globalAlpha = kept.pop() ?? 1;
       const pic = k === 'drawImage' ? String((a[0] as Img).src).split('/').pop() : '';
       if (pic === 'pad.webp') padAt = (a.slice(1) as number[]).map((n) => +n.toFixed(2));
+      if (pic) alphaOf[pic] = +(o.globalAlpha as number).toFixed(3);
       calls.push(pic ? `pic:${pic}` : String(k));
     }),
     set: (o, k, v) => { o[k as string] = v; return true; },
   }) as unknown as CanvasRenderingContext2D;
   const run = (s: PatienceSpot, level: number, lift = 0, shade = false) => {
     calls = [];
+    alphaOf = {};
     drawBud(ctx, s, { ...newPatience(), level, lift }, shade, 1.5);
     return { pics: calls.filter((c) => c.startsWith('pic:')).map((c) => c.slice(4)), shapes: calls.filter((c) => /^(ellipse|arc|lineTo|bezierCurveTo|quadraticCurveTo|rect|fillRect)$/.test(c)) };
   };
@@ -107,6 +114,10 @@ test('drawBud draws every state from its pictures, closed, cross-fading and open
   // (the pad: the spot's width + 2 PAD_OVER wide about its middle, its height kept, his walk line PAD_WALK under its top)
   assert.deepEqual(padAt, [bud.x0 - PAD_OVER, bud.y - PAD_WALK, bud.x1 - bud.x0 + 2 * PAD_OVER, BUD_ART.pad.h], 'the pad: where he stands');
   assert.deepEqual(run(bud, 0.5, 0, true), { pics: ['pad.webp', 'bud-closed.webp', 'bud-open.webp'], shapes: [] }, 'in shade, half open: the two pictures');
+  // (in shade the pad dims WITH its bud, the same amount: one plant in one light, the lead 12-15; out of it, neither is dimmed)
+  assert.deepEqual([alphaOf['pad.webp'], alphaOf['bud-closed.webp']], [0.55, 0.55], 'in shade: the pad dimmed as its bud is');
+  run(bud, 0.5);
+  assert.deepEqual([alphaOf['pad.webp'], alphaOf['bud-closed.webp']], [1, 1], 'out of shade: neither dimmed');
   assert.deepEqual(run(bud, 1, 80), { pics: ['bud-stalk.webp', 'pad.webp', 'bud-open.webp'], shapes: [] }, 'open and lifted: the stalk, over it the pad, on it the open bud');
   assert.deepEqual(padAt[1], bud.y - 80 - PAD_WALK, 'lifted: the pad rides up with him, its walk line under his feet');
   const great = spot({ exit: true, look: 'great', say: 'x' });
