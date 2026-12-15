@@ -3,7 +3,10 @@
  * w4Kit, capuchin, eaglet, w4Nests, w4Play), and these check the running game does it, on the stages themselves (layout roll 1).
  * Also: Dot's hints show up before each new thing is met, and the flags keep him where they should.
  */
-import { RealPlay, DT } from './realPlay.ts';
+import { RealPlay, DT, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rockAt } from './rockfall.ts';
@@ -51,8 +54,17 @@ test('rocks (4-1): standing where one lands, the falling rock hurts him once a f
   }
 });
 
-test('the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it', () => {
-  const sim = new RealPlay('4-1', 1);
+// (on its own toy, direct/frondHarness.ts 4-34: 4-1 is a direct level with no frond now; the frond's runtime is the same. ENG-43A job 2)
+test('the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it', () => {
+  DIRECT_LEVELS[FROND_TOY] = { id: FROND_TOY, layouts: [{ normal: frondToyLayout('normal'), easy: frondToyLayout('easy') }], patience: frondToyPatience };
+  try {
+    withFixtureConfig(threadFixtureLevel(FROND_TOY), () => frondOnItsSpot(new RealPlay(FROND_TOY, 1)));
+  } finally {
+    delete DIRECT_LEVELS[FROND_TOY];
+  }
+});
+
+function frondOnItsSpot(sim: RealPlay) {
   const s = w4Of(sim).patience.find((q: { kind: string }) => q.kind === 'frond');
   const bridge = sim.platforms.find((q) => q.id === s.platformId)!;
   const spot = floorAt(sim, (s.x0 + s.x1) / 2, s.y, PATIENCE.reach)!;
@@ -68,7 +80,7 @@ test('the frond (4-1): standing still on its spot unrolls the bridge; leaving ha
   // and he can walk out onto it
   for (let f = 0; f < 40 && sim.standingOn !== bridge.id; f++) sim.frame(s.dir === 1 ? { right: true } : { left: true });
   assert.equal(sim.standingOn, bridge.id);
-});
+}
 
 test('a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks', () => {
   const sim = new RealPlay('4-3', 1);
