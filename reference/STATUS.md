@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:14 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 11:18 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -53,10 +53,9 @@ Briefs: reference/handoffs/briefs-1215/.
 - REL-41 session_01FhBbYLwFoFiM2gX3qnyKJR (release, xhigh): 4-1's two CI reds (title word; job 18's test), local batches, re-freeze; hard stop 1:30 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK (engine): jobs 18 + 19 ACCEPTED, 20 closed (no fault); job 21 sideways room above
   (t-eng-cam42up from c80536218, plan first, 2 h, hard stop 2:50 PM; lands after 4-2).
-- ENG-WIND session_01FhBbYMXgFEnRcJYs6Az8Xv (engine): job 2's traces (4-2's 4 rescues, 4-7 and 8-6, hopJudged) -> the lead rules -> commit.
+- DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2): GO 11:24 AM on jobs 17 + 2 (both accepted); checks once; hard stop 4:24 PM. Then REL-42.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN (engine, xhigh): plan ACCEPTED 10:58 AM; job 2 the build on t-eng-route2 from 0597afad6, hard stop 4:00 PM; lands after 4-1 + 4-2 ship.
-- HOLDING: DIRECT-42 session_01FhBbYNK6jbaVcPEQ5J4yxb (4-2) until job 2 is accepted; then it merges 17 + 2 and runs its checks once.
-- Idle, done: REL-1213 (3-9; archive after the deploy), ENG-43A (art waits: ENG-43A-art --base 2640f6e8c), DIRECT-41, ENG-W4, ENG-FALL2,
+- Idle, done: ENG-WIND (job 2 accepted 11:24 AM), REL-1213 (3-9; archive after the deploy), ENG-43A (art waits: ENG-43A-art --base 2640f6e8c), DIRECT-41, ENG-W4, ENG-FALL2,
   ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39A/B/C, ENG-41A.
 
 ## Next, in order (detail of each in archive/status/2026-12-11.md "Next")
@@ -226,3 +225,8 @@ Briefs: reference/handoffs/briefs-1215/.
   kid E up, middle E side) SHRINE 118-146 s, 0 lives lost, 0 rescues, 0 errors; the harness taps World 4's story cards now (harness
   only). 1-1 page bot: 1 rescue at its opening climb, IDENTICAL on main a0fed2e2a: RULED the live game's own, named. CI 49576203929:
   24 green, 0 red (REPORTED). DIRECT-42 now starts when ENG-WIND is accepted (~12:45), since ENG-ROUTE builds on.
+- 11:18 AM ENG-WIND JOB 2 ACCEPTED BY HAND at code head 7275bc1c8 (CHECKED by the lead: the assembled touched log at fdb709ba5 sums
+  2495 tests / 2485 pass / 6 fail = the two w4Runtime tests + validate 40-43; validate on base 964987e89 the same 4 names (43/39/4);
+  w4Runtime.test.ts at 7275bc1c8 16/15/0, 1 todo; diff fdb709ba5..7275bc1c8 outside reference/ = w4Runtime.test.ts only; tip logs only).
+  ENG-WIND DONE. DIRECT-42 GO 11:24 AM: the lead trial-merged 8a21a3b3f then 7275bc1c8 onto eae915094: clean, tsc 0 (CHECKED). Its
+  steps: merges, castBots 4-2 1-40, kid N s9 trace, lines trace both shapes, the unit suite, stills once; hard stop 4:24 PM.
