@@ -1,0 +1,64 @@
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index af9040782..957ecd01b 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -560,6 +560,9 @@ export interface FirstTimer {
+   noOffWayUp?: boolean;
+   /** PLANT (ENG-WIND job 8): a still spot's aim is kept when a fall takes him off its height: he stands under it until its time runs out */
+   noAimLetDown?: boolean;
++  /** PLANT (ENG-WIND job 8b): off the way and under it, no climbing vine is his way up (a bud only): he jumps at the face under the way
++   *  with the trunk back up behind him (the mist catch toy; 4-3 expert Normal 1) */
++  noVineUp?: boolean;
+   /** with the way on straight under his run and never coming out past it, no end of the run picked (darkBots.test's roll 15 toy only):
+    *  he stands over it turning, by a side wall, until stranded */
+   noOpenEnd?: boolean;
+@@ -786,6 +789,8 @@ export const OFF_REANCHOR = 120;
+ /** s: off the way OVER it is read only on the wood a bud's ride set him on, for this long after it filled (downEnd; ENG-WIND job 8 step 4:
+  *  read anywhere, a perch up a trunk over the way (4-2's glide climbs) was 'off the way' and he walked off it, 0 -> 4 rescues, middle N 1) */
+ export const RIDE_REANCHOR_S = 30;
++/** route points: a climbing vine's top meets the way where he left it, from this many points behind his place on it (about 600 px) */
++export const VINE_BACK = 25;
+ /** px: how far along x a fallen bot's `level` point may be (Progress.relocate); past it, the plain nearest point (ENG-285) */
+ export const LEVEL_REACH = 600;
+ /** px: more than a double's reach under the point he is at along the way: he fell off it (Progress.under, BUILD-26f) */
+@@ -2995,7 +3000,7 @@ export class FirstTimerRun {
+    *  of bud r7b; the crumble toy). His way up is on his own wood: a bud (patience 'bud', which lifts the floor he stands on), the
+    *  nearest: its x (null on the way, or with no bud on his wood). Standing at it, the bud's own wait (stillPlan) takes it from there.
+    *  (Buds only: a climbing vine read the same way sent him up trunks off the way on 4-3's x 7,200-7,900, new rescues, step 3) */
+-  private offWayUp(p: { x: number; y: number }): number | null {
++  private offWayUp(p: { x: number; y: number }): Pt | null {
+     if (this.who.noOffWayUp) return null;
+     const feet = this.sim.platforms.filter((q) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - p.y) <= 4);
+     const under = feet.filter((q) => p.x >= q.x - 24 && p.x <= q.x + q.width + 24);
+@@ -3007,10 +3012,19 @@ export class FirstTimerRun {
+     }
+     const pts = this.prog.pts;
+     if (this.prog.off(p) <= OFF_REANCHOR || pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8)) return null;
+-    const ups: number[] = [];
+-    for (const s of (this.e.proto?.w4?.patience ?? []) as PatienceSpot[]) if (s.kind === 'bud' && Math.abs(s.y - p.y) < 26 && s.x1 >= lo && s.x0 <= hi) ups.push((s.x0 + s.x1) / 2);
++    const ups: Pt[] = [];
++    for (const s of (this.e.proto?.w4?.patience ?? []) as PatienceSpot[]) if (s.kind === 'bud' && Math.abs(s.y - p.y) < 26 && s.x1 >= lo && s.x0 <= hi) ups.push({ x: (s.x0 + s.x1) / 2, y: p.y });
++    // (ENG-WIND job 8b, the lead 12-15: a climbing vine on his wood whose top MEETS THE WAY where he left it (its points from VINE_BACK
++    //  behind his place on it, ahead): 4-3's mist room catch floor, the trunk under the third hidden ledge 200 px behind the expert, who
++    //  jumped at the far face for 10 s. Never any trunk: read so, the bots went up trunks the way never meets (4-3 x 7,200-7,900); its
++    //  point is the vine's top, so he climbs it)
++    if (!this.who.noVineUp) {
++      const near = pts.slice(Math.max(0, this.prog.cur - VINE_BACK), this.prog.cur + 160).filter((q) => !q.rope);
++      for (const v of this.sim.vines) if (v.vineType === 'tree_climb' && !v.off && v.x >= lo && v.x <= hi && v.bottomY >= p.y - 20 && v.topY < p.y - 60
++        && near.some((q) => Math.abs(q.x - v.x) <= 60 && Math.abs(q.y - v.topY) <= 40)) ups.push({ x: v.x, y: v.topY });
++    }
+     if (!ups.length) return null;
+-    return ups.reduce((m, x) => (Math.abs(x - p.x) < Math.abs(m - p.x) ? x : m));
++    return ups.reduce((m, q) => (Math.abs(q.x - p.x) < Math.abs(m.x - p.x) ? q : m));
+   }
+ 
+   /** a way DOWN (gen2.tower.flow 'down', ENG-W3a): which way to step off, -1 or 1: toward the first point of the way on that lies under
+@@ -3987,7 +4001,7 @@ export class FirstTimerRun {
+       if (p.grounded) {
+         const raw = this.prog.target(p);
+         const lift = raw && raw.y < p.y - 40 ? this.offWayUp(p) : null;
+-        this.upHold = lift !== null ? { x: lift, y: p.y, t } : null;
++        this.upHold = lift !== null ? { x: lift.x, y: lift.y, t } : null;
+       } else if (this.upHold && t - this.upHold.t >= 1.5) this.upHold = null;
+       if (this.upHold) this.prog.via = { x: this.upHold.x, y: this.upHold.y };
+     }

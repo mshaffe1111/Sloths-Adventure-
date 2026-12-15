@@ -1,0 +1,60 @@
+TAP version 13
+# Subtest: the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end
+not ok 1 - the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end
+  ---
+  duration_ms: 252.014814
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:127:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    it threw: Cannot read properties of undefined (reading 'env')
+    + actual - expected
+    
+    + TypeError: Cannot read properties of undefined (reading 'env')
+    +     at FirstTimerRun.after (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/inspect/firsttimer.ts:8592:159)
+    +     at FirstTimerRun.play (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/inspect/firsttimer.ts:8803:12)
+    +     at firstTimer (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/inspect/firsttimer.ts:8905:50)
+    +     at <anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:134:17)
+    +     at withFixtureConfig (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/realPlay.ts:123:16)
+    +     at TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:132:5)
+    +     at Test.runInAsyncScope (node:async_hooks:214:14)
+    +     at Test.run (node:internal/test_runner/test:1047:25)
+    +     at Test.start (node:internal/test_runner/test:944:17)
+    +     at startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+    - null
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ~
+  actual:
+  error: "Cannot read properties of undefined (reading 'env')"
+  name: 'TypeError'
+  stack: |-
+    FirstTimerRun.after (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/inspect/firsttimer.ts:8592:159)
+    FirstTimerRun.play (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/inspect/firsttimer.ts:8803:12)
+    firstTimer (/tmp/claude-0/s/369611177418/scratchpad/wbase/tools/inspect/firsttimer.ts:8905:50)
+    <anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:134:17)
+    withFixtureConfig (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/realPlay.ts:123:16)
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:132:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/offWay.test.ts:140:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1161.484899
+EXIT 1

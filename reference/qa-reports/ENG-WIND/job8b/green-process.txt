@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end
+ok 1 - the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end
+  ---
+  duration_ms: 262.625823
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1122.309143
+EXIT 0
