@@ -440,7 +440,7 @@ function flightLandings(a: Platform, v: Vine, dir: 1 | -1, pack: LandingPack, wa
  *  it (travel 1 east, -1 west) from the hops each lip lies from the spawn on the check's own graph (a tie or an unreached lip: east) */
 export interface WindLaneRead {
   x0: number; x1: number; dir: 1 | -1; footing: number[];
-  gaps: Array<{ west: number; east: number; gap: number; hopsWest?: number; hopsEast?: number; travel: 1 | -1; tie: boolean }>;
+  gaps: Array<{ west: number; east: number; gap: number; hopsWest?: number; hopsEast?: number; travel: 1 | -1; tie: boolean; /** his takeoff lip's height */ lipY: number }>;
 }
 
 /** how the check treats a stage's falls and boulders (World 4) */
@@ -1338,7 +1338,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       const ha = z.kind === 'wind' ? hops().get(pid(a)) : undefined, hb = z.kind === 'wind' ? hops().get(pid(b)) : undefined;
       const travel: 1 | -1 = ha !== undefined && hb !== undefined && hb < ha ? -1 : 1;
       const [from, to] = travel === 1 ? [a, b] : [b, a];
-      read?.gaps.push({ west: a.id, east: b.id, gap: Math.round(gap), hopsWest: ha, hopsEast: hb, travel, tie: ha !== undefined && ha === hb });
+      read?.gaps.push({ west: a.id, east: b.id, gap: Math.round(gap), hopsWest: ha, hopsEast: hb, travel, tie: ha !== undefined && ha === hb, lipY: from.y });
       // (a tailwind over a glide gap, World 8's night gusts: from the stage the glide is guaranteed, the gust can only carry a forward
       // glide further, so the gap is the glide's to cross, not a plain jump's)
       const glideGap = z.kind === 'wind' && z.dir === travel && allowGlide && gap <= reachGlide(from.y - to.y, true);
@@ -1349,7 +1349,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // no gap, the lane's floor) the box must hold that point from the takeoff to the top of a plain jump (JUMP_RISE); a box shorter than
     // that lets go of him mid-jump and the gust does nothing for the flight it is laid for (a row's own `up`, direct/lay.ts, ENG-WIND)
     if (read) {
-      const lips = read.gaps.length ? read.gaps.map((g) => byId.get(g.travel === 1 ? g.west : g.east)!.y) : [z.baseY];
+      const lips = read.gaps.length ? read.gaps.map((g) => g.lipY) : [z.baseY];
       for (const y of [...new Set(lips)]) {
         const peak = y - ZONE_BODY_UP - JUMP_RISE;
         if (z.top > peak + 0.5) errors.push(`${at}: its box stops ${Math.round(z.top - peak)}px under the top of his jump from the footing at y=${Math.round(y)}, the gust would let go of him mid-jump`);
