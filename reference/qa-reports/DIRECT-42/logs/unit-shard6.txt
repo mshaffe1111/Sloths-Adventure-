@@ -1363,3 +1363,1283 @@ ok 225 - THE HURT LINE IS AT THE BED (ENG-THORN box 5): on the real engine a sto
 # BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
 # BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287
 # PLANT normal 1: box s's bricks in S 2 with, 0 without; S short 4 with, 6 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
+# PLANT easy 1: box s's bricks in S 2 with, 0 without; S short 8 with, 12 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+ok 226 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 454515.261048
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 227 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.383271
+  type: 'test'
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 228 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.273488
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+ok 229 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 212201.998522
+  type: 'test'
+  ...
+# Subtest: the manifest: ids unique, every socket asks for something the world has, every section laid in its own space
+ok 230 - the manifest: ids unique, every socket asks for something the world has, every section laid in its own space
+  ---
+  duration_ms: 8.411123
+  type: 'test'
+  ...
+# Subtest: 6-2, 6-4, 6-5 and 6-9 on 20 rolls, Normal and Easy: every roll passes the check and is long enough
+ok 231 - 6-2, 6-4, 6-5 and 6-9 on 20 rolls, Normal and Easy: every roll passes the check and is long enough
+  ---
+  duration_ms: 2960.227148
+  type: 'test'
+  ...
+# Subtest: Easy is the same stage as Normal under kinder rules: the same sections, never more animals, 60% over the rolls
+ok 232 - Easy is the same stage as Normal under kinder rules: the same sections, never more animals, 60% over the rolls
+  ---
+  duration_ms: 2.163136
+  type: 'test'
+  ...
+# Subtest: teaching: no animal in the opening seconds, and each thing is taught before it can hurt
+ok 233 - teaching: no animal in the opening seconds, and each thing is taught before it can hurt
+  ---
+  duration_ms: 5.147884
+  type: 'test'
+  ...
+# Subtest: the creeks cost a life (warned first on Easy), every other fall lands soft; the tides and props reach the engine
+ok 234 - the creeks cost a life (warned first on Easy), every other fall lands soft; the tides and props reach the engine
+  ---
+  duration_ms: 5.897962
+  type: 'test'
+  ...
+# Subtest: the inspector on 20 rolls: no quiet stretch over 4 s, under a fifth quiet, 2:00+ for its quick player, and the rolls differ (0.35+)
+ok 235 - the inspector on 20 rolls: no quiet stretch over 4 s, under a fifth quiet, 2:00+ for its quick player, and the rolls differ (0.35+)
+  ---
+  duration_ms: 932.309756
+  type: 'test'
+  ...
+# Subtest: the kit for the other stages: 6-1, 6-3, 6-6 and 6-7 build from the ground sections alone (the swing sections join them later)
+ok 236 - the kit for the other stages: 6-1, 6-3, 6-6 and 6-7 build from the ground sections alone (the swing sections join them later)
+  ---
+  duration_ms: 103.088434
+  type: 'test'
+  ...
+# Subtest: goal.done: said at the goal when the goal is all the stage hides, never when it hides more
+ok 237 - goal.done: said at the goal when the goal is all the stage hides, never when it hides more
+  ---
+  duration_ms: 0.554867
+  type: 'test'
+  ...
+# Subtest: the engine says what a stage hides for its goal: its right search ferns, else nothing (the goal's count is all)
+ok 238 - the engine says what a stage hides for its goal: its right search ferns, else nothing (the goal's count is all)
+  ---
+  duration_ms: 0.172337
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (normal): the race leg under the out leg and its rivers show, the out leg's earth ends above them as a ceiling, not a straight cut
+ok 239 - the out-and-back toy (normal): the race leg under the out leg and its rivers show, the out leg's earth ends above them as a ceiling, not a straight cut
+  ---
+  duration_ms: 717.719194
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (easy): the race leg under the out leg and its rivers show, the out leg's earth ends above them as a ceiling, not a straight cut
+ok 240 - the out-and-back toy (easy): the race leg under the out leg and its rivers show, the out leg's earth ends above them as a ceiling, not a straight cut
+  ---
+  duration_ms: 416.946174
+  type: 'test'
+  ...
+# Subtest: a stage whose lay stacks no leg has no stacked zone, so its ground draws exactly as before (the ruling (b): 1-4 and 7-4 untouched)
+ok 241 - a stage whose lay stacks no leg has no stacked zone, so its ground draws exactly as before (the ruling (b): 1-4 and 7-4 untouched)
+  ---
+  duration_ms: 0.579164
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (normal): the out leg's rivers end at the ceiling, not in a column over the race leg (the engine's own river painter)
+ok 242 - the out-and-back toy (normal): the out leg's rivers end at the ceiling, not in a column over the race leg (the engine's own river painter)
+  ---
+  duration_ms: 1172.649178
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (easy): the out leg's rivers end at the ceiling, not in a column over the race leg (the engine's own river painter)
+ok 243 - the out-and-back toy (easy): the out leg's rivers end at the ceiling, not in a column over the race leg (the engine's own river painter)
+  ---
+  duration_ms: 154.963821
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy: the painted underside hangs its roots below the ceiling line (banks and pools), over their own spans only
+ok 244 - the out-and-back toy: the painted underside hangs its roots below the ceiling line (banks and pools), over their own spans only
+  ---
+  duration_ms: 152.526981
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (normal, seed 1): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+ok 245 - the out-and-back toy (normal, seed 1): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+  ---
+  duration_ms: 183.4746
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (normal, seed 2): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+ok 246 - the out-and-back toy (normal, seed 2): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+  ---
+  duration_ms: 181.681786
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (normal, seed 3): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+ok 247 - the out-and-back toy (normal, seed 3): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+  ---
+  duration_ms: 138.275951
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (easy, seed 1): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+ok 248 - the out-and-back toy (easy, seed 1): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+  ---
+  duration_ms: 191.828673
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (easy, seed 2): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+ok 249 - the out-and-back toy (easy, seed 2): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+  ---
+  duration_ms: 147.98433
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (easy, seed 3): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+ok 250 - the out-and-back toy (easy, seed 3): no other leg's paint stands in his air anywhere over the race leg's band, ends and the descent's floor included
+  ---
+  duration_ms: 171.209136
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (normal): a wall standing on the race leg's band is drawn whole, as with no ceiling
+ok 251 - the out-and-back toy (normal): a wall standing on the race leg's band is drawn whole, as with no ceiling
+  ---
+  duration_ms: 485.984038
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (easy): a wall standing on the race leg's band is drawn whole, as with no ceiling
+ok 252 - the out-and-back toy (easy): a wall standing on the race leg's band is drawn whole, as with no ceiling
+  ---
+  duration_ms: 412.317024
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (normal): a wall beside a lower floor runs its soil down to the view's foot, no seam at the floor's end
+ok 253 - the out-and-back toy (normal): a wall beside a lower floor runs its soil down to the view's foot, no seam at the floor's end
+  ---
+  duration_ms: 303.514622
+  type: 'test'
+  ...
+# Subtest: the out-and-back toy (easy): a wall beside a lower floor runs its soil down to the view's foot, no seam at the floor's end
+ok 254 - the out-and-back toy (easy): a wall beside a lower floor runs its soil down to the view's foot, no seam at the floor's end
+  ---
+  duration_ms: 510.0855
+  type: 'test'
+  ...
+# Subtest: 1-1 normal, seed 9652, w1-last-step-up: he holds right and walks off again and again; Dot's move line at 3 is up in her bubble at least 2 s before the engine takes it down
+ok 255 - 1-1 normal, seed 9652, w1-last-step-up: he holds right and walks off again and again; Dot's move line at 3 is up in her bubble at least 2 s before the engine takes it down
+  ---
+  duration_ms: 378.390378
+  type: 'test'
+  ...
+# Subtest: 1-1 easy, seed 9652, w1-last-step-up: he holds right and walks off again and again; Dot's move line at 3 is up in her bubble at least 2 s before the engine takes it down
+ok 256 - 1-1 easy, seed 9652, w1-last-step-up: he holds right and walks off again and again; Dot's move line at 3 is up in her bubble at least 2 s before the engine takes it down
+  ---
+  duration_ms: 231.072308
+  type: 'test'
+  ...
+# Subtest: the harness is honest: standing still 2 s after each set-back, the same line does come up (so the red above is the pace, not the test)
+ok 257 - the harness is honest: standing still 2 s after each set-back, the same line does come up (so the red above is the pace, not the test)
+  ---
+  duration_ms: 155.175557
+  type: 'test'
+  ...
+# Subtest: 1-1 easy, seed 9652, w1-last-step-up: at the same pace the step line at 8 is up in her bubble at least 2 s
+ok 258 - 1-1 easy, seed 9652, w1-last-step-up: at the same pace the step line at 8 is up in her bubble at least 2 s
+  ---
+  duration_ms: 226.53258
+  type: 'test'
+  ...
+# Subtest: in danger with her clock still: the ladder line takes over from the stage tip at once, and its "passed" takes it down at once
+ok 259 - in danger with her clock still: the ladder line takes over from the stage tip at once, and its "passed" takes it down at once
+  ---
+  duration_ms: 0.793568
+  type: 'test'
+  ...
+# Subtest: helpLadderOn: true while 1-1 runs (its ladder on), false on 1-2 and once the stage has ended
+ok 260 - helpLadderOn: true while 1-1 runs (its ladder on), false on 1-2 and once the stage has ended
+  ---
+  duration_ms: 479.34538
+  type: 'test'
+  ...
+# Subtest: the measured ends are of the sheets that ship (re-run tools/art/hfnext/idleends.py after any clip or hero sheet change)
+ok 261 - the measured ends are of the sheets that ship (re-run tools/art/hfnext/idleends.py after any clip or hero sheet change)
+  ---
+  duration_ms: 15.223579
+  type: 'test'
+  ...
+# Subtest: every idle clip starts and ends on the plain pose (feet, body, head within 2 px; silhouette xor under 2%)
+ok 262 - every idle clip starts and ends on the plain pose (feet, body, head within 2 px; silhouette xor under 2%)
+  ---
+  duration_ms: 0.216799
+  type: 'test'
+  ...
+# contact (normal): thread 1 touch soft at 0.363 s; thread 2 pass soft at 1.448 s
+# contact (easy): thread 1 touch soft at 0.363 s; thread 2 pass soft at 1.448 s
+# hum judge (normal): beat 0.950 s, threads 80.75 px apart, window +-150.0 ms; set off -16.7 ms from ONE -> true -16.7 ms, true -16.7 ms, true -16.7 ms, true -16.7 ms, true -16.7 ms, true -16.7 ms
+# hum judge (normal), set off half a beat out: soft 483.3 ms, soft 483.3 ms, soft 483.3 ms, soft 483.3 ms, soft 483.3 ms, soft 483.3 ms
+# hum judge (easy): beat 1.100 s, threads 93.50 px apart, window +-250.0 ms; set off -0.0 ms from ONE -> true 0.0 ms, true 0.0 ms, true -0.0 ms, true -0.0 ms, true -0.0 ms, true -0.0 ms
+# hum judge (easy), set off half a beat out: soft 533.3 ms, soft 533.3 ms, soft 533.3 ms, soft 533.3 ms, soft 533.3 ms, soft 533.3 ms
+# hum window (normal, late): set off 116.7 ms -> true true true true true true; 183.3 ms -> soft soft soft soft soft soft
+# hum window (normal, early): set off -116.7 ms -> true true true true true true; -183.3 ms -> soft soft soft soft soft soft
+# hum window (easy, late): set off 200.0 ms -> true true true true true true; 266.7 ms -> soft soft soft soft soft soft
+# hum window (easy, early): set off -233.3 ms -> true true true true true true; -300.0 ms -> soft soft soft soft soft soft
+# PLANT (window 1 s): the rushed creep reads true true true true true true
+# hum climb (normal): 65.3 px/s; grab beat 0 true -16.7 ms, knot1 beat 1 true -16.7 ms, knot2 beat 2 true -16.7 ms, knot3 beat 3 true -16.7 ms
+# hum climb (easy): 56.4 px/s; grab beat 0 true -0.0 ms, knot1 beat 1 true -0.0 ms, knot2 beat 2 true -0.0 ms, knot3 beat 3 true -0.0 ms
+# hum score (normal): still from 1.10 s, calm 0.5 s, beat 0.950 s; woke at 1.90 / 2.87 / 3.83 / 4.77 / 5.73 / 6.67 (the beats from 1.90)
+# hum score (easy): still from 1.10 s, calm 0.35 s, beat 1.100 s; woke at 2.20 / 3.33 / 4.43 / 5.53 / 6.63 / 7.73 (the beats from 2.20)
+# KEEP THE BEAT: 160/160 runs reach the shrine unrescued with both phrases CLEAN (creep 6/6, climb 4/4); the clean tries' worst creep note 73.1 ms off its beat; 160 creep tries told in 160 runs (a missed catch is a try)
+# PLANT (keepBeat off): 5/40 runs play the creep clean
+# PLANT (rush half a beat, normal): 120/120 creep notes SOFT
+# PLANT (rush half a beat, easy): 120/120 creep notes SOFT
+# hum skip (normal): grab true, skip1 soft, knot2 soft, knot3 soft; told 1/4
+# hum skip (easy): grab true, skip1 soft, knot2 soft, knot3 soft; told 1/4
+# PLANT (no skip): grab, knot2, knot3; told 0
+# Subtest: a note's beat: with a phrase's start it is that beat of that phrase; without, the nearest time the stage's BAR is on its beat; with no beat, any beat
+ok 263 - a note's beat: with a phrase's start it is that beat of that phrase; without, the nearest time the stage's BAR is on its beat; with no beat, any beat
+  ---
+  duration_ms: 0.818516
+  type: 'test'
+  ...
+# Subtest: a hum thread in words: its notes, its knots a set gap over his paws, the climb a knot a beat; the lay refuses one that could never work
+ok 264 - a hum thread in words: its notes, its knots a set gap over his paws, the climb a knot a beat; the lay refuses one that could never work
+  ---
+  duration_ms: 8.517816
+  type: 'test'
+  ...
+# Subtest: CONTACT, one note a pass: touched on his body, crept past under its end, never one hung too high; again on the way back; none for a sloth put there
+ok 265 - CONTACT, one note a pass: touched on his body, crept past under its end, never one hung too high; again on the way back; none for a sloth put there
+  ---
+  duration_ms: 53.184588
+  type: 'test'
+  ...
+# Subtest: JUDGED on the beat: set off on ONE and a steady creep plays every thread TRUE, each note off by exactly his set-off (to the ms, not the step); half a beat out, every note SOFT
+ok 266 - JUDGED on the beat: set off on ONE and a steady creep plays every thread TRUE, each note off by exactly his set-off (to the ms, not the step); half a beat out, every note SOFT
+  ---
+  duration_ms: 49.033606
+  type: 'test'
+  ...
+# Subtest: the window's edges on the engine, both settings: a set-off just inside it plays TRUE, just outside SOFT, early and late; Easy's is the wider (and the PLANT)
+ok 267 - the window's edges on the engine, both settings: a set-off just inside it plays TRUE, just outside SOFT, early and late; Easy's is the wider (and the PLANT)
+  ---
+  duration_ms: 78.601565
+  type: 'test'
+  ...
+# Subtest: the knotted hum climb: a note at the grab and one at each knot, a knot a BEAT on both settings (grabbed on ONE, a steady hold plays the scale TRUE)
+ok 268 - the knotted hum climb: a note at the grab and one at each knot, a knot a BEAT on both settings (grabbed on ONE, a steady hold plays the scale TRUE)
+  ---
+  duration_ms: 26.822803
+  type: 'test'
+  ...
+# Subtest: the PHRASE: a clean try is told and turns its threads GOLD for good; a soft try is told and does not; a new try starts as he steps off its ledge (and at a respawn)
+ok 269 - the PHRASE: a clean try is told and turns its threads GOLD for good; a soft try is told and does not; a new try starts as he steps off its ledge (and at a respawn)
+  ---
+  duration_ms: 58.645485
+  type: 'test'
+  ...
+# Subtest: one soft note spoils a try: he stops for a moment mid-phrase, the notes after it are SOFT, the tally says so and nothing turns gold
+ok 270 - one soft note spoils a try: he stops for a moment mid-phrase, the notes after it are SOFT, the tally says so and nothing turns gold
+  ---
+  duration_ms: 9.184314
+  type: 'test'
+  ...
+# Subtest: the SCORE: a sloth who stands still on a listening ledge is shown the phrase in order, one thread a beat from the next beat; a walker is not; armed again each visit
+ok 271 - the SCORE: a sloth who stands still on a listening ledge is shown the phrase in order, one thread a beat from the next beat; a walker is not; armed again each visit
+  ---
+  duration_ms: 16.175054
+  type: 'test'
+  ...
+# Subtest: KEEP THE BEAT (firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both settings, stops still on the root and sets off on its moment, and a steady creep plays the creep phrase CLEAN; the hum climb is taken on its beat and climbed clean; red with the skill off, SOFT when he rushes (the plants)
+ok 272 - KEEP THE BEAT (firsttimer.ts HUM_SKILL): every bot, seeds 1-16, both settings, stops still on the root and sets off on its moment, and a steady creep plays the creep phrase CLEAN; the hum climb is taken on its beat and climbed clean; red with the skill off, SOFT when he rushes (the plants)
+  ---
+  duration_ms: 8213.716468
+  type: 'test'
+  ...
+# Subtest: a SKIPPED knot (the lead's ruling): caught above the lowest knot, that knot is a SOFT note (how skip), the phrase is told and not clean, nothing gold; the PLANT: no skip and the tally is never told
+ok 273 - a SKIPPED knot (the lead's ruling): caught above the lowest knot, that knot is a SOFT note (how skip), the phrase is told and not clean, nothing gold; the PLANT: no skip and the tally is never told
+  ---
+  duration_ms: 7.779456
+  type: 'test'
+  ...
+# Subtest: every pose the Iron-Claw pick asks for is in the atlas
+ok 274 - every pose the Iron-Claw pick asks for is in the atlas
+  ---
+  duration_ms: 0.722457
+  type: 'test'
+  ...
+# Subtest: every frame name in the pick source exists
+ok 275 - every frame name in the pick source exists
+  ---
+  duration_ms: 0.541239
+  type: 'test'
+  ...
+# Subtest: each frame has a size and a body anchor
+ok 276 - each frame has a size and a body anchor
+  ---
+  duration_ms: 0.258596
+  type: 'test'
+  ...
+# Subtest: the story card poses for world 10 exist
+ok 277 - the story card poses for world 10 exist
+  ---
+  duration_ms: 0.394841
+  type: 'test'
+  ...
+# Subtest: a stage left from the pause menu files what the run did, once
+ok 278 - a stage left from the pause menu files what the run did, once
+  ---
+  duration_ms: 111.752515
+  type: 'test'
+  ...
+# Subtest: a run that already ended is not filed again when the stage is left
+ok 279 - a run that already ended is not filed again when the stage is left
+  ---
+  duration_ms: 22.413715
+  type: 'test'
+  ...
+# Subtest: a Game Over then Continue, then the map: the left part is filed on top of the Game Over, once
+ok 280 - a Game Over then Continue, then the map: the left part is filed on top of the Game Over, once
+  ---
+  duration_ms: 17.215513
+  type: 'test'
+  ...
+# Subtest: 7-7's Thorn Gate: the run that steps into it is filed once, as a stage left (things-3b)
+ok 281 - 7-7's Thorn Gate: the run that steps into it is filed once, as a stage left (things-3b)
+  ---
+  duration_ms: 159.783193
+  type: 'test'
+  ...
+# Subtest: a floating lip gets its cap at its root; back-to-back lips one cap at their joint; a root a face holds none
+ok 282 - a floating lip gets its cap at its root; back-to-back lips one cap at their joint; a root a face holds none
+  ---
+  duration_ms: 1.122232
+  type: 'test'
+  ...
+# Subtest: the claw toy (4-82) as laid: every lip root sits in the rock mass, so no cap
+ok 283 - the claw toy (4-82) as laid: every lip root sits in the rock mass, so no cap
+  ---
+  duration_ms: 298.857207
+  type: 'test'
+  ...
+# Subtest: the World 4 piece draws the cap over each bare root, once at a joint, at its size, and lays nothing
+ok 284 - the World 4 piece draws the cap over each bare root, once at a joint, at its size, and lays nothing
+  ---
+  duration_ms: 1.984763
+  type: 'test'
+  ...
+# Subtest: 1. Flicker nudges in every room: ~20 s after she comes in, then a stronger one at ~40 s; short, his, and never before
+ok 285 - 1. Flicker nudges in every room: ~20 s after she comes in, then a stronger one at ~40 s; short, his, and never before
+  ---
+  duration_ms: 1495.203593
+  type: 'test'
+  ...
+# Subtest: 1. something new done starts the nudge clock again; a trunk not carved gets its own nudge
+ok 286 - 1. something new done starts the nudge clock again; a trunk not carved gets its own nudge
+  ---
+  duration_ms: 199.045563
+  type: 'test'
+  ...
+# Subtest: 2. room 2 upright: her, both plates and the gate on one screen; a pressed plate shows pressed, and the gate flashes open
+ok 287 - 2. room 2 upright: her, both plates and the gate on one screen; a pressed plate shows pressed, and the gate flashes open
+  ---
+  duration_ms: 266.48745
+  type: 'test'
+  ...
+# Subtest: 3. picking up is taught on room 1's ledge before room 2: a practice pinecone, her line, a generous tap, and the hold line again
+ok 288 - 3. picking up is taught on room 1's ledge before room 2: a practice pinecone, her line, a generous tap, and the hold line again
+  ---
+  duration_ms: 183.871434
+  type: 'test'
+  ...
+# Subtest: 4. the carving spot is the whole trunk and a step either side, the ring shows at every trunk, and a still finger brings "draw circles"
+ok 289 - 4. the carving spot is the whole trunk and a step either side, the ring shows at every trunk, and a still finger brings "draw circles"
+  ---
+  duration_ms: 21.527065
+  type: 'test'
+  ...
+# Subtest: 5. the HUD names what it counts: "Warnings 1/5", the plate wide enough for the word
+ok 290 - 5. the HUD names what it counts: "Warnings 1/5", the plate wide enough for the word
+  ---
+  duration_ms: 0.470214
+  type: 'test'
+  ...
+# Subtest: 6. a landmark at the start of every trail section, never the same twice running; Flicker part-way along two trails
+ok 291 - 6. a landmark at the start of every trail section, never the same twice running; Flicker part-way along two trails
+  ---
+  duration_ms: 541.591366
+  type: 'test'
+  ...
+# Subtest: 7. a soft chair keeps "Wiggle, wiggle!" up while it holds her; a thumb held one way, taps, or nothing at all still get her free
+ok 292 - 7. a soft chair keeps "Wiggle, wiggle!" up while it holds her; a thumb held one way, taps, or nothing at all still get her free
+  ---
+  duration_ms: 110.337857
+  type: 'test'
+  ...
+# Subtest: 8. every second-jump bank is within her real reach: a 70% hold on each jump, the second flick anywhere from 0.1 s to 0.43 s after the first (Easy 0.5 s)
+ok 293 - 8. every second-jump bank is within her real reach: a 70% hold on each jump, the second flick anywhere from 0.1 s to 0.43 s after the first (Easy 0.5 s)
+  ---
+  duration_ms: 4480.387347
+  type: 'test'
+  ...
+# Subtest: 9. a plain walk pushed into a one-hop step brings her line on the hop
+ok 294 - 9. a plain walk pushed into a one-hop step brings her line on the hop
+  ---
+  duration_ms: 10.011133
+  type: 'test'
+  ...
+# Subtest: 10. shaken off the silk line, a sloppy slide walking on (a little up in it) never catches her on it again at once
+ok 295 - 10. shaken off the silk line, a sloppy slide walking on (a little up in it) never catches her on it again at once
+  ---
+  duration_ms: 55.088347
+  type: 'test'
+  ...
+# Subtest: the knot: a pinecone thrown up anywhere near it snaps it, either way she faces
+ok 296 - the knot: a pinecone thrown up anywhere near it snaps it, either way she faces
+  ---
+  duration_ms: 249.659995
+  type: 'test'
+  ...
+# Subtest: a stage started on Easy is reported as an Easy run after the pause menu is switched to Normal
+ok 297 - a stage started on Easy is reported as an Easy run after the pause menu is switched to Normal
+  ---
+  duration_ms: 197.234
+  type: 'test'
+  ...
+# Subtest: Dot's help switched to Quiet in the pause menu mid-stage does not make a Quiet run
+ok 298 - Dot's help switched to Quiet in the pause menu mid-stage does not make a Quiet run
+  ---
+  duration_ms: 92.30792
+  type: 'test'
+  ...
+# Subtest: a stage played with Quiet all the way is a Quiet run
+ok 299 - a stage played with Quiet all the way is a Quiet run
+  ---
+  duration_ms: 57.887327
+  type: 'test'
+  ...
+# Subtest: A-06 a paused stage is not redrawn every frame, and its picture does not shake (2 s at 30 fps)
+ok 300 - A-06 a paused stage is not redrawn every frame, and its picture does not shake (2 s at 30 fps)
+  ---
+  duration_ms: 173.744615
+  type: 'test'
+  ...
+# Subtest: a paused stage is not redrawn 30 times a second (PERFORMANCE-RULES §3.5)
+ok 301 - a paused stage is not redrawn 30 times a second (PERFORMANCE-RULES §3.5)
+  ---
+  duration_ms: 70.682706
+  type: 'test'
+  ...
+# Subtest: a shake under way when the game is paused is not still shaking a second later
+ok 302 - a shake under way when the game is paused is not still shaking a second later
+  ---
+  duration_ms: 52.409068
+  type: 'test'
+  ...
+# Subtest: paused, the still is drawn again after the view changes size, and play draws every frame again on resume
+ok 303 - paused, the still is drawn again after the view changes size, and play draws every frame again on resume
+  ---
+  duration_ms: 66.144203
+  type: 'test'
+  ...
+# Subtest: no pickup sits inside a platform or on top of another, in the shipped layouts and in random ones
+ok 304 - no pickup sits inside a platform or on top of another, in the shipped layouts and in random ones
+  ---
+  duration_ms: 22890.03217
+  type: 'test'
+  ...
+# Subtest: the validator turns down a pickup inside a platform, two on top of each other, and one out in the margin
+ok 305 - the validator turns down a pickup inside a platform, two on top of each other, and one out in the margin
+  ---
+  duration_ms: 38.536512
+  type: 'test'
+  ...
+# Subtest: no animal patrols within the clear approach of the start, a flag or the exit
+ok 306 - no animal patrols within the clear approach of the start, a flag or the exit
+  ---
+  duration_ms: 15646.581083
+  type: 'test'
+  ...
+# Subtest: the validator judges a kit sweeper by the stretch its eye crosses: never over the start or the shrine; a flag in it is fair
+ok 307 - the validator judges a kit sweeper by the stretch its eye crosses: never over the start or the shrine; a flag in it is fair
+  ---
+  duration_ms: 49.209348
+  type: 'test'
+  ...
+# Subtest: every released stage has its own line, and no two stages share one
+ok 308 - every released stage has its own line, and no two stages share one
+  ---
+  duration_ms: 0.980954
+  type: 'test'
+  ...
+# Subtest: stage lines are a beat long, never start with the name, and never comment on the journal
+ok 309 - stage lines are a beat long, never start with the name, and never comment on the journal
+  ---
+  duration_ms: 0.833853
+  type: 'test'
+  ...
+# Subtest: no filler anywhere: the unrecorded lines are gone, and no template or beat is filler
+ok 310 - no filler anywhere: the unrecorded lines are gone, and no template or beat is filler
+  ---
+  duration_ms: 0.297048
+  type: 'test'
+  ...
+# Subtest: every world page reads clean for an old save with no records: no line twice, no filler, no empty slot, Dot only where she is
+ok 311 - every world page reads clean for an old save with no records: no line twice, no filler, no empty slot, Dot only where she is
+  ---
+  duration_ms: 3.438681
+  type: 'test'
+  ...
+# Subtest: every world page reads clean for a full set of records: no line twice, no filler, no empty slot, Dot only where she is
+ok 312 - every world page reads clean for a full set of records: no line twice, no filler, no empty slot, Dot only where she is
+  ---
+  duration_ms: 7.886284
+  type: 'test'
+  ...
+# Subtest: every world page reads clean for every stage a clean run with every flower: no line twice, no filler, no empty slot, Dot only where she is
+ok 313 - every world page reads clean for every stage a clean run with every flower: no line twice, no filler, no empty slot, Dot only where she is
+  ---
+  duration_ms: 7.626238
+  type: 'test'
+  ...
+# Subtest: a record gives the most notable lines: a clean run, a find, a medal come before the time and the creatures
+ok 314 - a record gives the most notable lines: a clean run, a find, a medal come before the time and the creatures
+  ---
+  duration_ms: 0.317578
+  type: 'test'
+  ...
+# Subtest: at a real moment the joke doesn't come: a quiet stage gets one plain note, its line's first sentence
+ok 315 - at a real moment the joke doesn't come: a quiet stage gets one plain note, its line's first sentence
+  ---
+  duration_ms: 3.850541
+  type: 'test'
+  ...
+# Subtest: no flower line opens on a bare number (times and small counts read as words)
+ok 316 - no flower line opens on a bare number (times and small counts read as words)
+  ---
+  duration_ms: 0.355307
+  type: 'test'
+  ...
+# Subtest: no two lines in a row start the same way, read top to bottom, for an old save
+ok 317 - no two lines in a row start the same way, read top to bottom, for an old save
+  ---
+  duration_ms: 0.652562
+  type: 'test'
+  ...
+# Subtest: no two lines in a row start the same way, read top to bottom, for a full set of records
+ok 318 - no two lines in a row start the same way, read top to bottom, for a full set of records
+  ---
+  duration_ms: 2.557296
+  type: 'test'
+  ...
+# Subtest: no two lines in a row start the same way, read top to bottom, for every stage a clean run
+ok 319 - no two lines in a row start the same way, read top to bottom, for every stage a clean run
+  ---
+  duration_ms: 6.870882
+  type: 'test'
+  ...
+# Subtest: every world has a closing line for its review page, and none repeats the world line or a filler phrase
+ok 320 - every world has a closing line for its review page, and none repeats the world line or a filler phrase
+  ---
+  duration_ms: 0.097927
+  type: 'test'
+  ...
+# Subtest: an old save's review page is full: its stages, its finds, and once the guardian is down the world line and the closing
+ok 321 - an old save's review page is full: its stages, its finds, and once the guardian is down the world line and the closing
+  ---
+  duration_ms: 0.44209
+  type: 'test'
+  ...
+# Subtest: a guardian's entry, world line and all, stays under five lines
+ok 322 - a guardian's entry, world line and all, stays under five lines
+  ---
+  duration_ms: 3.207997
+  type: 'test'
+  ...
+# Subtest: Thornbark's hollow reads on World 7's page after 7-10
+ok 323 - Thornbark's hollow reads on World 7's page after 7-10
+  ---
+  duration_ms: 0.083768
+  type: 'test'
+  ...
+# Subtest: property: for 50 random record sets per world, no page repeats a line (numbers masked), no two lines in a row open alike
+ok 324 - property: for 50 random record sets per world, no page repeats a line (numbers masked), no two lines in a row open alike
+  ---
+  duration_ms: 260.505816
+  type: 'test'
+  ...
+# Subtest: 1-3's line is the story keeper's (11-12): the drop traps, and nobody knocked off anything (R-165.141)
+ok 325 - 1-3's line is the story keeper's (11-12): the drop traps, and nobody knocked off anything (R-165.141)
+  ---
+  duration_ms: 0.110228
+  type: 'test'
+  ...
+# Subtest: he carries the pup down and gives it at her spot; the trade is kept through a room reset (normal)
+ok 326 - he carries the pup down and gives it at her spot; the trade is kept through a room reset (normal)
+  ---
+  duration_ms: 72.488634
+  type: 'test'
+  ...
+# Subtest: he carries the pup down and gives it at her spot; the trade is kept through a room reset (easy)
+ok 327 - he carries the pup down and gives it at her spot; the trade is kept through a room reset (easy)
+  ---
+  duration_ms: 17.469504
+  type: 'test'
+  ...
+# Subtest: a trader not kept (World 4's capuchin) is still reset as before; the pup is a small carryable
+ok 328 - a trader not kept (World 4's capuchin) is still reset as before; the pup is a small carryable
+  ---
+  duration_ms: 3.012693
+  type: 'test'
+  ...
+# Subtest: a head over bare floor, or whose loop is not wholly over one strip of leaves, holds him nothing
+ok 329 - a head over bare floor, or whose loop is not wholly over one strip of leaves, holds him nothing
+  ---
+  duration_ms: 0.638779
+  type: 'test'
+  ...
+# Subtest: a head asleep over leaves holds him for its creep band, its look and its drift, each from the script
+ok 330 - a head asleep over leaves holds him for its creep band, its look and its drift, each from the script
+  ---
+  duration_ms: 0.549323
+  type: 'test'
+  ...
+# Subtest: the floor adds only what the script holds over the model's own time on the band, never less than 0, and nothing off the route
+ok 331 - the floor adds only what the script holds over the model's own time on the band, never less than 0, and nothing off the route
+  ---
+  duration_ms: 0.273793
+  type: 'test'
+  ...
+# Subtest: a drowning: the SPLASH word and its spray end at the put-back (2-2, a deep river)
+ok 332 - a drowning: the SPLASH word and its spray end at the put-back (2-2, a deep river)
+  ---
+  duration_ms: 117.280925
+  type: 'test'
+  ...
+# Subtest: a pit: words and sparks from the last life end at the put-back (1-1)
+ok 333 - a pit: words and sparks from the last life end at the put-back (1-1)
+  ---
+  duration_ms: 117.50648
+  type: 'test'
+  ...
+# Subtest: the dump child builds the picked roll and reports its seed; without the pick (planted) it reports no roll and another seed, a FAIL for stage.ts
+ok 334 - the dump child builds the picked roll and reports its seed; without the pick (planted) it reports no roll and another seed, a FAIL for stage.ts
+  ---
+  duration_ms: 1888.256266
+  type: 'test'
+  ...
+# Subtest: an unknown roll is refused, never a silent fallback to the mixer
+ok 335 - an unknown roll is refused, never a silent fallback to the mixer
+  ---
+  duration_ms: 0.714668
+  type: 'test'
+  ...
+# Subtest: New Game forgets everything that belongs to the old adventure
+ok 336 - New Game forgets everything that belongs to the old adventure
+  ---
+  duration_ms: 1.522764
+  type: 'test'
+  ...
+# Subtest: a save file carries the whole adventure, and loading one replaces the whole adventure
+ok 337 - a save file carries the whole adventure, and loading one replaces the whole adventure
+  ---
+  duration_ms: 1.182041
+  type: 'test'
+  ...
+# Subtest: P4 easy: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+ok 338 - P4 easy: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+  ---
+  duration_ms: 134.507915
+  type: 'test'
+  ...
+# Subtest: P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 339 - P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+  ---
+  duration_ms: 63.497987
+  type: 'test'
+  ...
+# Subtest: P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+ok 340 - P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+  ---
+  duration_ms: 66.650745
+  type: 'test'
+  ...
+# Subtest: P3 easy: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+ok 341 - P3 easy: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+  ---
+  duration_ms: 60.067801
+  type: 'test'
+  ...
+# Subtest: P5 easy: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+ok 342 - P5 easy: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+  ---
+  duration_ms: 53.176281
+  type: 'test'
+  ...
+# Subtest: (c) easy: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+ok 343 - (c) easy: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+  ---
+  duration_ms: 67.879866
+  type: 'test'
+  ...
+# Subtest: P4 normal: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+ok 344 - P4 normal: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+  ---
+  duration_ms: 66.879628
+  type: 'test'
+  ...
+# Subtest: P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 345 - P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+  ---
+  duration_ms: 53.878372
+  type: 'test'
+  ...
+# Subtest: P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+ok 346 - P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+  ---
+  duration_ms: 55.423333
+  type: 'test'
+  ...
+# Subtest: P3 normal: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+ok 347 - P3 normal: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+  ---
+  duration_ms: 53.052551
+  type: 'test'
+  ...
+# Subtest: P5 normal: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+ok 348 - P5 normal: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+  ---
+  duration_ms: 54.361031
+  type: 'test'
+  ...
+# Subtest: (c) normal: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+ok 349 - (c) normal: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+  ---
+  duration_ms: 66.487663
+  type: 'test'
+  ...
+# Subtest: ENG-38C normal: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+ok 350 - ENG-38C normal: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+  ---
+  duration_ms: 145.912524
+  type: 'test'
+  ...
+# Subtest: ENG-38C easy: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+ok 351 - ENG-38C easy: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+  ---
+  duration_ms: 112.613682
+  type: 'test'
+  ...
+# Subtest: in the real engine every opening stays open for the reach from where he stood, plus 0.8 s to see it and 0.6 s to hit, after a wind-up
+ok 352 - in the real engine every opening stays open for the reach from where he stood, plus 0.8 s to see it and 0.6 s to hit, after a wind-up
+  ---
+  duration_ms: 1746.105127
+  type: 'test'
+  ...
+# diveBomb:slam: 128 times, open at least 2.77 s, needs at most 1.93 s
+# featherVolley: 55 times, open at least 3.10 s, needs at most 2.07 s
+# screech: 70 times, open at least 2.90 s, needs at most 2.40 s
+# talonRake: 19 times, open at least 2.47 s, needs at most 2.00 s
+# wingGust: 37 times, open at least 3.40 s, needs at most 2.37 s
+# skySweep: 83 times, open at least 2.47 s, needs at most 1.80 s
+# snatch:slam: 19 times, open at least 3.20 s, needs at most 2.07 s
+# snatch: 7 times, open at least 2.17 s, needs at most 1.60 s
+# 418 openings, 30 after a move that hit him (screech 4, wingGust 9, snatch:slam 2, featherVolley 2, diveBomb:slam 8, skySweep 3, talonRake 2)
+# 57 hits: diveBomb 15, her body 6, bolt/feather 20, strip/storm 14, talonRake 1, bolt/feather + bolt/feather 1
+# Subtest: in the real engine a player who dodges and hits each opening after 0.8 s wins, upright and sideways, and nothing gets stuck
+ok 353 - in the real engine a player who dodges and hits each opening after 0.8 s wins, upright and sideways, and nothing gets stuck
+  ---
+  duration_ms: 65.438828
+  type: 'test'
+  ...
+# landscape: won in 26 s, hurt 0 times, 3 lives left, her bar 0/32, longest state 2.0 s
+# portrait: won in 26 s, hurt 0 times, 3 lives left, her bar 0/32, longest state 2.0 s
+# Subtest: in the real engine her hoarse head after a screech can be hit from the ground with a hop, from either side, upright and sideways
+ok 354 - in the real engine her hoarse head after a screech can be hit from the ground with a hop, from either side, upright and sideways
+  ---
+  duration_ms: 15.818707
+  type: 'test'
+  ...
+# landscape, from the left: head 106..216 up, hit 0.23 s after setting off
+# landscape, from the right: head 106..216 up, hit 0.23 s after setting off
+# portrait, from the left: head 106..216 up, hit 0.23 s after setting off
+# portrait, from the right: head 106..216 up, hit 0.23 s after setting off
+# Subtest: in the real engine Dot's fight line goes when the next attack begins or a life is lost, upright and sideways
+ok 355 - in the real engine Dot's fight line goes when the next attack begins or a life is lost, upright and sideways
+  ---
+  duration_ms: 82.676322
+  type: 'test'
+  ...
+# Subtest: in the real engine a 0.35 s step off the dive mark once it says GET OFF! clears it, by a rock and on open floor, upright and sideways
+ok 356 - in the real engine a 0.35 s step off the dive mark once it says GET OFF! clears it, by a rock and on open floor, upright and sideways
+  ---
+  duration_ms: 14.074907
+  type: 'test'
+  ...
+# landscape, by the middle rock: stepped 98 px off the mark, clear
+# landscape, open floor, left: stepped 98 px off the mark, clear
+# landscape, open floor, right: stepped 98 px off the mark, clear
+# portrait, by the middle rock: stepped 98 px off the mark, clear
+# portrait, open floor, left: stepped 98 px off the mark, clear
+# portrait, open floor, right: stepped 98 px off the mark, clear
+# Subtest: UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll
+ok 357 - UI-22: a stage's map line names a count only where it is the engine's goal on every layout roll
+  ---
+  duration_ms: 1554.805341
+  type: 'test'
+  ...
+# Subtest: every hand-directed line still matches a line of the script (a changed line would lose its direction silently)
+ok 358 - every hand-directed line still matches a line of the script (a changed line would lose its direction silently)
+  ---
+  duration_ms: 1.565215
+  type: 'test'
+  ...
+# Subtest: pages keep every word, in order, and none is a wall of text
+ok 359 - pages keep every word, in order, and none is a wall of text
+  ---
+  duration_ms: 3.728951
+  type: 'test'
+  ...
+# Subtest: every picture gets a sane delivery: a beat under 1.6 s, a reading pace, a camera that never zooms past the cap
+ok 360 - every picture gets a sane delivery: a beat under 1.6 s, a reading pace, a camera that never zooms past the cap
+  ---
+  duration_ms: 29.73886
+  type: 'test'
+  ...
+# Subtest: a scene in one place cuts instead of blinking to black on every line
+ok 361 - a scene in one place cuts instead of blinking to black on every line
+  ---
+  duration_ms: 0.83616
+  type: 'test'
+  ...
+# Subtest: the big silences are silent, and the lullaby is sung, not babbled
+ok 362 - the big silences are silent, and the lullaby is sung, not babbled
+  ---
+  duration_ms: 4.886635
+  type: 'test'
+  ...
+# Subtest: between passes it circles far off, small and faint, only over his stretch; it fades in from nothing
+ok 363 - between passes it circles far off, small and faint, only over his stretch; it fades in from nothing
+  ---
+  duration_ms: 0.850685
+  type: 'test'
+  ...
+# Subtest: the warn: its eye waits off screen, so it shows in at the edge it comes from, flaring, with no shadow yet; then the pass carries it over its eye
+ok 364 - the warn: its eye waits off screen, so it shows in at the edge it comes from, flaring, with no shadow yet; then the pass carries it over its eye
+  ---
+  duration_ms: 0.995104
+  type: 'test'
+  ...
+# Subtest: the dive comes down to him over its tell; a free pass pulls up short of him; it climbs out of view when stillness beats it
+ok 365 - the dive comes down to him over its tell; a free pass pulls up short of him; it climbs out of view when stillness beats it
+  ---
+  duration_ms: 0.171232
+  type: 'test'
+  ...
+# Subtest: every rolled tip carries its section band, and the band holds the socket it stands on (every gen2 stage, layout 1, both settings)
+ok 366 - every rolled tip carries its section band, and the band holds the socket it stands on (every gen2 stage, layout 1, both settings)
+  ---
+  duration_ms: 34749.476745
+  type: 'test'
+  ...
+# Subtest: 1-4 (a climbing stage): x alone said all four teach lines on the start floor in 3 s; the bands say none there (planted: bands off)
+ok 367 - 1-4 (a climbing stage): x alone said all four teach lines on the start floor in 3 s; the bands say none there (planted: bands off)
+  ---
+  duration_ms: 1140.900991
+  type: 'test'
+  ...
+# Subtest: 1-1: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+ok 368 - 1-1: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+  ---
+  duration_ms: 3521.699766
+  type: 'test'
+  ...
+# Subtest: 1-2: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+ok 369 - 1-2: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+  ---
+  duration_ms: 3200.577019
+  type: 'test'
+  ...
+# Subtest: 1-5: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+ok 370 - 1-5: every tip fires at the same frame with its band as by x alone (the first-timer's run, Normal and Easy)
+  ---
+  duration_ms: 4426.638114
+  type: 'test'
+  ...
+# Subtest: the tip verdict: no rolled stage misses (every stage, layouts 1-2, both settings); 1-4 by x alone and a teach after its first showing fail by name (planted)
+ok 371 - the tip verdict: no rolled stage misses (every stage, layouts 1-2, both settings); 1-4 by x alone and a teach after its first showing fail by name (planted)
+  ---
+  duration_ms: 34506.630733
+  type: 'test'
+  ...
+# Subtest: Matt's rule: one hand, a push toward a vine in reach takes it in the other hand; again lets go of the old
+ok 372 - Matt's rule: one hand, a push toward a vine in reach takes it in the other hand; again lets go of the old
+  ---
+  duration_ms: 0.797139
+  type: 'test'
+  ...
+# Subtest: a push with no vine in reach, or none at his height, or a single climb, takes nothing (a plain push: held, it hops off)
+ok 373 - a push with no vine in reach, or none at his height, or a single climb, takes nothing (a plain push: held, it hops off)
+  ---
+  duration_ms: 0.175965
+  type: 'test'
+  ...
+# Subtest: speeds: one hand up 220 px/s and a 2x slide down; two hands up 1.6x and down slow; a single climb 220 both ways
+ok 374 - speeds: one hand up 220 px/s and a 2x slide down; two hands up 1.6x and down slow; a single climb 220 both ways
+  ---
+  duration_ms: 0.139656
+  type: 'test'
+  ...
+# Subtest: a short vine runs out under a long one: its hand lets go, the other keeps him
+ok 375 - a short vine runs out under a long one: its hand lets go, the other keeps him
+  ---
+  duration_ms: 0.541077
+  type: 'test'
+  ...
+# Subtest: pushing a cluster: slow (0.6x, two hands 1.0x, no slide), carried on his hands, torn free at the top, then it falls away
+ok 376 - pushing a cluster: slow (0.6x, two hands 1.0x, no slide), carried on his hands, torn free at the top, then it falls away
+  ---
+  duration_ms: 0.360783
+  type: 'test'
+  ...
+# Subtest: a snagged cluster below him is a floor: he cannot climb down through it; one wholly below is not pushed up
+ok 377 - a snagged cluster below him is a floor: he cannot climb down through it; one wholly below is not pushed up
+  ---
+  duration_ms: 0.106246
+  type: 'test'
+  ...
+# Subtest: gatesOpened: the stage as it is once every fig gate is open (bough, the boughs held with it, its ways up), a copy
+ok 378 - gatesOpened: the stage as it is once every fig gate is open (bough, the boughs held with it, its ways up), a copy
+  ---
+  duration_ms: 0.518028
+  type: 'test'
+  ...
+# Subtest: pairPetals (planted, ENG-26q): a petal moves to the middle of a pair only where no other pickup lies within the check's apart; the next mate's middle when that one is taken, else it stays
+ok 379 - pairPetals (planted, ENG-26q): a petal moves to the middle of a pair only where no other pickup lies within the check's apart; the next mate's middle when that one is taken, else it stays
+  ---
+  duration_ms: 39.038769
+  type: 'test'
+  ...
+# Subtest: the sheet's cells are the cutter's own (src/assets/w1to4art/w1-new.json), and the squirrels and hollow logs are among them
+ok 380 - the sheet's cells are the cutter's own (src/assets/w1to4art/w1-new.json), and the squirrels and hollow logs are among them
+  ---
+  duration_ms: 5.505231
+  type: 'test'
+  ...
+# Subtest: 1-1's dressing names pieces the sheet has (bar the clue with no art), and 1-1 preloads the sheet
+ok 381 - 1-1's dressing names pieces the sheet has (bar the clue with no art), and 1-1 preloads the sheet
+  ---
+  duration_ms: 332.135346
+  type: 'test'
+  ...
+# Subtest: a hollow log is painted by the kit (its own picture), never as a bank of earth or the drawn ground
+ok 382 - a hollow log is painted by the kit (its own picture), never as a bank of earth or the drawn ground
+  ---
+  duration_ms: 0.235121
+  type: 'test'
+  ...
+# Subtest: a lily pad over a stage's drawn water sits on its surface, wherever its own top is
+ok 383 - a lily pad over a stage's drawn water sits on its surface, wherever its own top is
+  ---
+  duration_ms: 733.375508
+  type: 'test'
+  ...
+# Subtest: 1-1 keeps one sky all stage: its sunrise set, and no climb turns the backdrop (R-164.2, Matt 11-04: 'I'd rather just have one sky')
+ok 384 - 1-1 keeps one sky all stage: its sunrise set, and no climb turns the backdrop (R-164.2, Matt 11-04: 'I'd rather just have one sky')
+  ---
+  duration_ms: 351.750325
+  type: 'test'
+  ...
+# Subtest: a hollow log is two roads: its top over the floor by 120 or more and its inside clear for Pokey (48 tall), from 310 wide (the designer's split rule)
+ok 385 - a hollow log is two roads: its top over the floor by 120 or more and its inside clear for Pokey (48 tall), from 310 wide (the designer's split rule)
+  ---
+  duration_ms: 238.417508
+  type: 'test'
+  ...
+# Subtest: every lily pad a built stage lays is on water: a zone the stage draws, or a river (Matt, 11-05: 'lily pads only on water')
+ok 386 - every lily pad a built stage lays is on water: a zone the stage draws, or a river (Matt, 11-05: 'lily pads only on water')
+  ---
+  duration_ms: 13709.890048
+  type: 'test'
+  ...
+# Subtest: falling into a drawn water zone splashes once, then the fall goes on
+ok 387 - falling into a drawn water zone splashes once, then the fall goes on
+  ---
+  duration_ms: 150.397941
+  type: 'test'
+  ...
+# Subtest: a drawn water zone is a body of water: its fill goes from its surface to below the stage's lowest ground, never a strip over a void
+ok 388 - a drawn water zone is a body of water: its fill goes from its surface to below the stage's lowest ground, never a strip over a void
+  ---
+  duration_ms: 135.736571
+  type: 'test'
+  ...
+# Subtest: nothing sits sunk under a stage's drawn water (Matt, 11-05: 'Why are logs underwater?'): every built stage, and the checker itself
+ok 389 - nothing sits sunk under a stage's drawn water (Matt, 11-05: 'Why are logs underwater?'): every built stage, and the checker itself
+  ---
+  duration_ms: 2007.816289
+  type: 'test'
+  ...
+# Subtest: bank dressing never stands where a hollow log lies (it drew in the log's mouths)
+ok 390 - bank dressing never stands where a hollow log lies (it drew in the log's mouths)
+  ---
+  duration_ms: 0.182679
+  type: 'test'
+  ...
+# Subtest: a drawn water zone's kind picks its art (the designer, 11-05): deadly and teaching are the world's murky pit water, calm the swim water; deadly by default
+ok 391 - a drawn water zone's kind picks its art (the designer, 11-05): deadly and teaching are the world's murky pit water, calm the swim water; deadly by default
+  ---
+  duration_ms: 0.476965
+  type: 'test'
+  ...
+# Subtest: 4-7: every roll can be finished on the leaf, and cannot be without it
+ok 392 - 4-7: every roll can be finished on the leaf, and cannot be without it
+  ---
+  duration_ms: 496.43501
+  type: 'test'
+  ...
+# Subtest: 4-7: it goes down; rocks drop through the gaps (never onto a ledge), with time to spare; updrafts and close flags
+ok 393 - 4-7: it goes down; rocks drop through the gaps (never onto a ledge), with time to spare; updrafts and close flags
+  ---
+  duration_ms: 7.312613
+  type: 'test'
+  ...
+# Subtest: 4-7: the path runs back and forth across the cliff, every flag lower than the last and close to it, the shrine furthest right
+ok 394 - 4-7: the path runs back and forth across the cliff, every flag lower than the last and close to it, the shrine furthest right
+  ---
+  duration_ms: 11.427902
+  type: 'test'
+  ...
+# Subtest: 4-7: no short cut: a drop that skips ledges is deeper than a fall into the mist
+ok 395 - 4-7: no short cut: a drop that skips ledges is deeper than a fall into the mist
+  ---
+  duration_ms: 14.274841
+  type: 'test'
+  ...
+# Subtest: 4-7: the warm air: a bonus first, then the only way up to a higher ledge, over a gap too wide for the leaf, and with a rock through it
+ok 396 - 4-7: the warm air: a bonus first, then the only way up to a higher ledge, over a gap too wide for the leaf, and with a rock through it
+  ---
+  duration_ms: 176.6869
+  type: 'test'
+  ...
+# Subtest: 4-7 the warm air really carries him: by the engine's rules, a ride up and a drift across lands on the ledge, at both tick rates
+ok 397 - 4-7 the warm air really carries him: by the engine's rules, a ride up and a drift across lands on the ledge, at both tick rates
+  ---
+  duration_ms: 12.577056
+  type: 'test'
+  ...
+# Subtest: 4-7: the caves and the turns are taught where they first come, below the ledges above
+ok 398 - 4-7: the caves and the turns are taught where they first come, below the ledges above
+  ---
+  duration_ms: 6.683528
+  type: 'test'
+  ...
+# Subtest: 4-7 runtime: falling well below the last ledge is a fall into the mist; an updraft lifts the leaf
+ok 399 - 4-7 runtime: falling well below the last ledge is a fall into the mist; an updraft lifts the leaf
+  ---
+  duration_ms: 1.15695
+  type: 'test'
+  ...
+# Subtest: 4-7: every flag stands well back from the edge on a wide ledge; a turn's flag where he lands, on his way back
+ok 400 - 4-7: every flag stands well back from the edge on a wide ledge; a turn's flag where he lands, on his way back
+  ---
+  duration_ms: 6.532926
+  type: 'test'
+  ...
+# Subtest: 4-7: the view follows the path: the ledges in order, a wider view, depth for progress (and flags in that order)
+ok 401 - 4-7: the view follows the path: the ledges in order, a wider view, depth for progress (and flags in that order)
+  ---
+  duration_ms: 6.547334
+  type: 'test'
+  ...
+# Subtest: 4-7: the leaf as Dot teaches it (one jump, thumb held) crosses every leaf gap, where even a double jump falls short
+ok 402 - 4-7: the leaf as Dot teaches it (one jump, thumb held) crosses every leaf gap, where even a double jump falls short
+  ---
+  duration_ms: 7.212155
+  type: 'test'
+  ...
+# Subtest: 4-7 teaches the drop before the first edge, the slip off an edge, and every turn
+ok 403 - 4-7 teaches the drop before the first edge, the slip off an edge, and every turn
+  ---
+  duration_ms: 6.011527
+  type: 'test'
+  ...
+# Subtest: 4-7 runtime: a lower flag counts as further on, whatever its x; a flag only counts once touched
+ok 404 - 4-7 runtime: a lower flag counts as further on, whatever its x; a flag only counts once touched
+  ---
+  duration_ms: 0.650378
+  type: 'test'
+  ...
+# Subtest: 4-7: every drop's landing fits the view under him, sideways and upright, with his head kept under the HUD (turns go by a step)
+ok 405 - 4-7: every drop's landing fits the view under him, sideways and upright, with his head kept under the HUD (turns go by a step)
+  ---
+  duration_ms: 6.433176
+  type: 'test'
+  ...
+# Subtest: 4-7 upright: a crossing too wide for the view shows its warm air from the edge, and the ledge past it from the warm air
+ok 406 - 4-7 upright: a crossing too wide for the view shows its warm air from the edge, and the ledge past it from the warm air
+  ---
+  duration_ms: 5.039252
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: the falling rocks leave a fair line, and a rock that hits him mid-glide costs a heart, never the ledge
+ok 407 - 4-7 in the real engine: the falling rocks leave a fair line, and a rock that hits him mid-glide costs a heart, never the ledge
+  ---
+  duration_ms: 1800.189634
+  type: 'test'
+  ...
+# Subtest: 4-1 is hand-built
+ok 408 - 4-1 is hand-built
+  ---
+  duration_ms: 0.620769
+  type: 'test'
+  ...
+# Subtest: 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+ok 409 - 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+  ---
+  duration_ms: 960.158085
+  type: 'test'
+  ...
+# Subtest: 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+ok 410 - 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+  ---
+  duration_ms: 563.351447
+  type: 'test'
+  ...
+# Subtest: 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+ok 411 - 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+  ---
+  duration_ms: 877.449752
+  type: 'test'
+  ...
+# Subtest: 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+ok 412 - 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+  ---
+  duration_ms: 1264.083547
+  type: 'test'
+  ...
+# Subtest: 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+ok 413 - 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+  ---
+  duration_ms: 595.363986
+  type: 'test'
+  ...
+# Subtest: 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+ok 414 - 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+  ---
+  duration_ms: 627.200659
+  type: 'test'
+  ...
+# Subtest: 4-2 in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+not ok 415 - 4-2 in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+  ---
+  duration_ms: 12.027695
+  type: 'test'
+  location: '/home/user/wt42/src/game/w4Stages.test.ts:149:1'
+  failureType: 'testCodeFailure'
+  error: 'undefined is not iterable (cannot read property Symbol(Symbol.iterator))'
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt42/src/game/w4Stages.test.ts:153:22)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 5-2: back at a flag after a lost life, standing untouched costs no heart (as at the stage start)
+ok 416 - 5-2: back at a flag after a lost life, standing untouched costs no heart (as at the stage start)
+  ---
+  duration_ms: 505.072452
+  type: 'test'
+  ...
+# Subtest: 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+ok 417 - 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+  ---
+  duration_ms: 1.75753
+  type: 'test'
+  ...
+# Subtest: the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
+ok 418 - the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
+  ---
+  duration_ms: 0.210717
+  type: 'test'
+  ...
+# Subtest: a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a slot at 70
+ok 419 - a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a slot at 70
+  ---
+  duration_ms: 0.099241
+  type: 'test'
+  ...
+# Subtest: a shallow shelf capping a taller column is the column's top: the column walls him at the joint (World 8's step columns)
+ok 420 - a shallow shelf capping a taller column is the column's top: the column walls him at the joint (World 8's step columns)
+  ---
+  duration_ms: 0.109389
+  type: 'test'
+  ...
+# Subtest: 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+ok 421 - 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+  ---
+  duration_ms: 0.102292
+  type: 'test'
+  ...
+# Subtest: validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is
+ok 422 - validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is
+  ---
+  duration_ms: 248.724857
+  type: 'test'
+  ...
+# Subtest: the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)
+ok 423 - the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)
+  ---
+  duration_ms: 72619.00216
+  type: 'test'
+  ...
+# Subtest: What's New: the top entry is this version (add one entry at the top for every release)
+ok 424 - What's New: the top entry is this version (add one entry at the top for every release)
+  ---
+  duration_ms: 0.534637
+  type: 'test'
+  ...
+# Subtest: What's New: newest first, each version listed once, every entry has 3-8 lines
+ok 425 - What's New: newest first, each version listed once, every entry has 3-8 lines
+  ---
+  duration_ms: 0.54103
+  type: 'test'
+  ...
+# Subtest: What's New: player words only, short lines
+ok 426 - What's New: player words only, short lines
+  ---
+  duration_ms: 0.516933
+  type: 'test'
+  ...
+# Subtest: What's New: dates read in words
+ok 427 - What's New: dates read in words
+  ---
+  duration_ms: 0.109239
+  type: 'test'
+  ...
+1..427
+# tests 427
+# suites 0
+# pass 426
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1061537.462646
+# EXIT 1 12:01 AM

@@ -16,6 +16,6 @@ one() { # bot setting orient
 }
 one adult normal upright
 one adult normal sideways
-PB_WATCH=12300,13700,900,2300 one kid easy sideways
+PB_WATCH=12300,13700,1700,2350 one kid easy sideways
 for p in $(ps -eo pid,args | grep -v grep | grep "vite --port $PORT " | awk '{print $1}'); do kill $p; done
 echo "TRACES DONE on $H" > $L/traces-done.txt
