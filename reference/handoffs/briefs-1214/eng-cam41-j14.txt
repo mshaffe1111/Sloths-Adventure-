@@ -1,0 +1,13 @@
+ENG-CAM39 JOB 14: 4-1'S LAST THREE ROUGH SPOTS (found in your own 13b stills; the lead LOOKED at caps-upright-sheet.jpg and
+sideways-under-cap3-x7924.jpg on 2e2f92cc6). Engine line, Opus 5.5 high. Base: t-eng-cam41 2e2f92cc63185dae3d44e2b0dc686f8905ebda03
+(accepted 12-14 by accept.ts, --base ae51d398c). Budget 45 min, hard stop 1 h 15.
+ 1. The dark see-through hard-edged box beside him at cap 3 (x ~7924), both shapes (sideways still: about 300x45 px on screen, right of
+    Pokey, above the ledge's grass). Find what draws it (file:line). If an engine piece draws it: fix it for every level. If it is 4-1's own
+    data (a row DIRECT-41 laid): STOP and tell the lead; it goes to DIRECT-41.
+ 2. The shelf's dark underside under caps 2 and 3, upright: it ends in a hard straight bottom edge (a painted lip drawn into a rectangle).
+    The underside must end the way the painting ends: torn, or faded, never a ruler line.
+ 3. Upright, band 2's left end: the band painting's own light bottom line carries into the soft end as a thin strip over bare rock.
+Bar: each one RED (a measure on the real page or a test) and GREEN; a plant for any new rule; tsc; generality; the touched set + lock vs
+2e2f92cc6 in accept form (accept --base 2e2f92cc6); drawcheck 4-1 both ways; before/after stills of all three, both shapes. Draw-only is
+expected: say so if anything else moves.
+Not yours: the soft end's airbrush look (a painted mist end is the lead's art call, later).
