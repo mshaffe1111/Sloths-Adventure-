@@ -1,0 +1,295 @@
+diff --git a/src/game/realPlay.ts b/src/game/realPlay.ts
+index b7282252d..5ef366dd0 100644
+--- a/src/game/realPlay.ts
++++ b/src/game/realPlay.ts
+@@ -52,6 +52,15 @@ export interface Pad {
+   carveTry?: number;
+ }
+ 
++/**
++ * Jump is held this frame: the phone's touch layer's rule, one helper for both drivers (FakeInput and the game's InputEngine) so they never
++ * drift apart. On the glass only a flick (touchGestures.ts jumpPress -> InputEngine.triggerTouchUp) holds Jump, so a hold BEGINS only with
++ * a press; a hold kept on from an earlier press carries on; a hold that starts with no press holds nothing (a thumb that lands mid-fall
++ * opens no leaf: "Flick up, keep your thumb on the glass"). `kept`: Jump was held the frame before (ENG-WIND job 2: FakeInput granted that
++ * press-less hold, so castBots credited a leaf no phone opens)
++ */
++export const jumpHold = (kept: boolean, pad: Pick<Pad, 'press' | 'jump'>): boolean => !!pad.press || (kept && !!pad.jump);
++
+ /** the pad, with the real input's jump buffer: a press waits 0.16 s to be used (inputEngine.ts) */
+ class FakeInput {
+   state: InputState = {
+@@ -347,6 +356,8 @@ export class RealPlay {
+   /** (`taps`: a punch and a kick reach the engine as the touch layer's tap and double tap, triggerTouchPunch / triggerTouchKick; unset,
+    *  they are dropped as before, so no run that set none moves: ENG-38A, the glow-bead's tap, toss and throw flown on the InputEngine) */
+   private real: { inp: InputEngine; holdMs?: number; taps: boolean; last: { dir: number; climb: number; jump: boolean } } | null = null;
++  /** FakeInput's Jump held the frame before (jumpHold) */
++  private jumpKept = false;
+ 
+   /** one frame with these controls */
+   frame(pad: Pad = {}) {
+@@ -358,9 +369,10 @@ export class RealPlay {
+       if (climb !== last.climb) inp.triggerTouchClimb(climb as -1 | 0 | 1);
+       if (taps && pad.punch) inp.triggerTouchPunch();
+       if (taps && pad.kick !== undefined) inp.triggerTouchKick(pad.kick);
++      const held = jumpHold(last.jump, pad);
+       if (pad.press) inp.triggerTouchUp(0, holdMs);
+-      else if (last.jump && !pad.jump) inp.releaseTouchUp();
+-      this.real.last = { dir, climb, jump: !!pad.jump || !!pad.press };
++      else if (last.jump && !held) inp.releaseTouchUp();
++      this.real.last = { dir, climb, jump: held };
+       if (this.safe) this.p.invincibleTimer = Math.max(this.p.invincibleTimer, 1e9);
+       this.placed = false;
+       this.e.update(DT);
+@@ -376,7 +388,8 @@ export class RealPlay {
+     s.right = !!pad.right && !pad.left;
+     s.down = !!pad.down;
+     s.up = !!pad.up || !!pad.jump || !!pad.press;
+-    s.jumpHeld = !!pad.jump || !!pad.press;
++    s.jumpHeld = jumpHold(this.jumpKept, pad);
++    this.jumpKept = s.jumpHeld;
+     s.hold = !!pad.hold;
+     s.circle = (s.circle ?? 0) + (pad.circle ?? 0);
+     s.touchHold = !!pad.touchHold;
+diff --git a/src/game/threadFixtureStage.ts b/src/game/threadFixtureStage.ts
+index 9b69dfd9a..0fa7ce66f 100644
+--- a/src/game/threadFixtureStage.ts
++++ b/src/game/threadFixtureStage.ts
+@@ -37,6 +37,7 @@ import { PANEL_TOY, panelToyLayout } from './direct/panelHarness.ts';
+ import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
+ import { HORN_TOY, hornToyLayout } from './direct/hornHarness.ts';
+ import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
++import { STEP_TOY, stepToyLayout } from './direct/stepHarness.ts';
+ import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
+ import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
+ import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
+@@ -273,6 +274,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
+   horn: { id: HORN_TOY, layout: hornToyLayout, from: '4-1', cfg: { asides: false } },
+   // (4-2's toys, ENG-42A: on 4-1's config too)
+   leaf: { id: LEAF_TOY, layout: leafToyLayout, from: '4-1', cfg: { asides: false } },
++  // (the leaf off a raised step, ENG-WIND job 2: on 4-2's config)
++  step: { id: STEP_TOY, layout: stepToyLayout, from: '4-2', cfg: { asides: false } },
+   spray: { id: SPRAY_TOY, layout: sprayToyLayout, from: '4-1', cfg: { asides: false } },
+   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
+   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 5a5dd06ea..a1251c171 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -28,7 +28,7 @@
+  * loseLife and damagePlayer (the harness stubs them), and sizes the view to a phone held sideways (844 x 390).
+  */
+ import { FRIENDS } from '../../src/game/friends.ts';
+-import { DT, RealPlay, levelConfig, type Pad } from '../../src/game/realPlay.ts';
++import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
+ import { glanceView, glancing, hurt, reachBox, sparedPass, tellOf, touches } from '../../src/game/predators/core.ts';
+ import type { PredatorDef, PredatorState } from '../../src/game/predators/types.ts';
+ import { LEAD, leashOf, type Led, type LeadRow } from '../../src/game/lead.ts';
+@@ -4141,7 +4141,7 @@ export class FirstTimerRun {
+         const h2 = flickHold(this.r, who, j.needs || j.bounced ? (who.readHold ?? 0) : 0);
+         j.hold = age + (j.hold2 !== undefined && !j.bounced ? j.hold2 : h2);
+       }
+-      if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep())) out.jump = true;
++      if (this.learned.has('glide') && e.skills?.has('glide') && !p.grounded && ((p.vy > LEAF_HOLD.vy && age > LEAF_HOLD.age) || this.leafOpen() || this.overDeep())) out.jump = this.leafWant = true;
+       return out;
+     }
+ 
+@@ -4284,7 +4284,7 @@ export class FirstTimerRun {
+       const out = this.overSmall(fdir) ? {} : side(fdir);
+       if (e.nearTreeVine && up) out.up = true;
+       // (a late press still to come, lateArmed: his thumb is off the glass until it, or the press is no press and the jump is lost)
+-      if (this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = true;
++      if (this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = this.leafWant = true;
+       return out;
+     }
+ 
+@@ -7922,10 +7922,11 @@ export class FirstTimerRun {
+ 
+   private pad(): Pad {
+     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
+-    if (this.fuseWaiting) return {};
++    if (this.fuseWaiting) return this.thumbOn({});
+     const hum = HUM_SKILL.keepBeat ? this.humHold() : null;
+     this.humWaiting = !!hum;
+-    if (hum) return hum;
++    if (hum) return this.thumbOn(hum);
++    this.leafWant = false;
+     this.figTap = false;
+     this.rollHeld = false;
+     this.steady = false;
+@@ -7938,7 +7939,20 @@ export class FirstTimerRun {
+     this.glowSteer(out);
+     this.liftHold(out);
+     this.wasOnTrunk = !!this.sim.p.climbing;
++    // (the leaf as a thumb opens it, "Flick up, keep your thumb on the glass": Jump held only begins with a flick (realPlay.ts jumpHold, the
++    //  touch layer's rule on both drivers), so a leaf hold his thumb is not already keeping from a press starts with his press: off a lip
++    //  he walked off, or in the air after letting go, a flick (his air jump if he has one, as on the glass) and then the hold. ENG-WIND j2)
++    if (this.leafWant && out.jump && !out.press && !this.jumpOn) out.press = true;
+     if (out.press) this.lastPress = this.t;
++    return this.thumbOn(out);
++  }
++
++  /** he wants the leaf this frame (LEAF_HOLD, liftHold): its hold starts with a press if his thumb is not keeping Jump already */
++  private leafWant = false;
++  /** his thumb keeps Jump held (realPlay.ts jumpHold over his pads) */
++  private jumpOn = false;
++  private thumbOn(out: Pad): Pad {
++    this.jumpOn = jumpHold(this.jumpOn, out);
+     return out;
+   }
+ 
+@@ -8017,7 +8031,7 @@ export class FirstTimerRun {
+     const e = this.e as unknown as { skills?: { has: (k: string) => boolean } };
+     const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
+     if (!this.learned.has('glide') || !e.skills?.has('glide') || p.grounded || p.climbing || !w4?.inUpdraft?.(p.x, p.y - 32)) return;
+-    out.jump = true;
++    out.jump = this.leafWant = true;
+     // (still rising: whatever floor his steer makes for is still over him; let the lift carry him clear of it first)
+     if (p.vy < -LIFT_STEADY && (out.left || out.right)) {
+       const dir = out.right ? 1 : -1;
+diff --git a/src/game/direct/stepHarness.ts b/src/game/direct/stepHarness.ts
+new file mode 100644
+index 000000000..eda321b1d
+--- /dev/null
++++ b/src/game/direct/stepHarness.ts
+@@ -0,0 +1,66 @@
++/**
++ * THE LEAF OFF A RAISED STEP on one toy row (ENG-WIND job 2; 4-2's way back, the fence's door: a raised stone at a gap's lip):
++ * `?fixture=step` or `window.__play('4-79')`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names
++ * its id. On 4-2's config (its look), at the toy's place in the game (mini 9: everyone there has the leaf, skills.ts skillGuaranteedAt).
++ *
++ *   A 'the lesson'     a long flat walk with Dot's leaf lesson, the game's own words (LEAF_TEACH: "Flick up, then keep your thumb on the
++ *                      glass as you fall")
++ *   B 'the step'       a raised stone at the gap's lip (STEP_ROW.stone: as tall as 4-2's fence), then a gap past any jump: only the leaf
++ *                      crosses it; the far side a little lower. A miss lands soft on the moss deep under it, and a vine on the near wall
++ *                      climbs him back up (never a life)
++ *   C 'the far ledge'  a flag, the exit
++ * Easy: the gap a little narrower (the mix: Easy softens, never removes).
++ *
++ * The leaf opens only on a hold that BEGAN with a flick (realPlay.ts jumpHold, the touch layer's rule on both drivers): walked off the stone,
++ * a thumb that lands on the glass mid-fall opens nothing. Read by stepToy.test.ts (the bots' touches, both drivers) and by the page bot.
++ */
++import type { DirectLayout, Setting } from './lay.ts';
++import { LEAF_TEACH } from './leafHarness.ts';
++
++export const STEP_TOY = '4-79';
++/** where everything stands (x, and the floors' y): the tests and the page bot read them here */
++export const STEP_ROW = {
++  width: 3000, spawn: 160, exit: 2700, floor: 700, height: 1400,
++  /** the raised stone at the lip: this wide, this tall over the floor (4-2's fence: 50) */
++  stone: { w: 90, h: 50 },
++  /** the gap's near edge and its width on Normal (past a double jump: the leaf toy's B), Easy `easier` px narrower; its far side `drop` lower */
++  gap: { at: 1500, w: 360 }, easier: 20, drop: 60,
++  /** the moss hollow this far under the far side, the vine on the near wall this far in */
++  deep: 250, vineIn: 30,
++} as const;
++
++/** the gap as laid on a setting */
++export function stepGap(setting: Setting): { x0: number; x1: number; near: number; far: number; hollow: number } {
++  const T = STEP_ROW;
++  const near = T.floor - T.stone.h, far = T.floor + T.drop;
++  return { x0: T.gap.at, x1: T.gap.at + T.gap.w - (setting === 'easy' ? T.easier : 0), near, far, hollow: far + T.deep };
++}
++
++export function stepToyLayout(setting: Setting): DirectLayout {
++  const T = STEP_ROW;
++  const g = stepGap(setting);
++  return {
++    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: g.far },
++    beats: [
++      {
++        name: 'A the lesson', x0: 0, x1: g.x0 - T.stone.w,
++        floors: [{ x0: 0, x1: g.x0 - T.stone.w, y: T.floor, style: 'moss_stone' }],
++        says: [{ x: T.spawn + 120, text: LEAF_TEACH, teach: true }],
++      },
++      {
++        name: 'B the step', x0: g.x0 - T.stone.w, x1: g.x1,
++        floors: [
++          { x0: g.x0 - T.stone.w, x1: g.x0, y: g.near, style: 'moss_stone' },
++          // (the hollow: soft moss deep under the far side)
++          { x0: g.x0, x1: g.x1, y: g.hollow, style: 'moss_stone' },
++        ],
++        climbs: [{ x: g.x0 + T.vineIn, top: g.near, bottom: g.hollow }],
++      },
++      {
++        name: 'C the far ledge', x0: g.x1, x1: T.width,
++        floors: [{ x0: g.x1, x1: T.width, y: g.far, style: 'moss_stone' }],
++        flags: [{ x: g.x1 + 140, floor: g.far }],
++      },
++    ],
++  };
++}
+diff --git a/src/game/stepToy.test.ts b/src/game/stepToy.test.ts
+new file mode 100644
+index 000000000..4620e4557
+--- /dev/null
++++ b/src/game/stepToy.test.ts
+@@ -0,0 +1,69 @@
++/**
++ * ENG-WIND job 2: the leaf off a raised step (direct/stepHarness.ts, 4-79 on 4-2's config). On the phone only a flick holds Jump
++ * (realPlay.ts jumpHold, the touch layer's rule on both drivers), so the first-timer bot, told of the leaf, opens it with a flick and keeps
++ * his thumb on the glass: off the raised stone the leaf opens and he lands across, on the game's own InputEngine (the page's touch path)
++ * and on FakeInput alike. And the rule itself: a hold that starts with no press holds nothing; one kept from a press carries on.
++ */
++import './headlessDom.ts';
++import { test } from 'node:test';
++import assert from 'node:assert/strict';
++import { firstTimer, FT_KID, FT_ADULT } from '../../tools/inspect/firsttimer.ts';
++import { jumpHold, RealPlay, withFixtureConfig } from './realPlay.ts';
++import { STEP_TOY, stepGap, stepToyLayout } from './direct/stepHarness.ts';
++import { DIRECT_LEVELS } from './direct/registry.ts';
++import { threadFixtureLevel } from './threadFixtureStage.ts';
++
++// (the toy as the bots play it: tools/inspect/fallsBots.ts's way)
++DIRECT_LEVELS[STEP_TOY] = { id: STEP_TOY, layouts: [{ normal: stepToyLayout('normal'), easy: stepToyLayout('easy') }] };
++
++test('jumpHold: a hold begins only with a press; a hold kept from a press carries on; a let-go ends it', () => {
++  assert.equal(jumpHold(false, { jump: true }), false, 'a thumb that lands with no flick holds nothing');
++  assert.equal(jumpHold(false, { press: true, jump: true }), true, 'a flick holds');
++  assert.equal(jumpHold(true, { jump: true }), true, 'kept from the flick');
++  assert.equal(jumpHold(true, {}), false, 'let go');
++});
++
++for (const input of ['touch', 'fake'] as const) for (const [name, who] of [['kid', FT_KID], ['adult', FT_ADULT]] as const) for (const setting of ['easy', 'normal'] as const) {
++  test(`the step toy, ${name} ${setting}, ${input === 'touch' ? "the game's InputEngine (the page's touch path)" : 'FakeInput'}: off the raised stone the leaf opens and he lands across`, () => {
++    const g = stepGap(setting);
++    let leafOverGap = 0, inHollow = false, across = false;
++    const r = withFixtureConfig(threadFixtureLevel(STEP_TOY), () => firstTimer(STEP_TOY, 1, { ...who, setting }, {
++      cap: 120, dotSetting: true, ...(input === 'touch' ? { realInput: true as const } : {}),
++      onFrame: (sim: RealPlay) => {
++        const p = sim.p, e = sim.e as unknown as { glide: { on: boolean } };
++        if (e.glide.on && p.x > g.x0 - 60 && p.x < g.x1 + 60) leafOverGap++;
++        if (p.grounded && p.y > g.far + 40) inHollow = true;
++        if (p.grounded && !inHollow && Math.abs(p.y - g.far) < 2 && p.x > g.x1) across = true;
++      },
++    }));
++    assert.ok(leafOverGap > 0, `the leaf never opened over the gap (end ${r.end} at t ${r.time})`);
++    assert.ok(across, `he did not land across first (in the hollow: ${inHollow}; end ${r.end})`);
++    assert.equal(r.end, 'shrine');
++  });
++}
++
++// the drivers themselves, no bot: he walks off the raised stone, and in the fall a thumb lands on the glass and holds (no flick), or flicks
++// and holds. Only the flick opens the leaf, on FakeInput and on the game's InputEngine alike (the two branches of RealPlay.frame)
++for (const input of ['touch', 'fake'] as const) for (const flick of [false, true]) {
++  test(`the drivers, ${input}: walked off the stone, a hold ${flick ? 'begun with a flick opens the leaf' : 'with no flick opens nothing'}`, () => {
++    const g = stepGap('normal');
++    const sim = withFixtureConfig(threadFixtureLevel(STEP_TOY), () => new RealPlay(STEP_TOY, 1));
++    sim.e.skills?.add?.('glide');
++    if (input === 'touch') sim.useRealInput();
++    let leaf = 0, fell = 0, hopped = false, hopAt = -1;
++    for (let f = 0; f < 30 * 30 && !(fell > 0 && sim.p.grounded); f++) {
++      const air = !sim.p.grounded;
++      if (air && sim.p.x > g.x0) fell++;
++      // (up onto the stone with a hop and its whole hold, then on off its far edge with no press: a walk-off, as 4-2's kid off the fence)
++      const hop = !hopped && sim.p.grounded && sim.p.x > g.x0 - 260;
++      if (hop) { hopped = true; hopAt = f; }
++      const holding = hopped && f - hopAt < 10;
++      sim.frame(holding ? { right: true, press: hop, jump: true } : air && sim.p.x > g.x0 + 10 ? { right: true, jump: true, press: flick && fell === 3 } : { right: true });
++      if ((sim.e as unknown as { glide: { on: boolean } }).glide.on) leaf++;
++    }
++    assert.ok(fell >= 10, `he walked off the stone into the gap (${fell} frames in the air over it)`);
++    assert.ok(hopped, 'he hopped onto the stone');
++    if (flick) assert.ok(leaf > 0, 'the flick and hold opened the leaf');
++    else assert.equal(leaf, 0, 'a press-less hold opened the leaf');
++  });
++}
