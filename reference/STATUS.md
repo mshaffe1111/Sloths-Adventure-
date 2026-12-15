@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:19 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 10:25 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -177,3 +177,9 @@ Briefs: reference/handoffs/briefs-1215/.
   Job 18's diff READ (rescueWait.test.ts only, +45 -14: the room found by scan of generateAllLevels, seed 1; same assertion): good;
   accept when its gates end. REL-41: castBots/validate/sayspage logs pushed (df254ef19). ENG-WIND: (a)+(b2) tables pushed (18a5ace60),
   its message not in yet. ENG-ROUTE: trial pushed (ea5450a58: 40 + 43 green, 41 + 42 red), plan in progress.
+- 10:25 AM ENG-WIND job 2 traced (REPORTED; tables OPENED by the lead): 4-2's 4 rescues were all the bot's leaf flick spent as a jump.
+  (b2) in the bot only: flick only over a drop of 180+; mid-hop the leaf's flick is his second flick. 4-2 s1-40 360/360 0 rescues
+  (CHECKED, day-ab3-4-2-40-summary); 8-6 pass 78 -> 94; 4-7 0/108 both, rescues 563 -> 1075 (the bot's stall at short drops after
+  longer flights: NAMED, carried, not fixed here); 62 other leaf stages 1116 rows, 0 moved (CHECKED). hopJudged's 2 reds: RealPlay.fly
+  with a rising vy counts as a take-off. RULED: (a)+(b2)+fly fix as ONE commit, b2's two rules pinned by tests with plants, lock,
+  touched, accept --base 964987e89; 1 h. DIRECT-42 starts when it is accepted.
