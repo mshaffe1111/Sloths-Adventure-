@@ -101,3 +101,13 @@ keepsake (21, 22); the top vine and each top door (23-30); the top's first gust 
   straight fall with NO LEAF OPEN (12910,1328 -> 12837,1835) to the low road (12990,2280: inside the third low gust lane only by
   where it lands). Three times (63-64 s, 80 s, 97 s). The real-page kid never opens the leaf at the fence door; castBots' kid
   (FakeInput) crosses it 40/40.
+
+## The lead's rulings on run 2 (11:02 PM)
+- The story line, by its WORDS (no new moment): past tense, held in both places: dotLinesData.ts way.4-2 short "The leaf is bigger than
+  he is. He stepped off anyway." and long (and wayside.ts:140) "The leaf is bigger than he is. He held it over his head and stepped off
+  the edge before he could think about it." at:'start' kept. The tests that read dotLinesData and the wayside lines (25 files, 350
+  tests; logs/wayside-tests.txt): green but ENG-WIND's level check; wayside.test.ts's World 4 fern stage moved 3 -> 2 with the keepsake.
+  The fern hint (fern.dot) is now 4-2's by the find's move; it never shows there: DotGuide drops it once the find is behind him
+  (DotGuide.tsx hiddenFindX), and the keepsake (x 220) is west of the spawn (1150). Both traces agree.
+- The kid's fence falls (no leaf after a hop off the raised stone, real page only): NOT 4-2's. WAITING on ENG-WIND job 2 (the touch
+  layer or the page driver; briefs-1214/eng-wind-j2.txt).
