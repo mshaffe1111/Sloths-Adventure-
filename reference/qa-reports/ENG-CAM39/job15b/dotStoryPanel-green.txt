@@ -1,0 +1,122 @@
+# dotStoryPanel + featherRow + stagePanel at job 15b (code as committed next)
+TAP version 13
+# Subtest: normal: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+ok 1 - normal: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+  ---
+  duration_ms: 50.06825
+  type: 'test'
+  ...
+# Subtest: easy: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+ok 2 - easy: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+  ---
+  duration_ms: 7.984591
+  type: 'test'
+  ...
+# Subtest: normal: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+ok 3 - normal: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+  ---
+  duration_ms: 15.533913
+  type: 'test'
+  ...
+# Subtest: easy: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+ok 4 - easy: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+  ---
+  duration_ms: 9.852886
+  type: 'test'
+  ...
+# Subtest: it drifts down the leaf's line, rocking both ways, and lands still where he will land, for good
+ok 5 - it drifts down the leaf's line, rocking both ways, and lands still where he will land, for good
+  ---
+  duration_ms: 4.315824
+  type: 'test'
+  ...
+# Subtest: scenery only: the ground is the same with the feather or without it, and the level check is too
+ok 6 - scenery only: the ground is the same with the feather or without it, and the level check is too
+  ---
+  duration_ms: 62.053356
+  type: 'test'
+  ...
+# Subtest: the builder's check: a landing on no floor, a let-go too low, or let go past its start does not lay
+ok 7 - the builder's check: a landing on no floor, a let-go too low, or let go past its start does not lay
+  ---
+  duration_ms: 3.579303
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+ok 8 - normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+  ---
+  duration_ms: 33.65661
+  type: 'test'
+  ...
+# normal: let go at 0.30 s; panels [{"id":"falls.feather","x":1820,"lying":true},{"id":"falls.sovereign","x":2234,"lying":true}]; he ended at 2405, 760
+# Subtest: easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+ok 9 - easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+  ---
+  duration_ms: 7.400759
+  type: 'test'
+  ...
+# easy: let go at 0.30 s; panels [{"id":"falls.feather","x":1820,"lying":true},{"id":"falls.sovereign","x":2234,"lying":true}]; he ended at 2405, 760
+# Subtest: a line is up for its typing and a moment to read, never under 3 s or over 9 s
+ok 10 - a line is up for its typing and a moment to read, never under 3 s or over 9 s
+  ---
+  duration_ms: 1.439486
+  type: 'test'
+  ...
+# Subtest: the hold: no tap needed; a tap finishes the typing, the next moves on
+ok 11 - the hold: no tap needed; a tap finishes the typing, the next moves on
+  ---
+  duration_ms: 2.867262
+  type: 'test'
+  ...
+# Subtest: due at a spot within reach, once; the card goes on the side away from him
+ok 12 - due at a spot within reach, once; the card goes on the side away from him
+  ---
+  duration_ms: 0.61055
+  type: 'test'
+  ...
+# Subtest: the builder's check refuses a spot in the air, on a crumbling floor, by a foe, under a rock, an unknown or doubled id (planted)
+ok 13 - the builder's check refuses a spot in the air, on a crumbling floor, by a foe, under a rock, an unknown or doubled id (planted)
+  ---
+  duration_ms: 1.085293
+  type: 'test'
+  ...
+# Subtest: the level's own check: a toy with a panel laid in the air does not lay (planted)
+ok 14 - the level's own check: a toy with a panel laid in the air does not lay (planted)
+  ---
+  duration_ms: 5.44943
+  type: 'test'
+  ...
+# Subtest: normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+ok 15 - normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+  ---
+  duration_ms: 51.050786
+  type: 'test'
+  ...
+# Subtest: easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+ok 16 - easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+  ---
+  duration_ms: 21.586818
+  type: 'test'
+  ...
+# Subtest: normal: a panel never opens over the stage's intro card: the hold waits for it to finish
+ok 17 - normal: a panel never opens over the stage's intro card: the hold waits for it to finish
+  ---
+  duration_ms: 7.189344
+  type: 'test'
+  ...
+# Subtest: easy: a panel never opens over the stage's intro card: the hold waits for it to finish
+ok 18 - easy: a panel never opens over the stage's intro card: the hold waits for it to finish
+  ---
+  duration_ms: 5.262491
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1407.69142
+EXIT 0

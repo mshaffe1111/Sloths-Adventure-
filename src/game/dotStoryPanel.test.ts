@@ -53,3 +53,47 @@ for (const s of ['normal', 'easy'] as const) {
     }
   });
 }
+
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)`, async () => {
+    const { storyWaits, STORY_BREATH_MS, GUIDE } = await import('./dotGuide.ts');
+    assert.equal(STORY_BREATH_MS, GUIDE.breathMs, 'the breath is the one she keeps between any two of her lines');
+    setDifficulty(s);
+    DIRECT_LEVELS[FEATHER_TOY] = { id: FEATHER_TOY, layouts: [{ normal: featherToyLayout('normal'), easy: featherToyLayout('easy') }] };
+    try {
+      withFixtureConfig(threadFixtureLevel(FEATHER_TOY), () => {
+        const r = new RealPlay(FEATHER_TOY, 1);
+        r.safe = false;
+        (r.e as unknown as { player: { invincibleTimer: number } }).player.invincibleTimer = 0;
+        const e = r.e as unknown as { panelHolding: string | null; hurryPanel(): void; guideView(o: object): { storyPanel?: boolean; t: number } };
+        let pressed = false, end = -1, closedAt = -1, was = false;
+        const closes: Array<{ early: number; earlyWaits: number; late: number; lateWaits: number }> = [];
+        // (and 40 frames on past the Sovereign's line, so the breath after its panel is seen out too)
+        for (let i = 0, tail = 40; i < 30 * 40 && (r.p.x < T.sovereignAt + 100 || tail-- > 0); i++) {
+          const atEdge = r.p.x > T.edge - 40 && r.p.grounded && r.p.y < T.far;
+          r.frame({ right: true, ...(atEdge && !pressed ? { press: true, jump: true } : pressed ? { jump: true } : {}) });
+          if (atEdge) pressed = true;
+          const v = e.guideView({});
+          if (v.storyPanel) end = v.t;
+          const waits = storyWaits(!!v.storyPanel, end, v.t);
+          if (was && !v.storyPanel) { closedAt = v.t; closes.push({ early: 0, earlyWaits: 0, late: 0, lateWaits: 0 }); }
+          was = !!v.storyPanel;
+          if (!v.storyPanel && closedAt >= 0 && closes.length) {
+            const c = closes[closes.length - 1], since = (v.t - end) * 1000;
+            if (since < STORY_BREATH_MS - 1) { c.early++; if (waits) c.earlyWaits++; }
+            else if (since >= STORY_BREATH_MS + 200) { c.late++; if (!waits) c.lateWaits++; }
+          }
+          if (e.panelHolding) e.hurryPanel();
+        }
+        assert.equal(closes.length, 2, 'both of the toy\'s panels closed');
+        for (const [i, c] of closes.entries()) {
+          assert.ok(c.early >= 10 && c.earlyWaits === c.early, `panel ${i + 1}: her card waits on every frame of the breath (${c.earlyWaits}/${c.early})`);
+          assert.ok(c.late > 0 && c.lateWaits === c.late, `and is free on every frame after breath + fade (${c.lateWaits}/${c.late})`);
+        }
+      });
+    } finally {
+      delete DIRECT_LEVELS[FEATHER_TOY];
+      setDifficulty('normal');
+    }
+  });
+}
