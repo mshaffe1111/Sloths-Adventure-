@@ -103,8 +103,7 @@ from 4-71-normal-warnA-upright.jpg). The peg is cut and catalogued, not placed (
   Normal sideways frame the swinging line's knot happens to cross the arm (the moment, not the layout).
 - FIXED (4): Dot says "When the chimes ring, a gust is coming. Hold tight!" on the storm toy (4-72-*-chime-*.jpg).
 - ROUGH, named: the frayed end is small and sits behind his paw while he hangs at it (4-73 broken).
-- ROUGH, named: upright, the storm sky's distant cliff tops show low in the frame behind the mist. The lead judges it at (e) from
-  look-mist/4-70-normal-lineA-upright.jpg; no code.
+- KEPT (the lead, 3:46 PM): upright, the storm sky's far cliff tops low in the frame read as a horizon under the storm; no re-blend.
 - The stills tool pins him 70 px under a rope (HANG_DROP is 86): he hangs a little high in the stills, not in play.
 
 ## Found, not mine
