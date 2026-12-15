@@ -267,7 +267,7 @@ test("played: the leaf's lesson and Dot's line are each said once, where the fil
     for (const s of SETTINGS) {
       setDifficulty(s);
       const sim = new RealPlay('4-2', 1, cfg());
-      for (let i = 0; i < 30 * 7; i++) sim.frame({ right: true });
+      for (let i = 0; i < 30 * 11; i++) sim.frame({ right: true });
       for (const [w, x] of [[WORDS.teach, X.teach], [WORDS.got, X.hollows[0].at - X.got]] as const) {
         const said = sim.said.filter((q) => q.text === w);
         assert.equal(said.length, 1, `${s}: '${w}' said ${said.length} times`);

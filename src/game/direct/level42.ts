@@ -92,18 +92,19 @@ export const X = {
   keepRock: [0, 400] as const, basin: [400, 760] as const, column: [760, 900] as const, basinVine: 736, keepsake: 220,
   spray: [420, 710] as const, fall: [380, 780] as const,
   /** 4: the kids' vine up from the high path's west shelf to the top (24 before the top's west end) */
-  topVine: 1800,
+  topVine: 2400,
   /** 1: the leaf's lesson */
   teach: 1250,
-  /** 1: the moss hollows (near edge, Normal width): the step-off, a wider one, a real gap, the real gap under the second gust, a last
+  /** 1: the moss hollows (near edge, Normal width; the step-off 2,550 past the lesson: the lesson card holds Dot's next line until
+   *  about x 3040, and at 3100 "I've got you." came after the step-off on the lines trace): the step-off, a wider one, a real gap, the real gap under the second gust, a last
    *  wider one (4-85's 260 / 360 / 480 less 20: the kid landed 20 short of 480 four times running from a hollow's vine top) */
-  hollows: [{ at: 3100, w: 260 }, { at: 4920, w: 360 }, { at: 7810, w: 460 }, { at: 9420, w: 460 }, { at: 11020, w: 360 }] as const,
+  hollows: [{ at: 3800, w: 260 }, { at: 4920, w: 360 }, { at: 7810, w: 460 }, { at: 9420, w: 460 }, { at: 11020, w: 360 }] as const,
   /** 1: the feather: let go as he passes `let`, from over the step-off's near edge, `up` over his feet; it lands `land` past the far
    *  edge. Dot's line `got` before the edge */
-  feather: { let: 2900, up: 200, land: 90 }, got: 150,
+  feather: { let: 3600, up: 200, land: 90 }, got: 150,
   /** the panels: 'falls.feather' this far past where the feather lies (he beside it, never on it: 4-84's 130), 'falls.sovereign' further
    *  on, the fall behind it */
-  beside: 130, sovereign: 3960, fall2: [4120, 4440] as const,
+  beside: 130, sovereign: 4560, fall2: [4400, 4700] as const,
   /** 1: the low road's gusts (tailwinds, east): the first on flat moss (no gap), the second over hollow 4, the third on the run to the rock */
   gusts: [{ chime: 5950, lane: [5990, 7280] }, { chime: 8950, lane: [8990, 10270] }, { chime: 12050, lane: [12090, 13380] }] as const,
   /** 1: the rock where the low road ends (its top H0), the vine up its face */
@@ -116,7 +117,7 @@ export const X = {
   /** 2: the way back's doors, east to west (he comes from the east side; x0 the west edge): each over a hollow or a gust lane below */
   back: [
     { kind: 'fence', x0: 12630, w: 400 }, { kind: 'gust', x0: 10970, w: 420 }, { kind: 'plain', x0: 9470, w: 380 }, { kind: 'spray', x0: 7810, w: 400 },
-    { kind: 'plain', x0: 6420, w: 380 }, { kind: 'gust', x0: 4870, w: 420 }, { kind: 'plain', x0: 3150, w: 380 },
+    { kind: 'plain', x0: 6420, w: 380 }, { kind: 'gust', x0: 4870, w: 420 }, { kind: 'plain', x0: 3740, w: 380 },
   ] as readonly Door[],
   /** 4: the top's doors, west to east (he comes from the west side, x0), then the tailwind over the rock (its chime, its lane). The
    *  fourth's catch reaches on past the way-back spray door's column under it (a child overshot a 400 catch, fell into that spray and
