@@ -1,0 +1,6 @@
+w4Runtime.test.ts with the proposed test fix (uncommitted) at fdb709ba5
+# tests 16
+# pass 15
+# fail 0
+# todo 1
+EXIT
