@@ -1,5 +1,5 @@
 # ENG-ROUTE job 2 REPORT: the route takes only the ways the game allows (validate.test.ts 40-43 and two exposed faults)
-**STATE:** DONE except the 142-file run (section "Proof", last row). Branch t-eng-route2, from 0597afad6. Code head b87834be0 (route.ts,
+**STATE:** DONE. Two bot plants the block rule moves wait on the lead's ruling (Found). Branch t-eng-route2, from 0597afad6. Code head b87834be0 (route.ts,
 beats.ts and the tests unchanged since 6029d198b). The plan (PLAN.md) was ruled at 10:58 AM ET; job 2 started at 11:00 AM ET (budget 3 h,
 hard stop 4:00 PM). Nothing lands until 4-1 and 4-2 ship.
 **NEXT (landing, the lead):** merge onto the release base. Re-CHECK tierBots once there, and re-record only if it moves. Run the full set
@@ -50,7 +50,7 @@ once. The level jobs below go to the level line.
 | libstage 307 / 308 | 307 ok; 308 red on 3-1 seed 2 (3-1's list, a level job) | proof-libstage.txt |
 | the pins | seedlist.test `# tests 16 # pass 16 # fail 0` (planted on seed 12); finishProbe.test `# tests 7 # pass 7 # fail 0` | pins-*.txt |
 | the 18 seed lists on the head | PASS: 1-2..1-5, 1-8, 1-9, 2-1..2-7, 2-9. FAIL (moved; each PASSES on base): 1-6 (4), 1-7 (5), 3-1 (5). 1-1 passes after the drop | lists/ |
-| the 142 CI files that read the route, on b87834be0 | CIRESULT | head-ci-chunk*.txt |
+| the 142 CI files that read the route, on b87834be0 | ended 3:03 PM: `# tests 1184` over 3 chunks, 1180 pass, 3 fail. libstage 308 (3-1's list, a level job). padRide.test:90 and hopJudged.test:681: both PASS on base and with the block rule off (two-*.txt); the block rule moves them, see Found | head-ci-chunk*.txt |
 
 ## Found, not mine (for the lead)
 - **LEVEL JOBS: lists the fix moves.** Each PASSES on base 0597afad6 and sits at or near the minimum of 100, so each needs new seeds:
@@ -60,6 +60,7 @@ once. The level jobs below go to the level line.
 - **Why these lists move, traced and flown** (probeUnder-*.txt; 0 of 60-102 flights a setting land under the ledge): the old route
   read their rolls under the quiet line only by crediting drops through his own ledge (3-1 rolls 2 and 66379; 1-1 seed 33825's roll
   34137344).
+- **Two bot plants the block rule moves (RULING NEEDED):** padRide.test:90 (2-2 child Normal, its planted seeds 1, 4, 6, 15, 19, 20, 39: seed 4 now loses 5 lives with waitRise on or off) and hopJudged.test:681 (2-1 child Normal seed 20: the toy no longer meets its landing on a log). In both, without the rule the bots' route GLIDES through a 260 px log 55 px over the floor (2-2 seed 4 at x 5630-5890; 2-1 seed 20 at x 6434-6694; botroute-*.txt), the shape flown 0/124-133 a setting (probeBlock.txt, probeHump.txt). With it they hop onto the log and walk it. So the plants rested on a move the game does not allow; each should be re-found by property, as #5 and 212 were.
 - **A phantom "glide" remains:** a side move the check links but no jump confirms, on a stage where the leaf is not held (1-1 roll
   34137344 at x 1986). It is not proven impossible (a double jump may cover it), so it was not changed: a flight would settle it.
 - **humpClear's known gap:** humps 120 px high and 130-183 px across still read as clearable (no flight got over them).
