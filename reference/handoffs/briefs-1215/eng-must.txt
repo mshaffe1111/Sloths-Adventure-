@@ -1,0 +1,31 @@
+ENG-MUST: A MUST LINE IS NEVER HELD BACK. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+Read reference/RULES.md, reference/cards/engine.md and this brief. Nothing else unless named here.
+
+THE FAULT (found by DIRECT-43 12-15 on 4-3, REPORTED; carried as Next 4 in reference/STATUS.md): a must line, the locked exit's,
+waits behind an untapped wayside card. On 4-3 Dot's molting card (wayside.ts, World 4 stage 3, at 'near', about x 13,400) comes up as
+a tap card; while it is up untapped, the great bud's line at the shrine door ("A Heartbloom! And it's sitting right on the shrine
+door.", level43.ts:51, laid as the exit bud's `say` at level43.ts:204) does not come until the card is tapped. The engine's own rule
+says otherwise: dotGuide.ts:175 "a must line is never held back by any of these", isUrgent dotGuide.ts:142. DIRECT-43's stills:
+reference/qa-reports/DIRECT-43/stills/4-3-normal-near-line-03-near-say-*.jpg and -05-great-say-*.jpg (on t-direct-43).
+Related, NOT this job unless it is the same cause: a card stays up ~3x its read time untapped and lessons wait behind it (3-9's bat
+card ~10 s). If it is the same cause, say so at checkpoint (a) and the lead rules.
+
+GOAL: on every stage, a must line (the locked exit's, a rule change) comes at once over any line that is up, a wayside or story tap
+card included, on Tips, Help and Quiet, upright and sideways; the card it cut in over comes back after, or is counted as heard by the
+rule that already exists for a line cut in over (dotGuide.ts:505). Find first WHY this one waits: is the exit bud's `say` classed
+must at all (classifyLine dotGuide.ts:881 reads only words like "Sealed:"), or does the tap card hold every line, must included? Fix it
+at that cause, once, for every level and every piece that says the locked exit's line (patience spots, the shut door, the goal).
+A CHECK IN CODE: a test RED on the base, GREEN on your head (a must line due while a wayside tap card is up and untapped comes within
+its urgent time), plus a plant that brings the hold back and turns it red. 4-3's own line is the real-page proof.
+
+BASE 5008aae6453e9d44f63b6c3920771a517f111a15 (ENG-43A's toys head, accepted; DIRECT-43 merges it, so your fix merges onto 4-3 clean).
+BRANCH t-eng-must (checked free 12-15). Push every commit with [skip ci].
+THE BAR: tsc 0; the whole test file of everything you change (dotGuide.test.ts, dotCalm.test.ts at least); ONE touched run on the
+code head (tools/team/touched.ts's list, first line `# touched <hash> base 5008aae64...`, ending `# fail 0`); lock 102/102 (a line's
+timing moves no stage); stills on the real page of 4-3 Normal at the shrine door with the molting card left untapped, base and head,
+844x390 and 390x844, LOOKED AT by you. The page bot keeps the real matchMedia (ENG-CARD's finding: tools/inspect/firsttimer.ts:360-363
+forces matchMedia; force only pointer:coarse in your harness if ENG-CARD's fix is not on your base).
+Acceptance: `npx tsx tools/team/accept.ts t-eng-must <hash> --kind engine --lane ENG-MUST --base 5008aae64`.
+BUDGET 1 h 30 (hard stop 3 h). CHECKPOINTS (message the lead each time, with counts lines): (a) the cause, file:line, before any fix;
+(b) the fix + the test red/green + plant; (c) touched + lock + stills, the head.
+NOT YOURS: any line's words; where a level lays a line; any stage; the release branches (never push there).
