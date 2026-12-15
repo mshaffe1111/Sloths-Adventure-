@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 3:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -77,11 +77,13 @@ Briefs: reference/handoffs/briefs-1215/.
   a hung deck keeps a clear rest (option A, 45394bc13, the lead's word); storm sky skips the world's strips (drawcheck PASS all ten).
   Checkpoint (e) on 45394bc13 running. Hard stop 5:40 PM.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf (engine): ENG-43A-art ACCEPTED (38e7b6f0d). ENG-43A-pad ACCEPTED (lead's accept.ts PASS f57c53649,
-  10 files 114/114, lock 102/102; looked: feet on the pad top, stalk under its middle). Ruled: the pad dims WITH its bud in shade (one
-  small draw-only commit, 20 min). Then the patience spot's silent `find` (engine piece for 4-3's note), to 5:30 PM.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' (briefs-1215/direct43.txt): plan now on
-  t-eng-43a-art bd2691aa0, GO with the base (4-2's freeze + ENG-43A's pad head). STORY IN A BOX: Meeca's note on the leaf + panel
-  'bloom.hurry' (P "Not in a hurry. I can do that." / D "Pokey, you were BORN for this.", the lead's words).
+  10 files 114/114, lock 102/102; looked: feet on the pad top, stalk under its middle). Order now: (1) the pad dims WITH its bud in shade
+  (draw-only, 20 min); (2) NEW: the mist row (PatienceRow area/view through layPatience, so a direct level lays the toy's one band, not a
+  puff per ledge; t-eng-43a-mistrow, 45 min); (3) the find's report (ac9fc3317, checks running). Hard stop 6:00 PM.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 'Not in a Hurry' laid at t-direct-43 8c1da565e (layDirect + level check clean
+  both settings, 33 petals; REPORTED); merging the pad f57c53649. Rulings 3:34 PM: mist laid with puffs until ENG-43A's mist row lands;
+  the POOL DROPPED (no World 4 rest-pool piece; a carried piece); room 7 = bud r7b the one answer (vine gone), a fall there must be
+  proven to cost a life or lead on (bots' rooms-7 rescues 0 + a still); the note find waits for the piece.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: 3-8's dark shrine at its exit; 4-3's open-bud re-paints; 4-4's paintings.
@@ -306,3 +308,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 3:24 PM 0.10.12 (4-1) PUBLISHED: main's Publish 49619867974 completed success 3:22 PM; gh-pages 62101dfdd 'Publish a8cc5b7', version.json build 1:50 PM (CHECKED on the branch; the live page itself is blocked by the proxy, NOT seen). Matt told with the link. REL-42 FROZEN 6341276d1 (= M1 + package.json + whatsNew.ts), Candidate run 49638616680. DIRECT-43's Q4 STOP: a patience spot's silent `find` is an engine piece -> ENG-43A after the pad.
 - 3:26 PM ENG-43A-PAD ACCEPTED by the lead's accept.ts (PASS f57c53649: 10 files 114/114, lock 102/102; LOOKED at 4-30 lifting + 4-31 shade). Ruled: the pad takes the bud's shade (one plant, one light). DIRECT-43 told to merge f57c53649 by hash. ENG-WIND scan: 285 new slots on 7 stages at SLOT.level 12 (4-1 86, 4-6 38, 6-8 64, 8-3 52, 5-M 36, 3-1 5, 1-1 4; REPORTED); already ruled (c).
 - 3:29 PM ENG-43A-find code ac9fc3317 (t-eng-43a-find; REPORTED patienceFind.test 4/4; touched/lock/plants running, report ~4:30 PM). Ruled: w4_note's home is already 4-3 on the release line (6341276d1 finds.ts:48 note: 3), no finds.ts change in the piece; re-run its tests over that finds.ts; no say==note-text rule. DIRECT-43 sent the contract (planning only) and told the new hint turns directLevel42.test.ts:239 red: move that pin into 4-3's test with the new words.
+- 3:31 PM DIRECT-43 laid 4-3 (8c1da565e, REPORTED) and named three kit gaps: the mist band (-> ENG-43A's mist row; the lead LOOKED at the 4-32 toy: one band), the rest pool (DROPPED from 4-3, carried piece), the note find (in hand). Room 7's way back by vine removed (bots stranded at the broken crumble); proof of no dead end after a fall asked.
