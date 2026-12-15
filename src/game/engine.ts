@@ -154,7 +154,7 @@ import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
 import { drawTraps, warmTrapArt } from './castArt.ts';
-import { KitPlay, type KitHost } from './puzzlePlay.ts';
+import { KitPlay, type KitHost, type WantThing } from './puzzlePlay.ts';
 import { drawKitDecor } from './puzzleArt.ts';
 import { drawDress } from './dressArt.ts';
 import { drawInvDress } from './art/invDress.ts';
@@ -272,7 +272,8 @@ import { drawFollowers, drawHerons } from './followArt.ts';
 import { ledBox, newLed, setBackLed, stepLed, type Led, type LeadRow } from './lead.ts';
 import { drawCrack, drawSalamander, CRACK } from './salamanderArt.ts';
 import { W2_FRAMES } from './w2PropsData.ts';
-import { drawEdgeMarks, edgeMarks, safeInsets, stillMarks, type EdgeMark, type MarkView } from './edgeMarker.ts';
+import { drawEdgeMarks, drawThingMark, edgeMarks, safeInsets, stillMarks, thingMark, type EdgeMark, type MarkView, type ThingMark } from './edgeMarker.ts';
+import { cardTrail } from './dotCardHit.ts';
 import { lineFaces, type Face } from './followFaces.ts';
 import { aimBreaths, noteArrivals, type BreathWatch } from './breathAim.ts';
 import type { PodCost } from './podfall.ts';
@@ -7969,6 +7970,48 @@ export class GameEngine {
     drawEdgeMarks(ctx, img, W2_FRAMES, this.marks, n, this.gameTime, stillMarks());
     ctx.restore();
   }
+  /** the want's things the kit lists (puzzlePlay.ts wantThings) and the one marker each, reused (ENG-CAM39 job 16) */
+  private readonly thingBuf: WantThing[] = [];
+  private readonly thingMk: ThingMark = { side: 1, x: 0, y: 0 };
+  /** (Dot's card, read from the boxes it is drawn in: dotCardHit.ts; the marker keeps off it) */
+  private readonly onCard = (x: number, y: number): boolean => cardTrail.hit(x, y, performance.now());
+  /** (the marker's face: the thing's own picture, the kit's; one bound function, nothing made per frame) */
+  private thingVariant: WantThing['variant'] = 'pup';
+  private readonly thingFace = (c: CanvasRenderingContext2D, x: number, y: number, r: number): void => { this.kit?.drawThingIcon(c, this.thingVariant, x, y, r); };
+  /**
+   * the want's thing's edge marker (edgeMarker.ts thingMark): while a want waits for its thing, he is in its room and the thing is off his
+   * screen, an amber marker at the edge on its side carrying its picture. Any stage with a `gives` row (never a stage id)
+   */
+  private drawThingMarks(ctx: CanvasRenderingContext2D, dpr: number): void {
+    const kit = this.kit;
+    if (!kit) return;
+    const n = kit.wantThings(this.thingBuf);
+    if (!n) return;
+    const v = this.fillMarkView();
+    const him = this.player.x + this.player.width / 2;
+    for (let i = 0; i < n; i++) {
+      const th = this.thingBuf[i];
+      if (!thingMark(th, him, v, this.thingMk, this.onCard)) continue;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.thingVariant = th.variant;
+      drawThingMark(ctx, this.thingMk, this.gameTime, stillMarks(), this.thingFace);
+      ctx.restore();
+    }
+  }
+  /** the marker view (the camera, the zoom, the screen and its insets) filled for this frame */
+  private fillMarkView(): MarkView {
+    const v = this.markView;
+    v.camX = this.camera.x;
+    v.camY = this.camera.y;
+    v.vw = this.camera.viewportWidth;
+    v.vh = this.camera.viewportHeight;
+    v.zoom = this.zoom;
+    v.w = this.viewCssW || v.vw * v.zoom;
+    v.h = this.viewCssH || v.vh * v.zoom;
+    v.ins = safeInsets(v.w, v.h);
+    return v;
+  }
   /** spookMarks without the returned object (the draw's own call: nothing allocated) */
   private countMarks(): number {
     if (!this.follow) return 0;
@@ -9197,6 +9240,8 @@ export class GameEngine {
     }
     // (a little one spooked back off the screen: its edge marker, under the iris)
     if (this.follow) this.drawSpookMarks(ctx, dpr);
+    // (a want's thing off his screen while he is in its room: its edge marker, ENG-CAM39 job 16)
+    if (this.kit) this.drawThingMarks(ctx, dpr);
     // (the hunted ground on the screen: the hush's cool and vignette, and the last lantern's warm glow on its edge when it is off the view)
     if (this.currentStage.hush) this.drawHushScreen(ctx);
     this.drawIris(ctx);
