@@ -1,0 +1,2 @@
+# ENG-44A lock, code head 14e4f2638 vs the base ae51d398c record (logs/lock-base-ae51d398c.json, recorded on ae51d398c: logs/lock-base.txt), lockall --layouts 16 --check, clean worktree, Tue Dec 15 13:21:46 EST 2026
+1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 
