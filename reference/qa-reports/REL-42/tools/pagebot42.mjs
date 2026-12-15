@@ -1,7 +1,7 @@
 // REL-42 COPY of REL-41's pagebot41.mjs (harness only, 12-15; the lead's ruling for freeze 3): EVERY Dot card is tapped as a player would,
 // once it has been on screen its read time (dotGuide.ts readMs: max(4 s, 1.5 s + 0.5 s a word), its words without the badge, "Dot",
 // "Skip tips" and the "I'll wait" line), by el.click() on the card in the page; and the first frame each new card shows is saved as
-// card-<n>-x<x>.png, so a line's x and its frame can be named. And the page's own matchMedia is put back after the bot's import (only
+// card-<n>-x<x>.png, so a line's x and its frame can be named (PB_NOTAP_STORY=1 leaves a story card untapped). And the page's own matchMedia is put back after the bot's import (only
 // pointer:coarse forced): firsttimer.ts:360-363 had made every other media query false on the page (the lead, 12-15). Nothing else changed.
 // REL-41 COPY of reference/qa-reports/DIRECT-36/trace/pagebot.mjs (harness only, 12-15): a fresh save opens World 4's story first (the
 // story player, StoryPlayer.tsx, before 4-1: "Act II, The Cost"), and DIRECT-36's player taps no story card, so it stood on the first card
@@ -128,17 +128,19 @@ while (Date.now() - t0 < 600 * 1000) {
   const st = await page.evaluate(() => {
     const e = window.__E, PB = window.__PB;
     const bub = [...document.querySelectorAll('.dg-bub')].map((q) => q.textContent.trim()).join(' | ');
-    if (!e) return { none: true, hooked: PB?.hooked, bub };
+    const story = !!document.querySelector('.dg-bub.story');
+    if (!e) return { none: true, hooked: PB?.hooked, bub, story };
     return { x: Math.round(e.player.x), y: Math.round(e.player.y), g: +(e.gameTime ?? 0).toFixed(1), hp: e.player.hp, livesLeft: e.lives, started: PB.started,
       frames: PB.frames, done: PB.done, err: PB.err, lost: PB.lives.length, hits: PB.hits.length, rescues: PB.rescues, why: PB.rescueWhy, livesAt: PB.lives, plats: PB.plats, bub,
-      exitX: e.currentStage?.exitTotemX };
+      exitX: e.currentStage?.exitTotemX, story };
   }).catch((err) => ({ err: String(err).slice(0, 120) }));
   if (st.bub && st.bub !== lastBub) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`); lastBub = st.bub; }
   { const words = (st.bub || '').replace(/^Dot/, '').replace(/^\+\d+/, '').replace(/Skip tips$/, '').replace(/Tap here when you've read it\. I'll wait!$/, '').trim();
     if (words && words !== cardText) { cardText = words; cardSince = Date.now(); cardN++; await page.screenshot({ path: `${out}/card-${String(cardN).padStart(2, '0')}-x${st.x ?? 'na'}.png` }).catch(() => {}); }
     else if (!words) cardText = '';
     const read = Math.max(4000, 1500 + 500 * words.split(/\s+/).filter(Boolean).length);
-    if (words && Date.now() - cardSince > read) { await page.evaluate(() => { const b = document.querySelector('.dg-bub'); if (b) b.click(); }).then(() => { taps++; cardTaps++; }).catch(() => {}); cardSince = Date.now(); } }
+    // (PB_NOTAP_STORY=1: a story card (.dg-bub.story, the wayside line) is left on screen untapped, as a player who lets it be: the lead 12-15)
+    if (words && Date.now() - cardSince > read && !(process.env.PB_NOTAP_STORY === '1' && st.story)) { await page.evaluate(() => { const b = document.querySelector('.dg-bub'); if (b) b.click(); }).then(() => { taps++; cardTaps++; }).catch(() => {}); cardSince = Date.now(); } }
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
   { const close = page.getByRole('button', { name: /^Close$/ });
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
