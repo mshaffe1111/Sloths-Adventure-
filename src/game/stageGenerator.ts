@@ -138,6 +138,8 @@ export interface GeneratedStage {
   horns?: number[];
   /** WINCHES on soldiers' lines (pieces/winchPiece.ts; laid from beat rows, direct/lay.ts Beat.winches): the horn, then the line jerks */
   winches?: import('./pieces/winchPiece.ts').Winch[];
+  /** HUNG PLATFORMS under soldiers' lines (pieces/hungPiece.ts draws the hangers; laid from beat rows, direct/lay.ts Beat.hung) */
+  hung?: Array<{ x0: number; x1: number; y: number; line: number }>;
   /** 4-1's PAINTED GORGE (gorgeArt.ts, pieces/gorgePiece.ts; laid from beat rows, direct/lay.ts Beat.face, Beat.lips, Beat.mist) */
   gorge?: import('./pieces/gorgePiece.ts').GorgeRow;
   /** World 4's painted falls, art only, and its spray columns (pieces/fallsPiece.ts; direct/lay.ts Beat.cascades, Beat.sprays): a spray is

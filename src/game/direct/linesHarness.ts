@@ -13,6 +13,8 @@
  *   4-73 BROKEN (P5): line A ends short (broken); the only way on is a long let-go with the gust behind (no hop makes it in the calm),
  *               onto line B, the far ledge. Easy: the gap is shorter and a catch line under it leads back to the near ledge. Read by
  *               brokenRow.test.ts and the bots.
+ *   4-74 HUNG   (P4): line A over the white with the soldiers' hung platform under it (a flag, a heart): Down drops him onto it, a jump
+ *               from it catches A again; then line B and the far ledge. Read by hungRow.test.ts and the bots.
  */
 import type { DirectLayout, Setting } from './lay.ts';
 import type { TempoSpec } from '../tempo.ts';
@@ -21,6 +23,7 @@ export const LINES_TOY = '4-70';
 export const HORN_LINE_TOY = '4-71';
 export const STORM_TOY = '4-72';
 export const BROKEN_TOY = '4-73';
+export const HUNG_TOY = '4-74';
 
 /** the lines toy: the near ledge's floor and end, the teach line, the three lines over the white, the far ledge (x, and their y) */
 export const LINES_ROW = {
@@ -149,6 +152,43 @@ export function brokenToyLayout(setting: Setting): DirectLayout {
       },
       {
         name: 'C the far ledge', x0: T.far, x1: T.width,
+        floors: [{ x0: T.far, x1: T.width, y: T.floor, style: 'moss_stone' }],
+      },
+    ],
+  };
+}
+
+/** the hung-platform toy: line A over the white with the deck hung under it (166 px under the line: he stands under it, and a plain jump
+ *  from the deck puts his hands on it), a flag and a heart on the deck, line B a tapped hop on, the far ledge */
+export const HUNG_ROW = {
+  width: 2900, height: 1100, floor: 700, spawn: 140, ledge: 900,
+  a: { x0: 780, x1: 1400, y: 554 },
+  deck: { x0: 1100, x1: 1340, y: 720 },
+  flag: 1180, heart: 1290,
+  b: { x0: 1500, x1: 2200, y: 554 },
+  far: 2120, exit: 2700, mistTop: 820,
+} as const;
+
+export function hungToyLayout(_setting: Setting): DirectLayout {
+  const T = HUNG_ROW;
+  return {
+    width: T.width, height: T.height, spawn: { x: T.spawn, floor: T.floor }, exit: { x: T.exit, floor: T.floor },
+    // (the toy plays on 4-1's config, a climb, where a further flag is a HIGHER one: the deck's flag is under the spawn's floor, so the
+    //  flags count in the order he meets them, as on a run)
+    flagsMet: true,
+    beats: [
+      {
+        name: 'A the ledge, line A and the hung platform', x0: 0, x1: T.a.x1,
+        floors: [{ x0: 0, x1: T.ledge, y: T.floor, style: 'moss_stone' }],
+        lines: [{ ...T.a, foot: T.floor }],
+        hung: [{ ...T.deck, line: T.a.y }],
+        flags: [{ x: T.flag, floor: T.deck.y }],
+        hearts: [{ x: T.heart, floor: T.deck.y }],
+        mist: { x0: 0, x1: T.width, top: T.mistTop },
+      },
+      {
+        name: 'B line B and the far ledge', x0: T.a.x1, x1: T.width,
+        lines: [{ ...T.b, foot: T.floor }],
         floors: [{ x0: T.far, x1: T.width, y: T.floor, style: 'moss_stone' }],
       },
     ],
