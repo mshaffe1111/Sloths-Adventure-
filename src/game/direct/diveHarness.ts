@@ -29,10 +29,11 @@ export const DIVE_GREAT_TOY = '4-94';
 /** 4-90: the floor, her line (x, top, foot) and its width, the rock lip jutting into it (x0..x1, its top and depth), the wake beside it */
 export const LINE_ROW = {
   width: 3200, floor: 800, spawn: 160, flag: 2300, exit: 2900,
-  lineX: 1500, lineTop: 60, lineW: 140,
+  lineX: 1500, lineTop: 60, lineW: 160,
   lip0: 1380, lip1: 1480, lipUp: 126, lipThin: 30,
-  wake0: 1590, wake1: 1690, wakeTop: 520,
-  period: 7, tell: 1.6, dive: 0.9, wakeT: 2.2, offset: 2,
+  wake0: 1590, wake1: 1690, wakeTop: 680,
+  /** (a short cycle: whoever walks through her lane meets her told line, or her dive) */
+  period: 5.2, tell: 1.6, dive: 0.9, wakeT: 1.4, offset: 0.5,
 } as const;
 
 /** 4-91: the low path, the basin under her falls (with its vine), the high ledge; her line and the wake over the basin */
