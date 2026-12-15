@@ -10,9 +10,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FirstTimerRun, FT_EXPERT } from '../../tools/inspect/firsttimer.ts';
 import type { Platform } from './types.ts';
+import { newKnot, type DotKnot } from './w4Kit.ts';
 
 type Spot = { kind: string; x0: number; x1: number; y: number };
-type Knot = { x: number; y: number; x0: number; x1: number; ground: number };
+type Knot = DotKnot;
 type Room = { box: { x0: number; x1: number; y0: number; y1: number } };
 type Bot = {
   sim: { platforms: Platform[]; p: { x: number; y: number; grounded: boolean }; stand(x: number, y: number): void; frame(p?: object): void;
@@ -112,4 +113,35 @@ test("a stop on a floor 200 px and more under a puzzle room's box is not \"at th
   const d = b.describe(1);
   assert.equal(d.puzzle, false, `his stop there reads "${d.what}"`);
   assert.ok(!/pinwheel|puzzle/.test(d.what), `and names no puzzle: "${d.what}"`);
+});
+
+// Dot's knots the same way (ENG-WIND job 6, the lead 12-15): a knot is read where he stands to ask for it (its ground), not by x alone.
+// Read by x alone, a knot at another height came first and hid a still spot under it, and named his stop "Dot's knot" (a stop at a
+// puzzle is not reported). The knot here is set 3000 px over a mist column's own ledge on 4-6 seed 1, its spot the column's span.
+const knotOver = (b: Bot, s: Spot, up: number) => {
+  const w4 = b.sim.e.proto!.w4!;
+  (w4.knots ??= []).push({ x: (s.x0 + s.x1) / 2, y: s.y - up - 200, x0: s.x0, x1: s.x1, ground: s.y - up, releases: { kind: 'vine', id: -1 } });
+  // (and its state in the stage's running World 4 play, which made one per knot as it was built: w4Play.ts)
+  (b.sim.e as unknown as { w4: { knots: unknown[] } }).w4.knots.push(newKnot());
+};
+test("a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands", () => {
+  const b = botOn('4-6', 1);
+  const s = mists(b).find((m) => onSpot(b, m));
+  assert.ok(s, 'a mist column with its own ledge');
+  knotOver(b, s, 3000);
+  standAt(b, onSpot(b, s)!);
+  b.learned.add('still');
+  b.pad();
+  assert.ok(b.stillSpot, 'on the mist ledge, under a knot 3000 px up, he stands for the mist');
+});
+test('a stop on a ledge 3000 px under a knot is not "at Dot\'s knot"', () => {
+  const b = botOn('4-6', 1);
+  const s = mists(b).find((m) => onSpot(b, m));
+  assert.ok(s, 'a mist column with its own ledge');
+  knotOver(b, s, 3000);
+  // (on the column's own ledge: the mist may name the stop, the knot 3000 px up may not)
+  const at = onSpot(b, s)!;
+  standAt(b, at);
+  const d = b.describe(1);
+  assert.ok(!/knot/.test(d.what), `his stop there reads "${d.what}"`);
 });
