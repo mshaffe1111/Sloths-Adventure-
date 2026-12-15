@@ -71,3 +71,5 @@ EXIT 4-71 easy 0
 BUILT upright {"stage":"4-72","easy":true,"roots":3,"animals":0,"width":3400}
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-72-easy-chime-upright.jpg {"x":1280,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
 shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-72-easy-lineB-upright.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-72","easy":true,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills-art/4-72-easy-chime-sideways.jpg {"x":1280,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
