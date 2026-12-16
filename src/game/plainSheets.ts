@@ -9,6 +9,7 @@
  */
 import { HERO_CLIPS } from './heroClipsData.ts';
 import { heroClipsEnabled } from './heroClips.ts';
+import { diveArtUrls } from './diveArt.ts';
 
 // (no bundler under the test runner: no pickups there)
 let PICKUPS: string[] = [];
@@ -18,13 +19,16 @@ try {
   PICKUPS = [];
 }
 
-/** the addresses of the sheets these keys load as plain pictures ('hero-clips', 'pickups': stageManifest.ts ALWAYS) */
+/** the addresses of the sheets these keys load as plain pictures ('hero-clips', 'pickups': stageManifest.ts ALWAYS; 'dive-art': a stage
+ *  that lays dives) */
 export function plainUrls(keys: readonly string[]): string[] {
   const out: string[] = [];
   if (keys.includes('hero-clips') && heroClipsEnabled() && typeof document !== 'undefined') {
     for (const n of Object.keys(HERO_CLIPS)) out.push(new URL(`../assets/hero/clips/${n}.webp`, import.meta.url).href);
   }
   if (keys.includes('pickups')) out.push(...PICKUPS);
+  // (4-6's dive: her four frames, her lane, the wake and its crown, the tall fall: diveArt.ts, pieces/divePiece.ts)
+  if (keys.includes('dive-art') && typeof document !== 'undefined') out.push(...diveArtUrls());
   return out;
 }
 

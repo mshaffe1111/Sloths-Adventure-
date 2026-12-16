@@ -30,7 +30,10 @@ import {
 } from './direct/diveHarness.ts';
 import type { Pad } from './realPlay.ts';
 import { readFileSync } from 'node:fs';
-import { DIVE_ART } from './diveArt.ts';
+import { DIVE_ART, DIVE_INV, diveArtUrls, type DivePic } from './diveArt.ts';
+import { loadInventory } from './art/inventory.ts';
+import { builtStageKeys, type BuiltStage } from './stageManifest.ts';
+import { plainUrls } from './plainSheets.ts';
 
 /** each painting's file name (diveArt.ts) */
 const DIVE_FILES = { wakeTile: 'wake-tile', wakeCrown: 'wake-crown', laneTile: 'lane-tile', tallfall: 'tallfall', tuck: 'dive-tuck', plunge: 'dive-plunge', pullup: 'dive-pullup', flap: 'dive-flap' } as const;
@@ -382,6 +385,28 @@ test('her paintings (diveArt.ts): each file in the game at 2x its world size, ea
   }
   const src = readFileSync(new URL('./pieces/divePiece.ts', import.meta.url), 'utf8');
   assert.ok(!/sovereignSprite|SOVEREIGN_FRAMES|sovereignAtlas/.test(src), 'her stand-in frames are gone (new replaces old)');
+});
+
+test('her paintings are in the art inventory (inventory.ts): each row names the very file diveArt loads, at its size, in game', async () => {
+  const w4 = await loadInventory(4), cast = await loadInventory('cast');
+  for (const [k, id] of Object.entries(DIVE_INV) as Array<[DivePic, string]>) {
+    const r = w4.byId(id) ?? cast.byId(id);
+    assert.ok(r, `${id} is in the inventory`);
+    assert.equal(r!.file, `src/assets/w4-46/${DIVE_FILES[k]}.webp`, id);
+    assert.deepEqual([r!.w, r!.h], [DIVE_ART[k].w * 2, DIVE_ART[k].h * 2], `${id}: its pixels are 2x its world size`);
+    assert.equal(r!.status, 'in game', id);
+  }
+});
+
+test('a stage that lays dives loads her paintings before its first frame (stageReady: dive-art, plain pictures); one without, never', () => {
+  const st = layDirect(threadFixtureLevel(DIVE_WAKE_TOY), layOf(DIVE_WAKE_TOY)('normal'), 'normal');
+  const keys = builtStageKeys(st as unknown as BuiltStage);
+  assert.ok(keys.includes('dive-art'));
+  const urls = plainUrls(keys);
+  for (const u of diveArtUrls()) assert.ok(urls.includes(u), u);
+  assert.equal(diveArtUrls().length, 8);
+  const plain = builtStageKeys({ ...st, dives: undefined } as unknown as BuiltStage);
+  assert.ok(!plain.includes('dive-art'));
 });
 
 test('every dive toy lays on both settings and passes the stage check', () => {

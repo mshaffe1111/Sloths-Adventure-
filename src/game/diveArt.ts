@@ -22,6 +22,18 @@ const URL_OF = {
 
 export type DivePic = keyof typeof URL_OF;
 
+/** each picture's row in the art inventory (src/game/art/inventory.ts; CATALOG-MASTER.csv): diveArt.test reads each row and holds its
+ *  file, its size and its status to the picture loaded here. (A picture's address is the bundler's, from a name in code: the game never
+ *  loads the 1.8 MB cast inventory in play to find it) */
+export const DIVE_INV: Record<DivePic, string> = {
+  wakeTile: 'w4-46#wake-tile', wakeCrown: 'w4-46#wake-crown', laneTile: 'w4-46#lane-tile', tallfall: 'w4-46#tallfall',
+  tuck: 'w4-46#dive-tuck', plunge: 'w4-46#dive-plunge', pullup: 'w4-46#dive-pullup', flap: 'w4-46#dive-flap',
+};
+
+/** every picture's address in the build: a stage that lays dives loads and decodes them before its first frame (stageManifest.ts
+ *  'dive-art', plainSheets.ts), so none loads mid-play */
+export const diveArtUrls = (): string[] => Object.values(URL_OF);
+
 /** each picture's world size (px): half its pixels exactly (sizes.json "world", which rounds) */
 export const DIVE_ART: Record<DivePic, { w: number; h: number }> = {
   wakeTile: { w: 200, h: 400 },
