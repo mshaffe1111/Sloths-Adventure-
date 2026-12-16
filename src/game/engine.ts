@@ -1382,7 +1382,6 @@ export class GameEngine {
     this.frameWide = 1;
     this.camFrame = null;
     this.lookFrame = null;
-    this.lookPanWant = this.lookPanK = 0;
     this.mistAim = null;
     this.mistU = 0;
     this.skyLookPull = 0;
@@ -7451,11 +7450,8 @@ export class GameEngine {
   /** the want kit's boxes Dot's card keeps clear of (guideView: GuideView.wants), refilled in place */
   private readonly guideWants: Box[] = [];
   private frameWide = 1;
-  /** a mist band's run ahead to frame (w4Play.ts look `ahead`, set by updateCamera's look and read by frameWideStep the next frame), and
-   *  how much the view may leave him for it: wanted this frame, and eased (ENG-MIST) */
+  /** a mist band's run ahead and him, to frame (w4Play.ts look `ahead`; set by updateCamera's look, read by frameWideStep the next frame) */
   private lookFrame: Box | null = null;
-  private lookPanWant = 0;
-  private lookPanK = 0;
   /** a mist's look: where it last aimed the view, and how much it holds it now (eased out as it ends: MIST_LOOK.out) */
   private mistAim: { x: number; y: number } | null = null;
   private mistU = 0;
@@ -7560,31 +7556,30 @@ export class GameEngine {
     this.camera.targetY = eased.y - vh * feetAt;
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
     const look = this.w4?.look(p.x, p.y);
-    if (!look) { this.lookFrame = null; this.lookPanWant = 0; }
+    if (!look) this.lookFrame = null;
     let aim: { x: number; y: number; u: number } | null = null;
     if (look) {
       // (a knot, on a wide view: kept 110 px in from the left edge, clear of Dot's banner across the middle of the screen)
       let lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;
       let u = look.u;
-      // (a mist band over one stretch, 4-3: the run ahead, its next ledges, is FRAMED. With him where it fits, the view moved just enough
-      //  to hold both; where it does not, the view opens as wide as a readable Pokey allows (frameWide, lookFrame) and centres on the
-      //  ledges, leaving him, and MIST_LOOK.hold s after the mist is fully shown it eases back to him: w4Play.ts MIST_LOOK, ENG-MIST)
-      let pan = 0;
+      // (a mist band over one stretch, 4-3: the run ahead, its next ledges, is FRAMED, and he is never off the screen (the lead, 12-15: he
+      //  still has control while it is framed). With him where it fits, the view moved just enough to hold both; where it does not, the
+      //  view opens as wide as a readable Pokey allows (frameWide, lookFrame), him at its near edge and as much of the run ahead as fits;
+      //  MIST_LOOK.hold s after the mist is fully shown it eases back to the usual view: w4Play.ts MIST_LOOK, ENG-MIST)
       if (look.ahead) {
         const a = look.ahead, pad = GIANT_FRAME.padX;
         const x0 = Math.min(a.x0, p.x - HERO_KEEP), x1 = Math.max(a.x1, p.x + HERO_KEEP);
         const withHim = x1 - x0 + 2 * pad <= vw;
-        lx = withHim ? keepInView(lx, vw, x0, x1, pad) : (a.x0 + a.x1) / 2 - vw / 2;
+        if (withHim) lx = keepInView(lx, vw, x0, x1, pad);
+        else lx = a.x0 + a.x1 >= 2 * p.x ? p.x - HERO_KEEP - pad : p.x + HERO_KEEP + pad - vw;
         this.lookFrame = u > 0.5 ? { x0, x1, y0: a.y0, y1: Math.max(a.y1, p.y) } : null;
         if (!withHim) {
           const since = look.since ?? -1;
           const k = since < 0 ? 0 : Math.max(0, Math.min(1, (since - MIST_LOOK.hold) / MIST_LOOK.back));
           u *= 1 - k * k * (3 - 2 * k);
           if (k >= 1) this.lookFrame = null;
-          pan = u;
         }
       } else this.lookFrame = null;
-      this.lookPanWant = pan;
       aim = { x: lx, y: look.y - vh / 2, u };
       if (look.mist) this.mistAim = { x: lx, y: look.y - vh / 2 };
     }
@@ -7737,9 +7732,7 @@ export class GameEngine {
     const teaK = this.teaAimK();
     // (a puzzle room's pan to a far gate or to the far guards a bell calls goes there for a moment, leaving him: puzzlePlay.ts ring, ENG-CAM29)
     const kept = this.roomAim?.pan ? this.camera.x : keepHeroX(this.camera.x, p.x, vw);
-    // (a mist band's look at the ledges ahead leaves him too while it lasts; it hands back to keepHeroX as gently as the view comes back)
-    this.lookPanK = this.lookPanWant > this.lookPanK ? this.lookPanWant : Math.max(this.lookPanWant, this.lookPanK - dt * 1.5);
-    this.camera.x = kept + (this.camera.x - kept) * Math.max(teaK, this.lookPanK);
+    this.camera.x = kept + (this.camera.x - kept) * teaK;
     // (and on a widened swing the eased camera keeps ALL of his drawn pose in, behind him too: SWING_CAM.body, cameraFollow.ts)
     if (sv && this.swingWide > 1) {
       const hb = swingHeroBox(p.x, p.y, facing);
