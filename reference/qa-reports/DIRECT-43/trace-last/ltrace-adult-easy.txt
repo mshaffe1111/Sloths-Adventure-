@@ -1,0 +1,25 @@
+{"stage":"4-3","bot":"adult","setting":"easy","orient":"sideways","wall":139,"end":"shrine","g":125.8,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Easy NEW MEDALS Not a scratch! TIME 2:06 SCORE 6,200 BEST New! PETALS 32/33 FOES 0 HITS TAKEN 0 Meeca's trail: Behind "}
+  SAID 3s x798: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x936: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4s x1034: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 6.6s x1034: Dot+1Flick up to hop up or over.Skip tips
+  SAID 7.6s x1264: DotFlick up to hop up or over.Skip tips
+  SAID 10.7s x2111: Dot+1Flick up to hop up or over.Skip tips
+  SAID 12.3s x2544: DotA flag! Fall, and you start again here.
+  SAID 17.9s x3840: DotSlide your thumb down to climb down.
+  SAID 48.1s x7509: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 54.8s x8677: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 63.7s x10915: DotThe mist is coming back!
+  SAID 65.7s x11034: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo
+  SAID 88.6s x14638: Dot+1Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbl
+  SAID 91.2s x15356: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo
+  SAID 122.2s x20549: DotReach the shrine to finish the stage.
+  SAID 122.7s x20622: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 123.3s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
