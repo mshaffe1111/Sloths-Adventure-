@@ -39,6 +39,7 @@ test f4b21331e, bot model 2d383f4c4; every commit [skip ci]). Started 5:54 PM ET
 | plant 2: no Tips-once rule, no same-thing rule | `# pass 3 # fail 2`, EXIT 1 | logs/plant2-no-tips-once.txt, plant-wt-p2.diff |
 | plant 3: no soon/teach wait on the kit's tip | `# pass 4 # fail 1`, EXIT 1 (case 3) | logs/plant3-no-soon.txt, plant-wt-p3.diff |
 | touched (tools/team/touched.ts, 369 test files, concurrency 2) | `# tests 3022 # pass 3016 # fail 4 # todo 2`, EXIT 1. The 4 fails are all `tools/validate/validate.test.ts` route/beats tests, **inherited**: alone on base 5008aae64 `# tests 43 # pass 39 # fail 4` EXIT 1, the same 4 by name, and the same on the head | logs/touched-2d383f4c4.txt (first line `# touched 2d383f4c4... base 5008aae64...`; the EPIPE at its top is my `\| head -1` on the list print), logs/validate-base.txt, logs/validate-head.txt |
+| touched again in accept.ts's form (the lead, 7:25 PM: `# file` lines from b70dfd33d's `accept.ts --list touched 5008aae64`, 369 files, concurrency 3) | `# tests 3022 # pass 3016 # fail 4 # cancelled 0 # todo 2`, EXIT 1: the same 4 inherited validate.test.ts fails | logs/touched-accept-2d383f4c4.txt |
 | lock 102/102 | `lock: wrote 3264 builds of 102 stages` (base), `lock: 102/102 stages unchanged` (head) | logs/lock-base-5008aae64.txt, logs/lock-head-2d383f4c4.txt |
 
 Cases 1 and 4 are green on base only because cause 2 drops the kit's tip there. They guard the head.
