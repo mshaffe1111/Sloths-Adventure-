@@ -77,7 +77,7 @@ import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, rop
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
-import { MOSS, mossAt, mossJump, mossLand, mossPath, mossStep, type MossPath, type MossRide } from './mossSlide.ts';
+import { MOSS, MOSS_SETBACK_LINE, mossAt, mossJump, mossLand, mossPath, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
 import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
@@ -948,6 +948,9 @@ export class GameEngine {
   private mossThrowVy = 0;
   /** thrown off the moss this frame: not caught back on it before the air has moved him (mossFrame, the floors) */
   private mossThrown = false;
+  /** stopped in a valley of the moss this long (s): at MOSS.stuck he is set back to the last flag (mossSetBack); Dot's line said yet */
+  private mossStuck = 0;
+  private mossSetBackSaid = false;
   /** seconds a pod's knock keeps every climb out of his hands (he falls to the catch bough; landing ends it) */
   private knocked = 0;
   /** what the vine field asks of the engine (fieldPlay.ts FieldHost): made once, it reads the engine live */
@@ -1448,6 +1451,8 @@ export class GameEngine {
     this.mossRide = null;
     this.mossCarry = false;
     this.mossThrowVy = 0;
+    this.mossStuck = 0;
+    this.mossSetBackSaid = false;
     if (this.currentStage.dot) this.startDot(this.currentStage.dot);
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
@@ -8525,6 +8530,14 @@ export class GameEngine {
     // (coyote time as on any ground: a jump pressed a moment after a lip has thrown him still leaves as a jump)
     this.coyoteTimer = this.forgive.coyote + 0.001;
     if (o.kind === 'on') {
+      // (stopped in a valley, rising both ways: no way on; after MOSS.stuck he is set back to the last flag, nothing lost: ruling (A))
+      if (r.v === 0 && mossValley(this.mossPaths[r.run], r.s)) {
+        this.mossStuck += dt;
+        if (this.mossStuck >= MOSS.stuck) {
+          this.mossSetBack();
+          return;
+        }
+      } else this.mossStuck = 0;
       const at = mossAt(this.mossPaths[r.run], r.s);
       p.x = at.x;
       p.y = at.y;
@@ -8546,6 +8559,18 @@ export class GameEngine {
       this.mossThrowVy = Math.min(0, o.vy);
       this.mossThrown = true;
     } else p.vy = 0;
+  }
+
+  /** stuck in a valley of the moss: back to the last flag with nothing lost (a soft fall's set-back); Dot's warn line the first time */
+  private mossSetBack() {
+    this.mossRide = null;
+    this.mossStuck = 0;
+    this.player.sliding = undefined;
+    this.lanternSetBack(this.checkpoint.x, this.checkpoint.y);
+    if (!this.mossSetBackSaid) {
+      this.mossSetBackSaid = true;
+      this.guide(MOSS_SETBACK_LINE, TIP_SAY_S, WARN_LINE);
+    }
   }
 
   /** on the moss after the floors: he stands on it (grounded, both jumps back); `land` how far his feet fell this frame if he just landed */

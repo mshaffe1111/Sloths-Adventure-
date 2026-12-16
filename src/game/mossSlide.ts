@@ -30,6 +30,9 @@ export interface MossRun {
   lips?: readonly number[];
 }
 
+/** Dot's line the first time a valley sets him back (the lead's words, 12-15: a warn line) */
+export const MOSS_SETBACK_LINE = "Too slow! Let's ride it again.";
+
 export const MOSS = {
   /** the slide's pull along a slope (px/s² at a sheer face; times the slope's sine) */
   g: 1250,
@@ -56,6 +59,9 @@ export const MOSS = {
   step: 18,
   /** caught from the air: his feet may cross the surface by this much in a frame and still land on it (px) */
   catch: 40,
+  /** stopped in a VALLEY (at rest on level moss that rises both ways: no walk leads on) this long, he is set back to the last flag with
+   *  nothing lost, as Easy's soft falls do (the lead's ruling (A), 12-15: valleys and up-ramp lips stay legal, ruling (a) holds) */
+  stuck: 1.5,
   /** caught from the air only moving into the surface faster than this (px/s, across it) */
   into: 5,
   /** a hurt on the slide (the lead's ruling, 12-15): his speed times this, no knock-back */
@@ -265,7 +271,7 @@ export function mossLand(paths: readonly MossPath[], px0: number, fy0: number, p
     const before = px0 >= m.x0 && px0 <= m.x1 ? mossY(m, px0) : here.y;
     // (from the air only moving INTO the surface: a body thrown off it along its own line is not caught back on the spot)
     // (and by a margin: thrown at a crest he leaves along the surface's own line, and a rounding hair "into" it caught him back on
-    //  the same spot, thrown and caught every frame, frozen on 4-96's lip)
+    //  the same spot, thrown and caught every frame, frozen on the two-roads toy's lip)
     const into = vy * Math.cos(here.a) - vx * Math.sin(here.a) > MOSS.into;
     const crossed = fy >= here.y && (walking ? fy <= here.y + MOSS.step : into && fy0 <= before + 1 && fy <= here.y + MOSS.catch);
     if (!crossed || here.y >= bestY) continue;
@@ -280,10 +286,11 @@ export function mossLand(paths: readonly MossPath[], px0: number, fy0: number, p
 
 /**
  * What is wrong with a run, if anything (direct/lay.ts refuses a stage that lays one): its points must rise in x; no stretch steeper than
- * MOSS.steepest; a ground end must have a floor meeting it (`floorAt(x, y)`); and no closed BASIN: a low point between two rises that a
- * slide from rest at either high side cannot climb out of to a level rest or an end is a place he rocks in for ever (a soft-lock).
+ * MOSS.steepest; a ground end must have a floor meeting it (`floorAt(x, y)`); and no closed BASIN he could be trapped in: a valley he
+ * can stop in with no walk on is a way on only because the engine sets him back from it (MOSS.stuck; `setBack: false` is that rule
+ * taken away, the plant: then every such valley is a fault).
  */
-export function mossFaults(runs: readonly MossRun[], floorAt: (x: number, y: number) => boolean): string[] {
+export function mossFaults(runs: readonly MossRun[], floorAt: (x: number, y: number) => boolean, o: { setBack?: boolean } = {}): string[] {
   const out: string[] = [];
   runs.forEach((run, i) => {
     const P = run.pts;
@@ -299,7 +306,7 @@ export function mossFaults(runs: readonly MossRun[], floorAt: (x: number, y: num
       if (e === 'ground' && !floorAt(p.x, p.y)) out.push(`${name}: its ${end === 0 ? 'left' : 'right'} end is a ground end with no floor meeting it at (${p.x}, ${p.y})`);
     });
     for (const j of run.lips ?? []) if (!(j > 0 && j < P.length - 1)) out.push(`${name}: lip ${j} is not an inner joint`);
-    out.push(...basinFaults(mossPath(run), name));
+    out.push(...basinFaults(mossPath(run), name, o.setBack ?? true));
   });
   return out;
 }
@@ -310,7 +317,7 @@ export function mossFaults(runs: readonly MossRun[], floorAt: (x: number, y: num
  * A stop is fine where the level stretch runs to an end of the run or to a slope that falls away (the way on); so is leaving the run.
  * Flown with mossStep itself, so the check and the game agree.
  */
-function basinFaults(m: MossPath, name: string): string[] {
+function basinFaults(m: MossPath, name: string, setBack: boolean): string[] {
   const starts: number[] = [6, m.len - 6];
   for (let j = 1; j < m.y.length - 1; j++) if (m.y[j] <= m.y[j - 1] && m.y[j] < m.y[j + 1]) starts.push(j * MOSS.ds - 6, j * MOSS.ds + 6);
   for (const s0 of starts) {
@@ -325,17 +332,21 @@ function basinFaults(m: MossPath, name: string): string[] {
       }
       const x = Math.round(mossAt(m, r.s).x);
       if (end === 'rocks') return [`${name}: a slide from rest at ${Math.round(mossAt(m, s0).x)} rocks for ever${easy ? ' (Easy)' : ''}`];
-      if (end === 'rest' && !walksOn(m, r.s)) return [`${name}: a slide from rest at ${Math.round(mossAt(m, s0).x)} stops in a basin at x ${x}, rises both ways${easy ? ' (Easy)' : ''}`];
+      if (end === 'rest' && !walksOn(m, r.s) && !setBack) return [`${name}: a slide from rest at ${Math.round(mossAt(m, s0).x)} stops in a basin at x ${x}, rises both ways${easy ? ' (Easy)' : ''}`];
     }
   }
   return [];
 }
 
+/** stopped at s: is this a VALLEY (no walk on either way: the engine sets him back after MOSS.stuck) */
+export const mossValley = (m: MossPath, s: number): boolean => !walksOn(m, s);
+
 /** from a stop at s on level moss: does the level stretch run, either way, to an end of the run or to a slope falling away? */
 function walksOn(m: MossPath, s: number): boolean {
-  const j0 = Math.round(s / MOSS.ds);
+  // (from the rows either side of s, never the nearest: the stop lies between two rows, and the nearer one, a hair past level on a dip's
+  //  arc, read as a slope falling away, so 4-95's foot passed as a way on)
   for (const d of [1, -1]) {
-    let j = j0;
+    let j = d > 0 ? Math.ceil(s / MOSS.ds) : Math.floor(s / MOSS.ds);
     while (j > 0 && j < m.a.length - 1 && Math.abs(Math.sin(m.a[j])) < MOSS.flat) j += d;
     if (j <= 0 || j >= m.a.length - 1) return true;
     if (d * Math.sin(m.a[j]) > 0) return true;

@@ -1,7 +1,7 @@
 /**
  * TWO ROADS AT A LIP on one toy row (ENG-47A piece 2; 4-7 "Off the Edge" in World 4's mix: "jump at the lip for the high line (petals,
  * the find); no jump takes the low road, always safe, never a pit"; mossSlide.ts MossRun.lips, mossReach.ts lipFaults):
- * `window.__play('4-96')`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
+ * `window.__play('4-40')`, DEV only; in no world's list. A toy HARNESS (generalitycheck.ts exempts *Harness.ts): it names its id.
  *
  *   A 'the top'        a floor; its right end tips over into the moss
  *   B 'the lip'        one run: a long slope, a short flatter run-out to an inner LIP (the fork: a crest on the way down, so no valley
@@ -16,7 +16,7 @@
 import type { DirectLayout, Setting } from './lay.ts';
 import type { MossRun } from '../mossSlide.ts';
 
-export const ROADS_TOY = '4-96';
+export const ROADS_TOY = '4-40';
 
 export const ROADS_ROW = {
   width: 3800, height: 1600, spawn: 160,

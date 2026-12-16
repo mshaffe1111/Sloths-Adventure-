@@ -1,6 +1,6 @@
 /**
  * TWO ROADS AT A LIP (ENG-47A piece 2; mossSlide.ts MossRun.lips and the lip's sharp joint MOSS.lipR, mossReach.ts lipFaults, direct/
- * lay.ts Beat.moss), on its toy row (direct/roadsHarness.ts, 4-96) in the REAL engine on the game's InputEngine, both settings:
+ * lay.ts Beat.moss), on its toy row (direct/roadsHarness.ts, 4-40) in the REAL engine on the game's InputEngine, both settings:
  *   - nothing pressed: the lip throws him a little and he comes down on the same slope (the low road), never on the high ledge, and on
  *     to the floor; never a pit;
  *   - Jump pressed at the lip: he comes down on the high ledge (the high road) with its petals;

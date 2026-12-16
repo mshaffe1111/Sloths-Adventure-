@@ -21,7 +21,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOSS_ROW as T, MOSS_TOY, mossToyLayout, mossToyRun } from './direct/mossHarness.ts';
-import { MOSS, mossAt, mossFaults, mossJump, mossPath, mossStep, mossTop, type MossRide } from './mossSlide.ts';
+import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFaults, mossJump, mossPath, mossStep, mossTop, mossValley, type MossRide } from './mossSlide.ts';
 import { PHYS } from './physics.ts';
 import { MOSS_PIECE } from './pieces/mossPiece.ts';
 import { validateStage } from './levelCheck.ts';
@@ -208,17 +208,18 @@ test('the slide itself steps the same from the same start (pure), and he is neve
   assert.deepEqual(go(), go());
 });
 
-test('the builder\'s check: too steep, a basin, a ground end with no floor: none of them lays (planted)', () => {
+test('the builder\'s check: too steep, a ground end with no floor: neither lays; a basin is a fault only without the set-back (planted)', () => {
   const ok = mossToyLayout('normal');
   assert.doesNotThrow(() => lay('normal', ok));
   // (planted: the first slope made 40 degrees)
   const steep = mossToyLayout('normal');
   steep.beats[1].moss = [{ ...mossToyRun(), pts: [{ x: T.start, y: T.top }, { x: T.start + 300, y: T.top + 252 }, ...mossToyRun().pts.slice(1)] }];
   assert.throws(() => lay('normal', steep), /° steep, over 32°/);
-  // (planted: a U he rolls into and stops in, rises both ways)
+  // (a U he rolls into and stops in, rising both ways, lays: the engine sets him back from it, ruling (A); the plant of the set-back
+  //  taken away is the valley test below)
   const basin = mossToyLayout('normal');
   basin.beats[1].moss = [{ pts: [{ x: T.start, y: T.top }, { x: T.start + 500, y: T.top + 260 }, { x: T.start + 700, y: T.top + 260 }, { x: T.start + 1100, y: T.top + 40 }], ends: ['ground', 'lip'] }];
-  assert.throws(() => lay('normal', basin), /stops in a basin/);
+  assert.match(mossFaults(basin.beats[1].moss, () => true, { setBack: false }).join(), /stops in a basin/);
   // (planted: a ground end with nothing meeting it)
   assert.match(mossFaults([{ pts: [{ x: 0, y: 0 }, { x: 300, y: 100 }], ends: ['ground', 'lip'] }], () => false).join(), /ground end with no floor/);
 });
@@ -271,3 +272,50 @@ test('a jump off the moss never takes his speed across: up an up-ramp (a lip) it
     assert.ok(j.vy < v * Math.sin(a) - PHYS.jumpV * 0.9, 'no jump up');
   }
 });
+
+test('a valley is legal only because the engine sets him back from it: with the set-back taken away the check finds the trap (planted)', () => {
+  // (4-95's foot before its up-ramp lip is a valley: a slide from rest on the ramp stops there, rising both ways)
+  assert.deepEqual(mossFaults([mossToyRun()], () => true), []);
+  assert.match(mossFaults([mossToyRun()], () => true, { setBack: false }).join(), /stops in a basin/);
+  const m = mossPath(mossToyRun());
+  const r: MossRide = { run: 0, s: m.len - 6, v: 0 };
+  for (let t = 0; t < 3600 && !(r.v === 0 && t > 3); t++) mossStep([m], r, { dir: 0, easy: false }, 1 / 30);
+  assert.ok(mossValley(m, r.s), `stopped at x ${mossAt(m, r.s).x.toFixed(0)}, not in the valley`);
+});
+
+for (const s of SETTINGS) {
+  test(`${s}: stopped in a valley he is set back to the flag after MOSS.stuck, nothing lost; Dot says so the first time only`, () => {
+    const got = play(s, (r, e) => {
+      const eng = e as unknown as Eng & { checkpoint: { x: number; y: number }; lives: number };
+      const lives0 = eng.lives, hp0 = r.p.hp, said0 = r.said.length;
+      const backs: Array<{ stuck: number; back: number }> = [];
+      let on = false, cut = false, stuck = -1;
+      for (let i = 0; i < 30 * 60 && backs.length < 2; i++) {
+        const ride = e.mossRide;
+        // (Right to step off the top and to walk on from the rest pool; nothing on the slopes)
+        const walk = !on || (!!ride && ride.v === 0 && r.p.x > T.rest0 - 50 && r.p.x < T.rest1 + 20);
+        r.frame(walk ? { right: true } : {});
+        on ||= !!e.mossRide;
+        // (planted: on the up-ramp to the lip his slide cut to a crawl, as a hit there would: he cannot clear it, and rolls back down)
+        if (!cut && e.mossRide && r.p.x > T.foot.x + 40) { e.mossRide.v = 120; cut = true; }
+        if (cut && e.mossRide && e.mossRide.v === 0 && stuck < 0) stuck = i;
+        if (cut && !e.mossRide && r.p.grounded && Math.abs(r.p.x - eng.checkpoint.x) < 2 && Math.abs(r.p.y - eng.checkpoint.y) < 2) {
+          backs.push({ stuck, back: i });
+          cut = false;
+          on = false;
+          stuck = -1;
+        }
+      }
+      return { backs, lives: eng.lives - lives0, hp: r.p.hp - hp0, said: r.said.slice(said0).map((q) => q.text) };
+    });
+    assert.equal(got.backs.length, 2, `set back ${got.backs.length} times`);
+    for (const b of got.backs) {
+      assert.ok(b.stuck > 0, 'never stopped in the valley');
+      const waited = (b.back - b.stuck) / 30;
+      assert.ok(waited >= MOSS.stuck - 0.07 && waited <= MOSS.stuck + 0.2, `set back ${waited.toFixed(2)} s after he stopped`);
+    }
+    assert.equal(got.lives, 0, 'a life lost');
+    assert.equal(got.hp, 0, 'a heart lost');
+    assert.equal(got.said.filter((t) => t === MOSS_SETBACK_LINE).length, 1, `Dot's line: ${JSON.stringify(got.said)}`);
+  });
+}

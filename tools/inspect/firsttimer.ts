@@ -69,7 +69,7 @@ import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { PATIENCE, spotY, type PatienceSpot, type PatienceState } from '../../src/game/patience.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
-import { MOSS, mossAt, mossJump, mossStep, type MossPath, type MossRide } from '../../src/game/mossSlide.ts';
+import { MOSS, mossAt, mossJump, mossS, mossStep, type MossPath, type MossRide } from '../../src/game/mossSlide.ts';
 import { mossFlight } from '../../src/game/mossReach.ts';
 import { CRADLE, KIT, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
@@ -3974,7 +3974,7 @@ export class FirstTimerRun {
     const side = (d: -1 | 0 | 1): Pad => (d > 0 ? { right: true } : d < 0 ? { left: true } : {});
     this.takeIn();
     // THE MOSS SLIDE (ENG-47A; mossSlide.ts): on a moss run the slide is the ground's; thrown off a lip over a gap, the leaf (rideMoss)
-    const rm = this.rideMoss(fdir);
+    const rm = this.rideMoss(fdir) ?? this.dropToMoss(tgt, fdir);
     if (rm) return rm;
     this.hiding = false;
     this.fetching = false;
@@ -8095,7 +8095,11 @@ export class FirstTimerRun {
     const here = mossAt(paths[r.run], r.s);
     // (the next step on a copy: does it throw him?)
     const next = mossStep(paths, { ...r }, { dir: 0, easy: !!e.easy }, DT);
-    if (next.kind === 'air' && this.highRoad(paths, r, !!e.easy)) {
+    // (the high road: a lip a few steps ahead, and a jump from here comes down on the ledge: pressed on the run-up, where the jump is
+    //  still a full one; from the crest's own arc it falls short)
+    let soon = false;
+    { const c = { ...r }; for (let k = 0; k < 4 && !soon; k++) soon = mossStep(paths, c, { dir: 0, easy: !!e.easy }, DT).kind === 'air'; }
+    if (soon && this.highRoad(paths, r, !!e.easy)) {
       this.mossLeaf = true;
       this.lastPress = this.t;
       return { press: true, jump: true };
@@ -8112,6 +8116,28 @@ export class FirstTimerRun {
     }
     if (Math.abs(Math.sin(here.a)) < MOSS.flat && Math.abs(r.v) < PHYS.maxRun) return fdir > 0 ? { right: true } : { left: true };
     return {};
+  }
+
+  /**
+   * OFF A LEDGE ONTO THE MOSS (ENG-47A piece 2: the high road's ledge drops back onto the slide): standing on a ledge with the way on
+   * under it, he walks off the end that has a moss run under it nearer the way on, as a player does onto ground he can see. (The moss is
+   * no platform, so the bot's own drop rules saw an open drop there and hopped at its end; and the way on's point, on the route's line
+   * through the slope's rock under the ledge, turned him to and fro over it till he was rescued: 4-40's child, middle and expert bots.)
+   */
+  private dropToMoss(tgt: Pt | null, _fdir: -1 | 1): Pad | null {
+    const e = this.e as unknown as { mossRide?: unknown; mossPaths?: MossPath[] };
+    const p = this.sim.p, paths = e.mossPaths;
+    if (!paths?.length || e.mossRide || !p.grounded || !tgt || tgt.y < p.y + 60) return null;
+    const q = this.sim.platforms.find((r) => r.id === this.e.standingOnId);
+    if (!q) return null;
+    const ends = ([1, -1] as const).filter((d) => {
+      const past = (d > 0 ? q.x + q.width : q.x) + d * 30;
+      return paths.some((m) => past >= m.x0 && past <= m.x1 && mossAt(m, mossS(m, past)).y > q.y + 20);
+    });
+    if (!ends.length) return null;
+    const near = (d: 1 | -1) => Math.abs((d > 0 ? q.x + q.width : q.x) - tgt.x);
+    const d = ends.reduce((a, b) => (near(b) < near(a) ? b : a));
+    return d > 0 ? { right: true } : { left: true };
   }
 
   /** a jump off the moss here comes down on a ledge with a pickup still on it (rideMoss: the high road at a lip) */
