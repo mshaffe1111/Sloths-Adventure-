@@ -860,3 +860,94 @@ test("a put-back by the game is no landing: a jump that ends in a splash-back FA
     delete DIRECT_LEVELS[FRIENDS_TOY];
   }
 });
+
+// (ENG-44B, 4-4 on t-direct-44 db6baaa8f: respawned on the small soldiers' deck under L11 (x 10,210), the expert walked back along L11
+//  and off its start into the gust gap, five lives and a rescue (DIRECT-44's castBots, expert Normal 8). A hung deck over the white has no
+//  route point of its own: Progress.relocate took only points off a rope and put him at the works' ledge, 8,800 px back, and target sent
+//  him to the line's start. The bar, on the hung toy (4-74: line A over the deck, line B on, the far ledge), every tier, both settings,
+//  a REAL respawn (the engine's loseLife) at the deck's flag once he hangs on line B: he jumps up to line A from about where he stands
+//  (never back along the deck toward the line's start), never leaves the deck any other way, loses no other life, and reaches the shrine with no rescue)
+test('respawned on a soldiers\' hung deck under its line, he jumps up to the line and goes on: never off the deck\'s end (ENG-44B, 4-4 L11)', async () => {
+  const ft = await import('./firsttimer.ts');
+  const { CAST_BOTS } = await import('./castBots.ts');
+  const { withFixtureConfig } = await import('../../src/game/realPlay.ts');
+  const { DIRECT_LEVELS } = await import('../../src/game/direct/registry.ts');
+  const { threadFixtureLevel } = await import('../../src/game/threadFixtureStage.ts');
+  const { HUNG_ROW: T, HUNG_TOY, hungToyLayout } = await import('../../src/game/direct/linesHarness.ts');
+  // (two layouts: the toy itself, and the toy with line A run out long, as 4-4's L11 is: its deck 1,400 px from the ledge behind and further
+  //  from the one ahead, no ledge within a relocate's reach (LEVEL_REACH 600). On the toy the ledge 200 px behind the deck hid the relocate:
+  //  the nearest point off a rope was close, and the run went on)
+  const LONG = { a1: 2600, deck: 1200, b0: 2700, b1: 4700, far: 4620, exit: 5200, width: 5400 } as const;
+  const long = (s: 'normal' | 'easy') => {
+    const L = hungToyLayout(s);
+    const [A, B] = L.beats;
+    return { ...L, width: LONG.width, exit: { ...L.exit, x: LONG.exit }, beats: [
+      { ...A, x1: LONG.a1, lines: [{ ...A.lines![0], x1: LONG.a1 }], hung: [{ ...A.hung![0], x0: T.deck.x0 + LONG.deck, x1: T.deck.x1 + LONG.deck }],
+        flags: [{ ...A.flags![0], x: T.flag + LONG.deck }], hearts: [{ ...A.hearts![0], x: T.heart + LONG.deck }], mist: { ...A.mist!, x1: LONG.width } },
+      { ...B, x0: LONG.a1, x1: LONG.width, lines: [{ ...B.lines![0], x0: LONG.b0, x1: LONG.b1 }], floors: [{ ...B.floors![0], x0: LONG.far, x1: LONG.width }] },
+    ] } as typeof L;
+  };
+  const LAYS = [{ name: 'toy', lay: hungToyLayout, shift: 0, b0: T.b.x0 }, { name: 'long line A', lay: long, shift: LONG.deck, b0: LONG.b0 }];
+  type Eng = { checkpoint: { x: number; y: number }; loseLife: (r: 'water') => void; lives: number; ropes: Array<{ id: number; x0: number; y: number }>; ropeId: number };
+  type Sim = { e: Eng; p: { x: number; y: number; vy: number; hanging?: boolean; grounded: boolean } };
+  const bad: string[] = [];
+  let runs = 0;
+  try {
+    for (const { name, lay, shift, b0 } of LAYS) {
+    DIRECT_LEVELS[HUNG_TOY] = { id: HUNG_TOY, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+    const flag = T.flag + shift, deck = { x0: T.deck.x0 + shift, x1: T.deck.x1 + shift };
+    withFixtureConfig(threadFixtureLevel(HUNG_TOY), () => {
+      for (const bot of Object.keys(CAST_BOTS)) for (const setting of ['normal', 'easy'] as const) {
+        const who = CAST_BOTS[bot]?.[setting];
+        if (!who) continue;
+        for (const seed of [1, 2]) {
+          let killed = false, back = false, livesAt = 0, left: string | null = null, caught = false, again = false, minX = Infinity, onB = false, died = false;
+          const run = ft.firstTimer(HUNG_TOY, seed, who, {
+            cap: 160,
+            onFrame: (sim) => {
+              const s = sim as unknown as Sim, e = s.e, p = s.p;
+              const a = e.ropes.find((r) => r.x0 === T.a.x0 && r.y === T.a.y)!;
+              // (a real death: his flag the deck's, he drops off line B into the mist, and on the next frame, falling, the engine takes the
+              //  life (loseLife, the respawn at the flag: on Easy a fall is a soft one, back to the ledge he stood on, so the life is taken
+              //  here); never while he hangs, where the bot's next hop would carry through the respawn)
+              if (!killed && p.hanging && p.x > b0 + 40) {
+                killed = true;
+                e.checkpoint = { x: flag, y: T.deck.y };
+                p.hanging = false;
+                e.ropeId = -1;
+                p.y = T.mistTop + 100;
+                p.vy = 300;
+                return;
+              }
+              if (!killed) return;
+              if (!died) { died = true; e.loseLife('water'); return; }
+              if (back && e.lives < livesAt) again = true;
+              if (!back && p.grounded && p.x >= deck.x0 && p.x <= deck.x1 && Math.abs(p.y - T.deck.y) < 2) { back = true; livesAt = e.lives; }
+              if (!back || onB || left) return;
+              // (from the set-down until he hangs on line B again: never back along the deck or line A, the way he came)
+              minX = Math.min(minX, p.x);
+              if (p.hanging && e.ropeId === a.id) caught = true;
+              if (p.hanging && p.x > b0 + 40 && e.ropeId !== a.id) onB = true;
+              if (!caught && !p.grounded && !p.hanging && p.y > T.deck.y + 40) left = `fell off the deck at x ${Math.round(p.x)}`;
+            },
+          });
+          const tag = `${name}: ${bot} ${setting} ${seed}`;
+          runs++;
+          if (!killed) { bad.push(`${tag}: the toy reads too little: he never hung on line B`); continue; }
+          if (!back) bad.push(`${tag}: never set down on the deck`);
+          if (left) bad.push(`${tag}: ${left}`);
+          if (!caught) bad.push(`${tag}: never caught line A again from the deck`);
+          // (the way on is forward along line A: he goes up from about where he stands, never back along the deck or the line for it)
+          if (back && minX < flag - 60) bad.push(`${tag}: went back to x ${Math.round(minX)} (the deck's flag ${flag}) before he was on line B again`);
+          if (again) bad.push(`${tag}: lost another life after the respawn`);
+          if (run.end !== 'shrine' || run.rescues) bad.push(`${tag}: ended ${run.end}, ${run.rescues} rescues`);
+        }
+      }
+    });
+    }
+  } finally {
+    delete DIRECT_LEVELS[HUNG_TOY];
+  }
+  assert.ok(runs >= 36, `two layouts, every tier, both settings, two seeds: ${runs} runs`);
+  assert.deepEqual(bad, []);
+});

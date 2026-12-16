@@ -771,6 +771,12 @@ export const LEVEL_REACH = 600;
 export const UNDER_REACH = 175;
 /** a rewind's reach across from a climbing vine at his feet (Progress.relocate's `climb`): a field's vines stand 80 px apart, one step */
 export const CLIMB_ACROSS = 90;
+/** a soldiers' line's route points over him (Progress.overLine): rope points lie at the ledges' height under their line (route.ts); a hung
+ *  deck stands 20 px under that (4-4: the deck's top 720, the ledges 700). Within this across and up or down, a point is over him */
+export const LINE_OVER = { x: 60, y: 40 } as const;
+/** he is within a jump of a soldiers' line over him: its rope this far over his feet at most (px; ROPE_RISE 146 from a ledge, 166 from
+ *  4-4's hung deck: a plain jump catches it from there, hungRow.test.ts) */
+export const LINE_JUMP = 190;
 export class Progress {
   cur = 0;
   hi = 0;
@@ -786,6 +792,9 @@ export class Progress {
    *  ground's outbound points lie beside its return points, and the nearer one pulled him back out to the stone: a middle bot hopped
    *  stone to pad and back for 20 s, 2-2 Easy seed 12, FIX-22). Kept through a respawn */
   private pinFloor = 0;
+  /** he stands under a soldiers' line, within a jump of it (the bot's lineOverhead, set each frame and before a relocate): the line's own
+   *  rope points are his way on from where he stands, a hung deck's (4-4, ENG-44B) */
+  overLine = false;
   constructor(readonly pts: Pt[]) {}
   /** the furthest point he may be followed to: up to the next pin he has not stood at */
   private cap(i: number): number {
@@ -868,6 +877,18 @@ export class Progress {
     //  those, the points under him. Ranked by distance alone, a leg 320 px UNDER the floor he stood on (y weighs 0.7) beat the way along
     //  that floor 325 px off: a pod's knock off 1-4's vine field left him standing over a leg he could not drop to, each rewind a 'fall',
     //  to a rescue (child N 8 and 14, BUILD-26k))
+    // (under a soldiers' line, within a jump of it (overLine): the line's points straight over him are his place, LINE_OVER. A hung deck
+    //  over the white has no point of its own; with rope points never his place, a respawn on 4-4's deck under L11 put him at the works'
+    //  ledge 8,800 px back, and he went back along the line and off its start into the gust gap, five lives: ENG-44B, expert Normal 8)
+    const over = (i: number) => this.overLine && !!this.pts[i].rope && Math.abs(this.pts[i].x - p.x) <= LINE_OVER.x && Math.abs(this.pts[i].y - p.y) <= LINE_OVER.y;
+    if (this.overLine && this.pts.some((_, i) => this.cap(i) === i && i >= this.pinFloor && over(i))) {
+      let oi = -1, od = Infinity;
+      for (let i = 0; i < this.pts.length; i++) if (this.cap(i) === i && i >= this.pinFloor && over(i) && this.d(i, p) < od) { od = this.d(i, p); oi = i; }
+      this.cur = oi;
+      this.hi = oi;
+      this.floor = 0;
+      return;
+    }
     const ok = (i: number) => this.cap(i) === i && i >= this.pinFloor && !this.pts[i].rope
       && (!level || (this.pts[i].y >= p.y - 80 && this.pts[i].y <= p.y + band && Math.abs(this.pts[i].x - p.x) <= LEVEL_REACH));
     // (`band`: a rewind by `under` takes only the points about his own height: with the plain 'his height or below' it took a point
@@ -916,7 +937,8 @@ export class Progress {
       if (this.pin < this.pins.length && i >= this.pins[this.pin]) return this.pts[this.pins[this.pin]];
       // (a rope's line is in the air: off it, he heads for where it starts, its ledge's end, until he stands there; from a step under it
       // the line's far points pulled him off the step away from the ledge: FIX-22, 2-2's dip)
-      if (q.rope && !p.hanging) {
+      // (under a soldiers' line, overLine: its points over him are the way on, up to it, never back along it to its start: ENG-44B)
+      if (q.rope && !p.hanging && !this.overLine) {
         let k = i;
         while (k > 0 && this.pts[k - 1].rope) k--;
         const at = this.pts[k];
@@ -2545,7 +2567,7 @@ export class FirstTimerRun {
       }
       this.prog.pins.sort((a, b) => a - b);
     }
-    this.prog.relocate(this.sim.p);
+    (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(this.sim.p);
     this.lastX = this.sim.p.x;
     this.lastY = this.sim.p.y;
   }
@@ -2567,7 +2589,7 @@ export class FirstTimerRun {
     this.airFrom = null;
     this.blockedT = 0;
     this.hideFrom = -1;
-    this.prog.relocate(this.sim.p);
+    (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(this.sim.p);
     this.closeStuck(false);
   }
 
@@ -4306,6 +4328,8 @@ export class FirstTimerRun {
     // on the ground
     // (the first moments of a stage: he holds the way on and takes nothing in yet)
     if (t < who.look) return side(dir || 1);
+    // (under a soldiers' line on a hung deck, the line his way on: he jumps up to it, lineUp)
+    { const up = this.lineUp(); if (up) return up; }
     // (a vine from a log, SKILLS.vineFromLog: riding a log under a liana ahead, he jumps for it when the jump catches it)
     if (SKILLS.vineFromLog && dir !== 0 && !this.jump && !this.pending) {
       const go = this.vineFromLog(p, dir, t);
@@ -5986,6 +6010,34 @@ export class FirstTimerRun {
    *     the leaf carrying him); short of the end he creeps on (null).
    * null: neither (the rope's own way, below).
    */
+  /** a soldiers' line straight over him, within a jump (LINE_JUMP), while he is on or just over a soldiers' HUNG DECK (Platform.art 'deck',
+   *  direct/lay.ts HungRow): the deck is ground with no route point of its own, the line its only way on. Not on a ledge under a line
+   *  (4-4's works' ledge under L1): there the route's own ledge points lead him to its end, as before (on every ledge, lineUp sent the
+   *  kid up early off the works and the whole run's timing moved: +10 s a run, castBots kid Easy). Null hanging, swinging, climbing */
+  private lineOverhead(): Rope | null {
+    const p = this.sim.p;
+    if (p.hanging || p.isVineSwinging || p.climbing) return null;
+    // (on it, or in the air over it up to the line: his jump up from it. Off it mid-jump, the route's point turned him back along the line)
+    const onDeck = this.sim.platforms.some((q) => q.art === 'deck' && p.x >= q.x && p.x <= q.x + q.width && p.y <= q.y + 4 && q.y - p.y <= LINE_JUMP);
+    if (!onDeck) return null;
+    const ropes = (this.e as unknown as { ropes?: Rope[] }).ropes ?? [];
+    return ropes.find((r) => r.look === 'line' && p.x >= r.x0 && p.x <= r.x1 && p.y - r.y > 0 && p.y - r.y <= LINE_JUMP) ?? null;
+  }
+  /** on ground under a soldiers' line whose points are his way on (Progress.overLine: put on a hung deck by a respawn, or come down onto
+   *  it): he jumps STRAIGHT up to the line, as a person under it does (the jump up overhead, climbJump, steered to his own x), never
+   *  walks off the deck's end to reach it (ENG-44B: 4-4's deck under L11). Straight up, the way he was going stays the way on: a jump
+   *  toward the route's point drifted past the line and down onto the deck again, and the next one, back, left him going back along
+   *  the line (hanging, the way on 50 px under him reads as 'below, close across': keep going the way he was) */
+  private lineUp(): Pad | null {
+    if (!this.prog.overLine || this.jump || this.pending || !this.sim.p.grounded) return null;
+    const ahead = this.prog.pts.slice(this.prog.cur, this.prog.cur + 6);
+    if (!ahead.some((q) => q.rope)) return null;
+    const p = this.sim.p;
+    this.climbJump = true;
+    this.climbToX = p.x;
+    return this.decide(0, this.mem.plan(p.x, p.y), false, {});
+  }
+
   private linePlan(fdir: -1 | 1): 'hold' | 'go' | null {
     const e = this.e as unknown as { ropes: Rope[]; ropeId: number; currentStage: { winches?: Winch[]; zones?: Zone[] }; gameTime: number };
     const p = this.sim.p;
@@ -8364,7 +8416,7 @@ export class FirstTimerRun {
     this.jump = null;
     this.airFrom = null;
     this.blockedT = 0;
-    this.prog.relocate(sim.p);
+    (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(sim.p);
     this.placed = true;
     // (a put-somewhere ends a puzzle room's wait still pending: a rescue 0.2 s after he dropped into a room's box set him at the shrine's
     //  ledge, and the stale wait put him back past the room 3 s later, 3,700 px down, then stranded him: 4-1 expert Normal seed 10,
@@ -8509,7 +8561,7 @@ export class FirstTimerRun {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;
-        this.prog.relocate(p, true, far ? Infinity : 80, far ? this.climbUpVine(p) : undefined);
+        (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(p, true, far ? Infinity : 80, far ? this.climbUpVine(p) : undefined);
         this.offRoute = 0;
         // (a rewind by `under` alone is never counted as a fall-back: a hop's top pulls his place back up onto the leg over him
         //  (Progress.step), and counted, three hops were 'fell back down from here 3 times' and a rescue (2-6 adult N 33 -> 23); counted
@@ -8655,7 +8707,7 @@ export class FirstTimerRun {
     //  wherever the run was made, and a harness that stands him after (pitClimb's shallow pit) has already found his place)
     if (step >= 100 && !this.placed && this.frames > 1) {
       const top = this.prog.best;
-      this.prog.relocate(p);
+      (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(p);
       this.climbBack = null;
       // (a put-back by the game spends the edge he drew for the lip he left and the late press armed for it: edgePlan's 'kept until he
       //  jumps or is put back'. A teaching river's splash-back (engine.ts river.safe, safeWater) moves him with no loseLife or softFall,
@@ -8709,6 +8761,7 @@ export class FirstTimerRun {
     const e = this.e;
     while (this.t < cap) {
       this.pressWant = undefined;
+      this.prog.overLine = !!this.lineOverhead();
       const pad = this.pad();
       this.sim.frame(pad);
       this.watchRims();
