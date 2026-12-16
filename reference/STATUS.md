@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -88,12 +88,14 @@ Briefs: reference/handoffs/briefs-1215/.
   1-40, lines trace, 2 page plays, the whole unit suite once. 9:15 PM hard stop lifted; a new one set at that GO.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: DONE and ARCHIVED ($139.71). FINDS ACCEPTED 7a063ebb3; BOTS ACCEPTED cc97df517 (the lead's
   accept.ts PASS: 157 files 1343/0, lock 101/102 with only 4-3's proto.w4 spot ids, accepted as intended; CHECKED). DIRECT-43 merges it.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 7da6b96db: BOTS cc97df517 merged (CHECKED), molting line back.
-  Final lines trace (REPORTED): adult N upright SHRINE 145.2 s, adult E sideways 126.1 s, 0 rescues/hits/errors; fern, mist, note and
-  the great bud's line on time; the MOLTING LINE LATE (laid ~x15,620, shown x18,672 N / x17,171 E, over the finale): RULED out again
-  (b), named; the crumble tip "Shaky branches drop" shows AFTER the crumble room (behind the note card): move the note's box earlier
-  if the story order allows (data only), else to the engine. castBots 1-40 on 7da6b96db ends ~8:35 PM; the card-only head needs a
-  lock vs 7da6b96db (layout unchanged) and one lines trace. Then shards, final stills, REPORT. Hard stop 9:15 PM.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 43c25b2ee (molting line out again, named). castBots 1-40 on
+  7da6b96db: every run to the shrine, 0 under 2:00 (kid/adult 40/40 med ~144/125 s; child N 35/40 med 359 s, 5 rescues; middle N 37/40;
+  expert N 39/40), lock 1/1 on the new head (REPORTED; bar MET). Lines trace d76f6a15e PASS both shapes. The lead LOOKED at stills-final
+  10-12, 22: (1) hidden mist hides his own floor and the backdrop (he floats in white); (2) the mist band's straight bottom edge across the
+  upright screen; (3) upright shown: 1.5 of 5 ledges on screen. Data or engine with file:line; data fixed by 9:15 PM. (4) THE NOTE CARD
+  (63 words, ~26 s) cut by the lead to 33: "Pokey, the soldiers keep asking how to open the flower. It's a plant, not a door. Grandma said it
+  only opens for people who aren't in a hurry. I think that's instructions. Love, M." Then one trace (where the crumble tip lands).
+  Waiting on the engine: ENG-QUEUE (the late aside + the tip), then the molting line back. Hard stop 9:15 PM.
 - ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj: ACCEPTED 57665a8a0 (the lead's accept.ts PASS, touched 23 files 134/134, lock 102/102;
   stills LOOKED at: mossy rock with drapes for the flat plank; CHECKED). ARCHIVED ($12.96). Carried: drawcheck's 7 inherited breaches
   (4-6 drawSettleGlow, 4-10 lair); vite outliving npx in tools/direct/shoot.mjs; other worlds' thin looks (lairs, World 5, World 10).
