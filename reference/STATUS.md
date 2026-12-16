@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:55 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -443,3 +443,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 7:43 PM LANE LOOK: ENG-44C approved (prototype GREEN, kid N 3 169.7 s; waits on the accept of b8a64c78e); ENG-CARD and ENG-CHIME re-running in accept form (~8:20 PM); ENG-43A BOTS on M cc97df517, darkBots + lock ~7:45 PM; ENG-48A base B da6d54f1d, P2 guard GREEN. PR #90 open, not merged (CHECKED).
 - 7:53 PM ENG-43A BOTS ACCEPTED cc97df517 (accept.ts PASS, CHECKED); DIRECT-43 told to merge it, put the molting line back, then trace, 1-40, shards, REPORT. Its lane freed: ENG-49A (4-9 turning spire, xhigh, plan first) started.
 - 7:55 PM ENG-46A stills LOOKED at (186336944, both shapes): four rough items sent back (see-through Pokey, the tall fall pasted rectangle, the lane a white board, the spray repeats); its checks stopped until the retake. ENG-43A archived.
+- 7:56 PM LANE LOOK (branches opened): DIRECT-43 merged BOTS cc97df517 (6b6c75e99, CHECKED ancestor) and put the molting line back (7da6b96db); ENG-45A stopped its runs on 715891d1c (5920e1a67) and is on the edge/ring/measure items; ENG-CARD lock 102/102 in accept form (4e91e8f0e), touched running; ENG-44B touched running (8726a6e33); ENG-48A on P2/P1 bot skills (ca6342e65); ENG-47A told to stop a whole-suite run (one touched + lock on the final head only). PR #90 open, not merged (CHECKED). Re-armed trig_01Lye9p7gsDyuABYigJqAzJ1 (8:27 PM).
