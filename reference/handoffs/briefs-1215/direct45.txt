@@ -1,0 +1,68 @@
+DIRECT-45: 4-5 "TOGETHER", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Other levels run beside you (4-3, 4-4, 4-6..4-9 pieces).
+Touch only 4-5's files and rows. Every push carries [skip ci]. Never type a hash: paste it from git's own output.
+
+BASE: ENG-45A's accepted final code head on t-eng-45a (the lead names the hash in your GO message; all of 4-5's pieces and the
+painted net set wired). BRANCH t-direct-45 (checked free 12-15). The release unions it later (REL-45), as 4-3's and 4-4's do. A merge
+conflict or a red that is not your data: STOP, tell the lead.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md. The design: FETCH_HEAD's reference/design/v2/w4-mix.md, "Rulings
+across the world" and "4-5 Together: Shadow Dancer". On your base: reference/qa-reports/ENG-45A/REPORT.md (the seven pieces, the toys
+4-50..4-54, the slit held from its near edge, netBots, what looks rough), src/game/direct/netLay.ts (NetRow, KnotRow, SlitRow and their
+checks), w4Net.ts's header (timed trips, hold it open, she scouts), and level44.ts / level42.ts for how a direct level is written, its
+panels and its story cards.
+
+THE LEVEL ("you climb the soldiers' nets, Dot unpicks the knots you can't reach, and once you go back for her"): about 2:30 quick
+(never under 2:00), Normal target 34. In the design's order: the first net strung over SOLID ground (climbed any way, slow; a fall here
+costs nothing); the first knot on a net (he hangs still under it, Dot flies up and picks it, the bundle unrolls the way on); nets across
+the cascade; she scouts (on a marked net she sits on the next hold he needs); hold it open (a torn slit too tight for her; he hangs
+still at its near edge and holds it wide, she slips through to a far knot); timed trips (send her between falling rocks, or after the
+chimes go quiet: a rock or a gust turns her back, she is never struck); the rest (a ledge, a heart, Dot sitting close, a flag); the
+tangle, ONCE (picking a high knot she catches in old netting; he climbs to her and hangs still beside her until she is free; the
+engine says its two lines itself); the last net: three knots, sends and climbs taking turns. EASY (never harder in any number): the
+engine's Easy (she picks faster, the slit wider), the tangle route one turn shorter, gusts gentler.
+LEFT OUT: the last knot picked by his own claw (no piece for it; the last knot is hers), R2's barbs, any halfway scene, a slower Dot
+after the tangle. UPRIGHT and SIDEWAYS: every hold he must reach, every knot and the spot he asks from, in one screen.
+
+STORY IN A BOX (Matt 12-15): ONE panel 'together.rest' on the rest ledge, where he is safe, laid by id; its two lines go in
+storyStage.ts ONLY (one row; storyNoTwice stays green), on the plate that room shows (name it at (a)):
+   P: "You untie. I hang on. That's teamwork."
+   D: "Mostly I untie. But you hang on beautifully."
+THE OTHER WORDS (the lead's; verbatim; each held in ONE place and pinned in directLevel45.test.ts; every teach row `teach: true`, so
+Tips shows it; w4Runtime #14 judges direct levels by what Tips shows):
+- the stage row (stagePlan world 4 row 5): name 'Together', line 'Rope nets across the falls. Climb them together.'
+- the first net, over solid ground (a teach): Dot "A net! Climb it any way: up, down or across."
+- the first knot ON A NET (a teach; only if the kit's own knot line does not already show there: say which at (a)):
+  Dot "Hang still under the knot. I'll untie it."
+- the first scouted net (a teach): Dot "I'll sit on the next hold. Follow me up!"
+- the first slit (a teach): Dot "Too tight for me! Hang still by the tear and hold it."
+- the first timed trip (a teach): Dot "Rocks! Wait till they stop, then hang still. I'll go."
+- the tangle: the ENGINE's lines (w4Play CAUGHT_LINES: Pokey "Hold still." Dot "I AM holding still. This is me holding
+  still."); do not lay them yourself.
+- the chimes, if a chimed lane is in the level: the KIT's own line; do not lay it.
+- the ending: no words. The old 4-5's hint rows go dead as the old 4-3's and 4-4's did; none may show. Invent no other line: if a beat
+  needs one, ask.
+
+THE JOB (data only): src/game/direct/level45.ts, its line in direct/registry.ts, directLevel45.test.ts, the panel row in storyStage.ts,
+the stage row. An engine or piece fault STOPS you: one line to the lead with the log; never patch it here. Any test that pinned the
+OLD 4-5 by id is re-found BY PROPERTY (throwing when nothing is found), each named in the REPORT; run every test file naming '4-5' or
+the old 4-5's name, tools/** included, right after the level is laid.
+CHECKPOINTS (evidence each): (a) 20 min: the plan (each beat with x and y ranges; every net with its top, bottom, holes and scouted
+holds; every knot, its spot or its slit, timed or not, and what lies past it; each slit and its spot; each rock or chime lane on a
+trip; the rest ledge, each flag and heart; the tangle knot; the panel's spot and plate; Easy's changes) and WAIT FOR GO; (b) the whole
+level playable: castBots' counts line; (c) final.
+THE BAR (the level card, plus): your FIRST full run right after it is laid: the whole unit suite in the background (every red read)
+AND, by name: rollGuard, groundwork, thread, storyNoTwice, w4Runtime, `npx tsx tools/difficulty/coveragecheck.ts`,
+`node tools/perf/knowncheck.mjs`, registrycheck. Then: tsc; layDirect's checks clean on 4-5 both settings (netLay's net, knot and
+slit checks, gustFaults if a chimed lane, the level check's net joins); directLevel45.test.ts green; castBots 4-5 seeds 1-40 both
+settings: every tier to the exit, NO RUN UNDER 2:00, quick median >= 2:30, 0 strands, rescues named; netBots' skills on 4-5 (the
+first-timers wait at a knot, hold the slit, follow her scouting, time a trip); seedlist --check both settings; paintcheck on 4-5;
+the lock vs your base: ONLY 4-5 moved (named); drawcheck 4-5 ALONE both ways; the lines trace on 4-5 (lessons off, a fresh save):
+every line ok; a real-page play (cards tapped as a player would) where each teach line SHOWS on Dot's card (x, still); stills of
+every beat from the real game, 390x844 and 844x390 (the first net, the first knot and the bundle unrolling, a scouted net with Dot
+on the hold, the slit held open with her slipping through, a trip turned back, the rest and the panel, the tangle with him beside
+her, the last net, the exit). Look at each; say plainly what looks rough.
+BUDGET 2 h from GO, hard stop 4 h. If you stop, push, and write the exact next step at the top of your REPORT.
+Not yours: the words (the lead), the art (the lead), any engine piece (the engine line), the release (REL).
