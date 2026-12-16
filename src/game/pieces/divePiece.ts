@@ -120,7 +120,10 @@ export class DivePiece implements StagePiece {
       const ph = this.phase(i);
       const seen = Math.max(d.from.x, d.to.x, d.wake.x1) + d.width > vx0 && Math.min(d.from.x, d.to.x, d.wake.x0) - d.width < vx1
         && Math.max(d.to.y, d.wake.bottom) > vy0 && Math.min(d.from.y, d.wake.top) < vy1;
-      if (layer === 'screen') { if (d.once && (ph.phase === 'dive' || ph.phase === 'wake')) drawSprayScreen(ctx, v.w, v.h, ph, host.t); return; }
+      if (layer === 'screen') {
+        if (d.once && (ph.phase === 'dive' || ph.phase === 'wake')) drawSprayScreen(ctx, v.w, v.h, ph, host.t, { x: (host.player.x - v.x) * v.zoom, y: (host.player.y - v.y) * v.zoom });
+        return;
+      }
       if (layer === 'under') { if (d.fall && d.fall.x + (d.fall.w ?? DIVE_ART.tallfall.w) > vx0 && d.fall.x - (d.fall.w ?? DIVE_ART.tallfall.w) < vx1) drawFall(ctx, d); return; }
       if (!seen) return;
       if (layer === 'world') {
@@ -178,9 +181,12 @@ function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: numbe
   ctx.beginPath();
   ctx.rect(Math.min(d.wake.x0, d.wake.x0 + wakeShift(d, g, d.wake.top)) - 40, body, w + 80 + Math.abs(wakeShift(d, g, d.wake.top)), d.wake.bottom - body);
   ctx.clip();
-  for (let b = d.wake.bottom + rise; b > body; b -= th) {
-    const box = wakeAt(d, g, b - th / 2);
-    ctx.drawImage(tile, box.x0, b - th, w, th);
+  // (each tile swayed a little across and drawn a touch wider or narrower than the next, so its sides break like water, never one
+  //  straight line top to bottom)
+  for (let b = d.wake.bottom + rise, k = Math.floor(rise / th); b > body; b -= th, k++) {
+    const box = wakeAt(d, g, b - th / 2), n = Math.floor((d.wake.bottom + rise - b) / th) - Math.floor((t * WAKE_RISE) / th);
+    const sway = Math.sin(n * 2.3 + t * 1.7) * WAKE_SWAY, ww = w * (1 + 0.12 * Math.sin(n * 1.9));
+    ctx.drawImage(tile, box.x0 + sway - (ww - w) / 2, b - th, ww, th + 2);
   }
   ctx.restore();
   if (crown) {
@@ -194,6 +200,9 @@ function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: numbe
 
 /** her lane's strength at its strongest, how far its two ends fade (world px along her line), and the slices they fade in */
 const LANE_ALPHA = 0.7, LANE_ENDS = 120, LANE_SLICE = 24;
+
+/** how far (world px) each wake tile sways across */
+const WAKE_SWAY = 10;
 
 /** how fast the wake's painting rises (world px/s): a little slower than the lift's top speed (GLIDE.liftMax), so he rises past it */
 const WAKE_RISE = 180;
@@ -215,9 +224,27 @@ function drawRider(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: numb
 function drawFall(ctx: CanvasRenderingContext2D, d: DiveRow) {
   const pic = divePic('tallfall');
   if (!pic || !d.fall) return;
-  const w = d.fall.w ?? DIVE_ART.tallfall.w, h = (w * DIVE_ART.tallfall.h) / DIVE_ART.tallfall.w;
-  ctx.drawImage(pic, d.fall.x - w / 2, d.fall.bottom - h, w, h);
+  const w = d.fall.w ?? DIVE_ART.tallfall.w, h = (w * DIVE_ART.tallfall.h) / DIVE_ART.tallfall.w, kh = h * FALL_KEEP;
+  // (its upper part only: the painting's own cloud base read as rows of ovals over the pit; the falls set's spray takes its foot)
+  ctx.drawImage(pic, 0, 0, pic.width, pic.height * FALL_KEEP, d.fall.x - w / 2, d.fall.bottom - kh, w, kh);
+  // (its foot sinks into the falls set's own painted spray and mist, each puff its own size, place, turn and strength, so no row shows)
+  for (let k = 0; k < FALL_FOOT.length; k++) {
+    const q = FALL_FOOT[k];
+    ctx.save();
+    ctx.translate(d.fall.x + (q.x - 0.5) * w, d.fall.bottom - q.y * kh * 0.18);
+    ctx.rotate(q.turn);
+    drawFallsBit(ctx, q.bit, 0, 0, w * q.size, { alpha: q.alpha, flip: q.flip });
+    ctx.restore();
+  }
 }
+
+/** the share of the tall fall's painting drawn (from its top), and its foot's spray: a fixed scatter of the falls set's bits */
+const FALL_KEEP = 0.8;
+const FALL_FOOT = Array.from({ length: 7 }, (_, k) => {
+  const f = (m: number) => Math.abs((Math.sin((k + 3) * m) * 43758.5453) % 1);
+  const bits = ['plume', 'mist1', 'mist2'] as const;
+  return { x: 0.08 + f(12.9898) * 0.84, y: f(78.233), size: 0.22 + f(39.42) * 0.3, turn: (f(4.13) - 0.5) * 0.5, flip: f(9.7) > 0.5, alpha: 0.45 + f(6.47) * 0.35, bit: bits[k % 3] };
+});
 
 /** her: tucking in high over her line as the tell ends, stooping down it (head down, turned to her line), pulling up and flapping away
  *  in the wake's first part; each painting centred on her hit body, flipped by her way */
@@ -257,19 +284,34 @@ function drawHer(ctx: CanvasRenderingContext2D, d: DiveRow, ph: { phase: DivePha
   ctx.restore();
 }
 
-/** her great dive's spray over the whole view (screen px): the falls set's painted mist (the lead: no spray screen was painted; composed
- *  from falls.webp's mist1/mist2), thick as she hits the water, thinning out */
-function drawSprayScreen(ctx: CanvasRenderingContext2D, w: number, h: number, ph: { phase: DivePhase; u: number }, t: number) {
+/** her great dive's spray over the whole view (screen px): the falls set's painted mist and plume (the lead: no spray screen was painted;
+ *  composed from falls.webp's mist1/mist2/plume), each puff its own size, turn, flip, offset and strength from a fixed scatter, so no two
+ *  neighbours match and no row lines up; thick as she hits the water, thinning out; thin where it covers him (`him`, screen px) */
+function drawSprayScreen(ctx: CanvasRenderingContext2D, w: number, h: number, ph: { phase: DivePhase; u: number }, t: number, him: { x: number; y: number }) {
   const a = ph.phase === 'dive' ? ph.u : 1 - ph.u;
   if (a <= 0.02) return;
-  const cell = 220;
-  for (let y = h + cell; y > -cell; y -= cell * 0.7) {
-    for (let x = -cell / 2; x < w + cell; x += cell * 0.8) {
-      const k = Math.round(x / cell) * 7 + Math.round(y / cell) * 3;
-      drawFallsBit(ctx, k % 2 ? 'mist1' : 'mist2', x + Math.sin(t * 0.8 + k) * 20, y - ((t * 40) % cell), cell * 1.4, { alpha: 0.35 * a, flip: k % 3 === 0 });
-    }
+  const n = SPRAY_PUFFS.length;
+  for (let k = 0; k < n; k++) {
+    const q = SPRAY_PUFFS[k];
+    const x = q.x * (w + 300) - 150 + Math.sin(t * q.drift + k) * 24, y = ((q.y * (h + 360) - ((t * q.rise) % (h + 360)) + h + 360) % (h + 360)) - 180;
+    const near = Math.hypot(x - him.x, y - 60 - him.y);
+    const alpha = q.alpha * a * (0.35 + 0.65 * Math.min(1, near / 260));
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(q.turn);
+    drawFallsBit(ctx, q.bit, 0, q.size * 0.45, q.size, { alpha, flip: q.flip });
+    ctx.restore();
   }
 }
+
+/** the spray screen's puffs: a fixed scatter (no random at run time), each in 0..1 of the view, with its own size (screen px), turn,
+ *  flip, rise and drift speeds and strength */
+const SPRAY_PUFFS = Array.from({ length: 26 }, (_, k) => {
+  const r = (m: number) => (Math.sin((k + 1) * m) * 43758.5453) % 1;
+  const f = (m: number) => Math.abs(r(m));
+  const bits = ['mist1', 'mist2', 'plume'] as const;
+  return { x: f(12.9898), y: f(78.233), size: 150 + f(39.42) * 230, turn: (f(4.13) - 0.5) * 0.7, flip: f(9.7) > 0.5, rise: 20 + f(5.31) * 40, drift: 0.3 + f(2.71) * 0.7, alpha: 0.2 + f(6.47) * 0.22, bit: bits[k % 3] };
+});
 
 /** the stage's dive piece, if it lays any dives */
 export const DIVE_PIECE: PieceKind = {

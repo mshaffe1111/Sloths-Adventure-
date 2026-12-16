@@ -67,10 +67,16 @@ export function warmDiveArt(): void {
  */
 export const DIVE_FADE: Partial<Record<DivePic, { x: number; top: number; foot: number }>> = {
   laneTile: { x: 0.22, top: 0, foot: 0 },
-  tallfall: { x: 0.14, top: 0.12, foot: 0.16 },
+  // (the tall fall: wide soft sides and top, and a long foot that the falls set's own spray covers, so no picture edge shows)
+  tallfall: { x: 0.32, top: 0.28, foot: 0.4 },
+  // (the wake's tile: its straight painted sides softened; its crown's top fades out like spray, never a flat cut)
+  wakeTile: { x: 0.18, top: 0, foot: 0 },
+  wakeCrown: { x: 0.18, top: 0.55, foot: 0 },
 };
 
 const baked: Partial<Record<DivePic, HTMLCanvasElement>> = {};
+/** the fade's ease (share of the fade, strength): smooth at both ends, so neither end of it reads as a line */
+const EASE: ReadonlyArray<readonly [number, number]> = [[0, 0], [0.25, 0.08], [0.5, 0.35], [0.75, 0.75], [1, 1]];
 
 /** the picture with its edges faded (DIVE_FADE), made once; the picture itself where no canvas can be made */
 function fadedOf(k: DivePic, img: HTMLImageElement): HTMLImageElement | HTMLCanvasElement {
@@ -84,19 +90,20 @@ function fadedOf(k: DivePic, img: HTMLImageElement): HTMLImageElement | HTMLCanv
   if (!g) return img;
   g.drawImage(img, 0, 0);
   g.globalCompositeOperation = 'destination-in';
+  // (eased: a straight ramp leaves a seen line where it meets the full picture)
   const across = g.createLinearGradient(0, 0, c.width, 0);
-  across.addColorStop(0, 'rgba(0,0,0,0)');
-  across.addColorStop(f.x, 'rgba(0,0,0,1)');
-  across.addColorStop(1 - f.x, 'rgba(0,0,0,1)');
-  across.addColorStop(1, 'rgba(0,0,0,0)');
+  for (const [u, a] of EASE) {
+    across.addColorStop(u * f.x, `rgba(0,0,0,${a})`);
+    across.addColorStop(1 - u * f.x, `rgba(0,0,0,${a})`);
+  }
   g.fillStyle = across;
   g.fillRect(0, 0, c.width, c.height);
   if (f.top || f.foot) {
     const down = g.createLinearGradient(0, 0, 0, c.height);
-    down.addColorStop(0, f.top ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,1)');
-    down.addColorStop(Math.max(f.top, 0.0001), 'rgba(0,0,0,1)');
-    down.addColorStop(Math.min(1 - f.foot, 0.9999), 'rgba(0,0,0,1)');
-    down.addColorStop(1, f.foot ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,1)');
+    for (const [u, a] of EASE) {
+      down.addColorStop(Math.min(0.5, u * f.top), `rgba(0,0,0,${f.top ? a : 1})`);
+      down.addColorStop(Math.max(0.5, 1 - u * f.foot), `rgba(0,0,0,${f.foot ? a : 1})`);
+    }
     g.fillStyle = down;
     g.fillRect(0, 0, c.width, c.height);
   }

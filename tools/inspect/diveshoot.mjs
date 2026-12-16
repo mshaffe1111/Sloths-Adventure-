@@ -70,10 +70,12 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     }
     if (!ok) { console.log(toy, o.id, 'NOT PLAYED'); bad++; await ctx.close(); continue; }
     await page.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 30000 }).catch(() => {});
-    // (he is held where each still wants him, the game running on; never hurt while held)
+    // (he is held where each still wants him, the game running on; never hurt while held, and never invincible either: an invincible
+    //  Pokey is drawn blinking, see-through (heroBlink.ts heroBlinkAlpha), so the hurt itself is turned off for the shoot instead)
     await page.evaluate(() => {
       const e = window.__engine(), R = Object.getPrototypeOf(e).render;
-      e.render = function () { const pin = window.__pin; if (pin) Object.assign(this.player, { x: pin.x, y: pin.y, vx: 0, vy: 0, grounded: true, hanging: false, facing: pin.face ?? 1, invincibleTimer: 9 }); R.call(this); };
+      e.damagePlayer = () => {};
+      e.render = function () { const pin = window.__pin; if (pin) Object.assign(this.player, { x: pin.x, y: pin.y, vx: 0, vy: 0, grounded: true, hanging: false, facing: pin.face ?? 1, invincibleTimer: 0 }); R.call(this); };
     });
     for (const s of shots) {
       await page.evaluate((s) => {
