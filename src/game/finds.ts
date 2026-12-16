@@ -355,6 +355,22 @@ export function allFound(found: string[]): boolean {
 export const allOf = (set: FindDef[], found: string[]) => set.length > 0 && set.every((f) => found.includes(f.id));
 
 /** the find that hides in this stage, if there is one */
+/**
+ * Every find a stage lays, from every source the engine lays one (ENG-43A-FINDS, the lead 12-15 5:41 PM: 4-3's note is given by its
+ * leaf, so a count of its find collectibles alone read 0):
+ *  - a find to touch: a collectible of type 'find' (`c`);
+ *  - a find a patience spot gives as it opens, kept silently as Dot reads it (proto.w4.patience[i].find, lay.ts PatienceRow): `spot` i.
+ * One rule for the engine and its checks: addFinds places none where a spot gives the stage's find, and finds.test.ts and
+ * findsPlaced.test.ts count a stage's finds with this.
+ */
+export function stageFinds<C extends { type: string; findId?: string }>(stage: { collectibles: readonly C[]; proto?: unknown }): Array<{ findId: string; c?: C; spot?: number }> {
+  const out: Array<{ findId: string; c?: C; spot?: number }> = [];
+  for (const c of stage.collectibles) if (c.type === 'find') out.push({ findId: c.findId ?? '', c });
+  const spots = (stage.proto as { w4?: { patience?: ReadonlyArray<{ find?: string }> } } | null | undefined)?.w4?.patience ?? [];
+  spots.forEach((q, spot) => { if (q.find) out.push({ findId: q.find, spot }); });
+  return out;
+}
+
 export function findForStage(world: number, mini: number): FindDef | null {
   for (const kind of Object.keys(FIND_STAGE) as FindKind[]) {
     if (findStage(world, kind) === mini) return FIND_BY_ID[`w${world}_${kind}`] ?? null;

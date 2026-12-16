@@ -1,22 +1,31 @@
 # DIRECT-43: 4-3 "Not in a Hurry" as data (branch t-direct-43)
 
-**EXACT NEXT STEP (the level is ON HOLD for two engine fixes, the lead's ruling 3:38 PM and 3:44 PM, ET by his clock):**
-1. When the lead sends each accepted head, merge or cherry-pick it by hash:
-   - ENG-WIND job 8: the bots re-anchor after a ride or a fall (t-eng-bot43, with job 6's 6fae6bce3 and db2960184);
-   - ENG-43A: a done bud's empty pad settles back, and patienceLocks walks back after a ride;
-   - ENG-43A: the patience spot's silent `find`. Then add `find: 'w4_note'` to the leaf's row (r5) and keep its `say`.
-     `finds.test:36` and `findsPlaced.test:17` go green with it;
-   - ENG-43A: the mist band's `area`/`view` on PatienceRow. Then lay room 4's band: one bank over the room, the view at the way's middle.
-2. Then run, in this order:
-   - `npx tsx tools/inspect/castBots.ts --stage 4-3 --seeds 1-40 --setting both --rows ...`. The bar: every tier reaches the exit,
-     no run under 2:00, quick median >= 2:20, 0 strands, rescues named;
-   - seedlist --check, both settings;
-   - the lines trace;
-   - the lock check against `/tmp/.../lock-base.json`, or record it again on 38e7b6f0dd5;
-   - drawcheck 4-3 again if the band changed the drawing;
-   - stills again for rooms 4, 6 and 7.
+**STATE at 6:03 PM ET (container `date`), head 05d796f1d.** The level is laid on c0d7e0a8f, with every engine head the lead sent merged:
+- pad f57c53649 + 419951bf1;
+- t-eng-43a-all d3f0aa8e8 (find, settle, mist band);
+- toys 5008aae64;
+- job 6 + job 8 (ENG-WIND).
+castBots 1-40, all tiers, both settings: every run reaches the shrine, none under 2:00 (raw), 0 strands. Rescues: child 18, expert 6,
+middle 3, kid 1. adult Easy median 125.0 s.
 
-Times are this container's `date` (ET), which runs a few minutes behind the lead's clock.
+**EXACT NEXT STEP:**
+1. The lead's open rulings (messages 6:00 and 6:03 PM):
+   - the Easy length gap after his stall rule: about +24 s;
+   - kinder mist hops (gaps 110 -> 80, turn up +70 -> +50);
+   - where Dot's molting line goes now that 'near' sits over the finale;
+   - the finale's two-storey bud, which waits for patienceLocks to settle every empty risen pad (ENG-43A).
+2. Merge ENG-43A's head for finds.test/findsPlaced.test (count a patience spot's find) and their room 6/7 stall fix when the lead sends
+   them.
+3. Then, on the final head:
+   - castBots 1-40 again;
+   - the lines trace (LEAD-1209 pagebot + trace.py: the fern x 620, the mist x 7400, the note, the panel x 12060, the great bud);
+   - the lock vs 38e7b6f0d (scratchpad lock-base, or record it again);
+   - drawcheck 4-3 both ways, paintcheck 4-3;
+   - the unit suite in deploy.yml's 6 shards;
+   - stills of every beat both ways.
+- seedlist --check does not apply: direct levels have no proven list.
+
+Times below are this container's `date` (ET).
 
 ## Base and what came in
 - t-direct-43 was cut from **38e7b6f0dd5** (t-eng-43a-art; the lead's GO, with the full hash he corrected).
@@ -145,6 +154,30 @@ Eight rooms, x 0..16000, ground G 1500, shelf S 1340, upper floor U 1080 (one st
   8b (the lead, 5:22 PM).
 - The full unit suite started on 8c1da565e was STOPPED at the 2-hour background limit before it finished. It is to be run again in
   shards after the last merges.
+
+## The longer level (the lead's rulings 5:58 PM onward)
+- Room 2: a two-frond chain (r2 to the mid ledge 4600..4820, r2b on to 5520), with a vine back to each frond's own stand.
+- Room 3: one bud lifting two storeys (rise 520, S to U). Two stacked buds made patienceLocks read a lock.
+- Room 4: five hidden ledges with a turn up (+70). No catch floor: soft water (waterY 1880, under every floor) sets him back on the
+  mist's stand. The mist is ONE band (area/view).
+- Finale (room 8): a mist (3 ledges), then a frond (700), then the great bud. The approved two-storey bud is OUT: patienceLocks read it
+  with r7b as a soft lock (it does not settle a pad he did not walk off). That is ENG-43A's search.
+- Fills +1 s Normal, +0.5 s Easy. Width 21,000. 33 petals both settings. The level check is clean on both. directLevel43 6/0.
+- castBots 4-3, seeds 1-40, both settings, all tiers (logs/castbots-final-*):
+
+| tier | Normal | Easy |
+|---|---|---|
+| kid | 39/40, med 149.3 | 40/40, med 128.5 |
+| adult | 40/40, med 144.5 | 40/40, med 125.0 |
+| child | 32/40, med 397 | 30/40, med 245.7 |
+| middle | 39/40, med 208.4 | 38/40, med 170.6 |
+| expert | 34/40, med 183.4 | - |
+
+  - 0 under 2:00 raw. After the lead's stall rule (room 6 about 9.3 s each), adult Easy is about 115.6 s: about 24 s short of 2:20.
+- Stills of the new rooms (stills-c0d7/, both ways), looked at.
+  - Rough: the mist band fills the sideways screen white.
+  - Rough: the shown ledges are plain slate bars (the unpainted thin shelf, the lead's art job).
+  - Rough: Dot's molting card ('near') now lands over the finale.
 
 ## Learned
 - Run the bots on every toy shape a level reuses. The 4-31 shade toy (a bonus bud) was never botted. Its gap cost this level its
