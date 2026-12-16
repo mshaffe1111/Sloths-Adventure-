@@ -42,7 +42,7 @@ was going. Nothing about the spot needs a change; the bot was wrong.
 | its one failure, kid Normal 3: INHERITED, the identical row on db6baaa8f (a rescue, hanging at x 17,482 "on a vine with no way on", 0 lives, 189.1 s): not a respawn and not a deck; a separate stuck on a hanging line late in the stage, not this brief's | db6baaa8f and e44ee20f8 rows identical | castbots-1-40.jsonl; DIRECT-44 logs/castbots-1-40.jsonl |
 | (4793bc3c7, the first head: castBots 360/360, lives down on every tier, but kid Easy +10 s and middle Easy +5 s a run against DIRECT-44's own sweep) | 360/360 | 4793bc3c7/castbots-1-40.txt |
 | touched on b8a64c78e, base 3d07379e7 | RUNNING | touched.txt |
-| lock on b8a64c78e | RUNNING | lock-head.txt |
+| lock on b8a64c78e | `lock: 102/102 stages unchanged` | lock-head.txt |
 | tsc, generalitycheck | 0 errors; PASS (26 literals, 26 known) | (run at the commit) |
 
 ## Learned
