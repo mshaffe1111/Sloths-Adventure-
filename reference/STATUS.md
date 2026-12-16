@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -114,13 +114,14 @@ Briefs: reference/handoffs/briefs-1215/.
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
   DIRECT-43 merges it now.
-- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces. Base B da6d54f1d; accept --base da6d54f1d. (b1) ACCEPTED
-  (head 7f4cc70eb; REPORTED with logs, stills LOOKED at by the lead): P2 the guard tumbles aside <= 70 px on its own beat (4/4, 4 plants);
-  P1 the collared lookout a gatekeeper (5/5, 7 plants); collar anchors per pose (stand-in collar); bots 648/648 + touch 216/216, page bot
-  10/10. WORDS (the lead's): w4.guard "It won't let you pass. Wait for the wind."; w4.keeper "It's watching its stair. Knock some fruit
-  down!"; w4.keeper.block "Knock some fruit down, then slip past." Eat spot within ~180 px of its stair (lay check). Asked: does a card
-  box cut text (4-60's old card ended "...to look")? Next P4, P6, P5, P3. ART (the lead, one run ~10:30 PM with 4-7 and 4-9): collar,
-  bristle, dazed sit, horn lookout sit/blow/fumble, horn, gate panel, notches I-V; pose contract asked.
+- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces. P4 two on a ledge (4-63), P6 notches (pieces/notchPiece.ts),
+  P5 horn lookout (4-64: bristle, blow, one rock where he is heading, hidden behind veils, fumbles the horn into the mist at the top),
+  P3 winch-gate (4-62, on 4-4's winchPhase, 200 px over his 175 px jump) BUILT: head 56ffb8fe5, code 3909dc02b (REPORTED with logs:
+  bots 1512/1512 + touch 504/504; 4-8 + Dot-lines tests 582/582; page bot 14/14 + 10/10, 0 rescues; lock 102/102 vs B on ce77dd75a;
+  generality PASS; touched (478 files) and drawcheck running). It had NOT read the lead's 8:57 PM rulings (gate frame from 4-4's post +
+  pulley; P5 words): pointed to them (9:19 PM). RULED: the rock aimed where he heads ACCEPTED if its shadow warns as long as World 4's
+  other rocks and no lookout stretch lacks a veil; the amber screen edge + cull fix ACCEPTED; an eating monkey he must watch is whole on
+  screen (the camera's look hook). Next: still names for the lead's LOOK. Base B da6d54f1d; accept --base da6d54f1d.
 - ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (engine, xhigh): 4-9's turning spire. PLAN ACCEPTED (c71df9da3, PLAN.md; base 5008aae64, no
   merge; accept --base 5008aae64). RULED: the game stays flat, only the draw is round (projection; rings written once, laid side by side;
   twin ids for moving parts); the vine band = the base's shimmy rope; the render hook + updateCamera branch on its branch, merged at
@@ -472,3 +473,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:13 PM: ENG-45A (3)+(4) done and LOOKED (accepted); one small retake (Dot drawn in front at the slit), then the checks once.
 - 9:14 PM: ENG-44C ACCEPTED (accept.ts PASS, CHECKED); ENG-44A archived ($97.68); DIRECT-44 merges b477acac6, then waits for the union.
 - 9:16 PM: ENG-45A's slit Dot LOOKED and accepted (0b5a3d8a2); the checks once. The door label under the menu leaf carried (engine).
+- 9:19 PM: ENG-48A P3-P6 built (56ffb8fe5); it missed the 8:57 PM rulings, pointed back; three rulings sent; stills next.
