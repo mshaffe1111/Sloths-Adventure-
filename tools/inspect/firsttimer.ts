@@ -1996,6 +1996,9 @@ export interface RunOptions {
   /** drive the engine through the game's own InputEngine (RealPlay.useRealInput: the touch layer's calls and minimum hold), never FakeInput's
    *  bare press: true for the touch's hold, a number for another (ms, the Pad button's PAD_HOP_MS) (ENG-24) */
   realInput?: true | number;
+  /** with realInput: his punches and kicks reach the engine as the touch layer's tap and double tap (RealPlay.useRealInput taps); unset,
+   *  they are dropped, as before */
+  taps?: boolean;
   /** called after every frame with the run's sim (a clip's recording, ENG-24 lianaClip) and the bot (a hand-built toy's press, ENG-DARK) */
   onFrame?: (sim: RealPlay, bot: object) => void;
   /** the route's points; default: the inspector's main route on the engine's own stage */
@@ -2445,7 +2448,7 @@ export class FirstTimerRun {
     this.r = rng(seed * 7919 + (opts.trial ?? 0) * 104723 + salt(who, 1, 2));
     this.rHop = rng(seed * 7919 + (opts.trial ?? 0) * 104723 + salt(who, 1, 2) + 50021);
     this.sim = new RealPlay(id, seed);
-    if (opts.realInput) this.sim.useRealInput(opts.realInput === true ? undefined : opts.realInput);
+    if (opts.realInput) this.sim.useRealInput(opts.realInput === true ? undefined : opts.realInput, !!opts.taps);
     this.start = { x: this.sim.p.x };
     this.mode = MODES[this.sim.stage.config.travel ?? 'right'];
     this.sim.safe = false;
@@ -3805,12 +3808,17 @@ export class FirstTimerRun {
     // (knocked down: he stands still while it goes for it)
     if (c.fruit[a.tree]?.state !== 'hang') return {};
     const m = c.ms[a.i], f = c.trees[a.tree];
-    // (beside the tree, outside its watch, the nearer side; facing it)
-    const spots = [f.x - 40, f.x + 40].filter((x) => x < (m.x0 ?? m.x) || x > (m.x1 ?? m.x));
-    const stand = spots.sort((u, v) => Math.abs(u - p.x) - Math.abs(v - p.x))[0] ?? f.x - 40 * fdir;
     if (!p.grounded) return {};
-    if (Math.abs(p.x - stand) > 8) return side(stand > p.x ? 1 : -1);
+    // (his blow lands on the fruit from here, facing it (the engine's: 40 px ahead and 40 up, within 70 px of the fruit; 60 kept), out of
+    // the lookout's watch: a blow; else to the stand beside the tree outside its watch, the nearer side, and turned to face it)
+    const outside = (x: number) => x < (m.x0 ?? m.x) || x > (m.x1 ?? m.x);
     const face: -1 | 1 = f.x >= p.x ? 1 : -1;
+    const lands = (x: number, d: -1 | 1) => Math.hypot(x + d * 40 - f.x, p.y - 40 - f.y) < 60;
+    if (!(outside(p.x) && lands(p.x, face))) {
+      const spots = [f.x - 40, f.x + 40].filter(outside);
+      const stand = spots.sort((u, v) => Math.abs(u - p.x) - Math.abs(v - p.x))[0] ?? f.x - 40 * fdir;
+      return side(stand > p.x ? 1 : -1);
+    }
     if (p.facing !== face) return side(face);
     if (a.at === Infinity) a.at = t + this.who.hesitate;
     if (t < a.at || t - this.lastPress < this.swapGap) return {};

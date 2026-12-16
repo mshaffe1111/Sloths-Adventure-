@@ -3,7 +3,7 @@
  * toys48.ts lists them): castBots' tier bots and first-timers (castRun) on the real engine, both settings, the toy found by id while the
  * run lasts (realPlay.ts withFixtureConfig). A run PASSES when it reaches the shrine with no rescue (castRun's pass). One JSON line a run
  * (with the KEEP_SKILL moves Dot taught it: learned), then a summary per toy, bot and setting, then the count.
- * Both shapes: every run sideways and upright (--shapes sideways,upright).
+ * Both shapes: every run sideways and upright (--shapes sideways,upright). On the touch layer his punch is the touch tap (castRun taps).
  *   npx tsx tools/inspect/bots48.ts [--seeds 1-12] [--toy 4-60] [--bots kid,adult,child,middle,expert] [--input fake|touch|pad] [--shapes ...]
  */
 import '../../src/game/headlessDom.ts';
@@ -29,7 +29,7 @@ for (const [id, label, lay] of TOYS_48) {
     for (const bot of bots) for (const setting of ['normal', 'easy'] as const) {
       if (!CAST_BOTS[bot]?.[setting]) continue;
       for (const shape of shapes) for (const seed of seeds) {
-        const r = castRun(bot, setting, id, seed, input, shape === 'upright');
+        const r = castRun(bot, setting, id, seed, input, shape === 'upright', input !== 'fake');
         console.log(JSON.stringify({ toy: id, label, bot, setting, shape, seed, input, end: r.end, time: Math.round(r.time), rescues: r.rescues, turnBacks: r.turnBacks, lives: r.lives, hits: r.hits, stuck: r.stuck, verdict: r.pass ? 'PASS' : 'FAIL' }));
         lines++; if (r.pass) passes++;
         const s = (sum[`${id} (${label}) ${bot} ${setting}`] ??= { runs: 0, pass: 0, times: [] });
