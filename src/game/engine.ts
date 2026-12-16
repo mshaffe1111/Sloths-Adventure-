@@ -77,6 +77,7 @@ import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, rop
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
+import { MOSS, mossAt, mossJump, mossLand, mossPath, mossStep, type MossPath, type MossRide } from './mossSlide.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
 import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
@@ -938,6 +939,13 @@ export class GameEngine {
   clustersFreed = 0;
   /** a vine field's falling pods, its torn clusters' fall and its gates (fieldPlay.ts), or null when the stage has none */
   private field: FieldPlay | null = null;
+  /** THE MOSS SLIDE (mossSlide.ts): the stage's moss runs, laid out once; the run he is sliding on now (null off the moss) */
+  private mossPaths: MossPath[] = [];
+  private mossRide: MossRide | null = null;
+  /** thrown or jumped off the moss and not down yet: his carry is not bled off by a held steer (the slide's speed is his) */
+  private mossCarry = false;
+  /** … and the slide's own upward speed at the throw (<= 0): a tap's short hop is cut to this plus the hop, never under the throw */
+  private mossThrowVy = 0;
   /** seconds a pod's knock keeps every climb out of his hands (he falls to the catch bough; landing ends it) */
   private knocked = 0;
   /** what the vine field asks of the engine (fieldPlay.ts FieldHost): made once, it reads the engine live */
@@ -1434,6 +1442,10 @@ export class GameEngine {
     // (the stage's runtime pieces, once its platforms and its clock are made: pieces/index.ts)
     this.startPieces();
     this.field = st.pods?.length || st.gates?.length || this.clusters.length ? new FieldPlay(st.pods ?? [], st.gates ?? [], this.platforms, this.vines, this.clusters) : null;
+    this.mossPaths = (st.moss ?? []).map(mossPath);
+    this.mossRide = null;
+    this.mossCarry = false;
+    this.mossThrowVy = 0;
     if (this.currentStage.dot) this.startDot(this.currentStage.dot);
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
@@ -2967,6 +2979,10 @@ export class GameEngine {
           p.isVineSwinging = false;
         }
 
+        // THE MOSS SLIDE (mossSlide.ts): on a moss run the ground gives the speed; left and right do nothing on a slope, a tap jumps
+        if (this.mossRide && !this.mossRideHere()) this.mossRide = null;
+        if (this.mossRide) this.mossFrame(dt);
+        else {
         // --- Standard Ground / Aerial Movement ---
         if (this.input.state.down && p.grounded) {
           p.ducking = true;
@@ -3002,8 +3018,8 @@ export class GameEngine {
               p.vx += dir * acc * dt;
               if (dir * p.vx > maxSpeed) p.vx = dir * maxSpeed;
             } else {
-              // launched faster than run speed (vine release, bounce): bleed off gently
-              p.vx -= dir * (this.atk && p.grounded ? PHYS.groundDec : PHYS.airDec) * dt;
+              // launched faster than run speed (vine release, bounce): bleed off gently (never a throw off the moss: its speed is his)
+              if (!(this.mossCarry && !p.grounded && Math.sign(p.vx) === dir)) p.vx -= dir * (this.atk && p.grounded ? PHYS.groundDec : PHYS.airDec) * dt;
             }
           } else {
             // refined controls: a finger lifted in mid-air no longer brakes him (holding down still does). Nor does one lifted on the frame
@@ -3069,8 +3085,9 @@ export class GameEngine {
 
         // Variable jump height: releasing early cuts the ascent (tap = hop, hold = full)
         if (p.vy >= 0) this.launched = false;
-        if (!this.input.state.jumpHeld && p.vy < -PHYS.cutV && !this.launched) {
-          p.vy = -PHYS.cutV;
+        // (off the moss: cut to the slide's own upward speed plus the hop, never under the throw itself)
+        if (!this.input.state.jumpHeld && p.vy < -PHYS.cutV + this.mossThrowVy && !this.launched) {
+          p.vy = -PHYS.cutV + this.mossThrowVy;
         }
 
         // Gravity: lighter going up, heavier coming down, a touch of hang at the apex
@@ -3099,6 +3116,7 @@ export class GameEngine {
         p.y += p.vy * dt;
         // (a shut fig gate is wood from every side: its end a wall, its underside a head stop; fieldPlay.ts lid)
         this.field?.lid(p, dt, x0);
+        }
       }
     }
 
@@ -3114,7 +3132,7 @@ export class GameEngine {
       // --- Solid ground blocks: walls you cannot walk through (Mario-style) ---
       p.pushing = false;
       let wallSide = 0;
-      if (!p.climbing && !p.isVineSwinging && !p.hanging) {
+      if (!p.climbing && !p.isVineSwinging && !p.hanging && !this.mossRide) {
         const half = 19;
         const prevX = p.x - (p.vx + this.windV + this.bossShove + this.bossGust) * dt;
         // (which way his thumb presses, for the lip of the floor he has just left, below)
@@ -3212,6 +3230,7 @@ export class GameEngine {
       // --- Platform Collisions (with generous edge forgiveness) ---
       // (the floor he stood on until now, and its carry: once he leaves it, its lip never takes him back while he goes on away, above)
       if (p.grounded && this.standingOnId >= 0) { this.leftFloorId = this.standingOnId; this.leftFloorVx = this.carryVx; }
+      const wasDown = p.grounded;
       p.grounded = false;
       this.standingOnId = -1;
       const assist = this.assistNow();
@@ -3248,9 +3267,16 @@ export class GameEngine {
         // middle over it. QA 2026-10-31, the blind tester sideways: "level with the top of the log, then dropped through it", twice
         return !!this.mc && plat.height < WALL_H && plat.type === 'solid' && !p.climbing && p.vy >= -LIP_CATCH.v && playerFeet > plat.y && playerFeet <= plat.y + LIP_CATCH.px && p.x > plat.x + LIP_CATCH.inside && p.x < plat.x + plat.width - LIP_CATCH.inside;
       };
-      const floors = (p.hanging ? [] : this.platforms).filter(onFloor);
+      const floors = (p.hanging || this.mossRide ? [] : this.platforms).filter(onFloor);
       // (a shut fig gate's bough, met from over it: he lands on its drawn top, never through it; fieldPlay.ts footings)
-      if (this.field && !p.hanging) for (const f of this.field.footings(p.x)) if (onFloor(f)) floors.push(f);
+      if (this.field && !p.hanging && !this.mossRide) for (const f of this.field.footings(p.x)) if (onFloor(f)) floors.push(f);
+      // (the moss: caught on a run from the air, or walked into a slope from its ground end; a floor over it wins: mossSlide.ts mossLand)
+      const mossNew = this.mossRide || p.hanging || p.climbing || p.isVineSwinging || !this.mossPaths.length ? null
+        : mossLand(this.mossPaths, p.x - (p.vx + this.windV + this.bossShove + this.bossGust) * dt, playerPrevFeet, p.x, playerFeet, p.vx, p.vy, wasDown);
+      if (mossNew && !floors.some((f) => f.y < mossAt(this.mossPaths[mossNew.run], mossNew.s).y - 1)) {
+        floors.length = 0;
+        this.mossRide = mossNew;
+      }
       // two at the same height (a basket flush on the path at its bottom stop): the one under his middle, a moving one first (lift.ts),
       // so a lift never rises without him
       const plat = pickFloor(floors, p.x);
@@ -3306,6 +3332,10 @@ export class GameEngine {
           if (landV > 260) this.spawnJumpDust(p.x, p.y, landV);
         }
       }
+
+      if (this.mossRide) this.mossHold(mossNew === this.mossRide ? playerFeet - playerPrevFeet : 0);
+      else p.sliding = undefined;
+      if (p.grounded) { this.mossCarry = false; this.mossThrowVy = 0; }
 
       // calm water (swim.ts): in deep enough, he swims; it never costs a life
       this.swimCheck(dt);
@@ -6335,11 +6365,15 @@ export class GameEngine {
     p.squashX = 1.3;
     p.squashY = 0.7; // hurt flinch
     this.letGoOfRope(0.6);
+    // (on the moss: no knock-back, the slide slows, MOSS.hurtKeep; the lead's ruling, 12-15)
+    if (this.mossRide) this.mossRide.v *= MOSS.hurtKeep;
+    else {
     p.vy = -PHYS.hurtKnockV;     // small knockup
     // away from what hit him: it used to push him away from where he FACED, so a hit from behind threw him back into the foe, which
     // hit him again as soon as the 1.2 s of safety ran out (play-testers, 2026-10-25)
     // (a hurt that holds him, PieceHurt.hold: straight up and back down where he stood)
     p.vx = hold ? 0 : knockDir(p.x, p.facing, fromX) * 180;
+    }
     this.airDrive = newAirDrive();
     this.camera.trauma = Math.min(1.0, this.camera.trauma + 0.5);
     sound.playPlayerHurt();
@@ -8456,6 +8490,76 @@ export class GameEngine {
 
   /** The one ground take-off: a press on the ground or in coyote time, and a press buffered before landing (audit A-04: the buffered
    *  path had its own copy that left at the full jump, ignoring a web's drag and a spore cloud's drowsiness). */
+  /** he is still where his ride on the moss says (nothing else moved him: a respawn, a climb, a piece's carry ends the ride) */
+  private mossRideHere(): boolean {
+    const p = this.player, r = this.mossRide!;
+    if (p.climbing || p.hanging || p.isVineSwinging) return false;
+    const at = mossAt(this.mossPaths[r.run], r.s);
+    return Math.abs(p.x - at.x) < 3 && Math.abs(p.y - at.y) < 3;
+  }
+
+  /** one frame on the moss (mossSlide.ts mossStep): a jump off its face, or the slide; thrown at a crest or a lip, handed to the ground */
+  private mossFrame(dt: number) {
+    const p = this.player, r = this.mossRide!;
+    p.ducking = false;
+    this.edgeTarget = 0;
+    if (this.jumpBufferTimer > 0) this.jumpBufferTimer -= dt;
+    if (this.input.state.jumpPressed || this.jumpBufferTimer > 0) {
+      const j = mossJump(this.mossPaths, r, PHYS.jumpV * drowsyJump(this.drowsy) * this.dragJump);
+      this.mossRide = null;
+      p.grounded = true;
+      this.groundJump();
+      p.vx = j.vx;
+      p.vy = j.vy;
+      this.mossCarry = true;
+      this.mossThrowVy = Math.min(0, r.v * Math.sin(mossAt(this.mossPaths[r.run], r.s).a));
+      p.sliding = undefined;
+      return;
+    }
+    const steer = this.inputGrace > 0 ? 0 : this.input.state.left ? -1 : this.input.state.right ? 1 : 0;
+    const o = mossStep(this.mossPaths, r, { dir: steer, easy: this.easy }, dt);
+    // (coyote time as on any ground: a jump pressed a moment after a lip has thrown him still leaves as a jump)
+    this.coyoteTimer = this.forgive.coyote + 0.001;
+    if (o.kind === 'on') {
+      const at = mossAt(this.mossPaths[r.run], r.s);
+      p.x = at.x;
+      p.y = at.y;
+      p.vx = r.v * Math.cos(at.a);
+      p.vy = r.v * Math.sin(at.a);
+      if (Math.abs(r.v) > 20) p.facing = r.v > 0 ? 1 : -1;
+      return;
+    }
+    this.mossRide = null;
+    p.sliding = undefined;
+    p.x = o.x;
+    p.y = o.y;
+    p.vx = o.vx;
+    if (o.kind === 'air') {
+      // (thrown: a lip's arc; a jump a moment after is still a jump off the ground, coyote time, and the slide's speed carries)
+      p.vy = o.vy;
+      p.grounded = false;
+      this.mossCarry = true;
+      this.mossThrowVy = Math.min(0, o.vy);
+    } else p.vy = 0;
+  }
+
+  /** on the moss after the floors: he stands on it (grounded, both jumps back); `land` how far his feet fell this frame if he just landed */
+  private mossHold(land: number) {
+    const p = this.player, r = this.mossRide!;
+    const at = mossAt(this.mossPaths[r.run], r.s);
+    p.x = at.x;
+    p.y = at.y;
+    p.vx = r.v * Math.cos(at.a);
+    p.vy = r.v * Math.sin(at.a);
+    p.grounded = true;
+    p.jumpsLeft = 2;
+    p.isDoubleJumping = false;
+    p.somersaultAngle = 0;
+    p.sliding = at.a;
+    this.standingOnId = -1;
+    if (land > 260 / 30) this.spawnJumpDust(p.x, p.y, land * 30);
+  }
+
   private groundJump() {
     const p = this.player;
     // (the fog decides at the take-off, as the run code does for a press on the ground: a buffered jump leaves on the landing frame,

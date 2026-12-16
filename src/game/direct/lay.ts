@@ -57,6 +57,7 @@ import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } fro
 import type { PatienceSpot } from '../patience.ts';
 import type { Pool, Waterfall } from '../waterfalls.ts';
 import type { Capuchin } from '../capuchin.ts';
+import { mossFaults, type MossRun } from '../mossSlide.ts';
 
 export type Setting = 'normal' | 'easy';
 /** a patience spot as a level lays it (Beat.patience) */
@@ -270,6 +271,10 @@ export interface Beat {
    *  set's rising plume over the warm air's glow. Checked (sprayFaults): a floor under it, nothing solid in its column, its top over
    *  SPRAY_MIN of rise */
   sprays?: Array<{ x0: number; x1: number; top: number; floor: number }>;
+  /** THE MOSS SLIDE (mossSlide.ts, pieces/mossPiece.ts; ENG-47A): wet-moss runs he slides down, the speed from the ground. Each a line of
+   *  points (x rising), its joints rounded; its ends 'ground' (a floor meets it at that height) or 'lip' (it throws him); `lips` its inner
+   *  joints that are lips (two roads). Checked (mossFaults): no stretch over MOSS.steepest, a floor at every ground end, no basin */
+  moss?: import('../mossSlide.ts').MossRun[];
   /** A GUST LANE and its CHIMES (World 4's wind, zones.ts 'wind', windPush; the chimes w4Kit.ts chimeLean, w4Play.ts; ENG-42A P4): wind
    *  blowing `dir` across x0..x1 over the floor at `floor`, on its own cycle (`period` s, `warn` s of the chimes swinging and ringing first,
    *  then `active` s of gust; defaults GUST), and a chime post at each x of `chimes` on that floor, swinging before every gust and leaning
@@ -457,6 +462,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const horns: number[] = [];
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
   const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [];
+  const moss: MossRun[] = [];
   const chimes: Array<{ x: number; y: number; zone: number }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
@@ -524,6 +530,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const f of b.feathers ?? []) feathers.push({ x: f.x, from: { ...f.from }, to: { ...f.to } });
     for (const w of b.shows ?? []) shows.push({ x: w.x, floor: w.floor, to: { ...w.to } });
     for (const c of b.sprays ?? []) sprays.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
+    for (const m of b.moss ?? []) moss.push({ ...m, pts: m.pts.map((q) => ({ ...q })), ends: [...m.ends] as MossRun['ends'], ...(m.lips ? { lips: [...m.lips] } : {}) });
     for (const d of b.riverDoors ?? []) riverDoors.push({ ...d });
     for (const { putBack, ...l } of b.ledges ?? []) { ledges.push({ ...l }); checked.push({ ...l, ...(putBack ? { putBack } : {}) }); }
     for (const z of b.spores ?? []) {
@@ -713,6 +720,9 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (the falls and the spray lifts: inside the world, a spray on a floor with its column clear, sprayFaults)
   const badFalls = sprayFaults(cascades, sprays, platforms, { width: L.width, height: L.height });
   if (badFalls.length) throw new Error(`direct level ${config.id}: ${badFalls.join('; ')}`);
+  // (the moss runs: no stretch too steep, a floor at every ground end, no basin he stops in for good, mossFaults)
+  const badMoss = mossFaults(moss, (x, y) => platforms.some((p) => p.type === 'solid' && Math.abs(p.y - y) < 1 && x >= p.x - 1 && x <= p.x + p.width + 1));
+  if (badMoss.length) throw new Error(`direct level ${config.id}: ${badMoss.join('; ')}`);
   // (the feathers: each lands on a floor, from high over it, let go before he gets there, featherFaults)
   const badFeathers = featherFaults(feathers, platforms, { width: L.width, height: L.height });
   if (badFeathers.length) throw new Error(`direct level ${config.id}: ${badFeathers.join('; ')}`);
@@ -796,7 +806,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(moss.length ? { moss } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),

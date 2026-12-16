@@ -38,6 +38,7 @@ import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
 import { HORN_TOY, hornToyLayout } from './direct/hornHarness.ts';
 import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
 import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
+import { MOSS_TOY, mossToyLayout } from './direct/mossHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BUD_TOY, budToyLayout } from './direct/budHarness.ts';
@@ -299,6 +300,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   cub: { id: WANT_CUB_TOY, layout: cubToyLayout, cfg: { asides: false } },
   // (3-9's last two pieces, ENG-39C: the outflow parade and the friends' chimney, on the bat's want)
   friends: { id: FRIENDS_TOY, layout: friendsToyLayout, cfg: { asides: false } },
+  // (4-7's pieces, ENG-47A: on 4-1's config too)
+  moss: { id: MOSS_TOY, layout: mossToyLayout, from: '4-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

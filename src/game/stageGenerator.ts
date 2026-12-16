@@ -141,6 +141,8 @@ export interface GeneratedStage {
   /** World 4's painted falls, art only, and its spray columns (pieces/fallsPiece.ts; direct/lay.ts Beat.cascades, Beat.sprays): a spray is
    *  also laid as warm air (proto.w4.updrafts and `updrafts`, the same objects) */
   cascades?: import('./pieces/fallsPiece.ts').FallsBox[];
+  /** THE MOSS SLIDE's runs (mossSlide.ts; pieces/mossPiece.ts draws them; direct/lay.ts Beat.moss): wet moss he slides down */
+  moss?: import('./mossSlide.ts').MossRun[];
   sprays?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts; direct/lay.ts Beat.shows): she flies to where he will land and back, once a visit */
   shows?: import('./pieces/showPiece.ts').ShowSpot[];

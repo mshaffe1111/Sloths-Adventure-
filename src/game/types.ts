@@ -107,6 +107,8 @@ export interface LevelConfig {
 }
 
 export interface PlayerState {
+  /** on a moss run (mossSlide.ts): the slope's angle under him (radians, y down); unset off the moss */
+  sliding?: number;
   /** down for a moment after losing a life (engine.ts lifeLost): drawn in his knocked-out pose (AN-1) */
   downed?: boolean;
   /** standing still right at the end of a ledge, facing out over it this way (1 its right end, -1 its left; engine.ts edgeOffset) */
