@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -460,3 +460,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 8:10 PM DIRECT-44 STOPPED on merging ENG-CHIME 2d383f4c4 onto 3d07379e7: 6 files conflict (dotTips.ts semantic: 44A's `chimed` vs CHIME's `thing`; types.ts, threadFixtureStage.ts, the catalog). RULED (A): ENG-CHIME makes the union t-eng-chime-44 (3d07379e7 + 2d383f4c4, keep both), conflict-touched checks + a 4-4 storm play + lock vs 3d07379e7; the lead accepts --base 3d07379e7; DIRECT-44 merges that. ENG-QUEUE's plan moves after it (budget 45 min, hard stop 1 h 15).
 - 8:20 PM DIRECT-43: the note card cut to 33 words (898715575): the crumble tip now at x14,785, 25 px onto the shelf (was 15,122) -> ENG-QUEUE's near-end rule. Mist data fixed (band edge gone, his rock shows sideways); the engine items -> ENG-MIST started.
 - 8:21 PM ENG-CARD ACCEPTED 2a9832329 (accept.ts PASS, CHECKED). DIRECT-43 told to stop its shards on the superseded head ba9866014 (whole suite once on 4-3's final head, after ENG-QUEUE + ENG-MIST).
+- 8:27 PM LANE LOOK (branches opened): ENG-CHIME union pushed (t-eng-chime-44 8e7b9a891); ENG-47A b1 report pushed (6766ee405); ENG-49A proof underway (3e5d72a74, the bare spire on 4-96); ENG-48A P6 notches in (412102171); ENG-45A no push for 42 min (budget 8:45 PM); ENG-MIST and ENG-QUEUE not pushed yet. ENG-46A had not read its queue (its final head aadbd3c3c ignores the four look items): told to stop its touched run and fix them. DIRECT-44 merged 44B (5bfa92e56). PR #90 open, not merged (CHECKED). Re-armed trig_012BbXKG3i3r3QfZX3oywPwZ.
