@@ -1,0 +1,5 @@
+# GREEN: the swing test and ENG-44B's deck test on b477acac6 (main tree, tools/ and src/ clean), Tue Dec 15 20:26:13 EST 2026
+ok 1 - respawned on a soldiers' hung deck under its line, he jumps up to the line and goes on: never off the deck's end (ENG-44B, 4-4 L11)
+ok 2 - on a soldiers' hanging line his way on is past its swing: he never steers back on it, and lets go forward toward the next line (ENG-44C, 4-4 kid Normal 3)
+# pass 2
+# fail 0

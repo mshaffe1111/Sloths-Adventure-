@@ -1,0 +1,72 @@
+# touched b477acac6 base b8a64c78e1b6366c81f8fdd579d92081a982d414, clean worktree, Tue Dec 15 20:26:33 EST 2026
+# touched.ts b8a64c78e..b477acac64fd9a3eb026ae9da7f2727c60319dbd: 1 changed source files (firsttimer)
+# 56 test files
+# file src/game/beadCamera.test.ts
+# file src/game/directLevel33.test.ts
+# file src/game/directLevel34.test.ts
+# file src/game/directLevel35.test.ts
+# file src/game/directLevel36.test.ts
+# file src/game/directLevel37.test.ts
+# file src/game/directLevel38.test.ts
+# file src/game/directLevel39.test.ts
+# file src/game/eagleGlance.test.ts
+# file src/game/eyes.test.ts
+# file src/game/fallsBots.test.ts
+# file src/game/fernBots.test.ts
+# file src/game/firstTimerBot.test.ts
+# file src/game/frogLine.test.ts
+# file src/game/gaitTime.test.ts
+# file src/game/gen2/darkBots.test.ts
+# file src/game/gen2/lureBots.test.ts
+# file src/game/gen2/moonBots.test.ts
+# file src/game/gen2/pacerLay.test.ts
+# file src/game/gen2/rootBots.test.ts
+# file src/game/gen2/sporeBots.test.ts
+# file src/game/gen2/teachSpoken.test.ts
+# file src/game/hum.test.ts
+# file src/game/humJoin.test.ts
+# file src/game/humReplay.test.ts
+# file src/game/loopToy.test.ts
+# file src/game/thread.test.ts
+# file src/game/tipBand.test.ts
+# file src/game/w6Stages.test.ts
+# file tools/inspect/barBots.test.ts
+# file tools/inspect/boaBots.test.ts
+# file tools/inspect/cageBot.test.ts
+# file tools/inspect/castBots.test.ts
+# file tools/inspect/chaseBots.test.ts
+# file tools/inspect/clockRide.test.ts
+# file tools/inspect/firsttimer.test.ts
+# file tools/inspect/gaitBare.test.ts
+# file tools/inspect/gaitBots.test.ts
+# file tools/inspect/gaitLearn.test.ts
+# file tools/inspect/hopJudged.test.ts
+# file tools/inspect/lianaRide.test.ts
+# file tools/inspect/lineBot.test.ts
+# file tools/inspect/pacerRespawn.test.ts
+# file tools/inspect/padRide.test.ts
+# file tools/inspect/pitClimb.test.ts
+# file tools/inspect/rescueWait.test.ts
+# file tools/inspect/riverRide.test.ts
+# file tools/inspect/rowWheels.test.ts
+# file tools/inspect/snapRide.test.ts
+# file tools/inspect/snapperBonk.test.ts
+# file tools/inspect/snapperTaught.test.ts
+# file tools/inspect/tierBots.test.ts
+# file tools/inspect/travelBots.test.ts
+# file tools/inspect/wheelBoard.test.ts
+# file tools/inspect/wheelRide.test.ts
+# file tools/inspect/wheelStepOff.test.ts
+TAP version 13
+# Subtest: P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 1 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 2980.502714
+  type: 'test'
+  ...
+# Subtest: P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 2 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 2239.854669
+  type: 'test'
+  ...
