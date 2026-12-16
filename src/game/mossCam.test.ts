@@ -69,9 +69,9 @@ for (const s of ['normal', 'easy'] as const) for (const way of WAYS) {
     const slope = rows.slice(fastAt + 30).filter((q) => q.on && q.x < T.dip.x - 60 && q.vx > MOSS_CAM.from * PHYS.maxRun);
     assert.ok(slope.length >= 3, `only ${slope.length} frames at speed on the slope`);
     for (const q of slope) {
-      const ax = q.x + q.vx * MOSS_CAM.seen, ay = mossY(run, Math.min(ax, T.dip.x));
+      const ax = q.x + q.vx * MOSS_CAM.seen, ay = mossY(run, ax);
       // (the point ahead and the surface there in the view: across to its right edge, and over its foot)
-      assert.ok(q.cx + q.vw >= Math.min(ax, T.dip.x) - 2, `${s} ${way.name} x ${q.x.toFixed(0)}: the view ends at ${(q.cx + q.vw).toFixed(0)}, the point a second ahead is ${ax.toFixed(0)} (${q.vx.toFixed(0)} px/s)`);
+      assert.ok(q.cx + q.vw >= ax - 2, `${s} ${way.name} x ${q.x.toFixed(0)}: the view ends at ${(q.cx + q.vw).toFixed(0)}, the point a second ahead is ${ax.toFixed(0)} (${q.vx.toFixed(0)} px/s)`);
       assert.ok(q.cy + q.vh >= ay, `${s} ${way.name} x ${q.x.toFixed(0)}: the surface ahead (y ${ay.toFixed(0)}) is under the view's foot ${(q.cy + q.vh).toFixed(0)}`);
       assert.ok(q.x >= q.cx + 20, 'he left the view behind');
     }

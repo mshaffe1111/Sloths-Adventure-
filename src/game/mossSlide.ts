@@ -341,13 +341,17 @@ function walksOn(m: MossPath, s: number): boolean {
 /**
  * THE SPEED CAMERA (ENG-47A piece 3): at speed on the moss, and through a throw or a jump off it until he is down, the view is FRAMED
  * (the engine's frame rule, PieceHost.frame: it eases wider as far as a readable Pokey allows, bossCamera.ts GIANT_FRAME.max, and keeps
- * the box across and in the clear height) round him and where he will be MOSS_CAM.seen seconds on: the point his speed carries him to,
+ * the box across and in the clear height) round him and where he will be MOSS_CAM.aim seconds on (so at least `seen` is in view): the
+ * point his speed carries him to,
  * at the ground there (the moss surface, else the highest floor under that point, else a fall's depth under him). So the view leads
  * ahead AND down a slope, and off a lip it shows the landing. Under MOSS_CAM.from of his run it lets go, and the view eases back.
  */
 export const MOSS_CAM = {
   /** how far ahead the view shows, in seconds of his speed (both settings: Easy is slower, so it shows less ground for the same time) */
   seen: 1.0,
+  /** … and how far ahead the framed box reaches (s): past `seen`, because the view eases out behind a growing box (GIANT_FRAME.rateOut)
+   *  and he gathers speed as it does; framed at exactly `seen` it trailed it by 35 px down 4-95's first slope (mossCam.test.ts) */
+  aim: 1.25,
   /** framed only at this share of his run (PHYS.maxRun) or faster */
   from: 0.9,
   /** with nothing under the point ahead: the box goes this far under him (px), so a drop reads as a drop */
@@ -357,7 +361,7 @@ export const MOSS_CAM = {
 /** the box to frame: his body and the ground where he will be in MOSS_CAM.seen s; `groundAt(x, above)` is the highest floor at x under
  *  `above` (NaN for none) */
 export function mossCamBox(paths: readonly MossPath[], x: number, y: number, vx: number, groundAt: (x: number, above: number) => number): { x0: number; x1: number; y0: number; y1: number } {
-  const ax = x + vx * MOSS_CAM.seen;
+  const ax = x + vx * MOSS_CAM.aim;
   let gy = NaN;
   for (const m of paths) {
     const sy = mossY(m, ax);
