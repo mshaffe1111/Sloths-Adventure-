@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -462,3 +462,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 8:20 PM DIRECT-43: the note card cut to 33 words (898715575): the crumble tip now at x14,785, 25 px onto the shelf (was 15,122) -> ENG-QUEUE's near-end rule. Mist data fixed (band edge gone, his rock shows sideways); the engine items -> ENG-MIST started.
 - 8:21 PM ENG-CARD ACCEPTED 2a9832329 (accept.ts PASS, CHECKED). DIRECT-43 told to stop its shards on the superseded head ba9866014 (whole suite once on 4-3's final head, after ENG-QUEUE + ENG-MIST).
 - 8:27 PM LANE LOOK (branches opened): ENG-CHIME union pushed (t-eng-chime-44 8e7b9a891); ENG-47A b1 report pushed (6766ee405); ENG-49A proof underway (3e5d72a74, the bare spire on 4-96); ENG-48A P6 notches in (412102171); ENG-45A no push for 42 min (budget 8:45 PM); ENG-MIST and ENG-QUEUE not pushed yet. ENG-46A had not read its queue (its final head aadbd3c3c ignores the four look items): told to stop its touched run and fix them. DIRECT-44 merged 44B (5bfa92e56). PR #90 open, not merged (CHECKED). Re-armed trig_012BbXKG3i3r3QfZX3oywPwZ.
+- 8:38 PM RULINGS: ENG-MIST approach accepted (the soft end from his ground to the first hidden ledge; thick wash only over hidden rows, ~0.45 over open air; look() frames the next three ledges at the 1.65 cap, 79% of ledges 1 and 3; he never leaves the screen). ENG-47A valleys: (A) a stop in a valley 1.5 s sets him back to the last flag, nothing lost; Dot once: "Too slow! Let's ride it again." Toy id clash: 4-96 is ENG-49A's (3e5d72a74); ENG-47A picks another.
