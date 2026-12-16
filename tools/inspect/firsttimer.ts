@@ -112,7 +112,7 @@ import { flownKey } from '../../src/game/gen2/wheelLay.ts';
 import { flowerLeft, flowerOpen, moonFlowers, type Flower } from '../../src/game/moon.ts';
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
 import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../src/game/zones.ts';
-import { HAND_REACH, ropeSpeed } from '../../src/game/rope.ts';
+import { HAND_REACH, ROPE_RISE, ropeSpeed } from '../../src/game/rope.ts';
 import { winchPhase, type Winch } from '../../src/game/pieces/winchPiece.ts';
 import { LINE_HOP } from '../../src/game/lineReach.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
@@ -3175,10 +3175,13 @@ export class FirstTimerRun {
   private pastLiana(p: PlayerState): Pt | null {
     const own = this.sim.vines.find((q) => q.id === p.swingVineId);
     if (!own) return this.prog.target(p);
-    // (a soldiers' hanging line is a hold on the chain of lines: the route's rope points ahead are his, as on a taut line, 4-4)
-    if (own.line) return this.prog.target({ x: p.x, y: p.y, hanging: true });
     const reach = (own.bottomY - own.topY) * Math.sin(Math.max(vineAmp(own), 0.1)) + 40;
-    const on = (q: Pt) => Math.abs(q.x - own.x) <= reach && q.y <= own.bottomY + 60 && q.y >= own.topY - 40;
+    // (a soldiers' hanging line (Vine.line, 4-4): the route's points along it lie at the ledges' height, ROPE_RISE under the lines and so
+    //  110 px under its foot, never within 60: none read as on it, so it takes this rule only reaching that far. ENG-44A gave it a
+    //  shortcut instead, the first route point 90 px from his place, and his place stays at the last line's end while he swings: on the
+    //  forward swing that point was BEHIND him, he steered back and let go back onto the line he came from, then went west to a rescue
+    //  (4-4 kid Normal 3, x 17,482, ENG-44C). The liana rule's own fault, ENG-16F's, all over again)
+    const on = (q: Pt) => Math.abs(q.x - own.x) <= reach && q.y <= own.bottomY + (own.line ? ROPE_RISE : 60) && q.y >= own.topY - 40;
     const pts = this.prog.pts;
     // (where the route crosses this liana, from his place on the route on: a liana the route does not cross steers as before)
     let i = this.prog.cur;

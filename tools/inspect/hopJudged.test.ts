@@ -951,3 +951,63 @@ test('respawned on a soldiers\' hung deck under its line, he jumps up to the lin
   assert.ok(runs >= 36, `two layouts, every tier, both settings, two seeds: ${runs} runs`);
   assert.deepEqual(bad, []);
 });
+
+// (ENG-44C, 4-4 on t-direct-44 + t-eng-44b, kid Normal 3: on the hanging line past L24 his steer flipped back and forth, and he let go
+//  on the backswing onto L24 behind him, then went west to a rescue. pastLiana's soldiers' shortcut (ENG-44A) aimed at the first route
+//  point 90 px from his place, which stays at the last line's end while he swings: behind him on the forward swing. The bar, on the
+//  lines toy (4-70: line A, the hanging line at x 1,500, line B), every tier, both settings, seeds 1-3: while he swings on the hanging
+//  line, what he means never steers back (left), his let-go goes out forward (vx > 0), and he next holds line B)
+test('on a soldiers\' hanging line his way on is past its swing: he never steers back on it, and lets go forward toward the next line (ENG-44C, 4-4 kid Normal 3)', async () => {
+  const ft = await import('./firsttimer.ts');
+  const { CAST_BOTS } = await import('./castBots.ts');
+  const { withFixtureConfig } = await import('../../src/game/realPlay.ts');
+  const { DIRECT_LEVELS } = await import('../../src/game/direct/registry.ts');
+  const { threadFixtureLevel } = await import('../../src/game/threadFixtureStage.ts');
+  const { LINES_ROW: T, LINES_TOY, linesToyLayout } = await import('../../src/game/direct/linesHarness.ts');
+  type R = { t: number; sim: { p: { x: number; vx: number; isVineSwinging?: boolean; hanging?: boolean } } };
+  const P = ft.FirstTimerRun.prototype as unknown as { intend: (this: R) => { left?: boolean; right?: boolean } };
+  const it = P.intend;
+  let back: string[] = [];
+  P.intend = function (this: R) {
+    const o = it.call(this);
+    const p = this.sim.p;
+    if (p.isVineSwinging && Math.abs(p.x - T.swing.x) < 400 && o.left) back.push(`t ${this.t.toFixed(2)} x ${Math.round(p.x)}`);
+    return o;
+  };
+  const bad: string[] = [];
+  let runs = 0;
+  DIRECT_LEVELS[LINES_TOY] = { id: LINES_TOY, layouts: [{ normal: linesToyLayout('normal'), easy: linesToyLayout('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(LINES_TOY), () => {
+      for (const bot of Object.keys(CAST_BOTS)) for (const setting of ['normal', 'easy'] as const) {
+        const who = CAST_BOTS[bot]?.[setting];
+        if (!who) continue;
+        for (const seed of [1, 2, 3]) {
+          back = [];
+          let swung = false, letGo: number | null = null, next: string | null = null;
+          const run = ft.firstTimer(LINES_TOY, seed, who, {
+            cap: 120,
+            onFrame: (sim) => {
+              const p = (sim as unknown as R['sim']).p, e = (sim as unknown as { e: { ropeId: number; ropes: Array<{ id: number; x0: number }> } }).e;
+              if (p.isVineSwinging && Math.abs(p.x - T.swing.x) < 400) { swung = true; return; }
+              if (swung && letGo === null) letGo = p.vx;
+              if (swung && next === null && p.hanging) next = (e.ropes.find((r) => r.id === e.ropeId)?.x0 ?? -1) >= T.b.x0 ? 'B' : 'back';
+            },
+          });
+          const tag = `${bot} ${setting} ${seed}`;
+          runs++;
+          if (!swung) { bad.push(`${tag}: the toy reads too little: he never swung`); continue; }
+          if (back.length) bad.push(`${tag}: steered back on the swing ${back.length} frames (first ${back[0]})`);
+          if (letGo !== null && letGo <= 0) bad.push(`${tag}: let go going back (vx ${Math.round(letGo)})`);
+          if (next !== 'B') bad.push(`${tag}: next held ${next ?? 'nothing'}, not line B`);
+          if (run.end !== 'shrine' || run.rescues) bad.push(`${tag}: ended ${run.end}, ${run.rescues} rescues`);
+        }
+      }
+    });
+  } finally {
+    P.intend = it;
+    delete DIRECT_LEVELS[LINES_TOY];
+  }
+  assert.ok(runs >= 27, `every tier, both settings, three seeds: ${runs} runs`);
+  assert.deepEqual(bad, []);
+});
