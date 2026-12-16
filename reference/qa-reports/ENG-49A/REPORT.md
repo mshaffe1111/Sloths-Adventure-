@@ -17,6 +17,12 @@ q0 throughout, at 4x) cannot be met in this container by the game we ship. **My 
 measuring the control under them. The relative part (<= 1.25x 4-1) and the drawcheck part pass. The absolute check belongs on a
 phone: the lead's test link on Matt's Pixel (the §5 phones). The lead rules.
 
+## THE LEAD'S RULING on the proof (its message queued 9:30 PM ET, read 9:37 PM)
+GO the round spire (not the fallback). **In this container the bar is RELATIVE: spire p95 <= 1.25x 4-1's at like-for-like points,
+plus drawcheck's limits, plus no gap over 60 ms in frameprof's first 5.6 s live. The absolute numbers are checked on a phone at 4-9's
+release (the test link on Matt's phone).** R 160, rings of 270, sideways at the engine's own zoom: accepted. Every piece's checkpoint
+reports drawcheck upright (353 of 400 used bare). Pieces 2-8 GO in the plan's order; budget 4 h from 9:37 PM, hard stop 5 h.
+
 ## The pass line, item by item (counts lines from the logs)
 Log: the final pass `final.txt` (head b9a2098a0, 20 s walk each, idle machine, one dev server). A first matrix at b752ffe69 (before
 the 3-px slice floor) is `full.txt` and agrees.
