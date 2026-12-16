@@ -41,7 +41,7 @@ No player's phone loads `firsttimer.ts`, so "live since 0.10.12" is not so: the 
 | Touched run on 676c0f9b2 (61 files) | `# tests 666 # pass 664 # fail 1` EXIT 1: MY miss, the scan flagged clipcheck's own plant line (I had run only phonePointer.test.ts before that clipcheck commit). Fixed in 2a9832329 | logs/touched-676c0f9b2-RED-scan-vs-clipcheck-plant.txt (an earlier try was stopped by my tool's 30 min limit with no counts: logs/touched-676c0f9b2-try1-KILLED-30min-limit.txt) |
 | The scan fix | phonePointer.test.ts `# tests 5 # pass 5 # fail 0`; plant P3 (the mark removed from clipcheck's plant line): `# fail 1` | logs/green-scanfix.txt |
 | clipcheck real clear on 2a9832329 (fresh:side, fresh:up) | `planted (fresh side): ... 4 card buttons caught off the safe area` / `✓ no breaches` / PASS EXIT 0 | logs/clipcheck-realclear-2a9832329.txt |
-| **Touched run on the code head 2a9832329 (the same 61 files)** | TOUCHED2 | logs/touched-2a9832329.txt |
+| **Touched run on the code head 2a9832329 (the same 61 files)** | `# tests 666 # pass 665 # fail 0 # todo 1` EXIT 0 (7:08-7:37 PM ET; a 6:31 PM run was lost to a container restart) | logs/touched-2a9832329.txt |
 | Lock, base record then head check | base `lock: wrote 3264 builds of 102 stages` EXIT 0; head `lock: 102/102 stages unchanged` EXIT 0 | logs/lock-base-6f4d441e9.txt, logs/lock-head-676c0f9b2-vs-base.txt |
 | clipcheck FULL on 676c0f9b2 (all steps, 6 walks; the new step's 12 real-clear shots in clip-realclear-head/, looked at) | `PASS (83 known) (1067 s)` EXIT 0. (My log kept only its last 40 lines, so the sideways plants' own "caught" lines were cut; a missed plant pushes to the could-not-open list and fails the run, so PASS means all three were caught. Base fresh:side printed its line: 4 buttons caught.) | logs/clipcheck-full-676c0f9b2.txt |
 | Acceptance `tools/team/accept.ts` | the lead's tool (on b70dfd33d); the lead runs it: `npx tsx tools/team/accept.ts t-eng-card 2a9832329 --kind engine --lane ENG-CARD --base 6f4d441e9` | |
@@ -117,4 +117,4 @@ They all `import('/tools/inspect/firsttimer.ts')` from the repo, so each gets th
 - Playwright's `page.evaluate` counts as a user gesture: `__play` goes fullscreen, and `setViewportSize` then fails.
 - A scan test that forbids a pattern must allow the checks' own planted copies of it, marked: run it again after every later commit.
 
-Hours and cost: HOURS.
+Hours and cost: 4:52 PM to 7:40 PM ET, about 2 h 50 of clock (budget 1 h 30, hard stop 3 h); about 1 h 05 of it was waiting on runs (a touched run cut by my tool's 30-min limit, one lost to a container restart, and one that found my own scan miss). Cost: get_session gives no cost figure.
