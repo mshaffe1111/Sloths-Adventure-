@@ -11,7 +11,7 @@ TAP version 13
 # Subtest: src/game/diveRow.test.ts
 not ok 1 - src/game/diveRow.test.ts
   ---
-  duration_ms: 1854.269598
+  duration_ms: 1922.588883
   type: 'test'
   location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:1:1'
   failureType: 'testCodeFailure'
@@ -28,4 +28,4 @@ not ok 1 - src/game/diveRow.test.ts
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1867.780398
+# duration_ms 1942.918604

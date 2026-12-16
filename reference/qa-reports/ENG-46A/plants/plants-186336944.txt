@@ -1,7 +1,7 @@
 ## P1-cover (src/game/dive.ts)
 not ok 2 - normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
 not ok 3 - easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
-# pass 19 # fail 2 
+# pass 22 # fail 2 
 ## P2-wakelift (src/game/engine.ts)
 not ok 4 - normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
 not ok 5 - easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
@@ -12,26 +12,29 @@ not ok 14 - normal: a gust over the wake leans it with the wind; jumped in upwin
 not ok 15 - easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
 not ok 17 - normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
 not ok 18 - easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
-# pass 12 # fail 9 
+# pass 15 # fail 9 
 ## P3-letgo (src/game/glide.ts)
 not ok 12 - easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
 not ok 13 - the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
-# pass 19 # fail 2 
+# pass 22 # fail 2 
 ## P4-lean (src/game/dive.ts)
 not ok 16 - the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
-# pass 20 # fail 1 
+# pass 23 # fail 1 
 ## P5-rearm (src/game/pieces/divePiece.ts)
 not ok 20 - her great dive is whole again on a respawn until he has stood above the mist
-# pass 20 # fail 1 
+# pass 23 # fail 1 
 ## P6-easy (src/game/direct/lay.ts)
 not ok 8 - Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
-# pass 20 # fail 1 
+# pass 23 # fail 1 
 ## P8-missed (src/game/pieces/divePiece.ts)
 not ok 19 - her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is at its mark
-# pass 20 # fail 1 
+# pass 23 # fail 1 
+## P9-preload (src/game/stageManifest.ts)
+not ok 23 - a stage that lays dives loads her paintings before its first frame (stageReady: dive-art, plain pictures); one without, never
+# pass 23 # fail 1 
 ## P7-tellfault (src/game/direct/lay.ts)
 not ok 9 - the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
-# pass 20 # fail 1 
+# pass 23 # fail 1 
 ## BASE 6f4d441e9 (the test, its toys and dive.ts's rules only)
 not ok 1 - src/game/diveRow.test.ts
 # pass 0

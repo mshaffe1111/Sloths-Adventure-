@@ -1,6 +1,7 @@
 // ENG-46A COPY of REL-41's pagebot41.mjs: one change, for the dive TOYS (direct/diveHarness.ts 4-90..4-94, in no world's list): the bot's
 // own model finds the toy's config by its id while it is built and while it steps (realPlay.ts withFixtureConfig, threadFixtureStage.ts
-// threadFixtureLevel), as the node bots do (tools/inspect/diveBots.ts). The page itself plays the toy by ?fixture=<name> (PB_Q).
+// threadFixtureLevel), as the node bots do (tools/inspect/diveBots.ts). The page itself plays the toy by ?fixture=<name> (PB_Q). And
+// one guard: if the bot has not taken over after 15 s (the page's engine started before the hook), the toy is started again by __play.
 // REL-41 COPY of reference/qa-reports/DIRECT-36/trace/pagebot.mjs (harness only, 12-15): a fresh save opens World 4's story first (the
 // story player, StoryPlayer.tsx, before 4-1: "Act II, The Cost"), and DIRECT-36's player taps no story card, so it stood on the first card
 // until its wall limit. This copy READS each story card as a player would: the card's words go into `said` as "STORY: ...", and 2 s after
@@ -115,7 +116,7 @@ const cerrs = [];
 page.on('console', (m) => { if (m.type() === 'error') { cerrs.push(m.text().slice(0, 600)); if (cerrs.length < 6) console.log('CONSOLE.ERROR', m.text().slice(0, 600)); } });
 await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&layout=${layout}${process.env.PB_Q ?? ""}`, { timeout: 300000 });
 const t0 = Date.now();
-let shot = 0, said = [], lastBub = '', bubSince = 0, taps = 0, findSince = 0, storyText = '', storySince = 0, storyTaps = 0;
+let replayed = false, shot = 0, said = [], lastBub = '', bubSince = 0, taps = 0, findSince = 0, storyText = '', storySince = 0, storyTaps = 0;
 const log = [];
 while (Date.now() - t0 < 600 * 1000) {
   await sleep(500);
@@ -127,6 +128,9 @@ while (Date.now() - t0 < 600 * 1000) {
       frames: PB.frames, done: PB.done, err: PB.err, lost: PB.lives.length, hits: PB.hits.length, rescues: PB.rescues, why: PB.rescueWhy, livesAt: PB.lives, plats: PB.plats, bub,
       exitX: e.currentStage?.exitTotemX };
   }).catch((err) => ({ err: String(err).slice(0, 120) }));
+  // (ENG-46A: under load the page's engine can start before the hook is in, and its bot never takes over: once, after 15 s, the toy is
+  //  started again through the page's own __play, a new engine made after the hook)
+  if (st.none && st.hooked && !replayed && Date.now() - t0 > 15000) { replayed = true; await page.evaluate((s) => window.__play?.(s, 1), stage).catch(() => {}); }
   if (st.bub && st.bub !== lastBub) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`); lastBub = st.bub; }
   if (st.bub && st.bub.includes("I'll wait")) { if (!bubSince) bubSince = Date.now(); else if (Date.now() - bubSince > 2000) { await page.locator('.dg-bub').first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); bubSince = 0; } } else bubSince = 0;
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
