@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -105,11 +105,14 @@ Briefs: reference/handoffs/briefs-1215/.
   w4LongDrop.ts is DIRECT-47's to delete. (b1) piece 1 + ride bot + stills + frame time: budget 4 h, hard stop 5 h. Whole job 11 h / 13 h.
   ART after (b1)'s stills (crust strip, top, dip, lip, Pokey's sliding frames).
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ACCEPTED BY RULING 2d383f4c4 (the lead's accept.ts: FAIL only on `# fail 4`
-  = validate.test.ts 3019-3022, three route tests + one beats test, the same 4 on its base log; 369 files covered; lock 102/102; CHECKED).
-  DIRECT-44 merges it + `thing: 'chimes'` on 4-4's teach row; 4-2's row (level42.ts:355) at the next release merge.
-  JOB 2 = ENG-QUEUE (brief d69ef766e, briefs-1215/eng-queue.txt): a line or tip never lands in another beat (4-3: a read card up 26 s,
-  the crumble tip after the shelf, the molting line 10-25 s late). Base = merge 5e2e23ba5 + 2d383f4c4, branch t-eng-queue. PLAN in 30
-  min, then GO; 2 h 30, hard stop 3 h 30. When it lands, DIRECT-43 merges it and the molting line goes back.
+  = validate.test.ts 3019-3022, the same 4 on its base log; 369 files covered; lock 102/102; CHECKED). NOW: the UNION t-eng-chime-44
+  (3d07379e7 + 2d383f4c4; dotTips keeps 44A's `chimed` AND `thing`) for DIRECT-44; the lead accepts --base 3d07379e7.
+  THEN ENG-QUEUE (brief d69ef766e): PLAN ACCEPTED (base 3fc614ebf = 5e2e23ba5 + 2d383f4c4). Causes: lessons.ts:489 measures a platform's
+  MIDDLE; dotGuide.ts:458-470 a stock lesson waits a laid card's whole read (~27.5 s); DotGuide.tsx:1676 an aside may wait 60 s;
+  dotGuide.ts:813 a read card yields only past the 30 s gap (the 3x hold). RULED: near end; a first-time hazard lesson cuts in after
+  minShowMs; a laid line or aside starts within 8 s AND 600 px of its moment or is dropped unsaid; a read card gives way to any waiting
+  line after its reading time. 2 h 30 from the union, hard stop 3 h 30; accept --base 3fc614ebf. Then DIRECT-43 merges it and the
+  molting line goes back.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS: ACCEPTED 5e2e23ba5 (the lead's accept.ts PASS: 72 files 535/535, lock 102/102; CHECKED):
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
