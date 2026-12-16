@@ -13,6 +13,8 @@
  * reaches `once.at`, a screen of spray over the view while it falls and blows, and she pulls up to her spire (`once.spire`) and is gone;
  * until he has stood above `once.above` it is whole again on a respawn (a required piece is, STAGE-RULES) and dives again when he comes,
  * and missed without a respawn (its wake blown out with him below) she comes again DIVE.again s after, while he is at its mark or past it.
+ * A row with `fall` has the tall fall painted behind the ground. Drawn from the lead's paintings (diveArt.ts): her lane, the wake and its
+ * crown, her four dive frames, the tall fall; her great dive's spray from the falls set's own mist (none was painted).
  * No stage id, world number, seed or x of its own: all of it from the stage's data. Easy's longer tell and wider, longer wake are laid by
  * direct/lay.ts (diveEasy), one place for every level.
  */
@@ -21,16 +23,11 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Zone } from '../zones.ts';
 import { drawFallsBit, fallsArtReady } from '../w4FallsArt.ts';
 import { featherPic, warmFeatherArt, FEATHER_ART } from '../featherArt.ts';
-import { sovereignSprite } from '../sovereignSprite.ts';
-import { SOVEREIGN_FRAMES } from '../sovereignAtlasData.ts';
+import { DIVE_ART, divePic, warmDiveArt, type DivePic } from '../diveArt.ts';
 import { DIVE, bodyMeets, diveBody, divePhase, underLip, wakeAt, wakeGust, wakeShift, type DivePhase, type DiveRow } from '../dive.ts';
 
 export type { DiveRow, WakeBox } from '../dive.ts';
 
-/** the painted frames she is drawn with (the Sovereign's sheet, sovereignSprite.ts), by moment */
-const FRAME = { perch: 'divestart', dive: 'diveplunge', pull: 'up', away: 'bank' } as const;
-/** the scale her sheet draws its frames at (sovereignSprite.ts createPaintedBoss k) */
-const FRAME_K = 0.85;
 
 export class DivePiece implements StagePiece {
   readonly kind = 'dive';
@@ -53,10 +50,10 @@ export class DivePiece implements StagePiece {
     this.said = rows.map(() => false);
     this.met = rows.map(() => NaN);
     this.gusts = rows.map(() => 0);
-    this.layers = ['world', 'front', ...(rows.some((d) => d.once) ? ['screen' as const] : [])];
+    this.layers = [...(rows.some((d) => d.fall) ? ['under' as const] : []), 'world', 'front', ...(rows.some((d) => d.once) ? ['screen' as const] : [])];
     fallsArtReady();
+    warmDiveArt();
     if (rows.some((d) => d.feather)) warmFeatherArt();
-    sovereignSprite.active();
   }
 
   /** where dive i is now */
@@ -124,9 +121,10 @@ export class DivePiece implements StagePiece {
       const seen = Math.max(d.from.x, d.to.x, d.wake.x1) + d.width > vx0 && Math.min(d.from.x, d.to.x, d.wake.x0) - d.width < vx1
         && Math.max(d.to.y, d.wake.bottom) > vy0 && Math.min(d.from.y, d.wake.top) < vy1;
       if (layer === 'screen') { if (d.once && (ph.phase === 'dive' || ph.phase === 'wake')) drawSprayScreen(ctx, v.w, v.h, ph, host.t); return; }
+      if (layer === 'under') { if (d.fall && d.fall.x + (d.fall.w ?? DIVE_ART.tallfall.w) > vx0 && d.fall.x - (d.fall.w ?? DIVE_ART.tallfall.w) < vx1) drawFall(ctx, d); return; }
       if (!seen) return;
       if (layer === 'world') {
-        if (ph.phase === 'tell' || ph.phase === 'dive') drawLane(ctx, d, ph.phase === 'tell' ? Math.min(1, ph.u * 2.5) : 1 - ph.u * 0.6, host.t);
+        if (ph.phase === 'tell' || ph.phase === 'dive') drawLane(ctx, d, ph.phase === 'tell' ? Math.min(1, ph.u * 2.5) : 1 - ph.u * 0.6);
         if (ph.phase === 'wake') {
           drawWake(ctx, d, this.gusts[i], ph.u, host.t);
           if (d.feather) drawRider(ctx, d, this.gusts[i], ph.u);
@@ -136,36 +134,61 @@ export class DivePiece implements StagePiece {
   }
 }
 
-// ───────────────────────────── drawing (the paintings; ENG-46A step d wires the lead's own) ─────────────────────────────
+// ───────────────────────────── drawing (the lead's paintings, diveArt.ts; the spray screen from the falls set's own mist) ─────────────────────────────
 
-/** the mist parting along her line: the falls set's mist bits drawn back along both edges of the lane, fading in over the tell */
-function drawLane(ctx: CanvasRenderingContext2D, d: DiveRow, a: number, t: number) {
-  const dx = d.to.x - d.from.x, dy = d.to.y - d.from.y, len = Math.hypot(dx, dy), nx = -dy / len, ny = dx / len;
-  const n = Math.max(2, Math.round(len / 110));
-  for (let k = 0; k <= n; k++) {
-    const s = k / n, wob = Math.sin(t * 1.3 + k * 1.7) * 6;
-    for (const side of [-1, 1]) {
-      const off = side * (d.width / 2 + 30 + wob);
-      drawFallsBit(ctx, k % 2 ? 'mist1' : 'mist2', d.from.x + dx * s + nx * off, d.from.y + dy * s + ny * off + 40, 130, { alpha: 0.75 * a, flip: side < 0 });
-    }
-  }
-}
-
-/** the wake: the falls set's rising plume stacked up the column, scrolling up, leaning with the gust, strong as it starts, thinning out */
-function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: number, t: number) {
-  const w = d.wake.x1 - d.wake.x0, a = Math.min(1, u * 6) * Math.min(1, (1 - u) * 4);
-  const step = w * 1.1, rise = (t * 160) % step;
-  // (only between its foot and a little over its top: a plume never shows under the floor it rises from)
+/** her told line: the lane tile (the mist parting, clear between two walls of mist) repeated along her line, turned to it, at the line's
+ *  width; its strength `a` (it fades in over the tell and out as she comes) */
+function drawLane(ctx: CanvasRenderingContext2D, d: DiveRow, a: number) {
+  const pic = divePic('laneTile');
+  if (!pic || a <= 0.01) return;
+  const dx = d.to.x - d.from.x, dy = d.to.y - d.from.y, len = Math.hypot(dx, dy);
+  const s = d.width / DIVE_ART.laneTile.w, th = DIVE_ART.laneTile.h * s;
   ctx.save();
-  ctx.beginPath();
-  ctx.rect(Math.min(d.wake.x0, d.wake.x0 + wakeShift(d, g, d.wake.top)) - 300, d.wake.top - 60, w + 600 + Math.abs(wakeShift(d, g, d.wake.top)), d.wake.bottom - d.wake.top + 60);
-  ctx.clip();
-  for (let b = d.wake.bottom + rise; b > d.wake.top; b -= step) {
-    const box = wakeAt(d, g, b - step / 2);
-    drawFallsBit(ctx, 'plume', (box.x0 + box.x1) / 2, b, w, { h: step * 1.2, alpha: 0.6 * a * Math.min(1, (b - d.wake.top) / step) });
+  // (at LANE_ALPHA at most: full strength its straight outer edges read as a hard band over a light sky)
+  ctx.globalAlpha *= Math.min(1, a) * LANE_ALPHA;
+  ctx.translate(d.from.x, d.from.y);
+  ctx.rotate(Math.atan2(dy, dx) - Math.PI / 2);
+  // (tile k from k x its length down the line; the last one cropped at her line's foot)
+  for (let y = 0; y < len; y += th) {
+    const h = Math.min(th, len - y), sh = (h / th) * pic.height;
+    ctx.drawImage(pic, 0, 0, pic.width, sh, -d.width / 2, y, d.width, h);
   }
   ctx.restore();
 }
+
+/** the wake: its tile repeated up the column at the column's width, rising as it blows, each tile stood over by the gust's lean at its
+ *  middle, its crown on top; strong as it starts, thinning as it ends */
+function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: number, t: number) {
+  const tile = divePic('wakeTile'), crown = divePic('wakeCrown');
+  if (!tile) return;
+  const w = d.wake.x1 - d.wake.x0, s = w / DIVE_ART.wakeTile.w, th = DIVE_ART.wakeTile.h * s, ch = DIVE_ART.wakeCrown.h * s;
+  const a = Math.min(1, u * 6) * Math.min(1, (1 - u) * 4);
+  const body = d.wake.top + ch * 0.6, rise = (t * WAKE_RISE) % th;
+  ctx.save();
+  ctx.globalAlpha *= a;
+  // (only between its foot and its crown: never under the floor it rises from)
+  ctx.beginPath();
+  ctx.rect(Math.min(d.wake.x0, d.wake.x0 + wakeShift(d, g, d.wake.top)) - 40, body, w + 80 + Math.abs(wakeShift(d, g, d.wake.top)), d.wake.bottom - body);
+  ctx.clip();
+  for (let b = d.wake.bottom + rise; b > body; b -= th) {
+    const box = wakeAt(d, g, b - th / 2);
+    ctx.drawImage(tile, box.x0, b - th, w, th);
+  }
+  ctx.restore();
+  if (crown) {
+    const box = wakeAt(d, g, d.wake.top + ch / 2);
+    ctx.save();
+    ctx.globalAlpha *= a;
+    ctx.drawImage(crown, box.x0, d.wake.top, w, ch);
+    ctx.restore();
+  }
+}
+
+/** her lane's strength at its strongest */
+const LANE_ALPHA = 0.7;
+
+/** how fast the wake's painting rises (world px/s): a little slower than the lift's top speed (GLIDE.liftMax), so he rises past it */
+const WAKE_RISE = 180;
 
 /** a feather riding the wake up from its foot to its top (the wake shown first, with no danger) */
 function drawRider(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: number) {
@@ -180,41 +203,54 @@ function drawRider(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: numb
   ctx.restore();
 }
 
-/** her: high over her line in the tell, down it in the dive (turned along it), pulling up and away in the wake's first part */
+/** the tall fall behind the ground (a row's `fall`: its middle x, its foot, its width), at its own shape */
+function drawFall(ctx: CanvasRenderingContext2D, d: DiveRow) {
+  const pic = divePic('tallfall');
+  if (!pic || !d.fall) return;
+  const w = d.fall.w ?? DIVE_ART.tallfall.w, h = (w * DIVE_ART.tallfall.h) / DIVE_ART.tallfall.w;
+  ctx.drawImage(pic, d.fall.x - w / 2, d.fall.bottom - h, w, h);
+}
+
+/** her: tucking in high over her line as the tell ends, stooping down it (head down, turned to her line), pulling up and flapping away
+ *  in the wake's first part; each painting centred on her hit body, flipped by her way */
 function drawHer(ctx: CanvasRenderingContext2D, d: DiveRow, ph: { phase: DivePhase; u: number; since: number }) {
-  let x: number, y: number, rot = 0, name: string, alpha = 1, face = d.to.x >= d.from.x ? 1 : -1;
+  let x: number, y: number, rot = 0, name: DivePic, alpha = 1, flip = false;
+  const right = d.to.x >= d.from.x;
   if (ph.phase === 'tell') {
     if (ph.u < 0.5) return;
     ({ x, y } = d.from);
-    name = FRAME.perch;
+    // (the tuck faces down-LEFT: mirrored when she dives to the right)
+    name = 'tuck';
+    flip = right;
     alpha = (ph.u - 0.5) * 2;
   } else if (ph.phase === 'dive') {
     ({ x, y } = diveBody(d, ph.u));
-    name = FRAME.dive;
-    // (the plunge frame flies level: turned down her line)
-    rot = Math.atan2(d.to.y - d.from.y, Math.abs(d.to.x - d.from.x));
+    // (the stoop is head down: turned from straight down to her line)
+    name = 'plunge';
+    rot = Math.atan2(d.to.y - d.from.y, d.to.x - d.from.x) - Math.PI / 2;
   } else if (ph.phase === 'wake' && ph.since < DIVE.pull) {
     const s = ph.since / DIVE.pull, goal = d.once ? d.once.spire : d.from;
     x = d.to.x + (goal.x - d.to.x) * s;
     y = d.to.y + (goal.y - d.to.y) * s * s;
-    face = goal.x >= d.to.x ? 1 : -1;
-    name = s < 0.4 ? FRAME.pull : FRAME.away;
+    // (the pull-up and the flap face RIGHT: mirrored when she flies off to the left)
+    name = s < 0.4 ? 'pullup' : 'flap';
+    flip = goal.x < d.to.x;
     alpha = 1 - Math.max(0, s - 0.7) / 0.3;
   } else return;
+  const pic = divePic(name);
+  if (!pic) return;
+  const { w, h } = DIVE_ART[name];
   ctx.save();
   ctx.globalAlpha *= alpha;
   ctx.translate(x, y);
-  ctx.scale(face * DIVE.k, DIVE.k);
   ctx.rotate(rot);
-  // (the frame's own middle on her body's middle: a painted frame is anchored at her feet, sovereignAtlasData.ts ax/ay, drawn at the
-  //  sheet's own scale FRAME_K, sovereignSprite.ts k)
-  const f = SOVEREIGN_FRAMES[name];
-  if (f) ctx.translate((f.ax - f.w / 2) * FRAME_K, (f.ay - f.h / 2) * FRAME_K);
-  sovereignSprite.still(ctx, name);
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(pic, -w / 2, -h / 2, w, h);
   ctx.restore();
 }
 
-/** her great dive's spray over the whole view (screen px): the falls set's mist bits, thick as she hits the water, thinning out */
+/** her great dive's spray over the whole view (screen px): the falls set's painted mist (the lead: no spray screen was painted; composed
+ *  from falls.webp's mist1/mist2), thick as she hits the water, thinning out */
 function drawSprayScreen(ctx: CanvasRenderingContext2D, w: number, h: number, ph: { phase: DivePhase; u: number }, t: number) {
   const a = ph.phase === 'dive' ? ph.u : 1 - ph.u;
   if (a <= 0.02) return;

@@ -111,6 +111,7 @@ export function wakeToyLayout(_setting: Setting): DirectLayout {
   const dive: DiveRow = {
     from: { x: T.lineX, y: T.lineTop }, to: { x: T.lineX, y: T.basin - 40 }, width: T.lineW, ...cycle(T), feather: true,
     wake: { x0: T.wake0, x1: T.wake1, top: T.wakeTop, bottom: T.basin, time: T.wakeT },
+    fall: { x: T.lineX, bottom: T.basin + 40 },
   };
   return {
     width: T.width, height: 1300, spawn: { x: T.spawn, floor: T.low }, exit: { x: T.exit, floor: T.high },
@@ -185,6 +186,7 @@ export function greatToyLayout(_setting: Setting): DirectLayout {
     from: { x: T.lineX, y: T.lineTop }, to: { x: T.lineX, y: T.basin - 40 }, width: T.lineW, period: 0, offset: 0, tell: T.tell, dive: T.dive,
     wake: { x0: T.wake0, x1: T.wake1, top: T.wakeTop, bottom: T.basin, time: T.wakeT },
     once: { at: T.at, above: T.high + 1, spire: T.spire },
+    fall: { x: T.lineX, bottom: T.basin + 40, w: 760 },
     say: { x: T.at, text: 'Here she comes, the big one!' }, // toy words
   };
   return {

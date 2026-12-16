@@ -1073,7 +1073,7 @@ export function diveEasy(d: DiveRow): DiveRow {
  * the dives' faults, in words (none: they may be laid): her line inside the world and coming DOWN, a width; a tell of DIVE.tellMin s or
  * more (the mist parts before she comes); a cyclic dive with a quiet spell of DIVE.quietMin s after its wake; a wake inside the world that
  * blows long enough to carry an open leaf from its foot to its top (wakeRide), with nothing solid in its column (it would stop the rise the
- * engine and the check both count on); a great dive's spire inside the world
+ * engine and the check both count on); a great dive's spire and a tall fall's foot inside the world
  */
 export function diveFaults(dives: readonly DiveRow[], platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; type?: string }>, world: { width: number; height: number }): string[] {
   const out: string[] = [];
@@ -1092,6 +1092,7 @@ export function diveFaults(dives: readonly DiveRow[], platforms: ReadonlyArray<{
     const shut = platforms.find((p) => p.x < w.x1 && p.x + p.width > w.x0 && p.y < w.bottom - 1 && p.y + p.height > w.top);
     if (shut) out.push(`${at}: a solid at x ${shut.x} y ${shut.y} stands in its wake`);
     if (d.once && (!inX(d.once.spire.x) || !inY(d.once.spire.y))) out.push(`${at}: its spire is outside the world`);
+    if (d.fall && (!inX(d.fall.x) || !inY(d.fall.bottom) || (d.fall.w !== undefined && !(d.fall.w > 0)))) out.push(`${at}: its tall fall is outside the world or has no width`);
   }
   return out;
 }

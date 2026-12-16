@@ -32,17 +32,19 @@ export interface DiveRow {
   say?: { x: number; text: string };
   /** her great dive: once, when he reaches `at`; she pulls up to `spire` and is gone; whole again on a respawn until he stands above `above` */
   once?: { at: number; above: number; spire: { x: number; y: number } };
+  /** the tall fall painted behind the ground (diveArt.ts 'tallfall', a back layer, not in play): its middle x, its foot, its width (px) */
+  fall?: { x: number; bottom: number; w?: number };
 }
 
 /**
  * the dive's numbers: the rock lip that covers him (a solid's underside within `lip` px over his head, over at least `cover` of his
  * half width either side), his half width (px, the engine's wall half), the pull-up (s, inside the wake's first part: drawn only), her
- * drawn size (the painted frames' scale over the sheet's own: about 2x Pokey long in the dive, the lead's size for her dive art), the quiet spell a cycle must leave and the
+ * the quiet spell a cycle must leave and the
  * shortest tell (s, diveFaults), and the wake's ride: the open leaf rises at GLIDE.liftMax, so a wake must blow for its height at that
  * speed and `rideSpare` more; a great dive he missed (its wake blown out with him still below its mist) comes again `again` s after it
  * has gone, while he is at its mark or past it
  */
-export const DIVE = { lip: 72, cover: 10, half: 19, pull: 0.9, k: 1.6, quietMin: 1, tellMin: 1, rideSpare: 0.8, again: 2.5 } as const;
+export const DIVE = { lip: 72, cover: 10, half: 19, pull: 0.9, quietMin: 1, tellMin: 1, rideSpare: 0.8, again: 2.5 } as const;
 /** Easy (STAGE-RULES §1b, softened, never removed): the tell this much longer, the wake this much wider (px, split either side) and
  *  longer, and the cycle this much longer (direct/lay.ts diveEasy) */
 export const DIVE_EASY = { tell: 1.5, widen: 60, wake: 1.5, cycle: 1.5 } as const;

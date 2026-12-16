@@ -29,6 +29,18 @@ import {
   CROSS_ROW, DIVE_CROSS_TOY, DIVE_GREAT_TOY, DIVE_LETGO_TOY, DIVE_LINE_TOY, DIVE_TOYS, DIVE_WAKE_TOY, GREAT_ROW, LETGO_ROW, LINE_ROW, WAKE_ROW,
 } from './direct/diveHarness.ts';
 import type { Pad } from './realPlay.ts';
+import { readFileSync } from 'node:fs';
+import { DIVE_ART } from './diveArt.ts';
+
+/** each painting's file name (diveArt.ts) */
+const DIVE_FILES = { wakeTile: 'wake-tile', wakeCrown: 'wake-crown', laneTile: 'lane-tile', tallfall: 'tallfall', tuck: 'dive-tuck', plunge: 'dive-plunge', pullup: 'dive-pullup', flap: 'dive-flap' } as const;
+/** a WebP's size from its header (VP8X: canvas; VP8L: lossless; VP8: lossy) */
+function imageSize(u: URL): { w: number; h: number } {
+  const b = readFileSync(u), kind = b.toString('ascii', 12, 16);
+  if (kind === 'VP8X') return { w: 1 + b.readUIntLE(24, 3), h: 1 + b.readUIntLE(27, 3) };
+  if (kind === 'VP8L') { const n = b.readUInt32LE(21); return { w: (n & 0x3fff) + 1, h: ((n >> 14) & 0x3fff) + 1 }; }
+  return { w: b.readUInt16LE(26) & 0x3fff, h: b.readUInt16LE(28) & 0x3fff };
+}
 
 type Setting = 'normal' | 'easy';
 const SETTINGS = ['normal', 'easy'] as const;
@@ -359,6 +371,17 @@ test('her great dive is whole again on a respawn until he has stood above the mi
     r.frame();
     assert.equal(piece.phase(0).phase, 'tell', 'and dives again when he comes');
   });
+});
+
+test('her paintings (diveArt.ts): each file in the game at 2x its world size, each with its catalog row; the piece draws no other bird', () => {
+  const csv = readFileSync(new URL('../../reference/art/CATALOG-MASTER.csv', import.meta.url), 'utf8');
+  for (const [k, file] of Object.entries(DIVE_FILES)) {
+    const size = imageSize(new URL(`../assets/w4-46/${file}.webp`, import.meta.url));
+    assert.deepEqual(size, { w: DIVE_ART[k as keyof typeof DIVE_ART].w * 2, h: DIVE_ART[k as keyof typeof DIVE_ART].h * 2 }, `${file}.webp is 2x its world size`);
+    assert.ok(csv.includes(`\nw4-46#${file},`) && csv.includes(`src/assets/w4-46/${file}.webp`), `catalog row w4-46#${file}`);
+  }
+  const src = readFileSync(new URL('./pieces/divePiece.ts', import.meta.url), 'utf8');
+  assert.ok(!/sovereignSprite|SOVEREIGN_FRAMES|sovereignAtlas/.test(src), 'her stand-in frames are gone (new replaces old)');
 });
 
 test('every dive toy lays on both settings and passes the stage check', () => {
