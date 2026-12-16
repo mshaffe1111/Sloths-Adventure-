@@ -1,0 +1,584 @@
+head fdb709ba5 touched chunk 02 (w42): src/game/dotLightRung.test.ts src/game/dotOnTimeEngine.test.ts src/game/dotShow.test.ts src/game/dotStuckHelp.test.ts src/game/dotTipSession.test.ts src/game/drumDouble.test.ts src/game/eagleFair.test.ts src/game/eagleGlance.test.ts src/game/edgeFooting.test.ts src/game/edgeMarker.test.ts src/game/engineClock.test.ts src/game/eyes.test.ts src/game/fallsBots.test.ts src/game/featherArt.test.ts src/game/featherRow.test.ts src/game/feelPairRoom.test.ts src/game/fernBots.test.ts src/game/fernLamp.test.ts src/game/fernPiece.test.ts 
+TAP version 13
+# RUNG-IN-LIGHT normal upright: says by put-back 0,0,1,0; helps ["help move root:1 3 N creep"]; while up: 90 frames, light on 90, her place the creep ring 90, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side 75 px
+# RUNG-IN-LIGHT normal sideways: says by put-back 0,0,1,0; helps ["help move root:1 3 N creep"]; while up: 90 frames, light on 90, her place the creep ring 90, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side 187 px
+# RUNG-IN-LIGHT easy upright: says by put-back 0,0,1,0; helps ["help move root:1 3 E creep"]; while up: 90 frames, light on 90, her place the creep ring 90, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side 75 px
+# RUNG-IN-LIGHT easy sideways: says by put-back 0,0,1,0; helps ["help move root:1 3 E creep"]; while up: 90 frames, light on 90, her place the creep ring 90, at his shoulder 0, worst off-screen 0.0 px, nearest the screen's side 187 px
+# RUNG-UNTAUGHT normal pad: says 0,0,0,0; helps ["help untaught root:1 3 N creep"]
+# RUNG-UNTAUGHT easy pad: says 0,0,0,0; helps ["help untaught root:1 3 E creep"]
+# Subtest: hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+ok 1 - hum toy normal upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 99.933956
+  type: 'test'
+  ...
+# Subtest: hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+ok 2 - hum toy normal sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 62.733187
+  type: 'test'
+  ...
+# Subtest: hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+ok 3 - hum toy easy upright (400x880), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 61.825096
+  type: 'test'
+  ...
+# Subtest: hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+ok 4 - hum toy easy sideways (880x400), touch: three let-gos off the creep's root, the rung's creep line once at the 3rd, said in the light, in view; a 4th says nothing
+  ---
+  duration_ms: 38.592215
+  type: 'test'
+  ...
+# Subtest: hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
+ok 5 - hum toy, pad (the rung's UNTAUGHT list: a creep has no pad words): three let-gos say nothing, logged untaught
+  ---
+  duration_ms: 47.482821
+  type: 'test'
+  ...
+# Subtest: the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+ok 6 - the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+  ---
+  duration_ms: 25.740119
+  type: 'test'
+  ...
+# Subtest: the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+ok 7 - the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+  ---
+  duration_ms: 28.819595
+  type: 'test'
+  ...
+# Subtest: the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+ok 8 - the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+  ---
+  duration_ms: 73.209875
+  type: 'test'
+  ...
+# Subtest: the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+ok 9 - the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+  ---
+  duration_ms: 8.05788
+  type: 'test'
+  ...
+# Subtest: her flight: out from his head to over the landing, a moment there, and back to him; then she is with him
+ok 10 - her flight: out from his head to over the landing, a moment there, and back to him; then she is with him
+  ---
+  duration_ms: 1.082306
+  type: 'test'
+  ...
+# Subtest: the builder's check: a landing on no floor, or out of his view, does not lay
+ok 11 - the builder's check: a landing on no floor, or out of his view, does not lay
+  ---
+  duration_ms: 4.201624
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+ok 12 - normal: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+  ---
+  duration_ms: 33.513443
+  type: 'test'
+  ...
+# Subtest: easy: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+ok 13 - easy: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+  ---
+  duration_ms: 9.863504
+  type: 'test'
+  ...
+# Subtest: C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 14 - C-03 (5-1, the step watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+  ---
+  duration_ms: 303.550112
+  type: 'test'
+  ...
+# Subtest: C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+ok 15 - C-03 (5-1, the wall watch): stuck help Dot never showed is not counted as given; once she shows it, it is, once
+  ---
+  duration_ms: 197.606801
+  type: 'test'
+  ...
+# Subtest: C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+ok 16 - C-03: Dot's guide reports an engine line shown only once it has been up its minimum time, in the engine's own words
+  ---
+  duration_ms: 3.563219
+  type: 'test'
+  ...
+# Subtest: C-06: a stage tip sent but never shown is sent again on the next run of the stage (a new engine forgets the last run's sends)
+ok 17 - C-06: a stage tip sent but never shown is sent again on the next run of the stage (a new engine forgets the last run's sends)
+  ---
+  duration_ms: 264.207059
+  type: 'test'
+  ...
+# Subtest: doubleSpans: the mark's placed sections as spans, touching ones merged; a mark that lays nothing is named; no mark, no spans
+ok 18 - doubleSpans: the mark's placed sections as spans, touching ones merged; a mark that lays nothing is named; no mark, no spans
+  ---
+  duration_ms: 1.235229
+  type: 'test'
+  ...
+# Subtest: the real engine doubles the drum inside the twist's span, on both settings: every hit there within a frame of a half-beat, every half-beat struck; outside, whole beats only
+ok 19 - the real engine doubles the drum inside the twist's span, on both settings: every hit there within a frame of a half-beat, every half-beat struck; outside, whole beats only
+  ---
+  duration_ms: 1125.794143
+  type: 'test'
+  ...
+# Subtest: the watcher: the first calm is a whole calm of the zone, and the first pass is harmless
+ok 20 - the watcher: the first calm is a whole calm of the zone, and the first pass is harmless
+  ---
+  duration_ms: 0.782778
+  type: 'test'
+  ...
+# Subtest: 1-7: the hide is said before the first pass, the first pass cannot hurt, the next one can, and the calms are the taught stretch's
+ok 21 - 1-7: the hide is said before the first pass, the first pass cannot hurt, the next one can, and the calms are the taught stretch's
+  ---
+  duration_ms: 3309.016332
+  type: 'test'
+  ...
+# Subtest: inside a bush, a thumb still running right that slides down hides him; out in the open the same slide keeps running
+ok 22 - inside a bush, a thumb still running right that slides down hides him; out in the open the same slide keeps running
+  ---
+  duration_ms: 1.225416
+  type: 'test'
+  ...
+# Subtest: its pass starts from the end of its stretch farther from him: its eye crosses toward him, from either side
+ok 23 - its pass starts from the end of its stretch farther from him: its eye crosses toward him, from either side
+  ---
+  duration_ms: 1.881873
+  type: 'test'
+  ...
+# Subtest: the glance: seeded (every run of a post the same), uneven, every turn told for its whole tell, a share of fake-outs
+ok 24 - the glance: seeded (every run of a post the same), uneven, every turn told for its whole tell, a share of fake-outs
+  ---
+  duration_ms: 73.705474
+  type: 'test'
+  ...
+# Subtest: Easy glances slower, tells longer, never fakes (Easy is never harder)
+ok 25 - Easy glances slower, tells longer, never fakes (Easy is never harder)
+  ---
+  duration_ms: 28.492738
+  type: 'test'
+  ...
+# Subtest: in its look: moving in its view starts its dive's tell; still, out of reach, or in its head-cock, nothing
+ok 26 - in its look: moving in its view starts its dive's tell; still, out of reach, or in its head-cock, nothing
+  ---
+  duration_ms: 11.998373
+  type: 'test'
+  ...
+# Subtest: the fairness check holds a glance to its dials; one act, one heart
+ok 27 - the fairness check holds a glance to its dials; one act, one heart
+  ---
+  duration_ms: 0.523512
+  type: 'test'
+  ...
+# Subtest: 1-7 on the real engine: walking forward through every stretch past the lesson costs hearts (Normal)
+ok 28 - 1-7 on the real engine: walking forward through every stretch past the lesson costs hearts (Normal)
+  ---
+  duration_ms: 2562.425552
+  type: 'test'
+  ...
+# Subtest: 1-7 on the real engine: out of cover the moment its look ends, he is caught by its glance, told first (seeds 1-8)
+ok 29 - 1-7 on the real engine: out of cover the moment its look ends, he is caught by its glance, told first (seeds 1-8)
+  ---
+  duration_ms: 10168.766808
+  type: 'test'
+  ...
+# Subtest: the re-check: after a look that saw nobody, and after a pass, its head comes round quickly, always a real look; then a full away
+ok 30 - the re-check: after a look that saw nobody, and after a pass, its head comes round quickly, always a real look; then a full away
+  ---
+  duration_ms: 37.593504
+  type: 'test'
+  ...
+# Subtest: the tier bots freeze on the glance's tell: without the freeze the same bot loses more to the eagle (the toy), and a dive is counted as the eagle's
+ok 31 - the tier bots freeze on the glance's tell: without the freeze the same bot loses more to the eagle (the toy), and a dive is counted as the eagle's
+  ---
+  duration_ms: 9254.035743
+  type: 'test'
+  ...
+# Subtest: standing still past the end of a ledge, he is drawn back until about a quarter of him is over the air, and teeters there
+ok 32 - standing still past the end of a ledge, he is drawn back until about a quarter of him is over the air, and teeters there
+  ---
+  duration_ms: 444.345533
+  type: 'test'
+  ...
+# Subtest: moving off the spot, the picture rejoins his footing within a few frames
+ok 33 - moving off the spot, the picture rejoins his footing within a few frames
+  ---
+  duration_ms: 79.806606
+  type: 'test'
+  ...
+# Subtest: the end of a ledge that carries on at the same height is no edge: he stays where he stopped
+ok 34 - the end of a ledge that carries on at the same height is no edge: he stays where he stopped
+  ---
+  duration_ms: 56.103915
+  type: 'test'
+  ...
+# Subtest: walking off a ledge happens where it always did (the footing is unchanged), and a held steer is never pulled back
+ok 35 - walking off a ledge happens where it always did (the footing is unchanged), and a held steer is never pulled back
+  ---
+  duration_ms: 56.16633
+  type: 'test'
+  ...
+# Subtest: a ledge too narrow to step back on is left alone
+ok 36 - a ledge too narrow to step back on is left alone
+  ---
+  duration_ms: 48.081838
+  type: 'test'
+  ...
+# Subtest: the real engine marks a little one spooked back off the screen, on its side; none on the screen, following or home (planted)
+ok 37 - the real engine marks a little one spooked back off the screen, on its side; none on the screen, following or home (planted)
+  ---
+  duration_ms: 246.112273
+  type: 'test'
+  ...
+# Subtest: the draw: one face cut from the sheet per mark, its Sad painting; nothing drawn for none
+ok 38 - the draw: one face cut from the sheet per mark, its Sad painting; nothing drawn for none
+  ---
+  duration_ms: 0.785972
+  type: 'test'
+  ...
+# Subtest: the mark sits at its height, clamped clear of the HUD and the pad, inside the insets, and two on one side never overlap
+ok 39 - the mark sits at its height, clamped clear of the HUD and the pad, inside the insets, and two on one side never overlap
+  ---
+  duration_ms: 0.273092
+  type: 'test'
+  ...
+# Subtest: the engine's game time is its stage clock's, bit for bit, and is still the plain sum of its steps
+ok 40 - the engine's game time is its stage clock's, bit for bit, and is still the plain sum of its steps
+  ---
+  duration_ms: 358.621679
+  type: 'test'
+  ...
+# Subtest: a harness that places game time places the clock, and the next step counts on from there (realPlay.ts `t`)
+ok 41 - a harness that places game time places the clock, and the next step counts on from there (realPlay.ts `t`)
+  ---
+  duration_ms: 225.85114
+  type: 'test'
+  ...
+# eyes at rest 'open', a blink every 2.4 s, 5 cycles at 30 fps: frames open 325 / half 20 / shut 15; at rest 320/360; blinks 5
+# eyes at rest 'half', a blink every 2.4 s, 5 cycles at 30 fps: frames open 0 / half 335 / shut 25; at rest 320/360; blinks 5
+# eyes over a walk past at 100 px/s: frames hidden 78 / there 68 / leaving 33 / gone 181; poses while leaving: open, half, shut
+# eyes, no hit box (normal): adult bot shrine in 17.6 s with the pairs, shrine in 17.6 s with none; 527 frames compared
+# eyes, no hit box (easy): adult bot shrine in 16.9 s with the pairs, shrine in 16.9 s with none; 507 frames compared
+# eyes far back: 24 px wide, 12.6 px tall = 0.14 of Pokey (near, the catalog's row: 0.42); scrolls at 0.5 of his ground; drawn 0.82 solid
+# Subtest: open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)
+ok 42 - open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)
+  ---
+  duration_ms: 2.537446
+  type: 'test'
+  ...
+# Subtest: it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame
+ok 43 - it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame
+  ---
+  duration_ms: 0.93315
+  type: 'test'
+  ...
+# Subtest: on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back
+ok 44 - on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back
+  ---
+  duration_ms: 49.038547
+  type: 'test'
+  ...
+# Subtest: NO HIT BOX, measured: a bot's run over the toy with the pairs laid is the same run, frame for frame, as with none
+ok 45 - NO HIT BOX, measured: a bot's run over the toy with the pairs laid is the same run, frame for frame, as with none
+  ---
+  duration_ms: 566.527478
+  type: 'test'
+  ...
+# Subtest: in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids
+ok 46 - in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids
+  ---
+  duration_ms: 19.830886
+  type: 'test'
+  ...
+# Subtest: sized from the catalog against Pokey, and FAR BACK: a third of the catalog's near size, on a layer that scrolls slower than his ground
+ok 47 - sized from the catalog against Pokey, and FAR BACK: a third of the catalog's near size, on a layer that scrolls slower than his ground
+  ---
+  duration_ms: 26.094707
+  type: 'test'
+  ...
+# Subtest: on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place
+ok 48 - on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place
+  ---
+  duration_ms: 1.206027
+  type: 'test'
+  ...
+# Subtest: the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+ok 49 - the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+  ---
+  duration_ms: 1.298776
+  type: 'test'
+  ...
+# Subtest: 4-85: the expert on normal plays it through with no rescue
+ok 50 - 4-85: the expert on normal plays it through with no rescue
+  ---
+  duration_ms: 241.620915
+  type: 'test'
+  ...
+# Subtest: 4-85: the kid on easy plays it through with no rescue
+ok 51 - 4-85: the kid on easy plays it through with no rescue
+  ---
+  duration_ms: 65.188785
+  type: 'test'
+  ...
+# Subtest: 4-85: the middle on normal plays it through with no rescue
+ok 52 - 4-85: the middle on normal plays it through with no rescue
+  ---
+  duration_ms: 102.605691
+  type: 'test'
+  ...
+# Subtest: 4-86: the kid on normal plays it through with no rescue
+ok 53 - 4-86: the kid on normal plays it through with no rescue
+  ---
+  duration_ms: 60.84654
+  type: 'test'
+  ...
+# Subtest: 4-86: the middle on easy plays it through with no rescue
+ok 54 - 4-86: the middle on easy plays it through with no rescue
+  ---
+  duration_ms: 47.195248
+  type: 'test'
+  ...
+# Subtest: 4-89: the adult on normal plays it through with no rescue
+ok 55 - 4-89: the adult on normal plays it through with no rescue
+  ---
+  duration_ms: 83.689909
+  type: 'test'
+  ...
+# Subtest: 4-89: the child on easy plays it through with no rescue
+ok 56 - 4-89: the child on easy plays it through with no rescue
+  ---
+  duration_ms: 251.076696
+  type: 'test'
+  ...
+# Subtest: the feather is drawn from its painting, 64 x 16, turned both ways as it drifts and still on the far ledge (never the boss dart)
+ok 57 - the feather is drawn from its painting, 64 x 16, turned both ways as it drifts and still on the far ledge (never the boss dart)
+  ---
+  duration_ms: 54.103618
+  type: 'test'
+  ...
+# Subtest: a soft warm halo is drawn UNDER the feather, 1.6 x its box, turned with it, baked once: cream, alpha 0.45 at most, no hard edge (the lead 12-14)
+ok 58 - a soft warm halo is drawn UNDER the feather, 1.6 x its box, turned with it, baked once: cream, alpha 0.45 at most, no hard edge (the lead 12-14)
+  ---
+  duration_ms: 23.98345
+  type: 'test'
+  ...
+# Subtest: it drifts down the leaf's line, rocking both ways, and lands still where he will land, for good
+ok 59 - it drifts down the leaf's line, rocking both ways, and lands still where he will land, for good
+  ---
+  duration_ms: 5.485214
+  type: 'test'
+  ...
+# Subtest: scenery only: the ground is the same with the feather or without it, and the level check is too
+ok 60 - scenery only: the ground is the same with the feather or without it, and the level check is too
+  ---
+  duration_ms: 74.561116
+  type: 'test'
+  ...
+# Subtest: the builder's check: a landing on no floor, a let-go too low, or let go past its start does not lay
+ok 61 - the builder's check: a landing on no floor, a let-go too low, or let go past its start does not lay
+  ---
+  duration_ms: 6.512852
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+ok 62 - normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+  ---
+  duration_ms: 59.336005
+  type: 'test'
+  ...
+# normal: let go at 0.30 s; panels [{"id":"falls.feather","x":1820,"lying":true},{"id":"falls.sovereign","x":2234,"lying":true}]; he ended at 2405, 760
+# Subtest: easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+ok 63 - easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+  ---
+  duration_ms: 16.081383
+  type: 'test'
+  ...
+# easy: let go at 0.30 s; panels [{"id":"falls.feather","x":1820,"lying":true},{"id":"falls.sovereign","x":2234,"lying":true}]; he ended at 2405, 760
+# Subtest: outside a QA build there is no feel room: no config, and its id builds nothing of it
+ok 64 - outside a QA build there is no feel room: no config, and its id builds nothing of it
+  ---
+  duration_ms: 250.747629
+  type: 'test'
+  ...
+# Subtest: the room: an even field, a mixed field with one gap he must jump, a cluster vine; sound floor, nothing that hurts, no door
+ok 65 - the room: an even field, a mixed field with one gap he must jump, a cluster vine; sound floor, nothing that hurts, no door
+  ---
+  duration_ms: 18.958049
+  type: 'test'
+  ...
+# Subtest: Matt's rule by touch: toward a vine in reach, both hands; again, he lets go of the old; at the field's edge a held push hops off
+ok 66 - Matt's rule by touch: toward a vine in reach, both hands; again, he lets go of the old; at the field's edge a held push hops off
+  ---
+  duration_ms: 44.835707
+  type: 'test'
+  ...
+# Subtest: the 110 px gap is out of reach: a push there takes nothing, a jump across catches the next vine
+ok 67 - the 110 px gap is out of reach: a push there takes nothing, a jump across catches the next vine
+  ---
+  duration_ms: 12.434772
+  type: 'test'
+  ...
+# Subtest: the speeds on the stopwatch: up one hand 220 px/s, two hands 1.6x; the slide down 2x, then 1.6x by the sign; two hands down slow
+ok 68 - the speeds on the stopwatch: up one hand 220 px/s, two hands 1.6x; the slide down 2x, then 1.6x by the sign; two hands down slow
+  ---
+  duration_ms: 119.140683
+  type: 'test'
+  ...
+# Subtest: pushing the cluster: climbing up under it pushes it up its vine, slowly; at the top it tears free and falls
+ok 69 - pushing the cluster: climbing up under it pushes it up its vine, slowly; at the top it tears free and falls
+  ---
+  duration_ms: 33.180502
+  type: 'test'
+  ...
+# Subtest: stepping off a bough to the floor costs nothing (the engine’s own loseLife)
+ok 70 - stepping off a bough to the floor costs nothing (the engine’s own loseLife)
+  ---
+  duration_ms: 27.642061
+  type: 'test'
+  ...
+# Subtest: pods: on a podded vine he is knocked to the floor within a beat (counted, no heart); a vine over is safe; two hands across one are not
+ok 71 - pods: on a podded vine he is knocked to the floor within a beat (counted, no heart); a vine over is safe; two hands across one are not
+  ---
+  duration_ms: 83.058536
+  type: 'test'
+  ...
+# Subtest: a gate: shut, its bough is no footing and the climb stops at the top; the cluster pushed free springs it open and he vaults on
+ok 72 - a gate: shut, its bough is no footing and the climb stops at the top; the cluster pushed free springs it open and he vaults on
+  ---
+  duration_ms: 47.409021
+  type: 'test'
+  ...
+# Subtest: a gate of two lifts a notch for the first cluster and opens on the second; a freed cluster lands on the floor, never on him
+ok 73 - a gate of two lifts a notch for the first cluster and opens on the second; a freed cluster lands on the floor, never on him
+  ---
+  duration_ms: 18.565352
+  type: 'test'
+  ...
+# Subtest: the bots' fig step (tools/inspect/figPush.ts): from under a shut gate of two, pods falling, he frees both and stands on the bough
+ok 74 - the bots' fig step (tools/inspect/figPush.ts): from under a shut gate of two, pods falling, he frees both and stands on the bough
+  ---
+  duration_ms: 22.084247
+  type: 'test'
+  ...
+# Subtest: the sign's lettering is baked once, baked again when the phone takes its canvas back (LESSONS D6) and when the font arrives
+ok 75 - the sign's lettering is baked once, baked again when the phone takes its canvas back (LESSONS D6) and when the font arrives
+  ---
+  duration_ms: 0.556826
+  type: 'test'
+  ...
+# Subtest: the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+ok 76 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+  ---
+  duration_ms: 823.160349
+  type: 'test'
+  ...
+# Subtest: the careful player searches the glinting fern and walks through its door, never stuck, both settings
+ok 77 - the careful player searches the glinting fern and walks through its door, never stuck, both settings
+  ---
+  duration_ms: 187.276483
+  type: 'test'
+  ...
+# Subtest: planted: the fern skill off, the kid is held at the shut fern door
+ok 78 - planted: the fern skill off, the kid is held at the shut fern door
+  ---
+  duration_ms: 243.254428
+  type: 'test'
+  ...
+# Subtest: THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not before, stops when her light leaves it; the wrong fern's dew flashes as her light comes; both settings, both ways up
+ok 79 - THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not before, stops when her light leaves it; the wrong fern's dew flashes as her light comes; both settings, both ways up
+  ---
+  duration_ms: 345.671964
+  type: 'test'
+  ...
+# Subtest: planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her light never glints
+ok 80 - planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her light never glints
+  ---
+  duration_ms: 18.531197
+  type: 'test'
+  ...
+# Subtest: ENG-36G the mushroom trail reads lit in the dark by its own light (the veil as drawn, no lamp, not his glow); laid without it, the same places are dark
+ok 81 - ENG-36G the mushroom trail reads lit in the dark by its own light (the veil as drawn, no lamp, not his glow); laid without it, the same places are dark
+  ---
+  duration_ms: 20.525707
+  type: 'test'
+  ...
+# Subtest: a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wrong fern never glints
+ok 82 - a. the glint: a right fern glints steadily while lit, never unlit, never once found; a wrong fern never glints
+  ---
+  duration_ms: 1.114979
+  type: 'test'
+  ...
+# Subtest: a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do
+ok 83 - a. the glint on the real engine: the toy's lit door fern glints within a moment; the wrong and rude ones never do
+  ---
+  duration_ms: 67.166504
+  type: 'test'
+  ...
+# Subtest: a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern
+ok 84 - a. the help: "Hmm, that fern..." after Easy 1 / Normal 2 walk-pasts, Dot perched ON the right fern
+  ---
+  duration_ms: 9.319564
+  type: 'test'
+  ...
+# Subtest: b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it stays; the right fern never
+ok 85 - b. the decoy: a wrong fern's dew flashes once as a light comes over it, not again while it stays; the right fern never
+  ---
+  duration_ms: 10.898408
+  type: 'test'
+  ...
+# Subtest: c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading
+ok 86 - c. the fern door: shut until its fern is found; then it parts, the door opens, and he walks into the hollow, its cover fading
+  ---
+  duration_ms: 46.697345
+  type: 'test'
+  ...
+# Subtest: c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in
+ok 87 - c. the cover's step and box, and the lay's checks: a door fern needs its hollow, a hollow its way in
+  ---
+  duration_ms: 5.173827
+  type: 'test'
+  ...
+# Subtest: d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing
+ok 88 - d. wrong and rude ferns: a crouch gives a leaf puff or a sneeze, the row's line once, and never costs a thing
+  ---
+  duration_ms: 26.513161
+  type: 'test'
+  ...
+# Subtest: e. the count: the stage's own words and everything it holds, on the counter's chip and the end card
+ok 89 - e. the count: the stage's own words and everything it holds, on the counter's chip and the end card
+  ---
+  duration_ms: 8.497957
+  type: 'test'
+  ...
+# Subtest: ENG-36G the lay rows: a hollow carries its back wall (grotto, or unset: the small one); a dark's mushrooms are laid where written, each with its light, and none where none are
+ok 90 - ENG-36G the lay rows: a hollow carries its back wall (grotto, or unset: the small one); a dark's mushrooms are laid where written, each with its light, and none where none are
+  ---
+  duration_ms: 5.836564
+  type: 'test'
+  ...
+# Subtest: ENG-36G the lead's rule: no mushroom's light reaches a search fern's heart (the trail never gives a fern away); the toy's trail lays
+ok 91 - ENG-36G the lead's rule: no mushroom's light reaches a search fern's heart (the trail never gives a fern away); the toy's trail lays
+  ---
+  duration_ms: 1.558717
+  type: 'test'
+  ...
+# Subtest: ENG-36G a mushroom's light never lights HIM (zones.ts litRing: no hunter sees him by a trail), standing anywhere along it
+ok 92 - ENG-36G a mushroom's light never lights HIM (zones.ts litRing: no hunter sees him by a trail), standing anywhere along it
+  ---
+  duration_ms: 2.5196
+  type: 'test'
+  ...
+# Subtest: e. a thing's name shows as its words, never its id: every THINGS id has words, and 3-6's button tin is found as "GRANDMA'S BUTTON TIN!" in the real engine (ENG-36R: it read BUTTONTIN)
+ok 93 - e. a thing's name shows as its words, never its id: every THINGS id has words, and 3-6's button tin is found as "GRANDMA'S BUTTON TIN!" in the real engine (ENG-36R: it read BUTTONTIN)
+  ---
+  duration_ms: 8.683799
+  type: 'test'
+  ...
+1..93
+# tests 93
+# suites 0
+# pass 93
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 30986.496363
+EXIT 0

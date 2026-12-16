@@ -37,6 +37,7 @@ import { PANEL_TOY, panelToyLayout } from './direct/panelHarness.ts';
 import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
 import { HORN_TOY, hornToyLayout } from './direct/hornHarness.ts';
 import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
+import { STEP_TOY, stepToyLayout } from './direct/stepHarness.ts';
 import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
@@ -274,6 +275,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   horn: { id: HORN_TOY, layout: hornToyLayout, from: '4-1', cfg: { asides: false } },
   // (4-2's toys, ENG-42A: on 4-1's config too)
   leaf: { id: LEAF_TOY, layout: leafToyLayout, from: '4-1', cfg: { asides: false } },
+  // (the leaf off a raised step, ENG-WIND job 2: on 4-2's config)
+  step: { id: STEP_TOY, layout: stepToyLayout, from: '4-2', cfg: { asides: false } },
   spray: { id: SPRAY_TOY, layout: sprayToyLayout, from: '4-1', cfg: { asides: false } },
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },

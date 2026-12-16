@@ -1,0 +1,34 @@
+head: 1c47e88c07b73e1beca48b29a4ded12e28cd8a0a + the new test (working copy)
+Tue Dec 15 16:05:08 EST 2026
+== B0 baseline
+# pass 1
+# fail 0
+== P1 the meter's refusal broken: unpriced() prices any piece flat (never refuses)
+not ok 1 - on real stages: the first stage the meter refuses (found by what it lays) names a piece it lays with no channel, never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+  error: 'no stage of the game is refused by the meter: a piece with no channel would be priced flat (or every piece has a channel now: take this test to the next unpriced piece)'
+# pass 0
+== P2 the meter refuses a PRICED piece (move:jump) on a stage it otherwise accepts
+not ok 1 - on real stages: the first stage the meter refuses (found by what it lays) names a piece it lays with no channel, never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+  error: '1-1: refused on move:jump, which it lays (channel tools/difficulty/score.ts#moveOf)'
+# pass 0
+== P3 the check loosened: the channel clause dropped (a priced piece would pass)
+not ok 1 - on real stages: the first stage the meter refuses (found by what it lays) names a piece it lays with no channel, never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+  error: |-
+# pass 0
+== P4 the check loosened: 'the stage lays it' dropped
+not ok 1 - on real stages: the first stage the meter refuses (found by what it lays) names a piece it lays with no channel, never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+  error: |-
+# pass 0
+== P5 the check loosened: the known-list clause dropped
+not ok 1 - on real stages: the first stage the meter refuses (found by what it lays) names a piece it lays with no channel, never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+  error: |-
+# pass 0
+== P6 the picker takes a stage the meter accepts
+not ok 1 - on real stages: the first stage the meter refuses (found by what it lays) names a piece it lays with no channel, never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked
+  error: '1-1: refused on move:walk, which it lays (channel tools/difficulty/score.ts#MOVE_CHANNEL.walk)'
+# pass 0
+== B1 baseline again
+# pass 1
+# fail 0
+Tue Dec 15 16:08:37 EST 2026
+EXIT 0

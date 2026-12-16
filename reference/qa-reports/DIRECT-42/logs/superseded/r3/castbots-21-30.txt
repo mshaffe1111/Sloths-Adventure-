@@ -1,0 +1,12 @@
+# castBots 4-2 seeds 21-30 on 1ea28b6ae (tree clean: 0 changed src files), started 9:56 PM
+castBots 4-2, seeds 21-30; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 10/10; under the floor 0; time median 190.9 s (min 149.7); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 10/10; under the floor 0; time median 150.4 s (min 149.7); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 10/10; under the floor 0; time median 147.9 s (min 147.8); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 10/10; under the floor 0; time median 148 s (min 147.7); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 10/10; under the floor 0; time median 454.2 s (min 434.6); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 10/10; under the floor 0; time median 288.3 s (min 261.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 10/10; under the floor 0; time median 208.6 s (min 196); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 10/10; under the floor 0; time median 193.1 s (min 184.8); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 10/10; under the floor 0; time median 175.6 s (min 170.8); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+# EXIT 0 9:56 PM

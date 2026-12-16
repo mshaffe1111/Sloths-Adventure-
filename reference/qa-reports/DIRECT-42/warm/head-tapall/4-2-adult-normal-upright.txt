@@ -1,0 +1,34 @@
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":166,"end":"shrine","g":144.8,"x":15367,"exitX":15400,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 4,650 BEST New! PETALS 35/36 FO"}
+  SAID 2.6s x1573: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 4.2s x1996: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 6.8s x2724: TAP 'Dot+1Flick up, keep your thumb on the glass.Skip t'
+  SAID 10.6s x3765: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 12.1s x4189: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 12.2s x4219: TAP 'Dot+1I've got you.Tap here when you've read it. I''
+  SAID 12.9s x4391: Dot+2I've got you.Tap here when you've read it. I'll wait!
+  SAID 13.3s x4495: TAP 'Dot+2I've got you.Tap here when you've read it. I''
+  SAID 13.3s x4495: TAP 'Dot+2I've got you.Tap here when you've read it. I''
+  SAID 15.7s x5149: Dot+3I've got you.Tap here when you've read it. I'll wait!
+  SAID 16.7s x5434: TAP 'Dot+3I've got you.Tap here when you've read it. I''
+  SAID 18s x5784: DotGusts blow on a beat. Watch the leaves.
+  SAID 19.5s x6219: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 22.1s x6938: TAP 'Dot+2Gusts blow on a beat. Watch the leaves.'
+  SAID 23.4s x7297: DotChimes! Wind's coming.
+  SAID 24.9s x7702: Dot+1Chimes! Wind's coming.
+  SAID 26.6s x8172: TAP 'Dot+1Chimes! Wind's coming.'
+  SAID 35.6s x10818: The leaf is bigger than he is. He stepped off anyway.
+  SAID 40.5s x12190: TAP 'The leaf is bigger than he is. He stepped off anyw'
+  SAID 69.9s x8859,1830: WINDOW card=''
+  SAID 70.4s x8732: DotWarm air off the spray! Glide into it and up you go.
+  SAID 70.4s x8732,1800: WINDOW card='DotWarm air off the spray! Glide into it and up you go.'
+  SAID 71.8s x8327,1800: WINDOW card='DotWarm air off the spray! Glide into it and up you go.'
+  SAID 72.4s x8179,1716: WINDOW card='DotWarm air off the spray! Glide into it and up you go.'
+  SAID 75.1s x7424: TAP 'DotWarm air off the spray! Glide into it and up yo'
+  SAID 119.2s x8126,580: WINDOW card=''
+  SAID 119.8s x8273,580: WINDOW card=''
+  SAID 120.3s x8412,580: WINDOW card=''
+  SAID 120.8s x8550,580: WINDOW card=''
+  SAID 121.3s x8697,496: WINDOW card=''
+  SAID 121.8s x8836,439: WINDOW card=''
+  SAID 122.3s x8973,362: WINDOW card=''
+EXIT 0 5:25 PM

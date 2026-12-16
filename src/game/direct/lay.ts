@@ -267,7 +267,7 @@ export interface Beat {
    *  down along the leaf's line to its landing (`to`: x, and that floor), where it lies for good. Scenery: no hit box, no words. Checked
    *  (featherFaults): the landing on a floor, `from` inside the world and well over the landing, and let go before he reaches `from` */
   feathers?: FeatherRow[];
-  gusts?: Array<{ x0: number; x1: number; floor: number; dir: 1 | -1; chimes: number[]; force?: number; period?: number; warn?: number; active?: number; offset?: number }>;
+  gusts?: Array<{ x0: number; x1: number; floor: number; dir: 1 | -1; chimes: number[]; /** the box's height over its floor (px; default GUST.up): the level check asks it to hold his jump from the lane's footing (levelCheck.ts) */ up?: number; force?: number; period?: number; warn?: number; active?: number; offset?: number }>;
   /** THE TUG: at `x` (the first loose rock), the first time he gets there, she pulls his claw toward `toward` (the overhang's middle),
    *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
   tug?: { x: number; toward: number };
@@ -479,7 +479,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const d of b.backdrops ?? []) backdrops.push({ ...d });
     for (const c of b.cascades ?? []) cascades.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
     for (const g of b.gusts ?? []) {
-      const z = { kind: 'wind' as const, x0: g.x0, x1: g.x1, top: g.floor - GUST.up, bottom: g.floor + GUST.down, baseY: g.floor, dir: g.dir, period: g.period ?? GUST.period, warn: g.warn ?? GUST.warn, active: g.active ?? GUST.active, force: g.force ?? GUST.force, offset: g.offset ?? 0 };
+      const z = { kind: 'wind' as const, x0: g.x0, x1: g.x1, top: g.floor - (g.up ?? GUST.up), bottom: g.floor + GUST.down, baseY: g.floor, dir: g.dir, period: g.period ?? GUST.period, warn: g.warn ?? GUST.warn, active: g.active ?? GUST.active, force: g.force ?? GUST.force, offset: g.offset ?? 0 };
       zones.push(z as Zone);
       gustRows.push({ zone: z, chimes: g.chimes, beat: b.name });
       for (const x of g.chimes) chimes.push({ x, y: g.floor, zone: zones.length - 1 });

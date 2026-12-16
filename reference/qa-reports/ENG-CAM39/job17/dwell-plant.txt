@@ -1,0 +1,16 @@
+PLANT (engine.ts: rest = still && ..., the dwell ignored; as 8ac969bac) 11:53 PM ET
+ok 1 - at rest the landing asked for is its near part and the air over it; walking, its lip as before
+ok 2 - upright: him and the landing's first REST_LAND.frame px framed together
+not ok 3 - the real engine, upright: a short stop at the door's edge (land, then hop) moves nothing; a long one frames the landing (REST_LAND.dwell)
+    the at-rest look started on a 0.25 s stop
+    8 !== 0
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/restLanding.test.ts:81:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# pass 2
+# fail 1
+EXIT 1

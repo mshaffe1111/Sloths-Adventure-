@@ -1,0 +1,772 @@
+head fdb709ba5 touched chunk 08 (wbase): src/game/lilyPaint.test.ts src/game/limbTrap.test.ts src/game/lipWalkOff.test.ts src/game/logHandover.test.ts src/game/logKnock.test.ts src/game/loopSay.test.ts src/game/loopToy.test.ts src/game/lostWatch.test.ts src/game/medalStats.test.ts src/game/meecaCamera.test.ts src/game/meecaFace.test.ts src/game/meecaFix.test.ts src/game/meecaQA.test.ts src/game/meecaReal.test.ts src/game/meecaStage.test.ts src/game/meecaWall.test.ts src/game/modeKeptByRun.test.ts src/game/modeSwitchMidRun.test.ts src/game/pangolinLane.test.ts 
+TAP version 13
+# Subtest: a World 1 stage that lays lily pads paints them as World 2's painted pads; one with none does not ask for the river art
+ok 1 - a World 1 stage that lays lily pads paints them as World 2's painted pads; one with none does not ask for the river art
+  ---
+  duration_ms: 840.221915
+  type: 'test'
+  ...
+# Subtest: a limb trap has no handle: a blow never lets it go; its limb giving way does, at once (the creak was the tell), and it lands
+ok 2 - a limb trap has no handle: a blow never lets it go; its limb giving way does, at once (the creak was the tell), and it lands
+  ---
+  duration_ms: 0.797512
+  type: 'test'
+  ...
+# Subtest: a limb trap is laid only where it comes down BESIDE an animal, never on one, and never with no limb
+ok 3 - a limb trap is laid only where it comes down BESIDE an animal, never on one, and never with no limb
+  ---
+  duration_ms: 0.67256
+  type: 'test'
+  ...
+# Subtest: on the real 1-5, he rides the den's limb down: it falls as the load and the snake it lands beside glides off; he is not hurt
+ok 4 - on the real 1-5, he rides the den's limb down: it falls as the load and the snake it lands beside glides off; he is not hurt
+  ---
+  duration_ms: 730.500106
+  type: 'test'
+  ...
+# Subtest: her marks are a gen2 goal: every mark a section holds is laid, the goal is four in five of them on Normal and 65% of that on Easy
+ok 5 - her marks are a gen2 goal: every mark a section holds is laid, the goal is four in five of them on Normal and 65% of that on Easy
+  ---
+  duration_ms: 139.114204
+  type: 'test'
+  ...
+# Subtest: the HUD counts her marks, and Dot explains the locked exit in the keeper's words
+ok 6 - the HUD counts her marks, and Dot explains the locked exit in the keeper's words
+  ---
+  duration_ms: 0.792677
+  type: 'test'
+  ...
+# Subtest: the engine says the keeper's line at 1-5's sealed door, not the counting line (engine.ts: stagePlan sealedLine before goalLine)
+ok 7 - the engine says the keeper's line at 1-5's sealed door, not the counting line (engine.ts: stagePlan sealedLine before goalLine)
+  ---
+  duration_ms: 115.277228
+  type: 'test'
+  ...
+# Subtest: walking off a ledge's end with his hands full is never hoisted back onto its lip (normal)
+ok 8 - walking off a ledge's end with his hands full is never hoisted back onto its lip (normal)
+  ---
+  duration_ms: 47.651783
+  type: 'test'
+  ...
+# Subtest: walking off a ledge's end with his hands full is never hoisted back onto its lip (easy)
+ok 9 - walking off a ledge's end with his hands full is never hoisted back onto its lip (easy)
+  ---
+  duration_ms: 26.293764
+  type: 'test'
+  ...
+# Subtest: one slipping off a ledge's end with his thumb pressed back toward it still takes its lip (normal)
+ok 10 - one slipping off a ledge's end with his thumb pressed back toward it still takes its lip (normal)
+  ---
+  duration_ms: 20.652342
+  type: 'test'
+  ...
+# Subtest: 2-1: a log running with him hands him onto the far bank, carried (standing)
+ok 11 - 2-1: a log running with him hands him onto the far bank, carried (standing)
+  ---
+  duration_ms: 2830.06328
+  type: 'test'
+  ...
+# Subtest: 2-1: a log running with him hands him onto the far bank, walking along the log
+ok 12 - 2-1: a log running with him hands him onto the far bank, walking along the log
+  ---
+  duration_ms: 98.372121
+  type: 'test'
+  ...
+# Subtest: a log knocks once each time its front edge comes out from under its bank, and at no other time
+ok 13 - a log knocks once each time its front edge comes out from under its bank, and at no other time
+  ---
+  duration_ms: 1.281118
+  type: 'test'
+  ...
+# Subtest: a river's logs knock on its beat: one every (log + gap) / speed s, the wait at the bank (riverLay riverBeat)
+ok 14 - a river's logs knock on its beat: one every (log + gap) / speed s, the wait at the bank (riverLay riverBeat)
+  ---
+  duration_ms: 1.023314
+  type: 'test'
+  ...
+# Subtest: a clock that stands or runs back (a sluice) knocks nothing
+ok 15 - a clock that stands or runs back (a sluice) knocks nothing
+  ---
+  duration_ms: 0.155946
+  type: 'test'
+  ...
+# Subtest: in play: the engine knocks on the beat for a river in view, Normal soft and Easy loud; a river far off the screen is not heard
+ok 16 - in play: the engine knocks on the beat for a river in view, Normal soft and Easy loud; a river far off the screen is not heard
+  ---
+  duration_ms: 709.177975
+  type: 'test'
+  ...
+# Subtest: the knock plays the recorded log thump, louder on Easy than on Normal, and soft on Normal
+ok 17 - the knock plays the recorded log thump, louder on Easy than on Normal, and soft on Normal
+  ---
+  duration_ms: 5.092154
+  type: 'test'
+  ...
+# Subtest: a line west of the start with beforeX waits until he walks west past it, said once; without it, it fires at the start
+ok 18 - a line west of the start with beforeX waits until he walks west past it, said once; without it, it fires at the start
+  ---
+  duration_ms: 51.271736
+  type: 'test'
+  ...
+# Subtest: the lay check: a beforeX under its x could never be said, and is refused
+ok 19 - the lay check: a beforeX under its x could never be said, and is refused
+  ---
+  duration_ms: 1.811676
+  type: 'test'
+  ...
+# Subtest: P5 a loop layout (flagsMet) lays its flags in the order he meets them, west and roof included
+ok 20 - P5 a loop layout (flagsMet) lays its flags in the order he meets them, west and roof included
+  ---
+  duration_ms: 4.78055
+  type: 'test'
+  ...
+# Subtest: P5 flagFurther: on a loop a flag WEST of the start (and the next roof flag) is further on; by x it never was
+ok 21 - P5 flagFurther: on a loop a flag WEST of the start (and the next roof flag) is further on; by x it never was
+  ---
+  duration_ms: 5.132971
+  type: 'test'
+  ...
+# Subtest: P5 a layout that does not declare its order keeps x, exactly as before (every live level)
+ok 22 - P5 a layout that does not declare its order keeps x, exactly as before (every live level)
+  ---
+  duration_ms: 0.550079
+  type: 'test'
+  ...
+# Subtest: P5 the level check reads a loop's flags in its met order, and the toy (each end of its roof root over a roof, levelCheck 3b) is CLEAN
+ok 23 - P5 the level check reads a loop's flags in its met order, and the toy (each end of its roof root over a roof, levelCheck 3b) is CLEAN
+  ---
+  duration_ms: 31.02304
+  type: 'test'
+  ...
+# Subtest: levelCheck 3b: a rope joins two ledges when each end lies over its ledge by at least ROPE_OVERLAP - 8 (any further in); less is no join
+ok 24 - levelCheck 3b: a rope joins two ledges when each end lies over its ledge by at least ROPE_OVERLAP - 8 (any further in); less is no join
+  ---
+  duration_ms: 3.589162
+  type: 'test'
+  ...
+# Subtest: P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+ok 25 - P5+P2 normal: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  ---
+  duration_ms: 249.614038
+  type: 'test'
+  ...
+# Subtest: P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+ok 26 - P5+P2 easy: the first-timer (castBots' adult) goes west, up, east over the start, down: every flag taken in met order, the root let down, the exit
+  ---
+  duration_ms: 120.419299
+  type: 'test'
+  ...
+# Subtest: P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+ok 27 - P5b normal: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  ---
+  duration_ms: 6.526522
+  type: 'test'
+  ...
+# Subtest: P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+ok 28 - P5b easy: walking WEST from the start (the loop's first leg) the HUD bar rises and never goes back
+  ---
+  duration_ms: 3.582135
+  type: 'test'
+  ...
+# Subtest: P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar)
+ok 29 - P5b a stage whose flags carry no order keeps the travel mode's bar (no met bar)
+  ---
+  duration_ms: 0.87201
+  type: 'test'
+  ...
+# Subtest: the loop toy gets no wayside asides (on 3-2's config at mini 9 it said 3-9's "Seems to me we've been here."); a real stage still does
+ok 30 - the loop toy gets no wayside asides (on 3-2's config at mini 9 it said 3-9's "Seems to me we've been here."); a real stage still does
+  ---
+  duration_ms: 0.190584
+  type: 'test'
+  ...
+# Subtest: P1 the glints: whole in the dark, gone by FERN.litAt (where the thread itself shows in her light), steady
+ok 31 - P1 the glints: whole in the dark, gone by FERN.litAt (where the thread itself shows in her light), steady
+  ---
+  duration_ms: 0.269547
+  type: 'test'
+  ...
+# Subtest: P1 the toy lays its dark threads (climbs, never off) and ledges with glints; the chasm's hanging threads are scenery
+ok 32 - P1 the toy lays its dark threads (climbs, never off) and ledges with glints; the chasm's hanging threads are scenery
+  ---
+  duration_ms: 0.626542
+  type: 'test'
+  ...
+# Subtest: P1 normal: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+ok 33 - P1 normal: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+  ---
+  duration_ms: 85.401042
+  type: 'test'
+  ...
+# Subtest: P1 easy: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+ok 34 - P1 easy: from the hall floor the far side is out of reach: no run-up and double jump (any second-press timing) takes a thread or the far ledge
+  ---
+  duration_ms: 61.081871
+  type: 'test'
+  ...
+# Subtest: P2 the knot: crossed either way; not by standing on it
+ok 35 - P2 the knot: crossed either way; not by standing on it
+  ---
+  duration_ms: 0.18489
+  type: 'test'
+  ...
+# Subtest: P2 a catch at or past the knot (its far side from the roll) counts; on the roll's side it does not, whichever side the roll lies
+ok 36 - P2 a catch at or past the knot (its far side from the roll) counts; on the roll's side it does not, whichever side the roll lies
+  ---
+  duration_ms: 0.058547
+  type: 'test'
+  ...
+# Subtest: P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+ok 37 - P2 hanging from the root, his crossing of the knot lets it down; it unrolls, and its climb is there
+  ---
+  duration_ms: 2.711601
+  type: 'test'
+  ...
+# Subtest: P2 normal: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+ok 38 - P2 normal: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+  ---
+  duration_ms: 4.193852
+  type: 'test'
+  ...
+# Subtest: P2 easy: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+ok 39 - P2 easy: a catch PAST the knot lets it down at once; a catch on the roll's side that never crosses does not
+  ---
+  duration_ms: 2.062617
+  type: 'test'
+  ...
+# Subtest: P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+ok 40 - P2 kept down after a respawn; a flag's resume past it finds it down; a fresh start (from the map) lays it rolled
+  ---
+  duration_ms: 11.815876
+  type: 'test'
+  ...
+# Subtest: P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+ok 41 - P2 normal: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  ---
+  duration_ms: 15.993874
+  type: 'test'
+  ...
+# Subtest: P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+ok 42 - P2 easy: once down, from the hub floor he climbs it straight up to the roof (the hub joins the roof)
+  ---
+  duration_ms: 23.320517
+  type: 'test'
+  ...
+# Subtest: a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new ground restarts the clock; Easy sooner
+ok 43 - a. the pure watch: rung 1 then rung 2 on ground already seen, each once a place; new ground restarts the clock; Easy sooner
+  ---
+  duration_ms: 8.264149
+  type: 'test'
+  ...
+# Subtest: b. on the toy: a wanderer hears rung 1 then rung 2 (the place's words, a point toward it); a quick walker never does
+ok 44 - b. on the toy: a wanderer hears rung 1 then rung 2 (the place's words, a point toward it); a quick walker never does
+  ---
+  duration_ms: 151.067526
+  type: 'test'
+  ...
+# Subtest: c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it runs; a stage with no places has none
+ok 45 - c. one voice: Tips and Help say it, Quiet does not; the stuck watch keeps quiet where it runs; a stage with no places has none
+  ---
+  duration_ms: 11.367025
+  type: 'test'
+  ...
+# Subtest: d. only Dot's LOST help points when its perch has no room, and is held there; every other pointing line hovers beside him as before
+ok 46 - d. only Dot's LOST help points when its perch has no room, and is held there; every other pointing line hovers beside him as before
+  ---
+  duration_ms: 0.208699
+  type: 'test'
+  ...
+# Subtest: 5-2: a tray punched away counts as a cake avoided, and on a clear so does every cake left uneaten
+ok 47 - 5-2: a tray punched away counts as a cake avoided, and on a clear so does every cake left uneaten
+  ---
+  duration_ms: 170.211385
+  type: 'test'
+  ...
+# Subtest: 5-2: silk that had crept a quarter of the way up him and is shaken off counts once
+ok 48 - 5-2: silk that had crept a quarter of the way up him and is shaken off counts once
+  ---
+  duration_ms: 62.197829
+  type: 'test'
+  ...
+# Subtest: 5-M upright 390 x 844: on the trail's way through, the next step is on screen wherever she stands on this one
+ok 49 - 5-M upright 390 x 844: on the trail's way through, the next step is on screen wherever she stands on this one
+  ---
+  duration_ms: 978.639162
+  type: 'test'
+  ...
+# Subtest: 5-M upright 390 x 844: at every trunk to cut, the ring and Flicker are well inside the view
+ok 50 - 5-M upright 390 x 844: at every trunk to cut, the ring and Flicker are well inside the view
+  ---
+  duration_ms: 456.61222
+  type: 'test'
+  ...
+# Subtest: 5-M upright 360 x 780: on the trail's way through, the next step is on screen wherever she stands on this one
+ok 51 - 5-M upright 360 x 780: on the trail's way through, the next step is on screen wherever she stands on this one
+  ---
+  duration_ms: 554.492431
+  type: 'test'
+  ...
+# Subtest: 5-M upright 360 x 780: at every trunk to cut, the ring and Flicker are well inside the view
+ok 52 - 5-M upright 360 x 780: at every trunk to cut, the ring and Flicker are well inside the view
+  ---
+  duration_ms: 210.353052
+  type: 'test'
+  ...
+# Subtest: 5-M room 5 (normal, seed 1, 448x998): walked into the far wall she is drawn against the bank face, not inside it
+ok 53 - 5-M room 5 (normal, seed 1, 448x998): walked into the far wall she is drawn against the bank face, not inside it
+  ---
+  duration_ms: 186.198294
+  type: 'test'
+  ...
+# Subtest: 5-M room 5 (easy, seed 7, 844x390): walked into the far wall she is drawn against the bank face, not inside it
+ok 54 - 5-M room 5 (easy, seed 7, 844x390): walked into the far wall she is drawn against the bank face, not inside it
+  ---
+  duration_ms: 203.974439
+  type: 'test'
+  ...
+# Subtest: 5-M room 5 (normal, seed 3, 844x390): walked into the far wall she is drawn against the bank face, not inside it
+ok 55 - 5-M room 5 (normal, seed 3, 844x390): walked into the far wall she is drawn against the bank face, not inside it
+  ---
+  duration_ms: 76.018399
+  type: 'test'
+  ...
+# Subtest: 5-M room 5 (easy, seed 2, 448x998): walked into the far wall she is drawn against the bank face, not inside it
+ok 56 - 5-M room 5 (easy, seed 2, 448x998): walked into the far wall she is drawn against the bank face, not inside it
+  ---
+  duration_ms: 92.727317
+  type: 'test'
+  ...
+# Subtest: 5-M seed 1, room 4: the lift waits up while she is in its well, and comes down once she is out
+ok 57 - 5-M seed 1, room 4: the lift waits up while she is in its well, and comes down once she is out
+  ---
+  duration_ms: 136.314002
+  type: 'test'
+  ...
+# Subtest: 5-M seed 7, room 4: the lift waits up while she is in its well, and comes down once she is out
+ok 58 - 5-M seed 7, room 4: the lift waits up while she is in its well, and comes down once she is out
+  ---
+  duration_ms: 84.089692
+  type: 'test'
+  ...
+# Subtest: 5-M room 4: a double jump out of the well beside the arch drops her back to the floor (never held on the door, never in the wall)
+ok 59 - 5-M room 4: a double jump out of the well beside the arch drops her back to the floor (never held on the door, never in the wall)
+  ---
+  duration_ms: 105.537838
+  type: 'test'
+  ...
+# Subtest: 5-M room 4: Flicker's teapot nudge comes within about 20 s of coming in, however busy she is
+ok 60 - 5-M room 4: Flicker's teapot nudge comes within about 20 s of coming in, however busy she is
+  ---
+  duration_ms: 209.139255
+  type: 'test'
+  ...
+# Subtest: 5-M room 5: the step she leaps to is lit when she lands, with Flicker's light trailing behind her
+ok 61 - 5-M room 5: the step she leaps to is lit when she lands, with Flicker's light trailing behind her
+  ---
+  duration_ms: 51.419641
+  type: 'test'
+  ...
+# Subtest: 5-M log crossings: at most three a play, no two alike, every hop is a short one onto a wide log, and the high-way line comes at the top
+ok 62 - 5-M log crossings: at most three a play, no two alike, every hop is a short one onto a wide log, and the high-way line comes at the top
+  ---
+  duration_ms: 19.969835
+  type: 'test'
+  ...
+# Subtest: 5-M before room 1: at the foot of the high wall she says there is a way up in here (the logs over the way in are not it)
+ok 63 - 5-M before room 1: at the foot of the high wall she says there is a way up in here (the logs over the way in are not it)
+  ---
+  duration_ms: 175.368455
+  type: 'test'
+  ...
+# Subtest: 5-M: the opening card goes with one tap, even a tap made while it settles
+ok 64 - 5-M: the opening card goes with one tap, even a tap made while it settles
+  ---
+  duration_ms: 7.935223
+  type: 'test'
+  ...
+# Subtest: 5-M room 3: the knot is clear of the HUD's sign on a phone held sideways (and upright)
+ok 65 - 5-M room 3: the knot is clear of the HUD's sign on a phone held sideways (and upright)
+  ---
+  duration_ms: 145.733868
+  type: 'test'
+  ...
+# Subtest: 5-M room 1: one short steer whose touch flickers does not pop her out of the chair; four real wiggles do
+ok 66 - 5-M room 1: one short steer whose touch flickers does not pop her out of the chair; four real wiggles do
+  ---
+  duration_ms: 50.413788
+  type: 'test'
+  ...
+# Subtest: 5-M on Easy: no hearts by the flags (nothing hurts her, so a heart there was never picked up)
+ok 67 - 5-M on Easy: no hearts by the flags (nothing hurts her, so a heart there was never picked up)
+  ---
+  duration_ms: 140.723529
+  type: 'test'
+  ...
+# Subtest: 5-M full playthrough, upright and sideways: the view never jumps (at most 40 px a frame) and she never pops across the screen
+ok 68 - 5-M full playthrough, upright and sideways: the view never jumps (at most 40 px a frame) and she never pops across the screen
+  ---
+  duration_ms: 2916.411091
+  type: 'test'
+  ...
+# Subtest: 5-M room 3: steering at the silk line counts: caught, she struggles loose sooner and is on her way in about a second
+ok 69 - 5-M room 3: steering at the silk line counts: caught, she struggles loose sooner and is on her way in about a second
+  ---
+  duration_ms: 28.311597
+  type: 'test'
+  ...
+# Subtest: 1. Flicker nudges in every room: ~20 s after she comes in, then a stronger one at ~40 s; short, his, and never before
+ok 70 - 1. Flicker nudges in every room: ~20 s after she comes in, then a stronger one at ~40 s; short, his, and never before
+  ---
+  duration_ms: 2595.342059
+  type: 'test'
+  ...
+# Subtest: 1. something new done starts the nudge clock again; a trunk not carved gets its own nudge
+ok 71 - 1. something new done starts the nudge clock again; a trunk not carved gets its own nudge
+  ---
+  duration_ms: 325.67118
+  type: 'test'
+  ...
+# Subtest: 2. room 2 upright: her, both plates and the gate on one screen; a pressed plate shows pressed, and the gate flashes open
+ok 72 - 2. room 2 upright: her, both plates and the gate on one screen; a pressed plate shows pressed, and the gate flashes open
+  ---
+  duration_ms: 470.900706
+  type: 'test'
+  ...
+# Subtest: 3. picking up is taught on room 1's ledge before room 2: a practice pinecone, her line, a generous tap, and the hold line again
+ok 73 - 3. picking up is taught on room 1's ledge before room 2: a practice pinecone, her line, a generous tap, and the hold line again
+  ---
+  duration_ms: 297.249021
+  type: 'test'
+  ...
+# Subtest: 4. the carving spot is the whole trunk and a step either side, the ring shows at every trunk, and a still finger brings "draw circles"
+ok 74 - 4. the carving spot is the whole trunk and a step either side, the ring shows at every trunk, and a still finger brings "draw circles"
+  ---
+  duration_ms: 44.735525
+  type: 'test'
+  ...
+# Subtest: 5. the HUD names what it counts: "Warnings 1/5", the plate wide enough for the word
+ok 75 - 5. the HUD names what it counts: "Warnings 1/5", the plate wide enough for the word
+  ---
+  duration_ms: 0.481426
+  type: 'test'
+  ...
+# Subtest: 6. a landmark at the start of every trail section, never the same twice running; Flicker part-way along two trails
+ok 76 - 6. a landmark at the start of every trail section, never the same twice running; Flicker part-way along two trails
+  ---
+  duration_ms: 920.268391
+  type: 'test'
+  ...
+# Subtest: 7. a soft chair keeps "Wiggle, wiggle!" up while it holds her; a thumb held one way, taps, or nothing at all still get her free
+ok 77 - 7. a soft chair keeps "Wiggle, wiggle!" up while it holds her; a thumb held one way, taps, or nothing at all still get her free
+  ---
+  duration_ms: 219.036638
+  type: 'test'
+  ...
+# Subtest: 8. every second-jump bank is within her real reach: a 70% hold on each jump, the second flick anywhere from 0.1 s to 0.43 s after the first (Easy 0.5 s)
+ok 78 - 8. every second-jump bank is within her real reach: a 70% hold on each jump, the second flick anywhere from 0.1 s to 0.43 s after the first (Easy 0.5 s)
+  ---
+  duration_ms: 6029.38354
+  type: 'test'
+  ...
+# Subtest: 9. a plain walk pushed into a one-hop step brings her line on the hop
+ok 79 - 9. a plain walk pushed into a one-hop step brings her line on the hop
+  ---
+  duration_ms: 10.290448
+  type: 'test'
+  ...
+# Subtest: 10. shaken off the silk line, a sloppy slide walking on (a little up in it) never catches her on it again at once
+ok 80 - 10. shaken off the silk line, a sloppy slide walking on (a little up in it) never catches her on it again at once
+  ---
+  duration_ms: 75.737318
+  type: 'test'
+  ...
+# Subtest: the knot: a pinecone thrown up anywhere near it snaps it, either way she faces
+ok 81 - the knot: a pinecone thrown up anywhere near it snaps it, either way she faces
+  ---
+  duration_ms: 435.851619
+  type: 'test'
+  ...
+# Subtest: 5-M seed 1, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 82 - 5-M seed 1, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+  ---
+  duration_ms: 1156.90891
+  type: 'test'
+  ...
+# Subtest: 5-M seed 38, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 83 - 5-M seed 38, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+  ---
+  duration_ms: 860.199884
+  type: 'test'
+  ...
+# Subtest: 5-M seed 75, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 84 - 5-M seed 75, sideways: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+  ---
+  duration_ms: 567.840451
+  type: 'test'
+  ...
+# Subtest: 5-M seed 1, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 85 - 5-M seed 1, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+  ---
+  duration_ms: 565.893014
+  type: 'test'
+  ...
+# Subtest: 5-M seed 112, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+ok 86 - 5-M seed 112, upright: a full playthrough: the mark and five warnings cut, every trail walked, the ending and the clear
+  ---
+  duration_ms: 468.638879
+  type: 'test'
+  ...
+# Subtest: 5-M the hard way (upright): the chair, the silk line and a polite cup of tea each hold her a moment, cost nothing, and lead nowhere
+ok 87 - 5-M the hard way (upright): the chair, the silk line and a polite cup of tea each hold her a moment, cost nothing, and lead nowhere
+  ---
+  duration_ms: 705.101292
+  type: 'test'
+  ...
+# Subtest: room 1, DON'T SIT: the soft chair holds her (no jump gets her off it), she wiggles free and is popped back the way she came; the sapling bends her onto the ledge
+ok 88 - room 1, DON'T SIT: the soft chair holds her (no jump gets her off it), she wiggles free and is popped back the way she came; the sapling bends her onto the ledge
+  ---
+  duration_ms: 56.863379
+  type: 'test'
+  ...
+# Subtest: room 2, DON'T EAT: the beetle by the door eats its cake and falls asleep as she comes in; two plates, one Meeca: a cake on the far plate brings the other beetle
+ok 89 - room 2, DON'T EAT: the beetle by the door eats its cake and falls asleep as she comes in; two plates, one Meeca: a cake on the far plate brings the other beetle
+  ---
+  duration_ms: 232.074275
+  type: 'test'
+  ...
+# Subtest: room 3, HANDS OFF THE SILK: the silk line holds her and drops her, never higher than she caught it; a pinecone thrown up snaps the knot and the ladder unrolls
+ok 90 - room 3, HANDS OFF THE SILK: the silk line holds her and drops her, never higher than she caught it; a pinecone thrown up snaps the knot and the ladder unrolls
+  ---
+  duration_ms: 140.092447
+  type: 'test'
+  ...
+# Subtest: room 4, NO TEA. BE RUDE.: manners get a cup and a sleepy moment, the arch cannot be walked through, tea tipped from the floor sends the lift up alone (the post sets the table again), from the lift it lifts her over
+ok 91 - room 4, NO TEA. BE RUDE.: manners get a cup and a sleepy moment, the arch cannot be walked through, tea tipped from the floor sends the lift up alone (the post sets the table again), from the lift it lifts her over
+  ---
+  duration_ms: 201.275116
+  type: 'test'
+  ...
+# Subtest: room 5, DON'T STOP TO LOOK: the steps show only in Flicker's light; the pit under them is soft, with a way out
+ok 92 - room 5, DON'T STOP TO LOOK: the steps show only in Flicker's light; the pit under them is soft, with a way out
+  ---
+  duration_ms: 228.545318
+  type: 'test'
+  ...
+# Subtest: the carving: the circle carves only at a trunk, she cannot walk on past one she has not marked, and through the camp she tiptoes
+ok 93 - the carving: the circle carves only at a trunk, she cannot walk on past one she has not marked, and through the camp she tiptoes
+  ---
+  duration_ms: 28.891329
+  type: 'test'
+  ...
+# Subtest: Easy's sparkle comes for going back and forth with nothing changing, not for standing about; Flicker's hints only when asked, a step at a time
+ok 94 - Easy's sparkle comes for going back and forth with nothing changing, not for standing about; Flicker's hints only when asked, a step at a time
+  ---
+  duration_ms: 300.122296
+  type: 'test'
+  ...
+# Subtest: the trails' floor, in the engine: walking along it never gets her through a section, and hopping without climbing never gets her past a trunk
+ok 95 - the trails' floor, in the engine: walking along it never gets her through a section, and hopping without climbing never gets her past a trunk
+  ---
+  duration_ms: 7745.082505
+  type: 'test'
+  ...
+# Subtest: she has no leaf: a jump held all the way over a gully never glides; she drops into it, and its stairs lead back
+ok 96 - she has no leaf: a jump held all the way over a gully never glides; she drops into it, and its stairs lead back
+  ---
+  duration_ms: 15.184219
+  type: 'test'
+  ...
+# Subtest: 5-M on Easy, upright: a full playthrough (the stage as Easy makes it), no heart and no life lost
+ok 97 - 5-M on Easy, upright: a full playthrough (the stage as Easy makes it), no heart and no life lost
+  ---
+  duration_ms: 535.900436
+  type: 'test'
+  ...
+# Subtest: 5-M's rooms: sit, eat, silk, tea, look; the validator solves each on every roll, and the whole stage walks to the last tree
+ok 98 - 5-M's rooms: sit, eat, silk, tea, look; the validator solves each on every roll, and the whole stage walks to the last tree
+  ---
+  duration_ms: 686.445873
+  type: 'test'
+  ...
+# Subtest: 5-M's rooms: each fails without its key piece (the sapling, the cake, the pinecone, the teapot, Flicker's light) and none can be passed by
+ok 99 - 5-M's rooms: each fails without its key piece (the sapling, the cake, the pinecone, the teapot, Flicker's light) and none can be passed by
+  ---
+  duration_ms: 1103.202055
+  type: 'test'
+  ...
+# Subtest: 5-M's rooms: narrow and tall enough for an upright phone, a reset post in each, no animal, nothing that hurts, and none of them deadly
+ok 100 - 5-M's rooms: narrow and tall enough for an upright phone, a reset post in each, no animal, nothing that hurts, and none of them deadly
+  ---
+  duration_ms: 2.670173
+  type: 'test'
+  ...
+# Subtest: 5-M's trails: something to do every few seconds (STAGE-RULES §2), rolled from real alternatives, and different roll to roll
+ok 101 - 5-M's trails: something to do every few seconds (STAGE-RULES §2), rolled from real alternatives, and different roll to roll
+  ---
+  duration_ms: 3.755515
+  type: 'test'
+  ...
+# Subtest: 5-M's trails: the high way is the only way on: no section's floor gets her through, and no section with a trunk can be done without it
+ok 102 - 5-M's trails: the high way is the only way on: no section's floor gets her through, and no section with a trunk can be done without it
+  ---
+  duration_ms: 6929.022059
+  type: 'test'
+  ...
+# Subtest: 5-M on Easy: no jump needs a full hold (Gemini G8, rolls 1-3), and Easy breaks nothing
+ok 103 - 5-M on Easy: no jump needs a full hold (Gemini G8, rolls 1-3), and Easy breaks nothing
+  ---
+  duration_ms: 287.731799
+  type: 'test'
+  ...
+# Subtest: 5-M's length: 3:20 to 4:20 for a quick player on every roll (stageTime.ts MODEL_FAST), longer for a typical one
+ok 104 - 5-M's length: 3:20 to 4:20 for a quick player on every roll (stageTime.ts MODEL_FAST), longer for a typical one
+  ---
+  duration_ms: 1.726863
+  type: 'test'
+  ...
+# Subtest: 5-M's words: the five warnings, Flicker's first line, the carving, the last tree and every Pell line word for word; the ending in order
+ok 105 - 5-M's words: the five warnings, Flicker's first line, the carving, the last tree and every Pell line word for word; the ending in order
+  ---
+  duration_ms: 0.483749
+  type: 'test'
+  ...
+# Subtest: 5-M: what she carves is kept with the game (a save file carries it, a new game clears it) for 5-6 to show, in her order
+ok 106 - 5-M: what she carves is kept with the game (a save file carries it, a new game clears it) for 5-6 to show, in her order
+  ---
+  duration_ms: 0.926602
+  type: 'test'
+  ...
+# Subtest: 5-M: first in World 5 (after 4-10, before 5-1), built by the generator, at night, and the HUD counts 'M. n/5'
+ok 107 - 5-M: first in World 5 (after 4-10, before 5-1), built by the generator, at night, and the HUD counts 'M. n/5'
+  ---
+  duration_ms: 1.427521
+  type: 'test'# Subte# Subtest: 5-M sideways, Jump help off: no way past a trunk not cut yet, and never a snap back
+ok 108 - 5-M sideways, Jump help off: no way past a trunk not cut yet, and never a snap back
+  ---
+  duration_ms: 6686.676473
+  type: 'test'
+  ...
+# Subtest: 5-M sideways, Jump help forward: no way past a trunk not cut yet, and never a snap back
+ok 109 - 5-M sideways, Jump help forward: no way past a trunk not cut yet, and never a snap back
+  ---
+  duration_ms: 5572.998445
+  type: 'test'
+  ...
+# Subtest: 5-M upright, Jump help off: no way past a trunk not cut yet, and never a snap back
+ok 110 - 5-M upright, Jump help off: no way past a trunk not cut yet, and never a snap back
+  ---
+  duration_ms: 5725.036057
+  type: 'test'
+  ...
+# Subtest: 5-M upright, Jump help forward: no way past a trunk not cut yet, and never a snap back
+ok 111 - 5-M upright, Jump help forward: no way past a trunk not cut yet, and never a snap back
+  ---
+  duration_ms: 5667.201649
+  type: 'test'
+  ...
+# Subtest: 5-M: cut, the trunk lets her on; and her stop there carves (the ring, the ghost finger, the "done")
+ok 112 - 5-M: cut, the trunk lets her on; and her stop there carves (the ring, the ghost finger, the "done")
+  ---
+  duration_ms: 19.040118
+  type: 'test'
+  ...
+# Subtest: 5-M: three tries that carve nothing open the slow way: a still finger held down carves
+ok 113 - 5-M: three tries that carve nothing open the slow way: a still finger held down carves
+  ---
+  duration_ms: 25.407181
+  type: 'test'
+  ...
+# Subtest: 5-M: checkpoints past the camp, at the mark and at every room door, each behind the next trunk; a run picked up at a flag
+ok 114 - 5-M: checkpoints past the camp, at the mark and at every room door, each behind the next trunk; a run picked up at a flag
+  ---
+  duration_ms: 3.99476
+  type: 'test'
+  ...
+# Subtest: 5-M: a jump of more than 48 px in a frame is her being put somewhere: the wall never drags her back from it
+ok 115 - 5-M: a jump of more than 48 px in a frame is her being put somewhere: the wall never drags her back from it
+  ---
+  duration_ms: 6.201606
+  type: 'test'
+  ...
+# Subtest: 5-M: a jump that tops out with her feet just under a thin log lands on it (the blind tester: "level with it, then dropped through")
+ok 116 - 5-M: a jump that tops out with her feet just under a thin log lands on it (the blind tester: "level with it, then dropped through")
+  ---
+  duration_ms: 13.160449
+  type: 'test'
+  ...
+# Subtest: (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+ok 117 - (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+  ---
+  duration_ms: 44.647813
+  type: 'test'
+  ...
+# Subtest: (b) the jump buffer is the run's, set by the engine as it builds the stage
+ok 118 - (b) the jump buffer is the run's, set by the engine as it builds the stage
+  ---
+  duration_ms: 321.712072
+  type: 'test'
+  ...
+# Subtest: a stage started on Easy is reported as an Easy run after the pause menu is switched to Normal
+ok 119 - a stage started on Easy is reported as an Easy run after the pause menu is switched to Normal
+  ---
+  duration_ms: 213.300284
+  type: 'test'
+  ...
+# Subtest: Dot's help switched to Quiet in the pause menu mid-stage does not make a Quiet run
+ok 120 - Dot's help switched to Quiet in the pause menu mid-stage does not make a Quiet run
+  ---
+  duration_ms: 102.5357
+  type: 'test'
+  ...
+# Subtest: a stage played with Quiet all the way is a Quiet run
+ok 121 - a stage played with Quiet all the way is a Quiet run
+  ---
+  duration_ms: 60.243518
+  type: 'test'
+  ...
+# Subtest: the pangolin mum is a fair World 3 kind: a lane roller (a charger aiming ahead), her ball low enough to jump
+ok 122 - the pangolin mum is a fair World 3 kind: a lane roller (a charger aiming ahead), her ball low enough to jump
+  ---
+  duration_ms: 1.560161
+  type: 'test'
+  ...
+# Subtest: laid free, her first roll is slow and harmless; she rolls end to end whichever side he is on; the second roll hurts (Normal)
+ok 123 - laid free, her first roll is slow and harmless; she rolls end to end whichever side he is on; the second roll hurts (Normal)
+  ---
+  duration_ms: 1.340401
+  type: 'test'
+  ...
+# Subtest: laid free, her first roll is slow and harmless; she rolls end to end whichever side he is on; the second roll hurts (Easy)
+ok 124 - laid free, her first roll is slow and harmless; she rolls end to end whichever side he is on; the second roll hurts (Easy)
+  ---
+  duration_ms: 0.404253
+  type: 'test'
+  ...
+# Subtest: a charger NOT laid free (World 6's tayra) is unchanged: its first charge hurts on both settings, at full speed, at him
+ok 125 - a charger NOT laid free (World 6's tayra) is unchanged: its first charge hurts on both settings, at full speed, at him
+  ---
+  duration_ms: 0.357312
+  type: 'test'
+  ...
+# Subtest: the lane toy in the real engine (normal): a sloth standing in her lane is not hurt by the free roll, and is by the next
+ok 126 - the lane toy in the real engine (normal): a sloth standing in her lane is not hurt by the free roll, and is by the next
+  ---
+  duration_ms: 72.585435
+  type: 'test'
+  ...
+# Subtest: the lane toy in the real engine (easy): a sloth standing in her lane is not hurt by the free roll, and is by the next
+ok 127 - the lane toy in the real engine (easy): a sloth standing in her lane is not hurt by the free roll, and is by the next
+  ---
+  duration_ms: 13.636671
+  type: 'test'
+  ...
+1..127
+# tests 127
+# suites 0
+# pass 127
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 55518.544142
+EXIT 0

@@ -1,0 +1,12 @@
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":167,"end":"shrine","g":144.9,"x":15365,"exitX":15400,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN"}
+  SAID 2.7s x1628: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.1s x1757: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 10.9s x3903: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 11.4s x4051: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 13.1s x4495: Dot+2I've got you.Tap here when you've read it. I'll wait!
+  SAID 15.8s x5213: Dot+3I've got you.Tap here when you've read it. I'll wait!
+  SAID 17.5s x5692: DotGusts blow on a beat. Watch the leaves.
+  SAID 18s x5839: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 24.8s x7719: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 42.4s x12784: The leaf is bigger than he is. He stepped off anyway.
+EXIT 0

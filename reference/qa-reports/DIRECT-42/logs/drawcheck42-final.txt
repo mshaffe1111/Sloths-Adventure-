@@ -1,0 +1,8 @@
+# drawcheck 4-2 alone (upright and sideways) on 652a2517a (the petals, flags), started 1:48 PM
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (56 s; raw results in /tmp/drawcheck-vFKdwX)
+# EXIT 0 1:49 PM

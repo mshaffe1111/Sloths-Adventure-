@@ -1,0 +1,5 @@
+# job 15b, WIP (paused 10:17 PM ET for job 16, the lead): the card's return after the story panel closes on 4-84 (m15b.mjs; a frame
+# logger in the page from the frame the panel is gone: each frame's time (ms) and the card's opacity)
+[{"shape":"upright","firstSeenMs":700,"wholeAtMs":850,"fadeFrames":"700:0.26 733:0.49 750:0.59 767:0.68 800:0.84 817:0.91 833:0.96"},{"shape":"sideways","firstSeenMs":633,"wholeAtMs":800,"fadeFrames":"633:0.26 667:0.49 683:0.59 733:0.84 767:0.96"},{"shape":"sideways780","firstSeenMs":683,"wholeAtMs":850,"fadeFrames":"683:0.13 717:0.38 733:0.49 767:0.68 783:0.77 817:0.91 833:0.96"}]
+# (job 15's code: back 2-72 ms after the close, no fade)
+# NOT DONE: drawcheck 4-84 both ways; the touched set chunked + lock vs 9c482c0cc; the close frames picked and looked at; REPORT.

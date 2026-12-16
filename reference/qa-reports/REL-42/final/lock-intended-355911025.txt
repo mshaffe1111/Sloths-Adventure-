@@ -1,0 +1,10 @@
+# lockall --layouts 16 on 3559110250916f58c39ff6e958cd9fac072f742e (M1 code = the freeze's but whatsNew.ts/package.json; wt-main) --out /tmp/claude-0/s/062640158831/scratchpad/lock-intended.json --check /tmp/claude-0/s/062640158831/scratchpad/lock-a8cc5b746.json --intended 4-2,4-3,4-6 (the lead's ruling 3:08 PM); start Tue Dec 15 15:08:49 EST 2026
+lock: wrote 3264 builds of 102 stages
+
+lock: 99/102 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-6, 2-7, 2-9, 3-1, 5-7, 5-9, 6-1, 6-2, 6-3, 6-4, 6-5, 6-6, 6-7, 6-9, 7-1, 7-3, 7-5, 7-6, 7-7, 7-9, 8-1, 8-2, 8-3, 8-5, 8-6, 8-8, 8-9
+  4-2 (intended): size, trees, platforms, vines, collectibles, spawnX, spawnY, exitTotemX, exitTotemY, checkpoints, zones, panels, cascades, shows, feathers, sprays, updrafts, waterY, direct, proto.hints, proto.beats, proto.w4, proto.ownPetals, proto.movedPickups, proto.kitDecor, proto.dress, waterSigns
+  4-3 (intended): platforms
+  4-6 (intended): platforms, proto.catches, proto.dress, proto.kitDecor
+EXIT 0
+end Tue Dec 15 15:20:40 EST 2026

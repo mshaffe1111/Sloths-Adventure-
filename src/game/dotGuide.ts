@@ -169,6 +169,16 @@ export const GUIDE = {
   thingYieldMs: 3000,
 } as const;
 
+/** after a story panel closes, her card waits this breath before it comes back (ENG-CAM39 job 15b): GUIDE.breathMs, the breath she
+ *  already keeps between any two of her lines, so a card back after the story reads as her next line, not a jump. Then it plays its
+ *  own fade in (dotGuide.css .dg-bub.in, dg-in 0.2 s) */
+export const STORY_BREATH_MS = GUIDE.breathMs;
+/** her card waits (hidden, its clock still, DotGuide.tsx): a story panel is up (`up`), or it closed less than STORY_BREATH_MS ago
+ *  (`endT`: the game time, s, it was last up; -1 never). `t`: the game time now, s */
+export function storyWaits(up: boolean, endT: number, t: number): boolean {
+  return up || (endT >= 0 && (t - endT) * 1000 < STORY_BREATH_MS);
+}
+
 /**
  * Dot toned down (Matt, 2026-10-28: "a little repetitive at times and comes in a little too soon. Tone her down a little."), for
  * Worlds 1-4 (a queue made with `calm`). Rules that stay: the first appearance of every mechanic is taught, and the locked exit is

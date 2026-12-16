@@ -5,13 +5,13 @@
  * the near edge (`from`) and drifts down to the landing (`to`), rocking as it goes, the rocking dying away as it nears; then it lies there
  * for good (a respawn leaves it lying). Scenery only: no hit box, never blocks, no words (the mix's ruling 7: the feather teaches 4-2
  * without words).
- * One painted feather (the Sky Sovereign's, a harpy's flight feather: the lead paints it), turned in code for its two tilts. Until that
- * picture is in, the stand-in is the boss effects' painted feather (bossFxData.ts 'feather').
+ * One painted feather (the Sky Sovereign's, a harpy's flight feather: the lead's, featherArt.ts, catalog w4-42#feather), drawn at its
+ * world size and turned in code for its two tilts (ENG-W4 job 2: it replaced the boss effects' gold dart, bossFx 'feather').
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
 import type { PieceKind, PieceHost, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { drawFx } from '../bossFx.ts';
+import { FEATHER_ART, FEATHER_HALO, featherHalo, featherPic, warmFeatherArt } from '../featherArt.ts';
 
 /** a feather: where he lets it go (x), where it lets go from (over the near edge, high), and where it lands (x, and that floor) */
 export interface FeatherRow { x: number; from: { x: number; y: number }; to: { x: number; floor: number } }
@@ -19,9 +19,12 @@ export interface FeatherRow { x: number; from: { x: number; y: number }; to: { x
 /**
  * the drift's numbers: its length (s: slow, a feather's), the rocking (rad either way, its swings a second, and the share of the drift
  * still left when it has died away), the sway across the line (px), the drawn feather (px long: 0.72 of Pokey, the lead's 64), how far
- * over the floor it lies (px, its middle), and its tilt lying there (rad: one of its two tilts, the other its rocking peak)
+ * over the floor it lies (px, its middle), and its tilt lying there (rad: one of its two tilts, the other its rocking peak). The drawn
+ * size is the picture's (featherArt.ts FEATHER_ART: 64 x 16)
  */
-export const FEATHER = { drift: 5.2, rock: 0.6, swing: 1.6, sway: 34, w: 64, lie: 4, rest: 0.12 } as const;
+/** the air (world px) Dot's card keeps round a drifting feather's turned box (guideWants) */
+export const FEATHER_KEEP = 8;
+export const FEATHER = { drift: 5.2, rock: 0.6, swing: 1.6, sway: 34, w: FEATHER_ART.w, lie: 4, rest: 0.12 } as const;
 
 /** where a feather is `since` s after it let go (null before it lets go): its middle and its turn. Past the drift it lies on the landing */
 export function featherAt(f: FeatherRow, since: number): { x: number; y: number; rot: number; lying: boolean } | null {
@@ -50,6 +53,7 @@ class FeatherPiece implements StagePiece {
 
   constructor(private readonly rows: readonly FeatherRow[]) {
     this.at = rows.map(() => NaN);
+    warmFeatherArt();
   }
 
   step(_dt: number, host: PieceHost): void {
@@ -59,27 +63,39 @@ class FeatherPiece implements StagePiece {
     });
   }
 
+  /** the feathers drifting now (not before they let go, not once they lie): each one's box, its painting turned to its tilt, with a hair
+   *  of air (FEATHER_KEEP world px): the thing the stage is about while it drifts, so Dot's card keeps off it */
+  guideWants(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void {
+    const { w, h } = FEATHER_ART;
+    for (let i = 0; i < this.rows.length; i++) {
+      const d = featherAt(this.rows[i], this.t - this.at[i]);
+      if (!d || d.lying) continue;
+      const c = Math.abs(Math.cos(d.rot)), s = Math.abs(Math.sin(d.rot));
+      const hx = (w * c + h * s) / 2 + FEATHER_KEEP, hy = (w * s + h * c) / 2 + FEATHER_KEEP;
+      out.push({ x0: d.x - hx, y0: d.y - hy, x1: d.x + hx, y1: d.y + hy });
+    }
+  }
+
   /** where each feather is now (null: not let go) */
   where(i: number) {
     return featherAt(this.rows[i], this.t - this.at[i]);
   }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
+    const pic = featherPic();
+    if (!pic) return;
     const v = host.view, vx0 = v.x - FEATHER.w, vx1 = v.x + v.w / v.zoom + FEATHER.w;
+    const { w, h } = FEATHER_ART, glow = featherHalo(), gw = w * FEATHER_HALO.scale, gh = h * FEATHER_HALO.scale;
     for (let i = 0; i < this.rows.length; i++) {
       const d = featherAt(this.rows[i], host.t - this.at[i]);
       if (!d || d.x < vx0 || d.x > vx1) continue;
-      if (!drawFx(ctx, 'feather', d.x, d.y, FEATHER.w, { rot: d.rot, ay: 0.5 })) {
-        // (before the sheet loads: a pale quill and vane)
-        ctx.save();
-        ctx.translate(d.x, d.y);
-        ctx.rotate(d.rot);
-        ctx.fillStyle = 'rgba(226,232,240,0.9)';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, FEATHER.w / 2, FEATHER.w / 9, 0, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
+      // (the painting at its world size about its middle, turned to its tilt; its soft warm halo under it, featherArt.ts FEATHER_HALO)
+      ctx.save();
+      ctx.translate(d.x, d.y);
+      ctx.rotate(d.rot);
+      if (glow) ctx.drawImage(glow, -gw / 2, -gh / 2, gw, gh);
+      ctx.drawImage(pic, -w / 2, -h / 2, w, h);
+      ctx.restore();
     }
   }
 }

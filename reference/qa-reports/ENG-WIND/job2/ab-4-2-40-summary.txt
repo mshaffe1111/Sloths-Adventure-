@@ -1,0 +1,10 @@
+kid normal 40/40 pass, rescues 0 
+kid easy 40/40 pass, rescues 0 
+adult normal 40/40 pass, rescues 0 
+adult easy 40/40 pass, rescues 0 
+child normal 37/40 pass, rescues 3 s1 shrine r1; s22 shrine r1; s35 shrine r1
+child easy 40/40 pass, rescues 0 
+middle normal 40/40 pass, rescues 0 
+middle easy 39/40 pass, rescues 1 s5 shrine r1
+expert normal 40/40 pass, rescues 0 
+TOTAL 356 / 360

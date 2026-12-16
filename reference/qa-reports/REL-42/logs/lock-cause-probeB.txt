@@ -1,0 +1,6 @@
+# cause probe on M1 355911025 (wt-main): B = A + finds.ts FIND_STAGE_IN 4 back to main's { keepsake: 3, snail: 9 }; lock 4-3,4-6 vs main's record; start Tue Dec 15 14:36:50 EST 2026
+lock: wrote 64 builds of 2 stages
+
+lock: 2/2 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): none
+EXIT 0

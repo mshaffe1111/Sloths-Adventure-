@@ -20,6 +20,16 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.13',
+    date: '2026-12-15',
+    title: 'Off the edge, leaf open',
+    items: [
+      'New stage: First Glide. A feather shows me how, and I glide over the gaps I walked past.',
+      "When I stand still at a gap's edge, I can see where I'll land.",
+      "When a story picture is up, Dot waits until it's gone before she talks.",
+    ],
+  },
+  {
     version: '0.10.12',
     date: '2026-12-15',
     title: 'Up out of the mist',

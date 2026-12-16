@@ -208,6 +208,10 @@ export function zoneState(z: Zone, t: number): ZoneState {
   return { phase: 'active', u: a / z.active, strength: Math.max(0, ramp), untilActive: 0 };
 }
 
+/** a zone acts on the player at this point: this far over his feet (px; engine.ts reads spores, wind and drag there, and the level
+ *  check asks a gust lane's box to hold that point all through his jump, levelCheck.ts) */
+export const ZONE_BODY_UP = 30;
+
 /** is the point inside the zone's box? */
 export const inZone = (z: Zone, x: number, y: number) => x >= z.x0 && x <= z.x1 && y >= z.top && y <= z.bottom;
 

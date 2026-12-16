@@ -1,0 +1,12 @@
+# rolled-short-units on 0e53142d687688e6d1d39f9581e2da7cd72be63f (freeze 3's code; wt-main)
+Tue Dec 15 17:46:33 EST 2026
+# tests 428
+# suites 0
+# pass 427
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 1
+# duration_ms 263858.912248
+EXIT 0
+Tue Dec 15 17:50:57 EST 2026

@@ -1,0 +1,51 @@
+# castBots 4-3 seeds 1-12 both settings, every tier, on a8cc5b746f05b16ff3082754703c9257faf2558c (-main) (wt-main); rows castBots-4-3-s1-12-main-a8cc5b746-rows.jsonl
+Tue Dec 15 14:45:04 EST 2026
+castBots 4-3, seeds 1-12; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 0/12; under the floor 0; time median - s (min -); hits 23 lives 0 (rock 23); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 6: shrine rescued x25  (seeds 7,4,8,1,5,9)
+        fail 5: shrine rescued x26  (seeds 2,6,3,11,12)
+        fail 1: shrine rescued x27  (seeds 10)
+kid    easy   PASS 0/12; under the floor 0; time median - s (min -); hits 16 lives 0 (rock 16); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 9: shrine rescued x26  (seeds 6,10,7,11,4,12,1,5,9)
+        fail 2: shrine rescued x24  (seeds 2,8)
+        fail 1: shrine rescued x25  (seeds 3)
+adult  normal PASS 0/12; under the floor 0; time median - s (min -); hits 26 lives 1 (rock 27); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x25  (seeds 6,3,11,4,12,5,9)
+        fail 4: shrine rescued x26  (seeds 2,10,7,1)
+        fail 1: shrine rescued x28  (seeds 8)
+adult  easy   PASS 0/12; under the floor 0; time median - s (min -); hits 22 lives 0 (rock 22); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 6: shrine rescued x26  (seeds 6,7,4,1,5,9)
+        fail 5: shrine rescued x25  (seeds 2,10,11,8,12)
+        fail 1: shrine rescued x24  (seeds 3)
+child  normal PASS 0/12; under the floor 0; time median - s (min -); hits 26 lives 2 (rock 28); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: time goal 0/1 rescued x40  (seeds 6,7,12)
+        fail 3: time goal 0/1 rescued x41  (seeds 11,4,8)
+        fail 3: time goal 0/1 rescued x39  (seeds 1,5,9)
+        fail 2: time goal 0/1 rescued x38  (seeds 2,10)
+        fail 1: time goal 0/1 rescued x42  (seeds 3)
+child  easy   PASS 0/12; under the floor 0; time median - s (min -); hits 28 lives 0 (rock 28); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x37  (seeds 10,3,5)
+        fail 2: shrine rescued x38  (seeds 2,9)
+        fail 2: time goal 0/1 rescued x38  (seeds 6,1)
+        fail 1: time goal 0/1 rescued x40  (seeds 7)
+        fail 1: shrine rescued x42  (seeds 11)
+        fail 1: shrine rescued x30  (seeds 4)
+        fail 1: shrine rescued x34  (seeds 8)
+        fail 1: shrine rescued x29  (seeds 12)
+middle normal PASS 0/12; under the floor 0; time median - s (min -); hits 25 lives 0 (rock 25); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 4: shrine rescued x36  (seeds 3,4,12,9)
+        fail 3: shrine rescued x34  (seeds 2,1,5)
+        fail 3: shrine rescued x33  (seeds 6,10,7)
+        fail 1: shrine rescued x37  (seeds 11)
+        fail 1: shrine rescued x38  (seeds 8)
+middle easy   PASS 0/12; under the floor 0; time median - s (min -); hits 22 lives 0 (rock 22); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x31  (seeds 10,7,11,8,12,1,9)
+        fail 4: shrine rescued x32  (seeds 6,3,4,5)
+        fail 1: shrine rescued x30  (seeds 2)
+expert normal PASS 0/12; under the floor 0; time median - s (min -); hits 20 lives 0 (rock 20); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 5: shrine rescued x32  (seeds 2,3,4,12,5)
+        fail 3: shrine rescued x33  (seeds 6,7,1)
+        fail 3: shrine rescued x31  (seeds 10,11,9)
+        fail 1: shrine rescued x34  (seeds 8)
+EXIT 0
+Tue Dec 15 14:46:59 EST 2026

@@ -1,0 +1,15 @@
+# named checks on f23cbe18f + the rebuild's working tree (gust-door STOP pending), 10:14 PM
+## tests
+# tests 64
+# pass 64
+# fail 0
+# EXIT 0
+## coveragecheck
+meter coverage: 19 built stages (1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-9 3-1), 34 pieces used, 5 known gaps
+coveragecheck: PASS
+## knowncheck
+✓ src/game/walkUnderSlot.known.json: 0 entries, 32 fewer than the base
+✓ src/game/artUse.allow.json: 208 entries, 2 fewer than the base
+PASS
+## registrycheck 4-2
+registrycheck 4-2: a hand-made level, its sheets registered (its preload row covers both settings' builds)
