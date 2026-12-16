@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: 1 hidden: every call the mist draw makes is one the software canvas draws
+ok 1 - 1 hidden: every call the mist draw makes is one the software canvas draws
+  ---
+  duration_ms: 1192.059323
+  type: 'test'
+  ...
+# Subtest: 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+ok 2 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+  ---
+  duration_ms: 1.09646
+  type: 'test'
+  ...
+# Subtest: 1b hidden: every hidden ledge stays unreadable
+ok 3 - 1b hidden: every hidden ledge stays unreadable
+  ---
+  duration_ms: 3.423554
+  type: 'test'
+  ...
+# Subtest: 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+ok 4 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+  ---
+  duration_ms: 0.152714
+  type: 'test'
+  ...
+# Subtest: 1d hidden: no straight mist edge: the band's near end is soft and uneven
+ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
+  ---
+  duration_ms: 2.208607
+  type: 'test'
+  ...
+# Subtest: 2 shown, 390x844: standing until the mist settles, the view holds the next three ledges, then comes back to him as he walks on
+ok 6 - 2 shown, 390x844: standing until the mist settles, the view holds the next three ledges, then comes back to him as he walks on
+  ---
+  duration_ms: 52.552789
+  type: 'test'
+  ...
+# Subtest: 2 shown, 844x390: standing until the mist settles, the view holds the next three ledges, then comes back to him as he walks on
+ok 7 - 2 shown, 844x390: standing until the mist settles, the view holds the next three ledges, then comes back to him as he walks on
+  ---
+  duration_ms: 23.542142
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2221.349903
+EXIT 0

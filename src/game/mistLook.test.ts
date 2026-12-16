@@ -23,7 +23,8 @@ import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { MIST_LOOK, W4Play } from './w4Play.ts';
+import * as w4PlayMod from './w4Play.ts';
+import { W4Play } from './w4Play.ts';
 import { GameEngine } from './engine.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -345,6 +346,8 @@ test("1d hidden: no straight mist edge: the band's near end is soft and uneven",
 
 /** the most the view may move sideways in one 30 fps frame (world px: cameraTurn.test.ts STEP, QA `camjump`) */
 const STEP = 40;
+/** the mist's look at the run ahead: its hold and its ease back (w4Play.ts MIST_LOOK; read so, the file runs on a base without it too) */
+const LOOK = (w4PlayMod as { MIST_LOOK?: { hold: number; back: number } }).MIST_LOOK ?? { hold: 0, back: 0 };
 
 type Eng = {
   camera: { x: number; y: number; viewportWidth: number; viewportHeight: number };
@@ -397,7 +400,7 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
       assert.ok(framed, `${w}x${h}: the view never held the next three ledges (at most ${shown}, ${best}; ledges ${R.hid.slice(0, 3).map((q) => `${q[0]}..${q[1]}`).join(', ')})`);
       assert.equal(cut, '', `${w}x${h}: the view jumped`);
       // (back on him for good by 4 s after the hold and the ease back: the mist is fully shown about 4 s in)
-      assert.ok(lastIn >= 0 && lastIn <= 4 + MIST_LOOK.hold + MIST_LOOK.back + 4, `${w}x${h}: the view is not back on him for good (from ${lastIn} s)`);
+      assert.ok(lastIn >= 0 && lastIn <= 4 + LOOK.hold + LOOK.back + 4, `${w}x${h}: the view is not back on him for good (from ${lastIn} s)`);
     } finally {
       DIRECT_LEVELS[STILL_TOY] = was;
     }
