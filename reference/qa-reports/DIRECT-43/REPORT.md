@@ -1,29 +1,61 @@
 # DIRECT-43: 4-3 "Not in a Hurry" as data (branch t-direct-43)
 
-**STATE at 6:03 PM ET (container `date`), head 05d796f1d.** The level is laid on c0d7e0a8f, with every engine head the lead sent merged:
-- pad f57c53649 + 419951bf1;
-- t-eng-43a-all d3f0aa8e8 (find, settle, mist band);
+**FINAL STATE at 8:12 PM ET (container `date`), head 0191642c9 (layout d76f6a15e).** The level is laid. Every engine head the lead
+sent is merged by hash:
+- pad f57c53649 and 419951bf1;
+- t-eng-43a-all d3f0aa8e8;
 - toys 5008aae64;
-- job 6 + job 8 (ENG-WIND).
-castBots 1-40, all tiers, both settings: every run reaches the shrine, none under 2:00 (raw), 0 strands. Rescues: child 18, expert 6,
-middle 3, kid 1. adult Easy median 125.0 s.
+- job 6 and job 8 (cherry-picked);
+- FINDS 7a063ebb3;
+- MUST 5e2e23ba5;
+- SHELF 57665a8a0;
+- BOTS cc97df517.
+Also taken: REL-42's glide-line companion hunks (e6617e7cd, from 355911025).
 
-**EXACT NEXT STEP:**
-1. The lead's open rulings (messages 6:00 and 6:03 PM):
-   - the Easy length gap after his stall rule: about +24 s;
-   - kinder mist hops (gaps 110 -> 80, turn up +70 -> +50);
-   - where Dot's molting line goes now that 'near' sits over the finale;
-   - the finale's two-storey bud, which waits for patienceLocks to settle every empty risen pad (ENG-43A).
-2. Merge ENG-43A's head for finds.test/findsPlaced.test (count a patience spot's find) and their room 6/7 stall fix when the lead sends
-   them.
-3. Then, on the final head:
-   - castBots 1-40 again;
-   - the lines trace (LEAD-1209 pagebot + trace.py: the fern x 620, the mist x 7400, the note, the panel x 12060, the great bud);
-   - the lock vs 38e7b6f0d (scratchpad lock-base, or record it again);
-   - drawcheck 4-3 both ways, paintcheck 4-3;
-   - the unit suite in deploy.yml's 6 shards;
-   - stills of every beat both ways.
-- seedlist --check does not apply: direct levels have no proven list.
+| check | result | log |
+|---|---|---|
+| tsc | 0 | - |
+| level check (patienceLocks included), both settings | ok, 33 petals | - |
+| directLevel43.test | 6/0 | - |
+| castBots 4-3 s1-40, all tiers, both settings, on 7da6b96db (cards only since; lock below) | every run to the shrine, 0 under 2:00, 0 strands, 0 hits | logs/castbots-last-1-40.* |
+| lock 4-3 vs 7da6b96db | `lock: 1/1 stages unchanged` | logs/lock-vs-7da6b96db.txt |
+| lock vs base 38e7b6f0d (layout c0d7e0a8f; later changes: mist hops, flags) | 99/102 unchanged; 4-3, plus 4-2 and 4-6 from the 4-2 data lines (accepted) | logs/lock-final.txt |
+| lines trace on d76f6a15e (LEAD-1209 pagebot + trace.py), adult N upright, adult E sideways | **BAR PASS** both: SHRINE 145.4 s / 125.8 s; 0 rescues, 0 errors; fern, mist, note and great bud all ok | trace-last/ |
+| drawcheck 4-3 both ways, on f9c52742b | PASS (99 s) | logs/drawcheck-4-3-final.txt |
+| paintcheck 4-3 --known | PASS (no 4-3 known ids to take off) | logs/paintcheck-4-3-final.txt |
+| unit suite, deploy.yml 6 shards, on ba9866014 | see "Unit shards" at the end | logs/units-ba9866014/ |
+| seedlist --check | n/a: direct levels have no proven list | - |
+
+castBots by tier (s1-40):
+
+| tier | Normal | Easy |
+|---|---|---|
+| kid | 40/40, med 144.7 (min 144.2) | 40/40, med 125.3 (min 124.8) |
+| adult | 40/40, med 144.4 (min 144.1) | 40/40, med 125.0 (min 124.6) |
+| child | 35/40, med 359.2, 5 rescued | 35/40, med 241.8, 5 rescued |
+| middle | 37/40, med 195.4, 3 rescued | 40/40, med 165.2 |
+| expert | 39/40, med 172.3, 1 rescued | - |
+
+Rescue notes:
+- 13x "set down here 8 times" on the mist hops: the child, real misses (ENG-43A traced it). The hops are already kinder (80 / +50).
+- 6x room 6 "the way on is 260 px down".
+- 5x room 7 "a still spot (bud)".
+The lead's bar (6:07 PM): no run under 2:00 on any tier, and the Normal quick medians at 2:20 or more. MET.
+
+**EXACT NEXT STEP (what is left, none of it in the level's data):**
+1. ENGINE items, carried by the lead:
+   - (a) a wayside aside waits 10-25 s behind cards and tips and lands in another beat. Dot's molting line is OUT of 4-3 until that is
+     fixed. It goes back as
+     `3: dotOn('patience:r7b:done', 'Don\'t look at my tail. It\'s molting season. That\'s a real season. I looked it up.'),`
+     in wayside.ts WAYSIDE[4].stages. Until then wayside.test #6 (the tail plant) is RED, named. Trace evidence: trace-final/
+     (LATE x 18,672 N / x 17,171 E).
+   - (b) a long read card holds a first-time hazard tip until the hazard is past. The note card ran to x 14,647 and "Shaky branches drop"
+     showed at x 15,122, after the crumble. The leaf's box cannot move far enough left without breaking the story order (it would sit
+     inside the mist room).
+   - (c) the finale's approved two-storey bud. patienceLocks now settles pads (BOTS), so it can go back, but it was not re-laid in this
+     time. Adding it would make the level longer: re-run castBots and the trace.
+2. When the unit shards end: read every red. Expected: wayside #6 (above), and nothing else from 4-3.
+3. REL-43: the union with 4-2 runs the full set once (stepToy.test is not on this base).
 
 Times below are this container's `date` (ET).
 
@@ -178,6 +210,16 @@ Eight rooms, x 0..16000, ground G 1500, shelf S 1340, upper floor U 1080 (one st
   - Rough: the mist band fills the sideways screen white.
   - Rough: the shown ledges are plain slate bars (the unpainted thin shelf, the lead's art job).
   - Rough: Dot's molting card ('near') now lands over the finale.
+
+## Rough, plainly (final stills, stills-final/, both ways, looked at)
+- The mist band fills the sideways screen white while it is up (11-r4-hidden), with Pokey alone in it. Named.
+- Upright, the mist room's ledges, once shown, run off the right edge (12-r4-shown upright). The view drifts to the middle while he stands,
+  but on a 390-wide screen the five-ledge way does not fit.
+- The note's card stays up across rooms 6-8 when nobody taps it. That is engine item (b). On the real page the trace shows MUST's fix:
+  the great bud's line now comes through.
+- The shelves are now mossy rock (ENG-SHELF): the order room's shelf and the shown mist ledges look like World 4 ground.
+- Stills tool artifact: the mist line (10-r4-mist-say) does not show in the stills, because the tool teleports past the fern card. The
+  real-page trace shows it at x 7,868 / 7,509.
 
 ## Learned
 - Run the bots on every toy shape a level reuses. The 4-31 shade toy (a bonus bud) was never botted. Its gap cost this level its
