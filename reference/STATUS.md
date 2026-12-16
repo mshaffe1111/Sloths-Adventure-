@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -131,6 +131,10 @@ Briefs: reference/handoffs/briefs-1215/.
   PROOF only (toy 4-96, 4x throttle both shapes: update+render p95 <= 12 ms, mean >= 29.5 fps, q0 throughout, p95 <= 1.25x 4-1,
   drawcheck limits; the lead judges two stills: a round tower turning). 2 h (~10:15 PM), hard stop ~11:15 PM; it reports, then waits.
   ART after the proof fixes R and ring height: the spire strip (2x, one seamless wrap), door mouths 160x250, her ledge, the crown.
+- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room reads as a room (brief a65a9216a). From DIRECT-43's
+  data fix (898715575: band from stand+20 to last ledge-20, the straight edge gone) the engine items: sideFade fades OUT past x0
+  (w4Play.ts:163-170, MIST_SIDE 260) so upright the band covers his stand; the band is opaque; the shown ledges are not framed. Base
+  5008aae64, t-eng-mist; no plan step, 5 lines at 30 min; 1 h 30, hard stop 2 h 30; accept --base 5008aae64. Started 8:20 PM.
 - ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): code head 2a9832329 (one helper src/game/phonePointer.ts; clipcheck's 'real
   clear' step). The lead's accept FAILED on form (no `# file` lines, no lock log naming 2a9832329): re-running touched + lock in accept
   form, logs pushed in progress (02a0c9f17), ends ~8:20 PM; then accept --base 6f4d441e9. Ships in the NEXT release (4-2 ships with the
@@ -460,3 +464,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 7:55 PM ENG-46A stills LOOKED at (186336944, both shapes): four rough items sent back (see-through Pokey, the tall fall pasted rectangle, the lane a white board, the spray repeats); its checks stopped until the retake. ENG-43A archived.
 - 7:56 PM LANE LOOK (branches opened): DIRECT-43 merged BOTS cc97df517 (6b6c75e99, CHECKED ancestor) and put the molting line back (7da6b96db); ENG-45A stopped its runs on 715891d1c (5920e1a67) and is on the edge/ring/measure items; ENG-CARD lock 102/102 in accept form (4e91e8f0e), touched running; ENG-44B touched running (8726a6e33); ENG-48A on P2/P1 bot skills (ca6342e65); ENG-47A told to stop a whole-suite run (one touched + lock on the final head only). PR #90 open, not merged (CHECKED). Re-armed trig_01Lye9p7gsDyuABYigJqAzJ1 (8:27 PM).
 - 8:10 PM DIRECT-44 STOPPED on merging ENG-CHIME 2d383f4c4 onto 3d07379e7: 6 files conflict (dotTips.ts semantic: 44A's `chimed` vs CHIME's `thing`; types.ts, threadFixtureStage.ts, the catalog). RULED (A): ENG-CHIME makes the union t-eng-chime-44 (3d07379e7 + 2d383f4c4, keep both), conflict-touched checks + a 4-4 storm play + lock vs 3d07379e7; the lead accepts --base 3d07379e7; DIRECT-44 merges that. ENG-QUEUE's plan moves after it (budget 45 min, hard stop 1 h 15).
+- 8:20 PM DIRECT-43: the note card cut to 33 words (898715575): the crumble tip now at x14,785, 25 px onto the shelf (was 15,122) -> ENG-QUEUE's near-end rule. Mist data fixed (band edge gone, his rock shows sideways); the engine items -> ENG-MIST started.
