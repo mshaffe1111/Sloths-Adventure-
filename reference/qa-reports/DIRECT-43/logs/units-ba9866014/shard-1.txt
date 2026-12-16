@@ -2897,3 +2897,38 @@ ok 473 - on the real row the combine's gap builds as one hurt hollow: thorns (a 
   duration_ms: 7638.442181
   type: 'test'
   ...
+# SKY31 counts: 16 rolls, 0 misses
+#   normal 1: 6 lips laid, 1 sky lip y10718
+#   easy 1: 6 lips laid, 1 sky lip y10706
+#   normal 2: 5 lips laid, 1 sky lip y9922
+#   easy 2: 5 lips laid, 1 sky lip y9584
+#   normal 3: 6 lips laid, 1 sky lip y10839
+#   easy 3: 6 lips laid, 1 sky lip y10848
+#   normal 4: 5 lips laid, 1 sky lip y9978
+#   easy 4: 5 lips laid, 1 sky lip y9987
+#   normal 5: 6 lips laid, 1 sky lip y10023
+#   easy 5: 6 lips laid, 1 sky lip y10379
+#   normal 6: 6 lips laid, 1 sky lip y10777
+#   easy 6: 6 lips laid, 1 sky lip y10765
+#   normal 7: 5 lips laid, 1 sky lip y9575
+#   easy 7: 5 lips laid, 1 sky lip y9629
+#   normal 8: 5 lips laid, 1 sky lip y9884
+#   easy 8: 5 lips laid, 1 sky lip y10219
+# Subtest: every 3-1 signature brick names exactly one sky lip, on one of its own pieces, kept on Easy
+ok 474 - every 3-1 signature brick names exactly one sky lip, on one of its own pieces, kept on Easy
+  ---
+  duration_ms: 0.845279
+  type: 'test'
+  ...
+# Subtest: 3-1's kit lists the lip prop; World 3's shared kit does not (no other kit's roll moves)
+ok 475 - 3-1's kit lists the lip prop; World 3's shared kit does not (no other kit's roll moves)
+  ---
+  duration_ms: 0.22876
+  type: 'test'
+  ...
+# Subtest: on every roll of 3-1's real row, both settings, the signature lays a named lip and a glow dark carries the sky over it
+ok 476 - on every roll of 3-1's real row, both settings, the signature lays a named lip and a glow dark carries the sky over it
+  ---
+  duration_ms: 383040.756252
+  type: 'test'
+  ...
