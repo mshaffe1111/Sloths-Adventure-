@@ -24,6 +24,9 @@ export type PatienceKind = 'frond' | 'mist' | 'bud';
 
 export interface PatienceSpot {
   kind: PatienceKind;
+  /** the level's own name for it (lay.ts PatienceRow.id): as it finishes, the engine's moment `patience:<id>:done`, which a level's Dot line
+   *  can wait on (wayside.ts dotOn; the lead 12-15: 4-3's molting line after bud r7b) */
+  id?: string;
   /** where to stand: his middle within [x0, x1], and his feet within `reach` px above or below `y` */
   x0: number;
   x1: number;

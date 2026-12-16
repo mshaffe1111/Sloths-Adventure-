@@ -135,6 +135,8 @@ export interface W4Host {
   say?(text: string, seconds: number): void;
   /** keep a find in the satchel SILENTLY (a note Dot has just read off a leaf): no bell, no burst, no card */
   keep?(findId: string): void;
+  /** a moment a level's line can wait on (engine.moments, wayside.ts dotOn): `patience:<id>:done` as a spot finishes */
+  moment?(name: string): void;
   float(text: string, x: number, y: number, color: string): void;
   /** a lookout called the Sovereign */
   screech(x: number): void;
@@ -180,6 +182,8 @@ export const tiedBottom = (topY: number, bottomY: number, knotY: number): number
 
 export class W4Play {
   private patience: PatienceState[];
+  /** which patience spots have finished once (their moment published: W4Host.moment) */
+  private finished: boolean[] = [];
   private flow: number[];
   private pool: number[];
   private knots: Array<KnotState & { freedAt?: number }>;
@@ -336,6 +340,11 @@ export class W4Play {
       const over = here || (s.kind === 'bud' && p.x >= s.x0 - PAD_EDGE && p.x <= s.x1 + PAD_EDGE && p.y <= spotY(s, was) + PATIENCE.reach);
       const now = stepPatience(s, was, here, still, dt, shaded[i], over);
       this.patience[i] = now;
+      // (the first time it finishes (a frond unrolled, a bud open at its top, the mist down): its moment, once, for a line to wait on)
+      if (!this.finished[i] && full(s, now)) {
+        this.finished[i] = true;
+        if (s.id) h.moment?.(`patience:${s.id}:done`);
+      }
       if (s.kind === 'frond' && now.done && !was.done) {
         const pl = h.platforms.find((q) => q.id === s.platformId);
         if (pl) pl.broken = false;

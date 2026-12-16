@@ -10740,6 +10740,10 @@ export class GameEngine {
       say: (text, seconds) => this.guide(text, seconds, { who: 'Dot', laid: true }),
       // (a find a patience spot carries, kept as Dot reads its words off the leaf: keepFindSilently)
       keep: (fid) => this.keepFindSilently(fid),
+      // (a patience spot finished: its moment, for a level's Dot line on it (wayside.ts dotOn, `patience:<id>:done`))
+      moment: (m) => {
+        if (!this.moments.includes(m)) this.moments.push(m);
+      },
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
       screech: () => {
         // the monkey's shout brings the Sovereign: her warning starts now (and is as long as ever, so there is time to hide)

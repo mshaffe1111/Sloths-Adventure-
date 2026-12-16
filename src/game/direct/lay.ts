@@ -1137,7 +1137,7 @@ export function layPatience(id: string, rows: ReadonlyArray<PatienceRow & { beat
   const index = new Map(rows.map((r, i) => [r.id, i]));
   return rows.map((r) => {
     const shades = (r.shades ?? []).map((n) => index.get(n)!);
-    const base = { x0: r.x0, x1: r.x1, y: r.floor, fill: r.fill, ...(shades.length ? { shades } : {}) };
+    const base = { id: r.id, x0: r.x0, x1: r.x1, y: r.floor, fill: r.fill, ...(shades.length ? { shades } : {}) };
     if (r.kind === 'frond') {
       const d = r.dir ?? 1;
       const edge = d > 0 ? r.x1 : r.x0;

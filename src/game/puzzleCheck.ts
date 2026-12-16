@@ -842,7 +842,8 @@ const WALK_OFF = 30;
  * searched: a shade, a bud that lifts (its pad leaves where it rested), or a great bud. Errors in words; none: no soft lock.
  * THE WALK BACK (the lead 12-15, DIRECT-43's dead end): after any ride, he may walk back across the risen pad and step off either end,
  * onto whatever ground is under it; from there, too, the exit must still be reached. `settles` (the engine's, PATIENCE.sink): the pad he
- * left settles back to its floor, so a second wait lifts him again; without it the pad stays at its top.
+ * left settles back to its floor, so a second wait lifts him again; without it the pad stays at its top. With it, growing any spot
+ * settles every risen pad but the one he stands on to grow it (ENG-43A-BOTS: a pad left behind is empty).
  */
 export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor, o: { settles?: boolean } = {}): string[] {
   const settles = o.settles ?? PATIENCE.sink > 0;
@@ -880,6 +881,11 @@ export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor,
     if (rising(s)) return under(G, s.x0, s.x1, (g & (1 << i)) !== 0 ? s.y - s.rise! : s.y, s.platformId);
     return under(G, s.x0, s.x1, s.y);
   };
+  /** is pad j (as G lays it) one of these stand keys? (he grows a spot from on top of it: not empty, it stays) */
+  const onPad = (G: RoomGraph, keys: readonly string[], j: number) => {
+    const p = G.plats.find((q) => q.id === spots[j].platformId);
+    return !!p && keys.includes(G.key(p));
+  };
   const reachFrom = (G: RoomGraph, from: readonly string[]) => {
     const seen = new Set(from);
     const q = [...from];
@@ -905,8 +911,13 @@ export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor,
     st.ok = exitOk(st.g, G, R);
     for (const i of rel) {
       if ((st.g & (1 << i)) !== 0 || shadeOf(st.g, i)) continue;
-      if (!standAt(G, i, st.g).some((k) => R.has(k))) continue;
-      const g2 = st.g | (1 << i);
+      const stand = standAt(G, i, st.g).filter((k) => R.has(k));
+      if (!stand.length) continue;
+      // (every risen pad he is not growing it from is empty while he waits here, so it has settled back to its floor (the engine's
+      //  PATIENCE.sink): grown again, it lifts him again. Kept at its top, DIRECT-43's finale read as a soft lock: its two-storey bud
+      //  grown, then r7b's back in room 7, and the first pad, up for good, was out of reach from the floor; the lead 12-15)
+      let g2 = st.g | (1 << i);
+      if (settles) for (const j of rel) if (j !== i && rising(spots[j]) && (g2 & (1 << j)) !== 0 && !onPad(G, stand, j)) g2 &= ~(1 << j);
       const from = standAt(graph(g2), i, g2);
       if (!from.length) continue;
       const k = keyOf(g2, from);
