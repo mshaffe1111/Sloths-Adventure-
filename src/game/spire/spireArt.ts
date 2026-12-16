@@ -30,7 +30,9 @@ const rise = (r: number, a: number): number => r * (1 - Math.cos(a)) * TILT_SIN;
 /** a ledge as the drawing reads it (an engine platform is one) */
 export interface SpireLedge { x: number; y: number; width: number }
 
-interface Baked { r: number; c: number; ringH: number; rings: number; rock: HTMLCanvasElement; shade: HTMLCanvasElement; ledges: HTMLCanvasElement[] }
+/** a baked picture as the frame draws it: an ImageBitmap (§2.12), or the canvas where a browser has no OffscreenCanvas */
+type Pic = ImageBitmap | HTMLCanvasElement;
+interface Baked { r: number; c: number; ringH: number; rings: number; rock: Pic; shade: Pic; ledges: Pic[] }
 let baked: Baked | null = null;
 const slices = rockSlices(ROCK_SLICES);
 
@@ -44,6 +46,16 @@ function rand(seed: number): () => number {
     t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+/** a baked canvas made an ImageBitmap at once (through an OffscreenCanvas): a frame stamps a bitmap, never a canvas it might copy
+ *  (PERFORMANCE-RULES §2.12; the first proof measured the rock drawn from its canvas at about 20 ms a frame headless). The canvas is let go */
+function pic(cv: HTMLCanvasElement): Pic {
+  if (typeof OffscreenCanvas === 'undefined') return cv;
+  const off = new OffscreenCanvas(cv.width, cv.height);
+  off.getContext('2d')!.drawImage(cv, 0, 0);
+  cv.width = cv.height = 0;
+  return off.transferToImageBitmap();
 }
 
 function canvas(w: number, h: number): HTMLCanvasElement {
@@ -174,13 +186,18 @@ function bake(s: SpireSpec, viewH: number): Baked {
   const rock = canvas(ring.width, ring.height * rings);
   const g = rock.getContext('2d')!;
   for (let i = 0; i < rings; i++) g.drawImage(ring, 0, i * ring.height);
-  baked = { r: s.r, c, ringH: s.ringH, rings, rock, shade: baked?.shade ?? bakeShade(), ledges: baked?.ledges ?? bakeLedges() };
+  ring.width = ring.height = 0;
+  if (baked && 'close' in baked.rock) baked.rock.close();
+  baked = { r: s.r, c, ringH: s.ringH, rings, rock: pic(rock), shade: baked?.shade ?? pic(bakeShade()), ledges: baked?.ledges ?? bakeLedges().map(pic) };
   return baked;
 }
 
 /** let the baked pictures go (the stage is left) */
 export function spireArtRelease(): void {
-  for (const cv of baked ? [baked.rock, baked.shade, ...baked.ledges] : []) cv.width = cv.height = 0;
+  for (const p of baked ? [baked.rock, baked.shade, ...baked.ledges] : []) {
+    if ('close' in p) p.close();
+    else p.width = p.height = 0;
+  }
   baked = null;
 }
 
