@@ -12,7 +12,7 @@ import type { DirectLayout, Setting } from './lay.ts';
 export const HORN_LOOK_TOY = '4-64';
 export const HORN_LOOK_ROW = {
   floor: 700, top: 420, width: 3000, spawn: 200, stretch: [700, 1860] as const, veils: [1000, 1500] as const, veilW: 120, veilTop: 200,
-  climb: 1880, ledge0: 1900, ledge1: 2600, monkey: 2450, fumble: 1960, exit: 2250,
+  climb: 1880, ledge0: 1900, ledge1: 2600, monkey: 2450, fumble: 2150, exit: 2250,
 } as const;
 
 export function hornLookToyLayout(_setting: Setting): DirectLayout {

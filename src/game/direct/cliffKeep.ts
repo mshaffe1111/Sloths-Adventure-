@@ -12,7 +12,7 @@
  */
 import { CAP, HORN, type Capuchin } from '../capuchin.ts';
 import type { Waterfall } from '../waterfalls.ts';
-import type { FruitTree } from '../w4Play.ts';
+import { MOMENT, type FruitTree } from '../w4Play.ts';
 import type { Zone } from '../zones.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
 import { GATE, type Gate } from '../pieces/gatePiece.ts';
@@ -37,7 +37,7 @@ export const FRUIT_HANG = 80;
 /** KEEP: a gatekeeper sits within `foot` px of its stair's climb; its fruit lands at least `clear` px from the stair (eating there frees
  *  it) and at most `view` px from it (an upright phone at the stair still sees it eating: the lead's ruling, 12-15); his punch lands `punch` px ahead of him; and the walk from its fruit to its stair, at `walk` px/s (under his run), with `margin` s
  *  to grab the climb, fits inside its meal (CAP.eat) */
-export const KEEP = { foot: 60, clear: 80, view: 180, punch: 40, walk: 200, margin: 1.5 } as const;
+export const KEEP = { foot: 60, clear: 80, view: 180, punch: 40, walk: 200, margin: 1.5, upright: 400 } as const;
 
 const onFloor = (platforms: ReadonlyArray<{ x: number; y: number; width: number }>, x: number, y: number) =>
   platforms.some((p) => x >= p.x && x <= p.x + p.width && Math.abs(p.y - y) < 1);
@@ -161,6 +161,9 @@ export function hornFaults(
     if (gap / KEEP.walk + VEIL.spare > away) out.push(`${at}: from x ${stops[i]} to the next cover at ${stops[i + 1]} is ${(gap / KEEP.walk).toFixed(1)} s in the open, over its ${away} s turned away`);
   }
   if (!platforms.some((p) => Math.abs(r.fumble - p.x - p.width / 2) <= p.width / 2 + 1)) out.push(`${at}: its fumble x ${r.fumble} is over no floor`);
+  // (at the fumble the view frames the lookout whole and keeps him in view: both fit an upright phone only this near, w4Play.ts frameMoment)
+  const span = Math.abs(r.fumble - r.x) + MOMENT.monkey + MOMENT.him;
+  if (span > KEEP.upright) out.push(`${at}: its fumble x ${r.fumble} is ${Math.round(Math.abs(r.fumble - r.x))} px from it: he and it (${Math.round(span)} px) do not fit an upright phone's view (${KEEP.upright})`);
   return out;
 }
 

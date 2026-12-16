@@ -7582,7 +7582,7 @@ export class GameEngine {
       : span && mid >= span.x0 && mid <= span.x1 ? mid - chaseBack(vw, span.ahead) : eased.x - vw * FRAME.across + this.camLookX + runX;
     this.camera.targetY = eased.y - vh * feetAt;
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
-    const look = this.w4?.look(p.x, p.y);
+    const look = this.w4?.look(p.x, p.y, vw);
     if (look) {
       // (a knot, on a wide view: kept 110 px in from the left edge, clear of Dot's banner across the middle of the screen)
       const lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;

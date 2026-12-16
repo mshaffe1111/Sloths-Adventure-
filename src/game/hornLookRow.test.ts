@@ -152,7 +152,7 @@ test('reaching the top, it fumbles the horn: the horn falls over the lip into th
   });
 });
 
-test('the lay refuses a horn lookout\'s stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil', () => {
+test('the lay refuses a horn lookout\'s stretch with no veil, a walk between covers over its turn-away, a shelf over it, a narrow veil, or a fumble too far from it to frame both upright', () => {
   const cfg = threadFixtureLevel(HORN_LOOK_TOY);
   const lay = (edit: (L: DirectLayout) => void) => () => {
     const L = hornLookToyLayout('normal');
@@ -164,6 +164,7 @@ test('the lay refuses a horn lookout\'s stretch with no veil, a walk between cov
   assert.throws(lay((L) => { L.beats[0].veils!.splice(1, 2); }), /in the open, over its/);
   assert.throws(lay((L) => { L.beats[0].floors!.push({ x0: 1100, x1: 1200, y: T.floor - 300, thin: 30 }); }), /shelf/);
   assert.throws(lay((L) => { L.beats[0].veils![0].width = 60; }), /wide/);
+  assert.throws(lay((L) => { (L.beats[0].monkeys![0] as { fumble: number }).fumble = T.ledge0 + 60; }), /do not fit an upright phone/);
 });
 
 test('watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen, or once it has fumbled', () => {

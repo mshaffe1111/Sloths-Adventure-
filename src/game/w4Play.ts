@@ -849,8 +849,9 @@ export class W4Play {
     ctx.restore();
   }
 
-  /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1) */
-  look(px: number, feetY: number): { x: number; y: number; u: number; leftX?: number } | null {
+  /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1). `vw`: the
+   *  view's width (world px), so a monkey at its moment is framed whole */
+  look(px: number, feetY: number, vw?: number): { x: number; y: number; u: number; leftX?: number } | null {
     let best: { x: number; y: number; u: number; leftX?: number } | null = null;
     (this.w4.patience ?? []).forEach((s, i) => {
       if (s.kind !== 'mist' || !s.area || !onSpot(s, px, feetY)) return;
@@ -878,6 +879,16 @@ export class W4Play {
       const u = Math.max(0, Math.min(1, (px - ft.x - 110) / 140));
       if (u > 0 && (!best || u > best.u)) best = { x: ft.x + (px - ft.x) * 0.46, y: feetY - 120, u };
     }
+    // 4-8's capuchins at their moment (the lead's ruling, 12-15): a gatekeeper eating while he slips past it on its floor (he watches it to
+    // time his pass), and the horn lookout fumbling its horn at the top: the view frames the monkey whole, him beside it when both fit,
+    // upright too (on the narrow view the monkey first: it is the point of the moment)
+    (this.w4.monkeys ?? []).forEach((m, i) => {
+      const s = this.monkeys[i];
+      const eats = m.stair !== undefined && (s.mode === 'eat' || s.mode === 'lured') && Math.abs(feetY - m.y) < 40 && Math.abs(s.x - px) < MOMENT.near;
+      const fumbles = !!m.horn && s.mode === 'fumble';
+      if (!eats && !fumbles) return;
+      best = { x: frameMoment(px, s.x, vw), y: fumbles ? s.y - 60 : feetY - 90, u: 1 };
+    });
     return best;
   }
 
@@ -2128,4 +2139,16 @@ export function drawHorn(ctx: CanvasRenderingContext2D, x: number, y: number, le
 export function fumbledHorn(f: { x: number; y: number; dir: 1 | -1 }, u: number): { x: number; y: number; rot: number; alpha: number } | null {
   if (u < 0 || u >= HORN.fumble) return null;
   return { x: f.x + f.dir * (40 + 170 * u), y: f.y - 60 - 260 * u + 700 * u * u, rot: f.dir * u * 7, alpha: Math.min(1, (HORN.fumble - u) / 0.6) };
+}
+
+/** MOMENT: a monkey at its moment is framed when he is this near it (px across), its sprite's half width with a margin (px), his own */
+export const MOMENT = { near: 420, monkey: 60, him: 34 } as const;
+
+/** the view's middle (x) that frames a monkey at mx whole, and him at px too when the view (vw wide) holds both; else the monkey first */
+export function frameMoment(px: number, mx: number, vw?: number): number {
+  const mid = (px + mx) / 2;
+  if (vw === undefined) return mid;
+  const lo = Math.min(px - MOMENT.him, mx - MOMENT.monkey), hi = Math.max(px + MOMENT.him, mx + MOMENT.monkey);
+  if (hi - lo <= vw) return Math.max(hi - vw / 2, Math.min(lo + vw / 2, mid));
+  return Math.max(mx + MOMENT.monkey - vw / 2, Math.min(mx - MOMENT.monkey + vw / 2, mid));
 }
