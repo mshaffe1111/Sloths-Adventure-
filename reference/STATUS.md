@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -70,12 +70,12 @@ Briefs: reference/handoffs/briefs-1215/.
   drawcheck ONCE on that head. Hard stop 10:55 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): code head 715891d1c (logs 7e3974140): touched 4039/4047, the 4 = inherited
-  validate 40-43; lock 102/102; netBots 135/135; page bot 90/90; drawcheck 12/12 (all REPORTED). It had not read the lead's 6:50-7:07 PM
-  messages (owned), so (3) hold from the slit's near edge and (4) no code ring at a net knot were NOT done. Cell RULED fine: 32 world,
-  2.8 cells per Pokey. GO (9:06 PM) in the same session: (3) then (4), retakes 4-52/4-54 both ways up -> the lead LOOKS -> checks once on
-  the final head. NO new pose (the earlier ruling stands; a pose only if the retakes still don't read). Budget 2 h 15, hard stop 3 h.
-  The lead's accept of 715891d1c is skipped (the head will change). Then DIRECT-45.
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): (3) and (4) DONE at e2f383a97 (REPORTED: Slit.side, his place 64 world from
+  the slit's middle, clearance 25 px vs -39 planted; net knots draw no ring, plant red; 86/0 on the changed files; tsc 0; netBots seed 1
+  45/45). The lead LOOKED at the 4-52 and 4-54 stills (full-size crops): he holds the slit from its edge, the opening clear beside him;
+  no ring; one Dot: ACCEPTED. One more (9:13 PM): Dot is drawn BEHIND him at the slit, so draw her in front while she waits and slips
+  through, and retake mid-'through' both shapes; and say what the clipped "Touch th..." label at the top right of 4-54 sideways is.
+  Then the checks once on that head (drawcheck, touched, lock, bots + page bot). Accept --base 6341276d1. Then DIRECT-45 (brief ebd44010b).
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
@@ -470,3 +470,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:06 PM: ENG-45A missed its queue ((3),(4) not done); GO in the same session on (3)+(4), no new pose, checks once on the final head.
 - 9:10 PM: ENG-46A again ran checks on aadbd3c3c with the four look items undone: stopped by a priority message. ENG-CHIME told the one-card commit goes before the queue. DIRECT-45 brief written (ebd44010b), starts on ENG-45A's accepted head.
 - 9:11 PM: ENG-47A pieces 5+6 in (carry hook accepted with conditions); ENG-QUEUE (b) in, its teach-card deviation accepted.
+- 9:13 PM: ENG-45A (3)+(4) done and LOOKED (accepted); one small retake (Dot drawn in front at the slit), then the checks once.
