@@ -1607,9 +1607,10 @@ const LIFT_STEADY = 30;
  * it; `stop`: within this (px) of his floor's end he stops for it (short of a running jump's take-off), and `edge`: he goes to the lip till
  * his floor's end is this near (px) as it blows; `spare`: the wake must still blow his climb's time and this (s) for him
  * to go; `over`: a line crossing his column at most this far over him (px) is one the wake would carry him into; `fold`: once he lets go,
- * he keeps off the leaf this long (s) inside the lift, or until he stands
+ * he keeps off the leaf this long (s) inside the lift, or until he stands; `seek`: in the air with the leaf, a blowing wake's column this near
+ * (px, at his height) is one he steers into; `topNear`: within this (px) of a wake's top, a spent rise hands his steer back to his route
  */
-export const DIVE_SKILL = { look: 70, scan: 420, reach: 300, edge: 90, stop: 260, spare: 0.5, over: 520, fold: 1.6 } as const;
+export const DIVE_SKILL = { look: 70, scan: 420, reach: 300, edge: 90, stop: 260, spare: 0.5, over: 520, fold: 1.6, seek: 220, topNear: 120 } as const;
 /** the dive piece as the bot reads it (pieces/divePiece.ts DivePiece) */
 interface DiveSight { rows: readonly DiveRow[]; phase(i: number): { phase: DivePhase; u: number; since: number }; lifts(x: number, y: number): boolean; wakeMiddle(i: number, y: number): number }
 export type DrawnThumb = { drift: number[]; slip: number[]; release: number[] };
@@ -8152,7 +8153,23 @@ export class FirstTimerRun {
     const ds = this.diveSight(), p = this.sim.p;
     if (!ds || p.grounded || p.climbing) return;
     const i = ds.rows.findIndex((_d, k) => ds.phase(k).phase === 'wake' && ds.lifts(p.x, p.y - 32));
-    if (i < 0) return;
+    if (i < 0) {
+      // (SEEK: in the air with the leaf by a wake that blows, the way on up, he steers into the column where it stands at his height: a
+      //  gust leans it off his lip, so jumped straight in he came down short of it and his route turned him back: 4-93 touch, ENG-46A)
+      if (this.t < this.foldUntil || !(this.e as unknown as { glide?: { on?: boolean } }).glide?.on) return;
+      const tgt = this.prog.target(p);
+      if (tgt && tgt.y > p.y - 40) return;
+      for (let k = 0; k < ds.rows.length; k++) {
+        const w = ds.rows[k].wake;
+        if (ds.phase(k).phase !== 'wake' || p.y - 32 < w.top || p.y - 32 > w.bottom) continue;
+        const mid = ds.wakeMiddle(k, p.y - 32);
+        if (Math.abs(mid - p.x) > DIVE_SKILL.seek) continue;
+        out.left = p.x > mid + 15;
+        out.right = p.x < mid - 15;
+        return;
+      }
+      return;
+    }
     for (let j = 0; j < ds.rows.length; j++) {
       const ph = ds.phase(j).phase;
       if (ph !== 'tell' && ph !== 'dive') continue;
@@ -8172,8 +8189,9 @@ export class FirstTimerRun {
         return;
       }
     }
-    // (at the top, the rise spent: his steer stands, onto the ledge it carried him to)
-    if (p.vy >= -LIFT_STEADY) return;
+    // (at the top, the rise spent: his steer stands, onto the ledge it carried him to. Only near its top: just in at its foot or its edge
+    //  he is still falling, and his route turned him back out of it: 4-93 touch, ENG-46A)
+    if (p.vy >= -LIFT_STEADY && p.y - 32 < ds.rows[i].wake.top + DIVE_SKILL.topNear) return;
     const mid = ds.wakeMiddle(i, p.y - 32);
     out.left = p.x > mid + 15;
     out.right = p.x < mid - 15;
