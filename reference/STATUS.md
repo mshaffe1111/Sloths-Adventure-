@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -96,19 +96,22 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj: ACCEPTED 57665a8a0 (the lead's accept.ts PASS, touched 23 files 134/134, lock 102/102;
   stills LOOKED at: mossy rock with drapes for the flat plank; CHECKED). ARCHIVED ($12.96). Carried: drawcheck's 7 inherited breaches
   (4-6 drawSettleGlow, 4-10 lair); vite outliving npx in tools/direct/shoot.mjs; other worlds' thin looks (lairs, World 5, World 10).
-- ENG-47A session_01FhBbYNvLnUNiSK1rnMUugD (engine, high): 4-7's pieces. PLAN 2379ac2fc. (b1) ACCEPTED 6766ee405 (REPORTED with logs:
-  mossSlide RED 10 on the base engine, 20/20 head; slideBots 108/108 vs 68/108 without the skill; lock 102/102; drawcheck 48/48; frame gaps
-  0 over 50 ms; the lead LOOKED at 4 sideways stills: the slope reads, stand-in moss, standing pose). GO next pieces (3: the landing framed
-  upright). ART (the lead's run ~10:30 PM): crust strip 512x48, rock body 512x512 (moss_stone first), top 160x96, dip 256x80 x2, lip
-  192x112, Pokey sliding x3 ~100x80 + flung 90x100 + surprised face; contract for the frames asked. RULED earlier: left/right do nothing on
-  moss; a hurt = a heart + speed x0.6; Easy x0.85; half-pipe last and only in budget. Whole job 11 h / 13 h from 7:06 PM.
+- ENG-47A session_01FhBbYNvLnUNiSK1rnMUugD (engine, high): 4-7's pieces. PLAN 2379ac2fc; (b1) ACCEPTED 6766ee405. Pieces 2-6 built,
+  head 236f6d76a (REPORTED: moss tests 57/57; slideBots seeds 1-3 135/135, valley set-backs 0; generality PASS): 3 speed camera, 2 two
+  roads (4-96), valleys (A), 4 rocks on a slope, 5 the spray under a lip (4-2's reused, toy 4-42), 6 the last lip (toy 4-43: he sails
+  700 px into the white on the leaf, 3.6 s, Dot silent). RULED: the new StagePiece.carry hook (stagePiece.types.ts; engine loseLife and
+  respawnAtCheckpoint guards, active only at a piece's played ending) ACCEPTED, with a no-carry test, named in the REPORT for the union,
+  lock unmoved. Piece 7 GO (realReach every toy, page bot 4-95/4-41 + stills, slideBots seeds 1-12). ART in the lead's one run tonight
+  (contract in the lead's art plan). Whole job 11 h / 13 h from 7:06 PM; about 2 h used at 9:08 PM.
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ACCEPTED BY RULING 2d383f4c4 (CHECKED). The UNION t-eng-chime-44 at 8e7b9a891
   (report 6b2c5d0e6: conflict-touched 771/771, lock 102/102 vs 3d07379e7). RULED (8:54 PM): ONE storm card on 4-4, "When the chimes ring, a
-  gust is coming. Hold tight!" (44A's windChimes zone words mapped to thing 'chimes'). It went on to ENG-QUEUE first (cfa990e4c RED,
-  40921cdea the rulings, 8afab60ee refinements; CHECKED on the branch) without the one-card commit; the lead put the one-card commit
-  FIRST (9:10 PM; 30 min; the queue clock paused). Then the lead accepts the union --base 3d07379e7 by ruling and DIRECT-44 merges it.
-  ENG-QUEUE (brief d69ef766e, base 3fc614ebf): plan ACCEPTED (near end; hazard cut-in after minShowMs; a laid line within 8 s AND
-  600 px or dropped; a read card gives way after its read time). Accept --base 3fc614ebf. Then DIRECT-43 merges it, the molting line back.
+  gust is coming. Hold tight!" (44A's windChimes zone words mapped to thing 'chimes'). That commit goes NEXT (told twice). Then the lead
+  accepts the union --base 3d07379e7 by ruling and DIRECT-44 merges it.
+  ENG-QUEUE (brief d69ef766e, base 3fc614ebf): checkpoint (b) 8afab60ee (REPORTED: queueBeats RED 1/3 on base, 4/4 head, four plants
+  each red on its own test; 1-1 tierBots 9/9 unmoved; tsc 0). RULED: its deviation ACCEPTED (a first-time hazard lesson does not cut the
+  level's own TEACH card; it still cuts a laid story card or aside after minShowMs); three refinements and four rewritten tests
+  accepted, each named in the REPORT. Touched + lock on 8afab60ee running. Next: scratch merge with t-direct-43 + the molting line, the
+  4-1/4-2/4-3 traces. Accept --base 3fc614ebf. Then DIRECT-43 merges it.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS: ACCEPTED 5e2e23ba5 (the lead's accept.ts PASS: 72 files 535/535, lock 102/102; CHECKED):
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
@@ -466,3 +469,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 8:58 PM LANE LOOK (branches opened): ENG-45A no push for 73 min, past its 8:45 PM budget: status asked (hard stop 9:20 PM). ENG-44C committed (b477acac6), touched running. ENG-QUEUE RED test pushed (cfa990e4c). ENG-MIST pushing (726de8615). ENG-48A P4/P6/P5/P3 built (9a9ca9422, lock 102/102 REPORTED); words "It's looking! Hide behind the falls!" / "Ouch! Hide before it blows its horn."; the gate frame reuses 4-4's post and pulley. ENG-46A no push since its final-head logs (fixes pending). PR #90 open, not merged (CHECKED). Re-armed trig_01YGJLNGo3Hp9N5gxEw8Ra1k.
 - 9:06 PM: ENG-45A missed its queue ((3),(4) not done); GO in the same session on (3)+(4), no new pose, checks once on the final head.
 - 9:10 PM: ENG-46A again ran checks on aadbd3c3c with the four look items undone: stopped by a priority message. ENG-CHIME told the one-card commit goes before the queue. DIRECT-45 brief written (ebd44010b), starts on ENG-45A's accepted head.
+- 9:11 PM: ENG-47A pieces 5+6 in (carry hook accepted with conditions); ENG-QUEUE (b) in, its teach-card deviation accepted.
