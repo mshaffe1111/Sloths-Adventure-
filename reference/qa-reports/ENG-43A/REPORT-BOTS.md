@@ -1,3 +1,5 @@
+**STOPPED 7:51 PM ET on 12-15 (the lead: accepted 7:53 PM, "the job is done"). Tip at the stop: ca35feef3 (code head cc97df517); this line is the last commit.**
+
 # ENG-43A-BOTS: 4-3's rescued bot runs, read right; the soft-lock search's settle; a spot's moment (head cc97df517, base 9134b3a0d)
 
 **Asked** (the lead, 12-15 ET):
