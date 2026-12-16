@@ -48,20 +48,25 @@ horn, the gate panel and its post, notches I-V. Each runs on a plain stand-in to
 | P3 RED on B / GREEN / 5 plants RED (no hold, 150 px gate, no horn, no shut check, low lift) | `not ok 1` EXIT 1 / `# pass 5` / each `# fail 1+` | logs/p3-red.txt, p3-plants.txt |
 | Bots (P1/P2), fake input, seeds 1-12, 5 bots, both settings, both shapes | `648/648 PASS`; touch (punch as tap) `216/216 PASS` | logs/bots48-fake.txt, bots48-touch.txt |
 | Bots, 5 toy rows (P1, P2 both winds, P4, P6) | `bots48 seeds 1-12 input fake: 1080/1080 PASS` | logs/bots48-fake-p6.txt |
-| Bots on the head, all 8 toy rows | see the final sweep row below | logs/bots48-final-*.txt |
+| **FINAL bots on 3909dc02b**, 8 toy rows (all six toys, guard both winds), 5 bots, both settings, both shapes, seeds 1-12 | `bots48 seeds 1-12 input fake: 1512/1512 PASS` | logs/bots48-final-fake.txt |
+| **FINAL bots, touch input** (InputEngine, punch as tap), seeds 1-4 | `bots48 seeds 1-4 input touch: 504/504 PASS` | logs/bots48-final-touch.txt |
+| **FINAL 4-8 tests + every Dot-lines test** on 3909dc02b | `# tests 582 # pass 582 # fail 0` `EXIT 0` | logs/final-48-tests.txt |
 | Skill plants: fruit off -> never past the lookout; hide off -> a rock hits | keepBots.test.ts 3/3 | logs/p12-tests.txt, final tests |
 | Page bot (REAL page), 10 runs, P1 + P2 toys, every bot, both settings, both ways up | 10/10 `end shrine`, 0 rescues, 0 page errors | logs/pagebot48.txt (on 1bd2d83d7) |
+| **Page bot on 3909dc02b**, 14 runs, 4-60 (respaced) and 4-62..4-65, every bot, both settings, both ways up | 14/14 `end shrine`, 0 rescues, 0 lost, 0 page errors | logs/pagebot48-b.txt, pagebot-ends/ |
 | The lock vs B | `lock: 102/102 stages unchanged` `EXIT 0` (code ce77dd75a; 4fcf16fe2 after it only draws the edge glow) | logs/lock-base.txt, lock-head.txt |
 | Every test importing a changed file (478 files) | see below | logs/touched-head.txt |
 | Generality (no stage id, seed or x in engine code) | `PASS` `EXIT 0` | logs/generality.txt |
 
 ## Pictures (real game, 390x844 upright and 844x390 sideways, Normal; each one looked at)
-stills/ (P1, P2), stills-collar/, stills-p3456/ (gate, two on a ledge, horn lookout, notches), stills-edge/ (the amber edge).
+stills/ (P1, P2), stills-collar/, stills-p3456/ (gate, two on a ledge, horn lookout, notches), stills-edge/ (the amber edge),
+stills-final/ (4-60 respaced, with the approved short line).
 
 ## Polish check
 - Guard: tumbles and lies on its ledge; he passes in front. ROUGH (art): the dazed stand-in is the startled pose, arms up.
 - Lookout: bristle, screech, eating read. ROUGH: the bristle is a shiver and "?" until the painted pose; Dot's gatekeeper lines are long
-  (no dotLinesData rows yet: the lead decides the words); upright, the toy's eating monkey is off screen while he slips past.
+  were replaced by the lead's short ones (stills-final: whole on the card). Upright, the eating monkey is now on screen but half cut at the
+  left edge (the camera leads ahead of him): within the 180 px rule; a little closer would show it whole.
 - Horn lookout: the veils read as falls with a splash; the rock comes from above onto him; the fumble shouts "NO, NO, NO!" and the horn
   goes over the lip. FIXED: it was off screen with no cue (now the amber edge). ROUGH (art): the stand-in horn is small and thin.
 - Winch-gate: shut on the floor; risen, room to stand under it. ROUGH (art): it hangs from a rope that runs up out of view, no frame or
