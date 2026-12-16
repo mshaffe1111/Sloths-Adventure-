@@ -138,8 +138,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
   4: {
     stages: {
       2: petal('start', 'The leaf is bigger than he is. He holds it over his head and steps off the edge before he can think about it.'),
-      // (3: Dot's molting line is out of 4-3 until a patience spot publishes its moment: the lead's ruling 12-15 6:09 PM, so no card covers a
-      //  puzzle; it goes back as dotOn('patience:r7b:done', ...), the walk after the crumble room's bud, DIRECT-43's REPORT)
+      // (4-3 Not in a Hurry: on the quiet walk after the crumble room's second bud (r7b) has lifted him, never over a puzzle: the lead's
+      //  ruling 12-15 6:09 PM; the moment is patience.ts's, ENG-43A-bots)
+      3: dotOn('patience:r7b:done', 'Don\'t look at my tail. It\'s molting season. That\'s a real season. I looked it up.'),
       5: dot('start', 'The mist got into the notes. Meeca\'s last one is now mostly weather.'),
       6: pokey('start', 'Dot\'s flying lower than yesterday. I\'m pretending I haven\'t noticed. She\'s pretending I haven\'t.'),
       7: petal('half', 'Dot flies with her bare patch to the wind, so it won\'t show. It shows.'),
