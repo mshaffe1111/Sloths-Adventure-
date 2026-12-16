@@ -26,6 +26,9 @@ import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
 import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
+import { isEasy } from './difficulty.ts';
+import { mossAt, mossPath, mossS, type MossPath, type MossRide } from './mossSlide.ts';
+import { mossFlight, mossOutcomes, type ReachFloor } from './mossReach.ts';
 import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsClear, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP } from './zones.ts';
 import {
   PHYS,
@@ -101,6 +104,8 @@ const STAND_MIN = 24;
 const LIFT_HOVER = 36;
 const LIFT_INSIDE = 30;
 const LIFT_SLACK = 30;
+/** a pickup this far over a moss run he came onto is in reach (a jump off the slope's face rises JUMP_RISE, about 108 px) */
+const MOSS_PICK_OVER = 130;
 /** two pickups closer than this overlap on the screen */
 export const PICKUP_APART = 36;
 /** the clear approach kept around the start, every flag and the exit: no animal's patch comes closer than this */
@@ -746,6 +751,9 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const mission = (cfg.worldIndex - 1) * 10 + cfg.miniIndex;
   const ropesCount = skillGuaranteedAt('shimmy', mission);
   const drafts = allowGlide ? stage.updrafts ?? [] : [];
+  // (the moss runs, laid out once; and for each, the floors he can come onto it from: mossFrom, for the pickups over it)
+  const mossPaths: MossPath[] = (stage.moss ?? []).map(mossPath);
+  const mossFrom = mossPaths.map(() => new Set<string>());
   let seen = new Set<string>();
   let firstWalk = true;
 
@@ -1051,6 +1059,51 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       }
     });
 
+    // 3d. the moss slide (4-7, mossSlide.ts, mossReach.ts): from a floor he walks onto a run at its ground end, walks or jumps off a ledge
+    // onto it; then the slide is flown as the engine plays it (no stop on a slope, a throw at a lip, a jump off the slope's face at any
+    // moment, a walk on from a level stop), each way off it a link to the floor it lands on
+    if (mossPaths.length) {
+      const rf: ReachFloor[] = plats.filter((p) => p.type !== 'bouncy').map((p) => { const [x0, x1] = ext(p); return { key: pid(p), x: x0, y: p.y, width: x1 - x0 }; });
+      const atEnd = (run: number, end: 0 | 1) => {
+        const P = mossPaths[run].run.pts, q = end === 0 ? P[0] : P[P.length - 1];
+        const f = plats.find((p) => Math.abs(p.y - q.y) < 1 && q.x >= ext(p)[0] - 1 && q.x <= ext(p)[1] + 1);
+        return f ? pid(f) : null;
+      };
+      const mo = { easy: isEasy(), leaf: allowGlide, bodyW: 44 /* his body (engine.ts player.width) */, foot: cfg.levelHeight + 100, deep, lift: (x: number, y: number) => drafts.some((u) => x >= u.x0 && x <= u.x1 && y >= u.top && y <= u.bottom) };
+      const memo = new Map<string, Set<string>>();
+      for (const a of plats) {
+        if (a.type === 'bouncy') continue;
+        const [ax0, ax1] = ext(a);
+        const entries: MossRide[] = [];
+        mossPaths.forEach((m, i) => {
+          for (const dir of [1, -1] as const) {
+            const ex = dir > 0 ? ax1 : ax0;
+            // (walked in at a ground end level with this floor's end: on at his run, the slope's share of it)
+            const P = m.run.pts;
+            const end = Math.abs(P[0].x - ex) < 2 && Math.abs(P[0].y - a.y) < 1 && dir > 0 ? 0 : Math.abs(P[P.length - 1].x - ex) < 2 && Math.abs(P[P.length - 1].y - a.y) < 1 && dir < 0 ? 1 : -1;
+            if (end >= 0) {
+              const s = end === 0 ? 0.5 : m.len - 0.5;
+              entries.push({ run: i, s, v: dir * PHYS.maxRun * Math.cos(mossAt(m, s).a) });
+            }
+          }
+        });
+        // (walked or jumped off either end, Jump held or not: where on a run he comes down)
+        for (const dir of [1, -1] as const) {
+          const ex = dir > 0 ? ax1 : ax0;
+          for (const vy of [0, -PHYS.jumpV]) for (const held of [true, false]) {
+            const f = mossFlight(mossPaths, rf, ex + dir * 2, a.y, dir * PHYS.maxRun, vy, held, -PHYS.cutV, mo);
+            if (f && 'ride' in f) entries.push(f.ride);
+          }
+        }
+        if (!entries.length) continue;
+        const k = entries.map((r) => `${r.run}:${Math.round(r.s / 8)}:${Math.round(r.v / 25)}`).join('|');
+        let outs = memo.get(k);
+        if (!outs) memo.set(k, (outs = mossOutcomes(mossPaths, rf, entries, atEnd, mo)));
+        for (const r of entries) mossFrom[r.run].add(pid(a));
+        for (const b of outs) if (b !== pid(a)) link(pid(a), b);
+      }
+    }
+
     // a scripted way on that is no jump or climb (7-4: the floor crumbles into the slide, and the slide comes out in the chamber)
     for (const l of stage.links ?? []) link(`p${l.from}`, `p${l.to}`);
 
@@ -1126,6 +1179,13 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const p of reachPlats) {
       const [x0, x1] = ext(p);
       if (dxTo(x0, x1, x) <= 150 && p.y - y >= -14 && p.y - y <= 190) return true;
+    }
+    // over a moss run he came onto: anywhere a slide or a jump off its face carries him (a jump's rise and a little)
+    for (let i = 0; i < mossPaths.length; i++) {
+      const m = mossPaths[i];
+      if (x < m.x0 || x > m.x1 || ![...mossFrom[i]].some((k) => seen.has(k))) continue;
+      const sy = mossAt(m, mossS(m, x)).y;
+      if (y <= sy + 5 && y >= sy - MOSS_PICK_OVER) return true;
     }
     // up the warm air he rode
     for (let i = 0; i < drafts.length; i++) {

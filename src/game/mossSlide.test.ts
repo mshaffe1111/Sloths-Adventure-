@@ -7,7 +7,9 @@
  *   - a tap mid-slope jumps off the slope's face and he lands back on the moss with his speed;
  *   - at the lip: Jump pressed and held opens the leaf and carries him over the gap to the landing; no jump falls into the pit;
  *   - hurt on the moss: a heart, the slide slowed (MOSS.hurtKeep), no knock-back (the lead's ruling, 12-15);
- *   - the builder's check: a stretch over MOSS.steepest, a basin he stops in for good, a ground end with no floor: none of them lays.
+ *   - the builder's check: a stretch over MOSS.steepest, a basin he stops in for good, a ground end with no floor: none of them lays;
+ *   - the level check (levelCheck.ts 3d, mossReach.ts) slides the run as the engine does: the landing is reached over the gap; with no moss,
+ *     or with the landing past the leaf's reach, it is not.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -21,6 +23,7 @@ import { MOSS_ROW as T, MOSS_TOY, mossToyLayout, mossToyRun } from './direct/mos
 import { MOSS, mossAt, mossFaults, mossPath, mossStep, mossTop, type MossRide } from './mossSlide.ts';
 import { PHYS } from './physics.ts';
 import { MOSS_PIECE } from './pieces/mossPiece.ts';
+import { validateStage } from './levelCheck.ts';
 
 type Setting = 'normal' | 'easy';
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -217,3 +220,25 @@ test('the builder\'s check: too steep, a basin, a ground end with no floor: none
   // (planted: a ground end with nothing meeting it)
   assert.match(mossFaults([{ pts: [{ x: 0, y: 0 }, { x: 300, y: 100 }], ends: ['ground', 'lip'] }], () => false).join(), /ground end with no floor/);
 });
+
+for (const s of SETTINGS) {
+  test(`${s}: the level check slides the run: the landing over the gap is reached; with no moss, or past the leaf's reach, it is not`, () => {
+    setDifficulty(s);
+    try {
+      const st = lay(s);
+      assert.deepEqual(validateStage(st).errors, []);
+      assert.ok(validateStage({ ...st, moss: [] }).errors.some((e) => /exit platform .* not reachable/.test(e)), 'reached with no moss');
+      // (planted: the landing moved 900 px further, past any leaf off the lip)
+      const far = mossToyLayout(s);
+      far.beats[2].x1 += 900;
+      far.beats[3].x0 += 900;
+      far.beats[3].x1 += 900;
+      far.beats[3].floors = far.beats[3].floors!.map((f) => ({ ...f, x0: f.x0 + 900, x1: f.x1 + 900 }));
+      far.beats[3].flags = far.beats[3].flags!.map((f) => ({ ...f, x: f.x + 900 }));
+      const farSt = lay(s, { ...far, width: far.width + 900, exit: { ...far.exit, x: far.exit.x + 900 } });
+      assert.ok(validateStage(farSt).errors.some((e) => /exit platform .* not reachable/.test(e)), JSON.stringify(validateStage(farSt).errors));
+    } finally {
+      setDifficulty('normal');
+    }
+  });
+}
