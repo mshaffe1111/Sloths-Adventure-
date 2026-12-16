@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -132,10 +132,13 @@ Briefs: reference/handoffs/briefs-1215/.
   PROOF only (toy 4-96, 4x throttle both shapes: update+render p95 <= 12 ms, mean >= 29.5 fps, q0 throughout, p95 <= 1.25x 4-1,
   drawcheck limits; the lead judges two stills: a round tower turning). 2 h (~10:15 PM), hard stop ~11:15 PM; it reports, then waits.
   ART after the proof fixes R and ring height: the spire strip (2x, one seamless wrap), door mouths 160x250, her ledge, the crown.
-- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room reads as a room (brief a65a9216a). From DIRECT-43's
-  data fix (898715575: band from stand+20 to last ledge-20, the straight edge gone) the engine items: sideFade fades OUT past x0
-  (w4Play.ts:163-170, MIST_SIDE 260) so upright the band covers his stand; the band is opaque; the shown ledges are not framed. Base
-  5008aae64, t-eng-mist; no plan step, 5 lines at 30 min; 1 h 30, hard stop 2 h 30; accept --base 5008aae64. Started 8:20 PM.
+- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Code head e66c5b396 (REPORTED: mistLook RED 2/7 on 5008aae64,
+  7/7 head; 10 plants bite; touched 47 files 276/0; lock 102/102; drawcheck 4-3 PASS on a scratch merge; he is in view every frame, upright
+  the view widens to the 1.65 cap, sideways him + 3 ledges, no frame moves > 40 px; mist 61 puffs, drawImage 160/400). The lead's accept.ts
+  FAILED it on FORM (CHECKED: a hand-summarised touched log, no TAP; the lock log's first line not the head). The lead LOOKED at the
+  side-by-sides: a big step up, but the bank's near edge is a straight vertical line both shapes -> billow it, soft end across the gap.
+  JOB 2 after: the inherited render cost (upright on the ledges ~72 ms headless in BOTH builds vs ~20 for 4-2): within 1.25x 4-2, cause
+  named first. 45 min for the edge + logs; job 2 1 h 30, hard stop 2 h 15. Accept --base 5008aae64. Then DIRECT-43 merges it.
 - ENG-CARD: ACCEPTED 2a9832329 (accept.ts PASS, 61 files 665/0, lock 102/102; CHECKED); ARCHIVED ($12.52). Ships in the NEXT release
   (t-eng-card).
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
@@ -478,3 +481,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:16 PM: ENG-45A's slit Dot LOOKED and accepted (0b5a3d8a2); the checks once. The door label under the menu leaf carried (engine).
 - 9:19 PM: ENG-48A P3-P6 built (56ffb8fe5); it missed the 8:57 PM rulings, pointed back; three rulings sent; stills next.
 - 9:22 PM: ENG-48A stills LOOKED (18): accepted but one framing fix (monkeys cut at the edge upright).
+- 9:24 PM: ENG-MIST in: accept FAIL on log form; LOOKED (near edge straight, sent back); job 2 = the mist room's render cost.
