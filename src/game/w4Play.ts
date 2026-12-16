@@ -841,7 +841,7 @@ export class W4Play {
       // (never onto it), so the edge bulges and draws back up the screen like a bank of fog, never a box (the lead's look, 12-15 9:24 PM)
       const billow = (e: [number, number], dir: number) => {
         const gap = Math.abs(e[1] - e[0]);
-        const pic = softPuff('223,231,238');
+        const pic = flatPuff('223,231,238');
         for (let k = Math.floor((top - MIST_BILLOW.step) / MIST_BILLOW.step); k * MIST_BILLOW.step < bottom + MIST_BILLOW.step; k++) {
           // (its reach steps round the golden ratio, so no two billows side by side reach alike: the edge never runs straight)
           const g = k * 0.6180339887 + 0.3;
@@ -1775,6 +1775,28 @@ function softPuff(rgb: string): HTMLCanvasElement {
   c.fillStyle = g;
   c.fillRect(0, 0, N, N);
   puffs.set(rgb, cv);
+  return cv;
+}
+
+/** a billow (drawBank): as soft-rimmed as a puff but flat across its middle, so a column of them, each reaching a different way, reads as one
+ *  bank with a bumpy edge rather than a string of bright beads */
+const flats = new Map<string, HTMLCanvasElement>();
+function flatPuff(rgb: string): HTMLCanvasElement {
+  let cv = flats.get(rgb);
+  if (cv) return cv;
+  const N = 128;
+  cv = document.createElement('canvas');
+  cv.width = N;
+  cv.height = N;
+  const c = cv.getContext('2d')!;
+  const g = c.createRadialGradient(N / 2, N / 2, 0, N / 2, N / 2, N / 2);
+  g.addColorStop(0, `rgba(${rgb},0.85)`);
+  g.addColorStop(0.55, `rgba(${rgb},0.8)`);
+  g.addColorStop(0.85, `rgba(${rgb},0.3)`);
+  g.addColorStop(1, `rgba(${rgb},0)`);
+  c.fillStyle = g;
+  c.fillRect(0, 0, N, N);
+  flats.set(rgb, cv);
   return cv;
 }
 
