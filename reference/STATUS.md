@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:32 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -77,17 +77,17 @@ Briefs: reference/handoffs/briefs-1215/.
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
 - ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine, high): ENG-44B (bot only): cause firsttimer.ts:871 relocate never takes a rope
-  point + :919 target goes back to the run's start; the respawn spot is FAIR (line 166 px over the deck, a plain jump). Fix head b8a64c78e
-  (line-up only from a hung deck; 4793bc3c7 superseded: it slowed kid Easy ~10 s). RED/GREEN, 5 plants bite. Running: touched, lock,
-  castBots 1-40 on the merge e44ee20f8 (REPORTED).
+  point + :919 target goes back to the run's start; the respawn spot is FAIR. Fix head b8a64c78e (line-up only from a hung deck), lock
+  102/102, castBots 359/360 on the merge e44ee20f8 (the 1 fail = kid N 3, REPORTED); touched ends ~9:10 PM, then the lead's accept
+  --base 3d07379e7. ENG-44C APPROVED (the liana rule for `line` vines; the shortcut at firsttimer.ts:3179 goes): prototyped in scratch,
+  kid N 3 PASS 169.7 s, RED with the shortcut back (REPORTED); commits from b8a64c78e on the lead's accept; accept --base b8a64c78e.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 head db6baaa8f: lines capped 1,300, three new beats (horn into the
   swing, chime behind, two horns), the kit's chime line as the storm's teach (RealPlay test + plant). castBots 1-40: 352/360, 8 rescues
   (REPORTED), cause = the bot walking off a hung deck after a respawn -> ENG-44B. RULED (A): stop tuning, push, REPORT with counts and
   causes (the two other rescues traced), final stills; re-run 1-40 once ENG-44B is accepted. Medians 154-185 s accepted. Hard stop 9:15 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: FINDS ACCEPTED 7a063ebb3 (CHECKED); DIRECT-43 merged it (0ea9f7754). BOTS a138f268b: lock
-  101/102 with only 4-3's proto.w4 spot ids (ACCEPTED as intended); touched has 7 reds that are DIRECT-43's base (the glide line's
-  companions missing). RULED: DIRECT-43 takes the companion hunks from 355911025 word for word; BOTS merges that head H, re-runs chunks
-  1 and 2, accept --base H.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: FINDS ACCEPTED 7a063ebb3 (CHECKED). BOTS on M = cc97df517 (a138f268b + H 9134b3a0d,
+  DIRECT-43's head with the companion hunks): the two chunks that held base reds GREEN on M; darkBots + M's lock vs H's record
+  (--intended 4-3) end ~7:45 PM (REPORTED). Then the lead's accept --base 9134b3a0d and DIRECT-43 merges it.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 3e707de96: the molting line out, its row named in a comment.
   RULED: wayside #9 by property; #6 (the tail plant) red on the branch only until ENG-43A BOTS lands, then the line goes back as
   dotOn('patience:r7b:done', ...), green before REPORT. Merge FINDS 7a063ebb3 now (told), BOTS when accepted, t-eng-must when accepted;
@@ -109,16 +109,16 @@ Briefs: reference/handoffs/briefs-1215/.
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
   DIRECT-43 merges it now.
-- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces. PLAN ACCEPTED (34f73fff9). GO 7:32 PM. RULED: (1) the collared
-  lookout is a gatekeeper at its stair-head (bumps back, no hurt; bristle, screech, shoo; fruit lets him slip by), never the Sovereign;
-  (2) first commit = base merge B (5008aae64 + 3d07379e7 for 4-4's horn clock), accept --base B; (3) the collar is ONE painted piece on a
-  per-frame neck anchor; new poses painted with it. Order P2 guard, P1 lookout, P4, P6 notches, P5 horn lookout, P3 winch-gate. (b1)
-  P2+P1 in 3 h; whole job 9 h, hard stop 11 h. ART (the lead): collar, bristle, dazed sit, horn lookout sit/blow/fumble, horn, gate
+- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces. PLAN ACCEPTED (34f73fff9). GO 7:32 PM. Base B = da6d54f1d
+  (5008aae64 + 3d07379e7; 626/626 on the conflict-touched tests, REPORTED); accept --base da6d54f1d. RULED: (1) the collared lookout is a
+  gatekeeper at its stair-head (bumps back, no hurt; fruit lets him slip by), never the Sovereign; (3) the collar is ONE painted piece on
+  a per-frame neck anchor. Order P2 guard, P1 lookout, P4, P6 notches, P5 horn lookout, P3 winch-gate; P2 guard GREEN 4/4, plants next.
+  (b1) P2+P1 in 3 h; whole job 9 h, hard stop 11 h. ART (the lead): collar, bristle, dazed sit, horn lookout sit/blow/fumble, horn, gate
   panel, notches I-V; the 4-9 spire seen from floor V.
-- ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): checkpoint (b) ACCEPTED as described (t-eng-card 676c0f9b2): one helper
-  src/game/phonePointer.ts forces only pointer:coarse (4 hand overrides in tools/ replaced); phonePointer.test RED 3 on base, GREEN 5/5,
-  2 plants red, a scan that fails on any new hand override; clipcheck's new 'real clear' step (its plant caught). (c) running: lock, touched,
-  clipcheck, stills. Then the lead's accept --base 6f4d441e9.
+- ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): code head 2a9832329 (one helper src/game/phonePointer.ts; clipcheck's 'real
+  clear' step). The lead's accept FAILED on form (no `# file` lines, no lock log naming 2a9832329): re-running touched + lock in accept
+  form, logs pushed in progress (02a0c9f17), ends ~8:20 PM; then accept --base 6f4d441e9. Ships in the NEXT release (4-2 ships with the
+  sideways card buttons below the screen, as live now). Hard stop 8:45 PM.
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: (World 4's thin shelf: no painting needed, the ground sheet's lips serve -> ENG-SHELF);
@@ -436,3 +436,4 @@ Briefs: reference/handoffs/briefs-1215/.
   to re-run in the accept form. ENG-45A told to stop its runs and make the slit-edge + no-ring changes first (budget 8:45 PM). Carried: the
   page bot's process shim (firsttimer.ts:8503) on main for World 4; 4-1's flag lesson twice on the head's path.
 - 7:25 PM Lane look: DIRECT-44's final Normal sideways sheet LOOKED at (lines, decks, storm; the double chime card is ENG-CHIME's). ENG-46A told darkBots is slow not hung (~33 min) + the accept log form. Old idle lanes (DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39B/C, ENG-ROUTE, ENG-44A after 44B, REL-42): archive at end of day.
+- 7:43 PM LANE LOOK: ENG-44C approved (prototype GREEN, kid N 3 169.7 s; waits on the accept of b8a64c78e); ENG-CARD and ENG-CHIME re-running in accept form (~8:20 PM); ENG-43A BOTS on M cc97df517, darkBots + lock ~7:45 PM; ENG-48A base B da6d54f1d, P2 guard GREEN. PR #90 open, not merged (CHECKED).
