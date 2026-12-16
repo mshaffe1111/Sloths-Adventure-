@@ -1,0 +1,4 @@
+4-3 
+lock: 1/1 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): none
+exit 0
