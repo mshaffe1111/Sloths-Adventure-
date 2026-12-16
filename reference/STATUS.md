@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -79,14 +79,13 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
-- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine, high): ENG-44B ACCEPTED BY RULING b8a64c78e (the lead's accept.ts with --base
-  ae51d398c: FAIL only on `# fail 4` = the inherited validate four; its touched log is the superset ae51d398c..b8a64c78e, covering
-  3d07379e7..b8a64c78e; lock 102/102; castBots 359/360 on the merge, the 1 = kid N 3 -> 44C; CHECKED). DIRECT-44 merges it.
-  ENG-44C GO 8:25 PM: the liana rule for `line` vines (firsttimer.ts:3179's shortcut goes), test + plants, touched (base b8a64c78e), lock,
-  castBots 1-40 on a merge with t-direct-44. 1 h 15, hard stop 2 h 30; accept --base b8a64c78e.
-- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 head 22bf20c33 (REPORT 25c4424e6/edfb081fe). Merging ENG-CHIME 2d383f4c4 +
-  `thing: 'chimes'` on its teach row now. Then waits for ENG-44B (accept ~9:10 PM) and ENG-44C; its final round once after 44C: castBots
-  1-40, lines trace, 2 page plays, the whole unit suite once. 9:15 PM hard stop lifted; a new one set at that GO.
+- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine, high): ENG-44B ACCEPTED BY RULING b8a64c78e. ENG-44C ACCEPTED b477acac6 (the lead's
+  accept.ts PASS: touched 56 files 610/0, lock 102/102; CHECKED): the swing let-go goes forward on the first good swing; castBots 4-4 1-40
+  on a scratch merge 360/360, fastest 143 s (REPORTED); 4-4's Normal medians drop (kid 179.8 -> 170.0, middle 173.7 -> 153.9). ARCHIVED
+  (9:14 PM, $97.68 for the whole session).
+- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 merged 44B at b8a64c78e (5bfa92e56). NOW: merge 44C b477acac6 (tsc +
+  its test only). Then waits for the ENG-CHIME union (one storm card; the lead names its accepted hash). Its final round once after both:
+  castBots 1-40, lines trace, 2 page plays, the whole unit suite once; a quick median under 2:20 is named with the number, not stretched.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: DONE and ARCHIVED ($139.71). FINDS ACCEPTED 7a063ebb3; BOTS ACCEPTED cc97df517 (the lead's
   accept.ts PASS: 157 files 1343/0, lock 101/102 with only 4-3's proto.w4 spot ids, accepted as intended; CHECKED). DIRECT-43 merges it.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): STOPPED at b7ed322ba (REPORT has the next round). castBots 1-40 MET on 7da6b96db
@@ -471,3 +470,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:10 PM: ENG-46A again ran checks on aadbd3c3c with the four look items undone: stopped by a priority message. ENG-CHIME told the one-card commit goes before the queue. DIRECT-45 brief written (ebd44010b), starts on ENG-45A's accepted head.
 - 9:11 PM: ENG-47A pieces 5+6 in (carry hook accepted with conditions); ENG-QUEUE (b) in, its teach-card deviation accepted.
 - 9:13 PM: ENG-45A (3)+(4) done and LOOKED (accepted); one small retake (Dot drawn in front at the slit), then the checks once.
+- 9:14 PM: ENG-44C ACCEPTED (accept.ts PASS, CHECKED); ENG-44A archived ($97.68); DIRECT-44 merges b477acac6, then waits for the union.
