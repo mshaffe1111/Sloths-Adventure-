@@ -18,6 +18,10 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { HANG_DROP } from './rope.ts';
 import { inZone, zoneState, type Zone } from './zones.ts';
 import { zoneLine } from './dotTips.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { FADE_K, GuideQueue, readMs } from './dotGuide.ts';
+import { DotSay } from './dotSay.ts';
+import { forgetSent } from './tipMemory.ts';
 import { LINES_ROW as T, STORM_ROW as S, STORM_TOY, linesToyLayout, stormToyLayout } from './direct/linesHarness.ts';
 import { setW4ArtForTest } from './w4Art.ts';
 import { GUST_ROW as G, GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
@@ -213,5 +217,44 @@ for (const s of SETTINGS) {
     console.log(`${s}: let-go at frame ${k}: calm x ${still[end].x.toFixed(0)}, wind behind +${gain.toFixed(0)} px, into it -${loss.toFixed(0)} px (20 frames)`);
     assert.ok(gain > 40, `the wind behind carries him further (+${gain.toFixed(0)} px in 20 frames)`);
     assert.ok(loss > 40, `into the wind he falls short (-${loss.toFixed(0)} px in 20 frames)`);
+  });
+}
+
+// (the lead, 12-15 9:31 PM: ONE chime card on 4-4's storm, "When the chimes ring, a gust is coming. Hold tight!". The zone's line teaches the
+//  chimes (FIRST_OF 'chimes'), so the kit's chime tip, which names the same thing (ENG-CHIME), is not said after it. RED before: on both
+//  settings "Chimes! Wind's coming." at x 1245 and then the zone's line at x 1900, about 5 s apart. Through the page's guide path (engineGuideLine,
+//  DotSay, GuideQueue as on the phone), cards tapped once read, a fresh save; he walks from the ledge over the lane)
+for (const [help, s] of [['reminders', 'normal'], ['teach', 'easy']] as const) {
+  test(`the storm says ONE chime card, the soldiers' chimed line (${help === 'reminders' ? 'Tips' : 'Help'}, ${s})`, () => {
+    const said = play(stormToyLayout, s, (r) => {
+      try { localStorage.clear(); } catch { /* none */ }
+      forgetSent();
+      const q = new GuideQueue(true);
+      q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+      const dot = new DotSay(q, help, new Set(), new Set());
+      let clock = 0;
+      const cb = (r.e as unknown as { callbacks: { onGuide?: (t: string, sec: number, passed?: boolean, o?: object) => void } }).callbacks;
+      cb.onGuide = (text, sec, passed, o = {}) => {
+        if (passed || !text) return;
+        const l = engineGuideLine(text, STORM_TOY, { dot: true, ms: sec * 1000, ...o });
+        if (l) dot.say(l, clock);
+      };
+      const out: Array<{ text: string; x: number }> = [];
+      let x = T.ledge - 30;
+      for (let i = 0; i < 30 * 40; i++) {
+        if (x < S.chime + 600) x += 5;
+        r.stand(x, T.floor);
+        r.frame({});
+        clock += 1000 / 30;
+        q.tick(clock, { danger: false, moveCount: () => 0 });
+        dot.keep(clock);
+        if (q.cur && clock - q.cur.startedAt >= readMs(q.cur.line.text)) q.tap(clock);
+        for (const ev of q.drain()) if (ev.type === 'start') out.push({ text: ev.show.line.text, x: Math.round(x) });
+      }
+      return out;
+    });
+    const chimes = said.filter((c) => /chime/i.test(c.text));
+    assert.equal(chimes.length, 1, `${s}: ${chimes.length} chime cards: ${JSON.stringify(said)}`);
+    assert.equal(chimes[0].text, 'When the chimes ring, a gust is coming. Hold tight!', `${s}: the soldiers' line is the one (${JSON.stringify(said)})`);
   });
 }

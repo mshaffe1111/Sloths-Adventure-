@@ -118,7 +118,9 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'These tiles crumble!': 'crumbleTiles',
   'Sleepy spores puff out here.': 'spores',
   'Gusts blow on a beat. Watch the leaves.': 'gusts',
-  'When the chimes ring, a gust is coming. Hold tight!': 'gusts',
+  // (the soldiers' chimed lane line teaches the CHIMES (the lead 12-15 9:31 PM: one chime card on 4-4's storm, this one): the kit's chime tip,
+  //  which names 'chimes' (ENG-CHIME), is not said after it on Tips, nor again in that stage on Help)
+  'When the chimes ring, a gust is coming. Hold tight!': 'chimes',
   'Vents erupt on a beat.': 'vents',
   'Lightning strikes where the rods charge.': 'lightning',
   'Head-on it hides. Flick sideways to kick!': 'snapper',
