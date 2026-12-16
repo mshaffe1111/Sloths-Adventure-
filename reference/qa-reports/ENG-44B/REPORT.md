@@ -41,7 +41,8 @@ was going. Nothing about the spot needs a change; the bot was wrong.
 | castBots 4-4 seeds 1-40, every bot, both settings, on the scratch merge e44ee20f8 (t-direct-44 db6baaa8f + b8a64c78e) | **359/360** (DIRECT-44's own on db6baaa8f: 352/360). Medians as DIRECT-44's on every row (kid Easy 164.9, middle Easy 176.9). Lives: kid N 14 (14 before), child N 9 (10), child E 10 (13), middle N 4 (12), middle E 3 (3), expert N 3 (6) | castbots-1-40.txt / .jsonl |
 | its one failure, kid Normal 3: INHERITED, the identical row on db6baaa8f (a rescue, hanging at x 17,482 "on a vine with no way on", 0 lives, 189.1 s): not a respawn and not a deck; a separate stuck on a hanging line late in the stage, not this brief's | db6baaa8f and e44ee20f8 rows identical | castbots-1-40.jsonl; DIRECT-44 logs/castbots-1-40.jsonl |
 | (4793bc3c7, the first head: castBots 360/360, lives down on every tier, but kid Easy +10 s and middle Easy +5 s a run against DIRECT-44's own sweep) | 360/360 | 4793bc3c7/castbots-1-40.txt |
-| touched on b8a64c78e, base 3d07379e7 | RUNNING | touched.txt |
+| touched on b8a64c78e. NAMED: its header reads `base ae51d398c` (my touched script kept ENG-44A's base), so its file list is the SUPERSET: every file touched from ae51d398c to b8a64c78e, 473 files, ENG-44A's and ENG-44B's (the list from 3d07379e7 alone would be a subset of it) | `# tests 3799 # pass 3791 # fail 4 # todo 4` | touched.txt (a run cut by the container restart at 373 tests, 0 not ok: touched-b8a64c78e-cut-by-restart.txt) |
+| its 4 fails: INHERITED, validate.test.ts's four (route x3, beats x1), the same names and the same base counts as ENG-44A's (`# pass 39 # fail 4` on ae51d398c, ENG-44A logs/validate-base.txt); the lead accepted them at 3d07379e7 | 4 | touched.txt |
 | lock on b8a64c78e | `lock: 102/102 stages unchanged` | lock-head.txt |
 | tsc, generalitycheck | 0 errors; PASS (26 literals, 26 known) | (run at the commit) |
 
