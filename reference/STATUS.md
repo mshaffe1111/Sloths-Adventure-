@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -62,12 +62,11 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
 - REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): DONE (REPORT reference/qa-reports/REL-42/REPORT.md on release-0.10.13). Idle; archive after the merge.
-- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces. Code head aadbd3c3c (piece 6 steer; logs 0a8f535a5). It did NOT
-  read its queue a second time: at 9:10 PM it had run touched on aadbd3c3c (262 files 2163/0, REPORTED) and was in drawcheck, the four
-  look items not started (CHECKED: no push since 8:27 PM; its own events). The lead stopped it (priority message): (1) Pokey drawn whole
-  in her lane (the shoot's invincible blink); (2) the tall fall: no straight edge > ~40 px; (3) her lane: the painted wake-crown on top,
-  water edges; (4) the great spray: vary the puffs, no rows. Retake those stills both shapes -> the lead LOOKS -> touched, lock,
-  drawcheck ONCE on that head. Hard stop 10:55 PM.
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces. The four look items done at code head a8f2d4d04 (stills aa513f8c5;
+  diveRow 24/0 REPORTED). The lead LOOKED (9:27 PM: both SHEETs + two singles at full size): Pokey solid (the shoot held him invincible, the game
+  was right), the tall fall's sides faded, the wake, the spray's own scatter: ACCEPTED. OPEN: rows of oval puffs over the WORLD'S BOTTOM in
+  every 4-94 still (sideways the whole lower half): it proves whose (its piece -> fix + retake; World 4's deep-mist -> file:line to the
+  lead, for the mist lane). Touched + lock started on a8f2d4d04 in parallel. Code hard stop 10:55 PM; checks may run to 11:30 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): (3) the slit held from its edge, (4) no ring at a net knot, and the slit's Dot
@@ -482,3 +481,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:19 PM: ENG-48A P3-P6 built (56ffb8fe5); it missed the 8:57 PM rulings, pointed back; three rulings sent; stills next.
 - 9:22 PM: ENG-48A stills LOOKED (18): accepted but one framing fix (monkeys cut at the edge upright).
 - 9:24 PM: ENG-MIST in: accept FAIL on log form; LOOKED (near edge straight, sent back); job 2 = the mist room's render cost.
+- 9:27 PM: ENG-46A's four items LOOKED and accepted; the bottom puff rows on 4-94 open (cause being proved); touched + lock started.
