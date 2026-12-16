@@ -6010,10 +6010,16 @@ export class FirstTimerRun {
    *     the leaf carrying him); short of the end he creeps on (null).
    * null: neither (the rope's own way, below).
    */
-  /** a soldiers' line straight over him, within a jump (LINE_JUMP): he stands on ground (a hung deck, a ledge) under it. Null hanging */
+  /** a soldiers' line straight over him, within a jump (LINE_JUMP), while he is on or just over a soldiers' HUNG DECK (Platform.art 'deck',
+   *  direct/lay.ts HungRow): the deck is ground with no route point of its own, the line its only way on. Not on a ledge under a line
+   *  (4-4's works' ledge under L1): there the route's own ledge points lead him to its end, as before (on every ledge, lineUp sent the
+   *  kid up early off the works and the whole run's timing moved: +10 s a run, castBots kid Easy). Null hanging, swinging, climbing */
   private lineOverhead(): Rope | null {
     const p = this.sim.p;
     if (p.hanging || p.isVineSwinging || p.climbing) return null;
+    // (on it, or in the air over it up to the line: his jump up from it. Off it mid-jump, the route's point turned him back along the line)
+    const onDeck = this.sim.platforms.some((q) => q.art === 'deck' && p.x >= q.x && p.x <= q.x + q.width && p.y <= q.y + 4 && q.y - p.y <= LINE_JUMP);
+    if (!onDeck) return null;
     const ropes = (this.e as unknown as { ropes?: Rope[] }).ropes ?? [];
     return ropes.find((r) => r.look === 'line' && p.x >= r.x0 && p.x <= r.x1 && p.y - r.y > 0 && p.y - r.y <= LINE_JUMP) ?? null;
   }
