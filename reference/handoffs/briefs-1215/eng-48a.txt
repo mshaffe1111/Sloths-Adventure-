@@ -1,0 +1,37 @@
+ENG-48A: 4-8 "HER CLIFF, FLOOR BY FLOOR"'S ENGINE PIECES, PLAN FIRST. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`; every hash you send is pasted from git output.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Why now: 4-5, 4-6 and 4-7's pieces are being built; 4-8's
+pieces must be READY (RULES flow step 1) before its level starts.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief, and reference/design/v2/w4-mix.md section "4-8 Her Cliff, Floor by Floor" (lines 186-206),
+"Rulings across the world" (lines 9-31) and "What World 4 needs" (lines 233-237). Rater 3's 4-8 sketch (`git show origin/t-w4-rater-3:
+reference/design/v2/w4-sketches/rater-3/` lists it) only if a picture settles a question.
+
+BASE: 5008aae64. BRANCH: t-eng-48a (new; check it is free). Never force-push. Push with [skip ci] on every push.
+The horn clock and the winch line are 4-4's (ENG-44A, accepted at 3d07379e7 on t-eng-44a, NOT on your base): read them there
+(`git show 3d07379e7:<path>`); if a 4-8 piece needs them, say in the plan whether your branch should start from a merge of 3d07379e7
+(the lead decides). Do not touch what running lanes own: dotGuide.ts's queue; the chime tip / StageHint.thing (ENG-CHIME); nets
+(ENG-45A); dive.ts / lifts (ENG-46A); the moss slide, rockfall.ts additions, cameraFollow.ts (ENG-47A); linePlan (ENG-44B).
+If a piece NEEDS one of those, say so in the plan; the lead decides. A conflict found later means STOP and tell the lead.
+
+THE PIECES 4-8 needs (from the mix; confirm each in the code first with file:line: what exists today, what is new):
+ 1. THE COLLARED LOOKOUT (exists? capuchin.ts): knock fruit down, slip past while it eats; its fur bristles first (the fair warning).
+    Say what capuchin.ts does today (fruit, hiding, counters) and what is new (the collar look is art).
+ 2. THE GUARD AT THE STAIR-HEAD: wait for a gust and it tumbles aside on its ledge, never over a drop (capuchin.ts + 4-2's gusts).
+ 3. THE WINCH-GATE on the horn clock (new, S): a gate worked from above lifts after the horn; he goes under. Built on 4-4's horn clock.
+ 4. TWO ON ONE LEDGE: a lookout and a guard, the fruit for one, the gust for the other, in the right order (data on 1+2?).
+ 5. THE HORN LOOKOUT (new, S): if it sees him it blows, and rocks come down at a drop point; he hides behind a fall. At the top it
+    fumbles the horn and the horn falls into the mist, gone (a played beat).
+ 6. THE FLOOR NOTCHES I-V carved at each stair (art + data; no HUD).
+ 7. THE BOTS: every piece lands with its bot skill (castBots and the page bot): knock fruit and slip past, wait for a gust, go under
+    a gate on the horn, hide behind a fall. Proven on a toy row with each piece, both shapes, every bot.
+ Toys: one toy row per new piece (pick free ids: check threadFixtureStage.ts TOYS on the base and every t-eng-4* branch), real game.
+ Easy: one gatekeeper per floor where there are two, longer bristle warnings.
+
+STEP 1, THE PLAN ONLY (no code): within 45 minutes of your start, message the lead: for each piece, what exists (file:line), what is
+new, the test that is RED on the base, the plant, the toy, the bot skill, the risks, the size (S/M/L) and the ART LIST with sizes
+against Pokey's 89 world (the General's collar on the capuchins; floor notches I-V; the winch-gate and its post; a horn on a collar;
+the cliff floors). Check the inventory first (src/game/art/inventory.ts): a piece already painted is reused. The lead rules on the
+plan, then says GO. Budget for the plan: 45 min.
+Acceptance (later): tools/team/accept.ts t-eng-48a <head> --kind engine --lane ENG-48A --base <the base the lead names at GO>.
