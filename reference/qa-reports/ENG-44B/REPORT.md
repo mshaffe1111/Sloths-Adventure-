@@ -52,3 +52,29 @@ was going. Nothing about the spot needs a change; the bot was wrong.
   where the rope IS the only ground: the soldiers' lines over the white. The deck case shows first because a respawn lands there.
 - Test the respawn as the game does it: killing him with loseLife while he hung carried his next planned hop through the respawn, a
   failure the game never makes; a real fall into the mist (and on Easy, the life taken while he falls) is the honest test.
+
+## Kid Normal 3 at x 17,482: traced (the lead, 7:38 PM ET; no code change on this branch: a follow-up job if accepted)
+**The trace (logs/trace-kid-normal-3.txt, on the merge e44ee20f8; the row is the same on db6baaa8f alone):** off L24's end (18,040) he
+caught the hanging line at x 18,240 (165.03), rode it out to its forward end at 18,425 (166.03), and on the way back let go at
+18,070 going LEFT (167.23, vx -300), onto L24 behind him at 17,806. Then he went west along L24 to its start and hopped west onto
+line 23 (17,482) and line 22 (16,952), until rescued. On the swing the way he meant flipped left, right, left frame by frame.
+
+**The cause: tools/inspect/firsttimer.ts:3157 on 3d07379e7 (:3179 on b8a64c78e), my own ENG-44A line in pastLiana.** For a soldiers'
+hanging line it returns `prog.target({..., hanging: true})`: the first route point more than 90 px from him, counted from his place on
+the route. His place stays at L24's end while he swings (the route's points along the swing are not followed). On the forward
+swing, more than 90 px past that place, the target is L24's end, BEHIND him. That is the very fault ENG-16F fixed for lianas
+(pastLiana's own comment: "a route point ON its swing passed under him as it swung him on, so the steer turned him back at the forward
+end and the let-go went out facing back"). I bypassed that rule for the soldiers' line because its `on()` test (:3181) reads a point as
+on the swing only within 60 px under its foot. The soldiers' route points lie at the ledges' height, 110 px under the foot (y 700,
+the foot 590), so none counted as on it, and the liana rule fell through to plain `target(p)`, which sends him to the run's start. The
+shortcut was the wrong fix for that. Once he was back on L24 he kept going west: hanging under a line, the way on reads as "below,
+close across", so he keeps the way he was going, which was west after the let-go.
+
+**Fair to a person: yes.** The forward end of the swing is 18,425, 15 px short of L25's start (18,440). A let-go on the forward swing
+reaches L25, as 359 of 360 runs show, and the level check flies line to hanging line to line (levelCheck.ts lineLinks). A person on a
+swing looks where it takes him; nothing in the layout needs a change.
+
+**The follow-up fix I would make (not made):** in pastLiana, a soldiers' hanging line takes the liana rule, with `on()` reaching down
+to the route's points at the ledges' height for a `line` vine (the foot + ROPE_RISE, or the line's own y + HANG_DROP band). Its first
+point past the swing is then his way on, as on every liana. The test: the lines toy's swing (4-70), every tier, both settings: the
+let-go goes out on the forward swing toward line B, never back onto line A. A plant: the shortcut back.
