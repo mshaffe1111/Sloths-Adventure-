@@ -94,7 +94,7 @@ function play(l: DirectLayout, toX: number, o: { help?: DotHelp; speed?: number;
         sim.frame({});
         clock += 1000 / 30;
         const view = { px: x, pw: 40, travel: 'right' } as never;
-        q.tick(clock, { danger: false, moveCount: () => 0, behind: (gl) => gl.pastX !== undefined && thingBehind(gl.pastX, view), px: x } as never);
+        q.tick(clock, { danger: false, moveCount: () => 0, behind: (gl: { pastX?: number }) => gl.pastX !== undefined && thingBehind(gl.pastX, view), px: x } as never);
         q.onScreen(clock);
         dot.keep(clock);
         if (o.tap && q.cur && clock - q.cur.startedAt >= readMs(q.cur.line.text)) q.tap(clock);
