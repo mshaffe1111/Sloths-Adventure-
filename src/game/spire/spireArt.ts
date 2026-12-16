@@ -197,6 +197,14 @@ const ry = (s: SpireSpec, v: SpireView, top: number, a: number): number => top -
  * far side, so no seam shows between two slices.
  */
 function stamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, v: number, uw: number, vh: number, x0: number, y0: number, x1: number, y1: number, h: number): void {
+  // (a slice that barely slopes, the wide ones at the front, is stamped square on whole device px: the cheap path for most of the
+  //  spire's pixels; only the narrow sloping slices toward the edges are sheared)
+  if (Math.abs(y1 - y0) < 0.75) {
+    const X0 = Math.round(Math.min(x0, x1)), X1 = Math.max(X0 + 1, Math.round(Math.max(x0, x1))), Y = Math.round((y0 + y1) / 2);
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.drawImage(img, u, v, uw, vh, X0, Y, X1 - X0, Math.round(h));
+    return;
+  }
   const w = x1 - x0 + (x1 >= x0 ? 1 : -1);
   ctx.setTransform(w / uw, (y1 - y0) / uw, 0, h / vh, x0, y0);
   ctx.drawImage(img, u, v, uw, vh, 0, 0, uw, vh);
