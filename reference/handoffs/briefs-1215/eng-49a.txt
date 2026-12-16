@@ -1,0 +1,48 @@
+ENG-49A: 4-9 "NOTHING CLIMBS MY CLIFFS"'S ENGINE PIECES (THE TURNING SPIRE), PLAN FIRST. Engine line, Opus 5.5 xhigh (the hardest
+piece in World 4). The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from
+`TZ=America/New_York date '+%-I:%M %p'`; every hash you send is pasted from git output. READ YOUR MESSAGE QUEUE after every checkpoint
+and before every long run. Why now: 4-5 to 4-8's pieces are being built; 4-9's pieces must be READY (RULES flow step 1) before its
+level starts, and the turning spire is the largest piece in the world.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief, reference/PERFORMANCE-RULES.md, and reference/design/v2/w4-mix.md section "4-9 Nothing Climbs My
+Cliffs" (lines 207-225), "Rulings across the world" (lines 9-31) and "What World 4 needs" (lines 233-237). Rater 2's 4-9 sketch
+(`git show origin/t-w4-rater-2:reference/design/v2/w4-sketches/` lists it) only if a picture settles a question.
+
+BASE: 5008aae64 (the base 4-7's and 4-8's pieces use). BRANCH: t-eng-49a (new; it is free). Never force-push. Push with [skip ci] on
+every push. The vine band (4-4's line, ENG-44A accepted at 3d07379e7 on t-eng-44a) and the frond that grows while he stands (4-3,
+ENG-43A on t-eng-43a-bots) are NOT on your base: read them there (`git show <hash>:<path>`). If the spire needs them on its rings, say in
+the plan whether your branch should start from a merge (the lead decides). Do not touch what running lanes own: dotGuide.ts's queue;
+the chime tip / StageHint.thing (ENG-CHIME); nets (ENG-45A); dive.ts / lifts (ENG-46A); the moss slide, rockfall.ts additions,
+cameraFollow.ts (ENG-47A); capuchin.ts, the winch-gate, the horn lookout (ENG-48A); linePlan and firsttimer's vine rules (ENG-44B/C).
+If a piece NEEDS one of those, say so in the plan; the lead decides. A conflict found later means STOP and tell the lead.
+
+THE PIECES 4-9 needs (from the mix; confirm each in the code first with file:line: what exists today, what is new):
+ 1. THE TURNING SPIRE (L, new): the camera faces the spire; walking turns it; ledges come round. BUILT, NOT FAKED, unless your first
+    proof says it cannot hold 30 fps on a low phone; then the mix's fallback (two faces and doors, M). The FIRST PROOF comes before
+    anything else is built: a bare spire with rings of ledges on a toy row, walking turns it, frame time measured both shapes the way
+    PERFORMANCE-RULES says (frameprof), and a still of each shape. Say in the plan how the spire maps the game's flat world to the
+    round view (one long strip wrapped, the seam, collision in flat space, the draw as a projection), and what that does to the
+    camera, the HUD, Dot, the cards, the page bot and every bot.
+ 2. A MISS LANDS ON THE RING BELOW (STAGE-RULES §2): a fall off a ring is caught by the ring under it; never a fall to the foot.
+ 3. THE DOORS THROUGH TO THE FAR FACE: a door takes him through; on the far face the falls pour past and the light and the wind change.
+    On the grown-up's ring one door is a dead end: he backs out and goes round. Say what exists (doors in other worlds? file:line).
+ 4. A LEDGE THAT COMES ROUND ONLY UNDER A SHORT GLIDE (4-2's glide on a turning wall).
+ 5. THE LOOK DOWN NEAR THE TOP: the gorge, the falls, the white far below; Dot's "Look at the up!" and he looks up (a played beat;
+    the words exist from 4-1's act card).
+ 6. HER DOOR: a feather drifts down (4-2's drifting feather, reused) and the guardian scene begins with her line. The fight is 4-10:
+    say what 4-10's scene code (sovereignFight.ts, lairSovereign.ts) already does at its start and where 4-9 hands over.
+ 7. THE RINGS' MOVES, ONE WORLD 4 MOVE PER RING: a vine band to shimmy (4-4), crumbling steps, a chimes gust lane, a frond that grows
+    while he stands (4-3), the glide ledge (4). Each must work on a turning wall: say which work as they are and which need changes.
+ 8. THE BOTS: the spire lands with its bot skill (castBots and the page bot): walk round, take a door, back out of the dead end,
+    glide to the ledge. Proven on a toy row, both shapes, every bot.
+ Toys: one toy row per new piece (pick free ids: check threadFixtureStage.ts TOYS on the base and every t-eng-4* branch), real game.
+ Easy: wider rings, gentler gusts, a flag every ring; crumbles slower, not gone.
+
+STEP 1, THE PLAN ONLY (no code): within 60 minutes of your start, message the lead: for each piece, what exists (file:line), what is
+new, the test that is RED on the base, the plant, the toy, the bot skill, the risks, the size (S/M/L), and the ART LIST with sizes
+against Pokey's 89 world (the spire rock as ONE seamless strip that wraps all round, its height per ring; door mouths; her ledge at the
+top; the mist far below; the far face's falls). Check the inventory first (src/game/art/inventory.ts): a piece already painted is
+reused. Name the first proof's pass line (frame time numbers) before you build it. The lead rules on the plan, then says GO.
+Budget for the plan: 60 min. Then the first proof: budget 2 h, hard stop 3 h, and it reports before the other pieces start.
+Acceptance (later): tools/team/accept.ts t-eng-49a <head> --kind engine --lane ENG-49A --base <the base the lead names at GO>.
