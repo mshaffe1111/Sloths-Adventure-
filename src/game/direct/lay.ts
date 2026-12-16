@@ -41,7 +41,7 @@ import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
 import { STAGE_PANELS } from '../storyStage.ts';
 import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
-import { layMonkeys, type MonkeyRow } from './cliffKeep.ts';
+import { layMonkeys, type FruitRow, type MonkeyRow } from './cliffKeep.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
@@ -405,10 +405,14 @@ export interface Beat {
    *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
   tug?: { x: number; toward: number };
   rocks?: Array<{ x: number; floor: number; top?: number; every: number; warn: number; offset?: number; air?: true; say?: string }>;
-  /** THE GENERAL'S CAPUCHINS (direct/cliffKeep.ts, capuchin.ts, run by w4Play.ts; ENG-48A, 4-8): a `guard` paces its beat (x0..x1 on
-   *  `floor`) and will not let him by; a gust knocks it over and it tumbles aside along its own ledge, then gets up. Checked
-   *  (cliffKeep.ts guardFaults): its beat over floor all the way, a gust lane over it */
+  /** THE GENERAL'S CAPUCHINS (direct/cliffKeep.ts, capuchin.ts, run by w4Play.ts; ENG-48A, 4-8), each in his collar: a `guard` paces
+   *  its beat (x0..x1 on `floor`) and will not let him by; a gust knocks it over and it tumbles aside along its own ledge, then gets up.
+   *  A `lookout` keeps the foot of its `stair` (a climb's x), watching x0..x1: unfed it will not let him up; seen in the open it bristles
+   *  (twice as long on Easy), then screeches and shoos him back a step; a fruit knocked down near it draws it off to eat. Checked
+   *  (cliffKeep.ts guardFaults, lookoutFaults) */
   monkeys?: MonkeyRow[];
+  /** FRUIT TREES (w4Play.ts FruitTree; ENG-48A): a punch knocks the fruit down and a lookout in reach goes to eat it (cliffKeep.ts) */
+  fruit?: FruitRow[];
   /**
    * PATIENCE SPOTS (patience.ts, ENG-43A; 4-3 Not in a Hurry): places he waits on, standing still. Each has an `id` (the level's own
    * name for it: what `shades` names), its stand x0..x1 on the floor at `floor`, and `fill`, the seconds of stillness it takes (Easy's
@@ -576,7 +580,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const lamp: Array<{ x0: number; x1: number }> = [];
   const panels: PanelSpot[] = [];
   const rocks: RockDrop[] = [];
-  const monkeyRows: Array<MonkeyRow & { beat: string }> = [];
+  const monkeyRows: Array<MonkeyRow & { beat: string }> = [], fruitRows: Array<FruitRow & { beat: string }> = [];
   const patienceRows: Array<PatienceRow & { beat: string }> = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
@@ -759,6 +763,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     if (b.mist) gorge.mists.push({ x0: b.mist.x0, x1: b.mist.x1, top: b.mist.top, bottom: L.height });
     for (const q of b.patience ?? []) patienceRows.push({ ...q, beat: b.name });
     for (const m of b.monkeys ?? []) monkeyRows.push({ ...m, beat: b.name });
+    for (const f of b.fruit ?? []) fruitRows.push({ ...f, beat: b.name });
     for (const q of b.rocks ?? []) {
       rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
       rockTip ??= q.say;
@@ -910,10 +915,11 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms, posts).map((f) => `gust in beat '${g.beat}': ${f}`));
   if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);
   // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
-  // (the General's capuchins: a guard's beat over floor and under a gust lane, cliffKeep.ts)
-  const laidMonkeys = layMonkeys(monkeyRows, platforms, zones);
+  // (the General's capuchins and their fruit: a guard's beat over floor and under a gust lane; a lookout at its stair with fruit that draws
+  // it off, cliffKeep.ts)
+  const laidMonkeys = layMonkeys(monkeyRows, fruitRows, { platforms, zones, climbs: vines, easy });
   if (laidMonkeys.faults.length) throw new Error(`direct level ${config.id}: ${laidMonkeys.faults.join('; ')}`);
-  const monkeys = laidMonkeys.monkeys;
+  const { monkeys, fruit } = laidMonkeys;
   const badRocks = rockRowFaults(rocks, platforms);
   if (badRocks.length) throw new Error(`direct level ${config.id}: ${badRocks.join('; ')}`);
   // (Dot on his claw: each tug at the first loose rock, toward an overhang, clawFaults)
@@ -979,7 +985,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),
-    ...(rocks.length || sprays.length || chimes.length || patience.length || monkeys.length ? { w4: { ...(monkeys.length ? { monkeys } : {}), ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}), ...(patience.length ? { patience } : {}) } } : {}),
+    ...(rocks.length || sprays.length || chimes.length || patience.length || monkeys.length || fruit.length ? { w4: { ...(monkeys.length ? { monkeys } : {}), ...(fruit.length ? { fruit } : {}), ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}), ...(patience.length ? { patience } : {}) } } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {

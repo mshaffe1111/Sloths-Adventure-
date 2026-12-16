@@ -33,6 +33,16 @@ export interface Capuchin {
    * a sloth who is right behind it when the gust hits.
    */
   blowOff?: number;
+  /**
+   * lookout (4-8): a GATEKEEPER: it sits at the foot of the stair whose climb is at this x and will not let him by (capBlocks) unless it is
+   * eating or off after a fruit; seen in the open it bristles, then screeches and shoos him back a step (w4Play.ts), never calling the
+   * Sovereign. After eating it walks back to its post (the lead's ruling A, 12-15)
+   */
+  stair?: number;
+  /** lookout: seconds it stares (its fur bristling: the fair warning) before it screeches; absent, CAP.stare (Easy's is laid twice as long) */
+  stare?: number;
+  /** the General's collar (4-8's capuchins): drawn on every pose at its neck (w4Play.ts) */
+  collar?: true;
 }
 
 export const CAP = {
@@ -51,6 +61,9 @@ export const CAP = {
   wait: 460,
   /** lookout: seconds it stares before screeching, once it sees him (time to duck back into a bush) */
   stare: 0.9,
+  /** a gatekeeper's screech shoos him back: his speed away from it (px/s) for `shooFor` s (a step back) */
+  shoo: 240,
+  shooFor: 0.3,
   /** seconds after a screech before it can screech again */
   rest: 4,
   /** a fruit this close draws it (px), and it eats for this long (s) */
@@ -201,13 +214,18 @@ export function stepLookout(
     return {};
   }
   const sees = !hidden && px >= (c.x0 ?? c.x - 300) && px <= (c.x1 ?? c.x + 300);
+  // (a gatekeeper away from its post, after a fruit, walks back to it, watching as it goes)
+  if (c.stair !== undefined && (s.mode === 'sit' || s.mode === 'stare') && s.x !== c.x) {
+    const step = CAP.run * 0.6 * dt;
+    s.x = Math.abs(c.x - s.x) <= step ? c.x : s.x + Math.sign(c.x - s.x) * step;
+  }
   if (s.mode === 'sit') {
     if (sees && s.cool === 0) go(s, 'stare');
     return {};
   }
   if (s.mode === 'stare') {
     if (!sees) go(s, 'sit'); // he got back under cover in time
-    else if (s.t >= CAP.stare) {
+    else if (s.t >= (c.stare ?? CAP.stare)) {
       go(s, 'screech');
       s.cool = CAP.rest;
       return { screech: true };
@@ -269,5 +287,7 @@ export function tumbleX(c: Capuchin, s: Pick<CapState, 't' | 'x' | 'fell' | 'fro
   return from + dir * Math.max(0, Math.min(CAP.roll, room)) * (1 - (1 - u) * (1 - u));
 }
 
-/** does a monkey block the way? (a guard on its feet does: he cannot walk through it; anything else never does) */
-export const capBlocks = (c: Capuchin, s: CapState, px: number): boolean => c.job === 'guard' && s.mode === 'pace' && Math.abs(px - s.x) < 30;
+/** does a monkey block the way? (a guard on its feet does, and a gatekeeper lookout unless it is off after a fruit or eating: he cannot
+ *  walk through it; anything else never does) */
+export const capBlocks = (c: Capuchin, s: CapState, px: number): boolean =>
+  Math.abs(px - s.x) < 30 && (c.job === 'guard' ? s.mode === 'pace' : c.job === 'lookout' && c.stair !== undefined && s.mode !== 'eat' && s.mode !== 'lured');

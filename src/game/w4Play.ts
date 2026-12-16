@@ -191,6 +191,8 @@ export class W4Play {
   private vineTied = new Map<number, number>();
   private monkeys: CapState[];
   private fruit: Array<{ state: 'hang' | 'fall' | 'ground' | 'gone'; x: number; y: number; vy: number; at: number }>;
+  /** a gatekeeper's screech shooing him back: until when (game time) and which way */
+  private shoo: { until: number; dir: 1 | -1 } | null = null;
   private chimeRang: number[];
   private rockHit = new Set<string>();
   /**
@@ -524,11 +526,17 @@ export class W4Play {
         }
       } else if (m.job === 'lookout') {
         const ev = stepLookout(m, s, p.x, h.hidden, lying, dt);
-        if (s.mode === 'stare') h.tip('w4:lookout', 'That monkey is watching! Get under cover before it shouts', 3);
+        const keeper = m.stair !== undefined;
+        if (s.mode === 'stare') {
+          if (keeper) h.tip('w4:keeper', 'That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look', 3.4);
+          else h.tip('w4:lookout', 'That monkey is watching! Get under cover before it shouts', 3);
+        }
         if (ev.screech) {
           h.sfx('monkey');
           h.float('EEK EEK!', s.x, s.y - 70, '#fca5a5');
-          h.screech(s.x);
+          // (a gatekeeper shoos him back a step, and calls nobody: the lead's ruling A, 12-15; any other lookout calls the Sovereign)
+          if (keeper) this.shoo = { until: h.t + CAP.shooFor, dir: p.x >= s.x ? 1 : -1 };
+          else h.screech(s.x);
           h.tip('w4:screech', 'It gave you away! Knock some fruit down, and it will be too busy to look', 3.6);
         }
         if (ev.ate) {
@@ -554,14 +562,19 @@ export class W4Play {
             if (Math.abs(p.x - s.x) < 400) h.tip('w4:blowOff', 'Now! Run past before it climbs back up', 2.6);
           }
         }
-        if (capBlocks(m, s, p.x) && p.y < s.y + 40 && p.y > s.y - GUARD_LEAP) {
-          // a guard on its feet will not let him by: he bumps back off it (and a jump over it meets it leaping up at him)
-          p.x = s.x + (p.x >= s.x ? 30 : -30);
-          p.vx = 0;
-          h.tip('w4:guard', 'The guard will not let you pass. Wait for the wind to blow it over', 3.2);
-        }
+      }
+      if (capBlocks(m, s, p.x) && p.y < s.y + 40 && p.y > s.y - GUARD_LEAP) {
+        // a guard on its feet, or a gatekeeper not eating, will not let him by: he bumps back off it (and a jump over it meets it leaping
+        // up at him)
+        p.x = s.x + (p.x >= s.x ? 30 : -30);
+        p.vx = 0;
+        if (m.job === 'guard') h.tip('w4:guard', 'The guard will not let you pass. Wait for the wind to blow it over', 3.2);
+        else h.tip('w4:keeper', 'That lookout will not let you up. Knock some fruit down for it, and slip past while it eats', 3.4);
       }
     });
+    // (a gatekeeper's screech shoos him back a step: away from it, a moment, no hurt)
+    if (this.shoo && h.t < this.shoo.until && !p.climbing) p.vx = this.shoo.dir * CAP.shoo;
+    else this.shoo = null;
     // the Sovereign overhead (4-9): each omen plays once, the first time he passes it
     (w4.omens ?? []).forEach((o, i) => {
       if (!Number.isNaN(this.omenAt[i]) || p.x < o.x) return;
@@ -1557,7 +1570,9 @@ export function monkeyDrawn(m: Capuchin, s: CapState, t: number): { pose: W4Piec
   const moving = s.mode === 'flee' || s.mode === 'lured' || s.mode === 'pace';
   const left = m.job === 'guard' ? s.dir < 0 : s.mode === 'flee' ? (m.path?.[s.post]?.x ?? s.x) < s.x : s.mode === 'lured' ? (s.fruit?.x ?? s.x) < s.x : false;
   const bob = moving ? Math.abs(Math.sin(t * 14)) * 3 : 0;
-  return { pose: monkeyPose(m, s), x: s.x, y: s.y - bob, w: 70, rot: 0, alpha: 1, flip: left };
+  // (staring, its fur bristling: a quick shiver, the fair warning, until the painted bristle pose)
+  const shiver = s.mode === 'stare' ? Math.sin(t * 60) * 1.5 : 0;
+  return { pose: monkeyPose(m, s), x: s.x + shiver, y: s.y - bob, w: 70, rot: 0, alpha: 1, flip: left };
 }
 
 /** a knocked-over guard lying dazed (after its roll): three little sparks circling over its head (a small code-drawn touch) */

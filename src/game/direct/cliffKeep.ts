@@ -1,28 +1,46 @@
 /**
  * direct/cliffKeep — THE GENERAL'S CAPUCHINS a level lays (ENG-48A; World 4's mix, 4-8 "Her Cliff, Floor by Floor": every floor has one of
- * his lookouts to get past). Rows (lay.ts Beat.monkeys) turned into capuchin.ts's own records, and the checks a laid one must pass:
- *   guard   paces its beat on its ledge (x0..x1 at `floor`); a gust knocks it over and it tumbles aside along that same ledge (capuchin.ts
- *           tumbleX). Checked: its beat is over floor all the way (so the tumble never goes over a drop), and a gust lane covers it.
+ * his lookouts to get past). Rows (lay.ts Beat.monkeys, Beat.fruit) turned into capuchin.ts's own records, and the checks a laid one must
+ * pass. Every one wears the General's collar.
+ *   guard    paces its beat on its ledge (x0..x1 at `floor`); a gust knocks it over and it tumbles aside along that same ledge (capuchin.ts
+ *            tumbleX). Checked: its beat is over floor all the way (so the tumble never goes over a drop), and a gust lane covers it.
+ *   lookout  a GATEKEEPER: it sits at the foot of its `stair` (a laid climb) watching x0..x1, and will not let him up unless it is eating.
+ *            Its bristle (stare) is twice as long on Easy. Checked: a climb at its stair from its floor, beside it; a fruit tree in its
+ *            reach (CAP.lure) on its floor, whose fruit draws it off the stair; the tree can be knocked from outside its watch; and from
+ *            the fruit to the stair is a walk well inside its meal.
  * No stage id, world number, seed or x of its own: all of it from the level's rows.
  */
-import type { Capuchin } from '../capuchin.ts';
+import { CAP, type Capuchin } from '../capuchin.ts';
+import type { FruitTree } from '../w4Play.ts';
 import type { Zone } from '../zones.ts';
 
-/** a capuchin row: its job, where it sits or paces (x, the floor's y), and its beat (x0..x1) */
-export interface MonkeyRow { job: 'guard'; x: number; floor: number; x0: number; x1: number }
+/** a capuchin row: its job, where it sits or paces (x, the floor's y), its beat or watch (x0..x1), and a lookout's stair (its climb's x) */
+export type MonkeyRow =
+  | { job: 'guard'; x: number; floor: number; x0: number; x1: number }
+  | { job: 'lookout'; x: number; floor: number; x0: number; x1: number; stair: number };
+/** a fruit tree: its x, the floor it stands on, how high its fruit hangs over that floor (px; default FRUIT_HANG), the side its trunk is */
+export interface FruitRow { x: number; floor: number; hang?: number; trunk?: 1 | -1 }
 
 /** the step a floor is sampled at under a guard's beat (px) */
 const SAMPLE = 10;
+/** a fruit hangs this high over its floor (px): in reach of his punch from the floor (engine.ts: 40 px ahead, 40 up; w4Play's 70 px reach) */
+export const FRUIT_HANG = 80;
+/** KEEP: a gatekeeper sits within `foot` px of its stair's climb; its fruit lands at least `clear` px from the stair (eating there frees
+ *  it); his punch lands `punch` px ahead of him; and the walk from its fruit to its stair, at `walk` px/s (under his run), with `margin` s
+ *  to grab the climb, fits inside its meal (CAP.eat) */
+export const KEEP = { foot: 60, clear: 80, punch: 40, walk: 200, margin: 1.5 } as const;
+
+const onFloor = (platforms: ReadonlyArray<{ x: number; y: number; width: number }>, x: number, y: number) =>
+  platforms.some((p) => x >= p.x && x <= p.x + p.width && Math.abs(p.y - y) < 1);
 
 /** a guard row's faults (none: it may be laid), in words */
-export function guardFaults(r: MonkeyRow, platforms: ReadonlyArray<{ x: number; y: number; width: number }>, zones: readonly Zone[]): string[] {
+export function guardFaults(r: Extract<MonkeyRow, { job: 'guard' }>, platforms: ReadonlyArray<{ x: number; y: number; width: number }>, zones: readonly Zone[]): string[] {
   const out: string[] = [];
   const at = `guard at x ${r.x}`;
   if (!(r.x0 < r.x1) || r.x < r.x0 || r.x > r.x1) out.push(`${at}: its beat ${r.x0}..${r.x1} does not hold it`);
-  const on = (x: number) => platforms.some((p) => x >= p.x && x <= p.x + p.width && Math.abs(p.y - r.floor) < 1);
   for (let x = r.x0; x <= r.x1 + 0.5; x += SAMPLE) {
     const xx = Math.min(x, r.x1);
-    if (!on(xx)) {
+    if (!onFloor(platforms, xx, r.floor)) {
       out.push(`${at}: its beat runs over no floor at x ${Math.round(xx)} (a knocked-over guard tumbles along its beat: never over a drop)`);
       break;
     }
@@ -31,12 +49,49 @@ export function guardFaults(r: MonkeyRow, platforms: ReadonlyArray<{ x: number; 
   return out;
 }
 
-/** the level's capuchins, laid: capuchin.ts's records, and every row's faults (a level with a fault is not laid) */
-export function layMonkeys(rows: ReadonlyArray<MonkeyRow & { beat: string }>, platforms: ReadonlyArray<{ x: number; y: number; width: number }>, zones: readonly Zone[]): { monkeys: Capuchin[]; faults: string[] } {
+/** a gatekeeper lookout row's faults (none: it may be laid), in words */
+export function lookoutFaults(
+  r: Extract<MonkeyRow, { job: 'lookout' }>, fruit: readonly FruitRow[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>,
+  climbs: ReadonlyArray<{ x: number; topY: number; bottomY: number }>,
+): string[] {
+  const out: string[] = [];
+  const at = `lookout at x ${r.x}`;
+  if (!onFloor(platforms, r.x, r.floor)) out.push(`${at}: on no floor at y ${r.floor}`);
+  if (!(r.x0 < r.x1)) out.push(`${at}: its watch ${r.x0}..${r.x1} is empty`);
+  if (!climbs.some((c) => Math.abs(c.x - r.stair) < 1 && Math.abs(c.bottomY - r.floor) <= 2)) out.push(`${at}: no climb at its stair x ${r.stair} from its floor`);
+  else if (Math.abs(r.stair - r.x) > KEEP.foot) out.push(`${at}: sits ${Math.round(Math.abs(r.stair - r.x))} px from its stair (at most ${KEEP.foot}: it keeps the stair's foot)`);
+  const near = fruit.filter((f) => Math.abs(f.floor - r.floor) < 1 && Math.abs(f.x - r.x) < CAP.lure);
+  if (!near.length) {
+    out.push(`${at}: no fruit tree in its reach (within ${CAP.lure} px on its floor): nothing gets it off its stair`);
+    return out;
+  }
+  for (const f of near) {
+    const t = `${at}: its fruit at x ${f.x}`;
+    if (Math.abs(f.x - r.stair) < KEEP.clear) out.push(`${t}: it eats on its stair (the fruit lands within ${KEEP.clear} px of the climb)`);
+    if (!onFloor(platforms, f.x, f.floor)) out.push(`${t}: on no floor at y ${f.floor}`);
+    const from = [f.x - KEEP.punch, f.x + KEEP.punch].filter((x) => (x < r.x0 || x > r.x1) && onFloor(platforms, x, f.floor));
+    if (!from.length) out.push(`${t}: can only be knocked down in its sight (from x ${f.x - KEEP.punch} or ${f.x + KEEP.punch}, its watch ${r.x0}..${r.x1})`);
+    const walk = Math.abs(r.stair - f.x) / KEEP.walk + KEEP.margin;
+    if (walk > CAP.eat) out.push(`${t}: from its fruit to its stair is ${walk.toFixed(1)} s, over its meal of ${CAP.eat} s`);
+  }
+  return out;
+}
+
+/** the level's capuchins and fruit trees, laid: capuchin.ts's and w4Play.ts's records, and every row's faults (a fault: not laid) */
+export function layMonkeys(
+  rows: ReadonlyArray<MonkeyRow & { beat: string }>, fruitRows: ReadonlyArray<FruitRow & { beat: string }>,
+  w: { platforms: ReadonlyArray<{ x: number; y: number; width: number }>; zones: readonly Zone[]; climbs: ReadonlyArray<{ x: number; topY: number; bottomY: number }>; easy: boolean },
+): { monkeys: Capuchin[]; fruit: FruitTree[]; faults: string[] } {
   const monkeys: Capuchin[] = [], faults: string[] = [];
   for (const r of rows) {
-    faults.push(...guardFaults(r, platforms, zones).map((f) => `${f} (beat '${r.beat}')`));
-    monkeys.push({ job: r.job, x: r.x, y: r.floor, x0: r.x0, x1: r.x1 });
+    if (r.job === 'guard') {
+      faults.push(...guardFaults(r, w.platforms, w.zones).map((f) => `${f} (beat '${r.beat}')`));
+      monkeys.push({ job: 'guard', x: r.x, y: r.floor, x0: r.x0, x1: r.x1, collar: true });
+    } else {
+      faults.push(...lookoutFaults(r, fruitRows, w.platforms, w.climbs).map((f) => `${f} (beat '${r.beat}')`));
+      monkeys.push({ job: 'lookout', x: r.x, y: r.floor, x0: r.x0, x1: r.x1, stair: r.stair, stare: CAP.stare * (w.easy ? 2 : 1), collar: true });
+    }
   }
-  return { monkeys, faults };
+  const fruit: FruitTree[] = fruitRows.map((f) => ({ x: f.x, y: f.floor - (f.hang ?? FRUIT_HANG), ground: f.floor, ...(f.trunk ? { trunk: f.trunk } : {}) }));
+  return { monkeys, fruit, faults };
 }
