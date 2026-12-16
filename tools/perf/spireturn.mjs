@@ -29,6 +29,8 @@ await pg.evaluate(async () => {
   GameEngine.prototype.update = function (...a) { window.__eng = this; return up.apply(this, a); };
 });
 await pg.waitForFunction(() => !!window.__eng, null, { timeout: 30000 });
+// (the stage's start card stands over the rock for its first seconds: the stills wait it out)
+await pg.waitForTimeout(7000);
 const spec = await pg.evaluate(() => { const s = window.__eng.spire; return { ...s, c: 2 * Math.PI * s.r, zoom: window.__eng.zoom }; });
 // (a spot on the foot's ring, three turns in)
 const X = spec.x0 + 3 * spec.c + 0.37 * spec.c;
