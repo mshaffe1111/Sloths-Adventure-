@@ -9,7 +9,8 @@
  *   - hurt on the moss: a heart, the slide slowed (MOSS.hurtKeep), no knock-back (the lead's ruling, 12-15);
  *   - the builder's check: a stretch over MOSS.steepest, a basin he stops in for good, a ground end with no floor: none of them lays;
  *   - the level check (levelCheck.ts 3d, mossReach.ts) slides the run as the engine does: the landing is reached over the gap; with no moss,
- *     or with the landing past the leaf's reach, it is not.
+ *     or with the landing past the leaf's reach, it is not;
+ *   - the real-engine search (realReach.ts) rides the slide too: from the top it reaches the shrine, and strands him nowhere.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,6 +25,7 @@ import { MOSS, mossAt, mossFaults, mossPath, mossStep, mossTop, type MossRide } 
 import { PHYS } from './physics.ts';
 import { MOSS_PIECE } from './pieces/mossPiece.ts';
 import { validateStage } from './levelCheck.ts';
+import { RealReach } from './realReach.ts';
 
 type Setting = 'normal' | 'easy';
 const SETTINGS: Setting[] = ['normal', 'easy'];
@@ -237,6 +239,20 @@ for (const s of SETTINGS) {
       far.beats[3].flags = far.beats[3].flags!.map((f) => ({ ...f, x: f.x + 900 }));
       const farSt = lay(s, { ...far, width: far.width + 900, exit: { ...far.exit, x: far.exit.x + 900 } });
       assert.ok(validateStage(farSt).errors.some((e) => /exit platform .* not reachable/.test(e)), JSON.stringify(validateStage(farSt).errors));
+    } finally {
+      setDifficulty('normal');
+    }
+  });
+}
+
+for (const s of SETTINGS) {
+  test(`${s}: the real-engine search rides the slide: the shrine is reached from the top, no place strands him`, () => {
+    setDifficulty(s);
+    DIRECT_LEVELS[MOSS_TOY] = { id: MOSS_TOY, layouts: [{ normal: mossToyLayout('normal'), easy: mossToyLayout('easy') }] };
+    try {
+      const r = withFixtureConfig(threadFixtureLevel(MOSS_TOY), () => new RealReach(MOSS_TOY, 1).search());
+      assert.ok(r.exitReached, `the shrine is never reached: ${JSON.stringify(r.notes)}`);
+      assert.deepEqual(r.traps.map((a) => a.key), []);
     } finally {
       setDifficulty('normal');
     }
