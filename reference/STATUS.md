@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -83,10 +83,9 @@ Briefs: reference/handoffs/briefs-1215/.
   102/102, castBots 359/360 on the merge e44ee20f8 (the 1 fail = kid N 3, REPORTED); touched ends ~9:10 PM, then the lead's accept
   --base 3d07379e7. ENG-44C APPROVED (the liana rule for `line` vines; the shortcut at firsttimer.ts:3179 goes): prototyped in scratch,
   kid N 3 PASS 169.7 s, RED with the shortcut back (REPORTED); commits from b8a64c78e on the lead's accept; accept --base b8a64c78e.
-- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 head db6baaa8f: lines capped 1,300, three new beats (horn into the
-  swing, chime behind, two horns), the kit's chime line as the storm's teach (RealPlay test + plant). castBots 1-40: 352/360, 8 rescues
-  (REPORTED), cause = the bot walking off a hung deck after a respawn -> ENG-44B. RULED (A): stop tuning, push, REPORT with counts and
-  causes (the two other rescues traced), final stills; re-run 1-40 once ENG-44B is accepted. Medians 154-185 s accepted. Hard stop 9:15 PM.
+- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 head 22bf20c33 (REPORT 25c4424e6/edfb081fe). Merging ENG-CHIME 2d383f4c4 +
+  `thing: 'chimes'` on its teach row now. Then waits for ENG-44B (accept ~9:10 PM) and ENG-44C; its final round once after 44C: castBots
+  1-40, lines trace, 2 page plays, the whole unit suite once. 9:15 PM hard stop lifted; a new one set at that GO.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: DONE and ARCHIVED ($139.71). FINDS ACCEPTED 7a063ebb3; BOTS ACCEPTED cc97df517 (the lead's
   accept.ts PASS: 157 files 1343/0, lock 101/102 with only 4-3's proto.w4 spot ids, accepted as intended; CHECKED). DIRECT-43 merges it.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 7da6b96db: BOTS cc97df517 merged (CHECKED), molting line back.
@@ -103,11 +102,12 @@ Briefs: reference/handoffs/briefs-1215/.
   RULED: left/right do nothing on moss; a hurt = a heart + speed x0.6; Easy x0.85; half-pipe last and only in budget; no sideways spray;
   w4LongDrop.ts is DIRECT-47's to delete. (b1) piece 1 + ride bot + stills + frame time: budget 4 h, hard stop 5 h. Whole job 11 h / 13 h.
   ART after (b1)'s stills (crust strip, top, dip, lip, Pokey's sliding frames).
-- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): code head 2d383f4c4 (StageHint.thing; a named kit tip taught once; same-thing
-  lines held). chimeOnce 5/0 head, 2/3 base, plants red; lock 102/102; 4 page plays one chime card each (REPORTED). touched 3022/3016/4
-  fail = validate.test.ts 40-43, the same 4 on base (the lead compared both logs: INHERITED). The lead's accept FAILED on form (no
-  `# file` lines): re-run in accept form asked; then accept by ruling on the 4 inherited. Level rows: 4-2 level42.ts:355 + 4-4's teach row
-  need thing: 'chimes' (next release merge / DIRECT-44). Hard stop 9:07 PM.
+- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ACCEPTED BY RULING 2d383f4c4 (the lead's accept.ts: FAIL only on `# fail 4`
+  = validate.test.ts 3019-3022, three route tests + one beats test, the same 4 on its base log; 369 files covered; lock 102/102; CHECKED).
+  DIRECT-44 merges it + `thing: 'chimes'` on 4-4's teach row; 4-2's row (level42.ts:355) at the next release merge.
+  JOB 2 = ENG-QUEUE (brief d69ef766e, briefs-1215/eng-queue.txt): a line or tip never lands in another beat (4-3: a read card up 26 s,
+  the crumble tip after the shelf, the molting line 10-25 s late). Base = merge 5e2e23ba5 + 2d383f4c4, branch t-eng-queue. PLAN in 30
+  min, then GO; 2 h 30, hard stop 3 h 30. When it lands, DIRECT-43 merges it and the molting line goes back.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS: ACCEPTED 5e2e23ba5 (the lead's accept.ts PASS: 72 files 535/535, lock 102/102; CHECKED):
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
