@@ -48,9 +48,9 @@ horn, the gate panel and its post, notches I-V. Each runs on a plain stand-in to
 | P3 RED on B / GREEN / 5 plants RED (no hold, 150 px gate, no horn, no shut check, low lift) | `not ok 1` EXIT 1 / `# pass 5` / each `# fail 1+` | logs/p3-red.txt, p3-plants.txt |
 | Bots (P1/P2), fake input, seeds 1-12, 5 bots, both settings, both shapes | `648/648 PASS`; touch (punch as tap) `216/216 PASS` | logs/bots48-fake.txt, bots48-touch.txt |
 | Bots, 5 toy rows (P1, P2 both winds, P4, P6) | `bots48 seeds 1-12 input fake: 1080/1080 PASS` | logs/bots48-fake-p6.txt |
-| **FINAL bots on 3909dc02b**, 8 toy rows (all six toys, guard both winds), 5 bots, both settings, both shapes, seeds 1-12 | `bots48 seeds 1-12 input fake: 1512/1512 PASS` | logs/bots48-final-fake.txt |
-| **FINAL bots, touch input** (InputEngine, punch as tap), seeds 1-4 | `bots48 seeds 1-4 input touch: 504/504 PASS` | logs/bots48-final-touch.txt |
-| **FINAL 4-8 tests + every Dot-lines test** on 3909dc02b | `# tests 582 # pass 582 # fail 0` `EXIT 0` | logs/final-48-tests.txt |
+| **FINAL bots on c168438dc**, 8 toy rows (all six toys, guard both winds), 5 bots, both settings, both shapes, seeds 1-12 | `bots48 seeds 1-12 input fake: 1512/1512 PASS` | logs/bots48-final-fake.txt |
+| **FINAL bots, touch input** (InputEngine, punch as tap), seeds 1-4, on c168438dc | `bots48 seeds 1-4 input touch: 504/504 PASS` | logs/bots48-final-touch.txt |
+| **FINAL 4-8 tests + every Dot-lines test** on c168438dc | `# tests 582 # pass 582 # fail 0` `EXIT 0` | logs/final-48-tests.txt |
 | Skill plants: fruit off -> never past the lookout; hide off -> a rock hits | keepBots.test.ts 3/3 | logs/p12-tests.txt, final tests |
 | Page bot (REAL page), 10 runs, P1 + P2 toys, every bot, both settings, both ways up | 10/10 `end shrine`, 0 rescues, 0 page errors | logs/pagebot48.txt (on 1bd2d83d7) |
 | **Page bot on 3909dc02b**, 14 runs, 4-60 (respaced) and 4-62..4-65, every bot, both settings, both ways up | 14/14 `end shrine`, 0 rescues, 0 lost, 0 page errors | logs/pagebot48-b.txt, pagebot-ends/ |
@@ -80,12 +80,16 @@ stills-final/ (4-60 respaced, with the approved short line).
    toys 4-60 and 4-63 respaced; plant H RED (logs/p1-plants.txt).
 3. **The card** in 4-60's eating still was NOT cut: that was the whole line (my text had no full stop). Nothing for ENG-QUEUE.
 
-## Still for the lead
-- Proposed rows for P5 (shown as written until then): `w4.hornlook` "It's looking! Get behind the falling water!", `w4.hornHit` "Ouch! Hide
-  when it blows its horn."
-- One change from the plan, flagged: the horn lookout's rock falls where HE is heading (aimed at him), not at fixed drop points (fixed points
-  far from him cost nothing).
-- The gate's frame or post: painted, or a gallows frame from 4-4's post and pulley art.
+## The lead's rulings of 8:57 PM and 9:19 PM, done (c168438dc)
+- **The gate's frame** from 4-4's kit (lineArt.ts `drawWinchFrame`: two posts on the floor, the taut rope as the beam, the pulley under it);
+  the lead paints only the panel. gateFaults checks the posts' floor and the frame's headroom.
+- **P5's words**: `w4.hornlook` "It's looking! Hide behind the falls!", `w4.hornHit` "Ouch! Hide before it blows its horn." (logs/words.txt)
+- **CHANGE FROM THE PLAN (accepted with conditions):** the horn lookout's rock falls where HE is heading (aimed at him: his speed over its
+  shadow and fall), not at fixed drop points. Conditions met: its shadow shows 1.4 s, World 4's other falling rocks' warning (Easy 1.6x;
+  hornLookRow test 1 holds it), and the lay refuses a stretch with no veil (hornFaults; plant F RED).
+- **The amber edge and the cull fix**: accepted.
+- **The half-cut eating monkey (upright)**: it is one he has ALREADY PASSED. He knocks the fruit down from the near side, it runs back to the
+  tree to eat, and he walks past it to the stair; at the stair it is behind him, and the camera leads ahead of him. Left as is.
 
 ## Found and fixed (engine)
 - **The lessons were filtered out on Normal** (accepted by the lead): a gatekeeper's, a guard's and the horn lookout's lessons go through the
