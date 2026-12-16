@@ -71,9 +71,12 @@ export function unroll(s: SpireSpec, ledges: readonly RingLedge[]): Array<{ x0: 
  */
 export function sliceWidth(a: number, rad: number, tiltSin: number, k: number): number {
   const climb = rad * tiltSin * k * Math.max(Math.abs(Math.sin(a)), 0.02);
-  return Math.max(SLICE.min, Math.min(SLICE.max, SLICE.step / climb));
+  // (and never under SLICE.px device px wide on the screen: toward the edge the face turns away, and a thinner slice is a draw call for
+  //  less than a pixel; drawcheck's 400 calls a frame, PERFORMANCE-RULES §8.1)
+  const wide = SLICE.px / (rad * k * Math.max(Math.abs(Math.cos(a)), 0.03));
+  return Math.max(SLICE.min, Math.min(SLICE.max, Math.max(SLICE.step / climb, wide)));
 }
 
 /** the slices' bounds: the step between two slices' tops (device px), and the narrowest and widest slice (radians; the widest keeps a
- *  slice's straight-line error under half a px) */
-export const SLICE = { step: 1.5, min: 0.012, max: 0.12 } as const;
+ *  slice's straight-line error under half a px; `px`, the narrowest a slice is drawn on the screen) */
+export const SLICE = { step: 1.5, px: 3, min: 0.012, max: 0.12 } as const;
