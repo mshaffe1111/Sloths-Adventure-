@@ -1,0 +1,34 @@
+ENG-MIST: 4-3'S MIST ROOM READS AS A ROOM, NOT A WHITE SCREEN. Engine line, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`; every hash you send is pasted from git output.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief.
+Then DIRECT-43's evidence on t-direct-43 (head 898715575 or newer): reference/qa-reports/DIRECT-43/REPORT.md (the mist items),
+stills-final/4-3-normal-10..12-* (before) and stills-mist2/ (after its data fix).
+
+WHY (the lead LOOKED at the stills): in 4-3's mist room, while the ledges are hidden, the mist hides his OWN rock and the whole backdrop:
+he stands arms-up in a flat white screen. DIRECT-43 fixed what was data (the band now starts 20 px past his stand and ends 20 px before
+the last ledge; the straight band edge is gone). What is left is engine (w4Play.ts on 5008aae64, CHECKED by the lead):
+ (1a) sideFade (w4Play.ts:163-170, MIST_SIDE 260) fades the band OUT past its x0, so upright it still covers his stand; the band cannot
+      start later in data because it must hold every hidden ledge (patienceFaults) and the first is 80 px past the stand.
+ (1b) the band is opaque: no backdrop through it (drawBack, about w4Play.ts:742-766 on DIRECT-43's head).
+ (3)  when the ledges are shown, upright shows 1.5 of the 5: the mist drifts the view but never frames the run ahead
+      (PieceHost.focus/frame exists, engine.ts:883-888).
+
+THE BAR (you find the way):
+ 1. While hidden: the rock he stands on and the near cliff are plainly visible, both shapes; every hidden ledge stays unreadable
+    (patienceFaults green); the backdrop's big shapes show faintly through the mist; no flat white screen.
+ 2. When shown: upright and sideways, the run ahead is framed (at least the next three shown ledges on screen), then the camera
+    comes back to him in the usual way.
+ 3. No straight mist edge on screen, any shape.
+PROOF: RED on 5008aae64 for 1 and 2 (real engine, a pixel or visibility test, not a stand-in); plants; stills of 4-3's mist room
+(hidden, shown) on a scratch merge with t-direct-43's head, both shapes, the before/after side by side; drawcheck 4-3 both ways;
+frame time of the room against 4-2's control (PERFORMANCE-RULES); lock (only 4-3 may move, and only its proto.w4 draw, named).
+
+BASE: 5008aae64. BRANCH: t-eng-mist (new; it is free). Never force-push. [skip ci] on every push. Touch w4Play.ts's mist draw and the
+mist piece's camera only. Do not touch what running lanes own: dotGuide.ts/DotGuide.tsx and lessons.ts (ENG-QUEUE); nets (ENG-45A);
+dive.ts/lifts and diveArt.ts (ENG-46A); the moss slide, rockfall.ts, cameraFollow.ts (ENG-47A); capuchin.ts and w4Play.ts's monkey
+drawing (ENG-48A); the spire and engine.ts's render hook (ENG-49A). Level data is DIRECT-43's.
+NO PLAN STEP: start now. At 30 minutes, send the lead five lines: the cause of each item (file:line), your approach, the RED tests.
+Budget 1 h 30, hard stop 2 h 30. Acceptance: tools/team/accept.ts t-eng-mist <head> --kind engine --lane ENG-MIST --base 5008aae64,
+the touched log in accept form (`# touched <hash> base 5008aae64`, `# file` lines, `# fail 0`) and a lock log, once, on the final head.
