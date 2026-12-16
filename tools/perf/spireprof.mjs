@@ -3,7 +3,8 @@
 // by `?fixture=<word>` (a toy) or `?autostart=1&level=<id>` (a stage of the game), CDP CPU throttle (4 stands in for a low phone).
 // A scripted walk (Right held, a jump every 1.1 s) for <seconds> after 1 s settling; every frame the engine's own update and render are
 // timed (performance.now round GameEngine.prototype.update/render, as the page bot patches update), the rAF gaps and the picture's
-// quality (0 = q0). Prints one summary line and writes <outdir>/<tag>.json; with `shot`, a still at the end (<outdir>/<tag>.png).
+// quality (0 = q0); SPIREPROF_Q=<0|1|2> pins the picture at that quality (the frame governor is overruled each frame, as run.mjs's
+// PERF_Q does), for a like-for-like A/B. Prints one summary line and writes <outdir>/<tag>.json; with `shot`, a still at the end (<outdir>/<tag>.png).
 // HEADLESS NUMBERS ARE CPU AND CALL-COUNT NUMBERS: this container has no phone GPU (Chromium draws in software here).
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -14,7 +15,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const [base, which, size = '412x915', thr = '1', secs = '20', outdir = '/tmp', shot] = process.argv.slice(2);
 const [W, H] = size.split('x').map(Number);
 const toy = !/^\d+-\d+$/.test(which);
-const tag = `${which}-${size}-x${thr}`;
+const tag = `${which}-${size}-x${thr}${process.env.SPIREPROF_Q ? `-q${process.env.SPIREPROF_Q}` : ''}`;
 fs.mkdirSync(outdir, { recursive: true });
 
 const b = await chromium.launch();
@@ -40,6 +41,7 @@ await pg.evaluate(async () => {
   window.__st = { upd: 0, rows: [], on: false, eng: null };
   P.update = function (...a) { const t = performance.now(); const r = up.apply(this, a); window.__st.upd += performance.now() - t; window.__st.eng = this; return r; };
   P.render = function (...a) {
+    if (window.__pinQ !== undefined && this.quality !== window.__pinQ) { this.quality = window.__pinQ; this.resizeCanvas(); }
     const t = performance.now(); const r = re.apply(this, a); const d = performance.now() - t;
     const s = window.__st;
     if (s.on) s.rows.push([Math.round(t * 10) / 10, Math.round(s.upd * 100) / 100, Math.round(d * 100) / 100, this.quality]);
@@ -47,6 +49,7 @@ await pg.evaluate(async () => {
     return r;
   };
 });
+if (process.env.SPIREPROF_Q) await pg.evaluate((q) => { window.__pinQ = q; }, Number(process.env.SPIREPROF_Q));
 const cdp = await ctx.newCDPSession(pg);
 await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(thr) });
 await pg.waitForTimeout(1000);
