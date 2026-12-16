@@ -6,8 +6,12 @@ the lead: Dot never struck, she ducks back).
 **CODE HEAD: 715891d1c9595c65b17a8c2226285fcff99b23c9** (supersedes 3f5bb7524 and 3c85b64b1). Nothing outside reference/ changed after it.
 The painted net set and Dot's tangled frames are wired (stand-ins deleted). **Still NOT READY: piece 3 (hold it open)**: Pokey's climb clip
 does not read as holding the slit's two edges (stills/4-52-normal-upright-b-held-wide.png); the lead makes the hold-open pose.
-**NEXT STEP when the pose lands:** draw it while he holds a slit (w4Play.ts, a slit `through` or `shut` with t > 0 and him at it), then
-stills of 4-52, drawcheck, touched + lock on that head.
+**NEXT STEP (the lead's rulings of 6:50-7:07 PM ET, read only at 9:04 PM, see Found):** in this order:
+(3) NO new pose: he holds the slit from its EDGE. Add Slit.side; move the slit's spot to its patch's near edge (netLay.ts checks it,
+w4Net.ts atSlit, tools/inspect/netBot.ts target, netshoot.mjs shots). A real-engine test that the slit's middle is clear of his body while
+she goes through, plus its plant. (4) No code knot or ring at a net knot: w4Play.ts drawKnot skips it when releases.kind === 'net' (the
+painted bundle carries the knot), with a test and plant. Then retake 4-52 and 4-54 both ways up, and run the checks ONCE on that head
+(touched, lock, bots, page bot, drawcheck). (2) answered: a drawn cell is 32 world (see Found).
 
 ## What changed (file: what)
 - `src/game/net.ts` (new, pure): the climbable net. `holdable`, `netGrab`, `stepOnNet` (up 110 / down 130 / across 90 px/s, never past an
@@ -95,6 +99,13 @@ nets side by side (4-51 sideways d-unrolled), Dot tangled with him beside her, o
 - netshoot.mjs (built on feathershoot.mjs's pattern) leaves its vite server running after it ends (`vite.kill` stops the npx wrapper,
   not its child); I stopped mine by PID. feathershoot.mjs has the same pattern.
 
+- The drawn cell (the lead's item 2): 32 world. net-taut.webp has 8 vertical cords per 512 px (64 px apart) and netArt draws the
+  512 px file over 256 world; in 4-50 sideways c-net2-gap the net's 840 world spans ~1220 image px (~46 px a cell, Pokey ~129 px = 2.8 cells).
+  Measured from the file and the still, not with an in-game probe.
+- I read the lead's messages late, TWICE: the second time, three messages (6:50, 6:53, 7:07 PM: the hold from the slit's edge, no code ring,
+  the cell, STOP the checks on 715891d1c) reached the session around a container restart (~7:40 PM) and I read them at 9:04 PM. So (3)
+  and (4) are not done, and the accept runs went on against a head the lead had already told me to stop. Countermeasure for the next
+  engine builder: read the message queue after every restart and before every long run, not only at checkpoints.
 - I read the lead's messages late: five arrived while I ran my own checkpoints and I did not read the queue between them, so my 6:22 PM
   (e) said no art had reached me when it had. Owned; the work they asked for is in this head.
 
