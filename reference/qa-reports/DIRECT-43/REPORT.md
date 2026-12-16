@@ -61,7 +61,12 @@ The lead's bar (6:07 PM): no run under 2:00 on any tier, and the Normal quick me
    shards 3-6 had not started. NEXT: run all six again on the final head
    (`npx tsx --test --test-shard=i/6 <deploy.yml's file list>`, i = 1..6) and read every red. Expected: wayside #6 (the tail plant,
    above) and nothing else from 4-3.
-3. REL-43: the union with 4-2 runs the full set once (stepToy.test is not on this base).
+3. NEXT ROUND FOR 4-3 (the lead, 8:20 PM; a short round, briefed later): merge ENG-QUEUE (the crumble tip's near-end rule; the note
+   and wayside queue items) and ENG-MIST (session_01FhBbYMBzZuXtU5wUpyCLde: the band's fade past x0, its opacity, the upright framing)
+   when the lead accepts them. Put the molting line back (the row in item 1). Then one lines trace, the mist stills (both shapes) and a
+   lock against the head before them.
+4. REL-43: the union with 4-2 runs the full set once (stepToy.test is not on this base).
+The note change and the mist data were ACCEPTED at 898715575 (the lead, 8:20 PM).
 
 Times below are this container's `date` (ET).
 
