@@ -63,12 +63,17 @@ export function unroll(s: SpireSpec, ledges: readonly RingLedge[]): Array<{ x0: 
   return out;
 }
 
-/** the rock's slices: `n` equal angles across the front half, -pi/2 to pi/2 */
-export function rockSlices(n: number): Float64Array {
-  const a = new Float64Array(n + 1);
-  for (let i = 0; i <= n; i++) a[i] = -Math.PI / 2 + (Math.PI * i) / n;
-  return a;
+/**
+ * How wide the slice starting at angle `a` may be (radians) for a surface `rad` px from the axis, seen with the look down `tiltSin`
+ * (sin of the tilt) at `k` device px per world px: wide where the curve is level (the front), narrow where it climbs (the edges), so
+ * one slice's top never steps more than SLICE.step device px from the next. Every slice is then stamped square, the cheap path
+ * (the first proof measured sheared slices at about 15 ms a frame more, headless).
+ */
+export function sliceWidth(a: number, rad: number, tiltSin: number, k: number): number {
+  const climb = rad * tiltSin * k * Math.max(Math.abs(Math.sin(a)), 0.02);
+  return Math.max(SLICE.min, Math.min(SLICE.max, SLICE.step / climb));
 }
 
-/** the largest angle one slice of a ledge may cover (radians): its straight-line error at R = 160 is under half a px */
-export const LEDGE_SLICE = 0.12;
+/** the slices' bounds: the step between two slices' tops (device px), and the narrowest and widest slice (radians; the widest keeps a
+ *  slice's straight-line error under half a px) */
+export const SLICE = { step: 1.5, min: 0.012, max: 0.12 } as const;

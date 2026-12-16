@@ -8,12 +8,10 @@
  * first proof: the frame cost of a picture this size is the same whatever is painted on it. The painted strip replaces them (the lead's
  * art run after the proof).
  */
-import { circ, LEDGE_SLICE, lipLimit, rockSlices, stripU, type SpireSpec } from './spire.ts';
+import { circ, lipLimit, sliceWidth, stripU, type SpireSpec } from './spire.ts';
 
 /** the baked pictures' scale (px of picture per world px): q0 draws at 2x */
 const TS = 2;
-/** how many rock slices round the front half */
-export const ROCK_SLICES = 40;
 /** a ledge's drawn face (world px): its top band and its full height under its floor line */
 export const LEDGE_FACE = { top: 9, h: 46 } as const;
 /** the ledge picture's length (world px): it repeats along a longer ledge */
@@ -34,7 +32,6 @@ export interface SpireLedge { x: number; y: number; width: number }
 type Pic = ImageBitmap | HTMLCanvasElement;
 interface Baked { r: number; c: number; ringH: number; rings: number; rock: Pic; shade: Pic; ledges: Pic[] }
 let baked: Baked | null = null;
-const slices = rockSlices(ROCK_SLICES);
 
 /** a small seeded random (the stand-in's stones are the same every run) */
 function rand(seed: number): () => number {
@@ -208,23 +205,10 @@ export interface SpireView { centre: number; camY: number; axis: number; vw: num
 const rx = (s: SpireSpec, v: SpireView, a: number): number => (v.axis + s.r * Math.sin(a)) * v.k;
 const ry = (s: SpireSpec, v: SpireView, top: number, a: number): number => top - rise(s.r, a) * v.k;
 
-/**
- * One slice: the picture's columns u..u+uw (rows v..v+vh) stamped as a quad whose top edge runs from (x0, y0) to (x1, y1) and that is
- * `h` tall (device px), so a curve drawn in slices is a smooth line of short slopes, not a staircase. One device px of overlap on its
- * far side, so no seam shows between two slices.
- */
-function stamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, v: number, uw: number, vh: number, x0: number, y0: number, x1: number, y1: number, h: number): void {
-  // (a slice that barely slopes, the wide ones at the front, is stamped square on whole device px: the cheap path for most of the
-  //  spire's pixels; only the narrow sloping slices toward the edges are sheared)
-  if (Math.abs(y1 - y0) < 0.75) {
-    const X0 = Math.round(Math.min(x0, x1)), X1 = Math.max(X0 + 1, Math.round(Math.max(x0, x1))), Y = Math.round((y0 + y1) / 2);
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
-    ctx.drawImage(img, u, v, uw, vh, X0, Y, X1 - X0, Math.round(h));
-    return;
-  }
-  const w = x1 - x0 + (x1 >= x0 ? 1 : -1);
-  ctx.setTransform(w / uw, (y1 - y0) / uw, 0, h / vh, x0, y0);
-  ctx.drawImage(img, u, v, uw, vh, 0, 0, uw, vh);
+/** one slice: the picture's columns u..u+uw (rows v..v+vh) stamped square from x0 to x1 (device px, either order), its top at y, h tall */
+function stamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, v: number, uw: number, vh: number, x0: number, x1: number, y: number, h: number): void {
+  const X0 = Math.round(Math.min(x0, x1)), X1 = Math.max(X0 + 1, Math.round(Math.max(x0, x1)));
+  ctx.drawImage(img, u, v, uw, vh, X0, Math.round(y), X1 - X0, Math.round(h));
 }
 
 /** one pass of the ledges: 'back' draws the slices past the rock's edge (before the rock), 'front' the rest (after it) */
@@ -238,17 +222,19 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
     if (a1 < -lim || a0 > lim) continue;
     if (a0 < -lim) a0 = -lim;
     if (a1 > lim) a1 = lim;
-    const n = Math.max(1, Math.ceil((a1 - a0) / LEDGE_SLICE)), da = (a1 - a0) / n;
-    for (let j = 0; j < n; j++) {
-      const c0 = a0 + j * da, c1 = c0 + da, mid = (c0 + c1) / 2;
+    for (let c0 = a0; c0 < a1 - 1e-6; ) {
+      // (left to right: past the front the climb grows along the slice, so it is judged a little ahead, as the rock's)
+      const da = Math.min(a1 - c0, sliceWidth(c0 < 0 ? c0 : c0 + 0.05, R, TILT_SIN, k));
+      const c1 = c0 + da, mid = (c0 + c1) / 2, start = c0;
+      c0 = c1;
       if (Math.abs(mid) > Math.PI / 2 !== back) continue;
-      const x0 = (v.axis + R * Math.sin(c0)) * k, x1 = (v.axis + R * Math.sin(c1)) * k;
-      const y0 = (pl.y - v.camY - rise(R, c0)) * k - 2, y1 = (pl.y - v.camY - rise(R, c1)) * k - 2;
+      const x0 = (v.axis + R * Math.sin(start)) * k, x1 = (v.axis + R * Math.sin(c1)) * k;
+      const y = (pl.y - v.camY - rise(R, mid)) * k - 2;
       const shade = Math.min(LEDGE_SHADES - 1, Math.floor(Math.abs(mid) / (Math.PI / 2 / LEDGE_SHADES) + (back ? 1 : 0)));
-      let u = (((v.centre + c0 * s.r - pl.x) * TS) % texW + texW) % texW;
+      let u = (((v.centre + start * s.r - pl.x) * TS) % texW + texW) % texW;
       const uw = Math.min(da * s.r * TS, texW);
       if (u + uw > texW) u = texW - uw;
-      stamp(ctx, b.ledges[shade], u, 0, uw, texH, x0, y0, x1, y1, h);
+      stamp(ctx, b.ledges[shade], u, 0, uw, texH, x0, x1, y, h);
     }
   }
 }
@@ -289,18 +275,18 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     const v0 = ((((yA - s.ringY) % s.ringH) + s.ringH) % s.ringH) * TS, vh = (yB - yA) * TS;
     const W = b.rock.width;
     const H = (yB - yA) * k, top = (yA - v.camY) * k;
-    for (let i = 0; i < ROCK_SLICES; i++) {
-      const a0 = slices[i], a1 = slices[i + 1];
-      const u0 = stripU(s, v.centre + a0 * s.r) * TS, uw = (a1 - a0) * s.r * TS;
-      if (u0 + uw <= W) stamp(ctx, b.rock, u0, v0, uw, vh, rx(s, v, a0), ry(s, v, top, a0), rx(s, v, a1), ry(s, v, top, a1), H);
+    for (let a0 = -Math.PI / 2; a0 < Math.PI / 2 - 1e-6; ) {
+      const a1 = Math.min(Math.PI / 2, a0 + sliceWidth(a0 < 0 ? a0 : a0 + 0.05, s.r, TILT_SIN, k)), mid = (a0 + a1) / 2;
+      const u0 = stripU(s, v.centre + a0 * s.r) * TS, uw = (a1 - a0) * s.r * TS, y = ry(s, v, top, mid);
+      if (u0 + uw <= W) stamp(ctx, b.rock, u0, v0, uw, vh, rx(s, v, a0), rx(s, v, a1), y, H);
       else {
         // (the strip's own seam: the slice is cut in two at it, each part to its share of the angle)
         const w1 = W - u0, am = a0 + ((a1 - a0) * w1) / uw;
-        if (w1 > 0.01) stamp(ctx, b.rock, u0, v0, w1, vh, rx(s, v, a0), ry(s, v, top, a0), rx(s, v, am), ry(s, v, top, am), H);
-        if (uw - w1 > 0.01) stamp(ctx, b.rock, 0, v0, uw - w1, vh, rx(s, v, am), ry(s, v, top, am), rx(s, v, a1), ry(s, v, top, a1), H);
+        if (w1 > 0.01) stamp(ctx, b.rock, u0, v0, w1, vh, rx(s, v, a0), rx(s, v, am), y, H);
+        if (uw - w1 > 0.01) stamp(ctx, b.rock, 0, v0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), y, H);
       }
+      a0 = a1;
     }
-    ctx.setTransform(1, 0, 0, 1, 0, 0);
     const L = Math.round((v.axis - s.r) * k), Rr = Math.round((v.axis + s.r) * k);
     const S0 = Math.round((yA - v.camY - lift) * k), S1 = Math.round((yB - v.camY) * k);
     ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, Rr - L, S1 - S0);

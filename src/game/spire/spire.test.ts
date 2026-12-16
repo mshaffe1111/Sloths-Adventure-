@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import '../headlessDom.ts';
-import { angleAt, circ, lipLimit, rockSlices, sideX, spireCamX, stripU, unroll, type SpireSpec } from './spire.ts';
+import { angleAt, circ, lipLimit, sideX, SLICE, sliceWidth, spireCamX, stripU, unroll, type SpireSpec } from './spire.ts';
 import { SPIRE_ROW, SPIRE_TOY, spireToyRings, spireToySpec } from '../direct/spireHarness.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from '../threadFixtureStage.ts';
 import { RealPlay, withFixtureConfig } from '../realPlay.ts';
@@ -54,9 +54,20 @@ test('the round draw: the front is the middle of the spire, the edge is R out, a
   assert.ok(lim > Math.PI / 2 && lim < Math.PI, `a lip shows a little past the edge (${lim.toFixed(3)} rad)`);
   assert.ok(Math.abs(sideX(S, lim, S.depth) - S.r) < 1e-6, 'at the limit the lip is exactly at the rock edge');
   assert.equal(lipLimit(S, 0), Math.PI / 2);
-  const sl = rockSlices(40);
-  assert.equal(sl.length, 41);
-  assert.ok(Math.abs(sl[0] + Math.PI / 2) < 1e-12 && Math.abs(sl[40] - Math.PI / 2) < 1e-12);
+  // the slices round the front half, as the draw walks them (left to right, judged a little ahead past the front): no slice's top steps
+  // more than SLICE.step device px from the next, at the tilt the draw uses (spireArt.ts SPIRE_TILT 0.16) and a phone's 2x
+  const tiltSin = Math.sin(0.16), k = 2;
+  const rise = (a: number) => S.r * (1 - Math.cos(a)) * tiltSin * k;
+  let n = 0, worst = 0;
+  for (let a = -Math.PI / 2; a < Math.PI / 2 - 1e-6; n++) {
+    const b = Math.min(Math.PI / 2, a + sliceWidth(a < 0 ? a : a + 0.05, S.r, tiltSin, k));
+    assert.ok(b - a >= Math.min(SLICE.min, Math.PI / 2 - a) - 1e-12 && b - a <= SLICE.max + 1e-12);
+    worst = Math.max(worst, Math.abs(rise(b) - rise(a)));
+    a = b;
+  }
+  assert.ok(worst <= SLICE.step + 0.05, `the worst step between two slices' tops is ${worst.toFixed(2)} device px`);
+  assert.ok(n < 120, `${n} slices round the front half`);
+  console.log(`# the rock in ${n} slices; the worst step ${worst.toFixed(2)} device px`);
 });
 
 test('in the real engine, on the spire the view\'s middle is always him: walking turns the spire', () => {
