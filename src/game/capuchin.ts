@@ -7,8 +7,8 @@
  *   lookout  (4-5, 4-8) sits watching a stretch. If it sees him out in the open it points and screeches, which calls the Sovereign
  *            (the engine starts her pass). The warning is fair: it stares and its fur bristles first. A fruit that lands near it
  *            (knocked down from a tree) draws it off to eat, and while it eats it sees nothing. Hiding (a bush, behind a fall) is hidden.
- *   guard    (4-8, 4-9) paces a ledge. A gust that blows across it knocks it off its feet and it tumbles out of the way, then
- *            climbs back after a while: read the chimes, wait for the wind, walk through. On the aerie's narrow ledges (4-9,
+ *   guard    (4-8, 4-9) paces a ledge. A gust that blows across it knocks it off its feet: it tumbles aside along its own ledge (never
+ *            over a drop: tumbleX), lies there dazed, and gets up after a while: read the chimes, wait for the wind, walk through. On the aerie's narrow ledges (4-9,
  *            `blowOff`) the gust blows it clean off the ledge, and it is back up in a couple of seconds: be right behind it as the gust
  *            hits.
  *
@@ -60,6 +60,13 @@ export const CAP = {
   pace: 45,
   down: 5,
   knock: 0.6,
+  /**
+   * guard (not blowOff): knocked over, it tumbles at most `roll` px (about 0.8 Pokey) in the wind's way over `tumble` s, never past the
+   * end of its own beat (its ledge: the lay checks the beat is over floor), and lies there dazed until `down`; then it gets up and paces
+   * on from where it lies. It never leaves its ledge (World 4's mix, 4-8: "it tumbles aside on its ledge, never over a drop")
+   */
+  roll: 70,
+  tumble: 0.6,
 } as const;
 
 /**
@@ -84,8 +91,9 @@ export interface CapState {
   fruit?: { x: number; y: number };
   /** guard: which way it paces */
   dir: 1 | -1;
-  /** guard: the way the gust that knocked it blew (it tumbles that way) */
+  /** guard: the way the gust that knocked it blew (it tumbles that way), and where it stood when it was knocked over */
   fell?: 1 | -1;
+  from?: number;
 }
 
 export function newCapuchin(c: Capuchin): CapState {
@@ -215,11 +223,23 @@ export function stepLookout(
 /** one frame of a guard: `gust` = the wind's strength (0..1) across its ledge, signed by the way it blows */
 export function stepGuard(c: Capuchin, s: CapState, gust: number, dt: number): { knocked?: boolean } {
   s.t += dt;
+  const x0 = c.x0 ?? c.x - 80;
+  const x1 = c.x1 ?? c.x + 80;
   if (s.mode === 'blown') {
-    if (s.t >= (c.blowOff ?? CAP.down)) {
-      s.x = c.x;
-      s.y = c.y;
+    if (c.blowOff) {
+      // (4-9: blown clean off; it climbs back up onto its post)
+      if (s.t >= c.blowOff) {
+        s.x = c.x;
+        s.y = c.y;
+        s.fell = undefined;
+        go(s, 'pace');
+      }
+      return {};
+    }
+    s.x = tumbleX(c, s);
+    if (s.t >= CAP.down) {
       s.fell = undefined;
+      s.from = undefined;
       go(s, 'pace');
     }
     return {};
@@ -227,10 +247,9 @@ export function stepGuard(c: Capuchin, s: CapState, gust: number, dt: number): {
   if (Math.abs(gust) >= CAP.knock) {
     go(s, 'blown');
     s.fell = gust > 0 ? 1 : -1;
+    s.from = s.x;
     return { knocked: true };
   }
-  const x0 = c.x0 ?? c.x - 80;
-  const x1 = c.x1 ?? c.x + 80;
   s.x += s.dir * CAP.pace * dt;
   if (s.x > x1) {
     s.x = x1;
@@ -240,6 +259,14 @@ export function stepGuard(c: Capuchin, s: CapState, gust: number, dt: number): {
     s.dir = 1;
   }
   return {};
+}
+
+/** a knocked-over guard's x `s.t` s into its tumble: eased out along its beat the wind's way, at most CAP.roll, never past its beat's end */
+export function tumbleX(c: Capuchin, s: Pick<CapState, 't' | 'x' | 'fell' | 'from'>): number {
+  const from = s.from ?? s.x, dir = s.fell ?? 1;
+  const room = dir > 0 ? (c.x1 ?? c.x + 80) - from : from - (c.x0 ?? c.x - 80);
+  const u = Math.min(1, s.t / CAP.tumble);
+  return from + dir * Math.max(0, Math.min(CAP.roll, room)) * (1 - (1 - u) * (1 - u));
 }
 
 /** does a monkey block the way? (a guard on its feet does: he cannot walk through it; anything else never does) */

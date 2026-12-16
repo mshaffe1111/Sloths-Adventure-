@@ -48,6 +48,7 @@ import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
 import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
 import { BROKEN_TOY, brokenToyLayout, HUNG_TOY, hungToyLayout, HORN_LINE_TOY, hornLineToyLayout, LINES_TOY, linesToyLayout, STORM_TOY, stormToyLayout } from './direct/linesHarness.ts';
+import { GUARD_TOY, guardToyLayout } from './direct/guardHarness.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 import type { RoomSpec } from './puzzleKit.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
@@ -298,6 +299,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   storm: { id: STORM_TOY, layout: (s) => stormToyLayout(s), from: '4-1', cfg: { asides: false } },
   broken: { id: BROKEN_TOY, layout: brokenToyLayout, from: '4-1', cfg: { asides: false } },
   hung: { id: HUNG_TOY, layout: hungToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-8's toys, ENG-48A: on 4-1's config too)
+  guard: { id: GUARD_TOY, layout: (s) => guardToyLayout(s), from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
   lift: { id: LIFT_TOY, layout: liftToyLayout, rooms: liftToyRooms, from: '4-1', cfg: { asides: false } },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },

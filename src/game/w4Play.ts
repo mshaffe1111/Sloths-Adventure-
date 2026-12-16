@@ -17,7 +17,7 @@ import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4Fa
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
-import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
+import { CAP, capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
 import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
@@ -1545,17 +1545,51 @@ function monkeyPose(m: Capuchin, s: CapState): W4Piece {
   }
 }
 
-function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: number) {
+/** how a monkey is drawn this frame: its painted pose, where its feet's middle is (x, y), its width, its turn about its middle (rad),
+ *  its fade, mirrored. drawMonkey draws exactly this; the tests read it (guardRow.test.ts: a knocked-over guard never leaves its ledge).
+ *  Not for a 4-9 guard blown clean off (drawBlownOff) */
+export function monkeyDrawn(m: Capuchin, s: CapState, t: number): { pose: W4Piece; x: number; y: number; w: number; rot: number; alpha: number; flip: boolean } {
+  if (s.mode === 'blown') {
+    // knocked over: one roll the wind's way along its ledge (tumbleX moves it), then it lies dazed where it stopped
+    const dir = s.fell ?? 1, u = Math.min(1, s.t / CAP.tumble);
+    return { pose: 'capStartled', x: s.x, y: s.y, w: 64, rot: u < 1 ? dir * u * Math.PI * 2 : 0, alpha: 1, flip: dir < 0 };
+  }
   const moving = s.mode === 'flee' || s.mode === 'lured' || s.mode === 'pace';
   const left = m.job === 'guard' ? s.dir < 0 : s.mode === 'flee' ? (m.path?.[s.post]?.x ?? s.x) < s.x : s.mode === 'lured' ? (s.fruit?.x ?? s.x) < s.x : false;
   const bob = moving ? Math.abs(Math.sin(t * 14)) * 3 : 0;
+  return { pose: monkeyPose(m, s), x: s.x, y: s.y - bob, w: 70, rot: 0, alpha: 1, flip: left };
+}
+
+/** a knocked-over guard lying dazed (after its roll): three little sparks circling over its head (a small code-drawn touch) */
+function drawDazed(ctx: CanvasRenderingContext2D, x: number, top: number, t: number) {
+  ctx.save();
+  ctx.fillStyle = '#fde68a';
+  for (let k = 0; k < 3; k++) {
+    const a = t * 4 + (k * Math.PI * 2) / 3;
+    ctx.beginPath();
+    ctx.arc(x + Math.cos(a) * 16, top - 6 + Math.sin(a) * 5, 3, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  ctx.restore();
+}
+
+function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: number) {
   if (s.mode === 'blown' && m.blowOff) {
     drawBlownOff(ctx, m, s);
     return;
   }
-  if (s.mode === 'blown') {
-    if (drawW4(ctx, 'capStartled', s.x + s.t * 300, s.y - s.t * 60, 64, { rot: s.t * 8, alpha: Math.max(0, 1 - s.t / 0.8) })) return;
-  } else if (drawW4(ctx, monkeyPose(m, s), s.x, s.y - bob, 70, { flip: left })) {
+  const d = monkeyDrawn(m, s, t);
+  const dazed = s.mode === 'blown' && s.t >= CAP.tumble;
+  if (w4ArtReady()) {
+    const h = w4Height(d.pose, d.w);
+    if (d.rot) {
+      // (the roll turns it about its middle, so it rolls along the ledge rather than swinging from its feet)
+      ctx.save();
+      ctx.translate(d.x, d.y - h / 2);
+      ctx.rotate(d.rot);
+      drawW4(ctx, d.pose, 0, h / 2, d.w, { flip: d.flip });
+      ctx.restore();
+    } else drawW4(ctx, d.pose, d.x, d.y, d.w, { flip: d.flip });
     if (s.mode === 'stare') {
       ctx.save();
       ctx.fillStyle = '#fbbf24';
@@ -1563,14 +1597,16 @@ function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: 
       ctx.fillText('?', s.x - 5, s.y - 82);
       ctx.restore();
     }
+    if (dazed) drawDazed(ctx, d.x, d.y - h, t);
     return;
   }
+  const bob = s.y - d.y;
   ctx.save();
-  ctx.translate(s.x, s.y);
-  if (s.mode === 'blown') {
-    ctx.globalAlpha = Math.max(0, 1 - s.t / 0.8);
-    ctx.translate(s.t * 300, -s.t * 60);
-    ctx.rotate(s.t * 8);
+  ctx.translate(d.x, d.y + bob);
+  if (d.rot) {
+    ctx.translate(0, -20);
+    ctx.rotate(d.rot);
+    ctx.translate(0, 20);
   }
   // tail, body, cream face under a dark cap
   ctx.strokeStyle = '#3b2416';
@@ -1612,6 +1648,7 @@ function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: 
     ctx.stroke();
   }
   ctx.restore();
+  if (dazed) drawDazed(ctx, d.x, d.y - 56, t);
 }
 
 function drawMist(ctx: CanvasRenderingContext2D, pl: Platform, a: number, t: number) {
