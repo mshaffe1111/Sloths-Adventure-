@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:32 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -62,11 +62,10 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
 - REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): DONE (REPORT reference/qa-reports/REL-42/REPORT.md on release-0.10.13). Idle; archive after the merge.
-- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces on t-eng-46a. (b) GREEN with 8 plants (diveRow 21/0 on
-  03a06b2ba); (c) diveBots 540/540 PASS + CLEAN, control without the skills 124/270 (REPORTED). Found + fixed: the great dive could strand
-  him (she comes again after 2.5 s), her frame drawn 200 px off her body. ART SENT (932831b34, reference/art/hf46/cut: A wake tile + crown,
-  B lane tile, C tall fall, E four dive frames; D composed from falls.webp; F = w4-41#ledge-lip). Running: page bot on the toys, touched,
-  lock; then (d) the art, stills (the lead opens them), (e). Budget 8:55 PM, hard stop 10:55 PM.
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces. (d) ART WIRED, code head 81f809b7c (8 rows w4-46#*,
+  diveArt.ts, Sovereign stand-in gone; diveRow 22/0). Rough, named: her lane drawn at 70% (a hard pale band at full); the great dive's
+  spray still composed mist bits. Running: tests, plants, bots, touched (accept form told), lock, build, stills, page bot; then drawcheck,
+  (e). Budget 8:55 PM, hard stop 10:55 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): new code head 3c85b64b1: one Dot at every knot (vine/rope too), the snag
@@ -110,9 +109,12 @@ Briefs: reference/handoffs/briefs-1215/.
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
   DIRECT-43 merges it now.
-- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): NEW 7:24 PM, 4-8 Her Cliff's pieces (collared lookout, gust guard, winch-gate on
-  the horn clock, horn lookout + falling horn, floor notches, bots), PLAN FIRST (briefs-1215/eng-48a.txt), base 5008aae64 (4-4's horn
-  clock is on 3d07379e7: the plan says if it needs a merge). Plan due in 45 min.
+- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces. PLAN ACCEPTED (34f73fff9). GO 7:32 PM. RULED: (1) the collared
+  lookout is a gatekeeper at its stair-head (bumps back, no hurt; bristle, screech, shoo; fruit lets him slip by), never the Sovereign;
+  (2) first commit = base merge B (5008aae64 + 3d07379e7 for 4-4's horn clock), accept --base B; (3) the collar is ONE painted piece on a
+  per-frame neck anchor; new poses painted with it. Order P2 guard, P1 lookout, P4, P6 notches, P5 horn lookout, P3 winch-gate. (b1)
+  P2+P1 in 3 h; whole job 9 h, hard stop 11 h. ART (the lead): collar, bristle, dazed sit, horn lookout sit/blow/fumble, horn, gate
+  panel, notches I-V; the 4-9 spire seen from floor V.
 - ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): checkpoint (b) ACCEPTED as described (t-eng-card 676c0f9b2): one helper
   src/game/phonePointer.ts forces only pointer:coarse (4 hand overrides in tools/ replaced); phonePointer.test RED 3 on base, GREEN 5/5,
   2 plants red, a scan that fails on any new hand override; clipcheck's new 'real clear' step (its plant caught). (c) running: lock, touched,
