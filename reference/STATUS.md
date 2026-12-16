@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -118,9 +118,13 @@ Briefs: reference/handoffs/briefs-1215/.
   a per-frame neck anchor. Order P2 guard, P1 lookout, P4, P6 notches, P5 horn lookout, P3 winch-gate; P2 guard GREEN 4/4, plants next.
   (b1) P2+P1 in 3 h; whole job 9 h, hard stop 11 h. ART (the lead): collar, bristle, dazed sit, horn lookout sit/blow/fumble, horn, gate
   panel, notches I-V; the 4-9 spire seen from floor V.
-- ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (engine, xhigh): 4-9's turning spire and its pieces (doors to the far face, a miss lands
-  on the ring below, the glide ledge, the look down, her door). Brief 563437740 (briefs-1215/eng-49a.txt). PLAN FIRST (60 min), then a
-  first proof of the spire at 30 fps both shapes (2 h, hard stop 3 h) before the other pieces. Started 7:53 PM.
+- ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (engine, xhigh): 4-9's turning spire. PLAN ACCEPTED (c71df9da3, PLAN.md; base 5008aae64, no
+  merge; accept --base 5008aae64). RULED: the game stays flat, only the draw is round (projection; rings written once, laid side by side;
+  twin ids for moving parts); the vine band = the base's shimmy rope; the render hook + updateCamera branch on its branch, merged at
+  release; the door is taught (a story box before the first door); look-up = the idle 'look-around' clip for now. GO 8:07 PM on the FIRST
+  PROOF only (toy 4-96, 4x throttle both shapes: update+render p95 <= 12 ms, mean >= 29.5 fps, q0 throughout, p95 <= 1.25x 4-1,
+  drawcheck limits; the lead judges two stills: a round tower turning). 2 h (~10:15 PM), hard stop ~11:15 PM; it reports, then waits.
+  ART after the proof fixes R and ring height: the spire strip (2x, one seamless wrap), door mouths 160x250, her ledge, the crown.
 - ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): code head 2a9832329 (one helper src/game/phonePointer.ts; clipcheck's 'real
   clear' step). The lead's accept FAILED on form (no `# file` lines, no lock log naming 2a9832329): re-running touched + lock in accept
   form, logs pushed in progress (02a0c9f17), ends ~8:20 PM; then accept --base 6f4d441e9. Ships in the NEXT release (4-2 ships with the
