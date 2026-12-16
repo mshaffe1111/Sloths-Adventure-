@@ -1,0 +1,51 @@
+# ENG-48A page bot (pagebot48.mjs: the first-timer bot playing the REAL page, vite dev, fresh save; the toy opened by its fixture word) on 1bd2d83d7, clean worktree, 8:07 PM
+{"stage":"4-60","bot":"kid","setting":"normal","orient":"upright","wall":21,"end":"shrine","g":12.3,"x":1861,"exitX":1900,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-60 · The Broken Ledge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:00 SCORE 0 YOUR BEST 0 FOES 0 HITS"}
+  SAID 4.6s x1098: DotThat lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 5.1s x1122: Dot+1That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 11.3s x1658: Dot+2That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+{"stage":"4-60","bot":"middle","setting":"normal","orient":"sideways","wall":23,"end":"shrine","g":15.4,"x":1864,"exitX":1900,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-60 · The Broken Ledge Normal NEW MEDALS Not a scratch! TIME 0:15 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On"}
+  SAID 6.5s x1073: DotThat lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 7s x1133: Dot+1That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 13.4s x1629: Dot+2That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+{"stage":"4-60","bot":"child","setting":"easy","orient":"upright","wall":35,"end":"shrine","g":27.4,"x":1861,"exitX":1900,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-60 · The Broken Ledge Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:27 SCORE 0 YOUR BEST 0 FOES 0 HITS T"}
+  SAID 9.2s x1031: DotThat lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 9.7s x1133: Dot+1That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 10.7s x1113: Dot+2That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 24.7s x1689: Dot+3That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 25.8s x1689: Dot+2That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+{"stage":"4-60","bot":"expert","setting":"normal","orient":"sideways","wall":22,"end":"shrine","g":13.3,"x":1861,"exitX":1900,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-60 · The Broken Ledge Normal NEW MEDALS Not a scratch! TIME 0:00 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On"}
+  SAID 5.5s x1011: DotThat lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 6.5s x957: Dot+1That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 12.2s x1603: Dot+2That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+{"stage":"4-60","bot":"adult","setting":"easy","orient":"upright","wall":19,"end":"shrine","g":11.2,"x":1861,"exitX":1900,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"×3 Dot +1 That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look"}
+  SAID 4.1s x1053: DotThat lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 4.6s x1133: Dot+1That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+  SAID 10.7s x1797: Dot+2That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look
+{"stage":"4-61","bot":"kid","setting":"normal","orient":"sideways","wall":19,"end":"shrine","g":11.3,"x":2060,"exitX":2100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-61 · The Broken Ledge Normal NEW MEDALS Not a scratch! TIME 0:11 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On"}
+  SAID 2.6s x638: DotGusts blow on a beat. Watch the leaves.Tap here when you've read it. I'll wait!
+  SAID 5.2s x1241: DotIt won't let you pass.
+  SAID 5.7s x1218: Dot+1It won't let you pass.
+  SAID 7.7s x1409: Dot+2It won't let you pass.
+{"stage":"4-61","bot":"middle","setting":"normal","orient":"upright","wall":21,"end":"shrine","g":13.4,"x":2064,"exitX":2100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-61 · The Broken Ledge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:13 SCORE 0 YOUR BEST 0 FOES 0 HITS"}
+  SAID 3s x637: DotGusts blow on a beat. Watch the leaves.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1148: DotChimes! Wind's coming.Skip tips
+  SAID 6.6s x1175: DotIt won't let you pass.
+  SAID 7.1s x1183: Dot+1It won't let you pass.
+  SAID 8.7s x1500: Dot+2It won't let you pass.
+{"stage":"4-61","bot":"child","setting":"easy","orient":"sideways","wall":26,"end":"shrine","g":18.6,"x":2061,"exitX":2100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-61 · The Broken Ledge Easy NEW MEDALS Not a scratch! TIME 0:18 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On M"}
+  SAID 2.7s x392: DotGusts blow on a beat. Watch the leaves.Tap here when you've read it. I'll wait!
+  SAID 5.8s x873: DotChimes! Wind's coming.Skip tips
+  SAID 12.5s x1332: DotIt won't let you pass.
+  SAID 13s x1359: Dot+1It won't let you pass.
+{"stage":"4-61","bot":"expert","setting":"normal","orient":"upright","wall":20,"end":"shrine","g":12.3,"x":2066,"exitX":2100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-61 · The Broken Ledge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:12 SCORE 0 YOUR BEST 0 FOES 0 HITS"}
+  SAID 2.5s x514: DotGusts blow on a beat. Watch the leaves.Tap here when you've read it. I'll wait!
+  SAID 5.7s x1056: DotChimes! Wind's coming.Skip tips
+  SAID 6.7s x1173: DotIt won't let you pass.
+  SAID 7.2s x1247: Dot+1It won't let you pass.
+  SAID 8.2s x1365: Dot+2It won't let you pass.
+{"stage":"4-61","bot":"adult","setting":"easy","orient":"sideways","wall":19,"end":"shrine","g":11.3,"x":2060,"exitX":2100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-61 · The Broken Ledge Easy NEW MEDALS Not a scratch! TIME 0:11 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On M"}
+  SAID 2.5s x611: DotGusts blow on a beat. Watch the leaves.Tap here when you've read it. I'll wait!
+  SAID 5.1s x1242: DotIt won't let you pass.
+  SAID 5.6s x1220: Dot+1It won't let you pass.
+  SAID 7.7s x1409: Dot+2It won't let you pass.
+EXIT done
