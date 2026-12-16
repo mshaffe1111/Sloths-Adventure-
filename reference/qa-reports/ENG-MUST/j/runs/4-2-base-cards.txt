@@ -1,0 +1,8 @@
+once     2.8s x601 | The leaf is bigger than he is. He steps off anyway.
+once     5.9s x1435 | Flick up, keep your thumb on the glass.
+once     16.6s x3414 | Flick up to hop up or over.
+once     44.7s x8998 | Chimes swinging at you? That's a headwind.
+COMEBACK 82.5s x11517 / 87.6s x12794 | Something shiny out there... too far, for now.
+once     84.5s x12049 | Flick up into the trunk to grab it.
+once     119.4s x19549 | A flag! Fall, and you start again here.
+once     211.9s x31973 | Reach the shrine to finish the stage.

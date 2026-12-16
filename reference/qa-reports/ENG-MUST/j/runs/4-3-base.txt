@@ -1,0 +1,22 @@
+# 4-3 on 364e82bb3 (the lead's pagebot.mjs, adult normal upright, fresh save)
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":158,"end":"shrine","g":145.1,"x":20668,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[38,38],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 5,950 BEST New! PETALS 32/33"}
+  SAID 3s x825: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x964: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 19.4s x3840: DotSlide your thumb down to climb down.
+  SAID 53s x7233: DotA flag! Fall, and you start again here.
+  SAID 54.1s x7518: Dot+1A flag! Fall, and you start again here.
+  SAID 55.6s x7942: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 74.5s x10979: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo
+  SAID 100.8s x14684: Dot+1Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbl
+  SAID 104.8s x15435: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo
+  SAID 140s x20505: Dot+1Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbl
+EXIT 0

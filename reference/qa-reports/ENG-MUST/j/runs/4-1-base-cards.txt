@@ -1,0 +1,5 @@
+once     2.8s x640 | Slide your thumb up to climb.
+once     12.1s x2224 | Slide your thumb down to climb down.
+once     50.5s x2797 | A flag! Fall, and you start again here.
+once     81.8s x2141 | Flick up by the post to grab on.
+once     125.3s x1885 | Flick up to hop up or over.

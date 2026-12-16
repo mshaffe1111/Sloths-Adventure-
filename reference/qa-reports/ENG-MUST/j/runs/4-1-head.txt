@@ -1,0 +1,18 @@
+# 4-1 on 5e2e23ba5 (the lead's pagebot.mjs, adult normal upright, fresh save)
+{"stage":"4-1","bot":"adult","setting":"normal","orient":"upright","wall":159,"end":"stranded","g":150.3,"x":1617,"exitX":2212,"lost":[],"hits":4,"rescues":9,"rescueWhy":[{"t":14.2,"x":2163,"y":7451,"stuck":"{\"x\":2133,\"y\":6565,\"t\":14.2,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":22.9,"x":1684,"y":7451,"stuck":"{\"x\":2441,\"y\":5866,\"t\":22.9,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":44.6,"x":1954,"y":5432,"stuck":"{\"x\":1974,\"y\":5432,\"t\":24.6,\"dur\":20,\"what\":\"the puzzle \\\"knot-pulley\\\", in a dip 285 px deep, the way on is 119 px up\",\"step\":null,\"dip\":285,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":68.1,"x":2785,"y":4887,"stuck":"{\"x\":2799,\"y\":4887,\"t\":48.1,\"dur\":20,\"what\":\"the puzzle \\\"knot-pulley\\\", in a dip 56 px deep, the way on is 129 px up\",\"step\":null,\"dip\":56,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":77.9,"x":1519,"y":3347,"stuck":"{\"x\":1519,\"y\":3351,\"t\":69.4,\"dur\":8.6,\"what\":\"a still spot (frond), a drop of 150 px ahead, the way on is 139 px up\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":86.1,"x":2951,"y":7451,"stuck":"{\"x\":2470,\"y\":2905,\"t\":86.1,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":108.5,"x":2086,"y":7451,"stuck":"{\"x\":937,\"y\":2240,\"t\":108.5,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":118.4,"x":460,"y":781,"stuck":"{\"x\":726,\"y\":581,\"t\":118.4,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":149.8,"x":1617,"y":400,"stuck":"{\"x\":1617,\"y\":400,\"t\":129.8,\"dur\":20,\"what\":\"a still spot (frond)\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0}],"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[66,66],"endText":"×3"}
+  SAID 2.6s x640: DotSlide your thumb up to climb.Skip tips
+  SAID 11.9s x2233: DotSlide your thumb down to climb down.Tap here when you've read it. I'll wait!
+  SAID 49.9s x2785: DotThat basket looks empty.
+  SAID 50.9s x2799: Dot+1That basket looks empty.
+  SAID 59.7s x2785: DotThat basket looks empty.
+  SAID 62.2s x2796: Dot+1That basket looks empty.
+  SAID 69.3s x1519: DotFlick up to hop up or over.
+  SAID 70.3s x1519: Dot+1Flick up to hop up or over.
+  SAID 71.4s x1519: DotFlick up to hop up or over.
+  SAID 105.8s x1858: DotA flag! Fall, and you start again here.
+  SAID 110.9s x576: DotFlick up by the post to grab on.
+  SAID 111.4s x715: Dot+1Flick up by the post to grab on.
+  SAID 113.4s x577: DotSlide your thumb to creep along.
+  SAID 114.9s x540: Dot+1Slide your thumb to creep along.
+  SAID 120.1s x1308: DotA flag! Fall, and you start again here.
+EXIT 0

@@ -1,0 +1,7 @@
+once     3s x825 | A curled fern! Ferns open for a sloth who waits.
+once     6.1s x1034 | Flick up to hop up or over.
+once     19.4s x3840 | Slide your thumb down to climb down.
+once     53s x7233 | A flag! Fall, and you start again here.
+once     55.6s x7942 | Thick mist! Maybe it settles for sloths who wait.
+COMEBACK 74.5s x10979 / 104.8s x15435 | Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a
+COMEBACK 100.8s x14684 / 140s x20505 | Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a

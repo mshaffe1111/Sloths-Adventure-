@@ -1,0 +1,10 @@
+once     3s x724 | A curled fern! Ferns open for a sloth who waits.
+once     6.1s x1034 | Flick up to hop up or over.
+once     19.7s x3840 | Slide your thumb down to climb down.
+once     53.5s x7252 | A flag! Fall, and you start again here.
+once     54.5s x7537 | Thick mist! Maybe it settles for sloths who wait.
+once     75s x11006 | Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a
+once     101.1s x14665 | Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a
+once     104.1s x15131 | Shaky branches drop. Don't stop on them!
+once     140.4s x20505 | Reach the shrine to finish the stage.
+once     140.9s x20632 | A Heartbloom! And it's sitting right on the shrine door.

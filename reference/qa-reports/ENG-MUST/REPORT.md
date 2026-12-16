@@ -133,6 +133,29 @@ TESTS REWRITTEN TO (B), the lead's ruling, not a loosened check. Each pinned the
   its 3x, and the plain information is still next.
 - Every 3x test with nothing waiting is unchanged (dotTapClear.test.ts 13/13 untouched).
 
+### The lines trace, 4-1 / 4-2 / 4-3, base vs head (j/; the lead's pagebot.mjs + trace tools from main, DIRECT-36/trace)
+Setup: adult, Normal, upright, fresh save. 4-1 and 4-2: base 5008aae64 vs head 5e2e23ba5. 4-3: DIRECT-43 364e82bb3 vs head with
+t-direct-43 merged (569d138d5).
+My copy of pagebot.mjs (j/pagebot-engmust-copy.mjs) changes only what the run could not start without:
+- every world's opening story marked seen (it marked World 3 only, so 4-1 sat on World 4's comic);
+- a `process` shim (firsttimer.ts:8503 reads process.env and threw "process is not defined", as in DIRECT-43's own page log);
+- a page warm-up first (j/warm.mjs), because a fresh tree's dev server served "504 Outdated Optimize Dep".
+j/comeback.py lists each card in order and marks a text shown again after another card came between.
+It mis-marks a "+N" form of a long card as a second card, so the raw SAID lines in j/runs/*.txt are the record.
+
+Story lines that now come back: NONE on any of the three.
+- 4-1: the bot is stranded on both (base 10 rescues, x 1,472; head 9, x 1,617). No story line on either. Head shows the flag lesson
+  twice (105.8 s x1858, 120.1 s x1308). It is not a story line, on a path base never took; it looks like the first-time lesson's
+  existing "again" rule.
+- 4-2: both reach the shrine. The wayside story "The leaf is bigger than he is..." is said once on both. "Something shiny out
+  there..." comes back on BOTH (base 82.5 s x11517 / 87.6 s x12794; head 93 s x11443 / 98.6 s x12932): not new.
+- 4-3: both reach the shrine, 0 rescues.
+  - Base: the note is up from 74.5 s (x10,979) to past 140 s (x20,505), with +1 behind it. The great bud's line is never shown.
+  - Head: the note is up at 75 s (x11,006) and gives way at 104.1 s (x15,131). That is its 27.5 s read plus Tips' 30 s gap,
+    which is (B). The waiting "Shaky branches drop. Don't stop on them!" comes then.
+  - Head: at 140.9 s, x 20,632 (in the bud's box), "A Heartbloom! And it's sitting right on the shrine door." is on the card
+    with +1 (2).
+
 ### Checks on a048bf202
 | Item | Counts line | Log |
 |---|---|---|

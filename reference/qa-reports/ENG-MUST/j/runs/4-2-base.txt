@@ -1,0 +1,24 @@
+# 4-2 on 5008aae64 (the lead's pagebot.mjs, adult normal upright, fresh save)
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":223,"end":"shrine","g":212.9,"x":32194,"exitX":32232.328459745273,"lost":[],"hits":0,"rescues":3,"rescueWhy":[{"t":82,"x":11085,"y":580,"stuck":"{\"x\":11090,\"y\":580,\"t\":62,\"dur\":20,\"what\":\"the way on is 130 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":139.4,"x":19355,"y":580,"stuck":"{\"x\":19382,\"y\":580,\"t\":119.4,\"dur\":20,\"what\":\"the way on is 110 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":190.6,"x":26886,"y":580,"stuck":"{\"x\":26913,\"y\":580,\"t\":170.6,\"dur\":20,\"what\":\"the way on is 110 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":2,"pageErrors":0,"consoleErrors":0,"err":"","plats":[275,275],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:33 SCORE 8,850 BEST New! PETALS 47/110 F"}
+  SAID 2.8s x601: The leaf is bigger than he is. He steps off anyway.
+  SAID 4.3s x1010: +1The leaf is bigger than he is. He steps off anyway.
+  SAID 5.9s x1435: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 6.4s x1461: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 7.4s x1573: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 7.9s x1684: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 10.9s x2235: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 16.6s x3414: DotFlick up to hop up or over.
+  SAID 17.7s x3700: Dot+2Flick up to hop up or over.
+  SAID 21.2s x4104: Dot+1Flick up to hop up or over.
+  SAID 22.8s x4516: DotFlick up to hop up or over.
+  SAID 44.7s x8998: DotChimes swinging at you? That's a headwind.Tap here when you've read it. I'll wait!
+  SAID 82.5s x11517: DotSomething shiny out there... too far, for now.
+  SAID 83s x11655: Dot+1Something shiny out there... too far, for now.
+  SAID 84.5s x12049: DotFlick up into the trunk to grab it.
+  SAID 85s x12188: Dot+1Flick up into the trunk to grab it.
+  SAID 87.6s x12794: DotSomething shiny out there... too far, for now.
+  SAID 102.5s x15952: Dot+1Something shiny out there... too far, for now.
+  SAID 119.4s x19549: DotA flag! Fall, and you start again here.
+  SAID 154.8s x23377: FIND CARD closed
+  SAID 211.9s x31973: DotReach the shrine to finish the stage.
+EXIT 0

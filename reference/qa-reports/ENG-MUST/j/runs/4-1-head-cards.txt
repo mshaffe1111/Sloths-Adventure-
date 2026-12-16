@@ -1,0 +1,7 @@
+once     2.6s x640 | Slide your thumb up to climb.
+once     11.9s x2233 | Slide your thumb down to climb down.
+once     49.9s x2785 | That basket looks empty.
+once     69.3s x1519 | Flick up to hop up or over.
+COMEBACK 105.8s x1858 / 120.1s x1308 | A flag! Fall, and you start again here.
+once     110.9s x576 | Flick up by the post to grab on.
+once     113.4s x577 | Slide your thumb to creep along.
