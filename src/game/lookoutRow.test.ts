@@ -133,7 +133,7 @@ test('he knocks the fruit down from outside its watch: it goes to eat, sees noth
   });
 });
 
-test('the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair', () => {
+test('the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, fruit that keeps it on its stair, or a meal out of view of its stair', () => {
   const cfg = threadFixtureLevel(LOOKOUT_TOY);
   const lay = (edit: (L: DirectLayout) => void) => () => {
     const L = lookoutToyLayout('normal');
@@ -144,4 +144,5 @@ test('the lay refuses a gatekeeper with no stair at its feet, no fruit in its re
   assert.throws(lay((L) => { (L.beats[0].monkeys![0] as { stair: number }).stair = T.climb + 300; }), /lookout.*no climb/);
   assert.throws(lay((L) => { L.beats[0].fruit![0].x = T.monkey - CAP.lure - 40; }), /lookout.*no fruit/);
   assert.throws(lay((L) => { L.beats[0].fruit![0].x = T.climb - 30; }), /lookout.*eats on its stair/);
+  assert.throws(lay((L) => { L.beats[0].fruit![0].x = T.climb - 200; }), /lookout.*out of an upright phone's view/);
 });

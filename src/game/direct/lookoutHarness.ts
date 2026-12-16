@@ -12,7 +12,7 @@ import type { DirectLayout, Setting } from './lay.ts';
 
 export const LOOKOUT_TOY = '4-60';
 export const LOOKOUT_ROW = {
-  floor: 700, width: 2400, spawn: 160, tree: 920, monkey: 1160, watch: [960, 1200] as const, climb: 1200, ledge: 420, ledge0: 1230,
+  floor: 700, width: 2400, spawn: 160, tree: 1040, monkey: 1160, watch: [1060, 1200] as const, climb: 1200, ledge: 420, ledge0: 1230,
   exit: 1900,
 } as const;
 

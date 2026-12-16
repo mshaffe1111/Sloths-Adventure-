@@ -12,7 +12,7 @@ import type { DirectLayout, Setting } from './lay.ts';
 export const TWO_TOY = '4-63';
 export const TWO_ROW = {
   floor: 700, width: 2600, spawn: 160, chime: 760, lane0: 720, lane1: 1080, period: 9, guard: 900, beat: [820, 1000] as const,
-  tree: 1180, monkey: 1420, watch: [1240, 1450] as const, climb: 1450, ledge: 420, ledge0: 1480, exit: 2200,
+  tree: 1300, monkey: 1420, watch: [1340, 1450] as const, climb: 1450, ledge: 420, ledge0: 1480, exit: 2200,
 } as const;
 
 export function twoToyLayout(setting: Setting): DirectLayout {

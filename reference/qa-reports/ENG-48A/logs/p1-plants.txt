@@ -63,3 +63,7 @@ ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees not
 not ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
 # pass 4
 # fail 1
+## PLANT H: no view check (the lead's ruling 2a: the eat spot within 180 px of its stair), 8:57 PM
+not ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, fruit that keeps it on its stair, or a meal out of view of its stair
+# pass 4
+# fail 1

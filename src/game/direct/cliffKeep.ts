@@ -35,9 +35,9 @@ const SAMPLE = 10;
 /** a fruit hangs this high over its floor (px): in reach of his punch from the floor (engine.ts: 40 px ahead, 40 up; w4Play's 70 px reach) */
 export const FRUIT_HANG = 80;
 /** KEEP: a gatekeeper sits within `foot` px of its stair's climb; its fruit lands at least `clear` px from the stair (eating there frees
- *  it); his punch lands `punch` px ahead of him; and the walk from its fruit to its stair, at `walk` px/s (under his run), with `margin` s
+ *  it) and at most `view` px from it (an upright phone at the stair still sees it eating: the lead's ruling, 12-15); his punch lands `punch` px ahead of him; and the walk from its fruit to its stair, at `walk` px/s (under his run), with `margin` s
  *  to grab the climb, fits inside its meal (CAP.eat) */
-export const KEEP = { foot: 60, clear: 80, punch: 40, walk: 200, margin: 1.5 } as const;
+export const KEEP = { foot: 60, clear: 80, view: 180, punch: 40, walk: 200, margin: 1.5 } as const;
 
 const onFloor = (platforms: ReadonlyArray<{ x: number; y: number; width: number }>, x: number, y: number) =>
   platforms.some((p) => x >= p.x && x <= p.x + p.width && Math.abs(p.y - y) < 1);
@@ -77,6 +77,7 @@ export function lookoutFaults(
   for (const f of near) {
     const t = `${at}: its fruit at x ${f.x}`;
     if (Math.abs(f.x - r.stair) < KEEP.clear) out.push(`${t}: it eats on its stair (the fruit lands within ${KEEP.clear} px of the climb)`);
+    if (Math.abs(f.x - r.stair) > KEEP.view) out.push(`${t}: it eats ${Math.round(Math.abs(f.x - r.stair))} px from its stair, over ${KEEP.view}: out of an upright phone's view while he slips past`);
     if (!onFloor(platforms, f.x, f.floor)) out.push(`${t}: on no floor at y ${f.floor}`);
     const from = [f.x - KEEP.punch, f.x + KEEP.punch].filter((x) => (x < r.x0 || x > r.x1) && onFloor(platforms, x, f.floor));
     if (!from.length) out.push(`${t}: can only be knocked down in its sight (from x ${f.x - KEEP.punch} or ${f.x + KEEP.punch}, its watch ${r.x0}..${r.x1})`);
