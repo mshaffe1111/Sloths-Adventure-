@@ -24,7 +24,7 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const SHOTS = {
   '4-90': [
     { name: 'tell', x: 1700, row: 0, phase: 'tell', u: 0.7 },
-    { name: 'dive', x: 1700, row: 0, phase: 'dive', u: 0.55 },
+    { name: 'dive', x: 1700, row: 0, phase: 'dive', u: 0.3 },
     { name: 'underlip', x: 2110, row: 0, phase: 'dive', u: 0.8 },
   ],
   '4-91': [

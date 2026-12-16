@@ -48,7 +48,51 @@ export function warmDiveArt(): void {
   }
 }
 
-/** a picture once it has loaded, else null */
-export function divePic(k: DivePic): HTMLImageElement | null {
-  return pics[k] ?? null;
+/**
+ * how much of each picture's edges fades to nothing (shares of its width at each side, of its height at its top and its foot), baked once
+ * when it loads (a small code touch on the painting, STAGE-RULES §4): the lane's long edges (its ends must still tile along her line),
+ * and the tall fall's four sides (an opaque picture: pasted as is, it showed a hard rectangle over the stage's backdrop)
+ */
+export const DIVE_FADE: Partial<Record<DivePic, { x: number; top: number; foot: number }>> = {
+  laneTile: { x: 0.22, top: 0, foot: 0 },
+  tallfall: { x: 0.14, top: 0.12, foot: 0.16 },
+};
+
+const baked: Partial<Record<DivePic, HTMLCanvasElement>> = {};
+
+/** the picture with its edges faded (DIVE_FADE), made once; the picture itself where no canvas can be made */
+function fadedOf(k: DivePic, img: HTMLImageElement): HTMLImageElement | HTMLCanvasElement {
+  const f = DIVE_FADE[k];
+  if (!f || typeof document === 'undefined') return img;
+  if (baked[k]) return baked[k]!;
+  const c = document.createElement('canvas');
+  c.width = img.width;
+  c.height = img.height;
+  const g = c.getContext('2d');
+  if (!g) return img;
+  g.drawImage(img, 0, 0);
+  g.globalCompositeOperation = 'destination-in';
+  const across = g.createLinearGradient(0, 0, c.width, 0);
+  across.addColorStop(0, 'rgba(0,0,0,0)');
+  across.addColorStop(f.x, 'rgba(0,0,0,1)');
+  across.addColorStop(1 - f.x, 'rgba(0,0,0,1)');
+  across.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = across;
+  g.fillRect(0, 0, c.width, c.height);
+  if (f.top || f.foot) {
+    const down = g.createLinearGradient(0, 0, 0, c.height);
+    down.addColorStop(0, f.top ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,1)');
+    down.addColorStop(Math.max(f.top, 0.0001), 'rgba(0,0,0,1)');
+    down.addColorStop(Math.min(1 - f.foot, 0.9999), 'rgba(0,0,0,1)');
+    down.addColorStop(1, f.foot ? 'rgba(0,0,0,0)' : 'rgba(0,0,0,1)');
+    g.fillStyle = down;
+    g.fillRect(0, 0, c.width, c.height);
+  }
+  return (baked[k] = c);
+}
+
+/** a picture once it has loaded (its edges faded where DIVE_FADE says), else null */
+export function divePic(k: DivePic): HTMLImageElement | HTMLCanvasElement | null {
+  const img = pics[k];
+  return img ? fadedOf(k, img) : null;
 }

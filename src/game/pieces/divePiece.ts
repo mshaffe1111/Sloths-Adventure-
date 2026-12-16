@@ -148,10 +148,18 @@ function drawLane(ctx: CanvasRenderingContext2D, d: DiveRow, a: number) {
   ctx.globalAlpha *= Math.min(1, a) * LANE_ALPHA;
   ctx.translate(d.from.x, d.from.y);
   ctx.rotate(Math.atan2(dy, dx) - Math.PI / 2);
-  // (tile k from k x its length down the line; the last one cropped at her line's foot)
-  for (let y = 0; y < len; y += th) {
-    const h = Math.min(th, len - y), sh = (h / th) * pic.height;
-    ctx.drawImage(pic, 0, 0, pic.width, sh, -d.width / 2, y, d.width, h);
+  // (tile k from k x its length down the line, cut in slices of LANE_SLICE so its two ends fade in and out (LANE_ENDS) and never end
+  //  on a hard cut; the middle drawn as whole pieces)
+  const base = ctx.globalAlpha, fade = Math.min(LANE_ENDS, len / 3);
+  for (let y = 0; y < len; ) {
+    const inEnd = y < fade || y >= len - fade;
+    const tileEnd = (Math.floor(y / th) + 1) * th;
+    const next = Math.min(len, tileEnd, inEnd ? y + LANE_SLICE : Math.max(y + LANE_SLICE, len - fade));
+    const h = next - y, sy = ((y % th) / th) * pic.height, sh = (h / th) * pic.height;
+    const mid = y + h / 2;
+    ctx.globalAlpha = base * Math.min(1, mid / fade, (len - mid) / fade);
+    ctx.drawImage(pic, 0, sy, pic.width, sh, -d.width / 2, y, d.width, h);
+    y = next;
   }
   ctx.restore();
 }
@@ -184,8 +192,8 @@ function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: numbe
   }
 }
 
-/** her lane's strength at its strongest */
-const LANE_ALPHA = 0.7;
+/** her lane's strength at its strongest, how far its two ends fade (world px along her line), and the slices they fade in */
+const LANE_ALPHA = 0.7, LANE_ENDS = 120, LANE_SLICE = 24;
 
 /** how fast the wake's painting rises (world px/s): a little slower than the lift's top speed (GLIDE.liftMax), so he rises past it */
 const WAKE_RISE = 180;
