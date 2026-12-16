@@ -88,8 +88,16 @@ stills-final/ (4-60 respaced, with the approved short line).
   shadow and fall), not at fixed drop points. Conditions met: its shadow shows 1.4 s, World 4's other falling rocks' warning (Easy 1.6x;
   hornLookRow test 1 holds it), and the lay refuses a stretch with no veil (hornFaults; plant F RED).
 - **The amber edge and the cull fix**: accepted.
-- **The half-cut eating monkey (upright)**: it is one he has ALREADY PASSED. He knocks the fruit down from the near side, it runs back to the
-  tree to eat, and he walks past it to the stair; at the stair it is behind him, and the camera leads ahead of him. Left as is.
+- **The half-cut eating monkey (upright)**: one he had already passed (accepted). Then, per the lead's LOOK ruling, both monkey moments are
+  framed whole anyway (below).
+
+## A monkey at its moment, framed whole (the lead's LOOK ruling, 9:19 PM; 671f4819d)
+w4Play.ts `look` (the camera's existing look hook, as the knot view and the mist use) frames the gatekeeper eating while he slips past it on
+its floor, and the horn lookout fumbling its horn: `frameMoment` puts both whole in the view when they fit, the monkey first when they do
+not (engine.ts passes the view's width). The engine keeps him in the view (keepHeroX), and an upright view is 440 world px: so a horn
+lookout's fumble spot must be within 400 px of it to frame both (cliffKeep.ts KEEP.upright, hornFaults); the toy's fumble x (its data)
+moved from 1960 to 2150 to meet it. momentCamera.test.ts on the real camera (RealPlay's cosmetic stub taken off), upright and sideways: 3/3,
+RED on B, plants A (no framing), B2 (the plain midpoint), C (no distance check) RED (logs/moment-camera.txt). Stills: stills-moment/.
 
 ## Found and fixed (engine)
 - **The lessons were filtered out on Normal** (accepted by the lead): a gatekeeper's, a guard's and the horn lookout's lessons go through the
