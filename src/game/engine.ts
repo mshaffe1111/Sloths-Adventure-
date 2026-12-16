@@ -548,6 +548,17 @@ export interface LostLine { key: string; at?: { x: number; y: number } }
  *  over her). She is a DOM sprite over the canvas, so the words cannot be drawn above her: they go clear of her */
 export const DOT_WORDS_CLEAR = { w: 34, h: 30 } as const;
 
+/** an amber glow up one edge of the screen (screen space): the eagle's warning, a lookout watching from off the screen; `k` its strength */
+export function drawAmberEdge(ctx: CanvasRenderingContext2D, fromLeft: boolean, k: number, vw: number, vh: number): void {
+  const width = vw * 0.22;
+  const g = ctx.createLinearGradient(fromLeft ? 0 : vw, 0, fromLeft ? width : vw - width, 0);
+  g.addColorStop(0, `rgba(245, 158, 11, ${0.8 * k})`);
+  g.addColorStop(0.35, `rgba(251, 191, 36, ${0.35 * k})`);
+  g.addColorStop(1, 'rgba(251, 191, 36, 0)');
+  ctx.fillStyle = g;
+  ctx.fillRect(fromLeft ? 0 : vw - width, 0, width, vh);
+}
+
 export class GameEngine {
   private canvas: HTMLCanvasElement;
   private ctx: CanvasRenderingContext2D;
@@ -9223,6 +9234,9 @@ export class GameEngine {
     // (the stage's runtime pieces in screen px, with the chase and watch edges: layer 'screen')
     if (this.pieces.length) drawPieces(this.pieces, ctx, 'screen', this.pieceHost);
     if (this.proto?.watch && !this.follow) this.drawWatchEdge(ctx, this.camera.viewportWidth, this.camera.viewportHeight);
+    // (a horn lookout watching his floor from off the screen: the edge it watches from glows, and pulses while it bristles; w4Play.ts)
+    const lookEdge = this.w4?.lookEdge(this.player.x, this.camera.x, this.camera.viewportWidth, this.gameTime);
+    if (lookEdge) drawAmberEdge(ctx, lookEdge.fromLeft, lookEdge.k, this.camera.viewportWidth, this.camera.viewportHeight);
 
     // 3. Render Foreground Foliage (Framing screen edges)
     const bloom = !!rig && this.quality === 0 && polishTier() === 0;
@@ -10184,15 +10198,7 @@ export class GameEngine {
     const w = this.watch;
     if (w.phase !== 'warn') return;
     const u = Math.min(1, w.t / w.dur);
-    const k = (0.35 + 0.65 * u) * (0.6 + 0.4 * Math.sin(this.gameTime * 11));
-    const width = vw * 0.22;
-    const fromLeft = w.dir === 1;
-    const g = ctx.createLinearGradient(fromLeft ? 0 : vw, 0, fromLeft ? width : vw - width, 0);
-    g.addColorStop(0, `rgba(245, 158, 11, ${0.8 * k})`);
-    g.addColorStop(0.35, `rgba(251, 191, 36, ${0.35 * k})`);
-    g.addColorStop(1, 'rgba(251, 191, 36, 0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(fromLeft ? 0 : vw - width, 0, width, vh);
+    drawAmberEdge(ctx, w.dir === 1, (0.35 + 0.65 * u) * (0.6 + 0.4 * Math.sin(this.gameTime * 11)), vw, vh);
   }
 
   /** does a watcher at (x, y) hear the puzzle kit's noise now (noise.ts) */

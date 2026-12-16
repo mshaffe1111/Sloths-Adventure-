@@ -159,3 +159,29 @@ test('the lay refuses a horn lookout\'s stretch with no veil, a walk between cov
   assert.throws(lay((L) => { L.beats[0].floors!.push({ x0: 1100, x1: 1200, y: T.floor - 300, thin: 30 }); }), /shelf/);
   assert.throws(lay((L) => { L.beats[0].veils![0].width = 60; }), /wide/);
 });
+
+test('watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen, or once it has fumbled', () => {
+  play('normal', (sim) => {
+    const { m, s: st, w4 } = hornOf(sim);
+    const view = 800;
+    // (he on its stretch, hidden in a veil, the view round him: the lookout far to the right, off the screen)
+    sim.stand(T.veils[0] + T.veilW / 2, T.floor);
+    const edge = () => w4.lookEdge(sim.p.x, sim.p.x - view / 2, view, sim.t);
+    until(sim, false, 1);
+    assert.equal(edge(), null, 'a glow while it looks away');
+    until(sim, true, 2.5);
+    const watch = edge();
+    assert.ok(watch && !watch.fromLeft && watch.k > 0.2 && watch.k < 0.4, `watching: ${JSON.stringify(watch)}`);
+    // (out into the open: it bristles)
+    sim.stand(1180, T.floor);
+    for (let f = 0; f < 30 && st().mode !== 'stare'; f++) sim.frame();
+    let most = 0;
+    for (let f = 0; f < 12 && st().mode === 'stare'; f++) { sim.frame(); most = Math.max(most, edge()?.k ?? 0); }
+    assert.ok(most > 0.6, `bristling: the glow pulses (${most.toFixed(2)})`);
+    assert.equal(w4.lookEdge(sim.p.x, m.x - 100, view, sim.t), null, 'a glow while it is on the screen');
+    sim.stand(T.fumble, T.top);
+    sim.frame();
+    sim.stand(1180, T.floor);
+    assert.equal(edge(), null, 'a glow after the fumble');
+  });
+});

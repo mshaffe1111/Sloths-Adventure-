@@ -93,3 +93,14 @@ ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between cov
 not ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
 # pass 6
 # fail 1
+## PLANT G: no edge glow for an off-screen lookout, 8:41 PM
+not ok 8 - watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen, or once it has fumbled
+# pass 7
+# fail 1
+## PLANT G again (the test fixed: the faint glow is from a veil)
+not ok 8 - watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen, or once it has fumbled
+# pass 7
+# fail 1
+## GREEN after
+# pass 8
+# fail 0

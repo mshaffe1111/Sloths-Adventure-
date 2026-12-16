@@ -630,6 +630,23 @@ export class W4Play {
   }
 
   /**
+   * A horn lookout watching the floor he is on from off the screen (camX..camX + viewW, world px): which edge it watches from, and how
+   * strong that edge's glow is: faint while it watches, pulsing while it bristles or blows, nothing while it is turned away or has fumbled
+   * its horn, or when it is on the screen (then he sees it). The engine draws it (engine.ts drawAmberEdge).
+   */
+  lookEdge(px: number, camX: number, viewW: number, t: number): { fromLeft: boolean; k: number } | null {
+    const ms = this.w4.monkeys ?? [];
+    for (let i = 0; i < ms.length; i++) {
+      const m = ms[i], s = this.monkeys[i];
+      if (!m.horn || s.fumbled || px < (m.x0 ?? 0) - 150 || px > (m.x1 ?? 0)) continue;
+      if (s.x >= camX && s.x <= camX + viewW) continue;
+      const k = s.mode === 'stare' || s.mode === 'screech' ? 0.6 + 0.4 * Math.sin(t * 11) : looking(m, t) ? 0.28 : 0;
+      if (k > 0) return { fromLeft: s.x < camX, k };
+    }
+    return null;
+  }
+
+  /**
    * under the ground (before the stage's platforms are painted): the pool basins that stand on a terrace (4-3). He walks along the
    * terrace in front of a basin, so its foot sits behind the terrace's top edge and it reads as standing back against the cliff, not
    * as something he is walking through.
