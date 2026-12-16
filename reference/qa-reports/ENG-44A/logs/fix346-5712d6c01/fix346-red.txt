@@ -1,0 +1,16 @@
+# RED: 5712d6c01's lineArt.test.ts and stormRow.test.ts on 45394bc13 (the code before the lead's 3:46 PM fixes), Tue Dec 15 15:48:04 EST 2026
+ok 1 - every painting is an inventory row, its file in the build, sized against Pokey as it is drawn
+ok 2 - a soldiers' line lays its own painted rope and posts, a broken end its frayed end: no stand-in
+ok 3 - the hanging line, the hung deck and the storm draw their paintings; the engine draws no liana or platform look for them
+ok 4 - in the real engine a hanging line is in neither of the engine's liana lists (its piece draws it)
+ok 5 - on every toy a post's painted mist foot sinks into the mist band: the band's top is no lower than the post foot + 4 px over it
+not ok 6 - a post standing on ground shows no painted mist puff above the grass line; a post over the white keeps its foot
+  error: |-
+# pass 5
+# fail 1
+## stormRow.test.ts
+# SyntaxError: The requested module './w4Play.ts' does not provide an export named 'CHIME_ARM'
+not ok 1 - src/game/stormRow.test.ts
+# pass 0
+# fail 1
+EXIT

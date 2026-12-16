@@ -1,0 +1,5 @@
+# P4 and P5 RED on the base ae51d398c: hungRow.test.ts, brokenRow.test.ts and linesHarness.ts copied from 6b3f5c41c onto the base (no hung platform, no broken line, no lineReach: the files cannot load)
+not ok 1 - src/game/brokenRow.test.ts
+not ok 2 - src/game/hungRow.test.ts
+# pass 0
+# fail 2

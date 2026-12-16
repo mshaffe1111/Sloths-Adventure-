@@ -384,8 +384,8 @@ export interface Platform {
   /** a floor that lifts whoever stands on it out of the ground it rests flush on (a bud's pad, patience.ts): of two floors level under his
    *  feet it is the one he stands on, as a moving one is (lift.ts pickFloor), so it never rises without him */
   rises?: true;
-  /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts) */
-  art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'bud';
+  /** drawn by a painted piece instead of the platform look: the lift's basket, a step of the carved steps, a porch deck (riverArt.ts), World 4's fern bridge, a bud's pad (patience.ts), a pushed boulder and a pool's floating log (w4Play.ts), 4-4's soldiers' deck (`deck`, lineArt.ts), and World 4's little mossy rocks to hop (`rock`, protoArt drawRockArt), the mailbox post at a porch's dead end in 2-6 (`post`, a knot: `lip`), and 6-8's ledges in World 6's pieces (`stilt`, w6StiltArt.ts) */
+  art?: 'lift' | 'steps' | 'porch' | 'frond' | 'boulder' | 'poolLog' | 'orchid' | 'kit' | 'rock' | 'post' | 'stilt' | 'hidden' | 'crownLily' | 'snapStone' | 'bud' | 'deck';
   /** one of the Sky Sovereign's rock pillars in 4-10 (sovereignFight.ts): its index. It is a wall with a top to stand on; it cracks, and broken it is a stump */
   pillar?: number;
   /** a knot of wood standing at the end of a high branch (4-6; a mailbox post on 2-6's porches): a little wall, so he cannot walk off it
@@ -474,6 +474,9 @@ export interface Vine {
   swaySpeed: number;
   swayPhase: number;
   vineType?: 'tree_climb' | 'swing_liana';
+  /** a SOLDIERS' HANGING LINE (World 4, 4-4; direct/lay.ts LianaRow.line): a swing liana drawn as a rope hung from a pulley. Its swing is a
+   *  liana's; a 'line' rope (Rope.look) is caught falling from it (engine.ts updateRope, lineHeld) */
+  line?: true;
   treeId?: number;
   isSwingingVine?: boolean;
   /** where its swing has it now (radians; the engine sets it every frame from the vines' clock: physics.ts vineAngle) */
@@ -529,12 +532,23 @@ export interface Rope {
   /** true when the stage cannot be finished without it (only ever in stages where everyone has the skill) */
   required: boolean;
   /** how it is drawn (only the drawing; it is the same rope to hang on): 'vine', a painted vine tied to the arms of two living trees
-   *  (World 1, where nothing is made: castArt.ts vineTile and drawTrunk); unset, World 2's twisted rope between posts (ropeArt.ts) */
-  look?: 'vine' | 'root';
+   *  (World 1, where nothing is made: castArt.ts vineTile and drawTrunk); unset, World 2's twisted rope between posts (ropeArt.ts);
+   *  'line', a SOLDIERS' LINE over the white (World 4, 4-4; direct/lay.ts Beat.lines): also how it holds him. Its end never lets him walk
+   *  off (there is no ledge under it), and it is caught falling when he last held a line (engine.ts updateRope, lineHeld) */
+  look?: 'vine' | 'root' | 'line';
   /** how fast he creeps along it (px/s; rope.ts ropeSpeed): unset is ROPE_SPEED (120), every rope laid before roots; a root under a cave
    *  roof creeps at ROOT_SPEED (85, Matt's B 'slower and tense', R-165.452). The hand-over-hand cycle is paced by distance (heroRope.ts),
    *  so it slows with it */
   speed?: number;
+  /** a winch is working it NOW (pieces/winchPiece.ts, 4-4): its drawn sag at the middle (px). While it is over 0 the rope shakes off whoever
+   *  hangs from it and cannot be caught (engine.ts updateRope); 0 or unset, a rope as any other */
+  jerk?: number;
+  /** a BROKEN soldiers' line (4-4, direct/lay.ts LineRow.broken): it ends short at this end, frayed, with no post (drawing only) */
+  broken?: 'left' | 'right';
+  /** a soldiers' line's post that STANDS ON GROUND (direct/lay.ts): the top of the ledge under its left / right post. Its painted foot (the
+   *  post picture's mist puff) sinks under that grass line and is clipped there (lineArt.ts drawTautLine); a post over the white keeps it */
+  stand0?: number;
+  stand1?: number;
 }
 
 export interface Collectible {

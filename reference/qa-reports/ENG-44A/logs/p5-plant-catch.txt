@@ -1,0 +1,8 @@
+# plant P5b on 786d54d7f: lay.ts brokenFaults no longer asks Easy for a catch line
+ok 1 - normal: the flight model's hop off a line is the real engine's, gap by gap, tapped and held
+ok 2 - easy: the flight model's hop off a line is the real engine's, gap by gap, tapped and held
+not ok 3 - brokenFaults: the toy lays; a calm-made gap, a gap past the gust, no lane, a wrong-way lane and Easy with no catch line do not
+ok 4 - normal: at the broken end a held let-go in the calm falls short; at a full gust's start it reaches line B
+ok 5 - easy: at the broken end a held let-go in the calm falls short; at a full gust's start it reaches line B
+# pass 4
+# fail 1
