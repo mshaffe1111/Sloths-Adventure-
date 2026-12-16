@@ -1,0 +1,53 @@
+# touched e66c5b396 base 5008aae64
+# file src/components/keepAwake.test.ts
+# file src/game/beadCamera.test.ts
+# file src/game/budArt.test.ts
+# file src/game/cameraBounce.test.ts
+# file src/game/cameraLead.test.ts
+# file src/game/cameraTurn.test.ts
+# file src/game/cameraWall.test.ts
+# file src/game/chaseCamera.test.ts
+# file src/game/chaseTip.test.ts
+# file src/game/climbDownLesson.test.ts
+# file src/game/ctestCoach.test.ts
+# file src/game/dotCoachMarked.test.ts
+# file src/game/dotOnTimeEngine.test.ts
+# file src/game/dotTeach.test.ts
+# file src/game/drumEngine.test.ts
+# file src/game/fernLamp.test.ts
+# file src/game/findWords.test.ts
+# file src/game/friendsCamera.test.ts
+# file src/game/ghostPress.test.ts
+# file src/game/goalDone.test.ts
+# file src/game/helpOfferCard.test.ts
+# file src/game/lessonResume.test.ts
+# file src/game/lipWalkOff.test.ts
+# file src/game/mistLook.test.ts
+# file src/game/mistRow.test.ts
+# file src/game/modeKeptByRun.test.ts
+# file src/game/plainWalk.test.ts
+# file src/game/puzzleCamera.test.ts
+# file src/game/qaW123.test.ts
+# file src/game/snakeCam.test.ts
+# file src/game/sovereignEngine.test.ts
+# file src/game/stagePanel.test.ts
+# file src/game/stageStart.test.ts
+# file src/game/swingCam.test.ts
+# file src/game/tempoResume.test.ts
+# file src/game/w4LongDrop.test.ts
+# file src/game/w4Play.test.ts
+# file src/game/w4Stage43.test.ts
+# file src/game/w4Stage44.test.ts
+# file src/game/w4Stage45.test.ts
+# file src/game/w4Stage46.test.ts
+# file src/game/w4Stage48.test.ts
+# file src/game/w4Stage49.test.ts
+# file src/game/w4Water.test.ts
+# file src/game/wantCamera.test.ts
+# file tools/inspect/clip.test.ts
+# file tools/inspect/pacerRespawn.test.ts
+# run: npx tsx --test --test-concurrency=3 <the files above>, in a clean worktree at e66c5b396
+# run tests 276
+# run pass 276
+# run fail 0
+# fail 0
