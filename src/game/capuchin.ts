@@ -93,9 +93,9 @@ export const CAP = {
 } as const;
 
 /** HORN: the horn lookout's numbers: its look clock's defaults (s), how high over the floor the soldiers' rock lets go (px), its shadow's
- *  warning (s, Easy longer: laid), how far ahead of him it is aimed (his speed times the rock's warning and fall, at most `lead` px), and the
+ *  warning (s, Easy longer: laid; never shorter than World 4's other falling rocks' 1.4 s, the lead's ruling 12-15, hornLookRow.test.ts), how far ahead of him it is aimed (his speed times the rock's warning and fall, at most `lead` px), and the
  *  fumble beat's length (s) */
-export const HORN = { look: 3, away: 4, top: 560, warn: 0.9, lead: 640, fumble: 2.2 } as const;
+export const HORN = { look: 3, away: 4, top: 560, warn: 1.4, lead: 640, fumble: 2.2 } as const;
 
 /** is the horn lookout watching its stretch at time t (not turned away to the gorge)? A lookout with no horn always watches */
 export function looking(c: Capuchin, t: number): boolean {

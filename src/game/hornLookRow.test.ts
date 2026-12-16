@@ -23,6 +23,8 @@ import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { setDifficulty } from './difficulty.ts';
 
 const T = HORN_LOOK_ROW;
+/** World 4's falling rocks' warning (s): protoStage.ts 4-1/4-6 rows, w4LongDrop.ts, direct/clawHarness.ts */
+const W4_ROCK_WARN = 1.4;
 type W4 = Record<string, any>;
 const SETTINGS = ['normal', 'easy'] as const;
 function play<R>(setting: 'normal' | 'easy', fn: (sim: RealPlay) => R): R {
@@ -48,7 +50,7 @@ function until(sim: RealPlay, watching: boolean, left = 1.5) {
   assert.fail('the look clock never came round');
 }
 
-test('the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer', () => {
+test('the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer, never under World 4\'s other rocks\' warning', () => {
   const got: W4[] = [];
   for (const s of SETTINGS) play(s, () => {
     const st = buildThreadFixtureStage(threadFixtureLevel(HORN_LOOK_TOY), s) as unknown as { proto: { w4: W4 } };
@@ -61,6 +63,9 @@ test('the row lays the horn lookout with its look clock and horn, and the veils 
   });
   assert.deepEqual([got[0].stare, got[1].stare], [CAP.stare, 2 * CAP.stare]);
   assert.ok(got[1].horn.warn > got[0].horn.warn && got[0].horn.warn === HORN.warn);
+  // (the lead's ruling, 12-15: its shadow shows at least as long as World 4's other falling rocks' warning, 1.4 s: protoStage.ts's 4-1
+  // and 4-6 rocks, w4LongDrop.ts's, the claw toy's)
+  assert.ok(got[0].horn.warn >= W4_ROCK_WARN && got[1].horn.warn >= W4_ROCK_WARN, `its shadow ${got[0].horn.warn} s, under World 4's ${W4_ROCK_WARN} s`);
 });
 
 test('turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)', () => {
@@ -91,7 +96,8 @@ test('watching, it sees him standing in the open: it bristles for its stare, the
     assert.equal(rockAt(r, sim.t + 0.01).phase, 'warn', `${s}: its shadow first`);
     assert.ok(Math.abs(r.x - sim.p.x) < 2, `${s}: standing still, the rock is his (rock ${Math.round(r.x)}, him ${Math.round(sim.p.x)})`);
     // (stood under it, he is hit; stepping back from its shadow into the veil behind him, he is not)
-    for (let f = 0; f < 30 * 3; f++) sim.frame(dodge ? { left: true } : {});
+    // (its shadow, Easy's longer, then its fall: all over within 4 s)
+    for (let f = 0; f < 30 * 4; f++) sim.frame(dodge ? { left: true } : {});
     assert.equal(sim.p.hp < hp, !dodge, `${s} ${dodge ? 'stepped back' : 'stood under it'}: hp ${hp} -> ${sim.p.hp}`);
   });
 });

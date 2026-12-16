@@ -199,6 +199,8 @@ export class W4Play {
    *  horn), and the horns fumbled into the mist (by monkey, when and from where, the way it fell) */
   readonly hornRocks: Array<RockDrop & { at: number }> = [];
   readonly fumbles = new Map<number, { t: number; x: number; y: number; dir: 1 | -1 }>();
+  /** how many times a horn lookout has blown this visit (the bots' and tests' count: seen in the open) */
+  hornBlows = 0;
   private chimeRang: number[];
   private rockHit = new Set<string>();
   /**
@@ -574,6 +576,7 @@ export class W4Play {
           if (m.horn) {
             // (the horn: the soldiers above drop a rock where he is heading, its shadow first; never into a fall he could hide in)
             sound.playHorn();
+            this.hornBlows++;
             h.float('HOOOO!', s.x, s.y - 80, '#fca5a5');
             this.hornRocks.push(hornRock(m, p.x, p.vx, h.t, w4.falls ?? []));
           } else {
