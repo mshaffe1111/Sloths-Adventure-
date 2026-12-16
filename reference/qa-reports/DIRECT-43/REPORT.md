@@ -43,7 +43,9 @@ Rescue notes:
 The lead's bar (6:07 PM): no run under 2:00 on any tier, and the Normal quick medians at 2:20 or more. MET.
 
 **EXACT NEXT STEP (what is left, none of it in the level's data):**
-1. ENGINE items, carried by the lead:
+1. WAITING ON THE ENGINE (the lead's 8:10 PM ruling: one engine job, briefed after ENG-CHIME; when it lands, merge it and the molting
+   line goes back). Trace numbers (trace-final/, adult N): the note card is up from 74.5 s to at least 100.7 s; the crumble shelf is at
+   x 14,760; "Shaky branches drop" shows at x 15,122, after the shelf.
    - (a) a wayside aside waits 10-25 s behind cards and tips and lands in another beat. Dot's molting line is OUT of 4-3 until that is
      fixed. It goes back as
      `3: dotOn('patience:r7b:done', 'Don\'t look at my tail. It\'s molting season. That\'s a real season. I looked it up.'),`
