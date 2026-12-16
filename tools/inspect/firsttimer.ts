@@ -66,6 +66,7 @@ import { padShows } from '../../src/game/pieces/padPiece.ts';
 import { PAD_FAIR } from '../../src/game/gen2/rideLay.ts';
 import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
 import { POD, fallSeconds } from '../../src/game/podfall.ts';
+import { PATIENCE, spotY, type PatienceSpot, type PatienceState } from '../../src/game/patience.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
 import { CRADLE, KIT, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
@@ -353,6 +354,16 @@ export const CAGE_SKILL = { punch: true, climb: true };
  * walks past. Any stage's search ferns, by their data.
  */
 export const FERN_SKILL = { search: true };
+/**
+ * The patience skill (ENG-43A; src/game/patience.ts; stillRow.test.ts plants it off -> RED): a patience spot ahead of him at his height
+ * (where its ground is now: a bud's pad as high as it has lifted) that has not done its work (a frond to unroll, a bud to open and lift
+ * him, the mist to settle) and is not in the shade of one grown: he walks onto its middle and takes his thumb off, standing still until
+ * it is full (a bud: open and at its top), then goes on. The great bud before a shut shrine the same. Any stage's spots, by their data.
+ */
+export const STILL_SKILL = { wait: true };
+/** how far ahead a spot is gone to (px, from his middle to its middle), and how far behind him it still counts (he stopped a little past it) */
+const STILL_AHEAD = 220;
+const STILL_BEHIND = 70;
 /**
  * A cage `dx` px across from him on a climbing vine (the way he faces) is in his blow's reach: the engine's airKick box (fight.ts MOVES,
  * p.x + 4 to p.x + 78 the way he faces) against the cage's 48 px box (engine.ts strike), 8 px inside it either side. A cage on a post's
@@ -976,7 +987,7 @@ class DotShadow {
     if (this.sayer) this.sayer.say(l, this.clock);
     else this.queue.push(l, this.clock);
   }
-  engine(text: string, seconds: number, passed: boolean | undefined, o?: { teach?: true; lock?: true; warn?: true }) {
+  engine(text: string, seconds: number, passed: boolean | undefined, o?: { teach?: true; lock?: true; warn?: true; thing?: string }) {
     if (passed) {
       const l = engineGuideLine(text, this.stageId, { dot: true });
       if (l) this.queue.clear((q) => q.key === l.key, this.clock);
@@ -988,7 +999,8 @@ class DotShadow {
     }
     // (the locked exit's line as the phone takes it: a must, whatever its words, DotGuide.tsx engineLine; R-165.241)
     // (a stage's warning, a must on every setting: engine.ts GuideOpts `warn`, as the phone takes it)
-    this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn }));
+    // (the thing a line names, engine.ts GuideOpts `thing`: that thing's teach, said once per save on Tips, as the phone takes it, ENG-CHIME)
+    this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn, thing: o?.thing }));
   }
   lesson(id: LessonId, holding: boolean) {
     this.say(lessonDotLine(id, 'screen', holding));
@@ -2275,6 +2287,9 @@ export class FirstTimerRun {
   private cageAim: { id: number; at: number; vineX: number | null; down: boolean } | null = null;
   /** the glinting fern he is searching (its index on the stage) and when his hesitation is over */
   private fernAim: { i: number; at: number } | null = null;
+  /** STILL_SKILL: the patience spot he is going to or standing on, and when he gives it up (it never filled); the spots he is done with */
+  private stillAim: { i: number; until: number } | null = null;
+  private stillDone = new Set<number>();
   /** LINE_SKILL.fetch: how long (s) he has stood stopped dead on his way back for a spooked little one */
   private fetchStill = 0;
   /** LINE_SKILL.fetch: on his way back for a spooked little one this frame; how many fetches since he last got further (FETCH-CLOCK) */
@@ -3559,7 +3574,17 @@ export class FirstTimerRun {
   private sealed(): boolean {
     const st = this.sim.stage as any;
     const exit = (this.sim.collectibles as any[]).find((c) => c.type === 'exit_totem');
+    // (shut only by a great bud (patience.ts; no goal short): a bud to wait with, not a sealed door, for a sloth who knows to stand still
+    //  with it, STILL_SKILL; one in shade will never open, and that is a sealed door)
+    if (exit?.isLocked && STILL_SKILL.wait && !(exit.missing > 0) && this.budHolds()) return false;
     return !!exit?.isLocked && Math.abs(this.sim.p.x - st.exitTotemX) < 90;
+  }
+
+  /** a great bud holds the shrine shut, and it can still open (not in shade) */
+  private budHolds(): boolean {
+    const w4 = this.sim.w4 as unknown as { exitShut(): string | null; shaded(i: number): boolean } | null;
+    const spots: PatienceSpot[] = this.e.proto?.w4?.patience ?? [];
+    return !!w4 && w4.exitShut() !== null && spots.some((s, i) => s.kind === 'bud' && s.exit && !w4.shaded(i));
   }
 
   /** how far the nearest thing a topic is about is from him (null: no such things to measure) */
@@ -3732,6 +3757,37 @@ export class FirstTimerRun {
     if (a.at === Infinity) a.at = t + this.who.hesitate;
     if (t < a.at) return {};
     return { down: true };
+  }
+
+  /** STILL_SKILL: a patience spot ahead at his height, not full and not in shade: onto its middle, then no thumb till it is full */
+  private stillPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
+    if (!STILL_SKILL.wait) return null;
+    const spots: PatienceSpot[] | undefined = this.e.proto?.w4?.patience;
+    const w4 = this.sim.w4 as unknown as { spot(i: number): PatienceState; spotFull(i: number): boolean; shaded(i: number): boolean } | null;
+    if (!spots?.length || !w4) return null;
+    let a = this.stillAim;
+    if (a && (w4.spotFull(a.i) || w4.shaded(a.i) || t > a.until)) {
+      this.stillDone.add(a.i);
+      this.stillAim = null;
+      return null;
+    }
+    if (!a) {
+      if (!p.grounded) return null;
+      const i = spots.findIndex((s, k) => {
+        if (this.stillDone.has(k) || w4.spotFull(k) || w4.shaded(k)) return false;
+        const ahead = ((s.x0 + s.x1) / 2 - p.x) * fdir;
+        return Math.abs(spotY(s, w4.spot(k)) - p.y) < 26 && ahead > -STILL_BEHIND && ahead < STILL_AHEAD;
+      });
+      if (i < 0) return null;
+      const s = spots[i];
+      // (given up past what filling it takes, a walk on and some: a spot that never fills is not one to stand on all day)
+      a = this.stillAim = { i, until: t + PATIENCE.settle + s.fill + (s.kind === 'bud' ? (s.rise ?? 0) / PATIENCE.lift : 0) + 10 };
+    }
+    const s = spots[a.i];
+    const dx = (s.x0 + s.x1) / 2 - p.x;
+    // (onto its middle, a little either side is on it: he lets go of the thumb in time to stop there)
+    if (Math.abs(dx) > Math.max(6, Math.min(26, (s.x1 - s.x0) / 2 - 18))) return p.grounded ? side(dx > 0 ? 1 : -1) : {};
+    return {};
   }
 
   /**
@@ -4015,6 +4071,9 @@ export class FirstTimerRun {
     // a glinting fern ahead (FERN_SKILL): beside it, crouch till its thing is found
     const fn = this.jump ? null : this.fernPlan(p, t, fdir, side);
     if (fn) return fn;
+    // a patience spot ahead (STILL_SKILL): onto it, and still till it is full
+    const sp = this.jump ? null : this.stillPlan(p, t, fdir, side);
+    if (sp) return sp;
     // (under a chime stone's ground, a step up ahead: he holds still, any press kept for after, while its animal would see him there)
     if (!this.jump && this.punchAt === null && this.ringStepHold(fdir)) return {};
     // a press he has decided on comes when his thumb gets there (the reaction noise)
@@ -8505,7 +8564,8 @@ export class FirstTimerRun {
     //  car's bottom, 2-6 adult N 3 at x 1023 y 1076 on the great wheel, then three far-off falls and a rescue. BUILD-26f)
     const rides = this.sim.platforms.find((q) => q.id === this.e.standingOnId);
     const under = !(p.grounded && rides && (rides.type === 'moving' || rides.type === 'drift' || (rides as { wheel?: unknown }).wheel)) && this.prog.under(p);
-    if ((far || under) && !held && !onRun) {
+    // (nor while he stands on a patience spot waiting for it, STILL_SKILL: a bud's pad lifts him onto the way, from under it)
+    if ((far || under) && !held && !onRun && !this.stillAim) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;

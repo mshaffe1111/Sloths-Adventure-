@@ -14,7 +14,7 @@
 
 export type FindKind = 'note' | 'book' | 'keepsake' | 'pocket' | 'notch' | 'snail';
 export type PaperKind = 'leaf' | 'journal' | 'letter';
-export type KeepsakeIcon = 'key' | 'locket' | 'medal' | 'ribbon' | 'petal' | 'rattle' | 'teddy' | 'seeds' | 'stopwatch' | 'bell' | 'token';
+export type KeepsakeIcon = 'key' | 'locket' | 'medal' | 'ribbon' | 'ribbon-knot' | 'petal' | 'rattle' | 'teddy' | 'seeds' | 'stopwatch' | 'bell' | 'token';
 
 export interface FindPage {
   /** the words on the page (a blank line starts a new paragraph; ~~words~~ are crossed out, written and then thought better of) */
@@ -129,7 +129,7 @@ export const FINDS: FindDef[] = [
     pages: [{ text: "Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.\n\nGrandma said the Heartbloom only opens for people who aren't in a hurry. I always thought she was being poetic. I'm starting to think she was giving instructions.\n\nLove, M." }],
   },
   {
-    id: 'w4_keepsake', world: 4, kind: 'keepsake', icon: 'ribbon',
+    id: 'w4_keepsake', world: 4, kind: 'keepsake', icon: 'ribbon-knot',
     title: 'Half a ribbon',
     hint: 'World 4, hidden. Crouch beside a fern.',
     pages: [{ text: 'Half of a pink ribbon, the end torn clean across. A knot is still tied in it. Somewhere, someone is keeping the other half.' }],

@@ -539,7 +539,7 @@ const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
 export interface LostLine { key: string; at?: { x: number; y: number } }
 
@@ -1727,6 +1727,16 @@ export class GameEngine {
     // standing or holding on, like a lesson card (lessonTick -> onFindShow)
     this.callbacks.onFind?.(c.findId);
     this.findsWaiting.push(c.findId);
+  }
+
+  /**
+   * A find kept SILENTLY (a patience spot's `find`, patience.ts: a note Dot has just read off a leaf, word for word): the app keeps it in
+   * the satchel (onFind), and nothing else: no bell to touch, no burst or line, and no card (it is never queued for onFindShow), so its
+   * words are not shown twice
+   */
+  private keepFindSilently(fid: string) {
+    if (!FIND_BY_ID[fid]) return;
+    this.callbacks.onFind?.(fid);
   }
 
   /** where Pokey's middle is on the screen, in CSS px (the new HUD flies a pickup from here to its counter); null before the first frame */
@@ -3703,7 +3713,11 @@ export class GameEngine {
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
         if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story, h.about ? { about: h.about } : undefined);
-        else this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined);
+        else {
+          // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
+          const o: GuideOpts | undefined = h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined;
+          this.guide(said, TIP_SAY_S, h.thing ? { ...o, thing: h.thing } : o);
+        }
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
         // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
         // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first
@@ -3962,7 +3976,9 @@ export class GameEngine {
       goalType === 'gauntlet';
 
     const quotaMet = currentProgress >= this.currentStage.config.targetCount;
-    const isExitUnlocked = !isQuotaType || quotaMet;
+    // (World 4: a great bud before the shrine holds it shut until it has opened for him, patience.ts; Dot says why, its own words)
+    const budShut = this.w4?.exitShut() ?? null;
+    const isExitUnlocked = (!isQuotaType || quotaMet) && budShut === null;
 
     // Trigger celebration announcement once quota is fulfilled!
     if (isQuotaType && quotaMet && !this.wasQuotaMet) {
@@ -4041,7 +4057,7 @@ export class GameEngine {
           // (said at once, over any line still up, and marked the locked exit's, whatever its words: the keeper's own door lines read as
           // plain lines and waited behind her mark card, BUILD-16b 11-14: 34 s at 1-6's door with no word why. R-165.241, STAGE-RULES:
           // Dot explains any locked exit)
-          const said = line || 'Finish the goal to open the sanctuary';
+          const said = (budShut !== null && (!isQuotaType || quotaMet) ? budShut : line) || 'Finish the goal to open the sanctuary';
           if (this.stageHint?.text !== said) this.guide(said, 3, LOCK_LINE);
           }
         }
@@ -8908,6 +8924,8 @@ export class GameEngine {
       if ((item.mark === 'letter' || item.mark === 'reply') && !item.collected && this.currentStage.post && drawPostItem(ctx, item, this.gameTime, this.currentStage.post.art)) return;
       drawCollectible(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex);
     });
+    // (a great bud holding the shrine shut stands over its door, under him: w4Play.ts drawOverShrine)
+    this.w4?.drawOverShrine(ctx, this.gameTime);
 
     // Render Meeca if present in level
     if (this.currentStage.daisyX !== undefined && this.currentStage.daisyY !== undefined) {
@@ -10717,11 +10735,18 @@ export class GameEngine {
         p.vx = dir * 240;
         this.camera.trauma = Math.min(1, this.camera.trauma + 0.3);
       },
-      tip: (key, text, seconds) => {
+      // (a kit tip that names the thing it teaches (the chimes) is that thing's first-time teach: said once per save on Tips, whichever of it,
+      //  a stage's row naming the same thing or a zone's fallback comes first; it does not wait out Tips' busy cap, ENG-CHIME)
+      tip: (key, text, seconds, thing) => {
         if (tipHeard(id, key)) return;
         markTipHeard(id, key);
-        this.guide(text, seconds);
+        this.guide(text, seconds, thing ? { thing } : undefined);
       },
+      // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
+      // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
+      say: (text, seconds) => this.guide(text, seconds, { who: 'Dot', laid: true }),
+      // (a find a patience spot carries, kept as Dot reads its words off the leaf: keepFindSilently)
+      keep: (fid) => this.keepFindSilently(fid),
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
       screech: () => {
         // the monkey's shout brings the Sovereign: her warning starts now (and is as long as ever, so there is time to hide)

@@ -1,0 +1,11 @@
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-31-normal-frond-unrolled-upright.jpg {"x":1240,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-31-normal-bud-in-shade-upright.jpg {"x":580,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-32-normal-frond-bridge-upright.jpg {"x":840,"y":900,"spots":["1.00/0","0.00/0","0.00/0","0.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-32-normal-mist-settled-upright.jpg {"x":2860,"y":660,"spots":["1.00/0","0.00/0","1.00/0","0.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-32-normal-mist-ledges-upright.jpg {"x":3150,"y":660,"spots":["1.00/0","0.00/0","0.85/0","0.00/0"],"line":"The mist is coming back! Remember where the ledges were"}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-31-normal-frond-unrolled-sideways.jpg {"x":1240,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-31-normal-bud-in-shade-sideways.jpg {"x":580,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-32-normal-frond-bridge-sideways.jpg {"x":840,"y":900,"spots":["1.00/0","0.00/0","0.00/0","0.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-32-normal-mist-settled-sideways.jpg {"x":2860,"y":660,"spots":["1.00/0","0.00/0","1.00/0","0.00/0"],"line":null}
+shot /tmp/claude-0/s/679261336304/scratchpad/wt-pad/reference/qa-reports/ENG-43A-PAD/pics/4-32-normal-mist-ledges-sideways.jpg {"x":3150,"y":660,"spots":["1.00/0","0.00/0","0.85/0","0.00/0"],"line":"The mist is coming back! Remember where the ledges were"}
+EXIT 0
