@@ -493,11 +493,29 @@ export class GuideQueue {
     } else if (firstTime(l) && !this.again.has(l.key)) {
       this.again.add(l.key);
       this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? cur.base : undefined, again: true });
+    } else if (this.storyBack(l, now - cur.startedAt)) {
+      // (ENG-MUST (3), the lead 12-15 6:07 PM: a story card cut before its whole reading time is said again in full, once, after the
+      //  level's line: 4-2's wayside card cut at 1.5 s of its 14 s was lost)
+      this.waiting.push({ line: l, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(l)), seq: -++this.seq, back: true });
     }
     this.cur = null;
     this.clearCur = false;
     this.begin(w.line, now, w.line.move ? env.moveCount(w.line.move) : 0);
     return true;
+  }
+  /** story cards cut short that have come back once (ENG-MUST (3): a second cut does not bring one back again) */
+  private storyCut = new Set<string>();
+  /** (ENG-MUST (3)) a story card cut after `up` ms comes back to be read in full: cut before its whole reading time (a scene's line, before
+   *  its heard share, GUIDE.sceneHeard), and the first time it is cut short. Marks it come back */
+  private storyBack(l: GuideLine, up: number): boolean {
+    if (l.kind !== 'story' || this.storyCut.has(l.key) || up >= readMs(l.text) * (l.scene ? GUIDE.sceneHeard : 1)) return false;
+    this.storyCut.add(l.key);
+    return true;
+  }
+  /** (B) a line is waiting that may start once the card up has gone (the usual breath aside) */
+  private handOff(now: number, env: TickEnv): boolean {
+    const b = this.best(now, env);
+    return !!b && this.mayStart(b, now, env);
   }
   /** first-time lessons a level's line has come in over once (they come back once, not again) */
   private again = new Set<string>();
@@ -508,6 +526,18 @@ export class GuideQueue {
     return this.readDone ? Math.max(GUIDE.minShowMs, readMs(cur.line.text)) : GUIDE.minShowMs;
   }
 
+  /**
+   * ENG-MUST (12-15): a must line not yet said comes in over another must card up (a stage warning, another locked-exit line) once that
+   * card has had its minimum time. Urgent over urgent did not cut, and on the phone an untapped must card stays 3x its reading time
+   * (holdFor): the locked exit's line waited it out, 11.5 s (CALM: a must line is never held back). The card cut comes back after it, to
+   * be read in full (push's `heard`); a line already said (that card coming back, or the engine's line again at the door) never cuts, so
+   * two must lines do not take turns. A warning (danger) is not cut: it is about this moment, and stays only its reading time.
+   */
+  private mustOver(line: GuideLine, now: number): boolean {
+    const cur = this.cur;
+    return !!cur && line.kind === 'must' && cur.line.kind === 'must' && cur.line.key !== line.key && !this.saidAt.has(line.key) && now - cur.startedAt >= GUIDE.minShowMs;
+  }
+
   push(line: GuideLine, now: number): void {
     if (!line.text || this.has(line.key, line.text)) return;
     // (calm: a warning said often enough this stage, or one saying what another said a moment ago, is not said: tick's rules, here
@@ -515,7 +545,7 @@ export class GuideQueue {
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
     const cur = this.cur;
     const lessonCut = this.cutsIn(line, now);
-    if (cur && ((isUrgent(line) && !isUrgent(cur.line) && PRIORITY[line.kind] > PRIORITY[cur.line.kind]) || lessonCut)) {
+    if (cur && ((isUrgent(line) && !isUrgent(cur.line) && PRIORITY[line.kind] > PRIORITY[cur.line.kind]) || lessonCut || this.mustOver(line, now))) {
       this.events.push({ type: 'end', show: cur, why: 'cut' });
       // (it goes back in front of everything of its own priority, to be said again in full; a scene's line that was mostly read
       // counts as heard, and the scene goes on)
@@ -526,7 +556,7 @@ export class GuideQueue {
       const floor = this.readFloor(cur);
       const heard = (cur.line.scene && up >= readMs(cur.line.text) * GUIDE.sceneHeard) || (lessonCut && up >= floor) || (this.calm && up >= floor && !cur.line.move);
       // (on the phone it waits longer: the cards ahead of it stay till tapped, up to 3x their reading time, and it is being finished)
-      if (!heard) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}) });
+      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}) });
       this.cur = null;
       this.begin(line, now, 0);
       return;
@@ -686,6 +716,14 @@ export class GuideQueue {
     //  is not taught, and the engine may teach it at the next thing of its kind. ENG-CAM39 job 8: 'taught' means SHOWN)
     if (this.waiting.length < before.length) for (const w of before) if (!this.waiting.includes(w) && !this.saidAt.has(w.line.key)) this.dropped.push(w.line);
     for (const n of skipped) this.push(n, now);
+    // (ENG-MUST: a must line that came while a must card up was still new comes in once that card has had its minimum time, mustOver)
+    if (this.cur) {
+      const w = this.waiting.find((x) => this.mustOver(x.line, now) && !heldBack(x.line, env) && !env.hush?.(x.line));
+      if (w) {
+        this.waiting.splice(this.waiting.indexOf(w), 1);
+        this.push(w.line, now);
+      }
+    }
     // (calm: a lesson that came while the line up was still new comes in once that line has had its minimum time, DOT-6)
     if (this.cur && this.calm) {
       const w = this.waiting.find((x) => this.cutsIn(x.line, now));
@@ -761,6 +799,10 @@ export class GuideQueue {
       // (and the level's own warning too, once read: it came in at once, and on the phone, unread, it held 3-3's next line 19 s, sayspage.
       //  A must-know card of the game's own, the locked exit's, still stays: storySeen.test)
       else if ((!isUrgent(l) || ownLine(l)) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && ownOf(this.best(now, env))) why = 'read';
+      // (ENG-MUST (B), the lead 12-15 6:43 PM: on the phone any card that has had its whole reading time gives way to a line waiting that may
+      //  start; it has been read, and does not come back. It stays its untapped 3x (R-165.175, the slow reader) only while nothing waits:
+      //  4-3's note, 27.5 s to read, held the panel and Dot's molting line 82.5 s. A must-know card still stays: storySeen.test)
+      else if (this.fadeK > 1 && !isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && this.handOff(now, env)) why = 'read';
       else if (l.kind === 'story' && age >= (l.scene ? readMs(l.text) * GUIDE.sceneHeard : l.laid ? readMs(l.text) : GUIDE.storyYieldMs)) {
         // a story aside gives way to teaching that is waiting (research D3), after a fair look; it comes back later, in full
         // (a line of a scene may give way again: the scene's lines come one after another over a long stretch, and a tip about a thing
@@ -807,14 +849,24 @@ export class GuideQueue {
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
     const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
     if (now - this.endedAt < gap) return null;
-    if (env.hold) return null;
-    if (env.danger && !isUrgent(b.line) && !b.line.anyway) return null;
+    if (!this.mayStart(b, now, env)) return null;
+    this.waiting.splice(this.waiting.indexOf(b), 1);
+    this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0);
+    return this.cur;
+  }
+
+  /** may the line waiting `b` start now (all but the breath after the last line): not under the goal card, nor in danger unless it is
+   *  urgent; (calm) not in the stage's first seconds, and the gaps and the busy limit between lines. tick starts it by this; a card read
+   *  in full gives way to it by this too (ENG-MUST (B)) */
+  private mayStart(b: Waiting, now: number, env: TickEnv): boolean {
+    if (env.hold) return false;
+    if (env.danger && !isUrgent(b.line) && !b.line.anyway) return false;
     // (the cards he asked for by tapping: only the breath, R-165.175; on the phone, a card a warning cut short too: it comes back to be
     // read in full, not 30 s later)
     const asked = b.seq <= this.tapSeq || (this.readDone && b.seq < 0);
     if (this.calm && !isUrgent(b.line) && !asked) {
       // (calm) nothing in the stage's first seconds; then the gaps between lines
-      if (now < CALM.startMs) return null;
+      if (now < CALM.startMs) return false;
       const teach = GuideQueue.lessonish(b.line) || b.line.kind === 'teach' || !!b.line.soon;
       // (Tips: only a first-time hazard about to hit, the coach, a lesson's next step or a first move skips the long gap)
       // (and the first line about a new thing: the first appearance of a mechanic is always taught, so it may not be held back past it)
@@ -823,14 +875,12 @@ export class GuideQueue {
       // (on Tips a harmless lesson, the flag's or the heart's, waits too: it is not a hazard about to hit)
       const exempt = this.gapMs >= TIPS_GAP_MS ? tipsFirst : tipsFirst || teach;
       const gap = exempt ? 0 : this.gapMs;
-      if (now - this.startedAt < gap) return null;
+      if (now - this.startedAt < gap) return false;
       // (at most TIPS_BUSY lines start in any 30 s on Tips, HELP_BUSY on Help; only a first-time hazard about to hit may make one more)
       const busy = this.gapMs >= TIPS_GAP_MS ? TIPS_BUSY : HELP_BUSY;
-      if (!b.line.soon && !b.line.laid && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return null;
+      if (!b.line.soon && !b.line.laid && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return false;
     }
-    this.waiting.splice(this.waiting.indexOf(b), 1);
-    this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0);
-    return this.cur;
+    return true;
   }
 
   /**

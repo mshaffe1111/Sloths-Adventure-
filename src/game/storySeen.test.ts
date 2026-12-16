@@ -90,7 +90,9 @@ test('a line the stage lays goes before an aside and plain information waiting w
   assert.ok(next[1] <= 3000 + GUIDE.minShowMs + 100, `and the level's line came in then (${next[1] - 3000} ms), not after its reading time ${readMs(UP)} or the 3x an unread card stays`);
 });
 
-test('the same three behind a card with NO laid line among them: nothing changed, the card up stays its 3x and the plain information is next', () => {
+// (ENG-MUST (B), the lead's ruling 12-15 6:43 PM: this pinned the card's 3x WITH lines waiting; rewritten: the card up gives way at its
+//  reading time, and the plain information is still next)
+test('the same three behind a card with NO laid line among them: the card up gives way once read, and the plain information is next', () => {
   const q = phoneQueue();
   q.push(gl('up', 'info', UP), 3000);
   cards(q, 3000, 3100);
@@ -98,7 +100,7 @@ test('the same three behind a card with NO laid line among them: nothing changed
   q.push(gl('info', 'info', 'A plain information line of the game', { waitMs: 60000 }), 3300);
   const next = cards(q, 3400, 3000 + 4 * readMs(UP))[0];
   assert.equal(next?.[0], 'info');
-  assert.ok(next[1] >= 3000 + FADE_K * readMs(UP), `it came at ${next[1] - 3000} ms, after the unread card's ${FADE_K}x`);
+  assert.ok(next[1] >= 3000 + readMs(UP) && next[1] < 3000 + FADE_K * readMs(UP), `it came at ${next[1] - 3000} ms: once the card was read (${readMs(UP)}), before its ${FADE_K}x`);
 });
 
 test('a must-know card (the locked exit) and a warning do not give way to it: it waits for them, and is said after', () => {

@@ -877,6 +877,14 @@ export class W4Play {
     });
   }
 
+  /** he stands in the box of a great bud that still holds the shrine shut (patience.ts onSpot, the box its filling reads): its words
+   *  (null: he is in no such box). The engine says them once, as the locked exit's line, the first time (ENG-MUST) */
+  inExitSpot(px: number, feetY: number): string | null {
+    const spots = this.w4.patience ?? [];
+    const i = spots.findIndex((s, k) => s.kind === 'bud' && s.exit && budOpen(this.patience[k] ?? newPatience()) < 1 && onSpot(s, px, feetY, this.patience[k]));
+    return i < 0 ? null : (spots[i].say ?? '');
+  }
+
   /** the shrine is held shut by a great bud not open yet: Dot's words for it (null: no great bud holds it) */
   exitShut(): string | null {
     const i = (this.w4.patience ?? []).findIndex((s, k) => s.kind === 'bud' && s.exit && budOpen(this.patience[k] ?? newPatience()) < 1);

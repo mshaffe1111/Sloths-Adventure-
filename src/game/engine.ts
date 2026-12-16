@@ -1012,6 +1012,10 @@ export class GameEngine {
   private trailOn = false;
   private trailT = 0;
   private barrierMsgCooldown = 0;
+  /** the great bud's lock line has been said (from its box or at the door): its box does not say it again (ENG-MUST) */
+  private exitSpotSaid = false;
+  /** the locked exit's lines said and not yet taken down (text -> it is a great bud's): engine.ts sayLock */
+  private lockSaid = new Map<string, boolean>();
   /** the goal hints already shown this stage (start, and late if well short) */
   private goalSaid = { start: false, late: false };
   /** the watching eagle (1-7: watcher.ts): its rhythm, the eagle drawn for it, where it was when it saw him, and rustling bushes */
@@ -3967,6 +3971,17 @@ export class GameEngine {
     // (World 4: a great bud before the shrine holds it shut until it has opened for him, patience.ts; Dot says why, its own words)
     const budShut = this.w4?.exitShut() ?? null;
     const isExitUnlocked = (!isQuotaType || quotaMet) && budShut === null;
+    // (the locked exit's lines come down once what they say is over: a great bud's when it opens, every one once the exit unlocks (a
+    //  quota door's "Sealed: ..." too). Dot's "...sitting right on the shrine door." stayed up over the open shrine while he cheered,
+    //  ENG-MUST (A), the lead 12-15 6:07 PM)
+    if (this.lockSaid.size && (isExitUnlocked || budShut === null)) {
+      for (const [text, bud] of this.lockSaid) {
+        if (!isExitUnlocked && !bud) continue;
+        this.lockSaid.delete(text);
+        if (this.stageHint?.text === text) this.stageHint = null;
+        this.callbacks.onGuide?.(text, 0, true);
+      }
+    }
 
     // Trigger celebration announcement once quota is fulfilled!
     if (isQuotaType && quotaMet && !this.wasQuotaMet) {
@@ -4007,6 +4022,16 @@ export class GameEngine {
     }
 
     if (this.barrierMsgCooldown > 0) this.barrierMsgCooldown -= dt;
+    // (the great bud that holds the shrine shut: Dot says why the first time he steps into its box, not only at the door. On 4-3 it sits
+    //  ~40 px short of the door, and a player who stopped at it to wait never heard why. Once, as the locked exit's line; the door's own
+    //  line below is as it was. ENG-MUST, the lead 12-15 5:39 PM)
+    if (budShut !== null && !this.exitSpotSaid && (!isQuotaType || quotaMet) && !this.exitTotemReached) {
+      const said = this.w4?.inExitSpot(p.x, p.y) ?? null;
+      if (said) {
+        this.exitSpotSaid = true;
+        if (this.stageHint?.text !== said) this.sayLock(said, true);
+      }
+    }
     // Interactive Exit Totem / Sacred Portal Encounter
     if (!this.exitTotemReached && this.currentStage.exitTotemX > 0) {
       // the door only counts when his body is really at it (rules.atExitDoor): level with it on the screen, past it, or
@@ -4046,7 +4071,8 @@ export class GameEngine {
           // plain lines and waited behind her mark card, BUILD-16b 11-14: 34 s at 1-6's door with no word why. R-165.241, STAGE-RULES:
           // Dot explains any locked exit)
           const said = (budShut !== null && (!isQuotaType || quotaMet) ? budShut : line) || 'Finish the goal to open the sanctuary';
-          if (this.stageHint?.text !== said) this.guide(said, 3, LOCK_LINE);
+          if (said === budShut) this.exitSpotSaid = true;
+          if (this.stageHint?.text !== said) this.sayLock(said, said === budShut);
           }
         }
       }
@@ -11105,6 +11131,13 @@ export class GameEngine {
    */
   private sayLaid(text: string, seconds: number, who: RaceEndWho = 'Dot', o?: { about?: readonly string[]; closes?: string }) {
     this.guide(text, seconds, { who, laid: true, ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}) });
+  }
+
+  /** the locked exit's line (a must on every help setting), remembered so it comes down once the exit unlocks (`bud`: a great bud's
+   *  words, down as soon as the bud opens) */
+  private sayLock(text: string, bud: boolean) {
+    this.lockSaid.set(text, bud);
+    this.guide(text, 3, LOCK_LINE);
   }
 
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */
