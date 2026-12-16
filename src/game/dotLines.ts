@@ -196,7 +196,7 @@ export const isThingTip = (id: string): boolean => W5_THING_TIPS.has(id);
  */
 /** how long a stage's own teach line (StageHint.teach) may wait for a clear moment: it is the lesson for its beat, never old news */
 export const TEACH_WAIT_MS = 60000;
-export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: 'Dot' | 'Pokey'; warn?: boolean; laid?: boolean; pastX?: number; lost?: { key: string; at?: { x: number; y: number } } } = {}): GuideLine | null {
+export function engineGuideLine(text: string, stageId: string, o: { boss?: boolean; flight?: boolean; dot?: boolean; ms?: number; teach?: boolean; lock?: boolean; who?: 'Dot' | 'Pokey'; warn?: boolean; laid?: boolean; pastX?: number; lost?: { key: string; at?: { x: number; y: number } }; thing?: string } = {}): GuideLine | null {
   // (a stage's own story moment, its speaker named by its data (engine.ts GuideOpts `who`: a race's end): a story line in those words,
   // on the story switch on every help setting, as the wayside's beats are (dotGuideHelp.ts helpAllows). Dot's words are never put in
   // Pokey's mouth: with her away, her line is not said)
@@ -236,6 +236,8 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
   // (a stage's own teach line, its data says so: taught, not passing information. It waits its turn and stays its reading time; a
   // stock lesson never cuts in over a teach line, GuideQueue.cutsIn)
   if (o.teach && kind !== 'must' && kind !== 'danger') kind = 'teach';
+  // (and a line whose data names the thing it teaches (a kit's tip, GuideOpts.thing): a teach, ahead of plain information. ENG-CHIME)
+  if (o.thing && !o.boss && !o.flight && (kind === 'info' || kind === 'goal')) kind = 'teach';
   // (the locked exit's line, the engine says so (GuideOpts.lock): a must, whatever its words. The keeper's own door lines ("We missed
   // some of her marks...") read as information and waited behind her mark card at the door, BUILD-16b 11-14; R-165.241)
   if (o.lock) {
@@ -264,7 +266,10 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
   const id = sw?.line.id ?? '';
   const step: GuideLine['step'] = room?.step ?? (PUZZLE_STEPS[id] ? 'name' : PUZZLE_LATER.has(id) ? 'move' : undefined);
   // (a boss's line is about that boss's attack: Tips says each one the first time, as a new hazard)
-  const mech = room?.mech ?? firstOf(id || text) ?? PUZZLE_STEPS[id]?.mech ?? (o.boss && !o.flight ? `boss:${id || text}` : undefined);
+  // (a line whose data names the thing it teaches (StageHint.thing, a kit's tip: engine.ts GuideOpts.thing) is that thing's teach, whatever
+  //  its words: no FIRST_OF entry per level. ENG-CHIME: 4-2's gust row named nothing, so the kit's chime tip after it was a first time too)
+  const named = !room && !!o.thing && !o.lock && !o.warn && !o.boss && !o.flight;
+  const mech = room?.mech ?? (named ? o.thing : undefined) ?? firstOf(id || text) ?? PUZZLE_STEPS[id]?.mech ?? (o.boss && !o.flight ? `boss:${id || text}` : undefined);
   if (room) {
     // (a room's lines are about its pieces: she perches by the one that matters now, or by the log a line names)
     topic = topicOf(said) === 'log' ? 'log' : 'puzzle';
@@ -306,6 +311,10 @@ export function engineGuideLine(text: string, stageId: string, o: { boss?: boole
     // (and it belongs to its beat, just ahead: it skips the calm gap between lines as a first-time hazard does, `soon`, never cutting in
     // over a line up. Held by the 10 s gap, 1-3's trap tip came after he had walked past the first trap)
     ...(o.teach && kind === 'teach' && !step ? { waitMs: TEACH_WAIT_MS, soon: true, stageTeach: true as const } : {}),
+    // (a line that names its thing is that thing's teach (GuideLine.named): Tips says it only while the thing is new (dotGuideHelp.ts
+    // helpAllows), so whichever line about it comes first teaches it. A kit's tip so named is a first-time teach for its beat: it waits
+    // as a teach line does and skips Tips' busy cap. ENG-CHIME: 4-2's chime tip waited out the cap, 9 s as information, and was dropped)
+    ...(named ? { named: true as const, ...(o.teach ? {} : { waitMs: TEACH_WAIT_MS, soon: true }) } : {}),
     // (the control test's lines are the test itself: each is said, every run, and none is dropped for a move he made before it came.
     // Seed 7920 said nothing for 24 s: "Run to the flowers" and "Turn around" went because he was already running at 2.5 s)
     // (only while the control test runs: a stage's own words can match a test row, "Flick up onto the mushroom to bounce" in 1-3)
