@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -70,12 +70,11 @@ Briefs: reference/handoffs/briefs-1215/.
   drawcheck ONCE on that head. Hard stop 10:55 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): (3) and (4) DONE at e2f383a97 (REPORTED: Slit.side, his place 64 world from
-  the slit's middle, clearance 25 px vs -39 planted; net knots draw no ring, plant red; 86/0 on the changed files; tsc 0; netBots seed 1
-  45/45). The lead LOOKED at the 4-52 and 4-54 stills (full-size crops): he holds the slit from its edge, the opening clear beside him;
-  no ring; one Dot: ACCEPTED. One more (9:13 PM): Dot is drawn BEHIND him at the slit, so draw her in front while she waits and slips
-  through, and retake mid-'through' both shapes; and say what the clipped "Touch th..." label at the top right of 4-54 sideways is.
-  Then the checks once on that head (drawcheck, touched, lock, bots + page bot). Accept --base 6341276d1. Then DIRECT-45 (brief ebd44010b).
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): (3) the slit held from its edge, (4) no ring at a net knot, and the slit's Dot
+  drawn in front of him, waiting in the slit's middle, slipping through away from his side: CODE HEAD 0b5a3d8a2 (REPORTED: 70/0 on the
+  changed files, plants red, tsc 0). The lead LOOKED at the mid-'through' stills both shapes (full-size crops): the torn slit reads, he
+  holds its edge, Dot in its open middle: ACCEPTED. GO (9:16 PM): the checks ONCE on 0b5a3d8a2 (drawcheck, touched, lock, netBots
+  1-3, the page bot matrix). Then the lead's accept --base 6341276d1, then DIRECT-45 (brief ebd44010b).
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
@@ -151,7 +150,8 @@ Briefs: reference/handoffs/briefs-1215/.
 3. Carried engine items: (ENG-LIP is now a lane, on 3-9's path);
    validateStage credits the lip hoist (FORGIVE.mantle 26; today it under-credits his reach, so 'needed'
    verdicts are unsound: ENG-39C 12-12); Dot's Easy finish-help yields to a laid line near the exit; HUD overlaps (3-7 upright card over the shrine caption,
-   sideways score badge over 'Touch the door!'); 3-8 upright shrine edge (camera clamp); flags drawn under 3-7's river picture; the 3-1
+   sideways score badge over 'Touch the door!'; the menu leaf over 'Touch the door!' when the door is at the top right: labelSafe.ts keeps
+   clear of the screen's edges but not the HUD's corners, ENG-45A 4-54 sideways 12-15); 3-8 upright shrine edge (camera clamp); flags drawn under 3-7's river picture; the 3-1
    tower shelf x397 + 10 more 3-1 slots (fallScan); castBots re-plans on a let-down; the bead bot's down-throw; 3-2's thrown-light room;
    the piece toy must lay the level's own geometry and pass validateStage [] (the engine card).
 4. Tools: ENG-ROUTE after 3-9's release (tools/inspect/route.ts draws moves the game can't make; abd5a588b's route rules +
@@ -471,3 +471,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:11 PM: ENG-47A pieces 5+6 in (carry hook accepted with conditions); ENG-QUEUE (b) in, its teach-card deviation accepted.
 - 9:13 PM: ENG-45A (3)+(4) done and LOOKED (accepted); one small retake (Dot drawn in front at the slit), then the checks once.
 - 9:14 PM: ENG-44C ACCEPTED (accept.ts PASS, CHECKED); ENG-44A archived ($97.68); DIRECT-44 merges b477acac6, then waits for the union.
+- 9:16 PM: ENG-45A's slit Dot LOOKED and accepted (0b5a3d8a2); the checks once. The door label under the menu leaf carried (engine).
