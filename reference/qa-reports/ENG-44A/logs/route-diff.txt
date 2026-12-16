@@ -1,0 +1,3 @@
+# ENG-44A route diff: tools/inspect/route.ts findRoute on 2-2 (a shimmy rope), 1-6 (liana chains), 3-4 (10 ropes), 8-2 (16 ropes), Normal and Easy, layout 1; base ae51d398c (clean worktree) vs code head 14e4f2638 (clean worktree); reference/qa-reports/ENG-44A/tools/routediff.mts
+## segs per run (base / head): 1-6N 222/222 ropes 0 lines 0 1-6E 265/265 ropes 0 lines 0 2-2N 219/219 ropes 1 lines 0 2-2E 215/215 ropes 1 lines 0 3-4N 79/79 ropes 10 lines 0 3-4E 79/79 ropes 10 lines 0 8-2N 141/141 ropes 16 lines 0 8-2E 147/147 ropes 16 lines 0
+route diff: EMPTY (8/8 routes identical: 2-2, 1-6, 3-4, 8-2, both settings)

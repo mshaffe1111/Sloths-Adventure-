@@ -1,0 +1,6 @@
+# PLANT ground-draw on cc98fce66:  1 file changed, 1 insertion(+), 1 deletion(-), Tue Dec 15 15:54:46 EST 2026
+-      const ground = end === 'left' ? r.stand0 : r.stand1;
++      const ground = undefined as number | undefined;
+not ok 1 - a post standing on ground shows no painted mist puff above the grass line; a post over the white keeps its foot
+# pass 0
+# fail 1

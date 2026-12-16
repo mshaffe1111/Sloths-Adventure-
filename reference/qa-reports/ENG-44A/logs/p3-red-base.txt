@@ -1,0 +1,7 @@
+# P3 RED on the base ae51d398c: the storm toy (linesHarness.ts from 17bb03ac5) laid by the base's lay.ts: its chime on line A's post is refused
+not ok 1 - normal: a chime on a soldiers' line's post over the white lays
+  error: "direct level 4-72: gust in beat 'B over the white': the lane at x 1250..2300: the chime at x 1300 is on no floor at y 820"
+not ok 2 - easy: a chime on a soldiers' line's post over the white lays
+  error: "direct level 4-72: gust in beat 'B over the white': the lane at x 1250..2300: the chime at x 1300 is on no floor at y 820"
+# pass 0
+# fail 2

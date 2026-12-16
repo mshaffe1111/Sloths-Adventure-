@@ -1,0 +1,11 @@
+# plant P1a on 25fe9036c: engine.ts fromLine removed from the rope catch (a line no longer caught falling from a line)
+ok 1 - a taut line is a required rope with the line look, a hanging line a swing liana with line; a short line is refused
+ok 2 - normal: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
+not ok 3 - normal: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
+not ok 4 - normal: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
+ok 5 - easy: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
+not ok 6 - easy: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
+not ok 7 - easy: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
+# pass 3
+# fail 4
+EXIT 0
