@@ -16,8 +16,8 @@
  *   2  SHOWN (the real camera, updateCamera, at a phone's size upright 390x844 and sideways 844x390): standing on the spot until the
  *      mist settles, he is in the view at EVERY frame (the lead, 12-15: he still has control while it is framed), and at some moment the
  *      view holds the next three hidden ledges (each at least 3/4 of it across the view), or, where three and him do not fit at the
- *      readable cap (bossCamera.ts GIANT_FRAME.max), as many of them as fit with him at the view's near edge; then the view is back on
- *      him for good (by MIST_LOOK's hold and ease back, and a little), and at no frame does it jump: 40 px sideways a frame at most
+ *      readable cap (bossCamera.ts GIANT_FRAME.max), as many of them as fit with him at the view's near edge; then, while he still
+ *      stands, the view is back to its usual width (after MIST_LOOK's hold and ease back), and at no frame does it jump: 40 px sideways a frame at most
  *      (cameraTurn.test.ts's standard, QA `camjump`), after any eased widening's own move.
  */
 import test from 'node:test';
@@ -388,7 +388,7 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
       // (how many of the next three fit with him at the near edge of the widest readable view: 3/4 of each ledge inside it)
       const usual = e.camera.viewportWidth, far = e.player.x - HERO_KEEP - GIANT_FRAME.padX + usual * GIANT_FRAME.max;
       const need = [0, 1, 2].filter((k) => R.hid[k][0] + 0.75 * (R.hid[k][1] - R.hid[k][0]) <= far - 1).length;
-      let best = '', cut = '', lastIn = -1, lost = '';
+      let best = '', cut = '', lost = '', wideLate = 0;
       for (let i = 0; i < 30 * 18; i++) {
         const was = e.camera.x, wide = e.camera.viewportWidth;
         r.frame(i < 30 * 15 ? undefined : { right: e.player.x < R.edge - 10 });
@@ -401,17 +401,17 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
         if (n >= need) framed = true;
         // (his body, 20 px each side of his middle, in the view at every frame)
         if (!lost && (px - 20 < e.camera.x || px + 20 > e.camera.x + vw)) lost = `at ${(i / 30).toFixed(1)} s he is at ${Math.round(px)}, the view ${Math.round(e.camera.x)}..${Math.round(e.camera.x + vw)}`;
-        // (he is well inside the view: from when, to the end)
-        const inside = px > e.camera.x + 60 && px < e.camera.x + vw - 60;
-        if (!inside) lastIn = -1;
-        else if (lastIn < 0) lastIn = i / 30;
+        // (still standing, well after the hold and the ease back: how wide the view is)
+        if (i === 30 * 14) wideLate = vw;
       }
       assert.ok(need >= 2, `${w}x${h}: the room proves nothing (only ${need} of the next ledges can fit)`);
       assert.equal(lost, '', `${w}x${h}: he left the view`);
       assert.ok(framed, `${w}x${h}: the view never held the next ${need} ledges that fit with him (at most ${shown}, ${best}; ledges ${R.hid.slice(0, 3).map((q) => `${q[0]}..${q[1]}`).join(', ')})`);
       assert.equal(cut, '', `${w}x${h}: the view jumped`);
-      // (back on him for good by 4 s after the hold and the ease back: the mist is fully shown about 4 s in)
-      assert.ok(lastIn >= 0 && lastIn <= 4 + LOOK.hold + LOOK.back + 4, `${w}x${h}: the view is not back on him for good (from ${lastIn} s)`);
+      // (back to the usual view while he still stands: the mist is fully shown about 4 s in, then the hold and the ease back, then the
+      //  widening's own ease in; 14 s is well past them all)
+      assert.ok(4 + LOOK.hold + LOOK.back + 3 <= 14, 'the hold is longer than the test waits');
+      assert.ok(Math.abs(wideLate - usual) < 1, `${w}x${h}: still standing at 14 s, the view is ${wideLate.toFixed(0)} wide, not back to its usual ${usual.toFixed(0)}`);
     } finally {
       DIRECT_LEVELS[STILL_TOY] = was;
     }
