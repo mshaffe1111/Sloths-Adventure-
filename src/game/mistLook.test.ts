@@ -360,18 +360,22 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
         if (n === 3) framed = true;
       }
       assert.ok(framed, `${w}x${h}: the view never held the next three ledges (at most ${shown}, ${best}; ledges ${R.hid.slice(0, 3).map((q) => `${q[0]}..${q[1]}`).join(', ')})`);
-      // (he walks on toward the first ledge: the view comes back to him, easing, never a jump)
-      let jump = 0, last = e.camera.x;
-      let back = false;
-      for (let i = 0; i < 90; i++) {
-        r.frame({ right: e.player.x < R.edge - 10 });
-        jump = Math.max(jump, Math.abs(e.camera.x - last));
-        last = e.camera.x;
+      // (and back to him, the usual way: every frame the view moves at most the usual follow's share of the way still to go to its aim,
+      //  RUN.follow at 30 frames a second (0.22), never a cut; within 4 s he is well inside it. He stands, then walks to the stand's end)
+      let cut = '', back = -1;
+      for (let i = 0; i < 30 * 6; i++) {
+        const was = e.camera.x, wide = e.camera.viewportWidth;
+        r.frame(i < 30 * 3 ? undefined : { right: e.player.x < R.edge - 10 });
+        // (its aim this frame; a frame the view eases wider or back (frameWide, eased itself) is not judged: it moves the view about him)
+        const aim = (e as unknown as { camera: { targetX: number } }).camera.targetX;
+        const moved = Math.abs(e.camera.x - was), left = Math.abs(aim - was);
+        if (!cut && Math.abs(e.camera.viewportWidth - wide) < 0.01 && moved > 0.25 * left + 2) cut = `at ${(i / 30).toFixed(1)} s the view moved ${moved.toFixed(0)} px of the ${left.toFixed(0)} to its aim`;
         const px = e.player.x;
-        if (px > e.camera.x + 20 && px < e.camera.x + e.camera.viewportWidth - 20) back = true;
+        if (back < 0 && px > e.camera.x + 60 && px < e.camera.x + e.camera.viewportWidth - 60) back = i / 30;
+        if (px <= e.camera.x + 20 || px >= e.camera.x + e.camera.viewportWidth - 20) back = -1;
       }
-      assert.ok(back, `${w}x${h}: the view never came back to him`);
-      assert.ok(jump <= 40, `${w}x${h}: the view jumped ${jump.toFixed(0)} px in one frame coming back`);
+      assert.equal(cut, '', `${w}x${h}: a cut, not an ease`);
+      assert.ok(back >= 0 && back <= 4, `${w}x${h}: the view is not back on him (${back} s)`);
     } finally {
       DIRECT_LEVELS[STILL_TOY] = was;
     }
