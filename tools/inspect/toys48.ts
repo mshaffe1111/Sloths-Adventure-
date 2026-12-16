@@ -1,0 +1,9 @@
+/** 4-8's toy rows (ENG-48A), by id, a label and layout: the tools that judge every one read this list (the guard's toy both winds) */
+import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
+import { LOOKOUT_TOY, lookoutToyLayout } from '../../src/game/direct/lookoutHarness.ts';
+import { GUARD_TOY, guardToyLayout } from '../../src/game/direct/guardHarness.ts';
+export const TOYS_48: Array<readonly [string, string, (s: Setting) => DirectLayout]> = [
+  [LOOKOUT_TOY, 'lookout', lookoutToyLayout],
+  [GUARD_TOY, 'guard wind right', (s) => guardToyLayout(s, 1)],
+  [GUARD_TOY, 'guard wind left', (s) => guardToyLayout(s, -1)],
+];

@@ -129,8 +129,8 @@ export interface W4Host {
   /** he is hidden from watchers (in a bush, or behind pouring water) */
   hidden: boolean;
   hurt(dir: number): void;
-  /** a Dot line, once per stage (`key` remembers it) */
-  tip(key: string, text: string, seconds: number): void;
+  /** a Dot line, once per stage (`key` remembers it); `must`: a lesson he needs to get on, said on every help setting (GuideOpts.warn) */
+  tip(key: string, text: string, seconds: number, must?: true): void;
   /** a Dot line, every time (a note she reads aloud) */
   say?(text: string, seconds: number): void;
   /** keep a find in the satchel SILENTLY (a note Dot has just read off a leaf): no bell, no burst, no card */
@@ -528,7 +528,7 @@ export class W4Play {
         const ev = stepLookout(m, s, p.x, h.hidden, lying, dt);
         const keeper = m.stair !== undefined;
         if (s.mode === 'stare') {
-          if (keeper) h.tip('w4:keeper', 'That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look', 3.4);
+          if (keeper) h.tip('w4:keeper', 'That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look', 3.4, true);
           else h.tip('w4:lookout', 'That monkey is watching! Get under cover before it shouts', 3);
         }
         if (ev.screech) {
@@ -568,8 +568,8 @@ export class W4Play {
         // up at him)
         p.x = s.x + (p.x >= s.x ? 30 : -30);
         p.vx = 0;
-        if (m.job === 'guard') h.tip('w4:guard', 'The guard will not let you pass. Wait for the wind to blow it over', 3.2);
-        else h.tip('w4:keeper', 'That lookout will not let you up. Knock some fruit down for it, and slip past while it eats', 3.4);
+        if (m.job === 'guard') h.tip('w4:guard', 'The guard will not let you pass. Wait for the wind to blow it over', 3.2, true);
+        else h.tip('w4:keeper', 'That lookout will not let you up. Knock some fruit down for it, and slip past while it eats', 3.4, true);
       }
     });
     // (a gatekeeper's screech shoos him back a step: away from it, a moment, no hurt)

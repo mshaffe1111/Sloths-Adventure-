@@ -10731,10 +10731,11 @@ export class GameEngine {
         p.vx = dir * 240;
         this.camera.trauma = Math.min(1, this.camera.trauma + 0.3);
       },
-      tip: (key, text, seconds) => {
+      tip: (key, text, seconds, must) => {
         if (tipHeard(id, key)) return;
         markTipHeard(id, key);
-        this.guide(text, seconds);
+        // (a lesson he cannot get on without, a gatekeeper's fruit or a guard's wind, is said on every help setting: GuideOpts.warn)
+        this.guide(text, seconds, must ? { warn: true } : undefined);
       },
       // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
       // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
