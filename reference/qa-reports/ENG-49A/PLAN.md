@@ -1,6 +1,6 @@
 # ENG-49A plan: 4-9's turning spire (plan only, no code)
 
-Base 5008aae64 (checked: `git rev-parse HEAD` = 5008aae6453e). Branch t-eng-49a (was free on origin). Written 8:04 PM to 8:25 PM ET 12-15.
+Base 5008aae64 (checked: `git rev-parse HEAD` = 5008aae6453e). Branch t-eng-49a (was free on origin). Started 7:53 PM, written by 8:05 PM ET 12-15.
 CHECKED = I opened the line myself. REPORTED = my read-only code survey (three Explore helpers in this session) gave the line; I have
 not opened it yet. Everything below is a proposal for the lead to rule on; nothing is built.
 
