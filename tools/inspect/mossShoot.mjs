@@ -1,12 +1,14 @@
 /**
  * THE MOSS SLIDE in the real game (ENG-47A piece 1): the dev server's page, the toy row played by the real engine, upright 390x844 and
  * sideways 844x390 at 2x. He is set at the top of the toy and LEFT TO SLIDE (no input on the slopes; Right held only on the level rest
- * pool, to walk on; Jump pressed and held at the lip for the leaf). A still is taken at each moment the stills list names, and every
- * frame's own update + draw time (the engine's, performance.now around its update and its render) is kept for the slide:
+ * pool, to walk on; Jump pressed and held at the lip for the leaf). A still is taken at each moment the stills list names. Over the
+ * slide, as tools/perf/frameprof.cjs does: every frame's gap (requestAnimationFrame to requestAnimationFrame) and a CPU profile (0.5 ms
+ * samples, a 4 ms busy marker __MARK_LIVE at the slide's start), written to <out dir>/frameprof-<setting>-<way up>.json in frameprof's
+ * own shape ({ profile, live, g }), so `cp` it to /tmp/frameprof.json and tools/perf/frameprof.py ranks the functions:
  *   node tools/inspect/mossShoot.mjs <stage> <out dir> <normal|easy>
  * The moments come from the stage's own run (GeneratedStage.moss), not from this file: mid-slide (the first slope, half way down),
  * the rise (climbing out of the first dip), at rest (stopped on the moss), off the lip (in the air past the run's end).
- * Prints one line a still and the frame times (count, median, p95, max of update+draw; frames over 50 ms), then EXIT n.
+ * Prints one line a still and the frame gaps (count, median, p95, max; gaps over 50 ms), then EXIT n.
  * WALK=1: the baseline on any stage (no moss needed): Right held for 9 s from the spawn, the same frame times, no stills.
  * ONLY=upright|sideways: one way up.
  */
@@ -56,20 +58,18 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   if (await skip.count().catch(() => 0)) await skip.first().click({ timeout: 3000 }).catch(() => {});
   await sleep(1500);
   // (the timing hook: the engine's own update and render, each frame; and the moments, read off the stage's first run)
+  const cdp = await ctx.newCDPSession(page);
+  await cdp.send('Profiler.enable');
+  await cdp.send('Profiler.setSamplingInterval', { interval: 500 });
   await page.evaluate(() => {
     const e = window.__engine();
-    const proto = Object.getPrototypeOf(e);
-    const U = proto.update, R = proto.render;
-    window.__ft = [];
+    // (the frame gaps, as frameprof.cjs keeps them: [ms since the slide began, the gap])
+    window.__g = [];
     window.__ftOn = false;
-    let t0 = 0;
-    e.update = function (...a) { t0 = performance.now(); return U.apply(this, a); };
-    e.render = function (...a) {
-      const r = R.apply(this, a);
-      if (window.__ftOn && t0) window.__ft.push(performance.now() - t0);
-      t0 = 0;
-      return r;
-    };
+    window.__MARK_LIVE = function __MARK_LIVE() { const t = performance.now() + 4; while (performance.now() < t); };
+    let last = -1;
+    const f = (t) => { if (window.__ftOn) { if (last >= 0) window.__g.push([Math.round(last - window.__live), Math.round(t - last)]); last = t; } requestAnimationFrame(f); };
+    requestAnimationFrame(f);
     if (e.lives < 5) e.lives = 9;
     e.clearGuide?.();
     if (!e.currentStage.moss?.length) return;
@@ -78,8 +78,9 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     const floor = e.platforms.filter((q) => !q.broken && P[0].x - 60 >= q.x && P[0].x - 60 <= q.x + q.width).sort((a, c) => a.y - c.y)[0];
     Object.assign(p, { x: P[0].x - 60, y: floor ? floor.y : P[0].y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1 });
   });
+  const begin = async () => { await cdp.send('Profiler.start'); await page.evaluate(() => { window.__MARK_LIVE(); window.__live = performance.now(); window.__ftOn = true; }); };
   if (walk) {
-    await page.evaluate(() => { window.__ftOn = true; });
+    await begin();
     await page.keyboard.down('ArrowRight');
     await sleep(9000);
     await page.keyboard.up('ArrowRight');
@@ -94,7 +95,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   if (!walk) await page.keyboard.down('ArrowRight');
   for (let t = Date.now(); Date.now() - t < 10000; await sleep(16)) if (await page.evaluate(() => !!window.__engine().mossRide)) break;
   if (!walk) await page.keyboard.up('ArrowRight');
-  if (!walk) await page.evaluate(() => { window.__ftOn = true; });
+  if (!walk) await begin();
   const t0 = Date.now();
   let pressed = false, restSince = 0;
   for (const m of moments) {
@@ -120,10 +121,13 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   }
   if (!walk) await sleep(2500);
   await page.keyboard.up('Space');
-  const ft = await page.evaluate(() => window.__ft);
-  const s = [...ft].sort((a, b) => a - b);
+  const { profile } = await cdp.send('Profiler.stop');
+  const g = await page.evaluate(() => { window.__ftOn = false; return window.__g; });
+  const live = await page.evaluate(() => window.__live);
+  fs.writeFileSync(path.join(outDir, `frameprof-${stage}-${setting}-${o.id}.json`), JSON.stringify({ profile, live, g }));
+  const s = g.map((x) => x[1]).sort((a, b) => a - b);
   const q = (k) => s[Math.min(s.length - 1, Math.floor(k * s.length))];
-  console.log(`frames ${o.id} ${setting}: n ${s.length} median ${q(0.5)?.toFixed(2)} ms p95 ${q(0.95)?.toFixed(2)} ms max ${s[s.length - 1]?.toFixed(2)} ms over50 ${s.filter((x) => x > 50).length}`);
+  console.log(`frame gaps ${o.id} ${setting}: n ${s.length} over ${Math.round((g[g.length - 1]?.[0] ?? 0) / 100) / 10} s, median ${q(0.5)} ms p95 ${q(0.95)} ms max ${s[s.length - 1]} ms, over 50 ms ${s.filter((x) => x > 50).length}`);
   await ctx.close();
 }
 await browser.close();
