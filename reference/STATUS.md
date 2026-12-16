@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 6:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -77,10 +77,10 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
-- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine, high): 4-4 pieces ACCEPTED at 3d07379e7. NEW JOB ENG-44B, GO 6:50 PM (brief
-  briefs-1215/eng-44b.txt): the bot respawned on a hung deck walks off its end (DIRECT-44's castBots, x 10210); is the spot fair, then the
-  fix + RED/GREEN/plant, touched, lock, castBots 1-40 on a scratch merge of t-direct-44. Base 3d07379e7, t-eng-44b; budget 1 h 15, hard
-  stop 2 h 30.
+- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine, high): ENG-44B (bot only): cause firsttimer.ts:871 relocate never takes a rope
+  point + :919 target goes back to the run's start; the respawn spot is FAIR (line 166 px over the deck, a plain jump). Fix head b8a64c78e
+  (line-up only from a hung deck; 4793bc3c7 superseded: it slowed kid Easy ~10 s). RED/GREEN, 5 plants bite. Running: touched, lock,
+  castBots 1-40 on the merge e44ee20f8 (REPORTED).
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 head db6baaa8f: lines capped 1,300, three new beats (horn into the
   swing, chime behind, two horns), the kit's chime line as the storm's teach (RealPlay test + plant). castBots 1-40: 352/360, 8 rescues
   (REPORTED), cause = the bot walking off a hung deck after a respawn -> ENG-44B. RULED (A): stop tuning, push, REPORT with counts and
@@ -96,8 +96,11 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj: ACCEPTED 57665a8a0 (the lead's accept.ts PASS, touched 23 files 134/134, lock 102/102;
   stills LOOKED at: mossy rock with drapes for the flat plank; CHECKED). ARCHIVED ($12.96). Carried: drawcheck's 7 inherited breaches
   (4-6 drawSettleGlow, 4-10 lair); vite outliving npx in tools/direct/shoot.mjs; other worlds' thin looks (lairs, World 5, World 10).
-- ENG-47A session_01FhBbYNvLnUNiSK1rnMUugD (engine, high): NEW, 4-7 Off the Edge's pieces (the moss slide, speed camera, rocks across a
-  slope, the last lip), PLAN FIRST (brief briefs-1215/eng-47a.txt), base 5008aae64, t-eng-47a. Plan due ~7:45 PM.
+- ENG-47A session_01FhBbYNvLnUNiSK1rnMUugD (engine, high): 4-7's pieces. PLAN ACCEPTED (2379ac2fc, PLAN.md; no slope physics today:
+  new mossSlide.ts polyline by arc length, top ~600 px/s; two roads; speed camera; trip rocks; spray reused; the last lip; bots). GO 7:06 PM.
+  RULED: left/right do nothing on moss; a hurt = a heart + speed x0.6; Easy x0.85; half-pipe last and only in budget; no sideways spray;
+  w4LongDrop.ts is DIRECT-47's to delete. (b1) piece 1 + ride bot + stills + frame time: budget 4 h, hard stop 5 h. Whole job 11 h / 13 h.
+  ART after (b1)'s stills (crust strip, top, dip, lip, Pokey's sliding frames).
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (a) READ, GO 6:08 PM. Cause 1: the gust row carries no mech, so the kit tip
   still counts as first. Cause 2: the kit tip (info, 9 s wait) is dropped unseen by Tips' busy cap (dotGuide.ts:829) after being
   marked sent: timing-dependent. Plan: StageHint.thing (data), the kit tip names its thing and is a first-time teach; a named thing
