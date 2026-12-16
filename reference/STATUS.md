@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -62,10 +62,12 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
 - REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): DONE (REPORT reference/qa-reports/REL-42/REPORT.md on release-0.10.13). Idle; archive after the merge.
-- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces. (d) ART WIRED, code head 81f809b7c (8 rows w4-46#*,
-  diveArt.ts, Sovereign stand-in gone; diveRow 22/0). Rough, named: her lane drawn at 70% (a hard pale band at full); the great dive's
-  spray still composed mist bits. Running: tests, plants, bots, touched (accept form told), lock, build, stills, page bot; then drawcheck,
-  (e). Budget 8:55 PM, hard stop 10:55 PM.
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces. Code head 186336944 (the paintings preload with the stage by
+  inventory id; faded edges). Container restarted ~7:49 PM, nothing lost. The lead LOOKED at its stills both shapes (dive frames, eagle,
+  feather read well) and SENT BACK four: (1) Pokey see-through in about half the stills (cause asked); (2) the tall fall a pasted
+  rectangle (straight right and bottom edges sideways; fade into the plume and mist); (3) her lane a white board (flat top: put the
+  painted wake-crown on it; edges break like water); (4) the great spray's oval puffs repeat in bands. Checks stopped, run ONCE on the
+  final head after the lead's second look. Budget 8:55 PM for the retake, hard stop 10:55 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): new code head 3c85b64b1: one Dot at every knot (vine/rope too), the snag
@@ -85,9 +87,8 @@ Briefs: reference/handoffs/briefs-1215/.
   swing, chime behind, two horns), the kit's chime line as the storm's teach (RealPlay test + plant). castBots 1-40: 352/360, 8 rescues
   (REPORTED), cause = the bot walking off a hung deck after a respawn -> ENG-44B. RULED (A): stop tuning, push, REPORT with counts and
   causes (the two other rescues traced), final stills; re-run 1-40 once ENG-44B is accepted. Medians 154-185 s accepted. Hard stop 9:15 PM.
-- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: DONE. FINDS ACCEPTED 7a063ebb3; BOTS ACCEPTED cc97df517 (a138f268b + DIRECT-43's H
-  9134b3a0d; the lead's accept.ts PASS: 157 files 1343/0, lock 101/102 with only 4-3's proto.w4 spot ids, accepted as intended; CHECKED).
-  DIRECT-43 merges cc97df517. Told to clean up and end; archive next.
+- ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: DONE and ARCHIVED ($139.71). FINDS ACCEPTED 7a063ebb3; BOTS ACCEPTED cc97df517 (the lead's
+  accept.ts PASS: 157 files 1343/0, lock 101/102 with only 4-3's proto.w4 spot ids, accepted as intended; CHECKED). DIRECT-43 merges it.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 3e707de96: the molting line out, its row named in a comment.
   RULED: wayside #9 by property; #6 (the tail plant) red on the branch only until ENG-43A BOTS lands, then the line goes back as
   dotOn('patience:r7b:done', ...), green before REPORT. Merge FINDS 7a063ebb3 now (told), BOTS when accepted, t-eng-must when accepted;
@@ -441,3 +442,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 7:25 PM Lane look: DIRECT-44's final Normal sideways sheet LOOKED at (lines, decks, storm; the double chime card is ENG-CHIME's). ENG-46A told darkBots is slow not hung (~33 min) + the accept log form. Old idle lanes (DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39B/C, ENG-ROUTE, ENG-44A after 44B, REL-42): archive at end of day.
 - 7:43 PM LANE LOOK: ENG-44C approved (prototype GREEN, kid N 3 169.7 s; waits on the accept of b8a64c78e); ENG-CARD and ENG-CHIME re-running in accept form (~8:20 PM); ENG-43A BOTS on M cc97df517, darkBots + lock ~7:45 PM; ENG-48A base B da6d54f1d, P2 guard GREEN. PR #90 open, not merged (CHECKED).
 - 7:53 PM ENG-43A BOTS ACCEPTED cc97df517 (accept.ts PASS, CHECKED); DIRECT-43 told to merge it, put the molting line back, then trace, 1-40, shards, REPORT. Its lane freed: ENG-49A (4-9 turning spire, xhigh, plan first) started.
+- 7:55 PM ENG-46A stills LOOKED at (186336944, both shapes): four rough items sent back (see-through Pokey, the tall fall pasted rectangle, the lane a white board, the spray repeats); its checks stopped until the retake. ENG-43A archived.
