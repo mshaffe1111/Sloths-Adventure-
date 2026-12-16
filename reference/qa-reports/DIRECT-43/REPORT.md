@@ -223,6 +223,23 @@ Eight rooms, x 0..16000, ground G 1500, shelf S 1340, upper floor U 1080 (one st
 - Stills tool artifact: the mist line (10-r4-mist-say) does not show in the stills, because the tool teleports past the fern card. The
   real-page trace shows it at x 7,868 / 7,509.
 
+## Last changes (the lead's 8:30 PM look at stills-final 10, 11, 12, 22)
+- The note's words, the lead's 33, in finds.ts w4_note (the label and the box are unchanged). Lines trace on 6691c8005, adult N
+  upright (trace-note33/): BAR PASS, SHRINE 145.3 s, 0 rescues, 0 errors.
+  - The note card now comes up at 74.4 s, x 10,932. The crumble tip "Shaky branches drop" shows at 101.2 s, x 14,785: ON the shelf
+    (which starts at 14,760), 25 px in. Before the change it was at x 15,122, past the shelf. Still not before the shelf.
+- The mist band (data, both rooms): x0 is now just past his stand (edge + 20), x1 is the far ledge end - 20, and it runs from the world's
+  top to its foot. The straight bottom edge across the upright screen is GONE (stills-mist2/, both shapes). Sideways, his rock and the
+  near cliff now show at the left.
+- ENGINE, not data (stills-mist2/ 11 and 12 upright):
+  - (a) the band fades out PAST its x0 (w4Play.ts:165-171 sideFade, MIST_SIDE), so upright it still covers his own stand and he floats
+    in white. The band can't start later in data: it must hold every hidden ledge, and the first is 80 px past the stand.
+  - (b) the band is opaque, so no backdrop shows through (its draw, w4Play.ts drawBack about :742-766).
+  - (c) upright, only about 1.5 of the 5 shown ledges are on screen. The view only drifts (patience view), and nothing frames the run
+    ahead (PieceHost.focus/frame is not used by the mist).
+- The lock: the band rect and the note's words change 4-3's proto.w4 only. No floor, platform, flag or petal moved, and the bots do not
+  read the mist. 1-40 stands on the layout.
+
 ## Learned
 - Run the bots on every toy shape a level reuses. The 4-31 shade toy (a bonus bud) was never botted. Its gap cost this level its
   first pass.
