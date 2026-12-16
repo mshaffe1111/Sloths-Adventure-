@@ -21,7 +21,8 @@ BEHIND him on the forward swing. The spot is fair to a person: the forward end o
 | plant: the shortcut back | `# pass 0 # fail 1` (27 lines) | plant-shortcut.txt |
 | touched on b477acac6, base b8a64c78e (1 changed source file, 56 test files) | RUNNING | touched.txt |
 | lock on b477acac6 | RUNNING | lock-head.txt |
-| castBots 4-4 seeds 1-40, every bot, both settings, on the merge t-direct-44 db6baaa8f + b477acac6 (38e3b0938) | RUNNING | castbots-1-40.txt / .jsonl |
+| castBots 4-4 seeds 1-40, every bot, both settings, on the merge t-direct-44 db6baaa8f + b477acac6 (38e3b0938) | **360/360**, none under the floor 120 s (fastest 143.0 s). Lives: kid N 14, child N 8, child E 10, middle N 1, middle E 3, expert N 1 (ENG-44B's merge: 14, 9, 10, 4, 3, 3) | castbots-1-40.txt / .jsonl |
+| NAMED for DIRECT-44, its stage times move: Normal medians drop as the swing's let-go now goes forward on the first good swing (kid 179.8 -> 170.0, adult 179.8 -> 169.8, middle 173.7 -> 153.9, expert 154.7 -> 152.5; child 185.0 -> 183.2); Easy within 2 s. Every run still over 2 minutes | the medians above vs ENG-44B logs/castbots-1-40.txt | castbots-1-40.txt |
 | tsc, generalitycheck | 0 errors; PASS (26 literals, 26 known) | (run at the commit) |
 
 ## Learned
