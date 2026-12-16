@@ -6,7 +6,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import { NET, NET_HOLES, type Net, type NetHole } from '../net.ts';
 import { NET_CELL, SLIT_BOX } from '../netArt.ts';
 import { knotMoment, type DotKnot } from '../w4Kit.ts';
-import type { Slit } from '../w4Net.ts';
+import { slitSpot, type Slit } from '../w4Net.ts';
 
 /** a net in a beat: its box (world px), its torn holes, and whether it starts tied up out of reach (a knot frees it) */
 export interface NetRow { x0: number; x1: number; top: number; bottom: number; holes?: NetHole[]; off?: true; /** the holds Dot scouts for him, in order (his hands' points; net.ts Net.scout) */ scout?: Array<{ x: number; y: number }> }
@@ -20,7 +20,7 @@ export interface KnotRow { x: number; y: number; /** where he asks from; a far k
 
 /** a slit torn in a net of the beat (w4Net.ts Slit): its middle, where he holds it from (on the net), and the far knot (its index in the
  *  beat's knots, laid with `via` this slit) she slips through to */
-export interface SlitRow { x: number; y: number; spot: { x0: number; x1: number; feet: number }; knot: number }
+export interface SlitRow { x: number; y: number; /** the edge he holds it from (-1 left, 1 right: his side of it); his place is there, w4Net.ts slitSpot */ side: -1 | 1; knot: number }
 
 /** the moments the beats' named knots publish (a laid line may wait on one: lay.ts Say.on): `knot:<id>:free`, and `:caught` for a snag */
 export function knotMomentNames(beats: ReadonlyArray<{ knots?: KnotRow[] }>): string[] {
@@ -78,7 +78,8 @@ export function withNets(st: GeneratedStage, beats: ReadonlyArray<{ name: string
     for (const sl of b.slits ?? []) {
       const far = (b.knots ?? [])[sl.knot];
       if (!far || far.via === undefined || (b.slits ?? [])[far.via] !== sl) throw new Error(`beat ${b.name}: the slit at ${sl.x} leads to no far knot laid through it`);
-      const onNet = nets.some((n) => !n.off && sl.x >= n.x0 && sl.x <= n.x1 && sl.spot.feet >= n.top + NET.hands && sl.spot.feet <= n.bottom);
+      const spot = slitSpot(sl.x, sl.y, sl.side, NET.hands);
+      const onNet = nets.some((n) => !n.off && spot.x0 >= n.x0 && spot.x1 <= n.x1 && spot.feet >= n.top + NET.hands && spot.feet <= n.bottom);
       if (!onNet) throw new Error(`beat ${b.name}: the slit at ${sl.x}: no net he can hold it from`);
       // (its painted patch's box, on the net's cell lines: the mesh is not drawn there, netArt.ts)
       const box = { x0: sl.x - SLIT_BOX.w / 2, x1: sl.x + SLIT_BOX.w / 2, y0: sl.y - SLIT_BOX.h / 2, y1: sl.y + SLIT_BOX.h / 2 };
@@ -86,7 +87,7 @@ export function withNets(st: GeneratedStage, beats: ReadonlyArray<{ name: string
       if (!host) throw new Error(`beat ${b.name}: the slit at ${sl.x}: its patch (${SLIT_BOX.w}x${SLIT_BOX.h}) is not inside one net`);
       if ((box.x0 - host.x0) % NET_CELL || (box.y0 - host.top) % NET_CELL) throw new Error(`beat ${b.name}: the slit at ${sl.x},${sl.y} is off the net's cell lines (its box's left/top at x0 + 32k, top + 32k)`);
       host.cutouts = [...(host.cutouts ?? []), box];
-      slits.push({ x: sl.x, y: sl.y, x0: sl.spot.x0, x1: sl.spot.x1, feet: sl.spot.feet, knot: firstKnot + sl.knot });
+      slits.push({ x: sl.x, y: sl.y, side: sl.side, x0: spot.x0, x1: spot.x1, feet: spot.feet, knot: firstKnot + sl.knot });
     }
   }
   if (!nets.length) return st;

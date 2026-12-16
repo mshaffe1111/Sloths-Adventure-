@@ -1325,7 +1325,11 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
   ctx.restore();
 }
 
-function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes) {
+/** is a knot drawn as the code ring (a vine's or a rope's knot), not as part of a painted net bundle (a net's knot)? */
+export const knotRing = (k: Pick<DotKnot, 'releases'>): boolean => k.releases.kind !== 'net';
+
+/** a knot, its spot's mark and Dot at it (exported for its draw test) */
+export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { freedAt?: number }, t: number, T: KnotTimes) {
   ctx.save();
   // the spot he waits on: a soft glow on the ground with Dot's little landing mark in it, and a ring round it that fills as he keeps still
   const mark = knotMark(st, st.freedAt === undefined ? 0 : t - st.freedAt);
@@ -1370,7 +1374,8 @@ function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotState & { f
     }
     ctx.globalAlpha = 1;
   }
-  if (st.phase !== 'free') {
+  // (a knot that frees a net is the painted bundle's own knot, netArt.ts: no code ring is drawn there, the lead 12-15)
+  if (st.phase !== 'free' && knotRing(k)) {
     // the knot: it shakes while she picks at it, and comes loose a strand at a time
     const shake = st.phase === 'picking' ? Math.sin(t * 40) * 2.5 : 0;
     const left = st.phase === 'picking' ? 1 - 0.5 * Math.min(1, st.t / T.pick) : 1;

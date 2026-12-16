@@ -39,11 +39,11 @@ const SHOTS = {
   ],
   // (he hangs still at the slit: it opens, she slips through, flies on to the far knot, the net beyond unrolls)
   '4-52': [
-    { name: 'a-at-slit', x: 788, y: 446, net: 1, wait: 700 },
-    { name: 'b-held-wide', x: 788, y: 446, net: 1, wait: 700 },
-    { name: 'c-through', x: 788, y: 446, net: 1, wait: 500 },
-    { name: 'd-far-knot', x: 788, y: 446, net: 1, wait: 1200 },
-    { name: 'e-unrolled', x: 788, y: 446, net: 1, wait: 1800 },
+    { name: 'a-at-slit', x: 724, y: 446, net: 1, wait: 700 },
+    { name: 'b-held-wide', x: 724, y: 446, net: 1, wait: 700 },
+    { name: 'c-through', x: 724, y: 446, net: 1, wait: 500 },
+    { name: 'd-far-knot', x: 724, y: 446, net: 1, wait: 1200 },
+    { name: 'e-unrolled', x: 724, y: 446, net: 1, wait: 1800 },
   ],
   // (the timed knot under the gust lane and the rock line: a still on its patch while the clock runs; the shots fall where they fall)
   '4-53': [

@@ -48,7 +48,9 @@ export interface Slit {
   /** the slit's middle (world px), on a net */
   x: number;
   y: number;
-  /** where he holds it from: his middle within x0..x1, his feet near `feet` (on the net) */
+  /** the edge he holds it from (-1 its left, 1 its right: the side he comes from), so its middle is clear for Dot */
+  side: -1 | 1;
+  /** where he holds it from: his middle within x0..x1 (at that edge), his feet near `feet` (on the net) */
   x0: number;
   x1: number;
   feet: number;
@@ -60,6 +62,16 @@ export interface Slit {
 export const SLIT = { hold: 1.2, through: 0.8, wider: 0, reach: 40 } as const;
 /** Easy: the slit is wider (World 4's mix, 4-5): held open sooner, from a wider place */
 export const SLIT_EASY = { hold: 0.6, through: 0.8, wider: 14, reach: 40 } as const;
+/**
+ * where he holds a slit from (the lead 12-15: no new pose; he holds it from its EDGE, his hand on the near edge, his body beside it, the
+ * middle clear for Dot): his middle at the patch box's edge on his side (`edge` from the slit's middle), `half` either way, his hands at
+ * the slit's middle height. Pokey is 38 wide, so his body stays clear of the opening (~76 wide held)
+ */
+export const SLIT_HOLD = { edge: 64, half: 20 } as const;
+export function slitSpot(x: number, y: number, side: -1 | 1, hands: number): { x0: number; x1: number; feet: number } {
+  const cx = x + side * SLIT_HOLD.edge;
+  return { x0: cx - SLIT_HOLD.half, x1: cx + SLIT_HOLD.half, feet: y + hands };
+}
 export type SlitTimes = { readonly hold: number; readonly through: number; readonly wider: number; readonly reach: number };
 export const slitTimes = (easy: boolean): SlitTimes => (easy ? SLIT_EASY : SLIT);
 

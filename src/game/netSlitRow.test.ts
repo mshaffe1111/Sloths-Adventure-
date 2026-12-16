@@ -30,17 +30,19 @@ type W4 = { knots: Array<{ phase: string }>; slits: Array<{ phase: string }> };
 const w4 = (r: RealPlay) => (r.e as unknown as { w4: W4 }).w4;
 const net2 = (r: RealPlay) => (r.e as unknown as { nets: Net[] }).nets.find((n) => n.id === 2)!;
 
-/** onto the net and to the slit's place */
+/** onto the net and to the slit's place as the stage laid it (its own x0..x1 and feet, w4Net.ts slitSpot) */
 function toSlit(r: RealPlay) {
-  r.stand(T.spot.x0 + 40, T.floor);
+  const sl = (r.e as unknown as { w4: { w4: { slits: Slit[] } } }).w4.w4.slits[0];
+  const cx = (sl.x0 + sl.x1) / 2;
+  r.stand(cx, T.floor);
   for (let i = 0; i < 10; i++) r.frame({});
-  for (let i = 0; i < 30 * 6 && !(r.p.netId === 1 && r.p.y <= T.spot.feet); i++) r.frame({ up: true });
+  for (let i = 0; i < 30 * 6 && !(r.p.netId === 1 && r.p.y <= sl.feet); i++) r.frame({ up: true });
   assert.equal(r.p.netId, 1);
-  assert.ok(Math.abs(r.p.y - T.spot.feet) < 6, `at the slit (${r.p.y.toFixed(0)})`);
+  assert.ok(Math.abs(r.p.y - sl.feet) < 6 && r.p.x >= sl.x0 && r.p.x <= sl.x1, `at the slit's place (${r.p.x.toFixed(0)}, ${r.p.y.toFixed(0)})`);
 }
 
 test('the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider', () => {
-  const s: Slit = { x: 800, y: 380, x0: 760, x1: 840, feet: 470, knot: 0 };
+  const s: Slit = { x: 800, y: 380, side: -1, x0: 760, x1: 840, feet: 470, knot: 0 };
   let st = newSlit();
   for (let i = 0; i < Math.ceil(SLIT.hold * 30) + 1; i++) st = stepSlit(st, true, 1 / 30);
   assert.equal(st.phase, 'through');
@@ -80,6 +82,29 @@ for (const s of ['normal', 'easy'] as const) {
       assert.equal(w4(r).knots[0].phase, 'tied');
       assert.equal(net2(r).off, true);
       assert.ok(i / 30 >= T2.hold - 0.1);
+    });
+  });
+}
+
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-15, no new pose)`, (t) => {
+    play(s, (r) => {
+      toSlit(r);
+      const sl = (r.e as unknown as { w4: { w4: { slits: Slit[] } } }).w4.w4.slits[0];
+      assert.equal(sl.side, -1);
+      let through = 0, worst = Infinity;
+      for (let i = 0; i < 30 * 4 && w4(r).slits[0].phase !== 'done'; i++) {
+        r.frame({});
+        if (w4(r).slits[0].phase === 'through') {
+          through++;
+          // his body (38 wide) against the held opening's middle (Dot's way, +-20 of the slit's middle)
+          worst = Math.min(worst, sl.side * (r.p.x - sl.x) - 19 - 20);
+        }
+      }
+      t.diagnostic(`${s}: ${through} frames slipping through; clearance between his body and the slit's middle: ${worst.toFixed(0)} px`);
+      assert.ok(through > 0, 'she slipped through');
+      assert.ok(worst >= 0, `his body clear of the slit's middle (${worst.toFixed(0)} px)`);
+      assert.equal(w4(r).slits[0].phase, 'done');
     });
   });
 }

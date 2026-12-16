@@ -13,7 +13,9 @@ export const NET_SLIT_ROW = {
   floor: 700, width: 2100, spawn: 200,
   net1: { x0: 500, x1: 1100, top: 200, bottom: 700 },
   /** the slit's patch box (128 x 160) on the net's cell lines: its left at x0 + 32 x 7, its top at top + 32 x 3 */
-  slit: { x: 788, y: 376 }, spot: { x0: 748, x1: 828, feet: 446 },
+  slit: { x: 788, y: 376 }, side: -1 as const,
+  /** where he holds it from: its left edge (w4Net.ts slitSpot: his middle 64 left of its middle, hands at its middle height) */
+  spot: { x0: 704, x1: 744, feet: 446 },
   net2: { x0: 1100, x1: 1400, top: 150, bottom: 520 }, knot: { x: 1250, y: 172 },
   ledge: { x0: 1400, x1: 2100, y: 220 }, flag: 1550, exit: 1850,
 } as const;
@@ -27,7 +29,7 @@ export function netSlitToyLayout(_setting: Setting): DirectLayout {
       floors: [{ x0: 0, x1: T.ledge.x0, y: T.floor, style: 'moss_stone' }, { x0: T.ledge.x0, x1: T.ledge.x1, y: T.ledge.y, style: 'moss_stone' }],
       nets: [{ ...T.net1 }, { ...T.net2, off: true }],
       knots: [{ x: T.knot.x, y: T.knot.y, frees: 1, via: 0 }],
-      slits: [{ x: T.slit.x, y: T.slit.y, spot: { ...T.spot }, knot: 0 }],
+      slits: [{ x: T.slit.x, y: T.slit.y, side: T.side, knot: 0 }],
       flags: [{ x: T.flag, floor: T.ledge.y }],
     }],
   };
