@@ -273,18 +273,29 @@ function bareRoom(view: { x0: number; x1: number; y0: number; y1: number }) {
 // the upright view on the stand, as the engine places it (440 world px across, him a third in), and a little taller than the screen
 const VIEW = { x0: R.edge - 300, x1: R.edge + 1600, y0: U - 600, y1: U + 400 };
 
-test('1 hidden: his rock and the near cliff plain, every hidden ledge unreadable, the backdrop faint through the mist, no straight edge', () => {
-  const { c, st } = drawRoom(VIEW, 0);
-  const bare = bareRoom(VIEW);
-  assert.deepEqual([...new Set(c.missed)], [], 'every call the mist draw makes is one the software canvas draws');
-  // (a) the stand's rock and the near cliff under it (its body, under the settle glow on its top)
+/** the room hidden, drawn once for the four checks */
+let drawn: { c: SoftCanvas; st: Laid; bare: SoftCanvas } | null = null;
+const hidden = () => {
+  if (!drawn) { const { c, st } = drawRoom(VIEW, 0); drawn = { c, st, bare: bareRoom(VIEW) }; }
+  return drawn;
+};
+
+test('1 hidden: every call the mist draw makes is one the software canvas draws', () => {
+  assert.deepEqual([...new Set(hidden().c.missed)], []);
+});
+
+test('1a hidden: the rock he stands on and the near cliff under it are plainly visible', () => {
+  const { c, bare } = hidden();
   let worst = 0, at = '';
   for (let x = R.edge - STAND; x < R.edge; x += 2) for (let y = U + 20; y < U + 90; y += 3) {
     const k = thickness(c, bare, x, y);
     if (k > worst) { worst = k; at = `${x},${y}`; }
   }
   assert.ok(worst < 0.12, `(a) the mist over his own rock is ${worst.toFixed(2)} thick at ${at} (wanted under 0.12: plainly visible)`);
-  // (b) every hidden ledge: its whole drawn body
+});
+
+test('1b hidden: every hidden ledge stays unreadable', () => {
+  const { c, st, bare } = hidden();
   const ids = new Set(hiddenIds(st));
   const ledges = st.platforms.filter((p) => ids.has(p.id));
   assert.equal(ledges.length, 5);
@@ -296,8 +307,11 @@ test('1 hidden: his rock and the near cliff plain, every hidden ledge unreadable
     }
     assert.ok(thin >= 0.85, `(b) the hidden ledge at ${p.x} shows through: the mist is only ${thin.toFixed(2)} thick at ${where}`);
   }
-  // (c) the backdrop's columns through the mist over open air, away from the ledges (300 px over their tops): the contrast between a
-  //     light column and the dark one beside it, against the same pair with no mist
+});
+
+test("1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)", () => {
+  const { c, bare } = hidden();
+  // (the contrast between a light column and the dark one beside it, 350 px over the ledges' tops, against the same pair with no mist)
   let best = 0;
   for (let x = R.edge + 120; x + 160 < R.far - 100; x += 160) {
     const y = U - 350;
@@ -305,7 +319,10 @@ test('1 hidden: his rock and the near cliff plain, every hidden ledge unreadable
     best = Math.max(best, d / d0);
   }
   assert.ok(best >= 0.2, `(c) the backdrop keeps only ${(best * 100).toFixed(0)}% of its contrast through the mist over the gap (a flat white screen; wanted 20% or more)`);
-  // (d) the band's near end: no step of over 0.06 between pixels side by side, and its half-thick line moves 12 px or more up the screen
+});
+
+test("1d hidden: no straight mist edge: the band's near end is soft and uneven", () => {
+  const { c, bare } = hidden();
   let step = 0, stepAt = '';
   const halves: number[] = [];
   for (let y = U - 500; y < U + 300; y += 10) {
