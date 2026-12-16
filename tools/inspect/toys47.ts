@@ -3,5 +3,6 @@ import type { DirectLayout, Setting } from '../../src/game/direct/lay.ts';
 import { MOSS_TOY, mossToyLayout } from '../../src/game/direct/mossHarness.ts';
 import { ROADS_TOY, roadsToyLayout } from '../../src/game/direct/roadsHarness.ts';
 import { ROCKS_TOY, rocksToyLayout } from '../../src/game/direct/rocksHarness.ts';
+import { MOSS_SPRAY_TOY, mossSprayToyLayout } from '../../src/game/direct/mossSprayHarness.ts';
 
-export const TOYS_47: Array<readonly [string, (s: Setting) => DirectLayout]> = [[MOSS_TOY, mossToyLayout], [ROADS_TOY, roadsToyLayout], [ROCKS_TOY, rocksToyLayout]];
+export const TOYS_47: Array<readonly [string, (s: Setting) => DirectLayout]> = [[MOSS_TOY, mossToyLayout], [ROADS_TOY, roadsToyLayout], [ROCKS_TOY, rocksToyLayout], [MOSS_SPRAY_TOY, mossSprayToyLayout]];
