@@ -7,7 +7,8 @@
  *   open   the soldiers above haul it up over GATE.move s and hold it there: its foot GATE.lift over the floor, room to walk under
  *   calm   it comes down over GATE.move s and stays shut till the next horn
  * It NEVER comes down on him: while he is under it, it holds where it is. On Easy the lay doubles the warn and the open spell.
- * The gate panel is a plain stand-in (lashed poles) until the lead's painted gate; its rope and pulley are 4-4's (lineArt.ts).
+ * The gate panel is a plain stand-in (lashed poles) until the lead's painted gate; its frame is 4-4's posts, rope and pulley (lineArt.ts
+ * drawWinchFrame: the lead's ruling 12-15, a piece built once and reused).
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
 import type { PieceKind, PieceHost, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -16,7 +17,7 @@ import type { DotLight } from '../dotLight.ts';
 import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { warmDot } from '../dotSprite.ts';
-import { drawHangingLine, warmLineArt } from '../lineArt.ts';
+import { drawWinchFrame, warmLineArt } from '../lineArt.ts';
 import { drawHornLook, hornLookAt, winchPhase, type Winch } from './winchPiece.ts';
 
 /** a laid gate: its platform (id), where it stands (x, its middle; the floor's y), and its horn clock (winchPiece.ts Winch; `jerk` = open) */
@@ -24,9 +25,10 @@ export interface Gate { platform: number; x: number; floor: number; clock: Omit<
 
 /**
  * the gate's numbers (px, s): its width and height (about 0.6 x 2.2 Pokey: taller than his highest jump, protoCheck.ts maxRise), how high its foot rises over the floor (room to walk under),
- * how long it takes to rise or come down, how far over it the pulley hangs, and how near (px across) he must be for its horn to sound
+ * how long it takes to rise or come down, how far over its top (risen) the frame's beam is and how far either side its posts stand, and
+ * how near (px across) he must be for its horn to sound
  */
-export const GATE = { w: 50, h: 200, lift: 125, move: 0.6, pulley: 120, near: 900 } as const;
+export const GATE = { w: 50, h: 200, lift: 125, move: 0.6, beam: 40, frame: 62, near: 900 } as const;
 
 /** how far up the gate is (0 shut, 1 up) at its clock's time t, before the hold while he is under it */
 export function gateUp(c: Omit<Winch, 'rope'>, t: number): number {
@@ -85,9 +87,13 @@ class GatePiece implements StagePiece {
     this.gates.forEach((g, i) => {
       const pl = this.plats[i];
       if (!pl || Math.abs(g.x - host.player.x) > 1400) return;
-      const top = g.floor - GATE.h - GATE.lift - GATE.pulley;
-      // (the soldiers' rope from its pulley above down to the gate's top: 4-4's line art; a plain rope until it loads)
-      if (!drawHangingLine(ctx, g.x, top, pl.y - top + 6, 0)) {
+      // (the soldiers' winch frame: two of 4-4's posts on the floor either side, its rope laid as the beam, the pulley under it and the gate's
+      // rope down to the gate's top; plain wood and rope until the pictures load)
+      const beam = g.floor - GATE.h - GATE.lift - GATE.beam, x0 = g.x - GATE.frame, x1 = g.x + GATE.frame, top = beam + 10;
+      if (!drawWinchFrame(ctx, x0, x1, g.x, beam, g.floor, pl.y - top + 6)) {
+        ctx.fillStyle = '#5b4426';
+        for (const px of [x0, x1]) ctx.fillRect(px - 6, beam - 6, 12, g.floor - beam + 6);
+        ctx.fillRect(x0, beam - 4, x1 - x0, 8);
         ctx.strokeStyle = '#8b6b3d';
         ctx.lineWidth = 3;
         ctx.beginPath();

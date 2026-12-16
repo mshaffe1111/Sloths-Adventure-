@@ -142,6 +142,25 @@ export function drawHangingLine(ctx: CanvasRenderingContext2D, x: number, top: n
   return true;
 }
 
+/**
+ * THE SOLDIERS' WINCH FRAME (pieces/gatePiece.ts, ENG-48A: the winch-gate "worked from above"; built from this kit, no picture of its own):
+ * a post standing on the floor (`ground`) at each of `x0` and `x1`, the taut rope tiled level between their cleats at `beam`, and under its
+ * middle `x` the pulley with the gate's rope hanging `len` down from it (to the gate's top). False until the pictures have loaded
+ */
+export function drawWinchFrame(ctx: CanvasRenderingContext2D, x0: number, x1: number, x: number, beam: number, ground: number, len: number): boolean {
+  const rope = ready('taut'), post = ready('post');
+  if (!rope || !post) return false;
+  const T = LINE_ART.taut;
+  // (the beam: the taut rope's tile laid level, whole tiles, the last one cut to fit)
+  const rw = rope.naturalWidth || rope.width, rh = rope.naturalHeight || rope.height;
+  for (let xx = x0; xx < x1; xx += T.w) {
+    const part = Math.min(T.w, x1 - xx);
+    ctx.drawImage(rope, 0, 0, rw * (part / T.w), rh, xx, beam - T.h / 2, part, T.h);
+  }
+  for (const px of [x0, x1]) drawPostOnGround(ctx, post, px, beam - LINE_FIT.cleat, ground);
+  return drawHangingLine(ctx, x, beam + LINE_FIT.wheel, len, 0);
+}
+
 /** THE HUNG DECK (direct/lay.ts Beat.hung): the painted deck over its platform (its walk top the deck's top edge) and two hangers up to
  *  pulleys on the line over it (`line`: that line's y). False until the pictures have loaded */
 export function drawHungDeck(ctx: CanvasRenderingContext2D, p: Pick<Platform, 'x' | 'y' | 'width'>, line: number): boolean {

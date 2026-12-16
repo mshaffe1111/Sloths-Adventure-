@@ -189,13 +189,15 @@ export function gateFaults(r: GateRow, platforms: ReadonlyArray<{ x: number; y: 
   const at = `winch-gate at x ${r.x}`;
   const warn = r.warn * (easy ? 2 : 1), open = r.open * (easy ? 2 : 1);
   for (const x of [r.x - GATE.w / 2 - 40, r.x, r.x + GATE.w / 2 + 40]) if (!onFloor(platforms, x, r.floor)) out.push(`${at}: no floor at x ${x} (y ${r.floor}) on its way through`);
+  for (const x of [r.x - GATE.frame, r.x + GATE.frame]) if (!onFloor(platforms, x, r.floor)) out.push(`${at}: its frame's post at x ${x} stands on no floor (y ${r.floor})`);
   if (!(warn >= 1)) out.push(`${at}: its horn warns ${warn} s, under 1 s`);
   const need = (GATE.w + 80) / KEEP.walk + GATE.move + GATE_FIT.spare;
   if (!(open >= need)) out.push(`${at}: open ${open} s, under the ${need.toFixed(1)} s it takes to rise and walk under it`);
   if (!(r.period - warn - open - GATE.move >= GATE_FIT.shut)) out.push(`${at}: no shut spell between its openings (period ${r.period}, warn ${warn}, open ${open}${easy ? ', Easy' : ''})`);
-  const top = r.floor - GATE.h - GATE.lift;
-  const roof = platforms.find((p) => p.x < r.x + GATE.w / 2 && p.x + p.width > r.x - GATE.w / 2 && p.y + p.height > top - 4 && p.y < r.floor - GATE.h);
-  if (roof) out.push(`${at}: a ledge at x ${roof.x}, y ${roof.y} is in the way of the gate rising`);
+  // (the gate risen and its frame's beam over it: no ledge in that box)
+  const top = r.floor - GATE.h - GATE.lift - GATE.beam - 10;
+  const roof = platforms.find((p) => p.x < r.x + GATE.frame && p.x + p.width > r.x - GATE.frame && p.y + p.height > top && p.y < r.floor - GATE.h);
+  if (roof) out.push(`${at}: a ledge at x ${roof.x}, y ${roof.y} is in the way of the gate rising or its frame`);
   return out;
 }
 

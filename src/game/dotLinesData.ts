@@ -375,6 +375,8 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["w4.guard", "4-8", "guide", "info", "The guard will not let you pass. Wait for the wind to blow it over", "It won't let you pass. Wait for the wind.", null, null, "capuchin"],
   ["w4.keeper", "4-8", "guide", "info", "That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look", "It's watching its stair. Knock some fruit down!", null, null, "capuchin"],
   ["w4.keeper.block", "4-8", "guide", "info", "That lookout will not let you up. Knock some fruit down for it, and slip past while it eats", "Knock some fruit down, then slip past.", null, null, "capuchin"],
+  ["w4.hornlook", "4-8", "guide", "info", "It's looking! Hide behind the falling water before it blows its horn", "It's looking! Hide behind the falls!", null, null, "capuchin"],
+  ["w4.hornHit", "4-8", "guide", "info", "Ouch! When it blows its horn, get behind the falling water", "Ouch! Hide before it blows its horn.", null, null, "capuchin"],
   ["hint.4-9.back", "4-9", "stage hint", "info", "It climbs back up quick. Be right behind it when the gust comes", null, null, null, "capuchin"],
   ["hint.4-9.chimes", "4-9", "stage hint", "info", "The chimes! They ring before the wind blows. Jump with it behind you", null, null, null, null],
   ["hint.4-9.edge", "4-9", "stage hint", "info", "A guard on the edge! When the wind blows it off, run, and glide with the gust behind you", null, null, null, "capuchin on the edge"],
