@@ -184,6 +184,13 @@ const MIST_BODY = 120;
  *  edge wanders across as it goes up the screen (px, two waves) */
 const MIST_MIN_END = 40;
 const MIST_WAVE = [16, 8] as const;
+/** beside ground: the ramp starts this share of the way across the soft end, and the billows fill in toward the ground (drawBank). Each
+ *  billow: its radius as a share of the end's width [least, most], how far in from the ground its near side may sit (share), its
+ *  strength against the wash there, and one every `step` px up the screen */
+const MIST_RAMP_IN = 0.4;
+const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.5, alpha: 0.7, step: 20 } as const;
+/** a steady 0..1 from a number (the billows' sizes and reaches: the same every frame and every run) */
+const hash01 = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
 /** a band's look, worked out from the spot and what stands round it: its soft ends [outer, inner] each side, the rows it is thick over */
 type BankShape = { near: [number, number]; far: [number, number]; nearGround: boolean; farGround: boolean; rows: Array<{ top: number; bottom: number }>; ledges: Array<{ x0: number; x1: number; y: number }> };
 /** where the view looks while he stands on a mist spot (or waits under a knot, or by a tree fall): look */
@@ -823,12 +830,37 @@ export class W4Play {
         //  the end's width, so the ramp is never a step)
         const wv = MIST_WAVE[0] * (0.5 + 0.5 * Math.sin(my / 90 + t * 0.35)) + MIST_WAVE[1] * (0.5 + 0.5 * Math.sin(my / 37 - t * 0.6));
         const w = Math.min(wv, 0.5 * Math.abs(ends.near[1] - ends.near[0])), wf = Math.min(wv, 0.5 * Math.abs(ends.far[0] - ends.far[1]));
-        const n0 = ends.near[0] + w, n1 = nIn;
+        // (beside ground the ramp itself starts MIST_RAMP_IN of the way across: the billows below carry the mist out toward the ground)
+        const n0 = ends.near[0] + (ends.nearGround ? MIST_RAMP_IN * (nIn - ends.near[0]) : w), n1 = nIn;
         if (n1 > xa && n0 < xb && n1 > n0) ctx.drawImage(up, n0, y, n1 - n0, h);
-        const f0 = fIn, f1 = ends.far[0] - wf;
+        const f0 = fIn, f1 = ends.far[0] - (ends.farGround ? MIST_RAMP_IN * (ends.far[0] - fIn) : wf);
         if (f1 > xa && f0 < xb && f1 > f0) ctx.drawImage(down, f0, y, f1 - f0, h);
         y = y1;
       }
+      // the billows: at an end beside ground, a column of soft puffs of different sizes, each reaching a different way toward the ground
+      // (never onto it), so the edge bulges and draws back up the screen like a bank of fog, never a box (the lead's look, 12-15 9:24 PM)
+      const billow = (e: [number, number], dir: number) => {
+        const gap = Math.abs(e[1] - e[0]);
+        const pic = softPuff('223,231,238');
+        for (let k = Math.floor((top - MIST_BILLOW.step) / MIST_BILLOW.step); k * MIST_BILLOW.step < bottom + MIST_BILLOW.step; k++) {
+          // (its reach steps round the golden ratio, so no two billows side by side reach alike: the edge never runs straight)
+          const g = k * 0.6180339887 + 0.3;
+          const h1 = hash01(k * 3.1), h2 = g - Math.floor(g), h3 = hash01(k * 5.3 + 2.9);
+          const y = k * MIST_BILLOW.step + Math.sin(t * 0.4 + k) * 4;
+          const inside = Math.max(0, ...bands.map((b) => 1 - bandGap(b, y) / MIST_EDGE));
+          const a = Math.min(1, MIST_THICK * at(y) + MIST_HAZE * inside) * MIST_BILLOW.alpha;
+          if (a <= 0.01) continue;
+          const r = gap * (MIST_BILLOW.r[0] + (MIST_BILLOW.r[1] - MIST_BILLOW.r[0]) * h1), ry = r * (1 + 0.35 * h3);
+          // (its near side reaches 0..MIST_BILLOW.reach of the way in from the ground: the ground itself is never under it)
+          const near = e[0] + dir * gap * MIST_BILLOW.reach * h2;
+          const cx = near + dir * r;
+          if (cx + r < xa || cx - r > xb) continue;
+          ctx.globalAlpha = a;
+          ctx.drawImage(pic, cx - r, y - ry, 2 * r, 2 * ry);
+        }
+      };
+      if (ends.nearGround) billow(ends.near, 1);
+      if (ends.farGround) billow(ends.far, -1);
       ctx.globalAlpha = 1;
     }
     // drifting puffs on top, so it reads as mist rather than a wall

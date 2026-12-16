@@ -371,6 +371,33 @@ test("1d hidden: no straight mist edge: the band's near end is soft and uneven",
   assert.ok(halves.length > 10 && Math.max(...halves) - Math.min(...halves) >= 12, `(d) the band's edge is a ruled line: its half-thick x runs ${Math.min(...halves)}..${Math.max(...halves)} up the screen`);
 });
 
+test("1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground", () => {
+  const { c, bare } = hidden();
+  // (where the mist is half as thick as it is just past the first ledge, every 4 px up the screen, to a tenth of a world px)
+  const rows: Array<{ y: number; half: number }> = [];
+  for (let y = U - 500; y < U + 300; y += 4) {
+    const full = thickness(c, bare, R.hid[0][0] + 40, y);
+    if (full < 0.2) continue;
+    let half = NaN;
+    for (let x = R.edge; x < R.hid[0][0] + 20; x += 1 / K) if (thickness(c, bare, x, y) >= 0.5 * full) { half = x; break; }
+    if (!Number.isNaN(half)) rows.push({ y, half });
+  }
+  assert.ok(rows.length > 100, `(e) only ${rows.length} rows read`);
+  // (a straight edge: 40 px or more of rows whose half-thick x moves under 3 px)
+  let run = '';
+  for (let i = 0; i < rows.length && !run; i++) {
+    const win = rows.filter((q) => q.y >= rows[i].y && q.y <= rows[i].y + 44);
+    if (win.length < 11 || win[win.length - 1].y - win[0].y < 40) continue;
+    const xs = win.map((q) => q.half);
+    if (Math.max(...xs) - Math.min(...xs) < 3) run = `y ${rows[i].y}..${rows[i].y + 44} at x ${Math.min(...xs).toFixed(1)}..${Math.max(...xs).toFixed(1)}`;
+  }
+  assert.equal(run, '', '(e) a straight run of the near edge');
+  // (the fade across the gap: the half-thick line sits, on average, in the first 60% of the clear air from his ground to the first
+  //  ledge, never bunched in its last 30 px)
+  const gap = R.hid[0][0] - R.edge, mean = rows.reduce((t, q) => t + q.half, 0) / rows.length;
+  assert.ok(mean <= R.edge + 0.6 * gap && mean < R.hid[0][0] - 30, `(e) the fade is bunched at the ledge: half-thick on average at ${mean.toFixed(0)} (ground ${R.edge}, ledge ${R.hid[0][0]})`);
+});
+
 /** the most the view may move sideways in one 30 fps frame (world px: cameraTurn.test.ts STEP, QA `camjump`) */
 const STEP = 40;
 /** the mist's look at the run ahead: its hold and its ease back (w4Play.ts MIST_LOOK; read so, the file runs on a base without it too) */
