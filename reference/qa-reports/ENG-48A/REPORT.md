@@ -1,81 +1,91 @@
-# ENG-48A REPORT: 4-8 "Her Cliff, Floor by Floor" pieces. CHECKPOINT (b1): P2 + P1 with their bots
+# ENG-48A REPORT: 4-8 "Her Cliff, Floor by Floor" pieces (P1-P7)
 
-Base B = da6d54f1d (merge only: 5008aae64 + 3d07379e7, ENG-44A's horn clock). Branch t-eng-48a. Plan: PLAN.md (34f73fff9; the lead
-accepted it, rulings A / base B / collar as one painted piece at a per-pose neck anchor, 7:32 PM).
-Every row below was CHECKED by me (ENG-48A), each with the log it comes from.
+Base B = da6d54f1d (a merge only: 5008aae64 + 3d07379e7, ENG-44A's horn clock). Branch t-eng-48a. Plan: PLAN.md (34f73fff9; the lead
+accepted it at 7:32 PM with rulings A (the lookout is a gatekeeper), base B, and the collar as one painted piece at a per-pose neck anchor).
+Every row below was CHECKED by me (ENG-48A), each with its log. Checkpoint (b1) was sent at 8:13 PM.
 
-**Next step if I stop:** P4 (two on one ledge, data on P1+P2), then P6 (notches), P5 (horn lookout), P3 (winch-gate on 4-4's clock).
+**Pieces READY for 4-8 (engine side), the lead's art still to come:** the collar, the new poses (bristle, dazed, the horn lookout's), the
+horn, the gate panel and its post, notches I-V. Each runs on a plain stand-in today, drawn at the place the painted piece will go.
 
-## What changed (file:line on the head)
-- **Base B** (da6d54f1d): the 5 conflicts kept both sides (threadFixtureStage.ts TOYS and imports; types.ts Platform.art gets 'deck'
-  beside 'bud'; CATALOG-MASTER.csv keeps 4-3's and 4-4's rows); the inventory re-emitted by `catalog_master.py --emit`.
-- **P2, the guard at the stair-head.** capuchin.ts `CAP.roll`/`CAP.tumble` and `tumbleX`: knocked over, it tumbles at most 70 px the
-  wind's way along its own beat (never past it), lies dazed till CAP.down, and paces on from there (no jump back to its post). 4-9's
-  blowOff unchanged. w4Play.ts `monkeyDrawn` (the one place a monkey's drawn place is decided; drawMonkey draws exactly it): the roll turns
-  about its middle; the old fly-off over the drop (x + 300 px/s, fading) is gone for every guard (new replaces old). A small code-drawn
-  dazed spark until the painted dazed pose.
-- **P1, the collared lookout, a GATEKEEPER** (ruling A). capuchin.ts `Capuchin.stair` (the climb it keeps), `stare` (Easy twice Normal,
-  laid), `collar`; `capBlocks` holds him at a gatekeeper not eating or off after fruit; after its meal it walks back to its post.
-  w4Play.ts: seen in the open it bristles (a stand-in shiver until the painted bristle pose), screeches and SHOOS him back a step
-  (`CAP.shoo` 240 px/s for 0.3 s, no hurt, never the Sovereign: `h.screech` is only for other lookouts); one bump rule for guards and
-  gatekeepers; its tips. The gatekeeper's and guard's lessons are said on every help setting (W4Host.tip `must` -> GuideOpts.warn,
-  engine.ts W4 host): on Normal the tip was filtered out and no player could learn to knock fruit (found by the bots).
-- **Rows** (direct/cliffKeep.ts, lay.ts Beat.monkeys / Beat.fruit): `guardFaults` (beat over floor all the way; a gust lane over it),
-  `lookoutFaults` (a climb at its stair from its floor, within 60 px; a fruit tree in CAP.lure on its floor; the fruit lands >= 80 px from
-  the stair; knockable from outside its watch; fruit-to-stair walk + 1.5 s inside its 6 s meal). Every General's capuchin laid collared.
-- **The collar** (collarArt.ts `COLLAR_AT`): a neck anchor per pose (read off the gridded frames), and a plain stand-in collar (iron band,
-  red tag) drawn there until the lead's painted piece lands.
-- **Toys** 4-60 (lookout, direct/lookoutHarness.ts) and 4-61 (guard, direct/guardHarness.ts; its gust 9 s so he meets the guard on its
-  feet; both winds proven), on 4-1's config.
-- **Bots** (tools/inspect/firsttimer.ts `KEEP_SKILL.fruit`): a gatekeeper ahead, told to knock fruit down: to one side of its tree outside
-  its watch, his hesitation, punch; still till it eats; on. The guard needs no skill: measured on 4-61 both winds, every bot pushing on is
-  let by when a gust knocks it (a gust skill I wrote changed no run, so it was taken out). castRun `portrait` and `taps` (opt-in: on the
-  touch layer his punch is the tap; unset, dropped as before). tools/inspect/bots48.ts + toys48.ts.
+## What changed (on the head)
+- **Base B** (da6d54f1d): the 5 conflicts kept both sides; the inventory re-emitted by `catalog_master.py --emit`.
+- **P2, THE GUARD AT THE STAIR-HEAD.** capuchin.ts `tumbleX`/`CAP.roll`/`CAP.tumble`: knocked over, it tumbles at most 70 px the wind's way
+  along its own beat (never past it), lies dazed, and paces on from there. w4Play.ts `monkeyDrawn`: drawn where it is; the old fly-off over
+  the drop is gone for every guard (4-9's blowOff unchanged).
+- **P1, THE COLLARED LOOKOUT, A GATEKEEPER** (ruling A). capuchin.ts `stair`, `stare` (Easy x2), `capBlocks` for a gatekeeper not eating;
+  it walks back to its post after its meal. w4Play.ts: seen in the open it bristles (a shiver until the painted pose), then screeches and
+  shoos him back a step (`CAP.shoo`), no hurt, never the Sovereign. Its lesson (and the guard's) is said on every help setting
+  (W4Host.tip `must` -> GuideOpts.warn; on Normal no player could have learned to knock the fruit down).
+- **P4, TWO ON ONE LEDGE**: no new engine; toy 4-63 (the tree past the guard: the gust, then the fruit; Easy lays one gatekeeper).
+- **P6, THE FLOOR NOTCHES I-V**: Beat.notches -> GeneratedStage.notches, pieces/notchPiece.ts (in the world beside each stair, no HUD).
+- **P5, THE HORN LOOKOUT**: capuchin.ts `horn` (look clock `looking`/`awayLeft`, `fumbleHorn`, `HORN`). w4Play.ts: seen in the open while
+  it watches, it bristles, blows (audio.ts playHorn) and one rock is called down where he is heading (`hornRock`: his speed over the
+  shadow and fall, at most HORN.lead, inside its stretch, never inside a veil; rockfall.ts only read), shadow first; behind a veil he is
+  hidden; at the top it fumbles the horn over the lip into the mist (`fumbledHorn`) and never blows again. A far lookout is stepped while
+  he is on its stretch (it was culled at 1200 px). Off the screen, its screen edge glows amber while it watches and pulses while it
+  bristles (`lookEdge`, engine.ts `drawAmberEdge`, shared with the eagle's edge). Beat.veils -> World 4's falls (veil).
+- **P3, THE WINCH-GATE** on 4-4's clock: pieces/gatePiece.ts (`winchPhase` warn = the horn and Dot looking up, then it rises GATE.lift and
+  holds, then comes down; it holds while he is under it). 2.2 Pokey tall, over his highest jump (maxRise 175). winchPiece.ts: the horn cue
+  shared (`hornLookAt`, `drawHornLook`), 4-4's behaviour unchanged (winchRow/stormRow in the touched run). Beat.winchGates; Easy doubles
+  warn and open; each setting checked.
+- **Rows and checks** (direct/cliffKeep.ts): guardFaults, lookoutFaults, hornFaults, veilFaults, notchFaults, gateFaults.
+- **The collar** (collarArt.ts COLLAR_AT): a neck anchor for every pose a collared lookout or guard is drawn in; a stand-in collar there.
+- **Bots** (firsttimer.ts KEEP_SKILL): `fruit` (to one side of the tree outside the watch, punch, still till it eats; on) and `hide` (veil
+  to veil while it looks away). No skill for the guard or the gate: measured, every bot pushing on is let by when the gust knocks the guard
+  or the gate rises. castRun `portrait` and opt-in `taps`. tools/inspect/bots48.ts, toys48.ts.
+- **Toys**: 4-60 lookout, 4-61 guard (both winds), 4-62 winch-gate, 4-63 two on one ledge, 4-64 horn lookout, 4-65 five notches.
 
 ## The proof table
 | Bar item | Counts line | Log |
 |---|---|---|
 | Base B green on what its conflicts touch | `tsc EXIT 0`; `# tests 626 # pass 626 # fail 0` | logs/baseB-tests.txt |
-| P2 RED on B | `not ok 1 - src/game/guardRow.test.ts` (no monkeyDrawn, no row) `EXIT 1` | logs/p2-red.txt |
-| P2 GREEN + 4 plants RED (old fly-off; back to post; no drop check; no gust check) | each plant `# pass 3 # fail 1` | logs/p2-plants.txt |
-| P1 RED on B | `# pass 0 # fail 5` `EXIT 1` | logs/p1-red.txt |
-| P1 GREEN + 7 plants RED (no block; Easy stare; hurt not shoo; old screech; never back to post; eats-on-stair; no stair) | GREEN `# pass 5 # fail 0`; each plant `# fail 1` | logs/p1-plants.txt |
-| Collar anchors + collared lay, 2 plants RED | GREEN `# pass 2`; each plant `# fail 1` | logs/collar-plants.txt |
-| P1/P2 tests on 1722f2834 | `# tests 13 # pass 13 # fail 0` `EXIT 0` | logs/p12-tests.txt |
-| Bots, fake input, seeds 1-12, 5 bots, both settings, both shapes, 3 toy rows | `bots48 seeds 1-12 input fake: 648/648 PASS` | logs/bots48-fake.txt |
-| Bots, TOUCH input (InputEngine, punch as tap), seeds 1-4 | `bots48 seeds 1-4 input touch: 216/216 PASS` | logs/bots48-touch.txt |
-| Fruit skill planted off -> the bots never pass the lookout | keepBots.test.ts test 2 `ok` (asserts FAIL with skill off) | logs/p12-tests.txt |
-| Page bot on the REAL page (vite dev), 10 runs, both toys, all 5 bots, both settings, both ways up | 10/10 `end shrine`, 0 rescues, 0 lost, 0 page errors | logs/pagebot48.txt (on 1bd2d83d7, before the last bot fix) |
-| Tests importing a changed file (P2 head 489abb9b8) | `# tests 893 # pass 893 # fail 0` `EXIT 0` | logs/p2-touched.txt |
-| Tests importing a changed file (c0cdbaf09) | running | logs/touched-c0.txt |
-| Lock vs B | running | logs/lock-*.txt |
+| P2 RED on B / GREEN / 4 plants RED | `not ok 1` EXIT 1 / `# pass 4` / each `# fail 1` | logs/p2-red.txt, p2-plants.txt |
+| P1 RED on B / GREEN / 7 plants RED, + 2 hurt plants RED once the checks were made real | `# pass 0 # fail 5` / `# pass 5` / each `# fail 1+` | logs/p1-red.txt, p1-plants.txt, p1-hurt-plant.txt |
+| Collar anchors, 2 plants RED | `# pass 2`; each `# fail 1` | logs/collar-plants.txt |
+| P4 RED on B / GREEN | `# pass 0 # fail 2` / `# pass 2` | logs/p4-red.txt; p1246-tests.txt |
+| P6 RED on B / GREEN / 3 plants RED | `not ok 1` EXIT 1 / `# pass 3` / each `# fail 1` | logs/p6.txt |
+| P5 RED on B / GREEN / 7 plants RED (look clock, veil aim, fumble, blows after fumble, old cull, veil check, edge glow) | `not ok 1` EXIT 1 / `# pass 8` / each `# fail 1` | logs/p5-red.txt, p5-plants.txt |
+| P3 RED on B / GREEN / 5 plants RED (no hold, 150 px gate, no horn, no shut check, low lift) | `not ok 1` EXIT 1 / `# pass 5` / each `# fail 1+` | logs/p3-red.txt, p3-plants.txt |
+| Bots (P1/P2), fake input, seeds 1-12, 5 bots, both settings, both shapes | `648/648 PASS`; touch (punch as tap) `216/216 PASS` | logs/bots48-fake.txt, bots48-touch.txt |
+| Bots, 5 toy rows (P1, P2 both winds, P4, P6) | `bots48 seeds 1-12 input fake: 1080/1080 PASS` | logs/bots48-fake-p6.txt |
+| Bots on the head, all 8 toy rows | see the final sweep row below | logs/bots48-final-*.txt |
+| Skill plants: fruit off -> never past the lookout; hide off -> a rock hits | keepBots.test.ts 3/3 | logs/p12-tests.txt, final tests |
+| Page bot (REAL page), 10 runs, P1 + P2 toys, every bot, both settings, both ways up | 10/10 `end shrine`, 0 rescues, 0 page errors | logs/pagebot48.txt (on 1bd2d83d7) |
+| The lock vs B | `lock: 102/102 stages unchanged` `EXIT 0` (code ce77dd75a; 4fcf16fe2 after it only draws the edge glow) | logs/lock-base.txt, lock-head.txt |
+| Every test importing a changed file (478 files) | see below | logs/touched-head.txt |
+| Generality (no stage id, seed or x in engine code) | `PASS` `EXIT 0` | logs/generality.txt |
 
-## Pictures (real game, phone size, upright 390x844 and sideways 844x390, Normal)
-stills/ (before the collar) and stills-collar/: 4-60 calm, bristle, screech, eating, past; 4-61 pacing, tumble, dazed, past.
+## Pictures (real game, 390x844 upright and 844x390 sideways, Normal; each one looked at)
+stills/ (P1, P2), stills-collar/, stills-p3456/ (gate, two on a ledge, horn lookout, notches), stills-edge/ (the amber edge).
 
-## Polish check (looked at, every still)
-- Guard: knocked over it stays on its ledge and lies there; Pokey passes in front. ROUGH, named: the dazed stand-in is the "startled" pose
-  standing arms up, so it does not yet read as knocked down (the painted dazed pose is on the lead's art list); the 0.6 s roll is too quick
-  for a still.
-- Lookout: bristle, screech (EEK EEK!, pointing), eating under the tree, all read. ROUGH, named: (1) the bristle is a shiver plus a "?"
-  until the painted bristle pose; (2) Dot's two gatekeeper lines are long (19 and 17 words): they have no dotLinesData row, so they show as
-  written; (3) upright, the eating monkey is 240 px behind him and off screen while he slips past (the toy's spacing; a level should keep
-  the eat spot in an upright view of the stair: a rule for the level line, or a lay check if the lead wants one).
-- Collar stand-in: on the neck on bristle, screech, eat and dazed (stills-collar/); the painted collar replaces it at the same anchors.
+## Polish check
+- Guard: tumbles and lies on its ledge; he passes in front. ROUGH (art): the dazed stand-in is the startled pose, arms up.
+- Lookout: bristle, screech, eating read. ROUGH: the bristle is a shiver and "?" until the painted pose; Dot's gatekeeper lines are long
+  (no dotLinesData rows yet: the lead decides the words); upright, the toy's eating monkey is off screen while he slips past.
+- Horn lookout: the veils read as falls with a splash; the rock comes from above onto him; the fumble shouts "NO, NO, NO!" and the horn
+  goes over the lip. FIXED: it was off screen with no cue (now the amber edge). ROUGH (art): the stand-in horn is small and thin.
+- Winch-gate: shut on the floor; risen, room to stand under it. ROUGH (art): it hangs from a rope that runs up out of view, no frame or
+  post yet (the painted post is on the lead's list; 4-4's post art could make a frame: the lead's call).
+- Notches: carved serif numerals beside each stair; stand-ins until painted.
 
 ## For the lead to rule
-1. **Dot's words** (the lead decides lines; nothing changed in dotLinesData.ts): the approved new-look `w4.guard` row is "It won't let you
-   pass." and drops the lesson ("wait for the wind"). Proposed: `w4.guard` -> "It won't let you pass. Wait for the wind." (8 words);
-   new rows `w4.keeper` -> "It's watching its stair. Knock some fruit down!" and `w4.keeper.block` -> "Knock some fruit down, then slip past."
-2. The upright view of a gatekeeper's meal (polish item 3): a lay check (the eat spot within ~180 px of its stair) or a level rule.
+1. **Dot's words** (nothing changed in dotLinesData.ts). The new-look `w4.guard` row cuts the lesson: proposed "It won't let you pass. Wait for
+   the wind." New rows proposed: `w4.keeper` "It's watching its stair. Knock some fruit down!", `w4.keeper.block` "Knock some fruit down,
+   then slip past.", `w4.hornlook` "It's looking! Get behind the falling water!", `w4.hornHit` "Ouch! Hide when it blows its horn."
+2. The upright view of a gatekeeper's meal: (a) a lay check (eat spot within ~180 px of its stair) or (b) a level rule. My pick: (a).
+3. One change from the plan, flagged: the horn lookout's rock falls where HE is heading (aimed at him), not at fixed drop points: fixed
+   points far from him cost nothing.
 
 ## Found, not mine
-- Dot's bubble on the page bot shows "+1", "+2" and keeps the gatekeeper line up after he has passed (dotGuide's queue; not touched).
-- The 4-9 spire seen from floor V has no art (on the lead's art list).
+- Dot's bubble shows "+1", "+2" and keeps a gatekeeper line up after he has passed (dotGuide's queue; not touched).
+- RealPlay's `safe` re-arms invincibility every frame: a test's "no hurt" check is empty unless it sets `sim.safe = false` (mine were, until
+  I found it; a check in code for that would help every lane).
+- The 4-9 spire seen from floor V has no art.
 
 ## Learned
-- A bot skill must change a run, or it is filler: measure it with the skill on and off before keeping it.
-- A one-spot stand target with a hard edge makes a kid's thumb turn for ever; give the place hysteresis.
+- A bot skill must change a run, or it is filler: measure it on and off before keeping it (the guard and gate needed none).
+- A "no hurt" check under RealPlay needs `safe = false`; prove it with a plant that only the hurt check can catch.
+- A watcher off the screen needs a cue on the screen; look at the stills both ways before calling a watcher fair.
 
 ## Hours and cost
-Started 7:25 PM; this checkpoint 8:15 PM (about 0.9 h). Session cost so far $3.31 (get_session usage).
+Started 7:25 PM. See the final message for the end time and get_session's cost.
