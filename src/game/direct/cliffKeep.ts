@@ -13,6 +13,7 @@
 import { CAP, type Capuchin } from '../capuchin.ts';
 import type { FruitTree } from '../w4Play.ts';
 import type { Zone } from '../zones.ts';
+import type { Notch } from '../pieces/notchPiece.ts';
 
 /** a capuchin row: its job, where it sits or paces (x, the floor's y), its beat or watch (x0..x1), and a lookout's stair (its climb's x) */
 export type MonkeyRow =
@@ -94,4 +95,23 @@ export function layMonkeys(
   }
   const fruit: FruitTree[] = fruitRows.map((f) => ({ x: f.x, y: f.floor - (f.hang ?? FRUIT_HANG), ground: f.floor, ...(f.trunk ? { trunk: f.trunk } : {}) }));
   return { monkeys, fruit, faults };
+}
+
+/** a stair's notch is this near its climb (px across) */
+export const NOTCH_NEAR = 120;
+/** the floor notches' faults (none: they may be laid), in words: each a number 1..5 used once, beside a climb that starts at its floor, and
+ *  each higher up the cliff than the one numbered before it (the floors are climbed in their numbers' order) */
+export function notchFaults(notches: readonly Notch[], climbs: ReadonlyArray<{ x: number; topY: number; bottomY: number }>): string[] {
+  const out: string[] = [];
+  const seen = new Set<number>();
+  for (const q of notches) {
+    const at = `notch ${q.n} at x ${q.x}`;
+    if (!Number.isInteger(q.n) || q.n < 1 || q.n > 5) out.push(`${at}: a notch is numbered 1 to 5`);
+    if (seen.has(q.n)) out.push(`${at}: number ${q.n} is carved twice`);
+    seen.add(q.n);
+    if (!climbs.some((c) => Math.abs(c.x - q.x) <= NOTCH_NEAR && Math.abs(c.bottomY - q.floor) <= 4)) out.push(`${at}: no climb within ${NOTCH_NEAR} px that starts at its floor y ${q.floor} (a notch marks a stair)`);
+  }
+  const byN = [...notches].sort((a, b) => a.n - b.n);
+  for (let i = 1; i < byN.length; i++) if (!(byN[i].floor < byN[i - 1].floor)) out.push(`notch ${byN[i].n} at x ${byN[i].x}: not higher than notch ${byN[i - 1].n} (floor ${byN[i].floor} vs ${byN[i - 1].floor}): the floors climb in their numbers' order`);
+  return out;
 }

@@ -26,6 +26,7 @@ export function guardToyLayout(_setting: Setting, dir: 1 | -1 = 1): DirectLayout
       climbs: [{ x: T.climb, top: T.ledge, bottom: T.floor }],
       gusts: [{ x0: T.lane0, x1: T.lane1, floor: T.floor, dir, chimes: [T.chime], period: T.period }],
       monkeys: [{ job: 'guard', x: T.guard, floor: T.floor, x0: T.beat[0], x1: T.beat[1] }],
+      notches: [{ x: T.ledge0 + 60, floor: T.floor, n: 2 }],
     }],
   };
 }

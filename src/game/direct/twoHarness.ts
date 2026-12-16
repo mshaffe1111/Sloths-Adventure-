@@ -29,6 +29,7 @@ export function twoToyLayout(setting: Setting): DirectLayout {
         ...(setting === 'easy' ? [] : [{ job: 'guard' as const, x: T.guard, floor: T.floor, x0: T.beat[0], x1: T.beat[1] }]),
         { job: 'lookout' as const, x: T.monkey, floor: T.floor, x0: T.watch[0], x1: T.watch[1], stair: T.climb },
       ],
+      notches: [{ x: T.ledge0 + 60, floor: T.floor, n: 4 }],
     }],
   };
 }

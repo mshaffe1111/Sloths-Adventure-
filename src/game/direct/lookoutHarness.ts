@@ -26,6 +26,7 @@ export function lookoutToyLayout(_setting: Setting): DirectLayout {
       climbs: [{ x: T.climb, top: T.ledge, bottom: T.floor }],
       fruit: [{ x: T.tree, floor: T.floor }],
       monkeys: [{ job: 'lookout', x: T.monkey, floor: T.floor, x0: T.watch[0], x1: T.watch[1], stair: T.climb }],
+      notches: [{ x: T.ledge0 + 60, floor: T.floor, n: 1 }],
     }],
   };
 }

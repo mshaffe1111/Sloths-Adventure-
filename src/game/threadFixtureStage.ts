@@ -51,6 +51,7 @@ import { BROKEN_TOY, brokenToyLayout, HUNG_TOY, hungToyLayout, HORN_LINE_TOY, ho
 import { GUARD_TOY, guardToyLayout } from './direct/guardHarness.ts';
 import { LOOKOUT_TOY, lookoutToyLayout } from './direct/lookoutHarness.ts';
 import { TWO_TOY, twoToyLayout } from './direct/twoHarness.ts';
+import { NOTCH_TOY, notchToyLayout } from './direct/notchHarness.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 import type { RoomSpec } from './puzzleKit.ts';
 import { SHAFT_TOY, shaftToyLayout } from './direct/shaftHarness.ts';
@@ -305,6 +306,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   lookout: { id: LOOKOUT_TOY, layout: lookoutToyLayout, from: '4-1', cfg: { asides: false } },
   guard: { id: GUARD_TOY, layout: (s) => guardToyLayout(s), from: '4-1', cfg: { asides: false } },
   two: { id: TWO_TOY, layout: twoToyLayout, from: '4-1', cfg: { asides: false } },
+  notches: { id: NOTCH_TOY, layout: notchToyLayout, from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
   lift: { id: LIFT_TOY, layout: liftToyLayout, rooms: liftToyRooms, from: '4-1', cfg: { asides: false } },
   shaft: { id: SHAFT_TOY, layout: shaftToyLayout },

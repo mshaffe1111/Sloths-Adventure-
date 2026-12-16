@@ -41,7 +41,8 @@ import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
 import { STAGE_PANELS } from '../storyStage.ts';
 import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
-import { layMonkeys, type FruitRow, type MonkeyRow } from './cliffKeep.ts';
+import { layMonkeys, notchFaults, type FruitRow, type MonkeyRow } from './cliffKeep.ts';
+import type { Notch } from '../pieces/notchPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
@@ -411,6 +412,9 @@ export interface Beat {
    *  (twice as long on Easy), then screeches and shoos him back a step; a fruit knocked down near it draws it off to eat. Checked
    *  (cliffKeep.ts guardFaults, lookoutFaults) */
   monkeys?: MonkeyRow[];
+  /** THE FLOOR NOTCHES (pieces/notchPiece.ts; ENG-48A, 4-8): a numeral I..V (`n`) carved in the rock beside the stair whose foot is at
+   *  `x` on `floor`. Checked (cliffKeep.ts notchFaults): 1..5, each beside a climb from its floor, each higher than the one before */
+  notches?: Notch[];
   /** FRUIT TREES (w4Play.ts FruitTree; ENG-48A): a punch knocks the fruit down and a lookout in reach goes to eat it (cliffKeep.ts) */
   fruit?: FruitRow[];
   /**
@@ -580,7 +584,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const lamp: Array<{ x0: number; x1: number }> = [];
   const panels: PanelSpot[] = [];
   const rocks: RockDrop[] = [];
-  const monkeyRows: Array<MonkeyRow & { beat: string }> = [], fruitRows: Array<FruitRow & { beat: string }> = [];
+  const monkeyRows: Array<MonkeyRow & { beat: string }> = [], fruitRows: Array<FruitRow & { beat: string }> = [], notches: Notch[] = [];
   const patienceRows: Array<PatienceRow & { beat: string }> = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
@@ -764,6 +768,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const q of b.patience ?? []) patienceRows.push({ ...q, beat: b.name });
     for (const m of b.monkeys ?? []) monkeyRows.push({ ...m, beat: b.name });
     for (const f of b.fruit ?? []) fruitRows.push({ ...f, beat: b.name });
+    for (const q of b.notches ?? []) notches.push({ ...q });
     for (const q of b.rocks ?? []) {
       rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
       rockTip ??= q.say;
@@ -920,6 +925,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const laidMonkeys = layMonkeys(monkeyRows, fruitRows, { platforms, zones, climbs: vines, easy });
   if (laidMonkeys.faults.length) throw new Error(`direct level ${config.id}: ${laidMonkeys.faults.join('; ')}`);
   const { monkeys, fruit } = laidMonkeys;
+  const badNotches = notchFaults(notches, vines);
+  if (badNotches.length) throw new Error(`direct level ${config.id}: ${badNotches.join('; ')}`);
   const badRocks = rockRowFaults(rocks, platforms);
   if (badRocks.length) throw new Error(`direct level ${config.id}: ${badRocks.join('; ')}`);
   // (Dot on his claw: each tug at the first loose rock, toward an overhang, clawFaults)
@@ -993,7 +1000,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
