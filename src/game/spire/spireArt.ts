@@ -237,6 +237,25 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
 }
 
 /**
+ * Clip the next draws to the view outside the rock (CSS px, the caller's own transform): the rock is opaque, so the backdrop under it is
+ * never drawn (PERFORMANCE-RULES §2.5; one clip of up to four rectangles a frame). The rock's face is taken in by its lift at the edges
+ * (the tilt raises its foot there), so nothing is left undrawn round it. The caller restores.
+ */
+export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axis: number, camY: number, vw: number, vh: number): void {
+  const lift = s.r * TILT_SIN;
+  const x0 = axis - s.r + 1, x1 = axis + s.r - 1, y0 = Math.max(0, s.top - camY + 1), y1 = Math.min(vh, s.foot - camY - lift - 1);
+  ctx.beginPath();
+  if (x1 <= x0 || y1 <= y0) ctx.rect(0, 0, vw, vh);
+  else {
+    ctx.rect(0, 0, x0, vh);
+    ctx.rect(x1, 0, vw - x1, vh);
+    if (y0 > 0) ctx.rect(x0, 0, x1 - x0, y0);
+    if (y1 < vh) ctx.rect(x0, y1, x1 - x0, vh - y1);
+  }
+  ctx.clip();
+}
+
+/**
  * The spire, the frame's whole middle layer: its ledges' far lips, the rock in slices with its shading, then its ledges' fronts. Drawn in
  * device px (it sets its own transform and puts the caller's back). `ledges` are the stage's ledges (flat, every turn's copy).
  */

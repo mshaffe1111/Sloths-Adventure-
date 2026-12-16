@@ -104,7 +104,7 @@ import { drawCaimanSprite } from './caimanSprite.ts';
 import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { spireCamX, type SpireSpec } from './spire/spire.ts';
-import { drawSpire, spireArtRelease } from './spire/spireArt.ts';
+import { clipOutsideRock, drawSpire, spireArtRelease } from './spire/spireArt.ts';
 import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
@@ -9353,7 +9353,11 @@ export class GameEngine {
   private renderSpire(ctx: CanvasRenderingContext2D, dpr: number, worldId: number, s: SpireSpec) {
     const vw = this.camera.viewportWidth, vh = this.camera.viewportHeight;
     const stripVh = vh > vw ? (WORLD_VIEW_H * vw) / PORTRAIT_VIEW_W : vh;
+    // (the backdrop only round the rock: the rock is opaque, so what it covers is never drawn, spireArt.ts clipOutsideRock)
+    ctx.save();
+    clipOutsideRock(ctx, s, vw / 2, this.camera.y, vw, vh);
     renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
+    ctx.restore();
     profMark(ctx, 'bg');
     const k = dpr * this.zoom;
     drawSpire(ctx, s, { centre: this.camera.x + vw / 2, camY: this.camera.y, axis: vw / 2, vw, vh, k }, this.platforms);
