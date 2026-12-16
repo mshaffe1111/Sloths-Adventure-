@@ -5,7 +5,7 @@
  *     rest on the level rest pool and stays; he is never at rest on a slope; the same run twice is the same, frame for frame;
  *   - walking on from the rest pool takes him onto the next slope, where Right does nothing (the slope's pull is his speed);
  *   - a tap mid-slope jumps off the slope's face and he lands back on the moss with his speed;
- *   - at the lip: Jump pressed and held opens the leaf and carries him over the gap to the landing; no jump drops him into the pit;
+ *   - at the lip: Jump pressed and held opens the leaf and carries him over the gap to the landing; no jump falls into the pit;
  *   - hurt on the moss: a heart, the slide slowed (MOSS.hurtKeep), no knock-back (the lead's ruling, 12-15);
  *   - the builder's check: a stretch over MOSS.steepest, a basin he stops in for good, a ground end with no floor: none of them lays.
  */
@@ -116,13 +116,15 @@ for (const s of SETTINGS) {
   });
 
   test(`${s}: walking on from the rest pool takes him onto the next slope, where Right does nothing and the slope is his speed`, () => {
-    const rows = play(s, (r, e) => ride(r, e, 14, (w) => ({ right: !!w && w.x < T.rest1 + 60 })));
+    // (the first pass only: past the lip he falls into the pit and comes back to the top)
+    const first = (rs: Row[]) => rs.slice(0, Math.max(0, rs.findIndex((w) => w.x > T.lip.x)));
+    const rows = first(play(s, (r, e) => ride(r, e, 14, (w) => ({ right: !!w && w.x < T.rest1 + 60 }))));
     const slope2 = rows.filter((w) => w.on && w.x > T.rest1 + 80 && w.x < T.foot.x - 40);
     assert.ok(slope2.length > 10, `on the second slope ${slope2.length} frames`);
     for (let i = 1; i < slope2.length; i++) assert.ok(slope2[i].v > slope2[i - 1].v - 1e-9, 'gathering speed down the slope');
     assert.ok(Math.max(...slope2.map((w) => w.v)) > PHYS.maxRun * 1.3, 'faster than he can run');
     // (and the same slope with Right held all the way: the same speeds; left and right do nothing on a slope, the lead's ruling)
-    const held = play(s, (r, e) => ride(r, e, 14, () => ({ right: true }))).filter((w) => w.on && w.x > T.rest1 + 80 && w.x < T.foot.x - 40);
+    const held = first(play(s, (r, e) => ride(r, e, 14, () => ({ right: true })))).filter((w) => w.on && w.x > T.rest1 + 80 && w.x < T.foot.x - 40);
     const at = (rs: Row[], x: number) => rs.find((w) => w.x >= x)!.v;
     assert.ok(Math.abs(at(held, T.rest1 + 300) - at(slope2, T.rest1 + 300)) < 30, 'Right held changed the slide');
   });
@@ -160,11 +162,11 @@ for (const s of SETTINGS) {
         if (leaf && w.x >= T.lip.x - 4) { pad.jump = true; if (!pressed) { pad.press = true; pressed = true; } }
         return pad;
       });
-      return rows.find((w) => w.g && !w.on && w.x > T.lip.x + 20) ?? null;
+      return rows.find((w) => (w.g && !w.on && w.x > T.lip.x + 20) || w.y > T.land + 120) ?? null;
     });
     const glided = end(true), fell = end(false);
     assert.ok(glided && Math.abs(glided.y - T.land) < 2 && glided.x >= T.land0[s], `with the leaf he came down at ${JSON.stringify(glided)}`);
-    assert.ok(fell && Math.abs(fell.y - T.catchY) < 2 && fell.x < T.land0[s], `with no jump he came down at ${JSON.stringify(fell)}`);
+    assert.ok(fell && fell.y > T.land + 120 && fell.x < T.land0[s], `with no jump he did not fall into the pit: ${JSON.stringify(fell)}`);
   });
 
   test(`${s}: hurt on the moss: a heart, the slide slowed, no knock-back`, () => {

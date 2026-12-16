@@ -7,6 +7,8 @@
  * The moments come from the stage's own run (GeneratedStage.moss), not from this file: mid-slide (the first slope, half way down),
  * the rise (climbing out of the first dip), at rest (stopped on the moss), off the lip (in the air past the run's end).
  * Prints one line a still and the frame times (count, median, p95, max of update+draw; frames over 50 ms), then EXIT n.
+ * WALK=1: the baseline on any stage (no moss needed): Right held for 9 s from the spawn, the same frame times, no stills.
+ * ONLY=upright|sideways: one way up.
  */
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -29,7 +31,7 @@ for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 
 const browser = await chromium.launch();
 let bad = 0;
-for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }]) {
+for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id: 'sideways', viewport: { width: 844, height: 390 } }].filter((o) => !process.env.ONLY || o.id === process.env.ONLY)) {
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r) => r.abort());
   await ctx.addInitScript((d) => { try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, setting);
@@ -42,10 +44,11 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   }
   await sleep(2500);
   let ok = false;
-  for (let tries = 0; tries < 6 && !ok; tries++) {
+  const walk = !!process.env.WALK;
+  for (let tries = 0; tries < 10 && !ok; tries++) {
     await page.evaluate((s) => typeof window.__play === 'function' && window.__play(s, 1), stage).catch(() => {});
     await sleep(5000);
-    ok = await page.evaluate((s) => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!(e && e.currentStage?.config?.id === s && e.currentStage.moss?.length); }, stage).catch(() => false);
+    ok = await page.evaluate(([s, walk]) => { const e = typeof window.__engine === 'function' ? window.__engine() : null; return !!(e && e.currentStage?.config?.id === s && (walk || e.currentStage.moss?.length)); }, [stage, walk]).catch(() => false);
   }
   if (!ok) { console.log(stage, setting, o.id, 'NOT BUILT with a moss run'); bad++; await ctx.close(); continue; }
   await page.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 30000 }).catch(() => {});
@@ -67,24 +70,31 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
       t0 = 0;
       return r;
     };
-    const run = e.currentStage.moss[0], P = run.pts, p = e.player;
     if (e.lives < 5) e.lives = 9;
     e.clearGuide?.();
+    if (!e.currentStage.moss?.length) return;
+    const run = e.currentStage.moss[0], P = run.pts, p = e.player;
     // (set just short of where the first floor tips into the moss, and let go)
     const floor = e.platforms.filter((q) => !q.broken && P[0].x - 60 >= q.x && P[0].x - 60 <= q.x + q.width).sort((a, c) => a.y - c.y)[0];
     Object.assign(p, { x: P[0].x - 60, y: floor ? floor.y : P[0].y, vx: 0, vy: 0, grounded: true, climbing: false, hanging: false, facing: 1 });
   });
-  const moments = [
+  if (walk) {
+    await page.evaluate(() => { window.__ftOn = true; });
+    await page.keyboard.down('ArrowRight');
+    await sleep(9000);
+    await page.keyboard.up('ArrowRight');
+  }
+  const moments = walk ? [] : [
     { name: 'mid-slide', test: 'onMoss && x > (P[0].x + P[1].x) / 2 && x < P[1].x' },
     { name: 'rise', test: 'onMoss && x > P[1].x + 120 && vy < -10' },
     { name: 'rest', test: 'onMoss && ride && ride.v === 0' },
     { name: 'off-lip', test: '!onMoss && !p.grounded && x > P[P.length - 1].x + 40' },
   ];
   // (Right held until he steps off the top onto the moss)
-  await page.keyboard.down('ArrowRight');
+  if (!walk) await page.keyboard.down('ArrowRight');
   for (let t = Date.now(); Date.now() - t < 10000; await sleep(16)) if (await page.evaluate(() => !!window.__engine().mossRide)) break;
-  await page.keyboard.up('ArrowRight');
-  await page.evaluate(() => { window.__ftOn = true; });
+  if (!walk) await page.keyboard.up('ArrowRight');
+  if (!walk) await page.evaluate(() => { window.__ftOn = true; });
   const t0 = Date.now();
   let pressed = false, restSince = 0;
   for (const m of moments) {
@@ -108,7 +118,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     await page.screenshot({ path: f, type: 'jpeg', quality: 75 });
     console.log('shot', f, JSON.stringify(hit));
   }
-  await sleep(2500);
+  if (!walk) await sleep(2500);
   await page.keyboard.up('Space');
   const ft = await page.evaluate(() => window.__ft);
   const s = [...ft].sort((a, b) => a - b);

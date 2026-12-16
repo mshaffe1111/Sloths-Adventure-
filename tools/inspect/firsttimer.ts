@@ -69,6 +69,7 @@ import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { PATIENCE, spotY, type PatienceSpot, type PatienceState } from '../../src/game/patience.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
+import { MOSS, mossAt, mossStep, type MossPath, type MossRide } from '../../src/game/mossSlide.ts';
 import { CRADLE, KIT, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
@@ -3971,6 +3972,9 @@ export class FirstTimerRun {
     const fdir: -1 | 1 = dir === 0 ? (p.facing >= 0 ? 1 : -1) : dir;
     const side = (d: -1 | 0 | 1): Pad => (d > 0 ? { right: true } : d < 0 ? { left: true } : {});
     this.takeIn();
+    // THE MOSS SLIDE (ENG-47A; mossSlide.ts): on a moss run the slide is the ground's; thrown off a lip over a gap, the leaf (rideMoss)
+    const rm = this.rideMoss(fdir);
+    if (rm) return rm;
     this.hiding = false;
     this.fetching = false;
     this.helpWorking = false;
@@ -8066,6 +8070,42 @@ export class FirstTimerRun {
   }
 
   /** his leaf is open now (engine.ts glide: held Jump on a fall): he keeps it held to the ground (LEAF_HOLD) */
+  /** pressed and held at a lip over a gap (rideMoss): kept held to the ground, the leaf open over the gap */
+  private mossLeaf = false;
+
+  /**
+   * RIDING THE MOSS (ENG-47A piece 1's bot skill). On a slope he presses nothing (left and right do nothing there; the slope is his
+   * speed). Stopped, or at walking pace, on level moss (a rest pool) he walks the way on. At a LIP (the step that throws him off the run)
+   * with a drop under the throw deeper than LEAF_DEEP, a bot told of the leaf presses Jump there and keeps it held to the ground, as the
+   * lesson says ("flick up, then keep your thumb on the glass"); one not told rides off. Null off the moss and not in a lip's flight.
+   */
+  private rideMoss(fdir: -1 | 1): Pad | null {
+    const e = this.e as unknown as { mossRide?: MossRide | null; mossPaths?: MossPath[]; easy?: boolean };
+    const p = this.sim.p;
+    if (this.mossLeaf) {
+      if (p.grounded || p.climbing || p.hanging) this.mossLeaf = false;
+      else return { jump: true, ...(p.vx > 20 ? { right: true } : p.vx < -20 ? { left: true } : {}) };
+    }
+    const r = e.mossRide, paths = e.mossPaths;
+    if (!r || !paths) return null;
+    this.jump = null;
+    const here = mossAt(paths[r.run], r.s);
+    // (the next step on a copy: does it throw him?)
+    const next = mossStep(paths, { ...r }, { dir: 0, easy: !!e.easy }, DT);
+    if (next.kind === 'air' && this.leafKnown()) {
+      const lx = next.x + Math.sign(next.vx) * 60;
+      let below = Infinity;
+      for (const q of this.sim.platforms) if (!q.broken && q.x <= lx && q.x + q.width >= lx && q.y >= next.y - 1) below = Math.min(below, q.y - next.y);
+      if (below >= LEAF_DEEP) {
+        this.mossLeaf = true;
+        this.lastPress = this.t;
+        return { press: true, jump: true };
+      }
+    }
+    if (Math.abs(Math.sin(here.a)) < MOSS.flat && Math.abs(r.v) < PHYS.maxRun) return fdir > 0 ? { right: true } : { left: true };
+    return {};
+  }
+
   private leafOpen(): boolean {
     return !!(this.e as unknown as { glide?: { on?: boolean } }).glide?.on;
   }
