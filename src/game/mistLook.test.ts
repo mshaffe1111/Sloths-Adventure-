@@ -14,15 +14,16 @@
  *      d  no straight mist edge: down the band's near end, the mist never steps by more than 0.06 between two pixels side by side, and
  *         the place where it is half thick moves 12 px or more up the screen (a soft, uneven edge, never a ruled line).
  *   2  SHOWN (the real camera, updateCamera, at a phone's size upright 390x844 and sideways 844x390): standing on the spot until the
- *      mist settles, at some moment the view holds the next three hidden ledges (each at least 3/4 of it across the view); then he
- *      walks on and the view is back on him, never jumping more than the usual easing.
+ *      mist settles, at some moment the view holds the next three hidden ledges (each at least 3/4 of it across the view); then the
+ *      view is back on him for good (by MIST_LOOK's hold and ease back, and a little), and at no frame does it jump: 40 px sideways
+ *      a frame at most (cameraTurn.test.ts's standard, QA `camjump`), after any eased widening's own move.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
-import { W4Play } from './w4Play.ts';
+import { MIST_LOOK, W4Play } from './w4Play.ts';
 import { GameEngine } from './engine.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -342,6 +343,9 @@ test("1d hidden: no straight mist edge: the band's near end is soft and uneven",
   assert.ok(halves.length > 10 && Math.max(...halves) - Math.min(...halves) >= 12, `(d) the band's edge is a ruled line: its half-thick x runs ${Math.min(...halves)}..${Math.max(...halves)} up the screen`);
 });
 
+/** the most the view may move sideways in one 30 fps frame (world px: cameraTurn.test.ts STEP, QA `camjump`) */
+const STEP = 40;
+
 type Eng = {
   camera: { x: number; y: number; viewportWidth: number; viewportHeight: number };
   player: { x: number; y: number; grounded: boolean };
@@ -371,30 +375,29 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
         const v0 = e.camera.x, v1 = e.camera.x + e.camera.viewportWidth;
         return Math.max(0, Math.min(x1, v1) - Math.max(x0, v0)) / (x1 - x0);
       };
-      let best = '';
-      for (let i = 0; i < 30 * 12; i++) {
-        r.frame();
+      // every frame, standing 12 s and then walking to the stand's end: the view never jumps. It moves at most STEP px sideways in one
+      // frame (the camera's own standard, cameraTurn.test.ts: QA 2026-10-28 `camjump`), judged after any eased widening's own move (frameWide
+      // opens and closes about him, keeping his place on the screen)
+      let best = '', cut = '', lastIn = -1;
+      for (let i = 0; i < 30 * 18; i++) {
+        const was = e.camera.x, wide = e.camera.viewportWidth;
+        r.frame(i < 30 * 15 ? undefined : { right: e.player.x < R.edge - 10 });
+        const px = e.player.x, vw = e.camera.viewportWidth;
+        const from = px - (px - was) * (vw / wide);
+        const moved = Math.abs(e.camera.x - from);
+        if (!cut && moved > STEP) cut = `at ${(i / 30).toFixed(1)} s the view moved ${moved.toFixed(0)} px in one frame`;
         const n = [0, 1, 2].filter((k) => seen(k) >= 0.75).length;
-        if (n > shown) { shown = n; best = `at ${(i / 30).toFixed(1)} s: view ${Math.round(e.camera.x)}..${Math.round(e.camera.x + e.camera.viewportWidth)}`; }
+        if (n > shown) { shown = n; best = `at ${(i / 30).toFixed(1)} s: view ${Math.round(e.camera.x)}..${Math.round(e.camera.x + vw)}`; }
         if (n === 3) framed = true;
+        // (he is well inside the view: from when, to the end)
+        const inside = px > e.camera.x + 60 && px < e.camera.x + vw - 60;
+        if (!inside) lastIn = -1;
+        else if (lastIn < 0) lastIn = i / 30;
       }
       assert.ok(framed, `${w}x${h}: the view never held the next three ledges (at most ${shown}, ${best}; ledges ${R.hid.slice(0, 3).map((q) => `${q[0]}..${q[1]}`).join(', ')})`);
-      // (and back to him, the usual way: every frame the view moves at most the usual follow's share of the way still to go to its aim,
-      //  RUN.follow at 30 frames a second (0.22), never a cut; within 4 s he is well inside it. He stands, then walks to the stand's end)
-      let cut = '', back = -1;
-      for (let i = 0; i < 30 * 6; i++) {
-        const was = e.camera.x, wide = e.camera.viewportWidth;
-        r.frame(i < 30 * 3 ? undefined : { right: e.player.x < R.edge - 10 });
-        // (its aim this frame; a frame the view eases wider or back (frameWide, eased itself) is not judged: it moves the view about him)
-        const aim = (e as unknown as { camera: { targetX: number } }).camera.targetX;
-        const moved = Math.abs(e.camera.x - was), left = Math.abs(aim - was);
-        if (!cut && Math.abs(e.camera.viewportWidth - wide) < 0.01 && moved > 0.25 * left + 2) cut = `at ${(i / 30).toFixed(1)} s the view moved ${moved.toFixed(0)} px of the ${left.toFixed(0)} to its aim`;
-        const px = e.player.x;
-        if (back < 0 && px > e.camera.x + 60 && px < e.camera.x + e.camera.viewportWidth - 60) back = i / 30;
-        if (px <= e.camera.x + 20 || px >= e.camera.x + e.camera.viewportWidth - 20) back = -1;
-      }
-      assert.equal(cut, '', `${w}x${h}: a cut, not an ease`);
-      assert.ok(back >= 0 && back <= 4, `${w}x${h}: the view is not back on him (${back} s)`);
+      assert.equal(cut, '', `${w}x${h}: the view jumped`);
+      // (back on him for good by 4 s after the hold and the ease back: the mist is fully shown about 4 s in)
+      assert.ok(lastIn >= 0 && lastIn <= 4 + MIST_LOOK.hold + MIST_LOOK.back + 4, `${w}x${h}: the view is not back on him for good (from ${lastIn} s)`);
     } finally {
       DIRECT_LEVELS[STILL_TOY] = was;
     }

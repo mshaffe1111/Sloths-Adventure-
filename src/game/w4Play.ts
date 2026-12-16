@@ -188,12 +188,15 @@ type BankShape = { near: [number, number]; far: [number, number]; nearGround: bo
 /** where the view looks while he stands on a mist spot (or waits under a knot, or by a tree fall): look */
 export type MistLook = {
   x: number; y: number; u: number; leftX?: number;
+  /** a mist spot's look (its end is eased: engine.ts updateCamera) */
+  mist?: boolean;
   /** a band over one stretch: the box of its next ledges ahead of him (world px), and the seconds since the mist was fully shown (-1: not yet) */
   ahead?: { x0: number; x1: number; y0: number; y1: number }; since?: number;
 };
 /** standing on a mist spot whose next ledges do not fit the view, the view goes to them a while once the mist has shown them, then back
- *  to him (s): the hold from the moment it is fully shown, and the ease back */
-export const MIST_LOOK = { hold: 2.5, back: 1, ahead: 3 } as const;
+ *  to him (s): the hold from the moment it is fully shown, and the ease back; how many ledges ahead it frames; and how long any mist's look
+ *  takes to let go of the view as it ends (he steps off: engine.ts updateCamera) */
+export const MIST_LOOK = { hold: 2.5, back: 1, ahead: 3, out: 0.8 } as const;
 const KNOT_DROP = 0.8;
 /** how far a terrace's pool basin sits down behind the terrace's top edge (px), so it stands back from the path in front of it */
 const POOL_SET_BACK = 14;
@@ -853,7 +856,7 @@ export class W4Play {
       if (s.kind !== 'mist' || !s.area || !onSpot(s, px, feetY)) return;
       const u = Math.min(1, this.patience[i].level * 2);
       if (!(u > 0 && (!best || u > best.u))) return;
-      best = { x: s.view?.x ?? (s.x0 + s.x1) / 2, y: s.view?.y ?? (s.y + s.area.top) / 2, u };
+      best = { x: s.view?.x ?? (s.x0 + s.x1) / 2, y: s.view?.y ?? (s.y + s.area.top) / 2, u, mist: true };
       // (a band over one stretch: the run ahead, its next MIST_LOOK.ahead ledges away from him, for the view to frame, and how long the
       //  mist has been fully shown)
       if (s.area.x0 === undefined || s.area.x1 === undefined) return;

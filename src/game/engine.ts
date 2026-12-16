@@ -1383,6 +1383,8 @@ export class GameEngine {
     this.camFrame = null;
     this.lookFrame = null;
     this.lookPanWant = this.lookPanK = 0;
+    this.mistAim = null;
+    this.mistU = 0;
     this.skyLookPull = 0;
     this.skyLookAt = null;
     this.moonSteps = moonFlowers(this.currentStage, this.easy ? 'easy' : 'normal');
@@ -7454,6 +7456,9 @@ export class GameEngine {
   private lookFrame: Box | null = null;
   private lookPanWant = 0;
   private lookPanK = 0;
+  /** a mist's look: where it last aimed the view, and how much it holds it now (eased out as it ends: MIST_LOOK.out) */
+  private mistAim: { x: number; y: number } | null = null;
+  private mistU = 0;
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
     const fb = this.camFrame ?? this.lookFrame, was = this.frameWide;
@@ -7556,6 +7561,7 @@ export class GameEngine {
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
     const look = this.w4?.look(p.x, p.y);
     if (!look) { this.lookFrame = null; this.lookPanWant = 0; }
+    let aim: { x: number; y: number; u: number } | null = null;
     if (look) {
       // (a knot, on a wide view: kept 110 px in from the left edge, clear of Dot's banner across the middle of the screen)
       let lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;
@@ -7579,8 +7585,20 @@ export class GameEngine {
         }
       } else this.lookFrame = null;
       this.lookPanWant = pan;
-      this.camera.targetX += (lx - this.camera.targetX) * u;
-      this.camera.targetY += (look.y - vh / 2 - this.camera.targetY) * u;
+      aim = { x: lx, y: look.y - vh / 2, u };
+      if (look.mist) this.mistAim = { x: lx, y: look.y - vh / 2 };
+    }
+    // (a mist's look lets go gently: it ended at once as he stepped off his spot, and the view lurched 70-84 px in a frame. Its blend falls
+    //  over MIST_LOOK.out s, toward where it last looked; a knot's and a tree fall's are as they were)
+    if (look?.mist || (!look && this.mistAim)) {
+      const want = look?.mist ? aim!.u : 0;
+      this.mistU = want >= this.mistU ? want : Math.max(want, this.mistU - dt / MIST_LOOK.out);
+      if (this.mistAim && this.mistU > 0) aim = { ...this.mistAim, u: this.mistU };
+      if (this.mistU <= 0) this.mistAim = null;
+    }
+    if (aim) {
+      this.camera.targetX += (aim.x - this.camera.targetX) * aim.u;
+      this.camera.targetY += (aim.y - this.camera.targetY) * aim.u;
       // (never so far that he leaves the view: his feet stay above the bottom tenth)
       this.camera.targetY = Math.max(this.camera.targetY, p.y - vh * 0.9);
     }
