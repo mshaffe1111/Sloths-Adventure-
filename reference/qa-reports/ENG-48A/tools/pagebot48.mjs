@@ -1,5 +1,5 @@
-// ENG-48A COPY of reference/qa-reports/ENG-44A/tools/pagebot44.mjs: the toy map is 4-8's (4-60 the collared lookout, 4-61 the guard);
-// the page opened with PB_Q='&fixture=lookout' or '&fixture=guard'.
+// ENG-48A COPY of reference/qa-reports/ENG-44A/tools/pagebot44.mjs: the toy map is 4-8's (4-60 lookout, 4-61 guard, 4-62 winch-gate,
+// 4-63 two on one ledge, 4-64 horn lookout, 4-65 five notches); the page opened with PB_Q='&fixture=<its TOYS word>'.
 // ENG-44A COPY of reference/qa-reports/DIRECT-39/trace/pagebot.mjs: the bot's shell on a 4-4 toy row's own config (withFixtureConfig);
 // the page opened with PB_Q='&fixture=<toy word>' (App.tsx: a dev fixture launches straight in)
 // REL-1211 COPY of reference/qa-reports/DIRECT-36/trace/pagebot.mjs (harness only; the lead's side job 4:03 PM 12-11): its RealPlay shell's
@@ -43,7 +43,11 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           const dl = await import('/src/game/direct/registry.ts');
           const lo = await import('/src/game/direct/lookoutHarness.ts');
           const gu = await import('/src/game/direct/guardHarness.ts');
-          const lay = { '4-60': lo.lookoutToyLayout, '4-61': (q) => gu.guardToyLayout(q) }[stage];
+          const ga = await import('/src/game/direct/gateHarness.ts');
+          const tw = await import('/src/game/direct/twoHarness.ts');
+          const ho = await import('/src/game/direct/hornLookHarness.ts');
+          const no = await import('/src/game/direct/notchHarness.ts');
+          const lay = { '4-60': lo.lookoutToyLayout, '4-61': (q) => gu.guardToyLayout(q), '4-62': ga.gateToyLayout, '4-63': tw.twoToyLayout, '4-64': ho.hornLookToyLayout, '4-65': no.notchToyLayout }[stage];
           if (lay) dl.DIRECT_LEVELS[stage] = { id: stage, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
           const r = lay ? rpm.withFixtureConfig(tfs.threadFixtureLevel(stage), () => new ft.FirstTimerRun(stage, +seed, who, { realInput: true })) : new ft.FirstTimerRun(stage, +seed, who, { realInput: true });
           const s = Object.create(rpm.RealPlay.prototype);

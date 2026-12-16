@@ -2306,6 +2306,8 @@ export class FirstTimerRun {
   private fernAim: { i: number; at: number } | null = null;
   /** KEEP_SKILL fruit: the gatekeeper (monkey index) and its tree he is working, when his next blow comes, when he gives it up */
   private keeperAim: { i: number; tree: number; at: number; until: number; placed?: boolean } | null = null;
+  /** KEEP_SKILL hide: the cover he set off for while the horn lookout looked away (x): he keeps going to it, as a player who has set off does */
+  private hideGo: number | null = null;
   /** STILL_SKILL: the patience spot he is going to or standing on, and when he gives it up (it never filled); the spots he is done with */
   private stillAim: { i: number; until: number } | null = null;
   private stillDone = new Set<number>();
@@ -3801,7 +3803,16 @@ export class FirstTimerRun {
     const ahead = veils.filter((w) => (fdir > 0 ? w.x > p.x : w.x + w.width < p.x)).sort((a, b) => (a.x - b.x) * fdir)[0];
     const nextAt = ahead ? (fdir > 0 ? ahead.x + 12 : ahead.x + ahead.width - 12) : fdir > 0 ? (m.x1 ?? 0) + 20 : (m.x0 ?? 0) - 20;
     const need = Math.abs(nextAt - p.x) / KEEP_BOT.walk + KEEP_BOT.spare;
-    if (awayLeft(m, t) >= need) return null;
+    // (set off for a cover: he keeps going to it (its bristle gives him the time to get there); a slow thumb turning back each time it
+    // looked round never got across, child seeds 2, 10, 11)
+    if (this.hideGo !== null) {
+      if ((this.hideGo - p.x) * fdir > 0) return null;
+      this.hideGo = null;
+    }
+    if (awayLeft(m, t) >= need) {
+      this.hideGo = nextAt;
+      return null;
+    }
     if (inCover) return {};
     // (out in the open with no time: the nearest cover, either way)
     const near = veils.map((w) => w.x + w.width / 2).sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x))[0];

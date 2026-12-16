@@ -68,13 +68,27 @@ stills/ (P1, P2), stills-collar/, stills-p3456/ (gate, two on a ledge, horn look
   post yet (the painted post is on the lead's list; 4-4's post art could make a frame: the lead's call).
 - Notches: carved serif numerals beside each stair; stand-ins until painted.
 
-## For the lead to rule
-1. **Dot's words** (nothing changed in dotLinesData.ts). The new-look `w4.guard` row cuts the lesson: proposed "It won't let you pass. Wait for
-   the wind." New rows proposed: `w4.keeper` "It's watching its stair. Knock some fruit down!", `w4.keeper.block` "Knock some fruit down,
-   then slip past.", `w4.hornlook` "It's looking! Get behind the falling water!", `w4.hornHit` "Ouch! Hide when it blows its horn."
-2. The upright view of a gatekeeper's meal: (a) a lay check (eat spot within ~180 px of its stair) or (b) a level rule. My pick: (a).
-3. One change from the plan, flagged: the horn lookout's rock falls where HE is heading (aimed at him), not at fixed drop points: fixed
-   points far from him cost nothing.
+## The lead's rulings of 8:18 PM, done (6297dbb60)
+1. **Dot's words** (dotLinesData.ts): `w4.guard` -> "It won't let you pass. Wait for the wind."; new `w4.keeper` "It's watching its stair.
+   Knock some fruit down!" and `w4.keeper.block` "Knock some fruit down, then slip past." (the 19- and 17-word lines go). dotLines.test 11/11.
+2. **(a)** cliffKeep.ts `KEEP.view` 180: a gatekeeper's fruit lands within 180 px of its stair (in an upright phone's view of the stair);
+   toys 4-60 and 4-63 respaced; plant H RED (logs/p1-plants.txt).
+3. **The card** in 4-60's eating still was NOT cut: that was the whole line (my text had no full stop). Nothing for ENG-QUEUE.
+
+## Still for the lead
+- Proposed rows for P5 (shown as written until then): `w4.hornlook` "It's looking! Get behind the falling water!", `w4.hornHit` "Ouch! Hide
+  when it blows its horn."
+- One change from the plan, flagged: the horn lookout's rock falls where HE is heading (aimed at him), not at fixed drop points (fixed points
+  far from him cost nothing).
+- The gate's frame or post: painted, or a gallows frame from 4-4's post and pulley art.
+
+## Found and fixed (engine)
+- **The lessons were filtered out on Normal** (accepted by the lead): a gatekeeper's, a guard's and the horn lookout's lessons go through the
+  W4 tip with `must` -> GuideOpts.warn (engine.ts W4 host `tip`), said on every help setting. Found by the bots: on Normal no one could
+  learn to knock the fruit down.
+- **A lookout far from its stretch never moved**: w4Play stepped no monkey over 1200 px from him; a horn lookout watching its floor from its
+  own ledge is now stepped while he is on its stretch (plant E RED).
+- **A watcher off the screen gave no warning**: the amber edge (lookEdge; plant G RED).
 
 ## Found, not mine
 - Dot's bubble shows "+1", "+2" and keeps a gatekeeper line up after he has passed (dotGuide's queue; not touched).
