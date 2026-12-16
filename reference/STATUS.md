@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -70,11 +70,12 @@ Briefs: reference/handoffs/briefs-1215/.
   final head after the lead's second look. Budget 8:55 PM for the retake, hard stop 10:55 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): new code head 3c85b64b1: one Dot at every knot (vine/rope too), the snag
-  moment knot:<id>:caught/free, the painted net set wired (stand-ins deleted). The lead LOOKED at 4-50/4-52/4-54 stills: the mesh reads as
-  a thin even grid, not rope (the lead LOOKED at the wrong head's stills,
-  51dd83784's stand-in grid; on 715891d1c the painted net reads as rope: the re-compose WITHDRAWN). It measures the drawn cell in world. RULED: no new Pokey pose; he holds the slit from its
-  edge. No code ring on a painted net. rope-taut/peg copies: kept in w4-45, the release merge drops them. Budget 8:15 PM, hard stop 9:20 PM.
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): code head 715891d1c (logs 7e3974140): touched 4039/4047, the 4 = inherited
+  validate 40-43; lock 102/102; netBots 135/135; page bot 90/90; drawcheck 12/12 (all REPORTED). It had not read the lead's 6:50-7:07 PM
+  messages (owned), so (3) hold from the slit's near edge and (4) no code ring at a net knot were NOT done. Cell RULED fine: 32 world,
+  2.8 cells per Pokey. GO (9:06 PM) in the same session: (3) then (4), retakes 4-52/4-54 both ways up -> the lead LOOKS -> checks once on
+  the final head. NO new pose (the earlier ruling stands; a pose only if the retakes still don't read). Budget 2 h 15, hard stop 3 h.
+  The lead's accept of 715891d1c is skipped (the head will change). Then DIRECT-45.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
@@ -465,3 +466,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 8:38 PM RULINGS: ENG-MIST approach accepted (the soft end from his ground to the first hidden ledge; thick wash only over hidden rows, ~0.45 over open air; look() frames the next three ledges at the 1.65 cap, 79% of ledges 1 and 3; he never leaves the screen). ENG-47A valleys: (A) a stop in a valley 1.5 s sets him back to the last flag, nothing lost; Dot once: "Too slow! Let's ride it again." Toy id clash: 4-96 is ENG-49A's (3e5d72a74); ENG-47A picks another.
 - 8:54 PM ENG-CHIME union 8e7b9a891 (3d07379e7 + 2d383f4c4): dotTips keeps both chimed and thing; conflict-touched 88 files 771/0; lock 102/102; 4-4 storm play shows two near-same chime cards 5 s apart (REPORTED). RULED: one card, "When the chimes ring, a gust is coming. Hold tight!" (map the zone words to thing 'chimes'), one commit + re-checks, then the lead accepts --base 3d07379e7 by ruling; then ENG-QUEUE GO. ENG-47A: the valley set-back built; toys 4-40..4-44 kept (the lead sent and retracted two wrong toy-id corrections).
 - 8:58 PM LANE LOOK (branches opened): ENG-45A no push for 73 min, past its 8:45 PM budget: status asked (hard stop 9:20 PM). ENG-44C committed (b477acac6), touched running. ENG-QUEUE RED test pushed (cfa990e4c). ENG-MIST pushing (726de8615). ENG-48A P4/P6/P5/P3 built (9a9ca9422, lock 102/102 REPORTED); words "It's looking! Hide behind the falls!" / "Ouch! Hide before it blows its horn."; the gate frame reuses 4-4's post and pulley. ENG-46A no push since its final-head logs (fixes pending). PR #90 open, not merged (CHECKED). Re-armed trig_01YGJLNGo3Hp9N5gxEw8Ra1k.
+- 9:06 PM: ENG-45A missed its queue ((3),(4) not done); GO in the same session on (3)+(4), no new pose, checks once on the final head.
