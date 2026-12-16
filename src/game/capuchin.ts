@@ -15,6 +15,8 @@
  * Pure (no canvas, no engine): the stage builder, the engine and the tests agree on what every monkey is doing.
  */
 
+import { cyclePos } from './clock.ts';
+
 export type CapJob = 'thief' | 'lookout' | 'guard';
 
 export interface Capuchin {
@@ -43,6 +45,14 @@ export interface Capuchin {
   stare?: number;
   /** the General's collar (4-8's capuchins): drawn on every pose at its neck (w4Play.ts) */
   collar?: true;
+  /**
+   * lookout (4-8's floor V): THE HORN LOOKOUT. A horn on its collar, and a look clock: it watches its stretch `look` s, then turns away to
+   * the gorge `away` s (seeing nothing), the cycle placed by `offset`. Seen in the open while it watches, it stares (its bristle), then
+   * blows the horn, and the soldiers above drop a rock where he is heading, `ground` being the stretch's floor, its shadow `warn` s first
+   * (w4Play.ts). Behind a falling veil he is hidden. When he reaches `fumble` (x) it fumbles the horn, which falls into the mist: it never
+   * blows again on this visit
+   */
+  horn?: { look: number; away: number; offset: number; ground: number; warn: number; fumble: number };
 }
 
 export const CAP = {
@@ -82,13 +92,36 @@ export const CAP = {
   tumble: 0.6,
 } as const;
 
+/** HORN: the horn lookout's numbers: its look clock's defaults (s), how high over the floor the soldiers' rock lets go (px), its shadow's
+ *  warning (s, Easy longer: laid), how far ahead of him it is aimed (his speed times the rock's warning and fall, at most `lead` px), and the
+ *  fumble beat's length (s) */
+export const HORN = { look: 3, away: 4, top: 560, warn: 0.9, lead: 640, fumble: 2.2 } as const;
+
+/** is the horn lookout watching its stretch at time t (not turned away to the gorge)? A lookout with no horn always watches */
+export function looking(c: Capuchin, t: number): boolean {
+  if (!c.horn) return true;
+  return cyclePos(t, c.horn.offset, c.horn.look + c.horn.away) < c.horn.look;
+}
+/** seconds left of the horn lookout's turn-away at time t (0 while it watches) */
+export function awayLeft(c: Capuchin, t: number): number {
+  if (!c.horn) return 0;
+  const u = cyclePos(t, c.horn.offset, c.horn.look + c.horn.away);
+  return u < c.horn.look ? 0 : c.horn.look + c.horn.away - u;
+}
+
 /**
  * 4-9: seconds a guard blown off its ledge takes to climb back up. From right behind it the far end of its beat is half a second's
  * run away; from the chimes it is about two seconds, so he has to be close when the gust hits (or set off as the chimes ring)
  */
 export const BLOW_OFF = 1.8;
 
-export type CapMode = 'sit' | 'flee' | 'tease' | 'dropped' | 'stare' | 'screech' | 'lured' | 'eat' | 'pace' | 'blown';
+/** the horn lookout fumbles its horn now (he has reached its `fumble` x): the beat starts; it never blows again */
+export function fumbleHorn(s: CapState): void {
+  s.fumbled = true;
+  go(s, 'fumble');
+}
+
+export type CapMode = 'sit' | 'flee' | 'tease' | 'dropped' | 'stare' | 'screech' | 'lured' | 'eat' | 'pace' | 'blown' | 'fumble';
 
 export interface CapState {
   mode: CapMode;
@@ -107,6 +140,8 @@ export interface CapState {
   /** guard: the way the gust that knocked it blew (it tumbles that way), and where it stood when it was knocked over */
   fell?: 1 | -1;
   from?: number;
+  /** the horn lookout: it has fumbled its horn (never blows again this visit) */
+  fumbled?: boolean;
 }
 
 export function newCapuchin(c: Capuchin): CapState {
@@ -184,8 +219,15 @@ export function stepLookout(
   hidden: boolean,
   fruits: ReadonlyArray<{ x: number; y: number }>,
   dt: number,
+  /** the game's time: the horn lookout's look clock reads it */
+  t = 0,
 ): { screech?: boolean; ate?: { x: number; y: number } } {
   s.t += dt;
+  // (the horn lookout fumbling its horn: the played beat, then it sits, seeing nothing, for the rest of the visit)
+  if (s.mode === 'fumble') {
+    if (s.t >= HORN.fumble) go(s, 'sit');
+    return {};
+  }
   s.cool = Math.max(0, s.cool - dt);
   // a fruit nearby wins over everything but a screech already under way
   if (s.mode !== 'lured' && s.mode !== 'eat' && s.mode !== 'screech') {
@@ -213,7 +255,7 @@ export function stepLookout(
     }
     return {};
   }
-  const sees = !hidden && px >= (c.x0 ?? c.x - 300) && px <= (c.x1 ?? c.x + 300);
+  const sees = !hidden && !s.fumbled && looking(c, t) && px >= (c.x0 ?? c.x - 300) && px <= (c.x1 ?? c.x + 300);
   // (a gatekeeper away from its post, after a fruit, walks back to it, watching as it goes)
   if (c.stair !== undefined && (s.mode === 'sit' || s.mode === 'stare') && s.x !== c.x) {
     const step = CAP.run * 0.6 * dt;

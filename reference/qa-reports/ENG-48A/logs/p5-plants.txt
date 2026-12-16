@@ -1,0 +1,95 @@
+# P5 horn lookout plants, 8:26 PM
+## GREEN
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 7
+# fail 0
+## PLANT A: no look clock (always watching)
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+not ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 6
+# fail 1
+## PLANT B: a rock may land inside a veil
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 7
+# fail 0
+## PLANT C: it never fumbles
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+not ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 6
+# fail 1
+## PLANT D: it still blows after the fumble
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+not ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 6
+# fail 1
+## PLANT E: the old cull (a lookout far from its stretch rests)
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+not ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 6
+# fail 1
+## PLANT F: no veil check
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+not ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 6
+# fail 1
+## PLANT B again (the test now aims into a veil: 1150 -> 1370, 1500 -> 1280)
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+not ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 6
+# fail 1
+## GREEN after
+ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer
+ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
+ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not
+ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+ok 5 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
+ok 6 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
+ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, or a narrow veil
+# pass 7
+# fail 0
+## PLANT B on the respaced toy (veils 1000, 1500; aims 900 -> 1080, 1700 -> 1520), 8:28 PM
+not ok 4 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
+# pass 6
+# fail 1

@@ -76,7 +76,8 @@ test('unfed, the lookout will not let him up its stair: he is bumped back, no hu
   for (const setting of SETTINGS) play(setting, (sim) => {
     const { s } = lookoutOf(sim);
     sim.stand(T.watch[0] - 60, T.floor);
-    // (RealPlay keeps him unhurtable; here a hurt must show)
+    // (RealPlay keeps him unhurtable (safe); here a hurt must show)
+    sim.safe = false;
     sim.p.invincibleTimer = 0;
     const lives = sim.p.hp;
     let most = 0;
@@ -94,6 +95,7 @@ test('seen in the open, it bristles for its stare (Easy twice as long), then scr
   const stares: number[] = [];
   for (const setting of SETTINGS) play(setting, (sim) => {
     const x = T.watch[0] + 60;
+    sim.safe = false;
     sim.p.invincibleTimer = 0;
     const lives = sim.p.hp;
     const b = bristle(sim, x);

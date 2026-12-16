@@ -3,6 +3,8 @@
  * castRun) in the real engine, both settings, both shapes of the phone:
  *   - the collared lookout (4-60): every bot knocks its fruit down and slips up the stair while it eats, no rescue; with KEEP_SKILL.fruit
  *     planted off, the bots never get past it (RED);
+ *   - the horn lookout (4-64): with KEEP_SKILL.hide he goes veil to veil while it looks away and the middle bot takes no rock; planted
+ *     off, he walks on in its sight and a rock hits him (RED);
  *   - the guard at the stair-head (4-61, the wind either way): every bot gets by it when a gust knocks it over, no rescue (no skill of its
  *     own: pushing on into it, he is let by when the wind knocks it down).
  */
@@ -44,4 +46,19 @@ test('KEEP_SKILL.fruit planted off: the bots never get past the collared lookout
   } finally {
     KEEP_SKILL.fruit = true;
   }
+});
+
+test('KEEP_SKILL.hide: the middle bot crosses the horn lookout\'s floor with no rock on him; planted off, a rock hits him (RED)', () => {
+  const [id, , lay] = TOYS_48.find((t) => t[1] === 'horn lookout')!;
+  on(id, lay, () => {
+    const withSkill = castRun('middle', 'normal', id, 1);
+    assert.ok(withSkill.pass && withSkill.hits === 0, `with the skill: ${withSkill.end}, ${withSkill.hits} hits`);
+    KEEP_SKILL.hide = false;
+    try {
+      const without = castRun('middle', 'normal', id, 1);
+      assert.ok(without.hits >= 1, `with the skill off he was never hit (${without.hits})`);
+    } finally {
+      KEEP_SKILL.hide = true;
+    }
+  });
 });

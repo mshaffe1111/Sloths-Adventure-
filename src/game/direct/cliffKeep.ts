@@ -10,7 +10,8 @@
  *            the fruit to the stair is a walk well inside its meal.
  * No stage id, world number, seed or x of its own: all of it from the level's rows.
  */
-import { CAP, type Capuchin } from '../capuchin.ts';
+import { CAP, HORN, type Capuchin } from '../capuchin.ts';
+import type { Waterfall } from '../waterfalls.ts';
 import type { FruitTree } from '../w4Play.ts';
 import type { Zone } from '../zones.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
@@ -18,7 +19,13 @@ import type { Notch } from '../pieces/notchPiece.ts';
 /** a capuchin row: its job, where it sits or paces (x, the floor's y), its beat or watch (x0..x1), and a lookout's stair (its climb's x) */
 export type MonkeyRow =
   | { job: 'guard'; x: number; floor: number; x0: number; x1: number }
-  | { job: 'lookout'; x: number; floor: number; x0: number; x1: number; stair: number };
+  | { job: 'lookout'; x: number; floor: number; x0: number; x1: number; stair: number }
+  /** the HORN LOOKOUT: it sits at (x, floor) watching the stretch x0..x1 of the floor at `ground` on its look clock (`look`, `away`, `offset`
+   *  s; HORN's defaults); seen, it blows and a rock is dropped where he is heading; at `fumble` (x) it fumbles the horn into the mist */
+  | { job: 'horn'; x: number; floor: number; x0: number; x1: number; ground: number; fumble: number; look?: number; away?: number; offset?: number };
+/** a falling VEIL he hides behind (waterfalls.ts Waterfall.veil: w4Play.ts behindFall): its left edge and width, its top, and the floor it
+ *  pours onto */
+export interface VeilRow { x: number; width: number; top: number; floor: number }
 /** a fruit tree: its x, the floor it stands on, how high its fruit hangs over that floor (px; default FRUIT_HANG), the side its trunk is */
 export interface FruitRow { x: number; floor: number; hang?: number; trunk?: 1 | -1 }
 
@@ -81,13 +88,21 @@ export function lookoutFaults(
 /** the level's capuchins and fruit trees, laid: capuchin.ts's and w4Play.ts's records, and every row's faults (a fault: not laid) */
 export function layMonkeys(
   rows: ReadonlyArray<MonkeyRow & { beat: string }>, fruitRows: ReadonlyArray<FruitRow & { beat: string }>,
-  w: { platforms: ReadonlyArray<{ x: number; y: number; width: number }>; zones: readonly Zone[]; climbs: ReadonlyArray<{ x: number; topY: number; bottomY: number }>; easy: boolean },
+  w: { platforms: ReadonlyArray<{ x: number; y: number; width: number }>; zones: readonly Zone[]; climbs: ReadonlyArray<{ x: number; topY: number; bottomY: number }>; easy: boolean; veils?: readonly VeilRow[] },
 ): { monkeys: Capuchin[]; fruit: FruitTree[]; faults: string[] } {
   const monkeys: Capuchin[] = [], faults: string[] = [];
   for (const r of rows) {
     if (r.job === 'guard') {
       faults.push(...guardFaults(r, w.platforms, w.zones).map((f) => `${f} (beat '${r.beat}')`));
       monkeys.push({ job: 'guard', x: r.x, y: r.floor, x0: r.x0, x1: r.x1, collar: true });
+    } else if (r.job === 'horn') {
+      // (Easy: a longer bristle and a longer shadow before the rock; the turn-away as laid)
+      const look = r.look ?? HORN.look, away = r.away ?? HORN.away;
+      faults.push(...hornFaults(r, w.veils ?? [], w.platforms, away).map((f) => `${f} (beat '${r.beat}')`));
+      monkeys.push({
+        job: 'lookout', x: r.x, y: r.floor, x0: r.x0, x1: r.x1, stare: CAP.stare * (w.easy ? 2 : 1), collar: true,
+        horn: { look, away, offset: r.offset ?? 0, ground: r.ground, warn: HORN.warn * (w.easy ? 1.6 : 1), fumble: r.fumble },
+      });
     } else {
       faults.push(...lookoutFaults(r, fruitRows, w.platforms, w.climbs).map((f) => `${f} (beat '${r.beat}')`));
       monkeys.push({ job: 'lookout', x: r.x, y: r.floor, x0: r.x0, x1: r.x1, stair: r.stair, stare: CAP.stare * (w.easy ? 2 : 1), collar: true });
@@ -115,3 +130,47 @@ export function notchFaults(notches: readonly Notch[], climbs: ReadonlyArray<{ x
   for (let i = 1; i < byN.length; i++) if (!(byN[i].floor < byN[i - 1].floor)) out.push(`notch ${byN[i].n} at x ${byN[i].x}: not higher than notch ${byN[i - 1].n} (floor ${byN[i].floor} vs ${byN[i - 1].floor}): the floors climb in their numbers' order`);
   return out;
 }
+
+/** a veil is at least this wide (px: he stands inside it, w4Play.ts behindFall), and a walk from cover to cover across a horn lookout's
+ *  stretch is reckoned at KEEP.walk with this spare (s), inside its turn-away */
+export const VEIL = { w: 90, spare: 0.6 } as const;
+
+/** a horn lookout row's faults (none: it may be laid), in words */
+export function hornFaults(
+  r: Extract<MonkeyRow, { job: 'horn' }>, veils: readonly VeilRow[], platforms: ReadonlyArray<{ x: number; y: number; width: number; height?: number }>, away: number,
+): string[] {
+  const out: string[] = [];
+  const at = `horn lookout at x ${r.x}`;
+  if (!onFloor(platforms, r.x, r.floor)) out.push(`${at}: on no floor at y ${r.floor}`);
+  if (!(r.x0 < r.x1)) out.push(`${at}: its stretch ${r.x0}..${r.x1} is empty`);
+  // (a rock lands anywhere he can be seen: the stretch is floor all the way, open to the sky for the rock's whole drop)
+  for (let x = r.x0; x <= r.x1 + 0.5; x += SAMPLE) {
+    const xx = Math.min(x, r.x1);
+    if (!onFloor(platforms, xx, r.ground)) { out.push(`${at}: its stretch runs over no floor at x ${Math.round(xx)} (y ${r.ground})`); break; }
+  }
+  const shelf = platforms.find((p) => p.x < r.x1 && p.x + p.width > r.x0 && p.y < r.ground - 1 && p.y > r.ground - HORN.top);
+  if (shelf) out.push(`${at}: a shelf at x ${shelf.x}, y ${shelf.y} over its stretch is in a dropped rock's way`);
+  const inStretch = veils.filter((v) => Math.abs(v.floor - r.ground) < 1 && v.x + v.width > r.x0 && v.x < r.x1).sort((a, b) => a.x - b.x);
+  if (!inStretch.length) out.push(`${at}: no falling veil over its stretch to hide behind`);
+  // (from cover to cover across the stretch, each walk inside one turn-away)
+  const stops = [r.x0, ...inStretch.flatMap((v) => [v.x, v.x + v.width]), r.x1];
+  for (let i = 0; i + 1 < stops.length; i += 2) {
+    const gap = stops[i + 1] - stops[i];
+    if (gap / KEEP.walk + VEIL.spare > away) out.push(`${at}: from x ${stops[i]} to the next cover at ${stops[i + 1]} is ${(gap / KEEP.walk).toFixed(1)} s in the open, over its ${away} s turned away`);
+  }
+  if (!platforms.some((p) => Math.abs(r.fumble - p.x - p.width / 2) <= p.width / 2 + 1)) out.push(`${at}: its fumble x ${r.fumble} is over no floor`);
+  return out;
+}
+
+/** a veil row's faults, in words: wide enough to stand in, pouring onto a floor */
+export function veilFaults(v: VeilRow, platforms: ReadonlyArray<{ x: number; y: number; width: number }>): string[] {
+  const out: string[] = [];
+  if (v.width < VEIL.w) out.push(`veil at x ${v.x}: ${v.width} px wide, under ${VEIL.w} (he stands inside it)`);
+  if (!onFloor(platforms, v.x + v.width / 2, v.floor)) out.push(`veil at x ${v.x}: pours onto no floor at y ${v.floor}`);
+  if (!(v.top < v.floor - 120)) out.push(`veil at x ${v.x}: its top ${v.top} is not over his head`);
+  return out;
+}
+
+/** the veils, laid as World 4's falls (w4Play.ts: a veil is drawn as a curtain in front of him and hides him); ids from `firstId` */
+export const layVeils = (veils: readonly VeilRow[], firstId: number): Waterfall[] =>
+  veils.map((v, i) => ({ id: firstId + i, x: v.x, width: v.width, top: v.top, bottom: v.floor, veil: true }));

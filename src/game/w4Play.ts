@@ -17,11 +17,12 @@ import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4Fa
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
-import { drawCollar } from './collarArt.ts';
-import { CAP, capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
+import { COLLAR_AT, drawCollar } from './collarArt.ts';
+import { CAP, capBlocks, fumbleHorn, HORN, looking, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
+import { sound } from './audio.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
-import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
+import { ROCK, rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
@@ -194,6 +195,10 @@ export class W4Play {
   private fruit: Array<{ state: 'hang' | 'fall' | 'ground' | 'gone'; x: number; y: number; vy: number; at: number }>;
   /** a gatekeeper's screech shooing him back: until when (game time) and which way */
   private shoo: { until: number; dir: 1 | -1 } | null = null;
+  /** the soldiers' rocks a horn lookout has called down (one each blow, where he was heading: RockDrops whose one cycle starts at the
+   *  horn), and the horns fumbled into the mist (by monkey, when and from where, the way it fell) */
+  readonly hornRocks: Array<RockDrop & { at: number }> = [];
+  readonly fumbles = new Map<number, { t: number; x: number; y: number; dir: 1 | -1 }>();
   private chimeRang: number[];
   private rockHit = new Set<string>();
   /**
@@ -326,6 +331,27 @@ export class W4Play {
       }
     });
     if (this.rockHit.size > 64) this.rockHit.clear();
+    // the rocks a horn lookout called down: the grit as its shadow starts, the crash, a heart if it lands on him; gone once it has shattered
+    for (let k = this.hornRocks.length - 1; k >= 0; k--) {
+      const r = this.hornRocks[k];
+      const s = rockAt(r, h.t), key = `horn${r.at}`;
+      if (s.phase === 'warn' && !this.rockHit.has(key + 'w')) {
+        this.rockHit.add(key + 'w');
+        h.sfx('rockWarn');
+      }
+      if (s.phase === 'shatter' && !this.rockHit.has(key + 's')) {
+        this.rockHit.add(key + 's');
+        h.sfx('rock');
+        const k2 = rockShake(r, p.x, p.y);
+        if (k2 > 0) h.shake?.(k2);
+      }
+      if (!this.rockHit.has(key) && p.invincibleTimer <= 0 && rockHits(r, h.t, p.x, p.y, 64)) {
+        this.rockHit.add(key);
+        h.hurt(p.x >= r.x ? 1 : -1);
+        h.tip('w4:hornHit', 'Ouch! When it blows its horn, get behind the falling water', 3.2, true);
+      }
+      if (h.t - r.at > HORN_ROCK_LIFE) this.hornRocks.splice(k, 1);
+    }
 
     // patience: the fern frond unrolls for a sloth who waits on its spot; the mist settles for one who stands still; a bud opens and
     // lifts him; a spot in the shade of one that has grown does not fill (patience.ts)
@@ -506,7 +532,10 @@ export class W4Play {
     // the capuchins
     (w4.monkeys ?? []).forEach((m, i) => {
       const s = this.monkeys[i];
-      if (Math.abs(s.x - p.x) > 1200 && s.mode !== 'flee') return;
+      // (a monkey far from him rests, unless he is on or near the stretch it watches or paces: a horn lookout watches its floor from its
+      // own ledge well away)
+      const onIts = m.x0 !== undefined && m.x1 !== undefined && p.x > m.x0 - 600 && p.x < m.x1 + 600;
+      if (Math.abs(s.x - p.x) > 1200 && s.mode !== 'flee' && !onIts) return;
       if (m.job === 'thief') {
         const hit = !!h.punch && Math.abs(h.punch.x - s.x) < 50 && Math.abs(h.punch.y - (s.y - 20)) < 50;
         const ev = stepThief(m, s, p.x, p.y, hit, dt);
@@ -526,19 +555,34 @@ export class W4Play {
           h.float('IT DROPPED IT!', s.x, s.y - 60, '#fde68a');
         }
       } else if (m.job === 'lookout') {
-        const ev = stepLookout(m, s, p.x, h.hidden, lying, dt);
+        const ev = stepLookout(m, s, p.x, h.hidden, lying, dt, h.t);
         const keeper = m.stair !== undefined;
+        // (the horn lookout fumbles its horn as he reaches the top: the played beat, once a visit)
+        if (m.horn && !s.fumbled && Math.abs(p.x - m.horn.fumble) < 40 && Math.abs(p.y - s.y) < 200) {
+          fumbleHorn(s);
+          this.fumbles.set(i, { t: h.t, x: s.x, y: s.y, dir: lookAway(m, s) });
+          h.sfx('monkey');
+          h.float('NO, NO, NO!', s.x, s.y - 80, '#fde68a');
+        }
         if (s.mode === 'stare') {
           if (keeper) h.tip('w4:keeper', 'That lookout is watching its stair! Knock some fruit down, and it will be too busy eating to look', 3.4, true);
+          else if (m.horn) h.tip('w4:hornlook', "It's looking! Hide behind the falling water before it blows its horn", 3.4, true);
           else h.tip('w4:lookout', 'That monkey is watching! Get under cover before it shouts', 3);
         }
         if (ev.screech) {
           h.sfx('monkey');
-          h.float('EEK EEK!', s.x, s.y - 70, '#fca5a5');
-          // (a gatekeeper shoos him back a step, and calls nobody: the lead's ruling A, 12-15; any other lookout calls the Sovereign)
-          if (keeper) this.shoo = { until: h.t + CAP.shooFor, dir: p.x >= s.x ? 1 : -1 };
-          else h.screech(s.x);
-          h.tip('w4:screech', 'It gave you away! Knock some fruit down, and it will be too busy to look', 3.6);
+          if (m.horn) {
+            // (the horn: the soldiers above drop a rock where he is heading, its shadow first; never into a fall he could hide in)
+            sound.playHorn();
+            h.float('HOOOO!', s.x, s.y - 80, '#fca5a5');
+            this.hornRocks.push(hornRock(m, p.x, p.vx, h.t, w4.falls ?? []));
+          } else {
+            h.float('EEK EEK!', s.x, s.y - 70, '#fca5a5');
+            // (a gatekeeper shoos him back a step, and calls nobody: the lead's ruling A, 12-15; any other lookout calls the Sovereign)
+            if (keeper) this.shoo = { until: h.t + CAP.shooFor, dir: p.x >= s.x ? 1 : -1 };
+            else h.screech(s.x);
+            h.tip('w4:screech', 'It gave you away! Knock some fruit down, and it will be too busy to look', 3.6);
+          }
         }
         if (ev.ate) {
           const f = this.fruit.find((q) => q.state === 'ground' && q.x === ev.ate!.x && q.y === ev.ate!.y);
@@ -625,6 +669,7 @@ export class W4Play {
     });
     for (const u of w4.updrafts ?? []) if (near((u.x0 + u.x1) / 2)) drawUpdraft(ctx, u, t);
     for (const r of w4.rocks ?? []) if (near(r.x)) drawRockFx(ctx, r, t);
+    for (const r of this.hornRocks) if (near(r.x)) drawRockFx(ctx, r, t);
     (w4.patience ?? []).forEach((s, i) => {
       if (s.kind === 'frond' && near(s.x1)) drawFrond(ctx, s, this.patience[i], platforms);
       // (a great bud at the shrine is drawn over the shrine's door instead: drawOverShrine)
@@ -663,6 +708,15 @@ export class W4Play {
       drawFruit(ctx, f.x, f.y);
     });
     (w4.monkeys ?? []).forEach((m, i) => near(this.monkeys[i].x) && drawMonkey(ctx, m, this.monkeys[i], t));
+    // (a fumbled horn tumbling over the lip into the mist: the played beat, HORN.fumble s)
+    this.fumbles.forEach((f) => {
+      const q = fumbledHorn(f, t - f.t);
+      if (!q) return;
+      ctx.save();
+      ctx.globalAlpha = q.alpha;
+      drawHorn(ctx, q.x, q.y, 24, q.rot, f.dir);
+      ctx.restore();
+    });
     (w4.omens ?? []).forEach((o, i) => {
       const since = t - this.omenAt[i];
       if (!(since >= 0)) return;
@@ -1549,7 +1603,7 @@ export function monkeyPose(m: Capuchin, s: CapState): W4Piece {
   switch (s.mode) {
     case 'flee': return s.carrying ? 'capRunPetal' : 'capWalk';
     case 'tease': return s.carrying ? 'capHoldPetal' : 'capFists';
-    case 'dropped': case 'blown': return 'capStartled';
+    case 'dropped': case 'blown': case 'fumble': return 'capStartled';
     case 'stare': return 'capWorried';
     case 'screech': return 'capScreech';
     case 'lured': return 'capWalk';
@@ -1569,7 +1623,8 @@ export function monkeyDrawn(m: Capuchin, s: CapState, t: number): { pose: W4Piec
     return { pose: 'capStartled', x: s.x, y: s.y, w: 64, rot: u < 1 ? dir * u * Math.PI * 2 : 0, alpha: 1, flip: dir < 0 };
   }
   const moving = s.mode === 'flee' || s.mode === 'lured' || s.mode === 'pace';
-  const left = m.job === 'guard' ? s.dir < 0 : s.mode === 'flee' ? (m.path?.[s.post]?.x ?? s.x) < s.x : s.mode === 'lured' ? (s.fruit?.x ?? s.x) < s.x : false;
+  const left = m.job === 'guard' ? s.dir < 0 : s.mode === 'flee' ? (m.path?.[s.post]?.x ?? s.x) < s.x : s.mode === 'lured' ? (s.fruit?.x ?? s.x) < s.x
+    : m.horn ? (looking(m, t) && !s.fumbled ? -lookAway(m, s) : lookAway(m, s)) < 0 : false;
   const bob = moving ? Math.abs(Math.sin(t * 14)) * 3 : 0;
   // (staring, its fur bristling: a quick shiver, the fair warning, until the painted bristle pose)
   const shiver = s.mode === 'stare' ? Math.sin(t * 60) * 1.5 : 0;
@@ -1608,8 +1663,9 @@ function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: 
       ctx.restore();
     } else {
       drawW4(ctx, d.pose, d.x, d.y, d.w, { flip: d.flip });
-      // (the General's collar, at the pose's neck: collarArt.ts)
+      // (the General's collar, at the pose's neck: collarArt.ts; the horn lookout's horn hangs from it until it is fumbled)
       if (m.collar) drawCollar(ctx, d.pose, d.x, d.y, d.w, h, d.flip);
+      if (m.horn && !s.fumbled) drawHeldHorn(ctx, d.pose, d.x, d.y, d.w, h, d.flip, s.mode === 'screech');
     }
     if (s.mode === 'stare') {
       ctx.save();
@@ -1982,4 +2038,74 @@ function drawFeather(ctx: CanvasRenderingContext2D, o: Omen, since: number) {
   const rot = u < 1 ? Math.sin(since * 1.7 + 0.6) * 0.7 : 1.45;
   const a = since > OMEN.feather + OMEN.rest - 1 ? Math.max(0, OMEN.feather + OMEN.rest - since) : 1;
   drawFx(ctx, 'feather', x, y, 30, { rot, alpha: a, ay: 0.5 });
+}
+
+
+/** a horn rock lives this long (s): its warning, its fall from HORN.top, its shatter, and a little after */
+const HORN_ROCK_LIFE = 4;
+
+/** the way the horn lookout looks AWAY from its stretch (to the gorge): +1 right, -1 left */
+export function lookAway(m: Capuchin, s: CapState): 1 | -1 {
+  return ((m.x0 ?? s.x) + (m.x1 ?? s.x)) / 2 < s.x ? 1 : -1;
+}
+
+/**
+ * The rock a horn lookout calls down at game time `at` on a sloth at px moving at vx: aimed where he is heading (his speed over its warning
+ * and fall, at most HORN.lead ahead), kept inside its stretch, and never inside a fall he could hide in (moved out past its edge, the way
+ * he came from). One cycle: its shadow (`horn.warn`) starts now (cycle position = the warning's start, rockfall.ts rockAt's own clock).
+ */
+export function hornRock(m: Capuchin, px: number, vx: number, at: number, falls: readonly Waterfall[]): RockDrop & { at: number } {
+  const c = m.horn!;
+  const land = c.ground, top = land - HORN.top, fallT = (land - top) / ROCK.speed;
+  let x = px + Math.max(-HORN.lead, Math.min(HORN.lead, vx * (c.warn + fallT)));
+  x = Math.max(m.x0 ?? x, Math.min(m.x1 ?? x, x));
+  for (const w of falls) {
+    if (!w.veil) continue;
+    const pad = ROCK.radius + 6;
+    if (x > w.x - pad && x < w.x + w.width + pad) x = px <= w.x + w.width / 2 ? w.x - pad : w.x + w.width + pad;
+  }
+  const every = 1e6;
+  const warnAt = every - c.warn - fallT - ROCK.shatter;
+  return { x, top, land, every, warn: c.warn, offset: warnAt - at, at };
+}
+
+/** the horn on its collar cord (a stand-in until the lead's painted horn: an ivory crescent with a dark mouth), at the pose's neck; to its
+ *  lips while it blows */
+function drawHeldHorn(ctx: CanvasRenderingContext2D, pose: W4Piece, x: number, bottom: number, w: number, h: number, flip: boolean, blowing: boolean) {
+  const a = COLLAR_AT[pose];
+  if (!a) return;
+  const m = flip ? -1 : 1;
+  const cx = x + (a.x - 0.5) * w * m + (blowing ? 6 * m : 10 * m), cy = bottom - h + a.y * h + (blowing ? -10 : 8);
+  drawHorn(ctx, cx, cy, w * 0.32, (blowing ? -0.6 : 0.5) * m, m);
+}
+
+/** the horn (stand-in): a curved ivory horn `len` long, turned `rot`, its bell the way `m` faces */
+export function drawHorn(ctx: CanvasRenderingContext2D, x: number, y: number, len: number, rot: number, m: number) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(rot);
+  ctx.scale(m, 1);
+  ctx.fillStyle = '#f5e6c8';
+  ctx.strokeStyle = '#5b3a1e';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(-len / 2, -2);
+  ctx.quadraticCurveTo(0, -len * 0.45, len / 2, -len * 0.18);
+  ctx.lineTo(len / 2, len * 0.1);
+  ctx.quadraticCurveTo(0, -len * 0.18, -len / 2, 2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+  ctx.fillStyle = '#3f2a14';
+  ctx.beginPath();
+  ctx.ellipse(len / 2, -len * 0.04, 2.5, len * 0.14, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.restore();
+}
+
+/** where a fumbled horn is `u` s after the fumble: tossed up and out over the lip the way it looks away, then falling into the mist; null
+ *  once it is gone (HORN.fumble) */
+export function fumbledHorn(f: { x: number; y: number; dir: 1 | -1 }, u: number): { x: number; y: number; rot: number; alpha: number } | null {
+  if (u < 0 || u >= HORN.fumble) return null;
+  return { x: f.x + f.dir * (40 + 170 * u), y: f.y - 60 - 260 * u + 700 * u * u, rot: f.dir * u * 7, alpha: Math.min(1, (HORN.fumble - u) / 0.6) };
 }

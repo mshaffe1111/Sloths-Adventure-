@@ -1,0 +1,17 @@
+# P1's 'no hurt' checks made real (RealPlay.safe = false; before, safe re-armed his invincibility every frame and the checks were empty), 8:25 PM
+## PLANT C2: the shoo kept, and a hurt added
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+not ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+not ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 3
+# fail 2
+## PLANT C3: the bump hurts
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+not ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+# pass 4
+# fail 1

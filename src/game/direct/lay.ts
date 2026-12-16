@@ -41,7 +41,7 @@ import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
 import { STAGE_PANELS } from '../storyStage.ts';
 import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
-import { layMonkeys, notchFaults, type FruitRow, type MonkeyRow } from './cliffKeep.ts';
+import { layMonkeys, layVeils, notchFaults, veilFaults, type FruitRow, type MonkeyRow, type VeilRow } from './cliffKeep.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
@@ -415,6 +415,9 @@ export interface Beat {
   /** THE FLOOR NOTCHES (pieces/notchPiece.ts; ENG-48A, 4-8): a numeral I..V (`n`) carved in the rock beside the stair whose foot is at
    *  `x` on `floor`. Checked (cliffKeep.ts notchFaults): 1..5, each beside a climb from its floor, each higher than the one before */
   notches?: Notch[];
+  /** FALLING VEILS (World 4's curtain of water over the path with a hollow behind it: waterfalls.ts Waterfall.veil; ENG-48A, 4-8 floor V):
+   *  standing in one he is hidden from a lookout. Checked (cliffKeep.ts veilFaults) */
+  veils?: VeilRow[];
   /** FRUIT TREES (w4Play.ts FruitTree; ENG-48A): a punch knocks the fruit down and a lookout in reach goes to eat it (cliffKeep.ts) */
   fruit?: FruitRow[];
   /**
@@ -584,7 +587,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const lamp: Array<{ x0: number; x1: number }> = [];
   const panels: PanelSpot[] = [];
   const rocks: RockDrop[] = [];
-  const monkeyRows: Array<MonkeyRow & { beat: string }> = [], fruitRows: Array<FruitRow & { beat: string }> = [], notches: Notch[] = [];
+  const monkeyRows: Array<MonkeyRow & { beat: string }> = [], fruitRows: Array<FruitRow & { beat: string }> = [], notches: Notch[] = [], veilRows: VeilRow[] = [];
   const patienceRows: Array<PatienceRow & { beat: string }> = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
@@ -769,6 +772,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const m of b.monkeys ?? []) monkeyRows.push({ ...m, beat: b.name });
     for (const f of b.fruit ?? []) fruitRows.push({ ...f, beat: b.name });
     for (const q of b.notches ?? []) notches.push({ ...q });
+    for (const v of b.veils ?? []) veilRows.push({ ...v });
     for (const q of b.rocks ?? []) {
       rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
       rockTip ??= q.say;
@@ -922,9 +926,13 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
   // (the General's capuchins and their fruit: a guard's beat over floor and under a gust lane; a lookout at its stair with fruit that draws
   // it off, cliffKeep.ts)
-  const laidMonkeys = layMonkeys(monkeyRows, fruitRows, { platforms, zones, climbs: vines, easy });
+  const badVeils = veilRows.flatMap((v) => veilFaults(v, platforms));
+  if (badVeils.length) throw new Error(`direct level ${config.id}: ${badVeils.join('; ')}`);
+  const laidMonkeys = layMonkeys(monkeyRows, fruitRows, { platforms, zones, climbs: vines, easy, veils: veilRows });
   if (laidMonkeys.faults.length) throw new Error(`direct level ${config.id}: ${laidMonkeys.faults.join('; ')}`);
   const { monkeys, fruit } = laidMonkeys;
+  // (the veils: World 4's falls, ids clear of any a toy's own hook lays)
+  const veils = layVeils(veilRows, VEIL_ID0);
   const badNotches = notchFaults(notches, vines);
   if (badNotches.length) throw new Error(`direct level ${config.id}: ${badNotches.join('; ')}`);
   const badRocks = rockRowFaults(rocks, platforms);
@@ -992,7 +1000,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),
-    ...(rocks.length || sprays.length || chimes.length || patience.length || monkeys.length || fruit.length ? { w4: { ...(monkeys.length ? { monkeys } : {}), ...(fruit.length ? { fruit } : {}), ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}), ...(patience.length ? { patience } : {}) } } : {}),
+    ...(rocks.length || sprays.length || chimes.length || patience.length || monkeys.length || fruit.length || veils.length ? { w4: { ...(monkeys.length ? { monkeys } : {}), ...(fruit.length ? { fruit } : {}), ...(veils.length ? { falls: veils } : {}), ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}), ...(patience.length ? { patience } : {}) } } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {
@@ -1202,6 +1210,8 @@ function fernRooms(
   return { rooms, hollows };
 }
 
+/** a level's veils are World 4's falls numbered from here (a toy's own falls hook numbers from 1) */
+const VEIL_ID0 = 900;
 /** a falling rock row's defaults (direct/lay.ts Beat.rocks): it lets go this far over its floor (px) when no `top` is given */
 export const ROCK_ROW = { top: 460 } as const;
 

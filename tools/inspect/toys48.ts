@@ -4,10 +4,12 @@ import { LOOKOUT_TOY, lookoutToyLayout } from '../../src/game/direct/lookoutHarn
 import { GUARD_TOY, guardToyLayout } from '../../src/game/direct/guardHarness.ts';
 import { TWO_TOY, twoToyLayout } from '../../src/game/direct/twoHarness.ts';
 import { NOTCH_TOY, notchToyLayout } from '../../src/game/direct/notchHarness.ts';
+import { HORN_LOOK_TOY, hornLookToyLayout } from '../../src/game/direct/hornLookHarness.ts';
 export const TOYS_48: Array<readonly [string, string, (s: Setting) => DirectLayout]> = [
   [LOOKOUT_TOY, 'lookout', lookoutToyLayout],
   [GUARD_TOY, 'guard wind right', (s) => guardToyLayout(s, 1)],
   [GUARD_TOY, 'guard wind left', (s) => guardToyLayout(s, -1)],
   [TWO_TOY, 'two on one ledge', twoToyLayout],
   [NOTCH_TOY, 'five notches', notchToyLayout],
+  [HORN_LOOK_TOY, 'horn lookout', hornLookToyLayout],
 ];
