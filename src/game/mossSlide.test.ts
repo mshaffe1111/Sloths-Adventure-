@@ -21,7 +21,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect, type DirectLayout } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOSS_ROW as T, MOSS_TOY, mossToyLayout, mossToyRun } from './direct/mossHarness.ts';
-import { MOSS, mossAt, mossFaults, mossPath, mossStep, mossTop, type MossRide } from './mossSlide.ts';
+import { MOSS, mossAt, mossFaults, mossJump, mossPath, mossStep, mossTop, type MossRide } from './mossSlide.ts';
 import { PHYS } from './physics.ts';
 import { MOSS_PIECE } from './pieces/mossPiece.ts';
 import { validateStage } from './levelCheck.ts';
@@ -258,3 +258,16 @@ for (const s of SETTINGS) {
     }
   });
 }
+
+test('a jump off the moss never takes his speed across: up an up-ramp (a lip) it keeps the slide\'s whole run, and rises off the face', () => {
+  const m = mossPath(mossToyRun());
+  // (on the last stretch, the up-ramp to the lip, at a lip's speed)
+  const s = m.len - 40;
+  const a = mossAt(m, s).a;
+  assert.ok(a < -0.2, 'not on the up-ramp');
+  for (const v of [300, 450]) {
+    const j = mossJump([m], { run: 0, s, v }, PHYS.jumpV);
+    assert.ok(Math.abs(j.vx - v * Math.cos(a)) < 1e-9, `the jump took ${(v * Math.cos(a) - j.vx).toFixed(0)} px/s of his run`);
+    assert.ok(j.vy < v * Math.sin(a) - PHYS.jumpV * 0.9, 'no jump up');
+  }
+});

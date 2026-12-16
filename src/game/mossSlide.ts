@@ -4,8 +4,8 @@
  * A moss RUN is a wet-moss surface laid as a line of points (x rising), every inner joint rounded by an arc, so a slope runs into a dip,
  * a rise, a crest and a lip with no corner. On it he SLIDES: the ground gives the speed (gravity along the slope, a little drag), left
  * and right do nothing on a slope, and he cannot stop on one. A rise slows him; a near-level stretch (a REST POOL's moss) drags him to a
- * stop, and there, stopped, he may walk as on any ground (onto the next slope, where he slides again). A tap jumps, off the slope's own
- * face (the jump leaves along the slope's up, with the slide's speed). At a crest sharp enough for his speed he leaves the moss on his
+ * stop, and there, stopped, he may walk as on any ground (onto the next slope, where he slides again). A tap jumps (mossJump: up off the
+ * slope with the slide's own speed; a jump never takes his speed across). At a crest sharp enough for his speed he leaves the moss on his
  * own (the centripetal pull outgrows gravity's hold): an inner LIP is such a crest, so a lip THROWS him; the run's end may be a lip too.
  * The other kind of end hands him to the floor that meets it at the same height.
  *
@@ -233,11 +233,16 @@ function off(m: MossPath, r: MossRide, here: { x: number; y: number; a: number }
   return { kind: 'air', x: here.x, y: here.y, vx: r.v * Math.cos(here.a), vy: r.v * Math.sin(here.a), lip };
 }
 
-/** a jump off the moss: the slide's speed along the slope, and the jump off its face (the slope's up, its normal) */
+/**
+ * A jump off the moss: the slide's own speed along the slope, and the jump straight up, its push the share the slope's face gives
+ * (jumpV x cos): over the surface he rises as a jump off its face does (about 0.8 of a level jump's height at 26°), and the jump NEVER
+ * takes his speed across. (Off its face proper, an up-ramp's lip turned 180 px/s of a 300 px/s run backward: a tap at the lip, the
+ * move the lip is for, dropped him short into the gap on Easy; ENG-47A piece 3's camera test.)
+ */
 export function mossJump(paths: readonly MossPath[], r: MossRide, jumpV: number): { vx: number; vy: number } {
   const here = mossAt(paths[r.run], r.s);
   const sin = Math.sin(here.a), cos = Math.cos(here.a);
-  return { vx: r.v * cos + jumpV * sin, vy: r.v * sin - jumpV * cos };
+  return { vx: r.v * cos, vy: r.v * sin - jumpV * cos };
 }
 
 /**
@@ -329,4 +334,38 @@ function walksOn(m: MossPath, s: number): boolean {
     if (d * Math.sin(m.a[j]) > 0) return true;
   }
   return false;
+}
+
+// ───────────────────────── the speed camera ─────────────────────────
+
+/**
+ * THE SPEED CAMERA (ENG-47A piece 3): at speed on the moss, and through a throw or a jump off it until he is down, the view is FRAMED
+ * (the engine's frame rule, PieceHost.frame: it eases wider as far as a readable Pokey allows, bossCamera.ts GIANT_FRAME.max, and keeps
+ * the box across and in the clear height) round him and where he will be MOSS_CAM.seen seconds on: the point his speed carries him to,
+ * at the ground there (the moss surface, else the highest floor under that point, else a fall's depth under him). So the view leads
+ * ahead AND down a slope, and off a lip it shows the landing. Under MOSS_CAM.from of his run it lets go, and the view eases back.
+ */
+export const MOSS_CAM = {
+  /** how far ahead the view shows, in seconds of his speed (both settings: Easy is slower, so it shows less ground for the same time) */
+  seen: 1.0,
+  /** framed only at this share of his run (PHYS.maxRun) or faster */
+  from: 0.9,
+  /** with nothing under the point ahead: the box goes this far under him (px), so a drop reads as a drop */
+  drop: 260,
+} as const;
+
+/** the box to frame: his body and the ground where he will be in MOSS_CAM.seen s; `groundAt(x, above)` is the highest floor at x under
+ *  `above` (NaN for none) */
+export function mossCamBox(paths: readonly MossPath[], x: number, y: number, vx: number, groundAt: (x: number, above: number) => number): { x0: number; x1: number; y0: number; y1: number } {
+  const ax = x + vx * MOSS_CAM.seen;
+  let gy = NaN;
+  for (const m of paths) {
+    const sy = mossY(m, ax);
+    if (Number.isFinite(sy) && sy > y - 200 && !(sy >= gy)) gy = sy;
+  }
+  const fy = groundAt(ax, y - 200);
+  if (Number.isFinite(fy) && !(fy >= gy)) gy = fy;
+  if (!Number.isFinite(gy)) gy = y + MOSS_CAM.drop;
+  // (his own box as the engine frames him, cameraFollow.ts focusHero: 30 either side, his head over his feet, a little under them)
+  return { x0: Math.min(x - 30, ax - 30), x1: Math.max(x + 30, ax + 30), y0: Math.min(y - 104, gy - 104), y1: Math.max(y + 12, gy + 12) };
 }

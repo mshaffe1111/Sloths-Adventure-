@@ -1,7 +1,8 @@
 /**
  * pieces/mossPiece — THE MOSS SLIDE's runs drawn on a stage (ENG-47A piece 1; mossSlide.ts is the slide, direct/lay.ts Beat.moss lays
  * them, GeneratedStage.moss). 'back': in the world behind the platforms, over the ground's earth: each run's rock body down to the view's
- * foot, and its wet-moss crust along the surface.
+ * foot, and its wet-moss crust along the surface. And THE SPEED CAMERA (piece 3, mossSlide.ts MOSS_CAM): each step he is fast on the
+ * moss, or in the air off it, the view is framed round him and the ground he will be on in a second (host.frame).
  *
  * STAND-IN DRAWING (the lead's ruling, 12-15: "draw with plain stand-ins, nothing final in code" until the stills show the real shapes):
  * a flat rock fill and a two-tone crust band. The painted crust strip, top, dip and lip replace it.
@@ -9,7 +10,8 @@
  */
 import type { PieceKind, PieceLayer, PieceHost, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
-import { MOSS, mossPath, type MossPath } from '../mossSlide.ts';
+import { MOSS, mossCamBox, mossPath, MOSS_CAM, type MossPath } from '../mossSlide.ts';
+import { PHYS } from '../physics.ts';
 
 /** the stand-in's look: the crust's depth (px) and its colours */
 export const MOSS_LOOK = { crust: 16, sheen: 4, rock: '#3b4a3f', crustFill: '#4f7d3a', sheenFill: '#9fd07a', every: 8 } as const;
@@ -23,7 +25,21 @@ class MossPiece implements StagePiece {
     this.paths = (stage.moss ?? []).map(mossPath);
   }
 
-  step() {}
+  /** off the moss in the air (thrown or jumped), framed until he is down */
+  private flying = false;
+
+  step(_dt: number, host: PieceHost) {
+    const p = host.player;
+    if (p.sliding !== undefined) this.flying = true;
+    else if (p.grounded || p.climbing || p.hanging || p.isVineSwinging) this.flying = false;
+    if (!this.flying || Math.abs(p.vx) < MOSS_CAM.from * PHYS.maxRun) return;
+    const plats = host.platforms;
+    host.frame(mossCamBox(this.paths, p.x, p.y, p.vx, (x, above) => {
+      let best = NaN;
+      for (const q of plats) if (!q.broken && x >= q.x && x <= q.x + q.width && q.y > above && !(q.y >= best)) best = q.y;
+      return best;
+    }));
+  }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost) {
     const v = host.view, vx0 = v.x - 40, vx1 = v.x + v.w / v.zoom + 40, foot = v.y + v.h / v.zoom + 40;
