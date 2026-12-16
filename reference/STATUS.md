@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -78,24 +78,20 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-ROUTE session_01FhBbYJjJeRnJGE5WYbRyXN: STOPPED 3:06 PM (job 2 done, 4 h 06 on a 3 h budget). 142 files 1180/3: libstage 308 (3-1's list,
   a level job; base check proves none of its 5 seeds inherited) + padRide.test:90 and hopJudged.test:681 (the block rule moves them, rightly:
   the bots no longer glide through a 260 px log): re-find both plants BY PROPERTY, a carried job that travels with the landing.
-- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine, high): ENG-44B (bot only): cause firsttimer.ts:871 relocate never takes a rope
-  point + :919 target goes back to the run's start; the respawn spot is FAIR. Fix head b8a64c78e (line-up only from a hung deck), lock
-  102/102, castBots 359/360 on the merge e44ee20f8 (the 1 fail = kid N 3, REPORTED); touched ends ~9:10 PM, then the lead's accept
-  --base 3d07379e7. ENG-44C APPROVED (the liana rule for `line` vines; the shortcut at firsttimer.ts:3179 goes): prototyped in scratch,
-  kid N 3 PASS 169.7 s, RED with the shortcut back (REPORTED); commits from b8a64c78e on the lead's accept; accept --base b8a64c78e.
+- ENG-44A session_01FhBbYKiGAay6xXho7xzbsS (engine, high): ENG-44B ACCEPTED BY RULING b8a64c78e (the lead's accept.ts with --base
+  ae51d398c: FAIL only on `# fail 4` = the inherited validate four; its touched log is the superset ae51d398c..b8a64c78e, covering
+  3d07379e7..b8a64c78e; lock 102/102; castBots 359/360 on the merge, the 1 = kid N 3 -> 44C; CHECKED). DIRECT-44 merges it.
+  ENG-44C GO 8:25 PM: the liana rule for `line` vines (firsttimer.ts:3179's shortcut goes), test + plants, touched (base b8a64c78e), lock,
+  castBots 1-40 on a merge with t-direct-44. 1 h 15, hard stop 2 h 30; accept --base b8a64c78e.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 head 22bf20c33 (REPORT 25c4424e6/edfb081fe). Merging ENG-CHIME 2d383f4c4 +
   `thing: 'chimes'` on its teach row now. Then waits for ENG-44B (accept ~9:10 PM) and ENG-44C; its final round once after 44C: castBots
   1-40, lines trace, 2 page plays, the whole unit suite once. 9:15 PM hard stop lifted; a new one set at that GO.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: DONE and ARCHIVED ($139.71). FINDS ACCEPTED 7a063ebb3; BOTS ACCEPTED cc97df517 (the lead's
   accept.ts PASS: 157 files 1343/0, lock 101/102 with only 4-3's proto.w4 spot ids, accepted as intended; CHECKED). DIRECT-43 merges it.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 43c25b2ee (molting line out again, named). castBots 1-40 on
-  7da6b96db: every run to the shrine, 0 under 2:00 (kid/adult 40/40 med ~144/125 s; child N 35/40 med 359 s, 5 rescues; middle N 37/40;
-  expert N 39/40), lock 1/1 on the new head (REPORTED; bar MET). Lines trace d76f6a15e PASS both shapes. The lead LOOKED at stills-final
-  10-12, 22: (1) hidden mist hides his own floor and the backdrop (he floats in white); (2) the mist band's straight bottom edge across the
-  upright screen; (3) upright shown: 1.5 of 5 ledges on screen. Data or engine with file:line; data fixed by 9:15 PM. (4) THE NOTE CARD
-  (63 words, ~26 s) cut by the lead to 33: "Pokey, the soldiers keep asking how to open the flower. It's a plant, not a door. Grandma said it
-  only opens for people who aren't in a hurry. I think that's instructions. Love, M." Then one trace (where the crumble tip lands).
-  Waiting on the engine: ENG-QUEUE (the late aside + the tip), then the molting line back. Hard stop 9:15 PM.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): STOPPED at b7ed322ba (REPORT has the next round). castBots 1-40 MET on 7da6b96db
+  (every run to the shrine, 0 under 2:00); the note card 33 words; mist data fixed. Shards stopped (shard 2 complete 1029/0). NEXT ROUND
+  (after ENG-QUEUE + ENG-MIST are accepted): merge both, the molting line back, one lines trace, the mist stills, a lock, the whole
+  suite once on the final head.
 - ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj: ACCEPTED 57665a8a0 (the lead's accept.ts PASS, touched 23 files 134/134, lock 102/102;
   stills LOOKED at: mossy rock with drapes for the flat plank; CHECKED). ARCHIVED ($12.96). Carried: drawcheck's 7 inherited breaches
   (4-6 drawSettleGlow, 4-10 lair); vite outliving npx in tools/direct/shoot.mjs; other worlds' thin looks (lairs, World 5, World 10).
@@ -135,9 +131,8 @@ Briefs: reference/handoffs/briefs-1215/.
   data fix (898715575: band from stand+20 to last ledge-20, the straight edge gone) the engine items: sideFade fades OUT past x0
   (w4Play.ts:163-170, MIST_SIDE 260) so upright the band covers his stand; the band is opaque; the shown ledges are not framed. Base
   5008aae64, t-eng-mist; no plan step, 5 lines at 30 min; 1 h 30, hard stop 2 h 30; accept --base 5008aae64. Started 8:20 PM.
-- ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): ACCEPTED 2a9832329 (the lead's accept.ts PASS: 61 files 665/0, lock 102/102;
-  CHECKED; base-vs-head sideways card LOOKED at: all four buttons on screen at head). Ships in the NEXT release (t-eng-card). Told to
-  clean up and end; archive next.
+- ENG-CARD: ACCEPTED 2a9832329 (accept.ts PASS, 61 files 665/0, lock 102/102; CHECKED); ARCHIVED ($12.52). Ships in the NEXT release
+  (t-eng-card).
 - Idle, done: REL-41 (4-1 ready), REL-1213 (3-9 live; archive now), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI,
   ENG-39A/B/C, ENG-41A.
 - The lead carries: (World 4's thin shelf: no painting needed, the ground sheet's lips serve -> ENG-SHELF);
