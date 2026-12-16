@@ -1,0 +1,10 @@
+# pagebot 4-94 (diveGreat) child normal upright on aadbd3c3c
+{"stage":"4-94","bot":"child","setting":"normal","orient":"upright","wall":68,"end":"shrine","g":61.6,"x":3163,"exitX":3200,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":"STAGE CLEARED! Stage 4-94 · Out of the Gorge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 1:01 SCORE 0 YOUR BEST 0 FOES 0 HITS"}
+  SAID 4.1s x319: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 11.2s x862: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 15.3s x1174: DotHere she comes, the big one!
+  SAID 15.8s x1174: Dot+2Here she comes, the big one!
+  SAID 20.9s x1208: DotFlick up, keep your thumb on the glass.
+  SAID 30.1s x1261: DotSlide your thumb down to climb down.Tap here when you've read it. I'll wait!
+  SAID 46.8s x2006: DotFlick up into the trunk to grab it.
+EXIT 0

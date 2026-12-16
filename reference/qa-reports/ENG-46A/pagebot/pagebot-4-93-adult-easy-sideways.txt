@@ -1,0 +1,10 @@
+# pagebot 4-93 (diveCross) adult easy sideways on aadbd3c3c
+{"stage":"4-93","bot":"adult","setting":"easy","orient":"sideways","wall":19,"end":"shrine","g":11.8,"x":2415,"exitX":2450,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":"STAGE CLEARED! Stage 4-93 · Out of the Gorge Easy NEW MEDALS Not a scratch! TIME 0:11 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On M"}
+  SAID 2.6s x463: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 5.2s x1172: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 7.2s x1478: Dot+3Flick up, keep your thumb on the glass.Skip tips
+  SAID 8.2s x1730: DotSlide your thumb down to climb down.Tap here when you've read it. I'll wait!
+  SAID 9.2s x1784: Dot+2Slide your thumb down to climb down.Tap here when you've read it. I'll wait!
+  SAID 11.3s x2378: DotGusts blow on a beat. Watch the leaves.
+  SAID 11.8s x2415: Dot+1Gusts blow on a beat. Watch the leaves.
+EXIT 0

@@ -1,0 +1,7 @@
+# pagebot 4-91 (diveWake) child easy sideways on aadbd3c3c
+{"stage":"4-91","bot":"child","setting":"easy","orient":"sideways","wall":46,"end":"shrine","g":39.1,"x":2965,"exitX":3000,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":"STAGE CLEARED! Stage 4-91 · Out of the Gorge Easy NEW MEDALS Not a scratch! TIME 0:39 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On M"}
+  SAID 2.6s x392: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 20.5s x1392: DotSlide your thumb down to climb down.Tap here when you've read it. I'll wait!
+  SAID 27.8s x1960: DotA flag! Fall, and you start again here.
+  SAID 37s x2812: Dot+1A flag! Fall, and you start again here.
+EXIT 0

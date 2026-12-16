@@ -1,0 +1,5 @@
+# pagebot 4-90 (diveLine) middle easy sideways on aadbd3c3c
+{"stage":"4-90","bot":"middle","setting":"easy","orient":"sideways","wall":26,"end":"shrine","g":18,"x":2966,"exitX":3000,"lost":[],"hits":0,"rescues":0,"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[2,2],"endText":"STAGE CLEARED! Stage 4-90 · Out of the Gorge Easy NEW MEDALS Not a scratch! TIME 0:18 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On M"}
+  SAID 6.8s x1247: DotShe's going!
+  SAID 17s x2717: Dot+1She's going!
+EXIT 0

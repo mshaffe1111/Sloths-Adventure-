@@ -313,5 +313,5 @@
 4-94 middle normal: 0/6 PASS, 0/6 CLEAN, times 40,39,34,31,39,39 s
 4-94 middle easy: 6/6 PASS, 3/6 CLEAN, times 22,19,19,23,21,22 s
 4-94 expert normal: 0/6 PASS, 0/6 CLEAN, times 37,33,36,36,31,42 s
-diveBots seeds 1-6: 124/270 PASS, 92/270 CLEAN
+diveBots fake input, seeds 1-6: 124/270 PASS, 92/270 CLEAN
 EXIT 0

@@ -2,13 +2,13 @@ TAP version 13
 # Subtest: the dive kind is registered, and a stage with no dives runs no dive piece
 ok 1 - the dive kind is registered, and a stage with no dives runs no dive piece
   ---
-  duration_ms: 0.919304
+  duration_ms: 0.77381
   type: 'test'
   ...
 # Subtest: normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
 not ok 2 - normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
   ---
-  duration_ms: 72.47845
+  duration_ms: 41.120237
   type: 'test'
   location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:118:3'
   failureType: 'testCodeFailure'
@@ -35,7 +35,7 @@ not ok 2 - normal: her line is told first; her dive meets him in it, never a ste
 # Subtest: easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
 not ok 3 - easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
   ---
-  duration_ms: 74.096935
+  duration_ms: 29.289581
   type: 'test'
   location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:118:3'
   failureType: 'testCodeFailure'
@@ -62,135 +62,135 @@ not ok 3 - easy: her line is told first; her dive meets him in it, never a step 
 # Subtest: normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
 ok 4 - normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
   ---
-  duration_ms: 30.108335
+  duration_ms: 12.273077
   type: 'test'
   ...
 # normal: ride: leaf at frame 9, feet rose to 393 (107 px over the ledge), landed {"x":1915.466666666667,"y":500}; early: landed {"x":1626.5888888888892,"y":1000}
 # Subtest: easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
 ok 5 - easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
   ---
-  duration_ms: 19.747969
+  duration_ms: 8.243772
   type: 'test'
   ...
 # easy: ride: leaf at frame 5, feet rose to 398 (102 px over the ledge), landed {"x":1961.3777777777777,"y":500}; early: landed {"x":1626.5888888888892,"y":1000}
 # Subtest: the wake lifts only while it blows, inside its column
 ok 6 - the wake lifts only while it blows, inside its column
   ---
-  duration_ms: 12.293316
+  duration_ms: 5.900657
   type: 'test'
   ...
 # Subtest: the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, out of reach)
 ok 7 - the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, out of reach)
   ---
-  duration_ms: 76.152532
+  duration_ms: 40.964844
   type: 'test'
   ...
 # Subtest: Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
 ok 8 - Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
   ---
-  duration_ms: 1.686014
+  duration_ms: 1.171206
   type: 'test'
   ...
 # Subtest: the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
 ok 9 - the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
   ---
-  duration_ms: 9.486861
+  duration_ms: 1.75233
   type: 'test'
   ...
 # Subtest: her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
 ok 10 - her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
   ---
-  duration_ms: 0.436947
+  duration_ms: 0.372602
   type: 'test'
   ...
 # Subtest: normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
 ok 11 - normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
   ---
-  duration_ms: 52.588552
+  duration_ms: 23.921436
   type: 'test'
   ...
 # normal: let go at feet 1194: landed {"x":1601.488888888889,"y":1400}; second wake landed {"x":1798.722222222222,"y":450}, 0 hits; held on: feet rose to 345, 1 hits
 # Subtest: easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
 ok 12 - easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
   ---
-  duration_ms: 35.927855
+  duration_ms: 23.492418
   type: 'test'
   ...
 # easy: let go at feet 1193: landed {"x":1591.988888888889,"y":1400}; second wake landed {"x":1837.100000000002,"y":450}, 0 hits; held on: feet rose to 350, 1 hits
 # Subtest: the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
 ok 13 - the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
   ---
-  duration_ms: 5.741752
+  duration_ms: 12.548452
   type: 'test'
   ...
 # Subtest: normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
 ok 14 - normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
   ---
-  duration_ms: 13.122507
+  duration_ms: 10.534884
   type: 'test'
   ...
 # normal: feet rose to 415, landed {"x":1891.1587301587324,"y":520}
 # Subtest: easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
 ok 15 - easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
   ---
-  duration_ms: 16.924561
+  duration_ms: 7.96871
   type: 'test'
   ...
 # easy: feet rose to 416, landed {"x":2010.4920634920643,"y":520}
 # Subtest: the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
 ok 16 - the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
   ---
-  duration_ms: 11.141205
+  duration_ms: 6.599777
   type: 'test'
   ...
 # Subtest: normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
 ok 17 - normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
   ---
-  duration_ms: 58.259267
+  duration_ms: 38.675239
   type: 'test'
   ...
 # normal: landed {"x":1961.8555555555495,"y":460}, done true, then gone and gone, 0 hits
 # Subtest: easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
 ok 18 - easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
   ---
-  duration_ms: 39.08039
+  duration_ms: 20.543367
   type: 'test'
   ...
 # easy: landed {"x":2029.5222222222174,"y":460}, done true, then gone and gone, 0 hits
 # Subtest: her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is at its mark
 ok 19 - her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is at its mark
   ---
-  duration_ms: 30.143328
+  duration_ms: 11.919345
   type: 'test'
   ...
 # Subtest: her great dive is whole again on a respawn until he has stood above the mist
 ok 20 - her great dive is whole again on a respawn until he has stood above the mist
   ---
-  duration_ms: 10.437238
+  duration_ms: 5.142668
   type: 'test'
   ...
 # Subtest: her paintings (diveArt.ts): each file in the game at 2x its world size, each with its catalog row; the piece draws no other bird
 ok 21 - her paintings (diveArt.ts): each file in the game at 2x its world size, each with its catalog row; the piece draws no other bird
   ---
-  duration_ms: 188.583719
+  duration_ms: 75.543179
   type: 'test'
   ...
 # Subtest: her paintings are in the art inventory (inventory.ts): each row names the very file diveArt loads, at its size, in game
 ok 22 - her paintings are in the art inventory (inventory.ts): each row names the very file diveArt loads, at its size, in game
   ---
-  duration_ms: 94.246587
+  duration_ms: 53.11068
   type: 'test'
   ...
 # Subtest: a stage that lays dives loads her paintings before its first frame (stageReady: dive-art, plain pictures); one without, never
 ok 23 - a stage that lays dives loads her paintings before its first frame (stageReady: dive-art, plain pictures); one without, never
   ---
-  duration_ms: 1.313229
+  duration_ms: 1.064862
   type: 'test'
   ...
 # Subtest: every dive toy lays on both settings and passes the stage check
 ok 24 - every dive toy lays on both settings and passes the stage check
   ---
-  duration_ms: 9.065433
+  duration_ms: 5.790256
   type: 'test'
   ...
 1..24
@@ -201,4 +201,4 @@ ok 24 - every dive toy lays on both settings and passes the stage check
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 2590.667494
+# duration_ms 1301.452112
