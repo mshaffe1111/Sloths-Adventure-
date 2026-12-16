@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -95,11 +95,12 @@ Briefs: reference/handoffs/briefs-1215/.
 - ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj: ACCEPTED 57665a8a0 (the lead's accept.ts PASS, touched 23 files 134/134, lock 102/102;
   stills LOOKED at: mossy rock with drapes for the flat plank; CHECKED). ARCHIVED ($12.96). Carried: drawcheck's 7 inherited breaches
   (4-6 drawSettleGlow, 4-10 lair); vite outliving npx in tools/direct/shoot.mjs; other worlds' thin looks (lairs, World 5, World 10).
-- ENG-47A session_01FhBbYNvLnUNiSK1rnMUugD (engine, high): 4-7's pieces. PLAN ACCEPTED (2379ac2fc, PLAN.md; no slope physics today:
-  new mossSlide.ts polyline by arc length, top ~600 px/s; two roads; speed camera; trip rocks; spray reused; the last lip; bots). GO 7:06 PM.
-  RULED: left/right do nothing on moss; a hurt = a heart + speed x0.6; Easy x0.85; half-pipe last and only in budget; no sideways spray;
-  w4LongDrop.ts is DIRECT-47's to delete. (b1) piece 1 + ride bot + stills + frame time: budget 4 h, hard stop 5 h. Whole job 11 h / 13 h.
-  ART after (b1)'s stills (crust strip, top, dip, lip, Pokey's sliding frames).
+- ENG-47A session_01FhBbYNvLnUNiSK1rnMUugD (engine, high): 4-7's pieces. PLAN 2379ac2fc. (b1) ACCEPTED 6766ee405 (REPORTED with logs:
+  mossSlide RED 10 on the base engine, 20/20 head; slideBots 108/108 vs 68/108 without the skill; lock 102/102; drawcheck 48/48; frame gaps
+  0 over 50 ms; the lead LOOKED at 4 sideways stills: the slope reads, stand-in moss, standing pose). GO next pieces (3: the landing framed
+  upright). ART (the lead's run ~10:30 PM): crust strip 512x48, rock body 512x512 (moss_stone first), top 160x96, dip 256x80 x2, lip
+  192x112, Pokey sliding x3 ~100x80 + flung 90x100 + surprised face; contract for the frames asked. RULED earlier: left/right do nothing on
+  moss; a hurt = a heart + speed x0.6; Easy x0.85; half-pipe last and only in budget. Whole job 11 h / 13 h from 7:06 PM.
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ACCEPTED BY RULING 2d383f4c4 (the lead's accept.ts: FAIL only on `# fail 4`
   = validate.test.ts 3019-3022, the same 4 on its base log; 369 files covered; lock 102/102; CHECKED). NOW: the UNION t-eng-chime-44
   (3d07379e7 + 2d383f4c4; dotTips keeps 44A's `chimed` AND `thing`) for DIRECT-44; the lead accepts --base 3d07379e7.
