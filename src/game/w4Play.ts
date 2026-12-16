@@ -187,8 +187,8 @@ const MIST_WAVE = [16, 8] as const;
 /** beside ground: the ramp starts this share of the way across the soft end, and the billows fill in toward the ground (drawBank). Each
  *  billow: its radius as a share of the end's width [least, most], how far in from the ground its near side may sit (share), its
  *  strength against the wash there, and one every `step` px up the screen */
-const MIST_RAMP_IN = 0.4;
-const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.5, alpha: 0.7, step: 20 } as const;
+const MIST_RAMP_IN = 0.55;
+const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.55, alpha: 0.85, step: 20 } as const;
 /** a steady 0..1 from a number (the billows' sizes and reaches: the same every frame and every run) */
 const hash01 = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
 /** a band's look, worked out from the spot and what stands round it: its soft ends [outer, inner] each side, the rows it is thick over */
