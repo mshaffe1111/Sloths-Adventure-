@@ -111,6 +111,28 @@ Setup: DIRECT-43 head 364e82bb3 merged, base vs head a048bf202, Normal upright a
   (g/head-green.txt), plant 1 red 2, plant 2 red 1 ("not a third time").
 - NOT DONE: the lines trace on 4-1/4-2/4-3. The trace tool is not on this branch; the lead has been asked.
 
+### (B), the lead's ruling 6:43 PM: a card read in full gives way to a line waiting (i/)
+- dotGuide.ts: tick's start rules move into `mayStart`: under the goal card, in danger, the quiet start, the gaps between lines,
+  Tips/Help's busy limit.
+- `handOff` asks whether a line waiting may start. On the phone (fadeK > 1), a non-urgent card that has had its whole reading time
+  ends as read once handOff is true, and does not come back.
+- It keeps its untapped 3x (R-165.175) only while nothing waits. A must card still stays (storySeen.test).
+- New test in dotGuide.test.ts: 4-3's note through DotSay, Tips and Help. A wayside story line or a general line waiting comes at
+  the note's reading time (or the gap); alone, the note keeps its 3x.
+  - RED on a048bf202: `# pass 0 # fail 1`, "reminders/a wayside story line: the note gave way at 82533 ms (read 27500, may start
+    30000), not its 3x 82500" (i/before-B-red.txt).
+  - GREEN: `# pass 1 # fail 0` (i/head-green.txt).
+  - Plant, handOff never true: `# fail 1` (i/plant-no-handoff.txt).
+
+TESTS REWRITTEN TO (B), the lead's ruling, not a loosened check. Each pinned the 3x WITH a line waiting.
+- helpLineWait.test.ts test 1: was "the help line comes past 15 s". Now it comes at the card's reading time, not dropped.
+- helpLineWait.test.ts test 2: the tap moved from 20 s to 6 s, because at 20 s the help line was already up by (B). It still comes
+  just after the tap.
+- helpRung.test.ts test 9: was "past 15 s". Now at the card's reading time, measured from the card's own start.
+- storySeen.test.ts test 10: was "the card stays its 3x and the plain information is next". Now the card gives way once read, before
+  its 3x, and the plain information is still next.
+- Every 3x test with nothing waiting is unchanged (dotTapClear.test.ts 13/13 untouched).
+
 ### Checks on a048bf202
 | Item | Counts line | Log |
 |---|---|---|
