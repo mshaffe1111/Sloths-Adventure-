@@ -180,7 +180,8 @@ const MIST_THIN = 0.48;
 /** over a hidden ledge's top this far, and under it this far (its painted body, its moss), the band is thick (px) */
 const MIST_OVER = 40;
 const MIST_BODY = 120;
-/** the least width of a soft end (px), and how far its edge wanders across as it goes up the screen (px, two waves) */
+/** the least clear air between ground and the nearest hidden ledge for a soft end beside that ground (px), and how far a soft end's
+ *  edge wanders across as it goes up the screen (px, two waves) */
 const MIST_MIN_END = 40;
 const MIST_WAVE = [16, 8] as const;
 /** a band's look, worked out from the spot and what stands round it: its soft ends [outer, inner] each side, the rows it is thick over */
@@ -759,18 +760,18 @@ export class W4Play {
     const farGround = Math.min(Infinity, ...ground.filter((p) => p.x >= x1 - 1 && p.x < x1 + MIST_SIDE).map((p) => p.x));
     const inside = ledges.filter((p) => p.x + p.width > x0 && p.x < x1);
     const firstLedge = Math.min(x1, ...inside.map((p) => p.x)), lastLedge = Math.max(x0, ...inside.map((p) => p.x + p.width));
-    const near: [number, number] = Number.isFinite(nearGround)
-      ? [nearGround, Math.max(nearGround + MIST_MIN_END, Math.min(firstLedge, x0 + MIST_SIDE))]
-      : [x0 - MIST_SIDE, x0];
-    const far: [number, number] = Number.isFinite(farGround)
-      ? [farGround, Math.min(farGround - MIST_MIN_END, Math.max(lastLedge, x1 - MIST_SIDE))]
-      : [x1 + MIST_SIDE, x1];
+    // (an end is beside ground only with clear air between that ground and the nearest hidden ledge, MIST_MIN_END or more: where a hidden
+    //  ledge runs on into the ground (4-9's top shelf), a soft end there would show the ledge's end, so it fades out past the band as before)
+    const nearAt = Number.isFinite(nearGround) && firstLedge - nearGround >= MIST_MIN_END;
+    const farAt = Number.isFinite(farGround) && farGround - lastLedge >= MIST_MIN_END;
+    const near: [number, number] = nearAt ? [nearGround, Math.min(firstLedge, x0 + MIST_SIDE)] : [x0 - MIST_SIDE, x0];
+    const far: [number, number] = farAt ? [farGround, Math.max(lastLedge, x1 - MIST_SIDE)] : [x1 + MIST_SIDE, x1];
     // (the rows: each hidden ledge from a little over its top to the foot of its body, and every vine hanging in the stretch)
     const rows = [
       ...ledges.map((p) => ({ top: p.y - MIST_OVER, bottom: p.y + Math.max(p.height, MIST_BODY) })),
       ...this.vines.filter((q) => q.x > near[0] && q.x < far[0]).map((q) => ({ top: q.topY, bottom: q.bottomY })),
     ].filter((b) => b.bottom > a.top && b.top < a.bottom);
-    const shape = { near, far, nearGround: Number.isFinite(nearGround), farGround: Number.isFinite(farGround), rows, ledges: inside.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y })).sort((p, q) => p.x0 - q.x0) };
+    const shape = { near, far, nearGround: nearAt, farGround: farAt, rows, ledges: inside.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y })).sort((p, q) => p.x0 - q.x0) };
     this.shapes.set(i, shape);
     return shape;
   }
