@@ -103,6 +103,8 @@ import { drawFrogSprite } from './frogSprite.ts';
 import { drawCaimanSprite } from './caimanSprite.ts';
 import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
+import { spireCamX, type SpireSpec } from './spire/spire.ts';
+import { drawSpire, spireArtRelease } from './spire/spireArt.ts';
 import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
@@ -975,6 +977,8 @@ export class GameEngine {
   private dotRun: DotRun | null = null;
   /** 7-4's slide (w7SlideRun.ts): side-on until the crumble, then it runs the stage until he comes out in the chamber */
   private slideRun: SlideRun | null = null;
+  /** 4-9's turning spire (spire/spire.ts): the stage plays flat and is drawn round, the camera's middle on him (renderSpire) */
+  private spire: SpireSpec | null = null;
   /** Meeca's thought cloud: her box and the way ahead of her it keeps off (the law, D10), reused every frame; and where it was drawn last (for the tests) */
   private mcLaw = { body: { x0: 0, y0: 0, x1: 0, y1: 0 }, ahead: { x0: 0, y0: 0, x1: 0, y1: 0 }, facing: 1 as 1 | -1 };
   private mcProbe: AheadProbe = { px: 0, py: 0, pw: 0, ph: 0, zoom: 1, camX: 0, camY: 0, cssW: 0, cssH: 0, facing: 1, climbing: false, grounded: true, vy: 0, gliding: false };
@@ -1435,6 +1439,8 @@ export class GameEngine {
     this.startPieces();
     this.field = st.pods?.length || st.gates?.length || this.clusters.length ? new FieldPlay(st.pods ?? [], st.gates ?? [], this.platforms, this.vines, this.clusters) : null;
     if (this.currentStage.dot) this.startDot(this.currentStage.dot);
+    this.spire = this.currentStage.spire ?? null;
+    if (!this.spire) spireArtRelease();
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
     // (a chase section is drawn only by its chase drawer: a laid chase's piece, pieces/chasePiece.ts)
@@ -7736,6 +7742,8 @@ export class GameEngine {
     const towerWalls = (this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower ? this.walls : null;
     const [camLo, camHi] = camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
     this.camera.x = Math.max(camLo, Math.min(camHi, this.camera.x));
+    // (on a turning spire the view's middle is always him: walking turns the spire, spire.ts spireCamX)
+    if (this.spire) this.camera.x = spireCamX(p.x, vw);
     const maxY = this.currentStage.config.levelHeight - vh;
     // a normal stage never shows past its top; a boss arena in a tall window may (the sky simply continues), and so may a puzzle room
     // pulled back further than the level is tall (upright): its foot stays the level's foot, the extra is sky over the top
@@ -8593,6 +8601,13 @@ export class GameEngine {
       ctx.restore();
       return;
     }
+    if (this.spire) {
+      this.renderSpire(ctx, dpr, world.id, this.spire);
+      ctx.restore(); // end DPR transform
+      profMark(ctx, 'overlay');
+      profEnd(this.player.x, (what, detail) => recorder.event(what, detail));
+      return;
+    }
 
     // the screen shake: a smooth wobble that dies away with the trauma, turned down or off in the settings (screenShake.ts, AN-10)
     // (on the real clock: in a hit's freeze the game clock stops, and the shake must keep settling, not hang off to one side)
@@ -9328,6 +9343,35 @@ export class GameEngine {
     ctx.restore(); // end DPR transform
     profMark(ctx, 'overlay');
     profEnd(this.player.x, (what, detail) => recorder.event(what, detail));
+  }
+
+  /**
+   * 4-9's turning spire (spire/spire.ts, spireArt.ts): the backdrop, then the spire with its ledges drawn round (the stage's platforms are
+   * its ledges, every turn's copy), then him at its front in the world's own transform (at the view's middle the round draw is the flat
+   * one). The pieces a spire stage may hold get their round draw as they are built (ENG-49A's plan): the bare spire draws only these.
+   */
+  private renderSpire(ctx: CanvasRenderingContext2D, dpr: number, worldId: number, s: SpireSpec) {
+    const vw = this.camera.viewportWidth, vh = this.camera.viewportHeight;
+    const stripVh = vh > vw ? (WORLD_VIEW_H * vw) / PORTRAIT_VIEW_W : vh;
+    renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
+    profMark(ctx, 'bg');
+    const k = dpr * this.zoom;
+    drawSpire(ctx, s, { centre: this.camera.x + vw / 2, camY: this.camera.y, axis: vw / 2, vw, vh, k }, this.platforms);
+    profMark(ctx, 'ground');
+    ctx.save();
+    ctx.translate(-snapCam(this.camera.x, k), -snapCam(this.camera.y, k));
+    const p = this.player;
+    if (this.glideOpen > 0.02 && !p.grounded && !p.climbing && !p.isVineSwinging && !p.hanging) {
+      const lean = Math.max(-1, Math.min(1, p.vx / 285));
+      const fade = this.glide.left < 0.3 ? 0.4 + this.glide.left * 2 : 1;
+      if (!drawGlideSprite(ctx, p.x, p.y, this.glideOpen, this.gameTime, lean, fade)) drawGlideLeaf(ctx, p.x, p.y, this.glideOpen, this.gameTime, lean, fade);
+    }
+    heroClipsLive(true);
+    drawHeroSloth(ctx, p, this.gameTime);
+    heroClipsLive(false);
+    ctx.restore();
+    profMark(ctx, 'hero');
+    this.drawIris(ctx);
   }
 
   // --- Meeca's stage (meecaPlay.ts does the work; these lend it his physics, the camera, the canvas and the clear) ---

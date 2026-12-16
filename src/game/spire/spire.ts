@@ -1,0 +1,74 @@
+/**
+ * THE TURNING SPIRE (4-9's piece, ENG-49A): the game stays flat and only the draw is round (the lead's ruling, 12-15 8:14 PM).
+ *
+ * A spire is a rock column of radius R. Its rings are written once in TURN SPACE (0 to C, C = 2 pi R, its circumference in world px) and
+ * the kit lays `turns` copies of every ring side by side, so the flat stage repeats every C. Collision, physics, flags, respawn, the
+ * bots and the level check see an ordinary flat stage: nothing in the engine wraps, and x never jumps.
+ *
+ * The camera's centre is locked to Pokey's x (spireCamX), so walking turns the spire and he stays at its front. A point at flat x sits
+ * at the angle (x - centre) / R (0 = facing the camera); only the front half is drawn, plus the outer lip of a piece that sticks out past
+ * the rock's edge (it is drawn before the rock, which hides its inner part). The draw is a straight side view: y is not changed.
+ *
+ * Pure numbers only: the drawing is spireArt.ts, the engine's hooks are engine.ts updateCamera and render (the spire branch).
+ */
+
+/** a spire as the stage lays it (world px; y down) */
+export interface SpireSpec {
+  /** the rock's radius */
+  r: number;
+  /** one ring's height: the rock strip's tile, ring over ring */
+  ringH: number;
+  /** a floor of the rings (any of them): the rock strip's tiling is anchored to it, so every ring's floor meets the same row of stone */
+  ringY: number;
+  /** the flat x of turn 0's angle 0 (the strip's u = 0) */
+  x0: number;
+  /** how many copies of the rings are laid side by side */
+  turns: number;
+  /** how far a ledge's front sticks out of the rock */
+  depth: number;
+  /** the rock's top and foot (y): above and below it, the backdrop */
+  top: number;
+  foot: number;
+}
+
+/** a ledge written once in turn space: its two ends (px round from turn 0's angle 0, 0..C, a1 > a0; a ledge may run past C) and its floor */
+export interface RingLedge { a0: number; a1: number; y: number }
+
+/** the spire's circumference: one turn of the flat strip (px) */
+export const circ = (s: SpireSpec): number => 2 * Math.PI * s.r;
+
+/** where the strip's picture is at flat x: 0..C (it repeats every turn) */
+export function stripU(s: SpireSpec, x: number): number {
+  const c = circ(s);
+  return (((x - s.x0) % c) + c) % c;
+}
+
+/** a flat x's angle on the spire seen from a camera centred at `centre` (radians; 0 faces the camera, + to the right). The strip is flat,
+ *  so there is no wrap: a copy one turn round is the same picture at the same angle only because the rings repeat */
+export const angleAt = (s: SpireSpec, x: number, centre: number): number => (x - centre) / s.r;
+
+/** the screen x (px from the spire's axis) of a point at angle `a` that stands `out` px off the rock */
+export const sideX = (s: SpireSpec, a: number, out = 0): number => (s.r + out) * Math.sin(a);
+
+/** the furthest angle a point `out` px off the rock still shows past the rock's edge (radians): past this it is behind the rock */
+export const lipLimit = (s: SpireSpec, out: number): number => (out > 0 ? Math.PI - Math.asin(s.r / (s.r + out)) : Math.PI / 2);
+
+/** the camera's left edge that puts the spire's axis, and Pokey on it, at the middle of the view */
+export const spireCamX = (heroX: number, viewW: number): number => heroX - viewW / 2;
+
+/** the rings laid flat: every ledge of turn space once per turn, `turns` times side by side, left to right */
+export function unroll(s: SpireSpec, ledges: readonly RingLedge[]): Array<{ x0: number; x1: number; y: number; turn: number }> {
+  const c = circ(s), out: Array<{ x0: number; x1: number; y: number; turn: number }> = [];
+  for (let t = 0; t < s.turns; t++) for (const l of ledges) out.push({ x0: s.x0 + t * c + l.a0, x1: s.x0 + t * c + l.a1, y: l.y, turn: t });
+  return out;
+}
+
+/** the rock's slices: `n` equal angles across the front half, -pi/2 to pi/2 */
+export function rockSlices(n: number): Float64Array {
+  const a = new Float64Array(n + 1);
+  for (let i = 0; i <= n; i++) a[i] = -Math.PI / 2 + (Math.PI * i) / n;
+  return a;
+}
+
+/** the largest angle one slice of a ledge may cover (radians): its straight-line error at R = 160 is under half a px */
+export const LEDGE_SLICE = 0.12;

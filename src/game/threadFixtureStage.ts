@@ -39,6 +39,8 @@ import { HORN_TOY, hornToyLayout } from './direct/hornHarness.ts';
 import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
 import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
+import { SPIRE_TOY, spireToyLayout, spireToySpec } from './direct/spireHarness.ts';
+import type { SpireSpec } from './spire/spire.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BUD_TOY, budToyLayout } from './direct/budHarness.ts';
 import { SHADE_TOY, shadeToyLayout } from './direct/shadeHarness.ts';
@@ -254,7 +256,7 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own World 4 pieces no row lays (the falls toy's falls and thief) */ w4?: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own World 4 pieces no row lays (the falls toy's falls and thief) */ w4?: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string; /** the toy is laid round a turning spire (spire/spire.ts): the engine draws it round */ spire?: () => SpireSpec }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -280,6 +282,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   leaf: { id: LEAF_TOY, layout: leafToyLayout, from: '4-1', cfg: { asides: false } },
   spray: { id: SPRAY_TOY, layout: sprayToyLayout, from: '4-1', cfg: { asides: false } },
   gust: { id: GUST_TOY, layout: gustToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's turning spire, bare: ENG-49A's first proof)
+  spire: { id: SPIRE_TOY, layout: spireToyLayout, from: '4-1', cfg: { asides: false }, spire: spireToySpec },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
   back: { id: BACK_TOY, layout: backToyLayout, from: '4-1', cfg: { asides: false } },
   // (4-3's toys, ENG-43A: on 4-1's config too)
@@ -316,6 +320,7 @@ export function buildThreadFixtureStage(config: LevelConfig, difficulty: Setting
   if (toy?.lures && cast) cast.lures = [...(cast.lures ?? []), ...toy.lures()];
   // (a toy's own kit rooms, after its rows': lay.ts DirectLevel.rooms; and its own World 4 falls pieces, withToyW4)
   const roomed = toy?.rooms ? withRooms(st, toy.rooms) : st;
-  return toy?.w4 ? withToyW4(roomed, toy.w4) : roomed;
+  const out = toy?.w4 ? withToyW4(roomed, toy.w4) : roomed;
+  return toy?.spire ? { ...out, spire: toy.spire() } : out;
 }
 
