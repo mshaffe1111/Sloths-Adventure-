@@ -1,0 +1,16 @@
+Where 4-3's rescues fired on 107558cb9 (DIRECT-43's head), every cast run: castBots' own firstTimer and CAST_BOTS, seeds 1-20, both settings, 180 runs; each rescue by the stuck note it ended (the stuck notes' own rescued flag), 7:50 PM ET from the run made at 5:57 PM
+runs 180 rows with rescues 33 rescues 35
+26 (8080, 1380, 'a N px wall ahead, in a dip N px deep, an open drop ahead, the way on is N px up') kin3 chn6 chn10 chn12 chn17 chn18 chn19 chn20 che5 che6 che8 che9
+3 (7160, 1380, 'the way on is N px up') kie1 chn12 che7
+2 (7020, 1255, 'on a vine at N,N with no way on') kin16 kie16
+1 (7020, 1343, 'on a vine at N,N with no way on') kie1
+1 (7020, 1196, 'on a vine at N,N with no way on') chn7
+1 (7020, 1109, 'on a vine at N,N with no way on') che13
+1 (7610, 1380, 'in a dip N px deep, the way on is N px up') exn13
+
+Stuck notes by room (rescued or not), the same runs:
+('r4 catch', True) notes 26 dur median 9.6 max 14.8
+('r4 vine/stand', False) notes 7 dur median 11.3 max 14.8
+('r4 vine/stand', True) notes 9 dur median 20 max 20
+('r6 shelf', False) notes 180 dur median 9.3 max 16.9
+('r7 bud', False) notes 48 dur median 9.4 max 19.1

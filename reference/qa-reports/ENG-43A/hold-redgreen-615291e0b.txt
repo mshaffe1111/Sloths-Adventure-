@@ -1,0 +1,34 @@
+RED/GREEN, 6:07 PM ET. spotHold.test.ts (the head's, 615291e0bb867e86cb968567cd80dfbdb0606616) on the base 107558cb9 in a clean worktree, then on the head.
+
+== A. the base 107558cb9 (the clock runs through a spot's wait and ride), the head's test file copied in
+not ok 1 - normal, one storey: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+not ok 2 - easy, one storey: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+not ok 3 - normal, two storeys: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+not ok 4 - easy, two storeys: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+# tests 4
+# pass 0
+# fail 4
+# kid normal 1: shrine in 19.7 s, rescues 0, B rose 240 px, notes on B's ride [{"x":883,"y":660,"t":1.6,"dur":8.6,"what":"the way on is 240 px down"
+# child easy 1: shrine in 30.8 s, rescues 0, B rose 240 px, notes on B's ride [{"x":859,"y":660,"t":3.8,"dur":9.8,"what":"the way on is 240 px down"
+# kid normal 2: shrine in 24.2 s, rescues 0, B rose 480 px, notes on B's ride [{"x":589,"y":594,"t":1.6,"dur":12.9,"what":"the way on is 306 px down"
+# kid easy 2: shrine in 22.2 s, rescues 0, B rose 480 px, notes on B's ride [{"x":589,"y":534,"t":1.6,"dur":12,"what":"the way on is 366 px down"
+
+== B. the head 615291e0bb867e86cb968567cd80dfbdb0606616
+ok 1 - normal, one storey: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+ok 2 - easy, one storey: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+ok 3 - normal, two storeys: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+ok 4 - easy, two storeys: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+# tests 4
+# pass 4
+# fail 0
+
+== plant: the hold off (firsttimer.ts spotHeld: noSpotHold for every bot)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - normal, one storey: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+not ok 2 - easy, one storey: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+not ok 3 - normal, two storeys: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+not ok 4 - easy, two storeys: every cast bot fills bud B and rides it up to the petal shelf with no stuck note on its pad or shelf (the clock holds)
+# tests 4
+# pass 0
+# fail 4
+put back: 0 files changed; ended 6:07 PM ET

@@ -1,0 +1,67 @@
+RED/GREEN and plants, 6:20 PM ET: t-eng-43a-bots head a2ada2ee2a1b56c409cd8ecc26e7ef1e60386cff, base 107558cb9 (DIRECT-43's), in a clean checkout
+
+######## 1. castBots' rows: which note a rescue ended, and why (rescueWhat) (tools/inspect/castBots.test.ts)
+== RED: the base 107558cb9, the head's test file copied in
+# SyntaxError: The requested module './castBots.ts' does not provide an export named 'castStuck'
+not ok 1 - tools/inspect/castBots.test.ts
+# tests 1
+# pass 0
+# fail 1
+== GREEN: the head a2ada2ee2a1b56c409cd8ecc26e7ef1e60386cff
+ok 1 - a run's row says which stuck note a rescue ended, and the summary where each rescue fired (ENG-43A-BOTS: 4-3's 35 rescues read as rooms 6 and 7's)
+# tests 1
+# pass 1
+# fail 0
+== plant: a row drops the rescued flag again (castStuck)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - a run's row says which stuck note a rescue ended, and the summary where each rescue fired (ENG-43A-BOTS: 4-3's 35 rescues read as rooms 6 and 7's)
+# tests 1
+# pass 0
+# fail 1
+== plant 2: the summary ignores each rescue's own words (rescuePlaces: rescueWhat not read)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - a run's row says which stuck note a rescue ended, and the summary where each rescue fired (ENG-43A-BOTS: 4-3's 35 rescues read as rooms 6 and 7's)
+# tests 1
+# pass 0
+# fail 1
+
+######## 2. patienceLocks settles every pad he leaves (DIRECT-43's finale shape) (src/game/budSettle.test.ts)
+== RED: the base 107558cb9, the head's test file copied in
+not ok 1 - the level check settles every pad he leaves: a two-storey bud up to the exit, grown, then a bud back before it, is no soft lock (DIRECT-43's finale)
+# tests 1
+# pass 0
+# fail 1
+== GREEN: the head a2ada2ee2a1b56c409cd8ecc26e7ef1e60386cff
+ok 1 - the level check settles every pad he leaves: a two-storey bud up to the exit, grown, then a bud back before it, is no soft lock (DIRECT-43's finale)
+# tests 1
+# pass 1
+# fail 0
+== plant: growing a spot settles no other pad (the line taken out)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - the level check settles every pad he leaves: a two-storey bud up to the exit, grown, then a bud back before it, is no soft lock (DIRECT-43's finale)
+# tests 1
+# pass 0
+# fail 1
+
+######## 3. a patience spot's moment, patience:<id>:done (src/game/patienceMoment.test.ts)
+== RED: the base 107558cb9, the head's test file copied in
+not ok 1 - normal: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+not ok 2 - easy: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+# tests 2
+# pass 0
+# fail 2
+== GREEN: the head a2ada2ee2a1b56c409cd8ecc26e7ef1e60386cff
+ok 1 - normal: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+ok 2 - easy: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+# tests 2
+# pass 2
+# fail 0
+== plant: W4Play publishes no moment
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - normal: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+not ok 2 - easy: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+# tests 2
+# pass 0
+# fail 2
+
+put back: 0 files changed; ended 6:20 PM ET

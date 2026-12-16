@@ -1,0 +1,2 @@
+4-3's proto.w4, H 9134b3a0d (main checkout) vs M cc97df517 (wt-r), Normal and Easy, layouts 1-16 (32 builds), 7:06 PM ET: the lock's intended change (4-3: proto.w4)
+builds 32 32 ; proto.w4 identical once each patience spot's id is taken out: True ; the ids added: ['A', 'B', 'great', 'r1', 'r2', 'r2b', 'r3', 'r4', 'r5', 'r7', 'r7b', 'r8f', 'r8m']
