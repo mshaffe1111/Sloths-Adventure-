@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -426,3 +426,7 @@ Briefs: reference/handoffs/briefs-1215/.
 - 6:53 PM CORRECTION (the lead's miss): ENG-45A's net judged from the stand-in stills; on 715891d1c the painted net reads as rope; re-compose withdrawn, told.
 - 6:57 PM ENG-SHELF ACCEPTED + archived. ENG-47A started (plan). DIRECT-43: companion hunks YES, SHELF in its merge queue. DIRECT-44 idle until ENG-44B + ENG-CHIME. Weekly limit shows 'allowed_warning' (resets 2 AM).
 - 6:59 PM Matt asked for the merge link: PR #90 opened (https://github.com/mshaffe1111/Sloths-Adventure-/pull/90), mergeable clean.
+- 7:13 PM ENG-MUST final 5e2e23ba5 ((B) + trace: no story line comes back on 4-1/4-2/4-3; 4-3's note gives way at 104.1 s, the great bud's
+  line in its box; REPORTED, logs j/). The lead's accept FAILED on form only: the touched log has no `# file` lines (72 of 72 missed); told
+  to re-run in the accept form. ENG-45A told to stop its runs and make the slit-edge + no-ring changes first (budget 8:45 PM). Carried: the
+  page bot's process shim (firsttimer.ts:8503) on main for World 4; 4-1's flag lesson twice on the head's path.
