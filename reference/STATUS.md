@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -101,10 +101,11 @@ Briefs: reference/handoffs/briefs-1215/.
   RULED: left/right do nothing on moss; a hurt = a heart + speed x0.6; Easy x0.85; half-pipe last and only in budget; no sideways spray;
   w4LongDrop.ts is DIRECT-47's to delete. (b1) piece 1 + ride bot + stills + frame time: budget 4 h, hard stop 5 h. Whole job 11 h / 13 h.
   ART after (b1)'s stills (crust strip, top, dip, lip, Pokey's sliding frames).
-- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (a) READ, GO 6:08 PM. Cause 1: the gust row carries no mech, so the kit tip
-  still counts as first. Cause 2: the kit tip (info, 9 s wait) is dropped unseen by Tips' busy cap (dotGuide.ts:829) after being
-  marked sent: timing-dependent. Plan: StageHint.thing (data), the kit tip names its thing and is a first-time teach; a named thing
-  said once. Levels then add `thing: 'chimes'` (4-2's gust row, 4-4's row): handed to the level line after accept.
+- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): code head 2d383f4c4 (StageHint.thing; a named kit tip taught once; same-thing
+  lines held). chimeOnce 5/0 head, 2/3 base, plants red; lock 102/102; 4 page plays one chime card each (REPORTED). touched 3022/3016/4
+  fail = validate.test.ts 40-43, the same 4 on base (the lead compared both logs: INHERITED). The lead's accept FAILED on form (no
+  `# file` lines): re-run in accept form asked; then accept by ruling on the 4 inherited. Level rows: 4-2 level42.ts:355 + 4-4's teach row
+  need thing: 'chimes' (next release merge / DIRECT-44). Hard stop 9:07 PM.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS: ACCEPTED 5e2e23ba5 (the lead's accept.ts PASS: 72 files 535/535, lock 102/102; CHECKED):
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
@@ -432,3 +433,4 @@ Briefs: reference/handoffs/briefs-1215/.
   line in its box; REPORTED, logs j/). The lead's accept FAILED on form only: the touched log has no `# file` lines (72 of 72 missed); told
   to re-run in the accept form. ENG-45A told to stop its runs and make the slit-edge + no-ring changes first (budget 8:45 PM). Carried: the
   page bot's process shim (firsttimer.ts:8503) on main for World 4; 4-1's flag lesson twice on the head's path.
+- 7:25 PM Lane look: DIRECT-44's final Normal sideways sheet LOOKED at (lines, decks, storm; the double chime card is ENG-CHIME's). ENG-46A told darkBots is slow not hung (~33 min) + the accept log form. Old idle lanes (DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39, ENG-LIP, ENG-CI, ENG-39B/C, ENG-ROUTE, ENG-44A after 44B, REL-42): archive at end of day.
