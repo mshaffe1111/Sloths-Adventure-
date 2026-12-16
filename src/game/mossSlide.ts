@@ -289,7 +289,7 @@ export function mossLand(paths: readonly MossPath[], px0: number, fy0: number, p
  * What is wrong with a run, if anything (direct/lay.ts refuses a stage that lays one): its points must rise in x; no stretch steeper than
  * MOSS.steepest; a ground end must have a floor meeting it (`floorAt(x, y)`); and no closed BASIN he could be trapped in: a valley he
  * can stop in with no walk on is a way on only because the engine sets him back from it (MOSS.stuck; `setBack: false` is that rule
- * taken away, the plant: then every such valley is a fault).
+ * taken away, the plant: then every such valley is a fault); and no run whose own WAY IN ends in a valley (entryFaults: the half-pipe).
  */
 export function mossFaults(runs: readonly MossRun[], floorAt: (x: number, y: number) => boolean, o: { setBack?: boolean } = {}): string[] {
   const out: string[] = [];
@@ -307,7 +307,37 @@ export function mossFaults(runs: readonly MossRun[], floorAt: (x: number, y: num
       if (e === 'ground' && !floorAt(p.x, p.y)) out.push(`${name}: its ${end === 0 ? 'left' : 'right'} end is a ground end with no floor meeting it at (${p.x}, ${p.y})`);
     });
     for (const j of run.lips ?? []) if (!(j > 0 && j < P.length - 1)) out.push(`${name}: lip ${j} is not an inner joint`);
-    out.push(...basinFaults(mossPath(run), name, o.setBack ?? true));
+    const m = mossPath(run);
+    out.push(...basinFaults(m, name, o.setBack ?? true));
+    out.push(...entryFaults(m, name));
+  });
+  return out;
+}
+
+/**
+ * THE WAY IN (ENG-47A, the half-pipe, the lead's ruling 12-15 9:29 PM ET): a ride in from a ground end, as he comes off its floor (at his
+ * run, and at a slow walk), must leave the run (thrown off a lip or a crest, or handed to a floor) or come to rest where a walk leads on:
+ * never rock back and forth in a valley and stop there, where only the set-back (MOSS.stuck) gets him out. A valley is legal (ruling A),
+ * but a clean ride never needs the set-back, so a run whose own way in ends in one is a builder's fault: a HALF-PIPE must throw him out on
+ * its first pass, over its far lip or onto a flat. (At the top speed, 600 px/s, a wall takes him up v²/2g, about 144 px; 104 on Easy.)
+ */
+function entryFaults(m: MossPath, name: string): string[] {
+  const out: string[] = [];
+  m.run.ends.forEach((e, end) => {
+    if (e !== 'ground') return;
+    for (const easy of [false, true]) for (const v0 of [PHYS.maxRun, 60]) {
+      const r: MossRide = { run: 0, s: end === 0 ? 1 : m.len - 1, v: end === 0 ? v0 : -v0 };
+      let rocks = 0, last = Math.sign(r.v), left = false;
+      for (let t = 0; t < 120 * 30 && !left; t++) {
+        if (mossStep([m], r, { dir: 0, easy }, 1 / 30).kind !== 'on') left = true;
+        else if (r.v === 0) break;
+        else if (Math.sign(r.v) !== last) { rocks++; last = Math.sign(r.v); }
+      }
+      if (left || (r.v === 0 && walksOn(m, r.s))) continue;
+      const x = Math.round(mossAt(m, r.s).x);
+      out.push(`${name}: a ride in from its ${end === 0 ? 'left' : 'right'} end${easy ? ' (Easy)' : ''} ${r.v === 0 ? `rocks back and forth ${rocks} times and stops in a valley at x ${x}` : 'rocks for ever'}: only the set-back gets him out (a half-pipe must throw him out on its first pass, over its far lip or onto a flat)`);
+      return;
+    }
   });
   return out;
 }
