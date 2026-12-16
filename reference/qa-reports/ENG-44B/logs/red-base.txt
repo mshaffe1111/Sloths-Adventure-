@@ -1,4 +1,4 @@
-# RED: t-eng-44b's new hopJudged test on the base 3d07379e7's bot (firsttimer.ts unchanged), Tue Dec 15 18:56:56 EST 2026
+# RED: t-eng-44b's hopJudged hung-deck test on the base 3d07379e7's bot (firsttimer.ts unchanged), Tue Dec 15 19:04:12 EST 2026
 not ok 1 - respawned on a soldiers' hung deck under its line, he jumps up to the line and goes on: never off the deck's end (ENG-44B, 4-4 L11)
     0: "toy: kid normal 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
     1: "toy: kid normal 2: went back to x 614 (the deck's flag 1180) before he was on line B again"

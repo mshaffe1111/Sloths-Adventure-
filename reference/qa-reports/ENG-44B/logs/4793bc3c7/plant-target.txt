@@ -1,0 +1,32 @@
+# PLANT target on t-eng-44b's fix, Tue Dec 15 18:57:05 EST 2026
++/** a soldiers' line's route points over him (Progress.overLine): rope points lie at the ledges' height under their line (route.ts); a hung
++export const LINE_OVER = { x: 60, y: 40 } as const;
++/** he is within a jump of a soldiers' line over him: its rope this far over his feet at most (px; ROPE_RISE 146 from a ledge, 166 from
++export const LINE_JUMP = 190;
+not ok 1 - respawned on a soldiers' hung deck under its line, he jumps up to the line and goes on: never off the deck's end (ENG-44B, 4-4 L11)
+    0: "toy: kid normal 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    1: "toy: kid normal 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    2: "toy: kid easy 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    3: "toy: kid easy 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    4: "toy: adult normal 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    5: "toy: adult normal 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    6: "toy: adult easy 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    7: "toy: adult easy 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    8: "long line A: kid normal 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    9: 'long line A: kid normal 1: ended shrine, 1 rescues'
+    10: "long line A: kid normal 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    11: 'long line A: kid normal 2: ended shrine, 1 rescues'
+    12: "long line A: kid easy 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    13: 'long line A: kid easy 1: ended shrine, 1 rescues'
+    14: "long line A: kid easy 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    15: 'long line A: kid easy 2: ended shrine, 1 rescues'
+    16: "long line A: adult normal 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    17: 'long line A: adult normal 1: ended shrine, 1 rescues'
+    18: "long line A: adult normal 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    19: 'long line A: adult normal 2: ended shrine, 1 rescues'
+    20: "long line A: adult easy 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    21: 'long line A: adult easy 1: ended shrine, 1 rescues'
+    22: "long line A: adult easy 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    23: 'long line A: adult easy 2: ended shrine, 1 rescues'
+# pass 0
+# fail 1

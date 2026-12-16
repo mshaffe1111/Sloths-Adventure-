@@ -1,4 +1,6 @@
-# PLANT lineup on t-eng-44b's fix (lineUp never fires), Tue Dec 15 18:57:20 EST 2026
+# PLANT lineup on b8a64c78e, Tue Dec 15 19:04:17 EST 2026
+-    if (!this.prog.overLine || this.jump || this.pending || !this.sim.p.grounded) return null;
++    if (true || !this.prog.overLine || this.jump || this.pending || !this.sim.p.grounded) return null;
 not ok 1 - respawned on a soldiers' hung deck under its line, he jumps up to the line and goes on: never off the deck's end (ENG-44B, 4-4 L11)
     0: 'toy: kid normal 1: never caught line A again from the deck'
     1: 'toy: kid normal 1: ended shrine, 1 rescues'
@@ -20,8 +22,8 @@ not ok 1 - respawned on a soldiers' hung deck under its line, he jumps up to the
     17: 'toy: child normal 1: ended shrine, 1 rescues'
     18: 'toy: child normal 2: never caught line A again from the deck'
     19: 'toy: child normal 2: ended shrine, 1 rescues'
-    20: 'toy: child easy 1: never caught line A again from the deck'
-    21: 'toy: child easy 1: ended shrine, 1 rescues'
+    20: 'toy: child easy 1: fell off the deck at x 1399'
+    21: 'toy: child easy 1: never caught line A again from the deck'
     22: 'toy: child easy 2: never caught line A again from the deck'
     23: 'toy: child easy 2: ended shrine, 1 rescues'
     24: 'toy: middle normal 1: never caught line A again from the deck'
