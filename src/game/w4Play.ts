@@ -17,6 +17,7 @@ import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4Fa
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
+import { drawCollar } from './collarArt.ts';
 import { CAP, capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
@@ -1544,7 +1545,7 @@ function drawFruit(ctx: CanvasRenderingContext2D, x: number, y: number) {
 }
 
 /** the painted pose for what a monkey is doing */
-function monkeyPose(m: Capuchin, s: CapState): W4Piece {
+export function monkeyPose(m: Capuchin, s: CapState): W4Piece {
   switch (s.mode) {
     case 'flee': return s.carrying ? 'capRunPetal' : 'capWalk';
     case 'tease': return s.carrying ? 'capHoldPetal' : 'capFists';
@@ -1603,8 +1604,13 @@ function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: 
       ctx.translate(d.x, d.y - h / 2);
       ctx.rotate(d.rot);
       drawW4(ctx, d.pose, 0, h / 2, d.w, { flip: d.flip });
+      if (m.collar) drawCollar(ctx, d.pose, 0, h / 2, d.w, h, d.flip);
       ctx.restore();
-    } else drawW4(ctx, d.pose, d.x, d.y, d.w, { flip: d.flip });
+    } else {
+      drawW4(ctx, d.pose, d.x, d.y, d.w, { flip: d.flip });
+      // (the General's collar, at the pose's neck: collarArt.ts)
+      if (m.collar) drawCollar(ctx, d.pose, d.x, d.y, d.w, h, d.flip);
+    }
     if (s.mode === 'stare') {
       ctx.save();
       ctx.fillStyle = '#fbbf24';
