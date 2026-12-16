@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -103,8 +103,9 @@ Briefs: reference/handoffs/briefs-1215/.
   (contract in the lead's art plan). Whole job 11 h / 13 h from 7:06 PM; about 2 h used at 9:08 PM.
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ACCEPTED BY RULING 2d383f4c4 (CHECKED). The UNION t-eng-chime-44 at 8e7b9a891
   (report 6b2c5d0e6: conflict-touched 771/771, lock 102/102 vs 3d07379e7). RULED (8:54 PM): ONE storm card on 4-4, "When the chimes ring, a
-  gust is coming. Hold tight!" (44A's windChimes zone words mapped to thing 'chimes'). That commit goes NEXT (told twice). Then the lead
-  accepts the union --base 3d07379e7 by ruling and DIRECT-44 merges it.
+  gust is coming. Hold tight!". DONE at e6741fafb (REPORTED: dotTips FIRST_OF names 'chimes'; storm toy 4-72 Tips Normal and Help Easy:
+  ONE card, that line, at x1245, the kit's not let in; stormRow 11/0, plant 9/2; tsc 0). Conflict-touched (88 files, base 3d07379e7)
+  running ~35 min. Then the lead accepts it by ruling and DIRECT-44 merges it. (It says only the third ask reached it.)
   ENG-QUEUE (brief d69ef766e, base 3fc614ebf): checkpoint (b) 8afab60ee (REPORTED: queueBeats RED 1/3 on base, 4/4 head, four plants
   each red on its own test; 1-1 tierBots 9/9 unmoved; tsc 0). RULED: its deviation ACCEPTED (a first-time hazard lesson does not cut the
   level's own TEACH card; it still cuts a laid story card or aside after minShowMs); three refinements and four rewritten tests
@@ -485,3 +486,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:27 PM: ENG-46A's four items LOOKED and accepted; the bottom puff rows on 4-94 open (cause being proved); touched + lock started.
 - 9:28 PM: ENG-47A piece 7 + carry test accepted; half-pipe = a proof test, no new piece.
 - 9:35 PM: Matt MERGED PR #90 (4-2) at 9:33 PM; deploy + APK runs started. ENG-49A proof LOOKED, GO pieces 2-8. HF run spec-789a started (sandbox 6b21f865). ENG-CHIME stopped by a priority message for the storm card (third ask).
+- 9:36 PM: ENG-CHIME one storm card done (e6741fafb), its conflict-touched running. ENG-48A aimed rock 1.4 s accepted; the eating monkey left (already passed); the fumble framing still open.
