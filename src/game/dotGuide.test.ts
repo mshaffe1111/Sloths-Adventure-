@@ -694,8 +694,17 @@ test('(B) a card read in full gives way to a line waiting; alone, it keeps its 3
       assert.ok(end[1] - at0 >= FADE_K * readMs(note) - 100, `${tag}: alone, the note stays its ${FADE_K}x (${Math.round(end[1] - at0)} ms)`);
       continue;
     }
-    // (it goes once read, or once the line waiting may start by the gaps between lines: Tips' 30 s, Help's 15 s from the note's start)
-    const may = Math.max(readMs(note), q.gapMs);
+    // (ENG-QUEUE ruling 2, the lead 12-15 8:15 PM: a wayside aside waiting behind the note, 27.5 s to read, is past its moment (LATE.ms) long
+    //  before the note is read: dropped unsaid, never in another beat; the note, with nothing waiting then, keeps its 3x. Was: the aside
+    //  came a story gap after the note gave way at its reading time)
+    if ((w as GuideLine).key.startsWith('story:')) {
+      assert.ok(!starts.some(([k]) => k === (w as GuideLine).key), `${tag}: the aside is dropped, not said ${Math.round(readMs(note) / 1000)} s late`);
+      assert.ok(end[1] - at0 >= FADE_K * readMs(note) - 100, `${tag}: nothing waits then: the note stays its ${FADE_K}x`);
+      continue;
+    }
+    // (ENG-QUEUE ruling 3: it goes once read, and the line waiting comes a breath after, whatever the gaps between lines. Was: or once the
+    //  line waiting may start by the gaps, Tips' 30 s, Help's 15 s from the note's start)
+    const may = readMs(note);
     assert.equal(end[2], 'read', `${tag}: the note ended read`);
     assert.ok(end[1] - at0 >= readMs(note) - 50 && end[1] - at0 <= may + 100, `${tag}: the note gave way at ${Math.round(end[1] - at0)} ms (read ${readMs(note)}, may start ${may}), not its ${FADE_K}x ${FADE_K * readMs(note)}`);
     const next = starts.find(([k]) => k === (w as GuideLine).key)?.[1] ?? Infinity;

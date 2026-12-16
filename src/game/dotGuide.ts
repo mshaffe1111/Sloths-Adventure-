@@ -258,9 +258,10 @@ interface Waiting {
   back?: boolean;
   /** a first-time lesson a level's line came in over (ENG-DQ): it comes once more, right after, unless its move is done or it is stale */
   again?: boolean;
-  /** (ruling 2) when it was queued, and the goal card's held time then (GuideQueue.heldMs); and his x at its first tick: its moment */
+  /** (ruling 2) when it was queued; how long its window clock has stood still since (the goal card, or a camera moment hushing it); and
+   *  his x at its first tick: its moment */
   t0?: number;
-  held0?: number;
+  paused?: number;
   at?: number;
 }
 export interface Showing {
@@ -383,8 +384,7 @@ export class GuideQueue {
   cur: Showing | null = null;
   /** when the last line ended (for the gaps) */
   private endedAt = -1e9;
-  /** (ruling 2) how long the stage-start goal card has held every line (TickEnv.hold), and the clock at the last tick */
-  private heldMs = 0;
+  /** (ruling 2) the clock at the last tick */
   private lastTick = -1;
   /** her last lines, newest first (for the pause menu) */
   history: GuideLine[] = [];
@@ -487,7 +487,10 @@ export class GuideQueue {
     const overTeach = !!line.wayOn && line.source === 'lesson' && !!cur && cur.line.kind === 'teach' && !!cur.line.stageTeach && !GuideQueue.lessonish(cur.line);
     // (ENG-QUEUE ruling 1: a first-time hazard lesson shows BEFORE the hazard: it comes in over any card up, the level's own included, but a
     //  must, a warning or another hazard's, once that card has had its minimum time. The card cut comes back to be read in full (push))
-    if (this.calm && line.hazard && cur && !isUrgent(cur.line) && !cur.line.hazard && now >= CALM.startMs && now - cur.startedAt >= GUIDE.minShowMs) return true;
+    //  Only the first time it is shown: coming back once after a level's line came in over it, it waits its turn (no taking turns)
+    //  Not over the level's own TEACH card (StageHint.teach, stageTeach) either: that card is its beat's lesson, and a stock lesson cutting it
+    //  was P13's defect (1-3's trap tip, cut at 1.5 s by the snake's punch lesson: dotTeach.test). A deviation from "any card" put to the lead
+    if (this.calm && line.hazard && cur && !isUrgent(cur.line) && !cur.line.hazard && !cur.line.stageTeach && !this.saidAt.has(line.key) && now >= CALM.startMs && now - cur.startedAt >= GUIDE.minShowMs) return true;
     // (ENG-DQ: the level's own line over a general card comes in by ownCutIn, from tick; a general line never cuts the level's own card
     //  before its whole reading time, whatever it is, and once read that card has been heard)
     if (cur && ownLine(line) && !ownLine(cur.line)) return false;
@@ -508,11 +511,15 @@ export class GuideQueue {
     //  it goes back to the front of the queue, unseen. 3-4 on the page: the dark card had the screen 0.6 s before 'Ooh. They hum...' was
     //  due, and her flight plus its minimum put the level's line 701 px past its spot)
     const unseen = this.seesScreen && !cur?.onScreen;
-    // (nor over a hazard's first lesson (GuideLine.hazard): it came in to show before the hazard; the level's line waits for it, ENG-QUEUE)
-    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || cur.line.hazard || env.hold || env.danger || now < CALM.startMs || (!unseen && now - cur.startedAt < GUIDE.minShowMs)) return false;
+    // (nor over a hazard's first lesson (GuideLine.hazard) before it has been on screen its minimum time: it came in to show before the
+    //  hazard; then the level's line may come in as over any general card, and the lesson comes back once. ENG-QUEUE)
+    if (cur?.line.hazard && (!cur.onScreen && this.seesScreen || now - cur.startedAt < GUIDE.minShowMs)) return false;
+    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || (!unseen && now - cur.startedAt < GUIDE.minShowMs)) return false;
     let w: Waiting | null = null;
     for (const x of this.waiting) {
       if (!ownLine(x.line) || heldBack(x.line, env) || env.hush?.(x.line)) continue;
+      // (a card coming back to be finished does not cut a hazard's lesson: it waits its turn, ENG-QUEUE)
+      if (cur.line.hazard && x.back) continue;
       if (!w || rank(x.line) > rank(w.line) || (rank(x.line) === rank(w.line) && x.seq < w.seq)) w = x;
     }
     if (!w) return false;
@@ -601,7 +608,7 @@ export class GuideQueue {
       this.begin(line, now, 0);
       return;
     }
-    this.waiting.push({ line, until: now + waitFor(line), seq: ++this.seq, base: line.move ? -1 : undefined, t0: now, held0: this.heldMs });
+    this.waiting.push({ line, until: now + waitFor(line), seq: ++this.seq, base: line.move ? -1 : undefined, t0: now });
   }
 
   /**
@@ -714,13 +721,15 @@ export class GuideQueue {
     // (the next step of a lesson still comes, in its place)
     const skipped: GuideLine[] = [];
     const before = this.waiting;
-    if (env.hold && this.lastTick >= 0) this.heldMs += now - this.lastTick;
+    const dt = this.lastTick >= 0 ? Math.max(0, now - this.lastTick) : 0;
     this.lastTick = now;
     this.waiting = this.waiting.filter((w) => {
-      // (ENG-QUEUE ruling 2: a laid line or an aside past its moment, LATE.ms or LATE.px, is dropped unsaid)
+      // (ENG-QUEUE ruling 2: a laid line or an aside past its moment, LATE.ms or LATE.px, is dropped unsaid. Its clock stands still while
+      //  nothing may start (the stage-start goal card) or a moment the camera shows hushes it: it is said a breath after that moment)
       if (w.t0 !== undefined && !w.back && lateWindowed(w.line)) {
+        if (env.hold || env.hush?.(w.line)) w.paused = (w.paused ?? 0) + dt;
         if (w.at === undefined && env.px !== undefined) w.at = env.px;
-        if (now - w.t0 - (this.heldMs - (w.held0 ?? 0)) > LATE.ms || (w.at !== undefined && env.px !== undefined && Math.abs(env.px - w.at) > LATE.px)) return false;
+        if (now - w.t0 - (w.paused ?? 0) > LATE.ms || (w.at !== undefined && env.px !== undefined && Math.abs(env.px - w.at) > LATE.px)) return false;
       }
       // (a tip whose thing he has done already is not said, nor anything after it)
       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;

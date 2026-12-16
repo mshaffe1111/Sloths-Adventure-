@@ -103,15 +103,21 @@ test('the same three behind a card with NO laid line among them: the card up giv
   assert.ok(next[1] >= 3000 + readMs(UP) && next[1] < 3000 + FADE_K * readMs(UP), `it came at ${next[1] - 3000} ms: once the card was read (${readMs(UP)}), before its ${FADE_K}x`);
 });
 
-test('a must-know card (the locked exit) and a warning do not give way to it: it waits for them, and is said after', () => {
+// (ENG-QUEUE ruling 2, the lead 12-15 8:15 PM: a laid line starts within LATE.ms of its moment or is dropped. A warning goes at its reading
+//  time, within that: the laid line is said after it. A must card stays its untapped 3x, past it: the laid line is dropped unsaid, never
+//  in another beat. Was: "it waits for them, and is said after" for both)
+test('a must-know card (the locked exit) and a warning do not give way to it: it waits for them; said after a warning, dropped past its moment behind a must card\'s 3x', async () => {
+  const { LATE } = await import('./dotGuide.ts');
   for (const kind of ['must', 'danger'] as const) {
     const q = phoneQueue();
     q.push(gl('up', kind, UP), 3000);
     assert.deepEqual(cards(q, 3000, 3100).map((c) => c[0]), ['up']);
     q.push(LAID, 3400);
     const next = cards(q, 3400, 3000 + 4 * readMs(UP))[0];
+    const goes = 3000 + (kind === 'must' ? FADE_K : 1) * readMs(UP);
+    if (goes - 3400 > LATE.ms) { assert.notEqual(next?.[0], 'laid', `${kind}: the card up went ${goes - 3400} ms after it was laid: dropped`); continue; }
     assert.equal(next?.[0], 'laid', `${kind}: it is said`);
-    assert.ok(next[1] >= 3000 + (kind === 'must' ? FADE_K : 1) * readMs(UP), `${kind}: after the card up had gone by its own rule (${next[1] - 3000} ms)`);
+    assert.ok(next[1] >= goes, `${kind}: after the card up had gone by its own rule (${next[1] - 3000} ms)`);
   }
 });
 
