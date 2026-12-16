@@ -48,6 +48,8 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await ctx.route(/script\.google\.com/, (r: { abort: () => void }) => r.abort());
   await ctx.addInitScript((d: string) => { try { localStorage.setItem('sloth_difficulty', d); } catch { /* none */ } }, setting);
+  // (tsx names the functions this file hands the page with a helper of its own, __name: the page gets a do-nothing one)
+  await ctx.addInitScript('globalThis.__name = (f) => f;');
   const page = await ctx.newPage();
   page.on('pageerror', (e: Error) => console.log('pageerror', e.message.slice(0, 200)));
   await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 300000 });
