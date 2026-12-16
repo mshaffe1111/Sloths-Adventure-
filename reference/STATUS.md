@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -98,7 +98,10 @@ Briefs: reference/handoffs/briefs-1215/.
   roads (4-96), valleys (A), 4 rocks on a slope, 5 the spray under a lip (4-2's reused, toy 4-42), 6 the last lip (toy 4-43: he sails
   700 px into the white on the leaf, 3.6 s, Dot silent). RULED: the new StagePiece.carry hook (stagePiece.types.ts; engine loseLife and
   respawnAtCheckpoint guards, active only at a piece's played ending) ACCEPTED, with a no-carry test, named in the REPORT for the union,
-  lock unmoved. Piece 7 GO (realReach every toy, page bot 4-95/4-41 + stills, slideBots seeds 1-12). ART in the lead's one run tonight
+  lock unmoved. Piece 7 DONE at c9dd4921d (REPORTED: realReach 5 toys 11/11 as a standing test; slideBots seeds 1-12
+  540/540, set-backs 0; tierBots 9/9 unmoved; page bot the shrine every time; the no-carry test 6/6, RED 2/6). HALF-PIPE RULED: no new piece;
+  a proof test (a 32° U out on its far lip lays; a lower lip that brings him back is refused); the design's 'up, back, down' = 'down, up, out'.
+  Frame gaps without stills asked (with stills max 117-150 ms). ART in the lead's one run tonight
   (contract in the lead's art plan). Whole job 11 h / 13 h from 7:06 PM; about 2 h used at 9:08 PM.
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ACCEPTED BY RULING 2d383f4c4 (CHECKED). The UNION t-eng-chime-44 at 8e7b9a891
   (report 6b2c5d0e6: conflict-touched 771/771, lock 102/102 vs 3d07379e7). RULED (8:54 PM): ONE storm card on 4-4, "When the chimes ring, a
@@ -482,3 +485,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:22 PM: ENG-48A stills LOOKED (18): accepted but one framing fix (monkeys cut at the edge upright).
 - 9:24 PM: ENG-MIST in: accept FAIL on log form; LOOKED (near edge straight, sent back); job 2 = the mist room's render cost.
 - 9:27 PM: ENG-46A's four items LOOKED and accepted; the bottom puff rows on 4-94 open (cause being proved); touched + lock started.
+- 9:28 PM: ENG-47A piece 7 + carry test accepted; half-pipe = a proof test, no new piece.
