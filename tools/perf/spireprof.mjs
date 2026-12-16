@@ -33,7 +33,9 @@ await pg.goto(toy ? `${base}?fixture=${which}` : `${base}?autostart=1&level=${wh
 await pg.waitForFunction(() => window.__live > 0, null, { timeout: 120000, polling: 200 });
 // the timing, round the engine's own update and render (the same module the page runs: Vite serves one copy)
 await pg.evaluate(async () => {
-  const { GameEngine } = await import('/src/game/engine.ts');
+  // (the URL the page itself loaded: after a file changes, the dev server serves it as engine.ts?t=..., another copy of the module)
+  const url = performance.getEntriesByType('resource').map((e) => e.name).find((n) => /\/src\/game\/engine\.ts(\?|$)/.test(n)) ?? '/src/game/engine.ts';
+  const { GameEngine } = await import(url);
   const P = GameEngine.prototype, up = P.update, re = P.render;
   window.__st = { upd: 0, rows: [], on: false, eng: null };
   P.update = function (...a) { const t = performance.now(); const r = up.apply(this, a); window.__st.upd += performance.now() - t; window.__st.eng = this; return r; };
@@ -59,6 +61,7 @@ while (Date.now() - t0 < Number(secs) * 1000) {
 }
 await pg.keyboard.up('ArrowRight');
 const rows = await pg.evaluate(() => { window.__st.on = false; return window.__st.rows; });
+if (!rows.length) console.log('NO FRAMES: the timing hook never ran (the page loaded another copy of engine.ts?)');
 const hero = await pg.evaluate(() => { const e = window.__st.eng; return e ? { x: Math.round(e.player.x), y: Math.round(e.player.y), zoom: e.zoom } : null; });
 if (shot) await pg.screenshot({ path: path.join(outdir, `${tag}.png`) });
 await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
