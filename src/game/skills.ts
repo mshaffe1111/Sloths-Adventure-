@@ -67,6 +67,15 @@ export function skillsFrom(isCleared: (stageId: string) => boolean): Set<SkillId
   return new Set(SKILLS.filter((s) => isCleared(s.unlockedBy)).map((s) => s.id));
 }
 
+/**
+ * The last stage (its world and its place in it) before this skill may be required: a check that judges a stage as if the skill were not
+ * needed yet reads it here, never a stage of its own (meecaStage.ts meecaCheckStage: Meeca has no leaf). It moves with requiredFromStage
+ */
+export function lastStageBefore(skill: SkillId): { worldIndex: number; miniIndex: number } {
+  const m = missionOf(SKILL_BY_ID[skill].requiredFromStage) - 1;
+  return { worldIndex: Math.floor((m - 1) / 10) + 1, miniIndex: ((m - 1) % 10) + 1 };
+}
+
 /** the stage (by its place in the game) may need this skill: everyone who gets there has it */
 export function skillGuaranteedAt(skill: SkillId, mission: number): boolean {
   return mission >= missionOf(SKILL_BY_ID[skill].requiredFromStage);

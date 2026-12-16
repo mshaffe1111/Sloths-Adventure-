@@ -33,6 +33,7 @@ import { addKitPlatforms, kitPlatId, type Anchor, type KitExtras, type RoomSpec 
 import { MEECA_ENDING, MEECA_MARK, MEECA_WARNINGS, ROOM_LINES } from './meecaLines.ts';
 import { MODEL_FAST, MODEL_TYPICAL, TIME, walkSpeed, type ModelParams } from './stageTime.ts';
 import type { Zone } from './zones.ts';
+import { lastStageBefore } from './skills.ts';
 
 /** the ground (her path), as the rest of the game's */
 export const MEECA_G = G;
@@ -673,11 +674,12 @@ export function meecaGeneratedStage(config: LevelConfig, seed: number): Generate
 
 /**
  * The stage for the level check: its end is the last tree (the clearing), as a shrine would be; and she has no leaf (meecaPlay.ts
- * filter), so the check walks her as at a stage before the glide is needed (4-6: the second jump and everything else as in World 5).
+ * filter), so the check walks her as at the last stage before the glide may be required (skills.ts lastStageBefore: it moves with the
+ * glide's requiredFromStage; the second jump and everything else as in World 5).
  */
 export function meecaCheckStage(stage: GeneratedStage & { proto: { meeca?: MeecaStage } }): GeneratedStage {
   const t = stage.proto.meeca!.trunks[stage.proto.meeca!.trunks.length - 1];
-  return { ...stage, config: { ...stage.config, worldIndex: 4, miniIndex: 6 }, exitTotemX: t.standX, exitTotemY: t.standY };
+  return { ...stage, config: { ...stage.config, ...lastStageBefore('glide') }, exitTotemX: t.standX, exitTotemY: t.standY };
 }
 
 /**
