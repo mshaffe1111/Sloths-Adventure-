@@ -108,3 +108,17 @@ for (const s of ['normal', 'easy'] as const) {
     });
   });
 }
+
+import { dotAtSlit } from './w4Net.ts';
+
+test('Dot at the slit: waiting in its open middle and slipping through away from his side, never at his head (the lead 12-15)', () => {
+  for (const side of [-1, 1] as const) {
+    const s: Slit = { x: 800, y: 380, side, x0: 0, x1: 0, feet: 450, knot: 0 };
+    const wait = dotAtSlit(s, { phase: 'shut', t: 0.5 }, 0)!;
+    assert.ok(Math.abs(wait.x - s.x) <= 2, `waiting in the middle (side ${side}: ${wait.x})`);
+    for (let u = 0.1; u <= 1; u += 0.1) {
+      const d = dotAtSlit(s, { phase: 'through', t: u * SLIT.through }, 0)!;
+      assert.ok(side * (d.x - s.x) <= 0.01, `going away from his side (side ${side}, u ${u.toFixed(1)}: ${d.x})`);
+    }
+  }
+});

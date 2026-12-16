@@ -105,14 +105,16 @@ export function slitOpen(st: SlitState, T: SlitTimes = SLIT, since = 0): number 
 
 /** where Dot is while she slips through (null when she is not at it): from by his head, into the slit, and out of sight beyond it */
 export function dotAtSlit(s: Slit, st: SlitState, t: number, T: SlitTimes = SLIT): { x: number; y: number; alpha: number } | null {
+  // (in the slit's open middle, away from his side, never behind his head: the lead 12-15; w4Play.ts draws her in front of him)
   if (st.phase === 'shut') {
     if (st.t <= 0) return null;
-    // she waits by the slit while he opens it
-    return { x: s.x - 22, y: s.y - 10 + Math.sin(t * 6) * 3, alpha: 1 };
+    // she waits in the slit's middle while he opens it
+    return { x: s.x, y: s.y - 10 + Math.sin(t * 6) * 3, alpha: 1 };
   }
   if (st.phase !== 'through') return null;
   const u = Math.min(1, st.t / T.through);
-  return { x: s.x - 22 + 44 * u, y: s.y - 10 + 10 * Math.sin(u * Math.PI), alpha: 1 - 0.7 * u };
+  // through the opening, away from him, fading as she goes past the net
+  return { x: s.x - s.side * 30 * u, y: s.y - 10 + 10 * Math.sin(u * Math.PI), alpha: 1 - 0.7 * u };
 }
 
 // ───────────────────────────── she scouts ─────────────────────────────

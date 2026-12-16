@@ -40,8 +40,9 @@ const SHOTS = {
   // (he hangs still at the slit: it opens, she slips through, flies on to the far knot, the net beyond unrolls)
   '4-52': [
     { name: 'a-at-slit', x: 724, y: 446, net: 1, wait: 700 },
-    { name: 'b-held-wide', x: 724, y: 446, net: 1, wait: 700 },
-    { name: 'c-through', x: 724, y: 446, net: 1, wait: 500 },
+    { name: 'b-held-wide', x: 724, y: 446, net: 1, wait: 400 },
+    // (the middle of 'through': hold 1.2 s + 0.1 s to count as still, then 0.4 of its 0.8 s)
+    { name: 'c-through', x: 724, y: 446, net: 1, wait: 600 },
     { name: 'd-far-knot', x: 724, y: 446, net: 1, wait: 1200 },
     { name: 'e-unrolled', x: 724, y: 446, net: 1, wait: 1800 },
   ],

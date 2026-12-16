@@ -859,6 +859,8 @@ export class W4Play {
   /** in front of Pokey: the mist that hides the high ledges until he stands still */
   drawFront(ctx: CanvasRenderingContext2D, platforms: Platform[], t: number) {
     const v = this.view;
+    // Dot at a slit: over him, in its open middle (drawSlitDot)
+    (this.w4.slits ?? []).forEach((s, i) => s.x > v.x0 - 300 && s.x < v.x1 + 300 && drawSlitDot(ctx, s, this.slits[i], t, this.st));
     (this.w4.falls ?? []).forEach((w) => w.veil && w.x + w.width > v.x0 - 300 && w.x < v.x1 + 300 && drawVeil(ctx, w, t));
     (this.w4.patience ?? []).forEach((s, i) => {
       if (s.kind !== 'mist' || s.area) return; // (a band of mist is drawn as one bank, behind him: drawBack)
@@ -1423,17 +1425,20 @@ export function drawKnot(ctx: CanvasRenderingContext2D, k: DotKnot, st: KnotStat
   ctx.restore();
 }
 
-/** a slit torn in a net (w4Net.ts): its two painted patches cross-faded as he holds it open (netArt.ts drawSlitPatch), and Dot slipping through */
+/** a slit torn in a net (w4Net.ts): its two painted patches cross-faded as he holds it open (netArt.ts drawSlitPatch); Dot at it is
+ *  drawn in FRONT of him (drawSlitDot, from drawFront: the lead 12-15, she showed behind his head) */
 function drawSlit(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState & { doneAt?: number }, t: number, T: SlitTimes) {
-  const open = slitOpen(st, T, st.doneAt === undefined ? 0 : t - st.doneAt);
-  drawSlitPatch(ctx, s.x, s.y, open);
+  drawSlitPatch(ctx, s.x, s.y, slitOpen(st, T, st.doneAt === undefined ? 0 : t - st.doneAt));
+}
+
+/** Dot waiting in a slit's open middle and slipping through it (w4Net.ts dotAtSlit), drawn over Pokey */
+function drawSlitDot(ctx: CanvasRenderingContext2D, s: Slit, st: SlitState, t: number, T: SlitTimes) {
   const d = dotAtSlit(s, st, t, T);
-  if (d) {
-    ctx.save();
-    ctx.globalAlpha = d.alpha;
-    drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, 1, 0);
-    ctx.restore();
-  }
+  if (!d) return;
+  ctx.save();
+  ctx.globalAlpha = d.alpha;
+  drawDotFrame(ctx, flyFrame(t), d.x, d.y, 0.6, s.side === -1 ? 1 : -1, 0);
+  ctx.restore();
 }
 
 
