@@ -1,6 +1,7 @@
 # ENG-49A, the FIRST PROOF: the bare turning spire (toy 4-96, `?fixture=spire` / `window.__play('4-96')`)
 
-Base 5008aae64. Proof code at b9a2098a0 (measured); dc22b90bf adds only the pixel check's wait (tools/perf/spireturn.mjs, 2 lines).
+Base 5008aae64. Proof code at b9a2098a0 (measured); dc22b90bf adds only the pixel check's wait (tools/perf/spireturn.mjs, 2 lines); 4193c3747 moves
+the test file (src/game/spire.test.ts) into CI's glob.
 Session started 7:53 PM ET; plan sent 8:05 PM; GO queued 8:06 PM; this report written by 9:20 PM. Everything below is CHECKED by
 me (my runs, the logs named) unless it says REPORTED. Numbers are HEADLESS (this container's Chromium, 4 cores, no phone GPU:
 software raster): CPU time and call counts, not phone numbers.
@@ -92,7 +93,13 @@ was large enough to read); every number in the table above is from runs with one
   `Error [ERR_MODULE_NOT_FOUND]: Cannot find module .../src/game/spire/spire.ts`. PLANT: turn 3's copy shifted 10 px:
   `not ok 2 ... error: 'the ledge at 2210.6 (ring y 1200) has its copy one turn on'`; restored: pass 4.
 - `npx tsx tools/engine/generalitycheck.ts`: `103 engine files ..., 26 literals, 26 known PASS`.
-- Full test suite and the lock: see the bottom (filled in when they finish).
+- The lock, two runs (`tools/engine/lockall.ts --layouts 4`, both settings): recorded on 5008aae64 (`lock: wrote 816 builds of 102
+  stages`), checked on dc22b90bf: `lock: 102/102 stages unchanged`. (4 layouts, not 16, to fit the proof's clock: the 16-layout run
+  was about 40 min on this loaded 4-core machine.)
+- The full suite (CLAUDE.md's list plus the spire test) on dc22b90bf, started 9:17 PM, STILL RUNNING at 9:32 PM: 1,811 ok, 1 not ok so
+  far. The one: `ciTests.test.ts: test files no workflow runs: + 'src/game/spire/spire.test.ts'` (MINE: a test in a folder no
+  workflow's glob runs). Fixed at 4193c3747 by moving it to `src/game/spire.test.ts`: `spire.test.ts + ciTests.test.ts: # pass 8
+  # fail 0`. The final counts follow in a message when the run ends.
 
 ## Pictures (this folder)
 - `spire-412x915.jpg`, `spire-915x412.jpg`: the stills, phone size, DPR 2, mid-walk.
