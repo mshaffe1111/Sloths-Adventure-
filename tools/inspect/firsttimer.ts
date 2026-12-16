@@ -3811,17 +3811,18 @@ export class FirstTimerRun {
     if (!p.grounded) return {};
     // (his blow lands on the fruit from here, facing it (the engine's: 40 px ahead and 40 up, within 70 px of the fruit; 60 kept), out of
     // the lookout's watch: a blow; else to the stand beside the tree outside its watch, the nearer side, and turned to face it)
+    // (one side of the tree, kept: under the fruit itself the way to face it flips at every step, and a kid's thumb turned him for ever)
     const outside = (x: number) => x < (m.x0 ?? m.x) || x > (m.x1 ?? m.x);
-    const face: -1 | 1 = f.x >= p.x ? 1 : -1;
-    const lands = (x: number, d: -1 | 1) => Math.hypot(x + d * 40 - f.x, p.y - 40 - f.y) < 60;
-    if (!(outside(p.x) && lands(p.x, face))) {
-      const spots = [f.x - 40, f.x + 40].filter(outside);
-      const stand = spots.sort((u, v) => Math.abs(u - p.x) - Math.abs(v - p.x))[0] ?? f.x - 40 * fdir;
-      return side(stand > p.x ? 1 : -1);
-    }
-    if (p.facing !== face) return side(face);
+    const stand = [f.x - 45, f.x + 45].filter(outside).sort((u, v) => Math.abs(u - p.x) - Math.abs(v - p.x))[0] ?? f.x - 45 * fdir;
+    const face: -1 | 1 = f.x >= stand ? 1 : -1;
+    const off = (f.x - p.x) * face;
+    const lands = Math.hypot(p.x + face * 40 - f.x, p.y - 40 - f.y) < 60;
+    if (!(outside(p.x) && off >= 10 && off <= 90 && lands)) return side(stand > p.x ? 1 : -1);
     if (a.at === Infinity) a.at = t + this.who.hesitate;
-    if (t < a.at || t - this.lastPress < this.swapGap) return {};
+    if (p.facing !== face) return side(face);
+    // (his hesitation over, the blow comes on the first frame he faces it: a kid's thumb turned him back and forth inside his swap gap
+    // and the blow never came, kid seed 8)
+    if (t < a.at) return {};
     a.at = t + 0.2 + between(this.r, this.who.swap);
     this.lastPress = t;
     return { punch: true };
