@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:37 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -125,7 +125,9 @@ Briefs: reference/handoffs/briefs-1215/.
   screen (the camera's look hook). Rulings DONE at 0c8d71d90 (gate frame = 4-4's posts, rope beam, pulley; words; lookoutRow 5/0).
   The lead LOOKED at all 18 stills (9:22 PM): gate, two on a ledge, horn rock/hide/amber edge, notches, words ACCEPTED; ONE FIX: the eating
   keeper (4-60) and the fumbling lookout (4-64) cut at the screen edge upright -> framed whole by the camera's look hook, plant, retake.
-  Then the checks ONCE on that head. Base B da6d54f1d; accept --base da6d54f1d.
+  FRAMING DONE at 671f4819d (W4Play.look frames the monkey at its moment; hornFaults refuses a fumble spot > 400 px from its
+  lookout; momentCamera 3/3, RED on B, plants red; REPORTED). The lead LOOKED at both upright retakes: both monkeys whole: ACCEPTED.
+  The checks ONCE on 671f4819d running (told: the touched.ts tool's own output, accept.ts on t-eng-accept). Accept --base da6d54f1d.
 - ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (engine, xhigh): 4-9's turning spire. PROOF in (REPORT 01ca43d47/4193c3747): built, not faked;
   one turn round = the same picture (99.3%/99.9%); spire p95 <= 1.10x 4-1 at like-for-like points; drawcheck 353/400 upright (REPORTED with
   logs). Its absolute 4x line failed for the shipped 4-1 too (headless software raster). The lead LOOKED at both stills and both turn
