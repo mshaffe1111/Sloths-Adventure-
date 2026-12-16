@@ -67,13 +67,14 @@ stills of 4-52, drawcheck, touched + lock on that head.
 | 7 bots: castBots tiers + first-timers, 5 toys, both settings, seeds 1-3 (b40dc39ff) | `netBots seeds 1-3: 135/135 PASS` | netbots-s1-3.txt |
 | 7 bots: plant (net skills off) | `netBots seeds 1-1: 3/45 PASS` | p7-bot-plant.txt |
 | 7 page bot: 5 toys x 9 bot/settings x upright+sideways (b40dc39ff) | 90 lines, 90 `"end":"shrine"`, 90 `"rescues":0` | pagebot-matrix.txt |
-| 7 bots again on the code head 3f5bb7524 (castBots tiers + first-timers, seeds 1-3) | `netBots seeds 1-3: 135/135 PASS` | netbots-s1-3-3f5bb7524.txt |
-| 7 page bot again on the code head 3f5bb7524, the whole matrix | 90 lines, 90 `"end":"shrine"`, 90 `"rescues":0` | pagebot-matrix-3f5bb7524.txt |
+| 7 bots on the code head 715891d1c (castBots tiers + first-timers, 5 toys, both settings, seeds 1-3) | `netBots seeds 1-3: 135/135 PASS` | netbots-s1-3-715891d1c.txt |
+| (on 3c85b64b1 the bots failed 4-52: `108/135 PASS`, every bot; fixed in netBot.ts + route.ts, tools only) | | netbots-s1-3-3c85b64b1.txt |
+| 7 page bot on the code head 715891d1c, the whole matrix (5 toys x 9 bot/settings x upright+sideways) | 90 lines, 90 `"end":"shrine"`, 90 `"rescues":0` | pagebot-matrix-715891d1c.txt |
 | generality on the code head 715891d1c | `generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known` `PASS` | generality-715891d1c.txt |
-| drawcheck, the 5 toys, upright + sideways (3f5bb7524) | `played 10 of 10 asked` `PASS (336 s ...)` | drawcheck-toys.txt |
+| drawcheck on 715891d1c: the 5 toys + 4-8 (a vine knot), upright + sideways | `played 12 of 12 asked (scenario x orientation)` `PASS (308 s` | drawcheck-toys-715891d1c.txt |
 | tsc | 0 errors | (every commit) |
-| touched run on the code head (first line `# touched 3f5bb7524318a9a59dbbe078655b9d89a9831560 base 6341276d14190c68eb352b2d1ab0b46e0d6e983b`, 508 `# file` lines = touched.ts's whole list) | `# tests 4033` `# pass 4025` `# fail 4` `# todo 4`; the 4 fails are INHERITED: tools/validate/validate.test.ts tests 40-43 (route x3, beats x1), the same 4 names on the base alone: `# pass 39` `# fail 4` (validate-base-6341276d1.txt), listed in src/game/ciTests.known.json ("have never passed on main"); on the head alone the same `# pass 39` `# fail 4` | touched-3f5bb7524.txt, validate-base-6341276d1.txt |
-| lock, 16 layouts x both settings, head 3f5bb7524 vs 6341276d1 | `lock: wrote 3264 builds of 102 stages` (base), `lock: 102/102 stages unchanged` (head); no mover | lock-base-record.txt, lock-check-3f5bb7524.txt, lock-base-6341276d1.json |
+| touched run on the code head 715891d1c (first line `# touched 715891d1c9595c65b17a8c2226285fcff99b23c9 base 6341276d14190c68eb352b2d1ab0b46e0d6e983b`, 512 `# file` lines = touched.ts's whole list) | `# tests 4047` `# pass 4039` `# fail 4` `# todo 4`; the 4 fails are INHERITED: tools/validate/validate.test.ts tests 40-43 (route x3, beats x1), the same 4 names on the base alone: `# pass 39` `# fail 4` (validate-base-6341276d1.txt; diffed: identical), on src/game/ciTests.known.json ("have never passed on main"). The first run on this head was killed by a container restart: touched-715891d1c-KILLED-by-container-restart.txt | touched-715891d1c.txt, validate-base-6341276d1.txt |
+| lock, 16 layouts x both settings, head 715891d1c vs 6341276d1 | `lock: wrote 3264 builds of 102 stages` (base), `lock: 102/102 stages unchanged` (head); no mover | lock-base-record.txt, lock-check-715891d1c.txt, lock-base-6341276d1.json |
 
 ## Pictures (real game, 390x844 and 844x390; stills/, netshoot.mjs on 3c85b64b1, whose game code is the code head's: only tools/ changed after it)
 Every toy, both shapes: `stills/4-5x-normal-{upright,sideways}-*.png`; the two-Dots before/after: `stills/before/4-8-normal-*` (base 6341276d1:
@@ -105,4 +106,4 @@ nets side by side (4-51 sideways d-unrolled), Dot tangled with him beside her, o
 - A plant must not be able to fail the test's own scheduling: schedule timing tests on the pieces' own clocks, not the function you plant.
 
 ## Hours and cost
-Session 4:01 PM ET (created) to 6:21 PM ET: about 2 h 20 min, of which about 1 h 15 min was the touched run (73 min) and the lock (two 12-13 min runs) in the background. get_session at 5:15 PM ET: cost_usd 2.56 (the figure it reports).
+Session 4:01 PM ET (created) to 9:05 PM ET: about 5 h (budget 3 h, hard stop 9:20). Code to 6:55 PM; the rest was the accept runs, three touched runs (73-78 min each, one killed by a container restart), lock, bots and page bots, twice over after code changes. get_session at 5:15 PM ET: cost_usd 2.56 (the figure it reports then).
