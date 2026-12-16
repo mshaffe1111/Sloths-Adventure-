@@ -1610,8 +1610,8 @@ const LEAF_LOW = 200;
 const BACK_OUT = { deep: 200, reach: 500, ledge: 40, at: 8, give: 12 } as const;
 /** a drop under him this deep or more (px) is one a bot that knows the leaf keeps Jump held over (overDeep) */
 const LEAF_DEEP = 180;
-/** a rock across a slope is jumped when he is this many seconds from it at his speed (the window that clears it on both settings, 4-41: 0.15-0.35 s Normal, 0.2-0.35 Easy) */
-const MOSS_ROCK_JUMP = [0.22, 0.3] as const;
+/** a rock across a slope is jumped when he is this many seconds from it at his speed (the window that clears it on both settings, 4-41: 0.15-0.35 s Normal, 0.2-0.35 Easy; aimed at its far end, so a thumb a frame or two late still clears it: child Easy seed 12 pressed at 0.22 and was late) */
+const MOSS_ROCK_JUMP = [0.26, 0.32] as const;
 /** … and Jump held that long (s): a full jump's rise */
 const MOSS_ROCK_HOLD = 0.3;
 /** riding a lift, a rise faster than this (px/s) is still rising: he keeps off a ledge still over him (liftHold) */
@@ -3896,6 +3896,9 @@ export class FirstTimerRun {
   /** what he means to do this frame (before the thumb's own fumbles) */
   private intend(): Pad {
     const sim = this.sim, p = sim.p, e = this.e, t = this.t, who = this.who;
+    // (the moss: a rock coming while he is still in the air, mossAirRock)
+    const airRock = this.mossAirRock();
+    if (airRock) return airRock;
     // (SKILLS.reAim's honest aim, the child only: the log he stands on and his reaction, read by every wait's draw (WaitAim.fresh))
     {
       const on = p.grounded ? sim.platforms.find((q) => q.id === e.standingOnId) : undefined;
@@ -8153,6 +8156,37 @@ export class FirstTimerRun {
     const near = (d: 1 | -1) => Math.abs((d > 0 ? q.x + q.width : q.x) - tgt.x);
     const d = ends.reduce((a, b) => (near(b) < near(a) ? b : a));
     return d > 0 ? { right: true } : { left: true };
+  }
+
+  /**
+   * A ROCK COMING WHILE HE IS STILL IN THE AIR off the last one (rideMoss's rock skill, the second jump): low over the moss with the next
+   * rock lying in his way, the thumb off the glass a frame, then the second jump in the same window. (A long leaf off one rock set him
+   * down just short of the next, too late to jump it from the ground: 4-41 child Easy seed 12.) Asked first in intend: the air's own
+   * rules return before rideMoss is asked
+   */
+  private mossAirRock(): Pad | null {
+    const e = this.e as unknown as { mossPaths?: MossPath[]; easy?: boolean };
+    const p = this.sim.p;
+    if (!e.mossPaths?.length) return null;
+    // (a rock's jump, held a moment from its press, in the air too)
+    if (this.t < this.mossHoldTill && !p.grounded && !p.climbing && !p.hanging) return { jump: true };
+    if (!p.grounded && !p.climbing && !p.hanging && p.jumpsLeft > 0) {
+      const rocks = (this.e as unknown as { pieces?: Array<{ kind: string; rocksNow?: (t: number, easy: boolean) => Array<{ x: number; land: number; phase: string; hit: boolean }> }> }).pieces?.find((k) => k.kind === 'moss')?.rocksNow?.(this.sim.t, !!e.easy) ?? [];
+      for (const k of rocks) {
+        const tta = (k.x - p.x) / (p.vx || 1e-9);
+        if (k.hit || !['warn', 'fall', 'lie'].includes(k.phase) || k.land - p.y >= 90) continue;
+        // (the thumb off the glass first, a frame before: a press is a new touch, never one held on from the leaf)
+        if (tta > MOSS_ROCK_JUMP[1] && tta <= MOSS_ROCK_JUMP[1] + 0.06) { this.mossLeaf = false; return {}; }
+        if (tta >= MOSS_ROCK_JUMP[0] - 0.04 && tta <= MOSS_ROCK_JUMP[1]) { this.mossHoldTill = this.t + MOSS_ROCK_HOLD; this.mossLeaf = false; return { press: true, jump: true }; }
+      }
+    }
+    // (in the air low over a slope, off a rock's jump: the thumb off the glass, he comes down on the moss; no second jump, no leaf: over
+    //  a slope they only carry him past the next rock's window, in the air with nothing left: 4-41 child Easy seed 12)
+    if (!p.grounded && !p.climbing && !p.hanging && !this.mossLeaf && p.vy > 0) {
+      const under = (e.mossPaths ?? []).some((m) => p.x >= m.x0 && p.x <= m.x1 && mossAt(m, mossS(m, p.x)).y - p.y < 160);
+      if (under) return p.vx > 20 ? { right: true } : p.vx < -20 ? { left: true } : {};
+    }
+    return null;
   }
 
   /** a jump off the moss here comes down on a ledge with a pickup still on it (rideMoss: the high road at a lip) */
