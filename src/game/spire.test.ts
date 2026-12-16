@@ -1,17 +1,17 @@
 /**
- * THE TURNING SPIRE's numbers (spire.ts; ENG-49A's first proof, toy 4-96 direct/spireHarness.ts): the game stays flat and only the draw
+ * THE TURNING SPIRE's numbers (spire/spire.ts; ENG-49A's first proof, toy 4-96 direct/spireHarness.ts): the game stays flat and only the draw
  * is round, so the proof of "a true round tower" is that the flat strip REPEATS every turn and the round draw maps a copy one turn
  * round to the same place on the screen. In the real engine the view's middle is always him (walking turns the spire).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import '../headlessDom.ts';
-import { angleAt, circ, lipLimit, sideX, SLICE, sliceWidth, spireCamX, stripU, unroll, type SpireSpec } from './spire.ts';
-import { SPIRE_ROW, SPIRE_TOY, spireToyRings, spireToySpec } from '../direct/spireHarness.ts';
-import { buildThreadFixtureStage, threadFixtureLevel } from '../threadFixtureStage.ts';
-import { RealPlay, withFixtureConfig } from '../realPlay.ts';
-import { DIRECT_LEVELS } from '../direct/registry.ts';
-import { spireToyLayout } from '../direct/spireHarness.ts';
+import './headlessDom.ts';
+import { angleAt, circ, lipLimit, sideX, SLICE, sliceWidth, spireCamX, stripU, unroll, type SpireSpec } from './spire/spire.ts';
+import { SPIRE_ROW, SPIRE_TOY, spireToyRings, spireToySpec } from './direct/spireHarness.ts';
+import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { spireToyLayout } from './direct/spireHarness.ts';
 
 const S: SpireSpec = spireToySpec();
 const C = circ(S);

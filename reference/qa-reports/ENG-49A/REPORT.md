@@ -83,12 +83,12 @@ was large enough to read); every number in the table above is from runs with one
   These two are the lead's to bring at the release merge (the lead's GO ruling (d)).
 - `src/game/stageGenerator.ts:198` GeneratedStage.spire; `src/game/threadFixtureStage.ts:285-286` the toy row, :324 the stage
   carries its spire; `src/game/direct/spireHarness.ts` (new) toy 4-96: R 160, rings of 270, 12 turns, ring 0 all round, 5/4/3 ledges.
-- `src/game/spire/spire.test.ts` (new, 4 tests). Tools: `tools/perf/spireprof.mjs` (new), `tools/perf/spireturn.mjs` (new),
+- `src/game/spire.test.ts` (new, 4 tests). Tools: `tools/perf/spireprof.mjs` (new), `tools/perf/spireturn.mjs` (new),
   `tools/perf/frameprof.cjs` (opens a toy by its fixture word).
 
 ## Tests and checks (counts lines)
 - `npx tsc --noEmit -p .`: clean (b9a2098a0).
-- `npx tsx --test src/game/spire/spire.test.ts`: `# pass 4 # fail 0`. RED on the base: the same file on 5008aae64:
+- `npx tsx --test src/game/spire.test.ts`: `# pass 4 # fail 0`. RED on the base: the same file on 5008aae64:
   `Error [ERR_MODULE_NOT_FOUND]: Cannot find module .../src/game/spire/spire.ts`. PLANT: turn 3's copy shifted 10 px:
   `not ok 2 ... error: 'the ledge at 2210.6 (ring y 1200) has its copy one turn on'`; restored: pass 4.
 - `npx tsx tools/engine/generalitycheck.ts`: `103 engine files ..., 26 literals, 26 known PASS`.
