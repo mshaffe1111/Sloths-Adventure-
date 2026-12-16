@@ -1,1 +1,13 @@
 # ENG-44B castBots 4-4 seeds 1-40, every bot, both settings, on the scratch merge e44ee20f8 = t-direct-44 db6baaa8f + t-eng-44b b8a64c78e, Tue Dec 15 19:04:42 EST 2026
+castBots 4-4, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 39/40; under the floor 0; time median 179.8 s (min 171.7); hits 0 lives 14 (water 14); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 3)
+kid    easy   PASS 40/40; under the floor 0; time median 164.9 s (min 164.5); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 0; time median 179.8 s (min 171.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 166.2 s (min 166.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 40/40; under the floor 0; time median 185 s (min 175.9); hits 0 lives 9 (water 9); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 40/40; under the floor 0; time median 178.7 s (min 166.5); hits 0 lives 10 (water 10); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 40/40; under the floor 0; time median 173.7 s (min 145.3); hits 0 lives 4 (water 4); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 40/40; under the floor 0; time median 176.9 s (min 157.6); hits 0 lives 3 (water 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 40/40; under the floor 0; time median 154.7 s (min 145.8); hits 0 lives 3 (water 3); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+EXIT 0
