@@ -18,8 +18,9 @@ export const EDGE_ROW = {
   width: 3400, height: 2000, spawn: 160,
   top: 500, start: 400,
   foot: { x: 1500, y: 1000 }, end: 1900, floor: 1000,
-  /** the edge, the shrine just short of it, the sail down, and the white's top under it */
-  edge: 2600, exit: 2540, drop: 700, mist: 1300,
+  /** the edge, the shrine just short of it, the sail down, and the white's top under it (120 px over the sail's end: he sinks into it in
+   *  the ending's last 0.7 s, EDGE_EXIT.sink) */
+  edge: 2600, exit: 2540, drop: 700, mist: 1580,
 } as const;
 
 export const edgeToyRun = (): MossRun => {

@@ -3,7 +3,7 @@
  * in the stage. Dot says nothing. He steps off on purpose, and the leaf carries him down into the white to the river: a short played
  * ending", ruling 5: not a test, so the glide's own clock, GLIDE.maxTime, does not apply). The stage's shrine stands at the lip's edge
  * (GeneratedStage.edgeExit, laid by direct/lay.ts Beat.edgeExit); when he reaches it (the exit's own moment, StagePiece.exit) he walks the
- * last steps to the edge, steps off, the leaf opens over his head and he sails down EDGE_EXIT.drift seconds into the white (the stage's
+ * last steps to the edge, steps off, the leaf opens under him (the game's own glide, he rides it) and he sails down EDGE_EXIT.drift seconds into the white (the stage's
  * gorge mist or whatever lies under it), drifting on and swaying, the camera with him. The clear card waits for it (exitHolds); a tap ends
  * it (skip). The piece places him itself each step (carry): the engine's own movement, floors and falls leave him be while it does.
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
@@ -27,6 +27,10 @@ export const EDGE_EXIT = {
   sway: 10,
   swayHz: 0.7,
   open: 0.25,
+  /** the white he sails into (a mist band under the edge): its top lies within this many px over the sail's end, so he is in view all
+   *  the way down and sinks into it as the ending ends (direct/lay.ts checks it; with 4-43's white 300 px under the lip of a 700 px sail,
+   *  he was hidden behind it for the last two seconds, the screen empty: ENG-47A's stills, 12-15) */
+  sink: 200,
 } as const;
 
 /** his place in the ending at `e` seconds after it began from (x0, y0): walking, then sailing; `done` past its end */

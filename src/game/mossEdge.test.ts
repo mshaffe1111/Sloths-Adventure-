@@ -5,7 +5,8 @@
  *     out from the edge; the stage's clear waits for it, then comes; no life is lost on the way down (it is no fall: a fall reported in
  *     mid-sail takes no life and does not move him, the engine's heroCarried guard), Dot says nothing;
  *   - a tap during it ends it at once (the clear comes);
- *   - the builder's check (planted): an edge no floor ends at, and a ledge under the sail, do not lay;
+ *   - the builder's check (planted): an edge no floor ends at, a ledge under the sail, and a white that would hide him early (its top
+ *     more than EDGE_EXIT.sink over the sail's end), do not lay;
  *   - the carry hook moves nothing else (lead's condition 1, 9:11 PM ET): with no piece carrying him (1-1, which lays none, and this row
  *     before its shrine), a fall costs one life and sets him back at his flag exactly as the engine always did.
  */
@@ -84,13 +85,17 @@ for (const s of ['normal', 'easy'] as const) {
   });
 }
 
-test('the builder\'s check (planted): an edge no floor ends at, and a ledge under the sail, do not lay', () => {
+test('the builder\'s check (planted): an edge no floor ends at, a ledge under the sail, and a white that hides him early, do not lay', () => {
   const nofloor = edgeToyLayout('normal');
   nofloor.beats[2].edgeExit = { x: T.edge - 200, floor: T.floor, dir: 1, drop: T.drop };
   assert.throws(() => lay('normal', nofloor), /no floor at .* ends there/);
   const ledge = edgeToyLayout('normal');
   ledge.beats[2].floors = [...ledge.beats[2].floors!, { x0: T.edge + 100, x1: T.edge + 300, y: T.floor + 300, style: 'moss_stone', thin: 24 }];
   assert.throws(() => lay('normal', ledge), /sail down meets platform/);
+  // (the white 300 px under the lip of a 700 px sail: he would be hidden behind it for the ending's last two seconds)
+  const early = edgeToyLayout('normal');
+  early.beats[2].mist = { x0: T.edge, x1: T.width, top: T.floor + 300 };
+  assert.throws(() => lay('normal', early), /the last lip's white \(top 1300\) must lie 200 px or less over the sail's end/);
 });
 
 /** a fall with no piece carrying him: one life, then (after the life-lost beat) one set-back, at his flag: the engine's own loseLife and

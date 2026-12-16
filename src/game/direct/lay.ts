@@ -58,6 +58,7 @@ import type { PatienceSpot } from '../patience.ts';
 import type { Pool, Waterfall } from '../waterfalls.ts';
 import type { Capuchin } from '../capuchin.ts';
 import { mossFaults, mossPath, mossY, type MossRun } from '../mossSlide.ts';
+import { EDGE_EXIT } from '../pieces/edgeExitPiece.ts';
 import { slideRockFaults, type SlideRock } from '../slideRocks.ts';
 import { PHYS } from '../physics.ts';
 const PHYS_RUN = PHYS.maxRun;
@@ -285,7 +286,7 @@ export interface Beat {
   slideRocks?: Array<{ x: number; drop?: number }>;
   /** THE LAST LIP (pieces/edgeExitPiece.ts, ENG-47A piece 6): the shrine at a sheer edge: x the edge, `floor` the floor ending there,
    *  `dir` the way off it, `drop` how far he sails down into the white. Checked: a floor ending at the edge that way, the drop inside the
-   *  world, nothing under the sail */
+   *  world, nothing under the sail, and a white (mist) under it lying within EDGE_EXIT.sink over the sail's end */
   edgeExit?: import('../pieces/edgeExitPiece.ts').EdgeExit;
   /** A GUST LANE and its CHIMES (World 4's wind, zones.ts 'wind', windPush; the chimes w4Kit.ts chimeLean, w4Play.ts; ENG-42A P4): wind
    *  blowing `dir` across x0..x1 over the floor at `floor`, on its own cycle (`period` s, `warn` s of the chimes swinging and ringing first,
@@ -758,6 +759,12 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     const lo = Math.min(e.x, e.x + e.dir * 400), hi = Math.max(e.x, e.x + e.dir * 400);
     const under = platforms.find((p) => p.y > e.floor + 1 && p.y < e.floor + e.drop && p.x < hi && p.x + p.width > lo);
     if (under) throw new Error(`direct level ${config.id}: the last lip's sail down meets platform ${under.id} (x ${Math.round(under.x)}, y ${under.y})`);
+    // (the white he sails into, if a mist lies under the sail: he sinks into it as the ending ends, never hidden behind it early, EDGE_EXIT.sink)
+    const end = e.floor + e.drop;
+    for (const m of gorge.mists) {
+      if (!(m.x0 < hi && m.x1 > lo)) continue;
+      if (m.top < end - EDGE_EXIT.sink || m.top > end) throw new Error(`direct level ${config.id}: the last lip's white (top ${m.top}) must lie ${EDGE_EXIT.sink} px or less over the sail's end (${end}), not under it: he sinks into it as the ending ends`);
+    }
   }
   {
     const badRocks = slideRockFaults(slideRocks, mossPaths, setting === 'easy', PHYS_RUN);
