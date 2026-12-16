@@ -225,3 +225,12 @@ Decided by the lead (5:55 PM ET): ENG-46A's pieces need A the wake, B the lane, 
 |---|---|---|---|---|
 | ~6:03-6:37 PM | sandbox 6b21c7aeb9ed41260c18c84b (h200, ostris/aitoolkit, --forward-hf-token, limit 30 min): spec-46a 25 takes (451 s), spec-46b 15 re-takes (238 s); cut in the sandbox (cut46.py), brought back by cat; terminate called ~6:20 PM, returned 6:37 PM; status CANCELED (CHECKED) | the lead | ~$2.50 (ESTIMATED as ~30 min at ~$5/hour; not read from the bill) | reference/art/hf46/cut/ (README there): A wake tile + crown, B lane tile, C tall fall, E four dive frames. D (the veil) failed twice: not kept, composed from falls.webp instead |
 Balance after: ~$13.67 (ESTIMATED; ~$10 stays in reserve). Logged by the lead.
+
+## 2026-12-15 night (4-7, 4-8 and 4-9's paintings: the LEAD; Matt 5:59 PM "You start Hugging Face whenever you need to start Hugging Face")
+Decided by the lead (9:30 PM ET): ENG-47A's moss slide (crust, top, dip, lip; Pokey's slide poses), ENG-48A's collared capuchin poses,
+horn, collar and gate panel, and ENG-49A's spire (the rock ring, the door mouths, her ledge, the crown, a ledge lip; its proof passed
+at R 160, rings of 270) wait only on their art. ONE run: spec reference/art/hf789/spec-789a.json (22 items, 66 takes: 39 Qwen-Image +
+style LoRA, 27 Qwen-Image-Edit-2511 edits, Pokey's with the Pokey LoRA). Balance before: ~$13.67 (ESTIMATED); cap ~$3.7 (reserve ~$10).
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 9:33 PM- | sandbox 6b21f865b9ed41260c18f4f2 (h200, ostris/aitoolkit, --forward-hf-token, limit 50 min): spec-789a, 66 takes (running) | the lead | (running) | (running) |

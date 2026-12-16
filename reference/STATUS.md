@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -48,16 +48,14 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 1. 3-9 (0.10.11): LIVE (above).
 2. 4-1 (0.10.12): MERGED by Matt (PR #89, 1:50 PM, main a8cc5b746). APK v0.10.12-57 on Releases (CHECKED, run 49619867823 success).
    Site: Publish run 49619867974 QUEUED at 1:59 PM (0.10.11's took ~1 h 30 from merge to gh-pages): check gh-pages, then archive REL-41.
-3. 4-2 (First Glide, 0.10.13): READY FOR "push". REL-42 DONE: freeze 3 c696fb361 GREEN, CI 49666795489 31/31 success (REPORTED;
-   REL-42 CHECKED via the runs API); branch release-0.10.13 tip 27f2c9940 (report-only after the freeze). The lead: timecheck PASS
-   (75 commits, 50 stamps, CHECKED); test link built on c696fb361, smoke OK, PLAYED by the lead (pagebot, adult Normal upright: SHRINE
-   145 s, 0 lost/hits/rescues/errors, gust + warm cards shown; CHECKED, frames looked at); PUBLISHED in place (EnK5, version
-   1797378646-f906; build.py --published run). Matt 6:59 PM: "Go ahead and give me the link to merge it." -> PR #90 release-0.10.13 -> main OPENED (not a draft, head
-   27f2c9940, mergeable clean; CHECKED). Matt merges; then the lead checks the deploy, gh-pages and the APK on Releases.
+3. 4-2 (First Glide, 0.10.13): MERGED by Matt (PR #90, 9:33 PM, main 8939dee94; CHECKED). Publish run 49702613585 and APK run
+   49702613521 started 9:33 PM (in progress at 9:34, CHECKED). Next: both success, gh-pages, the APK on Releases, the APK link to Matt;
+   then archive REL-42. The next release merge adds `thing: 'chimes'` to 4-2's row (level42.ts:355).
 4. 4-3: ALL EIGHT paintings in (6aeafabc4 six; 3e4dc3321 bud-open + great-open, cut at the closed scale for a cross-fade); ENG-43A
    wiring all eight (hard stop 4:15 PM). Then DIRECT-43 builds 4-3 (ENG-CAM39 job 24 (1) proves 4-3's real reach on 16 rolls first).
 5. 4-4: pieces ACCEPTED (ENG-44A 3d07379e7, paintings wired); DIRECT-44 building the level from 5:15 PM (release tomorrow).
-6. HF: 4-6's run (h200 6b21c7ae, ~6:03-6:37 PM, ~$2.50 ESTIMATED), terminated, status CANCELED (CHECKED). Balance ~$13.67 ESTIMATED.
+6. HF: tonight's ONE run for 4-7, 4-8, 4-9: sandbox 6b21f865b9ed41260c18f4f2 (h200, limit 50 min) from 9:33 PM, spec-789a 66 takes
+   (e1b5941fe). Balance before ~$13.67 ESTIMATED; cap ~$3.7 (reserve ~$10). 4-6's run before it: terminated, CANCELED (CHECKED).
 
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
@@ -127,13 +125,13 @@ Briefs: reference/handoffs/briefs-1215/.
   The lead LOOKED at all 18 stills (9:22 PM): gate, two on a ledge, horn rock/hide/amber edge, notches, words ACCEPTED; ONE FIX: the eating
   keeper (4-60) and the fumbling lookout (4-64) cut at the screen edge upright -> framed whole by the camera's look hook, plant, retake.
   Then the checks ONCE on that head. Base B da6d54f1d; accept --base da6d54f1d.
-- ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (engine, xhigh): 4-9's turning spire. PLAN ACCEPTED (c71df9da3, PLAN.md; base 5008aae64, no
-  merge; accept --base 5008aae64). RULED: the game stays flat, only the draw is round (projection; rings written once, laid side by side;
-  twin ids for moving parts); the vine band = the base's shimmy rope; the render hook + updateCamera branch on its branch, merged at
-  release; the door is taught (a story box before the first door); look-up = the idle 'look-around' clip for now. GO 8:07 PM on the FIRST
-  PROOF only (toy 4-96, 4x throttle both shapes: update+render p95 <= 12 ms, mean >= 29.5 fps, q0 throughout, p95 <= 1.25x 4-1,
-  drawcheck limits; the lead judges two stills: a round tower turning). 2 h (~10:15 PM), hard stop ~11:15 PM; it reports, then waits.
-  ART after the proof fixes R and ring height: the spire strip (2x, one seamless wrap), door mouths 160x250, her ledge, the crown.
+- ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (engine, xhigh): 4-9's turning spire. PROOF in (REPORT 01ca43d47/4193c3747): built, not faked;
+  one turn round = the same picture (99.3%/99.9%); spire p95 <= 1.10x 4-1 at like-for-like points; drawcheck 353/400 upright (REPORTED with
+  logs). Its absolute 4x line failed for the shipped 4-1 too (headless software raster). The lead LOOKED at both stills and both turn
+  strips: a round tower turning, both shapes. RULED (9:32 PM): GO the round spire; the container bar is relative (<= 1.25x 4-1, drawcheck,
+  no gap > 60 ms in frameprof's first 5.6 s), the absolute numbers on a phone at release; R 160, rings 270, sideways at the engine's
+  zoom. GO pieces 2-8 (doors, look-up = idle 'look-around', her door, glide ledge, ring moves, bots), each with its round draw; draw-call
+  room named at each checkpoint. Art sizes asked; the lead paints tonight. Budget 4 h, hard stop 5 h. Accept --base 5008aae64.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Code head e66c5b396 (REPORTED: mistLook RED 2/7 on 5008aae64,
   7/7 head; 10 plants bite; touched 47 files 276/0; lock 102/102; drawcheck 4-3 PASS on a scratch merge; he is in view every frame, upright
   the view widens to the 1.65 cap, sideways him + 3 ledges, no frame moves > 40 px; mist 61 puffs, drawImage 160/400). The lead's accept.ts
@@ -486,3 +484,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:24 PM: ENG-MIST in: accept FAIL on log form; LOOKED (near edge straight, sent back); job 2 = the mist room's render cost.
 - 9:27 PM: ENG-46A's four items LOOKED and accepted; the bottom puff rows on 4-94 open (cause being proved); touched + lock started.
 - 9:28 PM: ENG-47A piece 7 + carry test accepted; half-pipe = a proof test, no new piece.
+- 9:35 PM: Matt MERGED PR #90 (4-2) at 9:33 PM; deploy + APK runs started. ENG-49A proof LOOKED, GO pieces 2-8. HF run spec-789a started (sandbox 6b21f865). ENG-CHIME stopped by a priority message for the storm card (third ask).
