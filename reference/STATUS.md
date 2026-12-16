@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -89,10 +89,12 @@ Briefs: reference/handoffs/briefs-1215/.
   causes (the two other rescues traced), final stills; re-run 1-40 once ENG-44B is accepted. Medians 154-185 s accepted. Hard stop 9:15 PM.
 - ENG-43A session_01FhBbYKvXce9hXbDGWSrXVf: DONE and ARCHIVED ($139.71). FINDS ACCEPTED 7a063ebb3; BOTS ACCEPTED cc97df517 (the lead's
   accept.ts PASS: 157 files 1343/0, lock 101/102 with only 4-3's proto.w4 spot ids, accepted as intended; CHECKED). DIRECT-43 merges it.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 3e707de96: the molting line out, its row named in a comment.
-  RULED: wayside #9 by property; #6 (the tail plant) red on the branch only until ENG-43A BOTS lands, then the line goes back as
-  dotOn('patience:r7b:done', ...), green before REPORT. Merge FINDS 7a063ebb3 now (told), BOTS when accepted, t-eng-must when accepted;
-  then the lines trace once. Hard stop 9:15 PM.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 head 7da6b96db: BOTS cc97df517 merged (CHECKED), molting line back.
+  Final lines trace (REPORTED): adult N upright SHRINE 145.2 s, adult E sideways 126.1 s, 0 rescues/hits/errors; fern, mist, note and
+  the great bud's line on time; the MOLTING LINE LATE (laid ~x15,620, shown x18,672 N / x17,171 E, over the finale): RULED out again
+  (b), named; the crumble tip "Shaky branches drop" shows AFTER the crumble room (behind the note card): move the note's box earlier
+  if the story order allows (data only), else to the engine. castBots 1-40 on 7da6b96db ends ~8:35 PM; the card-only head needs a
+  lock vs 7da6b96db (layout unchanged) and one lines trace. Then shards, final stills, REPORT. Hard stop 9:15 PM.
 - ENG-SHELF session_01FhBbYMo9AyFn6MTrXU3wTj: ACCEPTED 57665a8a0 (the lead's accept.ts PASS, touched 23 files 134/134, lock 102/102;
   stills LOOKED at: mossy rock with drapes for the flat plank; CHECKED). ARCHIVED ($12.96). Carried: drawcheck's 7 inherited breaches
   (4-6 drawSettleGlow, 4-10 lair); vite outliving npx in tools/direct/shoot.mjs; other worlds' thin looks (lairs, World 5, World 10).
@@ -160,6 +162,9 @@ Briefs: reference/handoffs/briefs-1215/.
    page when 1-1's opening falls back from a jump 3 times (ENG-CAM39 12-13; patched in its scratch only); the bot's Dot shadow keys laid
    lines by id while the game keys them by words, so its 'said' list misleads (12-13); a card stays up ~3x its read time untapped and
    lessons wait behind it (3-9's bat card ~10 s).
+   A wayside aside waits 10-25 s behind cards and tips (wayside.ts GAP_MS 4 s + calm) and lands in another beat: 4-3's molting line,
+   laid on r7b's done ~x15,620, showed at x18,672 over the finale (DIRECT-43 12-15 trace); cut from 4-3 until the engine drops or
+   promotes a stale aside. An engine tip can come up after the thing it teaches when a card holds it (4-3's crumble tip).
    A must line (the locked exit's) waits behind an untapped wayside tap card (4-3: Dot's molting card at 'near' holds the great bud's
    line until tapped; DIRECT-43 12-15): the rule says a must line is never held back.
 5. Small/old: EVERY WORLD's soil fills do not tile top to bottom (ENG-CAM39 14b 12-14: groundPaint.ts:93 soilCells, 600-unit rows; the fills in src/assets/ground/w<N>.webp; row-join step ~6-13 vs ~1 inside a tile, W1-W5; faint at phone size): an art-file job (make each fill tile vertically), no code feather; the bots walk off 7-7 block 105's right lip 6+ times without a jump (child N 7, ENG-LIP 12-12); the bots' set-down and fall-back loops on
