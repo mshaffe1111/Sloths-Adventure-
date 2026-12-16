@@ -3,7 +3,7 @@
  * castBots' tier bots and first-timers (castRun) on the real engine, both settings,
  * the toy found by id while the run lasts (realPlay.ts withFixtureConfig). A story panel holds play; the bot waits it out. A run PASSES
  * when it reaches the shrine with no rescue (castRun's pass) AND no life lost (a slide toy's miss is a fall: a run that loses a life at a
- * lip did not make the move) AND no valley set-back (engine.ts mossSetBack, the lead's ruling (A): a clean ride never needs one; each
+ * lip did not make the move), no heart lost (a rock across a slope touched him: he did not jump it) AND no valley set-back (engine.ts mossSetBack, the lead's ruling (A): a clean ride never needs one; each
  * run's count is on its line and in the summary). One JSON line a run, then a summary per bot and setting, then the count.
  *   npx tsx tools/inspect/slideBots.ts [--seeds 1-12] [--toy 4-95] [--bots kid,adult,child,middle,expert]
  */
@@ -37,7 +37,7 @@ for (const [id, lay] of TOYS_47) {
       for (const seed of seeds) {
         setBacks = 0;
         const r = castRun(bot, setting, id, seed);
-        const ok = r.pass && r.lives === 0 && setBacks === 0;
+        const ok = r.pass && r.lives === 0 && r.hits === 0 && setBacks === 0;
         allBacks += setBacks;
         console.log(JSON.stringify({ toy: id, bot, setting, seed, end: r.end, time: Math.round(r.time), rescues: r.rescues, turnBacks: r.turnBacks, lives: r.lives, hits: r.hits, setBacks, stuck: r.stuck, verdict: ok ? 'PASS' : 'FAIL' }));
         lines++; if (ok) passes++;

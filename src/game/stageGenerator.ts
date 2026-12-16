@@ -143,6 +143,8 @@ export interface GeneratedStage {
   cascades?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** THE MOSS SLIDE's runs (mossSlide.ts; pieces/mossPiece.ts draws them; direct/lay.ts Beat.moss): wet moss he slides down */
   moss?: import('./mossSlide.ts').MossRun[];
+  /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
+  slideRocks?: import('./slideRocks.ts').SlideRock[];
   sprays?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts; direct/lay.ts Beat.shows): she flies to where he will land and back, once a visit */
   shows?: import('./pieces/showPiece.ts').ShowSpot[];

@@ -14,6 +14,7 @@
  * (engine.ts, the slide branch), the level check, the bots and the tests all step him with `mossStep`.
  */
 import { PHYS } from './physics.ts';
+import { RUN } from './cameraFollow.ts';
 
 /** one end of a run: 'ground' hands him to the floor that meets it at the same height; 'lip' throws him off into the air */
 export type MossEnd = 'ground' | 'lip';
@@ -368,8 +369,8 @@ export const MOSS_CAM = {
   /** how far ahead the view shows, in seconds of his speed (both settings: Easy is slower, so it shows less ground for the same time) */
   seen: 1.0,
   /** … and how far ahead the framed box reaches (s): past `seen`, because the view eases out behind a growing box (GIANT_FRAME.rateOut)
-   *  and he gathers speed as it does; framed at exactly `seen` it trailed it by 35 px down 4-95's first slope (mossCam.test.ts) */
-  aim: 1.25,
+   *  and he gathers speed as it does; where the box is wider than the widest readable view, his end of it is kept (the engine's rule) */
+  aim: 1.5,
   /** framed only at this share of his run (PHYS.maxRun) or faster */
   from: 0.9,
   /** with nothing under the point ahead: the box goes this far under him (px), so a drop reads as a drop */
@@ -388,6 +389,11 @@ export function mossCamBox(paths: readonly MossPath[], x: number, y: number, vx:
   const fy = groundAt(ax, y - 200);
   if (Number.isFinite(fy) && !(fy >= gy)) gy = fy;
   if (!Number.isFinite(gy)) gy = y + MOSS_CAM.drop;
-  // (his own box as the engine frames him, cameraFollow.ts focusHero: 30 either side, his head over his feet, a little under them)
-  return { x0: Math.min(x - 30, ax - 30), x1: Math.max(x + 30, ax + 30), y0: Math.min(y - 104, gy - 104), y1: Math.max(y + 12, gy + 12) };
+  // (his own box as the engine frames him, cameraFollow.ts focusHero: 30 either side, his head over his feet, a little under them; its
+  //  back edge moved on by the view's own trail at his speed (the eased camera follows its aim at RUN.follow a second, so at a steady
+  //  speed it sits |vx| / RUN.follow behind it: framed without this, he sat 150 px into an upright view, not 70, and the rock ahead came
+  //  into view 0.97 s before he reached it, mossRocks.test.ts)
+  const lag = Math.abs(vx) / RUN.follow;
+  const x0 = vx >= 0 ? x - 30 + lag : Math.min(x - 30, ax - 30), x1 = vx >= 0 ? Math.max(x + 30, ax + 30) : x + 30 - lag;
+  return { x0, x1, y0: Math.min(y - 104, gy - 104), y1: Math.max(y + 12, gy + 12) };
 }

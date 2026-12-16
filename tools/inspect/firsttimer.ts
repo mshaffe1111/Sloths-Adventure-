@@ -1610,6 +1610,10 @@ const LEAF_LOW = 200;
 const BACK_OUT = { deep: 200, reach: 500, ledge: 40, at: 8, give: 12 } as const;
 /** a drop under him this deep or more (px) is one a bot that knows the leaf keeps Jump held over (overDeep) */
 const LEAF_DEEP = 180;
+/** a rock across a slope is jumped when he is this many seconds from it at his speed (the window that clears it on both settings, 4-41: 0.15-0.35 s Normal, 0.2-0.35 Easy) */
+const MOSS_ROCK_JUMP = [0.22, 0.3] as const;
+/** … and Jump held that long (s): a full jump's rise */
+const MOSS_ROCK_HOLD = 0.3;
 /** riding a lift, a rise faster than this (px/s) is still rising: he keeps off a ledge still over him (liftHold) */
 const LIFT_STEADY = 30;
 export type DrawnThumb = { drift: number[]; slip: number[]; release: number[] };
@@ -8073,6 +8077,8 @@ export class FirstTimerRun {
   /** his leaf is open now (engine.ts glide: held Jump on a fall): he keeps it held to the ground (LEAF_HOLD) */
   /** pressed and held at a lip over a gap (rideMoss): kept held to the ground, the leaf open over the gap */
   private mossLeaf = false;
+  /** a rock's jump held until (game time, s): rideMoss */
+  private mossHoldTill = -1;
 
   /**
    * RIDING THE MOSS (ENG-47A piece 1's bot skill). On a slope he presses nothing (left and right do nothing there; the slope is his
@@ -8085,6 +8091,8 @@ export class FirstTimerRun {
   private rideMoss(fdir: -1 | 1): Pad | null {
     const e = this.e as unknown as { mossRide?: MossRide | null; mossPaths?: MossPath[]; easy?: boolean };
     const p = this.sim.p;
+    // (a rock's jump: the thumb kept on the glass a moment, a full jump: a tap's short hop does not clear a rock lying on the slope)
+    if (this.t < this.mossHoldTill && !p.grounded && !p.climbing && !p.hanging) return { jump: true };
     if (this.mossLeaf) {
       if (p.grounded || p.climbing || p.hanging) this.mossLeaf = false;
       else return { jump: true, ...(p.vx > 20 ? { right: true } : p.vx < -20 ? { left: true } : {}) };
@@ -8092,6 +8100,13 @@ export class FirstTimerRun {
     const r = e.mossRide, paths = e.mossPaths;
     if (!r || !paths) return null;
     this.jump = null;
+    // (a rock across the slope ahead, its shadow seen or the rock down: a tap as it comes within MOSS_ROCK_JUMP of him, ENG-47A piece 4)
+    const rocks = (this.e as unknown as { pieces?: Array<{ kind: string; rocksNow?: (t: number, easy: boolean) => Array<{ x: number; phase: string; hit: boolean }> }> }).pieces?.find((k) => k.kind === 'moss')?.rocksNow?.(this.sim.t, !!e.easy) ?? [];
+    for (const k of rocks) {
+      if (k.hit || !(k.phase === 'warn' || k.phase === 'fall' || k.phase === 'lie')) continue;
+      const tta = (k.x - p.x) / (p.vx || 1e-9);
+      if (tta >= MOSS_ROCK_JUMP[0] && tta <= MOSS_ROCK_JUMP[1]) { this.mossHoldTill = this.t + MOSS_ROCK_HOLD; return { press: true, jump: true }; }
+    }
     const here = mossAt(paths[r.run], r.s);
     // (the next step on a copy: does it throw him?)
     const next = mossStep(paths, { ...r }, { dir: 0, easy: !!e.easy }, DT);
