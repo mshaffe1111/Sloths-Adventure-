@@ -20,6 +20,12 @@ export const LEDGE_FACE = { top: 9, h: 46 } as const;
 const LEDGE_LEN = 800;
 /** how many shades of the ledge picture (lit at the front, dimmer to the edges) */
 const LEDGE_SHADES = 5;
+/** the camera looks down on the spire this much (radians): a ring's sides stand higher on the screen than its front, so the stone
+ *  courses and the ledges bow round it (the round read). At the front, where he stands, it moves nothing */
+export const SPIRE_TILT = 0.16;
+const TILT_SIN = Math.sin(SPIRE_TILT);
+/** how far up the screen a point at angle `a`, `r` px from the axis, is drawn by the tilt (world px; 0 at the front) */
+const rise = (r: number, a: number): number => r * (1 - Math.cos(a)) * TILT_SIN;
 
 /** a ledge as the drawing reads it (an engine platform is one) */
 export interface SpireLedge { x: number; y: number; width: number }
@@ -104,14 +110,6 @@ function bakeRing(c: number, ringH: number): HTMLCanvasElement {
       g.fill();
     });
   }
-  // wet streaks running down from the mist (top to bottom, so they meet the ring above and below)
-  for (let i = 0; i < c / 90; i++) {
-    const x = rnd() * c, w = 3 + rnd() * 9;
-    wrapX((dx) => {
-      g.fillStyle = 'rgba(14, 24, 28, 0.22)';
-      g.fillRect(x + dx, 0, w, ringH);
-    });
-  }
   return cv;
 }
 
@@ -120,9 +118,9 @@ function bakeShade(): HTMLCanvasElement {
   const n = 256, cv = canvas(n, 1), g = cv.getContext('2d')!;
   for (let i = 0; i < n; i++) {
     const u = ((i + 0.5) / n) * 2 - 1, a = Math.asin(u);
-    const lit = Math.max(0, Math.cos(a + 0.55));
-    const rim = Math.pow(Math.abs(u), 6);
-    const dark = Math.min(0.92, (1 - (0.3 + 0.7 * lit)) * 0.9 + rim * 0.35);
+    const lit = Math.max(0, Math.cos(a + 0.5));
+    const rim = Math.pow(Math.abs(u), 4);
+    const dark = Math.min(0.9, (1 - (0.22 + 0.78 * lit)) * 0.95 + rim * 0.4);
     g.fillStyle = `rgba(6, 10, 14, ${dark.toFixed(3)})`;
     g.fillRect(i, 0, 1, 1);
   }
@@ -201,10 +199,10 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
     if (a0 < -lim) a0 = -lim;
     if (a1 > lim) a1 = lim;
     const n = Math.max(1, Math.ceil((a1 - a0) / LEDGE_SLICE)), da = (a1 - a0) / n;
-    const y = Math.round((pl.y - v.camY) * k - 2);
     for (let j = 0; j < n; j++) {
       const c0 = a0 + j * da, c1 = c0 + da, mid = (c0 + c1) / 2;
       if (Math.abs(mid) > Math.PI / 2 !== back) continue;
+      const y = Math.round((pl.y - v.camY - rise(R, mid)) * k - 2);
       let x0 = Math.round((v.axis + R * Math.sin(c0)) * k), x1 = Math.round((v.axis + R * Math.sin(c1)) * k);
       if (x1 < x0) { const t = x0; x0 = x1; x1 = t; }
       if (x1 - x0 < 1) x1 = x0 + 1;
@@ -225,16 +223,22 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   const b = bake(s, v.vh), k = v.k;
   ctx.save();
   ctx.setTransform(1, 0, 0, 1, 0, 0);
+  // (every picture here is drawn near its own size: the cheap smoothing, PERFORMANCE-RULES §2.8)
+  ctx.imageSmoothingQuality = 'low';
   drawLedges(ctx, s, v, b, ledges, true);
-  const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh, s.foot);
+  const lift = s.r * TILT_SIN;
+  const yA = Math.max(v.camY, s.top), yB = Math.min(v.camY + v.vh + lift, s.foot);
   if (yB > yA) {
-    const Y0 = Math.round((yA - v.camY) * k), Y1 = Math.round((yB - v.camY) * k);
     const v0 = ((((yA - s.ringY) % s.ringH) + s.ringH) % s.ringH) * TS, vh = (yB - yA) * TS;
     const W = b.rock.width;
+    let Y0 = 0, Y1 = 0;
     for (let i = 0; i < ROCK_SLICES; i++) {
       const a0 = slices[i], a1 = slices[i + 1];
       const X0 = Math.round((v.axis + s.r * Math.sin(a0)) * k), X1 = Math.round((v.axis + s.r * Math.sin(a1)) * k);
       if (X1 <= X0) continue;
+      const up = rise(s.r, (a0 + a1) / 2);
+      Y0 = Math.round((yA - v.camY - up) * k);
+      Y1 = Math.round((yB - v.camY - up) * k);
       const u0 = stripU(s, v.centre + a0 * s.r) * TS, uw = (a1 - a0) * s.r * TS;
       if (u0 + uw <= W) ctx.drawImage(b.rock, u0, v0, uw, vh, X0, Y0, X1 - X0, Y1 - Y0);
       else {
@@ -245,7 +249,8 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
       }
     }
     const L = Math.round((v.axis - s.r) * k), Rr = Math.round((v.axis + s.r) * k);
-    ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, Y0, Rr - L, Y1 - Y0);
+    const S0 = Math.round((yA - v.camY - lift) * k), S1 = Math.round((yB - v.camY) * k);
+    ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, Rr - L, S1 - S0);
   }
   drawLedges(ctx, s, v, b, ledges, false);
   ctx.restore();
