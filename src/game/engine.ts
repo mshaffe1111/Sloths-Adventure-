@@ -149,7 +149,7 @@ import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
-import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { carryPieces, drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -948,6 +948,8 @@ export class GameEngine {
   private mossThrowVy = 0;
   /** thrown off the moss this frame: not caught back on it before the air has moved him (mossFrame, the floors) */
   private mossThrown = false;
+  /** a piece's played ending carries him (carryPieces): no life lost, no fall's set-back */
+  private heroCarried = false;
   /** stopped in a valley of the moss this long (s): at MOSS.stuck he is set back to the last flag (mossSetBack); Dot's line said yet */
   private mossStuck = 0;
   private mossSetBackSaid = false;
@@ -4184,6 +4186,8 @@ export class GameEngine {
       ft.y -= 35 * dt;
     }
 
+    // (a piece's played ending places him after the engine's own step: 4-7's last lip, pieces/edgeExitPiece.ts)
+    this.heroCarried = this.exitOn && this.pieces.length > 0 && carryPieces(this.pieces, this.pieceHost);
     // --- Camera Tracking ---
     this.bossFrame(dt);
     if (this.mc) {
@@ -6412,7 +6416,8 @@ export class GameEngine {
 
   private loseLife(reason: 'water' | 'pit' | 'hurt') {
     // (one beat at a time, and none once the run is over: under the Game Over card the engine keeps stepping, for Continue)
-    if (this.down || this.isGameOver) return;
+    // (nor while a piece's played ending carries him: its sail down past any floor is no fall, carryPieces)
+    if (this.down || this.isGameOver || this.heroCarried) return;
     recorder.event('lostLife', reason);
     this.lostTo = reason;
     if (this.bossGuideUp) this.clearGuide();
@@ -7004,6 +7009,7 @@ export class GameEngine {
   }
 
   private respawnAtCheckpoint(reason: 'water' | 'pit' | 'hurt', respawnTake = true, lifeNote = true) {
+    if (this.heroCarried) return;
     const p = this.player;
     // the rising rivers go back down: he comes back to water at its starting level
     this.floodAt.clear();

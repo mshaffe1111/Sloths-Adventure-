@@ -145,6 +145,8 @@ export interface GeneratedStage {
   moss?: import('./mossSlide.ts').MossRun[];
   /** ROCKS ACROSS A SLOPE (slideRocks.ts; the moss piece runs them; direct/lay.ts Beat.slideRocks): set off by him, over a moss run */
   slideRocks?: import('./slideRocks.ts').SlideRock[];
+  /** THE LAST LIP (pieces/edgeExitPiece.ts; direct/lay.ts Beat.edgeExit): the shrine at a sheer edge, and the played ending off it */
+  edgeExit?: import('./pieces/edgeExitPiece.ts').EdgeExit;
   sprays?: import('./pieces/fallsPiece.ts').FallsBox[];
   /** DOT SHOWS THE WAY OVER (pieces/showPiece.ts; direct/lay.ts Beat.shows): she flies to where he will land and back, once a visit */
   shows?: import('./pieces/showPiece.ts').ShowSpot[];

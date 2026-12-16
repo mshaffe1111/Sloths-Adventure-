@@ -42,6 +42,7 @@ import { MOSS_TOY, mossToyLayout } from './direct/mossHarness.ts';
 import { ROADS_TOY, roadsToyLayout } from './direct/roadsHarness.ts';
 import { ROCKS_TOY, rocksToyLayout } from './direct/rocksHarness.ts';
 import { MOSS_SPRAY_TOY, mossSprayToyLayout } from './direct/mossSprayHarness.ts';
+import { EDGE_TOY, edgeToyLayout } from './direct/edgeHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
 import { BUD_TOY, budToyLayout } from './direct/budHarness.ts';
@@ -308,6 +309,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   roads: { id: ROADS_TOY, layout: roadsToyLayout, from: '4-1', cfg: { asides: false } },
   rocks: { id: ROCKS_TOY, layout: rocksToyLayout, from: '4-1', cfg: { asides: false } },
   mossSpray: { id: MOSS_SPRAY_TOY, layout: mossSprayToyLayout, from: '4-1', cfg: { asides: false } },
+  edge: { id: EDGE_TOY, layout: edgeToyLayout, from: '4-1', cfg: { asides: false } },
 };
 const toyOf = (id: string) => Object.values(TOYS).find((t) => t.id === id);
 

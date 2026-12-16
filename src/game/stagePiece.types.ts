@@ -168,6 +168,11 @@ export interface StagePiece {
   skip?(): void;
   /** its exit moment is still playing: the clear card waits for it (each piece bounds its own; a tap ends it, `skip`) */
   exitHolds?(): boolean;
+  /**
+   * its exit moment PLACES him this step (a played ending: 4-7's last lip, pieces/edgeExitPiece.ts), after the engine's own step: true while
+   * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
+   */
+  carry?(host: PieceHost): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }
