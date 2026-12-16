@@ -799,25 +799,34 @@ export class W4Play {
       // a band over one stretch: solid between its soft ends; each end a ramp from nothing to the wash, a slab of rows at a time, as thick
       // as the wash at those rows, its outer edge wandering up the screen (never a ruled line). The ramps are baked once (no gradient a
       // frame) and end where the solid part starts, so nothing is drawn twice
-      const lo = Math.max(xa, ends.near[1]), hi = Math.min(xb, ends.far[1]);
+      // (every join, the ramps' inner ends against the solid part and one slab against the next, on a whole device pixel: a join at a
+      //  part pixel is drawn twice at part strength and showed as a hairline down the screen, the first stills)
+      const m = ctx.getTransform();
+      const ok = typeof m?.a === 'number' && typeof m.d === 'number' && m.a !== 0 && m.d !== 0;
+      const snapX = (x: number) => (ok ? (Math.round(m.a * x + m.e) - m.e) / m.a : x);
+      const snapY = (y: number) => (ok ? (Math.round(m.d * y + m.f) - m.f) / m.d : y);
+      const nIn = snapX(ends.near[1]), fIn = snapX(ends.far[1]);
+      const lo = Math.max(xa, nIn), hi = Math.min(xb, fIn);
       if (hi > lo) ctx.fillRect(lo, top, hi - lo, bottom - top);
       const SLAB = 16;
       const up = mistRamp(false), down = mistRamp(true);
-      for (let y = top; y < bottom; y += SLAB) {
-        const h = Math.min(SLAB, bottom - y), my = y + h / 2;
+      for (let y = snapY(top); y < bottom; ) {
+        const y1 = Math.min(bottom, snapY(y + SLAB)), h = y1 - y, my = y + h / 2;
+        if (h <= 0) break;
         const inside = Math.max(0, ...bands.map((b) => 1 - bandGap(b, my) / MIST_EDGE));
         const a = Math.min(1, MIST_THICK * at(my) + MIST_HAZE * inside);
-        if (a <= 0.01) continue;
+        if (a <= 0.01) { y = y1; continue; }
         ctx.globalAlpha = a;
         // (the wander: 0..wave px in from the ground's edge, two slow waves up the screen, drifting)
         // (its outer edge only: the inner end stays where the thick starts, so a hidden ledge there is always in it, and never past half
         //  the end's width, so the ramp is never a step)
         const wv = MIST_WAVE[0] * (0.5 + 0.5 * Math.sin(my / 90 + t * 0.35)) + MIST_WAVE[1] * (0.5 + 0.5 * Math.sin(my / 37 - t * 0.6));
         const w = Math.min(wv, 0.5 * Math.abs(ends.near[1] - ends.near[0])), wf = Math.min(wv, 0.5 * Math.abs(ends.far[0] - ends.far[1]));
-        const n0 = ends.near[0] + w, n1 = ends.near[1];
+        const n0 = ends.near[0] + w, n1 = nIn;
         if (n1 > xa && n0 < xb && n1 > n0) ctx.drawImage(up, n0, y, n1 - n0, h);
-        const f0 = ends.far[1], f1 = ends.far[0] - wf;
+        const f0 = fIn, f1 = ends.far[0] - wf;
         if (f1 > xa && f0 < xb && f1 > f0) ctx.drawImage(down, f0, y, f1 - f0, h);
+        y = y1;
       }
       ctx.globalAlpha = 1;
     }

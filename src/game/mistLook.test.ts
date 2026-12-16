@@ -119,6 +119,8 @@ export class SoftCanvas {
   translate(x: number, y: number) { const m = this.st.m; m[4] += m[0] * x + m[2] * y; m[5] += m[1] * x + m[3] * y; }
   scale(x: number, y: number) { const m = this.st.m; m[0] *= x; m[1] *= x; m[2] *= y; m[3] *= y; }
   setTransform(a: number, b: number, c: number, d: number, e: number, f: number) { this.st.m = [a, b, c, d, e, f]; }
+  /** the transform from local px to this canvas's pixels (as a canvas's own getTransform: device pixels) */
+  getTransform() { const m = this.st.m; return { a: m[0], b: m[1], c: m[2], d: m[3], e: m[4] - this.ox, f: m[5] - this.oy }; }
   createLinearGradient(...a: number[]) { return new Grad('lin', a); }
   createRadialGradient(...a: number[]) { return new Grad('rad', a); }
   beginPath() { this.path = []; }
@@ -129,7 +131,12 @@ export class SoftCanvas {
   /** the canvas's pixel box a local box covers under transform m (no rotation is used by the mist) */
   private box(m: M, x: number, y: number, w: number, h: number) {
     const ax = m[0] * x + m[4], ay = m[3] * y + m[5], bx = m[0] * (x + w) + m[4], by = m[3] * (y + h) + m[5];
-    return [Math.max(0, Math.floor(Math.min(ax, bx) - this.ox)), Math.max(0, Math.floor(Math.min(ay, by) - this.oy)), Math.min(this.w, Math.ceil(Math.max(ax, bx) - this.ox)), Math.min(this.h, Math.ceil(Math.max(ay, by) - this.oy))];
+    const fx0 = Math.min(ax, bx) - this.ox, fy0 = Math.min(ay, by) - this.oy, fx1 = Math.max(ax, bx) - this.ox, fy1 = Math.max(ay, by) - this.oy;
+    return [Math.max(0, Math.floor(fx0)), Math.max(0, Math.floor(fy0)), Math.min(this.w, Math.ceil(fx1)), Math.min(this.h, Math.ceil(fy1)), fx0, fy0, fx1, fy1];
+  }
+  /** how much of pixel (X, Y) a box's float edges cover (a canvas antialiases a box's edges so) */
+  private cover(X: number, Y: number, b: number[]) {
+    return Math.max(0, Math.min(X + 1, b[6]) - Math.max(X, b[4])) * Math.max(0, Math.min(Y + 1, b[7]) - Math.max(Y, b[5]));
   }
   private put(i: number, c: RGBA, a: number) {
     const k = i * 4, al = Math.max(0, Math.min(1, c[3] * a));
@@ -143,11 +150,12 @@ export class SoftCanvas {
   private colorAt(x: number, y: number): RGBA { const f = this.st.fill; return typeof f === 'string' ? parseColor(f) : f.at(x, y); }
   fillRect(x: number, y: number, w: number, h: number) {
     const m = this.st.m;
-    const [X0, Y0, X1, Y1] = this.box(m, x, y, w, h);
+    const b = this.box(m, x, y, w, h);
+    const [X0, Y0, X1, Y1] = b;
     const solid = typeof this.st.fill === 'string' ? parseColor(this.st.fill) : null;
     for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) {
       const [lx, ly] = this.local(m, X, Y);
-      this.put(Y * this.w + X, solid ?? this.colorAt(lx, ly), this.st.alpha);
+      this.put(Y * this.w + X, solid ?? this.colorAt(lx, ly), this.st.alpha * this.cover(X, Y, b));
     }
   }
   fill() {
@@ -165,7 +173,8 @@ export class SoftCanvas {
     if (!(img instanceof SoftCanvas)) { this.missed.push('drawImage(not a canvas)'); return; }
     const [sx, sy, sw, sh, dx, dy, dw, dh] = a.length >= 8 ? a : a.length >= 4 ? [0, 0, img.w, img.h, a[0], a[1], a[2], a[3]] : [0, 0, img.w, img.h, a[0], a[1], img.w, img.h];
     const m = this.st.m;
-    const [X0, Y0, X1, Y1] = this.box(m, dx, dy, dw, dh);
+    const b = this.box(m, dx, dy, dw, dh);
+    const [X0, Y0, X1, Y1] = b;
     for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) {
       const [lx, ly] = this.local(m, X, Y);
       // (bilinear, as a phone's smoothing draws it)
@@ -180,12 +189,16 @@ export class SoftCanvas {
         c[3] += al * wq;
       }
       if (c[3] <= 0) continue;
-      this.put(Y * this.w + X, [c[0] / c[3], c[1] / c[3], c[2] / c[3], c[3]], this.st.alpha);
+      this.put(Y * this.w + X, [c[0] / c[3], c[1] / c[3], c[2] / c[3], c[3]], this.st.alpha * this.cover(X, Y, b));
     }
   }
   /** a pixel's colour, at world (x, y) */
+  /** device px per world px, and the world's (wx0, wy0) at pixel (0,0) (drawRoom sets them) */
+  k = 1;
+  wx0 = 0;
+  wy0 = 0;
   rgb(x: number, y: number): RGBA {
-    const k = (Math.floor(y - this.oy) * this.w + Math.floor(x - this.ox)) * 4;
+    const k = (Math.floor((y - this.wy0) * this.k) * this.w + Math.floor((x - this.wx0) * this.k)) * 4;
     return [this.px[k], this.px[k + 1], this.px[k + 2], this.px[k + 3]];
   }
 }
@@ -236,11 +249,14 @@ function drawRoom(view: { x0: number; x1: number; y0: number; y1: number }, leve
   const i = st.proto.w4.patience.findIndex((q) => q.kind === 'mist');
   (w as unknown as { patience: PatienceState[] }).patience[i] = { ...(w as unknown as { patience: PatienceState[] }).patience[i], level };
   const c = new SoftCanvas();
-  c.width = Math.round(view.x1 - view.x0);
-  c.height = Math.round(view.y1 - view.y0);
-  c.ox = view.x0;
-  c.oy = view.y0;
+  c.width = Math.round((view.x1 - view.x0) * K);
+  c.height = Math.round((view.y1 - view.y0) * K);
+  c.k = K;
+  c.wx0 = view.x0;
+  c.wy0 = view.y0;
   const ctx = c.ctx;
+  // (world px to the phone's device px: the engine's own transform, at an upright 390-wide phone's scale)
+  ctx.setTransform(K, 0, 0, K, -view.x0 * K, -view.y0 * K);
   for (let x = Math.floor(view.x0 / 160) * 160; x < view.x1; x += 160) {
     ctx.fillStyle = Math.round(x / 160) % 2 ? '#3f6b5a' : '#a9c4b5';
     ctx.fillRect(x, view.y0, 160, view.y1 - view.y0);
@@ -262,11 +278,14 @@ function thickness(c: SoftCanvas, bare: SoftCanvas, x: number, y: number): numbe
 function bareRoom(view: { x0: number; x1: number; y0: number; y1: number }) {
   const st = lay();
   const c = new SoftCanvas();
-  c.width = Math.round(view.x1 - view.x0);
-  c.height = Math.round(view.y1 - view.y0);
-  c.ox = view.x0;
-  c.oy = view.y0;
+  c.width = Math.round((view.x1 - view.x0) * K);
+  c.height = Math.round((view.y1 - view.y0) * K);
+  c.k = K;
+  c.wx0 = view.x0;
+  c.wy0 = view.y0;
   const ctx = c.ctx;
+  // (world px to the phone's device px: the engine's own transform, at an upright 390-wide phone's scale)
+  ctx.setTransform(K, 0, 0, K, -view.x0 * K, -view.y0 * K);
   for (let x = Math.floor(view.x0 / 160) * 160; x < view.x1; x += 160) {
     ctx.fillStyle = Math.round(x / 160) % 2 ? '#3f6b5a' : '#a9c4b5';
     ctx.fillRect(x, view.y0, 160, view.y1 - view.y0);
@@ -276,6 +295,9 @@ function bareRoom(view: { x0: number; x1: number; y0: number; y1: number }) {
   return c;
 }
 
+/** device px per world px on an upright 390 x 844 phone at 2x (440 world px across: cameraFollow.ts PORTRAIT_VIEW_W): never a whole
+ *  number, so a join between two fills falls inside a pixel, as on the phone */
+const K = (390 / 440) * 2;
 // the upright view on the stand, as the engine places it (440 world px across, him a third in), and a little taller than the screen
 const VIEW = { x0: R.edge - 300, x1: R.edge + 1600, y0: U - 600, y1: U + 400 };
 
@@ -335,11 +357,12 @@ test("1d hidden: no straight mist edge: the band's near end is soft and uneven",
     // (half of the row's own thickness well inside the band: a ramp the same in every row is a ruled edge, however soft)
     const full = thickness(c, bare, R.hid[0][0] + 40, y);
     let prev = thickness(c, bare, R.edge - 40, y), half = NaN;
-    for (let x = R.edge - 39; x < R.edge + 200; x++) {
+    // (every device pixel across: a seam is one pixel wide)
+    for (let x = R.edge - 40 + 1 / K; x < R.edge + 200; x += 1 / K) {
       const k = thickness(c, bare, x, y);
       // (only where the backdrop does not change under it: a column's own edge is the backdrop's, not the mist's)
-      if (Math.floor(x / 160) === Math.floor((x - 1) / 160) && Math.abs(k - prev) > step) { step = Math.abs(k - prev); stepAt = `${x},${y}`; }
-      if (Number.isNaN(half) && k >= 0.5 * full) half = x;
+      if (Math.floor(x / 160) === Math.floor((x - 1 / K) / 160) && Math.abs(k - prev) > step) { step = Math.abs(k - prev); stepAt = `${x},${y}`; }
+      if (Number.isNaN(half) && k >= 0.5 * full) half = Math.round(x);
       prev = k;
     }
     if (!Number.isNaN(half)) halves.push(half);
