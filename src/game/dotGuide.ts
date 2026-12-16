@@ -928,14 +928,16 @@ export class GuideQueue {
       // (Tips: only a first-time hazard about to hit, the coach, a lesson's next step or a first move skips the long gap)
       // (and the first line about a new thing: the first appearance of a mechanic is always taught, so it may not be held back past it)
       // (nor a story line the stage's data lays: it is said at its place, once)
-      const tipsFirst = !!b.line.soon || !!b.line.mech || !!b.line.laid || b.line.source === 'coach' || (b.line.kind === 'teach' && !!b.line.move);
+      // (ENG-QUEUE: nor an aside under ruling 2's window: it is said at its moment or never, so the calm gaps that would only make it never
+      //  do not hold it. 4-3's molting aside, queued with nothing up, waited out Tips' 30 s gap after the crumble tip and was dropped)
+      const tipsFirst = !!b.line.soon || !!b.line.mech || !!b.line.laid || b.line.source === 'coach' || (b.line.kind === 'teach' && !!b.line.move) || lateWindowed(b.line);
       // (on Tips a harmless lesson, the flag's or the heart's, waits too: it is not a hazard about to hit)
       const exempt = this.gapMs >= TIPS_GAP_MS ? tipsFirst : tipsFirst || teach;
       const gap = exempt ? 0 : this.gapMs;
       if (now - this.startedAt < gap) return false;
       // (at most TIPS_BUSY lines start in any 30 s on Tips, HELP_BUSY on Help; only a first-time hazard about to hit may make one more)
       const busy = this.gapMs >= TIPS_GAP_MS ? TIPS_BUSY : HELP_BUSY;
-      if (!b.line.soon && !b.line.laid && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return false;
+      if (!b.line.soon && !b.line.laid && !lateWindowed(b.line) && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return false;
     }
     return true;
   }
