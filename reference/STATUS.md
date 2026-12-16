@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -121,7 +121,10 @@ Briefs: reference/handoffs/briefs-1215/.
   generality PASS; touched (478 files) and drawcheck running). It had NOT read the lead's 8:57 PM rulings (gate frame from 4-4's post +
   pulley; P5 words): pointed to them (9:19 PM). RULED: the rock aimed where he heads ACCEPTED if its shadow warns as long as World 4's
   other rocks and no lookout stretch lacks a veil; the amber screen edge + cull fix ACCEPTED; an eating monkey he must watch is whole on
-  screen (the camera's look hook). Next: still names for the lead's LOOK. Base B da6d54f1d; accept --base da6d54f1d.
+  screen (the camera's look hook). Rulings DONE at 0c8d71d90 (gate frame = 4-4's posts, rope beam, pulley; words; lookoutRow 5/0).
+  The lead LOOKED at all 18 stills (9:22 PM): gate, two on a ledge, horn rock/hide/amber edge, notches, words ACCEPTED; ONE FIX: the eating
+  keeper (4-60) and the fumbling lookout (4-64) cut at the screen edge upright -> framed whole by the camera's look hook, plant, retake.
+  Then the checks ONCE on that head. Base B da6d54f1d; accept --base da6d54f1d.
 - ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (engine, xhigh): 4-9's turning spire. PLAN ACCEPTED (c71df9da3, PLAN.md; base 5008aae64, no
   merge; accept --base 5008aae64). RULED: the game stays flat, only the draw is round (projection; rings written once, laid side by side;
   twin ids for moving parts); the vine band = the base's shimmy rope; the render hook + updateCamera branch on its branch, merged at
@@ -474,3 +477,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 9:14 PM: ENG-44C ACCEPTED (accept.ts PASS, CHECKED); ENG-44A archived ($97.68); DIRECT-44 merges b477acac6, then waits for the union.
 - 9:16 PM: ENG-45A's slit Dot LOOKED and accepted (0b5a3d8a2); the checks once. The door label under the menu leaf carried (engine).
 - 9:19 PM: ENG-48A P3-P6 built (56ffb8fe5); it missed the 8:57 PM rulings, pointed back; three rulings sent; stills next.
+- 9:22 PM: ENG-48A stills LOOKED (18): accepted but one framing fix (monkeys cut at the edge upright).
