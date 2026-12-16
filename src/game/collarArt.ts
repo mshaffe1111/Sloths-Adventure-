@@ -13,7 +13,7 @@ export interface CollarAnchor { x: number; y: number; w: number; rot: number }
 /** each pose's neck (read off w4-props.webp's frames, ENG-48A: the gridded contact sheet in its report) */
 export const COLLAR_AT: Partial<Record<W4Piece, CollarAnchor>> = {
   capPoint: { x: 0.47, y: 0.45, w: 0.3, rot: 0.05 },
-  capWorried: { x: 0.56, y: 0.51, w: 0.36, rot: 0 },
+  capWorried: { x: 0.56, y: 0.58, w: 0.34, rot: 0 },
   capScreech: { x: 0.42, y: 0.53, w: 0.32, rot: -0.1 },
   capWalk: { x: 0.33, y: 0.47, w: 0.2, rot: 1.1 },
   capEat: { x: 0.46, y: 0.56, w: 0.32, rot: 0.1 },

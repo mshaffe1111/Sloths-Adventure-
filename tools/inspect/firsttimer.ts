@@ -2302,7 +2302,7 @@ export class FirstTimerRun {
   /** the glinting fern he is searching (its index on the stage) and when his hesitation is over */
   private fernAim: { i: number; at: number } | null = null;
   /** KEEP_SKILL fruit: the gatekeeper (monkey index) and its tree he is working, when his next blow comes, when he gives it up */
-  private keeperAim: { i: number; tree: number; at: number; until: number } | null = null;
+  private keeperAim: { i: number; tree: number; at: number; until: number; placed?: boolean } | null = null;
   /** STILL_SKILL: the patience spot he is going to or standing on, and when he gives it up (it never filled); the spots he is done with */
   private stillAim: { i: number; until: number } | null = null;
   private stillDone = new Set<number>();
@@ -3817,7 +3817,10 @@ export class FirstTimerRun {
     const face: -1 | 1 = f.x >= stand ? 1 : -1;
     const off = (f.x - p.x) * face;
     const lands = Math.hypot(p.x + face * 40 - f.x, p.y - 40 - f.y) < 60;
-    if (!(outside(p.x) && off >= 10 && off <= 90 && lands)) return side(stand > p.x ? 1 : -1);
+    // (placed once well inside his reach, he stays placed while the blow still lands: the step that turns him to face it moves him a
+    // few px, and a hard edge sent him back and forth across it for ever, adult seed 7 and kid seed 8)
+    a.placed = outside(p.x) && lands && off <= 90 && (a.placed ? off >= -10 : off >= 10);
+    if (!a.placed) return side(stand > p.x ? 1 : -1);
     if (a.at === Infinity) a.at = t + this.who.hesitate;
     if (p.facing !== face) return side(face);
     // (his hesitation over, the blow comes on the first frame he faces it: a kid's thumb turned him back and forth inside his swap gap
