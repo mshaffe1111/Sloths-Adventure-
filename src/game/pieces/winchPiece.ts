@@ -39,6 +39,21 @@ export function winchSag(w: Winch, since: number): number {
   return Math.max(0, WINCH.sag * Math.min(fall, rise) + WINCH.shake * Math.sin(since * WINCH.hz * Math.PI * 2));
 }
 
+/** Dot by his head looking up at a horn (the cue reads sideways too, with the sound off): where she is for him now (WINCH.head over his feet,
+ *  behind him the way he faces). Shared by every piece a horn works (the winch-gate too, pieces/gatePiece.ts) */
+export const hornLookAt = (p: { x: number; y: number; facing: number }): { x: number; y: number; face: -1 | 1 } =>
+  ({ x: p.x - p.facing * 30, y: p.y - WINCH.head, face: (p.facing < 0 ? -1 : 1) });
+
+/** draw Dot looking up at a horn (her own 'gasp' frame, tilted up; a green dot until her pictures load) */
+export function drawHornLook(ctx: CanvasRenderingContext2D, d: { x: number; y: number; face: -1 | 1 }, t: number): void {
+  if (!drawDotFrame(ctx, poseFrame('gasp', t), d.x, d.y, WINCH.k, d.face, WINCH.tilt * d.face)) {
+    ctx.fillStyle = '#10b981';
+    ctx.beginPath();
+    ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
 class WinchPiece implements StagePiece {
   readonly kind = 'winch';
   readonly layers: readonly PieceLayer[] = ['front'];
@@ -71,18 +86,13 @@ class WinchPiece implements StagePiece {
         sound.playHorn();
       }
     });
-    this.look = look ? { x: p.x - p.facing * 30, y: p.y - WINCH.head, face: p.facing } : null;
+    this.look = look ? hornLookAt(p) : null;
   }
 
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
     const d = this.look;
     if (!d) return;
-    if (!drawDotFrame(ctx, poseFrame('gasp', host.t), d.x, d.y, WINCH.k, d.face, WINCH.tilt * d.face)) {
-      ctx.fillStyle = '#10b981';
-      ctx.beginPath();
-      ctx.arc(d.x, d.y, 11, 0, Math.PI * 2);
-      ctx.fill();
-    }
+    drawHornLook(ctx, d, host.t);
   }
 
   dotLight(_host: PieceHost, out: DotLight): void {

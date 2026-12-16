@@ -140,6 +140,8 @@ export interface GeneratedStage {
   winches?: import('./pieces/winchPiece.ts').Winch[];
   /** THE FLOOR NOTCHES I-V carved beside each stair (pieces/notchPiece.ts; laid from beat rows, direct/lay.ts Beat.notches) */
   notches?: import('./pieces/notchPiece.ts').Notch[];
+  /** WINCH-GATES on the horn clock (pieces/gatePiece.ts; laid from beat rows, direct/lay.ts Beat.winchGates): lifted after the horn */
+  winchGates?: import('./pieces/gatePiece.ts').Gate[];
   /** HUNG PLATFORMS under soldiers' lines (pieces/hungPiece.ts draws the hangers; laid from beat rows, direct/lay.ts Beat.hung) */
   hung?: Array<{ x0: number; x1: number; y: number; line: number }>;
   /** the STORM SKY with its far lightning behind the stage (direct/lay.ts DirectLayout.sky; pieces/linePiece.ts) */

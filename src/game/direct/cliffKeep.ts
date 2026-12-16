@@ -15,6 +15,7 @@ import type { Waterfall } from '../waterfalls.ts';
 import type { FruitTree } from '../w4Play.ts';
 import type { Zone } from '../zones.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
+import { GATE, type Gate } from '../pieces/gatePiece.ts';
 
 /** a capuchin row: its job, where it sits or paces (x, the floor's y), its beat or watch (x0..x1), and a lookout's stair (its climb's x) */
 export type MonkeyRow =
@@ -174,3 +175,34 @@ export function veilFaults(v: VeilRow, platforms: ReadonlyArray<{ x: number; y: 
 /** the veils, laid as World 4's falls (w4Play.ts: a veil is drawn as a curtain in front of him and hides him); ids from `firstId` */
 export const layVeils = (veils: readonly VeilRow[], firstId: number): Waterfall[] =>
   veils.map((v, i) => ({ id: firstId + i, x: v.x, width: v.width, top: v.top, bottom: v.floor, veil: true }));
+
+/** a WINCH-GATE row: across the floor at `x` (its middle) on `floor`, on the horn clock: every `period` s the horn warns `warn` s, then it is
+ *  up for `open` s (the lay doubles warn and open on Easy), placed in the cycle by `offset` */
+export interface GateRow { x: number; floor: number; period: number; warn: number; open: number; offset?: number }
+/** a gate's open spell must take him under it at KEEP.walk with this spare (s), after it has risen; a quiet spell shut at least `shut` s */
+export const GATE_FIT = { spare: 0.8, shut: 1 } as const;
+
+/** a winch-gate's faults on its setting (none: it may be laid), in words */
+export function gateFaults(r: GateRow, platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number }>, easy: boolean): string[] {
+  const out: string[] = [];
+  const at = `winch-gate at x ${r.x}`;
+  const warn = r.warn * (easy ? 2 : 1), open = r.open * (easy ? 2 : 1);
+  for (const x of [r.x - GATE.w / 2 - 40, r.x, r.x + GATE.w / 2 + 40]) if (!onFloor(platforms, x, r.floor)) out.push(`${at}: no floor at x ${x} (y ${r.floor}) on its way through`);
+  if (!(warn >= 1)) out.push(`${at}: its horn warns ${warn} s, under 1 s`);
+  const need = (GATE.w + 80) / KEEP.walk + GATE.move + GATE_FIT.spare;
+  if (!(open >= need)) out.push(`${at}: open ${open} s, under the ${need.toFixed(1)} s it takes to rise and walk under it`);
+  if (!(r.period - warn - open - GATE.move >= GATE_FIT.shut)) out.push(`${at}: no shut spell between its openings (period ${r.period}, warn ${warn}, open ${open}${easy ? ', Easy' : ''})`);
+  const top = r.floor - GATE.h - GATE.lift;
+  const roof = platforms.find((p) => p.x < r.x + GATE.w / 2 && p.x + p.width > r.x - GATE.w / 2 && p.y + p.height > top - 4 && p.y < r.floor - GATE.h);
+  if (roof) out.push(`${at}: a ledge at x ${roof.x}, y ${roof.y} is in the way of the gate rising`);
+  return out;
+}
+
+/** a gate row laid: its platform (a solid the engine collides with; drawn by the gate piece) and the piece's record */
+export function layGate(r: GateRow, id: number, easy: boolean): { platform: { id: number; x: number; y: number; width: number; height: number; type: 'solid'; art: 'hidden' }; gate: Gate } {
+  const k = easy ? 2 : 1;
+  return {
+    platform: { id, x: r.x - GATE.w / 2, y: r.floor - GATE.h, width: GATE.w, height: GATE.h, type: 'solid', art: 'hidden' },
+    gate: { platform: id, x: r.x, floor: r.floor, clock: { period: r.period, warn: r.warn * k, jerk: r.open * k, offset: r.offset ?? 0 } },
+  };
+}
