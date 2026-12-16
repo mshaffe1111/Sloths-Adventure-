@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 9:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -62,12 +62,12 @@ REL-41 opened, the lane cap breach): `reference/archive/status/2026-12-14.md`.
 ## Lanes (the lead sets the count, Matt 12-15 11:37 AM; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/.
 - REL-42 session_01FhBbYPDPhuzMVtqirXprpP (release, xhigh): DONE (REPORT reference/qa-reports/REL-42/REPORT.md on release-0.10.13). Idle; archive after the merge.
-- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces. Code head 186336944 (the paintings preload with the stage by
-  inventory id; faded edges). Container restarted ~7:49 PM, nothing lost. The lead LOOKED at its stills both shapes (dive frames, eagle,
-  feather read well) and SENT BACK four: (1) Pokey see-through in about half the stills (cause asked); (2) the tall fall a pasted
-  rectangle (straight right and bottom edges sideways; fade into the plume and mist); (3) her lane a white board (flat top: put the
-  painted wake-crown on it; edges break like water); (4) the great spray's oval puffs repeat in bands. Checks stopped, run ONCE on the
-  final head after the lead's second look. Budget 8:55 PM for the retake, hard stop 10:55 PM.
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces. Code head aadbd3c3c (piece 6 steer; logs 0a8f535a5). It did NOT
+  read its queue a second time: at 9:10 PM it had run touched on aadbd3c3c (262 files 2163/0, REPORTED) and was in drawcheck, the four
+  look items not started (CHECKED: no push since 8:27 PM; its own events). The lead stopped it (priority message): (1) Pokey drawn whole
+  in her lane (the shoot's invincible blink); (2) the tall fall: no straight edge > ~40 px; (3) her lane: the painted wake-crown on top,
+  water edges; (4) the great spray: vary the puffs, no rows. Retake those stills both shapes -> the lead LOOKS -> touched, lock,
+  drawcheck ONCE on that head. Hard stop 10:55 PM.
 - ENG-CAM39 session_01FhBbYJkAFWPzip7kowdzCK: job 25 ACCEPTED (lead's accept.ts PASS b82a7ba44, 4 files 19/19, lock 102/102); ARCHIVED (715k
   context, $223 over three days). Job 26 (realReach pushes boulders only in its first loop; old 4-3 roll 186) carried, steps atop job25/REPORT.md.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): code head 715891d1c (logs 7e3974140): touched 4039/4047, the 4 = inherited
@@ -102,15 +102,13 @@ Briefs: reference/handoffs/briefs-1215/.
   upright). ART (the lead's run ~10:30 PM): crust strip 512x48, rock body 512x512 (moss_stone first), top 160x96, dip 256x80 x2, lip
   192x112, Pokey sliding x3 ~100x80 + flung 90x100 + surprised face; contract for the frames asked. RULED earlier: left/right do nothing on
   moss; a hurt = a heart + speed x0.6; Easy x0.85; half-pipe last and only in budget. Whole job 11 h / 13 h from 7:06 PM.
-- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ACCEPTED BY RULING 2d383f4c4 (the lead's accept.ts: FAIL only on `# fail 4`
-  = validate.test.ts 3019-3022, the same 4 on its base log; 369 files covered; lock 102/102; CHECKED). NOW: the UNION t-eng-chime-44
-  (3d07379e7 + 2d383f4c4; dotTips keeps 44A's `chimed` AND `thing`) for DIRECT-44; the lead accepts --base 3d07379e7.
-  THEN ENG-QUEUE (brief d69ef766e): PLAN ACCEPTED (base 3fc614ebf = 5e2e23ba5 + 2d383f4c4). Causes: lessons.ts:489 measures a platform's
-  MIDDLE; dotGuide.ts:458-470 a stock lesson waits a laid card's whole read (~27.5 s); DotGuide.tsx:1676 an aside may wait 60 s;
-  dotGuide.ts:813 a read card yields only past the 30 s gap (the 3x hold). RULED: near end; a first-time hazard lesson cuts in after
-  minShowMs; a laid line or aside starts within 8 s AND 600 px of its moment or is dropped unsaid; a read card gives way to any waiting
-  line after its reading time. 2 h 30 from the union, hard stop 3 h 30; accept --base 3fc614ebf. Then DIRECT-43 merges it and the
-  molting line goes back.
+- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ACCEPTED BY RULING 2d383f4c4 (CHECKED). The UNION t-eng-chime-44 at 8e7b9a891
+  (report 6b2c5d0e6: conflict-touched 771/771, lock 102/102 vs 3d07379e7). RULED (8:54 PM): ONE storm card on 4-4, "When the chimes ring, a
+  gust is coming. Hold tight!" (44A's windChimes zone words mapped to thing 'chimes'). It went on to ENG-QUEUE first (cfa990e4c RED,
+  40921cdea the rulings, 8afab60ee refinements; CHECKED on the branch) without the one-card commit; the lead put the one-card commit
+  FIRST (9:10 PM; 30 min; the queue clock paused). Then the lead accepts the union --base 3d07379e7 by ruling and DIRECT-44 merges it.
+  ENG-QUEUE (brief d69ef766e, base 3fc614ebf): plan ACCEPTED (near end; hazard cut-in after minShowMs; a laid line within 8 s AND
+  600 px or dropped; a read card gives way after its read time). Accept --base 3fc614ebf. Then DIRECT-43 merges it, the molting line back.
 - ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS: ACCEPTED 5e2e23ba5 (the lead's accept.ts PASS: 72 files 535/535, lock 102/102; CHECKED):
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
@@ -467,3 +465,4 @@ Briefs: reference/handoffs/briefs-1215/.
 - 8:54 PM ENG-CHIME union 8e7b9a891 (3d07379e7 + 2d383f4c4): dotTips keeps both chimed and thing; conflict-touched 88 files 771/0; lock 102/102; 4-4 storm play shows two near-same chime cards 5 s apart (REPORTED). RULED: one card, "When the chimes ring, a gust is coming. Hold tight!" (map the zone words to thing 'chimes'), one commit + re-checks, then the lead accepts --base 3d07379e7 by ruling; then ENG-QUEUE GO. ENG-47A: the valley set-back built; toys 4-40..4-44 kept (the lead sent and retracted two wrong toy-id corrections).
 - 8:58 PM LANE LOOK (branches opened): ENG-45A no push for 73 min, past its 8:45 PM budget: status asked (hard stop 9:20 PM). ENG-44C committed (b477acac6), touched running. ENG-QUEUE RED test pushed (cfa990e4c). ENG-MIST pushing (726de8615). ENG-48A P4/P6/P5/P3 built (9a9ca9422, lock 102/102 REPORTED); words "It's looking! Hide behind the falls!" / "Ouch! Hide before it blows its horn."; the gate frame reuses 4-4's post and pulley. ENG-46A no push since its final-head logs (fixes pending). PR #90 open, not merged (CHECKED). Re-armed trig_01YGJLNGo3Hp9N5gxEw8Ra1k.
 - 9:06 PM: ENG-45A missed its queue ((3),(4) not done); GO in the same session on (3)+(4), no new pose, checks once on the final head.
+- 9:10 PM: ENG-46A again ran checks on aadbd3c3c with the four look items undone: stopped by a priority message. ENG-CHIME told the one-card commit goes before the queue. DIRECT-45 brief written (ebd44010b), starts on ENG-45A's accepted head.
