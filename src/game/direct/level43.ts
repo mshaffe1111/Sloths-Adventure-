@@ -187,7 +187,9 @@ function layout(s: Setting): DirectLayout {
         hides: HIDDEN.map(([x0, x1, y]) => ({ x0, x1, y })),
         // (one bank over the whole room, ledges and vines in it, so it never gives a ledge away; the view drifts to the way's middle, so the
         //  whole way fits one upright screen while he stands: ENG-43A's mist row a20a39071)
-        area: { top: U - 220, bottom: U + CATCH, x0: X.edge4 - 200, x1: X.far4 + 150 }, view: { x: (X.edge4 + X.far4) / 2, y: U - 60 },
+        // (the band starts just past his stand, so the rock he stands on and the near cliff stay plain; it runs from the world's top to its
+        //  foot, so no straight band edge is on any screen: the lead's look at the stills, 12-15)
+        area: { top: 0, bottom: Y.height, x0: X.edge4 + 20, x1: X.far4 - 20 }, view: { x: (X.edge4 + X.far4) / 2, y: U - 60 },
       })],
       flags: flags.r4, hearts: hearts(flags.r4),
     },
@@ -230,7 +232,7 @@ function layout(s: Setting): DirectLayout {
       patience: [
         spot({
           id: 'r8m', kind: 'mist', x0: X.edge8 - STAND, x1: X.edge8, floor: U, fill: fill('bud'), hides: HIDDEN8.map(([x0, x1, y]) => ({ x0, x1, y })),
-          area: { top: U - 220, bottom: U + CATCH, x0: X.edge8 - 200, x1: X.land8[0] + 150 }, view: { x: (X.edge8 + X.land8[0]) / 2, y: U - 60 },
+          area: { top: 0, bottom: Y.height, x0: X.edge8 + 20, x1: X.land8[0] - 20 }, view: { x: (X.edge8 + X.land8[0]) / 2, y: U - 60 },
         }),
         spot({ id: 'r8f', kind: 'frond', x0: X.land8[1] - STAND, x1: X.land8[1], floor: U, fill: fill('frond'), span: X.far8 - X.land8[1] }),
         spot({ id: 'great', kind: 'bud', exit: true, x0: X.exit - 130, x1: X.exit - 20, floor: U, fill: fill('great'), say: LINES_43.shut }),

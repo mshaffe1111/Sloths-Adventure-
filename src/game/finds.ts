@@ -128,7 +128,7 @@ export const FINDS: FindDef[] = [
     id: 'w4_note', world: 4, kind: 'note', paper: 'journal',
     title: 'Not a door',
     hint: 'World 4, in plain sight. Look for a pink bell.',
-    pages: [{ text: "Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.\n\nGrandma said the Heartbloom only opens for people who aren't in a hurry. I always thought she was being poetic. I'm starting to think she was giving instructions.\n\nLove, M." }],
+    pages: [{ text: "Pokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M." }],
   },
   {
     id: 'w4_keepsake', world: 4, kind: 'keepsake', icon: 'ribbon-knot',
