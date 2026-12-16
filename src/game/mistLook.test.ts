@@ -326,12 +326,14 @@ test("1d hidden: no straight mist edge: the band's near end is soft and uneven",
   let step = 0, stepAt = '';
   const halves: number[] = [];
   for (let y = U - 500; y < U + 300; y += 10) {
+    // (half of the row's own thickness well inside the band: a ramp the same in every row is a ruled edge, however soft)
+    const full = thickness(c, bare, R.hid[0][0] + 40, y);
     let prev = thickness(c, bare, R.edge - 40, y), half = NaN;
     for (let x = R.edge - 39; x < R.edge + 200; x++) {
       const k = thickness(c, bare, x, y);
       // (only where the backdrop does not change under it: a column's own edge is the backdrop's, not the mist's)
       if (Math.floor(x / 160) === Math.floor((x - 1) / 160) && Math.abs(k - prev) > step) { step = Math.abs(k - prev); stepAt = `${x},${y}`; }
-      if (Number.isNaN(half) && k >= 0.5 * 0.85) half = x;
+      if (Number.isNaN(half) && k >= 0.5 * full) half = x;
       prev = k;
     }
     if (!Number.isNaN(half)) halves.push(half);

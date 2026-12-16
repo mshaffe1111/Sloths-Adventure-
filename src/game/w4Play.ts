@@ -182,7 +182,7 @@ const MIST_OVER = 40;
 const MIST_BODY = 120;
 /** the least width of a soft end (px), and how far its edge wanders across as it goes up the screen (px, two waves) */
 const MIST_MIN_END = 40;
-const MIST_WAVE = [6, 3] as const;
+const MIST_WAVE = [16, 8] as const;
 /** a band's look, worked out from the spot and what stands round it: its soft ends [outer, inner] each side, the rows it is thick over */
 type BankShape = { near: [number, number]; far: [number, number]; nearGround: boolean; farGround: boolean; rows: Array<{ top: number; bottom: number }>; ledges: Array<{ x0: number; x1: number; y: number }> };
 /** where the view looks while he stands on a mist spot (or waits under a knot, or by a tree fall): look */
@@ -794,10 +794,9 @@ export class W4Play {
     if (!ends) ctx.fillRect(xa, top, xb - xa, bottom - top);
     else {
       // a band over one stretch: solid between its soft ends; each end a ramp from nothing to the wash, a slab of rows at a time, as thick
-      // as the wash at those rows, its edge wandering a little up the screen (never a ruled line). The ramps are baked once (no gradient
-      // a frame); the solid part starts where the furthest-wandered ramp ends, so nothing is drawn twice
-      const wave = MIST_WAVE[0] + MIST_WAVE[1];
-      const lo = Math.max(xa, ends.near[1] + wave), hi = Math.min(xb, ends.far[1] - wave);
+      // as the wash at those rows, its outer edge wandering up the screen (never a ruled line). The ramps are baked once (no gradient a
+      // frame) and end where the solid part starts, so nothing is drawn twice
+      const lo = Math.max(xa, ends.near[1]), hi = Math.min(xb, ends.far[1]);
       if (hi > lo) ctx.fillRect(lo, top, hi - lo, bottom - top);
       const SLAB = 16;
       const up = mistRamp(false), down = mistRamp(true);
@@ -808,10 +807,13 @@ export class W4Play {
         if (a <= 0.01) continue;
         ctx.globalAlpha = a;
         // (the wander: 0..wave px in from the ground's edge, two slow waves up the screen, drifting)
-        const w = MIST_WAVE[0] * (0.5 + 0.5 * Math.sin(my / 90 + t * 0.35)) + MIST_WAVE[1] * (0.5 + 0.5 * Math.sin(my / 37 - t * 0.6));
-        const n0 = ends.near[0] + w, n1 = ends.near[1] + wave;
+        // (its outer edge only: the inner end stays where the thick starts, so a hidden ledge there is always in it, and never past half
+        //  the end's width, so the ramp is never a step)
+        const wv = MIST_WAVE[0] * (0.5 + 0.5 * Math.sin(my / 90 + t * 0.35)) + MIST_WAVE[1] * (0.5 + 0.5 * Math.sin(my / 37 - t * 0.6));
+        const w = Math.min(wv, 0.5 * Math.abs(ends.near[1] - ends.near[0])), wf = Math.min(wv, 0.5 * Math.abs(ends.far[0] - ends.far[1]));
+        const n0 = ends.near[0] + w, n1 = ends.near[1];
         if (n1 > xa && n0 < xb && n1 > n0) ctx.drawImage(up, n0, y, n1 - n0, h);
-        const f0 = ends.far[1] - wave, f1 = ends.far[0] - w;
+        const f0 = ends.far[1], f1 = ends.far[0] - wf;
         if (f1 > xa && f0 < xb && f1 > f0) ctx.drawImage(down, f0, y, f1 - f0, h);
       }
       ctx.globalAlpha = 1;
