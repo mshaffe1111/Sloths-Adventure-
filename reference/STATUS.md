@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 7:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -105,11 +105,13 @@ Briefs: reference/handoffs/briefs-1215/.
   still counts as first. Cause 2: the kit tip (info, 9 s wait) is dropped unseen by Tips' busy cap (dotGuide.ts:829) after being
   marked sent: timing-dependent. Plan: StageHint.thing (data), the kit tip names its thing and is a first-time teach; a named thing
   said once. Levels then add `thing: 'chimes'` (4-2's gust row, 4-4's row): handed to the level line after accept.
-- ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS (engine, high): (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story
-  card comes back once: code a048bf202, touched 538/538, lock 102/102 (REPORTED); 4-3's note card PROVEN on the real page (the great bud's
-  line sent in the box, cuts the note; stills h/). RULED (B): a read card gives way to a waiting line; stays 3x only alone (R-165.175 kept
-  for a lone card; any 3x test with a line waiting rewritten and named). The lines trace = origin/main reference/qa-reports/DIRECT-36/trace/.
-  Budget 8:30 PM, hard stop 9:00 PM; accept at the final head --base 5008aae64.
+- ENG-MUST session_01FhBbYKj4JTS6xVTc6PeisS: ACCEPTED 5e2e23ba5 (the lead's accept.ts PASS: 72 files 535/535, lock 102/102; CHECKED):
+  (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
+  (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
+  DIRECT-43 merges it now.
+- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): NEW 7:24 PM, 4-8 Her Cliff's pieces (collared lookout, gust guard, winch-gate on
+  the horn clock, horn lookout + falling horn, floor notches, bots), PLAN FIRST (briefs-1215/eng-48a.txt), base 5008aae64 (4-4's horn
+  clock is on 3d07379e7: the plan says if it needs a merge). Plan due in 45 min.
 - ENG-CARD session_01FhBbYMoxHgZBLhCgWXmiQS (engine, high): checkpoint (b) ACCEPTED as described (t-eng-card 676c0f9b2): one helper
   src/game/phonePointer.ts forces only pointer:coarse (4 hand overrides in tools/ replaced); phonePointer.test RED 3 on base, GREEN 5/5,
   2 plants red, a scan that fails on any new hand override; clipcheck's new 'real clear' step (its plant caught). (c) running: lock, touched,
