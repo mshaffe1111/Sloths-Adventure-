@@ -1,0 +1,37 @@
+ENG-QUEUE (ENG-CHIME's job 2): A LINE OR TIP NEVER LANDS IN ANOTHER BEAT. Engine line, Opus 5.5 high, the same session as ENG-CHIME.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`;
+every hash you send is pasted from git output. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+WHY: 4-3's final trace (DIRECT-43, 12-15, head 7da6b96db, adult Normal upright; logs on t-direct-43 under trace-final/):
+ - the note card came up at 74.5 s (x 10,951) and was still up at 100.7 s (x 14,647): about 26 s on screen;
+ - the crumble shelf starts at x 14,760; the engine's tip "Shaky branches drop. Don't stop on them!" showed at 103.8 s, x 15,122,
+   AFTER he was off the shelf: a tip about the branches after he passed them;
+ - Dot's molting line, laid on r7b's done (about x 15,620), showed at x 18,672 on Normal and x 17,171 on Easy, over the finale's mist
+   and frond, 10-25 s after its moment (wayside.ts GAP_MS 4 s + calm, behind the note card and the tip).
+The molting line is cut from 4-3 until this lands. ENG-MUST (5e2e23ba5) already made a card read in full give way to a waiting line;
+find why it did not here (the tip and the aside are other queues? the card's read time is 3x long? the card was not "read in full"?).
+The same family, carried: a card stays up ~3x its read time untapped and lessons wait behind it (3-9's bat card ~10 s).
+
+BASE: a merge of ENG-MUST 5e2e23ba5 and ENG-CHIME 2d383f4c4 (both on 5008aae64), your first commit, conflict-touched tests run on
+it. BRANCH: t-eng-queue (new; check it is free). Never force-push. [skip ci] on every push. Do not touch what running lanes own: nets
+(ENG-45A), dive/lifts (ENG-46A), the moss slide, rockfall.ts, cameraFollow.ts (ENG-47A), capuchin/winch/horn (ENG-48A), the spire and
+engine.ts's render hook (ENG-49A), linePlan and firsttimer's vine rules (ENG-44B/C). Level data is never touched: a level's rows are its
+director's.
+
+THE JOB (the bar, not the way; you find the way):
+ 1. A first-time hazard tip shows BEFORE the hazard: he has not reached its first piece when the tip is on screen. A read card gives
+    way to it.
+ 2. A laid line or wayside aside shows near its moment, or not at all: never in another beat. Name the rule (how late is too late,
+    in seconds and px) and what happens to a line past it (dropped, said, or shown first).
+ 3. A read card is on screen for its read time, then gives way to anything waiting; it does not hold the queue ~3x its read time.
+ 4. Nothing said today on 4-1, 4-2 and 4-3 goes missing that is shown on time today (the lines trace before vs after, by line).
+PROOF: RED on the base for each of 1-3 (real engine, not a stand-in queue); plants; then on a scratch merge with t-direct-43's head
+and the molting line put back in scratch (dotOn('patience:r7b:done', ...), DIRECT-43's words), the lines trace for 4-3 adult Normal
+upright + adult Easy sideways: the crumble tip before x 14,760, the molting line within your rule of x ~15,620, every other line on time.
+The same trace on 4-1 and 4-2 shows nothing lost. Lock 102/102.
+
+STEP 1, THE PLAN ONLY (no code): within 30 minutes, message the lead: the cause of each of the three with file:line, the rule you
+propose for 2 (numbers), the RED tests, plants, the files you will touch, the risks. The lead rules, then says GO.
+Budget after GO: 2 h 30, hard stop 3 h 30. Acceptance: tools/team/accept.ts t-eng-queue <head> --kind engine --lane ENG-QUEUE
+--base <the merge commit>; the touched log in accept form (`# touched <hash> base <base>`, `# file` lines, `# fail 0`) and a lock log,
+once, on the final head.
