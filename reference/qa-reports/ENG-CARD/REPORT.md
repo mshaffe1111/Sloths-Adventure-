@@ -1,5 +1,7 @@
 # ENG-CARD: the Stage Cleared card sideways (12-15)
 
+**STOPPED Tue 12/15 08:21 PM ET (the lead's word, accepted):** tip 97cdacf2e, code head 2a9832329. The lead's accept.ts: PASS (touched 61 files, 666 tests, 0 fail; lock 102/102 unchanged). Worktrees removed, no process of mine running.
+
 Branch `t-eng-card`, base `6f4d441e9` (release-0.10.13 freeze 2), code head `2a9832329` (676c0f9b2 plus the scan fix below). Every commit `[skip ci]`.
 
 ## The cause (CHECKED by me, reproduced both ways)
