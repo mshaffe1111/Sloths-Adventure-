@@ -115,6 +115,8 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
       else await sleep(16);
     }
     if (!hit) { console.log(m.name, 'NOT REACHED in 60 s'); bad++; continue; }
+    // (Dot's lesson card is the toy's own; the still shows the slide: her card is put away as a player may, "Skip tips")
+    await page.evaluate(() => window.__engine().clearGuide?.());
     const f = path.join(outDir, `${stage}-${setting}-${m.name}-${o.id}.jpg`);
     await page.screenshot({ path: f, type: 'jpeg', quality: 75 });
     console.log('shot', f, JSON.stringify(hit));
