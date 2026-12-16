@@ -13,7 +13,7 @@
  * Pure: no engine, no canvas.
  */
 import { GLIDE, glideBrake, glideLift } from './glide.ts';
-import { MOSS, mossAt, mossJump, mossLand, mossStep, type MossPath, type MossRide } from './mossSlide.ts';
+import { MOSS, mossAt, mossJump, mossLand, mossS, mossStep, type MossPath, type MossRide } from './mossSlide.ts';
 import { PHYS, STAND_SIDE } from './physics.ts';
 
 export const MOSS_REACH = {
@@ -146,4 +146,74 @@ export function mossOutcomes(paths: readonly MossPath[], floors: readonly ReachF
     }
   }
   return out;
+}
+
+/**
+ * TWO ROADS AT A LIP (ENG-47A piece 2): every inner lip of a run (MossRun.lips) is a fork, checked as the engine plays it on this
+ * setting, from the run's top (from rest, and walked in at his run's pace):
+ *   - the LOW road: riding on with nothing pressed, thrown at the lip or not, he comes down on the same run past the lip or on a floor,
+ *     never into a pit (no leaf, nothing held: the road a first-timer takes);
+ *   - the HIGH road: a jump pressed in the moments before the lip (Jump held, the leaf if he has it) comes down on ground at least
+ *     MOSS_ROADS.over higher than the low road under that point.
+ * The faults, one line each (direct/lay.ts refuses a stage that lays one).
+ */
+export const MOSS_ROADS = {
+  /** the high road comes down at least this much over the low road under it (px) */
+  over: 60,
+  /** the jumps tried: from this far before the lip (px along the run) up to it, every `step` px */
+  before: 140,
+  step: 10,
+} as const;
+
+export function lipFaults(paths: readonly MossPath[], floors: readonly ReachFloor[], o: MossReachOpts): string[] {
+  const out: string[] = [];
+  paths.forEach((m, i) => {
+    for (const j of m.run.lips ?? []) {
+      const P = m.run.pts, name = `moss run ${i} lip ${j} (x ${Math.round(P[j].x)})`;
+      const sLip = mossS(m, P[j].x);
+      for (const v0 of [0, PHYS.maxRun]) {
+        let r: MossRide = { run: i, s: 0.5, v: v0 * Math.cos(mossAt(m, 0.5).a) };
+        let low: 'pit' | 'on' | 'short' = 'short';
+        let past = false;
+        const jumps: Array<{ x: number; y: number; vx: number; vy: number; cut: number }> = [];
+        let nextJump = sLip - MOSS_ROADS.before;
+        for (let t = 0; t < MOSS_REACH.slide; t += DT) {
+          while (r.s >= nextJump && nextJump <= sLip) {
+            const here = mossAt(m, r.s), j2 = mossJump(paths, r, PHYS.jumpV);
+            jumps.push({ x: here.x, y: here.y, vx: j2.vx, vy: j2.vy, cut: -PHYS.cutV + Math.min(0, r.v * Math.sin(here.a)) });
+            nextJump += MOSS_ROADS.step;
+          }
+          const st = mossStep(paths, r, { dir: 0, easy: o.easy }, DT);
+          past ||= r.run !== i || r.s >= sLip;
+          if (st.kind === 'ground') { low = past ? 'on' : 'short'; break; }
+          if (st.kind === 'air') {
+            // (thrown, at the lip or at the run's end: flown with nothing held; back on the moss he rides on, the low road goes on)
+            const f = mossFlight(paths, floors, st.x, st.y, st.vx, st.vy, false, -PHYS.cutV + Math.min(0, st.vy), { ...o, leaf: false });
+            if (!f) { low = 'pit'; break; }
+            if ('floor' in f) { low = f.x >= P[j].x - 4 ? 'on' : 'short'; break; }
+            r = f.ride;
+            past ||= r.run !== i || r.s >= sLip - 8;
+            continue;
+          }
+          if (r.v === 0) { low = past ? 'on' : 'short'; break; }
+        }
+        const how = v0 ? 'walked in' : 'from rest';
+        if (low === 'pit') out.push(`${name}: the low road (nothing pressed, ${how}) throws him into a pit`);
+        else if (low === 'short') out.push(`${name}: a slide ${how} never gets past the lip on the low road`);
+        // (the high road: some jump before the lip comes down well over the low road)
+        const high = jumps.some((q) => {
+          const f = mossFlight(paths, floors, q.x, q.y, q.vx, q.vy, true, q.cut, o);
+          if (!f) return false;
+          const at = 'floor' in f ? { x: f.x, y: floors.find((g) => g.key === f.floor)!.y } : mossAt(paths[f.ride.run], f.ride.s);
+          // (the low road under the landing, leaving out the landing's own ground)
+          let under = Infinity;
+          for (const mm of paths) if (at.x >= mm.x0 && at.x <= mm.x1) { const sy = mossAt(mm, mossS(mm, at.x)).y; if (sy > at.y + 1 && sy < under) under = sy; }
+          for (const g of floors) if (at.x >= g.x && at.x <= g.x + g.width && g.y > at.y + 1 && g.y < under) under = g.y;
+          return Number.isFinite(under) && under - at.y >= MOSS_ROADS.over;
+        });
+        if (!high) out.push(`${name}: no jump at the lip (${how}) reaches a high road ${MOSS_ROADS.over} px over the low one`);
+      }
+    }
+  });
+  return [...new Set(out)];
 }

@@ -946,6 +946,8 @@ export class GameEngine {
   private mossCarry = false;
   /** … and the slide's own upward speed at the throw (<= 0): a tap's short hop is cut to this plus the hop, never under the throw */
   private mossThrowVy = 0;
+  /** thrown off the moss this frame: not caught back on it before the air has moved him (mossFrame, the floors) */
+  private mossThrown = false;
   /** seconds a pod's knock keeps every climb out of his hands (he falls to the catch bough; landing ends it) */
   private knocked = 0;
   /** what the vine field asks of the engine (fieldPlay.ts FieldHost): made once, it reads the engine live */
@@ -3270,10 +3272,11 @@ export class GameEngine {
       const floors = (p.hanging || this.mossRide ? [] : this.platforms).filter(onFloor);
       // (a shut fig gate's bough, met from over it: he lands on its drawn top, never through it; fieldPlay.ts footings)
       if (this.field && !p.hanging && !this.mossRide) for (const f of this.field.footings(p.x)) if (onFloor(f)) floors.push(f);
-      // (the moss: caught on a run from the air, or walked into a slope from its ground end; a floor over it wins: mossSlide.ts mossLand)
-      const mossNew = this.mossRide || p.hanging || p.climbing || p.isVineSwinging || !this.mossPaths.length ? null
+      // (the moss: caught on a run from the air, or walked into a slope from its ground end; a floor over it, or level with it, wins: at
+      // a ground end the run hands him to its floor, and the moss there caught him straight back, every frame, mossSlide.ts mossLand)
+      const mossNew = this.mossRide || this.mossThrown || p.hanging || p.climbing || p.isVineSwinging || !this.mossPaths.length ? null
         : mossLand(this.mossPaths, p.x - (p.vx + this.windV + this.bossShove + this.bossGust) * dt, playerPrevFeet, p.x, playerFeet, p.vx, p.vy, wasDown);
-      if (mossNew && !floors.some((f) => f.y < mossAt(this.mossPaths[mossNew.run], mossNew.s).y - 1)) {
+      if (mossNew && !floors.some((f) => f.y <= mossAt(this.mossPaths[mossNew.run], mossNew.s).y + 1)) {
         floors.length = 0;
         this.mossRide = mossNew;
       }
@@ -3335,6 +3338,7 @@ export class GameEngine {
 
       if (this.mossRide) this.mossHold(mossNew === this.mossRide ? playerFeet - playerPrevFeet : 0);
       else p.sliding = undefined;
+      this.mossThrown = false;
       if (p.grounded) { this.mossCarry = false; this.mossThrowVy = 0; }
 
       // calm water (swim.ts): in deep enough, he swims; it never costs a life
@@ -8540,6 +8544,7 @@ export class GameEngine {
       p.grounded = false;
       this.mossCarry = true;
       this.mossThrowVy = Math.min(0, o.vy);
+      this.mossThrown = true;
     } else p.vy = 0;
   }
 

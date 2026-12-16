@@ -69,7 +69,8 @@ import { POD, fallSeconds } from '../../src/game/podfall.ts';
 import { PATIENCE, spotY, type PatienceSpot, type PatienceState } from '../../src/game/patience.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
-import { MOSS, mossAt, mossStep, type MossPath, type MossRide } from '../../src/game/mossSlide.ts';
+import { MOSS, mossAt, mossJump, mossStep, type MossPath, type MossRide } from '../../src/game/mossSlide.ts';
+import { mossFlight } from '../../src/game/mossReach.ts';
 import { CRADLE, KIT, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
 import { MIN_TOUCH_JUMP_HOLD_MS } from '../../src/game/inputEngine.ts';
 import { handsAlong } from '../../src/game/pieces/vineSnakePiece.ts';
@@ -8077,7 +8078,9 @@ export class FirstTimerRun {
    * RIDING THE MOSS (ENG-47A piece 1's bot skill). On a slope he presses nothing (left and right do nothing there; the slope is his
    * speed). Stopped, or at walking pace, on level moss (a rest pool) he walks the way on. At a LIP (the step that throws him off the run)
    * with a drop under the throw deeper than LEAF_DEEP, a bot told of the leaf presses Jump there and keeps it held to the ground, as the
-   * lesson says ("flick up, then keep your thumb on the glass"); one not told rides off. Null off the moss and not in a lip's flight.
+   * lesson says ("flick up, then keep your thumb on the glass"); one not told rides off. At a lip where a jump comes down on a ledge with
+   * pickups still lying on it (the HIGH ROAD, ENG-47A piece 2: he sees the petals up there), he presses Jump at the lip and holds it.
+   * Null off the moss and not in a lip's flight.
    */
   private rideMoss(fdir: -1 | 1): Pad | null {
     const e = this.e as unknown as { mossRide?: MossRide | null; mossPaths?: MossPath[]; easy?: boolean };
@@ -8092,6 +8095,11 @@ export class FirstTimerRun {
     const here = mossAt(paths[r.run], r.s);
     // (the next step on a copy: does it throw him?)
     const next = mossStep(paths, { ...r }, { dir: 0, easy: !!e.easy }, DT);
+    if (next.kind === 'air' && this.highRoad(paths, r, !!e.easy)) {
+      this.mossLeaf = true;
+      this.lastPress = this.t;
+      return { press: true, jump: true };
+    }
     if (next.kind === 'air' && this.leafKnown()) {
       const lx = next.x + Math.sign(next.vx) * 60;
       let below = Infinity;
@@ -8104,6 +8112,16 @@ export class FirstTimerRun {
     }
     if (Math.abs(Math.sin(here.a)) < MOSS.flat && Math.abs(r.v) < PHYS.maxRun) return fdir > 0 ? { right: true } : { left: true };
     return {};
+  }
+
+  /** a jump off the moss here comes down on a ledge with a pickup still on it (rideMoss: the high road at a lip) */
+  private highRoad(paths: MossPath[], r: MossRide, easy: boolean): boolean {
+    const sim = this.sim, here = mossAt(paths[r.run], r.s), j = mossJump(paths, r, PHYS.jumpV);
+    const floors = sim.platforms.filter((q) => !q.broken && q.type !== 'bouncy').map((q) => ({ key: String(q.id), x: q.x, y: q.y, width: q.width }));
+    const f = mossFlight(paths, floors, here.x, here.y, j.vx, j.vy, true, -PHYS.cutV + Math.min(0, j.vy), { easy, leaf: this.leafKnown(), bodyW: sim.p.width, foot: sim.stage.config.levelHeight + 100, deep: Infinity });
+    if (!f || !('floor' in f)) return false;
+    const q = sim.platforms.find((p) => String(p.id) === f.floor)!;
+    return sim.collectibles.some((c) => !c.collected && c.type !== 'exit_totem' && c.x >= q.x && c.x <= q.x + q.width && q.y - c.y >= -10 && q.y - c.y <= 120);
   }
 
   private leafOpen(): boolean {

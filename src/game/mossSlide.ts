@@ -33,8 +33,9 @@ export interface MossRun {
 export const MOSS = {
   /** the slide's pull along a slope (px/s² at a sheer face; times the slope's sine) */
   g: 1250,
-  /** the moss's drag on a slope (px/s²): small, so speed builds */
-  drag: 70,
+  /** the moss's drag on a slope (px/s²): small, so speed builds; and under the pull of the gentlest slope that is not level (g x flat,
+   *  50), so he can never come to rest on one (at 70 he stopped on a 3° slope, and the basin check read that stop as a way on) */
+  drag: 45,
   /** the drag where the moss lies near level (a rest pool): he comes to a stop */
   restDrag: 520,
   /** near level: a slope whose sine is under this (about 2.3°) */
@@ -45,6 +46,8 @@ export const MOSS = {
   steepest: 32,
   /** the default joint radius (px) */
   r: 90,
+  /** an inner LIP's joint radius (px): sharp, so it throws him at any speed over about 250 px/s (v² / r past gravity's hold) */
+  lipR: 24,
   /** the table's spacing along the run (px) */
   ds: 2,
   /** sub-steps a frame (the step is a fixed 1/30 s; two halves keep a crest's throw exact at the top speed) */
@@ -53,6 +56,8 @@ export const MOSS = {
   step: 18,
   /** caught from the air: his feet may cross the surface by this much in a frame and still land on it (px) */
   catch: 40,
+  /** caught from the air only moving into the surface faster than this (px/s, across it) */
+  into: 5,
   /** a hurt on the slide (the lead's ruling, 12-15): his speed times this, no knock-back */
   hurtKeep: 0.6,
 } as const;
@@ -92,7 +97,7 @@ export function mossPath(run: MossRun): MossPath {
     const turn = t1 - t0;
     const lenIn = Math.hypot(b.x - a.x, b.y - a.y), lenOut = Math.hypot(c.x - b.x, c.y - b.y);
     // (the arc's tangent points sit this far either side of the joint; never more than 45% of either line)
-    let r = R;
+    let r = run.lips?.includes(i) ? MOSS.lipR : R;
     let tl = Math.abs(Math.tan(turn / 2)) * r;
     const room = 0.45 * Math.min(lenIn, lenOut);
     if (tl > room) { r = r * (room / tl); tl = room; }
@@ -212,7 +217,7 @@ export function mossStep(paths: readonly MossPath[], r: MossRide, inp: MossInput
       r.v = Math.max(-PHYS.maxRun, Math.min(PHYS.maxRun, r.v));
     } else {
       r.v += acc * h;
-      if (Math.abs(r.v) <= drag * h && (level || Math.abs(MOSS.g * sin) <= drag)) r.v = 0;
+      if (Math.abs(r.v) <= drag * h && level) r.v = 0;
       else r.v -= Math.sign(r.v) * drag * h;
     }
     r.v = Math.max(-top, Math.min(top, r.v));
@@ -259,7 +264,9 @@ export function mossLand(paths: readonly MossPath[], px0: number, fy0: number, p
     const here = mossAt(m, s);
     const before = px0 >= m.x0 && px0 <= m.x1 ? mossY(m, px0) : here.y;
     // (from the air only moving INTO the surface: a body thrown off it along its own line is not caught back on the spot)
-    const into = vy * Math.cos(here.a) - vx * Math.sin(here.a) > 0;
+    // (and by a margin: thrown at a crest he leaves along the surface's own line, and a rounding hair "into" it caught him back on
+    //  the same spot, thrown and caught every frame, frozen on 4-96's lip)
+    const into = vy * Math.cos(here.a) - vx * Math.sin(here.a) > MOSS.into;
     const crossed = fy >= here.y && (walking ? fy <= here.y + MOSS.step : into && fy0 <= before + 1 && fy <= here.y + MOSS.catch);
     if (!crossed || here.y >= bestY) continue;
     const v = vx * Math.cos(here.a) + vy * Math.sin(here.a);

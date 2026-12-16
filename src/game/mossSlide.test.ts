@@ -260,8 +260,8 @@ for (const s of SETTINGS) {
 }
 
 test('a jump off the moss never takes his speed across: up an up-ramp (a lip) it keeps the slide\'s whole run, and rises off the face', () => {
-  const m = mossPath(mossToyRun());
-  // (on the last stretch, the up-ramp to the lip, at a lip's speed)
+  // (an up-ramp to a lip, 17° up, at a lip's speed)
+  const m = mossPath({ pts: [{ x: 0, y: 0 }, { x: 400, y: 200 }, { x: 600, y: 140 }], ends: ['ground', 'lip'] });
   const s = m.len - 40;
   const a = mossAt(m, s).a;
   assert.ok(a < -0.2, 'not on the up-ramp');

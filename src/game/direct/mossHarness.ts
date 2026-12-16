@@ -5,7 +5,8 @@
  *
  *   A 'the top'        a floor; its right end tips over into the moss
  *   B 'the slide'      one run: a long slope into a DIP, a RISE that slows him, a level REST POOL where he comes to a stop (walk on from
- *                      there: the next slope takes him again), a second slope, and an up-ramp that ends in a LIP over a gap
+ *                      there: the next slope takes him again), a second slope, and a flatter run-out that ends in a LIP over a gap (a crest on the way down: no valley before
+ *                      it, mossSlide.ts mossFaults)
  *   C 'the gap'        a pit under the lip's throw: only the leaf (Jump held) carries him across; a miss is a fall (a life, back to the
  *                      top: the bots pass with no life lost only if they leaf over)
  *   D 'the landing'    the far floor, lower than the lip; the shrine on it
@@ -26,8 +27,8 @@ export const MOSS_ROW = {
   top: 500, start: 400,
   /** the dip (its point), the rise's crest and the rest pool's level stretch */
   dip: { x: 1250, y: 920 }, rest0: 1600, rest1: 2000, restY: 860,
-  /** the second slope's foot and the lip (the run's end, an up-ramp) */
-  foot: { x: 2650, y: 1120 }, lip: { x: 2850, y: 1060 },
+  /** the second slope's foot and the lip (the run's end, the end of a gentler run-out: still falling, so no valley) */
+  foot: { x: 2600, y: 1100 }, lip: { x: 2850, y: 1130 },
   /** the landing floor (lower than the lip: the leaf's drift) and its near end on each setting */
   land: 1310, land0: { normal: 3300, easy: 3200 },
   exit: 4300,

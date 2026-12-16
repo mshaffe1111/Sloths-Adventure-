@@ -57,7 +57,9 @@ import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } fro
 import type { PatienceSpot } from '../patience.ts';
 import type { Pool, Waterfall } from '../waterfalls.ts';
 import type { Capuchin } from '../capuchin.ts';
-import { mossFaults, type MossRun } from '../mossSlide.ts';
+import { mossFaults, mossPath, type MossRun } from '../mossSlide.ts';
+import { lipFaults } from '../mossReach.ts';
+import { skillGuaranteedAt } from '../skills.ts';
 
 export type Setting = 'normal' | 'easy';
 /** a patience spot as a level lays it (Beat.patience) */
@@ -723,6 +725,12 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (the moss runs: no stretch too steep, a floor at every ground end, no basin he stops in for good, mossFaults)
   const badMoss = mossFaults(moss, (x, y) => platforms.some((p) => p.type === 'solid' && Math.abs(p.y - y) < 1 && x >= p.x - 1 && x <= p.x + p.width + 1));
   if (badMoss.length) throw new Error(`direct level ${config.id}: ${badMoss.join('; ')}`);
+  // (two roads at every inner lip, played on this setting: the low road never a pit, a jump at the lip reaches a high road, lipFaults)
+  if (moss.some((m) => m.lips?.length)) {
+    const floors = platforms.filter((p) => p.type !== 'bouncy').map((p) => ({ key: String(p.id), x: p.x, y: p.y, width: p.width }));
+    const badLips = lipFaults(moss.map(mossPath), floors, { easy: setting === 'easy', leaf: skillGuaranteedAt('glide', (config.worldIndex - 1) * 10 + config.miniIndex), bodyW: 44, foot: L.height + 100, deep: Infinity });
+    if (badLips.length) throw new Error(`direct level ${config.id}: ${badLips.join('; ')}`);
+  }
   // (the feathers: each lands on a floor, from high over it, let go before he gets there, featherFaults)
   const badFeathers = featherFaults(feathers, platforms, { width: L.width, height: L.height });
   if (badFeathers.length) throw new Error(`direct level ${config.id}: ${badFeathers.join('; ')}`);
