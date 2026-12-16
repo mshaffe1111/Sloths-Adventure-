@@ -38,7 +38,7 @@ test f4b21331e, bot model 2d383f4c4; every commit [skip ci]). Started 5:54 PM ET
 | plant 1: no named mech | `# pass 1 # fail 4`, EXIT 1 | logs/plant1-no-named-mech.txt, plant-wt-p1.diff |
 | plant 2: no Tips-once rule, no same-thing rule | `# pass 3 # fail 2`, EXIT 1 | logs/plant2-no-tips-once.txt, plant-wt-p2.diff |
 | plant 3: no soon/teach wait on the kit's tip | `# pass 4 # fail 1`, EXIT 1 (case 3) | logs/plant3-no-soon.txt, plant-wt-p3.diff |
-| touched (tools/team/touched.ts) | see the last line of the log | logs/touched-2d383f4c4.txt |
+| touched (tools/team/touched.ts, 369 test files, concurrency 2) | `# tests 3022 # pass 3016 # fail 4 # todo 2`, EXIT 1. The 4 fails are all `tools/validate/validate.test.ts` route/beats tests, **inherited**: alone on base 5008aae64 `# tests 43 # pass 39 # fail 4` EXIT 1, the same 4 by name, and the same on the head | logs/touched-2d383f4c4.txt (first line `# touched 2d383f4c4... base 5008aae64...`; the EPIPE at its top is my `\| head -1` on the list print), logs/validate-base.txt, logs/validate-head.txt |
 | lock 102/102 | `lock: wrote 3264 builds of 102 stages` (base), `lock: 102/102 stages unchanged` (head) | logs/lock-base-5008aae64.txt, logs/lock-head-2d383f4c4.txt |
 
 Cases 1 and 4 are green on base only because cause 2 drops the kit's tip there. They guard the head.
@@ -85,6 +85,8 @@ Logs: logs/trial-release42-thing-none.txt and logs/trial-release42-thing-1.txt.
 - A merge onto release-0.10.13 conflicts only in `w4Play.ts`'s hook interface: keep the release's lines and add `thing?: string` to tip.
 
 ## Found, not mine
+- `tools/validate/validate.test.ts`: 4 route/beats tests fail on base 5008aae64 too ("down at x 150: through the branch or past the trunk", "the middle ledge is on the way", the fall-zone respawn, rotten wood); inherited.
+- `src/game/gen2/darkBots.test.ts` takes about 30 min in the touched run (green) and over 10 min alone on base (I stopped that timing run): slow, not mine.
 - On 4-4 (page) and 4-9 (headless) the zone's "Gusts blow on a beat." is cut early (by a vine lesson, by a teach row) and comes back to be
   read in full: the card shows twice. That is the old cut-card return, and the zone line names no thing.
 - The page bot is stranded on generated 4-4 (water) and 4-9 (start-tower rescues).
@@ -95,4 +97,4 @@ Logs: logs/trial-release42-thing-none.txt and logs/trial-release42-thing-1.txt.
 - A line's "thing" must come from data the line carries, not from its words. A kit line and a level line about the same thing in
   different words only meet in `mech`.
 
-Hours: 5:54 PM to about 6:40 PM ET (budget 1 h 30). Cost: $3.62 at 6:35 PM ET (get_session).
+Hours: 5:54 PM to 7:25 PM ET, 1 h 31 (budget 1 h 30); about 45 min of it was waiting on the touched run (darkBots). Cost: $3.62 at 6:35 PM ET (get_session).
