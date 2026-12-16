@@ -115,7 +115,7 @@ const FILL = { frond: { normal: 4, easy: 2.5 }, bud: { normal: 3.5, easy: 2 }, g
  */
 export const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [400, 2, G], [2200, 2, G],
-  [2600, 2, G], [3540, 1, S], [5950, 2, S],
+  [2600, 3, G], [5950, 2, S],
   [6200, 2, S],
   [7600, 3, U],
   [10620, 1, U], [11380, 2, U],
@@ -133,12 +133,13 @@ function layout(s: Setting): DirectLayout {
   const r7 = X.crumble, far7 = X.far7;
   const flags = {
     r1: [...(easy ? [f(700, G)] : []), f(2000, G)],
-    r2: [f(5700, S)],
-    r4: [f(7250, U)],
-    r5: [f(11760, U)],
+    // (no two flags over 2300 apart, levels.test: the shelf before the chain, the mist's near and far ends)
+    r2: [f(3560, S), f(5700, S)],
+    r4: [f(7250, U), f(8500, U)],
+    r5: [f(10400, U), f(11760, U)],
     r6: easy ? [f(12260, U)] : [],
     r7: [f(14010, U)],
-    r8: [f(15810, U), f(17830, U), ...(easy ? [f(20300, U)] : [])],
+    r8: [f(15810, U), f(17830, U), f(19400, U), ...(easy ? [f(20300, U)] : [])],
   };
   const hearts = (q: Spot[], always = false) => (easy || always ? q.map((h) => ({ x: h.x + 80, floor: h.floor })) : []);
   const spot = (r: PatienceRow): PatienceRow => r;
