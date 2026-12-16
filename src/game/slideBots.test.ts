@@ -3,7 +3,8 @@
  * the tier bots and the first-timers (castBots.ts castRun) on the real engine, both settings, seed 1 of each:
  *   - the moss slide (4-95): every bot passes with no life lost and no valley set-back (ride; leaf over the gap off the lip);
  *   - two roads at a lip (4-40): every bot passes with no life lost and no set-back, and each one that sees the high ledge's petals jumps
- *     at the lip for them: the petals are picked up (the high road), and the bot that rides on takes the low road safely.
+ *     at the lip for them: the petals are picked up (the high road), and the bot that rides on takes the low road safely;
+ *   - the real-engine search (realReach.ts) on every toy, both settings: the shrine is reached, no pickup is missed, no place strands him.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,6 +17,8 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { TOYS_47 } from '../../tools/inspect/toys47.ts';
 import { GameEngine } from './engine.ts';
 import { ROADS_ROW, ROADS_TOY } from './direct/roadsHarness.ts';
+import { RealReach } from './realReach.ts';
+import { setDifficulty } from './difficulty.ts';
 
 let setBacks = 0;
 const proto = GameEngine.prototype as unknown as { mossSetBack: (this: unknown) => void };
@@ -55,3 +58,21 @@ test('4-40: a bot that sees the petals on the high ledge jumps at the lip and st
     delete DIRECT_LEVELS[ROADS_TOY];
   }
 });
+
+for (const [id, lay] of TOYS_47) {
+  test(`${id}: the real-engine search, both settings: the shrine, every pickup, no trap`, () => {
+    DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
+    try {
+      for (const s of ['normal', 'easy'] as const) {
+        setDifficulty(s);
+        const r = withFixtureConfig(threadFixtureLevel(id), () => new RealReach(id, 1).search());
+        assert.ok(r.exitReached, `${s}: the shrine is never reached: ${JSON.stringify(r.notes)}`);
+        assert.deepEqual(r.missed.map((c) => `${c.type}@${Math.round(c.x)}`), [], s);
+        assert.deepEqual(r.traps.map((a) => a.key), [], s);
+      }
+    } finally {
+      setDifficulty('normal');
+      delete DIRECT_LEVELS[id];
+    }
+  });
+}
