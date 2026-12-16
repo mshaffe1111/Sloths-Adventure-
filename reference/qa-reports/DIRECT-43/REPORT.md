@@ -56,7 +56,11 @@ The lead's bar (6:07 PM): no run under 2:00 on any tier, and the Normal quick me
      inside the mist room).
    - (c) the finale's approved two-storey bud. patienceLocks now settles pads (BOTS), so it can go back, but it was not re-laid in this
      time. Adding it would make the level longer: re-run castBots and the trace.
-2. When the unit shards end: read every red. Expected: wayside #6 (above), and nothing else from 4-3.
+2. THE UNIT SUITE IS NOT FINISHED. It runs in deploy.yml's 6 shards, 2 at a time, on ba9866014 (logs/units-ba9866014/). At the hard
+   stop, shard 1 was at 476 tests with one TODO-marked red (R-165.312, w1Arc19, an engine todo) and shard 2 at 898 tests with no red;
+   shards 3-6 had not started. NEXT: run all six again on the final head
+   (`npx tsx --test --test-shard=i/6 <deploy.yml's file list>`, i = 1..6) and read every red. Expected: wayside #6 (the tail plant,
+   above) and nothing else from 4-3.
 3. REL-43: the union with 4-2 runs the full set once (stepToy.test is not on this base).
 
 Times below are this container's `date` (ET).
