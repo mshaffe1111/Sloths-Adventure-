@@ -5,6 +5,8 @@
  * lip over a drop, Jump pressed as it throws him and held to the ground. Stills at the moments named for the toy (`--moments`), and the
  * run's end: the hearts lost, the shrine reached, and the frame gaps over the whole run (rAF to rAF, as frameprof.cjs keeps them).
  *   npx tsx tools/inspect/pageSlideBot.mts <stage> <out dir> <normal|easy> [rocks|edge]
+ *   STILLS=0 …: no stills (the frame gaps with no capture in them; the moments are not asked for), and every gap over 50 ms listed with
+ *   where he was (x, on the moss or not, seconds into the run).
  * Prints one line a still, the run's line, then EXIT n (1: the shrine not reached, a heart or life lost, or a moment not reached).
  */
 import { spawn } from 'node:child_process';
@@ -19,6 +21,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const [stage, outDir, setting, kind = 'rocks'] = process.argv.slice(2);
 if (!stage || !outDir || !['normal', 'easy'].includes(setting)) { console.error('usage: npx tsx tools/inspect/pageSlideBot.mts <stage> <out dir> <normal|easy> [rocks|edge]'); process.exit(2); }
 const port = Number(process.env.PORT || 5201);
+const stills = process.env.STILLS !== '0';
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
@@ -70,7 +73,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   const paths = runs.map(mossPath);
   const easy = setting === 'easy';
   // (the frame gaps, as frameprof.cjs keeps them)
-  await page.evaluate(() => { const w = window as any; w.__g = []; let last = -1; const f = (t: number) => { if (last >= 0) w.__g.push(t - last); last = t; requestAnimationFrame(f); }; requestAnimationFrame(f); const e = w.__engine(); if (e.lives < 5) e.lives = 9; });
+  await page.evaluate(() => { const w = window as any; w.__g = []; w.__gl = []; let last = -1, t0 = -1; const f = (t: number) => { if (t0 < 0) t0 = t; if (last >= 0) { w.__g.push(t - last); if (t - last > 50) { const e = w.__engine(); w.__gl.push({ ms: Math.round(t - last), at: +((t - t0) / 1000).toFixed(2), x: Math.round(e.player.x), moss: !!e.mossRide, rocks: (e.pieces.find((k: { kind: string }) => k.kind === 'moss')?.rocksNow?.(e.gameTime, e.easy) ?? []).map((k: { phase: string }) => k.phase).join('/') }); } } last = t; requestAnimationFrame(f); }; requestAnimationFrame(f); const e = w.__engine(); if (e.lives < 5) e.lives = 9; });
   const read = (): Promise<S> => page.evaluate(() => {
     const e = (window as any).__engine(), p = e.player, c = e.camera;
     const pc = e.pieces.find((k: { kind: string }) => k.kind === 'moss');
@@ -78,7 +81,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     return { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ride: e.mossRide ? { ...e.mossRide } : null, rocks: pc?.rocksNow?.(e.gameTime, e.easy) ?? [], reached: e.exitTotemReached, carried: e.heroCarried, over: e.isGameOver, hp: p.hp, lives: e.lives, cx: c.x, cy: c.y, vw: c.viewportWidth, vh: c.viewportHeight, floorUnder: e.currentStage.edgeExit?.floor ?? under?.y ?? p.y };
   });
   const s0 = await read();
-  const moments = [...(MOMENTS[kind] ?? [])];
+  const moments = stills ? [...(MOMENTS[kind] ?? [])] : [];
   let right = false, space = false, holdTill = 0, leaf = false;
   const key = async (k: 'ArrowRight' | 'Space', down: boolean) => {
     if (k === 'ArrowRight' && right !== down) { right = down; await (down ? page.keyboard.down(k) : page.keyboard.up(k)); }
@@ -116,10 +119,12 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   await key('ArrowRight', false);
   await key('Space', false);
   const g: number[] = await page.evaluate(() => (window as any).__g);
+  const gl: unknown[] = await page.evaluate(() => (window as any).__gl);
   const sorted = [...g].sort((a, b) => a - b);
   const q = (k: number) => Math.round(sorted[Math.min(sorted.length - 1, Math.floor(k * sorted.length))]);
   const lost = s0.hp - s.hp, lives = s0.lives - s.lives;
-  console.log(`run ${stage} ${setting} ${o.id}: shrine ${s.reached ? 'reached' : 'NOT reached'}, hearts lost ${lost}, lives lost ${lives}, moments missed ${moments.map((m) => m.name).join(',') || 'none'}; frame gaps n ${g.length} median ${q(0.5)} p95 ${q(0.95)} max ${Math.round(sorted[sorted.length - 1])} ms, over 50 ms ${g.filter((x) => x > 50).length} (stills' captures included)`);
+  console.log(`run ${stage} ${setting} ${o.id}: shrine ${s.reached ? 'reached' : 'NOT reached'}, hearts lost ${lost}, lives lost ${lives}, moments missed ${moments.map((m) => m.name).join(',') || 'none'}; frame gaps n ${g.length} median ${q(0.5)} p95 ${q(0.95)} max ${Math.round(sorted[sorted.length - 1])} ms, over 50 ms ${g.filter((x) => x > 50).length} ${stills ? "(stills' captures included)" : '(NO stills)'}`);
+  for (const k of gl) console.log('  gap over 50 ms', JSON.stringify(k));
   if (!s.reached || lost > 0 || lives > 0 || moments.length) bad++;
   await ctx.close();
 }
