@@ -1,0 +1,403 @@
+TAP version 13
+# Subtest: a fetch that fails (404, 500) is a failure, not bytes to decode
+ok 1 - a fetch that fails (404, 500) is a failure, not bytes to decode
+  ---
+  duration_ms: 0.801807
+  type: 'test'
+  ...
+# Subtest: a load that failed is not remembered: the next ask tries again; one that worked is shared
+ok 2 - a load that failed is not remembered: the next ask tries again; one that worked is shared
+  ---
+  duration_ms: 0.315844
+  type: 'test'
+  ...
+# Subtest: the conductor's hum: notes to the effects (soft through its low-pass), the band to the music, each at its audio moment; a hold fades the buses and lets them go
+ok 3 - the conductor's hum: notes to the effects (soft through its low-pass), the band to the music, each at its audio moment; a hold fades the buses and lets them go
+  ---
+  duration_ms: 1.956458
+  type: 'test'
+  ...
+# Subtest: a muted start, a context not running, or no audio core (headless): the hum plays nothing and makes no node
+ok 4 - a muted start, a context not running, or no audio core (headless): the hum plays nothing and makes no node
+  ---
+  duration_ms: 0.275168
+  type: 'test'
+  ...
+# Subtest: the recorded piece rests on a hum stage only: band a number, every role and stem at 0; band null (every other stage), every mix as before
+ok 5 - the recorded piece rests on a hum stage only: band a number, every role and stem at 0; band null (every other stage), every mix as before
+  ---
+  duration_ms: 0.353958
+  type: 'test'
+  ...
+# Subtest: layering: the hum's voices import nothing of the game (the audio chunk stays the audio's)
+ok 6 - layering: the hum's voices import nothing of the game (the audio chunk stays the audio's)
+  ---
+  duration_ms: 0.239674
+  type: 'test'
+  ...
+# Subtest: there is a piece for every cue, and the theme registry finds it
+ok 7 - there is a piece for every cue, and the theme registry finds it
+  ---
+  duration_ms: 9.034308
+  type: 'test'
+  ...
+# Subtest: pokey: the notation adds up and every instrument can play it
+ok 8 - pokey: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 1.347738
+  type: 'test'
+  ...
+# Subtest: meeca: the notation adds up and every instrument can play it
+ok 9 - meeca: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.583556
+  type: 'test'
+  ...
+# Subtest: bloom: the notation adds up and every instrument can play it
+ok 10 - bloom: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.39338
+  type: 'test'
+  ...
+# Subtest: grandma: the notation adds up and every instrument can play it
+ok 11 - grandma: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.504329
+  type: 'test'
+  ...
+# Subtest: journey: the notation adds up and every instrument can play it
+ok 12 - journey: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 5.051198
+  type: 'test'
+  ...
+# Subtest: comedy: the notation adds up and every instrument can play it
+ok 13 - comedy: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 2.113617
+  type: 'test'
+  ...
+# Subtest: tender: the notation adds up and every instrument can play it
+ok 14 - tender: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.316178
+  type: 'test'
+  ...
+# Subtest: sorrow: the notation adds up and every instrument can play it
+ok 15 - sorrow: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.359687
+  type: 'test'
+  ...
+# Subtest: dread: the notation adds up and every instrument can play it
+ok 16 - dread: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.49262
+  type: 'test'
+  ...
+# Subtest: war: the notation adds up and every instrument can play it
+ok 17 - war: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 5.014346
+  type: 'test'
+  ...
+# Subtest: chase: the notation adds up and every instrument can play it
+ok 18 - chase: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 2.801576
+  type: 'test'
+  ...
+# Subtest: reveal: the notation adds up and every instrument can play it
+ok 19 - reveal: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.198656
+  type: 'test'
+  ...
+# Subtest: resolve: the notation adds up and every instrument can play it
+ok 20 - resolve: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.416261
+  type: 'test'
+  ...
+# Subtest: triumph: the notation adds up and every instrument can play it
+ok 21 - triumph: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.303444
+  type: 'test'
+  ...
+# Subtest: mercy: the notation adds up and every instrument can play it
+ok 22 - mercy: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.392922
+  type: 'test'
+  ...
+# Subtest: finale: the notation adds up and every instrument can play it
+ok 23 - finale: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.44288
+  type: 'test'
+  ...
+# Subtest: hush: the notation adds up and every instrument can play it
+ok 24 - hush: the notation adds up and every instrument can play it
+  ---
+  duration_ms: 0.08001
+  type: 'test'
+  ...
+# Subtest: tunes sit in their harmony: most strong-beat notes of the leads are tones of the chord under them
+ok 25 - tunes sit in their harmony: most strong-beat notes of the leads are tones of the chord under them
+  ---
+  duration_ms: 3.943938
+  type: 'test'
+  ...
+# Subtest: a panel that names a cue plays that cue's own piece, at the cue's own fullness unless the script says otherwise
+ok 26 - a panel that names a cue plays that cue's own piece, at the cue's own fullness unless the script says otherwise
+  ---
+  duration_ms: 17.690946
+  type: 'test'
+  ...
+# Subtest: two panels with the same cue play the same piece (so it carries on rather than restarting), whatever their fullness
+ok 27 - two panels with the same cue play the same piece (so it carries on rather than restarting), whatever their fullness
+  ---
+  duration_ms: 0.252963
+  type: 'test'
+  ...
+# Subtest: a panel with no cue is scored as it always was (chapter and mood)
+ok 28 - a panel with no cue is scored as it always was (chapter and mood)
+  ---
+  duration_ms: 0.638389
+  type: 'test'
+  ...
+# Subtest: the default fullness of each cue fits what it is: the hush and the dread are low, the chase and the finale high, all in range
+ok 29 - the default fullness of each cue fits what it is: the hush and the dread are low, the chase and the finale high, all in range
+  ---
+  duration_ms: 0.223858
+  type: 'test'
+  ...
+# Subtest: every panel of the story has music that exists, and the script's cues and stings are all ones the score can play
+ok 30 - every panel of the story has music that exists, and the script's cues and stings are all ones the score can play
+  ---
+  duration_ms: 7.990634
+  type: 'test'
+  ...
+# Subtest: a piece is held: a new cue does not take over until it has played a while, but the fullness follows each panel
+ok 31 - a piece is held: a new cue does not take over until it has played a while, but the fullness follows each panel
+  ---
+  duration_ms: 0.215242
+  type: 'test'
+  ...
+# Subtest: a new scene, and the big cues, change the piece without waiting (but not twice in a breath)
+ok 32 - a new scene, and the big cues, change the piece without waiting (but not twice in a breath)
+  ---
+  duration_ms: 0.262942
+  type: 'test'
+  ...
+# Subtest: read at eight seconds a panel, the story's music changes piece every few scenes' worth of panels, not every two
+ok 33 - read at eight seconds a panel, the story's music changes piece every few scenes' worth of panels, not every two
+  ---
+  duration_ms: 1.217037
+  type: 'test'
+  ...
+# Subtest: a sting waits for the title card to go and for the picture to begin showing its words, and a changed panel's first pass never fires it
+ok 34 - a sting waits for the title card to go and for the picture to begin showing its words, and a changed panel's first pass never fires it
+  ---
+  duration_ms: 0.28468
+  type: 'test'
+  ...
+# Subtest: there is a sting for each of the nine names the script can use, and the old stingers are still there
+ok 35 - there is a sting for each of the nine names the script can use, and the old stingers are still there
+  ---
+  duration_ms: 0.542003
+  type: 'test'
+  ...
+# Subtest: the story stings are valid notation, between one and three seconds, and gentle
+ok 36 - the story stings are valid notation, between one and three seconds, and gentle
+  ---
+  duration_ms: 2.086638
+  type: 'test'
+  ...
+# Subtest: the stings are made of the story's tunes
+ok 37 - the stings are made of the story's tunes
+  ---
+  duration_ms: 0.712146
+  type: 'test'
+  ...
+# Subtest: What's ours: five lines, the music line in line 3 as Matt closed it
+ok 38 - What's ours: five lines, the music line in line 3 as Matt closed it
+  ---
+  duration_ms: 0.595111
+  type: 'test'
+  ...
+# Subtest: Inspired by: titles only, PUBG and Fortnite out, the real rainforest and the not-affiliated line last
+ok 39 - Inspired by: titles only, PUBG and Fortnite out, the real rainforest and the not-affiliated line last
+  ---
+  duration_ms: 0.452983
+  type: 'test'
+  ...
+# Subtest: Our story: the approved page, bookended by "just for fun", no caption for pictures that are not in, no idea count
+ok 40 - Our story: the approved page, bookended by "just for fun", no caption for pictures that are not in, no idea count
+  ---
+  duration_ms: 0.202486
+  type: 'test'
+  ...
+# Subtest: the About tab shows "What's ours" and opens its two pages (TitleSettings.tsx imports CSS, so it is read here, not rendered)
+ok 41 - the About tab shows "What's ours" and opens its two pages (TitleSettings.tsx imports CSS, so it is read here, not rendered)
+  ---
+  duration_ms: 0.324018
+  type: 'test'
+  ...
+# Subtest: ctest survey: every World 1 section has plain words (or is marked walking-only), and the table names no section that is gone
+ok 42 - ctest survey: every World 1 section has plain words (or is marked walking-only), and the table names no section that is gone
+  ---
+  duration_ms: 1.542294
+  type: 'test'
+  ...
+# Subtest: ctest survey: the words are plain (no ids, no codes) and short enough for one chip
+ok 43 - ctest survey: the words are plain (no ids, no codes) and short enough for one chip
+  ---
+  duration_ms: 0.246257
+  type: 'test'
+  ...
+# Subtest: ctest survey: a run's stretches become its choices in order, each once; unknown gen2 ids never show; the old course passes through
+ok 44 - ctest survey: a run's stretches become its choices in order, each once; unknown gen2 ids never show; the old course passes through
+  ---
+  duration_ms: 0.432666
+  type: 'test'
+  ...
+# Subtest: ctest survey: real gen2 1-1 runs (proven seeds, both settings) list at least four of their own stretches, all in plain words
+ok 45 - ctest survey: real gen2 1-1 runs (proven seeds, both settings) list at least four of their own stretches, all in plain words
+  ---
+  duration_ms: 508.872151
+  type: 'test'
+  ...
+# Subtest: ctest survey: only what the log cannot tell, the three required first, no hand, held or age
+ok 46 - ctest survey: only what the log cannot tell, the three required first, no hand, held or age
+  ---
+  duration_ms: 0.575005
+  type: 'test'
+  ...
+# Subtest: ctest survey: Send waits for the three required answers, and only those
+ok 47 - ctest survey: Send waits for the three required answers, and only those
+  ---
+  duration_ms: 0.13865
+  type: 'test'
+  ...
+# Subtest: ctest survey: the front page shows the moves of the stage picked (every World 1 stage has a page; 1-5's creaky limbs, 1-4's climb and 1-3's traps kept), each a real pose of Pokey's sheet
+ok 48 - ctest survey: the front page shows the moves of the stage picked (every World 1 stage has a page; 1-5's creaky limbs, 1-4's climb and 1-3's traps kept), each a real pose of Pokey's sheet
+  ---
+  duration_ms: 1.112013
+  type: 'test'
+  ...
+# Subtest: ctest survey: the row keeps the old keys in their old shape, adds the new ones, and leaves a skipped one out
+ok 49 - ctest survey: the row keeps the old keys in their old shape, adds the new ones, and leaves a skipped one out
+  ---
+  duration_ms: 0.372079
+  type: 'test'
+  ...
+# Subtest: the notes hold 600 (looked wrong) and 1000 (anything else) characters, cut there, and a fullest row still fits a sheet cell
+ok 50 - the notes hold 600 (looked wrong) and 1000 (anything else) characters, cut there, and a fullest row still fits a sheet cell
+  ---
+  duration_ms: 9.269567
+  type: 'test'
+  ...
+# Subtest: a key typed into a text box is the text, never the game (the notes ate P, R and Space: Matt 11-06)
+ok 51 - a key typed into a text box is the text, never the game (the notes ate P, R and Space: Matt 11-06)
+  ---
+  duration_ms: 0.867994
+  type: 'test'
+  ...
+# Subtest: 1-3's chips are the story keeper's words (11-12; trimmed to six, KEEPER-PICK 11-21: the awake snakes one chip, the punch one chip)
+ok 52 - 1-3's chips are the story keeper's words (11-12; trimmed to six, KEEPER-PICK 11-21: the awake snakes one chip, the punch one chip)
+  ---
+  duration_ms: 0.185873
+  type: 'test'
+  ...
+# Subtest: a fern-things stage: every slot is empty (one plain hollow) before a find, and names nothing
+ok 53 - a fern-things stage: every slot is empty (one plain hollow) before a find, and names nothing
+  ---
+  duration_ms: 1.267888
+  type: 'test'
+  ...
+# Subtest: a fern-things stage: the slots fill in find order with the things found, the chip's own ids
+ok 54 - a fern-things stage: the slots fill in find order with the things found, the chip's own ids
+  ---
+  duration_ms: 0.391678
+  type: 'test'
+  ...
+# Subtest: 3-2 and every World 3 hunt without fern things: the slots are exactly as before (relicArt by slot)
+ok 55 - 3-2 and every World 3 hunt without fern things: the slots are exactly as before (relicArt by slot)
+  ---
+  duration_ms: 0.345965
+  type: 'test'
+  ...
+# Subtest: a thing in a search fern: drawCollectible paints nothing (no keepsake, no idol; its fern and its find draw it)
+ok 56 - a thing in a search fern: drawCollectible paints nothing (no keepsake, no idol; its fern and its find draw it)
+  ---
+  duration_ms: 1.296868
+  type: 'test'
+  ...
+# Subtest: a stage with NO hum: the clear card is the base card, byte for byte (no stats, stats with no tally; sideways and upright)
+ok 57 - a stage with NO hum: the clear card is the base card, byte for byte (no stats, stats with no tally; sideways and upright)
+  ---
+  duration_ms: 33.585236
+  type: 'test'
+  ...
+# Subtest: the TALLY: a row of each phrase's true/total, in order, all-true GOLD and the rest PALE; numbers and marks only, no new words
+ok 58 - the TALLY: a row of each phrase's true/total, in order, all-true GOLD and the rest PALE; numbers and marks only, no new words
+  ---
+  duration_ms: 7.909326
+  type: 'test'
+  ...
+# Subtest: back runs only the newest handler, then the one under it
+ok 59 - back runs only the newest handler, then the one under it
+  ---
+  duration_ms: 1.055574
+  type: 'test'
+  ...
+# Subtest: taking a handler off twice, or out of order, leaves the rest alone
+ok 60 - taking a handler off twice, or out of order, leaves the rest alone
+  ---
+  duration_ms: 0.171545
+  type: 'test'
+  ...
+# Subtest: a fresh save's first stage, by any door, plays the prologue first, never its world's after-the-stage scene
+ok 61 - a fresh save's first stage, by any door, plays the prologue first, never its world's after-the-stage scene
+  ---
+  duration_ms: 0.602174
+  type: 'test'
+  ...
+# Subtest: every other world's first stage plays its arrival scene on the first visit; a guardian's stage its intro
+ok 62 - every other world's first stage plays its arrival scene on the first visit; a guardian's stage its intro
+  ---
+  duration_ms: 0.111912
+  type: 'test'
+  ...
+# Subtest: every way into a stage goes through startLevel and storyBefore (the title, its keys, the map, a link)
+ok 63 - every way into a stage goes through startLevel and storyBefore (the title, its keys, the map, a link)
+  ---
+  duration_ms: 0.991992
+  type: 'test'
+  ...
+# Subtest: every letter of the title has its carved strokes
+ok 64 - every letter of the title has its carved strokes
+  ---
+  duration_ms: 0.654366
+  type: 'test'
+  ...
+# Subtest: the name is cut at about a quarter of a second a letter, then the subtitle quicker, all in about three seconds
+ok 65 - the name is cut at about a quarter of a second a letter, then the subtitle quicker, all in about three seconds
+  ---
+  duration_ms: 0.541114
+  type: 'test'
+  ...
+# Subtest: a letter is cut stroke by stroke along its path: nothing before, part way through, all of it after
+ok 66 - a letter is cut stroke by stroke along its path: nothing before, part way through, all of it after
+  ---
+  duration_ms: 0.682695
+  type: 'test'
+  ...
+# Subtest: both lines sit inside the log face with a margin, the subtitle on its own line and never squeezed
+ok 67 - both lines sit inside the log face with a margin, the subtitle on its own line and never squeezed
+  ---
+  duration_ms: 0.39422
+  type: 'test'
+  ...

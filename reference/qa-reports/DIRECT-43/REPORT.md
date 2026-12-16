@@ -56,11 +56,14 @@ The lead's bar (6:07 PM): no run under 2:00 on any tier, and the Normal quick me
      inside the mist room).
    - (c) the finale's approved two-storey bud. patienceLocks now settles pads (BOTS), so it can go back, but it was not re-laid in this
      time. Adding it would make the level longer: re-run castBots and the trace.
-2. THE UNIT SUITE IS NOT FINISHED. It runs in deploy.yml's 6 shards, 2 at a time, on ba9866014 (logs/units-ba9866014/). At the hard
-   stop, shard 1 was at 476 tests with one TODO-marked red (R-165.312, w1Arc19, an engine todo) and shard 2 at 898 tests with no red;
-   shards 3-6 had not started. NEXT: run all six again on the final head
-   (`npx tsx --test --test-shard=i/6 <deploy.yml's file list>`, i = 1..6) and read every red. Expected: wayside #6 (the tail plant,
-   above) and nothing else from 4-3.
+2. THE UNIT SUITE: stopped by the lead's order (8:21 PM). ba9866014 is no longer the head; the whole suite runs ONCE on 4-3's final head
+   in the next round. What finished, on ba9866014 (logs/units-ba9866014/):
+   - shard 2/6 COMPLETE: `# tests 1029 # pass 1029 # fail 0`;
+   - shard 1/6 stopped at 476 tests: one red, R-165.312 (w1Arc19, TODO-marked, an engine todo), nothing else;
+   - shard 3/6 stopped at 67 tests: no red;
+   - shards 4-6 did not start.
+   Command for the next round: `npx tsx --test --test-shard=i/6 <deploy.yml's file list>`, i = 1..6. Expected red from 4-3: wayside #6
+   only, if the molting line is not back.
 3. NEXT ROUND FOR 4-3 (the lead, 8:20 PM; a short round, briefed later): merge ENG-QUEUE (the crumble tip's near-end rule; the note
    and wayside queue items) and ENG-MIST (session_01FhBbYMBzZuXtU5wUpyCLde: the band's fade past x0, its opacity, the upright framing)
    when the lead accepts them. Put the molting line back (the row in item 1). Then one lines trace, the mist stills (both shapes) and a
