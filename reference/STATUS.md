@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Tue 12-15, updated 8:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Yesterday in full (3-9's reds and fixes, freeze 3 with the pup fix, World 4 base, DIRECT-41 done, ENG-WIND job 1, jobs 15/15b/16 accepted,
@@ -117,12 +117,13 @@ Briefs: reference/handoffs/briefs-1215/.
   (2) the bud's box line, (A) lock lines come down on unlock, (3) a cut story card back once, (B) a read card gives way to a waiting line
   (4 tests rewritten to (B), named in its REPORT). Trace: no story line comes back on 4-1/4-2/4-3 (REPORTED). ARCHIVED ($26.80).
   DIRECT-43 merges it now.
-- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces. PLAN ACCEPTED (34f73fff9). GO 7:32 PM. Base B = da6d54f1d
-  (5008aae64 + 3d07379e7; 626/626 on the conflict-touched tests, REPORTED); accept --base da6d54f1d. RULED: (1) the collared lookout is a
-  gatekeeper at its stair-head (bumps back, no hurt; fruit lets him slip by), never the Sovereign; (3) the collar is ONE painted piece on
-  a per-frame neck anchor. Order P2 guard, P1 lookout, P4, P6 notches, P5 horn lookout, P3 winch-gate; P2 guard GREEN 4/4, plants next.
-  (b1) P2+P1 in 3 h; whole job 9 h, hard stop 11 h. ART (the lead): collar, bristle, dazed sit, horn lookout sit/blow/fumble, horn, gate
-  panel, notches I-V; the 4-9 spire seen from floor V.
+- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces. Base B da6d54f1d; accept --base da6d54f1d. (b1) ACCEPTED
+  (head 7f4cc70eb; REPORTED with logs, stills LOOKED at by the lead): P2 the guard tumbles aside <= 70 px on its own beat (4/4, 4 plants);
+  P1 the collared lookout a gatekeeper (5/5, 7 plants); collar anchors per pose (stand-in collar); bots 648/648 + touch 216/216, page bot
+  10/10. WORDS (the lead's): w4.guard "It won't let you pass. Wait for the wind."; w4.keeper "It's watching its stair. Knock some fruit
+  down!"; w4.keeper.block "Knock some fruit down, then slip past." Eat spot within ~180 px of its stair (lay check). Asked: does a card
+  box cut text (4-60's old card ended "...to look")? Next P4, P6, P5, P3. ART (the lead, one run ~10:30 PM with 4-7 and 4-9): collar,
+  bristle, dazed sit, horn lookout sit/blow/fumble, horn, gate panel, notches I-V; pose contract asked.
 - ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (engine, xhigh): 4-9's turning spire. PLAN ACCEPTED (c71df9da3, PLAN.md; base 5008aae64, no
   merge; accept --base 5008aae64). RULED: the game stays flat, only the draw is round (projection; rings written once, laid side by side;
   twin ids for moving parts); the vine band = the base's shimmy rope; the render hook + updateCamera branch on its branch, merged at
