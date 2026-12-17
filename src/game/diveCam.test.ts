@@ -5,7 +5,8 @@
  *   - on toy 4-92, upright and sideways, Normal and Easy: he rides her first wake up holding on; on EVERY frame of her second line's tell,
  *     the point of the line nearest him is inside the clear view (under the HUD band, over the foot he is kept above, across the view);
  *   - he stays in the clear view, and the view never steps more than CAM_RISE_STEP a frame.
- * Planted: with the dive piece's focus taken out (lineFocus -> null) it goes red (planted in ENG-46F/logs).
+ * Sideways the view opens (PieceHost.frame) for it, and he stays under the HUD all the way up her wake and back down (engine.ts airRide).
+ * Planted: with the dive piece's focus and frame taken out it goes red (ENG-46F/logs).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -44,9 +45,8 @@ function rideUnderTell(setting: 'normal' | 'easy', w: number, h: number) {
       // (the camera settles on him, then her first wake comes)
       for (let k = 0; k < 40 * 30 && piece.phase(0).phase !== 'wake'; k++) r.frame();
       assert.equal(piece.phase(0).phase, 'wake', 'her first wake came');
-      const band = (h > w ? HUD_BAND.port : HUD_BAND.land) / e.zoom;
       let tellFrames = 0, seen = 0, heroOut = 0, maxStep = 0, worst = '', fit = 0, fitSeen = 0;
-      let lastY = e.camera.y;
+      let lastY = e.camera.y, lastZoom = e.zoom;
       const d = piece.rows[1];
       for (let k = 0; k < 9 * 30; k++) {
         // (he rides it up holding on, keeping to the column's middle as a thumb does)
@@ -58,12 +58,15 @@ function rideUnderTell(setting: 'normal' | 'easy', w: number, h: number) {
           else if (r.p.x > mid + 15) pad.left = true;
         }
         r.frame(pad);
-        maxStep = Math.max(maxStep, Math.abs(e.camera.y - lastY));
+        if (Math.abs(e.zoom - lastZoom) < 1e-6) maxStep = Math.max(maxStep, Math.abs(e.camera.y - lastY));
         lastY = e.camera.y;
+        lastZoom = e.zoom;
         const vh = e.camera.viewportHeight, vw = e.camera.viewportWidth;
+        // (the band is css px: in world px it grows as the view opens)
+        const band = (h > w ? HUD_BAND.port : HUD_BAND.land) / e.zoom;
         const y0 = e.camera.y + band, y1 = e.camera.y + vh * AHEAD.heroPad.b;
         const out = r.p.y - 104 < y0 - 1 || r.p.y > y1 + 1;
-        if (out) heroOut++;
+        if (out) { heroOut++; if (process.env.CAMDBG && heroOut < 8) console.log('OUT', k, piece.phase(0).phase, 'head', Math.round(r.p.y - 104), 'feet', Math.round(r.p.y), 'clear', Math.round(y0), Math.round(y1), 'vy', Math.round(r.p.vy), 'grounded', r.p.grounded, 'zoom', e.zoom.toFixed(3), 'camY', Math.round(e.camera.y), 'tgt', Math.round((e.camera as unknown as {targetY:number}).targetY), 'anchor', Math.round((e as unknown as {camAnchorY:number}).camAnchorY), 'glide', (e as unknown as {glide:{on:boolean}}).glide.on, 't', r.t.toFixed(2)); }
         if (piece.phase(1).phase !== 'tell') continue;
         const c = nearestOnLine(d, r.p.x, r.p.y - LINE_FOCUS.headAt);
         tellFrames++;
@@ -91,13 +94,16 @@ for (const setting of ['normal', 'easy'] as const) {
     assert.equal(res.heroOut, 0, 'he stays in the clear view');
     assert.ok(res.maxStep <= STEP + 0.01, `the view never steps more than ${STEP} px a frame (${res.maxStep.toFixed(1)})`);
   });
-  // (sideways the clear view is ~331 world px tall and her line 350-555 px over his feet while it is told: him and the line fit on few
-  //  frames, or none. Where they fit, the line is in view; where they do not, it is a named limit, ENG-46F REPORT, the lead's ruling)
+  // (sideways the usual clear view is ~331 world px tall and her line 350-555 px over his feet while it is told: the view OPENS for it
+  //  (PieceHost.frame, capped at GIANT_FRAME.max 1.65). Where he and the line fit the opened view, the line is in it; at the tell's very
+  //  start (555 px) even 1.65 is short: named in ENG-46F's REPORT)
   test(`${setting} sideways: where he is in the clear view and her told line can fit with him, the line is in it`, (t) => {
     const res = rideUnderTell(setting, 844, 390);
     t.diagnostic(JSON.stringify(res));
     assert.ok(res.tellFrames >= 30, `her second line was told while he rode (${res.tellFrames} frames)`);
     assert.equal(res.fitSeen, res.fit, `in view on every frame it fits (${res.fitSeen}/${res.fit})`);
+    assert.ok(res.seen >= res.tellFrames * 0.6, `the view opens for it: the line in view on most of the tell (${res.seen}/${res.tellFrames})`);
+    assert.equal(res.heroOut, 0, 'he stays in the clear view all the way up her wake and down (never under the HUD)');
     assert.ok(res.maxStep <= STEP + 0.01, `the view never steps more than ${STEP} px a frame (${res.maxStep.toFixed(1)})`);
   });
 }

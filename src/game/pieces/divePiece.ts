@@ -82,9 +82,12 @@ export class DivePiece implements StagePiece {
     // within LINE_FOCUS.reach of him, the view keeps him and the part of the line nearest him in the clear view under the HUD band
     // (PieceHost.focus, cameraFollow.ts focusY). A rider rising under a line told over him had it in or over the HUD band upright (4-6's
     // twist, toy 4-92: the camera trails a rise). Where her line already comes down to him (a lip) the box is about him alone, and the
-    // view does not move (focusY moves it only when the box is not already in the clear view). ENG-46F
-    const want = this.lineFocus(p.x, p.y, host.view ? host.view.h > host.view.w : true);
-    if (want) host.focus(want);
+    // view does not move (focusY moves it only when the box is not already in the clear view; frameWide opens it only when it does not fit). ENG-46F
+    // (sideways the clear view is ~331 px tall, under her line's 350-555 px over a rider: there the view is ASKED TO OPEN until the box fits
+    //  (PieceHost.frame: eased out, capped at GIANT_FRAME.max, and back as the giant's is); upright it fits, and is only kept in view)
+    const upright = host.view ? host.view.h > host.view.w : true;
+    const want = this.lineFocus(p.x, p.y, upright);
+    if (want) { if (upright) host.focus(want); else host.frame(want); }
   }
 
   /** the box the view should keep while a line is told near him (him and the part of her line nearest him), or null */
