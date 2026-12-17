@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:37 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:42 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -54,14 +54,17 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   CHECKED). Rough spot named: upright, low in the gorge, the thin rows read as a column of round beads. JOB 2 GO: the room's render
   cost (~72 ms headless upright vs ~20 for 4-2, inherited), cause first, to within 1.25x 4-2; with it, the thin rows as fewer, larger,
   uneven puffs, 1e green, retakes; GO given this morning. Budget 1 h 30, hard stop 2 h 15. DIRECT-43 merges its final head with ENG-QUEUE's.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): 4-5's pieces ACCEPTED 0b5a3d8a2 (logs read by the lead; CHECKED). Fault jobs
-  for DIRECT-45 on one head line: (1) a net knot gets its own tip 'w4:knotNet', "Hang still under the knot. I'll untie it." (the shared
-  'w4:knot' vine tip would never teach 4-5); (2) stageTime.ts learns nets and knots (4-5 models 63 s, stageQuality #42/#49 red); (3)
-  zones.test #113 judges a direct level by its own data, the check still biting. Budget to ~1:15 PM. DIRECT-45 merges its final head.
-- DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. PLAN (dceaaf1c3) GO: type
-  'ascent'; words as level44 (dotLinesData rows); pokeyJournal '4-5' = the lead's "Climbed the soldiers' old nets across the falls. Dot untied
-  the knots. I hung on. We take turns."; knot-gated ledges >= 180 px over the net (ACCEPTED). LAID 1c8c770c7 (tsc, validateStage both
-  settings, REPORTED). Two engine reds sent to ENG-45A. 2 h from GO, hard stop 4 h.
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): 4-5's pieces ACCEPTED 0b5a3d8a2. Fault jobs for DIRECT-45 on ONE head line,
+  one accept at the end --base 0b5a3d8a2, hard stop 2:15 PM: (1) net-knot tip 'w4:knotNet' DONE 71bbf0f18 (REPORTED: netKnotTeach 4/4,
+  plant red; touched 18 files 154/0; lock 102/102; still 683e23f95 on Easy) + ruling (A): it goes out as a stage teach so Normal shows it
+  (net knots only; 4-4/4-8 unchanged); (5) NEW: netBot.ts:52-64 takes every knot ahead as a task (4-5: 0/40 every tier), a task only
+  within reach + toy + plant, FIRST; (B) the guide draws a second Dot at a knot on Easy (it ignores dotOut): fixed in its line, and it
+  says first whether 4-4 shows it (then it goes into 4-4's release); (4) the lookout toy row; (3) zones #113; (2)+(C) stageTime prices every
+  knot's true wait (4-4/4-8/4-9 only go up, by exactly that, table in the REPORT).
+- DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Head c694be25d: playable to the
+  shrine (REPORTED). castBots 1-40 both settings 352/360, medians 147-172 s, none under 2:00, 6 misses with one rescue at the last net's
+  top (catch shelf added, re-running) — made WITH its own uncommitted netBot fix, so not final. Waits on ENG-45A's heads (1)-(5): merge each,
+  then castBots, the reds, drawcheck, lock on the merged head.
 - ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces, code head 671f4819d (framing ACCEPTED on the look Tue). RESUMED: the
   checks once, base da6d54f1d; budget 1 h 30. Its art is in (cut/48, fe0c2938e): told; it wires it after its accept, on GO.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces, code head a8f2d4d04 (four look items ACCEPTED Tue). RESUMED: prove
@@ -109,3 +112,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   its own two w5Order reds at fc2960f7a (checks re-running). ENG-MIST named job 2's cause (61 puff images a frame, w4Play.ts:867-888). Art: round-1 cuts done.
 - 11:16 AM: DIRECT-44 STOP (chime card missing on 3 of 4 page plays) -> ruled (A), fault job to ENG-CHIME; ENG-QUEUE new head ca97bb9a2.
 - 11:37 AM: ART 789b done: 20 files committed fe0c2938e (2 held back for seams); sandbox terminated (CANCELED, CHECKED); HF-SPEND logged. DIRECT-45 lookout test ruled an engine job: ENG-45A job (4), a toy row.
+- 11:42 AM: RULINGS: ENG-45A (A) net-knot teach as a stage teach, (B) two Dots fixed in its line (4-4 checked first), (C) price every knot, (5) netBot reach (DIRECT-45's find) first; hard stop 2:15 PM. ENG-QUEUE (c): a ruling-1 hazard lesson skips the busy limit (4-2 headwind teach); the leaf teach lost on the page on base too: cause first. DIRECT-45 4-5 playable, waits on ENG-45A.
