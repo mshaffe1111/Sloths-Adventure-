@@ -10738,11 +10738,12 @@ export class GameEngine {
       },
       // (a kit tip that names the thing it teaches (the chimes) is that thing's first-time teach: said once per save on Tips, whichever of it,
       //  a stage's row naming the same thing or a zone's fallback comes first; it does not wait out Tips' busy cap, ENG-CHIME)
-      tip: (key, text, seconds, thing) => {
+      tip: (key, text, seconds, thing, at) => {
         if (tipHeard(id, key)) return;
         // (a kit tip about a thing the stage teaches itself, still to come ahead of him, waits for it, and is not marked sent: one line for one
         //  lesson. 4-4's kit chime tip fired 240 px before the stage's chime row and, on Help, that row was then the same thing again)
-        if (thing && teachDue(thing, this.proto?.hints ?? [], p.x)) return;
+        // (`at`: where the thing it is about stands, the ringing chime: only a teach laid at or before it is due for it)
+        if (thing && teachDue(thing, this.proto?.hints ?? [], p.x, at)) return;
         markTipHeard(id, key);
         this.guide(text, seconds, thing ? { thing } : undefined);
       },

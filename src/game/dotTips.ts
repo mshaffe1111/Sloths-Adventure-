@@ -278,8 +278,10 @@ export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unk
  * its beforeX at `x`). A fallback for the thing (a zone's line, a kit's tip) waits for it: one line for one lesson (ENG-DARKW; the kit's
  * chime tip on 4-4, DIRECT-44's page trace 12-17)
  */
-export function teachDue(thing: string, hints: readonly { text: string; teach?: true; thing?: string; shown?: boolean; beforeX?: number }[], x: number): boolean {
-  return hints.some((h) => h.teach && hintThing(h) === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX));
+export function teachDue(thing: string, hints: readonly { x?: number; text: string; teach?: true; thing?: string; shown?: boolean; beforeX?: number }[], x: number, upTo?: number): boolean {
+  // (`upTo`: only a teach laid at or before this x, the thing the fallback is about: a row laid past the chime that rings now does not
+  //  teach that chime, and the kit's tip says it, chimeOnce.test)
+  return hints.some((h) => h.teach && hintThing(h) === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX) && !(upTo !== undefined && h.x !== undefined && h.x > upTo));
 }
 
 /**

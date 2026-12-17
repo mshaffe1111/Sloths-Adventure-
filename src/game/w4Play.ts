@@ -131,7 +131,7 @@ export interface W4Host {
   hurt(dir: number): void;
   /** a Dot line, once per stage (`key` remembers it); `thing`: the thing it teaches the first time (a dotTips.ts FIRST_OF thing), said
    *  once per save on Tips by whichever line about it comes first (engine.ts GuideOpts.thing) */
-  tip(key: string, text: string, seconds: number, thing?: string): void;
+  tip(key: string, text: string, seconds: number, thing?: string, at?: number): void;
   /** a Dot line, every time (a note she reads aloud) */
   say?(text: string, seconds: number): void;
   /** keep a find in the satchel SILENTLY (a note Dot has just read off a leaf): no bell, no burst, no card */
@@ -454,7 +454,7 @@ export class W4Play {
       if (lean.ringing && h.t - this.chimeRang[i] > 0.6) {
         this.chimeRang[i] = h.t;
         h.sfx('chime');
-        if (zoneState(z, h.t).phase === 'warn') h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, 'chimes');
+        if (zoneState(z, h.t).phase === 'warn') h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, 'chimes', c.x);
       }
     });
 
