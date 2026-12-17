@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -136,6 +136,12 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   words unchanged. On a scratch merge with t-eng-46a: climbTime 4-6 118.9 s N / 120.1 s E (PASS), rollGuard 119.4 s, directLevel46 8/8.
   (The 86 s was the older head.) GO: merge t-eng-46a 287a22ed3 + t-eng-46r ae671ac5d, then castBots, dive bots, seedlist, traces, stills
   (LOOK), lock, drawcheck, once each, in parallel with the two engine acceptances. Budget 1 h 15, hard stop 1 h 45.
+  1:46 PM: merged head eedc2c96a (t-eng-46a 287a22ed3 + t-eng-46r ae671ac5d, clean); directLevel46/climbTime/w4RealReach 20/0. STOP:
+  castBots kid + adult 0/40 both settings (stuck at x ~13030 on the ground before C2's basin: the route leaves the ground in a diagonal, diveStep's
+  dir from a target above/behind him skips the wake; traced by it). Tiers: child 22/27, middle 25/19, expert 25 of 40, one rescue each (C2's
+  basin, a 480 px wall at 14400, the twist's basin, child waits). RULED: (b) reshape C2 around the bot = NO; Cause 1 -> new lane ENG-46B.
+  Cause 2: DIRECT-46 settles with the real engine whether a PLAYER can leave each basin (no = a dead end, fix the layout as design; yes = to
+  ENG-46B). Meanwhile stills (LOOK), lock, drawcheck; HOLD castBots, dive bots, traces until ENG-46B's head.
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release, xhigh; started 1:11 PM): 0.10.14 = 4-3 + 4-4 + ENG-CARD 2a9832329 + 4-2's chimes row,
   brief 6c737abe0. PHASE 1 now: a trial union on the levels' current heads, rerere on, squash-aware from ae51d398c (the lead's merge-tree:
   4-3 11 conflicting files, 4-4 6), reports every resolution, waits. PHASE 2 on the lead's word with the final heads: lock, seedlists,
@@ -174,6 +180,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   steps wx by F.w-u; when wx-drift lands a hair under a multiple of 680 the step (~1e-12) is under half a float step at x ~16,879 and wx never
   moves: an endless loop, a phone would freeze. Not an Easy rule: any fractional x and drift can land on it (chance where it is met). Brought in by ENG-MIST 6608c7bd2 (merged dfac770ad). GO: fix on t-eng-hang, bounded red test,
   plus any loop of the exact same shape; traces Easy + Normal sideways.
+- ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY (engine, high; started 1:46 PM): brief 453befd2f. The bot rides her wake from flat ground
+  (4-6's C2): the route's way into a wake + diveStep's dir from a target above/behind him; base eedc2c96a, branch t-eng-46b; red/green in
+  the real engine + a toy row + a plant; castBots 4-6 1-40 every tier both settings; castBots 4-2 before/after (live: worse = STOP);
+  touched --base eedc2c96a; lock. Budget 1 h 15, hard stop 1 h 45.
 - ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high): DONE, ACCEPTED BY RULING c77e1fa4c at 1:42 PM (accept.ts: lock 102/102 PASS; its
   touched log's first line is "head ..." not "# touched ...", so the lead READ it: touched.ts's whole output, the same 4 files the lead's own
   touched.ts lists for e6741fafb..c77e1fa4c, 44/0, EXIT 0; CHECKED). (B) realReach.ts placeAt clears the latched exit before each placement
@@ -255,3 +265,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:40 PM: ENG-HANG found the 4-3 freeze: the mist puff field's wrap loop never advances at a float edge (a real phone freeze; ENG-MIST 6608c7bd2). Fixing. ENG-46A: 4-2 after 360/360 byte for byte. DIRECT-46 merged head eedc2c96a, full round running.
 - 1:42 PM: ENG-44D ACCEPTED BY RULING c77e1fa4c (log read); named to DIRECT-44 (merge, directLevel44, the suite). Lane idle. Working lanes: DIRECT-43, DIRECT-44, DIRECT-45, DIRECT-46, ENG-46A (checks only), ENG-HANG, REL-44.
 - 1:43 PM: 4-5 DONE as a level (244bafe7b; traces read by the lead). DIRECT-45 idle until REL-45.
+- 1:46 PM: DIRECT-46 STOP: castBots kid/adult 0/40 at 4-6's second crosswind (a bot fault: it cannot go into her wake from flat ground). Reshaping the level for the bot REFUSED. ENG-46B STARTED (brief 453befd2f). DIRECT-46 checks the basins for a player's way out.
