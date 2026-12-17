@@ -1,0 +1,29 @@
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+import { RealPlay } from '/home/user/Sloths-Adventure-/src/game/realPlay.ts';
+import { castRun } from '/home/user/Sloths-Adventure-/tools/inspect/castBots.ts';
+import { isRide } from '/home/user/Sloths-Adventure-/src/game/diveTime.ts';
+const rec: Array<{ t: number; x: number; y: number; vx: number; g: boolean; cl: boolean }> = [];
+let dives: any[] = [];
+const orig = RealPlay.prototype.frame;
+RealPlay.prototype.frame = function (this: any, pad: any) { const r = orig.call(this, pad); const p = this.p; if (!dives.length) dives = (this.stage.dives ?? []).filter(isRide); rec.push({ t: this.t, x: p.x, y: p.y, vx: p.vx, g: p.grounded, cl: p.climbing }); return r; };
+const seed = Number(process.argv[2] ?? 1), bot = process.argv[3] ?? 'kid';
+const row = castRun(bot, 'normal', '4-6', seed);
+console.log('row', row.time, row.end, row.pass, 'frames', rec.length);
+// columns
+const cols = new Map<string, any>(); for (const d of dives) cols.set(d.wake.x0 + ',' + d.wake.x1, d.wake);
+let stillTot = 0;
+for (const w of cols.values()) {
+  // still on ground within 260 px of the column, below its top
+  const near = rec.filter((f) => f.g && Math.abs(f.vx) < 18 && f.x > w.x0 - 260 && f.x < w.x1 + 260 && f.y > w.top);
+  const st = near.length / 30; stillTot += st;
+  const inside = rec.filter((f) => f.x >= w.x0 - 20 && f.x <= w.x1 + 20 && f.y > w.top - 40 && f.y < w.bottom + 40 && !f.g);
+  console.log('col', w.x0, w.x1, 'still near', st.toFixed(1), 's', 'in air in wake', (inside.length / 30).toFixed(1), 's');
+}
+const allStill = rec.filter((f) => f.g && Math.abs(f.vx) < 18).length / 30;
+console.log('still near dives', stillTot.toFixed(1), 'still anywhere', allStill.toFixed(1), 'total', (rec.length / 30).toFixed(1));
+// still runs: contiguous still-on-ground stretches >= 0.5 s
+let i = 0; const runs: string[] = [];
+while (i < rec.length) {
+  if (rec[i].g && Math.abs(rec[i].vx) < 18) { let j = i; while (j < rec.length && rec[j].g && Math.abs(rec[j].vx) < 18) j++; const d = (j - i) / 30; if (d >= 0.5) runs.push(`t ${rec[i].t.toFixed(1)} x ${Math.round(rec[i].x)} y ${Math.round(rec[i].y)} ${d.toFixed(1)}s`); i = j; } else i++;
+}
+console.log('stills', runs.join(' | '));

@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: no dives, a wake no higher than a jump, and a wake his route does not reach hold him nothing
+ok 1 - no dives, a wake no higher than a jump, and a wake his route does not reach hold him nothing
+  ---
+  duration_ms: 2.779355
+  type: 'test'
+  ...
+# Subtest: a ride on her cycle: its rise, less his own time across it (he can come to its lip as it blows: no wait is forced)
+ok 2 - a ride on her cycle: its rise, less his own time across it (he can come to its lip as it blows: no wait is forced)
+  ---
+  duration_ms: 0.270156
+  type: 'test'
+  ...
+# Subtest: a great dive forces its tell and dive from his mark, and the hold pushes the next ride back
+ok 3 - a great dive forces its tell and dive from his mark, and the hold pushes the next ride back
+  ---
+  duration_ms: 0.350359
+  type: 'test'
+  ...
+# Subtest: the time model reads her dives from the pieces alone: each ride's rise once per column, a great dive's forced tell and dive
+ok 4 - the time model reads her dives from the pieces alone: each ride's rise once per column, a great dive's forced tell and dive
+  ---
+  duration_ms: 63.405044
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 370.588649
+EXIT 0

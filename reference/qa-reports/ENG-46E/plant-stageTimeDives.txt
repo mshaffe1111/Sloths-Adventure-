@@ -1,0 +1,49 @@
+PLANT on 9961c5989: playedDiveSeconds without diveWaitSeconds
+diff --git a/src/game/stageTime.ts b/src/game/stageTime.ts
+index 7ef4b49f8..ae86b4aa5 100644
+--- a/src/game/stageTime.ts
++++ b/src/game/stageTime.ts
+@@ -406,4 +406,4 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
+  * and run branches, climbTime.ts modelPlayed), as playedKnotSeconds is for Dot's knots (ENG-45B). ENG-46A fault job C, 12-17
+  */
+ export const playedDiveSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number =>
+-  diveSeconds(stage.dives ?? [], walkSpeed(P)) + diveWaitSeconds(stage.dives ?? []);
++  diveSeconds(stage.dives ?? [], walkSpeed(P));
+TAP version 13
+# Subtest: 4-91 (one ride on her cycle): the time model reads his mean wait for a usable blow on top of the ride's rise, the typical and the quick player alike
+not ok 1 - 4-91 (one ride on her cycle): the time model reads his mean wait for a usable blow on top of the ride's rise, the typical and the quick player alike
+  ---
+  duration_ms: 86.002977
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/e46plant/src/game/stageTimeDives.test.ts:40:1'
+  failureType: 'testCodeFailure'
+  error: 'typical: the wait over the rise: 0 vs 3.365570987654321'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    near (/tmp/claude-0/s/881042970637/scratchpad/e46plant/src/game/stageTimeDives.test.ts:21:73)
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/e46plant/src/game/stageTimeDives.test.ts:50:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: the wait: one per column, either dive over a twist will do, never for a great dive or a wake that is no ride
+ok 2 - the wait: one per column, either dive over a twist will do, never for a great dive or a wake that is no ride
+  ---
+  duration_ms: 1.19222
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6418.214787
+EXIT 1
