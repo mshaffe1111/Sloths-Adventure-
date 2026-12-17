@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -121,6 +121,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   Started 5:00:18 PM on f5787fc93 (hard stop 6:30). QUEUED NEXT on it: ENG-48F (the horn's send-back; budget 1 h 15, hard stop 1 h 45).
   5:06 heads-up: on f5787fc93 4-8 is still the old proto stage (protoStage.ts:4062 lays the nests); RULED 5:09 PM: retire it whole (the
   block, w4Stage48.test.ts, w4Nests.ts, drawNest, cliffNests/nestWind); lock 101/102 base->head (4-8, intended), 102/102 on the scratch merge.
+  CHECKPOINT 5:27 (REPORTED): head 2faea3336; World 4 set on a scratch merge with t-direct-48 f35fbfd8e 213/213 (f35fbfd8e alone
+  209/214: fonts, freed chick, Dot-explains, old 4-8 trade, old 4-8 realReach); plants red for (2), (3), (5). Found: the veil row's
+  new-look text was null on the base (the line was CUT on every setting); now the lead's words. RULED 5:28 PM: retire netWhole/netTorn
+  too (drawNetArt's only caller was w4Nests): repack the stage-art atlas by its packer, other frames byte-exact; STOP if no packer.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
