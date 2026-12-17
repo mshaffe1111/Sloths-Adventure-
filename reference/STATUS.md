@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:44 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:49 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -43,11 +43,17 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): RESUMED by 10:44 AM. (1) The union t-eng-chime-44 e6741fafb (one storm card on
   4-4): conflict-touched + lock vs 3d07379e7, accept-form logs; budget 1 h. The lead accepts by ruling; DIRECT-44 merges. (2) ENG-QUEUE on
   fbd60250c, base 3fc614ebf: touched + lock, the scratch merge with t-direct-43 + the molting line, the 4-1/4-2/4-3 traces; budget 2 h.
-- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. The billowed near edge is code at dde67c4c8 (flat-topped puffs;
-  NOT yet looked at: no stills were taken after it). RESUMED: stills both shapes + side-by-sides vs 5008aae64 first, then accept-form logs on
-  dde67c4c8, base 5008aae64; budget 1 h 15. Job 2 (the room's render cost, to within 1.25x 4-2) waits for the lead's GO after the look.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): 4-5's pieces, code head 0b5a3d8a2 ACCEPTED on the look (Tue). RESUMED: the checks
-  once (drawcheck, touched, lock vs 6341276d1, netBots 1-3, the page bot matrix); budget 1 h 30. Then the lead's accept, then DIRECT-45.
+- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. The billowed near edge ACCEPTED dde67c4c8 (the lead's accept.ts
+  PASS: touched 47 files 277/277, lock 102/102; the lead LOOKED at side-by-side-2 upright and both near-edge crops: soft bank, no hairline;
+  CHECKED). Rough spot named: upright, low in the gorge, the thin rows read as a column of round beads. JOB 2 GO (11 AM): the room's render
+  cost (~72 ms headless upright vs ~20 for 4-2, inherited), cause first, to within 1.25x 4-2; with it, the thin rows as fewer, larger,
+  uneven puffs, 1e green, retakes. Budget 1 h 30, hard stop 2 h 15. DIRECT-43 merges its final head with ENG-QUEUE's.
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): DONE. 4-5's pieces ACCEPTED 0b5a3d8a2 by the standing ruling (the lead read
+  touched-0b5a3d8a2.txt: 4043 pass, the only reds validate.test 40-43, the same four names as its base log; lock 102/102; netBots 1-3
+  135/135, page bot matrix 90/90 to the shrine, drawcheck PASS REPORTED; logs on t-eng-45a b54bff197; CHECKED). Its checks had finished
+  Tue night; the logs survived uncommitted. Frozen; told to stop.
+- DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b, branch t-direct-45. Started
+  this morning; checkpoint (a) the plan in 20 min, then the lead's GO; 2 h from GO, hard stop 4 h.
 - ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces, code head 671f4819d (framing ACCEPTED on the look Tue). RESUMED: the
   checks once, base da6d54f1d; budget 1 h 30. Its monkey/horn/gate art waits for the re-run.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces, code head a8f2d4d04 (four look items ACCEPTED Tue). RESUMED: prove
@@ -82,3 +88,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - By 10:44 AM, the drill: 4-2's deploy CHECKED (APK v0.10.13-58, gh-pages d91b46b99); the art run lost (sandbox COMPLETED, CHECKED); every lane
   failed at 9:41 PM Tue on the weekly limit (CHECKED on ENG-45A's events). Resumed CHIME/QUEUE, MIST, 45A, 48A, 46A with fresh-container
   briefs; 13 finished sessions archived; yesterday's page saved to archive/status/2026-12-15.md.
+- 10:49 AM: ENG-45A ACCEPTED 0b5a3d8a2 (inherited 40-43 only, read by the lead); DIRECT-45 started on it. ENG-MIST's edge ACCEPTED
+  dde67c4c8 (accept.ts PASS, stills looked at); its job 2 GO with the thin-row beads folded in.
