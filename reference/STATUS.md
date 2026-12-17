@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -68,6 +68,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   only 4-6 moved of 270 builds. To DIRECT-46 with ENG-46F. WORKING as ENG-R6 since ~4:39 PM (brief eng-r6.txt 299dcb4bc), a RELEASE red:
   rollGuard 4-3 118 s < 120 (eraRoll's quick model counts no patience); base release-0.10.14 c609c46d2, branch t-eng-r6; 40 min, hard
   stop 1 h (~5:39). QUEUED next: ENG-48D (4-8's keep waits in the time models).
+  ENG-R6 CORRECTION 4:54 (REPORTED): the 4:52 "172.6 s" was a double count (beats.ts:226-229 already add each patience fill);
+  fixed 7fd5ea20a: the quick model takes the beats' fills out and adds R5's patienceSeconds once: 4-3 quick 118.1 -> 131.1 s on all 10
+  rolls (+6.5 over castBots' fastest 124.6; within the ~10% asked); moved besides: 4-6 (+6-15 s), 4-9 (+0.4-4.8); plant red. rollGuard,
+  touched and lock running; final report next.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
@@ -91,6 +95,15 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   time moved -7..+4 s (ruled (a): keep A1, the new rows are the record). ENG-48C STARTED 4:50 PM from f5787fc93 on t-eng-48c (brief
   eng-48c.txt cfbe55937, five parts: the far spire view w4-48#spire-far, w4Runtime hears the kit, retire w4Nests, the notch font, the veil
   tip words). ~1 h 30, hard stop 2 h; checkpoint with the toy's stills when part (1) draws.
+  4:56 PM CHECKPOINT (REPORTED): part (1) draws, t-eng-48c 101c32609: pieces/viewPiece.ts, Beat.views {art,x,y,scale}, a 'far' layer
+  after the painted strips and before the deep-fall mist (pieceHook.test 8/8), parallax 0.3, hazed once at load (#dff0ee 0.34; one
+  drawImage, no new canvas), viewFaults refuses uncatalogued art and a view no camera shows; catalog w4-48#spire-far; toy 4-66. The lead
+  LOOKED at both lip stills (CHECKED): the hazed spire, nest and both chicks across the gap, behind everything, foot in the mist. LOOK ITEM
+  (no fix yet): the mist band under the gap starts with a straight vertical edge against the cliff's ragged face; it names the piece.
+  Context SHORT: finishes part (1)'s bar and stops clean. Parts (2)-(5) -> ENG-48E (fresh).
+- ENG-48E session_01FhBbYNks2Sgy7yGVg9TxzT (engine, high; created 4:59 PM): eng-48c.txt parts (2)-(5) (w4Runtime hears the kit's
+  lines on any stage; retire w4Nests whole; notchPiece's live face; the veil tip words). Brief eng-48e.txt (beae54c22). Base f5787fc93,
+  branch t-eng-48e (parts 2-3 also on a scratch merge with t-direct-48). Budget 1 h, hard stop 1 h 30 from its start.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
@@ -102,6 +115,12 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   meets its gatekeeper kind twice (taught, then turned, never a copy); its A (two-rhythm rocks), C (two winch gates on one horn clock),
   D (horn stretch doubled); floor II's wind stays WITH him and turns (pushes toward that floor's hazard), not a second headwind; no
   padding; budget 6:05 PM, hard stop 8:05 PM; checkpoint after floors I-II (castBots s1-2 + stills).
+  REPORTED 4:56: s1-40 on 9b47407f3 360/360, 0 rescues, 320/360 under 2:00 (kid 63.6). Floors I-II rebuilt b0f557272: each
+  gatekeeper taught at a mid-floor outcrop, turned at the stair with the floor's reprise; s1-2 kid 84 s (was 63). Its read: quick bots
+  take a hit rather than wait, so walk-through hazards buy no time. The lead LOOKED at r2-3, r2-4, r2-6 (CHECKED: they read). RULED
+  4:58: quick = kid tier; bar none under 2:00, kid median aim 2:30, 2:15+ accepted if every beat is real; Easy keeps both per floor;
+  time from beats nobody can walk through (horn clocks, clocked winch gates, veils, the lookout's eat window, 4-3's patience pieces);
+  kid median after III and after V; if still under 2:00 after V, STOP with numbers.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -128,6 +147,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   4:51 PM: told to re-squash M1 from 26e76a9aa NOW (no wait for R6) and run on the union: touched of what moved, castBots 4-3
   s1-40, lock, drawcheck 4-3, 4-3's lessons-ON page plays (both chimes heard and seen before each lane), each red left to the union shown
   green; then add M-R6 when it lands, ONE freeze, re-run what R6 touches. No freeze around a red.
+  REPORTED 4:56: 4-3 REBUILT as M1b 6ce526f55 on release-0.10.14 (4-3's change since M1's head as one squash; ONE conflict,
+  storyNoTwice's panel list, resolved as both in STAGE_PANELS order, recorded in rerere); tsc 0; storyNoTwice + directLevel43 + zones
+  32/32. drawcheck ALONE on c609c46d2 48/48 PASS (1035 s). Running on 6ce526f55: stageQuality + w4RealReach, castBots 4-3 s1-40,
+  drawcheck 4-3, lock --intended 4-3; then clipcheck, the test page, page plays. Holds the freeze for ENG-R6.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -309,3 +332,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 4:53 PM: 4-8 found half length at castBots s1-2 (kid 63 s); rebuild ruled (each floor taught + turned, no padding). DIRECT-44 final, idle.
 - 4:56 PM: ENG-QUEUE2 trial trace: 4 of the 4-6 lesson faults fixed by the queue, 2 left -> ENG-QUEUE3 (same session, base c609c46d2,
   hard stop 6:15). SLIP: the lead's ENG-QUEUE3 message said 4:57; date said 4:56 (typed ahead by a minute). Owned.
+- 4:59 PM: ENG-R6 found its own double count (4-3 quick 131.1 s, no route over-read); REL-44 rebuilt 4-3 (M1b); spire view draws
+  (looked at); ENG-48C stops after part (1), ENG-48E (fresh) takes parts 2-5; DIRECT-48 floors I-II rebuilt, kid 84 s, ruled on time sources.
