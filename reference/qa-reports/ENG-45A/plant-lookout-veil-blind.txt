@@ -1,0 +1,36 @@
+# plant: a curtain of water no longer hides him from the lookout (W4Play.behindFall skips veils); Thu Dec 17 11:50:51 EST 2026
+881c881
+<     return (this.w4.falls ?? []).some((w, i) => this.flow[i] > 0.5 && inFall(w, px, feetY, 64));
+---
+>     return (this.w4.falls ?? []).some((w, i) => !w.veil && this.flow[i] > 0.5 && inFall(w, px, feetY, 64)); // PLANT: a curtain hides nothing
+TAP version 13
+# Subtest: a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+not ok 1 - a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 28.941223
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:204:1'
+  failureType: 'testCodeFailure'
+  error: 'behind the water: nothing'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:219:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 838.341599
+EXIT 1

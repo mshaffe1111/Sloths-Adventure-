@@ -8,6 +8,7 @@ import { RealPlay, DT, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
+import { LOOKOUT_TOY, lookoutToyLayout, lookoutToyW4 } from './direct/lookoutHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rockAt } from './rockfall.ts';
@@ -190,9 +191,19 @@ test('the thief (4-3): it takes the petal when he comes near, drops it when he c
   assert.ok(petal.collected && sim.p.fruitsCollected === before + 1, 'and the petal is his');
 });
 
-test('a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing', () => {
-  const look = (hide: boolean) => {
-    const sim = new RealPlay('4-5', 1);
+// (the veiled lookout on its own toy, 4-56, ENG-45A job 4: a piece's test never depends on a level laying it; the old 4-5 was the only one,
+//  until 4-5 went direct without it, DIRECT-45 12-17)
+const onLookoutToy = <R,>(fn: () => R): R => {
+  DIRECT_LEVELS[LOOKOUT_TOY] = { id: LOOKOUT_TOY, layouts: [{ normal: lookoutToyLayout('normal'), easy: lookoutToyLayout('easy') }], w4: lookoutToyW4 };
+  try {
+    return withFixtureConfig(threadFixtureLevel(LOOKOUT_TOY), fn);
+  } finally {
+    delete DIRECT_LEVELS[LOOKOUT_TOY];
+  }
+};
+test('a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing', () => {
+  const look = (hide: boolean) => onLookoutToy(() => {
+    const sim = new RealPlay(LOOKOUT_TOY, 1);
     const w4 = w4Of(sim);
     const i = w4.monkeys.findIndex((m: { job: string }) => m.job === 'lookout');
     const m = w4.monkeys[i];
@@ -202,7 +213,7 @@ test('a lookout (4-5): seen in the open it stares, then screeches and calls her;
     sim.stand(x, fl.y);
     sim.wait(CAP.stare + 0.5);
     return sim.w4!.monkeys[i];
-  };
+  });
   assert.ok(look(false).cool > 0, 'out in the open: it screeched');
   const hidden = look(true);
   assert.ok(hidden.cool === 0 && hidden.mode === 'sit', 'behind the water: nothing');
