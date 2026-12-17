@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:55 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:56 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -49,11 +49,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ca97bb9a2 (fc2960f7a superseded: lines waiting behind a MOVE tip that ended were never counted as asked, so 4-2 lost its leaf and headwind
   teaches; fix: any card that had its reading time marks the waiting lines asked; queue tests 309/309 REPORTED). Touched + lock + 4 page plays
   running, about 60 min.
-- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. The billowed near edge ACCEPTED dde67c4c8 (the lead's accept.ts
-  PASS: touched 47 files 277/277, lock 102/102; the lead LOOKED at side-by-side-2 upright and both near-edge crops: soft bank, no hairline;
-  CHECKED). Rough spot named: upright, low in the gorge, the thin rows read as a column of round beads. JOB 2 GO: the room's render
-  cost (~72 ms headless upright vs ~20 for 4-2, inherited), cause first, to within 1.25x 4-2; with it, the thin rows as fewer, larger,
-  uneven puffs, 1e green, retakes; GO given this morning. Budget 1 h 30, hard stop 2 h 15. DIRECT-43 merges its final head with ENG-QUEUE's.
+- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
+  accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
+  clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
+  64 -> 7.6 ms upright ledge; render within 1.25x of 4-2 everywhere; render+flush stand upright 1.47x (CARRIED: wider 1.65 view; checked on the
+  release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): 4-5's pieces ACCEPTED 0b5a3d8a2. Fault jobs for DIRECT-45 on ONE head line,
   one accept at the end --base 0b5a3d8a2, hard stop 2:15 PM: (1) net-knot tip 'w4:knotNet' DONE 71bbf0f18 (REPORTED: netKnotTeach 4/4,
   plant red; touched 18 files 154/0; lock 102/102; still 683e23f95 on Easy) + ruling (A): it goes out as a stage teach so Normal shows it
@@ -117,3 +117,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 11:42 AM: RULINGS: ENG-45A (A) net-knot teach as a stage teach, (B) two Dots fixed in its line (4-4 checked first), (C) price every knot, (5) netBot reach (DIRECT-45's find) first; hard stop 2:15 PM. ENG-QUEUE (c): a ruling-1 hazard lesson skips the busy limit (4-2 headwind teach); the leaf teach lost on the page on base too: cause first. DIRECT-45 4-5 playable, waits on ENG-45A.
 - 11:49 AM: LANE LOOK (branches opened): ENG-45A pushed e89490b44 ((2)/(C)+(3); named to DIRECT-45) and 465a7c759 (netBot reach, toy 4-55); ENG-48A checks 76ae3a776 (lock 102/102, bots 1512/1512, touch 504/504, page bot 18/18; touched log not yet in); ENG-MIST job 2 at 2fa86d215 (no retakes yet); ENG-46A no push in 51 min (touched running); DIRECT-45 stills of every beat 01f148d12: the lead LOOKED at all 33 upright: a level; 4 items sent (a lasting 'DOT PICKED THE KNOT!' label, the rocks card up at the tangle, ONE knot card after the merge, the slit teach). Re-armed the lane look for 12:19 PM.
 - 11:55 AM: ENG-48A ACCEPTED 671f4819d (accept.ts PASS, CHECKED); art job GO. ENG-45A head 766cf3818 ((1)-(5), (A)) named to DIRECT-45; (B) two Dots covers laid cards too. DIRECT-45 words: way.4-5 kept, once, after the net teach.
+- 11:56 AM: ENG-MIST job 2 ACCEPTED 2fa86d215 (accept.ts PASS + stills LOOKED, CHECKED); lane idle. ENG-QUEUE ca97bb9a2 accept-clean (REPORTED) but loses 4-2's headwind teach: lands only with ruling (c).
