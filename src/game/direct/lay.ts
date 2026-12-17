@@ -419,7 +419,8 @@ export interface Beat {
   notches?: Notch[];
   /** FAR VIEWS (pieces/viewPiece.ts; ENG-48C, 4-8's end: her spire across the gap): a catalog painting (`art`) drawn behind the whole
    *  playfield with its own far parallax, its foot's middle at (x, y) when the camera looks straight at it, `scale` its size. Checked
-   *  (viewPiece.ts viewFaults): its art in the catalog, and some camera on the stage can show it */
+   *  (viewPiece.ts viewFaults): its art in the catalog, some camera on the stage can show it, and whole in both shapes from its stand
+   *  (`at`, default the exit) */
   views?: View[];
   /** FALLING VEILS (World 4's curtain of water over the path with a hollow behind it: waterfalls.ts Waterfall.veil; ENG-48A, 4-8 floor V):
    *  standing in one he is hidden from a lookout. Checked (cliffKeep.ts veilFaults) */
@@ -953,7 +954,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     platforms.push(laid.platform as Platform);
     winchGates.push(laid.gate);
   }
-  const badViews = viewFaults(views, { width: L.width, height: L.height });
+  const badViews = viewFaults(views, { width: L.width, height: L.height }, L.exit);
   if (badViews.length) throw new Error(`direct level ${config.id}: ${badViews.join('; ')}`);
   const badNotches = notchFaults(notches, vines);
   if (badNotches.length) throw new Error(`direct level ${config.id}: ${badNotches.join('; ')}`);

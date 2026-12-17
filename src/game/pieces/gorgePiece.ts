@@ -5,7 +5,9 @@
  *     repeated over its box, only those in view;
  *   - the CUT LEDGE's LIPS ('world': after the platforms, behind him): each at its box, mirrored for a break at the left;
  *   - the WHITE MIST ('front': over the platforms and him, hiding what lies in it, a soft ledge under the opening hang): its band repeated
- *     across from its top, and solid white under it to the world's foot.
+ *     across from its top, and solid white under it to the world's foot. An end of the band in OPEN AIR (no painted face or lip over it,
+ *     and not at the world's side) is SOFT (ENG-48G; 4-8's end: it began with a straight vertical cut): band and fill fade out over
+ *     MIST_END.w px, in MIST_END.steps strips, never a straight edge. An end under a painted face or lip (4-1's) is drawn as before.
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -20,16 +22,51 @@ export interface GorgeRow {
   mists: Array<{ x0: number; x1: number; top: number; bottom: number }>;
 }
 
+/** a mist band's soft end in open air: it fades out over `w` world px, in `steps` strips (each `1 / steps` of the white) */
+export const MIST_END = { w: 200, steps: 10, cover: 8 } as const;
+
+/** is the band's end at x open air? Not when a painted face or lip is over it (within MIST_END.cover px), nor at the world's side */
+export function mistEndOpen(row: GorgeRow, x: number, worldW: number): boolean {
+  if (x <= 0 || x >= worldW) return false;
+  const c = MIST_END.cover, L = GORGE_ART.lip.w;
+  if (row.faces.some((f) => x >= f.x0 - c && x <= f.x1 + c)) return false;
+  return !row.lips.some((l) => x >= l.x - c && x <= l.x + Math.min(L, l.w ?? L) + c);
+}
+
 class GorgePiece implements StagePiece {
   readonly kind = 'gorge';
   readonly layers: readonly PieceLayer[];
+  /** each band's soft ends (mistEndOpen): its left, its right */
+  private readonly soft: Array<[boolean, boolean]>;
 
-  constructor(private readonly row: GorgeRow) {
+  constructor(private readonly row: GorgeRow, worldW = Infinity) {
     warmGorgeArt();
+    this.soft = row.mists.map((m) => [mistEndOpen(row, m.x0, worldW), mistEndOpen(row, m.x1, worldW)]);
     this.layers = [...(row.faces.length ? ['under' as const] : []), ...(row.lips.length ? ['world' as const] : []), ...(row.mists.length ? ['front' as const] : [])];
   }
 
   step() {}
+
+  /** the band m between xa and xb (world px), cut to the view: its painted mist from its top, and its own white under it */
+  private band(ctx: CanvasRenderingContext2D, m: GorgeRow['mists'][number], xa: number, xb: number, vx0: number, vx1: number, vy0: number, vy1: number,
+    pic: ReturnType<typeof gorgePic>, foot: ReturnType<typeof gorgeMistFoot>) {
+    const M = GORGE_ART.mist, x0 = Math.max(xa, vx0), x1 = Math.min(xb, vx1);
+    if (x0 >= x1) return;
+    // (the band's own white under it, from its last DENSE row to the world's foot, read from its picture (gorgeArt.ts mistFootOf):
+    //  the band's soft fade is drawn over the fill, so no rock shows between them and the fill has no edge of its own)
+    const fy = foot ? m.top + foot.y : Infinity;
+    if (foot && fy < Math.min(m.bottom, vy1)) {
+      ctx.fillStyle = foot.colour;
+      ctx.fillRect(x0, Math.max(fy, vy0), x1 - x0, Math.min(m.bottom, vy1) - Math.max(fy, vy0));
+    }
+    if (!pic || m.top + M.h < vy0) return;
+    // (its tiles from the band's own x0, those in view, each cropped to xa..xb (a whole band: only its last, at x1), never squeezed)
+    for (let i = Math.floor((x0 - m.x0) / M.w); m.x0 + i * M.w < x1; i++) {
+      const tx = m.x0 + i * M.w, c0 = Math.max(tx, xa), c1 = Math.min(tx + M.w, xb, m.x1);
+      if (c1 <= c0) continue;
+      ctx.drawImage(pic, (pic.naturalWidth * (c0 - tx)) / M.w, 0, (pic.naturalWidth * (c1 - c0)) / M.w, pic.naturalHeight, c0, m.top, c1 - c0, M.h);
+    }
+  }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, vx0 = v.x, vx1 = v.x + v.w / v.zoom, vy0 = v.y, vy1 = v.y + v.h / v.zoom;
@@ -68,22 +105,21 @@ class GorgePiece implements StagePiece {
       }
     } else if (layer === 'front') {
       const pic = gorgePic('mist'), foot = gorgeMistFoot();
-      const M = GORGE_ART.mist;
-      for (const m of this.row.mists) {
-        if (m.x1 < vx0 || m.x0 > vx1 || m.top > vy1) continue;
-        // (the band's own white under it, from its last DENSE row to the world's foot, read from its picture (gorgeArt.ts mistFootOf):
-        //  the band's soft fade is drawn over the fill, so no rock shows between them and the fill has no edge of its own)
-        const fy = foot ? m.top + foot.y : Infinity;
-        if (foot && fy < Math.min(m.bottom, vy1)) {
-          ctx.fillStyle = foot.colour;
-          ctx.fillRect(Math.max(m.x0, vx0), Math.max(fy, vy0), Math.min(m.x1, vx1) - Math.max(m.x0, vx0), Math.min(m.bottom, vy1) - Math.max(fy, vy0));
+      this.row.mists.forEach((m, k) => {
+        if (m.x1 < vx0 || m.x0 > vx1 || m.top > vy1) return;
+        const [sl, sr] = this.soft[k], F = Math.min(MIST_END.w, (m.x1 - m.x0) / 2), n = MIST_END.steps, d = F / n;
+        const a0 = sl ? m.x0 + F : m.x0, a1 = sr ? m.x1 - F : m.x1;
+        this.band(ctx, m, a0, a1, vx0, vx1, vy0, vy1, pic, foot);
+        if (!sl && !sr) return;
+        // (a soft end: strips of the band at rising strength from its open end in, each 1 / steps more of the white)
+        const was = ctx.globalAlpha;
+        for (let i = 0; i < n; i++) {
+          ctx.globalAlpha = was * ((i + 0.5) / n);
+          if (sl) this.band(ctx, m, m.x0 + i * d, m.x0 + (i + 1) * d, vx0, vx1, vy0, vy1, pic, foot);
+          if (sr) this.band(ctx, m, m.x1 - (i + 1) * d, m.x1 - i * d, vx0, vx1, vy0, vy1, pic, foot);
         }
-        if (!pic || m.top + M.h < vy0) continue;
-        for (let i = Math.floor((Math.max(m.x0, vx0) - m.x0) / M.w); m.x0 + i * M.w < Math.min(m.x1, vx1); i++) {
-          const tx = m.x0 + i * M.w, w = Math.min(M.w, m.x1 - tx);
-          ctx.drawImage(pic, 0, 0, (pic.naturalWidth * w) / M.w, pic.naturalHeight, tx, m.top, w, M.h);
-        }
-      }
+        ctx.globalAlpha = was;
+      });
     }
   }
 }
@@ -92,6 +128,6 @@ export const GORGE_PIECE: PieceKind = {
   id: 'gorge',
   start(stage: GeneratedStage): StagePiece | null {
     const g = stage.gorge;
-    return g && (g.faces.length || g.lips.length || g.mists.length) ? new GorgePiece(g) : null;
+    return g && (g.faces.length || g.lips.length || g.mists.length) ? new GorgePiece(g, stage.config?.levelWidth ?? Infinity) : null;
   },
 };
