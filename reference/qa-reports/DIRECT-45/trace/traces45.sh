@@ -17,5 +17,6 @@ one() { # bot setting orient
 one adult normal upright
 one adult normal sideways
 one kid easy sideways
+one adult easy upright
 for p in $(ps -eo pid,args | grep -v grep | grep "vite --port $PORT " | awk '{print $1}'); do kill $p; done
 echo "TRACES DONE on $H" > $L/traces-done.txt

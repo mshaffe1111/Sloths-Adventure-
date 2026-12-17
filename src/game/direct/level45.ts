@@ -194,7 +194,9 @@ function layout(setting: Setting): DirectLayout {
       name: '9 the tangle', x0: X.n14.x0, x1: X.l8[0],
       floors: [ground(X.n14.x0, X.l8[0], Y.l7)],
       nets: [net(X.n14, easy ? {} : { holes: [{ ...X.h14 }] }), net(X.n15, { off: true })],
-      knots: [{ x: X.k5.x, y: X.k5.y, spot: { ...X.k5Spot }, frees: 1, snag: true, id: 'tangle' }],
+      // (`mesh`: his spot is the old netting's foot (on L7, inside N14's box), so the knot is a NET knot and asks with the net knot's teach,
+      //  already said at the first knot: one knot card a stage. As a ground knot it said the vine's 'Tied too high for you!', lines trace run2)
+      knots: [{ x: X.k5.x, y: X.k5.y, spot: { ...X.k5Spot }, frees: 1, snag: true, mesh: true, id: 'tangle' }],
     },
     {
       name: '10 the last net', x0: X.l8[0], x1: X.l8[1],
