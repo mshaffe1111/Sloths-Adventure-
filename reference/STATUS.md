@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -74,6 +74,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
   plants red, lock 102/102, a trace per stage (4-2, 4-3, 4-4). Budget 45 min, hard stop 1 h 15 from its start.
   STARTED 5:44 PM (its date) on 6ce526f55; hard stop 6:59 PM.
+  CHECKPOINT 5:57 (REPORTED), 8b9ee920e: w4Kit chimeHeard (within 700 px of the lane box OR the pole); chimeLane.test over 28 chimes
+  found from the builds (4-2/4-3/4-4), bar = first ring at least 399 px (1.4 s at full run) before the near edge: base 0/1 (8 late or
+  never: 4-2 chimes 3, 4 NEVER, live since 0.10.13; 4-3 chime 1 40 px; 4-4 chime 1 280/300 px), head 1/1, 28 in time; plants red; tip
+  'w4:chime' only when the pole itself is near (as before). Touched/lock running. REL-44 told to name 4-2's last two lanes too.
 - ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high): ENG-R5 ACCEPTED BY RULING 3ed1927c2 (4-3 patience term; over-reads
   castBots by ~+34 s, CARRIED). ENG-46E ACCEPTED BY RULING 9961c5989 ~4:38 PM (the lead's touched list = its 20 files, 216/0; lock
   102/102): the cause was the WAIT at each cycling ride (diveWaitSeconds, diveTime.ts:54-93; 37.6 s measured), not the rise; 4-6 typical
