@@ -118,7 +118,11 @@ export const SMALL = { reach: 2250, inset: 30, clear: 60, swing: 500, ahead: 720
  *  shimmies along (never a broken line, a winch line or an Easy catch line), `hang` under it where his paws pass (as lay.ts hangs a root's
  *  petals), one per `each` px of line, evenly, at least one. A beat's petal row stands on a floor: lay.ts lifts a petal PETAL_UP (34) over
  *  it, so the row's floor is `hang + up` under the line (directLevel44.test.ts pins the laid petals' height) */
-export const PETALS = { hang: 56, up: 34, each: 400 } as const;
+export const PETALS = { hang: 56, up: 34, each: 400, land: 450 } as const;
+// (`land`: on a line he comes to off a hanging line, the row starts this far in, past where the swing's let-go lands him (the page plays
+//  on c8b282eb4: at a2 + 350 and l13 + 333 he was still in the air, y 450-470, and every play took 23 of 26); a line too short for that
+//  (`land` + 150) keeps its row even. The works' teach line keeps its petal though the bots walk under it: it asks him up onto the line
+//  Dot is teaching)
 
 type Span = { x0: number; x1: number };
 /** the small decks between the fixed flags (the works, the rest, the far cliff): the FEWEST that keep every flag gap within SMALL.reach,
@@ -212,7 +216,9 @@ function geometry(setting: Setting) {
   const nope: Span[] = [lane1, lane2, lane3, lane4, ...[h1, h2, h3].map((x) => ({ x0: x - SMALL.swing, x1: x + SMALL.ahead })), rest, back];
   /** the lines that carry petals: every line he shimmies along (not the broken ones, not the winch lines) */
   const petalled = [teach, l1, l2, l3, l4, l5, l6, l7, l9, l11, a1, a2, b2, c1, cs, c2, l12b, l13, l14];
-  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cs, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag, plain, nope, petalled };
+  /** the lines he comes to off a hanging line */
+  const landed = [l2, a2, l13];
+  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cs, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag, plain, nope, petalled, landed };
 }
 
 function layout(setting: Setting): DirectLayout {
@@ -241,8 +247,9 @@ function layout(setting: Setting): DirectLayout {
   const only = <T,>(xs: T[]): T[] => (easy ? xs : []);
   /** a beat's petal rows: one under each of its lines that carries petals (PETALS) */
   const petalsOn = (ls: readonly LineRow[]): NonNullable<Beat['petals']> => ls.filter((l) => G.petalled.includes(l)).map((l) => {
-    const n = Math.max(1, Math.floor((l.x1 - l.x0) / PETALS.each)), apart = Math.round((l.x1 - l.x0) / (n + 1));
-    return { x: l.x0 + apart, floor: l.y + PETALS.hang + PETALS.up, n, apart };
+    const x0 = G.landed.includes(l) && l.x1 - l.x0 > PETALS.land + 150 ? l.x0 + PETALS.land : l.x0;
+    const n = Math.max(1, Math.floor((l.x1 - x0) / PETALS.each)), apart = Math.round((l.x1 - x0) / (n + 1));
+    return { x: x0 + apart, floor: l.y + PETALS.hang + PETALS.up, n, apart };
   });
   /** a beat's small decks: hung, each a flag, and on Easy a heart */
   const decks = (b: Span): Partial<Beat> => {
