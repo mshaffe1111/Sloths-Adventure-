@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:06 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -251,6 +251,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   99/102 (4-2 proto.hints, 4-3, 4-4 intended); 4-3 page plays on the freeze SHRINE 144.1/144.4 s, 0 lost/hits/rescues/errors; the mist
   stands' stills looked at by REL-44; test page 430 files, smoke OK (not published). CI 50175520613 running. The lead's own plays on
   261a94d68 started 6:00 PM (vite, wt-rel).
+  THE LEAD'S OWN PLAYS on 261a94d68 (CHECKED, vite in wt-rel, pagebot44 copy, fresh save, lessons ON, every card tapped): 4-3 adult N
+  sideways SHRINE 2:24, 0 lost/hits/rescues/errors; 4-4 middle E upright SHRINE 2:46, 0 lost/hits/rescues/errors; every still LOOKED
+  at (title, chimes, ferns, mist, flower ledges, fern arch, Heartbloom door; storm ropes, posts, swing decks, the cleared cards). 4-4's
+  card offers 'Next stage 4-5': the old 4-5, as World 4 has shipped since 4-1 (new replaces old as each passes). Test link BUILT from
+  261a94d68 (430 files, 14 changed/14 removed), NOT yet published: waits for CI 50175520613 (6 of 31 done at 6:06 PM, 15 queued).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
