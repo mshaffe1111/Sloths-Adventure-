@@ -1,2 +1,2 @@
-# accept dde67c4c8 (tools/team/accept.ts at t-eng-accept b70dfd33d: t-eng-mist dde67c4c8 --kind engine --lane ENG-MIST --base 5008aae64, run on branch tip 40d2c8ca7)
-accept: PASS ENG-MIST engine head dde67c4c8: touched logs/touched.txt (47 files, # tests 277 # pass 277 # fail 0); lock logs/lock.txt (lock: 102/102 stages unchanged)
+# accept 2fa86d215 (tools/team/accept.ts at t-eng-accept b70dfd33d: t-eng-mist 2fa86d215 --kind engine --lane ENG-MIST --base 5008aae64, run on branch tip c80f81afe)
+accept: PASS ENG-MIST engine head 2fa86d215: touched logs/touched.txt (47 files, # tests 278 # pass 278 # fail 0); lock logs/lock.txt (lock: 102/102 stages unchanged)
