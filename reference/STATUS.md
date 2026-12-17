@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -145,6 +145,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   REPORTED 5:08: fcffab75c: buds (patience.ts, on its base) up the taught guard's outcrop on II (its gust lane joined) and a new outcrop
   on III; V six veils (three 330 taught, three 480 turned). s1-2: none under 2:00, kid 167 N, child 326-353 (5+ min is fine, STAGE-RULES
   :84); hide-OFF kid 136 s (was 96): the buds hold everyone. ENG-48F stays queued (the horn's meaning, not the time). s1-40 + the bar run.
+  REPORTED 5:10: s1-40 on fcffab75c (FINAL LAYOUT): 360/360, 0 under 2:00 (min 145.9), kid median 166.9 N / 160.1 E, child
+  323.1/237.4, 1 bot rescue (kid E s20 x 17153: the hide dash needs 3.98 s of a 4 s turn-away); RULED 5:11 PM: keep the 480 px walks
+  (inside hornFaults; never shape a level around a bot), name it under the carried hide-dash mismatch.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
