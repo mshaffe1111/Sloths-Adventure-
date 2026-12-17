@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -58,12 +58,15 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
 - ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high; started 12:38 PM): job (6) from e989a850b, brief 52e7b401f: (a) climbTime's
   modelPlayed lacks the knot wait (climbTime.ts:33-35; 24.0 s on 4-5), one helper shared with stageTime; (b) w4Runtime's walker rides the
-  net to a knot's tip. Red on a scratch merge of DIRECT-45's head, green, plants; touched --base e989a850b, lock. Budget 1 h, hard stop 1 h 45.
+  net to a knot's tip; (c) added 12:43 PM: 4-5's CAUGHT lines (its story) are DROPPED on Easy behind a card held over 9 s (Pokey's as story
+  with the 9 s race wait, Dot's as info 9 s; dotGuide.ts:544) -> they go as story lines (60 s), call site only, the queue's rules untouched.
+  Red on a scratch merge of DIRECT-45's head, green, plants; touched --base e989a850b, lock. Hard stop 2 h 25 from 12:39 PM.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
   accepted). OPEN: (i) Easy run: the CAUGHT lines (the level's story) not seen -> asked: were cards tapped? re-run on a scratch merge with
-  ENG-QUEUE 2e3d0d565; still lost = STOP, engine line. (ii) two tool reds (climbTime nets, w4Runtime walker) -> ENG-45A job (6).
+  ENG-QUEUE 2e3d0d565 -> ANSWER: dropped, not delayed (an engine fault, ENG-45B (c)); the scratch merge with t-eng-queue
+  conflicts in 37 files (the queue line sits on the pre-release W4 base, 4-5's on main after 0.10.13): that union is the RELEASE lane's job. (ii) two tool reds (climbTime nets, w4Runtime walker) -> ENG-45A job (6).
 - ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces ACCEPTED 671f4819d (the lead's accept.ts PASS: touched 278 files
   2309/0, lock 102/102 vs da6d54f1d, only reference/ after the head; CHECKED. REPORTED: drawcheck 48/48, bots 1512/1512 + touch 504/504,
   page bot 18/18). GO the art job from 671f4819d: cut/48 (fe0c2938e) into src/assets + inventory, stand-ins replaced, stills of each moment
@@ -142,3 +145,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:38 PM: ENG-45A ACCEPTED e989a850b (the lead's accept.ts PASS, CHECKED) and archived; job (6) to a fresh lane ENG-45B (brief 52e7b401f).
 - 12:40 PM: ENG-48A art done (REPORTED); the gate read as open: the lead made a shut panel from its own painted stakes (f0808be86); ENG-48A drops it in + hugs the posts.
 - 12:42 PM: DIRECT-46 laid 4-6 (2f33bc3cd) and STOPPED on a bot fault (castBots 0/360: the bot never knows the leaf unless a line says it) -> ENG-46A woken for (A) the bot, (B) the eaglets piece/journal, (C) dive waits in the time model.
+- 12:43 PM: DIRECT-45: the caught lines are dropped behind a held card (9 s waits) -> ENG-45B job (c). NOTE for the 0.10.14 REL lane: t-eng-queue and the 4-5/4-6 line conflict in 37 files (two lines: pre-release W4 base vs main after 0.10.13); the union is REL's.
