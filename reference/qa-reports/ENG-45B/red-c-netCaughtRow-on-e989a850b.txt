@@ -1,0 +1,93 @@
+TAP version 13
+# Subtest: normal: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, and she is out
+ok 1 - normal: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, and she is out
+  ---
+  duration_ms: 47.094515
+  type: 'test'
+  ...
+# normal: caught after 2.6 s; climbed to her in 3.7 s; out after 1.90 s of keeping still (free 1.8 s)
+# Subtest: normal: beside her but moving, she is not freed (only keeping still frees her)
+ok 2 - normal: beside her but moving, she is not freed (only keeping still frees her)
+  ---
+  duration_ms: 9.244577
+  type: 'test'
+  ...
+# Subtest: easy: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, and she is out
+ok 3 - easy: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, and she is out
+  ---
+  duration_ms: 11.122825
+  type: 'test'
+  ...
+# easy: caught after 1.7 s; climbed to her in 3.7 s; out after 1.13 s of keeping still (free 1 s)
+# Subtest: easy: beside her but moving, she is not freed (only keeping still frees her)
+ok 4 - easy: beside her but moving, she is not freed (only keeping still frees her)
+  ---
+  duration_ms: 10.853712
+  type: 'test'
+  ...
+# Subtest: a laid line can wait on the snag MOMENT (knot:<id>:caught): said as she is caught, never before; an unknown moment is a lay error
+ok 5 - a laid line can wait on the snag MOMENT (knot:<id>:caught): said as she is caught, never before; an unknown moment is a lay error
+  ---
+  duration_ms: 9.544195
+  type: 'test'
+  ...
+# Subtest: normal: a card held over 9 s as he reaches her: Pokey's and Dot's caught lines are both said after it, once each, his first
+not ok 6 - normal: a card held over 9 s as he reaches her: Pokey's and Dot's caught lines are both said after it, once each, his first
+  ---
+  duration_ms: 60.210006
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:136:3'
+  failureType: 'testCodeFailure'
+  error: "Pokey's 'Hold still.' was never said: dropped behind the card"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:189:14)
+    <anonymous> (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:28:72)
+    withFixtureConfig (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:28:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:137:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: easy: a card held over 9 s as he reaches her: Pokey's and Dot's caught lines are both said after it, once each, his first
+not ok 7 - easy: a card held over 9 s as he reaches her: Pokey's and Dot's caught lines are both said after it, once each, his first
+  ---
+  duration_ms: 28.623313
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:136:3'
+  failureType: 'testCodeFailure'
+  error: "Pokey's 'Hold still.' was never said: dropped behind the card"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:189:14)
+    <anonymous> (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:28:72)
+    withFixtureConfig (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:28:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/base/src/game/netCaughtRow.test.ts:137:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5136.207834
+EXIT 1

@@ -1,0 +1,4 @@
+# generalitycheck on head f247561b7329e713894bd8c236ec291c39a2e1a6
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
