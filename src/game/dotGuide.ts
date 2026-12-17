@@ -542,7 +542,7 @@ export class GuideQueue {
     if (cur?.line.hazard && (!cur.onScreen && this.seesScreen || now - cur.startedAt < GUIDE.minShowMs)) return false;
     // (ENG-QUEUE4, the lead's ruling 12-17: a REPEAT up, a card he has been shown already (Showing.rep: 4-8's fern clue come back), does not
     //  hold a NEW teach line of the level's own for its minimum time: it gives way at once, and that line is shown before its thing)
-    const early = !unseen && now - cur.startedAt < GUIDE.minShowMs;
+    const early = !!cur && !unseen && now - cur.startedAt < GUIDE.minShowMs;
     if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || (early && !cur.rep)) return false;
     let w: Waiting | null = null;
     for (const x of this.waiting) {
