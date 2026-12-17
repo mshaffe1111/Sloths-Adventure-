@@ -1,0 +1,36 @@
+ENG-46B: THE BOT RIDES HER WAKE FROM FLAT GROUND (4-6's second crosswind). Engine line, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write is pasted from `TZ=America/New_York date '+%-I:%M %p'`;
+never type a time or a hash by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST, nothing else unless the work needs it: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief. On t-direct-46 (merged head eedc2c96a): reference/qa-reports/DIRECT-46/logs/r2/castbots.txt and
+castbots-rows.jsonl; ENG-46A's REPORT on t-eng-46a (287a22ed3) only for A2 (wakeSteer) and D (a wait at a ride is a wait).
+
+THE FAULT (REPORTED by DIRECT-46, traced with a probe on diveStep): castBots 4-6 on eedc2c96a, kid and adult, both settings: 0/40, every
+run ends at the 1200 s cap, nothing marked stuck. He stands at x about 13030 on the GROUND before the second crosswind's basin (C2: basin
+from 13280, wake x 13320-13480, far shelf 13580-14380 at y 3240) from t 93 s on. His route leaves the ground about 320 px before the basin
+as a straight diagonal ((12975,3504) (13024,3454) ... (13254,3222)); prog.target is a point in the air above him, so firsttimer.ts
+diveStep's `dir` is 0. When her wake starts he steps right; by x 13102 the next target (13074,3405) is BEHIND him, so dir = -1,
+`ahead = p.x - w.x1 < 0`, the wake is skipped (diveStep returns null) and he walks back to 13024. Every cycle the same. The first
+crosswind (C1, reached from a thin far shelf, not ground) passes.
+THE GAME ALLOWS THE MOVE: on the same head w4RealReach '4-6 in the real engine' is GREEN (ENG-46A's F: realReach rides her wakes), and the
+time model reaches the exit (climbTime 118.9 s). So the bot must take the way a player does: walk on to the lip, wait there for her next
+blow, go in, rise, drift out to the far shelf. The level is NOT to be shaped around the bot (the lead's ruling); 4-6's data is not yours.
+
+THE FIX, at the cause, no wider: the route's way into a wake from flat ground and diveStep's direction when the route's target is above or
+behind him. No stage id, world number or seed in engine code.
+BASE: eedc2c96a. BRANCH: t-eng-46b (new; checked free). Never force-push.
+
+THE BAR: a red on eedc2c96a and green after, in the real engine: castBots 4-6 kid Normal seed 1 (or a test that runs the bot there),
+plus a toy row of the shape (flat ground running to a basin, her wake in it, a shelf past it) red/green; a plant that turns it red again.
+Then castBots 4-6 seeds 1-40, every tier, both settings, on your head: kid and adult every run to the shrine; say each tier's count and
+median; the other tiers' rescues listed by spot (DIRECT-46 is checking separately whether a PLAYER can climb out of those basins: those are
+not yours unless they are this same fault). castBots 4-2 seeds 1-40 both settings before/after (a live stage: any worse = STOP and tell
+me). Then once, on your final code head: `npx tsc --noEmit -p .`; touched in the accept form (tools/team/touched.ts --base eedc2c96a, its
+WHOLE output to a log, its FIRST line `# touched <head> base <base>`); the lock (first line names the head; 102/102 unchanged vs
+eedc2c96a's record). Push logs under reference/qa-reports/ENG-46B/. The lead runs tools/team/accept.ts t-eng-46b <code hash> --kind engine
+--lane ENG-46B --base eedc2c96a.
+
+CHECKPOINTS (message the lead, short): (1) the cause with file:line and the red, within 25 min; (2) DONE: final code head, the logs' first
+lines, castBots counts, the plant, the time used. BUDGET 1 h 15 from start, HARD STOP 1 h 45.
+NOT YOURS: 4-6's data, Dot's words, the lip draw order (carried), realReach (ENG-46A's F), any other stage. A fault outside this: STOP, tell.
