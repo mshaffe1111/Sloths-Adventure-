@@ -1,0 +1,192 @@
+# plant kit-nowait on f7211cb461e813f1b5ca52456eaa210d29e693c9 Thu Dec 17 12:04:49 EST 2026
+TAP version 13
+# normal: let-go at frame 30: calm x 1767, wind behind +76 px, into it -67 px (20 frames)
+# easy: let-go at frame 43: calm x 1751, wind behind +72 px, into it -51 px (20 frames)
+# Subtest: a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+ok 1 - a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+  ---
+  duration_ms: 7.080994
+  type: 'test'
+  ...
+# Subtest: a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 2 - a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+  ---
+  duration_ms: 2.281621
+  type: 'test'
+  ...
+# Subtest: a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 3 - a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+  ---
+  duration_ms: 2.043078
+  type: 'test'
+  ...
+# Subtest: Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+ok 4 - Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+  ---
+  duration_ms: 27.054469
+  type: 'test'
+  ...
+# Subtest: a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+ok 5 - a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+  ---
+  duration_ms: 5.485989
+  type: 'test'
+  ...
+# Subtest: normal: hanging on a line through a whole gust, his x never moves
+ok 6 - normal: hanging on a line through a whole gust, his x never moves
+  ---
+  duration_ms: 10.212767
+  type: 'test'
+  ...
+# Subtest: normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 7 - normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+  ---
+  duration_ms: 36.865348
+  type: 'test'
+  ...
+# Subtest: easy: hanging on a line through a whole gust, his x never moves
+ok 8 - easy: hanging on a line through a whole gust, his x never moves
+  ---
+  duration_ms: 7.265469
+  type: 'test'
+  ...
+# Subtest: easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 9 - easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+  ---
+  duration_ms: 25.49946
+  type: 'test'
+  ...
+# Subtest: the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
+ok 10 - the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
+  ---
+  duration_ms: 26.622136
+  type: 'test'
+  ...
+# Subtest: the storm says ONE chime card, the soldiers' chimed line (Help, easy)
+ok 11 - the storm says ONE chime card, the soldiers' chimed line (Help, easy)
+  ---
+  duration_ms: 21.240756
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
+not ok 12 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
+  ---
+  duration_ms: 40.174127
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/w44c/src/game/stormRow.test.ts:276:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the soldiers' line ([{"text":"Chimes! Wind's coming.","x":1170,"teach":false},{"text":"Flick up into the vine to grab it.","x":1730,"teach":false},{"text":"Flick up by the post to grab on.","x":1902,"teach":false}])
+    + actual - expected
+    
+    + "Chimes! Wind's coming."
+    - 'When the chimes ring, a gust is coming. Hold tight!'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'When the chimes ring, a gust is coming. Hold tight!'
+  actual: "Chimes! Wind's coming."
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/w44c/src/game/stormRow.test.ts:314:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
+not ok 13 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
+  ---
+  duration_ms: 19.202334
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/w44c/src/game/stormRow.test.ts:276:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the soldiers' line ([{"text":"Chimes! Wind's coming.","x":1170,"teach":false}])
+    + actual - expected
+    
+    + "Chimes! Wind's coming."
+    - 'When the chimes ring, a gust is coming. Hold tight!'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'When the chimes ring, a gust is coming. Hold tight!'
+  actual: "Chimes! Wind's coming."
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/w44c/src/game/stormRow.test.ts:314:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
+not ok 14 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
+  ---
+  duration_ms: 36.761851
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/w44c/src/game/stormRow.test.ts:276:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the soldiers' line ([{"text":"Chimes! Wind's coming.","x":1170,"teach":false},{"text":"Flick up into the vine to grab it.","x":1730,"teach":false},{"text":"Flick up by the post to grab on.","x":1902,"teach":false}])
+    + actual - expected
+    
+    + "Chimes! Wind's coming."
+    - 'When the chimes ring, a gust is coming. Hold tight!'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'When the chimes ring, a gust is coming. Hold tight!'
+  actual: "Chimes! Wind's coming."
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/w44c/src/game/stormRow.test.ts:314:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
+not ok 15 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
+  ---
+  duration_ms: 17.879227
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/w44c/src/game/stormRow.test.ts:276:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the soldiers' line ([{"text":"Chimes! Wind's coming.","x":1170,"teach":false}])
+    + actual - expected
+    
+    + "Chimes! Wind's coming."
+    - 'When the chimes ring, a gust is coming. Hold tight!'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'When the chimes ring, a gust is coming. Hold tight!'
+  actual: "Chimes! Wind's coming."
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/w44c/src/game/stormRow.test.ts:314:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..15
+# tests 15
+# suites 0
+# pass 11
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1362.937604
+EXIT 1

@@ -1,0 +1,18 @@
+# 4-4 on scratch c5adba4bb = DIRECT-44 6e9e0baaa + 8932383bd (the fix), adult normal upright fresh (pagebot44.mjs, DIRECT-44's, cards tapped), Thu Dec 17 12:05:40 EST 2026
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"upright","wall":160,"end":"shrine","g":152.8,"x":20735,"exitX":20770,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:33 SCORE 0 YOUR BEST 0 HITS TAKEN 0 FOES "}
+  SAID 3.2s x765: DotFlick up by the post to grab on.Skip tips
+  SAID 3.9s x941: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 5.5s x1401: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 8.7s x1803: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 11.2s x1991: DotFlick up as you swing forward to leap.
+  SAID 17.7s x3106: DotFlick up to hop up or over.
+  SAID 28.5s x4424: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 29.1s x4492: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 33.2s x5002: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 45.6s x6506: DotHear a horn? Hang still till the rope settles.
+  SAID 46.1s x6574: Dot+1Hear a horn? Hang still till the rope settles.
+  SAID 50.3s x7070: DotHear a horn? Hang still till the rope settles.
+  SAID 53.4s x7442: DotSomebody's on the other end of that.
+  SAID 96.3s x13752: DotA flag! Fall, and you start again here.
+  SAID 152.2s x20615: DotReach the shrine to finish the stage.
+EXIT 0

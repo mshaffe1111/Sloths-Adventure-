@@ -1,0 +1,7 @@
+# 4-4 on scratch 06307090b = DIRECT-44 6e9e0baaa + 596171612 (the fix), kid easy sideways loff (pagebot44.mjs, DIRECT-44's, cards tapped), Thu Dec 17 12:30:59 EST 2026
+{"stage":"4-4","bot":"kid","setting":"easy","orient":"sideways","wall":182,"end":"shrine","g":175,"x":20714,"exitX":20750,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Easy NEW MEDALS Not a scratch! TIME 2:55 SCORE 0 BEST 0 FOES 0 HITS 0 Meeca's trail: The Wind Lane The wind always blows t"}
+  SAID 3.2s x775: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 30.3s x4405: DotWhen the chimes ring, a gust is coming. Hold tight!Skip tips
+  SAID 47.5s x6483: DotHear a horn? Hang still till the rope settles.
+  SAID 55.8s x7483: DotSomebody's on the other end of that.
+EXIT 0

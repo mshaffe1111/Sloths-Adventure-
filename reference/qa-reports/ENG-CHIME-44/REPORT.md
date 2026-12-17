@@ -30,3 +30,46 @@ from 3d07379e7, then merge 2d383f4c4. **Code head 8e7b9a891f12358343830a0a396cec
   becomes 'chimes'; then on Tips the kit's tip after it is dropped. That is a ruling, not done here.
 
 Hours: 8:14 to 8:55 PM ET (budget 45 min). The run's long pole was darkBots, about 30 min.
+
+## The one storm card on the REAL PAGE (12-17, the lead's red from DIRECT-44's trace on 6e9e0baaa). Code head 596171612
+The red, from DIRECT-44's own traces on 4-4: no chime card on adult Normal fresh; on kid Easy fresh and lessons-off, the kit's
+"Chimes! Wind's coming." at x 4,150-4,441 instead of the soldiers' line (due at x 4,390).
+
+**The causes (CHECKED headless and on the page):**
+1. `engine.ts` (the zone loop) asked `zoneLineWaits(z, hints, x)` without ENG-44A's `chimed`.
+   - So it asked about the leaves' line (thing 'gusts'), and a chimed lane never waited for its stage's chime row (thing 'chimes').
+   - `zoneLine(..., chimed)` then said the lane's fallback, in the row's very words, from 420 px before the lane.
+   - The row, with the same words and so the same key, was then dropped as that line (`GuideQueue.push` `has`).
+   - The fallback is plain information, held on Tips; the kit's tip was not let in while a line about the chimes waited. No card.
+2. The W4 kit's chime tip fired at the first ring, 240 px before the row. On Help the row was then the same thing again in that stage.
+
+**The fix:**
+- `dotTips.ts` `zoneLineWaits(..., chimed)` asks the kind `zoneLine` says.
+- `dotTips.ts` `teachDue(thing, hints, x, upTo)`: a fallback waits for a stage teach of the same thing still to come.
+- The engine's W4 hook does not send a kit tip, and does not mark it sent, while such a teach laid at or before its chime (`w4Play` passes
+  the chime's x) is still due.
+- A row laid past the ringing chime does not hold it, so chimeOnce's cases keep the kit's tip first.
+
+**Test:** `stormRow.test.ts`, "a stage's own chime row on the storm". The storm toy with a chime row laid as data (the soldiers' words,
+teach, thing 'chimes'), the page's path, the engine's lessons on and off, fresh save, cards tapped, Tips Normal and Help Easy.
+- Asserts ONE chime card, the stage's row (stageTeach, not the zone's fallback), before the chime.
+- RED 4/4 on e6741fafb; GREEN.
+- Plants: `zoneLineWaits` without `chimed` -> 4 red; no kit wait -> 4 red (logs/plant-*.txt).
+- stormRow + chimeOnce + dotTips: 34/34.
+
+**Page plays** on the scratch merge DIRECT-44 6e9e0baaa + 596171612 (DIRECT-44's pagebot44.mjs, cards tapped; bar by DIRECT-44's
+trace.py and spots-4-4.json): BAR PASS on all four, with ONE chime card, the soldiers' line, and no kit tip.
+
+| Play | x | Chime at |
+|---|---|---|
+| adult Normal upright, fresh | 4,452 | 4,840 |
+| kid Easy sideways, fresh | 4,405 | 4,840 |
+| adult Normal upright, lessons-off | 4,440 | 4,840 |
+| kid Easy sideways, lessons-off | 4,405 | 4,840 |
+
+page44/; the round on 8932383bd is page44/on-8932383bd, the same result. The second SAID line in a play is the same card after its "+1"
+badge goes, not a second card.
+
+**Conflict-touched on 596171612** (the same 88 files, accept form, base 3d07379e7): `# tests 777 # pass 777 # fail 0 # cancelled 0
+# todo 0`, EXIT 0 (logs/touched-596171612.txt). On the way: f7211cb46's run went red on chimeOnce 2 and 5 (the kit's tip waited for a row
+laid PAST its chime), and was stopped; the `upTo` limit fixed it in 596171612.

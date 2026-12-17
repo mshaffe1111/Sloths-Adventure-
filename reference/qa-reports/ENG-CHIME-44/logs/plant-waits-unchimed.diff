@@ -1,0 +1,13 @@
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index f3dbadb57..31779e9d1 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -2374,7 +2374,7 @@ export class GameEngine {
+         // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
+         // (asked of the kind zoneLine says: a chimed lane over the soldiers' lines is the chimes' kind)
+         const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z) && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
+-        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x, chimed)) continue;
++        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
+         // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
+         // (nor in a bead room's dark: the glow-bead he carries is its light, ENG-BEADLINE)
+         if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) continue;

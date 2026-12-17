@@ -1,0 +1,5 @@
+ok          760 -> x876    lag   116 @   3.6s  teach  Soldiers' ropes! Grab on. Tap once to le
+ok         4390 -> x4437   lag    47 @  30.6s  teach  When the chimes ring, a gust is coming. 
+ok         6470 -> x6515   lag    45 @  47.7s  teach  Hear a horn? Hang still till the rope se
+ok         7430 -> x7455   lag    25 @  55.5s  story  Somebody's on the other end of that.
+BAR PASS

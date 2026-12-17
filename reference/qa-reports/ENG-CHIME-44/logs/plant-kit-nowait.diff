@@ -1,0 +1,13 @@
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index f3dbadb57..36ad981db 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -10742,7 +10742,7 @@ export class GameEngine {
+         if (tipHeard(id, key)) return;
+         // (a kit tip about a thing the stage teaches itself, still to come ahead of him, waits for it, and is not marked sent: one line for one
+         //  lesson. 4-4's kit chime tip fired 240 px before the stage's chime row and, on Help, that row was then the same thing again)
+-        if (thing && teachDue(thing, this.proto?.hints ?? [], p.x)) return;
++
+         markTipHeard(id, key);
+         this.guide(text, seconds, thing ? { thing } : undefined);
+       },
