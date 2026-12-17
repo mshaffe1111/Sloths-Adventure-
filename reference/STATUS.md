@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -73,15 +73,19 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   paintcheck PASS, drawcheck 48/48; its own accept.ts PASS). THE GATE read as two stakes with sky through (the lead LOOKED, agreed): the lead
   composed a shut panel from the same painted stakes (f0808be86, no paint run); ENG-48A drops it in, brings the posts in to hug it (draw only),
   re-takes 4-62, touched + lock; 30 min. Then the lead's accept --base 671f4819d.
-- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces ACCEPTED 4609d2d7a (the lead's accept.ts PASS: touched 262 files
-  2164/0, lock 102/102 vs 6f4d441e9, only reference/ after the head; the lead LOOKED at the 4-94 retakes earlier; CHECKED). Rough, named:
-  the wake reads as a second white fall in a still; her second line faint on white falls. Lane IDLE (woken only for a piece fault).
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces ACCEPTED 4609d2d7a (the lead's accept.ts PASS, CHECKED).
+  WOKEN 12:42 PM (12% context) for a FAULT JOB from DIRECT-46, on t-eng-46a: (A) castBots 4-6 0/360: the bot learns the leaf only from a
+  line saying leaf/glide (firsttimer.ts:3835) -> it must know what earlier stages taught (data, no stage ids); castBots 4-2/4-3/4-4 before/
+  after; (B) w4.nests used by no stage -> retire or toy; the journal's "Harpy Eaglets" stage (journalMet.ts eaglet ['4-6']) for the lead
+  to rule; (C) stageTime's dive waits (rollGuard 4-6 says 76 s). Budget 1 h 30, hard stop 2 h 15; accept --base 4609d2d7a.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
   its line alone before the twist, first-timer hits at the twist named; Q3 way.4-6 on 'half' at H4's calm start; first-ride words: STOP 12:31 PM
   (a dive row's line fires by x and as a warn, not a teach: divePiece.ts:70, engine.ts:900) -> no engine job; the lead changed the WORDS
   so they are true whenever they fire, laid as a stage teach by x before the first wake, D1's row line empty). Budget 2 h, hard stop 4 h.
+  LAID 12:41 PM (head 2f33bc3cd; level check PASS both settings, directLevel46 8/8, REPORTED). STOP: castBots 0/360 (bot fault, above,
+  ENG-46A). Meanwhile: lines trace, real-page stills by hand, every beat both shapes.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. Final head 6e9e0baaa (union merged 4052dadd7). REPORTED green:
   tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
   above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
@@ -137,3 +141,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:35 PM: DIRECT-45 round REPORTED (358/360, lock 101/102 only 4-5, trace BAR PASS). Sent: caught lines missing on Easy -> re-run tapped on a merge with ENG-QUEUE, STOP if still lost; two tool reds -> ENG-45A job (6).
 - 12:38 PM: ENG-45A ACCEPTED e989a850b (the lead's accept.ts PASS, CHECKED) and archived; job (6) to a fresh lane ENG-45B (brief 52e7b401f).
 - 12:40 PM: ENG-48A art done (REPORTED); the gate read as open: the lead made a shut panel from its own painted stakes (f0808be86); ENG-48A drops it in + hugs the posts.
+- 12:42 PM: DIRECT-46 laid 4-6 (2f33bc3cd) and STOPPED on a bot fault (castBots 0/360: the bot never knows the leaf unless a line says it) -> ENG-46A woken for (A) the bot, (B) the eaglets piece/journal, (C) dive waits in the time model.
