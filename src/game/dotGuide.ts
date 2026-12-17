@@ -285,6 +285,9 @@ export interface Showing {
   onScreen?: boolean;
   /** the tap's lesson rides on this card (TAP_HINT): its words are read too */
   hint?: string;
+  /** ENG-QUEUE4: this card has been on the card before (the same key started earlier, or the same words heard this stage): a repeat. It
+   *  gives way at once to a NEW teach line of the level's own (ownCutIn), never pushing it past its thing */
+  rep?: boolean;
 }
 
 export interface TickEnv {
@@ -537,10 +540,14 @@ export class GuideQueue {
     // (nor over a hazard's first lesson (GuideLine.hazard) before it has been on screen its minimum time: it came in to show before the
     //  hazard; then the level's line may come in as over any general card, and the lesson comes back once. ENG-QUEUE)
     if (cur?.line.hazard && (!cur.onScreen && this.seesScreen || now - cur.startedAt < GUIDE.minShowMs)) return false;
-    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || (!unseen && now - cur.startedAt < GUIDE.minShowMs)) return false;
+    // (ENG-QUEUE4, the lead's ruling 12-17: a REPEAT up, a card he has been shown already (Showing.rep: 4-8's fern clue come back), does not
+    //  hold a NEW teach line of the level's own for its minimum time: it gives way at once, and that line is shown before its thing)
+    const early = !unseen && now - cur.startedAt < GUIDE.minShowMs;
+    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || (early && !cur.rep)) return false;
     let w: Waiting | null = null;
     for (const x of this.waiting) {
       if (!ownLine(x.line) || heldBack(x.line, env) || env.hush?.(x.line)) continue;
+      if (early && !(x.line.kind === 'teach' && !this.saidAt.has(x.line.key))) continue;
       // (a card coming back to be finished does not cut a hazard's lesson: it waits its turn, ENG-QUEUE)
       if (cur.line.hazard && x.back) continue;
       if (!w || rank(x.line) > rank(w.line) || (rank(x.line) === rank(w.line) && x.seq < w.seq)) w = x;
@@ -722,7 +729,8 @@ export class GuideQueue {
   }
 
   private begin(line: GuideLine, now: number, base: number): void {
-    this.cur = { line, startedAt: now, base, n: ++this.n };
+    const rep = this.saidAt.has(line.key) || (this.heard.get(norm(line.text))?.n ?? 0) > 0;
+    this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}) };
     // (the tap's lesson: on Dot's first card that waits to be read; a move tip closes when its move is done, and Pokey's own thought
     // is not hers)
     if (this.tapHint && !line.move && !isUrgent(line) && line.who === 'Dot' && line.capMs === undefined) {

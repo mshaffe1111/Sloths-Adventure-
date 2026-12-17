@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+ok 1 - 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+  ---
+  duration_ms: 107.205774
+  type: 'test'
+  ...
+# Subtest: 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+ok 2 - 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+  ---
+  duration_ms: 35.994576
+  type: 'test'
+  ...
+# Subtest: 4a. the goal line: a flag just before the shrine does not keep "Reach the shrine" from being SEEN before the shrine (fresh save)
+not ok 3 - 4a. the goal line: a flag just before the shrine does not keep "Reach the shrine" from being SEEN before the shrine (fresh save)
+  ---
+  duration_ms: 48.851863
+  type: 'test'
+  location: '/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:153:1'
+  failureType: 'testCodeFailure'
+  error: 'speed 180: the goal line came at x undefined, the shrine at 5800: 22.8s x4264 A flag! Fall, and you start again here.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:159:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
+not ok 4 - 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
+  ---
+  duration_ms: 8.873477
+  type: 'test'
+  location: '/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:200:1'
+  failureType: 'testCodeFailure'
+  error: "speed 240: the teach line was up 267 ms before the must line came: 2.7s x808 One of these plants isn't like the other | 3.2s x928 Rocks again! Wait under the ledge till t | 10.4s x2664 One of these plants isn't like the other | 12.5s x3168 That collar. That's his. | 12.8s x3224 It's watching its stair. Knock some frui"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:205:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
+not ok 5 - 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
+  ---
+  duration_ms: 7.373745
+  type: 'test'
+  location: '/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:211:1'
+  failureType: 'testCodeFailure'
+  error: "speed 240: the teach line started at x 3168, laid at 2850: 2.7s x808 One of these plants isn't like the other | 3.2s x928 Rocks again! Wait under the ledge till t | 10.4s x2664 One of these plants isn't like the other | 12.5s x3168 That collar. That's his. | 12.8s x3224 It's watching its stair. Knock some frui"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:216:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1528.708452
+EXIT 1

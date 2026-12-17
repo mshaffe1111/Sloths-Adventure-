@@ -14,7 +14,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { engineGuideLine } from './dotLines.ts';
-import { FADE_K, GuideQueue, readMs, type GuideLine } from './dotGuide.ts';
+import { FADE_K, GuideQueue, readMs, TIPS_GAP_MS as TIPS_GAP, type GuideLine } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
 import { forgetSent } from './tipMemory.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from './lessons.ts';
@@ -137,4 +137,82 @@ test('1b. ... and once the wind is behind him it is old news: dropped, never sai
   const said = play(gustRow(), 6000, { speed: 420 });
   const g = said.find((s) => s.text === GUST);
   assert.ok(!g || g.x <= LANE.x1 + 600, `the wind's line came at x ${g?.x}, its lane ends at ${LANE.x1}: ${trace(said)}`);
+});
+
+// ── ENG-QUEUE4 (the lead's rulings, 12-17 evening): the goal line is SEEN on a fresh first stage, and a repeat never pushes a teach line
+//    past its thing ──
+
+const SHRINE = 'Reach the shrine to finish the stage.';
+/** a row like a first stage's last stretch: a flag `flagBack` px before the shrine, nothing else */
+function shrineRow(flagBack: number, width = 6000): DirectLayout {
+  const l = layout([], undefined, width);
+  l.beats[0].flags = [{ x: l.exit.x - flagBack, floor: FLOOR }];
+  return l;
+}
+
+test('4a. the goal line: a flag just before the shrine does not keep "Reach the shrine" from being SEEN before the shrine (fresh save)', () => {
+  // (1-1's end on the page: the flag lesson at the last flag starts the lessons' 6 s breather, and he is at the shrine inside it)
+  for (const speed of [180, 300]) {
+    const l = shrineRow(1500);
+    const said = play(l, l.exit.x, { speed, hold: 3 });
+    const at = said.find((s) => s.text === SHRINE);
+    assert.ok(at && at.x < l.exit.x - 40, `speed ${speed}: the goal line came at x ${at?.x}, the shrine at ${l.exit.x}: ${trace(said)}`);
+  }
+});
+
+/**
+ * 4-8's opening on the page (DIRECT-48, kid Easy sideways, fresh save), as queue lines: the stage's fern clue goes up as he starts and is
+ * cut 0.5 s in, Dot still flying, by the level's first teach line; it comes back once that card is tapped (the same words again), and the
+ * level's NEXT teach line, laid 410 px before the thing it teaches, arrives while it is up. The thing's own must line comes at it.
+ */
+function repeatRun(o: { speed: number }): { said: Said[]; teachAt?: number; teachUp?: number; thing: number } {
+  const q = new GuideQueue(true, TIPS_GAP);
+  q.fadeK = FADE_K;
+  q.readDone = true;
+  q.seesScreen = true;
+  const FERN: GuideLine = { key: 'story:F', text: "One of these plants isn't like the others. Hmm.", kind: 'info', who: 'Dot', source: 'story', waitMs: 60000, pastX: 12000 };
+  const ROCKS: GuideLine = { key: 'engine:say.toy.rocks', text: 'Rocks again! Wait under the ledge till they fall.', kind: 'teach', who: 'Dot', source: 'engine', stageTeach: true };
+  const TEACH: GuideLine = { key: 'engine:say.toy.collar', text: "That collar. That's his.", kind: 'teach', who: 'Dot', source: 'engine', stageTeach: true, pastX: 3260 };
+  const MUST: GuideLine = { key: 'engine:w4.keeper', text: "It's watching its stair. Knock some fruit down!", kind: 'must', who: 'Dot', source: 'engine' };
+  const said: Said[] = [];
+  let x = 160, clock = 0, pushedFern = false, pushedRocks = false, pushedTeach = false, pushedMust = false;
+  for (let i = 0; i < 30 * 40 && x < 4000; i++) {
+    clock += 1000 / 30;
+    x += o.speed / 30;
+    if (!pushedFern && clock >= 2700) { pushedFern = true; q.push(FERN, clock); }
+    if (!pushedRocks && clock >= 3200) { pushedRocks = true; q.push(ROCKS, clock); }
+    if (!pushedTeach && x >= 2850) { pushedTeach = true; q.push(TEACH, clock); }
+    if (!pushedMust && x >= 3217) { pushedMust = true; q.push(MUST, clock); }
+    q.tick(clock, { danger: false, moveCount: () => 0, px: x, behind: (gl: GuideLine) => gl.pastX !== undefined && x > gl.pastX + 600 } as never);
+    // (Dot lands with each card 0.6 s after it starts; the first card, the fern clue, is cut before she lands)
+    if (q.cur && clock - q.cur.startedAt >= 600) q.onScreen(clock);
+    // (the rocks card is tapped at 10.4 s, as the page's kid did)
+    if (q.cur?.line.key === ROCKS.key && clock >= 10400) q.tap(clock);
+    for (const ev of q.drain()) {
+      if (ev.type === 'start') said.push({ text: ev.show.line.text, key: ev.show.line.key, x: Math.round(x), t: +(clock / 1000).toFixed(1) });
+      else { const s0 = [...said].reverse().find((s) => s.key === ev.show.line.key && s.ms === undefined); if (s0) s0.ms = Math.round(clock - s0.t * 1000); }
+    }
+  }
+  const t = said.find((s) => s.key === TEACH.key);
+  return { said, teachAt: t?.x, teachUp: t?.ms, thing: 3260 };
+}
+
+test('4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing\'s must line), and the must line still goes first', () => {
+  for (const speed of [200, 240]) {
+    const r = repeatRun({ speed });
+    if (process.env.QB_DEBUG) console.log(`speed ${speed}: ${r.said.map((s) => `${s.t}s x${s.x} [${s.ms ?? '-'}ms] ${s.text.slice(0, 30)}`).join(' | ')}`);
+    assert.ok(r.teachAt !== undefined && r.teachAt < r.thing, `speed ${speed}: the teach line started at x ${r.teachAt}, its thing at ${r.thing}: ${trace(r.said)}`);
+    assert.ok((r.teachUp ?? 0) >= 1500, `speed ${speed}: the teach line was up ${r.teachUp} ms before the must line came: ${trace(r.said)}`);
+    const must = r.said.find((s) => s.key === 'engine:w4.keeper');
+    assert.ok(must && must.x <= 3217 + 20, `speed ${speed}: the must line came at x ${must?.x}, sent at 3217: ${trace(r.said)}`);
+  }
+});
+
+test('4c. a repeat yields: the fern clue said again gives way at once to the level\'s NEW teach line (started where it is laid)', () => {
+  for (const speed of [200, 240]) {
+    const r = repeatRun({ speed });
+    const fern = r.said.filter((s) => s.key === 'story:F');
+    assert.ok(fern.length >= 2, `speed ${speed}: the setting: the fern clue is said again (${trace(r.said)})`);
+    assert.ok(r.teachAt !== undefined && r.teachAt <= 2850 + 40, `speed ${speed}: the teach line started at x ${r.teachAt}, laid at 2850: ${trace(r.said)}`);
+  }
 });
