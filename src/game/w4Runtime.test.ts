@@ -190,9 +190,19 @@ test('the thief (4-3): it takes the petal when he comes near, drops it when he c
   assert.ok(petal.collected && sim.p.fruitsCollected === before + 1, 'and the petal is his');
 });
 
-test('a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing', () => {
+// (the lookout's stage found by what it holds, not by id: 4-5 held it until it went direct, DIRECT-45 12-17. A World 4 stage whose kit lays a
+//  lookout capuchin with a veil of water in its watch; none found throws)
+const LOOKOUT_STAGE = (() => {
+  for (const id of ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8', '4-9']) {
+    const w4 = new RealPlay(id, 1).w4?.w4 as { monkeys?: Array<{ job: string; x0: number; x1: number }>; falls?: Array<{ veil?: boolean; x: number; width: number }> } | undefined;
+    if ((w4?.monkeys ?? []).some((m) => m.job === 'lookout' && (w4!.falls ?? []).some((w) => w.veil && w.x + w.width / 2 >= m.x0 && w.x + w.width / 2 <= m.x1))) return id;
+  }
+  return undefined;
+})();
+test('a lookout: seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing', () => {
+  if (!LOOKOUT_STAGE) throw new Error('no World 4 stage lays a lookout capuchin with a veil of water in its watch');
   const look = (hide: boolean) => {
-    const sim = new RealPlay('4-5', 1);
+    const sim = new RealPlay(LOOKOUT_STAGE, 1);
     const w4 = w4Of(sim);
     const i = w4.monkeys.findIndex((m: { job: string }) => m.job === 'lookout');
     const m = w4.monkeys[i];
