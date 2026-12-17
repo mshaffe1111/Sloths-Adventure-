@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:57 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -172,6 +172,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   job 25 truly outside. RULED: F1 yes; no report picture reaches main; M3 squash; 4-3's note words confirmed. REDS: R2 petals 3010 px on 4-3
   -> DIRECT-43 (data); R3 w4RealReach 4-3 (platforms 29/32/38/12, the shrine ledge among them; castBots reach the shrine) -> ENG-44D's
   realReach (not an OPEN entry, rule 3); R4 = ENG-44D's B (in 4-4's final). WAITS for the final heads.
+  1:57 PM: stageQuality on the union 25/26: R5 '4-3 typical 123 s' under 125 (red on 4-3's own head too) -> DIRECT-43 settles whose:
+  the model missing a wait (engine; castBots medians 144 s) or the level 2 s short (more level, data). REL-44 WAITS (nothing runs).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): WOKEN 12:45 PM from b7ed322ba: merge ENG-QUEUE 2e3d0d565 (clean) + ENG-MIST
   2fa86d215 (one conflict, w4Play.ts ~395, two independent hunks: keep both, the lead checked), the molting line back, lines trace both
   settings, mist stills both shapes, castBots, drawcheck, lock, the whole suite once. Budget 1 h 30, hard stop 2 h 15.
