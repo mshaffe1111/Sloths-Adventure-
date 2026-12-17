@@ -1,4 +1,4 @@
-ENG-48F (engine, Opus 5.5 high, tag engine). Owner: ENG-48E's session, after its parts 2-5 are reported. Brief by the lead, 12-17.
+ENG-48F (engine, Opus 5.5 high, tag engine). Owner: a fresh engine session (ENG-48E stopped at its hard stop, 6:30 PM). Brief by the lead, 12-17.
 Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
 
 WHY: DIRECT-48's plants on 4-8 (t-direct-48, logs/skills48-plants*.txt, 5:05 PM): with the hide skill OFF the quick bot runs the horn
@@ -10,7 +10,8 @@ gatekeeper's screech shoos him: no life lost, a short readable move (the iris or
 follow), the lookout's watch restarting from there. You decide whether the rock beat stays with it or goes; say why, from how 4-4 teaches
 it. If the hit line no longer fits, the kit's w4:hornHit becomes the lead's words: "It spotted you! Back behind the falling water."
 No stage ids; every horn stretch (4-4's and 4-8's) gets it.
-BASE: your t-eng-48e head (once reported). Branch t-eng-48f. Push there only.
+BASE: origin/t-eng-48e code head 8fa56b976 (ENG-48E's parts 2-5; its own base f5787fc93; it retires the old proto 4-8, so it
+only makes sense merged with t-direct-48: use the scratch merge for every 4-8 check). Branch t-eng-48f. Push there only.
 BAR: red/green test (caught in the open -> behind the last veil; hidden -> untouched) + a plant; the bots' hide skill copes (castBots
 4-4 seeds 1-40 and 4-8 seeds 1-12 on a scratch merge with t-direct-48's head: 0 strands, rescues named, under-2:00 counted; the kid tier
 with hide OFF on 4-8 must now be SLOWER than with it, or fail: give both numbers); bots48 fake 1-12 (horn rows); stills both shapes of a
