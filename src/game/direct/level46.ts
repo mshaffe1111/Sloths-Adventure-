@@ -85,7 +85,7 @@ export const X = {
   /** 4: the wall's three basins (H1 -> H2 -> H3 -> H4), each 280 wide, and its ledges between */
   wall: [[5100, 5380], [5880, 6160], [6660, 6940]] as const,
   /** 5: H4 from its start; the cave's rock roof (ROOF_UP over H4), the falls behind it, the flag, the heart, the panel */
-  h4: 6940, roof: [8100, 8800] as const, roofUp: 220, caveFall: [8050, 8850] as const, restFlag: 8200, panel: 8500,
+  h4: 6940, roof: [8100, 8800] as const, roofUp: 220, restFall: [8050, 8850] as const, restFlag: 8200, panel: 8500,
   /** 6: the crosswind (4-93's shape, from its basin's near wall `b6`): the basin's floor runs on under the far shelf to the next ground */
   b6: 9000, crossShelf: [9300, 10100] as const,
   /** 7: the calm ground before the twist, Dot's line alone on it; the twist's basin (4-92's shape) */
@@ -231,7 +231,7 @@ function layout(s: Setting): DirectLayout {
       {
         name: '5 the rest', x0: X.h4, x1: X.b6,
         floors: [ground(X.h4, X.b6, Y.h4), shelf(X.roof[0], X.roof[1], Y.h4 - X.roofUp)],
-        cascades: [{ x0: X.caveFall[0], x1: X.caveFall[1], top: 0, floor: Y.h4 }],
+        cascades: [{ x0: X.restFall[0], x1: X.restFall[1], top: 0, floor: Y.h4 }],
         panels: [{ id: PANEL_46, x: X.panel, floor: Y.h4 }],
         petals: petals(X.h4, X.b6),
         flags: flagsIn(X.h4, X.b6), hearts: hearts(flagsIn(X.h4, X.b6), true),
