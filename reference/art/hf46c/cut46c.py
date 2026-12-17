@@ -66,8 +66,17 @@ def save(name, im, q):
 
 w = lum_alpha(load(pick['tile']))
 W, H = w.size
-save('wind-tile', wrap_v(w.crop((0, int(H * 0.2), W, int(H * 0.8))).resize((400, 860), Image.LANCZOS), 60), 84)
-save('wind-crown', lum_alpha(load(pick['crown'])).resize((400, 300), Image.LANCZOS), 84)
+r0, r1 = int(H * 0.10), int(H * 0.88)                     # below 0.88 the painter adds a strip of ground
+cols = np.asarray(w.crop((0, r0, W, r1)))[..., 3].mean(0) / 255
+xs = np.nonzero(cols > 0.03)[0]
+x0, x1 = int(xs[0]), int(xs[-1]) + 1                         # the strokes' own width, kept in proportion (no squash)
+A = 400 / 860
+h = min(r1 - r0, round((x1 - x0) / A))
+cw, cx, cy = round(h * A), (x0 + x1) // 2, (r0 + r1) // 2
+box = (max(0, cx - cw // 2), cy - h // 2, max(0, cx - cw // 2) + cw, cy - h // 2 + h)
+save('wind-tile', wrap_v(w.crop(box).resize((400, 860), Image.LANCZOS), 60), 84)
+cr = lum_alpha(load(pick['crown']))  # its bottom tenth is a strip of ground the painter added: cut off
+save('wind-crown', cr.crop((0, 0, cr.width, int(cr.height * 0.9))).resize((400, 300), Image.LANCZOS), 84)
 k = key(load(pick['nook']))
 save('rest-nook', k.resize((1400, round(k.height * 1400 / k.width)), Image.LANCZOS), 86)
 sizes['_picks'] = pick
