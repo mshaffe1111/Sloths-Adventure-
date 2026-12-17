@@ -30,6 +30,7 @@ import { assignRockLooks, isPaintedRock, KIT_BOULDER, rockFramesOf, rockSheet, R
 import { PROTO2_FRAMES } from './proto2AtlasData.ts';
 import { PROTO3_FRAMES } from './proto3AtlasData.ts';
 import { DEPTH_DARK, DEPTH_STRIP, drawEnd, drawLip, drawSoil, drawUnderside as drawHungUnderside, endFace, warmGround, type DepthAt } from './groundPaint.ts';
+import { drawLipShelf } from './lipShelf.ts';
 import { GROUND_FRAMES } from './groundAtlasData.ts';
 import { canvasLost } from './canvasLost.ts';
 import { drawW8Fungus } from './w8FungusArt.ts';
@@ -941,6 +942,8 @@ export function branchSlices(p: Pick<Platform, 'x' | 'width'>, span: PaintSpan |
 
 export function drawBranchArt(ctx: CanvasRenderingContext2D, p: Platform, state: 'whole' | 'creak' | 'snapped', since: number): boolean {
   if (!protoArtReady()) return false;
+  // (a world whose shelves are cut from its own ground sheet: the lip and bank end over the banks' soil, one baked sprite, lipShelf.ts)
+  if (state === 'whole' && drawLipShelf(ctx, kitWorld, p)) return true;
   const f = frameOf('branch').f;
   // the painted branch is thicker than the walkable strip: its top lines up with the platform top
   const h = Math.max(30, Math.min(54, (p.width * f.h) / f.w)) * (p.thick ?? 1);

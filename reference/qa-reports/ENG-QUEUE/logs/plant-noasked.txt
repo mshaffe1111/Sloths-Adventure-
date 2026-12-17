@@ -1,0 +1,52 @@
+# plant noasked on 8afab60ee5d5c940691830a0414e05c0d006093c Tue Dec 15 21:09:27 EST 2026
+TAP version 13
+# Subtest: 1. the crumble tip is on the card BEFORE he reaches a wide crumbling shelf, though the level's long card is up (the shelf's near end, a hazard comes in)
+ok 1 - 1. the crumble tip is on the card BEFORE he reaches a wide crumbling shelf, though the level's long card is up (the shelf's near end, a hazard comes in)
+  ---
+  duration_ms: 53.251566
+  type: 'test'
+  ...
+# Subtest: 2. a laid aside starts within 8 s and 600 px of its moment, or never: here a long teach card is up, so it is dropped, not said in another beat
+ok 2 - 2. a laid aside starts within 8 s and 600 px of its moment, or never: here a long teach card is up, so it is dropped, not said in another beat
+  ---
+  duration_ms: 33.612862
+  type: 'test'
+  ...
+# Subtest: 2b. a laid aside with nothing in its way starts at its moment
+ok 3 - 2b. a laid aside with nothing in its way starts at its moment
+  ---
+  duration_ms: 9.815509
+  type: 'test'
+  ...
+# Subtest: 3. a card read in full gives way to the line waiting behind it (Tips' 30 s gap or not): it is not held ~3x its reading time
+not ok 4 - 3. a card read in full gives way to the line waiting behind it (Tips' 30 s gap or not): it is not held ~3x its reading time
+  ---
+  duration_ms: 41.166238
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/wq/src/game/queueBeats.test.ts:148:1'
+  failureType: 'testCodeFailure'
+  error: "the flag's lesson was said: 2.5s x610 The soldiers march along the cliff path "
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/wq/src/game/queueBeats.test.ts:157:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1219.42368
+EXIT 1

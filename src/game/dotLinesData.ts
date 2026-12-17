@@ -260,6 +260,9 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.3-9.collar.pokey", "3-9", "stage hint", "story", "Meeca said be kind to them.", "Meeca said be kind to them.", null, null, null],
   ["say.3-9.friends", "3-9", "stage hint", "story", "They came back. For us!", "They came back. For us!", null, null, null],
   ["say.3-9.out", "3-9", "stage hint", "story", "They're all running from where we're going.", "They're all running from where we're going.", null, null, null],
+  // (4-3's own line, said where direct/level43.ts lays it (LINE_IDS_43): the lead's words, 12-15 4:16 PM; Matt's teach-first rule)
+  ["say.4-3.fern", "4-3", "stage hint", "story", "A curled fern! Ferns open for a sloth who waits.", "A curled fern! Ferns open for a sloth who waits.", null, null, null],
+  ["say.4-3.mist", "4-3", "stage hint", "story", "Thick mist! Maybe it settles for sloths who wait.", "Thick mist! Maybe it settles for sloths who wait.", null, null, null],
   ["say.3-9.out.pokey", "3-9", "stage hint", "story", "Then somebody should go.", "Then somebody should go.", null, null, null],
   ["say.4-2.got", "4-2", "stage hint", "story", "I've got you.", "I've got you.", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],

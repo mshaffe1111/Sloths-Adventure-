@@ -1,0 +1,23 @@
+# 4-3 after (scratch e08f4c3cf = t-direct-43 b7ed322ba + 8afab60ee + the molting line), adult easy sideways, PB_NOTAP=1, Tue Dec 15 21:12:16 EST 2026
+{"stage":"4-3","bot":"adult","setting":"easy","orient":"sideways","wall":146,"end":"shrine","g":126.9,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Easy NEW MEDALS Not a scratch! TIME 2:07 SCORE 6,200 BEST New! PETALS 32/33 FOES 0 HITS 0 Meeca's trail: Behind the Fa"}
+  SAID 3.8s x706: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4.6s x927: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.2s x1660: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 11.4s x1991: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 13.7s x2609: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 18.7s x3777: DotA flag! Fall, and you start again here.Skip tips
+  SAID 19.5s x3840: Dot+1A flag! Fall, and you start again here.Skip tips
+  SAID 21.1s x3840: DotFlick up to hop up or over.
+  SAID 21.8s x3840: Dot+1Flick up to hop up or over.
+  SAID 22.9s x4115: DotFlick up to hop up or over.
+  SAID 25.8s x4758: DotSlide your thumb down to climb down.
+  SAID 49.1s x7473: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 56.7s x8879: DotThe mist is coming back!
+  SAID 66.5s x10918: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 89.4s x14527: DotShaky branches drop. Don't stop on them!
+  SAID 122.9s x20420: DotReach the shrine to finish the stage.
+  SAID 123.8s x20622: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 124.6s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

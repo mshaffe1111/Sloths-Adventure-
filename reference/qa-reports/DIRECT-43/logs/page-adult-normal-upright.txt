@@ -1,0 +1,19 @@
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":82,"end":"error","g":68.3,"x":10155,"exitX":15700,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"ReferenceError: process is not defined\n    at FirstTimerRun.after (http://127.0.0.1:5199/tools/inspect/firsttimer.ts:9563:61)\n    at step (<anonymous>:65:13)\n    at em.GameEngine.update (<anonymous>:80:17)\n    at GameEngine.loop (http://127.0.0.1:5199/src/game/engine.ts:1174:12)","plats":[28,28],"endText":"×3 Dot +1 Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door. Grandma said the Heartbloom only opens f"}
+  SAID 2.5s x659: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.6s x954: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 5.7s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 18s x3777: DotSlide your thumb down to climb down.
+  SAID 37.6s x6213: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 39.1s x6636: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 43.8s x7104: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 44.3s x7252: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 45.3s x7528: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 53.1s x8841: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo
+  SAID 55.1s x9412: Dot+1Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbl
+  SAID 57.4s x10019: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo

@@ -1,0 +1,7482 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": "",
+   "story": false
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": "",
+   "story": false
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": "",
+   "story": false
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": "",
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 580,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 143,
+   "y": 580,
+   "g": 1.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 323,
+   "y": 580,
+   "g": 1.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 21,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 471,
+   "y": 505,
+   "g": 2.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 37,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 613,
+   "y": 580,
+   "g": 2.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 54,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "The leaf is bigger than he is. He steps off anyway.",
+   "exitX": 32232.328459745273,
+   "story": true
+  },
+  {
+   "x": 768,
+   "y": 505,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 71,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "The leaf is bigger than he is. He steps off anyway.",
+   "exitX": 32232.328459745273,
+   "story": true
+  },
+  {
+   "x": 918,
+   "y": 580,
+   "g": 4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 87,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "The leaf is bigger than he is. He steps off anyway.",
+   "exitX": 32232.328459745273,
+   "story": true
+  },
+  {
+   "x": 1084,
+   "y": 580,
+   "g": 4.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 105,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "+1The leaf is bigger than he is. He steps off anyway.",
+   "exitX": 32232.328459745273,
+   "story": true
+  },
+  {
+   "x": 1222,
+   "y": 580,
+   "g": 5.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 120,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "+1The leaf is bigger than he is. He steps off anyway.",
+   "exitX": 32232.328459745273,
+   "story": true
+  },
+  {
+   "x": 1370,
+   "y": 497,
+   "g": 5.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 136,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 1461,
+   "y": 655,
+   "g": 6.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 154,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 1494,
+   "y": 655,
+   "g": 6.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 170,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 1550,
+   "y": 564,
+   "g": 7.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 186,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 1657,
+   "y": 580,
+   "g": 7.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 201,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 1805,
+   "y": 489,
+   "g": 8.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 217,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 1905,
+   "y": 655,
+   "g": 8.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 232,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 1916,
+   "y": 655,
+   "g": 9.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 249,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 1997,
+   "y": 580,
+   "g": 10,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 267,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2116,
+   "y": 580,
+   "g": 10.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 282,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2263,
+   "y": 580,
+   "g": 11,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 298,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2428,
+   "y": 490,
+   "g": 11.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 316,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2566,
+   "y": 688,
+   "g": 12.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 331,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up, keep your thumb on the glass.Skip tips",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2579,
+   "y": 659,
+   "g": 12.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 347,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2644,
+   "y": 655,
+   "g": 13.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 362,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2647,
+   "y": 655,
+   "g": 13.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 378,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2704,
+   "y": 564,
+   "g": 14.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 396,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2810,
+   "y": 580,
+   "g": 14.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 411,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 2965,
+   "y": 580,
+   "g": 15.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 427,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3139,
+   "y": 496,
+   "g": 15.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 442,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3340,
+   "y": 580,
+   "g": 16.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 458,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3488,
+   "y": 580,
+   "g": 16.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 474,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3626,
+   "y": 705,
+   "g": 17.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 489,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3669,
+   "y": 635,
+   "g": 18.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 509,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3725,
+   "y": 655,
+   "g": 18.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 526,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3728,
+   "y": 619,
+   "g": 19.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 543,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3812,
+   "y": 580,
+   "g": 19.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 559,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 3992,
+   "y": 580,
+   "g": 20.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 579,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 4139,
+   "y": 580,
+   "g": 20.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 595,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 4305,
+   "y": 516,
+   "g": 21.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 613,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 4455,
+   "y": 580,
+   "g": 22.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 632,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 4608,
+   "y": 580,
+   "g": 22.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 649,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 4774,
+   "y": 580,
+   "g": 23.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 667,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 4949,
+   "y": 561,
+   "g": 23.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 683,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 5177,
+   "y": 554,
+   "g": 24.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 699,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes! Wind's coming.Tap here when you've read it. I'll wait!",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 5389,
+   "y": 580,
+   "g": 25.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 721,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 5537,
+   "y": 490,
+   "g": 25.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 737,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 5708,
+   "y": 580,
+   "g": 26.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 760,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 5808,
+   "y": 580,
+   "g": 26.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 775,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 5983,
+   "y": 580,
+   "g": 27.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 794,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 6122,
+   "y": 580,
+   "g": 28.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 809,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 6306,
+   "y": 499,
+   "g": 28.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 828,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 6497,
+   "y": 516,
+   "g": 29.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 844,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 6715,
+   "y": 435,
+   "g": 29.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 860,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 6910,
+   "y": 480,
+   "g": 30.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 876,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 7135,
+   "y": 497,
+   "g": 31,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 897,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 7292,
+   "y": 422,
+   "g": 31.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 914,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 7439,
+   "y": 489,
+   "g": 32.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 930,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 7587,
+   "y": 489,
+   "g": 32.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 946,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 7734,
+   "y": 419,
+   "g": 33.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 962,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 7887,
+   "y": 519,
+   "g": 33.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 980,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 7986,
+   "y": 625,
+   "g": 34.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1001,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 7981,
+   "y": 561,
+   "g": 35,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1016,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8049,
+   "y": 580,
+   "g": 35.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1034,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8196,
+   "y": 580,
+   "g": 36.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1050,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8352,
+   "y": 580,
+   "g": 36.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1067,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8500,
+   "y": 483,
+   "g": 37.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1083,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8608,
+   "y": 544,
+   "g": 37.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1098,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8530,
+   "y": 611,
+   "g": 38.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1114,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8600,
+   "y": 655,
+   "g": 38.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1130,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8603,
+   "y": 655,
+   "g": 39.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1146,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8687,
+   "y": 580,
+   "g": 39.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1163,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 8852,
+   "y": 580,
+   "g": 40.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1181,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 9000,
+   "y": 580,
+   "g": 41,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1197,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 9138,
+   "y": 544,
+   "g": 41.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1212,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 9285,
+   "y": 576,
+   "g": 42,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1228,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 9383,
+   "y": 580,
+   "g": 42.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1243,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 9530,
+   "y": 561,
+   "g": 43.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1259,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 9686,
+   "y": 511,
+   "g": 43.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1276,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 9832,
+   "y": 580,
+   "g": 44.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1296,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 9996,
+   "y": 580,
+   "g": 45,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1316,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 10144,
+   "y": 580,
+   "g": 45.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1332,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 10278,
+   "y": 580,
+   "g": 46.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1349,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 10412,
+   "y": 485,
+   "g": 46.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1364,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 10569,
+   "y": 580,
+   "g": 47.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1381,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 10716,
+   "y": 580,
+   "g": 47.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1397,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 10854,
+   "y": 483,
+   "g": 48.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1412,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 11001,
+   "y": 540,
+   "g": 48.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1428,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 11087,
+   "y": 580,
+   "g": 49.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1444,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 11235,
+   "y": 580,
+   "g": 49.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1460,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotChimes swinging at you? That's a headwind.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 11382,
+   "y": 580,
+   "g": 50.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1476,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotFlick up into the trunk to grab it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 11566,
+   "y": 580,
+   "g": 51,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1496,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 11704,
+   "y": 580,
+   "g": 51.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1511,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 11853,
+   "y": 483,
+   "g": 52,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1527,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 11962,
+   "y": 580,
+   "g": 52.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1542,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 12109,
+   "y": 580,
+   "g": 53,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1558,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 12247,
+   "y": 520,
+   "g": 53.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1573,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 12384,
+   "y": 580,
+   "g": 54.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1591,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 12596,
+   "y": 580,
+   "g": 54.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1614,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 12734,
+   "y": 483,
+   "g": 55.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1629,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 12893,
+   "y": 580,
+   "g": 56,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1647,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13032,
+   "y": 580,
+   "g": 56.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1662,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13198,
+   "y": 496,
+   "g": 57.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1680,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13345,
+   "y": 528,
+   "g": 57.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1696,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13309,
+   "y": 594,
+   "g": 58.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1712,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13372,
+   "y": 655,
+   "g": 58.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1727,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13376,
+   "y": 636,
+   "g": 59.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1743,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13452,
+   "y": 580,
+   "g": 59.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1759,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13571,
+   "y": 580,
+   "g": 60.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1774,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13745,
+   "y": 580,
+   "g": 60.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1793,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 13902,
+   "y": 561,
+   "g": 61.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1809,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 14127,
+   "y": 527,
+   "g": 61.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1825,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 14318,
+   "y": 452,
+   "g": 62.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1841,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 14565,
+   "y": 493,
+   "g": 63.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1860,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 14707,
+   "y": 396,
+   "g": 63.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1875,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 14854,
+   "y": 453,
+   "g": 64.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1891,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15002,
+   "y": 513,
+   "g": 64.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1907,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15140,
+   "y": 421,
+   "g": 65.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1922,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15283,
+   "y": 496,
+   "g": 65.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1938,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15370,
+   "y": 401,
+   "g": 66.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1954,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15431,
+   "y": 619,
+   "g": 66.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1969,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15392,
+   "y": 555,
+   "g": 67.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1985,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15430,
+   "y": 619,
+   "g": 67.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2001,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15434,
+   "y": 544,
+   "g": 68.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2016,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15507,
+   "y": 519,
+   "g": 68.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2032,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15673,
+   "y": 519,
+   "g": 69.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2050,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15758,
+   "y": 625,
+   "g": 69.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2065,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15769,
+   "y": 550,
+   "g": 70.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2081,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 15907,
+   "y": 580,
+   "g": 71,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2096,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16064,
+   "y": 580,
+   "g": 71.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2113,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16211,
+   "y": 622,
+   "g": 72.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2129,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16286,
+   "y": 710,
+   "g": 72.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2144,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16356,
+   "y": 627,
+   "g": 73.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2160,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16351,
+   "y": 655,
+   "g": 73.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2178,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16358,
+   "y": 580,
+   "g": 74.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2193,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16463,
+   "y": 580,
+   "g": 74.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2209,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16611,
+   "y": 580,
+   "g": 75.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2225,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16777,
+   "y": 580,
+   "g": 75.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2243,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 16915,
+   "y": 580,
+   "g": 76.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2258,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 710,
+   "g": 76.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2274,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 620,
+   "g": 77.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2289,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 710,
+   "g": 77.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2305,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 626,
+   "g": 78.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2321,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 554,
+   "g": 79,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2336,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 710,
+   "g": 79.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2352,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 613,
+   "g": 80,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2368,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 592,
+   "g": 80.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2383,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 710,
+   "g": 81,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2398,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 572,
+   "g": 81.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2414,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 673,
+   "g": 82.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2429,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 691,
+   "g": 82.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2445,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 551,
+   "g": 83.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2461,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 710,
+   "g": 83.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2476,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 626,
+   "g": 84.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2492,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17017,
+   "y": 578,
+   "g": 84.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2509,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17230,
+   "y": 680,
+   "g": 85.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2525,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17232,
+   "y": 605,
+   "g": 85.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2541,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17321,
+   "y": 616,
+   "g": 86.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2557,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17361,
+   "y": 552,
+   "g": 86.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2572,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17341,
+   "y": 616,
+   "g": 87.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2588,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17338,
+   "y": 597,
+   "g": 87.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2603,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17431,
+   "y": 453,
+   "g": 88.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2620,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17603,
+   "y": 488,
+   "g": 88.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2635,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17824,
+   "y": 428,
+   "g": 89.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2651,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 17945,
+   "y": 512,
+   "g": 89.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2663,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18129,
+   "y": 447,
+   "g": 90.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2683,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18276,
+   "y": 478,
+   "g": 91.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2699,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18413,
+   "y": 388,
+   "g": 91.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2714,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18496,
+   "y": 455,
+   "g": 92.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2730,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18566,
+   "y": 514,
+   "g": 92.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2746,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18671,
+   "y": 522,
+   "g": 93.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2761,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18702,
+   "y": 625,
+   "g": 93.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2778,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18826,
+   "y": 565,
+   "g": 94.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2795,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 18973,
+   "y": 580,
+   "g": 94.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2811,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 19119,
+   "y": 496,
+   "g": 95.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2827,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 19267,
+   "y": 528,
+   "g": 95.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2843,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 19331,
+   "y": 580,
+   "g": 96.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2859,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 19458,
+   "y": 580,
+   "g": 96.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2875,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 19716,
+   "y": 580,
+   "g": 97.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2903,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 19864,
+   "y": 496,
+   "g": 98.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2919,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 20002,
+   "y": 524,
+   "g": 98.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2934,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 20172,
+   "y": 580,
+   "g": 99.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2953,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 20248,
+   "y": 580,
+   "g": 100,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2968,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 20469,
+   "y": 520,
+   "g": 100.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2984,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 20640,
+   "y": 580,
+   "g": 101.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3001,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 20797,
+   "y": 494,
+   "g": 101.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3018,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 20944,
+   "y": 561,
+   "g": 102.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3034,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 20980,
+   "y": 580,
+   "g": 102.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3049,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 21127,
+   "y": 580,
+   "g": 103.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3065,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 21275,
+   "y": 580,
+   "g": 103.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3081,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 21431,
+   "y": 580,
+   "g": 104.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3098,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 21577,
+   "y": 499,
+   "g": 104.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3113,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 21734,
+   "y": 569,
+   "g": 105.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3130,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 21764,
+   "y": 580,
+   "g": 105.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3145,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 21917,
+   "y": 490,
+   "g": 106.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3162,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 22033,
+   "y": 580,
+   "g": 107,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3177,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 22170,
+   "y": 580,
+   "g": 107.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3193,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 22326,
+   "y": 561,
+   "g": 108.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3210,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 22483,
+   "y": 511,
+   "g": 108.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3227,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 22616,
+   "y": 578,
+   "g": 109.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3243,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 22705,
+   "y": 580,
+   "g": 109.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3259,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 22843,
+   "y": 580,
+   "g": 110.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3274,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 22983,
+   "y": 580,
+   "g": 110.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3290,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23095,
+   "y": 544,
+   "g": 111.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3306,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23163,
+   "y": 576,
+   "g": 111.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3322,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23181,
+   "y": 655,
+   "g": 112.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3337,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23202,
+   "y": 604,
+   "g": 112.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3353,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23277,
+   "y": 580,
+   "g": 113.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3369,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23405,
+   "y": 580,
+   "g": 113.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3384,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23591,
+   "y": 490,
+   "g": 114.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3404,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23738,
+   "y": 532,
+   "g": 115.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3420,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23676,
+   "y": 603,
+   "g": 115.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3437,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23758,
+   "y": 655,
+   "g": 116.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3452,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23764,
+   "y": 571,
+   "g": 116.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3468,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 23874,
+   "y": 580,
+   "g": 117.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3484,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 24031,
+   "y": 580,
+   "g": 117.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3501,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 24188,
+   "y": 580,
+   "g": 118.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3518,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 24335,
+   "y": 516,
+   "g": 118.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3534,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 24482,
+   "y": 519,
+   "g": 119.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3550,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 24623,
+   "y": 525,
+   "g": 119.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3565,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 24822,
+   "y": 442,
+   "g": 120.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3580,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 25061,
+   "y": 431,
+   "g": 121.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3599,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 25293,
+   "y": 504,
+   "g": 121.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3617,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 25441,
+   "y": 409,
+   "g": 122.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3634,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 25579,
+   "y": 456,
+   "g": 122.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3649,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 25726,
+   "y": 440,
+   "g": 123.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3665,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 25865,
+   "y": 422,
+   "g": 123.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3680,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26012,
+   "y": 489,
+   "g": 124.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3696,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26149,
+   "y": 625,
+   "g": 124.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3712,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26149,
+   "y": 589,
+   "g": 125.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3730,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26244,
+   "y": 580,
+   "g": 125.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3745,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26355,
+   "y": 580,
+   "g": 126.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3760,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26502,
+   "y": 561,
+   "g": 127,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3776,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26650,
+   "y": 507,
+   "g": 127.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3792,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26731,
+   "y": 569,
+   "g": 128,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3807,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26678,
+   "y": 636,
+   "g": 128.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3823,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26733,
+   "y": 655,
+   "g": 129,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3838,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26822,
+   "y": 580,
+   "g": 129.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3858,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 26960,
+   "y": 580,
+   "g": 130.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3873,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27107,
+   "y": 580,
+   "g": 130.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3889,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27264,
+   "y": 544,
+   "g": 131.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3906,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27401,
+   "y": 554,
+   "g": 131.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3921,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27527,
+   "y": 580,
+   "g": 132.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3937,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27703,
+   "y": 580,
+   "g": 133,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3956,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27840,
+   "y": 483,
+   "g": 133.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3971,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27978,
+   "y": 540,
+   "g": 134,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3987,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27951,
+   "y": 607,
+   "g": 134.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4003,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27941,
+   "y": 655,
+   "g": 135.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4019,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27969,
+   "y": 655,
+   "g": 135.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4034,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 27980,
+   "y": 565,
+   "g": 136.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4049,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 28078,
+   "y": 580,
+   "g": 136.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4066,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 28216,
+   "y": 580,
+   "g": 137.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4081,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 28367,
+   "y": 580,
+   "g": 137.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4097,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 28562,
+   "y": 496,
+   "g": 138.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4113,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "DotSlide down beside the fern to search it.",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 28759,
+   "y": 525,
+   "g": 138.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4128,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 28914,
+   "y": 435,
+   "g": 139.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4144,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 29061,
+   "y": 477,
+   "g": 139.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4160,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 29199,
+   "y": 490,
+   "g": 140.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4175,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 29347,
+   "y": 409,
+   "g": 140.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4191,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 29475,
+   "y": 471,
+   "g": 141.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4206,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 29561,
+   "y": 512,
+   "g": 141.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4221,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 29707,
+   "y": 431,
+   "g": 142.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4237,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 29845,
+   "y": 492,
+   "g": 142.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4252,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 29993,
+   "y": 395,
+   "g": 143.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4268,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30131,
+   "y": 456,
+   "g": 143.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4283,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30297,
+   "y": 526,
+   "g": 144.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4301,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30451,
+   "y": 580,
+   "g": 145,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4317,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30599,
+   "y": 580,
+   "g": 145.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4333,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30736,
+   "y": 496,
+   "g": 146,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4348,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30874,
+   "y": 524,
+   "g": 146.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4363,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30856,
+   "y": 590,
+   "g": 147.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4379,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30864,
+   "y": 653,
+   "g": 147.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4394,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30911,
+   "y": 655,
+   "g": 148.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4410,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 30913,
+   "y": 580,
+   "g": 148.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4426,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 31009,
+   "y": 580,
+   "g": 149.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4441,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 31147,
+   "y": 580,
+   "g": 149.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4456,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 31285,
+   "y": 580,
+   "g": 150.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4471,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 31433,
+   "y": 516,
+   "g": 150.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4487,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 31575,
+   "y": 580,
+   "g": 151.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4503,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 31686,
+   "y": 580,
+   "g": 151.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4518,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 31775,
+   "y": 485,
+   "g": 152.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4533,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 31905,
+   "y": 580,
+   "g": 152.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4549,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 32033,
+   "y": 580,
+   "g": 153.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4564,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 32174,
+   "y": 580,
+   "g": 153.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4580,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  },
+  {
+   "x": 32193,
+   "y": 580,
+   "g": 154.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 4582,
+   "done": "shrine",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 85.2,
+     "x": 17017,
+     "y": 710,
+     "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    275,
+    275
+   ],
+   "bub": "",
+   "exitX": 32232.328459745273,
+   "story": false
+  }
+ ],
+ "said": [
+  "2.9s x613: The leaf is bigger than he is. He steps off anyway.",
+  "4.6s x1084: +1The leaf is bigger than he is. He steps off anyway.",
+  "5.6s x1370: DotFlick up, keep your thumb on the glass.Skip tips",
+  "6.2s x1461: Dot+1Flick up, keep your thumb on the glass.Skip tips",
+  "7.3s x1550: DotFlick up, keep your thumb on the glass.Skip tips",
+  "7.8s x1657: Dot+1Flick up, keep your thumb on the glass.Skip tips",
+  "11s x2263: DotFlick up, keep your thumb on the glass.Skip tips",
+  "13.7s x2647: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!",
+  "14.3s x2704: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+  "16.4s x3340: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+  "16.9s x3488: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+  "20.9s x4139: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!",
+  "22.7s x4608: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!",
+  "24.4s x5177: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!",
+  "25.7s x5537: DotFlick up to hop up or over.",
+  "43.6s x9686: DotChimes swinging at you? That's a headwind.",
+  "50.3s x11382: DotFlick up into the trunk to grab it.",
+  "51s x11566: Dot+1Flick up into the trunk to grab it.",
+  "96.9s x19458: DotA flag! Fall, and you start again here.",
+  "132.3s x27527: DotSlide down beside the fern to search it."
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "rescueWhy": [
+   {
+    "t": 85.2,
+    "x": 17017,
+    "y": 710,
+    "stuck": "{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}",
+    "lives": 0
+   }
+  ],
+  "respawns": 0,
+  "t0": 1.1,
+  "text": "STAGE CLEARED!\nStage 4-2 · First Glide Normal\nNEW MEDALS\nNot a scratch!\nPokey got through without a single bump.\nTIME\n2:34\nSCORE\n8,100\nBEST\nNew!\nPETALS\n46/110\nHITS TAKEN\n0\nFOES\n0\nMeeca's trail: A Long Feather\n\nA feather as long as your arm, drifting down out of the mist.\n\nNext stage 4-3\nPrevious\nPla"
+ }
+}

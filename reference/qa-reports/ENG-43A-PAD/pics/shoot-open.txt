@@ -1,0 +1,17 @@
+shot 4-30-bud-closed-upright.jpg {"x":1035,"y":900,"level":0.03,"lift":0,"line":null}
+shot 4-30-bud-mid-upright.jpg {"x":1035,"y":900,"level":0.47,"lift":0,"line":null}
+shot 4-30-bud-open-upright.jpg {"x":1035,"y":882,"level":1,"lift":18,"line":null}
+shot 4-30-bud-lifting-upright.jpg {"x":1035,"y":788,"level":1,"lift":112,"line":null}
+shot 4-30-great-closed-upright.jpg {"x":2400,"y":660,"level":0.04,"lift":0,"line":null}
+shot 4-30-great-mid-upright.jpg {"x":2400,"y":660,"level":0.46,"lift":0,"line":null}
+shot 4-30-great-open-upright.jpg {"x":2400,"y":660,"level":1,"lift":0,"line":null}
+shot 4-30-great-settled-upright.jpg {"x":2400,"y":660,"level":1,"lift":0,"line":null}
+shot 4-30-bud-closed-sideways.jpg {"x":1035,"y":900,"level":0.03,"lift":0,"line":null}
+shot 4-30-bud-mid-sideways.jpg {"x":1035,"y":900,"level":0.45,"lift":0,"line":null}
+shot 4-30-bud-open-sideways.jpg {"x":1035,"y":880,"level":1,"lift":20,"line":null}
+shot 4-30-bud-lifting-sideways.jpg {"x":1035,"y":788,"level":1,"lift":112,"line":null}
+shot 4-30-great-closed-sideways.jpg {"x":2400,"y":660,"level":0.03,"lift":0,"line":null}
+shot 4-30-great-mid-sideways.jpg {"x":2400,"y":660,"level":0.47,"lift":0,"line":null}
+shot 4-30-great-open-sideways.jpg {"x":2400,"y":660,"level":1,"lift":0,"line":null}
+shot 4-30-great-settled-sideways.jpg {"x":2400,"y":660,"level":1,"lift":0,"line":null}
+EXIT 0

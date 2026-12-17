@@ -1,0 +1,42 @@
+# Files kept off main (REL-44, 2026-12-17 1:26 PM ET)
+
+These report files were left out when t-direct-43 (`c96dbb757dbb4626ad38332c301675b817e41a53`) was squashed into the 0.10.14 release (the release brief: no
+level-branch history and no report pictures reach main; and no file over 1 MiB added outside public/). They stay, unchanged,
+in the history of that branch: `git show c96dbb757dbb4626ad38332c301675b817e41a53:<path>`.
+
+34 pictures, 0 files over 1 MiB, 6720006 B in all:
+
+- `a/base-844x390-at-bud-15625.png` (553742 B)
+- `a/base-844x390-at-door-15664.png` (555088 B)
+- `c/stills/4-3-normal-base-sideways-bud15540-molting-up.jpg` (197904 B)
+- `c/stills/4-3-normal-base-sideways-door10.jpg` (201343 B)
+- `c/stills/4-3-normal-base-sideways-door20.jpg` (202940 B)
+- `c/stills/4-3-normal-base-upright-bud15540-molting-up.jpg` (141935 B)
+- `c/stills/4-3-normal-base-upright-door10.jpg` (124608 B)
+- `c/stills/4-3-normal-base-upright-door20.jpg` (144445 B)
+- `c/stills/4-3-normal-head-sideways-bud15540-molting-up.jpg` (196558 B)
+- `c/stills/4-3-normal-head-sideways-door10.jpg` (200050 B)
+- `c/stills/4-3-normal-head-sideways-door20.jpg` (201432 B)
+- `c/stills/4-3-normal-head-upright-bud15540-molting-up.jpg` (142018 B)
+- `c/stills/4-3-normal-head-upright-door10.jpg` (124381 B)
+- `c/stills/4-3-normal-head-upright-door20.jpg` (144336 B)
+- `e/stills/4-3-normal-base-sideways-inbox15600-box10.jpg` (175992 B)
+- `e/stills/4-3-normal-base-sideways-inbox15600-box20.jpg` (177201 B)
+- `e/stills/4-3-normal-base-upright-inbox15600-box10.jpg` (134227 B)
+- `e/stills/4-3-normal-base-upright-inbox15600-box20.jpg` (136921 B)
+- `e/stills/4-3-normal-head-sideways-inbox15600-box10.jpg` (155932 B)
+- `e/stills/4-3-normal-head-sideways-inbox15600-box20.jpg` (157389 B)
+- `e/stills/4-3-normal-head-upright-inbox15600-box10.jpg` (134796 B)
+- `e/stills/4-3-normal-head-upright-inbox15600-box20.jpg` (136343 B)
+- `h/stills/4-3-base-easy-sideways-box1500.jpg` (230372 B)
+- `h/stills/4-3-base-easy-sideways-box2000.jpg` (231101 B)
+- `h/stills/4-3-base-easy-sideways-note.jpg` (237915 B)
+- `h/stills/4-3-base-normal-upright-box1500.jpg` (194316 B)
+- `h/stills/4-3-base-normal-upright-box2000.jpg` (194476 B)
+- `h/stills/4-3-base-normal-upright-note.jpg` (179103 B)
+- `h/stills/4-3-head-easy-sideways-box1500.jpg` (190379 B)
+- `h/stills/4-3-head-easy-sideways-box2000.jpg` (192096 B)
+- `h/stills/4-3-head-easy-sideways-note.jpg` (237417 B)
+- `h/stills/4-3-head-normal-upright-box1500.jpg` (156440 B)
+- `h/stills/4-3-head-normal-upright-box2000.jpg` (157248 B)
+- `h/stills/4-3-head-normal-upright-note.jpg` (179562 B)

@@ -50,6 +50,12 @@ export class DotSay {
     // (the control test's lines are the test: on Tips and Help alike, never cut as known; Quiet is quiet)
     if (l.ctest) return this.help !== 'quiet';
     if (!helpAllows(l, this.help, this.seen, this.storyOn)) return false;
+    // (a line that names the thing it teaches (GuideLine.named) has nothing to add while a line about that thing is up or waiting, on
+    // any setting: the thing is taught once, by whichever came first. ENG-CHIME: 4-2's kit chime tip came 0.4 s after the level's row)
+    if (l.named && !isUrgent(l)) {
+      const t = thingOf(l);
+      if (t && this.queue.holds((w) => thingOf(w) === t)) return false;
+    }
     // (Tips: not a stage tip for a move already done in an earlier stage)
     if (this.help !== 'teach' && this.queue.calm && knownMoveTip(l, this.movesBefore)) return false;
     // Help: a thing once a stage, its first time or one reminder of it from an earlier stage, never twice (Matt, 2026-10-29). Not the

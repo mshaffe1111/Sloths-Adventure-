@@ -1,0 +1,10 @@
+same     724 -> 669    (  -55 px)  A curled fern! Ferns open for a sloth who waits.
+same    3840 -> 3840   (   +0 px)  Flick up to hop up or over.
+same    4723 -> 4741   (  +18 px)  Slide your thumb down to climb down.
+same    7574 -> 7528   (  -46 px)  Thick mist! Maybe it settles for sloths who wait.
+same   10942 -> 10960  (  +18 px)  Pokey, the soldiers keep asking how to open the flower. It's
+EARLY  14838 -> 14536  ( -302 px)  Shaky branches drop. Don't stop on them!
+EARLY  18165 -> 10594  (-7571 px)  A flag! Fall, and you start again here.
+same   20632 -> 20632  (   +0 px)  A Heartbloom! And it's sitting right on the shrine door.
+NEW          -> 15580                Don't look at my tail. Molting season. A real season.
+LOST 0

@@ -1,0 +1,5 @@
+ok          620 -> x724    lag   104 @   3.0s  teach  A curled fern! Ferns open for a sloth wh
+ok         7400 -> x7518   lag   118 @  48.4s  teach  Thick mist! Maybe it settles for sloths 
+ok        10860 -> x11108  lag   248 @  66.3s  Dot    Pokey, the soldiers keep asking me how t
+MISSING   20570  Dot    A Heartbloom! And it's sitting right on the shri
+BAR FAIL (1)

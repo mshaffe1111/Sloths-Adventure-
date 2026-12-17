@@ -1,0 +1,27 @@
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-bud-closed-upright.jpg {"x":760,"y":900,"spots":["0.00/0","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-bud-opening-upright.jpg {"x":1035,"y":900,"spots":["0.83/0","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-bud-lifting-upright.jpg {"x":1035,"y":748,"spots":["1.00/152","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-bud-top-upright.jpg {"x":1035,"y":660,"spots":["1.00/240","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-great-shut-upright.jpg {"x":2444,"y":660,"spots":["1.00/240","0.17/0"],"line":"The big bud is closed over the way. Maybe if we wait with it?"}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-great-open-upright.jpg {"x":2400,"y":660,"spots":["1.00/240","1.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-31-normal-frond-unrolled-upright.jpg {"x":1240,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-31-normal-bud-in-shade-upright.jpg {"x":580,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-32-normal-frond-bridge-upright.jpg {"x":840,"y":900,"spots":["1.00/0","0.00/0","0.00/0","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-32-normal-mist-settled-upright.jpg {"x":2860,"y":660,"spots":["1.00/0","0.00/0","1.00/0","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-32-normal-mist-ledges-upright.jpg {"x":3150,"y":660,"spots":["1.00/0","0.00/0","0.84/0","0.00/0"],"line":"The mist is coming back! Remember where the ledges were"}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-33-normal-leaf-shut-upright.jpg {"x":560,"y":900,"spots":["0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-33-normal-leaf-open-note-upright.jpg {"x":760,"y":900,"spots":["1.00/0"],"line":"Little one: the ferns are not in a hurry. Stand still, and they will meet you. - M."}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-bud-closed-sideways.jpg {"x":760,"y":900,"spots":["0.00/0","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-bud-opening-sideways.jpg {"x":1035,"y":900,"spots":["0.85/0","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-bud-lifting-sideways.jpg {"x":1035,"y":748,"spots":["1.00/152","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-bud-top-sideways.jpg {"x":1035,"y":660,"spots":["1.00/240","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-great-shut-sideways.jpg {"x":2444,"y":660,"spots":["1.00/240","0.16/0"],"line":"The big bud is closed over the way. Maybe if we wait with it?"}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-30-normal-great-open-sideways.jpg {"x":2400,"y":660,"spots":["1.00/240","1.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-31-normal-frond-unrolled-sideways.jpg {"x":1240,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-31-normal-bud-in-shade-sideways.jpg {"x":580,"y":900,"spots":["0.00/0 shade","1.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-32-normal-frond-bridge-sideways.jpg {"x":840,"y":900,"spots":["1.00/0","0.00/0","0.00/0","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-32-normal-mist-settled-sideways.jpg {"x":2860,"y":660,"spots":["1.00/0","0.00/0","1.00/0","0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-32-normal-mist-ledges-sideways.jpg {"x":3150,"y":660,"spots":["1.00/0","0.00/0","0.84/0","0.00/0"],"line":"The mist is coming back! Remember where the ledges were"}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-33-normal-leaf-shut-sideways.jpg {"x":560,"y":900,"spots":["0.00/0"],"line":null}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-43A/pics/4-33-normal-leaf-open-note-sideways.jpg {"x":760,"y":900,"spots":["1.00/0"],"line":"Little one: the ferns are not in a hurry. Stand still, and they will meet you. - M."}
+EXIT 0

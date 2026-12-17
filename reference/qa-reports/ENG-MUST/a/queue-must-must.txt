@@ -1,0 +1,10 @@
+warn-must  reminders first kind must | must sent 7067 -> 18533 start engine:A Heartbloom!
+warn-must  teach     first kind must | must sent 7067 -> 18533 start engine:A Heartbloom!
+warn-must  quiet     first kind must | must sent 7067 -> 18533 start engine:A Heartbloom!
+danger     reminders first kind danger | must sent 7067 -> 7067 start engine:A Heartbloom!
+danger     teach     first kind danger | must sent 7067 -> 10533 start engine:A Heartbloom!
+danger     quiet     first kind danger | must sent 7067 -> 7067 start engine:A Heartbloom!
+lock-other reminders first kind must | must sent 7067 -> 18533 start engine:A Heartbloom!
+lock-other teach     first kind must | must sent 7067 -> 18533 start engine:A Heartbloom!
+lock-other quiet     first kind must | must sent 7067 -> 18533 start engine:A Heartbloom!
+EXIT 0

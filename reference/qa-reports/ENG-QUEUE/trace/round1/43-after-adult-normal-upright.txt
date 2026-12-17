@@ -1,0 +1,22 @@
+# 4-3 after (scratch e08f4c3cf = t-direct-43 b7ed322ba + 8afab60ee + the molting line), adult normal upright, PB_NOTAP=1, Tue Dec 15 21:12:16 EST 2026
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":166,"end":"shrine","g":146.6,"x":20668,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[38,38],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:26 SCORE 6,200 BEST New! PETALS 32/33"}
+  SAID 3.8s x724: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4.8s x1019: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 12s x1761: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 13.2s x2083: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 20.8s x3840: DotFlick up to hop up or over.Skip tips
+  SAID 22.1s x3840: Dot+1Flick up to hop up or over.Skip tips
+  SAID 26.2s x4225: DotFlick up to hop up or over.Skip tips
+  SAID 28.5s x4758: DotSlide your thumb down to climb down.
+  SAID 55.3s x7537: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 56s x7739: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 56.6s x7905: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 70.5s x10650: DotA flag! Fall, and you start again here.
+  SAID 75.7s x10997: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 101.4s x14555: DotShaky branches drop. Don't stop on them!
+  SAID 141s x20477: DotReach the shrine to finish the stage.
+  SAID 141.8s x20632: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 142.4s x20632: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

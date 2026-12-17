@@ -1,0 +1,18 @@
+# 4-2 after (scratch 7346e7535 = t-direct-43 b7ed322ba + ca97bb9a2 + the molting line), adult normal upright, PB_NOTAP=1, Thu Dec 17 11:17:56 EST 2026
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":172,"end":"shrine","g":164,"x":32197,"exitX":32232.328459745273,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":85.5,"x":17017,"y":710,"stuck":"{\"x\":17017,\"y\":710,\"t\":76.9,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[275,275],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:44 SCORE 7,750 BEST New! PETALS 45/110 H"}
+  SAID 3s x731: The leaf is bigger than he is. He steps off anyway.
+  SAID 4.2s x1065: DotFlick up into the trunk to grab it.Skip tips
+  SAID 5.4s x1398: Dot+2Flick up into the trunk to grab it.Skip tips
+  SAID 25.6s x5624: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 26.1s x5740: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 27.3s x6072: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 31s x7279: DotFlick up to hop up or over.
+  SAID 32.1s x7583: Dot+1Flick up to hop up or over.
+  SAID 49s x10960: The leaf is bigger than he is. He steps off anyway.
+  SAID 53.1s x11447: +1The leaf is bigger than he is. He steps off anyway.
+  SAID 56.8s x12409: DotSomething shiny out there... too far, for now.
+  SAID 57.4s x12575: Dot+1Something shiny out there... too far, for now.
+  SAID 59s x12894: DotSomething shiny out there... too far, for now.
+  SAID 71.9s x16110: DotA flag! Fall, and you start again here.
+  SAID 144.9s x27602: DotSlide down beside the fern to search it.
+EXIT 0

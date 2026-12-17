@@ -1,0 +1,19 @@
+reminders 
+ 5033 start story:4-3
+ line: {"key":"engine:A Heartbloom! And it's sitting right on the shrine door.","text":"A Heartbloom! And it's sitting right on the shrine door.","kind":"must","who":"Dot","topic":"exit","ms":3000,"said":"A Heartbloom! And it's sitting right on the shrine door.","source":"engine"} allowed=true
+ 8067 end story:4-3 cut
+ 8067 start engine:A Heartbloom! And it's sitting right on the shrine door.
+ 27600 end engine:A Heartbloom! And it's sitting right on the shrine door. read
+teach 
+ 5033 start story:4-3
+ line: {"key":"engine:A Heartbloom! And it's sitting right on the shrine door.","text":"A Heartbloom! And it's sitting right on the shrine door.","kind":"must","who":"Dot","topic":"exit","ms":3000,"said":"A Heartbloom! And it's sitting right on the shrine door.","source":"engine"} allowed=true
+ 8067 end story:4-3 cut
+ 8067 start engine:A Heartbloom! And it's sitting right on the shrine door.
+ 27600 end engine:A Heartbloom! And it's sitting right on the shrine door. read
+quiet 
+ 5033 start story:4-3
+ line: {"key":"engine:A Heartbloom! And it's sitting right on the shrine door.","text":"A Heartbloom! And it's sitting right on the shrine door.","kind":"must","who":"Dot","topic":"exit","ms":3000,"said":"A Heartbloom! And it's sitting right on the shrine door.","source":"engine"} allowed=true
+ 8067 end story:4-3 cut
+ 8067 start engine:A Heartbloom! And it's sitting right on the shrine door.
+ 27600 end engine:A Heartbloom! And it's sitting right on the shrine door. read
+EXIT 0

@@ -1,0 +1,19 @@
+# realReach 16 rolls, stage 4-6, tree head at dec929206, started 6:51 PM
+TAP version 13
+# Subtest: 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 102986.240592
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 104003.757755
+EXIT 0
+# ended 6:53 PM
