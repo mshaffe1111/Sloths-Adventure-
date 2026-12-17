@@ -43,7 +43,15 @@ Started 2:16 PM ET. Causes found by a draw-call probe on the real page (which ca
 | upright drawImage / frame | 5.59 | 15.34 |
 | sideways drawImage / frame | 20.22 | 27.25 |
 | clips / 32 frames | 16 | 0 |
-No new per-frame canvas: the lane shade, the wake loop and the streak are each baked once. The added calls are the faded ends' slices
+Against PERFORMANCE-RULES.md §8.1 (tools/perf/limits.json), 4-6's worst counted frame, the whole canvas (drawcheck raw results):
+| | limit | base b43261f3e | head a22375c48 |
+|---|---|---|---|
+| drawImage calls, sideways / upright | 400 | 182 / 90 | 202 / 109 |
+| drawImage screens, sideways / upright | 7.5 | 6.70 / 5.35 | 6.68 / 5.34 |
+| clips, sideways / upright | 19 | 6 / 4 | 5 / 3 |
+| new canvases in a frame | 0 | 0 | 0 |
+WITHIN its limits: the calls rise about 20 a frame (the faded ends' slices and the streaks), the area drawn does not (the slices cover
+the same column), clips fall. No new per-frame canvas: the lane shade, the wake loop, the crown fade and the streak are each baked once. The added calls are the faded ends' slices
 and the streaks; the area drawn is the same column.
 
 ## Found, not mine
