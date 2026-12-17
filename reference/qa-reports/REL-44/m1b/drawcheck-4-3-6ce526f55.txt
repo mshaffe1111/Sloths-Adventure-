@@ -1,0 +1,15 @@
+# drawcheck 4-3 alone (DRAWCHECK_SCENARIOS=4-3) on 6ce526f55988bdb8e21d975181430003c6584889; Thu Dec 17 16:59:21 EST 2026
+[port 22:00:19] 4-3 port 38s 4 spots, 32 counted frames, 84 sites 
+
+✓ 4-3 port
+✓ 4-3 land
+  note shrunkOver2_5x 4.00 at spot 1 (x 7900) (reported; fails over 32)
+      src/game/w4Play.ts:1117 (drawSettleGlow) 0.97/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.73/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (58 s; raw results in /tmp/drawcheck-zJcvyX)
+EXIT 0
+Thu Dec 17 17:00:20 EST 2026

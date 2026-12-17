@@ -1,0 +1,41 @@
+# the named reds on 6ce526f55988bdb8e21d975181430003c6584889 (M1b): stageQuality.test.ts + w4RealReach.test.ts; Thu Dec 17 16:55:01 EST 2026
+ok 1 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 2 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 3 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+ok 4 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 5 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 6 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+ok 7 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 8 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 9 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 10 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 11 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 12 - the lane check catches a lane that cannot be crossed
+ok 13 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 14 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 15 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 16 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 17 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 18 - animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 19 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 20 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 21 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 22 - a row or an arc of flowers is one species
+ok 23 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 24 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 25 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 26 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 27 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 28 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 29 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 30 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 31 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 32 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 33 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 34 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+# tests 34
+# pass 34
+# fail 0
+# todo 0
+EXIT 0
+Thu Dec 17 16:58:41 EST 2026
