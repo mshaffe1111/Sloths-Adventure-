@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -277,3 +277,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 4:41 PM: OWNED: the lead's messages to REL-44, DIRECT-43, ENG-46F, ENG-45B (ENG-R6), DIRECT-48 and ENG-CHIME (ENG-QUEUE2) carried
   HAND-TYPED stamps 4:44-4:48 PM; date said 4:41 PM after them: 3-8 min AHEAD of the clock (the same slip the lead named to ENG-46C).
   STATUS times corrected from the commit log (~4:37-4:40). Every stamp from date from here on.
+- 4:42 PM: ENG-R6 FOUND (its 4:40 checkpoint, stamped 4:52 ahead of the clock): the patience term alone makes eraRoll read 4-3
+  quick 172.6 s, 38% OVER castBots' fastest 124.6 s; real bots stand still 49-67 s at the spots and move ~76 s, the route reads 118 s for
+  the moving. RULED: no term that over-reads (a floor that cannot catch a short roll is loosened); test first that the route walks the legs a
+  bud lifts / a frond bridges and make the wait REPLACE them; aim within ~10% of 124.6; if the over-read is general, STOP. DIRECT-48: kind
+  'sprint' by definition (types.ts; eraRoll isClimb), AGREED; rocks line laid at x 560 (d3604a15e). REL-44: mist speed on the candidate,
+  headless: stand upright 1.33x 4-2, second stand 1.57x, sideways 1.55x (REPORTED; ENG-MIST's carried 1.47x): checked on the lead's play.
