@@ -3,7 +3,10 @@
 ## 12-17: the fault jobs on the frozen pieces (DIRECT-45's finds; the lead's rulings A, B, C)
 
 Base 0b5a3d8a2444146ead6acca6468d2810ae55b91d (the accepted freeze). **FINAL CODE HEAD: e989a850b90558f0e0df86e889c988e5ba517030**
-(the accept's touched and lock are run on it: numbers below, filled in from the logs). Every commit [skip ci]; branch t-eng-45a only.
+Every commit [skip ci]; branch t-eng-45a only. **accept.ts (t-eng-accept b70dfd33d): "accept: PASS ENG-45A engine head e989a850b:
+touched touched-e989a850b.txt (176 files, # tests 1517 # pass 1515 # fail 0); lock lock-check-e989a850b.txt (lock: 102/102 stages
+unchanged)"**. On the same head: net toys' bots netbots-s1-3-e989a850b.txt 162/162 (identical to job 5's run); stageQuality on DIRECT-45's
+01f148d12 red 2 (#1 125 s: 4-5 typical 66 / fast 53; #8 ascents) -> with this head 26/26 (stageQuality-01f148d12-*.txt).
 
 | job | head | what | proof (logs in this folder) |
 |---|---|---|---|
