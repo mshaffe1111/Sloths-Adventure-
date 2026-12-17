@@ -68,7 +68,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   accepted). OPEN: (i) Easy run: the CAUGHT lines (the level's story) not seen -> asked: were cards tapped? re-run on a scratch merge with
   ENG-QUEUE 2e3d0d565 -> ANSWER: dropped, not delayed (an engine fault, ENG-45B (c)); the scratch merge with t-eng-queue
   conflicts in 37 files (the queue line sits on the pre-release W4 base, 4-5's on main after 0.10.13): that union is the RELEASE lane's job.
-  FINAL ROUND 12:54 PM (head f8a39ee1d, data fdcffbb45; REPORTED): castBots 358/360 (quick median 160.7 s, least 149.2 s), trace run3 4/4 BAR PASS
+  FINAL ROUND 12:54 PM (head 0911d0e65 (corrected by DIRECT-45; it first typed a wrong hash), data fdcffbb45; REPORTED): castBots 358/360 (quick median 160.7 s, least 149.2 s), trace run3 4/4 BAR PASS
   (2:30-2:41), one knot card, way.4-5 once, lock 101/102 only 4-5, drawcheck PASS. The lead LOOKED at all 33 final stills sideways (uprights
   earlier): a level both shapes (CHECKED). Look item carried: Dot faint behind the mesh in the tangle; Pokey covers her at 'beside'.
   Waits on ENG-45B's head only (then the caught pair on both settings, climbTime + w4Runtime green, lock). (ii) two tool reds (climbTime nets, w4Runtime walker) -> ENG-45A job (6).
