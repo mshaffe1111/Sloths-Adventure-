@@ -4,7 +4,7 @@ jobs.json = {"jobs": [ {...}, ... ]}; each job names its output (relative to <cu
   preview  {"src": [names], "w": 832}               -> a half-size jpg of each take with a 100-px grid, for picking crop boxes
   band     {"src", "box": [x0,y0,x1,y1], "size": [W,H], "wrap": "", "h", "v" or "hv", "ov": frac, "keybg": [r,g,b], "tile": n}
            -> an opaque texture strip: cropped, resized, made seamless by cross-fading its own ends
-  sprite   {"src", "size": [W,H] or null, "scale": f or null, "anchor": "bottom"|"center", "lo", "hi"}
+  sprite   {"src", "box" (crop first), "size": [W,H] or null, "scale": f or null, "fitw": W, "anchor": "bottom"|"center", "lo", "hi"}
            -> the background keyed out (the flat colour read from the border), colour unmixed from it, trimmed; then either
               scaled by 'scale' (a common factor for a set) or fitted inside size, and placed on a size canvas at the anchor
   lip      {"src", "h": 92, "mid": 480, "cap": 48}   -> a keyed slab scaled to height h: a seamless middle segment and two end caps
@@ -115,7 +115,10 @@ for j in JOBS:
         im = seamless(b.crop(tuple(j['box'])), j.get('wrap', ''), j.get('ov', 0.12), (j['size'][0] // n, j['size'][1]))
         im = tile(im, n, j['size'])
     elif op == 'sprite':
+        if j.get('box'): src = src.crop(tuple(j['box']))
         sp = trim(key(src, j.get('lo', 38), j.get('hi', 110))[0])
+        if j.get('fitw'):
+            sp = sp.resize((j['fitw'], max(1, round(sp.height * j['fitw'] / sp.width))), Image.LANCZOS)
         if j.get('scale'):
             sp = sp.resize((max(1, round(sp.width * j['scale'])), max(1, round(sp.height * j['scale']))), Image.LANCZOS)
         if j.get('size'):
