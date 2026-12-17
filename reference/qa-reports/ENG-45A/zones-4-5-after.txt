@@ -1,0 +1,19 @@
+# zones.test.ts on 13dc446b5 + ENG-45A's fix AFTER; Thu Dec 17 11:42:12 EST 2026
+TAP version 13
+# ZONES counts: 3 listed or direct stage(s) whose own data declares the world's kind, each with 1+ laid: 3-1 spore 3; 3-9 spore 2; 4-2 wind 8
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+ok 1 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 16999.094795
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 17662.308476
+EXIT 0
