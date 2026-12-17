@@ -29,7 +29,6 @@ import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
 import { chimeLean, dotAtKnot, DOT_HELP, KNOT_TEACH, knotMark, knotSpotX, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState } from './w4Kit.ts';
 import { zoneState, type Zone } from './zones.ts';
-import { nestWind, type CliffNest } from './w4Nests.ts';
 import { TIMED } from './physics.ts';
 import type { Collectible, Platform, PlayerState as Player, Vine } from './types.ts';
 import { FONT_UI } from './fonts.ts';
@@ -106,8 +105,6 @@ export interface W4Extras {
   /** 4-6: sleeping eaglets (eaglet.ts) */
   nests?: Nest[];
   decor?: W4Decor[];
-  /** 4-8's nests on the cliff (w4Nests.ts): which cage each one is and the puzzle around it; a freed chick's parent blows a tailwind */
-  cliffNests?: CliffNest[];
   /** 4-9: the Sovereign overhead (her shadow, a feather) */
   omens?: Omen[];
   /**
@@ -261,11 +258,10 @@ export class W4Play {
   }
 
   /**
-   * one frame. Returns how much of his walking speed is left (shallow water slows a wade), any push the stage's own winds give him on
-   * top of the gust lanes (a freed eaglet's parent beating its wings: px/s, + to the right), and whether pouring water threw him back
+   * one frame. Returns how much of his walking speed is left (shallow water slows a wade), and whether pouring water threw him back
    * this frame (the engine takes his steering for a moment, FALLS.stagger, so the knock reads)
    */
-  step(dt: number, h: W4Host): { speed: number; wind: number; knocked: boolean } {
+  step(dt: number, h: W4Host): { speed: number; knocked: boolean } {
     const p = h.player;
     const w4 = this.w4;
     this.clock = h.t;
@@ -462,7 +458,7 @@ export class W4Play {
       }
       if (!inFall(w, p.x, p.y, 64)) return;
       // a curtain of water to hide behind (4-5): it hides him and leaves him be
-      if (w.veil) h.tip('w4:veil', 'Behind the water nobody can see you. Wait here while she goes by', 3.2);
+      if (w.veil) h.tip('w4:veil', 'Behind falling water, nobody can see you. Wait here.', 3.2);
       else if (this.flow[i] > FALLS.trickle) {
         const v = fallPush(this.flow[i], p, dt);
         p.vy = v.vy;
@@ -630,7 +626,7 @@ export class W4Play {
       this.omenAt[i] = h.t;
       if (o.kind === 'shadow') h.sfx('cry');
     });
-    return { speed, wind: w4.cliffNests?.length ? nestWind(h.collectibles, p.x, p.y, p.grounded, h.t) : 0, knocked };
+    return { speed, knocked };
   }
 
   /**

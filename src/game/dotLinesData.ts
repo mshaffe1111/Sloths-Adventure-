@@ -341,7 +341,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.4-5.hunting", "4-5", "stage hint", "info", "The Sky Sovereign is hunting along the cliffs. Stay under cover!", "The Sky Sovereign is hunting.", null, null, "bushes"],
   ["hint.4-5.two", "4-5", "stage hint", "info", "Two lookouts! Knock the second fruit down from behind the waterfall", "Two lookouts. One can't see the falls.", null, null, "second fruit"],
   ["w4.lookout", "4-5", "guide", "info", "That monkey is watching! Get under cover before it shouts", "That monkey is watching!", null, null, "lookout monkey"],
-  ["w4.veil", "4-5", "guide", "info", "Behind the water nobody can see you. Wait here while she goes by", null, null, null, "waterfall"],
+  ["w4.veil", "4-5", "guide", "info", "Behind falling water, nobody can see you. Wait here.", "Behind falling water, nobody can see you. Wait here.", null, null, "waterfall"],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
   ["hint.4-6.snakes", "4-6", "stage hint", "move", "Snakes on the ledges! Punch them or hop over them", null, null, "tap", "snakes"],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
