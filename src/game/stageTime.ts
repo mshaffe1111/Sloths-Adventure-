@@ -26,6 +26,7 @@ import { validateStage, type CheckGraph } from './levelCheck.ts';
 import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
+import { GLIDE } from './glide.ts';
 import { diveSeconds } from './diveTime.ts';
 import { stretchLen } from './gait.ts';
 
@@ -354,6 +355,18 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
     for (const n of graph.adj.get(at) ?? []) {
       const q = byKey.get(n);
       if (q) { relax(n, hop(p, q)); continue; }
+      // (her wake (graph.drafts, node u<i>, `wake`): glide in, rise to its top with the open leaf, drift out onto the next piece. Without
+      //  it a laid climb of rides, 4-6, had no route at all (NaN); ENG-46A fault job F2. World 4's warm air is not routed here, as before:
+      //  routed, 4-2's loop read 258 s against its bots' 144-196 s, so it keeps its own reading until a job times it truly)
+      const u = /^u\d+$/.test(n) ? graph.drafts[Number(n.slice(1))] : undefined;
+      if (u && !u.wake) continue;
+      if (u) {
+        for (const m of graph.adj.get(n) ?? []) {
+          const r = byKey.get(m);
+          if (r) relax(m, (gapX(p, r) + 0.5 * r.width) / v + Math.max(0, Math.min(p.y, u.bottom) - u.top) / GLIDE.liftMax);
+        }
+        continue;
+      }
       const vn = vines.get(n);
       if (!vn) continue;
       // (a vine: walk to it, climb from where he grabs it to the piece he leaves it for, or swing across)
