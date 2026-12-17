@@ -1,0 +1,8 @@
+# unit suite part 2 (src/game/[n-z]*, gen2, gen2/worlds, art) on 96fdb6156
+TAP version 13
+# Subtest: --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+ok 1 - --merge carries the lead's picks: every perch row's meets and a picked pokey_scale survive a re-merge byte for byte
+  ---
+  duration_ms: 675.038382
+  type: 'test'
+  ...
