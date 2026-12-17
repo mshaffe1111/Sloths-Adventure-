@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -298,7 +298,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
    any later re-cut is free and local.
 4. Carried engine items: ENG-CHIME2 (RUNNING 5:43 PM; a chime rings by its LANE's near edge, not its pole: 4-3 lane 2 (a headwind, chime past
    its far end) and 4-4 lane 2 (with him, chime inside it) ring only as he enters; REL-44 5:38; PR line in REL-44's words);
-   ENG-48G: a mist band's open end feathers (no straight vertical cut where it meets open air; ENG-48C's lip stills 5:57);
+   ENG-48G: a mist band's open end feathers (no straight vertical cut where it meets open air; ENG-48C's lip stills 5:57; the band
+   is gorgePiece.ts's, built to start under a painted face or lip as 4-1 lays it, so DIRECT-48 lays it that way; low priority);
    ENG-QUEUE4 after ENG-QUEUE3 on its base: 4-8 kid E sideways FRESH, the fern clue shown TWICE (x482, again x2627-2941) + the
    keeper must-tip push the collar teach to x3832, past the first lookout 3260 (DIRECT-48 5:37, trace/logs-fcffab75c/trace-4-8-kid-
    easy-sideways-fresh.txt); with it the tool gap: castBots' CLI never sets taps for --input touch (0/36; touch48.ts is 4-8's record); the horn walk mismatch (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 px at 200 px/s, DIRECT-48 12-17);
