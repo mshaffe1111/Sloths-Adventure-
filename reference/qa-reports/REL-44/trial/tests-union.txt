@@ -1,0 +1,35 @@
+head 5d1bb66b14ead25153b5730997bc34ac98549d0f (trial M3 tree; logs commit on top)
+== w4Runtime: # tests 16 # pass 16 # fail 0 # todo 0  EXIT 0 (6 s)
+== directLevel43: # tests 6 # pass 6 # fail 0 # todo 0  EXIT 0 (1 s)
+== directLevel44: # tests 12 # pass 12 # fail 0 # todo 0  EXIT 0 (2 s)
+== wayside: # tests 17 # pass 17 # fail 0 # todo 0  EXIT 0 (0 s)
+== budSettle: # tests 4 # pass 4 # fail 0 # todo 0  EXIT 0 (2 s)
+== fallsToy: # tests 5 # pass 4 # fail 1 # todo 0  EXIT 1 (1 s)
+   not ok 3 - pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+== registry: no such file
+== levels: # tests 14 # pass 14 # fail 0 # todo 0  EXIT 0 (91 s)
+== phonePointer: # tests 5 # pass 5 # fail 0 # todo 0  EXIT 0 (2 s)
+== playerText: # tests 82 # pass 82 # fail 0 # todo 0  EXIT 0 (2 s)
+== dotLines: # tests 11 # pass 11 # fail 0 # todo 0  EXIT 0 (1 s)
+== storySeen: # tests 13 # pass 13 # fail 0 # todo 0  EXIT 0 (2 s)
+== skills: # tests 8 # pass 8 # fail 0 # todo 0  EXIT 0 (85 s)
+== glideStages: # tests 4 # pass 4 # fail 0 # todo 0  EXIT 0 (12 s)
+== leafRow: # tests 5 # pass 5 # fail 0 # todo 0  EXIT 0 (1 s)
+== w4LongDrop: # tests 16 # pass 16 # fail 0 # todo 0  EXIT 0 (4 s)
+== w4Stage46: # tests 15 # pass 15 # fail 0 # todo 0  EXIT 0 (30 s)
+== w4Stage48: # tests 10 # pass 10 # fail 0 # todo 0  EXIT 0 (34 s)
+== w4Stage49: # tests 9 # pass 9 # fail 0 # todo 0  EXIT 0 (16 s)
+== meecaStage: # tests 10 # pass 10 # fail 0 # todo 0  EXIT 0 (9 s)
+== petals: # tests 3 # pass 2 # fail 1 # todo 0  EXIT 1 (102 s)
+   not ok 3 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+== vineSelfSwing: # tests 7 # pass 7 # fail 0 # todo 0  EXIT 0 (221 s)
+== w4RealReach: # tests 8 # pass 6 # fail 2 # todo 0  EXIT 1 (47 s)
+   not ok 3 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+   not ok 4 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+== stageQuality: # tests 26 # pass 25 # fail 1 # todo 0  EXIT 1 (263 s)
+   not ok 1 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+EXIT done
+(after the run, on the same tree + F1 eb1fa58b2: fallsToy 5/5. Each red re-run on t-direct-43 c96dbb757 in a second worktree:
+ fallsToy 5/5 GREEN there (R1, the jumpHold meeting, fixed by F1); petals "spread out" RED there too '4-3: 3010 px from 2940';
+ w4RealReach 4-3 RED there with only the 3 flowers (the line's test judged the old builder's 4-3); stageQuality "typical player"
+ RED there too: '4-3@null / @371001 / @664213: typical 123 s'. Probe: the union with the old press-less jump hold, w4RealReach 4-3 the same 7.)
