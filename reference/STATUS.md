@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -82,6 +82,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   still moving; base question: R5/R6 live on the release line, not 4-8's). Lane IDLE.
   ENG-MISTREST STARTED 5:23 PM (brief eng-mistrest.txt 13d066d6a): base release-0.10.14 6ce526f55, branch t-eng-mistrest; budget 40 min,
   hard stop 1 h; the test asserts 'no trace': at 14 s the view equals the same stand's with the mist look off (plants: endless hold red).
+  ENG-MISTREST CAUSE 5:24 (REPORTED, GO 5:25 PM): the CODE: engine.ts:7709 runs the landing look only with no look, and w4Play.ts:947
+  keeps returning the mist look while he stands on a settled spot (its weight only scaled to 0, engine.ts:7660-7664): the at-rest look
+  never returns on that stand (27 px apart at 14 s vs mist off). The test's 'usual 469' was read mid-ease (true usual 440). Fix: an over
+  mist look counts as no look; the test asserts equal to the mist-off frames, both shapes; plants endless hold/back.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
@@ -191,6 +195,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   M1/M1b/M2, green on 26e76a9aa; its probe: REST_LAND (main's at-rest look, ENG-CAM39 job 17, live since 0.10.13) set to never -> green.
   An engine meeting red: RULED 5:23 PM: the at-rest look stays everywhere; the mist look leaves no trace once over -> ENG-MISTREST
   (ENG-45B's session, base 6ce526f55, hard stop ~6:25). REL-44 freezes ONCE after M-R6 + ENG-MISTREST. clipcheck on M1b PASS (83 known).
+  REPORTED (stamped 5:27; the server read 5:23): M-R6 IN 995e568a5 (clean squash; tsc 0); rollGuard + touched since c609c46d2 running;
+  the 8 page plays restarted 5:22 on M1b (its chime hook fixed: the kit plays it through sound.playWindChime).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
