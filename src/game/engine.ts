@@ -14,7 +14,7 @@ import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
-import { FERN_HMM, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -2372,7 +2372,9 @@ export class GameEngine {
         if (this.zoneHinted[z.kind] || !zoneLineNear(z, p.x, bodyY)) continue;
         // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
         // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
-        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
+        // (asked of the kind zoneLine says: a chimed lane over the soldiers' lines is the chimes' kind)
+        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z) && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
+        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x, chimed)) continue;
         // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
         // (nor in a bead room's dark: the glow-bead he carries is its light, ENG-BEADLINE)
         if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) continue;
@@ -2383,7 +2385,6 @@ export class GameEngine {
         const zid = this.currentStage.config.id;
         // (a gust lane with chimes that crosses the soldiers' lines says the chimes' line, "Hold tight!" being advice for a line; every other
         //  lane the leaves' line: dotTips ZONE_LINE windChimes, the lead 12-15 4:12 PM)
-        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z) && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
         const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`), chimed);
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
         if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
@@ -10737,8 +10738,12 @@ export class GameEngine {
       },
       // (a kit tip that names the thing it teaches (the chimes) is that thing's first-time teach: said once per save on Tips, whichever of it,
       //  a stage's row naming the same thing or a zone's fallback comes first; it does not wait out Tips' busy cap, ENG-CHIME)
-      tip: (key, text, seconds, thing) => {
+      tip: (key, text, seconds, thing, at) => {
         if (tipHeard(id, key)) return;
+        // (a kit tip about a thing the stage teaches itself, still to come ahead of him, waits for it, and is not marked sent: one line for one
+        //  lesson. 4-4's kit chime tip fired 240 px before the stage's chime row and, on Help, that row was then the same thing again)
+        // (`at`: where the thing it is about stands, the ringing chime: only a teach laid at or before it is due for it)
+        if (thing && teachDue(thing, this.proto?.hints ?? [], p.x, at)) return;
         markTipHeard(id, key);
         this.guide(text, seconds, thing ? { thing } : undefined);
       },
