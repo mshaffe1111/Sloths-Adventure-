@@ -126,25 +126,30 @@ const withMist = <R>(f: () => R): R => {
   try { return f(); } finally { setGorgeArtForTest(null, null); }
 };
 
-test("a mist band's end in open air is soft: its band and its white fade in from clear over MIST_END.w, made once, never a straight cut (4-8's end, ENG-48G)", () => withMist(() => {
-  const W = 4000, x0 = 1300, F = MIST_END.w, row: GorgeRow = { faces: [], lips: [], mists: [{ x0, x1: W, top: 700, bottom: 1200 }] };
+test("a mist band's end in open air is soft: its end tile and its white fade in from clear over MIST_END.w, made once, never a straight cut (4-8's end, ENG-48G)", () => withMist(() => {
+  const W = 4000, x0 = 1300, F = MIST_END.w, M = GORGE_ART.mist, row: GorgeRow = { faces: [], lips: [], mists: [{ x0, x1: W, top: 700, bottom: 1200 }] };
   assert.ok(mistEndOpen(row, x0, W) && !mistEndOpen(row, W, W), 'its left end is open air; its right is the world\'s side');
-  const { draws, made } = bandDraws(row, W, { x: 900, y: 400, w: 1169, h: 540 }, 3);
-  assert.equal(made.length, 2, 'two faded pieces (its band, its white), made once over three frames');
-  // (nothing whole left of x0 + F: the plain band and its white start there)
+  const { draws, made } = bandDraws(row, W, { x: 900, y: 400, w: 2400, h: 540 }, 3);
+  assert.equal(made.length, 2, 'two faded pieces (its first tile, its white), made once over three frames');
   const isMade = (d: { src: unknown }) => !!d.src && typeof (d.src as { getContext?: unknown }).getContext === 'function';
-  const plain = draws.filter((d) => !isMade(d));
-  assert.ok(plain.length && plain.every((d) => d.x0 >= x0 + F - 1e-9), `the plain band and its white start where the fade ends (${plain.map((d) => d.x0)})`);
-  const soft = draws.filter(isMade);
-  assert.equal(soft.length, 2, 'its end: two draws of the faded pieces');
-  for (const d of soft) assert.deepEqual([d.x0, d.x1], [x0, x0 + F], 'each over its end, x0 to x0 + MIST_END.w');
+  // (its band: tile 0 from its faded copy, in the band's own tile (no new edge), the next tiles from the picture)
+  const tiles = draws.filter((d) => d.k === 'img' && d.args.length === 8);
+  assert.ok(tiles.length >= 2, 'its tiles in view');
+  assert.ok(isMade(tiles[0]) && tiles[0].x0 === x0 && tiles[0].x1 === x0 + M.w, 'tile 0 from its faded copy, at the tile\'s own place');
+  assert.ok(tiles.slice(1).every((d) => !isMade(d) && (d.x0 - x0) % M.w === 0), 'the rest from the picture, at their own places');
+  // (its white: a faded piece over its end, and the plain white from MIST_END.under px under the piece's inner end)
+  const fills = draws.filter((d) => d.k === 'fill');
+  const piece = draws.find((d) => isMade(d) && d.args.length === 4)!;
+  assert.deepEqual([piece.x0, piece.x1], [x0, x0 + F], 'its white faded over x0 .. x0 + MIST_END.w');
+  assert.ok(fills.length && fills.every((d) => d.x0 >= x0 + F - MIST_END.under - 1e-9) && MIST_END.under <= 4, `the plain white starts under the piece's inner end (${fills.map((d) => d.x0)})`);
   for (const m of made) {
     const cut = m.ops.find((o) => o[0] === 'fill' && o[1] === 'destination-out');
     assert.ok(cut, 'each piece is faded (destination-out)');
     const gr = m.grads[m.grads.length - 1];
-    assert.deepEqual([gr.at[0], gr.at[2]], [0, m.w], 'its fade runs from its open (left) end across its width');
+    const r = m.h === 1 ? 1 : 2200 / M.w;
+    assert.deepEqual([gr.at[0], gr.at[2]], [0, F * r], 'its fade runs from its open (left) end MIST_END.w in');
     const a = gr.stops.map(([, v]) => v);
-    assert.deepEqual([a[0], a[a.length - 1]], [1, 0], 'all cleared at the open end, none F px in');
+    assert.deepEqual([a[0], a[a.length - 1]], [1, 0], 'all cleared at the open end, none MIST_END.w in');
     for (let i = 1; i < a.length; i++) assert.ok(a[i] <= a[i - 1] && a[i - 1] - a[i] <= 0.5, 'a ramp, never a step');
   }
 }));
