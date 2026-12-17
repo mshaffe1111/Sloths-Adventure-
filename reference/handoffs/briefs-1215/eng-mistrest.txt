@@ -1,0 +1,21 @@
+ENG-MISTREST (engine, Opus 5.5 high, tag engine). Owner: ENG-45B's session (idle after ENG-R6). Brief by the lead, 12-17 (5:2x PM ET).
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+WHY: REL-44's union for 0.10.14 (release-0.10.14 6ce526f55 = M1b) is RED on src/game/mistLook.test.ts:419 "2 shown, 390x844 ...":
+'390x844: still standing at 14 s, the view is 440 wide, not back to its usual 469' (:470; 844x390 passes). GREEN on 4-3's own head
+26e76a9aa. REL-44's probe (CHECKED by it at M1 66a36e9c3): with cameraFollow.ts REST_LAND's dwell set to never, the test passes 2/2.
+Two accepted camera rules meet for the first time: main's at-rest look (ENG-CAM39 job 17, live since 0.10.13: still at an edge, the
+view frames the landing, cameraFollow.ts:388-458) and ENG-MIST's mist look (w4Play.ts MIST_LOOK: show the next ledges, then ease back).
+The log: reference/qa-reports/REL-44/ci-50161519137/test_2-154685466764.txt on release-0.10.14.
+THE LEAD'S RULING (design): the at-rest look is the game's rule everywhere and it stays. The mist look must leave NO trace once its hold
+and ease back are over: from then on the view is exactly what it would be on the same stand with no mist (the at-rest look included).
+THE JOB: confirm the cause (file:line). Then make the test assert the ruling, never less: at 14 s, still standing, the view equals the
+SAME stand's view with the mist look off (same frames, same input), not a fixed "usual" width. It must stay red if the mist look
+sticks (plant: MIST_LOOK hold or back made endless -> red) and red if the view jumps or he leaves it. If the CODE is what is wrong (the
+mist look and the at-rest look fight, a jump, a width that neither rule asks for), fix the code, not the test, and say which.
+BASE: origin/release-0.10.14 6ce526f55. Branch t-eng-mistrest. Push there only. REL-44 adds your head to the union before its freeze.
+BAR: mistLook.test.ts whole file green both shapes on your head; red on 6ce526f55 as it is now (or say why the test change is the only
+change); the plant red; every camera test file whole (cameraFollow*, cameraTurn*, mistLook*, diveCam* if present) green; tsc;
+touched.ts 6ce526f55 log (FIRST LINE '# touched <head> base 6ce526f55'); lockall --layouts 16 record/check (102/102). Two stills, both
+shapes, of 4-3's REAL first mist stand at 14 s standing (the page or RealPlay on level43): he and the next ledge in view.
+Logs under reference/qa-reports/ENG-MISTREST/. CLOCK: budget 40 min, hard stop 1 h from your start. Times from date.
