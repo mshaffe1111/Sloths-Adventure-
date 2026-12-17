@@ -7,7 +7,7 @@
  *   - the WHITE MIST ('front': over the platforms and him, hiding what lies in it, a soft ledge under the opening hang): its band repeated
  *     across from its top, and solid white under it to the world's foot. An end of the band in OPEN AIR (no painted face or lip over it,
  *     and not at the world's side) is SOFT (ENG-48G; 4-8's end: it began with a straight vertical cut): band and fill fade out over
- *     MIST_END.w px, in MIST_END.steps strips, never a straight edge. An end under a painted face or lip (4-1's) is drawn as before.
+ *     MIST_END.w px, never a straight edge: its own piece of the band and of the white, faded once when its picture loads (2 draws). An end under a painted face or lip (4-1's) is drawn as before.
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
 import type { PieceHost, PieceKind, PieceLayer, StagePiece } from '../stagePiece.types.ts';
@@ -22,8 +22,8 @@ export interface GorgeRow {
   mists: Array<{ x0: number; x1: number; top: number; bottom: number }>;
 }
 
-/** a mist band's soft end in open air: it fades out over `w` world px, in `steps` strips (each `1 / steps` of the white) */
-export const MIST_END = { w: 200, steps: 10, cover: 8 } as const;
+/** a mist band's soft end in open air: it fades out over `w` world px (an end within `cover` px of a face or lip is under it) */
+export const MIST_END = { w: 200, cover: 8 } as const;
 
 /** is the band's end at x open air? Not when a painted face or lip is over it (within MIST_END.cover px), nor at the world's side */
 export function mistEndOpen(row: GorgeRow, x: number, worldW: number): boolean {
@@ -46,6 +46,55 @@ class GorgePiece implements StagePiece {
   }
 
   step() {}
+
+  /** each soft end's faded pieces, by band and side, made once each when the band's picture (and its foot) have loaded */
+  private readonly ends = new Map<string, { band: CanvasImageSource | null; fill: CanvasImageSource | null }>();
+  /** band k's soft end on `side` (-1 its left: open air to its left; 1 its right) from xa, F wide: its piece of the band and a 1 px row of
+   *  its white, each faded from clear at the open end to whole F px in (eased at both ends); null until its picture has loaded */
+  private mistEnd(k: number, side: -1 | 1, xa: number, F: number, pic: ReturnType<typeof gorgePic>, foot: ReturnType<typeof gorgeMistFoot>) {
+    const key = `${k}:${side}`, had = this.ends.get(key);
+    if (had && (had.band || !pic) && (had.fill || !foot)) return had;
+    if (typeof document === 'undefined') return null;
+    const m = this.row.mists[k], M = GORGE_ART.mist;
+    const fade = (g: CanvasRenderingContext2D, w: number, h: number) => {
+      const gr = g.createLinearGradient(side < 0 ? 0 : w, 0, side < 0 ? w : 0, 0);
+      for (const t of [0, 0.2, 0.4, 0.6, 0.8, 1]) gr.addColorStop(t, `rgba(0, 0, 0, ${(1 - t * t * (3 - 2 * t)).toFixed(3)})`);
+      g.globalCompositeOperation = 'destination-out';
+      g.fillStyle = gr;
+      g.fillRect(0, 0, w, h);
+      g.globalCompositeOperation = 'source-over';
+    };
+    const make = (w: number, h: number) => {
+      const c = document.createElement('canvas');
+      c.width = Math.max(1, Math.ceil(w));
+      c.height = Math.max(1, Math.ceil(h));
+      return { c, g: c.getContext('2d') };
+    };
+    let band: CanvasImageSource | null = had?.band ?? null, fill: CanvasImageSource | null = had?.fill ?? null;
+    if (!band && pic) {
+      const r = pic.naturalWidth / M.w, { c, g } = make(F * r, M.h * r);
+      if (g) {
+        g.scale(r, r);
+        g.translate(-xa, -m.top);
+        this.band(g, { ...m, bottom: m.top }, xa, xa + F, xa, xa + F, m.top, m.top + M.h, pic, null);
+        g.setTransform(1, 0, 0, 1, 0, 0);
+        fade(g, c.width, c.height);
+        band = c;
+      }
+    }
+    if (!fill && foot) {
+      const { c, g } = make(F, 1);
+      if (g) {
+        g.fillStyle = foot.colour;
+        g.fillRect(0, 0, c.width, 1);
+        fade(g, c.width, 1);
+        fill = c;
+      }
+    }
+    const e = { band, fill };
+    this.ends.set(key, e);
+    return e;
+  }
 
   /** the band m between xa and xb (world px), cut to the view: its painted mist from its top, and its own white under it */
   private band(ctx: CanvasRenderingContext2D, m: GorgeRow['mists'][number], xa: number, xb: number, vx0: number, vx1: number, vy0: number, vy1: number,
@@ -107,18 +156,17 @@ class GorgePiece implements StagePiece {
       const pic = gorgePic('mist'), foot = gorgeMistFoot();
       this.row.mists.forEach((m, k) => {
         if (m.x1 < vx0 || m.x0 > vx1 || m.top > vy1) return;
-        const [sl, sr] = this.soft[k], F = Math.min(MIST_END.w, (m.x1 - m.x0) / 2), n = MIST_END.steps, d = F / n;
-        const a0 = sl ? m.x0 + F : m.x0, a1 = sr ? m.x1 - F : m.x1;
-        this.band(ctx, m, a0, a1, vx0, vx1, vy0, vy1, pic, foot);
-        if (!sl && !sr) return;
-        // (a soft end: strips of the band at rising strength from its open end in, each 1 / steps more of the white)
-        const was = ctx.globalAlpha;
-        for (let i = 0; i < n; i++) {
-          ctx.globalAlpha = was * ((i + 0.5) / n);
-          if (sl) this.band(ctx, m, m.x0 + i * d, m.x0 + (i + 1) * d, vx0, vx1, vy0, vy1, pic, foot);
-          if (sr) this.band(ctx, m, m.x1 - (i + 1) * d, m.x1 - i * d, vx0, vx1, vy0, vy1, pic, foot);
+        const [sl, sr] = this.soft[k], F = Math.min(MIST_END.w, (m.x1 - m.x0) / 2);
+        this.band(ctx, m, sl ? m.x0 + F : m.x0, sr ? m.x1 - F : m.x1, vx0, vx1, vy0, vy1, pic, foot);
+        // (a soft end: its own piece of the band and of the white under it, faded out toward the open air, made once (mistEnd))
+        for (const [open, xa] of [[sl, m.x0], [sr, m.x1 - F]] as const) {
+          if (!open || xa > vx1 || xa + F < vx0) continue;
+          const e = this.mistEnd(k, xa === m.x0 ? -1 : 1, xa, F, pic, foot);
+          if (!e) continue;
+          const fy = foot ? m.top + foot.y : Infinity, y0 = Math.max(fy, vy0), y1 = Math.min(m.bottom, vy1);
+          if (e.fill && y1 > y0) ctx.drawImage(e.fill, xa, y0, F, y1 - y0);
+          if (e.band && m.top + GORGE_ART.mist.h >= vy0) ctx.drawImage(e.band, xa, m.top, F, GORGE_ART.mist.h);
         }
-        ctx.globalAlpha = was;
       });
     }
   }

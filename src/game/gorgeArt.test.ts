@@ -88,44 +88,64 @@ test("the mist's foot is read from its picture: its body's last dense row and th
 });
 
 // ── ENG-48G: a mist band's end in OPEN AIR is soft (4-8's end began with a straight vertical cut); under a painted face or lip (4-1) the
-//    band is drawn exactly as before. The band's strength, column by column, from what it draws (each draw's x span and its alpha):
-const bandDraws = (row: GorgeRow, worldW: number, view: { x: number; y: number; w: number; h: number }) => {
-  const draws: Array<{ k: string; x0: number; x1: number; a: number; args: number[] }> = [];
-  let alpha = 1;
+//    band is drawn exactly as before. What the band draws (each draw's world x span, and its source), with a recording canvas for the
+//    soft end's faded pieces (made once each):
+type Made = { w: number; h: number; ops: Array<[string, unknown, ...number[]]>; grads: Array<{ at: number[]; stops: Array<[number, number]> }> };
+const bandDraws = (row: GorgeRow, worldW: number, view: { x: number; y: number; w: number; h: number }, frames = 1) => {
+  const draws: Array<{ k: string; x0: number; x1: number; src: unknown; args: number[] }> = [];
   const ctx = {
-    get globalAlpha() { return alpha; }, set globalAlpha(v: number) { alpha = v; },
-    fillStyle: '', save() {}, restore() {}, translate() {}, scale() {},
-    fillRect(x: number, y: number, w: number, h: number) { draws.push({ k: 'fill', x0: x, x1: x + w, a: alpha, args: [x, y, w, h] }); },
-    drawImage(...a: unknown[]) { const n = a.slice(1) as number[]; draws.push({ k: 'band', x0: n[4], x1: n[4] + n[6], a: alpha, args: n }); },
+    globalAlpha: 1, fillStyle: '', save() {}, restore() {}, translate() {}, scale() {},
+    fillRect(x: number, y: number, w: number, h: number) { draws.push({ k: 'fill', x0: x, x1: x + w, src: null, args: [x, y, w, h] }); },
+    drawImage(src: unknown, ...a: number[]) { const n = a.length === 4 ? [0, 0, 0, 0, ...a] : a; draws.push({ k: 'img', x0: n[4], x1: n[4] + n[6], src, args: a }); },
   } as unknown as CanvasRenderingContext2D;
-  const st = { gorge: row, config: { levelWidth: worldW } } as unknown as GeneratedStage;
-  const piece = GORGE_PIECE.start(st, {} as never)!;
-  piece.draw!(ctx, 'front', { view: { ...view, zoom: 1 } } as never);
-  return draws;
+  const made: Made[] = [];
+  const doc = globalThis.document as unknown as { createElement: unknown };
+  const was = doc.createElement;
+  doc.createElement = () => {
+    const m: Made = { w: 0, h: 0, ops: [], grads: [] };
+    made.push(m);
+    let op = 'source-over';
+    const g = {
+      set globalCompositeOperation(v: string) { op = v; }, get globalCompositeOperation() { return op; },
+      fillStyle: '' as unknown, scale() {}, translate() {}, setTransform() {},
+      createLinearGradient: (...at: number[]) => { const gr = { at, stops: [] as Array<[number, number]>, addColorStop(t: number, c: string) { gr.stops.push([t, Number(/,\s*([\d.]+)\)$/.exec(c)![1])]); } }; m.grads.push(gr); return gr; },
+      fillRect(...r: number[]) { m.ops.push(['fill', op, ...r]); },
+      drawImage(...a: unknown[]) { m.ops.push(['img', op, ...(a.slice(1) as number[])]); },
+    };
+    return { set width(v: number) { m.w = v; }, get width() { return m.w; }, set height(v: number) { m.h = v; }, get height() { return m.h; }, getContext: () => g };
+  };
+  try {
+    const st = { gorge: row, config: { levelWidth: worldW } } as unknown as GeneratedStage;
+    const piece = GORGE_PIECE.start(st, {} as never)!;
+    for (let i = 0; i < frames; i++) { draws.length = 0; piece.draw!(ctx, 'front', { view: { ...view, zoom: 1 } } as never); }
+  } finally { doc.createElement = was; }
+  return { draws, made };
 };
-/** the strength of each kind of draw (the band's picture, its white fill) at world column x: the summed alpha of what covers it */
-const strength = (draws: ReturnType<typeof bandDraws>, k: string, x: number) => draws.filter((d) => d.k === k && x >= d.x0 && x < d.x1).reduce((s, d) => s + d.a, 0);
 const withMist = <R>(f: () => R): R => {
   setGorgeArtForTest('mist', { naturalWidth: 2200, naturalHeight: 640 } as never, { y: 200, colour: '#ffffff' });
   try { return f(); } finally { setGorgeArtForTest(null, null); }
 };
 
-test("a mist band's end in open air is soft: no column at full strength beside a clear one; it fades in over MIST_END.w (4-8's end, ENG-48G)", () => withMist(() => {
-  const W = 4000, row: GorgeRow = { faces: [], lips: [], mists: [{ x0: 1300, x1: W, top: 700, bottom: 1200 }] };
-  assert.ok(mistEndOpen(row, 1300, W) && !mistEndOpen(row, W, W), 'its left end is open air; its right is the world\'s side');
-  const draws = bandDraws(row, W, { x: 900, y: 400, w: 1169, h: 540 });
-  for (const k of ['band', 'fill']) {
-    let was = strength(draws, k, 1299);
-    assert.equal(was, 0, `${k}: nothing left of its end`);
-    let most = 0;
-    for (let x = 1300; x < 1300 + MIST_END.w + 40; x++) {
-      const now = strength(draws, k, x);
-      most = Math.max(most, now - was);
-      was = now;
-    }
-    assert.ok(most <= 0.11, `${k}: its strength rises at most ${most.toFixed(3)} from one column to the next (a straight cut is 1)`);
-    assert.ok(Math.abs(strength(draws, k, 1300 + MIST_END.w + 1) - 1) < 1e-9, `${k}: whole past the fade`);
-    assert.ok(strength(draws, k, 1300) <= 0.1, `${k}: barely there at its very end`);
+test("a mist band's end in open air is soft: its band and its white fade in from clear over MIST_END.w, made once, never a straight cut (4-8's end, ENG-48G)", () => withMist(() => {
+  const W = 4000, x0 = 1300, F = MIST_END.w, row: GorgeRow = { faces: [], lips: [], mists: [{ x0, x1: W, top: 700, bottom: 1200 }] };
+  assert.ok(mistEndOpen(row, x0, W) && !mistEndOpen(row, W, W), 'its left end is open air; its right is the world\'s side');
+  const { draws, made } = bandDraws(row, W, { x: 900, y: 400, w: 1169, h: 540 }, 3);
+  assert.equal(made.length, 2, 'two faded pieces (its band, its white), made once over three frames');
+  // (nothing whole left of x0 + F: the plain band and its white start there)
+  const isMade = (d: { src: unknown }) => !!d.src && typeof (d.src as { getContext?: unknown }).getContext === 'function';
+  const plain = draws.filter((d) => !isMade(d));
+  assert.ok(plain.length && plain.every((d) => d.x0 >= x0 + F - 1e-9), `the plain band and its white start where the fade ends (${plain.map((d) => d.x0)})`);
+  const soft = draws.filter(isMade);
+  assert.equal(soft.length, 2, 'its end: two draws of the faded pieces');
+  for (const d of soft) assert.deepEqual([d.x0, d.x1], [x0, x0 + F], 'each over its end, x0 to x0 + MIST_END.w');
+  for (const m of made) {
+    const cut = m.ops.find((o) => o[0] === 'fill' && o[1] === 'destination-out');
+    assert.ok(cut, 'each piece is faded (destination-out)');
+    const gr = m.grads[m.grads.length - 1];
+    assert.deepEqual([gr.at[0], gr.at[2]], [0, m.w], 'its fade runs from its open (left) end across its width');
+    const a = gr.stops.map(([, v]) => v);
+    assert.deepEqual([a[0], a[a.length - 1]], [1, 0], 'all cleared at the open end, none F px in');
+    for (let i = 1; i < a.length; i++) assert.ok(a[i] <= a[i - 1] && a[i - 1] - a[i] <= 0.5, 'a ramp, never a step');
   }
 }));
 
@@ -135,8 +155,8 @@ test("a mist band's end under a painted lip or face, or at the world's side, is 
       const g = st.gorge!, W = st.config.levelWidth;
       for (const m of g.mists) assert.ok(!mistEndOpen(g, m.x0, W) && !mistEndOpen(g, m.x1, W), `${s}: its band ${m.x0}..${m.x1} has no open end`);
       const v = { x: 300, y: g.mists[0].top - 300, w: 1169, h: 540 };
-      const draws = bandDraws(g, W, v);
-      assert.ok(draws.length && draws.every((d) => d.a === 1), `${s}: every draw at full strength`);
+      const { draws, made } = bandDraws(g, W, v);
+      assert.equal(made.length, 0, `${s}: no faded piece made`);
       // (the draws the band made before ENG-48G, for the same view: its fill, then its tiles from x0, each whole but the last)
       const want: number[][] = [], M = GORGE_ART.mist, vx1 = v.x + v.w, vy1 = v.y + v.h;
       for (const m of g.mists) {
