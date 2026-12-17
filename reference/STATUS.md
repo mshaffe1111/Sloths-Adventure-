@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -150,3 +150,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:42 PM: DIRECT-46 laid 4-6 (2f33bc3cd) and STOPPED on a bot fault (castBots 0/360: the bot never knows the leaf unless a line says it) -> ENG-46A woken for (A) the bot, (B) the eaglets piece/journal, (C) dive waits in the time model.
 - 12:43 PM: DIRECT-45: the caught lines are dropped behind a held card (9 s waits) -> ENG-45B job (c). NOTE for the 0.10.14 REL lane: t-eng-queue and the 4-5/4-6 line conflict in 37 files (two lines: pre-release W4 base vs main after 0.10.13); the union is REL's.
 - 12:45 PM: ENG-QUEUE ACCEPTED 2e3d0d565 (the lead's accept.ts PASS, CHECKED). DIRECT-43 woken for its final round (queue + mist merged).
+- 12:51 PM: LANE LOOK (branches opened): ENG-48A gate 24cd71195 (the lead's panel in, posts hug it): the lead LOOKED at 4-62 shut/up both shapes: reads shut, CHECKED; its touched + lock on the new head pending. DIRECT-43 merged queue + mist, molting back (599308601), checks running. ENG-45B (a) 4393446be, (b) 787ac378a (the lead's option 1: laid-hint stages hear the kit's words too), (c) next. DIRECT-45 03c99f778: trace run3 BAR PASS, the caught pair loses a line each run (= ENG-45B (c)). ENG-CHIME no push since 596171612 (report next). ENG-46A no push yet. DIRECT-46 2f33bc3cd. Re-armed 1:20 PM.
