@@ -1,0 +1,6 @@
+# npm run build:store on 91438e5bdff3c473418e5070bd064f5b7527919f (frozen tree + report files only); Thu Dec 17 16:28:24 EST 2026
+dist/assets/cast-BFeAes_6.js                                            1,811.16 kB │ gzip: 106.67 kB
+
+✓ built in 6.79s
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0
