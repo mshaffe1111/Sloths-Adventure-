@@ -143,9 +143,14 @@ the horn is drawn 22 to 24 px long.
   it watches. Upright, the blow at the foot of the climb has the lookout off screen (the amber edge and "HOOOO!" show at the right), as
   before; sideways it is on screen.
 - The collar on the World 4 poses (screech, eating, pacing, after the fumble): the band and tag sit on the neck.
-- **The gate: TO THE LEAD (a re-paint call, not patched in code).** It reads as two separate stakes with a wide gap of open sky between
-  them (upright stills-art/4-62-normal-1-shut-upright.jpg), more a frame or a ladder than a shut gate. Drawn 50 wide, the gap is about
-  22 px, so a player could think Pokey fits through. A panel of 4-5 lashed stakes with no daylight between them would read as shut.
+- **The gate**: the first cut read as two stakes with sky between them (sent to the lead, 12:40 PM). The lead LOOKED, agreed and sent a
+  shut panel of four of the same stakes (f0808be86, dropped in as is), and asked for the frame's posts to hug it: GATE.frame 62 -> 33 (draw
+  only; the collider stays 50 wide; GATE.frame is read elsewhere only by cliffKeep.ts's lay checks, post on floor and roof clear, which a
+  narrower frame can only pass more easily). Retaken (stills-art/4-62 1-shut, 2-up, both shapes): shut, a solid panel post to post with no
+  daylight; up, it hangs clear with the floor open under it.
+- **Head 24cd71195** (the gate and posts): touched base 671f4819d, 23 files, `# tests 174 # pass 174 # fail 0` `EXIT 0`
+  (logs/touched-24cd7119584e8be2287a2f99b88cea0574260b1b.txt); `lock: 102/102 stages unchanged` `EXIT 0`
+  (logs/lock-24cd7119584e8be2287a2f99b88cea0574260b1b.txt).
 
 ## Found and fixed (engine)
 - **The lessons were filtered out on Normal** (accepted by the lead): a gatekeeper's, a guard's and the horn lookout's lessons go through the
