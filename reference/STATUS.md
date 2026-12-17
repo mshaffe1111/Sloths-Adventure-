@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -448,3 +448,6 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   messages was typed, not from date (date read 5:39 then 5:43 around them).
 - 5:45 PM: REL-44 FREEZE 2 261a94d68, candidate 50175520613. ENG-46F ACCEPTED 8a1d89684. ENG-QUEUE3 ruled (a): the wind line
   ships, the shrine rule held for ENG-QUEUE4 (1-1 condition not met, base too).
+- 5:47 PM: ENG-QUEUE4 brief 7bf7e3be8; starts on a fresh session once ENG-QUEUE3's cut head is accepted. SLIP OWNED again: the
+  lead's "5:46 PM" on the ENG-QUEUE3, ENG-46F and REL-44 messages was typed (the turn began 5:44; date read 5:47 after). From now: date
+  in the same tool call as every message is written.
