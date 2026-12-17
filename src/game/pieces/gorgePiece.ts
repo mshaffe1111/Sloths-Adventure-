@@ -23,7 +23,7 @@ export interface GorgeRow {
 }
 
 /** a mist band's soft end in open air: it fades out over `w` world px (an end within `cover` px of a face or lip is under it) */
-export const MIST_END = { w: 200, cover: 8, seam: 1 } as const;
+export const MIST_END = { w: 200, cover: 8 } as const;
 
 /** is the band's end at x open air? Not when a painted face or lip is over it (within MIST_END.cover px), nor at the world's side */
 export function mistEndOpen(row: GorgeRow, x: number, worldW: number): boolean {
@@ -154,19 +154,27 @@ class GorgePiece implements StagePiece {
       }
     } else if (layer === 'front') {
       const pic = gorgePic('mist'), foot = gorgeMistFoot();
+      // (read once a frame, and only where a band has a soft end)
+      let t: DOMMatrix | null | undefined;
+      const snap = (x: number) => {
+        if (t === undefined) t = typeof ctx.getTransform === 'function' ? ctx.getTransform() : null;
+        return t && t.a ? (Math.round(t.a * x + t.e) - t.e) / t.a : x;
+      };
       this.row.mists.forEach((m, k) => {
         if (m.x1 < vx0 || m.x0 > vx1 || m.top > vy1) return;
         const [sl, sr] = this.soft[k], F = Math.min(MIST_END.w, (m.x1 - m.x0) / 2);
-        // (the plain band starts MIST_END.seam px under a soft end's piece: two edges meeting at a fraction of a screen px left a hairline)
-        this.band(ctx, m, sl ? m.x0 + F - MIST_END.seam : m.x0, sr ? m.x1 - F + MIST_END.seam : m.x1, vx0, vx1, vy0, vy1, pic, foot);
+        // (a soft end's piece and the plain band meet at a whole screen px: meeting at a fraction of one left a hairline, and an
+        //  overlap a light line where the band is see-through)
+        const L = sl ? snap(m.x0 + F) : m.x0, R = sr ? snap(m.x1 - F) : m.x1;
+        this.band(ctx, m, L, R, vx0, vx1, vy0, vy1, pic, foot);
         // (a soft end: its own piece of the band and of the white under it, faded out toward the open air, made once (mistEnd))
-        for (const [open, xa] of [[sl, m.x0], [sr, m.x1 - F]] as const) {
-          if (!open || xa > vx1 || xa + F < vx0) continue;
-          const e = this.mistEnd(k, xa === m.x0 ? -1 : 1, xa, F, pic, foot);
+        for (const [open, xa, xb] of [[sl, m.x0, L], [sr, R, m.x1]] as const) {
+          if (!open || xa > vx1 || xb < vx0) continue;
+          const e = this.mistEnd(k, xa === m.x0 ? -1 : 1, xa === m.x0 ? m.x0 : m.x1 - F, F, pic, foot);
           if (!e) continue;
           const fy = foot ? m.top + foot.y : Infinity, y0 = Math.max(fy, vy0), y1 = Math.min(m.bottom, vy1);
-          if (e.fill && y1 > y0) ctx.drawImage(e.fill, xa, y0, F, y1 - y0);
-          if (e.band && m.top + GORGE_ART.mist.h >= vy0) ctx.drawImage(e.band, xa, m.top, F, GORGE_ART.mist.h);
+          if (e.fill && y1 > y0) ctx.drawImage(e.fill, xa, y0, xb - xa, y1 - y0);
+          if (e.band && m.top + GORGE_ART.mist.h >= vy0) ctx.drawImage(e.band, xa, m.top, xb - xa, GORGE_ART.mist.h);
         }
       });
     }
