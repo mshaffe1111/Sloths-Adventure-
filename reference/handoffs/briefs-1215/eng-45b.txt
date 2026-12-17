@@ -1,0 +1,29 @@
+ENG-45B: TWO TOOL FAULTS 4-5 MEETS (climbTime's knot wait, w4Runtime's walker on a net). Engine line, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write is pasted from `TZ=America/New_York date '+%-I:%M %p'`;
+never type a time or a hash by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST, nothing else unless the work needs it: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief. ENG-45A's report only for these two items: reference/qa-reports/ENG-45A/REPORT.md on t-eng-45a.
+
+BASE: e989a850b90558f0e0df86e889c988e5ba517030 (ENG-45A's accepted head). BRANCH: t-eng-45b (new; checked free).
+Never force-push. Touch only the two tools below and their tests. The level's data is DIRECT-45's; never change it.
+Why: DIRECT-45's 4-5 (t-direct-45, head fdcffbb45 or later, which merges e989a850b) shows two reds that are the tools, not the level.
+
+(a) climbTime: "the time model reads 145.3 s, as played 121.3 s" on 4-5. Cause (ENG-45A, REPORTED; confirm with file:line):
+    src/game/climbTime.ts:33-35 modelPlayed = routeSeconds + fights, with NO knot wait; stageTime.ts's played-ascent branch adds
+    knotSeconds(knotsOf(stage), P.easy). 145.3 - 121.3 = 24.0 s = 4-5's knot wait. Fix: one exported helper in stageTime.ts (for example
+    playedKnotSeconds(stage, P), from the existing knotsOf + knotSeconds) used by BOTH, so the wait is held once. True to play: the bots wait
+    at every knot. Unit test on toy 4-51 (one knot): modelPlayed - routeSeconds - fights = the knot wait (ENG-45A: 2.6 s, Easy 1.7).
+(b) w4Runtime.test.ts "Dot explains each piece": its walker stands on floors only, so a net knot's tip ('w4:knotNet', said only while he
+    hangs on the net under the knot) is never heard. The walker rides the net to the knot as a player does (feet at the knot's ground,
+    x inside it, on the net, still). Reuse what exists: netKnotTeach.test.ts hangUnderNetKnot, or netBot's goTo (tools/inspect/netBot.ts).
+
+THE BAR, each of (a) and (b): the test RED on a scratch merge of DIRECT-45's head and GREEN after; a plant that turns it red again
+(a: drop the term from modelPlayed; b: knotTeach gives the net knot no tip); no stage id, world number or seed in engine code.
+Then once, on your final code head: `npx tsc --noEmit -p .`; touched in the accept form (tools/team/touched.ts --base e989a850b, its WHOLE
+output to a log); the lock check (102/102 unchanged, first line names the head). Push the logs under reference/qa-reports/ENG-45B/.
+The lead runs: tools/team/accept.ts t-eng-45b <code hash> --kind engine --lane ENG-45B --base e989a850b.
+
+CHECKPOINTS (message the lead, short): (1) both causes confirmed with file:line and the two reds on the scratch merge, within 25 min;
+(2) DONE: final code head, the logs' first lines, the plants, the time used. BUDGET 1 h from start, HARD STOP 1 h 45.
+NOT YOURS: the queue, Dot's words, any level's data, the art, netBot's skills beyond what (b) reads. A fault outside these two: STOP, tell the lead.
