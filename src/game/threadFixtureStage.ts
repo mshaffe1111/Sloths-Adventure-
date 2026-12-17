@@ -43,6 +43,7 @@ import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { NET_CAUGHT_TOY, netCaughtToyLayout } from './direct/netCaughtHarness.ts';
+import { NET_FAR_TOY, netFarToyLayout } from './direct/netFarHarness.ts';
 import { NET_SLIT_TOY, netSlitToyLayout } from './direct/netSlitHarness.ts';
 import { NET_TIME_TOY, netTimeToyLayout } from './direct/netTimeHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
@@ -287,6 +288,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   net: { id: NET_TOY, layout: netToyLayout, from: '4-1', cfg: { asides: false } },
   netKnot: { id: NET_KNOT_TOY, layout: netKnotToyLayout, from: '4-1', cfg: { asides: false } },
   netCaught: { id: NET_CAUGHT_TOY, layout: netCaughtToyLayout, from: '4-1', cfg: { asides: false } },
+  netFar: { id: NET_FAR_TOY, layout: netFarToyLayout, from: '4-1', cfg: { asides: false } },
   netSlit: { id: NET_SLIT_TOY, layout: netSlitToyLayout, from: '4-1', cfg: { asides: false } },
   netTime: { id: NET_TIME_TOY, layout: netTimeToyLayout, from: '4-1', cfg: { asides: false } },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },

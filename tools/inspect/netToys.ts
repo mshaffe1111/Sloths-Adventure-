@@ -5,8 +5,10 @@ import { NET_KNOT_TOY, netKnotToyLayout } from '../../src/game/direct/netKnotHar
 import { NET_SLIT_TOY, netSlitToyLayout } from '../../src/game/direct/netSlitHarness.ts';
 import { NET_TIME_TOY, netTimeToyLayout } from '../../src/game/direct/netTimeHarness.ts';
 import { NET_CAUGHT_TOY, netCaughtToyLayout } from '../../src/game/direct/netCaughtHarness.ts';
+import { NET_FAR_TOY, netFarToyLayout } from '../../src/game/direct/netFarHarness.ts';
 
 export const NET_TOYS: Array<[string, (s: Setting) => DirectLayout]> = [
   [NET_TOY, netToyLayout], [NET_KNOT_TOY, netKnotToyLayout], [NET_SLIT_TOY, netSlitToyLayout], [NET_TIME_TOY, netTimeToyLayout], [NET_CAUGHT_TOY, netCaughtToyLayout],
+  [NET_FAR_TOY, netFarToyLayout],
 ];
 
