@@ -491,8 +491,6 @@ export interface CheckGraph {
   boulderX: (id: number) => number;
   /** the falls pouring in that walk */
   pouring: readonly Waterfall[];
-  /** the lifts the walk rode (node `u<i>`: World 4's warm air, then her wakes), in the graph's own order */
-  drafts: ReadonlyArray<{ x0: number; x1: number; top: number; bottom: number; wake?: true }>;
 }
 
 /** his body, against the water: half its width, its height, and how far over the ground he took off from a jump can carry his head */
@@ -737,10 +735,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const deep = stage.deepFall !== undefined ? stage.deepFall - 30 : Infinity;
   const mission = (cfg.worldIndex - 1) * 10 + cfg.miniIndex;
   const ropesCount = skillGuaranteedAt('shimmy', mission);
-  // (and her wakes, dive.ts: a column that lifts the open leaf as warm air does, while it blows; she blows again on her cycle, and her
-  //  great dive as he walks on past its mark, so each is a way up. Without them a laid climb of rides, 4-6, had no route: the time model
-  //  read it NaN and the reach check stranded him; ENG-46A fault job F2)
-  const drafts = allowGlide ? [...(stage.updrafts ?? []), ...(stage.dives ?? []).map((d) => ({ x0: d.wake.x0, x1: d.wake.x1, top: d.wake.top, bottom: d.wake.bottom, wake: true as const }))] : [];
+  const drafts = allowGlide ? stage.updrafts ?? [] : [];
   let seen = new Set<string>();
   let startKey = '';
   let firstWalk = true;
@@ -1092,7 +1087,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     }
     if (!rolled) break;
   }
-  opts.inspect?.({ plats, adj, key: pid, seen, boulderX, pouring, drafts });
+  opts.inspect?.({ plats, adj, key: pid, seen, boulderX, pouring });
   reachedIds = [...new Set([...seen].filter((k) => k.startsWith('p')).map((k) => Number(k.slice(1).split('~')[0])))];
   const reach = (p: Platform) => seen.has(pid(p));
   const reachPlats = plats.filter(reach);
