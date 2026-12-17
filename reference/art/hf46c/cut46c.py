@@ -66,7 +66,7 @@ def save(name, im, q):
 
 w = lum_alpha(load(pick['tile']))
 W, H = w.size
-r0, r1 = int(H * 0.10), int(H * 0.88)                     # below 0.88 the painter adds a strip of ground
+r0, r1 = int(H * 0.06), int(H * 0.80)                     # below ~0.85 the painter adds a strip of ground and its shadow
 cols = np.asarray(w.crop((0, r0, W, r1)))[..., 3].mean(0) / 255
 xs = np.nonzero(cols > 0.03)[0]
 x0, x1 = int(xs[0]), int(xs[-1]) + 1                         # the strokes' own width, kept in proportion (no squash)
