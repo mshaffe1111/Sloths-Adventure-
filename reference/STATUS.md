@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -35,6 +35,12 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
    7:30-8 at ~4:41 PM; told Matt). NOT promised until the full set is green. 5:23 PM: one more engine meeting red (mistLook, ENG-MISTREST
    by ~6:25) before the single re-freeze; 9 PM still holds if it lands by its stop. ACCEPTED 5:41 PM (f3205c007); REL-44 adds
    it and re-freezes ONCE; then the full set, the lead's play, EnK5 republished, Matt's link.
+   6:21 PM STOP-LINE: w4Runtime.test.ts 'Dot explains each World 4 piece...' is RED in a clean process on 261a94d68 (and 995e568a5,
+   6ce526f55): '4-3: nothing Tips shows says chime|wind before the first of chimes at (2440, 1500)' (CHECKED by the lead in two worktrees;
+   ENG-CHIME2 on its clone). CI 50161519137 passed it (test (1) ok 816) and REL-44's touched run did not flag it: a tool fault, REL-44
+   to name it. 4-3's two wind lanes (26e76a9aa) came with no teach row; the lead's fresh-save page play showed the kit's chime line at
+   x3281, after lane 1 (2500-3200). FIX: DIRECT-43 lays the kit's own chime line as 4-3's teach (ruling C, as 4-4 does), hard stop 7:05;
+   then FREEZE 3, CI again. Matt's link moves later (~9:30-10 PM, not promised); REL-44's stop moves to 9 PM.
 3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6: its three engine jobs accepted 3:45 PM
    (ENG-46A, ENG-46B, ENG-46C); DIRECT-46's final round on 0b394726b; ENG-46E on the time model.
 4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
@@ -501,3 +507,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 6:03 PM: ENG-QUEUE3 ACCEPTED by ruling 217e7ea6a (one inherited red, touched SAME 69). ENG-QUEUE4 created on it.
 - 6:09 PM: LANE LOOK. ENG-48E pushed logs ea5f99691 (5:46; hard stop 6:30). DIRECT-48 spire stills LOOKED: upright cut -> ENG-48G
   CREATED; the band stays at the lip; no layout change. 4-3 clue ships as is. Lane look re-armed for 6:38.
+- 6:21 PM: STOP-LINE on 0.10.14: w4Runtime's 4-3 chime teach check red in a clean process (CI passed it). DIRECT-43 resumed
+  for the teach row (the kit's own line); FREEZE 3 to follow; REL-44 names why CI passed it.
