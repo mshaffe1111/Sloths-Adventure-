@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -44,12 +44,14 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 ## Lanes (about five working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/. accept.ts lives on branch t-eng-accept (b70dfd33d); worktree scratchpad/wt-accept.
 Accept form: the touched log is touched.ts's WHOLE output; the lock log's first line names the head. Inherited reds by ruling: validate.test 40-43.
-- ENG-CHIME / ENG-QUEUE2 session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): IDLE after ENG-QUEUE2's causes (~4:42 PM by the server; its
-  container's date read 4:57). CHECKED by it (git merge-base): 4-6's line (t-direct-46, forked at REL-1213 freeze 2 e0b7ba89a) carries NONE
+- ENG-CHIME / ENG-QUEUE2 session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): ENG-QUEUE2's causes in (~4:42 PM; its 4:57 stamp was hand-typed:
+  its container's date is right). CHECKED by it (git merge-base): 4-6's line (t-direct-46, forked at REL-1213 freeze 2 e0b7ba89a) carries NONE
   of ENG-MUST 5e2e23ba5 / ENG-CHIME 2d383f4c4 / ENG-QUEUE 2e3d0d565 / the chime card 596171612; each of the four faults is one of those
   fixes (the chime line plain info with a 9 s wait; wayside waitMs 60000 with no place window; no hand-off after a read card). RULED
   ~4:43: NO PORT (the same changes would land twice); they reach 4-6 in REL-45's union with main after 0.10.14. REL-45's bar: the
-  lessons-ON spy trace on 4-6 on the union, by name. Its causes go to reference/qa-reports/ENG-QUEUE2/REPORT.md.
+  lessons-ON spy trace on 4-6 on the union, by name. AMENDED 4:46 PM: its port was already green
+  locally (229/229), so it goes on t-eng-queue2-trial (never merged) for ONE lessons-ON trace on 4-6: which of the five findings still
+  show with the queue in. Causes + that answer in reference/qa-reports/ENG-QUEUE2/REPORT.md. Hard stop 5:30 PM, then idle.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
@@ -286,4 +288,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   'sprint' by definition (types.ts; eraRoll isClimb), AGREED; rocks line laid at x 560 (d3604a15e). REL-44: mist speed on the candidate,
   headless: stand upright 1.33x 4-2, second stand 1.57x, sideways 1.55x (REPORTED; ENG-MIST's carried 1.47x): checked on the lead's play.
 - 4:43 PM: ENG-QUEUE2 ENDED at its causes (4-6's line lacks the queue work 0.10.14 ships; no port). Note: ENG-45B's and ENG-CHIME's
-  containers stamp ~10-15 min ahead of the server clock (4:52 and 4:57 at ~4:40-4:42); the lead's times come from his own date.
+  stamps (4:52, 4:57 at ~4:40-4:42) were typed by hand; told to take every stamp from date.
+- 4:46 PM: ENG-QUEUE2 amended: its finished port runs one lessons-ON trace on a trial branch (not merged); hard stop 5:30.
