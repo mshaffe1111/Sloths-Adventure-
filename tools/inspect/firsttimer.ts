@@ -903,6 +903,17 @@ export class Progress {
     this.hi = bi;
     this.floor = 0;
   }
+  /** which way in x the way runs on from point `q` (one of its points): the sign of the first point past it more than `by` px across from
+   *  it; 0 where it runs straight up or down to its end, or `q` is not on it */
+  runsFrom(q: Pt, by = 16): -1 | 0 | 1 {
+    const i = this.pts.indexOf(q);
+    if (i < 0) return 0;
+    for (let k = i + 1; k < this.pts.length; k++) {
+      const dx = this.pts[k].x - q.x;
+      if (Math.abs(dx) > by) return dx > 0 ? 1 : -1;
+    }
+    return 0;
+  }
   /** the point he heads for: the first one ahead that is more than `far` px from him */
   target(p: Pt & { hanging?: boolean }, far = 90): Pt | null {
     if (!this.pts.length) return null;
@@ -8154,7 +8165,11 @@ export class FirstTimerRun {
       return null;
     }
     const tgt = this.prog.target(p);
-    const dir = tgt ? (tgt.x > p.x + 16 ? 1 : tgt.x < p.x - 16 ? -1 : 0) : 1;
+    let dir = tgt ? (tgt.x > p.x + 16 ? 1 : tgt.x < p.x - 16 ? -1 : 0) : 1;
+    // (the way on rises over him, a ride's line up out of the flat: the point he heads for is in the air over him, or just behind him once
+    //  he has walked on under the line, so its x says nothing of his way along the floor; the way the route runs on from it does. Read
+    //  from that point alone, he walked back from the lip each time her wake began: 4-6 Normal and Easy, kid and adult, 0/40, ENG-46B)
+    if (tgt && tgt.y < p.y - 40) dir = this.prog.runsFrom(tgt) || dir;
     if (dir && this.herLineAt(ds, p.x + dir * DIVE_SKILL.look, p.y)) return {};
     // (her wake: a column whose top is far over him, standing just past his floor's end, or he is down at its foot; two dives may share
     //  one column: he goes on whichever blows long enough, and waits while none does)
