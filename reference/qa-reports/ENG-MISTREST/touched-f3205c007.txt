@@ -1,0 +1,1128 @@
+# touched f3205c007452bd7de9dac8c2c38771492e154973 base 6ce526f55
+# touched.ts 6ce526f55..HEAD: 1 changed source files (engine)
+src/components/keepAwake.test.ts
+src/game/beadCamera.test.ts
+src/game/cameraBounce.test.ts
+src/game/cameraLead.test.ts
+src/game/cameraTurn.test.ts
+src/game/cameraWall.test.ts
+src/game/chaseCamera.test.ts
+src/game/chaseTip.test.ts
+src/game/climbDownLesson.test.ts
+src/game/ctestCoach.test.ts
+src/game/dotCoachMarked.test.ts
+src/game/dotOnTimeEngine.test.ts
+src/game/dotTeach.test.ts
+src/game/drumEngine.test.ts
+src/game/fernLamp.test.ts
+src/game/findWords.test.ts
+src/game/friendsCamera.test.ts
+src/game/ghostPress.test.ts
+src/game/goalDone.test.ts
+src/game/helpOfferCard.test.ts
+src/game/lessonResume.test.ts
+src/game/lipWalkOff.test.ts
+src/game/mistLook.test.ts
+src/game/modeKeptByRun.test.ts
+src/game/plainWalk.test.ts
+src/game/puzzleCamera.test.ts
+src/game/qaW123.test.ts
+src/game/restLanding.test.ts
+src/game/shelterCamera.test.ts
+src/game/snakeCam.test.ts
+src/game/sovereignEngine.test.ts
+src/game/stagePanel.test.ts
+src/game/stageStart.test.ts
+src/game/swingCam.test.ts
+src/game/tempoResume.test.ts
+src/game/wantCamera.test.ts
+tools/inspect/clip.test.ts
+tools/inspect/pacerRespawn.test.ts
+# 38 test files
+TAP version 13
+# Subtest: C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+ok 1 - C-12: the screen is kept awake only while a stage is really played: not behind a find's reader or the help offer
+  ---
+  duration_ms: 0.746323
+  type: 'test'
+  ...
+# Subtest: C-12: App.tsx keeps the screen on by that rule
+ok 2 - C-12: App.tsx keeps the screen on by that rule
+  ---
+  duration_ms: 0.499436
+  type: 'test'
+  ...
+# Subtest: C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+ok 3 - C-12: the engine tells the app when the help offer holds the stage, and when it lets go (answered, or the stage stopped)
+  ---
+  duration_ms: 661.995559
+  type: 'test'
+  ...
+# Subtest: P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 4 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 1889.08691
+  type: 'test'
+  ...
+# Subtest: P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 5 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+  ---
+  duration_ms: 1608.049462
+  type: 'test'
+  ...
+# Subtest: 1-1 first run sideways, the bounce by the seed-perch log: no frame moves the view more than 11 px, and the view follows him up
+ok 6 - 1-1 first run sideways, the bounce by the seed-perch log: no frame moves the view more than 11 px, and the view follows him up
+  ---
+  duration_ms: 730.013007
+  type: 'test'
+  ...
+# Subtest: 1-1 first run sideways, the same bounce at 15 fps (67 ms frames, the real loop): 11 px per 1/30 s step, his head no deeper under the HUD
+ok 7 - 1-1 first run sideways, the same bounce at 15 fps (67 ms frames, the real loop): 11 px per 1/30 s step, his head no deeper under the HUD
+  ---
+  duration_ms: 519.025014
+  type: 'test'
+  ...
+# Subtest: upright on 320, 360 and 400 px phones a snake ahead is on screen 0.8 s or more before it bites at a full run
+ok 8 - upright on 320, 360 and 400 px phones a snake ahead is on screen 0.8 s or more before it bites at a full run
+  ---
+  duration_ms: 1979.210883
+  type: 'test'
+  ...
+# Subtest: sideways nothing changes: the view already shows well over a second ahead, and takes no extra lead
+ok 9 - sideways nothing changes: the view already shows well over a second ahead, and takes no extra lead
+  ---
+  duration_ms: 652.359828
+  type: 'test'
+  ...
+# Subtest: the run lead only applies on narrow views, and never puts him nearer the edge behind him than RUN.back
+ok 10 - the run lead only applies on narrow views, and never puts him nearer the edge behind him than RUN.back
+  ---
+  duration_ms: 0.240436
+  type: 'test'
+  ...
+# Subtest: the lead eases in with his speed and fades when he stops; backing up or standing takes none
+ok 11 - the lead eases in with his speed and fades when he stops; backing up or standing takes none
+  ---
+  duration_ms: 0.155518
+  type: 'test'
+  ...
+# Subtest: stopping after a run brings the view to rest: it does not carry on past him and swing back
+ok 12 - stopping after a run brings the view to rest: it does not carry on past him and swing back
+  ---
+  duration_ms: 194.817253
+  type: 'test'
+  ...
+# Subtest: every other screen keeps the plain framing: sideways phones, tablets and desktops
+ok 13 - every other screen keeps the plain framing: sideways phones, tablets and desktops
+  ---
+  duration_ms: 37.747649
+  type: 'test'
+  ...
+# Subtest: upright on a narrow phone he keeps room behind him, standing and at a run, and never less than before
+ok 14 - upright on a narrow phone he keeps room behind him, standing and at a run, and never less than before
+  ---
+  duration_ms: 836.08839
+  type: 'test'
+  ...
+# Subtest: sideways on a squat screen his feet sit lower (less dirt, more sky), and his head stays under the HUD
+ok 15 - sideways on a squat screen his feet sit lower (less dirt, more sky), and his head stays under the HUD
+  ---
+  duration_ms: 200.473282
+  type: 'test'
+  ...
+# Subtest: turning round on a stepping stone between two gaps eases the view across: no jump, upright or sideways
+ok 16 - turning round on a stepping stone between two gaps eases the view across: no jump, upright or sideways
+  ---
+  duration_ms: 938.970299
+  type: 'test'
+  ...
+# Subtest: pumping a swing (each swing back turns him round): the view holds steady, no jump
+ok 17 - pumping a swing (each swing back turns him round): the view holds steady, no jump
+  ---
+  duration_ms: 501.571915
+  type: 'test'
+  ...
+# Subtest: turning round at the end of a ledge, the landing across the gap is still in view within half a second
+ok 18 - turning round at the end of a ledge, the landing across the gap is still in view within half a second
+  ---
+  duration_ms: 376.261692
+  type: 'test'
+  ...
+# Subtest: a tower's left wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+ok 19 - a tower's left wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+  ---
+  duration_ms: 1908.085229
+  type: 'test'
+  ...
+# Subtest: a tower's right wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+ok 20 - a tower's right wall: his whole body and the wall's trunk stay inside the view, upright and sideways
+  ---
+  duration_ms: 577.176057
+  type: 'test'
+  ...
+# Subtest: no tower wall near: 1-1's camera path on a fixed tape is the same, frame by frame, as before (c8a6ee28d)
+ok 21 - no tower wall near: 1-1's camera path on a fixed tape is the same, frame by frame, as before (c8a6ee28d)
+  ---
+  duration_ms: 1002.637555
+  type: 'test'
+  ...
+#   Normal 390x844: seen 1.03 s before it reached him (view 416 px of world, him at 13% across)
+#   Normal 412x915: seen 1.00 s before it reached him (view 405 px of world, him at 13% across)
+#   Normal 844x390: seen 1.03 s before it reached him (view 1169 px of world, him at 31% across)
+#   Normal 915x412: seen 1.03 s before it reached him (view 1199 px of world, him at 31% across)
+#   Easy 390x844: seen 1.07 s before it reached him (view 416 px of world, him at 13% across)
+#   Easy 412x915: seen 1.03 s before it reached him (view 405 px of world, him at 13% across)
+#   Easy 844x390: seen 1.13 s before it reached him (view 1169 px of world, him at 31% across)
+#   Easy 915x412: seen 1.13 s before it reached him (view 1199 px of world, him at 31% across)
+#   Normal 360x800 (narrow): seen 1.00 s, view 405 px, him at 13% across
+#   Normal 320x782 (narrow): seen 0.90 s, view 368 px, him at 13% across
+#   390x844 Normal: with the lead 1.03 s, plain framing 0.83 s
+# Subtest: chase camera: on a laid stretch a dropping nut is seen 1 s+ before it reaches him at a full run, upright and sideways, Normal and Easy
+ok 22 - chase camera: on a laid stretch a dropping nut is seen 1 s+ before it reaches him at a full run, upright and sideways, Normal and Easy
+  ---
+  duration_ms: 1503.802155
+  type: 'test'
+  ...
+# Subtest: chase camera, PLANTED: with the span taken away (the plain framing) the same nut is seen later on an upright phone
+ok 23 - chase camera, PLANTED: with the span taken away (the plain framing) the same nut is seen later on an upright phone
+  ---
+  duration_ms: 97.993335
+  type: 'test'
+  ...
+# Subtest: chase camera: the span is the stage data (its stretches and hazards), and his place across never nearer the edge behind than backMin
+ok 24 - chase camera: the span is the stage data (its stretches and hazards), and his place across never nearer the edge behind than backMin
+  ---
+  duration_ms: 0.241688
+  type: 'test'
+  ...
+# Subtest: chase camera: a chase laid anew on the same stage is framed by its own span (never a stale one)
+ok 25 - chase camera: a chase laid anew on the same stage is framed by its own span (never a stale one)
+  ---
+  duration_ms: 83.883256
+  type: 'test'
+  ...
+# Subtest: the tip: the stretch's last section is drawn as the tip; as he leaves it on the liana the whole stretch falls at once, in slow motion
+ok 26 - the tip: the stretch's last section is drawn as the tip; as he leaves it on the liana the whole stretch falls at once, in slow motion
+  ---
+  duration_ms: 506.914394
+  type: 'test'
+  ...
+# Subtest: the tip, PLANTED: with no tip on the stretch, the same run leaves the branch ahead of the front standing, and no slow motion
+ok 27 - the tip, PLANTED: with no tip on the stretch, the same run leaves the branch ahead of the front standing, and no slow motion
+  ---
+  duration_ms: 224.037751
+  type: 'test'
+  ...
+# Subtest: the tip holds while he stands on it; a respawn before it makes the whole branch end again
+ok 28 - the tip holds while he stands on it; a respawn before it makes the whole branch end again
+  ---
+  duration_ms: 364.620956
+  type: 'test'
+  ...
+# Subtest: the lay refuses a tip on a stretch that is not the last
+ok 29 - the lay refuses a tip on a stretch that is not the last
+  ---
+  duration_ms: 4.876584
+  type: 'test'
+  ...
+# Subtest: the tip on the real camera, upright 412x915: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 30 - the tip on the real camera, upright 412x915: as the branch end falls the whole tip and 200+ px of branch are on the screen
+  ---
+  duration_ms: 187.251518
+  type: 'test'
+  ...
+# Subtest: the tip on the real camera, sideways 915x412: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 31 - the tip on the real camera, sideways 915x412: as the branch end falls the whole tip and 200+ px of branch are on the screen
+  ---
+  duration_ms: 117.486983
+  type: 'test'
+  ...
+# Subtest: the tip on the real camera, narrow upright 360x800: as the branch end falls the whole tip and 200+ px of branch are on the screen
+ok 32 - the tip on the real camera, narrow upright 360x800: as the branch end falls the whole tip and 200+ px of branch are on the screen
+  ---
+  duration_ms: 120.848801
+  type: 'test'
+  ...
+# Subtest: the tip on the real camera, PLANTED: without the lean (TIP_VIEW off) the upright view loses the tip as it falls
+ok 33 - the tip on the real camera, PLANTED: without the lean (TIP_VIEW off) the upright view loses the tip as it falls
+  ---
+  duration_ms: 92.166851
+  type: 'test'
+  ...
+# Subtest: 3-1 layout 0: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+ok 34 - 3-1 layout 0: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+  ---
+  duration_ms: 2268.070636
+  type: 'test'
+  ...
+# Subtest: 3-1 layout 3: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+ok 35 - 3-1 layout 3: standing at the first trunk-down's top, the lesson asked is the climb down, never the grab
+  ---
+  duration_ms: 2979.080923
+  type: 'test'
+  ...
+# Subtest: the testers' stages are all of World 1 (Matt 11-20 2:39 PM ET: the picker), and each builds and plays on both settings
+ok 36 - the testers' stages are all of World 1 (Matt 11-20 2:39 PM ET: the picker), and each builds and plays on both settings
+  ---
+  duration_ms: 11541.983586
+  type: 'test'
+  ...
+# Subtest: a new tester on the \#ctest link is coached on the stage picked; off the link the coach stays on 1-1 alone
+ok 37 - a new tester on the \#ctest link is coached on the stage picked; off the link the coach stays on 1-1 alone
+  ---
+  duration_ms: 0.383837
+  type: 'test'
+  ...
+# Subtest: on the real engine, starting a picked \#ctest stage on a new phone makes the coach (and only with \#ctest)
+ok 38 - on the real engine, starting a picked \#ctest stage on a new phone makes the coach (and only with \#ctest)
+  ---
+  duration_ms: 489.786075
+  type: 'test'
+  ...
+# Subtest: C-07: starting 1-1 does not mark the coach and the gap lesson as taught before anything was said
+ok 39 - C-07: starting 1-1 does not mark the coach and the gap lesson as taught before anything was said
+  ---
+  duration_ms: 607.356933
+  type: 'test'
+  ...
+# Subtest: C-07: the coach is taught, and the gap lesson with it, once its jump line has been up its minimum time (not before, not by the run line)
+ok 40 - C-07: the coach is taught, and the gap lesson with it, once its jump line has been up its minimum time (not before, not by the run line)
+  ---
+  duration_ms: 6.846889
+  type: 'test'
+  ...
+# Subtest: the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+ok 41 - the exit: with no guide hooked (the tools, the bots) the clear card is called the step he reaches the door, as before
+  ---
+  duration_ms: 44.040598
+  type: 'test'
+  ...
+# Subtest: the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+ok 42 - the exit: the clear card waits while the level's line is still to be read, then comes at once; the wait is not in the stage's time
+  ---
+  duration_ms: 20.841212
+  type: 'test'
+  ...
+# Subtest: the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+ok 43 - the exit: the wait is bounded (EXIT_LINES_MAX_S), and a new tap ends it sooner
+  ---
+  duration_ms: 53.790328
+  type: 'test'
+  ...
+# Subtest: the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+ok 44 - the hidden find's fern tip carries the fern's place (GuideOpts.pastX = the find's x)
+  ---
+  duration_ms: 6.313837
+  type: 'test'
+  ...
+# Subtest: the data makes it a teach line that may wait a minute for a clear moment; without it, a plain line, old news in 9 s
+ok 45 - the data makes it a teach line that may wait a minute for a clear moment; without it, a plain line, old news in 9 s
+  ---
+  duration_ms: 4.674385
+  type: 'test'
+  ...
+# Subtest: a teach line stays its full reading time: the stock lesson that comes 2 s later waits behind it, never cuts it
+ok 46 - a teach line stays its full reading time: the stock lesson that comes 2 s later waits behind it, never cuts it
+  ---
+  duration_ms: 6.074338
+  type: 'test'
+  ...
+# Subtest: a teach line comes in at the lesson's 1.5 s minimum, not after Tips' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after it
+ok 47 - a teach line comes in at the lesson's 1.5 s minimum, not after Tips' 30 s gap: it belongs to the beat just ahead; the lesson comes back once after it
+  ---
+  duration_ms: 3.301597
+  type: 'test'
+  ...
+# Subtest: a stage teach line comes in over a stock information line (the flag's card) once that has had its minimum time
+ok 48 - a stage teach line comes in over a stock information line (the flag's card) once that has had its minimum time
+  ---
+  duration_ms: 3.561947
+  type: 'test'
+  ...
+# Subtest: a teach line waits through a long line already up, where a plain line would be dropped as old news
+ok 49 - a teach line waits through a long line already up, where a plain line would be dropped as old news
+  ---
+  duration_ms: 3.102873
+  type: 'test'
+  ...
+# Subtest: the stock foe lesson leaves an animal under a set drop trap to the stage's own teach line, and comes at a bare one
+ok 50 - the stock foe lesson leaves an animal under a set drop trap to the stage's own teach line, and comes at a bare one
+  ---
+  duration_ms: 0.726837
+  type: 'test'
+  ...
+# Subtest: a stage teach line passes Dot's setting on Tips (Normal's default) and Help; Quiet stays quiet (D12, 11-12)
+ok 51 - a stage teach line passes Dot's setting on Tips (Normal's default) and Help; Quiet stays quiet (D12, 11-12)
+  ---
+  duration_ms: 1.391644
+  type: 'test'
+  ...
+# Subtest: no fight lesson is about an animal laid under a want (Enemy.kitWant), calmed or not; the same animal bare still gets its lesson (ENG-CAM39 job 5)
+ok 52 - no fight lesson is about an animal laid under a want (Enemy.kitWant), calmed or not; the same animal bare still gets its lesson (ENG-CAM39 job 5)
+  ---
+  duration_ms: 0.228952
+  type: 'test'
+  ...
+# Subtest: job 8: a lesson about a thing with a place carries its x (the flag); queued behind a story line, he walks 1,000 px past the flag: never said; still near it: said
+ok 53 - job 8: a lesson about a thing with a place carries its x (the flag); queued behind a story line, he walks 1,000 px past the flag: never said; still near it: said
+  ---
+  duration_ms: 13.780423
+  type: 'test'
+  ...
+# Subtest: job 8, 'taught' means SHOWN: the rope lesson picked at a hook while a card is up, dropped unseen as he walks 500 px on, is handed back; the next rope teaches it
+ok 54 - job 8, 'taught' means SHOWN: the rope lesson picked at a hook while a card is up, dropped unseen as he walks 500 px on, is handed back; the next rope teaches it
+  ---
+  duration_ms: 1120.138998
+  type: 'test'
+  ...
+# Subtest: job 8: a lesson SHOWN is never handed back, even if it is cut and then dropped as he walks on: it was taught
+ok 55 - job 8: a lesson SHOWN is never handed back, even if it is cut and then dropped as he walks on: it was taught
+  ---
+  duration_ms: 1.070921
+  type: 'test'
+  ...
+# Subtest: job 9b, in this order: hanging on the root, the rope lesson is not picked and one waiting is stale (dropped unseen); the rope he hung on is not taught at; the next rope is
+ok 56 - job 9b, in this order: hanging on the root, the rope lesson is not picked and one waiting is stale (dropped unseen); the rope he hung on is not taught at; the next rope is
+  ---
+  duration_ms: 0.61544
+  type: 'test'
+  ...
+# Subtest: job 9b: a rope lesson card that comes up as he grabs the rope ends at once and, up under its minimum time, is handed back unseen
+ok 57 - job 9b: a rope lesson card that comes up as he grabs the rope ends at once and, up under its minimum time, is handed back unseen
+  ---
+  duration_ms: 0.340456
+  type: 'test'
+  ...
+# Subtest: the engine plays the court's drum on its tempo row: every step on game time, the hold as a life is lost, game time standing through the down
+ok 58 - the engine plays the court's drum on its tempo row: every step on game time, the hold as a life is lost, game time standing through the down
+  ---
+  duration_ms: 707.394619
+  type: 'test'
+  ...
+# Subtest: a stage with no tempo never touches the drum: no drumTick, no drumHold (1-1)
+ok 59 - a stage with no tempo never touches the drum: no drumTick, no drumHold (1-1)
+  ---
+  duration_ms: 312.502212
+  type: 'test'
+  ...
+# Subtest: THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not before, stops when her light leaves it; the wrong fern's dew flashes as her light comes; both settings, both ways up
+ok 60 - THE JOIN: the right fern glints from the frame her light brings it to FERN.litAt and not before, stops when her light leaves it; the wrong fern's dew flashes as her light comes; both settings, both ways up
+  ---
+  duration_ms: 171.656738
+  type: 'test'
+  ...
+# Subtest: planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her light never glints
+ok 61 - planted: a threshold of 2 (no light is ever enough) and the join fails: the fern in her light never glints
+  ---
+  duration_ms: 24.22145
+  type: 'test'
+  ...
+# Subtest: ENG-36G the mushroom trail reads lit in the dark by its own light (the veil as drawn, no lamp, not his glow); laid without it, the same places are dark
+ok 62 - ENG-36G the mushroom trail reads lit in the dark by its own light (the veil as drawn, no lamp, not his glow); laid without it, the same places are dark
+  ---
+  duration_ms: 24.409793
+  type: 'test'
+  ...
+# Subtest: a find's words are never drawn on Dot carrying the light (her glowworm's glow included), upright and sideways
+ok 63 - a find's words are never drawn on Dot carrying the light (her glowworm's glow included), upright and sideways
+  ---
+  duration_ms: 84.572286
+  type: 'test'
+  ...
+# Subtest: 3-77 normal 390x844: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+ok 64 - 3-77 normal 390x844: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+  ---
+  duration_ms: 105.927939
+  type: 'test'
+  ...
+# Subtest: 3-77 normal 844x390: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+ok 65 - 3-77 normal 844x390: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+  ---
+  duration_ms: 45.948174
+  type: 'test'
+  ...
+# Subtest: 3-77 normal 780x360: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+ok 66 - 3-77 normal 780x360: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+  ---
+  duration_ms: 28.399759
+  type: 'test'
+  ...
+# Subtest: 3-77 easy 390x844: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+ok 67 - 3-77 easy 390x844: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+  ---
+  duration_ms: 44.758289
+  type: 'test'
+  ...
+# Subtest: 3-77 easy 844x390: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+ok 68 - 3-77 easy 844x390: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+  ---
+  duration_ms: 52.528601
+  type: 'test'
+  ...
+# Subtest: 3-77 easy 780x360: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+ok 69 - 3-77 easy 780x360: as the bats bring the root, it and its bats are under the HUD band and he is whole in view
+  ---
+  duration_ms: 34.281587
+  type: 'test'
+  ...
+# Subtest: friendsFocus: a coming piece is framed; a landed one until he reaches its hold or FRIENDS.hold s pass; never one landed by a respawn, nor far across
+ok 70 - friendsFocus: a coming piece is framed; a landed one until he reaches its hold or FRIENDS.hold s pass; never one landed by a respawn, nor far across
+  ---
+  duration_ms: 0.959763
+  type: 'test'
+  ...
+# Subtest: control: with no press during the beat, he comes back at the flag with both jumps and throws nothing
+ok 71 - control: with no press during the beat, he comes back at the flag with both jumps and throws nothing
+  ---
+  duration_ms: 470.062505
+  type: 'test'
+  ...
+# Subtest: a flick up made while he is going down (the 0.75 s life-lost beat) must not jump him at the flag
+ok 72 - a flick up made while he is going down (the 0.75 s life-lost beat) must not jump him at the flag
+  ---
+  duration_ms: 165.152935
+  type: 'test'
+  ...
+# Subtest: a tap (punch) made during the beat must not swing at the flag
+ok 73 - a tap (punch) made during the beat must not swing at the flag
+  ---
+  duration_ms: 120.188343
+  type: 'test'
+  ...
+# Subtest: goal.done: said at the goal when the goal is all the stage hides, never when it hides more
+ok 74 - goal.done: said at the goal when the goal is all the stage hides, never when it hides more
+  ---
+  duration_ms: 0.659635
+  type: 'test'
+  ...
+# Subtest: the engine says what a stage hides for its goal: its right search ferns, else nothing (the goal's count is all)
+ok 75 - the engine says what a stage hides for its goal: its right search ferns, else nothing (the goal's count is all)
+  ---
+  duration_ms: 0.220554
+  type: 'test'
+  ...
+# Subtest: C-10b: the help card's chunk fails to load: play goes on, logged as a failed offer, never as an answer he did not give
+ok 76 - C-10b: the help card's chunk fails to load: play goes on, logged as a failed offer, never as an answer he did not give
+  ---
+  duration_ms: 381.3478
+  type: 'test'
+  ...
+# Subtest: C-10: engine.stop() takes the help card down (a quit, or onFatal, under it)
+ok 77 - C-10: engine.stop() takes the help card down (a quit, or onFatal, under it)
+  ---
+  duration_ms: 222.093323
+  type: 'test'
+  ...
+# Subtest: C-10: stop() while the card is still loading: it never goes up afterwards
+ok 78 - C-10: stop() while the card is still loading: it never goes up afterwards
+  ---
+  duration_ms: 160.70562
+  type: 'test'
+  ...
+# Subtest: C-11: the pause menu's Resume resumes the stage with no lesson state to hold it
+ok 79 - C-11: the pause menu's Resume resumes the stage with no lesson state to hold it
+  ---
+  duration_ms: 1.063208
+  type: 'test'
+  ...
+# Subtest: C-11: no lesson card: not mounted, not on disk, and the engine has no card to wait for
+ok 80 - C-11: no lesson card: not mounted, not on disk, and the engine has no card to wait for
+  ---
+  duration_ms: 381.137636
+  type: 'test'
+  ...
+# Subtest: walking off a ledge's end with his hands full is never hoisted back onto its lip (normal)
+ok 81 - walking off a ledge's end with his hands full is never hoisted back onto its lip (normal)
+  ---
+  duration_ms: 82.1197
+  type: 'test'
+  ...
+# Subtest: walking off a ledge's end with his hands full is never hoisted back onto its lip (easy)
+ok 82 - walking off a ledge's end with his hands full is never hoisted back onto its lip (easy)
+  ---
+  duration_ms: 31.119233
+  type: 'test'
+  ...
+# Subtest: one slipping off a ledge's end with his thumb pressed back toward it still takes its lip (normal)
+ok 83 - one slipping off a ledge's end with his thumb pressed back toward it still takes its lip (normal)
+  ---
+  duration_ms: 19.444533
+  type: 'test'
+  ...
+# \# blended 1.27 screens
+# Subtest: 1 hidden: every call the mist draw makes is one the software canvas draws
+ok 84 - 1 hidden: every call the mist draw makes is one the software canvas draws
+  ---
+  duration_ms: 3738.014106
+  type: 'test'
+  ...
+# Subtest: 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+ok 85 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+  ---
+  duration_ms: 1.225858
+  type: 'test'
+  ...
+# Subtest: 1b hidden: every hidden ledge stays unreadable
+ok 86 - 1b hidden: every hidden ledge stays unreadable
+  ---
+  duration_ms: 8.573169
+  type: 'test'
+  ...
+# Subtest: 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+ok 87 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+  ---
+  duration_ms: 0.192778
+  type: 'test'
+  ...
+# Subtest: 1d hidden: no straight mist edge: the band's near end is soft and uneven
+ok 88 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
+  ---
+  duration_ms: 13.126464
+  type: 'test'
+  ...
+# Subtest: 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+ok 89 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+  ---
+  duration_ms: 3.605897
+  type: 'test'
+  ...
+# Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 90 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 156.216013
+  type: 'test'
+  ...
+# Subtest: 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 91 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 80.537486
+  type: 'test'
+  ...
+# Subtest: 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+ok 92 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+  ---
+  duration_ms: 604.990479
+  type: 'test'
+  ...
+# Subtest: (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+ok 93 - (a) the weak point's closing flicker follows the opening the run is played on, not the menu
+  ---
+  duration_ms: 78.561027
+  type: 'test'
+  ...
+# Subtest: (b) the jump buffer is the run's, set by the engine as it builds the stage
+ok 94 - (b) the jump buffer is the run's, set by the engine as it builds the stage
+  ---
+  duration_ms: 578.91825
+  type: 'test'
+  ...
+# Subtest: one-jump steps: a straight flick with the thumb lifted climbs every one or carries him past it onto safe ground, and every one climbs from its face (leaning either way), in Worlds 1 and 2, three rolls
+ok 95 - one-jump steps: a straight flick with the thumb lifted climbs every one or carries him past it onto safe ground, and every one climbs from its face (leaning either way), in Worlds 1 and 2, three rolls
+  ---
+  duration_ms: 33058.763962
+  type: 'test'
+  ...
+# Subtest: dips: every one is left with single flicks (no double or perfect jump needed), in Worlds 1 and 2, three rolls
+ok 96 - dips: every one is left with single flicks (no double or perfect jump needed), in Worlds 1 and 2, three rolls
+  ---
+  duration_ms: 19005.323571
+  type: 'test'
+  ...
+# Subtest: the relative dip check: a dip a single flick climbs out of passes; one only a double climbs out of FAILS (planted)
+ok 97 - the relative dip check: a dip a single flick climbs out of passes; one only a double climbs out of FAILS (planted)
+  ---
+  duration_ms: 309.712542
+  type: 'test'
+  ...
+# Subtest: one-jump steps still count an eagle that sees him at the face: its tell begun there fails the flick; calm, the face climbs (R-165.328, planted)
+ok 98 - one-jump steps still count an eagle that sees him at the face: its tell begun there fails the flick; calm, the face climbs (R-165.328, planted)
+  ---
+  duration_ms: 143.642287
+  type: 'test'
+  ...
+# camera: 84 moments checked, smallest scale 0.500
+# camera: rooms 2-8 \#0 cage0 6, 2-8 \#1 cage1 6, 2-8 \#2 cage2 6, 2-8 \#3 cage3 6, 2-8 \#4 cage4 3, 2-8 \#5 cage5 6, 2-8 \#6 cage6 6, 2-8 \#7 cage7 6, 2-8 \#8 cage8 6, 2-8 \#9 cage9 6, kit \#0 carry 6, kit \#1 lure 9, kit \#2 throw 6, kit \#3 seesaw 3, kit \#4 bell 0, kit \#5 light 0, kit \#6 wind 0, kit \#7 sluice 0, kit \#8 trade 3
+# Subtest: every puzzle room in Worlds 1 and 2 and the kit test room: what he works and what it works are in view together, upright and sideways
+ok 99 - every puzzle room in Worlds 1 and 2 and the kit test room: what he works and what it works are in view together, upright and sideways
+  ---
+  duration_ms: 1943.736673
+  type: 'test'
+  ...
+# Subtest: sideways the room camera is as it was: three quarters at the most; upright it may pull back to the sideways size on that phone
+ok 100 - sideways the room camera is as it was: three quarters at the most; upright it may pull back to the sideways size on that phone
+  ---
+  duration_ms: 0.264855
+  type: 'test'
+  ...
+# Subtest: the room camera centre moves smoothly: no jump as the key box grows past the view
+ok 101 - the room camera centre moves smoothly: no jump as the key box grows past the view
+  ---
+  duration_ms: 0.629398
+  type: 'test'
+  ...
+# Subtest: leaving a room the view eases back out, with no jump in the zoom or the camera
+ok 102 - leaving a room the view eases back out, with no jump in the zoom or the camera
+  ---
+  duration_ms: 94.48911
+  type: 'test'
+  ...
+# Subtest: watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+ok 103 - watcher: a freeFirst stretch's first pass is harmless, its second is not, and a plain stretch is as before
+  ---
+  duration_ms: 1.149633
+  type: 'test'
+  ...
+# Subtest: 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+ok 104 - 2-6: the first thing to use is the climb up to the first wheel's jetty, and a hopping walk comes to rest beside it (every roll, both settings)
+  ---
+  duration_ms: 1301.945001
+  type: 'test'
+  ...
+# Subtest: 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+ok 105 - 2-6: Dot's ride line goes up while a plain walk stands on the bank before the climb to the first wheel (every roll, both settings, both views, taught or not)
+  ---
+  duration_ms: 2088.590864
+  type: 'test'
+  ...
+# Subtest: 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+ok 106 - 2-6: a plain walk to a street's dead end falls no further than TOWER.fall, never onto the floor (every roll, Normal and Easy)
+  ---
+  duration_ms: 1403.781232
+  type: 'test'
+  ...
+# Subtest: the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+ok 107 - the painted plank's slanted ends sit on the collider's ends: no 20-90 px of air at a porch's end, and a hop gap still shows
+  ---
+  duration_ms: 1.452212
+  type: 'test'
+  ...
+# Subtest: 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+ok 108 - 3-3 Easy: every prowler beaten by a tap or a flick counts toward the goal (rolls 1-3)
+  ---
+  duration_ms: 1472.480301
+  type: 'test'
+  ...
+# Subtest: at rest the landing asked for is its near part and the air over it; walking, its lip as before
+ok 109 - at rest the landing asked for is its near part and the air over it; walking, its lip as before
+  ---
+  duration_ms: 1.194617
+  type: 'test'
+  ...
+# Subtest: upright: him and the landing's first REST_LAND.frame px framed together
+ok 110 - upright: him and the landing's first REST_LAND.frame px framed together
+  ---
+  duration_ms: 0.245996
+  type: 'test'
+  ...
+# Subtest: the real engine, upright: a short stop at the door's edge (land, then hop) moves nothing; a long one frames the landing (REST_LAND.dwell)
+ok 111 - the real engine, upright: a short stop at the door's edge (land, then hop) moves nothing; a long one frames the landing (REST_LAND.dwell)
+  ---
+  duration_ms: 439.364392
+  type: 'test'
+  ...
+# Subtest: 4-82 normal 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 112 - 4-82 normal 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 116.439485
+  type: 'test'
+  ...
+# Subtest: 4-82 normal 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 113 - 4-82 normal 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 37.92662
+  type: 'test'
+  ...
+# Subtest: 4-82 easy 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 114 - 4-82 easy 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 53.241489
+  type: 'test'
+  ...
+# Subtest: 4-82 easy 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 115 - 4-82 easy 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 53.228088
+  type: 'test'
+  ...
+# Subtest: job 12b, 4-82 844x390: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+ok 116 - job 12b, 4-82 844x390: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+  ---
+  duration_ms: 14.235163
+  type: 'test'
+  ...
+# Subtest: job 12b, 4-82 390x844: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+ok 117 - job 12b, 4-82 390x844: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+  ---
+  duration_ms: 35.866596
+  type: 'test'
+  ...
+# Subtest: job 12c, 4-82 844x390: under the shelf, her card covers neither the roof nor him, though the law fills the screen
+ok 118 - job 12c, 4-82 844x390: under the shelf, her card covers neither the roof nor him, though the law fills the screen
+  ---
+  duration_ms: 13.738929
+  type: 'test'
+  ...
+# Subtest: job 12c, 4-82 780x360: under the shelf, her card covers neither the roof nor him, though the law fills the screen
+ok 119 - job 12c, 4-82 780x360: under the shelf, her card covers neither the roof nor him, though the law fills the screen
+  ---
+  duration_ms: 14.010122
+  type: 'test'
+  ...
+# Subtest: sideways, held HIGH (the box fits): the snake's tell on the bough is whole in the clear view on >= 90% of its frames (it was 0/6), the view never steps more than CAM_RISE_STEP, he never leaves it
+ok 120 - sideways, held HIGH (the box fits): the snake's tell on the bough is whole in the clear view on >= 90% of its frames (it was 0/6), the view never steps more than CAM_RISE_STEP, he never leaves it
+  ---
+  duration_ms: 506.923483
+  type: 'test'
+  ...
+# Subtest: sideways, held LOW (the box cannot fit): he stays whole at the foot of the clear view and the snake is in it >= SNAKE.seen s before it reaches his hands; no snap
+ok 121 - sideways, held LOW (the box cannot fit): he stays whole at the foot of the clear view and the snake is in it >= SNAKE.seen s before it reaches his hands; no snap
+  ---
+  duration_ms: 230.640706
+  type: 'test'
+  ...
+# Subtest: the verdict and the real engine agree: on the squattest phone a 4 s trip is too quick at a middle hold (the tell cut by the HUD, 118 px of trip seen); a 6 s trip is not
+ok 122 - the verdict and the real engine agree: on the squattest phone a 4 s trip is too quick at a middle hold (the tell cut by the HUD, 118 px of trip seen); a 6 s trip is not
+  ---
+  duration_ms: 154.890145
+  type: 'test'
+  ...
+# Subtest: upright, high and low: the tell is whole in the clear view on >= 90% of its frames (the tall view fits the box)
+ok 123 - upright, high and low: the tell is whole in the clear view on >= 90% of its frames (the tall view fits the box)
+  ---
+  duration_ms: 270.29366
+  type: 'test'
+  ...
+# Subtest: a snake rising from the foot: the focus keeps the foot's tell in view under him, sideways, at a middle hold
+ok 124 - a snake rising from the foot: the focus keeps the foot's tell in view under him, sideways, at a middle hold
+  ---
+  duration_ms: 113.251618
+  type: 'test'
+  ...
+# Subtest: focusY: the box between the HUD band and the foot, moved as little as does it; too tall, him whole on the side the box reaches further
+ok 125 - focusY: the box between the HUD band and the foot, moved as little as does it; too tall, him whole on the side the box reaches further
+  ---
+  duration_ms: 0.185908
+  type: 'test'
+  ...
+# Subtest: gen2's view verdict: a snake too quick to be seen 1 s on the squattest phone sideways is refused; 1-6.md's beat-7 pace passes
+ok 126 - gen2's view verdict: a snake too quick to be seen 1 s on the squattest phone sideways is refused; 1-6.md's beat-7 pace passes
+  ---
+  duration_ms: 4.964008
+  type: 'test'
+  ...
+# Subtest: the level check leaves a FALSE liana out of the route (it drops him the step he takes it): 6-3 with every liana false has no swing edge; and the stage's snake faults name a quick snake, a swinging false liana and a missing beat
+ok 127 - the level check leaves a FALSE liana out of the route (it drops him the step he takes it): 6-3 with every liana false has no swing edge; and the stage's snake faults name a quick snake, a swinging false liana and a missing beat
+  ---
+  duration_ms: 1605.909905
+  type: 'test'
+  ...
+# Subtest: ENG-S4, the level's top on the REAL engine (6-3's geometry: a liana hung 124 px under the top of a level 900 tall): the tell is never in the clear view, on any phone either way, and the verdict refuses it on each; hung where the verdict allows it, the engine shows the tell and the snake
+ok 128 - ENG-S4, the level's top on the REAL engine (6-3's geometry: a liana hung 124 px under the top of a level 900 tall): the tell is never in the clear view, on any phone either way, and the verdict refuses it on each; hung where the verdict allows it, the engine shows the tell and the snake
+  ---
+  duration_ms: 1200.403477
+  type: 'test'
+  ...
+# Subtest: ENG-S4: the verdict judges the view the engine plays: usualZoom is applyZoom's, and settledView's band, height and top clamp match the real engine at rest on a level shorter than the sideways view, a short and a tall one, both ways
+ok 129 - ENG-S4: the verdict judges the view the engine plays: usualZoom is applyZoom's, and settledView's band, height and top clamp match the real engine at rest on a level shorter than the sideways view, a short and a tall one, both ways
+  ---
+  duration_ms: 723.117501
+  type: 'test'
+  ...
+# Subtest: in the real engine every opening stays open for the reach from where he stood, plus 0.8 s to see it and 0.6 s to hit, after a wind-up
+ok 130 - in the real engine every opening stays open for the reach from where he stood, plus 0.8 s to see it and 0.6 s to hit, after a wind-up
+  ---
+  duration_ms: 3419.245007
+  type: 'test'
+  ...
+# diveBomb:slam: 128 times, open at least 2.77 s, needs at most 1.93 s
+# featherVolley: 55 times, open at least 3.10 s, needs at most 2.07 s
+# screech: 70 times, open at least 2.90 s, needs at most 2.40 s
+# talonRake: 19 times, open at least 2.47 s, needs at most 2.00 s
+# wingGust: 37 times, open at least 3.40 s, needs at most 2.37 s
+# skySweep: 83 times, open at least 2.47 s, needs at most 1.80 s
+# snatch:slam: 19 times, open at least 3.20 s, needs at most 2.07 s
+# snatch: 7 times, open at least 2.17 s, needs at most 1.60 s
+# 418 openings, 30 after a move that hit him (screech 4, wingGust 9, snatch:slam 2, featherVolley 2, diveBomb:slam 8, skySweep 3, talonRake 2)
+# 57 hits: diveBomb 15, her body 6, bolt/feather 20, strip/storm 14, talonRake 1, bolt/feather + bolt/feather 1
+# Subtest: in the real engine a player who dodges and hits each opening after 0.8 s wins, upright and sideways, and nothing gets stuck
+ok 131 - in the real engine a player who dodges and hits each opening after 0.8 s wins, upright and sideways, and nothing gets stuck
+  ---
+  duration_ms: 93.549594
+  type: 'test'
+  ...
+# landscape: won in 26 s, hurt 0 times, 3 lives left, her bar 0/32, longest state 2.0 s
+# portrait: won in 26 s, hurt 0 times, 3 lives left, her bar 0/32, longest state 2.0 s
+# Subtest: in the real engine her hoarse head after a screech can be hit from the ground with a hop, from either side, upright and sideways
+ok 132 - in the real engine her hoarse head after a screech can be hit from the ground with a hop, from either side, upright and sideways
+  ---
+  duration_ms: 23.401317
+  type: 'test'
+  ...
+# landscape, from the left: head 106..216 up, hit 0.23 s after setting off
+# landscape, from the right: head 106..216 up, hit 0.23 s after setting off
+# portrait, from the left: head 106..216 up, hit 0.23 s after setting off
+# portrait, from the right: head 106..216 up, hit 0.23 s after setting off
+# Subtest: in the real engine Dot's fight line goes when the next attack begins or a life is lost, upright and sideways
+ok 133 - in the real engine Dot's fight line goes when the next attack begins or a life is lost, upright and sideways
+  ---
+  duration_ms: 151.889026
+  type: 'test'
+  ...
+# Subtest: in the real engine a 0.35 s step off the dive mark once it says GET OFF! clears it, by a rock and on open floor, upright and sideways
+ok 134 - in the real engine a 0.35 s step off the dive mark once it says GET OFF! clears it, by a rock and on open floor, upright and sideways
+  ---
+  duration_ms: 22.235317
+  type: 'test'
+  ...
+# landscape, by the middle rock: stepped 98 px off the mark, clear
+# landscape, open floor, left: stepped 98 px off the mark, clear
+# landscape, open floor, right: stepped 98 px off the mark, clear
+# portrait, by the middle rock: stepped 98 px off the mark, clear
+# portrait, open floor, left: stepped 98 px off the mark, clear
+# portrait, open floor, right: stepped 98 px off the mark, clear
+# Subtest: a line is up for its typing and a moment to read, never under 3 s or over 9 s
+ok 135 - a line is up for its typing and a moment to read, never under 3 s or over 9 s
+  ---
+  duration_ms: 1.228234
+  type: 'test'
+  ...
+# Subtest: the hold: no tap needed; a tap finishes the typing, the next moves on
+ok 136 - the hold: no tap needed; a tap finishes the typing, the next moves on
+  ---
+  duration_ms: 2.950851
+  type: 'test'
+  ...
+# Subtest: due at a spot within reach, once; the card goes on the side away from him
+ok 137 - due at a spot within reach, once; the card goes on the side away from him
+  ---
+  duration_ms: 0.254443
+  type: 'test'
+  ...
+# Subtest: the builder's check refuses a spot in the air, on a crumbling floor, by a foe, under a rock, an unknown or doubled id (planted)
+ok 138 - the builder's check refuses a spot in the air, on a crumbling floor, by a foe, under a rock, an unknown or doubled id (planted)
+  ---
+  duration_ms: 1.096037
+  type: 'test'
+  ...
+# Subtest: the level's own check: a toy with a panel laid in the air does not lay (planted)
+ok 139 - the level's own check: a toy with a panel laid in the air does not lay (planted)
+  ---
+  duration_ms: 6.522602
+  type: 'test'
+  ...
+# Subtest: normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+ok 140 - normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+  ---
+  duration_ms: 48.552665
+  type: 'test'
+  ...
+# Subtest: easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+ok 141 - easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+  ---
+  duration_ms: 31.350901
+  type: 'test'
+  ...
+# Subtest: normal: a panel never opens over the stage's intro card: the hold waits for it to finish
+ok 142 - normal: a panel never opens over the stage's intro card: the hold waits for it to finish
+  ---
+  duration_ms: 4.705656
+  type: 'test'
+  ...
+# Subtest: easy: a panel never opens over the stage's intro card: the hold waits for it to finish
+ok 143 - easy: a panel never opens over the stage's intro card: the hold waits for it to finish
+  ---
+  duration_ms: 4.399503
+  type: 'test'
+  ...
+# Subtest: World 1-4 stage starts (upright): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+ok 144 - World 1-4 stage starts (upright): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+  ---
+  duration_ms: 29253.405275
+  type: 'test'
+  ...
+# Subtest: World 1-4 stage starts (sideways): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+ok 145 - World 1-4 stage starts (sideways): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+  ---
+  duration_ms: 17524.201108
+  type: 'test'
+  ...
+# Subtest: THE FAR CAP is the camera's own: every press that sees the perch under SWING_SEEN has it whole in view beside him at the full ease
+ok 146 - THE FAR CAP is the camera's own: every press that sees the perch under SWING_SEEN has it whole in view beside him at the full ease
+  ---
+  duration_ms: 12.99738
+  type: 'test'
+  ...
+# Subtest: gen2 lays a dialled liana's perch only where its landing presses see it whole: 1-6.md's old FAR (540 px, a 240 px bough) is gone
+ok 147 - gen2 lays a dialled liana's perch only where its landing presses see it whole: 1-6.md's old FAR (540 px, a 240 px bough) is gone
+  ---
+  duration_ms: 19.387442
+  type: 'test'
+  ...
+# Subtest: a swing's landing is the WHOLE perch, end to end (at most SWING_CAM.perch of a long one); off a ledge it is still the lip
+ok 148 - a swing's landing is the WHOLE perch, end to end (at most SWING_CAM.perch of a long one); off a ledge it is still the lip
+  ---
+  duration_ms: 0.449768
+  type: 'test'
+  ...
+# Subtest: SWING_CAM.body holds ALL of his drawn swing pose: measured from the poses' own frames through every swing (heroVine drawVineHang)
+ok 149 - SWING_CAM.body holds ALL of his drawn swing pose: measured from the poses' own frames through every swing (heroVine drawVineHang)
+  ---
+  duration_ms: 1.985048
+  type: 'test'
+  ...
+# Subtest: the swing ease: upright only, out to at most SWING_CAM.out in ~0.67 s, back in ~1 s; settles exactly
+ok 150 - the swing ease: upright only, out to at most SWING_CAM.out in ~0.67 s, back in ~1 s; settles exactly
+  ---
+  duration_ms: 0.329426
+  type: 'test'
+  ...
+# Subtest: the real engine, upright: swinging toward a FAR perch, the view eases out past the level's height (sky over it), shows the WHOLE perch at every frame gen2 counts as seeing it, and eases back in once he is down
+ok 151 - the real engine, upright: swinging toward a FAR perch, the view eases out past the level's height (sky over it), shows the WHOLE perch at every frame gen2 counts as seeing it, and eases back in once he is down
+  ---
+  duration_ms: 879.863229
+  type: 'test'
+  ...
+# Subtest: the real engine, sideways: a swing never widens the view
+ok 152 - the real engine, sideways: a swing never widens the view
+  ---
+  duration_ms: 50.007129
+  type: 'test'
+  ...
+# Subtest: the court's lianas keep the bar after a flag resume, on the toy's real row; RED with the liana clock shifted 0.3 s
+ok 153 - the court's lianas keep the bar after a flag resume, on the toy's real row; RED with the liana clock shifted 0.3 s
+  ---
+  duration_ms: 1016.091713
+  type: 'test'
+  ...
+# Subtest: 3-81 normal 390x844: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 154 - 3-81 normal 390x844: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 86.682357
+  type: 'test'
+  ...
+# Subtest: 3-81 normal 844x390: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 155 - 3-81 normal 844x390: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 33.960307
+  type: 'test'
+  ...
+# Subtest: 3-81 normal 780x360: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 156 - 3-81 normal 780x360: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 17.999313
+  type: 'test'
+  ...
+# Subtest: 3-81 easy 390x844: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 157 - 3-81 easy 390x844: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 17.928977
+  type: 'test'
+  ...
+# Subtest: 3-81 easy 844x390: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 158 - 3-81 easy 844x390: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 26.606409
+  type: 'test'
+  ...
+# Subtest: 3-81 easy 780x360: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 159 - 3-81 easy 780x360: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 20.233929
+  type: 'test'
+  ...
+# Subtest: 3-80 normal 390x844: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 160 - 3-80 normal 390x844: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 30.074507
+  type: 'test'
+  ...
+# Subtest: 3-80 normal 844x390: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 161 - 3-80 normal 844x390: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 32.130273
+  type: 'test'
+  ...
+# Subtest: 3-80 normal 780x360: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 162 - 3-80 normal 780x360: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 48.025238
+  type: 'test'
+  ...
+# Subtest: 3-80 easy 390x844: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 163 - 3-80 easy 390x844: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 20.756255
+  type: 'test'
+  ...
+# Subtest: 3-80 easy 844x390: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 164 - 3-80 easy 844x390: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 19.061377
+  type: 'test'
+  ...
+# Subtest: 3-80 easy 780x360: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+ok 165 - 3-80 easy 780x360: standing near the wanting animal, its drawn top is under the HUD band and he is whole in view
+  ---
+  duration_ms: 17.641054
+  type: 'test'
+  ...
+# Subtest: job 7b, 3-81 390x844: while the calmed bat's own calmed line is up, he dropped off the hook and walking on, the bat stays in view across whenever it fits with him; he whole
+ok 166 - job 7b, 3-81 390x844: while the calmed bat's own calmed line is up, he dropped off the hook and walking on, the bat stays in view across whenever it fits with him; he whole
+  ---
+  duration_ms: 24.841051
+  type: 'test'
+  ...
+# Subtest: job 7b, 3-81 844x390: while the calmed bat's own calmed line is up, he dropped off the hook and walking on, the bat stays in view across whenever it fits with him; he whole
+ok 167 - job 7b, 3-81 844x390: while the calmed bat's own calmed line is up, he dropped off the hook and walking on, the bat stays in view across whenever it fits with him; he whole
+  ---
+  duration_ms: 9.672614
+  type: 'test'
+  ...
+# Subtest: job 10, 3-81 390x844: the engine says whether a want is in the camera's view (wantInView): the calmed bat in view by it, out once he has walked far on
+ok 168 - job 10, 3-81 390x844: the engine says whether a want is in the camera's view (wantInView): the calmed bat in view by it, out once he has walked far on
+  ---
+  duration_ms: 6.643728
+  type: 'test'
+  ...
+# Subtest: job 10, 3-81 844x390: the engine says whether a want is in the camera's view (wantInView): the calmed bat in view by it, out once he has walked far on
+ok 169 - job 10, 3-81 844x390: the engine says whether a want is in the camera's view (wantInView): the calmed bat in view by it, out once he has walked far on
+  ---
+  duration_ms: 8.364986
+  type: 'test'
+  ...
+# Subtest: PLANTED: the old bare press (state.jumpPressed set by hand) is LOST on the real input: no lift, no grab, the clip stops
+ok 170 - PLANTED: the old bare press (state.jumpPressed set by hand) is LOST on the real input: no lift, no grab, the clip stops
+  ---
+  duration_ms: 639.639061
+  type: 'test'
+  ...
+# Subtest: the touch pad press lifts him on the next frame (vy < 0, a jump spent), and the clip reads it as a real press
+ok 171 - the touch pad press lifts him on the next frame (vy < 0, a jump spent), and the clip reads it as a real press
+  ---
+  duration_ms: 333.621433
+  type: 'test'
+  ...
+# \# home: 7 race-leg falls judged; 29 frames of ease on the grid; 6 re-placements of the boat on a respawn and 0 on a Game Over continue, every one inside the iris's shut frame
+# \# post: 5 race-leg falls judged; 29 frames of ease on the grid; 5 re-placements of the boat on a respawn and 0 on a Game Over continue, every one inside the iris's shut frame
+# Subtest: 2-7 home: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+ok 172 - 2-7 home: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+  ---
+  duration_ms: 44689.329644
+  type: 'test'
+  ...
+# Subtest: 2-7 post: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+ok 173 - 2-7 post: back at a race-leg fall's x, his margin is never better than at the fall (a fall never pays, end to end)
+  ---
+  duration_ms: 27731.971756
+  type: 'test'
+  ...
+1..173
+# tests 173
+# suites 0
+# pass 173
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 133926.543935
+EXIT 0

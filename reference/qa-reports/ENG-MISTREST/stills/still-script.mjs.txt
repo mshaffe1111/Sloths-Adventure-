@@ -1,0 +1,46 @@
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+const root = process.argv[2], out = process.argv[3];
+const { chromium } = createRequire(root + '/package.json')('playwright');
+const port = 5231;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+let up = false; vite.stdout.on('data', (d) => { if (String(d).includes('Local')) up = true; });
+for (let t = Date.now(); !up && Date.now() - t < 120000; ) await sleep(500);
+const browser = await chromium.launch();
+const res = [];
+try {
+  for (const [w, h] of [[390, 844], [844, 390]]) {
+    const ctx = await browser.newContext({ viewport: { width: w, height: h }, deviceScaleFactor: 2, hasTouch: true, isMobile: true });
+    const page = await ctx.newPage();
+    await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 300000 });
+    for (let t = Date.now(); Date.now() - t < 300000; ) { if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break; await sleep(1000); }
+    let ok = false;
+    for (let k = 0; k < 20 && !ok; k++) {
+      await page.evaluate(() => window.__play('4-3', 1)).catch(() => {});
+      await sleep(3000);
+      ok = await page.evaluate(() => { const e = window.__engine?.(); return !!(e && e.currentStage?.config?.id === '4-3' && e.currentStage.proto?.w4?.patience?.length); }).catch(() => false);
+    }
+    if (!ok) throw new Error('4-3 did not play');
+    await page.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 30000 }).catch(() => {});
+    // (on the first mist spot, standing: his middle on it, his feet on its ground; the game's own clock from here)
+    const spot = await page.evaluate(() => {
+      const e = window.__engine(), sp = e.currentStage.proto.w4.patience.filter((s) => s.kind === 'mist').sort((a, b) => a.x0 - b.x0)[0];
+      Object.assign(e.player, { x: (sp.x0 + sp.x1) / 2, y: sp.y, vx: 0, vy: 0, grounded: true, hanging: false, climbing: false });
+      window.__t0 = e.gameTime;
+      return { x0: sp.x0, x1: sp.x1, y: sp.y, hides: sp.hides };
+    });
+    for (let t = Date.now(); Date.now() - t < 60000; ) { const dt = await page.evaluate(() => window.__engine().gameTime - window.__t0); if (dt >= 14) break; await sleep(250); }
+    const geo = await page.evaluate((hides) => {
+      const e = window.__engine(), ps = e.platforms.filter((p) => hides.includes(p.id)).sort((a, b) => a.x - b.x);
+      return { t: e.gameTime - window.__t0, camX: e.camera.x, vw: e.camera.viewportWidth, px: e.player.x, py: e.player.y, still: Math.abs(e.player.vx) < 1 && e.player.grounded, first: ps[0] ? { x0: ps[0].x, x1: ps[0].x + ps[0].width, y: ps[0].y } : null };
+    }, spot.hides);
+    const file = `${out}/run2-4-3-first-mist-stand-14s-${w}x${h}.png`;
+    await page.screenshot({ path: file });
+    const inView = (a, b) => a >= geo.camX && b <= geo.camX + geo.vw;
+    res.push({ shape: `${w}x${h}`, ...geo, spot, him: inView(geo.px - 20, geo.px + 20), nextLedgeShown: geo.first ? Math.max(0, Math.min(geo.first.x1, geo.camX + geo.vw) - Math.max(geo.first.x0, geo.camX)) / (geo.first.x1 - geo.first.x0) : null, file });
+    await ctx.close();
+  }
+} finally { console.log(JSON.stringify(res)); vite.kill("SIGKILL"); process.exit(0); }
+

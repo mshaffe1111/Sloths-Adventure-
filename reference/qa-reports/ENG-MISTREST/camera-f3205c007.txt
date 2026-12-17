@@ -1,0 +1,169 @@
+# camera test files on head f3205c007452bd7de9dac8c2c38771492e154973
+TAP version 13
+# Subtest: a hop does not move the camera: in the air it holds the ground height
+ok 1 - a hop does not move the camera: in the air it holds the ground height
+  ---
+  duration_ms: 0.947145
+  type: 'test'
+  ...
+# Subtest: landing on a higher ledge moves the camera up to it; a fall is followed down
+ok 2 - landing on a higher ledge moves the camera up to it; a fall is followed down
+  ---
+  duration_ms: 0.116822
+  type: 'test'
+  ...
+# Subtest: a high bounce is followed once he is well above the ground
+ok 3 - a high bounce is followed once he is well above the ground
+  ---
+  duration_ms: 0.075512
+  type: 'test'
+  ...
+# Subtest: on a swinging vine the camera keeps level with the bottom of the arc, whatever the swing is doing
+ok 4 - on a swinging vine the camera keeps level with the bottom of the arc, whatever the swing is doing
+  ---
+  duration_ms: 0.14729
+  type: 'test'
+  ...
+# Subtest: climbing and hanging follow him; a respawn far away moves the anchor at once
+ok 5 - climbing and hanging follow him; a respawn far away moves the anchor at once
+  ---
+  duration_ms: 0.089265
+  type: 'test'
+  ...
+# Subtest: turning round eases the look-ahead across instead of jumping it
+ok 6 - turning round eases the look-ahead across instead of jumping it
+  ---
+  duration_ms: 0.200823
+  type: 'test'
+  ...
+# Subtest: at the end of a ledge, the view shows the far side of the gap, upright and sideways (testers, 4-4 and 4-7)
+ok 7 - at the end of a ledge, the view shows the far side of the gap, upright and sideways (testers, 4-4 and 4-7)
+  ---
+  duration_ms: 0.604884
+  type: 'test'
+  ...
+# Subtest: the next vine past the end of a ledge is shown whole upright, not cut off at the edge (4-4)
+ok 8 - the next vine past the end of a ledge is shown whole upright, not cut off at the edge (4-4)
+  ---
+  duration_ms: 0.119065
+  type: 'test'
+  ...
+# Subtest: swinging on a vine, the view shows where letting go throws him: the next vine or ledge the way he faces (1-8)
+ok 9 - swinging on a vine, the view shows where letting go throws him: the next vine or ledge the way he faces (1-8)
+  ---
+  duration_ms: 0.483869
+  type: 'test'
+  ...
+# Subtest: no look across where there is no gap, or he is still far from the end
+ok 10 - no look across where there is no gap, or he is still far from the end
+  ---
+  duration_ms: 0.296798
+  type: 'test'
+  ...
+# Subtest: Pokey's head stays under the HUD band, in every stage and both ways up; the look across or down gives way first
+ok 11 - Pokey's head stays under the HUD band, in every stage and both ways up; the look across or down gives way first
+  ---
+  duration_ms: 0.264086
+  type: 'test'
+  ...
+# Subtest: the camera snaps to whole device pixels
+ok 12 - the camera snaps to whole device pixels
+  ---
+  duration_ms: 0.068128
+  type: 'test'
+  ...
+# Subtest: the climb camera: on a stage that leads up his feet sit low, so the storey over him shows under the HUD, both ways round
+ok 13 - the climb camera: on a stage that leads up his feet sit low, so the storey over him shows under the HUD, both ways round
+  ---
+  duration_ms: 0.226089
+  type: 'test'
+  ...
+# Subtest: the climb camera: on a stage that leads down his feet sit high, so the landing under him shows; a run keeps its framing
+ok 14 - the climb camera: on a stage that leads down his feet sit high, so the landing under him shows; a run keeps its framing
+  ---
+  duration_ms: 0.160685
+  type: 'test'
+  ...
+# Subtest: turning round on a stepping stone between two gaps eases the view across: no jump, upright or sideways
+ok 15 - turning round on a stepping stone between two gaps eases the view across: no jump, upright or sideways
+  ---
+  duration_ms: 570.43447
+  type: 'test'
+  ...
+# Subtest: pumping a swing (each swing back turns him round): the view holds steady, no jump
+ok 16 - pumping a swing (each swing back turns him round): the view holds steady, no jump
+  ---
+  duration_ms: 277.067224
+  type: 'test'
+  ...
+# Subtest: turning round at the end of a ledge, the landing across the gap is still in view within half a second
+ok 17 - turning round at the end of a ledge, the landing across the gap is still in view within half a second
+  ---
+  duration_ms: 187.434592
+  type: 'test'
+  ...
+# \# blended 1.27 screens
+# Subtest: 1 hidden: every call the mist draw makes is one the software canvas draws
+ok 18 - 1 hidden: every call the mist draw makes is one the software canvas draws
+  ---
+  duration_ms: 2977.474672
+  type: 'test'
+  ...
+# Subtest: 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+ok 19 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+  ---
+  duration_ms: 2.179677
+  type: 'test'
+  ...
+# Subtest: 1b hidden: every hidden ledge stays unreadable
+ok 20 - 1b hidden: every hidden ledge stays unreadable
+  ---
+  duration_ms: 9.000669
+  type: 'test'
+  ...
+# Subtest: 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+ok 21 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+  ---
+  duration_ms: 0.224653
+  type: 'test'
+  ...
+# Subtest: 1d hidden: no straight mist edge: the band's near end is soft and uneven
+ok 22 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
+  ---
+  duration_ms: 15.273633
+  type: 'test'
+  ...
+# Subtest: 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+ok 23 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+  ---
+  duration_ms: 3.365176
+  type: 'test'
+  ...
+# Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 24 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 128.353363
+  type: 'test'
+  ...
+# Subtest: 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 25 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 76.036396
+  type: 'test'
+  ...
+# Subtest: 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+ok 26 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+  ---
+  duration_ms: 523.131651
+  type: 'test'
+  ...
+1..26
+# tests 26
+# suites 0
+# pass 26
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9681.671578
+EXIT 0

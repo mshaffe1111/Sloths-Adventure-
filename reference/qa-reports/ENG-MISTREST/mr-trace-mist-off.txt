@@ -1,0 +1,45 @@
+# 6ce526f55, test 2's scenario 390x844, mist look OFF (the kit's look returns null), each second
+# USUAL 390 469.10941444333713 px 1446.3222222222223
+# TR 390 0.0 x 1325 vw 467.8 px 1452 vx 172 fw 1.063 mistU 0.00 lf false cf false
+# TR 390 0.0 x 1330 vw 466.5 px 1454 vx 58 fw 1.060 mistU 0.00 lf false cf false
+# TR 390 0.1 x 1331 vw 465.2 px 1454 vx 0 fw 1.057 mistU 0.00 lf false cf false
+# TR 390 0.1 x 1331 vw 464.0 px 1454 vx 0 fw 1.055 mistU 0.00 lf false cf false
+# TR 390 0.1 x 1331 vw 462.9 px 1454 vx 0 fw 1.052 mistU 0.00 lf false cf false
+# TR 390 0.2 x 1330 vw 461.9 px 1454 vx 0 fw 1.050 mistU 0.00 lf false cf false
+# TR 390 0.5 x 1328 vw 453.6 px 1454 vx 0 fw 1.031 mistU 0.00 lf false cf true
+# TR 390 1.0 x 1338 vw 446.6 px 1454 vx 0 fw 1.015 mistU 0.00 lf false cf true
+# TR 390 1.5 x 1343 vw 443.2 px 1454 vx 0 fw 1.007 mistU 0.00 lf false cf true
+# TR 390 2.0 x 1346 vw 441.6 px 1454 vx 0 fw 1.004 mistU 0.00 lf false cf true
+# TR 390 2.5 x 1348 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 3.0 x 1348 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 3.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 4.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 4.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 5.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 5.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 6.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 6.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 7.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 7.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 8.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 8.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 9.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 9.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 10.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 10.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 11.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 11.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 12.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 12.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 13.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 13.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 14.0 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 14.5 x 1349 vw 440.0 px 1454 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 15.0 x 1349 vw 440.0 px 1457 vx 87 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 15.5 x 1382 vw 440.0 px 1507 vx 0 fw 1.000 mistU 0.00 lf false cf false
+# TR 390 16.0 x 1377 vw 440.0 px 1507 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 16.5 x 1376 vw 440.0 px 1507 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 17.0 x 1376 vw 440.0 px 1507 vx 0 fw 1.000 mistU 0.00 lf false cf true
+# TR 390 17.5 x 1376 vw 440.0 px 1507 vx 0 fw 1.000 mistU 0.00 lf false cf true
+not ok 1 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  error: '390x844: the view never held the next 2 ledges that fit with him (at most 1, at 0.0 s: view 1325..1793; ledges 1580..1800, 1880..2100, 2180..2400)'

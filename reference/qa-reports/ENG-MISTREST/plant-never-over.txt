@@ -1,0 +1,51 @@
+PLANT never-over on f3205c007
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index f23fe17ab..0d7d28230 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -7638,7 +7638,7 @@ export class GameEngine {
+     //  view is the one the same stand gives with no mist, the at-rest look and the landing included (the lead's ruling 12-17, ENG-MISTREST:
+     //  it stayed a look while he stood on the settled spot, and the landing look, which runs only with no look, never came back))
+     const seen = this.w4?.look(p.x, p.y) ?? null;
+-    const over = !!seen?.mist && !!seen.ahead && (seen.since ?? -1) >= MIST_LOOK.hold + MIST_LOOK.back;
++    const over = false;
+     const look = over ? null : seen;
+     if (!look) this.lookFrame = null;
+     let aim: { x: number; y: number; u: number } | null = null;
+TAP version 13
+# Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+not ok 1 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 105.875454
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/mrplant/src/game/mistLook.test.ts:453:3'
+  failureType: 'testCodeFailure'
+  error: '390x844: still standing at 14 s, the view is 1322..1762 (440 wide); with no mist look the same stand shows 1349..1789 (440 wide)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/mrplant/src/game/mistLook.test.ts:507:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 2 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 76.668554
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1931.364371
+EXIT 1
