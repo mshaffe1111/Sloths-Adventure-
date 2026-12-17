@@ -1,0 +1,6 @@
+# artcheck on 5da01ddcd3a27b74aa1cd5221999d71a31c55dfb, 4:59 PM
+  src/assets/w6to10/bosses/thornbark-anim-0.webp 2048x6757
+  src/assets/w6to10/bosses/thornbark-anim-1.webp 2048x6899
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+EXIT 0
