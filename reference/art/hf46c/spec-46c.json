@@ -1,0 +1,41 @@
+{
+ "items": [
+  {
+   "name": "wind-tile",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a tall narrow column of RISING WIND seen from the side, pale teal and soft grey-white swirling air currents spiralling UPWARD, curved swoosh strokes that curl up and over like rising gusts, every stroke bending upward, a few small green leaves and tiny seeds being carried upward inside it, see-through air with dark gaps between the swirls, soft wandering left and right edges, strongest down the middle, vertical, filling the picture from the bottom edge to the top edge, isolated on a flat plain solid pure black background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, water, rain, splash, foam, droplets falling, straight vertical lines, streaks running down, tornado, funnel, rocks, cliff, ground, sky, clouds, moon, stars, trees, branches, animal, bird, people, face, dark outline, coloured background, blue background, grey background, gradient background",
+   "w": 928,
+   "h": 1664,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "name": "wind-crown",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, the top end of a rising column of wind seen from the side: pale teal and soft grey-white air rising up from the middle of the bottom edge of the picture, then spilling out at the top and curling over to the left and to the right in two soft round swirls, a few small green leaves tossed out of the swirls, see-through, fading to nothing toward the top and toward the sides, isolated on a flat plain solid pure black background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, waterfall, falling water, water, rain, splash, foam, droplets falling, straight vertical lines, streaks running down, tornado, funnel, rocks, cliff, ground, sky, clouds, moon, stars, trees, branches, animal, bird, people, face, dark outline, coloured background, blue background, grey background, gradient background",
+   "w": 1328,
+   "h": 992,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "rest-nook",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a shallow rock overhang shelter in a jungle cliff seen flat from the side: a thick ledge of dark grey-green stone jutting out over a small dry hollow, a dark shadowy hollow in the rock face under the ledge, thick wet green moss and small ferns along the top of the ledge, a line of water drops dripping off its front edge, cosy and sheltered, the whole thing inside the picture, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, monkey, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, face, eyes, mouth, statue, head, skull, character, stairs, steps, door, window, house, fire",
+   "w": 1664,
+   "h": 704,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  }
+ ]
+}
