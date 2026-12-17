@@ -1,0 +1,23 @@
+ENG-R5 (engine, Opus 5.5 high, tag engine). Owner: ENG-45B's session, woken. Brief by the lead, 12-17.
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+THE RED (REL-44's trial, reference/qa-reports/REL-44/trial/tests-union.txt on trial-0.10.14):
+stageQuality "every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s":
+'4-3@null / @371001 / @664213: typical 123 s'. Red on DIRECT-43's own head too. castBots measures 4-3 at kid N 143.5 s.
+DIRECT-43's reading: src/game/stageTime.ts:162 modelStage totals walk + special + zone + fight + collect and counts NO patience
+wait (4-3's mist and buds: each required spot's settle + fill, a bud's rise, PATIENCE.lift; about 58 s it never counts).
+
+THE JOB: a patience term in modelStage (src/game/patience.ts holds the numbers): every required patience spot on the played route
+costs its settle + fill (+ a bud's rise). Shared with playedKnotSeconds / the played model if they time the same thing; never twice.
+Never touch 4-3's data. Never lower the 125/95 floor (a failing check is fixed, never loosened).
+
+BASE: origin/trial-0.10.14 at 233f706b3. Branch t-eng-r5. Push there only.
+BAR:
+1. stageQuality whole file green on t-eng-r5; and on a scratch merge with origin/t-direct-43 b8f3408a9 (4-3's latest data): 4-3 typical
+   >= 125 s, quick >= 95 s. Name 4-3's new readings and how far they sit from castBots' 143.5 s.
+2. Every other stage's typical/quick reading unchanged unless it has patience spots; list any that moved, with old/new.
+3. A unit test for the term (a toy stage with one spot reads its settle + fill more than without it); a plant: drop the term, the test goes red.
+4. npx tsc --noEmit -p .; npx tsx tools/team/touched.ts 233f706b3 > log, FIRST LINE '# touched <head> base 233f706b3', then run the
+   listed files (npx tsx --test --test-concurrency=3 ...); lockall --layouts 16 record on 233f706b3, check on your head.
+5. Logs under reference/qa-reports/ENG-R5/. Report head, readings, reds named, to the lead.
+CLOCK: about 45 min, hard stop 1 h 15 from your start. At the stop, push what you have and say where it stands.

@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -61,11 +61,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
 - ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
-- ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high): DONE, ACCEPTED f247561b7 at 1:24 PM (the lead's accept.ts PASS: touched 68 files
-  510/0, lock 102/102 vs e989a850b; only reference/ after the head; CHECKED). (a) playedKnotSeconds in both time models (climbTime 5/5 on a
-  merge with fdcffbb45); (b) the walker rides the net + laid-hint stages hear the kit's words (w4Runtime 15/15); (c) 4-5's caught lines go as
-  story lines (w4Play.ts:487, engine.ts:10939): once each, his first, after the card up has had its READING time (ruled right; no queue
-  change). netCaughtRow red 5/2 on e989a850b (Normal too), green 7/0. 47 min. Lane IDLE; named to DIRECT-45.
+- ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high): WORKING as ENG-R5 since 2:07 PM (brief briefs-1215/eng-r5.txt): the trial red R5,
+  stageQuality 4-3 typical 123 s (floor 125) because stageTime.ts modelStage counts no patience wait. Job: a patience term (settle + fill
+  + a bud's rise), never twice with playedKnotSeconds; no 4-3 data change; floor never lowered. Base 233f706b3, branch t-eng-r5; bar
+  includes a scratch merge with t-direct-43 b8f3408a9. About 45 min, hard stop 1 h 15. (Earlier: ACCEPTED f247561b7 at 1:24 PM.)
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
@@ -312,3 +311,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:54 PM: REL-44 phase 1 done (trial union read; rulings a-d); R2 -> DIRECT-43 (petal gap), R3 -> ENG-44D woken (realReach on 4-3). ENG-46A's corrected head 879bc6b6f named to DIRECT-46 and ENG-46B.
 - 1:56 PM: ENG-46B found the bot fault (route take-off clamped to the wrong floor node; diveStep dir from an in-air target); toy and 4-6 seed 1 green on scratch. The lead LOOKED at 4-6's stills: the wake look, the lip order, the twist line and two seams -> ENG-46C (queued). ENG-44E on 5d1bb66b1 (REL-44's F1 not pushed; told to push).
 - 1:58 PM: OWNED by the lead: several of his messages since about 1:40 PM carried hand-typed stamps running 2-8 min ahead (REL-44 caught it); every stamp now pasted from date. REL-44: F1 on origin (trial tip 233f706b3); main's lock record at 8939dee94 restarted (phase 2 prep, no final head needed).
+- 2:07 PM: The lead LOOKED at 4-3's mist stills (03, 05, 10 of stills-mist-r2): the bank reads as mist, the card clear of it: OK. R5 routed to
+  ENG-R5 (ENG-45B woken). DIRECT-44: petal move 07f8f29e2 (24 of 25 in every page play, the one left a teach lure, kept), castBots 360/360;
+  told to merge ENG-44D c77e1fa4c now (it was waiting on it). DIRECT-46: props2 out of the 4-6 sheets row (fb6343bf3, stageSheets 9/0).
+  OWNED: the lead's 2:08 stamp to DIRECT-44 was typed, sent at 2:07 by date.
