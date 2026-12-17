@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -58,6 +58,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   hard stop 6:15 PM.
   ENG-QUEUE2 REPORT be1064eaa (4:57; it read the lead's stop only at 4:56): disclosed one gust fix tried in the working tree, never
   committed, reverted, kept as notes/gust-trial-not-applied.patch (gust then shown x12242, after the chime): a lead for ENG-QUEUE3.
+  ENG-QUEUE3 REPORT adfd675ba (5:43): (1) wind line red/green; (2) shrine learned at first clear. 1-1 CONDITION NOT MET (base too): no
+  page bot plays 1-1's opening; the shrine line is never even sent (the flag lesson's 6 s breather covers the shrine; it is picked only
+  within 340 px). RULED 5:45 PM (a): (1) SHIPS, (2) HELD (learned-but-never-seen is worse). Cut head with (1) only by 6:15, then idle.
+  4-2's laid row 'Hear the chimes? A gust is coming. Ride it!' (x5500) is never on the card, base or fix: to ENG-QUEUE4.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
@@ -221,6 +225,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   20160 past its far end) heard before the lane 0/4: the kit rings by distance to the POLE (w4Play.ts:515-517, 700 px). 4-4 lane 2's
   chime (9650) stands inside its lane: same. RULED 5:37 PM: SHIP as laid (the leaves/streaks telegraph is there); the engine fix (a chime
   rings by its lane's near edge) is queued for the next release (ENG-CHIME2); one known-items line in the PR body.
+  FREEZE 2 (REPORTED 5:42): 261a94d68 on release-0.10.14 = M-MISTREST 9abc4f766 (f3205c007 squashed) + FREEZE.md; tsc 0, mistLook 9/9;
+  candidate run 50175520613. Full set running one at a time. The 4-4 plays on M1b stand (CHECKED: 4-4 lays no mist patience spot, only a
+  backdrop band, so the mist look never runs there).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -250,6 +257,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   list = its 40 (CHECKED); the lead LOOKED at the twist before/after (both shapes) and the seam crop (CHECKED: reads; the join softer).
   ACCEPT HELD 5:15 PM for the airRide proof: every rising-air stage named, 4-2's first updraft (+ one non-W4) before/after both shapes,
   which camera tests drive a ride. 25 min.
+  ENG-46F ACCEPTED 5:45 PM at 8a1d89684 (engine 7355d3fe3; report a27a18cce). The added bar: rising air on 4-2, 4-6, 4-7, 4-9, 9-1, 9-3..9-9;
+  4-2's first updraft LOOKED (upright the same; sideways him kept clear of the HUD where base was not); camera tests 351/351. Lands in
+  REL-45. CARRIED (found, not its): at the top of 4-2's first updraft the view is at the level's top and his head goes under the HUD band
+  (live since 0.10.13). Lane idle.
 - ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY (engine, high): IDLE. ACCEPTED BY RULING 5ba0b91c7 3:45 PM (route.ts levelRun, firsttimer
   diveStep dir, the jump-in steer; carries 879bc6b6f). REPORTED: castBots 4-6 360/360, 0 rescued (kid N 135.7 / E 130.9 s, middle N
   217.4, expert N 189.2), 4-2 identical, dive toys 540/540, lock 102/102, tsc 0. Touched 178 files 1836/9: all 9 red alone on the base
@@ -435,3 +446,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 5:41 PM: ENG-MISTREST ACCEPTED f3205c007 (touched SAME 38; stills LOOKED). REL-44 told to add it and freeze ONCE.
 - 5:43 PM: ENG-CHIME2 created (fresh engine session; for REL-45). SLIP OWNED: the lead's "5:44 PM" on the ENG-MISTREST and REL-44
   messages was typed, not from date (date read 5:39 then 5:43 around them).
+- 5:45 PM: REL-44 FREEZE 2 261a94d68, candidate 50175520613. ENG-46F ACCEPTED 8a1d89684. ENG-QUEUE3 ruled (a): the wind line
+  ships, the shrine rule held for ENG-QUEUE4 (1-1 condition not met, base too).
