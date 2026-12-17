@@ -235,4 +235,15 @@ style LoRA, 27 Qwen-Image-Edit-2511 edits, Pokey's with the Pokey LoRA). Balance
 |---|---|---|---|---|
 | 9:33-~10:23 PM | sandbox 6b21f865b9ed41260c18f4f2 (h200, ostris/aitoolkit, --forward-hf-token, limit 50 min): spec-789a, 66 takes. The weekly limit stopped the lead at ~9:41 PM before the contact sheets were brought back; the sandbox ran to its own 50-min limit and ended (status STOPPED / COMPLETED, CHECKED Thu 12-17 10:40 AM). Its files went with it | the lead | ~$4.17 (ESTIMATED as the full 50 min at ~$5/hour; not read from the bill) | NOTHING: no picture came back. Re-run the same spec on Matt's "paint" |
 Balance after: ~$9.50 (ESTIMATED), under the ~$10 reserve: no new run until Matt tops it up. Logged Thu 12-17 by the lead.
+TRUE BALANCE (Matt, Thu 12-17 10:51 AM: "Just add 55. So total is 58.93 now"): $3.93 before his $55, so the lead's running estimate
+(~$9.50) was ~$5.57 HIGH: the estimates under-counted (each row's cost was guessed from minutes, never read from the bill). From here
+the balance starts from Matt's figure, $58.93, and each run's cost is the full sandbox limit at the flavor's hourly price (the
+upper bound), not the minutes the lead thinks it ran.
 Lesson made a check, not a sentence: the next run brings each contact sheet back as soon as it exists (the runner writes the sheet after the gen half, before the edits), so a stop mid-run still leaves pictures.
+
+## 2026-12-17 (the re-run of 4-7, 4-8 and 4-9's paintings: the LEAD; Matt topped up $55, "paint")
+Decided by the lead: the same spec as Tuesday's lost run, spec-789a (22 items, 66 takes), run by run789.sh (59dc65fbc), which writes
+each half's contact sheet the moment that half ends. Balance before: $58.93 (Matt's figure). Cap: the full 50-min limit on an h200.
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 10:51 AM- | sandbox 6b2404ceecc075d8acb99e2e (h200, ostris/aitoolkit, --forward-hf-token, limit 50 min, name paint-789b): spec-789a via run789.sh (running) | the lead | (running; at most ~$4.17) | (running) |
