@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:37 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -265,8 +265,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
    spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade). That run also brings back the PICKED SOURCE images (lossless), so
    any later re-cut is free and local.
-4. Carried engine items: ENG-CHIME2 (a chime rings by its LANE's near edge, not its pole: 4-3 lane 2, 4-4 lane 2 ring only as he
-   enters; REL-44 5:38); the horn walk mismatch (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 px at 200 px/s, DIRECT-48 12-17);
+4. Carried engine items: ENG-CHIME2 (a chime rings by its LANE's near edge, not its pole: 4-3 lane 2 (a headwind, chime past
+   its far end) and 4-4 lane 2 (with him, chime inside it) ring only as he enters; REL-44 5:38; PR line in REL-44's words);
+   ENG-QUEUE4 after ENG-QUEUE3 on its base: 4-8 kid E sideways FRESH, the fern clue shown TWICE (x482, again x2627-2941) + the
+   keeper must-tip push the collar teach to x3832, past the first lookout 3260 (DIRECT-48 5:37, trace/logs-fcffab75c/trace-4-8-kid-
+   easy-sideways-fresh.txt); with it the tool gap: castBots' CLI never sets taps for --input touch (0/36; touch48.ts is 4-8's record); the horn walk mismatch (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 px at 200 px/s, DIRECT-48 12-17);
    R5's 4-3 over-read vs castBots (ENG-R6's final numbers); 4-3's bot rescues at the mist stands (tools); the door label under the menu leaf (labelSafe.ts ignores HUD corners); the page bot's process shim
    (firsttimer.ts:8310); "Gusts blow on a beat." said twice; drawcheck's 7 inherited breaches; vite outliving npx (netshoot/feathershoot);
    soil fills; the W4 rest pool; 3-8's dark shrine; job 26 (realReach pushes boulders only in its first loop); Easy sparkle; and the
@@ -419,3 +422,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-46F on the rising-air proof; ENG-QUEUE3 6b0579301 + plays; REL-44 page plays on M1b, PR-BODY drafted. Next look 6:05 PM.
 - 5:37 PM: REL-44: candidate CI 29/31 (named reds only); 4-3 page plays 4/4 clean; headwind chimes ring only at the lane (kit's pole radius):
   ships, ENG-CHIME2 queued, named in the PR body.
+- 5:40 PM: DIRECT-48 bar on fcffab75c: lock 101/102, paintcheck PASS, touch48 72/72, page plays 4/4 clean; lines trace 3 of 4,
+  ONE HELD (engine: the fern clue twice pushes the collar teach past the first lookout): ENG-QUEUE4 queued, the line not moved.
