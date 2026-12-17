@@ -34,3 +34,15 @@ test('a great dive forces its tell and dive from his mark, and the hold pushes t
   assert.ok(Math.abs(h[0].wait - 2.2) < 1e-9 && Math.abs(h[0].seconds - (2.2 + rise(600) - 2)) < 1e-9, JSON.stringify(h[0]));
   assert.ok(Math.abs(h[1].arrive - (30 + h[0].seconds)) < 1e-9, 'the next ride is reached that much later');
 });
+
+test('the time model reads her dives from the pieces alone: each ride\'s rise once per column, a great dive\'s forced tell and dive', async () => {
+  const { diveSeconds } = await import('./diveTime.ts');
+  assert.equal(diveSeconds([], 200), 0);
+  assert.ok(Math.abs(diveSeconds([row(1000), row(1000, { offset: 6 }), row(3000)], 200) - 2 * rise(600)) < 1e-9);
+  const great = row(1000, { once: { at: 900, above: 3300, spire: { x: 1500, y: 2900 } }, tell: 2, dive: 1.2 });
+  // (100 px from his mark to its lip at 200 px/s: 0.5 s of the 3.2 walked)
+  assert.ok(Math.abs(diveSeconds([great], 200) - (rise(600) + 2.7)) < 1e-9);
+  const { playedDiveSeconds, MODEL_TYPICAL, walkSpeed } = await import('./stageTime.ts');
+  const st = { dives: [row(1000), great] } as never;
+  assert.ok(Math.abs(playedDiveSeconds(st) - diveSeconds([row(1000), great], walkSpeed(MODEL_TYPICAL))) < 1e-9);
+});

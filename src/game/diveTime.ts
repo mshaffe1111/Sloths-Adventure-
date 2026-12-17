@@ -28,6 +28,29 @@ export type OwnTime = (x0: number, x1: number) => number;
 /** one ride the model counts: its wake's span, when he reaches it, the wait for a usable blow, the rise, and what it adds */
 export interface DiveHold { x0: number; x1: number; arrive: number; wait: number; rise: number; seconds: number }
 
+/** a wake is a ride when it carries him higher than any jump does */
+export const isRide = (d: DiveRow) => d.wake.bottom - d.wake.top > maxRise();
+/** a ride's rise: its height at the open leaf's rise (without the ride's spare, DIVE.rideSpare: a floor) */
+export const rideRise = (d: DiveRow) => (d.wake.bottom - d.wake.top) / GLIDE.liftMax;
+
+/**
+ * Her dives' seconds from the pieces' own times, as stageTime.ts playedKnotSeconds reads Dot's knots (ENG-45B): every ride's rise once
+ * per column, and a great dive's tell and dive from his mark, less his walk from the mark to its lip at `walk` px/s. No route: the time
+ * model's (stageTime.ts modelStage) walk already crosses each basin's span
+ */
+export function diveSeconds(dives: readonly DiveRow[], walk: number): number {
+  const seen = new Set<string>();
+  let t = 0;
+  for (const d of dives) {
+    if (!isRide(d)) continue;
+    const k = `${d.wake.x0},${d.wake.x1},${d.wake.top},${d.wake.bottom}`;
+    if (seen.has(k)) continue;
+    seen.add(k);
+    t += rideRise(d) + (d.once ? Math.max(0, d.tell + d.dive - Math.abs(Math.min(d.wake.x0, d.wake.x1) - d.once.at) / walk) : 0);
+  }
+  return t;
+}
+
 /** the first time at or after `t` that great dive d (armed at `armedAt`) blows with at least `need` s left (Infinity: blown too far) */
 function nextBlow(d: DiveRow, t: number, need: number, armedAt: number): number {
   const ph = divePhase(d, t, armedAt);
@@ -38,7 +61,7 @@ function nextBlow(d: DiveRow, t: number, need: number, armedAt: number): number 
 
 /** each ride on his route, in the order he meets them; `startX`: where his route starts */
 export function diveHolds(st: DiveTimeStage, own: OwnTime, startX: number): DiveHold[] {
-  const rows = (st.dives ?? []).filter((d) => d.wake.bottom - d.wake.top > maxRise());
+  const rows = (st.dives ?? []).filter(isRide);
   // (one ride per column: dives that share a wake's box)
   const cols = new Map<string, DiveRow[]>();
   for (const d of rows) {
@@ -53,7 +76,7 @@ export function diveHolds(st: DiveTimeStage, own: OwnTime, startX: number): Dive
   let late = 0;
   for (const { ds, w, at } of rides) {
     const arrive = at + late;
-    const rise = (w.bottom - w.top) / GLIDE.liftMax;
+    const rise = rideRise(ds[0]);
     let blow = Infinity;
     for (const d of ds) {
       // (a dive on a cycle: he can arrive as it blows; a great dive: its first blow after he arms it)
