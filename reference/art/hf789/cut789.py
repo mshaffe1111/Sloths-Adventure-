@@ -2,7 +2,7 @@
   python cut789.py <out dir> <jobs.json> <cut dir>
 jobs.json = {"jobs": [ {...}, ... ]}; each job names its output (relative to <cut dir>) and one op:
   preview  {"src": [names], "w": 832}               -> a half-size jpg of each take with a 100-px grid, for picking crop boxes
-  band     {"src", "box": [x0,y0,x1,y1], "size": [W,H], "wrap": "", "h", "v" or "hv", "ov": frac}
+  band     {"src", "box": [x0,y0,x1,y1], "size": [W,H], "wrap": "", "h", "v" or "hv", "ov": frac, "keybg": [r,g,b], "tile": n}
            -> an opaque texture strip: cropped, resized, made seamless by cross-fading its own ends
   sprite   {"src", "size": [W,H] or null, "scale": f or null, "anchor": "bottom"|"center", "lo", "hi"}
            -> the background keyed out (the flat colour read from the border), colour unmixed from it, trimmed; then either
@@ -24,10 +24,10 @@ def load(name):
     return Image.open(os.path.join(OUT, name + '.png')).convert('RGB')
 
 
-def key(im, lo=38, hi=110):
-    a = np.asarray(im).astype(np.float32)
+def key(im, lo=38, hi=110, bg=None):
+    a = np.asarray(im.convert('RGB')).astype(np.float32)
     b = np.concatenate([a[:4].reshape(-1, 3), a[-4:].reshape(-1, 3), a[:, :4].reshape(-1, 3), a[:, -4:].reshape(-1, 3)])
-    bg = np.median(b, axis=0)
+    bg = np.array(bg, np.float32) if bg is not None else np.median(b, axis=0)
     d = np.sqrt(((a - bg) ** 2).sum(-1))
     al = np.clip((d - lo) / (hi - lo), 0, 1)
     m = al[..., None]
@@ -67,6 +67,14 @@ def seamless(im, how, ov, size):
     return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), mode).resize(tuple(size), Image.LANCZOS)
 
 
+def tile(im, n, size):
+    if n == 1: return im.resize(tuple(size), Image.LANCZOS) if im.size != tuple(size) else im
+    out = Image.new(im.mode, tuple(size))
+    w = size[0] // n
+    for i in range(n): out.paste(im.resize((w if i < n - 1 else size[0] - w * (n - 1), size[1]), Image.LANCZOS), (i * w, 0))
+    return out
+
+
 def place(sp, size, anchor):
     cv = Image.new('RGBA', tuple(size), (0, 0, 0, 0))
     x = (size[0] - sp.width) // 2
@@ -102,7 +110,10 @@ for j in JOBS:
         continue
     src = load(j['src']) if isinstance(j.get('src'), str) else None
     if op == 'band':
-        im = seamless(src.crop(tuple(j['box'])), j.get('wrap', ''), j.get('ov', 0.12), j['size'])
+        b = key(src, j.get('lo', 38), j.get('hi', 110), j['keybg'])[0] if j.get('keybg') else src
+        n = j.get('tile', 1)
+        im = seamless(b.crop(tuple(j['box'])), j.get('wrap', ''), j.get('ov', 0.12), (j['size'][0] // n, j['size'][1]))
+        im = tile(im, n, j['size'])
     elif op == 'sprite':
         sp = trim(key(src, j.get('lo', 38), j.get('hi', 110))[0])
         if j.get('scale'):
@@ -129,7 +140,8 @@ for j in JOBS:
         rel = rel.replace('.webp', '-mid.webp')
     elif op == 'strip':
         k = key(src, j.get('lo', 38), j.get('hi', 110))[0].crop(tuple(j['box']))
-        im = seamless(k, 'h', j.get('ov', 0.15), j['size'])
+        n = j.get('tile', 1)
+        im = tile(seamless(k, 'h', j.get('ov', 0.15), (j['size'][0] // n, j['size'][1])), n, j['size'])
         a = np.asarray(im).copy()
         fd = j.get('fade', 0)
         if fd:

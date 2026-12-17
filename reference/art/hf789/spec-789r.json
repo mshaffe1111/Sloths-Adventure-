@@ -1,0 +1,79 @@
+{
+ "items": [
+  {
+   "name": "moss-lip2",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a long mossy rock ramp seen from the side, rising gently from low on the left to high on the right, thick wet green moss carpet on its top with a wet shine, ending on the right in a flat plain vertical end of dark stone, water drops dripping off the front of the moss, dark stone body, the whole thing inside the picture, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, monkey, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, face, eyes, mouth, statue, head, skull, character, stairs, steps",
+   "w": 1328,
+   "h": 800,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "crown-band",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a flat side view of the broken top edge of an old grey-green stone wall: jagged broken stone blocks of many different heights along its top edge, roots and hanging vines, tufts of moss and small ferns, the wall running level from the left edge to the right edge of the picture, plain stone wall filling the whole bottom of the picture, the whole thing inside the picture, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, monkey, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, tower, round tower, turret, perspective, arch, door, window",
+   "w": 1664,
+   "h": 576,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "spire-wall",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a flat seamless texture of an old stone wall seen straight on: even level courses of weathered grey-green stone blocks, green moss in the joints, a few small ferns and thin hanging roots, flat even light, no shadows, the stonework filling the whole picture from edge to edge",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, people, animal, sky, horizon, perspective, vanishing point, shadow, strong light from one side, vignette, dark corners, tower, round, cylinder, curved, top edge, battlements, ground, grass",
+   "w": 1664,
+   "h": 928,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  },
+  {
+   "name": "pk-surprised1",
+   "src": "file:/sbx/home/w/out/pk-slide-s1.png",
+   "prompt": "Picture 1 shows a cartoon sloth sliding on his bottom. Draw exactly the same picture: the same sloth, the same pose, the same satchel and wrist wraps, the same flat plain grey background, changing only his face: his eyes open very wide in surprise and his mouth a small round O.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face shape, different fur, missing satchel, ground, floor, slope, shadow, dust, snow, water, background scenery, photo, 3d render, text, watermark, blurry, facing left",
+   "w": 1024,
+   "h": 1024,
+   "seeds": [
+    1
+   ],
+   "lora": 0.7,
+   "margin": 0
+  },
+  {
+   "name": "pk-surprised2",
+   "src": "file:/sbx/home/w/out/pk-slide-s2.png",
+   "prompt": "Picture 1 shows a cartoon sloth sliding on his bottom. Draw exactly the same picture: the same sloth, the same pose, the same satchel and wrist wraps, the same flat plain grey background, changing only his face: his eyes open very wide in surprise and his mouth a small round O.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face shape, different fur, missing satchel, ground, floor, slope, shadow, dust, snow, water, background scenery, photo, 3d render, text, watermark, blurry, facing left",
+   "w": 1024,
+   "h": 1024,
+   "seeds": [
+    1
+   ],
+   "lora": 0.7,
+   "margin": 0
+  },
+  {
+   "name": "pk-surprised3",
+   "src": "file:/sbx/home/w/out/pk-slide-s3.png",
+   "prompt": "Picture 1 shows a cartoon sloth sliding on his bottom. Draw exactly the same picture: the same sloth, the same pose, the same satchel and wrist wraps, the same flat plain grey background, changing only his face: his eyes open very wide in surprise and his mouth a small round O.",
+   "neg": "extra limbs, extra arms, extra legs, extra paws, two sloths, changed face shape, different fur, missing satchel, ground, floor, slope, shadow, dust, snow, water, background scenery, photo, 3d render, text, watermark, blurry, facing left",
+   "w": 1024,
+   "h": 1024,
+   "seeds": [
+    1
+   ],
+   "lora": 0.7,
+   "margin": 0
+  }
+ ]
+}
