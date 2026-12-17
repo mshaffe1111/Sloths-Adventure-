@@ -23,7 +23,7 @@ import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { besideDot, chimeLean, dotAtKnot, KNOT_TEACH, knotMoment, knotMark, knotSpotX, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
+import { besideDot, chimeLean, dotAtKnot, knotMoment, knotMark, knotSpotX, knotTeach, knotTimes, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState, type KnotTimes } from './w4Kit.ts';
 import { stillOnNet, type Net } from './net.ts';
 import { drawSlitPatch, drawTangledDot } from './netArt.ts';
 import { atSlit, dotAtSlit, newScout, newSlit, scoutAt, slitOpen, slitTimes, stepScout, stepSlit, tripHazard, type ScoutState, type Slit, type SlitState, type SlitTimes } from './w4Net.ts';
@@ -472,7 +472,10 @@ export class W4Play {
       const was = this.knots[i];
       // (standing still on its spot, or hanging still on a net there: net.ts stillOnNet)
       const asking = underKnot(k, p.x, p.y) && (still || stillOnNet(p));
-      if (was.phase === 'tied' && underKnot(k, p.x, p.y)) h.tip('w4:knot', KNOT_TEACH, 3.6);
+      if (was.phase === 'tied' && underKnot(k, p.x, p.y)) {
+        const teach = knotTeach(k);
+        h.tip(teach.id, teach.text, 3.6);
+      }
       // caught (DotKnot.snag): he frees her by keeping still beside her (on the net or on ground)
       const by = was.phase === 'caught' && besideDot(k, p.x, p.y);
       if (by) {
