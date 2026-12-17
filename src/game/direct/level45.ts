@@ -52,9 +52,10 @@ export const PANEL_45 = 'together.rest' as const;
 /** heights (y of a top; y grows down), the level climbing from the ground to the top. A ledge a knot opens stands at least 180 over the top
  *  of the net he waits on (a leap off a net and the double jump rise about 200 with the hoist): the knot is the only way on. A ledge he
  *  vaults onto off a net's top stands NET.hands (70) under that top, as the toys' (his feet at the top are there: at 60 the bots climbed
- *  for it and never got there, castBots r2) */
+ *  for it and never got there, castBots r2). A ledge he TAKES a net from stands out of that net's top vault (more than 12 under his feet at
+ *  its top, net.ts netVault): else pressing up as he takes it vaulted him straight back onto the ledge, and on over its edge (L2, L4, L6) */
 export const Y = {
-  ground: 4200, rock: 3720, l2: 3180, l3: 3120, l4: 2580, l5: 2320, trips: 3100, l6: 2580, l7: 2320, l8: 1820, l9: 280, height: 4400,
+  ground: 4200, rock: 3720, l2: 3180, l3: 3120, l4: 2600, l5: 2320, trips: 3100, l6: 2580, l7: 2300, l8: 1820, l9: 280, height: 4400,
 } as const;
 
 /** the gust over the second trip, per setting (Easy gentler: less push, a shorter gust, the same clock) */
@@ -65,7 +66,7 @@ const knotOf = (n: { x0: number; x1: number; top: number }) => ({ x: (n.x0 + n.x
 
 /** where each piece stands (x; y where it is not a ledge). Every hole and slit on its net's 32 px cell lines (netLay.ts checks it) */
 export const X = {
-  width: 16800, spawn: 200, exit: 16500,
+  width: 17570, spawn: 200, exit: 17270,
   /** 1: the nets' teach, before the first net */
   netSay: 760,
   /** 2: the first net, up the rock (480 over the ground: past any jump) */
@@ -75,13 +76,13 @@ export const X = {
   n3: { x0: 2720, x1: 3040, top: 3110, bottom: 3740 }, l2: [3040, 3800] as const,
   /** 4: the cascade, its two nets (a torn hole in each, under the way across: climbed round, never through, as the toy's), the far ledge */
   fall1: [3900, 5700] as const,
-  n4: { x0: 3800, x1: 4760, top: 3100, bottom: Y.ground }, h4: { x0: 4184, x1: 4376, y0: 3292, y1: 3484 },
+  n4: { x0: 3800, x1: 4760, top: 3080, bottom: Y.ground }, h4: { x0: 4184, x1: 4376, y0: 3272, y1: 3464 },
   n5: { x0: 4760, x1: 5720, top: 3050, bottom: Y.ground }, h5: { x0: 5208, x1: 5368, y0: 3274, y1: 3434 },
   l3: [5720, 6400] as const, scoutSay: 5900,
   /** 5: the scouted net (three holes in the way up), its holds (his hands' points) in order, the ledge at its top */
-  n6: { x0: 6400, x1: 7200, top: 2510, bottom: Y.ground },
-  h6: [{ x0: 6400, x1: 6592, y0: 2702, y1: 2894 }, { x0: 6720, x1: 6880, y0: 2862, y1: 3022 }, { x0: 6912, x1: 7104, y0: 2510, y1: 2702 }],
-  scout: [{ x: 6640, y: 3030 }, { x: 6640, y: 2770 }, { x: 6900, y: 2770 }, { x: 7150, y: 2630 }, { x: 7160, y: 2540 }],
+  n6: { x0: 6400, x1: 7200, top: 2530, bottom: Y.ground },
+  h6: [{ x0: 6400, x1: 6592, y0: 2722, y1: 2914 }, { x0: 6720, x1: 6880, y0: 2882, y1: 3042 }, { x0: 6912, x1: 7104, y0: 2530, y1: 2722 }],
+  scout: [{ x: 6640, y: 3050 }, { x: 6640, y: 2790 }, { x: 6900, y: 2790 }, { x: 7150, y: 2650 }, { x: 7160, y: 2560 }],
   l4: [7200, 7900] as const, slitSay: 7400,
   /** 6: the slit's net, the slit (its patch box's left at x0 + 32 x 16, at the net's right side, top at top + 32: its far knot in one
    *  upright screen with him at its near edge), the far knot's bundle, the ledge */
@@ -93,26 +94,28 @@ export const X = {
   n11: { x0: 10600, x1: 10920, top: 2510, bottom: Y.trips }, stone: { x: 10690, top: 2000, every: 7.6, warn: 1.2, offset: 3.1 },
   l6: [10920, 11500] as const,
   /** trip B (the chimes): its net, spot, bundle, the gust lane (its floor L6, its chime on L6's end), the rest ledge past it */
-  n12: { x0: 11500, x1: 11800, top: 2500, bottom: Y.trips }, k4Spot: { x0: 11720, x1: 11800, feet: 2570 },
-  n13: { x0: 11800, x1: 12120, top: 2250, bottom: 2900 }, lane: { x0: 11700, x1: 12120, chime: 11440 },
+  n12: { x0: 11500, x1: 11800, top: 2480, bottom: Y.trips }, k4Spot: { x0: 11720, x1: 11800, feet: 2550 },
+  n13: { x0: 11800, x1: 12120, top: 2230, bottom: 2900 }, lane: { x0: 11700, x1: 12120, chime: 11440 },
   /** 8: the rest (on L7): its flag, heart, panel */
   l7: [12120, 13000] as const, restFlag: 12200, restHeart: 12320, panel: 12560,
   /** 9: the tangle: the old netting he climbs to her (a torn hole on his way up, Normal), his spot on the ledge under her knot, which is
    *  in the old netting's top; the net she frees (its bundle above) and the ledge it leads to */
   n14: { x0: 12600, x1: 13000, top: 2020, bottom: Y.l7 }, h14: { x0: 12856, x1: 12984, y0: 2084, y1: 2212 },
   k5: { x: 12960, y: 2060 }, k5Spot: { x0: 12900, x1: 12980, feet: Y.l7 },
-  n15: { x0: 13000, x1: 13320, top: 1750, bottom: 2400 }, l8: [13320, 16020] as const,
+  n15: { x0: 13000, x1: 13320, top: 1750, bottom: 2400 }, l8: [13320, 16790] as const,
   /** 10: the last net: three knots, sends and climbs taking turns: M0 from the ledge; her knot frees B1 up to M1; from M1 the next frees
-   *  B2 up to M2; from M2 the last frees B3 up to the top. Each net he waits on stands out of a leap's reach of the next */
+   *  B2 up to M2; from M2 the last frees B3 up to the top. Each net he waits on stands out of a leap's reach of the next. M1 and M2 are
+   *  wide (704): his climb across each, to the spot at its far corner, is the time the level needed (castBots r4: the expert 149 s) */
   m0: { x0: 14100, x1: 14420, top: 1420, bottom: Y.l8 }, k6Spot: { x0: 14340, x1: 14420, feet: 1490 },
   b1: { x0: 14420, x1: 14740, top: 1060, bottom: 1620 },
-  m1: { x0: 14740, x1: 15060, top: 940, bottom: 1160 }, k7Spot: { x0: 14980, x1: 15060, feet: 1010 },
-  b2: { x0: 15060, x1: 15380, top: 580, bottom: 1120 },
-  m2: { x0: 15380, x1: 15700, top: 460, bottom: 680 }, k8Spot: { x0: 15620, x1: 15700, feet: 530 },
-  b3: { x0: 15700, x1: 16020, top: 210, bottom: 720 },
-  l9: [16020, 16800] as const,
-  /** the flags (levels.test: none over 2,300 apart): the rock, L2, L3, L4, the step down, L6, the rest, before the last net, the top */
-  flags: [1800, 3700, 5800, 7300, 9600, 11100, 12200, 14000, 16100],
+  m1: { x0: 14740, x1: 15444, top: 940, bottom: 1160 }, k7Spot: { x0: 15364, x1: 15444, feet: 1010 },
+  b2: { x0: 15444, x1: 15764, top: 580, bottom: 1120 },
+  m2: { x0: 15764, x1: 16468, top: 460, bottom: 680 }, k8Spot: { x0: 16388, x1: 16468, feet: 530 },
+  b3: { x0: 16468, x1: 16788, top: 210, bottom: 720 },
+  l9: [16788, 17570] as const,
+  /** the flags (levels.test: none over 2,300 apart): the rock, L2, L3, L4, the step down, L6, the rest, before the last net, under its
+   *  middle (a fall off M1 or M2 lands there), the top */
+  flags: [1800, 3700, 5800, 7300, 9600, 11100, 12200, 14000, 15600, 16900],
 } as const;
 
 function layout(setting: Setting): DirectLayout {

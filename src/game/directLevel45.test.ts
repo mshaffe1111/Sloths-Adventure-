@@ -183,3 +183,18 @@ test("the game's own checks: the level check passes on both settings (the nets j
     for (let i = 1; i < xs.length; i++) assert.ok(xs[i] - xs[i - 1] <= 2300 && xs[i] > xs[i - 1], `${s}: flags ${xs[i - 1]} -> ${xs[i]}`);
   }
 });
+
+test('every ledge he vaults onto off a net stands at its top + NET.hands; every ledge he takes a net from stands out of its top vault', () => {
+  for (const s of SETTINGS) {
+    const st = built(s);
+    for (const n of st.nets!) {
+      const beside = st.platforms.filter((p) => !p.broken && (Math.abs(p.x + p.width - n.x0) <= NET.grabSide || Math.abs(p.x - n.x1) <= NET.grabSide));
+      for (const p of beside) {
+        // (onto it off the top: the vault's band, his feet at top + hands)
+        if (p.y >= n.top - 24 && p.y <= n.top + NET.hands + 12 && p.y > n.top) assert.equal(p.y, n.top + NET.hands, `${s}: the ledge at ${p.x} beside the net at ${n.x0} is not at its top + hands`);
+        // (taken from it: out of the top's vault, or pressing up as he takes it vaults him back)
+        if (p.y >= n.top + NET.hands && p.y <= n.bottom + 2 && p.y !== n.top + NET.hands) assert.ok(p.y > n.top + NET.hands + 12, `${s}: the ledge at ${p.x} (y ${p.y}) is in the top vault of the net at ${n.x0} (top ${n.top})`);
+      }
+    }
+  }
+});
