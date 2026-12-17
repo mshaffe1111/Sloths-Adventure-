@@ -375,6 +375,16 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
   assert.ok(read >= 8, `only ${read} World 4 stages run the kit`);
 });
 
+test('the old netting is retired: every cage a World 4 stage lays holds a little one the game draws and that follows him home', () => {
+  // (the old 4-8's netted chicks (w4Nests.ts) went with it, ENG-48E: a cage the World 2 kit cannot draw nor send home is a goal nobody sees)
+  for (const id of W4_STAGES) {
+    const sim = new RealPlay(id, 1);
+    const odd = sim.collectibles.filter((c) => c.type === 'cage' && !['capy', 'duck', 'otter'].includes(String(c.critter)));
+    assert.deepEqual(odd.map((c) => `${c.critter} at ${Math.round(c.x)}`), [], `${id}: a cage with no little one to follow him`);
+    assert.equal(sim.w4 ? (w4Of(sim) as { cliffNests?: unknown }).cliffNests : undefined, undefined, `${id}: lays the old cliff nests`);
+  }
+});
+
 test('a curtain of water (World 4): behind it Dot says, in the lead\'s words, that nobody can see him there', () => {
   // (any stage with a curtain to hide behind, found by what it lays, never by id: the watcher is not always the Sovereign)
   for (const id of W4_STAGES) {
