@@ -257,7 +257,7 @@ function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: numbe
 }
 
 /** the wake tile made to repeat with no join (baked once): its last WAKE_LOOP share cross-faded into its first, the copy that much
- *  shorter. The painting's own foot ends on a hard cut, which showed as a line across the column at every repeat (ENG-46C) */
+ *  shorter (the first painting's foot ended on a hard cut, a line across the column at every repeat), and its sides faded (ENG-46C) */
 let loopBaked: HTMLCanvasElement | null = null;
 function wakeLoop(): HTMLCanvasElement | HTMLImageElement | null {
   if (loopBaked) return loopBaked;
@@ -288,12 +288,18 @@ function wakeLoop(): HTMLCanvasElement | HTMLImageElement | null {
   c.fillRect(0, 0, W, o);
   c.globalCompositeOperation = 'lighter';
   c.drawImage(part, 0, 0);
+  // (its two sides faded: the painting is cut straight down each side)
+  c.globalCompositeOperation = 'destination-in';
+  const gs = c.createLinearGradient(0, 0, W, 0);
+  for (const [at, al] of [[0, 0], [WAKE_SIDE, 1], [1 - WAKE_SIDE, 1], [1, 0]] as const) gs.addColorStop(at, `rgba(0,0,0,${al})`);
+  c.fillStyle = gs;
+  c.fillRect(0, 0, W, h);
   loopBaked = cv;
   return cv;
 }
 
-/** the share of the wake tile cross-faded from its foot into its top */
-const WAKE_LOOP = 0.12;
+/** the share of the wake tile cross-faded from its foot into its top, and the share of its width faded at each side */
+const WAKE_LOOP = 0.12, WAKE_SIDE = 0.16;
 
 /** a streak of rising air (code-drawn, baked once): a thin soft stroke, bright at its head (its top) and trailing off below */
 let streakBaked: HTMLCanvasElement | null = null;
