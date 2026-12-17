@@ -65,8 +65,18 @@ the gap itself is just off screen upright. The level does not ship without the v
 | levelCheck both settings | ok, no errors | (directLevel48 test 7) |
 | tsc | 0 | |
 | seedlist --check | `seedlist: no listed stage "4-8"` (a direct level has no seed list) | logs/seedlist-check-3e6a5fe0e.txt |
+| lock vs the base 24cd71195 (ENG-48B's record, 16 layouts) | `lock: 101/102 stages unchanged`; moved: 4-8 only | logs/lock-fcffab75c.txt |
+| paintcheck 4-8 | `paintcheck: PASS, no new painted style falls through to code terrain` (32 builds, both settings) | logs/paintcheck48-fcffab75c.txt |
+| drawcheck 4-8 alone, both ways | `played 2 of 2 asked`, `PASS (62 s)`, notes only (shrunkOver2_5x 4.50 / 12.25, fails over 32) | logs/drawcheck48-fcffab75c.txt |
+| TOUCH input, punch as a tap (tools/inspect/touch48.ts: castRun with taps, as bots48 runs the toys), seeds 1-4, both shapes, every bot both settings | `touch48 4-8 seeds 1-4 input touch (taps): 72/72 PASS, 0 under 2:00` | logs/touch48-fcffab75c.txt |
+| (castBots' own `--input touch`) | 0/36: its CLI never sets taps, every punch dropped, stuck at every lookout's tree. A harness gap (engine line), not the level | logs/cast-touch-fcffab75c.txt |
+| REAL PAGE, 4 plays (adult N upright, kid E sideways; fresh save, lessons off), every card tapped (trace/traces48.sh; pagebot48.mjs = DIRECT-44's copy + `taps: true`) | all `"end":"shrine"`, 0 rescues, 0 lives lost, 0 page errors, 0 console errors; 160-204 s | trace/logs-fcffab75c/ |
+| LINES TRACE (trace.py: each line on Dot's card within 600 px of its spot) | BAR PASS in 3 of 4; kid E sideways FRESH: the collar line LATE (laid 2850, shown x3832): the fern clue (wayside fernLine) shown at x482 and again x2627-2941, then the kit's keeper must-tip x3217-3593. Engine queue, held with the trace (the brief); in lessons-off it showed at x3051 | trace/logs-fcffab75c/trace-*.txt |
+| (the first page play, before taps) | 12 rescues at the lookouts' trees: the page bot dropped every punch; lines BAR PASS | trace/logs-fcffab75c-notaps/ |
 
 ## Rough spots, plainly
+- On kid Easy with a fresh save the collar teach is held behind the fern clue's second showing and the kit's lookout tip (above).
+- The kit's veil tip says "...while she goes by" (ENG-48C changes the words).
 - The kit's chime/zone card "Gusts blow on a beat. Watch the leaves." shows on 4-8, where nothing shows leaves (stills-final, sideways).
 - The cliff face behind floor I's first overhang ends in hard straight edges (a rectangle) both ways up; without it the shelf read as a rock
   in the sky.
