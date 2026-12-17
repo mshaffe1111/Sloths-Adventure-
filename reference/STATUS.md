@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:49 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:52 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -33,9 +33,11 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 2. 4-3 + 4-4 together (0.10.14): both levels are built and wait only on engine acceptances (4-3: ENG-QUEUE + ENG-MIST; 4-4: the
    ENG-CHIME union). Aim: a candidate on his test link tonight. NOT promised: no date until the lead runs the registration checks himself.
 3. 4-5: ENG-45A's checks -> the lead's accept -> DIRECT-45 builds it (brief ebd44010b).
-4. ART: Tuesday's run for 4-7, 4-8, 4-9 (sandbox 6b21f865b9ed41260c18f4f2) was LOST: the limit stopped the lead before he brought the
-   pictures back and the sandbox ended at its own 50-min limit (status COMPLETED, CHECKED). ~$4.17 spent, nothing bought. HF balance
-   ~$9.50 ESTIMATED, under the ~$10 reserve: the re-run (same spec, spec-789a, ~$4) waits for Matt's "paint".
+4. ART: Tuesday's run (sandbox 6b21f865b9ed41260c18f4f2) was LOST (the limit stopped the lead before the pictures came back; the sandbox
+   ran out its 50 min; ~$4.17, nothing bought). PAINT (Matt 10:52 AM: "Just add 55. So total is 58.93 now"): the true balance before was $3.93,
+   the lead's estimate was ~$5.57 high (HF-SPEND). RE-RUN started: sandbox 6b2404ceecc075d8acb99e2e (h200, 50 min) running run789.sh
+   (59dc65fbc): spec-789a's 66 takes, each half's contact sheet written the moment it ends. Then pick, cut to the lanes' sizes, bring
+   back, terminate, log; ENG-47A, ENG-48A and ENG-49A get their files.
 
 ## Lanes (about five working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/. accept.ts lives on branch t-eng-accept (b70dfd33d); worktree scratchpad/wt-accept.
@@ -45,9 +47,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   fbd60250c, base 3fc614ebf: touched + lock, the scratch merge with t-direct-43 + the molting line, the 4-1/4-2/4-3 traces; budget 2 h.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. The billowed near edge ACCEPTED dde67c4c8 (the lead's accept.ts
   PASS: touched 47 files 277/277, lock 102/102; the lead LOOKED at side-by-side-2 upright and both near-edge crops: soft bank, no hairline;
-  CHECKED). Rough spot named: upright, low in the gorge, the thin rows read as a column of round beads. JOB 2 GO (11 AM): the room's render
+  CHECKED). Rough spot named: upright, low in the gorge, the thin rows read as a column of round beads. JOB 2 GO: the room's render
   cost (~72 ms headless upright vs ~20 for 4-2, inherited), cause first, to within 1.25x 4-2; with it, the thin rows as fewer, larger,
-  uneven puffs, 1e green, retakes. Budget 1 h 30, hard stop 2 h 15. DIRECT-43 merges its final head with ENG-QUEUE's.
+  uneven puffs, 1e green, retakes; GO given this morning. Budget 1 h 30, hard stop 2 h 15. DIRECT-43 merges its final head with ENG-QUEUE's.
 - ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): DONE. 4-5's pieces ACCEPTED 0b5a3d8a2 by the standing ruling (the lead read
   touched-0b5a3d8a2.txt: 4043 pass, the only reds validate.test 40-43, the same four names as its base log; lock 102/102; netBots 1-3
   135/135, page bot matrix 90/90 to the shrine, drawcheck PASS REPORTED; logs on t-eng-45a b54bff197; CHECKED). Its checks had finished
@@ -90,3 +92,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   briefs; 13 finished sessions archived; yesterday's page saved to archive/status/2026-12-15.md.
 - 10:49 AM: ENG-45A ACCEPTED 0b5a3d8a2 (inherited 40-43 only, read by the lead); DIRECT-45 started on it. ENG-MIST's edge ACCEPTED
   dde67c4c8 (accept.ts PASS, stills looked at); its job 2 GO with the thin-row beads folded in.
+- 10:52 AM: Matt topped up HF by $55 (total $58.93; the true balance before was $3.93). The art re-run started (6b2404ceecc075d8acb99e2e).
