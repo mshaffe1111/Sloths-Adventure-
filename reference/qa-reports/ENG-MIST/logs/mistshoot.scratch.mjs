@@ -9,7 +9,7 @@ const [root, outDir, stage, xs, portS] = process.argv.slice(2);
 const X = Number(xs), port = Number(portS);
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
 vite.stdout.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
@@ -77,5 +77,5 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   await ctx.close();
 }
 await browser.close();
-vite.kill();
+try { process.kill(-vite.pid, 'SIGTERM'); } catch { vite.kill(); }
 process.exit(0);

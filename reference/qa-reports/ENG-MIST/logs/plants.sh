@@ -16,5 +16,6 @@ python3 -c "import sys;p='src/game/engine.ts';s=open(p).read();s=s.replace('cons
 plant P9-centre-and-no-keep src/game/engine.ts "else lx = a.x0 + a.x1 >= 2 * p.x ? p.x - HERO_KEEP - pad : p.x + HERO_KEEP + pad - vw;" "else lx = (a.x0 + a.x1) / 2 - vw / 2;"
 plant P10-no-snap src/game/w4Play.ts "const ok = typeof m?.a" "const ok = false && typeof m?.a"
 plant P11-no-billows src/game/w4Play.ts "if (ends.nearGround) billow(ends.near, 1);" ""
-plant P12-fade-bunched-at-ledge src/game/w4Play.ts "const MIST_RAMP_IN = 0.55;" "const MIST_RAMP_IN = 0.75;"
+plant P14-puffs-in-every-row src/game/w4Play.ts "const MIST_PUFF_MIN = 0.12;" "const MIST_PUFF_MIN = 0;"
+plant P15-billow-beads-back src/game/w4Play.ts "if (thinRow && k % 2 !== 0) continue;" ""
 echo EXIT 0

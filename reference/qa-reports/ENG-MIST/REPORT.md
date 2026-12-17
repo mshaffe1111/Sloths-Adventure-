@@ -1,6 +1,6 @@
 # ENG-MIST: 4-3's mist room reads as a room, not a white screen
 
-Branch `t-eng-mist`, base **5008aae64**, code head **dde67c4c8** (the commits after it are this report and its logs). Round 2 (the lead's look, 9:24 PM): the near edge billows; the logs are in accept.ts's form.
+Branch `t-eng-mist`, base **5008aae64**, code head **2fa86d215** (job 2; the commits after it are this report and its logs). Round 1 ended at e66c5b396, round 2 (the billowed edge) at dde67c4c8, accepted by the lead 12-17.
 Times are this container's `TZ=America/New_York date`. Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Brief: reference/handoffs/briefs-1215/eng-mist.txt.
 
 ## What changed (file:line on dde67c4c8)
@@ -23,6 +23,41 @@ Times are this container's `TZ=America/New_York date`. Lead: session_01FhBbYNaMz
     - A mist look lets go over `MIST_LOOK.out` instead of at once.
   - Reset at stage start (:1384-1386).
 - **src/game/mistLook.test.ts** (new): the proof below.
+
+## Job 2: the mist room's render cost (the lead's GO, 12-17 10:49 AM ET)
+**The cause** (named to the lead at 11:10 AM, before any change): the bank's drifting-puff layer, w4Play.ts:867-888 on dde67c4c8 (:741-758 on 5008aae64).
+- It drew a 300x92 puff for every 170x64 cell of the bank: about 61 alpha-blended images a frame, about 3.5 screens of blending over the screen of wash (1f measures 3.55).
+- It drew them even in the thin rows, where each showed at about 9%.
+- How it was found: the real game upright at q0, pinned on the ledge, with a 1-px readback forced around the mist draw. The bank rasterized in 37.6 ms; with the puff images alone skipped, 5.4 ms, and the frame fell from 54 to 18 ms.
+- A plain CPU profile put the time on the hero's `restore`. That is only where Chromium flushes the queued raster.
+
+**The change** (w4Play.ts, mist draw only):
+- The puffs are one baked field (`puffField`: 680 x 256 px, repeating both ways; four rows of the same puffs, wrapped so it joins itself), drawn a 64-px row at a time. Each pixel is blended once, not three to four times.
+- No row is drawn where it would show under `MIST_PUFF_MIN` (0.12): that is the thin rows over open air.
+- Beside ground the field fades in over `PUFF_FADE` 240 px, in 12-px columns, starting 120 px off the ground, as the puffs' own fade did. An 80 px fade in 20 px steps had shown as a faint straight line in the thick rows.
+- The beads (the lead's look): in the thin rows, every other billow is left out and the rest are 1.7x bigger, with lumpy outlines (`lumpyPuff`, baked once).
+
+**Evidence**
+| item | counts line | log |
+|---|---|---|
+| frameprof (logs/mistprof.scratch.mjs: CDP profile and timed sections, pinned in the room, q0, each run on its own port with a build check) | ledge upright, bank raster 64.0 -> 7.6 ms, frame 92.5 -> 23.3 ms; ledge sideways, 37.4 -> 11.3 ms, frame 56.3 -> 28.5 ms; stand upright, 10.8 -> 7.5 ms; stand sideways, 7.3 -> 7.5 ms | logs/frameprof-mist-room-before-after.txt |
+| like for like, against 4-2 in the same harness run (render, the measure asked) | stand upright 1.09x, ledge upright 0.93x, stand sideways 1.06x, ledge sideways 0.05x. Before: 1.63x, 3.67x, 0.06x, 0.04x | logs/perf-mist-room-vs-4-2.txt |
+| render+flush against 4-2, same runs | ledge upright 0.82x, stand sideways 0.97x, ledge sideways 1.07x. **Stand upright 1.47x (before 4.02x): OVER 1.25x**. Upright on the stand the view is widened for the framing (1.65), so more of the world is drawn; not chased in this job | same |
+| the cost check, a plant that bites: mistLook 1f, over a view wholly inside the bank the mist blends at most 1.6 screens | head 1.27; on 5008aae64 3.55 (RED); the per-puff layer (dde67c4c8) 3.55 (RED); puffs in every row (P14) 2.00 (RED) | logs/mistLook-*.txt, logs/plants.txt |
+| mistLook on 2fa86d215 | `# pass 9 / # fail 0` | logs/mistLook-head.txt |
+| mistLook on 5008aae64 (2fa86d215's test file) | `# pass 2 / # fail 7` | logs/mistLook-RED-on-5008aae64.txt |
+| touched (accept form, the tool's whole output) | `# touched 2fa86d215 base 5008aae64`, 47 files, `# tests 278 / # pass 278 / # fail 0`, EXIT 0 | logs/touched.txt |
+| lock (lockall --layouts 16, 5008aae64 recorded, 2fa86d215 checked) | `lock: 102/102 stages unchanged`, EXIT 0 | logs/lock.txt |
+| drawcheck 4-3 both ways (scratch merge 48e083cc2) | `✓ 4-3 port`, `✓ 4-3 land`, PASS (77 s) | logs/drawcheck-4-3.txt |
+| stills retaken (scratch merge 48e083cc2), I looked at all | side-by-side-1/2/3 both shapes, after-crop-near-edge-{upright,sideways} | stills/ |
+
+**Plants on 2fa86d215:** 10 of 12 bite (logs/plants.txt). P3 is retired (see round 2). P15, putting the beads back, does not bite: the beads are a look call, judged on the stills, and no test sees them.
+
+**Looked at, plainly**
+- Upright, the thin rows now show a few large lumpy clouds, not a string of beads.
+- Sideways, the thick strip is one soft bank, with no field line.
+- With the mist shown, upright, the faint haze billows leave a soft column low in the gorge (side-by-side-2-shown-upright, bottom).
+- Process miss, caught and fixed: two of my earlier timing runs reused a port that a leftover dev server from my own earlier run still held, so the "after" read the old build. The scripts now kill the server's whole group and print which build they measured, and every number above is from runs with the right build named.
 
 ## The proof
 | bar item | counts line | log |

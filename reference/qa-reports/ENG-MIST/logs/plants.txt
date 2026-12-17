@@ -1,55 +1,63 @@
 == PLANT P1-thin-is-thick
 not ok 4 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
-  error: '(c) the backdrop keeps only 6% of its contrast through the mist over the gap (a flat white screen; wanted 20% or more)'
-# pass 7
-# fail 1
+  error: '(c) the backdrop keeps only 5% of its contrast through the mist over the gap (a flat white screen; wanted 20% or more)'
+not ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
+  error: '(d) the mist steps by 0.08 between two pixels at 1920.8717948717758,1280: a hard edge'
+not ok 9 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+  error: '(f) the mist draw blended 2.00 screens of area (wanted 1.6 or under)'
+# pass 6
+# fail 3
 == PLANT P2-end-past-x0
 not ok 2 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
-  error: '(a) the mist over his own rock is 1.00 thick at 1456,1080 (wanted under 0.12: plainly visible)'
+  error: '(a) the mist over his own rock is 1.00 thick at 1456,1086 (wanted under 0.12: plainly visible)'
 not ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
 not ok 6 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
-# pass 5
+# pass 6
 # fail 3
 == PLANT P3-no-wander
-# pass 8
+# pass 9
 # fail 0
 == PLANT P4-no-body-rows
 not ok 3 - 1b hidden: every hidden ledge stays unreadable
-  error: '(b) the hidden ledge at 1580 shows through: the mist is only 0.55 thick at 1582,1003'
-# pass 7
+  error: '(b) the hidden ledge at 1580 shows through: the mist is only 0.55 thick at 1614,1024'
+# pass 8
 # fail 1
 == PLANT P5-no-frame
 not ok 7 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
   error: '390x844: the view never held the next 2 ledges that fit with him (at most 1, at 0.0 s: view 1333..1773; ledges 1580..1800, 1880..2100, 2180..2400)'
-# pass 7
+# pass 8
 # fail 1
 == PLANT P8-mist-let-go-at-once
 not ok 8 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
-# pass 7
+# pass 8
 # fail 1
 == PLANT P7-no-hold
 not ok 7 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
   error: '390x844: still standing at 14 s, the view is 726 wide, not back to its usual 440'
-# pass 7
+# pass 8
 # fail 1
 == PLANT P9-centre-and-no-keep
 not ok 7 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
-# pass 7
+# pass 8
 # fail 1
 == PLANT P10-no-snap
 not ok 3 - 1b hidden: every hidden ledge stays unreadable
   error: '(b) the hidden ledge at 1580 shows through: the mist is only 0.73 thick at 1580,1024'
 not ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
   error: '(d) the mist steps by 0.29 between two pixels at 1580.7179487179437,1040: a hard edge'
-# pass 6
+# pass 7
 # fail 2
 == PLANT P11-no-billows
 not ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
 not ok 6 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
-# pass 6
+# pass 7
 # fail 2
-== PLANT P12-fade-bunched-at-ledge
+== PLANT P14-puffs-in-every-row
+not ok 9 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+  error: '(f) the mist draw blended 2.00 screens of area (wanted 1.6 or under)'
 # pass 8
+# fail 1
+== PLANT P15-billow-beads-back
+# pass 9
 # fail 0
 EXIT 0
-DONE

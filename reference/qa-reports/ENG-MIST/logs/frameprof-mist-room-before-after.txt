@@ -1,0 +1,24 @@
+== wt-before 390x844 x9190 port 5371
+section drawMistBank calls/frame 1.0 median ms 64.00 sum/frame ms 63.31
+state {"build":"old","cam":[9058,296],"vw":440,"q":0,"canvas":"780x1688"} frames 34 render ms median 92.50 p90 96.80
+== wt-before 390x844 x8640 port 5372
+section drawMistBank calls/frame 1.0 median ms 10.80 sum/frame ms 16.27
+state {"build":"old","cam":[8596,284],"vw":440,"q":0,"canvas":"780x1688"} frames 65 render ms median 35.00 p90 82.90
+== wt-before 844x390 x9190 port 5373
+section drawMistBank calls/frame 1.0 median ms 37.40 sum/frame ms 39.21
+state {"build":"old","cam":[8754,523],"vw":1169,"q":0,"canvas":"1688x780"} frames 49 render ms median 56.30 p90 64.50
+== wt-before 844x390 x8640 port 5374
+section drawMistBank calls/frame 1.0 median ms 7.30 sum/frame ms 12.27
+state {"build":"old","cam":[8596,490],"vw":1169,"q":0,"canvas":"1688x780"} frames 78 render ms median 27.20 p90 57.40
+== wt-merge 390x844 x9190 port 5375
+section drawMistBank calls/frame 1.0 median ms 7.60 sum/frame ms 8.34
+state {"build":"eng-mist","cam":[9058,296],"vw":440,"q":0,"canvas":"780x1688"} frames 93 render ms median 23.30 p90 32.00
+== wt-merge 390x844 x8640 port 5376
+section drawMistBank calls/frame 1.0 median ms 7.50 sum/frame ms 8.00
+state {"build":"eng-mist","cam":[8556,0],"vw":726,"q":0,"canvas":"780x1688"} frames 87 render ms median 26.10 p90 33.40
+== wt-merge 844x390 x9190 port 5377
+section drawMistBank calls/frame 1.0 median ms 11.30 sum/frame ms 11.83
+state {"build":"eng-mist","cam":[8754,523],"vw":1169,"q":0,"canvas":"1688x780"} frames 85 render ms median 28.50 p90 32.30
+== wt-merge 844x390 x8640 port 5378
+section drawMistBank calls/frame 1.0 median ms 7.50 sum/frame ms 7.84
+state {"build":"eng-mist","cam":[8556,490],"vw":1169,"q":0,"canvas":"1688x780"} frames 91 render ms median 25.50 p90 28.90

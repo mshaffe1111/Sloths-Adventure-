@@ -1,15 +1,15 @@
 draw check: 4-3 at q0, upright and sideways, 4 spots each
-[land 02:36:29] 4-3 land 39s 4 spots, 32 counted frames, 93 sites 
-[port 02:36:29] 4-3 port 40s 4 spots, 32 counted frames, 84 sites 
+[land 16:50:07] 4-3 land 50s 4 spots, 34 counted frames, 93 sites 
+[port 16:50:08] 4-3 port 52s 4 spots, 32 counted frames, 84 sites 
 
 ✓ 4-3 port
 ✓ 4-3 land
   note shrunkOver2_5x 4.00 at spot 1 (x 7900) (reported; fails over 32)
-      src/game/w4Play.ts:1074 (drawSettleGlow) 1.00/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
-      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
-      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/w4Play.ts:1113 (drawSettleGlow) 1.06/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.79/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
 
 played 2 of 2 asked (scenario x orientation)
 
-PASS (60 s; raw results in /tmp/drawcheck-5zOtEy)
+PASS (77 s; raw results in /tmp/drawcheck-aNb5Og)
 EXIT 0

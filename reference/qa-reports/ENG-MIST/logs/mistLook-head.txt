@@ -1,60 +1,67 @@
-# on dde67c4c8
+# on 2fa86d215
 TAP version 13
+# \# blended 1.27 screens
 # Subtest: 1 hidden: every call the mist draw makes is one the software canvas draws
 ok 1 - 1 hidden: every call the mist draw makes is one the software canvas draws
   ---
-  duration_ms: 3370.063354
+  duration_ms: 2721.089129
   type: 'test'
   ...
 # Subtest: 1a hidden: the rock he stands on and the near cliff under it are plainly visible
 ok 2 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
   ---
-  duration_ms: 1.632347
+  duration_ms: 1.861473
   type: 'test'
   ...
 # Subtest: 1b hidden: every hidden ledge stays unreadable
 ok 3 - 1b hidden: every hidden ledge stays unreadable
   ---
-  duration_ms: 3.115271
+  duration_ms: 5.976032
   type: 'test'
   ...
 # Subtest: 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
 ok 4 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
   ---
-  duration_ms: 0.193678
+  duration_ms: 0.25814
   type: 'test'
   ...
 # Subtest: 1d hidden: no straight mist edge: the band's near end is soft and uneven
 ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
   ---
-  duration_ms: 4.08775
+  duration_ms: 13.15094
   type: 'test'
   ...
 # Subtest: 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
 ok 6 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
   ---
-  duration_ms: 2.0315
+  duration_ms: 4.019372
   type: 'test'
   ...
 # Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
 ok 7 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
   ---
-  duration_ms: 48.736818
+  duration_ms: 74.107317
   type: 'test'
   ...
 # Subtest: 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
 ok 8 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
   ---
-  duration_ms: 21.599621
+  duration_ms: 27.226964
   type: 'test'
   ...
-1..8
-# tests 8
+# Subtest: 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+ok 9 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+  ---
+  duration_ms: 524.009265
+  type: 'test'
+  ...
+1..9
+# tests 9
 # suites 0
-# pass 8
+# pass 9
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 4262.275254
+# duration_ms 4413.340906
 EXIT 0
