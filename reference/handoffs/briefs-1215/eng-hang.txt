@@ -1,0 +1,39 @@
+ENG-HANG: THE 4-3 PAGE FREEZES ON EASY SIDEWAYS AT r7b's PAD. Engine line, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write is pasted from `TZ=America/New_York date '+%-I:%M %p'`;
+never type a time or a hash by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST, nothing else unless the work needs it: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief. Evidence on t-direct-43 (head 0d7da4ea6): reference/qa-reports/DIRECT-43/hang-easy/ (three runs:
+r2trace-adult-easy, probe-easy-noline, and the passing r2trace-adult-normal-side), and REPORT.md's table row "lines trace" (the tool:
+LEAD-1209 pagebot + trace.py).
+
+THE FAULT (REPORTED by DIRECT-43, the frames LOOKED at by the lead): the real-page lines trace, adult bot, EASY, SIDEWAYS, on 4-3 freezes
+3 times of 3 at about 105 s wall / 99 s game: the last frame shows Pokey on r7b's pad mid-lift (x about 15,560) beside the tall cliff, under
+the far floor's top. After that page.evaluate never returns (0 page errors, 0 console errors) until the run's wall closes the page.
+- NOT the molting line (a probe with it taken out froze the same).
+- NOT the view: adult NORMAL SIDEWAYS on the same head reaches the shrine (145.3 s). Normal upright passes too.
+- NOT the engine headless: castBots adult Easy 40/40.
+- NEW this round: on d76f6a15e (before ENG-QUEUE 2e3d0d565 and ENG-MIST 2fa86d215 were merged) adult Easy sideways reached the shrine
+  (125.8 s). t-direct-43's merges: 2866a7fc3 = + queue; dfac770ad = + mist; 599308601 = + the molting line.
+A frozen page means the main thread never comes back: if it is the GAME, a phone freezes there. That is the first thing to settle.
+
+STEP 1, FIND (checkpoint within 25 min): reproduce on 0d7da4ea6 with DIRECT-43's tool. When it freezes, ask the page where it is: a CDP
+session (page.context().newCDPSession(page)), Debugger.enable, Debugger.pause, read the paused event's callFrames (function, url, line);
+pause two or three times a second apart. Name the loop: the GAME (engine, a piece, the render, the mist, the queue) or the PAGE BOT / the
+trace harness. Message the lead the top frames verbatim and whose it is, then go straight on to step 2 unless it is outside both.
+If the pause shows nothing useful, bisect: the same run on 2866a7fc3 (queue, no mist) and on dfac770ad (queue + mist).
+
+STEP 2, FIX at the cause, no wider. BASE: 0d7da4ea6. BRANCH: t-eng-hang (new; checked free). Never force-push. Touch only the code at the
+cause and its test. 4-3's data, Dot's words and the mist's look are not yours; never change them. Rule 3: no listing 4-3 around a check.
+- The game's: a test that FAILS on 0d7da4ea6 (bounded: an iteration or frame cap, so it fails instead of hanging), GREEN after; a plant.
+- The page bot's or the harness's: the same, in the bot or the harness, never the game.
+
+THE BAR: the red/green and plant above; no stage id, world number or seed in engine code; the adult Easy SIDEWAYS trace to the shrine on
+your head (BAR PASS), and adult Normal sideways still passing. Then once, on your final code head: `npx tsc --noEmit -p .`; touched in the
+accept form (tools/team/touched.ts --base 0d7da4ea6, its WHOLE output to a log); the lock (first line names the head; 102/102 unchanged
+vs 0d7da4ea6's record unless the fix is meant to move a stage: then say which and why). Push logs under reference/qa-reports/ENG-HANG/.
+The lead runs tools/team/accept.ts t-eng-hang <code hash> --kind engine --lane ENG-HANG --base 0d7da4ea6.
+
+CHECKPOINTS (message the lead, short): (1) the find: frames, whose, which merge brought it; (2) DONE: final code head, the logs' first
+lines, the plant, the trace result, the time used. BUDGET 1 h 15 from start, HARD STOP 1 h 45.
+NOT YOURS: 4-3's data, any words, the mist's look, any other stage. A fault outside the loop you find: STOP, tell the lead.
