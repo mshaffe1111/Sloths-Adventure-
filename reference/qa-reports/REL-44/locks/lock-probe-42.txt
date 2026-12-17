@@ -1,0 +1,4 @@
+# cause probe: lockall --stages 4-2 on 087d4bc5633215a111d4beaec3667310883cabad (the candidate one commit before the chimes row) --check main's record
+lock: 1/1 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): none
+EXIT 0

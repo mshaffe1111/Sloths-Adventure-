@@ -1,0 +1,9 @@
+# seedlist 4-2 --check on cb888af29676f9326f363e0dd9d46b00922cb89e
+seedlist: no listed stage "4-2" (src/game/gen2/listed.ts)
+EXIT 0
+# seedlist 4-3 --check on cb888af29676f9326f363e0dd9d46b00922cb89e
+seedlist: no listed stage "4-3" (src/game/gen2/listed.ts)
+EXIT 0
+# seedlist 4-4 --check on cb888af29676f9326f363e0dd9d46b00922cb89e
+seedlist: no listed stage "4-4" (src/game/gen2/listed.ts)
+EXIT 0

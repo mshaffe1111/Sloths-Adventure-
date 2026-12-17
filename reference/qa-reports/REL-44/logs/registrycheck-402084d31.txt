@@ -1,0 +1,4 @@
+# registrycheck on 402084d31ea5a550a8eff358d54a53b35d44acaf (release-0.10.14 after every merge and the chimes row); start Thu Dec 17 15:51:29 EST 2026
+registrycheck: PASS (18 stages: 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-6, 2-7, 2-9, 3-1, each registered everywhere; 12 hand-made levels' sheets: 3-2, 3-3, 3-4, 3-5, 3-6, 3-7, 3-8, 3-9, 4-1, 4-2, 4-3, 4-4; 18 lists checked in CI; 206 s)
+EXIT 0
+end Thu Dec 17 15:54:56 EST 2026
