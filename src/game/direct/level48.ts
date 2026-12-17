@@ -26,7 +26,7 @@
  * gatekeeper is its toy's spacing moved (lookoutHarness 4-60, guardHarness 4-61, gateHarness 4-62, twoHarness 4-63, hornLookHarness 4-64,
  * notchHarness 4-65).
  *
- * The words: Dot's two lines are ONE row each in dotLinesData.ts (LINE_IDS_48); the gatekeepers' and the horn's lessons are the kit's own
+ * The words: Dot's three lines are ONE row each in dotLinesData.ts (LINE_IDS_48); the gatekeepers' and the horn's lessons are the kit's own
  * (W4Host.tip must), never laid here; the panel by id (storyStage.ts STAGE_PANELS). directLevel48.test.ts holds them verbatim.
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting, Spot } from './lay.ts';
@@ -35,7 +35,7 @@ import { GORGE_ART } from '../gorgeArt.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-17: a change is a text edit in that one row) */
-export const LINE_IDS_48 = { collar: 'say.4-8.collar', spire: 'say.4-8.spire' } as const;
+export const LINE_IDS_48 = { rocks: 'say.4-8.rocks', collar: 'say.4-8.collar', spire: 'say.4-8.spire' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-8: no line '${id}' in dotLinesData.ts`);
@@ -60,7 +60,7 @@ export const TOP = { lip: 11080, gap: 900 } as const;
 
 /** I: the loose rocks (4-1's: A, the overhang a step past it, B past that), and the collared lookout at stair I (4-60's spacing from
  *  its climb: the tree 160 short, the lookout 40 short, its watch the last 140) */
-export const ONE = { spawn: 160, flag: 260, rockA: 900, over: [1000, 1180] as const, rockB: 1400, say: 1950 } as const;
+export const ONE = { spawn: 160, flag: 260, rocksSay: 560, rockA: 1100, over: [1200, 1380] as const, rockB: 1600, say: 1950 } as const;
 export const KEEPER = { tree: 160, monkey: 40, watch: 140 } as const;
 /** a rock's cycle (s): every, warn; Easy a second slower and a second longer warned (4-1's own Easy) */
 export const ROCK = { every: 5, warn: 1.6, offsetB: 2.5 } as const;
@@ -152,9 +152,11 @@ function layout(setting: Setting): DirectLayout {
       rocks: [rock(ONE.rockA, Y.I), rock(ONE.rockB, Y.I, ROCK.offsetB)],
       climbs: [climb(S.I, Y.II, Y.I)], notches: [notch(S.I, Y.I, 1)],
       flags: [flagI], hearts: heartBy(flagI),
-      petals: [...petals(420, 820, Y.I), ...petals(1560, 2000, Y.I)],
+      petals: [...petals(420, 820, Y.I), ...petals(1720, 2000, Y.I)],
       fruit: k1.fruit, monkeys: [k1.monkey],
-      says: [{ x: ONE.say, text: LINES_48.collar, teach: true }],
+      // (the rocks' teach (the lead's words, 12-17 4:46 PM: the rocks have no kit line before the first one) a read before rock A, past
+      //  the stage's opening card; the collar's where the first lookout comes into an upright view)
+      says: [{ x: ONE.rocksSay, text: LINES_48.rocks, teach: true }, { x: ONE.say, text: LINES_48.collar, teach: true }],
     },
     {
       name: 'II the guard', x0: head(S.I), x1: head(S.II),

@@ -14,6 +14,7 @@ import { STAGE_PANELS } from './storyStage.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import { STAGE_CLUES } from '../components/stageClue.ts';
 import { DOT_LINES } from './dotLinesData.ts';
+import { DOT_HINTS, findForStage } from './finds.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { END, FIVE, LEVEL_48, LINE_IDS_48, LINES_48, ONE, PANEL_48, RISE, STAIR, TOP, Y } from './direct/level48.ts';
@@ -29,12 +30,14 @@ const all = <K extends keyof Beat>(s: Setting, k: K) => L(s).beats.flatMap((b) =
 
 /** the lead's words for 4-8, verbatim (the brief and the lead's rulings, 12-17): the one place a test holds them */
 const WORDS = {
+  rocks: 'Rocks again! Wait under the ledge till they fall.',
   collar: "That collar. That's his.",
   spire: "Her spire. That's where we're going, isn't it?",
   panel: [['Pokey', "Five floors of his lookouts. And we're only on three."], ['Dot', "Then we're over halfway. I'm counting that as winning."]],
   row: ['sprint', 'Her Cliff, Floor by Floor', 'Her cliff, five floors. A lookout on every one.'],
   journal: 'Five floors of lookouts. The last one dropped its horn into the mist.',
   clue: { title: 'Eaglets', text: "Her chicks peek over the nest. They've never seen a sloth before." },
+  findHint: 'Her cliff hides more than lookouts. Peek in the ferns.',
 } as const;
 
 test('the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it', () => {
@@ -48,8 +51,8 @@ test('the registry: 4-8 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
 });
 
-test("the words, verbatim: the collar's teach and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)", () => {
-  for (const k of ['collar', 'spire'] as const) {
+test("the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)", () => {
+  for (const k of ['rocks', 'collar', 'spire'] as const) {
     const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_48[k]);
     assert.equal(rows.length, 1, `the ${k} line is one row`);
     assert.deepEqual([rows[0][1], rows[0][5]], ['4-8', WORDS[k]]);
@@ -59,20 +62,26 @@ test("the words, verbatim: the collar's teach and the ending, the one panel, the
   assert.deepEqual(STAGE_PANELS[PANEL_48].map((p) => [p.speaker, p.text]), WORDS.panel);
   assert.equal(STAGE_LINES['4-8'], WORDS.journal);
   assert.deepEqual(STAGE_CLUES['4-8'], WORDS.clue);
+  // (the stage's find, Grandma's photo album, and Dot's hint for it)
+  assert.equal(findForStage(4, 8)?.id, 'w4_book');
+  assert.equal(DOT_HINTS.w4_book, WORDS.findHint);
   // (World 4 has no wayside line for stage 8: none is laid)
   assert.ok(!DOT_LINES.some((r) => r[0] === 'way.4-8'));
   for (const s of SETTINGS) {
     const says = all(s, 'says');
-    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.collar, true, undefined], [WORDS.spire, undefined, 'Dot']], `${s}: the two lines`);
+    assert.deepEqual(says.map((q) => [q.text, q.teach, q.story]), [[WORDS.rocks, true, undefined], [WORDS.collar, true, undefined], [WORDS.spire, undefined, 'Dot']], `${s}: the three lines`);
+    // (the rocks' teach before the first rock, a read ahead of it (at a walk, KEEP.walk, at least 2 s))
+    const firstRock = Math.min(...all(s, 'rocks').map((r) => r.x));
+    assert.ok(says[0].x < firstRock && (firstRock - says[0].x) / KEEP.walk >= 2, `${s}: the rocks line at ${says[0].x}, the first rock at ${firstRock}`);
     // (the collar's teach before the first lookout's watch, as it comes into an upright view (inside one screen of it))
     const first = all(s, 'monkeys').find((m) => m.job === 'lookout')!;
-    assert.ok(says[0].x < first.x0 && first.x - says[0].x <= PORTRAIT_VIEW_W, `${s}: the collar line at ${says[0].x}, the first lookout at ${first.x}`);
+    assert.ok(says[1].x < first.x0 && first.x - says[1].x <= PORTRAIT_VIEW_W, `${s}: the collar line at ${says[1].x}, the first lookout at ${first.x}`);
     // (the ending at the top, past where the horn lookout fumbles its horn)
     const horn = all(s, 'monkeys').find((m) => m.job === 'horn')!;
-    assert.ok(horn.job === 'horn' && says[1].x > horn.fumble && says[1].x < L(s).exit.x, `${s}: the ending line after the fumble, before the exit`);
+    assert.ok(horn.job === 'horn' && says[2].x > horn.fumble && says[2].x < L(s).exit.x, `${s}: the ending line after the fumble, before the exit`);
     // (the game says only these: none of the old 4-8's hints)
     const st = generateStage(cfg(), s) as unknown as { proto?: { hints?: Array<{ text: string }> } };
-    assert.deepEqual((st.proto?.hints ?? []).map((h) => h.text), [WORDS.collar, WORDS.spire], `${s}: the stage's hints`);
+    assert.deepEqual((st.proto?.hints ?? []).map((h) => h.text), [WORDS.rocks, WORDS.collar, WORDS.spire], `${s}: the stage's hints`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_48], `${s}: the one panel`);
   }
 });

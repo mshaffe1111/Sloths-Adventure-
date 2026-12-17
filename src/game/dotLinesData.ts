@@ -262,7 +262,8 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.3-9.out", "3-9", "stage hint", "story", "They're all running from where we're going.", "They're all running from where we're going.", null, null, null],
   ["say.3-9.out.pokey", "3-9", "stage hint", "story", "Then somebody should go.", "Then somebody should go.", null, null, null],
   // (4-8's own lines, said where direct/level48.ts lays them (LINE_IDS_48): the lead's words, 12-17 (DIRECT-48's brief); the first
-  //  collar's teach and the ending at the top)
+  //  collar's teach and the ending at the top; the rocks' teach, the lead's 12-17 4:46 PM)
+  ["say.4-8.rocks", "4-8", "stage hint", "info", "Rocks again! Wait under the ledge till they fall.", "Rocks again! Wait under the ledge till they fall.", null, null, "rock shadow"],
   ["say.4-8.collar", "4-8", "stage hint", "info", "That collar. That's his.", "That collar. That's his.", null, null, "the General's collar"],
   ["say.4-8.spire", "4-8", "stage hint", "story", "Her spire. That's where we're going, isn't it?", "Her spire. That's where we're going, isn't it?", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
