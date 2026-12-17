@@ -1,0 +1,77 @@
+# Release 0.10.14: World 4's third and fourth levels, Not in a Hurry (4-3) and Both Hands (4-4)
+
+**DRAFT (5:30 PM ET 12-17): the lines marked [AT THE FREEZE] are filled from the final frozen head and its CI run; nothing below is
+claimed for the freeze until then.**
+
+**Candidate:** `release-0.10.14`, frozen at **[AT THE FREEZE]**. Commits after it are report-only (`[skip ci]`). Its full candidate
+run: **[AT THE FREEZE]**. An earlier freeze, `c609c46d2` (run 50161519137: 29 of 31 jobs green), found the four reds fixed below.
+
+## What's new for a player, in plain words
+- **4-3, Not in a Hurry** (The Falls). The one where nothing happens for a sloth in a hurry: he stands still and a curled fern unrolls
+  into a bridge, a closed bud opens and its pad lifts him a storey, and a bank of mist settles to show the hidden ledges inside it.
+  Meeca's note opens on her leaf; the great bud at the shrine opens last. Two chimed wind lanes, World 4's wind (taught in 4-2).
+  (`src/game/direct/level43.ts`; `patience.ts`; the painted buds, pad and leaf in `src/assets/w4-43/`.)
+- **4-4, Both Hands** (The Falls). The one with no ground at all: the soldiers' ropes over the white water in a storm, a winch, hung
+  decks, and chimes before each gust; Dot teaches the ropes, the chimes and the horn. (`src/game/direct/level44.ts`; the lines,
+  `pieces/linePiece.ts`, `lineArt.ts`; the hung decks, `pieces/hungPiece.ts`; the winch, `pieces/winchPiece.ts`.)
+- **Dot warns about something new that can hurt him before he gets there** (ENG-QUEUE ruling 1, `dotGuide.ts:508`: a first-time
+  hazard lesson comes in over any card up but a must, a warning, another hazard's or the level's own teach card).
+- **A story card cut short comes back once, in full** (ENG-MUST (3), `dotGuide.ts:560`).
+- **4-2's chime teach is one card** (`direct/level42.ts:356`, `thing: 'chimes'`: the kit's chime tip is then not said after it on Tips).
+- **What's New, 0.10.14, "Slow down, then hold on"** (approved by the lead 3:58 PM): "New stage: Not in a Hurry. When I wait, ferns
+  unroll, buds lift me and the mist settles." / "New stage: Both Hands. No ground at all, just the soldiers' ropes in a storm. I hang
+  on." / "When something new can hurt me, Dot warns me before I get there." / "If Dot has to stop a story, she tells me the whole thing
+  after."
+- **Nothing else in the game moves.** The lock builds every stage, 16 layouts on both settings, against 0.10.13's own record (main
+  `8939dee94`, built here and self-checked against REL-42's records): 3264 of 3264 builds, **99 of 102 stages identical**: 4-3 and 4-4
+  (the new levels) and 4-2's hints only (the chimes row; CHECKED: one commit before it, 4-2 locks identical to main).
+  [AT THE FREEZE: the lock on the final head.]
+
+## Merged into this branch (by hash, never rebased; each level by SQUASH, no level-branch history and no report picture reaches main)
+main `8939dee94` (PR #90, 0.10.13) ->
+- **M1** `66a36e9c3`: t-direct-43 `290a39468` by squash (base `ae51d398c`), 11 conflicts resolved by reading both sides (the trial's,
+  accepted by the lead; replayed by rerere): both levels registered; both toys' hooks (the frond's patience, the falls' w4); both sides'
+  tests kept; the inventory re-emitted from the merged catalog (the row union, checked by script).
+- **M2** `f10370774`: t-direct-44 `96fdb6156` by squash (base `2d383f4c4`, the two lines' merge-base), 9 conflicts (4-3 and 4-4 both
+  registered; both stage names, story chapters, Dot's rows, bot fields; the flower-row sample by the lead's ruling).
+- **F1** `c0887e0dc`: fallsToy.test's pouring water opens the leaf with a flick (the lead's ENG-WIND job 2 ruling, applied to 4-3's copy).
+- **M-44E** `8135ef7f6`: ENG-44E `e3b18d996` (realReach rides a rising bud's pad). **M-R5** `5a7a7b908`: ENG-R5 `3ed1927c2` (the
+  time model counts the patience wait). **M3** `db328e88b`: ENG-CARD `2a9832329` (a bot loaded in a page no longer replaces its
+  matchMedia). **F2** `087d4bc56`: directLevel42.test pins the note's hint in the lead's confirmed words. `402084d31`: 4-2's chimes row.
+- `cb888af29`: VERSION 0.10.14 and What's New. **M1b** `6ce526f55`: 4-3's final head `26e76a9aa` (two chimed wind lanes; storyNoTwice
+  holds both levels' panels). **M-R6** `995e568a5`: ENG-R6 `7fd5ea20a` (eraRoll's quick model counts the patience wait).
+  [AT THE FREEZE: M-MISTREST.]
+- Report pictures and files over 1 MiB of every squash are left out, each named in its folder's `STILLS-OFF-MAIN.md`.
+
+## Fixed on the candidate, at its root (the lead's rulings)
+| What | Found by | Fix |
+|---|---|---|
+| fallsToy.test "pouring water": 4-3's copy of the old test held Jump with no press; main's jumpHold drops that hold | the trial union (green on 4-3's own head) | F1: the flick the lead ruled for w4Runtime's copy (7275bc1c8) |
+| directLevel42.test pinned the note's hint to the old 4-3's words | the merge (red on the union) | F2: the pin kept verbatim, in the lead's confirmed words |
+| zones.test (4-3 declared no wind), storyNoTwice (4-3's panel), rollGuard 4-3 118 s (needs 120) | CI 50161519137 test (2), (5); DIRECT-43 | 4-3's final head (two chimed wind lanes; the panel list), M1b; ENG-R6 (M-R6) |
+| mistLook.test 390x844 "still standing at 14 s, the view is 440 wide, not back to its usual 469": main's at-rest look (ENG-CAM39 job 17, REST_LAND) met ENG-MIST's framing test | CI 50161519137 test (2) #655; red at M1 (main + 4-3), green on 4-3's own head, green with the at-rest look off | ENG-MISTREST on the engine line (the lead: the at-rest look stays; the mist look leaves no trace) [AT THE FREEZE] |
+
+## The checks
+[AT THE FREEZE: the table, REL-42's shape: CI run, suite by name vs 0.10.13's 5,734, gates, lock, registrycheck, castBots, drawcheck,
+clipcheck, builds, the page plays, the test page.]
+
+## Carried, named (the lead's rulings)
+- **4-3's bot rescues (a tools item):** castBots 4-3 seeds 1-40 both settings: every run reaches the shrine, none under 2:00, 0 strands,
+  0 hits; **16 rescues** on the final 4-3 (child Normal 3, child Easy 8, middle 1 + 2, expert 2), at the mist stands (x 8640, 16640:
+  "set down here 8 times") and one at x 12963: the same per tier as DIRECT-43's own run on its head. The lead's 4-3 bar (none under
+  2:00, Normal quick medians 2:20 or more: 143.5 / 143.1 s) is met; the rescues ship as accepted on DIRECT-43.
+- **4-4's water lives:** castBots 4-4 seeds 1-40: 360/360, 0 rescues, 0 under 2:00; 37 lives lost, all to water (kid Normal 14, child
+  8 + 10, middle 1 + 3, expert 1). Named.
+- **4-3's mist, speed (headless):** render + flush median standing upright at the first mist stand 34.45 ms against 4-2's 25.90 ms in
+  the same run = **1.33x** (1.47x on ENG-MIST's head); the second mist stand upright 1.57x; the first sideways 1.55x. Headless numbers
+  cannot prove 30 fps on a phone (PERFORMANCE-RULES §5): a phone check of 4-3's mist rooms is owed.
+
+## Google Play: PLAY-STORE-RULES §6
+What 0.10.14 changes in the app (`git diff 8939dee94 c609c46d2 -- src`: 128 files, 8,120 lines added): two stages and their pieces,
+painted pictures in the bundle, Dot's card queue. A grep of the added lines for fetch, XHR, beacon, socket, http(s) address, wake lock,
+visibility, back/history, indexedDB, AudioContext, navigator: **0 hits in game code** (every localStorage / `import(` hit is in a
+`.test.ts`, one is a TypeScript type) (`logs/playstore-scan.txt`). [AT THE FREEZE: the table, items 1-8.]
+
+🤖 Generated with [Claude Code](https://claude.com/claude-code)
+
+https://claude.ai/code/session_01FhBbYLm9adbjQaVGD2qffj
