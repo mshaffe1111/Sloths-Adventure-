@@ -1,14 +1,36 @@
 # DIRECT-44: 4-4 "Both Hands", the whole level as data. Branch t-direct-44, base 3d07379e74898c71ac44899d49bccab1a75a75f7 (t-eng-44a)
 
-**STOPPED by the lead's ruling (A), 6:43 PM: push and report.** Head: see the last commit on t-direct-44. NEXT STEP: when the engine
-line's fix for the deck walk-off lands (ENG-44A: a linePlan step, "on a hung deck under a line, jump up"), merge it here and re-run
-`npx tsx tools/inspect/castBots.ts --stage 4-4 --seeds 1-40 --setting both --par 3` once (logs/castbots-1-40.txt). Not run on the last
-head: the lines trace (`bash reference/qa-reports/DIRECT-44/trace/traces44.sh <logdir> <port>`, stopped when the layout changed at 6:09 PM)
-and the real-page plays on it (the two at 5990c0510 are below).
+**FINAL ROUND (12-17), head 6e9e0baaa** (level data + ENG-44B b8a64c78e + ENG-44C b477acac6 + the ENG-CHIME union e6741fafb, merged
+clean at 4052dadd7; the chime teach row names `thing: 'chimes'`). **ONE OPEN ITEM: the storm's chime card on the real page** (the lead's
+ruling A, 11:14 AM: ENG-CHIME fixes the page path; my row stays at 450). NEXT STEP: when the lead names ENG-CHIME's fixed head, merge it
+and re-run only `bash reference/qa-reports/DIRECT-44/trace/traces44.sh reference/qa-reports/DIRECT-44/trace/logs 5231` (the 4 plays: the
+lines trace and the 2 page plays) and `npx tsx --test src/game/directLevel44.test.ts`; castBots stands unless the merge touches the level.
 
-Start 5:16 PM (brief read), GO 5:26 PM, stopped 6:43 PM, report 6:50 PM (all from `TZ=America/New_York date`). About 1 h 35 m. Cost:
-$25.17 (get_session, 6:50 PM). Two of my messages carried hand-typed times (6:31 and 6:58 PM, sent before 5:47 PM) and one more
-said 6:31 PM when date said about 6:27 PM: each corrected to the lead.
+### The final round's numbers (each from its log)
+| check | counts line | log |
+|---|---|---|
+| tsc | exit 0 | (run at 4052dadd7 and 6e9e0baaa) |
+| directLevel44.test.ts | `# pass 11 # fail 0` (test 9 judged through the page's guide path as stormRow judges the toy: ONE chime card, Tips Normal and Help Easy) | logs/final-directLevel44.txt |
+| castBots 4-4 seeds 1-40 both settings | kid N 40/40 170 s (min 169.7); kid E 40/40 165.2; adult N 40/40 169.8 (min 152.5); adult E 40/40 165; child N 40/40 183.2; child E 40/40 178; middle N 40/40 153.9 (min 143.1); middle E 40/40 174.9; expert N 40/40 152.5 (min 143). **360/360, 0 rescues, none under 2:00 (fastest 143 s); the quick median (expert N) 152.5 s, over 2:20** | logs/castbots-final.txt, .jsonl |
+| lines trace + page plays (4 real-page plays: adult N upright, kid E sideways, each fresh save and lessons off) | all 4 `"end":"shrine"`, `"lost":[]`, `"rescues":0`, `"pageErrors":0`; ropes, horn and story lines ok in all 4; **the chimes' line: ok only in adult N lessons-off (x4340); MISSING in 3 (`BAR FAIL (1)` each)** | trace/logs/trace-*.txt |
+| lock vs the base 3d07379e7 | `lock: 99/102 stages unchanged`; moved 4-4 (the level), 4-3 (platforms) and 4-6 (platforms, catches, dress, kitDecor) from skills.ts glide required from 4-2 (w4-mix ruling 4; the lead: keep, as expected) | logs/lock-final.txt |
+| the chime card stills, both settings, upright and sideways | 8 shots, EXIT 0; the card "When the chimes ring, a gust is coming. Hold tight!" shows once, no second card as the chimes ring (the shooter lays him at x4420, lessons off) | stills-chimecard/, sheet-chimecard.jpg |
+| the whole unit suite once | see logs/unit-final.txt (inherited reds by ruling: validate.test.ts 40-43) | logs/unit-final.txt |
+
+### THE OPEN ITEM, the chime card on the real page (trace/logs/4-4-*.txt, the SAID lines)
+- adult Normal upright, fresh save: NO chime card at all (Dot's cards: ropes x922, the kit's 'Flick up...' x1906/x3110, horn x6506, story
+  x7442).
+- kid Easy sideways, fresh save and lessons off: the kit's own tip "Chimes! Wind's coming." at x4150-4441 instead; the soldiers' line
+  (laid at x4390, 450 before the chime at 4840) never shows.
+- adult Normal upright, lessons off: the soldiers' line at x4340 (right).
+The engine CALLS three chime lines there since the union (the zone's own line x~4320, the laid teach x4390, the kit's tip x~4560, RealPlay
+said); the unit test's guide model shows one; the page does not. ENG-CHIME's to fix (the lead, 11:14 AM).
+
+Times from `TZ=America/New_York date`. Day 1 (12-15): start 5:16 PM, GO 5:26 PM, stopped 6:43 PM (~1 h 35 m). Day 3 (12-17): GO
+10:55 AM, report 11:15 AM. Cost $40.86 (get_session, 12-17 11:15 AM). Three of my day-1 messages carried hand-typed times; each
+corrected to the lead.
+
+### Day 1's record (kept below as written then: the bar on db6baaa8f, its 8 rescues and their causes, since fixed by ENG-44B/44C)
 
 ## The bar, counts lines copied from the logs
 | check | head | counts line | log |
