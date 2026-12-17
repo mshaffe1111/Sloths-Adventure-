@@ -99,5 +99,5 @@ every limit. The +30 a frame everywhere is the 4 px fade slices.
 - A camera test that measures the clear view must read the HUD band from the zoom of that frame: the view opens.
 
 ## Time
-4:26 PM to about 5:15 PM ET. Two out-of-memory kills and a full disk under parallel runs: five finished worktrees removed, runs redone
+4:26 PM to 6:12 PM ET (TIME_END: the lead's added items done 6:12 PM; accepted at 8a1d89684, 5:46 PM). Two out-of-memory kills and a full disk under parallel runs: five finished worktrees removed, runs redone
 one at a time.
