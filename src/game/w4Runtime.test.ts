@@ -460,17 +460,24 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
       localStorage.clear();
       forgetSent();
     } else {
-      // (a stage judged by its laid hints: a net knot's teach is the kit's, laid nowhere, so a rider of its own goes to it on the net and
-      //  what the real engine says there is what explained it; then a fresh save and memory of sent tips for the check below)
-      for (const f of firsts) {
+      // (a stage judged by its laid hints hears the kit's own words too, as the walker above does (the chimes' "Hear the chimes? ..." as
+      //  the first ones ring, a net knot's teach on the net: laid in no hint; DIRECT-45's 4-5, ENG-45B): a rider of its own on the real
+      //  engine goes to each piece's first in the order he meets them, stands on its floor a gust's whole cycle, or hangs under a knot on a
+      //  net (rideToKnot), and what had been said by then counts with the laid hints below. Then a fresh save and memory of sent tips)
+      const rider = new RealPlay(id, 1);
+      for (const f of [...firsts].sort((a, b) => along(a.first) - along(b.first))) {
         const mk = meshKnot(f);
-        if (!mk) continue;
-        const rider = new RealPlay(id, 1);
-        rideToKnot(rider, mk);
+        if (mk) rideToKnot(rider, mk);
+        else {
+          const fl = rider.platforms.filter((q) => !q.broken && q.x <= f.first.x && q.x + q.width >= f.first.x)
+            .sort((a, b) => Math.abs(a.y - f.first.y) - Math.abs(b.y - f.first.y))[0];
+          if (fl) rider.stand(f.first.x, fl.y);
+        }
+        rider.wait(7);
         heard.set(f.piece.what, rider.said.some((l) => f.piece.words.test(l.text)));
-        localStorage.clear();
-        forgetSent();
       }
+      localStorage.clear();
+      forgetSent();
     }
     // where he is when he comes to the piece (a climb's hint shows as he steps up onto its ledge)
     const before = (q: { x: number; y: number }) => (climb || descent ? q : { x: q.x - 40, y: q.y });
@@ -478,7 +485,7 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     const inBand = (h: (typeof hints)[number], y: number) => h.band === undefined || (y >= h.band[0] && y <= h.band[1]);
     const fires = (h: (typeof hints)[number], q: { x: number; y: number }) => q.x >= h.x && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY) && inBand(h, q.y);
     for (const { piece, first } of firsts) {
-      const ok = route || heard.has(piece.what) ? !!heard.get(piece.what) : hints.some((h) => piece.words.test(h.text) && fires(h, before(first)));
+      const ok = route ? !!heard.get(piece.what) : hints.some((h) => piece.words.test(h.text) && fires(h, before(first))) || !!heard.get(piece.what);
       assert.ok(ok, `${id}: nothing says "${piece.words.source}" before the first of ${piece.what} at (${Math.round(first.x)}, ${Math.round(first.y)})${route ? ` (met ${Math.round(along(first))} px along his way)` : ''}`);
     }
     // each hint shows when he stands where it is meant to show (on a ledge in its trigger area), once
