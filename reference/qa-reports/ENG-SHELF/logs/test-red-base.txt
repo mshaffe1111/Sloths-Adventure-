@@ -1,0 +1,82 @@
+# lipShelf.test.ts on base 5008aae6453e9d44f63b6c3920771a517f111a15 (test file only added)
+TAP version 13
+# Subtest: a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
+not ok 1 - a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
+  ---
+  duration_ms: 104.412015
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/lipShelf.test.ts:15:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    15 misses:
+    World 4 shelf 33 (478 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)
+    World 4 shelf 33 (478 wide): drawn from the kit sheet (the flat plank)
+    World 4 shelf 33 (478 wide): no lip strip in its sprite
+    World 4 shelf 33 (478 wide): no bank end corner in its sprite
+    World 4 shelf 33 (478 wide): no soil body in its sprite
+    World 4 shelf 7 (84 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)
+    World 4 shelf 7 (84 wide): drawn from the kit sheet (the flat plank)
+    World 4 shelf 7 (84 wide): no lip strip in its sprite
+    World 4 shelf 7 (84 wide): no bank end corner in its sprite
+    World 4 shelf 7 (84 wide): no soil body in its sprite
+    World 4 shelf 12 (220 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)
+    World 4 shelf 12 (220 wide): drawn from the kit sheet (the flat plank)
+    World 4 shelf 12 (220 wide): no lip strip in its sprite
+    World 4 shelf 12 (220 wide): no bank end corner in its sprite
+    World 4 shelf 12 (220 wide): no soil body in its sprite
+    + actual - expected
+    
+    + [
+    +   'World 4 shelf 33 (478 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)',
+    +   'World 4 shelf 33 (478 wide): drawn from the kit sheet (the flat plank)',
+    +   'World 4 shelf 33 (478 wide): no lip strip in its sprite',
+    +   'World 4 shelf 33 (478 wide): no bank end corner in its sprite',
+    +   'World 4 shelf 33 (478 wide): no soil body in its sprite',
+    +   'World 4 shelf 7 (84 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)',
+    +   'World 4 shelf 7 (84 wide): drawn from the kit sheet (the flat plank)',
+    +   'World 4 shelf 7 (84 wide): no lip strip in its sprite',
+    +   'World 4 shelf 7 (84 wide): no bank end corner in its sprite',
+    +   'World 4 shelf 7 (84 wide): no soil body in its sprite',
+    +   'World 4 shelf 12 (220 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)',
+    +   'World 4 shelf 12 (220 wide): drawn from the kit sheet (the flat plank)',
+    +   'World 4 shelf 12 (220 wide): no lip strip in its sprite',
+    +   'World 4 shelf 12 (220 wide): no bank end corner in its sprite',
+    +   'World 4 shelf 12 (220 wide): no soil body in its sprite'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'World 4 shelf 33 (478 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)'
+    1: 'World 4 shelf 33 (478 wide): drawn from the kit sheet (the flat plank)'
+    2: 'World 4 shelf 33 (478 wide): no lip strip in its sprite'
+    3: 'World 4 shelf 33 (478 wide): no bank end corner in its sprite'
+    4: 'World 4 shelf 33 (478 wide): no soil body in its sprite'
+    5: 'World 4 shelf 7 (84 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)'
+    6: 'World 4 shelf 7 (84 wide): drawn from the kit sheet (the flat plank)'
+    7: 'World 4 shelf 7 (84 wide): no lip strip in its sprite'
+    8: 'World 4 shelf 7 (84 wide): no bank end corner in its sprite'
+    9: 'World 4 shelf 7 (84 wide): no soil body in its sprite'
+    10: 'World 4 shelf 12 (220 wide): nothing drawn from the World 4 ground sheet (drawn from w4.webp)'
+    11: 'World 4 shelf 12 (220 wide): drawn from the kit sheet (the flat plank)'
+    12: 'World 4 shelf 12 (220 wide): no lip strip in its sprite'
+    13: 'World 4 shelf 12 (220 wide): no bank end corner in its sprite'
+    14: 'World 4 shelf 12 (220 wide): no soil body in its sprite'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/lipShelf.test.ts:104:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 205.67889
+EXIT 1

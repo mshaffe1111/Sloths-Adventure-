@@ -223,12 +223,12 @@ export const ZONE_LINE: Readonly<Record<string, string>> = {
  * (StageHint.teach) about the same thing (FIRST_OF) already played on this stage (`played`: the engine's tip memory). The story keeper,
  * lines-3-1.md (t-story 3557af5c): 3.dark.fallback, "Never where 3-1.teach.still already played".
  */
-export function zoneLine(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true }[], played: (text: string) => boolean): { kind: string; text: string } | undefined {
+export function zoneLine(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; thing?: string }[], played: (text: string) => boolean): { kind: string; text: string } | undefined {
   const kind = zoneKind(z);
   const text = ZONE_LINE[kind];
   if (!text) return undefined;
   const thing = FIRST_OF[text];
-  if (thing && hints.some((h) => h.teach && FIRST_OF[h.text] === thing && played(h.text))) return undefined;
+  if (thing && hints.some((h) => h.teach && hintThing(h) === thing && played(h.text))) return undefined;
   return { kind, text };
 }
 
@@ -246,6 +246,9 @@ export function zoneLineHushed(z: { kind: string; x0?: number; x1?: number; ligh
   return (k === 'dark' || k === 'darkStill') && !!beadRooms?.some((b) => b.x0 < z.x1! && b.x1 > z.x0!);
 }
 
+/** the thing a stage's line teaches: the one its data names (StageHint.thing, ENG-CHIME), else its words' (FIRST_OF) */
+const hintThing = (h: { text: string; thing?: string }): string | undefined => h.thing ?? FIRST_OF[h.text];
+
 /** the zone's line kind: a dark zone whose lights sleep is `darkStill`, every other zone its own kind */
 const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }): string => (z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind);
 
@@ -255,11 +258,11 @@ const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }):
  * `x`). The engine's zone loop asks this BEFORE it marks the kind hinted, so the zone is tried again on the next frame; once the teach has
  * played, zoneLine says nothing. (3-1's first dark box is close on his first frame, before the kit's arrival teach: both were said.)
  */
-export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; shown?: boolean; beforeX?: number }[], x: number): boolean {
+export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; thing?: string; shown?: boolean; beforeX?: number }[], x: number): boolean {
   const text = ZONE_LINE[zoneKind(z)];
   const thing = text ? FIRST_OF[text] : undefined;
   if (!thing) return false;
-  return hints.some((h) => h.teach && FIRST_OF[h.text] === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX));
+  return hints.some((h) => h.teach && hintThing(h) === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX));
 }
 
 /**

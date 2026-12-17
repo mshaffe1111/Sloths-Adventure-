@@ -155,12 +155,16 @@ test('a line can wait on a moment of play, by data: 1-3\'s "excuse me" waits on 
 });
 
 test('a fall is answered a beat later, once, and before the scripted line', () => {
-  // world 4 stage 3 has a "start" line; before it is due, only a fall can bring a line
-  const early = { world: 4, mini: 3, ratio: 0, playedMs: 1000, shownL: false, shownH: false };
+  // a stage with a "start" line and a fall line, found by the property (never by its id: 4-3's line left 'start', DIRECT-43, the lead's
+  // ruling 12-15); before it is due, only a fall can bring a line
+  const at = Object.keys(WAYSIDE).map(Number).flatMap((w) => Object.entries(WAYSIDE[w].stages).map(([m, s]) => ({ w, m: Number(m), s })))
+    .find(({ w, m, s }) => s.at === 'start' && !!hurtLine(w, m));
+  assert.ok(at, 'a stage has a start line and a fall line');
+  const early = { world: at.w, mini: at.m, ratio: 0, playedMs: 1000, shownL: false, shownH: false };
   assert.equal(dueLine({ ...early, hurtAgoMs: HURT_DELAY_MS - 1 }), null, 'not in the middle of the knock-back');
   const h = dueLine({ ...early, hurtAgoMs: HURT_DELAY_MS });
   assert.equal(h?.flag, 'H');
-  assert.equal(h?.line.who, hurtLine(4, 3)!.who);
+  assert.equal(h?.line.who, hurtLine(at.w, at.m)!.who);
   // once the scripted line is due as well, the fall is answered first, then the scripted line, then nothing
   const late = { ...early, playedMs: 8000 };
   assert.equal(dueLine({ ...late, hurtAgoMs: HURT_DELAY_MS })?.flag, 'H');

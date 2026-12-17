@@ -18,6 +18,7 @@
  *   bounce        the bounce mushrooms
  *   crumble-tile  the painted crumbling tiles, when it has any
  *   crumble       World 7's set (stageSheets.ts), every World 7 stage but the lair
+ *   w4-43         4-3's painted buds, the great bud and Meeca's leaf, when the stage holds a bud (budArt.ts)
  * plus what every stage shows (ALWAYS): the HUD sheet and Dot's perch, Pokey's moving clips and the keepsake pickups.
  *
  * QA's control-test runs (2026-10-30): a freeze right after 'hud-atlas' and 'crumble' finished loading on every run (127-761 ms), and
@@ -42,7 +43,7 @@ export interface BuiltStage extends StageDraws {
   config: { worldIndex: number; id: string; secret?: string };
   platforms: ReadonlyArray<{ type?: string; crumbleAfter?: number; drift?: { look?: string } }>;
   boss?: unknown;
-  proto?: (NonNullable<StageDraws['proto']> & { reveal?: { strips: RevealStrips } }) | null;
+  proto?: (NonNullable<StageDraws['proto']> & { reveal?: { strips: RevealStrips }; w4?: { patience?: ReadonlyArray<{ kind: string }> } }) | null;
   daisyX?: number;
   kit?: unknown;
   rivers?: readonly unknown[];
@@ -100,6 +101,8 @@ export function builtStageKeys(st: BuiltStage): string[] {
   // (a laid chase draws its sections off the long-branch sheet, which loaded on the first section drawn: flat brown bars for the first
   // frames a chase came on screen, B2 11-14)
   if (st.chase) out.add('props3');
+  // (a bud, a great bud or Meeca's leaf, patience.ts kind 'bud': 4-3's paintings, budArt.ts; they stand on screen from the first frame)
+  if (st.proto?.w4?.patience?.some((q) => q.kind === 'bud')) out.add('w4-43');
   // (a laid pacer or post draws World 2's next sheet: the mail boat, the open door, the letters: w2NextArt.ts)
   if (st.pacer || st.post) out.add('w2-next');
   // (a laid column dress draws its piece off its own sheet: 2-7's weir on World 2's next sheet)

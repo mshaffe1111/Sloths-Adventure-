@@ -1,0 +1,14 @@
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index 92db935bb..fa0bb7694 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -561,8 +561,7 @@ export class GuideQueue {
+     if (!b || env.hold || (env.danger && !isUrgent(b.line) && !b.line.anyway)) return false;
+     // (ENG-QUEUE ruling 3: read in full, it gives way to ANY line waiting: those waiting count as asked, as after a tap, so only the breath
+     //  applies, not the calm gaps or the busy limit. 3-9's bat card held ~10 s and 4-3's cards ~3x with a line behind them)
+-    this.tapSeq = Math.max(this.tapSeq, this.seq);
+-    return true;
++    return this.mayStart(b, now, env);
+   }
+   /** first-time lessons a level's line has come in over once (they come back once, not again) */
+   private again = new Set<string>();

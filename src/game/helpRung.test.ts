@@ -97,8 +97,10 @@ test("a rung line is help only once the rung says it (a lesson's own words stay 
   assert.ok(!isHelpLine(t), 'the stage ended: a lesson line again');
 });
 
-test("the rung's line waits out an unread lesson card ahead of it, as 1-1's does (the lead's ruling B; helpLineWait.test.ts)", async () => {
-  const { FADE_K, GuideQueue } = await import('./dotGuide.ts');
+// (ENG-MUST (B), the lead's ruling 12-15 6:43 PM: this pinned the 3x WITH the rung's line waiting; rewritten: it comes once the card ahead
+//  has had its reading time, never dropped)
+test("the rung's line comes once an unread lesson card ahead of it has had its reading time, as 1-1's does (helpLineWait.test.ts)", async () => {
+  const { FADE_K, GuideQueue, readMs } = await import('./dotGuide.ts');
   const { pushHelpLine } = await import('./helpLadder.ts');
   const env = { danger: false, moveCount: () => 0, stale: () => false };
   const t = rungLine('leap', 'screen')!;
@@ -106,12 +108,14 @@ test("the rung's line waits out an unread lesson card ahead of it, as 1-1's does
   const q = new GuideQueue(true);
   q.fadeK = FADE_K;
   q.push({ key: 'lesson:fruit:0', text: 'Run through petals to pick them up. Some stages ask you to gather a number of them before the exit opens.', kind: 'info', who: 'Dot', source: 'lesson', soon: true, waitMs: 9000 }, 0);
-  let at = -1;
+  let at = -1, cardAt = -1;
   for (let now = 0; now <= 60000 && at < 0; now += 100) {
     if (now === 3000) pushHelpLine(q, helpGuideLine(t, 'teach') as never, now);
     q.tick(now, env as never);
+    if (cardAt < 0 && q.cur?.line.key === 'lesson:fruit:0') cardAt = now;
     if (q.cur?.line.text === t) at = now;
   }
   rungLinesClear();
-  assert.ok(at - 3000 > 15000, `on her card once the unread card went, ${at - 3000} ms after it was sent`);
+  const read = cardAt + readMs('Run through petals to pick them up. Some stages ask you to gather a number of them before the exit opens.');
+  assert.ok(at >= read && at <= read + 1000, `on her card once the card ahead was read (${at} ms; read at ${read}), not its ${FADE_K}x`);
 });

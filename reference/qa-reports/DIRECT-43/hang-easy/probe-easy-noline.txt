@@ -1,0 +1,16 @@
+{"stage":"4-3","bot":"adult","setting":"easy","orient":"sideways","wall":600,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"Error: page.evaluate: Target page, context or browser has been closed","endText":""}
+  SAID 3.5s x706: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4s x844: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 5.1s x1034: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 6.6s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 7.1s x1034: Dot+1Flick up to hop up or over.Skip tips
+  SAID 8.6s x1291: DotFlick up to hop up or over.Skip tips
+  SAID 11.2s x1991: Dot+1Flick up to hop up or over.Skip tips
+  SAID 12.7s x2415: DotA flag! Fall, and you start again here.
+  SAID 18.8s x3840: DotSlide your thumb down to climb down.
+  SAID 48.8s x7463: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 56.5s x8898: DotThe mist is coming back!
+  SAID 66.7s x11043: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 89.3s x14573: DotShaky branches drop. Don't stop on them!

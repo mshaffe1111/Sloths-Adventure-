@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: normal: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+ok 1 - normal: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+  ---
+  duration_ms: 36.529093
+  type: 'test'
+  ...
+# Subtest: normal: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+ok 2 - normal: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+  ---
+  duration_ms: 14.435622
+  type: 'test'
+  ...
+# Subtest: easy: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+ok 3 - easy: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+  ---
+  duration_ms: 6.810148
+  type: 'test'
+  ...
+# Subtest: easy: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+ok 4 - easy: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+  ---
+  duration_ms: 13.865207
+  type: 'test'
+  ...
+# Subtest: an exit spot already open, or a spot that is not an exit, says nothing on entering its box
+ok 5 - an exit spot already open, or a spot that is not an exit, says nothing on entering its box
+  ---
+  duration_ms: 5.027176
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 852.141405
+EXIT 0

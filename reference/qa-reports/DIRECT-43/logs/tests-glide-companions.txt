@@ -1,0 +1,16 @@
+# REL-42 355911025's glide companion hunks taken; tsc 0
+== leafRow: # pass 5 # fail 0 
+== w4LongDrop: # pass 16 # fail 0 
+== w4Stage46: # pass 15 # fail 0 
+== w4Stage48: # pass 10 # fail 0 
+== w4Stage49: # pass 9 # fail 0 
+== glideStages: # pass 4 # fail 0 
+== skills: # pass 8 # fail 0 
+== levels: # pass 13 # fail 1 
+not ok 7 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  error: |-
+== wayside: # pass 16 # fail 1 
+not ok 6 - plants and payoffs are where the story needs them
+  error: "Cannot read properties of undefined (reading 'text')"
+== meecaStage: # pass 10 # fail 0 
+== directLevel43: # pass 6 # fail 0 

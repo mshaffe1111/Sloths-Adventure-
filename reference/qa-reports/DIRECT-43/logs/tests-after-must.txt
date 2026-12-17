@@ -1,0 +1,11 @@
+# after merging t-eng-must 5e2e23ba5; tsc 0
+== dotGuide: # pass 28 # fail 0 
+== exitSpotLine: # pass 8 # fail 0 
+== helpLineWait: # pass 3 # fail 0 
+== helpRung: # pass 9 # fail 0 
+== storySeen: # pass 13 # fail 0 
+== directLevel43: # pass 6 # fail 0 
+== w4Runtime: # pass 16 # fail 0 
+== budRow: # pass 5 # fail 0 
+== stillRow: # pass 15 # fail 0 
+== noteRow: # pass 3 # fail 0 

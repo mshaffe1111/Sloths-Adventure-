@@ -1,0 +1,13 @@
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index 92db935bb..991c0f2f6 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -490,7 +490,7 @@ export class GuideQueue {
+     //  Only the first time it is shown: coming back once after a level's line came in over it, it waits its turn (no taking turns)
+     //  Not over the level's own TEACH card (StageHint.teach, stageTeach) either: that card is its beat's lesson, and a stock lesson cutting it
+     //  was P13's defect (1-3's trap tip, cut at 1.5 s by the snake's punch lesson: dotTeach.test). A deviation from "any card" put to the lead
+-    if (this.calm && line.hazard && cur && !isUrgent(cur.line) && !cur.line.hazard && !cur.line.stageTeach && !this.saidAt.has(line.key) && now >= CALM.startMs && now - cur.startedAt >= GUIDE.minShowMs) return true;
++    if (false && this.calm && line.hazard && cur && !isUrgent(cur.line) && !cur.line.hazard && !cur.line.stageTeach && !this.saidAt.has(line.key) && now >= CALM.startMs && now - cur.startedAt >= GUIDE.minShowMs) return true;
+     // (ENG-DQ: the level's own line over a general card comes in by ownCutIn, from tick; a general line never cuts the level's own card
+     //  before its whole reading time, whatever it is, and once read that card has been heard)
+     if (cur && ownLine(line) && !ownLine(cur.line)) return false;

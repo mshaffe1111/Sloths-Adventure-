@@ -134,7 +134,7 @@ import { zoneState } from './zones.ts';
 import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing, ZONE_BODY_UP } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
-import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
+import { drawAbyss, drawLandingShadow, MIST_LOOK, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
@@ -182,7 +182,7 @@ import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -540,7 +540,7 @@ const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
 export interface LostLine { key: string; at?: { x: number; y: number } }
 
@@ -1013,6 +1013,10 @@ export class GameEngine {
   private trailOn = false;
   private trailT = 0;
   private barrierMsgCooldown = 0;
+  /** the great bud's lock line has been said (from its box or at the door): its box does not say it again (ENG-MUST) */
+  private exitSpotSaid = false;
+  /** the locked exit's lines said and not yet taken down (text -> it is a great bud's): engine.ts sayLock */
+  private lockSaid = new Map<string, boolean>();
   /** the goal hints already shown this stage (start, and late if well short) */
   private goalSaid = { start: false, late: false };
   /** the watching eagle (1-7: watcher.ts): its rhythm, the eagle drawn for it, where it was when it saw him, and rustling bushes */
@@ -1382,6 +1386,9 @@ export class GameEngine {
     this.skyZ = 1;
     this.frameWide = 1;
     this.camFrame = null;
+    this.lookFrame = null;
+    this.mistAim = null;
+    this.mistU = 0;
     this.skyLookPull = 0;
     this.skyLookAt = null;
     this.moonSteps = moonFlowers(this.currentStage, this.easy ? 'easy' : 'normal');
@@ -1724,6 +1731,16 @@ export class GameEngine {
     // standing or holding on, like a lesson card (lessonTick -> onFindShow)
     this.callbacks.onFind?.(c.findId);
     this.findsWaiting.push(c.findId);
+  }
+
+  /**
+   * A find kept SILENTLY (a patience spot's `find`, patience.ts: a note Dot has just read off a leaf, word for word): the app keeps it in
+   * the satchel (onFind), and nothing else: no bell to touch, no burst or line, and no card (it is never queued for onFindShow), so its
+   * words are not shown twice
+   */
+  private keepFindSilently(fid: string) {
+    if (!FIND_BY_ID[fid]) return;
+    this.callbacks.onFind?.(fid);
   }
 
   /** where Pokey's middle is on the screen, in CSS px (the new HUD flies a pickup from here to its counter); null before the first frame */
@@ -3715,7 +3732,11 @@ export class GameEngine {
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
         if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story, h.about ? { about: h.about } : undefined);
-        else this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined);
+        else {
+          // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
+          const o: GuideOpts | undefined = h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined;
+          this.guide(said, TIP_SAY_S, h.thing ? { ...o, thing: h.thing } : o);
+        }
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
         // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
         // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first
@@ -3974,7 +3995,20 @@ export class GameEngine {
       goalType === 'gauntlet';
 
     const quotaMet = currentProgress >= this.currentStage.config.targetCount;
-    const isExitUnlocked = !isQuotaType || quotaMet;
+    // (World 4: a great bud before the shrine holds it shut until it has opened for him, patience.ts; Dot says why, its own words)
+    const budShut = this.w4?.exitShut() ?? null;
+    const isExitUnlocked = (!isQuotaType || quotaMet) && budShut === null;
+    // (the locked exit's lines come down once what they say is over: a great bud's when it opens, every one once the exit unlocks (a
+    //  quota door's "Sealed: ..." too). Dot's "...sitting right on the shrine door." stayed up over the open shrine while he cheered,
+    //  ENG-MUST (A), the lead 12-15 6:07 PM)
+    if (this.lockSaid.size && (isExitUnlocked || budShut === null)) {
+      for (const [text, bud] of this.lockSaid) {
+        if (!isExitUnlocked && !bud) continue;
+        this.lockSaid.delete(text);
+        if (this.stageHint?.text === text) this.stageHint = null;
+        this.callbacks.onGuide?.(text, 0, true);
+      }
+    }
 
     // Trigger celebration announcement once quota is fulfilled!
     if (isQuotaType && quotaMet && !this.wasQuotaMet) {
@@ -4015,6 +4049,16 @@ export class GameEngine {
     }
 
     if (this.barrierMsgCooldown > 0) this.barrierMsgCooldown -= dt;
+    // (the great bud that holds the shrine shut: Dot says why the first time he steps into its box, not only at the door. On 4-3 it sits
+    //  ~40 px short of the door, and a player who stopped at it to wait never heard why. Once, as the locked exit's line; the door's own
+    //  line below is as it was. ENG-MUST, the lead 12-15 5:39 PM)
+    if (budShut !== null && !this.exitSpotSaid && (!isQuotaType || quotaMet) && !this.exitTotemReached) {
+      const said = this.w4?.inExitSpot(p.x, p.y) ?? null;
+      if (said) {
+        this.exitSpotSaid = true;
+        if (this.stageHint?.text !== said) this.sayLock(said, true);
+      }
+    }
     // Interactive Exit Totem / Sacred Portal Encounter
     if (!this.exitTotemReached && this.currentStage.exitTotemX > 0) {
       // the door only counts when his body is really at it (rules.atExitDoor): level with it on the screen, past it, or
@@ -4053,8 +4097,9 @@ export class GameEngine {
           // (said at once, over any line still up, and marked the locked exit's, whatever its words: the keeper's own door lines read as
           // plain lines and waited behind her mark card, BUILD-16b 11-14: 34 s at 1-6's door with no word why. R-165.241, STAGE-RULES:
           // Dot explains any locked exit)
-          const said = line || 'Finish the goal to open the sanctuary';
-          if (this.stageHint?.text !== said) this.guide(said, 3, LOCK_LINE);
+          const said = (budShut !== null && (!isQuotaType || quotaMet) ? budShut : line) || 'Finish the goal to open the sanctuary';
+          if (said === budShut) this.exitSpotSaid = true;
+          if (this.stageHint?.text !== said) this.sayLock(said, said === budShut);
           }
         }
       }
@@ -7459,9 +7504,14 @@ export class GameEngine {
   /** the guide's keep-outs when a shelter joins the wants' (guideView), refilled in place */
   private readonly guideKeep: Box[] = [];
   private frameWide = 1;
+  /** a mist band's run ahead and him, to frame (w4Play.ts look `ahead`; set by updateCamera's look, read by frameWideStep the next frame) */
+  private lookFrame: Box | null = null;
+  /** a mist's look: where it last aimed the view, and how much it holds it now (eased out as it ends: MIST_LOOK.out) */
+  private mistAim: { x: number; y: number } | null = null;
+  private mistU = 0;
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
-    const fb = this.camFrame, was = this.frameWide;
+    const fb = this.camFrame ?? this.lookFrame, was = this.frameWide;
     if (!fb && was === 1) return;
     const upright = this.viewCssH > this.viewCssW;
     // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
@@ -7560,11 +7610,44 @@ export class GameEngine {
     this.camera.targetY = eased.y - vh * feetAt;
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
     const look = this.w4?.look(p.x, p.y);
+    if (!look) this.lookFrame = null;
+    let aim: { x: number; y: number; u: number } | null = null;
     if (look) {
       // (a knot, on a wide view: kept 110 px in from the left edge, clear of Dot's banner across the middle of the screen)
-      const lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;
-      this.camera.targetX += (lx - this.camera.targetX) * look.u;
-      this.camera.targetY += (look.y - vh / 2 - this.camera.targetY) * look.u;
+      let lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;
+      let u = look.u;
+      // (a mist band over one stretch, 4-3: the run ahead, its next ledges, is FRAMED, and he is never off the screen (the lead, 12-15: he
+      //  still has control while it is framed). With him where it fits, the view moved just enough to hold both; where it does not, the
+      //  view opens as wide as a readable Pokey allows (frameWide, lookFrame), him at its near edge and as much of the run ahead as fits;
+      //  MIST_LOOK.hold s after the mist is fully shown it eases back to the usual view: w4Play.ts MIST_LOOK, ENG-MIST)
+      if (look.ahead) {
+        const a = look.ahead, pad = GIANT_FRAME.padX;
+        const x0 = Math.min(a.x0, p.x - HERO_KEEP), x1 = Math.max(a.x1, p.x + HERO_KEEP);
+        const withHim = x1 - x0 + 2 * pad <= vw;
+        if (withHim) lx = keepInView(lx, vw, x0, x1, pad);
+        else lx = a.x0 + a.x1 >= 2 * p.x ? p.x - HERO_KEEP - pad : p.x + HERO_KEEP + pad - vw;
+        this.lookFrame = u > 0.5 ? { x0, x1, y0: a.y0, y1: Math.max(a.y1, p.y) } : null;
+        if (!withHim) {
+          const since = look.since ?? -1;
+          const k = since < 0 ? 0 : Math.max(0, Math.min(1, (since - MIST_LOOK.hold) / MIST_LOOK.back));
+          u *= 1 - k * k * (3 - 2 * k);
+          if (k >= 1) this.lookFrame = null;
+        }
+      } else this.lookFrame = null;
+      aim = { x: lx, y: look.y - vh / 2, u };
+      if (look.mist) this.mistAim = { x: lx, y: look.y - vh / 2 };
+    }
+    // (a mist's look lets go gently: it ended at once as he stepped off his spot, and the view lurched 70-84 px in a frame. Its blend falls
+    //  over MIST_LOOK.out s, toward where it last looked; a knot's and a tree fall's are as they were)
+    if (look?.mist || (!look && this.mistAim)) {
+      const want = look?.mist ? aim!.u : 0;
+      this.mistU = want >= this.mistU ? want : Math.max(want, this.mistU - dt / MIST_LOOK.out);
+      if (this.mistAim && this.mistU > 0) aim = { ...this.mistAim, u: this.mistU };
+      if (this.mistU <= 0) this.mistAim = null;
+    }
+    if (aim) {
+      this.camera.targetX += (aim.x - this.camera.targetX) * aim.u;
+      this.camera.targetY += (aim.y - this.camera.targetY) * aim.u;
       // (never so far that he leaves the view: his feet stay above the bottom tenth)
       this.camera.targetY = Math.max(this.camera.targetY, p.y - vh * 0.9);
     }
@@ -8986,6 +9069,8 @@ export class GameEngine {
       if ((item.mark === 'letter' || item.mark === 'reply') && !item.collected && this.currentStage.post && drawPostItem(ctx, item, this.gameTime, this.currentStage.post.art)) return;
       drawCollectible(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex);
     });
+    // (a great bud holding the shrine shut stands over its door, under him: w4Play.ts drawOverShrine)
+    this.w4?.drawOverShrine(ctx, this.gameTime);
 
     // Render Meeca if present in level
     if (this.currentStage.daisyX !== undefined && this.currentStage.daisyY !== undefined) {
@@ -10797,10 +10882,21 @@ export class GameEngine {
         p.vx = dir * 240;
         this.camera.trauma = Math.min(1, this.camera.trauma + 0.3);
       },
-      tip: (key, text, seconds) => {
+      // (a kit tip that names the thing it teaches (the chimes) is that thing's first-time teach: said once per save on Tips, whichever of it,
+      //  a stage's row naming the same thing or a zone's fallback comes first; it does not wait out Tips' busy cap, ENG-CHIME)
+      tip: (key, text, seconds, thing) => {
         if (tipHeard(id, key)) return;
         markTipHeard(id, key);
-        this.guide(text, seconds);
+        this.guide(text, seconds, thing ? { thing } : undefined);
+      },
+      // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
+      // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
+      say: (text, seconds) => this.guide(text, seconds, { who: 'Dot', laid: true }),
+      // (a find a patience spot carries, kept as Dot reads its words off the leaf: keepFindSilently)
+      keep: (fid) => this.keepFindSilently(fid),
+      // (a patience spot finished: its moment, for a level's Dot line on it (wayside.ts dotOn, `patience:<id>:done`))
+      moment: (m) => {
+        if (!this.moments.includes(m)) this.moments.push(m);
       },
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
       screech: () => {
@@ -11193,6 +11289,13 @@ export class GameEngine {
    */
   private sayLaid(text: string, seconds: number, who: RaceEndWho = 'Dot', o?: { about?: readonly string[]; closes?: string }) {
     this.guide(text, seconds, { who, laid: true, ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}) });
+  }
+
+  /** the locked exit's line (a must on every help setting), remembered so it comes down once the exit unlocks (`bud`: a great bud's
+   *  words, down as soon as the bud opens) */
+  private sayLock(text: string, bud: boolean) {
+    this.lockSaid.set(text, bud);
+    this.guide(text, 3, LOCK_LINE);
   }
 
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */

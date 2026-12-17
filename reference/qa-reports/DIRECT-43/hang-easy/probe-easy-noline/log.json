@@ -1,0 +1,5827 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 200,
+   "y": 1500,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 200,
+   "y": 1500,
+   "g": 1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 200,
+   "y": 1500,
+   "g": 1.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 291,
+   "y": 1500,
+   "g": 2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 11,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 429,
+   "y": 1500,
+   "g": 2.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 26,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 567,
+   "y": 1500,
+   "g": 3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 41,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 706,
+   "y": 1500,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 56,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 844,
+   "y": 1500,
+   "g": 4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 71,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 991,
+   "y": 1500,
+   "g": 4.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 87,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 5.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 102,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 5.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 117,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 6.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 133,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 6.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 148,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 7.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 164,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 7.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 179,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1153,
+   "y": 1500,
+   "g": 8.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 194,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1291,
+   "y": 1500,
+   "g": 8.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 209,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1430,
+   "y": 1500,
+   "g": 9.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 224,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1577,
+   "y": 1500,
+   "g": 9.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 240,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1715,
+   "y": 1500,
+   "g": 10.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 255,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1853,
+   "y": 1500,
+   "g": 10.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 270,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1991,
+   "y": 1500,
+   "g": 11.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 285,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 2130,
+   "y": 1500,
+   "g": 11.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 300,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 2268,
+   "y": 1500,
+   "g": 12.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 315,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 2415,
+   "y": 1500,
+   "g": 12.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 331,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 2562,
+   "y": 1500,
+   "g": 13.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 347,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 2710,
+   "y": 1500,
+   "g": 13.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 363,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 2848,
+   "y": 1500,
+   "g": 14.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 378,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 2986,
+   "y": 1500,
+   "g": 14.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 393,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3125,
+   "y": 1500,
+   "g": 15.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 408,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3262,
+   "y": 1500,
+   "g": 15.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 423,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3356,
+   "y": 1420,
+   "g": 16.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 439,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3380,
+   "y": 1420,
+   "g": 16.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 454,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3483,
+   "y": 1345,
+   "g": 17.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 469,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3620,
+   "y": 1340,
+   "g": 17.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 485,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3758,
+   "y": 1340,
+   "g": 18.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 500,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 18.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 515,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 19.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 530,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 19.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 545,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 20.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 560,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 20.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 576,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 21.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 591,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3912,
+   "y": 1340,
+   "g": 21.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 606,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4051,
+   "y": 1340,
+   "g": 22.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 621,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4189,
+   "y": 1340,
+   "g": 22.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 636,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4336,
+   "y": 1340,
+   "g": 23.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 652,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4474,
+   "y": 1340,
+   "g": 23.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 667,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4612,
+   "y": 1340,
+   "g": 24.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 682,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4751,
+   "y": 1340,
+   "g": 24.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 697,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 25.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 713,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 25.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 728,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 26.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 743,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 26.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 758,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 27.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 773,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4776,
+   "y": 1340,
+   "g": 28,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 789,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4933,
+   "y": 1340,
+   "g": 28.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 806,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5071,
+   "y": 1340,
+   "g": 29,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 821,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5209,
+   "y": 1340,
+   "g": 29.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 836,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5347,
+   "y": 1340,
+   "g": 30,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 851,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5485,
+   "y": 1340,
+   "g": 30.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 866,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5633,
+   "y": 1340,
+   "g": 31.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 882,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5771,
+   "y": 1340,
+   "g": 31.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 897,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5909,
+   "y": 1340,
+   "g": 32.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 912,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6047,
+   "y": 1340,
+   "g": 32.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 927,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6185,
+   "y": 1340,
+   "g": 33.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 942,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6323,
+   "y": 1340,
+   "g": 33.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 957,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6471,
+   "y": 1340,
+   "g": 34.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 973,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6609,
+   "y": 1340,
+   "g": 34.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 988,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6747,
+   "y": 1340,
+   "g": 35.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1003,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6885,
+   "y": 1340,
+   "g": 35.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1018,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7020,
+   "y": 1340,
+   "g": 36.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1033,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 36.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1049,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 37.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1064,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 37.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1079,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 38.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1094,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1332,
+   "g": 38.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1109,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1302,
+   "g": 39.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1124,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1270,
+   "g": 39.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1140,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1240,
+   "g": 40.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1155,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1210,
+   "g": 40.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1170,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1180,
+   "g": 41.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1185,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1150,
+   "g": 41.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1200,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1118,
+   "g": 42.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1216,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1088,
+   "g": 42.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1231,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1054,
+   "g": 43.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1248,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1024,
+   "g": 43.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1263,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 994,
+   "g": 44.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1278,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 964,
+   "g": 44.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1293,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 932,
+   "g": 45.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1309,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 902,
+   "g": 45.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1324,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 872,
+   "g": 46.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1339,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 842,
+   "g": 46.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1354,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7039,
+   "y": 820,
+   "g": 47.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1369,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7178,
+   "y": 820,
+   "g": 47.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1384,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7325,
+   "y": 820,
+   "g": 48.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1400,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7463,
+   "y": 820,
+   "g": 48.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1415,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 7602,
+   "y": 820,
+   "g": 49.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1430,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 7749,
+   "y": 820,
+   "g": 49.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1446,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 7887,
+   "y": 820,
+   "g": 50.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1461,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8025,
+   "y": 820,
+   "g": 50.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1476,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8163,
+   "y": 820,
+   "g": 51.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1491,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8311,
+   "y": 820,
+   "g": 51.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1507,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8449,
+   "y": 820,
+   "g": 52.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1522,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8587,
+   "y": 820,
+   "g": 52.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1537,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 53.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1552,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 53.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1567,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 54.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1583,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 54.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1598,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 55.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1613,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8750,
+   "y": 723,
+   "g": 55.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1628,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 8898,
+   "y": 820,
+   "g": 56.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1644,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9036,
+   "y": 745,
+   "g": 57,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1659,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9174,
+   "y": 820,
+   "g": 57.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1674,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9311,
+   "y": 745,
+   "g": 58,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1689,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9468,
+   "y": 770,
+   "g": 58.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1706,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9607,
+   "y": 706,
+   "g": 59,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1721,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9745,
+   "y": 770,
+   "g": 59.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1736,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9893,
+   "y": 751,
+   "g": 60.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1752,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10032,
+   "y": 726,
+   "g": 60.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1767,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10171,
+   "y": 801,
+   "g": 61.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1782,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10308,
+   "y": 776,
+   "g": 61.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1797,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10456,
+   "y": 820,
+   "g": 62.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1813,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10594,
+   "y": 820,
+   "g": 62.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1828,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10732,
+   "y": 820,
+   "g": 63.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1843,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10871,
+   "y": 820,
+   "g": 63.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1858,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 64.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1874,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 64.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1889,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 65.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1904,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 65.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1919,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 66.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1934,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 11043,
+   "y": 820,
+   "g": 66.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1950,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11181,
+   "y": 820,
+   "g": 67.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1965,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11319,
+   "y": 820,
+   "g": 67.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1980,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11458,
+   "y": 820,
+   "g": 68.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1995,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11596,
+   "y": 820,
+   "g": 68.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2010,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11743,
+   "y": 820,
+   "g": 69.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2026,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11881,
+   "y": 820,
+   "g": 69.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2041,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2055,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2073,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2091,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2106,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2121,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2136,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2153,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2168,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2183,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2199,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2214,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2229,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12065,
+   "y": 730,
+   "g": 70.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2244,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12203,
+   "y": 820,
+   "g": 70.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2259,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12350,
+   "y": 820,
+   "g": 71.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2275,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 71.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2290,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 72.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2305,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 72.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2320,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 73.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2336,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 74,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2351,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 810,
+   "g": 74.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2366,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 780,
+   "g": 75,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2381,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 750,
+   "g": 75.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2396,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 720,
+   "g": 76,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2411,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 686,
+   "g": 76.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2428,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 654,
+   "g": 77.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2444,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 624,
+   "g": 77.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2459,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 594,
+   "g": 78.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2474,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 564,
+   "g": 78.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2489,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12577,
+   "y": 560,
+   "g": 79.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2504,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12715,
+   "y": 560,
+   "g": 79.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2519,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12862,
+   "y": 560,
+   "g": 80.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2535,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13001,
+   "y": 577,
+   "g": 80.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2550,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13138,
+   "y": 820,
+   "g": 81.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2565,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 81.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2581,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 82.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2597,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 82.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2613,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 83.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2628,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 83.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2643,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 84.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2658,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13311,
+   "y": 820,
+   "g": 84.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2673,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13449,
+   "y": 820,
+   "g": 85.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2688,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13597,
+   "y": 820,
+   "g": 85.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2704,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13735,
+   "y": 820,
+   "g": 86.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2719,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13873,
+   "y": 820,
+   "g": 86.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2734,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14011,
+   "y": 820,
+   "g": 87.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2749,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14149,
+   "y": 820,
+   "g": 87.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2764,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14288,
+   "y": 820,
+   "g": 88.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2779,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14435,
+   "y": 820,
+   "g": 88.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2795,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14573,
+   "y": 820,
+   "g": 89.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2810,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 14712,
+   "y": 820,
+   "g": 89.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2825,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 14849,
+   "y": 820,
+   "g": 90.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2840,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 14988,
+   "y": 723,
+   "g": 90.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2855,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15126,
+   "y": 1023,
+   "g": 91.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2870,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15273,
+   "y": 1080,
+   "g": 91.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2886,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15412,
+   "y": 1080,
+   "g": 92.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2901,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 92.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2916,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 93.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2931,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 93.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2946,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 94.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2961,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 94.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2977,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1070,
+   "g": 95.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2992,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1040,
+   "g": 95.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3007,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1010,
+   "g": 96.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3022,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 980,
+   "g": 96.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3037,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 944,
+   "g": 97.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3055,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 914,
+   "g": 97.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3070,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 884,
+   "g": 98.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3085,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 854,
+   "g": 98.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3100,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 822,
+   "g": 99.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3116,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15647,
+   "y": 820,
+   "g": 100,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3131,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15785,
+   "y": 820,
+   "g": 100.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3146,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15923,
+   "y": 820,
+   "g": 101,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3161,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 16062,
+   "y": 820,
+   "g": 101.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3176,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 16209,
+   "y": 820,
+   "g": 102,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3192,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 16347,
+   "y": 820,
+   "g": 102.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3207,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 16485,
+   "y": 820,
+   "g": 103,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3222,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 16623,
+   "y": 820,
+   "g": 103.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3237,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 16630,
+   "y": 820,
+   "g": 104,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3252,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 16630,
+   "y": 820,
+   "g": 104.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3268,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  }
+ ],
+ "said": [
+  "3.5s x706: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+  "4s x844: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+  "5.1s x1034: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+  "6.6s x1034: DotFlick up to hop up or over.Skip tips",
+  "7.1s x1034: Dot+1Flick up to hop up or over.Skip tips",
+  "8.6s x1291: DotFlick up to hop up or over.Skip tips",
+  "11.2s x1991: Dot+1Flick up to hop up or over.Skip tips",
+  "12.7s x2415: DotA flag! Fall, and you start again here.",
+  "18.8s x3840: DotSlide your thumb down to climb down.",
+  "48.8s x7463: DotThick mist! Maybe it settles for sloths who wait.",
+  "56.5s x8898: DotThe mist is coming back!",
+  "66.7s x11043: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a ",
+  "89.3s x14573: DotShaky branches drop. Don't stop on them!"
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {}
+}

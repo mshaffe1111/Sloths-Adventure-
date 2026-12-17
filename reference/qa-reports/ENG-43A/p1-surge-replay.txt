@@ -1,0 +1,46 @@
+# piece 1 (i), the lead's condition: 4-3 roll 1's twin surges (falls A x 29090 and B x 29815) in RealPlay on HEAD dbdb6daaf99a1e48dc3ee97a3623c9a454ee5db6 (clean worktree), 6:55 PM ET
+## 1. a player's climb, one press at a time (replay.ts): fall A climbed in its own quiet while B pours, the dry ledge, then B
+# normal: steps p89 28631..29200 y1374, p90 29200..29420 y1244, p91 29420..29640 y1114, p92 29640..29925 y984, p93 29925..30145 y854, p94 30145..30365 y724; fall A x 29090..29640 {"pour":3.6,"ease":1.5,"quiet":4.3,"offset":7.5}, fall B x 29815..30365 {"pour":3.6,"ease":1.5,"quiet":4.3,"offset":12.2}
+at the foot of fall A (p89): waited 7.2 s, at t 7.23 fall A 0.00 fall B 1.00, he at 29071, 1374
+  up onto p90: ON IT at t 8.57 (29339, 1244), fall A 0.00 fall B 1.00
+  up onto p91: ON IT at t 9.73 (29559, 1114), fall A 0.00 fall B 1.00
+  up onto p92: ON IT at t 10.90 (29779, 984), fall A 0.00 fall B 0.53
+  on the dry ledge at x 29779: in fall A's water false, in fall B's false
+on the dry ledge (p92): waited 0.8 s, at t 11.93 fall A 1.00 fall B 0.00, he at 29779, 984
+  up onto p93: ON IT at t 13.33 (30064, 854), fall A 1.00 fall B 0.00
+  up onto p94: ON IT at t 14.50 (30284, 724), fall A 1.00 fall B 0.00
+normal: CLIMBED p89 -> p94; frames 435; frames in pouring water 7; frames pushed back while pressing on 0 (most 0.0 px); died false
+# easy: steps p89 28631..29200 y1374, p90 29200..29420 y1244, p91 29420..29640 y1114, p92 29640..29925 y984, p93 29925..30145 y854, p94 30145..30365 y724; fall A x 29090..29640 {"pour":3.6,"ease":1.5,"quiet":4.3,"offset":7.5}, fall B x 29815..30365 {"pour":3.6,"ease":1.5,"quiet":4.3,"offset":12.2}
+at the foot of fall A (p89): waited 7.2 s, at t 7.23 fall A 0.00 fall B 1.00, he at 29071, 1374
+  up onto p90: ON IT at t 8.73 (29387, 1244), fall A 0.00 fall B 1.00
+  up onto p91: ON IT at t 9.97 (29607, 1114), fall A 0.00 fall B 1.00
+  up onto p92: ON IT at t 11.20 (29827, 984), fall A 0.00 fall B 0.33
+  on the dry ledge at x 29827: in fall A's water false, in fall B's true
+on the dry ledge (p92): waited 0.5 s, at t 11.93 fall A 1.00 fall B 0.00, he at 29827, 984
+  up onto p93: ON IT at t 13.33 (30112, 854), fall A 1.00 fall B 0.00
+  up onto p94: ON IT at t 14.57 (30332, 724), fall A 1.00 fall B 0.00
+easy: CLIMBED p89 -> p94; frames 437; frames in pouring water 22; frames pushed back while pressing on 0 (most 0.0 px); died false
+## 2. the moves realReach.ts itself finds up the twin surges (each HIT traced frame by frame in the engine it drives)
+from p@28628..29181 y1374 to p90@29189 y1244: HIT; set off t 4895.10 (fall A 0.00, fall B 1.00), 142 frames, frames in pouring water 15, frames pushed back pressing on 13, died false
+from p@29191..29208 y1244 to p91@29409 y1114: HIT; set off t 4913.43 (fall A 0.24, fall B 0.08), 156 frames, frames in pouring water 19, frames pushed back pressing on 14, died false
+from p@29197..29242 y1244 to p91@29423 y1114: HIT; set off t 4932.23 (fall A 0.24, fall B 0.08), 156 frames, frames in pouring water 19, frames pushed back pressing on 14, died false
+from p@29414..29417 y1114 to p92@29629 y984: HIT; set off t 4960.43 (fall A 0.24, fall B 0.08), 437 frames, frames in pouring water 107, frames pushed back pressing on 49, died false
+from p@29192..29274 y1244 to p91@29476 y1114: HIT; set off t 4979.20 (fall A 0.27, fall B 0.00), 149 frames, frames in pouring water 10, frames pushed back pressing on 0, died false
+from p@29631..29906 y984 to p93@29914 y854: HIT; set off t 4984.17 (fall A 0.67, fall B 0.09), 149 frames, frames in pouring water 15, frames pushed back pressing on 13, died false
+from p@29916..29933 y854 to p94@30134 y724: HIT; set off t 5002.73 (fall A 0.08, fall B 0.24), 156 frames, frames in pouring water 19, frames pushed back pressing on 14, died false
+from p@29922..29967 y854 to p94@30148 y724: HIT; set off t 5021.53 (fall A 0.08, fall B 0.24), 156 frames, frames in pouring water 19, frames pushed back pressing on 14, died false
+from p@30139..30142 y724 to p95@30354 y594: HIT; set off t 5049.73 (fall A 0.08, fall B 0.24), 352 frames, frames in pouring water 4, frames pushed back pressing on 0, died false
+from p@29917..29999 y854 to p94@30201 y724: HIT; set off t 5068.47 (fall A 0.00, fall B 0.29), 150 frames, frames in pouring water 11, frames pushed back pressing on 0, died false
+normal: tool's search: shrine reached true; missed 0; traps 0; up-moves traced in the twin surges 10
+from p@28618..29181 y1374 to p90@29189 y1244: HIT; set off t 4735.30 (fall A 0.00, fall B 1.00), 142 frames, frames in pouring water 15, frames pushed back pressing on 13, died false
+from p@29193..29210 y1244 to p91@29409 y1114: HIT; set off t 4753.63 (fall A 0.24, fall B 0.08), 156 frames, frames in pouring water 19, frames pushed back pressing on 14, died false
+from p@29190..29244 y1244 to p91@29434 y1114: HIT; set off t 4772.43 (fall A 0.24, fall B 0.08), 156 frames, frames in pouring water 19, frames pushed back pressing on 14, died false
+from p@29410..29428 y1114 to p92@29629 y984: HIT; set off t 4800.63 (fall A 0.24, fall B 0.08), 437 frames, frames in pouring water 102, frames pushed back pressing on 47, died false
+from p@29185..29276 y1244 to p91@29498 y1114: HIT; set off t 4819.40 (fall A 0.27, fall B 0.00), 149 frames, frames in pouring water 10, frames pushed back pressing on 0, died false
+from p@29630..29906 y984 to p93@29914 y854: HIT; set off t 4824.37 (fall A 0.67, fall B 0.09), 149 frames, frames in pouring water 15, frames pushed back pressing on 13, died false
+from p@29918..29935 y854 to p94@30134 y724: HIT; set off t 4842.93 (fall A 0.08, fall B 0.24), 156 frames, frames in pouring water 19, frames pushed back pressing on 14, died false
+from p@29915..29969 y854 to p94@30159 y724: HIT; set off t 4861.73 (fall A 0.08, fall B 0.24), 156 frames, frames in pouring water 19, frames pushed back pressing on 14, died false
+from p@30135..30153 y724 to p95@30354 y594: HIT; set off t 4889.93 (fall A 0.08, fall B 0.24), 364 frames, frames in pouring water 4, frames pushed back pressing on 0, died false
+from p@29910..30001 y854 to p94@30223 y724: HIT; set off t 4908.67 (fall A 0.00, fall B 0.29), 150 frames, frames in pouring water 11, frames pushed back pressing on 0, died false
+easy: tool's search: shrine reached true; missed 0; traps 0; up-moves traced in the twin surges 10
+EXIT 0

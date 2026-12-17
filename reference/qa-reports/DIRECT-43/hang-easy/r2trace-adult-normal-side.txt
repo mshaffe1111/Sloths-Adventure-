@@ -1,0 +1,19 @@
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"sideways","wall":158,"end":"shrine","g":145.3,"x":20668,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[38,38],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! TIME 2:25 SCORE 6,200 BEST New! PETALS 32/33 FOES 0 HITS TAKEN 0 Meeca's trail: Behin"}
+  SAID 2.5s x678: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x964: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 5.6s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 9.6s x1411: Dot+1Flick up to hop up or over.Skip tips
+  SAID 10.7s x1697: DotFlick up to hop up or over.Skip tips
+  SAID 19.4s x3840: DotSlide your thumb down to climb down.
+  SAID 19.9s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 24.9s x4189: DotSlide your thumb down to climb down.
+  SAID 53.4s x7325: DotA flag! Fall, and you start again here.
+  SAID 53.9s x7463: Dot+1A flag! Fall, and you start again here.
+  SAID 55.4s x7887: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 74.8s x11052: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 100.5s x14592: DotShaky branches drop. Don't stop on them!
+  SAID 113.7s x15589: DotDon't look at my tail. Molting season. A real season.
+  SAID 140.7s x20632: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 141.2s x20632: Dot+1A Heartbloom! And it's sitting right on the shrine door.

@@ -1,0 +1,36 @@
+# 4-3 before (scratch e868c18e9 = t-direct-43 b7ed322ba + 3fc614ebf + the molting line), adult normal upright, PB_NOTAP=1, Tue Dec 15 21:12:16 EST 2026
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":165,"end":"shrine","g":146.5,"x":20668,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[38,38],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:26 SCORE 6,200 BEST New! PETALS 32/33"}
+  SAID 3.7s x724: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4.7s x1019: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 11.4s x1623: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 13.1s x2093: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 14.8s x2572: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 19.4s x3629: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 21.1s x3840: DotFlick up to hop up or over.Skip tips
+  SAID 22.4s x3840: Dot+1Flick up to hop up or over.Skip tips
+  SAID 26.1s x4244: DotFlick up to hop up or over.Skip tips
+  SAID 27.9s x4723: DotSlide your thumb down to climb down.
+  SAID 55.3s x7574: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 69.6s x10428: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 71.5s x10915: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 75.4s x10942: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 78.5s x11798: Dot+1Pokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in 
+  SAID 80.6s x12350: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 99.2s x13975: Dot+1Pokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in 
+  SAID 101.4s x14564: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 102.6s x14838: DotShaky branches drop. Don't stop on them!
+  SAID 132.6s x18165: DotA flag! Fall, and you start again here.
+  SAID 133.1s x18322: Dot+1A flag! Fall, and you start again here.
+  SAID 141.6s x20632: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 142.3s x20632: Dot+2A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

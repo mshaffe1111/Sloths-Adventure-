@@ -82,7 +82,7 @@ export const STAGE_LINES: Record<string, string> = {
   // World 4 · Mist Cascades
   '4-1': 'That was never the Prowler. That was the General, using him like a hand. I climbed back up anyway.',
   '4-2': 'Opened a leaf and drifted across the falls. Turns out falling is fine, if you do it slowly.',
-  '4-3': 'Climbed the wet steps by the waterfall. Knocked a tree into one of the falls to stop it. They have plenty more.',
+  '4-3': 'Stood still, and the ferns grew me a bridge. Meeca always said slow gets there too.',
   '4-4': 'The chimes ring before the wind comes. I listened, and swung when they said to. Good neighbors, chimes.',
   '4-5': "The Sky Sovereign was mid-dive all afternoon. I stayed under cover. I'd hate to interrupt her.",
   '4-D': "Dot's flight, not mine. Iron thorns, and one gap the width of a folded letter. I couldn't have done it.",
