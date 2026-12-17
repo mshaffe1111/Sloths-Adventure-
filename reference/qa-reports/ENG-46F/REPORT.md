@@ -52,13 +52,29 @@ every limit. The +30 a frame everywhere is the 4 px fade slices.
 - seam-2x-before-after.jpg: the wake's foot over his head on 16a, 2x crops. Before: bands at each fade step (the sharpest row step on
   the falls side 5.9 grey levels, at y 958 = the join); after: a smooth fade, no row step above the painted basin floor's.
 
+
+## The lead's added bar (5:05 PM): airRide changes the camera on every stage with rising air
+1. **Every stage that lays rising air** (built by the game, both settings, layouts 1-3; a sweep of st.proto.w4.updrafts, the 'geyser'
+   zones World 9's vents lift from, and stage.dives): **4-2** (4 updrafts), **4-6** (14 dives' wakes), **4-7** (11 updrafts), **4-9** (1
+   updraft), **9-1** (1 geyser), **9-3** (4), **9-4** (3), **9-5** (5), **9-6** (5), **9-8** (9), **9-9** (10). No other stage.
+2. **4-2's first updraft ride, base vs head, the same frames** (shoot42.mjs: he is set in the updraft at its foot with the leaf open and
+   Jump held; the engine is frozen at the same game times on both heads, so only the camera differs; logs/4-2-ride-{base,head}.txt):
+   - UPRIGHT: the camera identical at every frame (camY 1456, 1357, 925, 493, 109, 0, 0 on both).
+   - SIDEWAYS: the head's view sits 13-40 px higher (he lower on the screen) while he rises: at 0.3 s base had his head 37 px into the HUD
+     band (head 1801, clear view from 1838), the head keeps it 3 px clear; 1.8-7 s 15 px clear vs base 2. Better, never worse.
+   - At the TOP of the ride (8 s, 9.5 s, he hovers at y 176-198) both heads have the view at the level's top edge (camY 0; base 10 at
+     9.5 s): his head is under the HUD band there on both, upright and sideways. That is 4-2's height (the updraft's top 160 px from the
+     level's top), not the camera rule: found, not mine (named for the lead).
+   - stills/4-2-first-updraft-ride-upright-base-head.jpg (base row over head row) and -sideways-base-head.jpg (base | head).
+3. **Every camera test file** (the 22 camera files plus every test that drives updateCamera, 351 tests): head 351/351 (above).
+
 ## Named, not done
 - Sideways at the very start of the tell (her line 555 px over his feet), even the 1.65 view is short: the line shows from about the
   tell's second fifth (37/48 Normal, 44/59 Easy frames). A wider cap would cost more frame (more world drawn).
 - The stills are pinned shots (shoot46 holds him in place); the test rides the real wake.
 
 ## Found, not mine
-- None new.
+- 4-2: at the top of its first updraft he hovers within the HUD band on base and head alike (the view is at the level's top edge).
 
 ## Learned
 - Before writing a new camera rule, look for the piece hooks the engine already has (PieceHost.focus / frame): both shapes were one call.
