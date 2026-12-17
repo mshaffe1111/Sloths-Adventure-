@@ -20,6 +20,9 @@ line). The cut tool's crossfade is fixed properly on the next HF run (blend with
 
 ## 4-8 (ENG-48A)
 - gate.webp 100x400, horn.webp 64x40, collar.webp 120x48.
+  gate.webp REPLACED 12-17 by the lead: the painted cut read as two stakes with sky between (ENG-48A's still 4-62 shut). Now a shut
+  panel of 4 of the SAME painted stakes (left, right, left, right; 20 px apart, 0-4 px up/down), the painted ring laid back on top;
+  composed locally from the painted pixels, no new paint. Same 100x400 (1:4).
 - mk-bristle, mk-dazed, mk-hornsit, mk-hornblow, mk-fumble .webp, 200x170 each, bottom-anchored, facing right, the iron collar on:
   the capuchin angry, knocked dizzy (sitting), sitting with the horn, blowing it, and fumbling it (dropping).
   Scale 0.213 of the take, sized to match the capuchin already in w4-props.webp.
