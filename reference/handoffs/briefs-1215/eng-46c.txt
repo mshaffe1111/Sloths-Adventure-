@@ -1,0 +1,26 @@
+ENG-46C (engine, Opus 5.5 high, tag engine). Owner: ENG-HANG's session, woken. Brief by the lead, 12-17.
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+4-6 "Mid-Dive" is laid (DIRECT-46). Its stills (t-direct-46 859498266, 21 beats x both shapes x both settings; the lead LOOKED at the
+sheets + 05, 07, 16) read ROUGH. These are the engine's draw, not the level's data. ONE job, 4-6's look:
+(1) Under the lips HER body is drawn over Pokey: draw order (Pokey on top where he rides her wake / waits at a lip).
+(2) Her wake reads as one more white waterfall, not WIND she makes. It must read as rising air she leaves behind (motion, direction,
+    what it carries), distinct from the falls behind it, both shapes.
+(3) The twist's second line is lost against the falls when upright (stills 16): it must read on top of the falls.
+(4) Seams: a hard lighter rectangle in the wake column (16 upright); a white stair-stepped block at a fall's foot (05).
+(5) The rest panel 'dive.rest' (H6, x 11260) sits under a "cave" built from a thin moss_stone Floor row + a cascades row: it reads as a slab.
+    Make it read as a sheltered rest, from an existing painted piece if one fits (4-1's gorge lip, gorgeArt) or name the art it needs.
+(6) Retire what is left of the OLD 4-6 builder (t-eng-46r ae671ac5d retired most of it) and its test w4Puzzles.test.ts:119
+    "4-6 in the real engine: shut, the pinwheel..." (it reads kitOf(r).rooms, null now). A test of a removed piece goes with the piece.
+
+FIRST (within 20 min): one message to the lead naming each item's cause (file:line) and fix. Painted art is the LEAD's: anything that
+changes a major part of the look (likely (2), maybe (5)) is painted on Hugging Face by the lead; say exactly what picture you need (what,
+size against Pokey, frames) and build the rest while it is made. Small code-drawn touches are fine. No data patches to 4-6.
+
+BASE: origin/t-direct-46 b43261f3e (4-6 + ENG-46A 879bc6b6f + the retirement). Branch t-eng-46c. Push there only.
+ENG-46B works the bots on t-eng-46b (bot files); stay out of its files.
+BAR: before/after stills of beats 05, 07, 16 and each lip, both shapes, both settings (a contact sheet; the lead looks); drawcheck 4-6;
+the frame cost of what you add (reference/PERFORMANCE-RULES.md: no new per-frame image churn); tsc; touched.ts b43261f3e with the FIRST
+line '# touched <head> base b43261f3e', its listed files run; lockall --layouts 16 record on b43261f3e, check on your head (102/102 unless
+(5) moves a piece: name it). Logs under reference/qa-reports/ENG-46C/.
+CLOCK: 1 h 15, hard stop 1 h 45 from your start. At the stop, push what you have and say where it stands.

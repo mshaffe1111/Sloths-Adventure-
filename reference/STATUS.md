@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -30,7 +30,7 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 
 ## Today, Thu 12-17: what reaches Matt, and by when
 1. 4-2's APK link: now (above).
-2. 4-3 + 4-4 together (0.10.14) [AT RISK 1:33 PM: 4-3's Easy sideways page freeze, ENG-HANG finding it]: both levels are built and wait only on engine acceptances (4-3: ENG-QUEUE + ENG-MIST; 4-4: the
+2. 4-3 + 4-4 together (0.10.14) [freeze FIXED 2:16 PM: ENG-HANG 59f42e01f accepted; 4-3 waits on its trace + suite, ENG-44E and ENG-R5]: both levels are built and wait only on engine acceptances (4-3: ENG-QUEUE + ENG-MIST; 4-4: the
    ENG-CHIME union). Aim: a candidate on his test link tonight. NOT promised: no date until the lead runs the registration checks himself.
 3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6 on its full round (119 s now).
 4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
@@ -315,3 +315,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-R5 (ENG-45B woken). DIRECT-44: petal move 07f8f29e2 (24 of 25 in every page play, the one left a teach lure, kept), castBots 360/360;
   told to merge ENG-44D c77e1fa4c now (it was waiting on it). DIRECT-46: props2 out of the 4-6 sheets row (fb6343bf3, stageSheets 9/0).
   OWNED: the lead's 2:08 stamp to DIRECT-44 was typed, sent at 2:07 by date.
+- 2:16 PM: ENG-HANG ACCEPTED BY RULING 59f42e01f (accept.ts failed only on the touched log's first line; the lead read it: the same 13 files
+  as his own touched.ts, 126/126; lock 102/102 vs 0d7da4ea6; fix w4Play.ts:932-935 read, right; Easy + Normal sideways traces REPORTED).
+  Named to DIRECT-43 (merge, traces, final lock, suite once; R3/R5 reds known). ENG-44E and ENG-R5 heads go straight into REL-44's union.
+  REL-44: main's lock record done (8939dee94, 102 stages; kept on trial dbfb66113). DIRECT-44 merged ENG-44D (96fdb6156): w4RealReach 4-4
+  green, all 9 decks; the old lane-check text red only (main has the fix); its suite running (~2 h). DIRECT-46: lock 101/102 (only 4-6),
+  drawcheck PASS, head b43261f3e. ENG-46A: 879bc6b6f lock/build/tsc green; its two touched logs land ~3:05-3:20. ENG-46C STARTED in
+  ENG-HANG's session (brief eng-46c.txt): 4-6's look, items (1)-(6), base b43261f3e.
