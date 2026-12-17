@@ -1,0 +1,181 @@
+TAP version 13
+# Subtest: calm: every part of the piece plays and no layer does
+ok 1 - calm: every part of the piece plays and no layer does
+  ---
+  duration_ms: 0.722484
+  type: 'test'
+  ...
+# Subtest: each state moves the parts it should
+ok 2 - each state moves the parts it should
+  ---
+  duration_ms: 0.291769
+  type: 'test'
+  ...
+# Subtest: the state moves a bar at a time: up quickly, down slowly, and never past where it is going
+ok 3 - the state moves a bar at a time: up quickly, down slowly, and never past where it is going
+  ---
+  duration_ms: 0.147333
+  type: 'test'
+  ...
+# Subtest: the layers are written from the piece itself: its tune for the shine, instruments it already plays for the drive
+ok 4 - the layers are written from the piece itself: its tune for the shine, instruments it already plays for the drive
+  ---
+  duration_ms: 19.540462
+  type: 'test'
+  ...
+# Subtest: a state change crossfades on the bar line: the layer fades in over a beat or so, never jumps
+ok 5 - a state change crossfades on the bar line: the layer fades in over a beat or so, never jumps
+  ---
+  duration_ms: 84.274183
+  type: 'test'
+  ...
+# Subtest: the stinger grid: a stinger waits for the next eighth note, but never long
+ok 6 - the stinger grid: a stinger waits for the next eighth note, but never long
+  ---
+  duration_ms: 36.153625
+  type: 'test'
+  ...
+# Subtest: a boss piece's phases build: phase 2 adds the drive, phase 3 the taiko and brass on top
+ok 7 - a boss piece's phases build: phase 2 adds the drive, phase 3 the taiko and brass on top
+  ---
+  duration_ms: 95.981198
+  type: 'test'
+  ...
+# Subtest: a boss fight past its first phase never drops into the arrangement's breakdown
+ok 8 - a boss fight past its first phase never drops into the arrangement's breakdown
+  ---
+  duration_ms: 117.077766
+  type: 'test'
+  ...
+# Subtest: every world: a stage is a pool of 12-16 chunks from 2-3 tunes of its own, with a C, a bridge and quiet passages
+ok 9 - every world: a stage is a pool of 12-16 chunks from 2-3 tunes of its own, with a C, a bridge and quiet passages
+  ---
+  duration_ms: 438.582144
+  type: 'test'
+  ...
+# Subtest: Pokey's motif opens a tune in every world, on that world's lead
+ok 10 - Pokey's motif opens a tune in every world, on that world's lead
+  ---
+  duration_ms: 18.239755
+  type: 'test'
+  ...
+# Subtest: the sections vary: in a whole form no 8 bars of the tune come back note for note more than twice
+ok 11 - the sections vary: in a whole form no 8 bars of the tune come back note for note more than twice
+  ---
+  duration_ms: 20.55333
+  type: 'test'
+  ...
+# Subtest: the chunks never come in the same order twice: two stages of a world differ, and the same stage plays the same each time
+ok 12 - the chunks never come in the same order twice: two stages of a world differ, and the same stage plays the same each time
+  ---
+  duration_ms: 2959.433678
+  type: 'test'
+  ...
+# Subtest: every section stays in the stage's key: each chord's root is a note of the scale
+ok 13 - every section stays in the stage's key: each chord's root is a note of the scale
+  ---
+  duration_ms: 71.038714
+  type: 'test'
+  ...
+# Subtest: the variations keep every bar whole, and a hint is quieter than the bar it hints at
+ok 14 - the variations keep every bar whole, and a hint is quieter than the bar it hints at
+  ---
+  duration_ms: 57.193592
+  type: 'test'
+  ...
+# Subtest: a written world theme a stage plays is laid out as a form too, from its own tune
+ok 15 - a written world theme a stage plays is laid out as a form too, from its own tune
+  ---
+  duration_ms: 2.906924
+  type: 'test'
+  ...
+# Subtest: a chained stage never brings a chunk back within two minutes, over ten minutes of play, in every world
+ok 16 - a chained stage never brings a chunk back within two minutes, over ten minutes of play, in every world
+  ---
+  duration_ms: 2334.559697
+  type: 'test'
+  ...
+# Subtest: a chained stage plays its sections in the order it chose
+ok 17 - a chained stage plays its sections in the order it chose
+  ---
+  duration_ms: 106.310513
+  type: 'test'
+  ...
+# Subtest: the signature, the menu loop and the map's ten variations are valid notation; the hook opens with Pokey's motif, in a key and meter no world has
+ok 18 - the signature, the menu loop and the map's ten variations are valid notation; the hook opens with Pokey's motif, in a key and meter no world has
+  ---
+  duration_ms: 1304.868967
+  type: 'test'
+  ...
+# Subtest: every screen that should have music maps to a real piece
+ok 19 - every screen that should have music maps to a real piece
+  ---
+  duration_ms: 13.383926
+  type: 'test'
+  ...
+# Subtest: the title screen plays the game's signature, whatever world is behind it (never a world's tune); the pause menu keeps the stage's own (SN-6); the map hands the tune to the world's lead
+ok 20 - the title screen plays the game's signature, whatever world is behind it (never a world's tune); the pause menu keeps the stage's own (SN-6); the map hands the tune to the world's lead
+  ---
+  duration_ms: 0.278285
+  type: 'test'
+  ...
+# Subtest: every cutscene panel in the game has music
+ok 21 - every cutscene panel in the game has music
+  ---
+  duration_ms: 20.939178
+  type: 'test'
+  ...
+# Subtest: story music tells the story: Meeca, the storm, dusk, the boss, the ending
+ok 22 - story music tells the story: Meeca, the storm, dusk, the boss, the ending
+  ---
+  duration_ms: 3.494339
+  type: 'test'
+  ...
+# Subtest: every world has an ambience bed
+ok 23 - every world has an ambience bed
+  ---
+  duration_ms: 0.199244
+  type: 'test'
+  ...
+# Subtest: stingers are valid notation and a sensible length
+ok 24 - stingers are valid notation and a sensible length
+  ---
+  duration_ms: 0.792063
+  type: 'test'
+  ...
+# Subtest: SN-7: speech dips the music 4-6 dB, in 80 ms, back over 400 ms after the last letter
+ok 25 - SN-7: speech dips the music 4-6 dB, in 80 ms, back over 400 ms after the last letter
+  ---
+  duration_ms: 1.27149
+  type: 'test'
+  ...
+# Subtest: SN-7: Dot chirps once per line, when her bubble goes up
+ok 26 - SN-7: Dot chirps once per line, when her bubble goes up
+  ---
+  duration_ms: 0.568107
+  type: 'test'
+  ...
+# Subtest: the offer: Dot's line, then the re-ask's, word for word
+ok 27 - the offer: Dot's line, then the re-ask's, word for word
+  ---
+  duration_ms: 44.510317
+  type: 'test'
+  ...
+# Subtest: the two answers are pictures: YES the stone that grows with Pokey on it, NO Pokey jumping; no words on them, no tick or cross
+ok 28 - the two answers are pictures: YES the stone that grows with Pokey on it, NO Pokey jumping; no words on them, no tick or cross
+  ---
+  duration_ms: 0.970268
+  type: 'test'
+  ...
+# Subtest: Back is a no: the back stack's top handler answers no, once; letting go takes it off
+ok 29 - Back is a no: the back stack's top handler answers no, once; letting go takes it off
+  ---
+  duration_ms: 0.633047
+  type: 'test'
+  ...
+# Subtest: the NO card's Pokey is a real mid-leap from the standard atlas, not the arms-out apex (a T-pose on the card: the lead, 11-11)
+ok 30 - the NO card's Pokey is a real mid-leap from the standard atlas, not the arms-out apex (a T-pose on the card: the lead, 11-11)
+  ---
+  duration_ms: 0.649023
+  type: 'test'
+  ...
