@@ -80,9 +80,10 @@ export const X = {
   h6: [{ x0: 6400, x1: 6592, y0: 2712, y1: 2904 }, { x0: 6720, x1: 6880, y0: 2872, y1: 3032 }, { x0: 6912, x1: 7104, y0: 2520, y1: 2712 }],
   scout: [{ x: 6640, y: 3040 }, { x: 6640, y: 2780 }, { x: 6900, y: 2780 }, { x: 7150, y: 2640 }, { x: 7160, y: 2550 }],
   l4: [7200, 7900] as const, slitSay: 7400,
-  /** 6: the slit's net, the slit (its patch box's left at x0 + 32 x 12, top at top + 32), the far knot's bundle, the ledge */
-  n7: { x0: 7900, x1: 8540, top: 2500, bottom: Y.ground }, slit: { x: 8348, y: 2612, side: -1 as const },
-  n8: { x0: 8540, x1: 8860, top: 2260, bottom: 2900 }, l5: [8860, 9500] as const,
+  /** 6: the slit's net, the slit (its patch box's left at x0 + 32 x 16, at the net's right side, top at top + 32: its far knot in one
+   *  upright screen with him at its near edge), the far knot's bundle, the ledge */
+  n7: { x0: 7900, x1: 8540, top: 2500, bottom: Y.ground }, slit: { x: 8476, y: 2612, side: -1 as const },
+  n8: { x0: 8540, x1: 8780, top: 2260, bottom: 2900 }, l5: [8780, 9500] as const,
   /** 7: down a net to the trips' floor; trip A (rocks): its net, spot, bundle, rock, the ledge past it */
   n9: { x0: 9500, x1: 9800, top: 2240, bottom: Y.trips }, rocksSay: 9900,
   n10: { x0: 10300, x1: 10600, top: 2760, bottom: Y.trips }, k3Spot: { x0: 10520, x1: 10600, feet: 2830 },
