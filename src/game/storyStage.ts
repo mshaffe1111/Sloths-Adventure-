@@ -38,6 +38,13 @@ const FALLS = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: '
   D('She started it this morning. It\'s a very long way down.', '=', { sting: 'laugh' }),
 ]);
 
+// ── WORLD 4 · 4-5 Together: the rest ledge on the soldiers' nets (new lines, the lead's 12-15; Matt 12-15: the story in a box). The World 4
+//    day scene the falls panels use (no plate), Dot close by him ──
+const TOGETHER = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'sparkles' } }, [
+  P('You untie. I hang on. That\'s teamwork.', 'P:happy@.3 D@.4^.35'),
+  D('Mostly I untie. But you hang on beautifully.', 'P:happy@.3 D:perch@.4^.35'),
+]);
+
 /** every in-stage story panel, by id (the id a stage lays): its lines, each a story panel the story player can draw */
 export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   /** the opening hang, at the vine's knot */
@@ -54,6 +61,8 @@ export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   'falls.feather': FALLS.slice(0, 1),
   /** 4-2: the Sovereign far off down her falls, mid-dive */
   'falls.sovereign': FALLS.slice(1, 4),
+  /** 4-5: the rest ledge on the soldiers' nets, Dot close */
+  'together.rest': TOGETHER.slice(0, 2),
 };
 
 /** every line any stage panel plays (for the no-line-twice test and the panel check) */

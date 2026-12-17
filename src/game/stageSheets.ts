@@ -129,7 +129,7 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   '3-9': ['foe:jaguar', 'w39', 'friends'],
   // (4-1 the direct level, direct/level41.ts: no animal, no bush; its gorge, lips, caps, mist, rocks, claw and panels draw from their own
   //  pictures, asked for by their pieces (gorgeArt.ts, w4Grit.ts, clawPiece.ts, StagePanel). The old 4-1's snake and bushes are gone)
-  '4-5': ['foe:eagle', 'props2'],
+  '4-5': ['props2'],
   '4-6': ['foe:goldsnake', 'props2'],
   '5-1': ['foe:spider'],
   '5-2': ['foe:spider'],

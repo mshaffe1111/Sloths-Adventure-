@@ -262,6 +262,11 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.3-9.out", "3-9", "stage hint", "story", "They're all running from where we're going.", "They're all running from where we're going.", null, null, null],
   ["say.3-9.out.pokey", "3-9", "stage hint", "story", "Then somebody should go.", "Then somebody should go.", null, null, null],
   ["say.4-2.got", "4-2", "stage hint", "story", "I've got you.", "I've got you.", null, null, null],
+  // (4-5's own lines, said where direct/level45.ts lays them (LINE_IDS_45): the lead's words, 12-15 (DIRECT-45's brief); four teach rows)
+  ["say.4-5.net", "4-5", "stage hint", "info", "A net! Climb it any way: up, down or across.", "A net! Climb it any way: up, down or across.", null, null, "the net"],
+  ["say.4-5.scout", "4-5", "stage hint", "info", "I'll sit on the next hold. Follow me up!", "I'll sit on the next hold. Follow me up!", null, null, "the net's holds"],
+  ["say.4-5.slit", "4-5", "stage hint", "info", "Too tight for me! Hang still by the tear and hold it.", "Too tight for me! Hang still by the tear and hold it.", null, null, "the tear"],
+  ["say.4-5.rocks", "4-5", "stage hint", "info", "Rocks! Wait till they stop, then hang still. I'll go.", "Rocks! Wait till they stop, then hang still. I'll go.", null, null, "the falling rocks"],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
