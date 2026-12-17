@@ -17,6 +17,7 @@ import { NET } from './net.ts';
 import { DOT_HELP, DOT_HELP_EASY, type DotKnot } from './w4Kit.ts';
 import { SLIT, SLIT_EASY } from './w4Net.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
+import { isLaidClimb, modelPlayed, routeSeconds } from './climbTime.ts';
 
 const near = (a: number, b: number, what: string) => assert.ok(Math.abs(a - b) < 1e-9, `${what}: ${a} vs ${b}`);
 const ledge = (x: number, y: number, width: number) => ({ x, y, width });
@@ -73,4 +74,23 @@ test("4-51: its knot costs his wait for Dot in the stage's time, Normal and Easy
   const wait = DOT_HELP.ask + DOT_HELP.fly + DOT_HELP.pick, waitEasy = DOT_HELP_EASY.ask + DOT_HELP_EASY.fly + DOT_HELP_EASY.pick;
   assert.ok(normal.special >= wait - 1e-9, `special ${normal.special.toFixed(2)} s holds the knot's ${wait.toFixed(2)} s`);
   near(normal.total - easy.total, wait - waitEasy, "Easy is quicker by Dot's quicker pick, and only that");
+});
+
+test("4-51: its time as played (climbTime.ts modelPlayed) holds the same knot wait as the time model, Normal and Easy", () => {
+  // (ENG-45B: modelPlayed was route + fights and held no knot, so DIRECT-45's 4-5 read 145.3 s in the time model and 121.3 s as played,
+  //  its 24 s of knots; the stageQuality growth check reads modelPlayed. Both now take stageTime.ts playedKnotSeconds)
+  const st = toy();
+  assert.ok(isLaidClimb(st), '4-51 is a laid climb, timed as played along its route');
+  assert.equal(((st as { proto?: { w4?: { knots?: DotKnot[] } } }).proto?.w4?.knots ?? []).length, 1, 'one knot');
+  const fights = st.enemies.reduce((a, e) => a + (e.type === 'eagle' ? 0 : MODEL_TYPICAL.fightGround), 0);
+  // (Dot's own times, not the function under test: Normal 0.6 + 0.9 + 1.1 = 2.6 s, Easy 0.4 + 0.6 + 0.7 = 1.7 s)
+  const cases = [
+    { P: MODEL_TYPICAL, wait: DOT_HELP.ask + DOT_HELP.fly + DOT_HELP.pick, what: 'Normal', is: 2.6 },
+    { P: { ...MODEL_TYPICAL, easy: true }, wait: DOT_HELP_EASY.ask + DOT_HELP_EASY.fly + DOT_HELP_EASY.pick, what: 'Easy', is: 1.7 },
+  ];
+  for (const { P, wait, what, is } of cases) {
+    near(wait, is, `${what}: Dot's wait`);
+    near(modelPlayed(st, P) - routeSeconds(st, P) - fights, wait, `${what}: as played, less the route and the fights, is the knot's wait`);
+    near(modelPlayed(st, P), modelStage(st, P).total, `${what}: as played and the time model agree`);
+  }
 });

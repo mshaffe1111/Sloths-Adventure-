@@ -128,8 +128,11 @@ function inReach(nets: readonly Net[], netId: number | undefined, floor: { x: nu
   };
 }
 
-/** to a place (his middle x, his feet y): on the net, or walking and then onto the net, or walking to a ground spot; still once there */
-function goTo(sim: RealPlay, nets: readonly Net[], to: { x: number; feet: number; mesh: boolean }): NetBotPad | null {
+/**
+ * to a place (his middle x, his feet y): on the net, or walking and then onto the net, or walking to a ground spot; still once there.
+ * Exported for w4Runtime.test.ts's walker, which rides a net to a knot on it as a player does (ENG-45B)
+ */
+export function goTo(sim: RealPlay, nets: readonly Net[], to: { x: number; feet: number; mesh: boolean }): NetBotPad | null {
   const p = sim.p;
   const dx = to.x - p.x;
   const dy = to.feet - p.y;

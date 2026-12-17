@@ -15,6 +15,10 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { CAUGHT_LINES } from './w4Play.ts';
 import { DOT_HELP, DOT_HELP_EASY, caughtAt, type DotKnot } from './w4Kit.ts';
 import type { Net } from './net.ts';
+import { FADE_K, GuideQueue } from './dotGuide.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { dotHelp, movesDone, seenSkills } from './dotGuideHelp.ts';
+import { DotSay } from './dotSay.ts';
 
 type S = 'normal' | 'easy';
 const play = <R,>(s: S, fn: (r: RealPlay) => R): R => {
@@ -118,3 +122,74 @@ test('a laid line can wait on the snag MOMENT (knot:<id>:caught): said as she is
   bad.beats[0].says = [{ x: 0, text: 'X', on: 'knot:nope:caught' }];
   assert.throws(() => layDirect(threadFixtureLevel(NET_CAUGHT_TOY), bad, 'normal'), /no moment/);
 });
+
+/**
+ * THE CAUGHT LINES ARE SAID AFTER A LONG CARD, NEVER DROPPED (ENG-45B job c; DIRECT-45 on 4-5 Easy, the lead 12-17). They went out as a
+ * race's end (Pokey's: story, 9 s wait) and plain information (Dot's: 9 s), so behind a card held over 9 s as he reached her (the kit's
+ * chime card on Easy) both expired unsaid. They are 4-5's story: now said as story lines the stage lays (60 s), after whatever card is up,
+ * once, in order. The REAL engine on the caught toy (4-54) and the REAL queue as the phone runs it (GuideQueue readDone, FADE_K, DotSay on
+ * the setting's default help); the engine's lines go through dotLines.ts engineGuideLine with the options it handed over, as DotGuide.tsx
+ * passes them. The card in the way: a line held 20 s (ms), said as he sets off up the net to her.
+ */
+const LONG = { text: 'Toy card: held up while he climbs to her.', ms: 20000 };
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: a card held over 9 s as he reaches her: Pokey's and Dot's caught lines are both said after it, once each, his first`, () => {
+    play(s, (r) => {
+      const q = new GuideQueue(true);
+      q.fadeK = FADE_K;
+      q.readDone = true;
+      const dot = new DotSay(q, dotHelp(), seenSkills(), movesDone(), true);
+      const seen = new Map<string, { asked: number; shown: number | null; ended: number | null; n: number }>();
+      let now = 0, read = 0;
+      const say = (text: string, ms: number, o: Record<string, unknown> = {}) => {
+        const l = engineGuideLine(text, NET_CAUGHT_TOY, { dot: true, ms, ...o });
+        if (!l) return;
+        seen.set(l.text, { asked: now, shown: null, ended: null, n: 0 });
+        dot.say(l, now);
+      };
+      const step = (pad: Parameters<RealPlay['frame']>[0] = {}) => {
+        r.frame(pad);
+        now += 1000 / 30;
+        for (; read < r.said.length; read++) {
+          const l = r.said[read] as { text: string; s?: number; o?: Record<string, unknown> };
+          say(l.text, (l.s ?? 3) * 1000, l.o ?? {});
+        }
+        q.tick(now, { danger: false, hold: false, moveCount: () => 0 } as never);
+        dot.keep(now);
+        for (const ev of q.drain()) {
+          const rec = seen.get(ev.show.line.text);
+          if (!rec) continue;
+          if (ev.type === 'start') { rec.shown ??= now; rec.n++; } else rec.ended = now;
+        }
+      };
+      r.stand((T.spot.x0 + T.spot.x1) / 2, T.floor);
+      for (let i = 0; i < 30 * 8 && knot(r).phase !== 'caught'; i++) step();
+      assert.equal(knot(r).phase, 'caught', 'caught');
+      // (then the knot's own card has had its time: he sets off with nothing up)
+      for (let i = 0; i < 30 * 4 || (q.cur && i < 30 * 30); i++) step();
+      assert.equal(q.cur, null, 'nothing up as he sets off');
+      // (the long card, said as he sets off to her: up when he gets there. One of the game's own story asides, as DotGuide.tsx makes them
+      //  (tools/engine/storySeen.ts `aside`): shown on every help setting)
+      seen.set(LONG.text, { asked: now, shown: null, ended: null, n: 0 });
+      dot.say({ key: 'story:aside', text: LONG.text, kind: 'story', who: 'Dot', source: 'story', waitMs: 60000, ms: LONG.ms } as never, now);
+      // (Tips lets only so many cards start in 30 s, dotGuide.ts BUSY_WINDOW_MS: it comes up when that allows)
+      for (let i = 0; i < 30 * 35 && seen.get(LONG.text)!.shown === null; i++) step();
+      assert.ok(seen.get(LONG.text)!.shown !== null, 'the long card is up');
+      const d = caughtAt(w4(r).w4.knots[0]);
+      for (let k = 0; k < 30 * 10 && !(r.p.netId === 1 && Math.hypot(r.p.x - d.x, r.p.y - 45 - d.y) < 60); k++) {
+        step({ up: r.p.y - 45 > d.y + 10 || r.p.netId === undefined, right: r.p.x < d.x - 8, left: r.p.x > d.x + 8 });
+      }
+      for (let m = 0; m < 30 * 40; m++) step();
+      const card = seen.get(LONG.text)!, pk = seen.get(CAUGHT_LINES.pokey), dt = seen.get(CAUGHT_LINES.dot);
+      assert.ok(pk && dt, `the engine said both (${JSON.stringify(r.said.map((l) => l.text))})`);
+      // (the case: the card was up when they were said, and its own time would keep it up over 9 s after: on e989a850b it did, and both
+      //  were dropped. Now, as the level's own lines, they come once it has had its reading time, dotGuide.ts's rule for those)
+      assert.ok(card.shown !== null && card.shown <= pk!.asked && (card.ended === null || card.ended >= pk!.asked), 'the long card was up when his line was said');
+      assert.ok(card.shown! + LONG.ms - pk!.asked > 9000, `its own time ran ${Math.round(card.shown! + LONG.ms - pk!.asked)} ms past his line, over 9 s`);
+      assert.ok(pk!.shown !== null, "Pokey's 'Hold still.' was never said: dropped behind the card");
+      assert.ok(dt!.shown !== null, "Dot's 'I AM holding still...' was never said: dropped behind the card");
+      assert.ok(card.ended !== null && pk!.shown! >= card.ended && dt!.shown! > pk!.shown!, 'not over the card: after it, his first');
+      assert.deepEqual([pk!.n, dt!.n, card.n], [1, 1, 1], 'once each');
+    });
+  });
+}
