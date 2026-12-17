@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -45,7 +45,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (1) the union e6741fafb was ACCEPTED BY RULING on its logs, but DIRECT-44's
   page trace found a RED: the one storm card is missing on 3 of 4 real-page plays (adult Normal fresh: none; kid Easy fresh and lessons-off: the
   kit tip "Chimes! Wind's coming." wins). RULED (A): ENG-CHIME fixes the page path (a laid chime teach outranks the kit tip, never dropped),
-  a page-path test red on e6741fafb, the 4 plays on a scratch merge with 6e9e0baaa, touched + lock; budget 1 h 30. (2) ENG-QUEUE: NEW HEAD
+  a page-path test red on e6741fafb, the 4 plays on a scratch merge with 6e9e0baaa, touched + lock; budget 1 h 30. (2) ENG-QUEUE ACCEPTED 2e3d0d565 12:45 PM (the lead's accept.ts PASS: touched 96 files 1003/0, lock 102/102 vs 3fc614ebf, only reference/
+  after the head; CHECKED; 4-2 page shows the leaf and headwind teaches; 4-3 both settings BAR PASS, REPORTED). Earlier: NEW HEAD
   ca97bb9a2 (fc2960f7a superseded: lines waiting behind a MOVE tip that ended were never counted as asked, so 4-2 lost its leaf and headwind
   teaches; fix: any card that had its reading time marks the waiting lines asked; queue tests 309/309 REPORTED). Touched + lock + 4 page plays
   running, about 60 min.
@@ -89,14 +90,16 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   so they are true whenever they fire, laid as a stage teach by x before the first wake, D1's row line empty). Budget 2 h, hard stop 4 h.
   LAID 12:41 PM (head 2f33bc3cd; level check PASS both settings, directLevel46 8/8, REPORTED). STOP: castBots 0/360 (bot fault, above,
   ENG-46A). Meanwhile: lines trace, real-page stills by hand, every beat both shapes.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): WOKEN 12:45 PM from b7ed322ba: merge ENG-QUEUE 2e3d0d565 (clean) + ENG-MIST
+  2fa86d215 (one conflict, w4Play.ts ~395, two independent hunks: keep both, the lead checked), the molting line back, lines trace both
+  settings, mist stills both shapes, castBots, drawcheck, lock, the whole suite once. Budget 1 h 30, hard stop 2 h 15.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. Final head 6e9e0baaa (union merged 4052dadd7). REPORTED green:
   tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
   above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
   trace, 2 page plays, directLevel44.
 - ENG-46A (above) found the bottom puffs are ITS OWN: drawSprayScreen (pieces/divePiece.ts:287) stamped 26 hard-rimmed falls.webp mist
   ovals over the view; fix = one soft veil (a cached gradient, one fillRect) + 7 painted plumes off her water; plant P10 (REPORTED); retaking.
-- IDLE until needed (no message sent, no cost): DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (stopped at b7ed322ba; next round after QUEUE +
-  MIST job 2: merge both, the molting line back, one lines trace, the mist stills, a lock, the whole suite once). ENG-47A
+- IDLE until needed (no message sent, no cost): ENG-47A
   session_01FhBbYNvLnUNiSK1rnMUugD (4-7, piece 7 done c9dd4921d, polish a2dae1286; waits for art; then the no-stills frame-gap pass on
   4-41/4-43). ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (4-9's spire; pieces 2-8 were GO Tue; art sizes in hand; held for pace until 4-5..4-8 clear).
 - ARCHIVED this morning (done): REL-42, ENG-ROUTE (job 2 on t-eng-route2 8393fd0c3), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39,
@@ -146,3 +149,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:40 PM: ENG-48A art done (REPORTED); the gate read as open: the lead made a shut panel from its own painted stakes (f0808be86); ENG-48A drops it in + hugs the posts.
 - 12:42 PM: DIRECT-46 laid 4-6 (2f33bc3cd) and STOPPED on a bot fault (castBots 0/360: the bot never knows the leaf unless a line says it) -> ENG-46A woken for (A) the bot, (B) the eaglets piece/journal, (C) dive waits in the time model.
 - 12:43 PM: DIRECT-45: the caught lines are dropped behind a held card (9 s waits) -> ENG-45B job (c). NOTE for the 0.10.14 REL lane: t-eng-queue and the 4-5/4-6 line conflict in 37 files (two lines: pre-release W4 base vs main after 0.10.13); the union is REL's.
+- 12:45 PM: ENG-QUEUE ACCEPTED 2e3d0d565 (the lead's accept.ts PASS, CHECKED). DIRECT-43 woken for its final round (queue + mist merged).
