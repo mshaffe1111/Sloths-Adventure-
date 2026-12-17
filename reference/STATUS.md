@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -133,6 +133,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   main already has them at 4-2 (REL-42), the release union brings them; (B) w4RealReach 'stranded' on 9 decks = realReach misses the
   deck-to-line catch -> ENG-44D; (D) the flower-row sample guard (142 < 150) -> widen the sample, ENG-44D; (C) GO, data: petals along
   the lines, the Easy deck at 18791 past the 700 px reach; castBots, lock, stills. Then it merges ENG-44D + ENG-CHIME's heads.
+  1:27 PM: C DONE af7ac4c27 (report bef43ed75; REPORTED): petals under every shimmy line (19 rows a setting, 56 px under, one per 400 px),
+  no small deck within 720 px past a swing (L13 800 -> 1000; the deck 18800 -> 19020); directLevel44 12/0 (new test 10, both plants red);
+  vineSelfSwing + levels 21/0; petals + easyMode 20/0; castBots 1-40 360/360 0 rescues (medians 1-2 s longer); lock 99/102 (same three).
+  The lead LOOKED at stills-c (L3 sideways + Easy upright, the moved deck, the swing to it): petals read at his paws, never on a post: OK
+  (CHECKED). Told: merge 596171612 now; lines trace + 2 page plays now; ENG-44D + directLevel44 + the suite after.
 - ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high; started 1:07 PM): from e6741fafb, brief 1240902cd: (B) realReach's deck-to-line
   catch, (D) widen stageQuality's flower-row sample. Red on a scratch with t-direct-44, green, plants; touched --base e6741fafb, lock.
   Budget 1 h, hard stop 1 h 45.
