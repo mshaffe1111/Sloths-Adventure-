@@ -1,15 +1,15 @@
-# on 5008aae64 (the base), with the head's mistLook.test.ts
+# on 5008aae64 (the base), with the mistLook.test.ts of dde67c4c8
 TAP version 13
 # Subtest: 1 hidden: every call the mist draw makes is one the software canvas draws
 ok 1 - 1 hidden: every call the mist draw makes is one the software canvas draws
   ---
-  duration_ms: 4127.034166
+  duration_ms: 8314.900604
   type: 'test'
   ...
 # Subtest: 1a hidden: the rock he stands on and the near cliff under it are plainly visible
 not ok 2 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
   ---
-  duration_ms: 1.914758
+  duration_ms: 4.099115
   type: 'test'
   location: '/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:315:1'
   failureType: 'testCodeFailure'
@@ -31,13 +31,13 @@ not ok 2 - 1a hidden: the rock he stands on and the near cliff under it are plai
 # Subtest: 1b hidden: every hidden ledge stays unreadable
 ok 3 - 1b hidden: every hidden ledge stays unreadable
   ---
-  duration_ms: 3.267128
+  duration_ms: 17.343284
   type: 'test'
   ...
 # Subtest: 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
 not ok 4 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
   ---
-  duration_ms: 0.319727
+  duration_ms: 0.246216
   type: 'test'
   location: '/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:340:1'
   failureType: 'testCodeFailure'
@@ -59,7 +59,7 @@ not ok 4 - 1c hidden: the backdrop's big shapes show faintly through the mist ov
 # Subtest: 1d hidden: no straight mist edge: the band's near end is soft and uneven
 not ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
   ---
-  duration_ms: 4.504325
+  duration_ms: 7.772093
   type: 'test'
   location: '/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:352:1'
   failureType: 'testCodeFailure'
@@ -78,12 +78,40 @@ not ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and une
     Test.run (node:internal/test_runner/test:1101:12)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-# Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
-not ok 6 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+# Subtest: 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+not ok 6 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
   ---
-  duration_ms: 49.258388
+  duration_ms: 0.938452
   type: 'test'
-  location: '/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:386:3'
+  location: '/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:374:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    (e) a straight run of the near edge
+    + actual - expected
+    
+    + 'y 500..544 at x 1500.0..1500.0'
+    - ''
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: ''
+  actual: 'y 500..544 at x 1500.0..1500.0'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:394:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+not ok 7 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 116.882755
+  type: 'test'
+  location: '/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:413:3'
   failureType: 'testCodeFailure'
   error: '390x844: the view never held the next 2 ledges that fit with him (at most 1, at 0.0 s: view 1333..1773; ledges 1580..1800, 1880..2100, 2180..2400)'
   code: 'ERR_ASSERTION'
@@ -92,7 +120,7 @@ not ok 6 - 2 shown, 390x844: standing until the mist settles, he stays in view a
   actual: false
   operator: '=='
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:432:14)
+    TestContext.<anonymous> (/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:459:14)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -101,11 +129,11 @@ not ok 6 - 2 shown, 390x844: standing until the mist settles, he stays in view a
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
 # Subtest: 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
-not ok 7 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+not ok 8 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
   ---
-  duration_ms: 21.203819
+  duration_ms: 44.909018
   type: 'test'
-  location: '/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:386:3'
+  location: '/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:413:3'
   failureType: 'testCodeFailure'
   error: |-
     844x390: the view jumped
@@ -120,7 +148,7 @@ not ok 7 - 2 shown, 844x390: standing until the mist settles, he stays in view a
   actual: 'at 15.2 s the view moved 84 px in one frame'
   operator: 'strictEqual'
   stack: |-
-    TestContext.<anonymous> (/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:433:14)
+    TestContext.<anonymous> (/tmp/claude-0/s/270964538622/scratchpad/wt-base/src/game/mistLook.test.ts:460:14)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -128,13 +156,13 @@ not ok 7 - 2 shown, 844x390: standing until the mist settles, he stays in view a
     Test.run (node:internal/test_runner/test:1101:12)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-1..7
-# tests 7
+1..8
+# tests 8
 # suites 0
 # pass 2
-# fail 5
+# fail 6
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 5436.749495
+# duration_ms 10712.197842
 EXIT 1

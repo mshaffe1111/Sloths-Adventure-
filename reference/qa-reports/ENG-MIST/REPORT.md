@@ -1,16 +1,17 @@
 # ENG-MIST: 4-3's mist room reads as a room, not a white screen
 
-Branch `t-eng-mist`, base **5008aae64**, code head **e66c5b396** (the commits after it are this report and its logs).
+Branch `t-eng-mist`, base **5008aae64**, code head **dde67c4c8** (the commits after it are this report and its logs). Round 2 (the lead's look, 9:24 PM): the near edge billows; the logs are in accept.ts's form.
 Times are this container's `TZ=America/New_York date`. Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Brief: reference/handoffs/briefs-1215/eng-mist.txt.
 
-## What changed (file:line on e66c5b396)
+## What changed (file:line on dde67c4c8)
 - **src/game/w4Play.ts**, mist draw only:
   - :166-199: new constants. `MIST_THIN` 0.48 (open air is about half as thick as the rows that hold something). `MIST_OVER` 40 and `MIST_BODY` 120 (a hidden ledge's rows run from 40 px over its top to 120 px under it). `MIST_MIN_END` 40. `MIST_WAVE` [16, 8]. `MIST_LOOK` {hold 2.5 s, back 1 s, ahead 3, out 0.8 s}. `MistLook` (the look's type).
   - `bankShape` (~:747) is worked out once per band from the laid stage.
     - **The soft ends.** Where ground lies within 260 px of a band's end, with at least 40 px of clear air between it and the nearest hidden ledge, the end runs from that ground's edge to that ledge. The ground stays plain, and every hidden ledge stays in the thick. Otherwise the end fades out 260 px past the band, as before (4-9: checked on six layouts, both ends "as before").
     - **The rows it is thick over:** the hidden ledges' tops to their bodies, and any vine in the stretch. Elsewhere the wash is thin.
   - `drawBank` (~:779): the 20 strips are gone. Each end is now one baked ramp (`mistRamp`, painted once, so no new gradient a frame), drawn a 16 px slab at a time. Its outer edge wanders 0..24 px up the screen, so it is never a ruled line. Every join sits on a whole device pixel (`getTransform`); the first stills showed a hairline at a join that fell inside a pixel.
-  - The puffs stay off the ground beside an end.
+  - **The billows (round 2).** At an end beside ground, the ramp starts 55% of the way across (`MIST_RAMP_IN`). A column of soft, flat-topped puffs (`flatPuff`, baked once), one every 20 px up the screen (`MIST_BILLOW`), each reaches a different way toward the ground: 0-55% of the gap, stepping round the golden ratio so no two neighbours reach alike. Each billow's near side is never on the ground. So the edge bulges and draws back like a bank of fog, never a box, and the fade runs across the whole gap from his ground.
+  - The drifting puffs stay off the ground beside an end.
   - Step (~:375): `mistShown`, the clock when the mist was fully shown while he stands on the spot.
   - `look` (~:862) also returns `ahead` (the next 3 hidden ledges' box) and `since`.
 - **src/game/engine.ts**, the mist look's camera only:
@@ -26,18 +27,18 @@ Times are this container's `TZ=America/New_York date`. Lead: session_01FhBbYNaMz
 ## The proof
 | bar item | counts line | log |
 |---|---|---|
-| RED on 5008aae64 (the head's test file, run on the base) | `# pass 2 / # fail 5`. 1a: his rock 1.00 thick. 1c: the backdrop keeps 1% of its contrast. 1d: a 0.17 step (the strips). 2 upright: at most 1 ledge in view. 2 sideways: an 84 px jump in one frame. The two greens are guards: every call is drawn, and 1b's ledges were already hidden | logs/mistLook-RED-on-5008aae64.txt |
-| GREEN on e66c5b396 | `# pass 7 / # fail 0` | logs/mistLook-head.txt |
+| RED on 5008aae64 (dde67c4c8's test file, run on the base) | `# pass 2 / # fail 6`. 1a: his rock 1.00 thick. 1c: the backdrop keeps 1% of its contrast. 1d: a 0.17 step (the strips). 1e: a straight run at x 1500.0..1500.0. 2 upright: at most 1 ledge in view. 2 sideways: an 84 px jump in one frame. The two greens are guards: every call is drawn, and 1b's ledges were already hidden | logs/mistLook-RED-on-5008aae64.txt |
+| GREEN on dde67c4c8 | `# pass 8 / # fail 0` | logs/mistLook-head.txt |
 | 1 hidden: rock and cliff plain, ledges unreadable, backdrop faint, no flat white | tests 1a-1c green (rock under 0.12, every ledge 0.85 or more, backdrop 20% or more of its contrast over open air) | same |
-| 3 no straight mist edge | 1d green (no step over 0.06 between device pixels; the half-thick line moves 12 px or more up the screen) | same |
+| 3 no straight mist edge; the near edge billows (round 2) | 1d green: no step over 0.06 between device pixels; the half-thick line moves 12 px or more up the screen. 1e green: no run of 40 px up the screen where the half-thick line moves under 3 px; the fade's half-thick line sits on average in the first 60% of the gap from his ground, never in its last 30 px | same |
 | 2 shown: framed, him in view at every frame, back the usual way | 2 upright and sideways green. In view at every frame; the next ledges that fit with him at the 1.65 cap (sideways 3, upright 2: the lead's ruling); no frame over 40 px (cameraTurn's camjump standard); back to the usual width while he still stands | same |
 | plants (each check bites) | see "Plants" | logs/plants.txt |
-| touched tests (tools/team/touched.ts 5008aae64: 47 files, clean worktree at e66c5b396) | `# run tests 276 / pass 276 / fail 0`, `# fail 0` | logs/touched.txt |
+| touched tests: accept form, the tool's own run written whole (first line `# touched dde67c4c8 base 5008aae64`, 47 `# file` lines, raw TAP) | `# tests 277`, `# pass 277`, `# fail 0`, `EXIT 0` | logs/touched.txt |
 | tsc | 0 errors | - |
 | generality check | `103 engine files ... 26 literals, 26 known` PASS | - |
-| drawcheck 4-3 both ways (scratch merge c67371216 = t-direct-43 b7ed322ba + e66c5b396) | `✓ 4-3 port`, `✓ 4-3 land`, `PASS (93 s)`; its 4 spots stop at x 7900, short of the band (see Found) | logs/drawcheck-4-3.txt |
+| drawcheck 4-3 both ways (scratch merge 68d707f64 = t-direct-43 b7ed322ba + dde67c4c8) | `✓ 4-3 port`, `✓ 4-3 land`, `PASS (60 s)`; its 4 spots stop at x 7900, short of the band (see Found) | logs/drawcheck-4-3.txt |
 | the mist room's draw and frame time vs 4-2's control (tools/perf/run.mjs pinned on the stand x 8640 and hidden ledge x 9190; before and after, each with 4-2's 8 spots in the same run, quiet machine) | see "Speed" | logs/perf-mist-room-vs-4-2.txt, perf-q-*.json |
-| lock vs 5008aae64 (lockall --layouts 16: base recorded, head e66c5b396 checked) | `lock: wrote 3264 builds of 102 stages` / `lock: 102/102 stages unchanged` | logs/lock.txt |
+| lock vs 5008aae64 (lockall --layouts 16: base recorded at 5008aae64 with --out, dde67c4c8 checked; first line names dde67c4c8) | `lock: 102/102 stages unchanged`, `EXIT 0` | logs/lock.txt |
 
 ### Speed (logs/perf-mist-room-vs-4-2.txt; headless Chromium, render+flush median ms; each build against ITS OWN run's 4-2, because 4-2's identical code read 25-35 ms in one run and 28-63 ms in the other)
 - **Counts.** The mist draws 61 puffs plus 30-34 ramp slabs a frame (drawImage). Before, it was 83 puffs plus 9 strips.
@@ -54,22 +55,24 @@ Times are this container's `TZ=America/New_York date`. Lead: session_01FhBbYNaMz
 - The room is heavier than 4-2 in both builds. Upright on the ledge, both builds spend about 72 ms of render CPU (see Found). That cost is inherited.
 - Headless numbers cannot prove 30 fps on a phone (PERFORMANCE-RULES §5). The room needs a phone check, before and after alike.
 
-### Plants (logs/plants.txt, logs/plants.sh), each on e66c5b396, one at a time
+### Plants (logs/plants.txt, logs/plants.sh), each on dde67c4c8, one at a time
 - P1 thin = thick: 1c red (6%).
 - P2 end past x0 (the old fade): 1a red (1.00) and 1d red.
-- P3 no wander: 1d red.
+- P3 no wander: green. RETIRED. The wander now shapes only ends not beside ground (4-9's), and this room has none; P11 replaces it here.
 - P4 no ledge rows: 1b red (0.55).
 - P5 no frame: 2 upright red (at most 1 ledge).
 - P7 no hold: 2 upright red (still 726 wide at 14 s).
 - P8 a mist look let go at once: 2 sideways red (the jump).
 - P9 view centred on the ledges with keepHeroX off: 2 upright red (he leaves the view).
 - P10 no snapping to device pixels: 1b and 1d red (a 0.29 step at the join).
+- P11 no billows (round 2): 1d and 1e red.
+- P12 ramp starting 75% across: green, and rightly so. With the billows still there the fade still runs across the gap; it is no fault. The fade check bites with P11.
 
-## Pictures (stills/, the real game, 390x844 and 844x390 at 2x; scratch merge of t-direct-43 b7ed322ba + t-eng-mist; I looked at every one)
+## Pictures (stills/, the real game, 390x844 and 844x390 at 2x; AFTER: scratch merge 68d707f64 = t-direct-43 b7ed322ba + dde67c4c8; BEFORE: t-direct-43 b7ed322ba, whose engine is 5008aae64's (4-3 is not on 5008aae64 itself); I looked at every one)
 Side by side, before | after: `side-by-side-1-hidden-*`, `side-by-side-2-shown-*`, `side-by-side-3-shown-later-*`.
 - Hidden, upright.
   - Before: a white screen with vertical strip lines; his rock gone.
-  - After: his rock, the near cliff and its foot are plain. The backdrop's rocks show faintly above and below the mist. The soft end is clean, with no hairline.
+  - After: his rock, the near cliff and its foot are plain. The backdrop's rocks show faintly above and below the mist. The near edge billows: it bulges and draws back up the screen, with no hairline (crops: `before-crop-near-edge-upright`, `after-crop-near-edge-upright`, `after-crop-near-edge-sideways`).
 - Hidden, sideways: the same. The middle band of the right half is fully thick: those are the rows the ledges are in, and thick is what hides them.
 - Shown, upright.
   - Before: he is at the left edge with 1 ledge in view.
@@ -81,9 +84,9 @@ Side by side, before | after: `side-by-side-1-hidden-*`, `side-by-side-2-shown-*
 - In the ledge rows the mist stays fully thick, so that strip is white. Thinning it would let the ledges read.
 - Upright, while it is framed, Pokey is drawn at the 1.65 cap's size (smaller). This is the lead's ruling.
 - In the shown state, the haze ramp beside the cliff leaves a soft darker column of clear air next to the rock, about 60 px wide. It is soft, not a line.
+- Upright, low in the gorge where the mist is thin, the billows read as soft round puffs stacked up the edge over the dark water. Two tries at blending them further each brought the straight edge back, and test 1e failed both: fainter billows there, and bigger ones there. So I kept the bumps. If you want them softer, the next step is a bigger puff in thin rows with an uneven, not round, outline.
 
 ## Found, not mine
-- `tools/team/accept.ts` (named in the brief) is on no branch I can see: not on 5008aae64, not on ccr-30301e37-pzupmq, and code search finds nothing. The touched log is in the accept form by hand (logs/touched.txt).
 - drawcheck's 4 spots on 4-3 stop at x 7900, short of the mist band (8720+). Its PASS does not cover the band; the room's own run (perf) does.
 - `mistAt(y, x)` (the bots' and tests' read of the mist) still uses the old side fade; it draws nothing. Left as is, because the brief limits me to the draw and the camera.
 - The 4-3 mist room upright on its hidden ledges (x 9190) costs about 72 ms of render CPU a frame in headless Chromium, in both builds (4-2's spots: about 20). This is inherited; the source is not traced. Worth a phone check and a profile (tools/perf/frameprof.cjs).
