@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:48 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -73,6 +73,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
   plants red, lock 102/102, a trace per stage (4-2, 4-3, 4-4). Budget 45 min, hard stop 1 h 15 from its start.
+  STARTED 5:44 PM (its date) on 6ce526f55; hard stop 6:59 PM.
 - ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high): ENG-R5 ACCEPTED BY RULING 3ed1927c2 (4-3 patience term; over-reads
   castBots by ~+34 s, CARRIED). ENG-46E ACCEPTED BY RULING 9961c5989 ~4:38 PM (the lead's touched list = its 20 files, 216/0; lock
   102/102): the cause was the WAIT at each cycling ride (diveWaitSeconds, diveTime.ts:54-93; 37.6 s measured), not the rise; 4-6 typical
@@ -228,6 +229,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   FREEZE 2 (REPORTED 5:42): 261a94d68 on release-0.10.14 = M-MISTREST 9abc4f766 (f3205c007 squashed) + FREEZE.md; tsc 0, mistLook 9/9;
   candidate run 50175520613. Full set running one at a time. The 4-4 plays on M1b stand (CHECKED: 4-4 lays no mist patience spot, only a
   backdrop band, so the mist look never runs there).
+  4-4 PAGE PLAYS on M1b (REPORTED 5:46): 4/4 SHRINE, 0 lost/hits/rescues/errors (154.3-177.1 s); every laid line on the card, none late
+  (max 282 px); the chime card once. 4-4 chimes: sideways all heard before their lanes; upright lane 2 never, lane 1 not in kid E (its
+  chimes hang inside lanes 1, 2, 4): ENG-CHIME2's; the PR known item names them.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
