@@ -1,0 +1,194 @@
+TAP version 13
+# \# blended 1.27 screens
+# Subtest: 1 hidden: every call the mist draw makes is one the software canvas draws
+ok 1 - 1 hidden: every call the mist draw makes is one the software canvas draws
+  ---
+  duration_ms: 2686.970864
+  type: 'test'
+  ...
+# Subtest: 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+ok 2 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+  ---
+  duration_ms: 0.981083
+  type: 'test'
+  ...
+# Subtest: 1b hidden: every hidden ledge stays unreadable
+ok 3 - 1b hidden: every hidden ledge stays unreadable
+  ---
+  duration_ms: 2.673847
+  type: 'test'
+  ...
+# Subtest: 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+ok 4 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+  ---
+  duration_ms: 0.131447
+  type: 'test'
+  ...
+# Subtest: 1d hidden: no straight mist edge: the band's near end is soft and uneven
+ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
+  ---
+  duration_ms: 8.560048
+  type: 'test'
+  ...
+# Subtest: 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+ok 6 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+  ---
+  duration_ms: 2.381139
+  type: 'test'
+  ...
+# Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+not ok 7 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 47.175846
+  type: 'test'
+  location: '/tmp/claude-0/s/388673327273/scratchpad/base/src/game/mistLook.test.ts:419:3'
+  failureType: 'testCodeFailure'
+  error: '390x844: still standing at 14 s, the view is 440 wide, not back to its usual 469'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/388673327273/scratchpad/base/src/game/mistLook.test.ts:470:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 8 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 18.916725
+  type: 'test'
+  ...
+# Subtest: 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+ok 9 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+  ---
+  duration_ms: 420.673107
+  type: 'test'
+  ...
+# Subtest: rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 10 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+  ---
+  duration_ms: 94.491012
+  type: 'test'
+  ...
+# Subtest: the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 11 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  ---
+  duration_ms: 6.367049
+  type: 'test'
+  ...
+# Subtest: a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 12 - a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  ---
+  duration_ms: 8.22769
+  type: 'test'
+  ...
+# Subtest: pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 13 - pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  ---
+  duration_ms: 4.994964
+  type: 'test'
+  ...
+# Subtest: a surging fall pours and goes quiet on its own beat, in the running game
+ok 14 - a surging fall pours and goes quiet on its own beat, in the running game
+  ---
+  duration_ms: 15.548908
+  type: 'test'
+  ...
+# Subtest: Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 15 - Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+  ---
+  duration_ms: 1418.250142
+  type: 'test'
+  ...
+# Subtest: the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 16 - the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  ---
+  duration_ms: 4.203606
+  type: 'test'
+  ...
+# Subtest: a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 17 - a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 147.311972
+  type: 'test'
+  ...
+# Subtest: a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 18 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+  ---
+  duration_ms: 335.985627
+  type: 'test'
+  ...
+# Subtest: the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+ok 19 - the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+  ---
+  duration_ms: 388.257685
+  type: 'test'
+  ...
+# Subtest: warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+ok 20 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+  ---
+  duration_ms: 59.429447
+  type: 'test'
+  ...
+# Subtest: a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+ok 21 - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+  ---
+  duration_ms: 285.543065
+  type: 'test'
+  ...
+# Subtest: the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 22 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+  ---
+  duration_ms: 3.090484
+  type: 'test'
+  ...
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+not ok 23 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 83.247809
+  type: 'test'
+  location: '/tmp/claude-0/s/388673327273/scratchpad/base/src/game/w4Runtime.test.ts:372:1'
+  failureType: 'testCodeFailure'
+  error: '4-3: nothing Tips shows says "chime|wind" before the first of chimes at (2440, 1500)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/388673327273/scratchpad/base/src/game/w4Runtime.test.ts:481:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+ok 24 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  ---
+  duration_ms: 1128.498531
+  type: 'test'
+  ...
+# Subtest: walking along the floor under a boulder never moves it, and it is no wall down there
+ok 25 - walking along the floor under a boulder never moves it, and it is no wall down there
+  ---
+  duration_ms: 718.251393
+  type: 'test'
+  ...
+1..25
+# tests 25
+# suites 0
+# pass 23
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5728.226734
+EXIT 1

@@ -1,0 +1,1180 @@
+# touched 8b9ee920e base 6ce526f55
+# touched.ts 6ce526f55..HEAD: 3 changed source files (w4Kit, w4Play, chimeWalk)
+src/game/budArt.test.ts
+src/game/chimeLane.test.ts
+src/game/gustRow.test.ts
+src/game/mistLook.test.ts
+src/game/mistRow.test.ts
+src/game/mistWrap.test.ts
+src/game/stillSpot.test.ts
+src/game/stormRow.test.ts
+src/game/w4Kit.test.ts
+src/game/w4LongDrop.test.ts
+src/game/w4Play.test.ts
+src/game/w4Runtime.test.ts
+src/game/w4Stage43.test.ts
+src/game/w4Stage44.test.ts
+src/game/w4Stage45.test.ts
+src/game/w4Stage46.test.ts
+src/game/w4Stage48.test.ts
+src/game/w4Stage49.test.ts
+src/game/w4Water.test.ts
+# 19 test files
+TAP version 13
+# Subtest: every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+  ---
+  duration_ms: 5.183706
+  type: 'test'
+  ...
+# Subtest: every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+  ---
+  duration_ms: 0.390404
+  type: 'test'
+  ...
+# Subtest: World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+  ---
+  duration_ms: 40.177891
+  type: 'test'
+  ...
+# Subtest: drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+  ---
+  duration_ms: 2.170089
+  type: 'test'
+  ...
+# Subtest: a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+  ---
+  duration_ms: 326.39647
+  type: 'test'
+  ...
+# Subtest: the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+  ---
+  duration_ms: 1.02736
+  type: 'test'
+  ...
+# Subtest: every chime on every built stage rings in a warning before he walks into its lane
+ok 7 - every chime on every built stage rings in a warning before he walks into its lane
+  ---
+  duration_ms: 3772.27702
+  type: 'test'
+  ...
+# Subtest: Tips: a level's gust row that names the chimes teaches them; the kit's chime tip after it says nothing (4-2's double line)
+ok 8 - Tips: a level's gust row that names the chimes teaches them; the kit's chime tip after it says nothing (4-2's double line)
+  ---
+  duration_ms: 551.632419
+  type: 'test'
+  ...
+# Subtest: Tips: the kit's chime tip comes first when the level's row is laid after the first chime; the row then says nothing
+ok 9 - Tips: the kit's chime tip comes first when the level's row is laid after the first chime; the row then says nothing
+  ---
+  duration_ms: 241.71497
+  type: 'test'
+  ...
+# Subtest: Tips: with no chime row and two cards started in the 30 s before the first chime, the kit's tip still reaches the card, once
+ok 10 - Tips: with no chime row and two cards started in the 30 s before the first chime, the kit's tip still reaches the card, once
+  ---
+  duration_ms: 243.530727
+  type: 'test'
+  ...
+# Subtest: Help: with the level's chime row said, no second chime line inside the first gust's warning (nor after it in this stage)
+ok 11 - Help: with the level's chime row said, no second chime line inside the first gust's warning (nor after it in this stage)
+  ---
+  duration_ms: 240.708138
+  type: 'test'
+  ...
+# Subtest: Help: the kit's chime tip said first, the level's row after it in the same stage says nothing (once a stage on Help)
+ok 12 - Help: the kit's chime tip said first, the level's row after it in the same stage says nothing (once a stage on Help)
+  ---
+  duration_ms: 223.519382
+  type: 'test'
+  ...
+# Subtest: the lane is a wind zone and its chime listens to it
+ok 13 - the lane is a wind zone and its chime listens to it
+  ---
+  duration_ms: 41.908757
+  type: 'test'
+  ...
+# Subtest: the chimes swing first, then the gust blows the way they leaned, then a quiet spell
+ok 14 - the chimes swing first, then the gust blows the way they leaned, then a quiet spell
+  ---
+  duration_ms: 3.12814
+  type: 'test'
+  ...
+# Subtest: the builder's check: no chime, a chime on no floor or behind the lane, or no warn does not lay
+ok 15 - the builder's check: no chime, a chime on no floor or behind the lane, or no warn does not lay
+  ---
+  duration_ms: 2.834321
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+ok 16 - normal: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+  ---
+  duration_ms: 25.910942
+  type: 'test'
+  ...
+# normal: the chimes rang at frame 84, he was carried 40 px by frame 155
+# Subtest: easy: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+ok 17 - easy: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+  ---
+  duration_ms: 5.865836
+  type: 'test'
+  ...
+# easy: the chimes rang at frame 84, he was carried 40 px by frame 155
+# \# blended 1.27 screens
+# Subtest: 1 hidden: every call the mist draw makes is one the software canvas draws
+ok 18 - 1 hidden: every call the mist draw makes is one the software canvas draws
+  ---
+  duration_ms: 3376.492246
+  type: 'test'
+  ...
+# Subtest: 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+ok 19 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+  ---
+  duration_ms: 1.267916
+  type: 'test'
+  ...
+# Subtest: 1b hidden: every hidden ledge stays unreadable
+ok 20 - 1b hidden: every hidden ledge stays unreadable
+  ---
+  duration_ms: 6.693024
+  type: 'test'
+  ...
+# Subtest: 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+ok 21 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+  ---
+  duration_ms: 0.180914
+  type: 'test'
+  ...
+# Subtest: 1d hidden: no straight mist edge: the band's near end is soft and uneven
+ok 22 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
+  ---
+  duration_ms: 11.70351
+  type: 'test'
+  ...
+# Subtest: 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+ok 23 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+  ---
+  duration_ms: 3.18684
+  type: 'test'
+  ...
+# Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+not ok 24 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 72.764344
+  type: 'test'
+  location: '/tmp/claude-0/s/388673327273/scratchpad/check/src/game/mistLook.test.ts:419:3'
+  failureType: 'testCodeFailure'
+  error: '390x844: still standing at 14 s, the view is 440 wide, not back to its usual 469'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/388673327273/scratchpad/check/src/game/mistLook.test.ts:470:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 25 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 35.8952
+  type: 'test'
+  ...
+# Subtest: 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+ok 26 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+  ---
+  duration_ms: 654.876893
+  type: 'test'
+  ...
+# Subtest: the builder's check: a band only on a mist spot, top over bottom, in the world, its stretch whole, every hidden ledge in it
+ok 27 - the builder's check: a band only on a mist spot, top over bottom, in the world, its stretch whole, every hidden ledge in it
+  ---
+  duration_ms: 10.807573
+  type: 'test'
+  ...
+# Subtest: laid, the mist spot carries its band and view: ONE bank over the ledges, no puff over each (the 4-32 toy)
+ok 28 - laid, the mist spot carries its band and view: ONE bank over the ledges, no puff over each (the 4-32 toy)
+  ---
+  duration_ms: 2.137619
+  type: 'test'
+  ...
+# Subtest: the puff field is drawn in pieces that end, run end to end, and cover the whole bank, at any time and x
+ok 29 - the puff field is drawn in pieces that end, run end to end, and cover the whole bank, at any time and x
+  ---
+  duration_ms: 58.356238
+  type: 'test'
+  ...
+# Subtest: a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge; the still-spot toy), does not stop him; on its own ledge it does
+ok 30 - a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge; the still-spot toy), does not stop him; on its own ledge it does
+  ---
+  duration_ms: 93.641145
+  type: 'test'
+  ...
+# Subtest: a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does (the still-spot toy)
+ok 31 - a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does (the still-spot toy)
+  ---
+  duration_ms: 27.680407
+  type: 'test'
+  ...
+# Subtest: a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+ok 32 - a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+  ---
+  duration_ms: 1064.255424
+  type: 'test'
+  ...
+# Subtest: a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands (the still-spot toy)
+ok 33 - a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands (the still-spot toy)
+  ---
+  duration_ms: 8.744569
+  type: 'test'
+  ...
+# Subtest: a stop on a ledge 3000 px under a knot is not "at Dot's knot" (the still-spot toy)
+ok 34 - a stop on a ledge 3000 px under a knot is not "at Dot's knot" (the still-spot toy)
+  ---
+  duration_ms: 9.702081
+  type: 'test'
+  ...
+# normal: let-go at frame 30: calm x 1767, wind behind +76 px, into it -67 px (20 frames)
+# easy: let-go at frame 43: calm x 1751, wind behind +72 px, into it -51 px (20 frames)
+# Subtest: a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+ok 35 - a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+  ---
+  duration_ms: 9.6107
+  type: 'test'
+  ...
+# Subtest: a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 36 - a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+  ---
+  duration_ms: 3.745967
+  type: 'test'
+  ...
+# Subtest: a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 37 - a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+  ---
+  duration_ms: 3.638367
+  type: 'test'
+  ...
+# Subtest: Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+ok 38 - Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+  ---
+  duration_ms: 46.043498
+  type: 'test'
+  ...
+# Subtest: a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+ok 39 - a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+  ---
+  duration_ms: 10.802381
+  type: 'test'
+  ...
+# Subtest: normal: hanging on a line through a whole gust, his x never moves
+ok 40 - normal: hanging on a line through a whole gust, his x never moves
+  ---
+  duration_ms: 13.696948
+  type: 'test'
+  ...
+# Subtest: normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 41 - normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+  ---
+  duration_ms: 70.233601
+  type: 'test'
+  ...
+# Subtest: easy: hanging on a line through a whole gust, his x never moves
+ok 42 - easy: hanging on a line through a whole gust, his x never moves
+  ---
+  duration_ms: 9.978025
+  type: 'test'
+  ...
+# Subtest: easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 43 - easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+  ---
+  duration_ms: 50.449088
+  type: 'test'
+  ...
+# Subtest: the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
+ok 44 - the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
+  ---
+  duration_ms: 64.288389
+  type: 'test'
+  ...
+# Subtest: the storm says ONE chime card, the soldiers' chimed line (Help, easy)
+ok 45 - the storm says ONE chime card, the soldiers' chimed line (Help, easy)
+  ---
+  duration_ms: 34.503713
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
+ok 46 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
+  ---
+  duration_ms: 73.450616
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
+ok 47 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
+  ---
+  duration_ms: 36.493069
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
+ok 48 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
+  ---
+  duration_ms: 71.126324
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
+ok 49 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
+  ---
+  duration_ms: 44.72098
+  type: 'test'
+  ...
+# Subtest: the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+ok 50 - the chimes hang still between gusts, ring toward the coming gust while it warns, and lean with it while it blows
+  ---
+  duration_ms: 1.153168
+  type: 'test'
+  ...
+# Subtest: standing still under a knot sends Dot up; she flies, picks it, and it comes free
+ok 51 - standing still under a knot sends Dot up; she flies, picks it, and it comes free
+  ---
+  duration_ms: 0.260479
+  type: 'test'
+  ...
+# Subtest: passing under a knot without stopping does not send her
+ok 52 - passing under a knot without stopping does not send her
+  ---
+  duration_ms: 0.176873
+  type: 'test'
+  ...
+# Subtest: under the knot means inside its spot, on its ground
+ok 53 - under the knot means inside its spot, on its ground
+  ---
+  duration_ms: 0.100105
+  type: 'test'
+  ...
+# Subtest: 4-7: every roll can be finished on the leaf, and cannot be without it
+ok 54 - 4-7: every roll can be finished on the leaf, and cannot be without it
+  ---
+  duration_ms: 733.539757
+  type: 'test'
+  ...
+# Subtest: 4-7: it goes down; rocks drop through the gaps (never onto a ledge), with time to spare; updrafts and close flags
+ok 55 - 4-7: it goes down; rocks drop through the gaps (never onto a ledge), with time to spare; updrafts and close flags
+  ---
+  duration_ms: 14.446346
+  type: 'test'
+  ...
+# Subtest: 4-7: the path runs back and forth across the cliff, every flag lower than the last and close to it, the shrine furthest right
+ok 56 - 4-7: the path runs back and forth across the cliff, every flag lower than the last and close to it, the shrine furthest right
+  ---
+  duration_ms: 21.219444
+  type: 'test'
+  ...
+# Subtest: 4-7: no short cut: a drop that skips ledges is deeper than a fall into the mist
+ok 57 - 4-7: no short cut: a drop that skips ledges is deeper than a fall into the mist
+  ---
+  duration_ms: 20.269869
+  type: 'test'
+  ...
+# Subtest: 4-7: the warm air: a bonus first, then the only way up to a higher ledge, over a gap too wide for the leaf, and with a rock through it
+ok 58 - 4-7: the warm air: a bonus first, then the only way up to a higher ledge, over a gap too wide for the leaf, and with a rock through it
+  ---
+  duration_ms: 298.911586
+  type: 'test'
+  ...
+# Subtest: 4-7 the warm air really carries him: by the engine's rules, a ride up and a drift across lands on the ledge, at both tick rates
+ok 59 - 4-7 the warm air really carries him: by the engine's rules, a ride up and a drift across lands on the ledge, at both tick rates
+  ---
+  duration_ms: 20.094992
+  type: 'test'
+  ...
+# Subtest: 4-7: the caves and the turns are taught where they first come, below the ledges above
+ok 60 - 4-7: the caves and the turns are taught where they first come, below the ledges above
+  ---
+  duration_ms: 11.066016
+  type: 'test'
+  ...
+# Subtest: 4-7 runtime: falling well below the last ledge is a fall into the mist; an updraft lifts the leaf
+ok 61 - 4-7 runtime: falling well below the last ledge is a fall into the mist; an updraft lifts the leaf
+  ---
+  duration_ms: 1.958633
+  type: 'test'
+  ...
+# Subtest: 4-7: every flag stands well back from the edge on a wide ledge; a turn's flag where he lands, on his way back
+ok 62 - 4-7: every flag stands well back from the edge on a wide ledge; a turn's flag where he lands, on his way back
+  ---
+  duration_ms: 11.353217
+  type: 'test'
+  ...
+# Subtest: 4-7: the view follows the path: the ledges in order, a wider view, depth for progress (and flags in that order)
+ok 63 - 4-7: the view follows the path: the ledges in order, a wider view, depth for progress (and flags in that order)
+  ---
+  duration_ms: 11.314431
+  type: 'test'
+  ...
+# Subtest: 4-7: the leaf as Dot teaches it (one jump, thumb held) crosses every leaf gap, where even a double jump falls short
+ok 64 - 4-7: the leaf as Dot teaches it (one jump, thumb held) crosses every leaf gap, where even a double jump falls short
+  ---
+  duration_ms: 11.324589
+  type: 'test'
+  ...
+# Subtest: 4-7 teaches the drop before the first edge, the slip off an edge, and every turn
+ok 65 - 4-7 teaches the drop before the first edge, the slip off an edge, and every turn
+  ---
+  duration_ms: 10.587548
+  type: 'test'
+  ...
+# Subtest: 4-7 runtime: a lower flag counts as further on, whatever its x; a flag only counts once touched
+ok 66 - 4-7 runtime: a lower flag counts as further on, whatever its x; a flag only counts once touched
+  ---
+  duration_ms: 1.009346
+  type: 'test'
+  ...
+# Subtest: 4-7: every drop's landing fits the view under him, sideways and upright, with his head kept under the HUD (turns go by a step)
+ok 67 - 4-7: every drop's landing fits the view under him, sideways and upright, with his head kept under the HUD (turns go by a step)
+  ---
+  duration_ms: 10.354777
+  type: 'test'
+  ...
+# Subtest: 4-7 upright: a crossing too wide for the view shows its warm air from the edge, and the ledge past it from the warm air
+ok 68 - 4-7 upright: a crossing too wide for the view shows its warm air from the edge, and the ledge past it from the warm air
+  ---
+  duration_ms: 7.762017
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: the falling rocks leave a fair line, and a rock that hits him mid-glide costs a heart, never the ledge
+ok 69 - 4-7 in the real engine: the falling rocks leave a fair line, and a rock that hits him mid-glide costs a heart, never the ledge
+  ---
+  duration_ms: 2429.644257
+  type: 'test'
+  ...
+# Subtest: the frond bridge is not there until he waits beside it, then it stays
+ok 70 - the frond bridge is not there until he waits beside it, then it stays
+  ---
+  duration_ms: 2.634876
+  type: 'test'
+  ...
+# Subtest: a falling rock hurts him once if he stands under it, never if he waits to the side
+ok 71 - a falling rock hurts him once if he stands under it, never if he waits to the side
+  ---
+  duration_ms: 5.889383
+  type: 'test'
+  ...
+# Subtest: the first rock he meets cannot hit him before its warning has shown to him, and Dot names it then (4-3)
+ok 72 - the first rock he meets cannot hit him before its warning has shown to him, and Dot names it then (4-3)
+  ---
+  duration_ms: 1.124686
+  type: 'test'
+  ...
+# Subtest: past the top of a plug fall's stair (a run started from a later flag) its boulder is in its slot, and the water is not a wall behind him
+ok 73 - past the top of a plug fall's stair (a run started from a later flag) its boulder is in its slot, and the water is not a wall behind him
+  ---
+  duration_ms: 0.77045
+  type: 'test'
+  ...
+# Subtest: rolling the boulder into the channel dries the fall, and its pool drains and the log sinks
+ok 74 - rolling the boulder into the channel dries the fall, and its pool drains and the log sinks
+  ---
+  duration_ms: 0.910233
+  type: 'test'
+  ...
+# Subtest: standing still under a knot sends Dot up, and the vine drops down
+ok 75 - standing still under a knot sends Dot up, and the vine drops down
+  ---
+  duration_ms: 0.746083
+  type: 'test'
+  ...
+# Subtest: a thief takes the petal; a punch while it teases gives it back where it fell
+ok 76 - a thief takes the petal; a punch while it teases gives it back where it fell
+  ---
+  duration_ms: 0.857329
+  type: 'test'
+  ...
+# Subtest: a lookout gives him away unless he hides, or a knocked-down fruit keeps it busy
+ok 77 - a lookout gives him away unless he hides, or a knocked-down fruit keeps it busy
+  ---
+  duration_ms: 1.301256
+  type: 'test'
+  ...
+# Subtest: rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 78 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+  ---
+  duration_ms: 98.203929
+  type: 'test'
+  ...
+# Subtest: the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 79 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  ---
+  duration_ms: 8.411507
+  type: 'test'
+  ...
+# Subtest: a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 80 - a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  ---
+  duration_ms: 11.575728
+  type: 'test'
+  ...
+# Subtest: pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 81 - pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  ---
+  duration_ms: 7.403917
+  type: 'test'
+  ...
+# Subtest: a surging fall pours and goes quiet on its own beat, in the running game
+ok 82 - a surging fall pours and goes quiet on its own beat, in the running game
+  ---
+  duration_ms: 27.160764
+  type: 'test'
+  ...
+# Subtest: Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 83 - Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+  ---
+  duration_ms: 1741.691804
+  type: 'test'
+  ...
+# Subtest: the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 84 - the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  ---
+  duration_ms: 4.691829
+  type: 'test'
+  ...
+# Subtest: a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 85 - a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 153.499287
+  type: 'test'
+  ...
+# Subtest: a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 86 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+  ---
+  duration_ms: 355.398604
+  type: 'test'
+  ...
+# Subtest: the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+ok 87 - the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+  ---
+  duration_ms: 480.585598
+  type: 'test'
+  ...
+# Subtest: warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+ok 88 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+  ---
+  duration_ms: 37.581511
+  type: 'test'
+  ...
+# Subtest: a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+ok 89 - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+  ---
+  duration_ms: 302.625352
+  type: 'test'
+  ...
+# Subtest: the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 90 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+  ---
+  duration_ms: 4.161682
+  type: 'test'
+  ...
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+not ok 91 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 124.006822
+  type: 'test'
+  location: '/tmp/claude-0/s/388673327273/scratchpad/check/src/game/w4Runtime.test.ts:372:1'
+  failureType: 'testCodeFailure'
+  error: '4-3: nothing Tips shows says "chime|wind" before the first of chimes at (2440, 1500)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/388673327273/scratchpad/check/src/game/w4Runtime.test.ts:481:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+ok 92 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  ---
+  duration_ms: 1311.733687
+  type: 'test'
+  ...
+# Subtest: walking along the floor under a boulder never moves it, and it is no wall down there
+ok 93 - walking along the floor under a boulder never moves it, and it is no wall down there
+  ---
+  duration_ms: 790.403475
+  type: 'test'
+  ...
+# Subtest: 4-3 is hand-built
+ok 94 - 4-3 is hand-built
+  ---
+  duration_ms: 637.913781
+  type: 'test'
+  ...
+# Subtest: 4-3: every roll can be finished, has one exit, takes a quick player its own length (3.5 minutes), and needs no pickup moved
+ok 95 - 4-3: every roll can be finished, has one exit, takes a quick player its own length (3.5 minutes), and needs no pickup moved
+  ---
+  duration_ms: 676.10834
+  type: 'test'
+  ...
+# Subtest: 4-3: each fall is a different idea, in order: plugs, the pool and its log, the surges, then the surges with the others
+ok 96 - 4-3: each fall is a different idea, in order: plugs, the pool and its log, the surges, then the surges with the others
+  ---
+  duration_ms: 11.538448
+  type: 'test'
+  ...
+# Subtest: 4-3: pouring water is too strong to climb a wet step, and a dry one is an easy double jump
+ok 97 - 4-3: pouring water is too strong to climb a wet step, and a dry one is an easy double jump
+  ---
+  duration_ms: 0.150878
+  type: 'test'
+  ...
+# Subtest: 4-3: while a fall pours, its steps are the only way on, and the way to stop it is open
+ok 98 - 4-3: while a fall pours, its steps are the only way on, and the way to stop it is open
+  ---
+  duration_ms: 4202.553002
+  type: 'test'
+  ...
+# Subtest: 4-3: the order puzzle: the log is the only way to the boulder, and nothing done in any order strands him
+ok 99 - 4-3: the order puzzle: the log is the only way to the boulder, and nothing done in any order strands him
+  ---
+  duration_ms: 4999.391432
+  type: 'test'
+  ...
+# Subtest: 4-3: the surge: a cave halfway up behind the water, and the keepsake in a fern at its back
+ok 100 - 4-3: the surge: a cave halfway up behind the water, and the keepsake in a fern at its back
+  ---
+  duration_ms: 10.340115
+  type: 'test'
+  ...
+# Subtest: 4-3: the thief sits by a petal and runs off up the terraces, post to post, every post on ground he can reach
+ok 101 - 4-3: the thief sits by a petal and runs off up the terraces, post to post, every post on ground he can reach
+  ---
+  duration_ms: 267.569207
+  type: 'test'
+  ...
+# Subtest: 4-3: every new thing is taught where it first appears, and the rocks are fair
+ok 102 - 4-3: every new thing is taught where it first appears, and the rocks are fair
+  ---
+  duration_ms: 8.353372
+  type: 'test'
+  ...
+# Subtest: 4-3: the tide pool: the surge lifts the log to the only way up, and the fall pours over the gap at the top
+ok 103 - 4-3: the tide pool: the surge lifts the log to the only way up, and the fall pours over the gap at the top
+  ---
+  duration_ms: 970.683852
+  type: 'test'
+  ...
+# Subtest: 4-3: the boulder up the surge: its shelf is reached only up the surge stair, and a slip off the shelf only costs a climb
+ok 104 - 4-3: the boulder up the surge: its shelf is reached only up the surge stair, and a slip off the shelf only costs a climb
+  ---
+  duration_ms: 572.644468
+  type: 'test'
+  ...
+# Subtest: 4-3: every surge goes quiet for long enough to climb from the foot of its water to the next dry spot (its water washes him down)
+ok 105 - 4-3: every surge goes quiet for long enough to climb from the foot of its water to the next dry spot (its water washes him down)
+  ---
+  duration_ms: 7.965515
+  type: 'test'
+  ...
+# Subtest: 4-3: the boulder is taught as it is moved (walk into it from beside it on its shelf), and every plug fall knows the ground past it
+ok 106 - 4-3: the boulder is taught as it is moved (walk into it from beside it on its shelf), and every plug fall knows the ground past it
+  ---
+  duration_ms: 7.651837
+  type: 'test'
+  ...
+# Subtest: 4-3: from the log at its highest the ledge is a double jump straight up (it reaches out over the log), with a petal on it there and Dot saying so
+ok 107 - 4-3: from the log at its highest the ledge is a double jump straight up (it reaches out over the log), with a petal on it there and Dot saying so
+  ---
+  duration_ms: 8.8981
+  type: 'test'
+  ...
+# Subtest: 4-3: every rock warns for ROCK_WARN seconds, and Dot's rock line is the one w4Play says if it was missed
+ok 108 - 4-3: every rock warns for ROCK_WARN seconds, and Dot's rock line is the one w4Play says if it was missed
+  ---
+  duration_ms: 8.59941
+  type: 'test'
+  ...
+# Subtest: 4-3: at the foot of the first fall, held upright, the view turns to show the tree as well as him (QA 2026-10-29)
+ok 109 - 4-3: at the foot of the first fall, held upright, the view turns to show the tree as well as him (QA 2026-10-29)
+  ---
+  duration_ms: 11.243193
+  type: 'test'
+  ...
+# Subtest: 4-3: the first fall's steps are each a double jump up, and the line as its boulder goes in says so, before he is down at them
+ok 110 - 4-3: the first fall's steps are each a double jump up, and the line as its boulder goes in says so, before he is down at them
+  ---
+  duration_ms: 8.619857
+  type: 'test'
+  ...
+# Subtest: 4-4 is hand-built
+ok 111 - 4-4 is hand-built
+  ---
+  duration_ms: 1.069787
+  type: 'test'
+  ...
+# Subtest: 4-4: every roll can be finished, has one exit, and takes a quick player its full length (STAGE_SECONDS)
+ok 112 - 4-4: every roll can be finished, has one exit, and takes a quick player its full length (STAGE_SECONDS)
+  ---
+  duration_ms: 6890.140936
+  type: 'test'
+  ...
+# Subtest: 4-4: every gust lane has its chimes at the gorge edge, over a chain and no ground, and gusts blow both ways
+ok 113 - 4-4: every gust lane has its chimes at the gorge edge, over a chain and no ground, and gusts blow both ways
+  ---
+  duration_ms: 2244.788064
+  type: 'test'
+  ...
+# Subtest: 4-4: every liana chain is crossable in the calm: each vine catches the next, and the last lands on the far bank
+ok 114 - 4-4: every liana chain is crossable in the calm: each vine catches the next, and the last lands on the far bank
+  ---
+  duration_ms: 2598.182634
+  type: 'test'
+  ...
+# Subtest: 4-4: the wide gap of each lane needs the wind behind him or the second jump, and the gust behind never overshoots
+ok 115 - 4-4: the wide gap of each lane needs the wind behind him or the second jump, and the gust behind never overshoots
+  ---
+  duration_ms: 2756.055902
+  type: 'test'
+  ...
+# Subtest: 4-4: Dot frees the knotted vine, and it is the only way across its gorge; the knot is taught
+ok 116 - 4-4: Dot frees the knotted vine, and it is the only way across its gorge; the knot is taught
+  ---
+  duration_ms: 4975.144341
+  type: 'test'
+  ...
+# Subtest: 4-4: the secret seed sits on a branch no jump reaches, behind leaves, and the second knot's vine lands on it
+ok 117 - 4-4: the secret seed sits on a branch no jump reaches, behind leaves, and the second knot's vine lands on it
+  ---
+  duration_ms: 3595.392836
+  type: 'test'
+  ...
+# Subtest: 4-4: the rocks over the landing are fair and taught, and the wind and the headwind are taught first
+ok 118 - 4-4: the rocks over the landing are fair and taught, and the wind and the headwind are taught first
+  ---
+  duration_ms: 2804.243944
+  type: 'test'
+  ...
+# Subtest: 4-4: the second twist puts Dot's knots in the wind and the headwind over the rocks, each taught as it first comes
+ok 119 - 4-4: the second twist puts Dot's knots in the wind and the headwind over the rocks, each taught as it first comes
+  ---
+  duration_ms: 2753.002245
+  type: 'test'
+  ...
+# Subtest: 4-4: standing still on a knot's spot through a whole gust cycle never moves him off the ledge, and Dot still frees the vine
+ok 120 - 4-4: standing still on a knot's spot through a whole gust cycle never moves him off the ledge, and Dot still frees the vine
+  ---
+  duration_ms: 2981.628115
+  type: 'test'
+  ...
+# Subtest: 4-4: the knot's spot is marked on the ground until it is freed, and Dot flies up from beside him to the knot
+ok 121 - 4-4: the knot's spot is marked on the ground until it is freed, and Dot flies up from beside him to the knot
+  ---
+  duration_ms: 107.014855
+  type: 'test'
+  ...
+# Subtest: 4-4: what Dot says about the knots and the wind is the same everywhere, and says what to look for
+ok 122 - 4-4: what Dot says about the knots and the wind is the same everywhere, and says what to look for
+  ---
+  duration_ms: 2992.422954
+  type: 'test'
+  ...
+# Subtest: 4-4: the first gust lane blows softer over a mossy floor, and the later ones keep their full strength
+ok 123 - 4-4: the first gust lane blows softer over a mossy floor, and the later ones keep their full strength
+  ---
+  duration_ms: 2836.998081
+  type: 'test'
+  ...
+# Subtest: 4-4: the wind streaks keep to the air he swings through, not the sky behind
+ok 124 - 4-4: the wind streaks keep to the air he swings through, not the sky behind
+  ---
+  duration_ms: 117.423612
+  type: 'test'
+  ...
+# Subtest: 4-5 is hand-built
+ok 125 - 4-5 is hand-built
+  ---
+  duration_ms: 0.603598
+  type: 'test'
+  ...
+# Subtest: 4-5: every roll can be finished, has one exit, and takes a quick player two minutes
+ok 126 - 4-5: every roll can be finished, has one exit, and takes a quick player two minutes
+  ---
+  duration_ms: 699.481265
+  type: 'test'
+  ...
+# Subtest: 4-5: every watched stretch has places to hide (a bush or a curtain of water) no farther apart than a run in one calm
+ok 127 - 4-5: every watched stretch has places to hide (a bush or a curtain of water) no farther apart than a run in one calm
+  ---
+  duration_ms: 191.054366
+  type: 'test'
+  ...
+# Subtest: 4-5: every lookout watches a stretch under her watch and has its own fruit tree in reach, low enough to punch
+ok 128 - 4-5: every lookout watches a stretch under her watch and has its own fruit tree in reach, low enough to punch
+  ---
+  duration_ms: 183.681639
+  type: 'test'
+  ...
+# Subtest: 4-5: each idea is taught where it first appears
+ok 129 - 4-5: each idea is taught where it first appears
+  ---
+  duration_ms: 172.541088
+  type: 'test'
+  ...
+# Subtest: 4-5: behind a curtain he is hidden; the water never pushes or slows him
+ok 130 - 4-5: behind a curtain he is hidden; the water never pushes or slows him
+  ---
+  duration_ms: 20.615109
+  type: 'test'
+  ...
+# Subtest: 4-5: a lookout that sees him screeches; the fruit punched down from its tree keeps it eating while he runs its stretch
+ok 131 - 4-5: a lookout that sees him screeches; the fruit punched down from its tree keeps it eating while he runs its stretch
+  ---
+  duration_ms: 57.270249
+  type: 'test'
+  ...
+# Subtest: 4-5 (LV-13): under her eye, every hop run between two places to hide has cover beside its rock: no spot of the path more than ~210 px from cover (was 330-386)
+ok 132 - 4-5 (LV-13): under her eye, every hop run between two places to hide has cover beside its rock: no spot of the path more than ~210 px from cover (was 330-386)
+  ---
+  duration_ms: 167.34237
+  type: 'test'
+  ...
+# Subtest: 4-6 is hand-built, and comes after the leaf is taught (4-2 First Glide is the first stage that needs it, DIRECT-42)
+ok 133 - 4-6 is hand-built, and comes after the leaf is taught (4-2 First Glide is the first stage that needs it, DIRECT-42)
+  ---
+  duration_ms: 0.825868
+  type: 'test'
+  ...
+# Subtest: 4-6: every roll can be finished, has one exit, and takes a quick climber its four minutes
+ok 134 - 4-6: every roll can be finished, has one exit, and takes a quick climber its four minutes
+  ---
+  duration_ms: 5633.323246
+  type: 'test'
+  ...
+# Subtest: 4-6: each mist spot has a ledge to stand still on and hides only real ledges, all inside its band of mist
+ok 135 - 4-6: each mist spot has a ledge to stand still on and hides only real ledges, all inside its band of mist
+  ---
+  duration_ms: 2106.983189
+  type: 'test'
+  ...
+# Subtest: 4-6: the mist starts small and grows, the hidden ledges are the way up, and every miss lands on the wide ledge below
+ok 136 - 4-6: the mist starts small and grows, the hidden ledges are the way up, and every miss lands on the wide ledge below
+  ---
+  duration_ms: 3268.518936
+  type: 'test'
+  ...
+# Subtest: 4-6: the nests are fair: taught alone first, time to cross while they sleep, room to be blown back, clear of the trunks
+ok 137 - 4-6: the nests are fair: taught alone first, time to cross while they sleep, room to be blown back, clear of the trunks
+  ---
+  duration_ms: 2145.997144
+  type: 'test'
+  ...
+# Subtest: the mist: thick until he stands still on the spot, clear once it settles, and back again a couple of seconds after he moves
+ok 138 - the mist: thick until he stands still on the spot, clear once it settles, and back again a couple of seconds after he moves
+  ---
+  duration_ms: 558.755687
+  type: 'test'
+  ...
+# Subtest: the nests: moving while they look blows him back a few steps; standing still while they look, nothing happens
+ok 139 - the nests: moving while they look blows him back a few steps; standing still while they look, nothing happens
+  ---
+  duration_ms: 0.887661
+  type: 'test'
+  ...
+# Subtest: 4-6: no hop in the mist needs more than a plain jump across
+ok 140 - 4-6: no hop in the mist needs more than a plain jump across
+  ---
+  duration_ms: 2006.613628
+  type: 'test'
+  ...
+# Subtest: 4-6: the nests and the mist together: the eaglets watch the spot and the first step, stand clear of the mist, and the climb leaves their sight
+ok 141 - 4-6: the nests and the mist together: the eaglets watch the spot and the first step, stand clear of the mist, and the climb leaves their sight
+  ---
+  duration_ms: 2221.751647
+  type: 'test'
+  ...
+# Subtest: 4-6: across the tree: ropes between nest ledges, each rope landing and leaving out of the eaglets' sight
+ok 142 - 4-6: across the tree: ropes between nest ledges, each rope landing and leaving out of the eaglets' sight
+  ---
+  duration_ms: 1958.03888
+  type: 'test'
+  ...
+# Subtest: 4-6: the high mist: two tall columns, each with a ledge halfway that the lower mist shows and that settles the upper mist
+ok 143 - 4-6: the high mist: two tall columns, each with a ledge halfway that the lower mist shows and that settles the upper mist
+  ---
+  duration_ms: 2024.165591
+  type: 'test'
+  ...
+# Subtest: the high mist in play: standing at the foot shows the ledge halfway but not above it; standing on that ledge shows the rest
+ok 144 - the high mist in play: standing at the foot shows the ledge halfway but not above it; standing on that ledge shows the rest
+  ---
+  duration_ms: 551.282107
+  type: 'test'
+  ...
+# Subtest: 4-6: no high branch ends in a long fall: each end over a drop of more than a few hops has a knot of wood (a little wall) at it
+ok 145 - 4-6: no high branch ends in a long fall: each end over a drop of more than a few hops has a knot of wood (a little wall) at it
+  ---
+  duration_ms: 2040.842291
+  type: 'test'
+  ...
+# Subtest: 4-6: back on the forest floor, a trail of petals leads to the one trunk up from it, and Dot points the way
+ok 146 - 4-6: back on the forest floor, a trail of petals leads to the one trunk up from it, and Dot points the way
+  ---
+  duration_ms: 2247.970279
+  type: 'test'
+  ...
+# Subtest: 4-6: the ledge halfway up the high mist settles the mist from anywhere on it
+ok 147 - 4-6: the ledge halfway up the high mist settles the mist from anywhere on it
+  ---
+  duration_ms: 1947.396452
+  type: 'test'
+  ...
+# Subtest: 4-8 is hand-built
+ok 148 - 4-8 is hand-built
+  ---
+  duration_ms: 0.892
+  type: 'test'
+  ...
+# Subtest: 4-8: every roll can be finished, has one exit, and takes a quick player about three minutes
+ok 149 - 4-8: every roll can be finished, has one exit, and takes a quick player about three minutes
+  ---
+  duration_ms: 2730.179889
+  type: 'test'
+  ...
+# Subtest: 4-8: the goal is the nests, with one and a half times as many on the cliff, every one of them reachable
+ok 150 - 4-8: the goal is the nests, with one and a half times as many on the cliff, every one of them reachable
+  ---
+  duration_ms: 1862.024343
+  type: 'test'
+  ...
+# Subtest: 4-8: each puzzle is needed: the nest cannot be reached without what it teaches
+ok 151 - 4-8: each puzzle is needed: the nest cannot be reached without what it teaches
+  ---
+  duration_ms: 5717.296733
+  type: 'test'
+  ...
+# Subtest: 4-8: each idea is taught where it first comes, and the netting for every control
+ok 152 - 4-8: each idea is taught where it first comes, and the netting for every control
+  ---
+  duration_ms: 1161.563751
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: standing still under a knot, Dot frees the vine and it drops to the ground
+ok 153 - 4-8 runtime: standing still under a knot, Dot frees the vine and it drops to the ground
+  ---
+  duration_ms: 68.280823
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: the fall pushes a jump down and folds the leaf until the boulder is in its channel
+ok 154 - 4-8 runtime: the fall pushes a jump down and folds the leaf until the boulder is in its channel
+  ---
+  duration_ms: 71.825268
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: a guard will not let him by, nor over; a gust knocks it down long enough to pass, on every beat
+ok 155 - 4-8 runtime: a guard will not let him by, nor over; a gust knocks it down long enough to pass, on every beat
+  ---
+  duration_ms: 76.665739
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: a freed chick's parent blows a tailwind ahead of the nest for a while, and only then
+ok 156 - 4-8 runtime: a freed chick's parent blows a tailwind ahead of the nest for a while, and only then
+  ---
+  duration_ms: 65.628662
+  type: 'test'
+  ...
+# Subtest: 4-8 (LV-12): from the plugged boulder the jump to the nest's branch lands with any press in a 7-frame window, a short or a full hold
+ok 157 - 4-8 (LV-12): from the plugged boulder the jump to the nest's branch lands with any press in a 7-frame window, a short or a full hold
+  ---
+  duration_ms: 23149.658492
+  type: 'test'
+  ...
+# Subtest: 4-9 is hand-built
+ok 158 - 4-9 is hand-built
+  ---
+  duration_ms: 0.861423
+  type: 'test'
+  ...
+# Subtest: 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+ok 159 - 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+  ---
+  duration_ms: 1529.960879
+  type: 'test'
+  ...
+# Subtest: 4-9: a flag at least every 40 seconds, so a miss never costs more
+ok 160 - 4-9: a flag at least every 40 seconds, so a miss never costs more
+  ---
+  duration_ms: 0.334434
+  type: 'test'
+  ...
+# Subtest: 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+ok 161 - 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+  ---
+  duration_ms: 0.370559
+  type: 'test'
+  ...
+# Subtest: 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+ok 162 - 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+  ---
+  duration_ms: 1.240374
+  type: 'test'
+  ...
+# Subtest: 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+ok 163 - 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+  ---
+  duration_ms: 4118.207559
+  type: 'test'
+  ...
+# Subtest: 4-9: each puzzle is needed: take it away and the way is shut
+ok 164 - 4-9: each puzzle is needed: take it away and the way is shut
+  ---
+  duration_ms: 11434.511877
+  type: 'test'
+  ...
+# Subtest: 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+ok 165 - 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+  ---
+  duration_ms: 5.601088
+  type: 'test'
+  ...
+# Subtest: 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+ok 166 - 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+  ---
+  duration_ms: 0.784031
+  type: 'test'
+  ...
+# Subtest: 4-1 is hand-built
+ok 167 - 4-1 is hand-built
+  ---
+  duration_ms: 0.691608
+  type: 'test'
+  ...
+# Subtest: 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+ok 168 - 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+  ---
+  duration_ms: 1253.244022
+  type: 'test'
+  ...
+# Subtest: 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+ok 169 - 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+  ---
+  duration_ms: 718.341425
+  type: 'test'
+  ...
+# Subtest: 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+ok 170 - 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+  ---
+  duration_ms: 921.024158
+  type: 'test'
+  ...
+# Subtest: 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+ok 171 - 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+  ---
+  duration_ms: 1252.790924
+  type: 'test'
+  ...
+# Subtest: 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+ok 172 - 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+  ---
+  duration_ms: 636.632655
+  type: 'test'
+  ...
+# Subtest: 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+ok 173 - 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+  ---
+  duration_ms: 613.920721
+  type: 'test'
+  ...
+# Subtest: the old generated 4-2 (a fixture) in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+ok 174 - the old generated 4-2 (a fixture) in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+  ---
+  duration_ms: 647.978183
+  type: 'test'
+  ...
+# Subtest: a pouring fall throws him back out the side he walked in from: he never gets past its edge
+ok 175 - a pouring fall throws him back out the side he walked in from: he never gets past its edge
+  ---
+  duration_ms: 6.520277
+  type: 'test'
+  ...
+# Subtest: a jump into pouring water is thrown back and down, and the leaf folds in it
+ok 176 - a jump into pouring water is thrown back and down, and the leaf folds in it
+  ---
+  duration_ms: 0.192159
+  type: 'test'
+  ...
+# Subtest: caught under a fall when it comes back, the water carries him out the way he came, and down
+ok 177 - caught under a fall when it comes back, the water carries him out the way he came, and down
+  ---
+  duration_ms: 0.922884
+  type: 'test'
+  ...
+# Subtest: in a cave behind the water he waits out the pour; and a curtain (4-5) never pushes
+ok 178 - in a cave behind the water he waits out the pour; and a curtain (4-5) never pushes
+  ---
+  duration_ms: 1.347911
+  type: 'test'
+  ...
+# Subtest: as the flow drops the wall fades, and a dry fall lets him walk through
+ok 179 - as the flow drops the wall fades, and a dry fall lets him walk through
+  ---
+  duration_ms: 0.966041
+  type: 'test'
+  ...
+# Subtest: the level check: a stage that needs a pouring fall passed cannot be finished; a quiet spell, a curtain or a boulder in the slot can
+ok 180 - the level check: a stage that needs a pouring fall passed cannot be finished; a quiet spell, a curtain or a boulder in the slot can
+  ---
+  duration_ms: 51.898589
+  type: 'test'
+  ...
+# Subtest: a boulder up on a shelf is no wall to him on the ground under the shelf, so he cannot push it from below
+ok 181 - a boulder up on a shelf is no wall to him on the ground under the shelf, so he cannot push it from below
+  ---
+  duration_ms: 0.180439
+  type: 'test'
+  ...
+# Subtest: the level check: a boulder is a wall on its shelf, climbed over, never a way to push from below
+ok 182 - the level check: a boulder is a wall on its shelf, climbed over, never a way to push from below
+  ---
+  duration_ms: 0.383503
+  type: 'test'
+  ...
+# Subtest: World 4: from anywhere he can get to, the shrine and every goal can still be reached
+ok 183 - World 4: from anywhere he can get to, the shrine and every goal can still be reached
+  ---
+  duration_ms: 8855.779127
+  type: 'test'
+  ...
+# Subtest: World 4: no puzzle is skipped through water: with every boulder held at its start, no fall it plugs can be got past
+ok 184 - World 4: no puzzle is skipped through water: with every boulder held at its start, no fall it plugs can be got past
+  ---
+  duration_ms: 5214.029412
+  type: 'test'
+  ...
+# Subtest: World 4: no boulder traps him: wherever the push can roll it, he can still get to the shrine and every goal
+ok 185 - World 4: no boulder traps him: wherever the push can roll it, he can still get to the shrine and every goal
+  ---
+  duration_ms: 17711.78486
+  type: 'test'
+  ...
+1..185
+# tests 185
+# suites 0
+# pass 183
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 92134.166859
+EXIT 1

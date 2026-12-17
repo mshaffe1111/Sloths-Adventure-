@@ -1,0 +1,2 @@
+# bench frames 200000 chimes-per-frame 28 calls 5600000 total 30.0 ms per-frame 0.150 us (frame budget 33333 us) heard 559254 radius 700
+EXIT 0
