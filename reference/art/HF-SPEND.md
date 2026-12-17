@@ -265,4 +265,5 @@ The same run brings back 4-9's crown-band s11 and spire-wall s37 (Next item 3: r
 spec-48v.json (2be08cbd7): spire-far x4 (seeds 11, 23, 37, 51; on magenta), crown-band x1, spire-wall x1. Balance before: ~$53.11 (ESTIMATED).
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
-| 4:29 PM- | sandbox 6b2453d20b2303e815904099 (rtx-pro-6000, ostris/aitoolkit:latest, --forward-hf-token, limit 30 min, name paint-48v): created ~4:29 READY at once, run48v.sh started 4:28 PM | the lead | <= ~$1.38 (30 min x $2.75/60, the upper bound) | (filled in when cut) |
+| 4:27-~4:34 PM | sandbox 6b2453d20b2303e815904099 (rtx-pro-6000, ostris/aitoolkit:latest, --forward-hf-token, limit 30 min, name paint-48v): files stamped 21:27 UTC (4:27 PM ET), READY at once; 6 takes in 241 s; TERMINATED by the lead at ~4:34 PM (terminated: true, CHECKED) | the lead | ~$0.32 (about 7 min x $2.75/60; <= $0.45 upper bound) | spire-far-s51 PICKED -> reference/art/hf48v/cut/spire-far.webp (500x1140, keyed; LOOKED at over grey beside s37); crown-band-s11 and spire-wall-s37 brought back as webp q92 sources (hf48v/src) for 4-9's re-cut. |
+Balance after: ~$52.66 (ESTIMATED, upper bound charged).
