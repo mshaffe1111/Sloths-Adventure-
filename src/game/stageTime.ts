@@ -355,11 +355,12 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
     for (const n of graph.adj.get(at) ?? []) {
       const q = byKey.get(n);
       if (q) { relax(n, hop(p, q)); continue; }
-      // (her wake (graph.drafts, node u<i>, `wake`): glide in, rise to its top with the open leaf, drift out onto the next piece. Without
-      //  it a laid climb of rides, 4-6, had no route at all (NaN); ENG-46A fault job F2. World 4's warm air is not routed here, as before:
-      //  routed, 4-2's loop read 258 s against its bots' 144-196 s, so it keeps its own reading until a job times it truly)
-      const u = /^u\d+$/.test(n) ? graph.drafts[Number(n.slice(1))] : undefined;
-      if (u && !u.wake) continue;
+      // (her wake (node u<i>: the level check's drafts are the stage's own updrafts, in order, and direct/lay.ts lays her wakes among
+      //  them): glide in, rise to its top with the open leaf, drift out onto the next piece. Without it a laid climb of rides, 4-6, had no
+      //  route at all (NaN); ENG-46A fault job F2. World 4's warm air is not routed here, as before: routed, 4-2's loop read 258 s against
+      //  its bots' 144-196 s, so it keeps its own reading until a job times it truly)
+      const u = /^u\d+$/.test(n) ? stage.updrafts?.[Number(n.slice(1))] : undefined;
+      if (u && !(stage.dives ?? []).some((d) => d.wake.x0 === u.x0 && d.wake.x1 === u.x1 && d.wake.top === u.top && d.wake.bottom === u.bottom)) continue;
       if (u) {
         for (const m of graph.adj.get(n) ?? []) {
           const r = byKey.get(m);
