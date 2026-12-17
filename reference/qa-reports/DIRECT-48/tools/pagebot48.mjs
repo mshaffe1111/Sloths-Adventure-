@@ -1,4 +1,5 @@
 // DIRECT-48 COPY of reference/qa-reports/DIRECT-44/tools/pagebot44.mjs (t-direct-44), unchanged: the real page, every card tapped as a player would.
+// DIRECT-48, one change (5:24 PM): its RealPlay shell's `real` gains `taps: true` (as ENG-48A's pagebot48 and REL-1211's copy): without it every punch was dropped on the page and the bot stood at each lookout's tree until it was put past (12 rescues, logs-fcffab75c).
 // REL-42 COPY of REL-41's pagebot41.mjs (harness only, 12-15; the lead's ruling for freeze 3): EVERY Dot card is tapped as a player would,
 // once it has been on screen its read time (dotGuide.ts readMs: max(4 s, 1.5 s + 0.5 s a word), its words without the badge, "Dot",
 // "Skip tips" and the "I'll wait" line), by el.click() on the card in the page; and the first frame each new card shows is saved as
@@ -47,7 +48,7 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           if (!globalThis.__headlessCtx) { const cv = document.createElement('canvas'); cv.width = 800; cv.height = 450; globalThis.__headlessCtx = cv.getContext('2d'); }
           const r = new ft.FirstTimerRun(stage, +seed, who, { realInput: true });
           const s = Object.create(rpm.RealPlay.prototype);
-          Object.assign(s, { e: P, input: P.input, stage: P.currentStage, said: [], passed: [], safe: false, died: false, placed: false, real: { inp: P.input, holdMs: undefined, last: { dir: 0, climb: 0, jump: false } } });
+          Object.assign(s, { e: P, input: P.input, stage: P.currentStage, said: [], passed: [], safe: false, died: false, placed: false, real: { inp: P.input, holdMs: undefined, taps: true, last: { dir: 0, climb: 0, jump: false } } });
           P.input.last ??= { dir: 0, down: false, up: false, hold: false, touchHold: false };
           P.input.moves ??= 0;
           r.sim = s; r.e = P;
