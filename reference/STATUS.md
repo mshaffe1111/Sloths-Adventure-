@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -96,6 +96,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   none; the ending "Her spire. That's where we're going, isn't it?"; the journal). Plan (a) in 20 min, WAIT FOR GO; asked where he
   sees the eaglets (journalMet eaglet ['4-8']). castBots only after ENG-48B's head. Budget 2 h from GO, hard stop 4 h.
   4:50 PM: told ENG-48B is accepted; merges f5787fc93 and runs castBots on 4-8 (seeds 1-40, every tier, both settings).
+  REPORTED 4:56: merged f5787fc93 (9b47407f3, tsc 0); castBots s1-2 18/18, 0 rescues, but 16/18 UNDER 2:00 (kid 63 s): the layout is
+  HALF LENGTH (runs ~270 px/s; waits ~25 s). RULED 4:53 PM: bar stands (none under 2:00, aim 2:30 quick, judged on content); each floor
+  meets its gatekeeper kind twice (taught, then turned, never a copy); its A (two-rhythm rocks), C (two winch gates on one horn clock),
+  D (horn stretch doubled); floor II's wind stays WITH him and turns (pushes toward that floor's hazard), not a second headwind; no
+  padding; budget 6:05 PM, hard stop 8:05 PM; checkpoint after floors I-II (castBots s1-2 + stills).
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -131,10 +136,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   streaks on the last floor; every still has the fern card open (the still tool's fresh load, not the level). Reds left to the union:
   stageQuality 4-3 123 s (R5), w4RealReach 4-3 (R3), stageQuality's 4-2 lane check, rollGuard 4-3 (ENG-R6). Shard 2 froze once after
   test 231, not on its rerun (REL-44's full suite answers it). Lane IDLE.
-- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. FINAL HEAD 96fdb6156 (6e9e0baaa + petals af7ac4c27 +
-  ENG-CHIME 596171612 + ENG-44D 95399866e; w4RealReach 4-4 green on its 9 decks, REPORTED). Its whole suite in two halves: part 1
-  2,394 pass / 4 fail, the four = item A (glideStages, leafRow x2, meecaStage: main's, the union brings them; ruled 1:07 PM); part 2
-  running (~4:30 PM). In REL-44's union.
+- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands DONE. Code head 96fdb6156 (tip fe5082274, report/logs
+  only). Whole suite on 96fdb6156 REPORTED 4:52 PM: 5,699 tests, 10 fail = exactly item A's 10 (main's; the union brings them; ruled 1:07
+  PM); w4RealReach 4-4 + the flower row green. In REL-44's union. Lane IDLE.
 - ENG-HANG / ENG-46C / ENG-46F session_01FhBbYKnwxPDR8grg6tzqV4 (engine, high): ENG-HANG + ENG-46C ACCEPTED. ENG-46F since 4:26
   PM: CAUSES (4:33): (1) divePiece.ts step() never asks the view; the piece focus exists (PieceHost.focus, engine.ts:7683-7686) -> the dive
   asks focus for him + her told line near him; upright 48/48 and 59/59 on toy 4-92 (base 0/48, 0/59); SIDEWAYS 2/48, 18/59: they do not fit
@@ -301,3 +305,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 4:46 PM: ENG-QUEUE2 amended: its finished port runs one lessons-ON trace on a trial branch (not merged); hard stop 5:30.
 - 4:50 PM: ENG-48B ACCEPTED f5787fc93 (accept.ts PASS, touched list matched); ENG-48C started on the same session; DIRECT-48 runs castBots on 4-8.
 - 4:51 PM: 4-3 DONE AS A LEVEL 26e76a9aa (two wind lanes; stills LOOKED at); REL-44 re-squashes now; DIRECT-43 idle.
+- 4:53 PM: 4-8 found half length at castBots s1-2 (kid 63 s); rebuild ruled (each floor taught + turned, no padding). DIRECT-44 final, idle.
