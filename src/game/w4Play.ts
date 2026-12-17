@@ -196,7 +196,7 @@ const PUFF_ROW = 64;
 const PUFF_DRIFT = 18;
 const PUFF_OFF = 120;
 const PUFF_STEP = 20;
-const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.55, alpha: 0.85, step: 20 } as const;
+const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.55, alpha: 0.85, step: 20, thin: 0.8, thinGrow: 1.7 } as const;
 /** a steady 0..1 from a number (the billows' sizes and reaches: the same every frame and every run) */
 const hash01 = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
 /** a band's look, worked out from the spot and what stands round it: its soft ends [outer, inner] each side, the rows it is thick over */
@@ -849,22 +849,27 @@ export class W4Play {
       // (never onto it), so the edge bulges and draws back up the screen like a bank of fog, never a box (the lead's look, 12-15 9:24 PM)
       const billow = (e: [number, number], dir: number) => {
         const gap = Math.abs(e[1] - e[0]);
-        const pic = flatPuff('223,231,238');
+        const pic = flatPuff('223,231,238'), lumpy = lumpyPuff('223,231,238');
         for (let k = Math.floor((top - MIST_BILLOW.step) / MIST_BILLOW.step); k * MIST_BILLOW.step < bottom + MIST_BILLOW.step; k++) {
           // (its reach steps round the golden ratio, so no two billows side by side reach alike: the edge never runs straight)
           const g = k * 0.6180339887 + 0.3;
           const h1 = hash01(k * 3.1), h2 = g - Math.floor(g), h3 = hash01(k * 5.3 + 2.9);
           const y = k * MIST_BILLOW.step + Math.sin(t * 0.4 + k) * 4;
           const inside = Math.max(0, ...bands.map((b) => 1 - bandGap(b, y) / MIST_EDGE));
-          const a = Math.min(1, MIST_THICK * at(y) + MIST_HAZE * inside) * MIST_BILLOW.alpha;
+          const wash = Math.min(1, MIST_THICK * at(y) + MIST_HAZE * inside), a = wash * MIST_BILLOW.alpha;
           if (a <= 0.01) continue;
-          const r = gap * (MIST_BILLOW.r[0] + (MIST_BILLOW.r[1] - MIST_BILLOW.r[0]) * h1), ry = r * (1 + 0.35 * h3);
+          // (where the bank is thin, over the dark gorge, fewer and bigger billows with lumpy outlines: small round ones there read as a
+          //  string of beads, the lead's look 12-16)
+          const thinRow = wash < MIST_BILLOW.thin;
+          if (thinRow && k % 2 !== 0) continue;
+          const grow = thinRow ? MIST_BILLOW.thinGrow : 1;
+          const r = gap * (MIST_BILLOW.r[0] + (MIST_BILLOW.r[1] - MIST_BILLOW.r[0]) * h1) * grow, ry = r * (thinRow ? 0.9 + 0.3 * h3 : 1 + 0.35 * h3);
           // (its near side reaches 0..MIST_BILLOW.reach of the way in from the ground: the ground itself is never under it)
           const near = e[0] + dir * gap * MIST_BILLOW.reach * h2;
           const cx = near + dir * r;
           if (cx + r < xa || cx - r > xb) continue;
           ctx.globalAlpha = a;
-          ctx.drawImage(pic, cx - r, y - ry, 2 * r, 2 * ry);
+          ctx.drawImage(thinRow ? lumpy : pic, cx - r, y - ry, 2 * r, 2 * ry);
         }
       };
       if (ends.nearGround) billow(ends.near, 1);
@@ -1856,6 +1861,27 @@ function puffField(): { cv: HTMLCanvasElement; w: number; h: number; scale: numb
   }
   field = { cv, w, h, scale: k };
   return field;
+}
+
+/** a billow for the thin rows (drawBank): soft-rimmed blobs of different sizes run together, so its outline is lumpy, never a circle */
+const lumps = new Map<string, HTMLCanvasElement>();
+function lumpyPuff(rgb: string): HTMLCanvasElement {
+  let cv = lumps.get(rgb);
+  if (cv) return cv;
+  const N = 128;
+  cv = document.createElement('canvas');
+  cv.width = N;
+  cv.height = N;
+  const c = cv.getContext('2d')!;
+  const blob = flatPuff(rgb);
+  c.globalAlpha = 0.6;
+  for (let i = 0; i < 6; i++) {
+    const ang = i * 2.4 + 0.7, d = 8 + 18 * hash01(i * 4.1 + 0.5), r = 26 + 14 * hash01(i * 2.3 + 1.7);
+    const x = N / 2 + Math.cos(ang) * d, y = N / 2 + Math.sin(ang) * d * 0.8;
+    c.drawImage(blob, x - r, y - r, 2 * r, 2 * r);
+  }
+  lumps.set(rgb, cv);
+  return cv;
 }
 
 /** the soft end of a mist band (drawBank): a strip of the bank's colour from nothing to full across (`down`: from full to nothing), eased,
