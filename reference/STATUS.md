@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:18 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -324,3 +324,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   logs together (85-file on 7b39b672b, its one red the 5-9 re-record's; 37-file on 879bc6b6f) + darkBots/seedlist re-run alone. REL-44: dry
   replay on current heads clean but ONE new conflict, stageQuality.test.ts flower-row guard: RULED ENG-44D's code (first four generated
   stages per world, guard 150), main's note kept as history; stageQuality alone on a scratch union as prep.
+- 2:22 PM: LANE LOOK (branches opened). ENG-R5 3ed1927c2: patienceSeconds in stageTime.ts (settle + fill + a bud's rise/lift per spot
+  on the played route, via playedRoute `through`; ascent and old-chain paths too) + stageTimePatience.test: read, sound; its checks to come.
+  ENG-44E: code head e3b18d996 (4-3 platform 12, flowers 20-22, buds 29/38 found), touched 42/2 (4-3 platform 32 = data, fixed in
+  DIRECT-43 R6; stageQuality 123 s = R5), lock 102/102; pushing now. ENG-46B 5ba0b91c7: route.ts levelRun (take-off from the joined
+  floor run, general) + diveStep dir + the lip ride test; read, sound. NOTE for REL-45: ENG-46A's playedRoute narrowing and ENG-R5's
+  `through` both touch stageTime.ts playedRoute (a text merge at 4-6's release). DIRECT-43 290a39468: traces Easy 126.1 s / Normal 144.8 s
+  sideways BAR PASS (REPORTED), final lock + suite running. DIRECT-44 suite running. ENG-46C mapping causes. The lead's retirement lock:
+  record done on 2677ceb61 (3264 builds), check on ae671ac5d running.
