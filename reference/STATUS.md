@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:28 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -159,6 +159,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   REPORTED 5:10: s1-40 on fcffab75c (FINAL LAYOUT): 360/360, 0 under 2:00 (min 145.9), kid median 166.9 N / 160.1 E, child
   323.1/237.4, 1 bot rescue (kid E s20 x 17153: the hide dash needs 3.98 s of a 4 s turn-away); RULED 5:11 PM: keep the 480 px walks
   (inside hornFaults; never shape a level around a bot), name it under the carried hide-dash mismatch.
+  LANE LOOK 5:36 PM (CHECKED by the lead on t-direct-48 c243fa38c): its test edits are pins the level moved (storyNoTwice's panel list,
+  groundwork's hand-count floor 3->2, the freed-chick test found by property and left red for the engine line: no engine patched in the
+  level); touch48 seeds 1-4 72/72, 0 under 2:00 (REPORTED). The lead LOOKED at stills-final 06 guard-bud, 12 rest, 16 veils-turned (side)
+  and 17 top (up): they read (bud on its pad by the guard's lane, stair III, the veils with Dot's horn line, the shrine at the top);
+  every still carries a stale Dot card from the still tool's fresh load, not the level.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -402,3 +407,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   veil; queued on ENG-48E's session. ENG-QUEUE3 checkpoint 5:04: both fixes red/green (queueThree.test 4/4), plays running.
 - 5:09 PM: ENG-R6 ACCEPTED by ruling (7fd5ea20a) -> REL-44 adds M-R6 and freezes once; ENG-45B idle (ENG-48D held). ENG-48E retires the old proto 4-8.
 - 5:23 PM: candidate CI found a camera meeting red (mistLook vs main's at-rest look) -> ENG-MISTREST on ENG-45B's session; REL-44 holds the freeze.
+- 5:36 PM: LANE LOOK (trigger): DIRECT-48's branch and four final stills opened; ENG-MISTREST pushed f3205c007; ENG-48E not yet pushed;
+  ENG-46F on the rising-air proof; ENG-QUEUE3 6b0579301 + plays; REL-44 page plays on M1b, PR-BODY drafted. Next look 6:05 PM.
