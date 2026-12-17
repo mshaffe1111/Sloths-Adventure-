@@ -1,0 +1,44 @@
+# rows of castBots-4-4-s1-40-c609c46d2 (floor 120 s from castBots' own line)
+4-4 adult  easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 0 under-120s 0 time min 166.2 median 166.3 unlit-rows 0
+4-4 adult  normal runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 0 under-120s 0 time min 154.2 median 171.7 unlit-rows 0
+4-4 child  easy   runs 40 shrine 40 pass 40 rescues 0 lives 10 hits 0 under-120s 0 time min 165.1 median 179.3 unlit-rows 0
+4-4 child  normal runs 40 shrine 40 pass 40 rescues 0 lives 8 hits 0 under-120s 0 time min 173.2 median 184.6 unlit-rows 0
+4-4 expert normal runs 40 shrine 40 pass 40 rescues 0 lives 1 hits 0 under-120s 0 time min 144.8 median 154.1 unlit-rows 0
+4-4 kid    easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 0 under-120s 0 time min 166.2 median 166.6 unlit-rows 0
+4-4 kid    normal runs 40 shrine 40 pass 40 rescues 0 lives 14 hits 0 under-120s 0 time min 171.7 median 172.0 unlit-rows 0
+4-4 middle easy   runs 40 shrine 40 pass 40 rescues 0 lives 3 hits 0 under-120s 0 time min 163.5 median 176.9 unlit-rows 0
+4-4 middle normal runs 40 shrine 40 pass 40 rescues 0 lives 1 hits 0 under-120s 0 time min 146.2 median 155.2 unlit-rows 0
+# rows 360; lives rows 32; RED rows 0
+  LIVES (('4-4', 'kid', 'normal'), 2, 1, {'water': 1}, [])
+  LIVES (('4-4', 'kid', 'normal'), 10, 1, {'water': 1}, [])
+  LIVES (('4-4', 'child', 'normal'), 14, 1, {'water': 1}, [{'x': 1420, 'what': 'drowned going on from here', 'dur': 8}])
+  LIVES (('4-4', 'child', 'normal'), 26, 1, {'water': 1}, [{'x': 1417, 'what': 'drowned going on from here', 'dur': 8.6}])
+  LIVES (('4-4', 'child', 'normal'), 30, 2, {'water': 2}, [])
+  LIVES (('4-4', 'child', 'easy'), 6, 2, {'water': 2}, [{'x': 14824, 'what': 'drowned going on from here', 'dur': 9.3}, {'x': 1409, 'what': 'drowned going on from here', 'dur': 8.1}])
+  LIVES (('4-4', 'child', 'easy'), 10, 1, {'water': 1}, [{'x': 1397, 'what': 'drowned going on from here', 'dur': 9}])
+  LIVES (('4-4', 'child', 'easy'), 30, 1, {'water': 1}, [{'x': 1417, 'what': 'drowned going on from here', 'dur': 8.4}])
+  LIVES (('4-4', 'expert', 'normal'), 10, 1, {'water': 1}, [])
+  LIVES (('4-4', 'kid', 'normal'), 11, 1, {'water': 1}, [])
+  LIVES (('4-4', 'kid', 'normal'), 35, 1, {'water': 1}, [])
+  LIVES (('4-4', 'kid', 'normal'), 39, 1, {'water': 1}, [])
+  LIVES (('4-4', 'child', 'normal'), 3, 1, {'water': 1}, [])
+  LIVES (('4-4', 'child', 'normal'), 31, 1, {'water': 1}, [])
+  LIVES (('4-4', 'child', 'easy'), 7, 1, {'water': 1}, [{'x': 1409, 'what': 'drowned going on from here', 'dur': 8.2}])
+  LIVES (('4-4', 'middle', 'easy'), 15, 1, {'water': 1}, [{'x': 1417, 'what': 'drowned going on from here', 'dur': 8.1}])
+  LIVES (('4-4', 'kid', 'normal'), 5, 1, {'water': 1}, [])
+  LIVES (('4-4', 'kid', 'normal'), 25, 2, {'water': 2}, [])
+  LIVES (('4-4', 'kid', 'normal'), 29, 2, {'water': 2}, [])
+  LIVES (('4-4', 'child', 'normal'), 9, 2, {'water': 2}, [])
+  LIVES (('4-4', 'child', 'easy'), 1, 1, {'water': 1}, [{'x': 1420, 'what': 'drowned going on from here', 'dur': 8}])
+  LIVES (('4-4', 'child', 'easy'), 21, 1, {'water': 1}, [{'x': 15700, 'what': 'drowned going on from here', 'dur': 9.5}, {'x': 1420, 'what': 'drowned going on from here', 'dur': 8.4}])
+  LIVES (('4-4', 'middle', 'normal'), 29, 1, {'water': 1}, [])
+  LIVES (('4-4', 'middle', 'easy'), 29, 1, {'water': 1}, [{'x': 15699, 'what': 'drowned going on from here', 'dur': 9}])
+  LIVES (('4-4', 'kid', 'normal'), 12, 1, {'water': 1}, [])
+  LIVES (('4-4', 'kid', 'normal'), 20, 1, {'water': 1}, [])
+  LIVES (('4-4', 'kid', 'normal'), 28, 1, {'water': 1}, [])
+  LIVES (('4-4', 'kid', 'normal'), 36, 1, {'water': 1}, [])
+  LIVES (('4-4', 'child', 'easy'), 8, 1, {'water': 1}, [])
+  LIVES (('4-4', 'child', 'easy'), 28, 1, {'water': 1}, [])
+  LIVES (('4-4', 'child', 'easy'), 32, 1, {'water': 1}, [])
+  LIVES (('4-4', 'middle', 'easy'), 36, 1, {'water': 1}, [])
+EXIT 0
