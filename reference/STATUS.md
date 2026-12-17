@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:52 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:56 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -42,8 +42,9 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 ## Lanes (about five working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/. accept.ts lives on branch t-eng-accept (b70dfd33d); worktree scratchpad/wt-accept.
 Accept form: the touched log is touched.ts's WHOLE output; the lock log's first line names the head. Inherited reds by ruling: validate.test 40-43.
-- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): RESUMED by 10:44 AM. (1) The union t-eng-chime-44 e6741fafb (one storm card on
-  4-4): conflict-touched + lock vs 3d07379e7, accept-form logs; budget 1 h. The lead accepts by ruling; DIRECT-44 merges. (2) ENG-QUEUE on
+- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (1) the union t-eng-chime-44 e6741fafb (one storm card on 4-4) ACCEPTED BY
+  RULING (the lead read the logs on 2e144b405: conflict-touched 88 files 773/773 EXIT 0, lock 102/102 vs 3d07379e7; accept.ts FAILs on
+  form only, its full list carries the merged 4-3 line, as ruled at 8e7b9a891; CHECKED). DIRECT-44 merges it. (2) NOW ENG-QUEUE on
   fbd60250c, base 3fc614ebf: touched + lock, the scratch merge with t-direct-43 + the molting line, the 4-1/4-2/4-3 traces; budget 2 h.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. The billowed near edge ACCEPTED dde67c4c8 (the lead's accept.ts
   PASS: touched 47 files 277/277, lock 102/102; the lead LOOKED at side-by-side-2 upright and both near-edge crops: soft bank, no hairline;
@@ -61,12 +62,15 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces, code head a8f2d4d04 (four look items ACCEPTED Tue). RESUMED: prove
   whose the rows of oval puffs over the world's bottom in the 4-94 stills are (its piece -> fix + retake; World 4's deep mist -> file:line
   to the lead), then the checks once; budget 1 h 45.
+- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. GO final round (this morning): merge the union e6741fafb,
+  then once on the final head: tsc, directLevel44, castBots 1-40 both settings (a quick median under 2:20 named, not stretched), the
+  lines trace, 2 page plays, the whole suite once, lock naming only 4-4, storm-card stills. Budget 2 h, hard stop 3 h.
+- ENG-46A (above) found the bottom puffs are ITS OWN: drawSprayScreen (pieces/divePiece.ts:287) stamped 26 hard-rimmed falls.webp mist
+  ovals over the view; fix = one soft veil (a cached gradient, one fillRect) + 7 painted plumes off her water; plant P10 (REPORTED); retaking.
 - IDLE until needed (no message sent, no cost): DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (stopped at b7ed322ba; next round after QUEUE +
-  MIST: merge both, the molting line back, one lines trace, the mist stills, a lock, the whole suite once). DIRECT-44
-  session_01FhBbYKc1diVjC7LweBDhLM (0dbb4ca19, 44C merged; after the union: castBots 1-40, lines trace, 2 page plays, the whole suite once; a
-  quick median under 2:20 named, not stretched). ENG-47A session_01FhBbYNvLnUNiSK1rnMUugD (4-7, piece 7 done c9dd4921d, polish a2dae1286;
-  waits for art; then the no-stills frame-gap pass on 4-41/4-43). ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (4-9's spire; pieces 2-8 were GO
-  Tue; art sizes in hand; held for pace until 4-5..4-8 clear).
+  MIST job 2: merge both, the molting line back, one lines trace, the mist stills, a lock, the whole suite once). ENG-47A
+  session_01FhBbYNvLnUNiSK1rnMUugD (4-7, piece 7 done c9dd4921d, polish a2dae1286; waits for art; then the no-stills frame-gap pass on
+  4-41/4-43). ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (4-9's spire; pieces 2-8 were GO Tue; art sizes in hand; held for pace until 4-5..4-8 clear).
 - ARCHIVED this morning (done): REL-42, ENG-ROUTE (job 2 on t-eng-route2 8393fd0c3), DIRECT-41, ENG-W4, ENG-FALL2, ENG-BAT, DIRECT-39,
   ENG-LIP, ENG-CI, ENG-39A, ENG-39B, ENG-39C, ENG-41A.
 
@@ -93,3 +97,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 10:49 AM: ENG-45A ACCEPTED 0b5a3d8a2 (inherited 40-43 only, read by the lead); DIRECT-45 started on it. ENG-MIST's edge ACCEPTED
   dde67c4c8 (accept.ts PASS, stills looked at); its job 2 GO with the thin-row beads folded in.
 - 10:52 AM: Matt topped up HF by $55 (total $58.93; the true balance before was $3.93). The art re-run started (6b2404ceecc075d8acb99e2e).
+- 10:56 AM: the chime union e6741fafb ACCEPTED by ruling (logs read); DIRECT-44 GO for its final round. ENG-46A: the bottom puffs are its own spray screen; fixing.
