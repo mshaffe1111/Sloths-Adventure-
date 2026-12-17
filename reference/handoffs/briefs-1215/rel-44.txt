@@ -1,0 +1,55 @@
+REL-44: THE RELEASE FOR 4-3 "NOT IN A HURRY" + 4-4 "BOTH HANDS", version 0.10.14. Release work, Opus 5.5 xhigh. You make the candidate
+head and run the full set once on it. You open no PR: the lead does, only on Matt's word.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'` and every hash
+from git's output; never type either by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/release.md,
+reference/methods/release.md ("Before the PR", steps 0-6b), reference/methods/gates.md, reference/STAGE-RULES.md, and this brief.
+`git fetch --unshallow origin` if shallow. Your model is the last release: REL-42's brief (reference/handoffs/briefs-1215/rel-42.txt)
+and its REPORT.md and PR-BODY.md (reference/qa-reports/REL-42/ on main). Read its traps first. Then DIRECT-43's and DIRECT-44's
+REPORT.md on origin/t-direct-43 and origin/t-direct-44.
+
+FACTS (CHECKED by the lead):
+- main is 8939dee94 = PR #90 (0.10.13, 4-2), merged by Matt. 4-1 and 4-2 reached main by SQUASH.
+- 4-3's line t-direct-43 and 4-4's line t-direct-44 both grew from the World 4 base; neither holds main's 0.10.12/0.10.13 release fixes.
+  A plain merge onto main conflicts in 24 files each. SQUASH-AWARE, from the base 4-2 was squashed at (ae51d398c = merge-base of
+  5678caf35 and either line): `git merge-tree --write-tree --merge-base=ae51d398c origin/main origin/t-direct-43` conflicts in 11 files
+  (CATALOG-MASTER.csv, inventory/w4.json, direct/lay.ts, direct/registry.ts, engine.ts, finds.ts, threadFixtureStage.ts, types.ts,
+  w4Runtime.test.ts, wayside.ts, tools/inspect/firsttimer.ts); 4-4's the same way in 6 (CATALOG-MASTER.csv, w4.json, lay.ts, registry.ts,
+  threadFixtureStage.ts, types.ts). The lead ran both.
+- What each line carries (accepted by the lead): 4-3: ENG-43A, ENG-MUST, ENG-SHELF, ENG-CHIME 2d383f4c4, ENG-QUEUE 2e3d0d565, ENG-MIST
+  2fa86d215. 4-4: ENG-44A/B/C, the chime union e6741fafb, the chime card 596171612, and ENG-44D (coming).
+- Also in this release: ENG-CARD 2a9832329 (the Stage Cleared card sideways; accepted 12-15 for the next release).
+- NOT in this release unless you show they are already in: ENG-ROUTE job 2 (8393fd0c3), ENG-WIND job 2 (7275bc1c8), ENG-CAM39 job 25
+  (b82a7ba44). For each say: in main already, superseded by what, or truly outside. Merge none of them.
+- The release adds `thing: 'chimes'` to 4-2's row (src/game/direct/level42.ts, its `says` row at :355) so 4-2's chime teach is one card.
+- NEVER dispatch deploy.yml. candidate.yml runs the full set on every release-* push: push [skip ci] until the freeze; the freeze push goes
+  WITHOUT it (the one CI run). Branch release-0.10.14 is free (checked).
+
+PHASE 1 NOW, while the two levels finish (their final heads are not named yet): a TRIAL union on their CURRENT heads, to resolve the
+engine conflicts once. `git config rerere.enabled true` first so every resolution is recorded and replays when the final heads come.
+On a scratch branch from main 8939dee94: M1 = 4-3's line by SQUASH (merge-tree --merge-base=ae51d398c, one commit, main its only parent,
+naming the line's head and the base; no level-branch history, no report pictures reach main), M2 = 4-4's line the same way onto M1,
+M3 = ENG-CARD 2a9832329. Resolve each conflict by reading both sides: both sides' tests kept, none weakened; both levels registered.
+After each: tsc, registrycheck. Then SEND the lead: every conflict and how you resolved it (one line each), and
+`git diff --stat <each line's head> HEAD -- . ':!reference'` = only what main has that the line lacks (name each file and why).
+WAIT for the lead's word and the final heads.
+
+PHASE 2, on the lead's word: the real candidate, branch release-0.10.14 from main, M1/M2/M3 from the FINAL heads (rerere replays your
+resolutions; any new conflict, tell the lead), the 4-2 chimes row, then release.md and REL-42's steps 1-9 for this pair:
+- LOCK vs main's own record (build it at 8939dee94 first): 4-3 and 4-4 are new; 4-2 may move only by its chimes row. Send the lead EVERY
+  other moved stage with its cause before going on.
+- seedlist --check for every moved stage with a list, both settings; a moved list rebuilt ONCE, after every merge.
+- VERSION 0.10.14 and a What's New entry (Pokey's "I", short): one line per level, at most two for things a player feels, each checked
+  against the code (file:line). SEND the lead the whole entry and WAIT.
+- FREEZE (push without [skip ci]); THE FULL SET on the frozen head, every check by name, as REL-42's table, the suite diffed name by
+  name against REL-42's; castBots 4-3 and 4-4 seeds 1-40 both settings (0 rescues, 0 strands, none under 2:00); re-prove live 4-1 and
+  4-2 seeds 1-12 both, beside main's own run; drawcheck ALONE; the speed check on 4-3's mist (render+flush standing upright was 1.47x
+  4-2 on ENG-MIST's head: measure it on the candidate and say the number); clipcheck, chunkcheck, build:store, PLAY-STORE-RULES.md 6.
+- A red: fix it at its root if small and yours; otherwise stop and tell the lead with the log. Never loosen, skip, todo or re-pin.
+- The test page: build.py "0.10.14 candidate: 4-3 + 4-4", smoke.mjs; page plays of 4-3 and 4-4, four shapes each, fresh saves, to the
+  shrine, 0 rescues, 0 page and 0 console errors, a still each. Do NOT publish it: the lead does.
+- PR-BODY: reference/qa-reports/REL-44/PR-BODY.md in REL-42's shape.
+CHECKPOINTS: phase 1's report within 1 h 15 of start; phase 2: after the merges, after the lock, What's New, freeze (head + run id),
+the full set. BUDGET: phase 1 1 h 15; phase 2 3 h; hard stop 5 h from start in all. NOT YOURS: any level's layout or words (tell the
+lead), any engine fix beyond a small red at its root.
