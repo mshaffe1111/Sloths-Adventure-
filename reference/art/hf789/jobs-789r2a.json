@@ -1,0 +1,84 @@
+{
+ "jobs": [
+  {
+   "op": "sprite",
+   "out": "48/mk-bristle.webp",
+   "src": "mk-bristle-s1",
+   "scale": 0.213,
+   "size": [
+    200,
+    170
+   ],
+   "anchor": "bottom",
+   "fill": 1
+  },
+  {
+   "op": "sprite",
+   "out": "48/mk-dazed.webp",
+   "src": "mk-dazed-s3",
+   "scale": 0.213,
+   "size": [
+    200,
+    170
+   ],
+   "anchor": "bottom",
+   "fill": 1
+  },
+  {
+   "op": "sprite",
+   "out": "48/mk-hornsit.webp",
+   "src": "mk-hornsit-s3",
+   "scale": 0.213,
+   "size": [
+    200,
+    170
+   ],
+   "anchor": "bottom",
+   "fill": 1
+  },
+  {
+   "op": "sprite",
+   "out": "48/mk-hornblow.webp",
+   "src": "mk-hornblow-s1",
+   "scale": 0.213,
+   "size": [
+    200,
+    170
+   ],
+   "anchor": "bottom",
+   "fill": 1
+  },
+  {
+   "op": "sprite",
+   "out": "48/mk-fumble.webp",
+   "src": "mk-fumble-s1",
+   "scale": 0.213,
+   "size": [
+    200,
+    170
+   ],
+   "anchor": "bottom",
+   "fill": 1
+  },
+  {
+   "op": "sheet",
+   "out": "47/pk-slide.webp",
+   "src": [
+    "pk-slide-s3",
+    "pk-slideb-s3",
+    "pk-lean-s1",
+    "pk-flung-s2"
+   ],
+   "cell": [
+    200,
+    200
+   ],
+   "contact": [
+    100,
+    190
+   ],
+   "scale": 0.229,
+   "fill": 1
+  }
+ ]
+}

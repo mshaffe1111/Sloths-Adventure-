@@ -31,6 +31,16 @@ def key(im, lo=38, hi=110, bg=None):
     bg = np.array(bg, np.float32) if bg is not None else np.median(b, axis=0)
     d = np.sqrt(((a - bg) ** 2).sum(-1))
     al = np.clip((d - lo) / (hi - lo), 0, 1)
+    if FILL:  # a character on a plain grey: light fur, cream and bandages enclosed by the outline stay solid; only the outside and true holes are keyed
+        from scipy import ndimage
+        lab, n = ndimage.label(d < hi)
+        if n:
+            edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]).tolist())) - {0}
+            med = np.asarray(ndimage.median(d, lab, index=np.arange(1, n + 1)))
+            solid = np.zeros(n + 1, bool)
+            solid[1:] = med >= lo / 2
+            for e in edge: solid[e] = False
+            al = np.where(solid[lab], 1.0, al)
     m = al[..., None]
     c = np.where(m > 0.04, (a - (1 - m) * bg) / np.maximum(m, 0.04), a)
     if DESPILL:
@@ -97,9 +107,11 @@ def save(im, rel):
 
 done = []
 DESPILL = 0
+FILL = 0
 for j in JOBS:
     op, rel = j['op'], j.get('out')
     DESPILL = j.get('despill', 0)
+    FILL = j.get('fill', 0)
     if op == 'preview':
         for n in j['src']:
             im = load(n)
