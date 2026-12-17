@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -543,3 +543,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   for the teach row (the kit's own line); FREEZE 3 to follow; REL-44 names why CI passed it.
 - 6:23 PM: REL-44 named the cause: the earlier CI ran freeze 1 (4-3 without chimes); touched runs are direct-import only. Lead's
   misread of that run owned. Freeze 3 waits for DIRECT-43's teach row.
+- 6:38 PM: LANE LOOK. DIRECT-43 laid the kit's chime line on 4-3 (787248b5a: x = first chime - 450, thing 'chimes', data only;
+  checks 29af99872, report awaited). ENG-48G 4 code commits to 6cb9953f7 (view look + foot fade, soft band end faded once at load).
+  ENG-QUEUE4 logs 54ceb7f53. ENG-48F not pushed yet. The lead's touched run on 8fa56b976: 664 top-level ok, 0 not ok so far.
+  Re-armed for 7:08.
