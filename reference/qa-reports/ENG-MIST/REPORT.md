@@ -1,5 +1,16 @@
 # ENG-MIST: 4-3's mist room reads as a room, not a white screen
 
+**ACCEPTED (the lead, 12-17 11:56 AM ET): code head 2fa86d215.**
+- `accept: PASS ENG-MIST engine head 2fa86d215: touched logs/touched.txt (47 files, # tests 278 # pass 278 # fail 0); lock logs/lock.txt (lock: 102/102 stages unchanged)`. The lead ran it too: only reference/ changed after the head.
+- The lead's rulings:
+  - The billowed edge is accepted (round 2, dde67c4c8).
+  - Thin rows: a few lumpy clouds, no beads.
+  - The soft column low in the gorge, upright and shown, sits under the small fall and reads as its spray. It stays.
+  - Stand upright render+flush at 1.47x 4-2 is CARRIED, not chased: render alone is within 1.25x everywhere, and the frames are under the 33 ms budget. The lead checks it on the release play.
+  - Keep the 1.65 cap; Pokey never leaves the screen while it is framed (8:31 PM, 12-15).
+- DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head. This lane is idle.
+
+
 Branch `t-eng-mist`, base **5008aae64**, code head **2fa86d215** (job 2; the commits after it are this report and its logs). Round 1 ended at e66c5b396, round 2 (the billowed edge) at dde67c4c8, accepted by the lead 12-17.
 Times are this container's `TZ=America/New_York date`. Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Brief: reference/handoffs/briefs-1215/eng-mist.txt.
 
