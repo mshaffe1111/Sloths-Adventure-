@@ -1,12 +1,22 @@
 # DIRECT-44: 4-4 "Both Hands", the whole level as data. Branch t-direct-44, base 3d07379e74898c71ac44899d49bccab1a75a75f7 (t-eng-44a)
 
-**FINAL ROUND (12-17), head 6e9e0baaa** (level data + ENG-44B b8a64c78e + ENG-44C b477acac6 + the ENG-CHIME union e6741fafb, merged
-clean at 4052dadd7; the chime teach row names `thing: 'chimes'`). **OPEN: the unit suite's reds B and D (ENG-44D's), then the suite once on the merged head; the chime card is closed (c8b282eb4) and C is done** (the lead's
-ruling A, 11:14 AM: ENG-CHIME fixes the page path; my row stays at 450). NEXT STEP: when the lead names ENG-CHIME's fixed head, merge it
-and re-run only `bash reference/qa-reports/DIRECT-44/trace/traces44.sh reference/qa-reports/DIRECT-44/trace/logs 5231` (the 4 plays: the
-lines trace and the 2 page plays) and `npx tsx --test src/game/directLevel44.test.ts`; castBots stands unless the merge touches the level.
+**FINAL (12-17 4:51 PM ET), the merged head 96fdb6156 + logs only after it.** ENG-44D (tip 95399866e, code head c77e1fa4c) merged clean
+at 96fdb6156; before it ENG-CHIME-44 at c8b282eb4, C at af7ac4c27, the petal land rule at 07f8f29e2. **NOTHING OPEN of mine.** The only reds
+left on the whole suite are item A's ten (the glide line's pins, required from 4-2; main already has the new text, the lead's ruling A).
 
-### The final round's numbers (each from its log)
+### THE FINAL RUN on 96fdb6156 (the lead's 1:45 PM and 2:08 PM: merge ENG-44D, the three files, the whole suite once)
+| check | counts line | log |
+|---|---|---|
+| tsc | exit 0 | (run at 96fdb6156) |
+| directLevel44 + w4RealReach + stageQuality | `# pass 45 # fail 1`: **4-4's real reach green (the trial's R4), the flower-row sample green (B and D closed)**; the one red is the lane check (item A) | logs/m-level-reach-quality.txt |
+| the whole suite, part 1 (src/audio, src/game/[a-m]*, components) | `# tests 2398 # pass 2394 # fail 4` (546 s): glideStages "4-7 The Long Drop", leafRow normal and easy, meecaStage 5-M trails: all item A | logs/unit-merged-part1.txt |
+| the whole suite, part 2 (src/game/[n-z]*, gen2, gen2/worlds, art) | `# tests 3301 # pass 3294 # fail 6 # todo 1` (5,356 s): skills (glide taught 4-1, needed from 4-7), the lane check, w4LongDrop 4-7 roll, w4Stage46 judged without the leaf, w4Stage48 and w4Stage49 each puzzle needed: all item A; the todo is R-165.312's own (the flag placer) | logs/unit-merged-part2.txt |
+| the whole suite, both parts | **5,699 tests, 5,688 pass, 10 fail, 1 todo: the 10 are item A's 10 exactly (unit-final's 14 less B, C and D, all now green)** | the two logs above |
+
+(The suite ran in two tracked halves in the unit worktree at 96fdb6156: the first single run was cut at the tool's 30-min limit with 0 not ok
+in 1,859 tests, logs/unit-merged-cut-at-30min.txt; a detached retry died, logs/unit-merged-detached-died.txt.)
+
+### The earlier round's numbers, on 6e9e0baaa (each from its log; superseded by THE FINAL RUN above)
 | check | counts line | log |
 |---|---|---|
 | tsc | exit 0 | (run at 4052dadd7 and 6e9e0baaa) |
