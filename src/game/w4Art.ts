@@ -22,6 +22,12 @@ function load() {
   trackAtlas(im, W4_PROPS_URL, () => { ready = true; }, () => { img = null; }, () => { img = null; ready = false; });
 }
 
+/** the tests set the sheet straight in (a stand-in with its size), or clear it */
+export function setW4ArtForTest(im: HTMLImageElement | null): void {
+  img = im;
+  ready = !!im;
+}
+
 /** whether the World 4 pieces have loaded (starts the load) */
 export function w4ArtReady(): boolean {
   load();
@@ -48,6 +54,21 @@ export function drawW4(ctx: CanvasRenderingContext2D, n: W4Piece, x: number, bot
   if (opts.flip) ctx.scale(-1, 1);
   if (opts.alpha !== undefined) ctx.globalAlpha *= opts.alpha;
   ctx.drawImage(img!, f.x, f.y, f.w, f.h, -w / 2, -h, w, h);
+  ctx.restore();
+  return true;
+}
+
+/**
+ * Draw only the part of a piece right of `cutX` and below `cutY` (its own frame's pixels), at the piece's `w`-wide scale, the cut's
+ * top-left corner at (x, top); `flip` mirrors it about x (the part then runs left). False before the atlas has loaded.
+ */
+export function drawW4Cut(ctx: CanvasRenderingContext2D, n: W4Piece, cutX: number, cutY: number, x: number, top: number, w: number, flip = false): boolean {
+  if (!w4ArtReady()) return false;
+  const f = W4_FRAMES[n], k = w / f.w;
+  ctx.save();
+  ctx.translate(x, top);
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(img!, f.x + cutX, f.y + cutY, f.w - cutX, f.h - cutY, 0, 0, (f.w - cutX) * k, (f.h - cutY) * k);
   ctx.restore();
   return true;
 }

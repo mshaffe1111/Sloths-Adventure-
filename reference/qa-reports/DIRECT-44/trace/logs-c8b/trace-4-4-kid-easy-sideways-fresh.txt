@@ -1,0 +1,8 @@
+# 4-4-kid-easy-sideways-fresh on c8b282eb4 (vite dev, pagebot44.mjs, fresh)
+{"stage":"4-4","bot":"kid","setting":"easy","orient":"sideways","wall":194,"end":"shrine","g":186.6,"x":20915,"exitX":20950,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Easy NEW MEDALS Not a scratch! TIME 3:06 SCORE 2,600 BEST New! PETALS 23/26 FOES 0 HITS 0 Meeca's trail: The Wind Lane The"}
+EXIT 0
+ok          760 -> x885    lag   125 @   4.7s  teach  Soldiers' ropes! Grab on. Tap once to le
+ok         4390 -> x4413   lag    23 @  30.5s  teach  When the chimes ring, a gust is coming. 
+ok         6470 -> x6471   lag     1 @  47.5s  teach  Hear a horn? Hang still till the rope se
+ok         7430 -> x7439   lag     9 @  55.7s  story  Somebody's on the other end of that.
+BAR PASS

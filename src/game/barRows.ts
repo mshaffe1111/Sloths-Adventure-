@@ -25,7 +25,7 @@ import type { ClockDef } from './stageKit.types.ts';
 import type { Platform, Vine } from './types.ts';
 
 /** a liana: where it hangs from (x, the y of its top) and the y of its foot */
-export interface LianaRow { x: number; top: number; bottom: number }
+export interface LianaRow { x: number; top: number; bottom: number; /** a soldiers' hanging line (Vine.line): drawn as a rope from a pulley */ line?: true }
 /** a drip: its column (x), where it hangs (`top`) and the floor it bursts on (`land`, a floor's top), its beat and what it costs */
 export interface DripRow { x: number; top: number; land: number; clock: string; shift?: number; cost: PodCost }
 /** a lit cap: its left end, the y of its top and its width (CAP_ROW.w when unsaid), on a stage beat (its clock, its stagger) */
@@ -44,7 +44,7 @@ export const LIANA_MIN = 200;
 
 /** the engine's record of a liana row (a swinging liana; its swing set by layBar) */
 export const lianaVine = (l: LianaRow, id: number): Vine =>
-  ({ id, x: l.x, topY: l.top, bottomY: l.bottom, swaySpeed: 1.1, swayPhase: (l.x * 0.013) % 6.28, vineType: 'swing_liana', isSwingingVine: true } as Vine);
+  ({ id, x: l.x, topY: l.top, bottomY: l.bottom, swaySpeed: 1.1, swayPhase: (l.x * 0.013) % 6.28, vineType: 'swing_liana', isSwingingVine: true, ...(l.line ? { line: true } : {}) } as Vine);
 /** the engine's record of a drip row (a pod with no vine) */
 export const dripPod = (d: DripRow, id: number): PodColumn => ({ id, x: d.x, top: d.top, land: d.land, clock: d.clock, ...(d.shift ? { shift: d.shift } : {}), cost: d.cost });
 /** the engine's record of a lit cap row */

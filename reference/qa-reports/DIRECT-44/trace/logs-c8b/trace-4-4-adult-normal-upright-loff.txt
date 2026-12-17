@@ -1,0 +1,8 @@
+# 4-4-adult-normal-upright-loff on c8b282eb4 (vite dev, pagebot44.mjs, loff)
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"upright","wall":161,"end":"shrine","g":154,"x":20931,"exitX":20970,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:34 SCORE 2,600 BEST New! PETALS 23/26 HIT"}
+EXIT 0
+ok          760 -> x793    lag    33 @   4.0s  teach  Soldiers' ropes! Grab on. Tap once to le
+ok         4390 -> x4420   lag    30 @  28.6s  teach  When the chimes ring, a gust is coming. 
+ok         6470 -> x6482   lag    12 @  45.6s  teach  Hear a horn? Hang still till the rope se
+ok         7430 -> x7466   lag    36 @  53.8s  story  Somebody's on the other end of that.
+BAR PASS

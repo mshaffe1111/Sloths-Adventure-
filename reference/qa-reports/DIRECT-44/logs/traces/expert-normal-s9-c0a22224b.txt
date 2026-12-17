@@ -1,0 +1,26 @@
+  10.07 single from 1859,640 hold 0.83 up 0.00 d2 0.43 2nd false -> 2022,573 ok
+  12.43 single from 2231,539 hold 0.23 up 0.00 d2 0.45 2nd false -> 2354,647 ok
+  17.03 single from 2760,640 hold 0.85 up 0.00 d2 0.46 2nd false -> 2939,643 ok
+  28.17 single from 4150,640 hold 0.23 up 0.00 d2 0.67 2nd false -> 4283,643 ok
+  33.93 single from 4840,640 hold 0.20 up 0.00 d2 0.63 2nd false -> 4973,643 ok
+  39.73 double from 5530,640 hold 0.26 up 0.00 d2 0.49 2nd false -> 5663,643 ok
+  46.33 single from 6320,640 hold 0.24 up 0.00 d2 0.61 2nd false -> 6453,642 ok
+  63.40 single from 7510,640 hold 0.94 up 0.00 d2 0.42 2nd false -> 7708,649 ok
+  67.30 single from 8050,640 hold 0.27 up 0.00 d2 0.63 2nd false -> 8183,642 ok
+  75.27 double from 8940,640 hold 0.72 up 0.00 d2 0.45 2nd true -> 9230,651 ok
+  82.70 double from 9340,640 hold 0.72 up 0.00 d2 0.49 2nd true -> 9896,650 ok
+  88.63 single from 10450,640 hold 0.18 up 0.00 d2 0.47 2nd false -> 10638,648 ok
+  98.40 double from 11040,640 hold 0.88 up 0.00 d2 0.59 2nd true -> 11468,649 ok
+  101.27 single from 11580,640 hold 0.22 up 0.00 d2 0.45 2nd false -> 11742,573 ok
+  105.00 single from 11925,550 hold 0.25 up 0.00 d2 0.57 2nd false -> 12538,648 ok
+  107.47 single from 12680,640 hold 0.66 up 0.00 d2 0.53 2nd false -> 12894,648 ok
+  113.87 single from 12930,640 hold 0.70 up 0.00 d2 0.40 2nd false -> 13229,640 ok
+  121.93 double from 13940,640 hold 1.50 up 0.00 d2 0.58 2nd true -> 14377,650 ok
+  123.87 single from 14525,640 hold 0.47 up 0.00 d2 0.42 2nd false -> 14717,648 ok
+  131.23 no jump, ground 1379,700 -> LIFE LOST
+  132.37 single from 14335,720 hold 0.21 up 0.00 d2 0.54 2nd false -> 14376,650 ok
+  134.33 no jump, ground 14335,720 -> LIFE LOST
+  135.37 double from 14337,720 hold 0.40 up 0.00 d2 0.43 2nd false -> 14378,650 ok
+  137.33 no jump, ground 14337,720 -> LIFE LOST
+  138.70 double from 14370,720 hold 0.40 up 0.00 d2 0.43 2nd false -> 14411,649 ok
+  140.67 no jump, ground 14370,720 -> LIFE LOST

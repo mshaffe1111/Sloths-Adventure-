@@ -1,0 +1,9 @@
+# PLANT straight on b8a64c78e, Tue Dec 15 19:04:26 EST 2026
+-    return this.decide(0, this.mem.plan(p.x, p.y), false, {});
++    this.climbJump = false; this.climbToX = null; const g = this.prog.target(p); return this.decide(g && g.x < p.x - 16 ? -1 : 1, this.mem.plan(p.x, p.y), false, {});
+not ok 1 - respawned on a soldiers' hung deck under its line, he jumps up to the line and goes on: never off the deck's end (ENG-44B, 4-4 L11)
+    0: 'long line A: child normal 1: fell off the deck at x 2602'
+    1: 'long line A: child normal 1: never caught line A again from the deck'
+    2: 'long line A: child normal 1: lost another life after the respawn'
+# pass 0
+# fail 1

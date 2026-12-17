@@ -12,7 +12,7 @@
  */
 import { drawDotFrame, flyFrame } from './dotSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
-import { drawW4, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
+import { drawW4, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
@@ -131,7 +131,7 @@ export interface W4Host {
   hurt(dir: number): void;
   /** a Dot line, once per stage (`key` remembers it); `thing`: the thing it teaches the first time (a dotTips.ts FIRST_OF thing), said
    *  once per save on Tips by whichever line about it comes first (engine.ts GuideOpts.thing) */
-  tip(key: string, text: string, seconds: number, thing?: string): void;
+  tip(key: string, text: string, seconds: number, thing?: string, at?: number): void;
   /** a Dot line, every time (a note she reads aloud) */
   say?(text: string, seconds: number): void;
   /** keep a find in the satchel SILENTLY (a note Dot has just read off a leaf): no bell, no burst, no card */
@@ -517,7 +517,7 @@ export class W4Play {
       if (lean.ringing && h.t - this.chimeRang[i] > 0.6) {
         this.chimeRang[i] = h.t;
         h.sfx('chime');
-        if (zoneState(z, h.t).phase === 'warn') h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, 'chimes');
+        if (zoneState(z, h.t).phase === 'warn') h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, 'chimes', c.x);
       }
     });
 
@@ -1435,7 +1435,21 @@ function drawBoulder(ctx: CanvasRenderingContext2D, p: Platform) {
   ctx.restore();
 }
 
+/**
+ * A chime ON A SOLDIERS' POST (4-4, Chime.post): no frame of its own. Its painting's crossbar and tubes only (the upright, its lashing and
+ * brace cut away, CHIME_ARM), the bar's cut end under the post (the post is drawn over it, ropeArt.ts after w4Play's back layer) and out
+ * on the side away from the line, just under the post's top. It swings with a gust blowing out along the arm and hangs still against one
+ */
+/** `cutX`: the upright's right edge in the painting (frame px); `w`: the whole painting's width (as drawChime); `under`: its top this far
+ *  over the line (the bar 10 px under the post's top, the post's cleat 38 px over the line, lineArt.ts LINE_FIT) */
+export const CHIME_ARM = { cutX: 56, w: 96, under: 45 } as const;
+function drawChimeOnPost(ctx: CanvasRenderingContext2D, c: Chime & { post: 1 | -1 }, angle: number): boolean {
+  const swing = Math.abs(angle) > 0.12 && Math.sign(angle) === c.post;
+  return drawW4Cut(ctx, swing ? 'chimesSwing' : 'chimesStill', CHIME_ARM.cutX, 0, c.x, c.y - CHIME_ARM.under, CHIME_ARM.w, c.post === -1);
+}
+
 function drawChime(ctx: CanvasRenderingContext2D, c: Chime, angle: number) {
+  if (c.post && drawChimeOnPost(ctx, c as Chime & { post: 1 | -1 }, angle)) return;
   // the swinging painting leans its tubes to the right: mirrored for a gust blowing left, still between gusts
   const swing = Math.abs(angle) > 0.12;
   if (drawW4(ctx, swing ? 'chimesSwing' : 'chimesStill', c.x + 30, c.y, 96, { flip: swing && angle < 0, rot: swing ? angle * 0.15 : angle })) return;

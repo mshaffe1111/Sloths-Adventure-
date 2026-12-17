@@ -1,0 +1,32 @@
+head 480ce061e708b48df4f5411f48e12af3a366bee7
+TAP version 13
+# Subtest: the lane check catches a lane that cannot be crossed
+not ok 1 - the lane check catches a lane that cannot be crossed
+  ---
+  duration_ms: 158.383255
+  type: 'test'
+  location: '/tmp/claude-0/s/920056889638/scratchpad/red/src/game/stageQuality.test.ts:342:1'
+  failureType: 'testCodeFailure'
+  error: ''
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/920056889638/scratchpad/red/src/game/stageQuality.test.ts:353:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1212.293146
+EXIT 1

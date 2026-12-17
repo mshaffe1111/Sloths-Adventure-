@@ -1,0 +1,65 @@
+# directLevel44 on 296885bed
+TAP version 13
+# Subtest: the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 145.321276
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+ok 2 - the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+  ---
+  duration_ms: 17.95348
+  type: 'test'
+  ...
+# Subtest: no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
+ok 3 - no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
+  ---
+  duration_ms: 0.902275
+  type: 'test'
+  ...
+# Subtest: the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last
+ok 4 - the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last
+  ---
+  duration_ms: 0.689705
+  type: 'test'
+  ...
+# Subtest: every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet spell
+ok 5 - every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet spell
+  ---
+  duration_ms: 1.91136
+  type: 'test'
+  ...
+# Subtest: each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
+ok 6 - each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
+  ---
+  duration_ms: 0.782433
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or heart fewer
+ok 7 - Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or heart fewer
+  ---
+  duration_ms: 24.173293
+  type: 'test'
+  ...
+# Subtest: the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
+ok 8 - the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
+  ---
+  duration_ms: 205.497451
+  type: 'test'
+  ...
+# Subtest: the chimes' teach: laid once, CHIME_SAY before the first chime, on Tips and on Help; the zone's own line never says it again
+ok 9 - the chimes' teach: laid once, CHIME_SAY before the first chime, on Tips and on Help; the zone's own line never says it again
+  ---
+  duration_ms: 67.680605
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1840.528967

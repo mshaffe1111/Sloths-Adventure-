@@ -47,6 +47,7 @@ import { STILL_TOY, stillToyLayout } from './direct/stillHarness.ts';
 import { NOTE_TOY, noteToyLayout } from './direct/noteHarness.ts';
 import { BACK_TOY, backToyLayout } from './direct/backHarness.ts';
 import { MIST_TOY, mistToyLayout } from './direct/mistHarness.ts';
+import { BROKEN_TOY, brokenToyLayout, HUNG_TOY, hungToyLayout, HORN_LINE_TOY, hornLineToyLayout, LINES_TOY, linesToyLayout, STORM_TOY, stormToyLayout } from './direct/linesHarness.ts';
 import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
@@ -295,6 +296,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   mist: { id: MIST_TOY, layout: mistToyLayout, from: '4-1', cfg: { asides: false } },
   // (World 4's pieces no level lays now 4-3 is hand-made: a pouring fall, a plugged fall and its pool, a surge, the thief; ENG-43A-toys)
   falls: { id: FALLS_TOY, layout: fallsToyLayout, w4: fallsToyW4, from: '4-1', cfg: { asides: false } },
+  // (4-4's toys, ENG-44A: on 4-1's config too)
+  lines: { id: LINES_TOY, layout: linesToyLayout, from: '4-1', cfg: { asides: false } },
+  hornline: { id: HORN_LINE_TOY, layout: hornLineToyLayout, from: '4-1', cfg: { asides: false } },
+  storm: { id: STORM_TOY, layout: (s) => stormToyLayout(s), from: '4-1', cfg: { asides: false } },
+  broken: { id: BROKEN_TOY, layout: brokenToyLayout, from: '4-1', cfg: { asides: false } },
+  hung: { id: HUNG_TOY, layout: hungToyLayout, from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
   lift: { id: LIFT_TOY, layout: liftToyLayout, rooms: liftToyRooms, from: '4-1', cfg: { asides: false } },
   // (the frond, held on a toy for its runtime test now that 4-1 is a direct level with none, ENG-43A job 2)

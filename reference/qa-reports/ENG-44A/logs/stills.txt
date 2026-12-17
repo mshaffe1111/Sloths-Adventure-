@@ -1,0 +1,93 @@
+# ENG-44A stills, code a462d8e13, clean worktree, Tue Dec 15 13:09:14 EST 2026
+BUILT upright {"stage":"4-70","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-start-upright.jpg {"x":200,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-teach-upright.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-lineA-upright.jpg {"x":1250,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-lineB-upright.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-far-upright.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-70","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-start-sideways.jpg {"x":200,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-teach-sideways.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-lineA-sideways.jpg {"x":1250,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-lineB-sideways.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-normal-far-sideways.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-70 normal 0
+BUILT upright {"stage":"4-71","easy":false,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-71-normal-lineA-upright.jpg {"x":1200,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-71-normal-lineB-upright.jpg {"x":1650,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-71","easy":false,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-71-normal-lineA-sideways.jpg {"x":1200,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-71-normal-lineB-sideways.jpg {"x":1650,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-71 normal 0
+BUILT upright {"stage":"4-72","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-72-normal-chime-upright.jpg {"x":1280,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-72-normal-lineB-upright.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-72","easy":false,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-72-normal-chime-sideways.jpg {"x":1280,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-72-normal-lineB-sideways.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-72 normal 0
+BUILT upright {"stage":"4-73","easy":false,"roots":2,"animals":0,"width":3200}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-normal-broken-upright.jpg {"x":1290,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-normal-lineB-upright.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-73","easy":false,"roots":2,"animals":0,"width":3200}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-normal-broken-sideways.jpg {"x":1290,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-normal-lineB-sideways.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-73 normal 0
+BUILT upright {"stage":"4-74","easy":false,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-normal-deck-upright.jpg {"x":1220,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-normal-lineA-upright.jpg {"x":950,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-74","easy":false,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-normal-deck-sideways.jpg {"x":1220,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-normal-lineA-sideways.jpg {"x":950,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-74 normal 0
+BUILT upright {"stage":"4-70","easy":true,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-start-upright.jpg {"x":200,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-teach-upright.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-lineA-upright.jpg {"x":1250,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-lineB-upright.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-far-upright.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-70","easy":true,"roots":3,"animals":0,"width":3400}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-start-sideways.jpg {"x":200,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-teach-sideways.jpg {"x":460,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-lineA-sideways.jpg {"x":1250,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-lineB-sideways.jpg {"x":1900,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-70-easy-far-sideways.jpg {"x":2600,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-70 easy 0
+BUILT upright {"stage":"4-71","easy":true,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-71-easy-lineA-upright.jpg {"x":1200,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-71-easy-lineB-upright.jpg {"x":1650,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-71","easy":true,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-71-easy-lineA-sideways.jpg {"x":1200,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-71-easy-lineB-sideways.jpg {"x":1650,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-71 easy 0
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.goto: net::ERR_CONNECTION_REFUSED at http://127.0.0.1:5197/?lessons=off
+Call log:
+[2m  - navigating to "http://127.0.0.1:5197/?lessons=off", waiting until "load"[22m
+
+    at /tmp/claude-0/s/918873817203/scratchpad/wtstill/tools/direct/shoot.mjs:37:14 {
+  log: [
+    '  - navigating to "http://127.0.0.1:5197/?lessons=off", waiting until "load"'
+  ],
+  name: 'Error'
+}
+
+Node.js v22.23.5
+EXIT 4-72 easy 1
+BUILT upright {"stage":"4-73","easy":true,"roots":3,"animals":0,"width":3200}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-easy-broken-upright.jpg {"x":1290,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-easy-lineB-upright.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-73","easy":true,"roots":3,"animals":0,"width":3200}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-easy-broken-sideways.jpg {"x":1290,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-73-easy-lineB-sideways.jpg {"x":2000,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-73 easy 0
+BUILT upright {"stage":"4-74","easy":true,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-easy-deck-upright.jpg {"x":1220,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-easy-lineA-upright.jpg {"x":950,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-74","easy":true,"roots":2,"animals":0,"width":2900}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-easy-deck-sideways.jpg {"x":1220,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-44A/stills/4-74-easy-lineA-sideways.jpg {"x":950,"y":624,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+EXIT 4-74 easy 0

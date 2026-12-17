@@ -1,0 +1,15 @@
+# P3 GREEN on 17bb03ac5, clean worktree (with gustRow.test.ts, 4-2's gust, whose check this changes)
+ok 1 - the lane is a wind zone and its chime listens to it
+ok 2 - the chimes swing first, then the gust blows the way they leaned, then a quiet spell
+ok 3 - the builder's check: no chime, a chime on no floor or behind the lane, or no warn does not lay
+ok 4 - normal: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+ok 5 - easy: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+# normal: let-go at frame 30: calm x 1767, wind behind +76 px, into it -67 px (20 frames)
+# easy: let-go at frame 43: calm x 1751, wind behind +72 px, into it -51 px (20 frames)
+ok 6 - a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+ok 7 - normal: hanging on a line through a whole gust, his x never moves
+ok 8 - normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 9 - easy: hanging on a line through a whole gust, his x never moves
+ok 10 - easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+# pass 10
+# fail 0

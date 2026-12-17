@@ -1,0 +1,6 @@
+# lineLinks RED on the base ae51d398c: linesHarness.ts from a462d8e13, the lines toy laid by the base and judged by its validateStage (the base lays no line: Beat.lines is unknown there)
+not ok 1 - the lines toy passes the base level check
+    + actual - expected
+  actual:
+# pass 0
+# fail 1
