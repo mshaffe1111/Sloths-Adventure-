@@ -1,0 +1,45 @@
+EVALUATE HUNG at wall 124 last {"x":16859,"y":820,"g":106.3,"hp":5,"livesLeft":3,"started":true,"frames":3336,"done":"","err":"","lost":0,"hits":0,"rescues":0,"livesAt":[],"plats":[37,37],"bub":"DotDon't look at my tail. Molting season. A real season.","exitX":20700}
+HANG FRAMES
+PAUSE 0:
+  sx http://127.0.0.1:5301/src/game/w4Play.ts:787:21
+  drawBank http://127.0.0.1:5301/src/game/w4Play.ts:843:17
+  drawMistBank http://127.0.0.1:5301/src/game/w4Play.ts:648:9
+  drawBack http://127.0.0.1:5301/src/game/w4Play.ts:598:60
+  render http://127.0.0.1:5301/src/game/engine.ts:9177:12
+  GameEngine.loop http://127.0.0.1:5301/src/game/engine.ts:1190:10
+  LOCALS(top): x=16879.399999999936
+
+PAUSE 1:
+  sx http://127.0.0.1:5301/src/game/w4Play.ts:787:33
+  drawBank http://127.0.0.1:5301/src/game/w4Play.ts:843:30
+  drawMistBank http://127.0.0.1:5301/src/game/w4Play.ts:648:9
+  drawBack http://127.0.0.1:5301/src/game/w4Play.ts:598:60
+  render http://127.0.0.1:5301/src/game/engine.ts:9177:12
+  GameEngine.loop http://127.0.0.1:5301/src/game/engine.ts:1190:10
+  LOCALS(top): x=16879.399999999936
+
+PAUSE 2:
+  sx http://127.0.0.1:5301/src/game/w4Play.ts:787:21
+  drawBank http://127.0.0.1:5301/src/game/w4Play.ts:843:30
+  drawMistBank http://127.0.0.1:5301/src/game/w4Play.ts:648:9
+  drawBack http://127.0.0.1:5301/src/game/w4Play.ts:598:60
+  render http://127.0.0.1:5301/src/game/engine.ts:9177:12
+  GameEngine.loop http://127.0.0.1:5301/src/game/engine.ts:1190:10
+  LOCALS(top): x=16879.399999999936
+  SAID 3s x706: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x844: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4.1s x991: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 6.2s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 6.7s x1034: Dot+1Flick up to hop up or over.Skip tips
+  SAID 8.2s x1319: DotFlick up to hop up or over.Skip tips
+  SAID 10.8s x2019: Dot+1Flick up to hop up or over.Skip tips
+  SAID 12.3s x2443: DotA flag! Fall, and you start again here.
+  SAID 18.5s x3840: DotSlide your thumb down to climb down.
+  SAID 48.7s x7555: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 55.8s x8852: DotThe mist is coming back!
+  SAID 66.1s x11025: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 88.4s x14472: DotShaky branches drop. Don't stop on them!
+  SAID 99.7s x15702: DotDon't look at my tail. Molting season. A real season.
+EXIT 3

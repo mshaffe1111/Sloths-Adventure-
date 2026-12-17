@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: the puff field is drawn in pieces that end, run end to end, and cover the whole bank, at any time and x
+ok 1 - the puff field is drawn in pieces that end, run end to end, and cover the whole bank, at any time and x
+  ---
+  duration_ms: 36.339075
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 242.626763
+EXIT 0

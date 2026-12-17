@@ -1,0 +1,26 @@
+PAUSE 0:
+  sx http://127.0.0.1:5301/src/game/w4Play.ts:787:21
+  drawBank http://127.0.0.1:5301/src/game/w4Play.ts:843:17
+  drawMistBank http://127.0.0.1:5301/src/game/w4Play.ts:648:9
+  drawBack http://127.0.0.1:5301/src/game/w4Play.ts:598:60
+  render http://127.0.0.1:5301/src/game/engine.ts:9177:12
+  GameEngine.loop http://127.0.0.1:5301/src/game/engine.ts:1190:10
+  LOCALS(top): x=16879.399999999936
+
+PAUSE 1:
+  sx http://127.0.0.1:5301/src/game/w4Play.ts:787:33
+  drawBank http://127.0.0.1:5301/src/game/w4Play.ts:843:30
+  drawMistBank http://127.0.0.1:5301/src/game/w4Play.ts:648:9
+  drawBack http://127.0.0.1:5301/src/game/w4Play.ts:598:60
+  render http://127.0.0.1:5301/src/game/engine.ts:9177:12
+  GameEngine.loop http://127.0.0.1:5301/src/game/engine.ts:1190:10
+  LOCALS(top): x=16879.399999999936
+
+PAUSE 2:
+  sx http://127.0.0.1:5301/src/game/w4Play.ts:787:21
+  drawBank http://127.0.0.1:5301/src/game/w4Play.ts:843:30
+  drawMistBank http://127.0.0.1:5301/src/game/w4Play.ts:648:9
+  drawBack http://127.0.0.1:5301/src/game/w4Play.ts:598:60
+  render http://127.0.0.1:5301/src/game/engine.ts:9177:12
+  GameEngine.loop http://127.0.0.1:5301/src/game/engine.ts:1190:10
+  LOCALS(top): x=16879.399999999936

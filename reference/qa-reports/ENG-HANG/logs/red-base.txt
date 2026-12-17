@@ -1,0 +1,31 @@
+red on base: src/game/w4Play.ts from 0d7da4ea6, test from t-eng-hang
+TAP version 13
+# Subtest: the puff field is drawn in pieces that end, run end to end, and cover the whole bank, at any time and x
+not ok 1 - the puff field is drawn in pieces that end, run end to end, and cover the whole bank, at any time and x
+  ---
+  duration_ms: 13.591116
+  type: 'test'
+  location: '/home/user/wt-hang/src/game/mistWrap.test.ts:31:1'
+  failureType: 'testCodeFailure'
+  error: 'stuck: the transform read 200000 times in one bank'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    Object.get a (/home/user/wt-hang/src/game/mistWrap.test.ts:18:68)
+    sx (/home/user/wt-hang/src/game/w4Play.ts:897:53)
+    W4Play.drawBank (/home/user/wt-hang/src/game/w4Play.ts:934:35)
+    TestContext.<anonymous> (/home/user/wt-hang/src/game/mistWrap.test.ts:43:7)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 231.310826
+EXIT 1
