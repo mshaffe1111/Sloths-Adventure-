@@ -1,0 +1,5 @@
+{"case":"4-5-knot","stage":"4-5","setting":"normal","at":{"x":2680,"y":3430,"net":2},"framesOut":18,"framesCardWhileOut":18,"framesTwoDots":0,"card":["A net! Climb it any way: up, down or across.Tap here when yo"],"verdict":"PASS"}
+{"case":"4-5-scout","stage":"4-5","setting":"normal","at":{"x":6640,"y":3190,"net":6},"framesOut":39,"framesCardWhileOut":39,"framesTwoDots":0,"card":["I'll sit on the next hold. Follow me up!Tap here when you've"],"verdict":"PASS"}
+{"case":"4-5-slit","stage":"4-5","setting":"normal","at":{"x":8348,"y":2682,"net":7},"framesOut":29,"framesCardWhileOut":29,"framesTwoDots":0,"card":["Too tight for me! Hang still by the tear and hold it.Tap her"],"verdict":"PASS"}
+all PASS
+EXIT 0

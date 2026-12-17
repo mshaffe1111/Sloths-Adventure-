@@ -1,5 +1,46 @@
 # ENG-45A: 4-5 "Together"'s engine pieces (the soldiers' nets)
 
+## 12-17: the fault jobs on the frozen pieces (DIRECT-45's finds; the lead's rulings A, B, C)
+
+Base 0b5a3d8a2444146ead6acca6468d2810ae55b91d (the accepted freeze). **FINAL CODE HEAD: e989a850b90558f0e0df86e889c988e5ba517030**
+(the accept's touched and lock are run on it: numbers below, filled in from the logs). Every commit [skip ci]; branch t-eng-45a only.
+
+| job | head | what | proof (logs in this folder) |
+|---|---|---|---|
+| (1) net knot tip | 71bbf0f18 | w4Kit.ts knotTeach, the one place: a mesh knot is 'w4:knotNet' + "Hang still under the knot. I'll untie it."; every other knot 'w4:knot' + KNOT_TEACH, unchanged | netKnotTeach.test.ts (real engine: 4-51 after 'w4:knot' heard, fresh; 4-8 vine unchanged); plant-knotNet-shared-id.txt RED 3/4 (said: []) |
+| (A) teach on Tips | 9dc2ec77a | the net teach goes out as GuideOpts.teach (W4Host.tip passes it), so Normal's default Tips lets it through; vine tip stays plain | netKnotTeach.test.ts 6/6 (judged by engineGuideLine + helpAllows 'reminders', the page's path); plant-knotNet-not-teach.txt RED 2/6; stills-knotNet/4-51-normal-upright-net-knot-tip-A.png |
+| (2)/(C) time model | e89490b44 | stageTime.ts netSeconds (a net-only link climbed at NET up 110 / down 130 / across 90, the longer on a diagonal, + overhead) and knotSeconds (DOT_HELP ask+fly+pick, a far knot SLIT hold+through, a snag + free; Easy's own) | stageTimeNets.test.ts 4/4; plants nets-as-hops and knots-free RED; time-before-0b5a3d8a2.tsv vs time-after-stageTime.tsv (276 builds): only 4-4, 4-8, 4-9 move, each UP by exactly knots x 2.6 s; stageQuality.test.ts on my head 26/26 (no check flipped); 4-5 on 13dc446b5: typical 65.8 -> 145.6 s, fast 53.4 -> 135.9 s (Easy 137.2 / 127.5): time-4-5-after-on-13dc446b5.txt |
+| (3) zones | e89490b44 | zones.test.ts: a direct level, whatever its type, has exactly the zones its beats lay; procedural stages keep the type rule | zones-4-5-before.txt RED ("4-5 should have no zones"), zones-4-5-after.txt green, plant-zones-unlaid-zone.txt RED |
+| (5) net bot | 465a7c759 | netBot.ts takes a knot/slit only within reach (his floor; the untied nets he holds or can take, and those beside; their foot); and a ground spot on a ledge off a net's top is reached by the vault (toward + up: pressing only toward he hung at the corner) | toy 4-55 netFarBots.test.ts 6/6; old bot 0/6 (netFarBots-old-bot-red.txt); plant (no reach) 0/6, traced to the wall under the freed net at x 1281; netbots-s1-3-job5.txt 162/162, the old toys' 45 lines identical; castBots 4-5 on 13dc446b5 + fix 29/30 |
+| (4) lookout | 210f72008 | toy 4-56: a lookout watching a stretch with a curtain of water in it (toy-only World 4 extras, DirectLevel.w4 / TOYS w4, lay.ts withW4Extras); w4Runtime 'a lookout' plays it | lookout-before-13dc446b5.txt RED ('no World 4 stage lays...'), lookout-after-13dc446b5.txt green; plant-lookout-veil-blind.txt RED |
+| (B) one Dot | 5880c9fa4, e989a850b | DotGuide.tsx: while GuideView.dotOut the guide draws no Dot of its own (sprite or painting), cut at once (no 0.2 s fade), and a line up with her placed by him is placed again in the top band | tools/inspect/dotOutPage.mjs (real page, every 100 ms, painted opacity): 0b5a3d8a2 4-51 Easy FAIL 9/9 frames; DIRECT-45's 01f148d12 4-5 knot/scout/slit FAIL 18/18, 39/39, 28/28; 01f148d12 + mine all PASS (0 of 18/39/29); my head 4-51 + 4-8, Easy and Normal, all PASS; plant (fix off) FAIL: dotout-*.txt |
+
+**4-5 against the bots (castBots, 13dc446b5 + the bot fix, seeds 1-6):** Normal medians child 173.1 s, middle 159.6 s, expert 158.1 s;
+Easy child 149.1 s, middle 149.0 s. The model: typical 145.6 s, fast 135.9 s (below the bots: it is a clean first-timer's run, no
+deaths or second looks). The one miss, child Easy seed 2: the shrine with 1 rescue, fell back 8 times at x 16851 ("the way on is 78 px
+up"): a hop on 4-5's own layout, for DIRECT-45.
+
+**Not done / named plainly:**
+- dotOutPage.mjs is a real-page check, run by hand; no CI workflow runs it (it needs a browser and vite). The CI-side guard for (B) is the
+  code itself; a gate that runs it is the lead's call.
+- At a knot the card, once re-placed for Dot out, keeps the place its bubble had (mid-screen, clear of Pokey; see the still), not the top
+  band: the bubble is not re-measured after the re-plan. Readable, and one Dot; named, not hidden.
+- On 0b5a3d8a2 Normal taught NO knot at a net (the plain tip was dropped as chatter): that was the real fault behind (1), found only on the
+  real page (D50's lesson). Vine knots rely on protoStage's stage hint on Normal (the lead's ruling A keeps it so).
+
+**Misses, owned:** I read (2)-(4) 10-15 min late: I did not read the queue before the long still runs (D57). I typed a time (11:49) into a
+message instead of pasting it from date (D20/D30); every time since is pasted. Countermeasure kept: ReadNotifications after every commit and
+before every background run; `TZ=America/New_York date` in the same command as any time I write.
+
+**Lessons applied:** D50 (judge the teach on the real page with each setting's default: found A), D15 (netshoot clears Dot's guide: the
+measuring tool hid the card, so I probed it), D19 (the one-Dot check reads painted opacity, the screen's own state), D21 (B fixed for every
+piece Dot goes out on, not only the knot: scout, slit), D75 (B proven on the real 4-5, not only the toy), D59 (no stop with a run going).
+
+**Method update (proposed):** a toy's stills tool must not clear Dot's guide by default (netshoot.mjs clearGuide hid every card); add a flag.
+A bot skill that targets a place must be tested with a second target out of reach (the reach rule) and with the target on a ledge beside the
+net (the vault): 4-55's shape belongs in the net toys' bar.
+
+
 Base 6341276d14190c68eb352b2d1ab0b46e0d6e983b, branch t-eng-45a. Plan: PLAN.md (lead GO 12-15; calls A and B both YES; piece 6 changed by
 the lead: Dot never struck, she ducks back).
 

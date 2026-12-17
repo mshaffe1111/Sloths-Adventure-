@@ -1,0 +1,4 @@
+{"case":"knot:4-51","stage":"4-51","setting":"normal","at":{"x":860,"y":300,"net":1},"framesOut":20,"framesCardWhileOut":20,"framesTwoDots":0,"card":["Hang still under the knot. I'll untie it.Tap here when you'v"],"verdict":"PASS"}
+{"case":"knot:4-8","stage":"4-8","setting":"normal","at":{"x":2452,"y":580},"framesOut":20,"framesCardWhileOut":20,"framesTwoDots":0,"card":["Run through petals to pick them up.Tap here when you've read","Flick up into the trunk to grab it.Skip tips"],"verdict":"PASS"}
+all PASS
+EXIT 0
