@@ -190,6 +190,12 @@ const MIST_WAVE = [16, 8] as const;
 const MIST_RAMP_IN = 0.55;
 /** the faintest a row of drifting puffs is drawn (drawBank): fainter rows cost as much and show nothing */
 const MIST_PUFF_MIN = 0.12;
+/** the drifting puffs' field (puffField, drawBank): its rows (px), how fast it drifts (px/s), how far past ground beside a band's end it
+ *  starts (px), and the width of the columns its fades are drawn in (px) */
+const PUFF_ROW = 64;
+const PUFF_DRIFT = 18;
+const PUFF_OFF = 120;
+const PUFF_STEP = 20;
 const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.55, alpha: 0.85, step: 20 } as const;
 /** a steady 0..1 from a number (the billows' sizes and reaches: the same every frame and every run) */
 const hash01 = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
@@ -865,31 +871,53 @@ export class W4Play {
       if (ends.farGround) billow(ends.far, -1);
       ctx.globalAlpha = 1;
     }
-    // drifting puffs on top, so it reads as mist rather than a wall
-    const gx = 170, gy = 64;
-    // (past the ends of a stretch the puffs thin out with the bank; at an end beside ground, the whole puff stays off that ground)
-    const endK = ends ? (px: number) => {
-      const ramp = (x: number, e: [number, number]) => { const k = Math.max(0, Math.min(1, (x - e[0]) / (e[1] - e[0]))); return k * k * (3 - 2 * k); };
-      return ramp(px - (ends.nearGround ? 120 : 0), ends.near) * ramp(px + (ends.farGround ? 120 : 0), ends.far);
-    } : null;
-    for (let y = Math.floor(top / gy) * gy; y < bottom + gy; y += gy) {
-      // (as thin as the mist is anywhere across a puff, so none shows as a disc where the mist has settled or at its edges)
-      const m = Math.min(at(y - 34), at(y), at(y + 34));
-      // (none where it would barely show: a row of puffs is two to three screens of blending wherever the bank fills the view, and where
-      //  the bank is thin, over open air, each showed at a tenth or less; they were most of 4-3's mist room's frame, ENG-MIST job 2)
-      if (0.4 * m * m < MIST_PUFF_MIN) continue;
-      const row = Math.round(y / gy);
-      const drift = (t * (14 + (Math.abs(row) % 3) * 6) + Math.abs(row) * 53) % gx;
-      const pic = softPuff(row % 2 ? '248,250,252' : '203,213,225');
-      ctx.globalAlpha = 0.4 * m * m;
-      // (feathered puffs, not flat ovals: hard-edged white ovals read as shapes over the scene, testers 2026-10-25)
-      for (let x = Math.floor(xa / gx) * gx - gx; x < xb + gx; x += gx) {
-        const px = x + drift;
-        // (past the ends of a stretch the puffs thin out with the bank)
-        const side = endK ? endK(px) : 1;
-        if (side <= 0.02) continue;
-        ctx.globalAlpha = 0.4 * m * m * side;
-        ctx.drawImage(pic, px - 150, y + Math.sin(t * 0.5 + x * 0.01) * 6 - 46, 300, 92);
+    // drifting puffs on top, so it reads as mist rather than a wall: ONE field of them, baked once (puffField) and drawn a 64 px row at a
+    // time as the bank is thick there. Drawn puff by puff, each row was four or five overlapping 300 px puffs, two to three screens of
+    // blending wherever the bank filled the view: most of 4-3's mist room's frame (ENG-MIST job 2)
+    const F = puffField();
+    const drift = (((t * PUFF_DRIFT) % F.w) + F.w) % F.w;
+    const m0 = ctx.getTransform();
+    const okT = typeof m0?.a === 'number' && typeof m0.d === 'number' && m0.a !== 0 && m0.d !== 0;
+    const sx = (x: number) => (okT ? (Math.round(m0.a * x + m0.e) - m0.e) / m0.a : x);
+    const sy = (y: number) => (okT ? (Math.round(m0.d * y + m0.f) - m0.f) / m0.d : y);
+    // (where the field may be: the whole bank; a band over one stretch fades it in past each end, and beside ground keeps all of it off
+    //  that ground: the field starts PUFF_OFF past the ground's edge, as the puffs' own fade did)
+    const ease = (k: number) => { const q = Math.max(0, Math.min(1, k)); return q * q * (3 - 2 * q); };
+    const spans: Array<{ x0: number; x1: number; k: (x: number) => number }> = [];
+    if (!ends) spans.push({ x0: xa, x1: xb, k: () => 1 });
+    else {
+      const n0 = ends.near[0] + (ends.nearGround ? PUFF_OFF : 0), n1 = ends.near[1] + (ends.nearGround ? PUFF_OFF : 0);
+      const f0 = ends.far[0] - (ends.farGround ? PUFF_OFF : 0), f1 = ends.far[1] - (ends.farGround ? PUFF_OFF : 0);
+      // (the fades, in PUFF_STEP columns; the middle, whole)
+      for (let x = n0; x < n1; x += PUFF_STEP) spans.push({ x0: x, x1: Math.min(n1, x + PUFF_STEP), k: (c) => ease((c - n0) / (n1 - n0)) });
+      if (f1 > n1) spans.push({ x0: n1, x1: f1, k: () => 1 });
+      for (let x = f1; x < f0; x += PUFF_STEP) spans.push({ x0: x, x1: Math.min(f0, x + PUFF_STEP), k: (c) => ease((f0 - c) / (f0 - f1)) });
+    }
+    for (let k = Math.floor((top - 46) / PUFF_ROW); k * PUFF_ROW < bottom + 46; k++) {
+      const y0 = k * PUFF_ROW, yc = y0 + PUFF_ROW / 2;
+      // (as thin as the mist is anywhere across the row, so none shows as a disc where the mist has settled or at its edges; and none
+      //  where it would barely show: over open air a row showed at a tenth and cost as much)
+      const m = Math.min(at(yc - 34), at(yc), at(yc + 34));
+      const a = 0.4 * m * m;
+      if (a < MIST_PUFF_MIN) continue;
+      const Y0 = sy(y0), Y1 = sy(y0 + PUFF_ROW);
+      if (Y1 <= Y0 || Y1 < v.y0 || Y0 > v.y1) continue;
+      const v0 = ((((y0 % F.h) + F.h) % F.h) * F.scale);
+      for (const sp of spans) {
+        const x0 = Math.max(sp.x0, xa), x1 = Math.min(sp.x1, xb);
+        if (x1 <= x0) continue;
+        const ka = a * sp.k((x0 + x1) / 2);
+        if (ka < 0.01) continue;
+        ctx.globalAlpha = ka;
+        // (the field is periodic across: a span is drawn in pieces where it wraps, each join on a whole device pixel)
+        let wx = x0;
+        while (wx < x1) {
+          const u = ((((wx - drift) % F.w) + F.w) % F.w);
+          const end = Math.min(x1, wx + (F.w - u));
+          const X0 = sx(wx), X1 = sx(end);
+          if (X1 > X0) ctx.drawImage(F.cv, u * F.scale, v0, (end - wx) * F.scale, PUFF_ROW * F.scale, X0, Y0, X1 - X0, Y1 - Y0);
+          wx = end;
+        }
       }
     }
     ctx.restore();
@@ -1802,6 +1830,32 @@ function flatPuff(rgb: string): HTMLCanvasElement {
   c.fillRect(0, 0, N, N);
   flats.set(rgb, cv);
   return cv;
+}
+
+/**
+ * The drifting puffs of a mist bank, baked once (drawBank): a field 680 x 256 px that repeats both ways. Four rows 64 px apart, light and
+ * shadowed in turn, each of feathered 300 x 92 puffs every 170 px, each row set over by 53 px from the last, the puffs past its edges
+ * wrapped round so it joins itself without a seam. Drawn at PUFF_SCALE px a world px, as sharp as a phone shows it.
+ */
+const PUFF_SCALE = 2;
+let field: { cv: HTMLCanvasElement; w: number; h: number; scale: number } | undefined;
+function puffField(): { cv: HTMLCanvasElement; w: number; h: number; scale: number } {
+  if (field) return field;
+  const w = 680, h = 256, k = PUFF_SCALE;
+  const cv = document.createElement('canvas');
+  cv.width = w * k;
+  cv.height = h * k;
+  const c = cv.getContext('2d')!;
+  for (let r = 0; r < h / PUFF_ROW; r++) {
+    const pic = softPuff(r % 2 ? '248,250,252' : '203,213,225');
+    const cy = r * PUFF_ROW;
+    for (let i = 0; i < w / 170; i++) {
+      const cx = i * 170 + ((r * 53) % 170);
+      for (const dy of [-h, 0, h]) for (const dx of [-w, 0, w]) c.drawImage(pic, (cx + dx - 150) * k, (cy + dy - 46) * k, 300 * k, 92 * k);
+    }
+  }
+  field = { cv, w, h, scale: k };
+  return field;
 }
 
 /** the soft end of a mist band (drawBank): a strip of the bank's colour from nothing to full across (`down`: from full to nothing), eased,
