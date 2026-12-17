@@ -56,6 +56,11 @@ main `8939dee94` (PR #90, 0.10.13) ->
 clipcheck, builds, the page plays, the test page.]
 
 ## Carried, named (the lead's rulings)
+- **A lane's chime that hangs past the lane's near edge rings only as he enters it; the engine fix is queued** (the lead, 5:41 PM): a
+  chime rings by its distance to its pole (w4Play.ts:515-517, 700 px). 4-3's second lane (a headwind, x 19500-20100) has its chime past
+  the far end (x 20160); 4-4's second lane (x 9240-9750) has its chime inside it (x 9650). In the page plays neither was heard before its
+  lane (4-3: 0 of 4 plays); every other lane's chime was heard and in view before it (4-3 lane 1 in 3 of 4; upright its pole is in view as
+  he walks past it). The fix (a chime rings by its lane's near edge) is the kit's, for the next release; nothing in 4-3 or 4-4 changes.
 - **4-3's bot rescues (a tools item):** castBots 4-3 seeds 1-40 both settings: every run reaches the shrine, none under 2:00, 0 strands,
   0 hits; **16 rescues** on the final 4-3 (child Normal 3, child Easy 8, middle 1 + 2, expert 2), at the mist stands (x 8640, 16640:
   "set down here 8 times") and one at x 12963: the same per tier as DIRECT-43's own run on its head. The lead's 4-3 bar (none under
