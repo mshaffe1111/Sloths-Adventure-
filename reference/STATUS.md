@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:42 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:49 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -113,3 +113,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 11:16 AM: DIRECT-44 STOP (chime card missing on 3 of 4 page plays) -> ruled (A), fault job to ENG-CHIME; ENG-QUEUE new head ca97bb9a2.
 - 11:37 AM: ART 789b done: 20 files committed fe0c2938e (2 held back for seams); sandbox terminated (CANCELED, CHECKED); HF-SPEND logged. DIRECT-45 lookout test ruled an engine job: ENG-45A job (4), a toy row.
 - 11:42 AM: RULINGS: ENG-45A (A) net-knot teach as a stage teach, (B) two Dots fixed in its line (4-4 checked first), (C) price every knot, (5) netBot reach (DIRECT-45's find) first; hard stop 2:15 PM. ENG-QUEUE (c): a ruling-1 hazard lesson skips the busy limit (4-2 headwind teach); the leaf teach lost on the page on base too: cause first. DIRECT-45 4-5 playable, waits on ENG-45A.
+- 11:49 AM: LANE LOOK (branches opened): ENG-45A pushed e89490b44 ((2)/(C)+(3); named to DIRECT-45) and 465a7c759 (netBot reach, toy 4-55); ENG-48A checks 76ae3a776 (lock 102/102, bots 1512/1512, touch 504/504, page bot 18/18; touched log not yet in); ENG-MIST job 2 at 2fa86d215 (no retakes yet); ENG-46A no push in 51 min (touched running); DIRECT-45 stills of every beat 01f148d12: the lead LOOKED at all 33 upright: a level; 4 items sent (a lasting 'DOT PICKED THE KNOT!' label, the rocks card up at the tangle, ONE knot card after the merge, the slit teach). Re-armed the lane look for 12:19 PM.
