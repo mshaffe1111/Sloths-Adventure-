@@ -18778,3 +18778,4 @@ ok 3075 - PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall 
   type: 'test'
   ...
 # 3-2 x both: laid 56 of 80; off its declared depth: []; refused by name: 10 [normal 1: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 531 px, not its declared 400 | normal 16: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 532 px, not its declared 400 | normal 22: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 501 px, not its declared 400]
+# STOPPED by DIRECT-45 at 12:11 PM (superseded by the final suite on the merged head); results to here: 3075
