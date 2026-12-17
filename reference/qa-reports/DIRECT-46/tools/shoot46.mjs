@@ -19,26 +19,29 @@ fs.mkdirSync(outDir, { recursive: true });
 const port = Number(process.env.PORT || 5246);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** the dives in the order the level lays them: 0 D1 first ride, 1 D2 her line, 2-4 the wall, 5 crosswind, 6-7 the twist, 8 great dive */
+/** the dives in the order the level lays them: 0 D1 first ride, 1 her line, 2 the wall's first ride, 3 her line again, 4-6 the wall,
+ *  7-8 the crosswind twice, 9-10 the twist, 11 her great dive */
 const SHOTS = [
-  { name: '01-feather', x: 1800, row: 0, phase: 'wake', u: 0.45 },
-  { name: '02-first-ride', x: 2140, y: 4560, leaf: true, row: 0, phase: 'wake', u: 0.5 },
+  { name: '01-feather', x: 1900, row: 0, phase: 'wake', u: 0.45 },
+  { name: '02-first-ride', x: 2140, y: 5360, leaf: true, row: 0, phase: 'wake', u: 0.5 },
   { name: '03-line-told', x: 3150, row: 1, phase: 'tell', u: 0.7 },
   { name: '04-line-dive-out', x: 3150, row: 1, phase: 'dive', u: 0.5 },
   { name: '05-under-lip', x: 4110, row: 1, phase: 'dive', u: 0.8 },
   { name: '06-wall-wait', x: 5040, row: 2, phase: 'tell', u: 0.6 },
-  { name: '07-wall-ride', x: 5240, y: 4200, leaf: true, row: 2, phase: 'wake', u: 0.5 },
-  { name: '08-wall-top', x: 6500, row: 4, phase: 'wake', u: 0.4 },
-  { name: '09-halfway', x: 7405, row: 4, phase: 'quiet', u: 0 },
-  { name: '10-rest-panel', x: 8500, row: 4, phase: 'any', u: 0, wait: 2500 },
-  { name: '11-cross-lean', x: 9120, y: 3000, leaf: true, row: 5, phase: 'wake', u: 0.35 },
-  { name: '12-drop-teach', x: 10620, row: 6, phase: 'quiet', u: 0 },
-  { name: '13-twist-second-told', x: 11130, y: 2300, leaf: true, row: 7, phase: 'tell', u: 0.8 },
-  { name: '14-twist-dropped', x: 11130, row: 7, phase: 'dive', u: 0.6 },
-  { name: '15-great-spray', x: 12300, row: 8, phase: 'dive', u: 0.8 },
-  { name: '16-great-ride', x: 12680, y: 1500, leaf: true, row: 8, phase: 'wake', u: 0.3 },
-  { name: '17-above-mist', x: 13100, row: 8, phase: 'any', u: 0, wait: 2500 },
-  { name: '18-exit', x: 14250, row: 8, phase: 'any', u: 0 },
+  { name: '07-wall-ride', x: 5240, y: 5000, leaf: true, row: 2, phase: 'wake', u: 0.5 },
+  { name: '08-line-again-lip', x: 6490, row: 3, phase: 'dive', u: 0.8 },
+  { name: '09-wall-top', x: 8500, row: 6, phase: 'wake', u: 0.4 },
+  { name: '10-halfway', x: 9140, row: 6, phase: 'quiet', u: 0 },
+  { name: '11-rest-panel', x: 10480, row: 6, phase: 'any', u: 0, wait: 2500 },
+  { name: '12-cross-lean', x: 11100, y: 3800, leaf: true, row: 7, phase: 'wake', u: 0.35 },
+  { name: '13-cross2-lean', x: 12620, y: 3420, leaf: true, row: 8, phase: 'wake', u: 0.35 },
+  { name: '14-drop-teach', x: 14120, row: 9, phase: 'quiet', u: 0 },
+  { name: '15-twist-second-told', x: 14630, y: 2720, leaf: true, row: 10, phase: 'tell', u: 0.8 },
+  { name: '16-twist-dropped', x: 14630, row: 10, phase: 'dive', u: 0.6 },
+  { name: '17-great-spray', x: 15800, row: 11, phase: 'dive', u: 0.8 },
+  { name: '18-great-ride', x: 16180, y: 1920, leaf: true, row: 11, phase: 'wake', u: 0.3 },
+  { name: '19-above-mist', x: 16600, row: 11, phase: 'any', u: 0, wait: 2500 },
+  { name: '20-exit', x: 17750, row: 11, phase: 'any', u: 0 },
 ];
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
