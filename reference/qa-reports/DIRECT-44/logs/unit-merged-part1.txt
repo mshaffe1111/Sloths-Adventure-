@@ -1,0 +1,320 @@
+# unit suite part 1 (src/audio, src/game/[a-m]*, src/components) on 96fdb6156
+TAP version 13
+# Subtest: the worlds fall into the story's three acts
+ok 1 - the worlds fall into the story's three acts
+  ---
+  duration_ms: 1.52026
+  type: 'test'
+  ...
+# Subtest: the bosses follow the acts
+ok 2 - the bosses follow the acts
+  ---
+  duration_ms: 0.256013
+  type: 'test'
+  ...
+# Subtest: every world keeps to its own style's tempo band (styles.ts): the canopy bounces, the grotto and the ruins are slow
+ok 3 - every world keeps to its own style's tempo band (styles.ts): the canopy bounces, the grotto and the ruins are slow
+  ---
+  duration_ms: 340.79922
+  type: 'test'
+  ...
+# Subtest: the story's own tunes are quoted exactly, each in its own act and mode
+ok 4 - the story's own tunes are quoted exactly, each in its own act and mode
+  ---
+  duration_ms: 187.624976
+  type: 'test'
+  ...
+# Subtest: the lament is the lullaby's own notes in the relative minor, and the march is the lullaby with its third and sixth lowered
+ok 5 - the lament is the lullaby's own notes in the relative minor, and the march is the lullaby with its third and sixth lowered
+  ---
+  duration_ms: 0.87448
+  type: 'test'
+  ...
+# Subtest: the tune sits in the lead's range: the lead and anyone who takes over from it can play every note
+ok 6 - the tune sits in the lead's range: the lead and anyone who takes over from it can play every note
+  ---
+  duration_ms: 207.416827
+  type: 'test'
+  ...
+# Subtest: the placing rules: a tune takes the nearest octave that fits, and a tune that fits nowhere is refused
+ok 7 - the placing rules: a tune takes the nearest octave that fits, and a tune that fits nowhere is refused
+  ---
+  duration_ms: 0.328536
+  type: 'test'
+  ...
+# Subtest: Act I is sunny, Act II somber, Act III heavy
+ok 8 - Act I is sunny, Act II somber, Act III heavy
+  ---
+  duration_ms: 132.936626
+  type: 'test'
+  ...
+# Subtest: Act II is dressed without the snare and the triangle, and only its silk and mangrove worlds pluck
+ok 9 - Act II is dressed without the snare and the triangle, and only its silk and mangrove worlds pluck
+  ---
+  duration_ms: 55.187152
+  type: 'test'
+  ...
+# Subtest: the dressing leaves the tune to the fuller orchestra: no second set of doubles
+ok 10 - the dressing leaves the tune to the fuller orchestra: no second set of doubles
+  ---
+  duration_ms: 1.226916
+  type: 'test'
+  ...
+# Subtest: only Act I falls back to a written world theme; the later acts always get their own composed sound
+ok 11 - only Act I falls back to a written world theme; the later acts always get their own composed sound
+  ---
+  duration_ms: 9.27763
+  type: 'test'
+  ...
+# Subtest: each act's mix thins or thickens the orchestra the way its sound needs
+ok 12 - each act's mix thins or thickens the orchestra the way its sound needs
+  ---
+  duration_ms: 0.155026
+  type: 'test'
+  ...
+# Subtest: calm: every part of the piece plays and no layer does
+ok 13 - calm: every part of the piece plays and no layer does
+  ---
+  duration_ms: 0.669158
+  type: 'test'
+  ...
+# Subtest: each state moves the parts it should
+ok 14 - each state moves the parts it should
+  ---
+  duration_ms: 0.224114
+  type: 'test'
+  ...
+# Subtest: the state moves a bar at a time: up quickly, down slowly, and never past where it is going
+ok 15 - the state moves a bar at a time: up quickly, down slowly, and never past where it is going
+  ---
+  duration_ms: 0.138022
+  type: 'test'
+  ...
+# Subtest: the layers are written from the piece itself: its tune for the shine, instruments it already plays for the drive
+ok 16 - the layers are written from the piece itself: its tune for the shine, instruments it already plays for the drive
+  ---
+  duration_ms: 4.51635
+  type: 'test'
+  ...
+# Subtest: a state change crossfades on the bar line: the layer fades in over a beat or so, never jumps
+ok 17 - a state change crossfades on the bar line: the layer fades in over a beat or so, never jumps
+  ---
+  duration_ms: 32.507101
+  type: 'test'
+  ...
+# Subtest: the stinger grid: a stinger waits for the next eighth note, but never long
+ok 18 - the stinger grid: a stinger waits for the next eighth note, but never long
+  ---
+  duration_ms: 8.991381
+  type: 'test'
+  ...
+# Subtest: a boss piece's phases build: phase 2 adds the drive, phase 3 the taiko and brass on top
+ok 19 - a boss piece's phases build: phase 2 adds the drive, phase 3 the taiko and brass on top
+  ---
+  duration_ms: 19.724888
+  type: 'test'
+  ...
+# Subtest: a boss fight past its first phase never drops into the arrangement's breakdown
+ok 20 - a boss fight past its first phase never drops into the arrangement's breakdown
+  ---
+  duration_ms: 17.442745
+  type: 'test'
+  ...
+# Subtest: a fetch that fails (404, 500) is a failure, not bytes to decode
+ok 21 - a fetch that fails (404, 500) is a failure, not bytes to decode
+  ---
+  duration_ms: 1.838838
+  type: 'test'
+  ...
+# Subtest: a load that failed is not remembered: the next ask tries again; one that worked is shared
+ok 22 - a load that failed is not remembered: the next ask tries again; one that worked is shared
+  ---
+  duration_ms: 0.414188
+  type: 'test'
+  ...
+# Subtest: a composed stage is valid notation for every world and many seeds
+ok 23 - a composed stage is valid notation for every world and many seeds
+  ---
+  duration_ms: 229.564198
+  type: 'test'
+  ...
+# Subtest: the lead melody is in key, singable, and mostly stepwise
+ok 24 - the lead melody is in key, singable, and mostly stepwise
+  ---
+  duration_ms: 121.923435
+  type: 'test'
+  ...
+# Subtest: strong beats land on chord tones
+ok 25 - strong beats land on chord tones
+  ---
+  duration_ms: 98.550542
+  type: 'test'
+  ...
+# Subtest: a tune states an idea, answers it, and repeats it (not a random walk)
+ok 26 - a tune states an idea, answers it, and repeats it (not a random walk)
+  ---
+  duration_ms: 130.603545
+  type: 'test'
+  ...
+# Subtest: phrases close: a long final note on a stable note, and the loop turns over on the dominant side
+ok 27 - phrases close: a long final note on a stable note, and the loop turns over on the dominant side
+  ---
+  duration_ms: 87.335988
+  type: 'test'
+  ...
+# Subtest: the B section reaches higher than the A section
+ok 28 - the B section reaches higher than the A section
+  ---
+  duration_ms: 101.29844
+  type: 'test'
+  ...
+# Subtest: it is deterministic, and different seeds give different music
+ok 29 - it is deterministic, and different seeds give different music
+  ---
+  duration_ms: 121.137023
+  type: 'test'
+  ...
+# Subtest: each world keeps its character
+ok 30 - each world keeps its character
+  ---
+  duration_ms: 237.079154
+  type: 'test'
+  ...
+# Subtest: chord spelling follows the key
+ok 31 - chord spelling follows the key
+  ---
+  duration_ms: 0.331379
+  type: 'test'
+  ...
+# Subtest: a composed stage can be asked for by id
+ok 32 - a composed stage can be asked for by id
+  ---
+  duration_ms: 3.855824
+  type: 'test'
+  ...
+# Subtest: jennifur: a long, valid piece that builds from quiet to full and settles
+ok 33 - jennifur: a long, valid piece that builds from quiet to full and settles
+  ---
+  duration_ms: 0.634421
+  type: 'test'
+  ...
+# Subtest: storyDusk: a long, valid piece that builds from quiet to full and settles
+ok 34 - storyDusk: a long, valid piece that builds from quiet to full and settles
+  ---
+  duration_ms: 0.358529
+  type: 'test'
+  ...
+# Subtest: storyStorm: a long, valid piece that builds from quiet to full and settles
+ok 35 - storyStorm: a long, valid piece that builds from quiet to full and settles
+  ---
+  duration_ms: 2.751963
+  type: 'test'
+  ...
+# Subtest: ending: a long, valid piece that builds from quiet to full and settles
+ok 36 - ending: a long, valid piece that builds from quiet to full and settles
+  ---
+  duration_ms: 0.318763
+  type: 'test'
+  ...
+# Subtest: the story scores use the recurring tunes
+ok 37 - the story scores use the recurring tunes
+  ---
+  duration_ms: 0.363903
+  type: 'test'
+  ...
+# Subtest: the story scores are the same every time
+ok 38 - the story scores are the same every time
+  ---
+  duration_ms: 1.215839
+  type: 'test'
+  ...
+# Subtest: every world and pace is valid notation, with the tune and the low end intact
+ok 39 - every world and pace is valid notation, with the tune and the low end intact
+  ---
+  duration_ms: 66.061794
+  type: 'test'
+  ...
+# Subtest: written pieces (worlds, bosses, results, game over) can all be dressed in the orchestra
+ok 40 - written pieces (worlds, bosses, results, game over) can all be dressed in the orchestra
+  ---
+  duration_ms: 2.303608
+  type: 'test'
+  ...
+# Subtest: the objective sets the pace
+ok 41 - the objective sets the pace
+  ---
+  duration_ms: 0.100172
+  type: 'test'
+  ...
+# Subtest: stages of one world are dressed differently from each other
+ok 42 - stages of one world are dressed differently from each other
+  ---
+  duration_ms: 23.792071
+  type: 'test'
+  ...
+# Subtest: drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+ok 43 - drum: a minute of hits on both settings, each exactly on its beat, ONE a BOOM and 2-4 a tok
+  ---
+  duration_ms: 0.804319
+  type: 'test'
+  ...
+# Subtest: drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+ok 44 - drum: windows a frame apart schedule every hit once (none twice, none lost), and the twist doubles it
+  ---
+  duration_ms: 1.070282
+  type: 'test'
+  ...
+# Subtest: drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+ok 45 - drum on the audio clock: a minute on both settings, every hit within a frame of its beat, each heard once
+  ---
+  duration_ms: 17.1186
+  type: 'test'
+  ...
+# Subtest: a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+ok 46 - a lost life's down: game time stands 0.75 s mid-bar; nothing new sounds, and the next hit falls on the clocks' next beat (no burst, no drift)
+  ---
+  duration_ms: 12.358902
+  type: 'test'
+  ...
+# Subtest: drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+ok 47 - drum (planted RED): a drum that keeps WALL time through the down is named, off the clocks by the down
+  ---
+  duration_ms: 0.818891
+  type: 'test'
+  ...
+# Subtest: drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+ok 48 - drum (planted RED): without the engine's hold the stand is seen a step late, and a hit due in that step sounds inside the down
+  ---
+  duration_ms: 0.650969
+  type: 'test'
+  ...
+# Subtest: drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+ok 49 - drum on late frames: the schedule lands every hit on its beat on both settings; RED on the frame, and RED anchored on the step alone
+  ---
+  duration_ms: 9.162787
+  type: 'test'
+  ...
+# Subtest: the conductor's drum: every hit on its own bus to the effects, at its beat on the audio clock, ONE the boom; the hold fades and lets the bus go
+ok 50 - the conductor's drum: every hit on its own bus to the effects, at its beat on the audio clock, ONE the boom; the hold fades and lets the bus go
+  ---
+  duration_ms: 2.351029
+  type: 'test'
+  ...
+# Subtest: the conductor's drum: headless (no core), muted, or the context not running: nothing scheduled, nothing thrown
+ok 51 - the conductor's drum: headless (no core), muted, or the context not running: nothing scheduled, nothing thrown
+  ---
+  duration_ms: 0.177503
+  type: 'test'
+  ...
+# Subtest: the layering: nothing in src/audio imports the game (the drum takes the engine's beat; never tempo.ts)
+ok 52 - the layering: nothing in src/audio imports the game (the drum takes the engine's beat; never tempo.ts)
+  ---
+  duration_ms: 3.360871
+  type: 'test'
+  ...
+# Subtest: SN-5: the shrine plays the short chime; the victory sting waits for the card
+ok 53 - SN-5: the shrine plays the short chime; the victory sting waits for the card
+  ---
+  duration_ms: 271.232802
+  type: 'test'
+  ...
