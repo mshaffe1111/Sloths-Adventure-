@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -84,16 +84,18 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   stageTimeNets + w4Runtime + directLevel45 34/0; castBots 1-40 358/360 (the carried corner); drawcheck PASS. The lead READ the four run4 traces:
   BAR PASS each, the caught pair both once, Pokey first (kid E side 105.1/109.6 s, adult N up 112.0/117.1 ...), lock 101/102 only 4-5 (CHECKED).
   Its suite on 88378b73f ended without a summary (cause unknown): the full set runs in REL-45. Lane IDLE until REL-45 (4-5 + 4-6).
-- ENG-48A / ENG-48B session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces ACCEPTED 24cd71195. ENG-48B (since 3:56): A1 ported
-  ALONE, head f5787fc93 (REPORTED 4:25): tsc 0, A1 test + plant red, 5-9 re-measure identical to 1185e555a's, castBots 4-2 1-12 identical,
-  bots48 1512/1512 PASS with 548 rows' time only moved -7..+4 s (the toys sit at miniIndex 9, so they bring all W4's taught moves):
-  RULED (a) 4:27 PM keep A1, re-record those rows with a dated reason. Touched (74 files) + lock running (~4:57). NEXT for it: ENG-48C (brief eng-48c.txt,
-  9a15ee818): the far spire view as a scenery row, art w4-48#spire-far from reference/art/hf48v/cut/spire-far.webp (painted 4:33 PM).
+- ENG-48A / ENG-48B / ENG-48C session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces ACCEPTED 24cd71195. ENG-48B ACCEPTED
+  4:50 PM f5787fc93 (A1 alone): the lead's accept.ts PASS (74 files 795/794/0/todo 1; lock 102/102 vs 24cd71195), the lead's own touched
+  list the same 74 (CHECKED); REPORTED: plant red, 5-9 re-measure = 1185e555a's, castBots 4-2 identical, bots48 1512/1512 with 548 rows'
+  time moved -7..+4 s (ruled (a): keep A1, the new rows are the record). ENG-48C STARTED 4:50 PM from f5787fc93 on t-eng-48c (brief
+  eng-48c.txt cfbe55937, five parts: the far spire view w4-48#spire-far, w4Runtime hears the kit, retire w4Nests, the notch font, the veil
+  tip words). ~1 h 30, hard stop 2 h; checkpoint with the toy's stills when part (1) draws.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
   none; the ending "Her spire. That's where we're going, isn't it?"; the journal). Plan (a) in 20 min, WAIT FOR GO; asked where he
   sees the eaglets (journalMet eaglet ['4-8']). castBots only after ENG-48B's head. Budget 2 h from GO, hard stop 4 h.
+  4:50 PM: told ENG-48B is accepted; merges f5787fc93 and runs castBots on 4-8 (seeds 1-40, every tier, both settings).
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -291,3 +293,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 4:43 PM: ENG-QUEUE2 ENDED at its causes (4-6's line lacks the queue work 0.10.14 ships; no port). Note: ENG-45B's and ENG-CHIME's
   stamps (4:52, 4:57 at ~4:40-4:42) were typed by hand; told to take every stamp from date.
 - 4:46 PM: ENG-QUEUE2 amended: its finished port runs one lessons-ON trace on a trial branch (not merged); hard stop 5:30.
+- 4:50 PM: ENG-48B ACCEPTED f5787fc93 (accept.ts PASS, touched list matched); ENG-48C started on the same session; DIRECT-48 runs castBots on 4-8.
