@@ -1,0 +1,178 @@
+[
+ {
+  "at": 30578,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 936
+ },
+ {
+  "at": 30596,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 945
+ },
+ {
+  "at": 33312,
+  "ev": "push",
+  "text": "When she dives, jump into her wind and hold on!",
+  "src": "engine",
+  "kind": "teach",
+  "x": 1701
+ },
+ {
+  "at": 33333,
+  "ev": "push",
+  "text": "When she dives, jump into her wind and hold on!",
+  "src": "engine",
+  "kind": "teach",
+  "x": 1701
+ },
+ {
+  "at": 42176,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 1901
+ },
+ {
+  "at": 42198,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 1910
+ },
+ {
+  "at": 47742,
+  "ev": "push",
+  "text": "See the line in the mist? Get out of it!",
+  "src": "engine",
+  "kind": "teach",
+  "x": 3108
+ },
+ {
+  "at": 47756,
+  "ev": "push",
+  "text": "See the line in the mist? Get out of it!",
+  "src": "engine",
+  "kind": "teach",
+  "x": 3108
+ },
+ {
+  "at": 54858,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 4857
+ },
+ {
+  "at": 102690,
+  "ev": "push",
+  "text": "Dot's flying low. I pretend I haven't noticed. She pretends I haven't.",
+  "src": "story",
+  "kind": "story",
+  "x": 10233
+ },
+ {
+  "at": 113074,
+  "ev": "push",
+  "text": "Gusts blow on a beat. Watch the leaves.",
+  "src": "engine",
+  "kind": "info",
+  "x": 11299
+ },
+ {
+  "at": 113093,
+  "ev": "push",
+  "text": "Gusts blow on a beat. Watch the leaves.",
+  "src": "engine",
+  "kind": "info",
+  "x": 11308
+ },
+ {
+  "at": 117673,
+  "ev": "push",
+  "text": "Chimes! Wind's coming.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 11518
+ },
+ {
+  "at": 117700,
+  "ev": "push",
+  "text": "Chimes! Wind's coming.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 11518
+ },
+ {
+  "at": 146038,
+  "ev": "push",
+  "text": "Let go early to drop out of her next dive.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 16305
+ },
+ {
+  "at": 146053,
+  "ev": "push",
+  "text": "Let go early to drop out of her next dive.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 16305
+ },
+ {
+  "at": 158038,
+  "ev": "push",
+  "text": "Flick up into the trunk to grab it.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 16793
+ },
+ {
+  "at": 158051,
+  "ev": "push",
+  "text": "Flick up into the trunk to grab it.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 16793
+ },
+ {
+  "at": 177171,
+  "ev": "push",
+  "text": "She's gone. Okay. I can breathe again.",
+  "src": "engine",
+  "kind": "story",
+  "x": 18905
+ },
+ {
+  "at": 177186,
+  "ev": "push",
+  "text": "She's gone. Okay. I can breathe again.",
+  "src": "story",
+  "kind": "story",
+  "x": 18905
+ },
+ {
+  "at": 180437,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 19798
+ },
+ {
+  "at": 180451,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 19807
+ }
+]

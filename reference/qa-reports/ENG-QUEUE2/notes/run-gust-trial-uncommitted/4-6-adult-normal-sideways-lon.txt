@@ -1,0 +1,42 @@
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"sideways","wall":163,"end":"shrine","g":148.1,"x":20065,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Normal NEW MEDALS Flawless! TIME 2:28 SCORE 3,800 BEST New! PETALS 24/24 FOES 0 HITS TAKEN 0 Meeca's trail: Old Orders The n"}
+  SAID 0.5s x200: WAITING []
+  SAID 3s x651: WAITING ["Run through petals to pick them up."]
+  SAID 3s x651: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 4.1s x936: WAITING []
+  SAID 7.2s x1764: WAITING ["Run through petals to pick them up."]
+  SAID 7.2s x1764: DotWhen she dives, jump into her wind and hold on!Skip tips
+  SAID 14.3s x1764: WAITING []
+  SAID 15.4s x1956: WAITING ["Slide your thumb down to climb down."]
+  SAID 15.4s x1956: DotSlide your thumb down to climb down.
+  SAID 15.9s x2094: WAITING []
+  SAID 21s x3164: WAITING ["See the line in the mist? Get out of it!","Slide your thumb down to climb down."]
+  SAID 21s x3164: DotSee the line in the mist? Get out of it!
+  SAID 21.5s x3302: WAITING ["Slide your thumb down to climb down."]
+  SAID 21.5s x3302: Dot+1See the line in the mist? Get out of it!
+  SAID 26.6s x4721: WAITING ["A flag! Fall, and you start again here.","Slide your thumb down to climb down.","A flag! Fall, and you start again here."]
+  SAID 26.6s x4721: Dot+2See the line in the mist? Get out of it!
+  SAID 28.1s x4857: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 28.1s x4857: DotSlide your thumb down to climb down.
+  SAID 28.6s x4857: Dot+1Slide your thumb down to climb down.
+  SAID 34.2s x5238: WAITING ["A flag! Fall, and you start again here."]
+  SAID 34.2s x5238: DotA flag! Fall, and you start again here.
+  SAID 35.7s x5655: WAITING []
+  SAID 76s x10326: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 79.8s x11354: WAITING ["Gusts blow on a beat. Watch the leaves."]
+  SAID 79.8s x11354: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 84.4s x11518: WAITING ["Chimes! Wind's coming.","Gusts blow on a beat. Watch the leaves.","Chimes! Wind's coming."]
+  SAID 84.9s x11518: WAITING ["Chimes! Wind's coming.","Gusts blow on a beat. Watch the leaves."]
+  SAID 84.9s x11518: DotChimes! Wind's coming.
+  SAID 85.4s x11518: Dot+1Chimes! Wind's coming.
+  SAID 85.9s x11582: WAITING ["Gusts blow on a beat. Watch the leaves."]
+  SAID 88.9s x11957: DotChimes! Wind's coming.
+  SAID 90s x12242: WAITING []
+  SAID 90s x12242: DotGusts blow on a beat. Watch the leaves.
+  SAID 112.9s x16388: DotLet go early to drop out of her next dive.
+  SAID 125.1s x16793: WAITING ["Flick up into the trunk to grab it."]
+  SAID 125.6s x16793: WAITING []
+  SAID 125.6s x16793: DotFlick up into the trunk to grab it.
+  SAID 144s x18987: DotShe's gone. Okay. I can breathe again.
+  SAID 147.1s x19826: WAITING ["Reach the shrine to finish the stage.","Reach the shrine to finish the stage."]
+  SAID 147.1s x19826: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0
