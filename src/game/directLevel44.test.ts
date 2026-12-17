@@ -14,7 +14,9 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, CHIME_POST, HUNG, LINE, type Beat, type DirectLayout, type LineRow, type Setting } from './direct/lay.ts';
-import { BROKEN_GAP, CATCH, CHIME_SAY, DECK_W, GAP, LEVEL_44, LINE_IDS_44, LINE_MAX, LINES_44, PANEL_44, TEMPO_44, TWO_HORNS, WINCH, Y } from './direct/level44.ts';
+import { BROKEN_GAP, CATCH, CHIME_SAY, DECK_W, GAP, LEVEL_44, LINE_IDS_44, LINE_MAX, LINES_44, PANEL_44, PETALS, TEMPO_44, TWO_HORNS, WINCH, Y } from './direct/level44.ts';
+import { isPetal, petalGaps, SPREAD_MAX } from './petals.ts';
+import { pickupCheck } from './petalPass.ts';
 import { ZONE_LINE } from './dotTips.ts';
 import { RealPlay } from './realPlay.ts';
 import { setDifficulty } from './difficulty.ts';
@@ -201,6 +203,25 @@ test("the game's own checks: the level check passes on both settings (the lines 
     assert.ok(L(s).exit.x > cliff.x0 && L(s).exit.floor === cliff.y, `${s}: the exit on the far cliff`);
     assert.equal(L(s).sky, 'storm');
     assert.ok(L(s).waterY! > Y.mist, `${s}: a fall into the white is the water under it`);
+  }
+});
+
+// (the lead 12-17 1:07 PM: petals.test.ts holds every stage to two screens without a petal at most, and vineSelfSwing.test.ts judges every
+//  ledge under 700 px past a liana as a landing off it; 4-4 laid no petals and a small deck 551 px past its last swing, 67 ms on Easy)
+test('petals hang under every line he shimmies along, never two screens apart; no small deck in reach past a swing', () => {
+  for (const s of SETTINGS) {
+    const st = generateStage(cfg(), s);
+    const petals = st.collectibles.filter((c) => isPetal(c, st));
+    const winched = all(s, 'winches').map((w) => w.x);
+    const carry = all(s, 'lines').filter((l) => l.y === Y.line && !l.broken && !winched.some((x) => x >= l.x0 && x <= l.x1));
+    for (const l of carry) assert.ok(petals.some((c) => c.x > l.x0 && c.x < l.x1), `${s}: no petal under the line ${l.x0}..${l.x1}`);
+    for (const c of petals) assert.equal(c.y, Y.line + PETALS.hang, `${s}: the petal at ${c.x} hangs where his paws pass`);
+    const g = petalGaps(st, petals)[0];
+    assert.ok(!g || g[1] - g[0] <= SPREAD_MAX, `${s}: ${g && Math.round(g[1] - g[0])} px without a petal from ${g && Math.round(g[0])}`);
+    if (s === 'normal') assert.deepEqual(pickupCheck(st), []);
+    // (the one deck in reach past a swing: the back deck, a fixed deck 330 px past its swing, whose window the self-swing test passes)
+    const near = st.vines.filter((v) => v.vineType !== 'tree_climb').flatMap((v) => st.platforms.filter((p) => p.y === Y.deck && p.x + p.width > v.x + 40 && p.x < v.x + 700 && p.y > v.topY && p.y < v.bottomY + 300));
+    assert.equal(near.length, 1, `${s}: decks in reach past a swing: ${near.map((p) => p.x).join(', ')}`);
   }
 });
 

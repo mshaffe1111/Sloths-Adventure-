@@ -87,7 +87,8 @@ export const LEN = {
   /** 10 two horns: a plain line, a winch line, a short plain line to wait on (off a winch line before its jerk: waiting for the second
    *  horn on the first winch line, every bot tier was shaken off it, castBots), the second winch line, a plain line */
   c1: 500, cw: 450, cs: 240, c2: 700,
-  l12: 450, l12b: 360, l13: 800, l14: 900,
+  /** (L13 1000: the small deck under it stands past the swing's reach, SMALL.ahead, and clear of the lane over its end hop) */
+  l12: 450, l12b: 360, l13: 1000, l14: 900,
 } as const;
 /** the longest a line may be (px: the plan's long line, the lead's ruling) */
 export const LINE_MAX = 1300;
@@ -107,7 +108,17 @@ export const WORKS = { ledge: 1460, spawn: 140, teach: 860, say: 760, l1: 120 } 
  * the white the only floor is a soldiers' deck. The fewest that keep every flag within `reach` of the last, spread evenly, each under a plain taut line (never the broken one, never one on a winch), `inset` in from its ends, and `clear` of every gust lane (the
  * wind pushes him on a deck) and of every hanging line's swing
  */
-export const SMALL = { reach: 2250, inset: 30, clear: 60, swing: 500, flagIn: 50 } as const;
+export const SMALL = { reach: 2250, inset: 30, clear: 60, swing: 500, ahead: 720, flagIn: 50 } as const;
+// (`ahead`: no small deck starts within this of a hanging line's x on its far side: vineSelfSwing.test.ts judges every ledge whose left
+//  end is under 700 px past a liana as a landing off it (on Easy a 300 ms window, which a deck under the next line never gives: 67 ms at
+//  18791, the lead 12-17 1:07 PM), and the engine hangs the liana up to 20 px right of its row's x; `free` adds `clear` past it. The back deck, a fixed
+//  deck 330 px past its swing, keeps its place: the same test passes its window)
+
+/** the petals (the lead 12-17 1:07 PM: petals.test.ts holds every stage to at most two screens without one): a row under each line he
+ *  shimmies along (never a broken line, a winch line or an Easy catch line), `hang` under it where his paws pass (as lay.ts hangs a root's
+ *  petals), one per `each` px of line, evenly, at least one. A beat's petal row stands on a floor: lay.ts lifts a petal PETAL_UP (34) over
+ *  it, so the row's floor is `hang + up` under the line (directLevel44.test.ts pins the laid petals' height) */
+export const PETALS = { hang: 56, up: 34, each: 400 } as const;
 
 type Span = { x0: number; x1: number };
 /** the small decks between the fixed flags (the works, the rest, the far cliff): the FEWEST that keep every flag gap within SMALL.reach,
@@ -198,8 +209,10 @@ function geometry(setting: Setting) {
   /** the lines a small deck may hang under, in order (never a broken line or one on a winch) */
   const plain = [l3, l4, l5, l6, l7, l9, l11, a1, a2, b2, c1, c2, l12b, l13];
   /** where no small deck goes: the lanes (the wind pushes him on a deck), the swings, the fixed decks */
-  const nope: Span[] = [lane1, lane2, lane3, lane4, ...[h1, h2, h3].map((x) => ({ x0: x - SMALL.swing, x1: x + SMALL.swing })), rest, back];
-  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cs, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag, plain, nope };
+  const nope: Span[] = [lane1, lane2, lane3, lane4, ...[h1, h2, h3].map((x) => ({ x0: x - SMALL.swing, x1: x + SMALL.ahead })), rest, back];
+  /** the lines that carry petals: every line he shimmies along (not the broken ones, not the winch lines) */
+  const petalled = [teach, l1, l2, l3, l4, l5, l6, l7, l9, l11, a1, a2, b2, c1, cs, c2, l12b, l13, l14];
+  return { teach, l1, h1, l2, l3, l4, l5, l6, lane1, l7, l8, l9, rest, l10, l11, lane2, a1, aw, h3, a2, back, b1, b2, lane4, c1, cw1, cs, cw2, c2, l12, l12b, h2, l13, lane3, l14, cliff, width, exit, firstFlag, lastFlag, plain, nope, petalled };
 }
 
 function layout(setting: Setting): DirectLayout {
@@ -226,6 +239,11 @@ function layout(setting: Setting): DirectLayout {
   const swingCatch = (a: LineRow, b: LineRow): LineRow => ({ x0: a.x1 - 20, x1: b.x0 + 40, y: Y.line + CATCH.swing });
   const brokenCatch = (d: Span, far: LineRow): LineRow => ({ x0: d.x1 + 20, x1: far.x0 + 200, y: Y.line + CATCH.broken });
   const only = <T,>(xs: T[]): T[] => (easy ? xs : []);
+  /** a beat's petal rows: one under each of its lines that carries petals (PETALS) */
+  const petalsOn = (ls: readonly LineRow[]): NonNullable<Beat['petals']> => ls.filter((l) => G.petalled.includes(l)).map((l) => {
+    const n = Math.max(1, Math.floor((l.x1 - l.x0) / PETALS.each)), apart = Math.round((l.x1 - l.x0) / (n + 1));
+    return { x: l.x0 + apart, floor: l.y + PETALS.hang + PETALS.up, n, apart };
+  });
   /** a beat's small decks: hung, each a flag, and on Easy a heart */
   const decks = (b: Span): Partial<Beat> => {
     const ds = inBeat(b);
@@ -246,17 +264,17 @@ function layout(setting: Setting): DirectLayout {
     {
       name: '1 the works', x0: 0, x1: WORKS.ledge,
       floors: [{ x0: 0, x1: WORKS.ledge, y: Y.floor, style: 'moss_stone' }],
-      lines: [teach],
+      lines: [teach], petals: petalsOn([teach]),
       flags: [{ x: firstFlag, floor: Y.floor }],
       // (Easy: a heart at every flag, easyMode.test.ts; the works' beside its flag)
       hearts: only([{ x: firstFlag - 120, floor: Y.floor }]),
       says: [{ x: WORKS.say, text: LINES_44.ropes, teach: true }],
       mist: { x0: 0, x1: width, top: Y.mist },
     },
-    { name: '2 off the edge', ...B.edge, ...decks(B.edge), lines: [l1, l2, ...only([swingCatch(l1, l2)])], lianas: [swing(h1)] },
-    { name: '3 both hands', ...B.hands, ...decks(B.hands), lines: [l3] },
+    { name: '2 off the edge', ...B.edge, ...decks(B.edge), lines: [l1, l2, ...only([swingCatch(l1, l2)])], petals: petalsOn([l1, l2]), lianas: [swing(h1)] },
+    { name: '3 both hands', ...B.hands, ...decks(B.hands), lines: [l3], petals: petalsOn([l3]) },
     {
-      name: '4 the storm', ...B.storm, ...decks(B.storm), lines: [l4, l5, l6],
+      name: '4 the storm', ...B.storm, ...decks(B.storm), lines: [l4, l5, l6], petals: petalsOn([l4, l5, l6]),
       gusts: [{ x0: lane1.x0, x1: lane1.x1, floor: Y.mist, dir: 1, chimes: [l4.x1] }],
       // (the kit's own chime line, laid as this stage's teach so it is on the card as the first chimes ring (the lead's ruling C, 12-15):
       //  read from dotTips, never retyped; it names the thing it teaches, 'chimes' (ENG-CHIME: the kit's own chime tip, which names it too, then
@@ -264,33 +282,33 @@ function layout(setting: Setting): DirectLayout {
       says: [{ x: l4.x1 - CHIME_SAY, text: LINES_44.chimes, teach: true, thing: 'chimes' }],
     },
     {
-      name: '5 the first horn', ...B.horn, ...decks(B.horn), lines: [l7, l8],
+      name: '5 the first horn', ...B.horn, ...decks(B.horn), lines: [l7, l8], petals: petalsOn([l7, l8]),
       winches: [{ x: mid(l8), y: Y.line, ...WINCH }],
       says: [{ x: l7.x0 + 60, text: LINES_44.horn, teach: true }, { x: l7.x1 - 80, text: LINES_44.somebody, story: 'Dot' }],
     },
     {
-      name: '6 the rest', ...B.rest, ...withDeck(B.rest, rest, false), lines: [l9],
+      name: '6 the rest', ...B.rest, ...withDeck(B.rest, rest, false), lines: [l9], petals: petalsOn([l9]),
       panels: [{ id: PANEL_44, x: mid(rest), floor: Y.deck }],
     },
     {
-      name: '7 the broken line', ...B.broken, ...decks(B.broken), lines: [l10, l11, ...only([brokenCatch(rest, l11)])],
+      name: '7 the broken line', ...B.broken, ...decks(B.broken), lines: [l10, l11, ...only([brokenCatch(rest, l11)])], petals: petalsOn([l10, l11]),
       gusts: [{ x0: lane2.x0, x1: lane2.x1, floor: Y.mist, dir: 1, chimes: [l11.x0] }],
     },
     {
-      name: '8 the horn into the swing', ...B.swingHorn, ...decks(B.swingHorn), lines: [a1, aw, a2, ...only([swingCatch(aw, a2)])],
+      name: '8 the horn into the swing', ...B.swingHorn, ...decks(B.swingHorn), lines: [a1, aw, a2, ...only([swingCatch(aw, a2)])], petals: petalsOn([a1, aw, a2]),
       winches: [{ x: mid(aw), y: Y.line, ...WINCH }], lianas: [swing(h3)],
     },
     {
-      name: '9 the chime behind', ...B.behind, ...withDeck(B.behind, back, true), lines: [b1, b2, ...only([brokenCatch(back, b2)])],
+      name: '9 the chime behind', ...B.behind, ...withDeck(B.behind, back, true), lines: [b1, b2, ...only([brokenCatch(back, b2)])], petals: petalsOn([b1, b2]),
       gusts: [{ x0: lane4.x0, x1: lane4.x1, floor: Y.mist, dir: 1, chimes: [b1.x0] }],
     },
     {
-      name: '10 two horns', ...B.twoHorns, ...decks(B.twoHorns), lines: [c1, cw1, cs, cw2, c2],
+      name: '10 two horns', ...B.twoHorns, ...decks(B.twoHorns), lines: [c1, cw1, cs, cw2, c2], petals: petalsOn([c1, cw1, cs, cw2, c2]),
       winches: [{ x: mid(cw1), y: Y.line, ...WINCH }, { x: mid(cw2), y: Y.line, ...WINCH, shift: TWO_HORNS.lag }],
     },
     {
       name: '11 the master', ...B.master, ...decks(B.master),
-      lines: [l12, l12b, l13, l14, ...only([swingCatch(l12b, l13)])],
+      lines: [l12, l12b, l13, l14, ...only([swingCatch(l12b, l13)])], petals: petalsOn([l12, l12b, l13, l14]),
       lianas: [swing(h2)],
       winches: [{ x: mid(l12), y: Y.line, ...WINCH }],
       gusts: [{ x0: lane3.x0, x1: lane3.x1, floor: Y.mist, dir: 1, chimes: [l13.x1] }],
