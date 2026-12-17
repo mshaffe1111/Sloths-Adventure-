@@ -10,7 +10,9 @@ Started 2:16 PM ET. Causes found by a draw-call probe on the real page (which ca
    wakeShift, so no step between tiles), each piece cut exactly at the next on a whole device pixel, the foot and top faded in 16 px
    slices over 80 px, no clip (the old clip made the hard top edge). The tile is baked once into a seamless loop (wakeLoop: its last
    12% cross-faded into its top; the painting's own foot ended on a hard cut). Seven baked streaks (white core, teal edge) climb it.
-   The lead's new wind paintings replace wake-tile / wake-crown (WIND_LINE).
+   The lead's wind paintings (HF cut bdc4b558f, round 2) replace wake-tile and wake-crown (same files, same sizes; catalog rows
+   updated, inventory emitted): teal strokes curling UP with leaves and seeds carried in them. Their straight-cut sides are faded 26%
+   in the loop bake; the crown's flat-cut stem foot is faded from 0.6 down (crownFaded, baked once) into the column's faded top.
 3. **The twist's line lost on the falls** (`divePiece.ts` drawLane, laneShaded): the lane's clear channel is shaded dark-teal UNDER
    the painting (destination-over, baked once), darkest at the mist walls' inner edges.
 4. **Seams**: both were drawWake (probe: the 400x800 tile at each block): the stair at the fall's foot (05) was the per-tile sway and
@@ -27,19 +29,19 @@ Started 2:16 PM ET. Causes found by a draw-call probe on the real page (which ca
 | Bar item | Counts line | Log |
 |---|---|---|
 | red on b43261f3e (base divePiece.ts, the new diveLook.test) | `# pass 1 / # fail 3`: no front layer (`layers world, front`), the wake strip, the shaded lane; the nook test red on base by the files' absence | logs/red-base-divePiece.txt |
-| green on the head (diveLook.test, 5 tests) | `# pass 5 / # fail 0` (logs/green-diveLook.txt is the 4-test run before the inventory test; the 5 run in touched) | logs/green-diveLook.txt, logs/touched.txt |
-| before/after stills: 05, 07, 08 (lip), 11 (rest), 14 (lip), 16; both shapes, both settings | contact sheets; I looked at each | stills/SHEET-upright.jpg, stills/SHEET-sideways.jpg |
-| drawcheck 4-6 alone, head f0ec1293e | `PASS (63 s)` (base: `PASS (74 s)`) | logs/drawcheck-4-6-head.txt, logs/drawcheck-4-6-base.txt |
-| tsc, head f0ec1293e | EXIT 0 | logs/tsc.txt |
-| touched b43261f3e, head f0ec1293e (first line `# touched f0ec1293e base b43261f3e`; 19 files) | `# tests 183 / # pass 182 / # fail 0` (1 todo), EXIT 0 | logs/touched.txt |
+| green on the head (diveLook.test, 5 tests) | `# pass 5 / # fail 0` (logs/green-diveLook.txt is the 4-test run before the inventory test; all 5 run in touched) | logs/green-diveLook.txt, logs/touched.txt |
+| before/after stills: 02 (first ride), 05, 07, 08 (lip), 11 (rest), 14 (lip), 16; both shapes, both settings, the wind art in | contact sheets; I looked at each | stills/SHEET-upright.jpg, stills/SHEET-sideways.jpg |
+| drawcheck 4-6 alone, head a22375c48 | `PASS (66 s)` (base: `PASS (74 s)`) | logs/drawcheck-4-6-head.txt, logs/drawcheck-4-6-base.txt |
+| tsc, head a22375c48 | EXIT 0 | logs/tsc.txt |
+| touched b43261f3e, head a22375c48 (first line `# touched a22375c48 base b43261f3e`; 19 files) | `# tests 183 / # pass 182 / # fail 0` (1 todo), EXIT 0 | logs/touched.txt |
 | generality | `103 engine files ... 26 literals, 26 known`, PASS | logs/generality.txt |
-| lock: record on b43261f3e, check on f0ec1293e | `lock: wrote 3264 builds of 102 stages`; `lock: 102/102 stages unchanged`, EXIT 0 (draw only: nothing moves) | logs/lock-record-base.txt, logs/lock-check-head.txt |
+| lock: record on b43261f3e, check on a22375c48 | `lock: wrote 3264 builds of 102 stages`; `lock: 102/102 stages unchanged`, EXIT 0 (draw only: nothing moves) | logs/lock-record-base.txt, logs/lock-check-head.txt |
 
 ## Frame cost (drawcheck 4-6 raw results, the dive and nook sites, 32 counted frames)
-| | base b43261f3e | head f0ec1293e |
+| | base b43261f3e | head a22375c48 |
 |---|---|---|
 | upright drawImage / frame | 5.59 | 15.34 |
-| sideways drawImage / frame | 20.22 | 29.25 |
+| sideways drawImage / frame | 20.22 | 27.25 |
 | clips / 32 frames | 16 | 0 |
 No new per-frame canvas: the lane shade, the wake loop and the streak are each baked once. The added calls are the faded ends' slices
 and the streaks; the area drawn is the same column.
@@ -55,4 +57,5 @@ and the streaks; the area drawn is the same column.
 - A tiled strip that "rises" must be checked for its direction in a test: this one fell for its whole life.
 
 ## Time
-TIME_LINE
+Start 2:16 PM ET; causes to the lead 2:23 PM; code 2:38 PM; nook in 2:58 PM; wind art landed 3:19 PM, in by 3:28 PM (final code head
+a22375c48); final runs and sheets 3:40 PM. About 1 h 25 of the 1 h 15 budget (the wind art came at 3:19); inside the 1 h 45 stop.
