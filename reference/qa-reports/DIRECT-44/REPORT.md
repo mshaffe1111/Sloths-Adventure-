@@ -17,6 +17,32 @@ lines trace and the 2 page plays) and `npx tsx --test src/game/directLevel44.tes
 | the chime card stills, both settings, upright and sideways | 8 shots, EXIT 0; the card "When the chimes ring, a gust is coming. Hold tight!" shows once, no second card as the chimes ring (the shooter lays him at x4420, lessons off) | stills-chimecard/, sheet-chimecard.jpg |
 | the whole unit suite once | `# tests 5694 # pass 5679 # fail 14 # todo 1`: **14 reds, NOT the expected validate.test.ts 40-43 (those pass)**; every one green on the base 3d07379e7 (the same 12 files there: 119 ok + 4-3's todo). Split below | logs/unit-final.txt, logs/unit-reds-on-base.txt, logs/unit-reds-glide47.txt |
 
+### C, DONE (the lead's GO 12-17 1:07 PM; head af7ac4c27, data only)
+- **Petals**: a row under every line he shimmies along (never a broken line, a winch line or an Easy catch line), 56 px under it where his
+  paws pass (as lay.ts hangs a root's), one per 400 px, at least one: 19 rows on each setting (PETALS, `petalled`).
+- **The deck past the last swing**: no small deck starts within SMALL.ahead 720 of a hanging line on its far side (the self-swing test's
+  700 px reach + the engine's 20 px liana offset; `free` adds its 60 clear). For the deck to fit past it and clear of the lane over L13's
+  end hop, L13 is 1,000 px (was 800; LINE_MAX 1,300 kept). The deck moved from 18800 to 19020 (Normal; Easy 18780 -> 19000), and the
+  deck before it re-evened 13720 -> 13740 (Easy 13700 -> 13720). The back deck (fixed, 330 px past its swing) keeps its place: the
+  self-swing test passes its window.
+- directLevel44 test 10 pins both (each petalled line has a petal, every petal at line + 56, no gap over SPREAD_MAX, pickupCheck clean,
+  exactly one deck in reach past a swing: the back deck). Plants (in the unit worktree, put back): no petals -> `normal: no petal under the
+  line 860..1180`; the old deck rule -> `normal: decks in reach past a swing: 12110, 18800`.
+
+| check (af7ac4c27) | counts line | log |
+|---|---|---|
+| tsc | exit 0 | |
+| directLevel44.test.ts | `# pass 12 # fail 0` | logs/c-directLevel44.txt |
+| petals + easyMode + directLevel44 (before test 10) | `# pass 20 # fail 0` (petals 3934 green) | (run at the edit) |
+| vineSelfSwing + levels.test | `# pass 21 # fail 0` (self-swing Easy 5083 green; flags) | logs/c-swing-levels.txt |
+| castBots 4-4 seeds 1-40 both settings | kid N 171.7 / E 166.2; adult N 171.4 (min 153.9) / E 166; child N 185.1 / E 179.5; middle N 155 (min 145.7) / E 176.6; expert N 154 (min 143.9). **360/360, 0 rescues, fastest 143.9 s** (each median 1-2 s over 6e9e0baaa's: L13 200 px longer) | logs/castbots-c.txt, .jsonl |
+| lock vs the base | `lock: 99/102 stages unchanged`: the same three as the final round (4-4 the level; 4-3 platforms and 4-6 from the glide line); no other stage moved | logs/lock-c.txt |
+| stills, both settings, upright and sideways | 20 shots, exit 0 (Easy re-shot on port 5211: the first try met the last server's port): the works' petal, L3's three, L7's two, the swing to the moved deck, the moved deck | stills-c/, sheet-*.jpg |
+
+Polish check (stills-c sheets): the petals hang in their glow just under the line at his paws, in every view, never on a post or in a lane;
+the moved deck stands under L13 with a clear run of line between the swing and it. Named: the deck still (sideways, x19120) shows the
+chime card, because the shooter lays him straight into the last chimed lane on a fresh save (a still's artefact, not a play's).
+
 ### THE UNIT SUITE'S 14 REDS (12-17, run on 6e9e0baaa; each file re-run on the base, and again with the glide line put back to 4-7)
 **A. The glide line (skills.ts glide required from 4-2, the w4-mix ruling): 10 reds, pins that say "4-7 is the first stage that needs the
 leaf".** skills.test 4594 (`skillGuaranteedAt('glide', 36)` false), glideStages 3253, leafRow 3655 and 3657 (normal, easy), w4LongDrop
