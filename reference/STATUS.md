@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -318,3 +318,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   green, all 9 decks; the old lane-check text red only (main has the fix); its suite running (~2 h). DIRECT-46: lock 101/102 (only 4-6),
   drawcheck PASS, head b43261f3e. ENG-46A: 879bc6b6f lock/build/tsc green; its two touched logs land ~3:05-3:20. ENG-46C STARTED in
   ENG-HANG's session (brief eng-46c.txt): 4-6's look, items (1)-(6), base b43261f3e.
+- 2:18 PM: ENG-46B: its fix CHECKED by it on a30f3c8a1: castBots 4-6 360/360 to the shrine (kid N 36/40, 4 rescued at the twist basin's
+  lip ride), 4-2 before/after identical; it merged ENG-46A late (e1574633e) and redoes the final runs; now fixing the lip ride (wakeSteer);
+  (3) dropped only if no child rescue remains at a ride lip; DONE by 3:31. ENG-46A: RULED (a), 879bc6b6f accepted --base 4609d2d7a on both
+  logs together (85-file on 7b39b672b, its one red the 5-9 re-record's; 37-file on 879bc6b6f) + darkBots/seedlist re-run alone. REL-44: dry
+  replay on current heads clean but ONE new conflict, stageQuality.test.ts flower-row guard: RULED ENG-44D's code (first four generated
+  stages per world, guard 150), main's note kept as history; stageQuality alone on a scratch union as prep.
