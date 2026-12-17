@@ -1,0 +1,30 @@
+ENG-48G (engine, Opus 5.5 high, tag engine). Owner: a fresh engine session. Brief by the lead, 12-17 evening (times from date).
+Read reference/RULES.md, reference/cards/engine.md, this page, and reference/qa-reports/ENG-48C/REPORT.md on t-eng-48c. Nothing else.
+
+WHY: 4-8's ending is the far view of her spire across the gap (ENG-48C part (1), accepted 5da01ddcd: src/game/pieces/viewPiece.ts,
+layer 'far', parallax VIEW.par 0.3). DIRECT-48 laid it (REPORTED 6:04 PM; t-direct-48 a75a47bb2, stills under
+reference/qa-reports/DIRECT-48/stills-view/, the chosen ones are *-dx550-*): Beat.views [{ art 'w4-48#spire-far', x 19070, y 1140,
+scale 0.62 }], the top's lip at 18520. The lead LOOKED at the stills (6:07 PM). Three faults, all the engine's pieces, none the level's:
+1. UPRIGHT, standing on the top at the ending line (x 18200-18270), the nest and the eaglets are at the right edge, PARTLY CUT; the
+   spire itself is off screen. The story's last beat is not seen held upright. (Sideways it reads: the column across the gap, both
+   eaglets in the nest over the mist.) One x cannot serve both: at parallax 0.3 the view's screen place follows the camera's middle,
+   and the upright camera's middle is near him. Moving it left made it stand against the lip sideways; moving it right lost it upright.
+2. The mist band (pieces/gorgePiece.ts, 4-1's gorge mist, Beat.mist) starts with a STRAIGHT VERTICAL CUT at its x0 where it meets open
+   air (both shapes). Starting it under a painted lip (as 4-1 does) was tried and is worse on 4-8 (the lip lies on the top like a pale
+   slab, and the cut runs down the rock face): stills-view/19-spire-ledge-lip-normal-{up,side}.png.
+3. Sideways, the spire's foot shows as a flat cut just above the mist's top (the painting ends in a straight cut).
+THE LEAD'S RULINGS (design), by rule, never by stage id or x:
+- A far view the level lays is SEEN, whole, in both shapes, when he stands where its story is told. Choose the engine's way (a camera
+  look that frames the view while he stands near it, as the knots, mist and tree-fall looks do; or an anchor per shape; or another) and
+  say why. The engine still keeps him in view; no jump over 40 px a frame.
+- A mist band's end in open air is soft: it fades out over a width the eye reads as mist, never a straight edge. Where its end is under
+  a painted face or lip (4-1), nothing changes.
+- A far view's foot is never a hard cut: it fades into whatever is below it (the mist, or the haze).
+BASE: origin/t-eng-48c at 5da01ddcd (ENG-48C's accepted head; base f5787fc93). Branch t-eng-48g. Push there only. DIRECT-48 merges it.
+BAR: tests red on the base and green on your head, one per ruling (view whole on screen in both shapes from its stand; a band's open
+end has no column of full-opacity pixels beside clear ones; a view's foot fades); plants red. pieceHook, viewRow, the gorge and camera
+tests whole; 4-1's gorge stills before/after (unchanged where its band starts under its lip). Stills of 4-8's end on a SCRATCH merge with
+origin/t-direct-48 (never pushed), both shapes, at x 18200 and 18270, plus toy 4-66's lip. Frame cost of 4-8's end frame before/after.
+tsc; touched.ts f5787fc93 log (FIRST LINE '# touched <head> base f5787fc93'); lockall --layouts 16 record/check (102/102).
+Logs under reference/qa-reports/ENG-48G/, REPORT.md last.
+CLOCK: budget 1 h, hard stop 1 h 30 from your start. Times from date. At the stop: push what you have, say what is left, stop.
