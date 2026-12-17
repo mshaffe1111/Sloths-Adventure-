@@ -1,0 +1,65 @@
+# pagebot44-4-4-adult-normal-upright on 6ce526f55988bdb8e21d975181430003c6584889 (the freeze; vite dev in wt43; REL-44/tools/pagebot44.mjs = REL-42's pagebot42.mjs: every card tapped after its read time, the page's own matchMedia; a fresh save)
+Thu Dec 17 17:33:19 EST 2026
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"upright","wall":161,"end":"shrine","g":154.3,"x":20933,"exitX":20970,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:34 SCORE 2,700 BEST New! PETALS 24/25 HIT"}
+  SAID 4.1s x728: DotFlick up by the post to grab on.Skip tips
+  SAID 4.6s x885: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 5.2s x1042: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 2 x1318: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":97,"vw":390,"vh":844} Soldiers' ropes! Grab on. Tap once to let go.
+  SAID 6.8s x1459: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 9.8s x1827: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 11.9s x2209: DotFlick up as you swing forward to leap.
+  SAID CARD SHOWN 3 x2588: {"op":1,"vis":"visible","x":38,"y":188,"w":315,"h":52,"vw":390,"vh":844} Flick up as you swing forward to leap.
+  SAID 17.1s x3022: DotFlick up to hop up or over.
+  SAID CARD SHOWN 4 x3210: {"op":1,"vis":"visible","x":16,"y":150,"w":229,"h":52,"vw":390,"vh":844} Flick up to hop up or over.
+  SAID 29s x4448: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 29.5s x4516: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID CARD SHOWN 5 x4636: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} When the chimes ring, a gust is coming. Hold tight!
+  SAID 33.6s x5014: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 45.9s x6510: DotHear a horn? Hang still till the rope settles.
+  SAID 46.4s x6574: Dot+1Hear a horn? Hang still till the rope settles.
+  SAID CARD SHOWN 6 x6694: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Hear a horn? Hang still till the rope settles.
+  SAID 50.5s x7066: DotHear a horn? Hang still till the rope settles.
+  SAID 54s x7490: DotSomebody's on the other end of that.
+  SAID CARD SHOWN 7 x7761: {"op":1,"vis":"visible","x":16,"y":150,"w":304,"h":52,"vw":390,"vh":844} Somebody's on the other end of that.
+  SAID 60.2s x8328: DotA flag! Fall, and you start again here.
+  SAID CARD SHOWN 8 x8516: {"op":1,"vis":"visible","x":16,"y":150,"w":311,"h":52,"vw":390,"vh":844} A flag! Fall, and you start again here.
+  SAID 153.8s x20804: DotReach the shrine to finish the stage.
+EXIT 0
+Thu Dec 17 17:36:03 EST 2026
+# said (the lines on the card, as read off the page):
+   4.1s x728: DotFlick up by the post to grab on.Skip tips
+   4.6s x885: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+   5.2s x1042: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+   CARD SHOWN 2 x1318: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":97,"vw":390,"vh":844} Soldiers' ropes! Grab on. Tap once to let go.
+   6.8s x1459: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+   9.8s x1827: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+   11.9s x2209: DotFlick up as you swing forward to leap.
+   CARD SHOWN 3 x2588: {"op":1,"vis":"visible","x":38,"y":188,"w":315,"h":52,"vw":390,"vh":844} Flick up as you swing forward to leap.
+   17.1s x3022: DotFlick up to hop up or over.
+   CARD SHOWN 4 x3210: {"op":1,"vis":"visible","x":16,"y":150,"w":229,"h":52,"vw":390,"vh":844} Flick up to hop up or over.
+   29s x4448: DotWhen the chimes ring, a gust is coming. Hold tight!
+   29.5s x4516: Dot+1When the chimes ring, a gust is coming. Hold tight!
+   CARD SHOWN 5 x4636: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} When the chimes ring, a gust is coming. Hold tight!
+   33.6s x5014: DotWhen the chimes ring, a gust is coming. Hold tight!
+   45.9s x6510: DotHear a horn? Hang still till the rope settles.
+   46.4s x6574: Dot+1Hear a horn? Hang still till the rope settles.
+   CARD SHOWN 6 x6694: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Hear a horn? Hang still till the rope settles.
+   50.5s x7066: DotHear a horn? Hang still till the rope settles.
+   54s x7490: DotSomebody's on the other end of that.
+   CARD SHOWN 7 x7761: {"op":1,"vis":"visible","x":16,"y":150,"w":304,"h":52,"vw":390,"vh":844} Somebody's on the other end of that.
+   60.2s x8328: DotA flag! Fall, and you start again here.
+   CARD SHOWN 8 x8516: {"op":1,"vis":"visible","x":16,"y":150,"w":311,"h":52,"vw":390,"vh":844} A flag! Fall, and you start again here.
+   153.8s x20804: DotReach the shrine to finish the stage.
+# page errors 0 []
+# console errors 0 []
+# lives [] hits 0 respawns 0 rescueWhy None
+# LAID x760 "Soldiers' ropes! Grab on. Tap once to let go.": ON THE CARD: YES x5, first at 4.6 s x885 (125 px from its spot); frame none saved
+# LAID x4390 "When the chimes ring, a gust is coming. Hold tight!": ON THE CARD: YES x4, first at 29 s x4448 (58 px from its spot); frame none saved
+# LAID x6470 "Hear a horn? Hang still till the rope settles.": ON THE CARD: YES x4, first at 45.9 s x6510 (40 px from its spot); frame none saved
+# LAID x7430 "Somebody's on the other end of that.": ON THE CARD: YES x2, first at 54 s x7490 (60 px from its spot); frame none saved
+# chime rings recorded: 39 hook error: None
+# CHIME x4840 for the lane x4740-5680 (dir 1): heard and in view before the lane: YES, first at t 30.2 s, he at x4592, view x4465-4905 (3 rings so; 3 rings with it in view in all)
+# CHIME x9650 for the lane x9240-9750 (dir 1): heard and in view before the lane: NO (0 rings so; 3 rings with it in view in all)
+# CHIME x12770 for the lane x13150-13660 (dir 1): heard and in view before the lane: YES, first at t 87.6 s, he at x12427, view x12220-12792 (3 rings so; 3 rings with it in view in all)
+# CHIME x19440 for the lane x19340-19680 (dir 1): heard and in view before the lane: YES, first at t 143.63 s, he at x19175, view x19048-19488 (3 rings so; 6 rings with it in view in all)
+# other chime lines on the card (the kit / zone): 0 []
