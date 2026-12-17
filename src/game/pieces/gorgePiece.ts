@@ -23,7 +23,7 @@ export interface GorgeRow {
 }
 
 /** a mist band's soft end in open air: it fades out over `w` world px (an end within `cover` px of a face or lip is under it) */
-export const MIST_END = { w: 200, cover: 8 } as const;
+export const MIST_END = { w: 200, cover: 8, seam: 1 } as const;
 
 /** is the band's end at x open air? Not when a painted face or lip is over it (within MIST_END.cover px), nor at the world's side */
 export function mistEndOpen(row: GorgeRow, x: number, worldW: number): boolean {
@@ -157,7 +157,8 @@ class GorgePiece implements StagePiece {
       this.row.mists.forEach((m, k) => {
         if (m.x1 < vx0 || m.x0 > vx1 || m.top > vy1) return;
         const [sl, sr] = this.soft[k], F = Math.min(MIST_END.w, (m.x1 - m.x0) / 2);
-        this.band(ctx, m, sl ? m.x0 + F : m.x0, sr ? m.x1 - F : m.x1, vx0, vx1, vy0, vy1, pic, foot);
+        // (the plain band starts MIST_END.seam px under a soft end's piece: two edges meeting at a fraction of a screen px left a hairline)
+        this.band(ctx, m, sl ? m.x0 + F - MIST_END.seam : m.x0, sr ? m.x1 - F + MIST_END.seam : m.x1, vx0, vx1, vy0, vy1, pic, foot);
         // (a soft end: its own piece of the band and of the white under it, faded out toward the open air, made once (mistEnd))
         for (const [open, xa] of [[sl, m.x0], [sr, m.x1 - F]] as const) {
           if (!open || xa > vx1 || xa + F < vx0) continue;

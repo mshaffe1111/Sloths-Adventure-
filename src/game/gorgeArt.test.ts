@@ -134,7 +134,7 @@ test("a mist band's end in open air is soft: its band and its white fade in from
   // (nothing whole left of x0 + F: the plain band and its white start there)
   const isMade = (d: { src: unknown }) => !!d.src && typeof (d.src as { getContext?: unknown }).getContext === 'function';
   const plain = draws.filter((d) => !isMade(d));
-  assert.ok(plain.length && plain.every((d) => d.x0 >= x0 + F - 1e-9), `the plain band and its white start where the fade ends (${plain.map((d) => d.x0)})`);
+  assert.ok(plain.length && plain.every((d) => d.x0 >= x0 + F - MIST_END.seam - 1e-9) && MIST_END.seam <= 2, `the plain band and its white start where the fade ends, under its last px (${plain.map((d) => d.x0)})`);
   const soft = draws.filter(isMade);
   assert.equal(soft.length, 2, 'its end: two draws of the faded pieces');
   for (const d of soft) assert.deepEqual([d.x0, d.x1], [x0, x0 + F], 'each over its end, x0 to x0 + MIST_END.w');
