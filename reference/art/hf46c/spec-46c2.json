@@ -1,0 +1,29 @@
+{
+ "items": [
+  {
+   "name": "wind2-tile",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, an upward rush of wind drawn as loose curling swoosh strokes of pale teal and white air, the strokes spiral and curl upward like rising gusts, wide soft gaps of pure black between every stroke, no solid core and nothing solid in the middle, a few small green leaves and tiny seeds carried upward between the strokes, filling the picture from the bottom edge to the top edge with no beginning and no end, isolated on a flat plain solid pure black background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, pillar, column, glass, tube, cylinder, pipe, pole, rod, pedestal, base, plinth, stone, architecture, statue, solid core, waterfall, falling water, water, rain, splash, foam, straight vertical lines, streaks running down, tornado, funnel, rocks, cliff, ground, sky, clouds, trees, branches, animal, bird, people, face, dark outline, coloured background, blue background, grey background, gradient background",
+   "w": 928,
+   "h": 1664,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "name": "wind2-crown",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, loose curling swoosh strokes of pale teal and white air rushing up from the middle of the bottom edge of the picture, then spilling out at the top and curling over to the left and to the right in two soft round swirls, wide soft gaps of pure black between the strokes, no solid core, a few small green leaves tossed out of the swirls, fading to nothing toward the top and toward the sides, isolated on a flat plain solid pure black background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, pillar, column, glass, tube, cylinder, pipe, pole, rod, pedestal, base, plinth, stone, architecture, statue, solid core, waterfall, falling water, water, rain, splash, foam, straight vertical lines, streaks running down, tornado, funnel, rocks, cliff, ground, sky, clouds, trees, branches, animal, bird, people, face, dark outline, coloured background, blue background, grey background, gradient background",
+   "w": 1328,
+   "h": 992,
+   "seeds": [
+    11,
+    23,
+    37
+   ]
+  }
+ ]
+}
