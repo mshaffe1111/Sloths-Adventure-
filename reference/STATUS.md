@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -106,6 +106,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - ENG-48E session_01FhBbYNks2Sgy7yGVg9TxzT (engine, high; created 4:59 PM): eng-48c.txt parts (2)-(5) (w4Runtime hears the kit's
   lines on any stage; retire w4Nests whole; notchPiece's live face; the veil tip words). Brief eng-48e.txt (beae54c22). Base f5787fc93,
   branch t-eng-48e (parts 2-3 also on a scratch merge with t-direct-48). Budget 1 h, hard stop 1 h 30 from its start.
+  Started 5:00:18 PM on f5787fc93 (hard stop 6:30). QUEUED NEXT on it: ENG-48F (the horn's send-back; budget 1 h 15, hard stop 1 h 45).
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
@@ -128,6 +129,12 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   adult 132. RULED 5:00 PM: at most 6 veils (nine is the same walk again); the missing seconds from 4-3's patience pieces as a reprise
   (III, where the taught gate was met open, and one more floor); bar unchanged (none under 2:00 s1-40, kid median 2:15+); s1-40 on
   f35fbfd8e finishes as the 9-veil reference.
+  REPORTED 5:02: s1-40 on f35fbfd8e (9 veils) 360/360, 0 rescues, NONE under 2:00 (min 132.1), kid median 146.1/139.1, 312 rock
+  hits. REPORTED 5:05 (STOPPED as asked): hide-OFF plant: kid 96 s, 5 hits, 0 lives (with hide 146): the horn stretch is walked
+  through (one rock where he heads, shadow first; a hit costs a heart); walls today: lookouts (fruit), guards, gates. Walks set 440.
+  RULED 5:08 PM: (a) ENGINE: ENG-48F (brief eng-48f.txt 54ce4eecc), caught in the open when the horn blows sends him back behind the
+  last veil (no life lost), every horn stretch (4-4 later, re-measured then); no (b). Meanwhile <=6 veils + patience piece(s), castBots,
+  every bar item not tied to the horn's penalty; after ENG-48F: castBots s1-40 + the hide-OFF plant again (must be slower or fail).
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -348,3 +355,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   NEW CARRIED (engine/tools): the bots' hide dash (170 px/s + 0.4 s) vs hornFaults (680 px at 200 px/s) disagree on how long a horn walk may be.
 - 5:03 PM: LANE LOOK (trigger): every working lane opened this half hour (REL-44, ENG-46F, DIRECT-48, ENG-48C, ENG-QUEUE2/3, ENG-R6 by
   its messages); ENG-46F's camera change reaches every rising-air stage -> bar extended. Next look 5:35 PM.
+- 5:08 PM: 4-8's horn stretch is walked through (hide-OFF kid 96 s) -> ENG-48F (engine): caught in the open sends him back behind the last
+  veil; queued on ENG-48E's session. ENG-QUEUE3 checkpoint 5:04: both fixes red/green (queueThree.test 4/4), plays running.
