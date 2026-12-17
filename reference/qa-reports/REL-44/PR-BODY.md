@@ -16,6 +16,9 @@ green), found the four reds fixed below.
   hazard lesson comes in over any card up but a must, a warning, another hazard's or the level's own teach card).
 - **A story card cut short comes back once, in full** (ENG-MUST (3), `dotGuide.ts:560`).
 - **4-2's chime teach is one card** (`direct/level42.ts:356`, `thing: 'chimes'`: the kit's chime tip is then not said after it on Tips).
+- **CI: the gates job's time cap is 45 minutes, not 30** (`.github/workflows/gates.yml`, the lead's ruling): freeze 2's candidate run
+  was cut at 30.2 min (actions/checkout with the whole history took 13.2 min against 2.2; clipcheck 847 s against 611). The job's
+  checks are unchanged; main's deploy runs the same job.
 - **What's New, 0.10.14, "Slow down, then hold on"** (approved by the lead 3:58 PM): "New stage: Not in a Hurry. When I wait, ferns
   unroll, buds lift me and the mist settles." / "New stage: Both Hands. No ground at all, just the soldiers' ropes in a storm. I hang
   on." / "When something new can hurt me, Dot warns me before I get there." / "If Dot has to stop a story, she tells me the whole thing
