@@ -39,7 +39,9 @@ import type { Rolling } from '../../src/game/pieces/rollingPiece.ts';
 import { MODES, along, reached } from '../../src/game/stageModes.ts';
 import type { StageMode } from '../../src/game/stageKit.types.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
-import { GuideQueue, type GuideLine, type MoveId, type TopicId } from '../../src/game/dotGuide.ts';
+import { GuideQueue, moveOf, type GuideLine, type MoveId, type TopicId } from '../../src/game/dotGuide.ts';
+import { generateStage } from '../../src/game/stageGenerator.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { DotSay } from '../../src/game/dotSay.ts';
 import { dotHelp, movesDone, seenSkills } from '../../src/game/dotGuideHelp.ts';
 import { engineGuideLine } from '../../src/game/dotLines.ts';
@@ -75,7 +77,7 @@ import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitP
 import { FOOT_HALF } from '../../src/game/gait.ts';
 import { aheadOf, along as gaitAlong, frontDown, headOf, noseRoom, stretchLen } from '../../src/game/gait.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
-import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
+import type { Enemy, LevelConfig, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
 import { headRect, MOVES } from '../../src/game/fight.ts';
 import { runnerLip, RUNNER } from '../../src/game/runnerLiana.ts';
 import { scares } from '../../src/game/dropTrap.ts';
@@ -115,7 +117,7 @@ import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../
 import { HAND_REACH, ropeSpeed } from '../../src/game/rope.ts';
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
-import { bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
+import { DIVE, bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
  *  (rootPlan; at the root's 85 px/s a thumb off stops him on the frame) */
@@ -1994,8 +1996,40 @@ export interface RunOptions {
    *  Off by default: the tier bots are calibrated to the testers without it (tierBots.test) */
   dotSetting?: boolean;
   /** moves an earlier stage of the world taught him, known from the start (a player plays a world in order: 1-8's still fork asks the
-   *  hide 1-7 taught, and Dot need not say it again). The learned words' own ids ('hide', 'still', 'double', ...) */
+   *  hide 1-7 taught, and Dot need not say it again). The learned words' own ids ('hide', 'still', 'double', ...). Unset, he
+   *  knows the moves the world's earlier stages taught (taughtBefore); set, exactly these */
   knows?: readonly string[];
+}
+
+/**
+ * THE SAVE HE BRINGS (ENG-46A fault job, 12-17): a player plays a world in order, so a move an earlier stage of this stage's world taught
+ * is in his hands from the start, as the double is for a bot that knowsDouble. Read from those stages' own lines (their hints, every one he
+ * passed) by the game's own move words (dotGuide.ts moveOf: the `move` the queue gives a line, which takeIn adds), never from an id: 4-2's
+ * leaf line teaches the leaf, and a later stage of its world that never says "leaf" (4-6) still rides on it. Only moves: a stage's own
+ * situational words (hide, still, freeze, low, trap) stay its own, said where they are needed. The stage that teaches a move still learns
+ * it from its own line (nothing before it in its world names it). Cached per stage and setting.
+ */
+const TAUGHT = new Map<string, readonly string[]>();
+export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly string[] {
+  const key = `${id}|${setting}`;
+  const hit = TAUGHT.get(key);
+  if (hit) return hit;
+  let me: LevelConfig | undefined;
+  try { me = levelConfig(id); } catch { me = undefined; }
+  const out = new Set<string>();
+  if (me && !me.secret) {
+    for (const c of generateAllLevels()) {
+      if (c.worldIndex !== me.worldIndex || c.secret || c.miniIndex >= me.miniIndex) continue;
+      const st = generateStage({ ...c, unlocked: true }, setting) as { proto?: { hints?: readonly { text: string }[] } };
+      for (const h of st.proto?.hints ?? []) {
+        const m = moveOf(h.text)?.move;
+        if (m) out.add(m);
+      }
+    }
+  }
+  const list = [...out].sort();
+  TAUGHT.set(key, list);
+  return list;
 }
 
 /** a fresh phone: no lessons, tips or settings from the last run (a first-timer's own lessons carry over within one pass) */
@@ -2236,6 +2270,10 @@ export class FirstTimerRun {
   railHeldLongest = 0;
   /** this frame he waits out a sleeping head (its pass): the no-progress clock holds, as for a watcher's pass (ENG-WATCH) */
   private railWaiting = false;
+  /** he stands waiting at a ride for her next blow (diveStep): the stuck clock HOLDS, as for a rail head or a hide, for at most one of
+   *  her cycles from when he began (diveWait); a ride no blow of hers lets him take in that long is a stall again (ENG-46A fault job D) */
+  private diveWaiting = false;
+  private diveWait: { row: number; since: number } | null = null;
   /** the pebble past a sleeping head (railPlan): fetching one, carrying it to the throw, or thrown (when, and the head it was for) */
   private pebble: { phase: 'fetch' | 'carry' | 'thrown'; t: number; head: unknown } | null = null;
   /** when he last threw past a head (one try each RAIL_PEBBLE_AGAIN s) */
@@ -2428,7 +2466,7 @@ export class FirstTimerRun {
     this.start = { x: this.sim.p.x };
     this.mode = MODES[this.sim.stage.config.travel ?? 'right'];
     this.sim.safe = false;
-    for (const k of opts.knows ?? []) this.learned.add(k);
+    for (const k of opts.knows ?? taughtBefore(id, who.setting)) this.learned.add(k);
     const e = (this.e = this.sim.e as Eng);
     // the engine's own lessons, stuck help and camera (the harness turns them off)
     for (const m of ['lessonTick', 'watchForStuck', 'updateCamera']) delete e[m];
@@ -7948,6 +7986,7 @@ export class FirstTimerRun {
     this.rollHeld = false;
     this.steady = false;
     this.railWaiting = false;
+    this.diveWaiting = false;
     this.rootHeld = false;
     const intended = this.intend();
     if (TRACE_FRAMES) this.meantPad = intended;
@@ -8120,6 +8159,7 @@ export class FirstTimerRun {
     // (her wake: a column whose top is far over him, standing just past his floor's end, or he is down at its foot; two dives may share
     //  one column: he goes on whichever blows long enough, and waits while none does)
     let wait: Pad | null = null;
+    let waitRow = -1;
     for (let i = 0; i < ds.rows.length; i++) {
       const w = ds.rows[i].wake;
       // (a great dive not yet armed comes only when he walks on to its mark: he never waits for it)
@@ -8139,8 +8179,16 @@ export class FirstTimerRun {
       const mid = (w.x0 + w.x1) / 2, into = mid > p.x ? 1 : -1;
       if (left >= need + (end > DIVE_SKILL.edge ? (end - DIVE_SKILL.edge) / 200 : 0)) return end > DIVE_SKILL.edge ? side(dir || 1) : { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
       // (at its foot, out of her lane, he stands under it: a step toward its middle, never into her line)
+      if (!wait) waitRow = i;
       wait ??= atFoot && Math.abs(mid - p.x) > (w.x1 - w.x0) / 2 - 20 && !this.herLineAt(ds, p.x + into * 30, p.y) ? side(into) : {};
     }
+    // (waiting at a ride for her next blow is a wait, not a stall: the stuck clock holds for one of her cycles from when he began.
+    //  Without it the tier bots were put forward at 4-6's ride lips, 'nothing in the way the bot can see', 6 of 360 runs, ENG-46A job D)
+    if (wait && waitRow >= 0) {
+      const d = ds.rows[waitRow];
+      if (!this.diveWait || this.diveWait.row !== waitRow) this.diveWait = { row: waitRow, since: this.t };
+      this.diveWaiting = this.t - this.diveWait.since <= (d.period > 0 ? d.period : d.tell + d.dive + d.wake.time + DIVE.again) + d.tell + d.dive;
+    } else this.diveWait = null;
     return wait;
   }
 
@@ -8152,7 +8200,13 @@ export class FirstTimerRun {
   private wakeSteer(out: Pad): void {
     const ds = this.diveSight(), p = this.sim.p;
     if (!ds || p.grounded || p.climbing) return;
-    const i = ds.rows.findIndex((_d, k) => ds.phase(k).phase === 'wake' && ds.lifts(p.x, p.y - 32));
+    // (the wake that holds him: the row whose own column, at his height, he is in. Not the first row blowing anywhere: on a stage with
+    //  many dives (4-6 has nine) another wake far off blows while he rides, and he steered for its middle, out of his own. ENG-46A, 12-17)
+    const holds = (k: number) => {
+      const w = ds.rows[k].wake, y = p.y - 32;
+      return ds.phase(k).phase === 'wake' && y >= w.top && y <= w.bottom && Math.abs(ds.wakeMiddle(k, y) - p.x) <= (w.x1 - w.x0) / 2;
+    };
+    const i = ds.rows.findIndex((_d, k) => holds(k));
     if (i < 0) {
       // (SEEK: in the air with the leaf by a wake that blows, the way on up, he steers into the column where it stands at his height: a
       //  gust leans it off his lip, so jumped straight in he came down short of it and his route turned him back: 4-93 touch, ENG-46A)
@@ -8659,7 +8713,7 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.diveWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
       // (working a want, wantPlan: hanging for the bat, waiting out the cub's drop, sitting beside it; or the want's carry and lead,
       //  helpWorking: the clock holds, as for hiding)
       // (a STORY PANEL holds play, ENG-41A P6, stagePanel.ts: the stage itself stands still while its lines show and his thumbs do nothing;

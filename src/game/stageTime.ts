@@ -26,6 +26,7 @@ import { validateStage, type CheckGraph } from './levelCheck.ts';
 import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
+import { diveSeconds } from './diveTime.ts';
 import { stretchLen } from './gait.ts';
 
 export interface ModelParams {
@@ -173,7 +174,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) {
     if (!played) return modelAscent(stage, P);
     const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
-    return { total: played.seconds + fight, walk: played.seconds, special: 0, zone: 0, fight, collect: 0, forks: [] };
+    const dives = playedDiveSeconds(stage, P);
+    return { total: played.seconds + dives + fight, walk: played.seconds, special: dives, zone: 0, fight, collect: 0, forks: [] };
   }
   const v = walkSpeed(P);
   const forks = stage.lanes ?? [];
@@ -233,6 +235,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
 
   // (a bead room's ledges and cradles: TIME.beadPiece each, the typical player's, scaled by speed as climbs are)
   special += beadRoomSeconds(stage, P);
+  // (her dives: each ride's rise and a great dive's forced wait, diveTime.ts; read alike in every branch, as Dot's knots are)
+  special += playedDiveSeconds(stage, P);
 
   let collect = 0;
   for (const c of stage.collectibles) {
@@ -380,3 +384,10 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
   px += Math.abs(stage.exitTotemX - x);
   return { seconds: A.hop * k + dist.get(end!)!, px };
 }
+
+/**
+ * His time at her dives (dive.ts: World 4's rides), in the setting the stage was built for (its rows carry Easy's longer clock): every
+ * ride's rise and a great dive's forced wait, diveTime.ts diveSeconds. The one place every time model takes it from (modelStage's played
+ * and run branches, climbTime.ts modelPlayed), as playedKnotSeconds is for Dot's knots (ENG-45B). ENG-46A fault job C, 12-17
+ */
+export const playedDiveSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number => diveSeconds(stage.dives ?? [], walkSpeed(P));
