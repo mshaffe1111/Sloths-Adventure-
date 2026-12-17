@@ -1,0 +1,55 @@
+# 4-6-adult-normal-sideways-lon-trial-1ab2bc314 on 1ab2bc314 clean Thu Dec 17 17:38:15 EST 2026
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"sideways","wall":163,"end":"shrine","g":148.2,"x":20065,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Normal NEW MEDALS Flawless! TIME 2:28 SCORE 3,800 BEST New! PETALS 24/24 FOES 0 HITS TAKEN 0 Meeca's trail: Old Orders The n"}
+  SAID 0.5s x200: WAITING []
+  SAID 2.6s x512: WAITING ["Run through petals to pick them up."]
+  SAID 3.1s x651: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 4.1s x936: WAITING []
+  SAID 7.2s x1764: WAITING ["Run through petals to pick them up."]
+  SAID 7.2s x1764: DotWhen she dives, jump into her wind and hold on!Skip tips
+  SAID 14.4s x1764: WAITING []
+  SAID 15.5s x1984: WAITING ["Slide your thumb down to climb down."]
+  SAID 15.5s x1984: DotSlide your thumb down to climb down.
+  SAID 16s x2122: WAITING []
+  SAID 21.1s x3192: WAITING ["See the line in the mist? Get out of it!","Slide your thumb down to climb down."]
+  SAID 21.1s x3192: DotSee the line in the mist? Get out of it!
+  SAID 21.6s x3329: WAITING ["Slide your thumb down to climb down."]
+  SAID 21.6s x3329: Dot+1See the line in the mist? Get out of it!
+  SAID 26.8s x4766: WAITING ["A flag! Fall, and you start again here.","Slide your thumb down to climb down.","A flag! Fall, and you start again here."]
+  SAID 26.8s x4766: Dot+2See the line in the mist? Get out of it!
+  SAID 28.3s x4857: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 28.3s x4857: DotSlide your thumb down to climb down.
+  SAID 28.8s x4857: Dot+1Slide your thumb down to climb down.
+  SAID 34.4s x5295: WAITING ["A flag! Fall, and you start again here."]
+  SAID 34.4s x5295: DotA flag! Fall, and you start again here.
+  SAID 35.4s x5571: WAITING []
+  SAID 75.9s x10289: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 80s x11400: WAITING ["Gusts blow on a beat. Watch the leaves."]
+  SAID 80s x11400: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 84.6s x11518: WAITING ["Chimes! Wind's coming.","Gusts blow on a beat. Watch the leaves."]
+  SAID 84.6s x11518: DotChimes! Wind's coming.
+  SAID 85.1s x11518: Dot+1Chimes! Wind's coming.
+  SAID 86.1s x11646: WAITING ["Gusts blow on a beat. Watch the leaves."]
+  SAID 89.2s x12030: DotChimes! Wind's coming.
+  SAID 89.7s x12168: WAITING []
+  SAID 89.7s x12168: DotGusts blow on a beat. Watch the leaves.
+  SAID 112.8s x16370: DotLet go early to drop out of her next dive.
+  SAID 125.1s x16793: WAITING ["Flick up into the trunk to grab it."]
+  SAID 125.6s x16793: WAITING []
+  SAID 125.6s x16793: DotFlick up into the trunk to grab it.
+  SAID 144.1s x19006: DotShe's gone. Okay. I can breathe again.
+  SAID 147.2s x19853: WAITING ["Reach the shrine to finish the stage.","Reach the shrine to finish the stage."]
+  SAID 147.2s x19853: Dot+1She's gone. Okay. I can breathe again.
+  SAID 148.2s x20065: WAITING ["Reach the shrine to finish the stage."]
+  SAID 148.2s x20065: DotShe's gone. Okay. I can breathe again.
+EXIT 0
+# LAID x0 "Up toward the eagle nests, above the mist! Slide up a trunk ": SHOWN: NO
+# LAID x0 "A rope! Stand by its post and jump straight up to grab it, t": SHOWN: NO
+# LAID x0 "Thick mist! Stand still here and it settles to show the ledg": SHOWN: NO
+# LAID x0 "Further up this time. Stand still, look hard, and remember": SHOWN: NO
+# LAID x0 "Sleeping eaglets! Go while they sleep. When one peeks up, st": SHOWN: NO
+# LAID x0 "Eaglets by the mist! Stand still and it settles: they do not": SHOWN: NO
+# LAID x0 "All the way across the tree, rope after rope!": SHOWN: NO
+# LAID x0 "A ledge to stop on, halfway up! Stand still on it too, and t": SHOWN: NO
+# LAID x0 "Snakes on the ledges! Punch them or hop over them": SHOWN: NO
+# LAID x0 "Rocks are coming loose! Wait for the shadow, then go once it": SHOWN: NO
+# WAITING at the end: ["Reach the shrine to finish the stage."]

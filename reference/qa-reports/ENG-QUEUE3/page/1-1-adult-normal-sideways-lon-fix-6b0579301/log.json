@@ -1,0 +1,2748 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 140,
+   "y": 1608,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 140,
+   "y": 1608,
+   "g": 1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 140,
+   "y": 1608,
+   "g": 1.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "Slide your thumb to run. Keep it down."
+   ],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 237,
+   "y": 1517,
+   "g": 2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 12,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 282,
+   "y": 1608,
+   "g": 2.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 27,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 144,
+   "y": 1511,
+   "g": 3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 42,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 71,
+   "y": 1608,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 58,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 209,
+   "y": 1511,
+   "g": 4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 73,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 306,
+   "y": 1608,
+   "g": 4.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 88,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 172,
+   "y": 1513,
+   "g": 5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 103,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 34,
+   "y": 1436,
+   "g": 5.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 118,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 29,
+   "y": 1608,
+   "g": 6.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 134,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 166,
+   "y": 1557,
+   "g": 6.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 149,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 305,
+   "y": 1604,
+   "g": 7.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 164,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 238,
+   "y": 1572,
+   "g": 7.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 179,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 100,
+   "y": 1423,
+   "g": 8.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 194,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 20,
+   "y": 1608,
+   "g": 8.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 210,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 148,
+   "y": 1608,
+   "g": 9.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 225,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 285,
+   "y": 1525,
+   "g": 9.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 240,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 303,
+   "y": 1608,
+   "g": 10.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 256,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 165,
+   "y": 1463,
+   "g": 10.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 271,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 27,
+   "y": 1531,
+   "g": 11.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 286,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 84,
+   "y": 1608,
+   "g": 11.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 301,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 230,
+   "y": 1511,
+   "g": 12.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 317,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 326,
+   "y": 1608,
+   "g": 12.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 332,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 196,
+   "y": 1513,
+   "g": 13.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 347,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 40,
+   "y": 1459,
+   "g": 13.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 364,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 47,
+   "y": 1608,
+   "g": 14.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 379,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 185,
+   "y": 1544,
+   "g": 14.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 394,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 323,
+   "y": 1608,
+   "g": 15.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 409,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 230,
+   "y": 1544,
+   "g": 15.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 425,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 91,
+   "y": 1429,
+   "g": 16.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 440,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 23,
+   "y": 1608,
+   "g": 16.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 455,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "",
+   "ev": []
+  },
+  {
+   "x": 25793,
+   "y": 500,
+   "g": 17.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 470,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 25793,
+   "y": 611,
+   "g": 17.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 486,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 25793,
+   "y": 469,
+   "g": 18.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 501,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 25821,
+   "y": 528,
+   "g": 18.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 516,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 25959,
+   "y": 539,
+   "g": 19.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 531,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 26025,
+   "y": 651,
+   "g": 19.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 546,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [
+    "Flick up onto the mushroom to bounce."
+   ],
+   "cur": "Flick up onto the mushroom to bounce. | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 26170,
+   "y": 554,
+   "g": 20.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 562,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [
+    "Flick up onto the mushroom to bounce."
+   ],
+   "cur": "Flick up onto the mushroom to bounce. | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 26308,
+   "y": 784,
+   "g": 20.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 577,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [
+    "Flick up onto the mushroom to bounce."
+   ],
+   "cur": "Flick up onto the mushroom to bounce. | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 26446,
+   "y": 784,
+   "g": 21.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 592,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [
+    "Flick up onto the mushroom to bounce."
+   ],
+   "cur": "Flick up onto the mushroom to bounce. | This way, Pokey! Try over here.",
+   "ev": []
+  },
+  {
+   "x": 26584,
+   "y": 687,
+   "g": 21.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 607,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [
+    "Flick up onto the mushroom to bounce."
+   ],
+   "cur": "Flick up onto the mushroom to bounce. | ",
+   "ev": []
+  },
+  {
+   "x": 26692,
+   "y": 803,
+   "g": 22.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 623,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "Flick up onto the mushroom to bounce. | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 26746,
+   "y": 803,
+   "g": 22.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 638,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "Flick up onto the mushroom to bounce. | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 26885,
+   "y": 720,
+   "g": 23.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 653,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "Flick up onto the mushroom to bounce. | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27020,
+   "y": 855,
+   "g": 23.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 668,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "Flick up onto the mushroom to bounce. | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27031,
+   "y": 780,
+   "g": 24.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 683,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "Flick up onto the mushroom to bounce. | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27139,
+   "y": 802,
+   "g": 24.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 699,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "Flick up onto the mushroom to bounce. | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27208,
+   "y": 705,
+   "g": 25.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 714,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [],
+   "cur": "Flick up onto the mushroom to bounce. | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27346,
+   "y": 855,
+   "g": 25.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 729,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "DotFlick up onto the mushroom to bounce.",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27352,
+   "y": 780,
+   "g": 26.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 744,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27431,
+   "y": 775,
+   "g": 26.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 760,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27503,
+   "y": 775,
+   "g": 27.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 775,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27642,
+   "y": 715,
+   "g": 27.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 790,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27713,
+   "y": 801,
+   "g": 28.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 807,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27851,
+   "y": 765,
+   "g": 29,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 822,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 27989,
+   "y": 775,
+   "g": 29.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 837,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28126,
+   "y": 972,
+   "g": 30,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 853,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28072,
+   "y": 936,
+   "g": 30.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 868,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28037,
+   "y": 804,
+   "g": 31,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 883,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28170,
+   "y": 851,
+   "g": 31.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 898,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28302,
+   "y": 904,
+   "g": 32.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 914,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28440,
+   "y": 904,
+   "g": 32.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 929,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here.",
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28578,
+   "y": 904,
+   "g": 33.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 944,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here.",
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28716,
+   "y": 828,
+   "g": 33.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 959,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here.",
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 28854,
+   "y": 828,
+   "g": 34.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 974,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here.",
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | Flick up onto the mushroom to bounce.",
+   "ev": []
+  },
+  {
+   "x": 29002,
+   "y": 828,
+   "g": 34.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 990,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 29140,
+   "y": 733,
+   "g": 35.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1005,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 29278,
+   "y": 751,
+   "g": 35.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1020,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 29416,
+   "y": 751,
+   "g": 36.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1035,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 29554,
+   "y": 751,
+   "g": 36.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1050,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 29702,
+   "y": 691,
+   "g": 37.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1066,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 29798,
+   "y": 754,
+   "g": 37.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1081,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 29937,
+   "y": 754,
+   "g": 38.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1096,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 30075,
+   "y": 754,
+   "g": 38.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1111,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 30213,
+   "y": 663,
+   "g": 39.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1126,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 30322,
+   "y": 751,
+   "g": 39.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1142,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 30460,
+   "y": 751,
+   "g": 40.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1157,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | A flag! Fall, and you start again here.",
+   "ev": []
+  },
+  {
+   "x": 30599,
+   "y": 732,
+   "g": 40.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1172,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 30737,
+   "y": 707,
+   "g": 41.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1187,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 30846,
+   "y": 801,
+   "g": 41.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1203,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [
+    "A flag! Fall, and you start again here."
+   ],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 30984,
+   "y": 801,
+   "g": 42.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1218,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 31122,
+   "y": 801,
+   "g": 42.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1233,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 31261,
+   "y": 801,
+   "g": 43.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1248,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 31417,
+   "y": 801,
+   "g": 43.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1265,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 31555,
+   "y": 801,
+   "g": 44.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1280,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 31703,
+   "y": 801,
+   "g": 44.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1296,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 31841,
+   "y": 801,
+   "g": 45.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1311,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | ",
+   "ev": []
+  },
+  {
+   "x": 31942,
+   "y": 801,
+   "g": 45.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1322,
+   "done": "shrine",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 84,
+     "y": 1608,
+     "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    140,
+    140
+   ],
+   "bub": "",
+   "exitX": 31973,
+   "wait": [],
+   "cur": " | ",
+   "ev": []
+  }
+ ],
+ "said": [
+  "0.5s x140: WAITING []",
+  "1.5s x140: WAITING [\"Slide your thumb to run. Keep it down.\"]",
+  "2s x237: WAITING []",
+  "19.8s x26025: WAITING [\"Flick up onto the mushroom to bounce.\"]",
+  "19.8s x26025: DotFlick up onto the mushroom to bounce.",
+  "22.4s x26692: WAITING []",
+  "32.6s x28440: WAITING [\"A flag! Fall, and you start again here.\",\"A flag! Fall, and you start again here.\"]",
+  "34.6s x29002: WAITING [\"A flag! Fall, and you start again here.\"]",
+  "35.1s x29140: WAITING []",
+  "40.2s x30460: WAITING [\"A flag! Fall, and you start again here.\"]",
+  "42.2s x30984: WAITING []"
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "lives": [],
+  "hits": [],
+  "rescueWhy": [
+   {
+    "t": 17,
+    "x": 84,
+    "y": 1608,
+    "stuck": "{\"x\":283,\"y\":1310,\"t\":17,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}",
+    "lives": 0
+   }
+  ],
+  "respawns": 0,
+  "beads": {
+   "fetch": 0,
+   "refetch": 0,
+   "set": 0,
+   "toss": 0,
+   "throw": 0,
+   "cradle": 0
+  },
+  "t0": 1.6000000000000016,
+  "text": "WORLD 1 · EMERALD CANOPY\nSKIP\nWORLD 1\nEmerald Canopy\nTAP TO CONTINUE"
+ }
+}
