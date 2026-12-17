@@ -10933,10 +10933,11 @@ export class GameEngine {
         p.vx = dir * 240;
         this.camera.trauma = Math.min(1, this.camera.trauma + 0.3);
       },
-      tip: (key, text, seconds, who) => {
+      tip: (key, text, seconds, who, o) => {
         if (tipHeard(id, key)) return;
         markTipHeard(id, key);
-        this.guide(text, seconds, who && who !== 'Dot' ? { who } : undefined);
+        const g = { ...(who && who !== 'Dot' ? { who } : {}), ...(o?.teach ? { teach: true as const } : {}) };
+        this.guide(text, seconds, Object.keys(g).length ? g : undefined);
       },
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
       screech: () => {

@@ -98,10 +98,12 @@ export const KNOT_TEACH_NET = "Hang still under the knot. I'll untie it.";
 
 /**
  * Dot's teach for one knot, held here only (w4Play.ts says it once per stage under its id): a net knot has its own words and its own id,
- * so a player who has heard the vine teach still hears how a net knot is asked for. Vine and ground knots keep KNOT_TEACH and 'w4:knot'.
+ * so a player who has heard the vine teach still hears how a net knot is asked for, and it goes out as the stage's own teach (`teach`:
+ * GuideOpts.teach, so Tips, Normal's default, lets it through: dotGuideHelp.ts helpAllows; the lead's ruling A, 12-17). Vine and ground
+ * knots keep KNOT_TEACH and 'w4:knot' as they were (4-4 and 4-8 have protoStage's stage hint for it on Normal: no second card)
  */
-export const knotTeach = (k: { readonly mesh?: true }): { readonly id: string; readonly text: string } =>
-  k.mesh ? { id: 'w4:knotNet', text: KNOT_TEACH_NET } : { id: 'w4:knot', text: KNOT_TEACH };
+export const knotTeach = (k: { readonly mesh?: true }): { readonly id: string; readonly text: string; readonly teach?: true } =>
+  k.mesh ? { id: 'w4:knotNet', text: KNOT_TEACH_NET, teach: true } : { id: 'w4:knot', text: KNOT_TEACH };
 
 export type KnotPhase = 'tied' | 'flying' | 'picking' | 'caught' | 'back' | 'free';
 

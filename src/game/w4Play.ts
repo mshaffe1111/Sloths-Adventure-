@@ -135,7 +135,8 @@ export interface W4Host {
   hidden: boolean;
   hurt(dir: number): void;
   /** a Dot line, once per stage (`key` remembers it); `who` another speaker's (Pokey's) */
-  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey'): void;
+  /** `o.teach`: the stage's own teach (GuideOpts.teach): said on Tips too */
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', o?: { teach?: true }): void;
   float(text: string, x: number, y: number, color: string): void;
   /** a lookout called the Sovereign */
   screech(x: number): void;
@@ -474,7 +475,7 @@ export class W4Play {
       const asking = underKnot(k, p.x, p.y) && (still || stillOnNet(p));
       if (was.phase === 'tied' && underKnot(k, p.x, p.y)) {
         const teach = knotTeach(k);
-        h.tip(teach.id, teach.text, 3.6);
+        h.tip(teach.id, teach.text, 3.6, undefined, teach.teach ? { teach: true } : undefined);
       }
       // caught (DotKnot.snag): he frees her by keeping still beside her (on the net or on ground)
       const by = was.phase === 'caught' && besideDot(k, p.x, p.y);

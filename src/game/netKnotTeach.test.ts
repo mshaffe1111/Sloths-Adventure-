@@ -15,6 +15,8 @@ import { NET_KNOT_ROW as T, NET_KNOT_TOY, netKnotToyLayout } from './direct/netK
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { forgetSent, keep, tipHeard } from './tipMemory.ts';
 import { KNOT_TEACH, knotTeach, type DotKnot } from './w4Kit.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { helpAllows } from './dotGuideHelp.ts';
 
 /** the lead's words, verbatim (12-17) */
 const NET_WORDS = "Hang still under the knot. I'll untie it.";
@@ -47,7 +49,7 @@ function hangUnderNetKnot(r: RealPlay) {
 }
 
 test("the kit holds the teach: a mesh knot is 'w4:knotNet' with the lead's words, any other knot 'w4:knot' with KNOT_TEACH", () => {
-  assert.deepEqual(knotTeach({ mesh: true }), { id: 'w4:knotNet', text: NET_WORDS });
+  assert.deepEqual(knotTeach({ mesh: true }), { id: 'w4:knotNet', text: NET_WORDS, teach: true });
   assert.deepEqual(knotTeach({}), { id: 'w4:knot', text: KNOT_TEACH });
   assert.notEqual(knotTeach({ mesh: true }).id, knotTeach({}).id, 'a net knot and a vine knot never share a tip id');
 });
@@ -112,6 +114,45 @@ test("4-8's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not sa
     fresh();
     const again = run(true);
     assert.ok(!again.lines.includes(KNOT_TEACH), "heard already: not said again (as before)");
+  } finally {
+    fresh();
+  }
+});
+
+/** would Tips (Normal's default help, dotGuideHelp.ts) let this line through, as the page's guide builds it from the engine's call? */
+const onTips = (text: string, stageId: string, o?: { teach?: true }) => {
+  const l = engineGuideLine(text, stageId, o?.teach ? { teach: true } : {});
+  return !!l && helpAllows(l, 'reminders', new Set());
+};
+
+test("4-51's net teach goes out as the stage's own teach, so Tips (Normal's default) lets it through; plain, it would be dropped", () => {
+  fresh();
+  try {
+    netToy((r) => {
+      hangUnderNetKnot(r);
+      const said = r.said.find((s) => s.text === NET_WORDS);
+      assert.ok(said, 'said');
+      assert.equal(said!.o?.teach, true, "said as the stage's teach (GuideOpts.teach)");
+      assert.equal(onTips(NET_WORDS, stageOf(r), said!.o as { teach?: true }), true, 'Tips lets it through');
+      assert.equal(onTips(NET_WORDS, stageOf(r)), false, 'without it, Tips drops it (the fault on 0b5a3d8a2)');
+    });
+  } finally {
+    fresh();
+    setDifficulty('normal');
+  }
+});
+
+test("4-8's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)", () => {
+  fresh();
+  try {
+    const r = new RealPlay('4-8', 1);
+    const k = knotsOf(r).w4.knots[0];
+    r.stand((k.x0 + k.x1) / 2, k.ground);
+    for (let i = 0; i < 30 * 6 && knotsOf(r).knots[0].phase !== 'free'; i++) r.frame({});
+    const said = r.said.filter((s) => s.text === KNOT_TEACH);
+    assert.ok(said.length >= 1, 'the vine words were said');
+    const tip = said.find((s) => !s.o?.teach && s.s === 3.6);
+    assert.ok(tip, `the knot tip (3.6 s) is plain: ${JSON.stringify(said.map((s) => ({ o: s.o, s: s.s })))}`);
   } finally {
     fresh();
   }

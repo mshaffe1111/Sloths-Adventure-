@@ -1,0 +1,104 @@
+# plant: the net teach goes out plain (no teach flag), as on 0b5a3d8a2; Thu Dec 17 11:48:46 EST 2026
+106c106
+<   k.mesh ? { id: 'w4:knotNet', text: KNOT_TEACH_NET, teach: true } : { id: 'w4:knot', text: KNOT_TEACH };
+---
+>   k.mesh ? { id: 'w4:knotNet', text: KNOT_TEACH_NET } : { id: 'w4:knot', text: KNOT_TEACH };
+TAP version 13
+# Subtest: the kit holds the teach: a mesh knot is 'w4:knotNet' with the lead's words, any other knot 'w4:knot' with KNOT_TEACH
+not ok 1 - the kit holds the teach: a mesh knot is 'w4:knotNet' with the lead's words, any other knot 'w4:knot' with KNOT_TEACH
+  ---
+  duration_ms: 1.866324
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:51:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+      {
+        id: 'w4:knotNet',
+    -   teach: true,
+        text: "Hang still under the knot. I'll untie it."
+      }
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    id: 'w4:knotNet'
+    text: "Hang still under the knot. I'll untie it."
+    teach: true
+  actual:
+    id: 'w4:knotNet'
+    text: "Hang still under the knot. I'll untie it."
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:52:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 4-51's first net knot: Dot says the net teach even though the vine teach 'w4:knot' was already heard
+ok 2 - 4-51's first net knot: Dot says the net teach even though the vine teach 'w4:knot' was already heard
+  ---
+  duration_ms: 29.660442
+  type: 'test'
+  ...
+# Subtest: 4-51's net knot on a fresh phone: the net teach, not the vine words
+ok 3 - 4-51's net knot on a fresh phone: the net teach, not the vine words
+  ---
+  duration_ms: 8.94625
+  type: 'test'
+  ...
+# Subtest: 4-8's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+ok 4 - 4-8's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+  ---
+  duration_ms: 669.053927
+  type: 'test'
+  ...
+# Subtest: 4-51's net teach goes out as the stage's own teach, so Tips (Normal's default) lets it through; plain, it would be dropped
+not ok 5 - 4-51's net teach goes out as the stage's own teach, so Tips (Normal's default) lets it through; plain, it would be dropped
+  ---
+  duration_ms: 6.300814
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:128:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    said as the stage's teach (GuideOpts.teach)
+    + actual - expected
+    
+    + undefined
+    - true
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:135:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:35:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    netToy (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:35:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotTeach.test.ts:131:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: 4-8's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+ok 6 - 4-8's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+  ---
+  duration_ms: 244.094892
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1834.506363
+EXIT 1
