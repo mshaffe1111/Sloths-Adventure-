@@ -1,0 +1,4 @@
+# art RED on the base ae51d398c: lineArt.test.ts copied from 09cf78e13 onto the base (no w4-44 rows, no lineArt.ts: the file cannot load)
+not ok 1 - src/game/lineArt.test.ts
+# pass 0
+# fail 1

@@ -179,8 +179,9 @@ test('a surging fall pours and goes quiet on its own beat, in the running game',
   assert.ok(quiet > 30 && pour > 30, `both: quiet ${quiet}, pouring ${pour} frames`);
 }));
 
-test('Dot\'s knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
-  const sim = new RealPlay('4-4', 1);
+// (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15)
+test('Dot\'s knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
+  const sim = w4With('a knot of Dot\'s', (_, w4) => (w4.knots ?? []).length > 0);
   const k = w4Of(sim).knots[0];
   const v = sim.vines.find((q) => q.id === k.releases.id)!;
   const tied = v.bottomY;

@@ -573,6 +573,9 @@ export class GameEngine {
   private ropeId = -1;
   /** where he last stood on the ground (updateRope: a required rope jumped for from its own ledge is caught falling) */
   private ropeFrom: { x: number; y: number } | null = null;
+  /** he last held a soldiers' line (a Rope or Vine with the 'line' look, 4-4) and has not stood or climbed since: a line is caught falling
+   *  (updateRope). Over the white he never stands, so a hop from one line to the next would otherwise need a thumb on Up (ENG-44A P1) */
+  private lineHeld = false;
   /** his weight on a rope, for the drawing: the rope gives under his hands, easing in as he grabs and out as he lets go (ropeArt.ts) */
   private ropeLoad: RopeLoad = { id: -1, x: 0, amt: 0 };
   private enemies: Enemy[];
@@ -1426,7 +1429,8 @@ export class GameEngine {
     if (this.kit && this.wants) this.kit.wantOut = (id) => this.wants!.output(id);
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
     this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
-    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v));
+    // (a soldiers' hanging line is drawn by its piece, pieces/linePiece.ts: never as a liana)
+    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line);
     this.feel = this.currentStage.feelRoom ? new FeelRoom(this.currentStage.feelRoom, this.vines, !!this.currentStage.pods?.length) : null;
     this.clusters = (this.currentStage.clusters ?? []).map((c) => ({ ...c }));
     this.clustersFreed = 0;
@@ -1475,7 +1479,7 @@ export class GameEngine {
     if (this.paintKit) {
       const painted = paintedPlatforms(this.platforms);
       this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art);
-      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v));
+      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line);
       this.protoScene = { brokeAt: new Map(), movedAt: new Map(), pillars: !!this.proto?.w4?.pillarTrunks, ...(this.currentStage.gorge?.faces.length ? { faces: this.currentStage.gorge.faces } : {}) };
       protoArtReady(); // start loading the props
     }
@@ -2404,7 +2408,10 @@ export class GameEngine {
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
         // (a zone line is the fallback for a lesson the stage did not teach itself: never after the stage's own teach of it, dotTips zoneLine)
         const zid = this.currentStage.config.id;
-        const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`));
+        // (a gust lane with chimes that crosses the soldiers' lines says the chimes' line, "Hold tight!" being advice for a line; every other
+        //  lane the leaves' line: dotTips ZONE_LINE windChimes, the lead 12-15 4:12 PM)
+        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z) && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
+        const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`), chimed);
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
         if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
           markTipHeard(zid, `zone:${zl.kind}`);
@@ -2842,6 +2849,7 @@ export class GameEngine {
 
       if (p.isVineSwinging && nearSwingVine) {
         this.swingGrace = Math.max(0, this.swingGrace - dt);
+        this.lineHeld = !!nearSwingVine.line;
         {
           const st = this.input.state;
           const dir = st.down ? (st.left ? -1 : st.right ? 1 : 0) : 0;
@@ -6272,6 +6280,7 @@ export class GameEngine {
     this.ropeCooldown = Math.max(0, this.ropeCooldown - dt);
     // (where he last stood: a rope jumped for from its own ledge is caught falling, below)
     if (p.grounded) this.ropeFrom = { x: p.x, y: p.y };
+    if (p.grounded || p.climbing) this.lineHeld = false;
     if (!this.ropes.length || !this.skills.has('shimmy')) {
       if (p.hanging) p.hanging = false;
       return false;
@@ -6288,13 +6297,17 @@ export class GameEngine {
         // (from beside a post, over the ledge it stands on, counts: a jump straight up next to the post catches the rope's end, and he
         // is slid onto it. Play-testers jumped up beside the post and missed, by a body's width)
         if (p.x < r.x0 - ROPE_GRAB || p.x > r.x1 + ROPE_GRAB) continue;
+        // (a line a winch is jerking cannot be caught: pieces/winchPiece.ts, Rope.jerk)
+        if (r.jerk) continue;
         const ry = ropeYAt(r, p.x);
         // his hands are on the rope: rising through it, or falling past it with Up held. A rope over a gap (`required`) that he jumped
         // for from its own ledge is caught falling too: a flick a little early tops out short of the rope's end, and on the way down his
         // hands passed back through the rope he was drawn reaching for (8-2's first-timer, w8-rope2: every heart fall at its ropes). Only
         // from its own ledge: a fall from a shelf above, in a climb (1-4, 2-6, 3-4, 4-1), lands on the shelf below as before
         const ownJump = r.required && !!from && (Math.abs(from.y - r.g0) < 12 || Math.abs(from.y - r.g1) < 12) && from.x > r.x0 - ROPE_FROM && from.x < r.x1 + ROPE_FROM;
-        if (handY > ry - 12 && handY < ry + 30 && (p.vy < 40 || inp.up || this.upIntent > 0 || ownJump)) {
+        // (a soldiers' line is caught falling from another line, taut or hanging: the catch is his hands', not his thumb's, 4-4)
+        const fromLine = r.look === 'line' && this.lineHeld;
+        if (handY > ry - 12 && handY < ry + 30 && (p.vy < 40 || inp.up || this.upIntent > 0 || ownJump || fromLine)) {
           rope = r;
           break;
         }
@@ -6324,6 +6337,15 @@ export class GameEngine {
     }
 
     // hanging
+    // (the line he hangs from jerks under a winch: he is shaken off, straight down, pieces/winchPiece.ts)
+    if (rope.jerk) {
+      p.hanging = false;
+      this.ropeCooldown = 0.6;
+      p.vx = 0;
+      p.vy = 60;
+      p.jumpsLeft = 1;
+      return false;
+    }
     this.ropeGrace = Math.max(0, this.ropeGrace - dt);
     if (this.ropeGrace > 0) inp.jumpPressed = false;
     const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
@@ -6339,6 +6361,7 @@ export class GameEngine {
     const lo = rope.x0, hi = rope.x1, step = ROPE_SLIDE * dt;
     p.x = p.x < lo ? Math.min(lo, p.x + step) : p.x > hi ? Math.max(hi, p.x - step) : p.x;
     p.y = ropeYAt(rope, p.x) + HANG_DROP;
+    this.lineHeld = rope.look === 'line';
 
     // let go
     const off = (vx: number, vy: number, cool: number) => {
@@ -6367,7 +6390,8 @@ export class GameEngine {
       p.jumpsLeft = 1;
       return false;
     }
-    if (atEnd && dir !== 0 && ((dir < 0 && p.x <= rope.x0) || (dir > 0 && p.x >= rope.x1))) {
+    // (a soldiers' line has no ledge under its end: he holds on there, hanging is his rest; only a jump or Down lets go, 4-4)
+    if (atEnd && dir !== 0 && rope.look !== 'line' && ((dir < 0 && p.x <= rope.x0) || (dir > 0 && p.x >= rope.x1))) {
       // walked off the end: he lets go over the ledge and lands on it
       off(dir * 90, 0, 0.3);
       p.jumpsLeft = 2;
@@ -8790,7 +8814,10 @@ export class GameEngine {
     // ENG-26r: the backdrop, its vignette and the rivers' soil were drawn in full and then covered, 4 to 6 screens of image a frame)
     const wallView = { x0: this.camera.x, x1: this.camera.x + vw, y0: this.camera.y, y1: this.camera.y + vh };
     const walled = !!this.proto?.bankWall && earthWallCovers(this.proto.bankWall, wallView, Math.max(Math.abs(shakeX), Math.abs(shakeY)) + 1);
-    if (!ownScene && !walled) {
+    // (a stage with its own sky, 4-4's storm (pieces/linePiece.ts, lineArt.ts drawStorm: it covers the whole view), draws none of the
+    //  world's strips under it: drawn and then covered, they cost about 3 screens of image a frame, drawcheck 4-71/4-73/4-74 land, ENG-44A)
+    const ownSky = !!this.currentStage.sky;
+    if (!ownScene && !walled && !ownSky) {
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       // the falling petals or leaves drift behind the stage, so the ground and its soil hide them (scenery.ts renderDrift; BUILD-24c)
       setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);

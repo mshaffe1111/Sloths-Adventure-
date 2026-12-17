@@ -45,6 +45,13 @@ const BLOOM = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: '
   D('Pokey, you were BORN for this.', '=', { sting: 'laugh' }),
 ]);
 
+// ── WORLD 4 · both hands (4-4; the lead's words, Matt 12-15 "the story in a box"): on the soldiers' hung platform, where he is safe. No
+//    painted plate: World 4's own scene in its storm mood, with rain (the lead, 12-15 5:26 PM) ──
+const HANDS = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'storm', cue: 'tender', i: 0.35, base: { particles: 'rain' } }, [
+  P('Hanging IS resting. Every sloth knows that.', 'P:happy@.3 D@.64^.35'),
+  D('Then rest fast. The storm won\'t wait.', '='),
+]);
+
 /** every in-stage story panel, by id (the id a stage lays): its lines, each a story panel the story player can draw */
 export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   /** the opening hang, at the vine's knot */
@@ -63,6 +70,8 @@ export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   'falls.sovereign': FALLS.slice(1, 4),
   /** 4-3: straight after Meeca's note on her leaf */
   'bloom.hurry': BLOOM,
+  /** 4-4: on the soldiers' hung platform, the rest over the white */
+  'hands.rest': HANDS,
 };
 
 /** every line any stage panel plays (for the no-line-twice test and the panel check) */

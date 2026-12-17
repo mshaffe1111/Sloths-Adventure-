@@ -1,0 +1,14 @@
+{"stage":"4-4","bot":"kid","setting":"easy","orient":"sideways","wall":184,"end":"shrine","g":175.8,"x":20714,"exitX":20750,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Easy NEW MEDALS Not a scratch! TIME 2:55 SCORE 0 BEST 0 FOES 0 HITS 0 Meeca's trail: The Wind Lane The wind always blows t"}
+  SAID 3.3s x775: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 3.9s x941: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 5.5s x1383: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 8.1s x1729: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 10.7s x2068: DotFlick up as you swing forward to leap.
+  SAID 19.1s x3055: DotFlick up to hop up or over.
+  SAID 28.6s x4150: DotChimes! Wind's coming.
+  SAID 29.7s x4329: Dot+1Chimes! Wind's coming.
+  SAID 33.9s x4829: DotA flag! Fall, and you start again here.
+  SAID 47.7s x6503: DotHear a horn? Hang still till the rope settles.
+  SAID 55.5s x7443: DotSomebody's on the other end of that.
+  SAID 174.6s x20484: DotReach the shrine to finish the stage.
+EXIT 0

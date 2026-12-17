@@ -19,6 +19,9 @@ export interface Chime {
   x: number;
   y: number;
   zone: number;
+  /** it hangs from a soldiers' post's top (4-4, direct/lay.ts): `x` the post, `y` the line it carries, the arm out this way (+1 right).
+   *  Drawn with no upright of its own (w4Play.ts drawChime) */
+  post?: 1 | -1;
 }
 
 /** the chimes' lean (radians, + toward the right) at time t: still, then swinging and ringing toward the gust, then leaning with it */

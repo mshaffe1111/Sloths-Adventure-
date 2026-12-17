@@ -1,0 +1,58 @@
+# RED: t-eng-44b's hopJudged hung-deck test on the base 3d07379e7's bot (firsttimer.ts unchanged), Tue Dec 15 19:04:12 EST 2026
+not ok 1 - respawned on a soldiers' hung deck under its line, he jumps up to the line and goes on: never off the deck's end (ENG-44B, 4-4 L11)
+    0: "toy: kid normal 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    1: "toy: kid normal 2: went back to x 614 (the deck's flag 1180) before he was on line B again"
+    2: "toy: kid easy 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    3: "toy: kid easy 2: went back to x 614 (the deck's flag 1180) before he was on line B again"
+    4: "toy: adult normal 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    5: "toy: adult normal 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    6: "toy: adult easy 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    7: "toy: adult easy 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    8: "toy: child normal 2: went back to x 1119 (the deck's flag 1180) before he was on line B again"
+    9: "toy: child easy 1: went back to x 1092 (the deck's flag 1180) before he was on line B again"
+    10: "toy: child easy 2: went back to x 1111 (the deck's flag 1180) before he was on line B again"
+    11: "toy: middle normal 1: went back to x 1119 (the deck's flag 1180) before he was on line B again"
+    12: "toy: middle normal 2: went back to x 1111 (the deck's flag 1180) before he was on line B again"
+    13: "toy: middle easy 2: went back to x 1119 (the deck's flag 1180) before he was on line B again"
+    14: "toy: expert normal 1: went back to x 1085 (the deck's flag 1180) before he was on line B again"
+    15: "toy: expert normal 2: went back to x 1119 (the deck's flag 1180) before he was on line B again"
+    16: 'long line A: kid normal 1: fell off the deck at x 2186'
+    17: 'long line A: kid normal 1: never caught line A again from the deck'
+    18: "long line A: kid normal 1: went back to x 2186 (the deck's flag 2380) before he was on line B again"
+    19: 'long line A: kid normal 1: lost another life after the respawn'
+    20: 'long line A: kid normal 1: ended shrine, 1 rescues'
+    21: 'long line A: kid normal 2: fell off the deck at x 2223'
+    22: 'long line A: kid normal 2: never caught line A again from the deck'
+    23: "long line A: kid normal 2: went back to x 2223 (the deck's flag 2380) before he was on line B again"
+    24: 'long line A: kid normal 2: lost another life after the respawn'
+    25: 'long line A: kid normal 2: ended shrine, 1 rescues'
+    26: 'long line A: kid easy 1: fell off the deck at x 2186'
+    27: 'long line A: kid easy 1: never caught line A again from the deck'
+    28: "long line A: kid easy 1: went back to x 2186 (the deck's flag 2380) before he was on line B again"
+    29: 'long line A: kid easy 1: ended shrine, 1 rescues'
+    30: 'long line A: kid easy 2: fell off the deck at x 2223'
+    31: 'long line A: kid easy 2: never caught line A again from the deck'
+    32: "long line A: kid easy 2: went back to x 2223 (the deck's flag 2380) before he was on line B again"
+    33: 'long line A: kid easy 2: ended shrine, 1 rescues'
+    34: "long line A: adult normal 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    35: 'long line A: adult normal 1: ended shrine, 1 rescues'
+    36: "long line A: adult normal 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    37: 'long line A: adult normal 2: ended shrine, 1 rescues'
+    38: "long line A: adult easy 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    39: 'long line A: adult easy 1: ended shrine, 1 rescues'
+    40: "long line A: adult easy 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    41: 'long line A: adult easy 2: ended shrine, 1 rescues'
+    42: "long line A: child normal 1: went back to x 1955 (the deck's flag 2380) before he was on line B again"
+    43: "long line A: child normal 2: went back to x 1954 (the deck's flag 2380) before he was on line B again"
+    44: "long line A: child easy 1: went back to x 1954 (the deck's flag 2380) before he was on line B again"
+    45: 'long line A: child easy 2: fell off the deck at x 2243'
+    46: 'long line A: child easy 2: never caught line A again from the deck'
+    47: "long line A: child easy 2: went back to x 2243 (the deck's flag 2380) before he was on line B again"
+    48: "long line A: middle normal 1: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    49: "long line A: middle normal 2: went back to x 1955 (the deck's flag 2380) before he was on line B again"
+    50: "long line A: middle easy 1: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    51: "long line A: middle easy 2: went back to x 1955 (the deck's flag 2380) before he was on line B again"
+    52: "long line A: expert normal 1: went back to x 1955 (the deck's flag 2380) before he was on line B again"
+    53: "long line A: expert normal 2: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+# pass 0
+# fail 1

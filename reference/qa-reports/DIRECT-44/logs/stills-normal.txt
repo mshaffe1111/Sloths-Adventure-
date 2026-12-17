@@ -1,0 +1,42 @@
+BUILT upright {"stage":"4-4","easy":false,"roots":15,"animals":0,"width":19080}
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-01-works-upright.jpg {"x":300,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-02-catch-upright.jpg {"x":460,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-03-white-upright.jpg {"x":1150,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-04-swing-upright.jpg {"x":1290,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-05-hands-upright.jpg {"x":3600,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+06-chime phase chime yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-06-chime-upright.jpg {"x":6570,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+07-gust phase gust yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-07-gust-upright.jpg {"x":6570,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+09-jerk phase jerk yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-09-jerk-upright.jpg {"x":11780,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-10-rest-upright.jpg {"x":12120,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+11-broken phase chime yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-11-broken-upright.jpg {"x":13270,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+12-broken-gust phase gust yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-12-broken-gust-upright.jpg {"x":13270,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-13-master-upright.jpg {"x":15940,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+14-master-chime phase chime yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-14-master-chime-upright.jpg {"x":17040,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-15-cliff-upright.jpg {"x":18150,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-4","easy":false,"roots":15,"animals":0,"width":19080}
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-01-works-sideways.jpg {"x":300,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-02-catch-sideways.jpg {"x":460,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-03-white-sideways.jpg {"x":1150,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-04-swing-sideways.jpg {"x":1290,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-05-hands-sideways.jpg {"x":3600,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+06-chime phase chime yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-06-chime-sideways.jpg {"x":6570,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+07-gust phase gust yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-07-gust-sideways.jpg {"x":6570,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+09-jerk phase jerk yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-09-jerk-sideways.jpg {"x":11780,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-10-rest-sideways.jpg {"x":12120,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+11-broken phase chime yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-11-broken-sideways.jpg {"x":13270,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+12-broken-gust phase gust yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-12-broken-gust-sideways.jpg {"x":13270,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-13-master-sideways.jpg {"x":15940,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+14-master-chime phase chime yes
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-14-master-chime-sideways.jpg {"x":17040,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills/4-4-normal-15-cliff-sideways.jpg {"x":18150,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
