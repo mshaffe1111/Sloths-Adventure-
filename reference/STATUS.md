@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -25,7 +25,8 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
   success; CHECKED): https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.13-58/app-debug.apk. Site: gh-pages
   d91b46b99 "Publish 8939dee" (run 49702613585 success; CHECKED via the API; the live host is blocked from here).
 - World 3: 9 of 9 live. World 4: 2 of 9 live (4-1 in 0.10.12, 4-2 in 0.10.13).
-- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 4-1's final head; next republish = the 4-3 + 4-4 candidate.
+- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 3 579a85d8c (version 1797551176-ef44, 430 files,
+  smoke OK; CHECKED by the lead). Not yet sent to Matt: it goes to him once the full set on freeze 3 is green.
 - The next release merge adds `thing: 'chimes'` to 4-2's row (level42.ts:355).
 
 ## Today, Thu 12-17: what reaches Matt, and by when
@@ -87,6 +88,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   STARTED 6:25 (its date); hard stop 8:10. CORRECTED 6:31 PM (its CHECK, git grep): 4-4 has NO horn lookout (4-4's horn is the winch horn);
   the only lookouts are 4-8 floor V and toy 4-64. Plan approved: send-back for every lookout by rule, stills on 4-64 + 4-8 floor V,
   castBots 4-8 s1-12 hide ON/OFF, no castBots 4-4 (4-4's horn tests whole if shared code moves). Its '6:44' stamp was typed: told.
+  REPORTED 6:42: castBots 4-8 s1-12 on scratch merge c8e05fc01, 0 strands; every tier 12/12 but child E 11/12 and CHILD NORMAL 0/12
+  (each reaches the shrine with 1-4 rescues, 336-435 s; seed-4 trace: a ~90 px/s stop-start thumb is ~36 px short of the first veil when
+  the turn-away ends). Kid hide OFF 0/12 both settings vs hide ON 12/12: the wall holds. RULED (A) 6:49 PM: accept as a KNOWN item
+  (tierBots.ts:8: a rescue is a calibration miss only for middle/expert; Easy is for that player). No 4-8 data change for it.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
@@ -307,6 +312,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   main's deploy runs the same job). REL-44's message stamps run ~6 min ahead of the lead's date: asked to check its clock.
   b14a9ba5f (REPORTED 6:29): gates timeout 30 -> 45 with its cause; workflow tests 8/8. REL-44 OWNED: its 6:23 and 6:34 stamps were
   typed, not from date.
+  OWNED 6:42 (CHECKED by it via candidate.yml:11-13 concurrency cancel-in-progress): the freeze-3 push cancelled freeze 2's last two
+  rolled shards; nothing lost (freeze 3's run re-runs all of rolled). Countermeasure: read the concurrency before a freeze push.
+  6:49 PM: candidate run 50185521514 on 579a85d8c mostly QUEUED (test (4) running).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -553,3 +561,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-QUEUE4 logs 54ceb7f53. ENG-48F not pushed yet. The lead's touched run on 8fa56b976: 664 top-level ok, 0 not ok so far.
   Re-armed for 7:08.
 - 6:41 PM: DIRECT-43's chime teach row ACCEPTED (still LOOKED); REL-44 told to freeze 3 with it.
+- 6:49 PM: EnK5 UPDATED to freeze 3 (smoke OK). The lead's freeze-3 play: 4-3 kid E upright SHRINE 2:06, clean, chime line x2039.
+  ENG-48F child-Normal rescues RULED (A) known item. REL-44 owned the freeze-2 shard cancel. The lead's ENG-48E touched run: 1128 ok, 0 fail so far.
