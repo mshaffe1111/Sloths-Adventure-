@@ -1,6 +1,10 @@
 # ENG-46A REPORT: 4-6 "Mid-Dive"'s engine pieces
 
-**NEXT STEP:** the lead runs accept.ts (t-eng-accept) on t-eng-46a at code head 4609d2d7a and judges the 4-94 stills; nothing of mine is running.
+**ACCEPTED by the lead (12:17 PM ET Thu 12/17 received):** `accept: PASS ENG-46A engine head 4609d2d7a: touched touched/touched-4609d2d7a.txt (262 files, # tests 2167 # pass 2164 # fail 0); lock lock/lockall-check-4609d2d7a.txt (lock: 102/102 stages unchanged)`. DIRECT-46 builds 4-6 from 4609d2d7a; this lane is idle.
+
+**Rough spots, named:** (1) in a still the wake reads like a second white waterfall beside the falls (it reads as rising only in motion); (2) her second line on 4-92 is faint against the white falls. **Stale:** `stills/toys/SHEET-*.png` were made on a8f2d4d04 and not rebuilt, so their 4-94 row still shows the ovals; the per-file 4-94 stills are current.
+
+**NEXT STEP:** none; lane idle. The lead wakes ENG-46A if DIRECT-46 finds a piece fault.
 
 Branch t-eng-46a, base 6f4d441e9e0bf1f0058bc5964bce5ac08dd597df. **Code head 4609d2d7ad419f769a7844cd52471badfe82af66** (nothing outside
 reference/ after it). GO 5:55 PM ET; this report 12:14 PM, Thu 12/17 ET.
