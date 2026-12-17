@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 3:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 3:57 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -78,10 +78,15 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   stageTimeNets + w4Runtime + directLevel45 34/0; castBots 1-40 358/360 (the carried corner); drawcheck PASS. The lead READ the four run4 traces:
   BAR PASS each, the caught pair both once, Pokey first (kid E side 105.1/109.6 s, adult N up 112.0/117.1 ...), lock 101/102 only 4-5 (CHECKED).
   Its suite on 88378b73f ended without a summary (cause unknown): the full set runs in REL-45. Lane IDLE until REL-45 (4-5 + 4-6).
-- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces + ART READY. ACCEPTED 24cd71195 12:52 PM (the lead's accept.ts
-  PASS: touched 23 files 174/0, lock 102/102 vs 671f4819d, only reference/ after the head; the lead LOOKED at every art still and the gate
-  retakes; CHECKED). Painted capuchin poses, collar, horn; the gate a shut panel of its own painted stakes, posts hugging it (draw only).
-  Lane IDLE. DIRECT-48 starts when a lane frees AND ENG-46A's carried-skills bot fix (A1) has landed (4-8 would meet the same bot fault).
+- ENG-48A / ENG-48B session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces + ART ACCEPTED 24cd71195 12:52 PM (the lead's
+  accept.ts PASS, LOOKED at every art still; CHECKED). WOKEN 3:56 PM as ENG-48B (brief eng-48b.txt, 7f98a9b71): port ENG-46A's A1
+  (taughtBefore) ALONE onto t-eng-48a (4-8's line shares no recent base with 4-6's: merge-tree 24cd71195 x 879bc6b6f = 8 conflicts in
+  22 files, engine.ts, lay.ts, types.ts among them), branch t-eng-48b; 40 min, hard stop 1 h (~5:00 PM).
+- DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
+  direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
+  we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
+  none; the ending "Her spire. That's where we're going, isn't it?"; the journal). Plan (a) in 20 min, WAIT FOR GO; asked where he
+  sees the eaglets (journalMet eaglet ['4-8']). castBots only after ENG-48B's head. Budget 2 h from GO, hard stop 4 h.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -249,3 +254,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-46B 5ba0b91c7; ENG-46A 879bc6b6f recorded (ruling (a)). Sent: ENG-46E to ENG-45B's session (91c62e222); DIRECT-46 its final round
   (merged 0b394726b 3:46); REL-44 PHASE 2 GO 3:47 (merges done 3:52, F2 confirmed, hard stop 8:00 PM). Art 46c logged in HF-SPEND
   (round 2, picks; terminate unconfirmed, the 25-min limit ends it; balance ~$53.11 ESTIMATED). DIRECT-48 next when a lane frees.
+- 3:57 PM: 4-8 STARTED: DIRECT-48 (new session, plan first) on ENG-48A's head; ENG-48A woken as ENG-48B to port A1 (castBots
+  on 4-8 waits for it). Working lanes: REL-44, DIRECT-46, ENG-46E, ENG-48B, DIRECT-48; DIRECT-43 and DIRECT-44 finish their suites.
