@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -176,6 +176,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (540 px world, ~331 clear) and he outruns the camera sideways. RULED ~4:37 (A): a capped sideways pull-back while a told line near him
   does not fit, and he never goes under the HUD; HARD STOP 6:40 PM; fallback at 6:15 upright-only with numbers. (2) the "falls join" is
   ITS OWN wake fade (16 px slices): 4 px slices, ~+30 drawImage (202 -> ~232 of 400).
+  LANE LOOK 5:03 PM (CHECKED by the lead: t-eng-46f 6645d3fc5..8a1d89684): divePiece asks host.focus while a line is told; the wake's ends
+  fade in 4 px slices; 7355d3fe3 adds engine.ts airRide (riding rising air, the camera keeps his own height): a camera change for EVERY
+  rising-air stage (live 4-2 too). Bar extended: name every rising-air stage, 4-2's first updraft before/after stills both shapes, every
+  camera test file green. Its disk filled + an OOM; it removes its own finished worktrees. Fallback 6:15, hard stop 6:40.
 - ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY (engine, high): IDLE. ACCEPTED BY RULING 5ba0b91c7 3:45 PM (route.ts levelRun, firsttimer
   diveStep dir, the jump-in steer; carries 879bc6b6f). REPORTED: castBots 4-6 360/360, 0 rescued (kid N 135.7 / E 130.9 s, middle N
   217.4, expert N 189.2), 4-2 identical, dive toys 540/540, lock 102/102, tsc 0. Touched 178 files 1836/9: all 9 red alone on the base
@@ -342,3 +346,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (looked at); ENG-48C stops after part (1), ENG-48E (fresh) takes parts 2-5; DIRECT-48 floors I-II rebuilt, kid 84 s, ruled on time sources.
 - 5:00 PM: 4-8 rebuilt I-V (9 veils: none under 2:00 at s1-2) -> ruled back to <=6 veils + 4-3 patience pieces as reprise.
   NEW CARRIED (engine/tools): the bots' hide dash (170 px/s + 0.4 s) vs hornFaults (680 px at 200 px/s) disagree on how long a horn walk may be.
+- 5:03 PM: LANE LOOK (trigger): every working lane opened this half hour (REL-44, ENG-46F, DIRECT-48, ENG-48C, ENG-QUEUE2/3, ENG-R6 by
+  its messages); ENG-46F's camera change reaches every rising-air stage -> bar extended. Next look 5:35 PM.
