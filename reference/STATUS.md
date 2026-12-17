@@ -215,18 +215,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (4-6's C2): the route's way into a wake + diveStep's dir from a target above/behind him; base eedc2c96a, branch t-eng-46b; red/green in
   the real engine + a toy row + a plant; castBots 4-6 1-40 every tier both settings; castBots 4-2 before/after (live: worse = STOP);
   touched --base eedc2c96a; lock. Budget 1 h 15, hard stop 1 h 45.
-- ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high): DONE, ACCEPTED BY RULING c77e1fa4c at 1:42 PM (accept.ts: lock 102/102 PASS; its
-  touched log's first line is "head ..." not "# touched ...", so the lead READ it: touched.ts's whole output, the same 4 files the lead's own
-  touched.ts lists for e6741fafb..c77e1fa4c, 44/0, EXIT 0; CHECKED). (B) realReach.ts placeAt clears the latched exit before each placement
-  (4-4's 9 decks reached; every other realReach user unchanged); (D) stageQuality's flower-row sample = each world's first four GENERATED
-  stages, 187 pairs, guard unchanged. Plants red. 33 min. CARRIED: RealPlay.settle (realPlay.ts:252) leaves the exit latched for every other
-  RealPlay user after a win: its own later engine job (needs castBots + trace re-runs). Lane IDLE; named to DIRECT-44.
-  1:54 PM: WOKEN for R3: realReach misses 4-3's platforms 29/32/38/12 on the trial union (the game reaches them); branch t-eng-44e from
-  eb1fa58b2 + c77e1fa4c; a platform a player truly cannot reach = 4-3's data: STOP and tell. Budget 1 h, hard stop 1 h 30.
-  1:59 PM: R3 checkpoint (as ENG-44E; t-eng-44e = 5d1bb66b1 + its two 44D commits cherry-picked): red reproduced. Causes: (1) realReach
-  never waits on a RISING bud (realReach.ts:845 works only 'frond' spots): platform 12 + flowers 20-22; (2) buds' pads laid flush on the ground
-  (29, 38) count as the ground: use the engine's onSpot. GO both. (3) platform 32: frond r7's spot lies wholly on FRAGILE ledge 15 (crumbles
-  1.1 s, regrows ~30 s; the frond needs 4 s still) = 4-3's DATA, not fair play -> DIRECT-43 (R6); realReach does NOT model repeat visits.
+- ENG-44D / ENG-44E session_01FhBbYKeu1wMgZWL2caGdgW (engine, high): IDLE. ENG-44D ACCEPTED BY RULING c77e1fa4c 1:42 PM ((B) realReach
+  placeAt clears the latched exit, 4-4's 9 decks; (D) the flower-row sample = each world's first four generated stages). ENG-44E (R3)
+  ACCEPTED BY RULING e3b18d996 2:24 PM (realReach rides a rising bud's pad and credits bud pads stood on; 4-3 reaches all but platform 32,
+  the data R6 fixed). Both in REL-44's union. Carried: RealPlay.settle's latch (realPlay.ts:252).
 - ENG-46A (above) found the bottom puffs are ITS OWN: drawSprayScreen (pieces/divePiece.ts:287) stamped 26 hard-rimmed falls.webp mist
   ovals over the view; fix = one soft veil (a cached gradient, one fillRect) + 7 painted plumes off her water; plant P10 (REPORTED); retaking.
 - IDLE until needed (no message sent, no cost): ENG-47A
