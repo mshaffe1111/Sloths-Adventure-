@@ -13,7 +13,7 @@
  *                    never retyped); then a heart and a flag, and the panel 'bloom.hurry' past them, where he is safe (the pool is cut: the lead, 12-15)
  *   6 the order      bud B lifts him to a shelf of petals; frond A at the gap's edge is the way on. Grown, A's frond shades B (B stays
  *                    shut): B first, then A. A first loses the petals, never the way (the 4-31 toy's shape, shadeHarness.ts)
- *   7 the crumble    the lone frond spot stands on a crumbling ledge (Normal): it breaks under him before it fills. A fall lands in the
+ *   7 the crumble    a crumbling ledge over the room below: crossed, never stood on (no spot on it, the lead's R6). A fall lands in the
  *                    room below, never a life, where the second spot waits: a bud against the far face lifts him up to the way on
  *   8 the exit       the great bud stands over the shrine's door: the shrine stays shut until it opens, while he stands before it
  *
@@ -219,7 +219,8 @@ function layout(s: Setting): DirectLayout {
         ground(r7[0], far7, U + STOREY),
       ],
       patience: [
-        ...(easy ? [] : [spot({ id: 'r7', kind: 'frond', x0: r7[0] + 20, x1: r7[1] - 20, floor: U, fill: fill('frond'), span: far7 - (r7[1] - 20) })]),
+        // (no frond on the crumbling ledge, on either setting (the lead's R6, 12-17): a spot that breaks under him before it fills asked
+        //  him to stop where Dot says never to; the shaky branch is crossed, never stood on, and the second spot below is the way)
         spot({ id: 'r7b', kind: 'bud', x0: far7 - 150, x1: far7, floor: U + STOREY, fill: fill('bud'), rise: STOREY }),
       ],
       flags: flags.r7, hearts: hearts(flags.r7),
