@@ -1,0 +1,174 @@
+TAP version 13
+# Subtest: the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 117.803763
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+ok 2 - the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+  ---
+  duration_ms: 8.994635
+  type: 'test'
+  ...
+# Subtest: no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
+ok 3 - no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
+  ---
+  duration_ms: 0.499595
+  type: 'test'
+  ...
+# Subtest: the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last
+ok 4 - the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last
+  ---
+  duration_ms: 0.307632
+  type: 'test'
+  ...
+# Subtest: every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet spell
+ok 5 - every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet spell
+  ---
+  duration_ms: 1.062572
+  type: 'test'
+  ...
+# Subtest: each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
+ok 6 - each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
+  ---
+  duration_ms: 0.349759
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or heart fewer
+ok 7 - Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or heart fewer
+  ---
+  duration_ms: 20.674624
+  type: 'test'
+  ...
+# Subtest: the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
+ok 8 - the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
+  ---
+  duration_ms: 154.305138
+  type: 'test'
+  ...
+# Subtest: petals hang under every line he shimmies along, never two screens apart; no small deck in reach past a swing
+ok 9 - petals hang under every line he shimmies along, never two screens apart; no small deck in reach past a swing
+  ---
+  duration_ms: 27.133402
+  type: 'test'
+  ...
+# Subtest: the chimes' teach: laid CHIME_SAY before the first chime, naming 'chimes'
+ok 10 - the chimes' teach: laid CHIME_SAY before the first chime, naming 'chimes'
+  ---
+  duration_ms: 0.428358
+  type: 'test'
+  ...
+# Subtest: the first chimes show ONE chime card, the soldiers' line, before the first chime (Tips, normal)
+ok 11 - the first chimes show ONE chime card, the soldiers' line, before the first chime (Tips, normal)
+  ---
+  duration_ms: 67.579365
+  type: 'test'
+  ...
+# Subtest: the first chimes show ONE chime card, the soldiers' line, before the first chime (Help, easy)
+ok 12 - the first chimes show ONE chime card, the soldiers' line, before the first chime (Help, easy)
+  ---
+  duration_ms: 30.078391
+  type: 'test'
+  ...
+# normal: let-go at frame 30: calm x 1767, wind behind +76 px, into it -67 px (20 frames)
+# easy: let-go at frame 43: calm x 1751, wind behind +72 px, into it -51 px (20 frames)
+# Subtest: a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+ok 13 - a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+  ---
+  duration_ms: 8.111445
+  type: 'test'
+  ...
+# Subtest: a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 14 - a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+  ---
+  duration_ms: 2.708132
+  type: 'test'
+  ...
+# Subtest: a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 15 - a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+  ---
+  duration_ms: 2.56666
+  type: 'test'
+  ...
+# Subtest: Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+ok 16 - Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+  ---
+  duration_ms: 33.119375
+  type: 'test'
+  ...
+# Subtest: a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+ok 17 - a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+  ---
+  duration_ms: 6.950789
+  type: 'test'
+  ...
+# Subtest: normal: hanging on a line through a whole gust, his x never moves
+ok 18 - normal: hanging on a line through a whole gust, his x never moves
+  ---
+  duration_ms: 8.731059
+  type: 'test'
+  ...
+# Subtest: normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 19 - normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+  ---
+  duration_ms: 59.606725
+  type: 'test'
+  ...
+# Subtest: easy: hanging on a line through a whole gust, his x never moves
+ok 20 - easy: hanging on a line through a whole gust, his x never moves
+  ---
+  duration_ms: 10.013545
+  type: 'test'
+  ...
+# Subtest: easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 21 - easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+  ---
+  duration_ms: 46.550133
+  type: 'test'
+  ...
+# Subtest: the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
+ok 22 - the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
+  ---
+  duration_ms: 46.45717
+  type: 'test'
+  ...
+# Subtest: the storm says ONE chime card, the soldiers' chimed line (Help, easy)
+ok 23 - the storm says ONE chime card, the soldiers' chimed line (Help, easy)
+  ---
+  duration_ms: 24.225286
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
+ok 24 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
+  ---
+  duration_ms: 64.662044
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
+ok 25 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
+  ---
+  duration_ms: 31.693998
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
+ok 26 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
+  ---
+  duration_ms: 69.306921
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
+ok 27 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
+  ---
+  duration_ms: 38.783338
+  type: 'test'
+  ...
+1..27
+# tests 27
+# suites 0
+# pass 27
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1783.397

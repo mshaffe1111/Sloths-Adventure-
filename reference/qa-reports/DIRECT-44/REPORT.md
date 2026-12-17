@@ -1,7 +1,7 @@
 # DIRECT-44: 4-4 "Both Hands", the whole level as data. Branch t-direct-44, base 3d07379e74898c71ac44899d49bccab1a75a75f7 (t-eng-44a)
 
 **FINAL ROUND (12-17), head 6e9e0baaa** (level data + ENG-44B b8a64c78e + ENG-44C b477acac6 + the ENG-CHIME union e6741fafb, merged
-clean at 4052dadd7; the chime teach row names `thing: 'chimes'`). **OPEN: the storm's chime card on the real page, and the unit suite's 14 reds (split below: 2 mine, 12 the lead's call or the engine line's)** (the lead's
+clean at 4052dadd7; the chime teach row names `thing: 'chimes'`). **OPEN: the unit suite's reds B and D (ENG-44D's), then the suite once on the merged head; the chime card is closed (c8b282eb4) and C is done** (the lead's
 ruling A, 11:14 AM: ENG-CHIME fixes the page path; my row stays at 450). NEXT STEP: when the lead names ENG-CHIME's fixed head, merge it
 and re-run only `bash reference/qa-reports/DIRECT-44/trace/traces44.sh reference/qa-reports/DIRECT-44/trace/logs 5231` (the 4 plays: the
 lines trace and the 2 page plays) and `npx tsx --test src/game/directLevel44.test.ts`; castBots stands unless the merge touches the level.
@@ -16,6 +16,20 @@ lines trace and the 2 page plays) and `npx tsx --test src/game/directLevel44.tes
 | lock vs the base 3d07379e7 | `lock: 99/102 stages unchanged`; moved 4-4 (the level), 4-3 (platforms) and 4-6 (platforms, catches, dress, kitDecor) from skills.ts glide required from 4-2 (w4-mix ruling 4; the lead: keep, as expected) | logs/lock-final.txt |
 | the chime card stills, both settings, upright and sideways | 8 shots, EXIT 0; the card "When the chimes ring, a gust is coming. Hold tight!" shows once, no second card as the chimes ring (the shooter lays him at x4420, lessons off) | stills-chimecard/, sheet-chimecard.jpg |
 | the whole unit suite once | `# tests 5694 # pass 5679 # fail 14 # todo 1`: **14 reds, NOT the expected validate.test.ts 40-43 (those pass)**; every one green on the base 3d07379e7 (the same 12 files there: 119 ok + 4-3's todo). Split below | logs/unit-final.txt, logs/unit-reds-on-base.txt, logs/unit-reds-glide47.txt |
+
+### ENG-CHIME-44's fix merged, the lines trace, and the petals past the swings (12-17)
+- **Merged 596171612** (the lead's acceptance, 1:08 PM) at c8b282eb4: 10 files (dotTips.ts, engine.ts, w4Play.ts, stormRow.test.ts and its
+  logs), none of 4-4's; tsc 0. directLevel44 + stormRow `# pass 27 # fail 0` (logs/c8b-directLevel44-stormRow.txt).
+- **Lines trace on c8b282eb4, the 4 page plays** (trace/logs-c8b): all 4 `BAR PASS`, the chimes' line ok in all 4 (x4413-4433, ONE card,
+  the soldiers' line), the shrine, 0 hits, 0 rescues, 0 page errors. **The chime card item is closed.**
+- They showed every play taking **23 of 26 petals**: a2's first (12330) and L13's first (18773) were flown over (he was still in the air
+  off the swing, y 450-470), and the works' teach line's (1020), which the bots walk under. So on a line he comes to off a hanging line the
+  row starts PETALS.land 450 in (07f8f29e2). The teach line's petal stays: it asks him up onto the line Dot is teaching (named).
+- On 07f8f29e2: directLevel44, petals, vineSelfSwing, levels, easyMode, stormRow `# pass 57 # fail 0` (logs/p-tests.txt); castBots 1-40
+  both settings the same numbers as af7ac4c27, 360/360, 0 rescues, fastest 143.9 s (logs/castbots-p.txt, .jsonl); the 4 page plays again
+  (trace/logs-07f): all `BAR PASS`, 4 lines ok each, the shrine, 0 rescues, 0 page errors, **24 of 25 petals** in every play (the one left:
+  the teach line's lure, x1020, walked under). Stills of the moved petals, both settings both shapes: stills-p/, sheet-petals-after-swing.jpg
+  (each a reach ahead of his paws on the line; the cards on them are the shooter's fresh-save drop).
 
 ### C, DONE (the lead's GO 12-17 1:07 PM; head af7ac4c27, data only)
 - **Petals**: a row under every line he shimmies along (never a broken line, a winch line or an Easy catch line), 56 px under it where his
