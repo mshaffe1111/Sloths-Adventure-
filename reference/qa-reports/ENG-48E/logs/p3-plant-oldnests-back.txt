@@ -1,0 +1,78 @@
+TAP version 13
+# Subtest: the old netting is retired: every cage a World 4 stage lays holds a little one the game draws and that follows him home
+not ok 1 - the old netting is retired: every cage a World 4 stage lays holds a little one the game draws and that follows him home
+  ---
+  duration_ms: 2757.829579
+  type: 'test'
+  location: '/tmp/claude-0/s/739360789832/scratchpad/head/src/game/w4Runtime.test.ts:378:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-8: a cage with no little one to follow him
+    + actual - expected
+    
+    + [
+    +   'eaglet at 1422',
+    +   'eaglet at 2675',
+    +   'eaglet at 4498',
+    +   'eaglet at 6144',
+    +   'eaglet at 7774',
+    +   'eaglet at 9150',
+    +   'eaglet at 11642',
+    +   'eaglet at 12993',
+    +   'eaglet at 14606',
+    +   'eaglet at 15968',
+    +   'eaglet at 17827',
+    +   'eaglet at 19996',
+    +   'eaglet at 21330',
+    +   'eaglet at 22641',
+    +   'eaglet at 24218',
+    +   'eaglet at 26329',
+    +   'eaglet at 27915',
+    +   'eaglet at 29680',
+    +   'eaglet at 31824',
+    +   'eaglet at 33780'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'eaglet at 1422'
+    1: 'eaglet at 2675'
+    2: 'eaglet at 4498'
+    3: 'eaglet at 6144'
+    4: 'eaglet at 7774'
+    5: 'eaglet at 9150'
+    6: 'eaglet at 11642'
+    7: 'eaglet at 12993'
+    8: 'eaglet at 14606'
+    9: 'eaglet at 15968'
+    10: 'eaglet at 17827'
+    11: 'eaglet at 19996'
+    12: 'eaglet at 21330'
+    13: 'eaglet at 22641'
+    14: 'eaglet at 24218'
+    15: 'eaglet at 26329'
+    16: 'eaglet at 27915'
+    17: 'eaglet at 29680'
+    18: 'eaglet at 31824'
+    19: 'eaglet at 33780'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/739360789832/scratchpad/head/src/game/w4Runtime.test.ts:383:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3860.866393
+EXIT 1

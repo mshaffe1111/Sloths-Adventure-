@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: a curtain of water (World 4): behind it Dot says, in the lead's words, that nobody can see him there
+not ok 1 - a curtain of water (World 4): behind it Dot says, in the lead's words, that nobody can see him there
+  ---
+  duration_ms: 1615.350052
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:378:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-5: Dot's words behind the curtain
+    + actual - expected
+    
+    + 'Behind the water nobody can see you. Wait here while she goes by'
+    - 'Behind falling water, nobody can see you. Wait here.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'Behind falling water, nobody can see you. Wait here.'
+  actual: 'Behind the water nobody can see you. Wait here while she goes by'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:393:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2603.73756
+EXIT 1

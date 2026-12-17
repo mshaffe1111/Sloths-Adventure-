@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: the old netting is retired: every cage a World 4 stage lays holds a little one the game draws and that follows him home
+ok 1 - the old netting is retired: every cage a World 4 stage lays holds a little one the game draws and that follows him home
+  ---
+  duration_ms: 2367.128613
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3700.200505
+EXIT 0

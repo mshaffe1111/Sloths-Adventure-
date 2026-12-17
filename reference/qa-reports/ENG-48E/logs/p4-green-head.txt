@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: canvas text uses the same three faces as the stylesheet (UI-13)
+ok 1 - canvas text uses the same three faces as the stylesheet (UI-13)
+  ---
+  duration_ms: 0.734085
+  type: 'test'
+  ...
+# Subtest: no fourth family anywhere: no Fredoka, Baloo, Georgia or bare sans-serif in canvas text or the stylesheets
+ok 2 - no fourth family anywhere: no Fredoka, Baloo, Georgia or bare sans-serif in canvas text or the stylesheets
+  ---
+  duration_ms: 101.001348
+  type: 'test'
+  ...
+# Subtest: the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+ok 3 - the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+  ---
+  duration_ms: 63.186048
+  type: 'test'
+  ...
+# Subtest: the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+ok 4 - the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+  ---
+  duration_ms: 1.489372
+  type: 'test'
+  ...
+# Subtest: the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+ok 5 - the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+  ---
+  duration_ms: 5.37711
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1334.817205
+EXIT 0
