@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -155,6 +155,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   C2's basin and the twist's basin are reached anchors with a vine back up (13304; 16724): NOT dead ends, layout unchanged. The child's
   rescues sit at ride lips (job D's wait cap, likely). Both forwarded to ENG-46B as (2) and (3). Its hand-typed stamps (ahead of the clock)
   corrected: paste from date.
+  1:56 PM: STILLS pushed (859498266; 21 beats x both shapes x both settings, on eedc2c96a). The lead LOOKED (sheets + 05, 07, 16): ROUGH,
+  agreed: (1) under the lips her body drawn over Pokey (E); (2) her wake reads as one more white waterfall, not wind; (3) the twist's second
+  line lost against the falls upright; plus seams: a hard lighter rectangle in the wake column (16 upright), a white stair-stepped block at a
+  fall's foot (05). -> ONE engine look job ENG-46C before 4-6 ships (starts when a lane frees). (4) the rest 'cave' reads as a slab: asked what
+  it is built from, to route it. Not data patches.
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release, xhigh; started 1:11 PM): 0.10.14 = 4-3 + 4-4 + ENG-CARD 2a9832329 + 4-2's chimes row,
   brief 6c737abe0. PHASE 1 now: a trial union on the levels' current heads, rerere on, squash-aware from ae51d398c (the lead's merge-tree:
   4-3 11 conflicting files, 4-4 6), reports every resolution, waits. PHASE 2 on the lead's word with the final heads: lock, seedlists,
@@ -290,3 +295,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:46 PM: DIRECT-46 STOP: castBots kid/adult 0/40 at 4-6's second crosswind (a bot fault: it cannot go into her wake from flat ground). Reshaping the level for the bot REFUSED. ENG-46B STARTED (brief 453befd2f). DIRECT-46 checks the basins for a player's way out.
 - 1:53 PM: LANE LOOK. REL-44 trial union pushed (trial-0.10.14 5d1bb66b1: 4-3, 4-4, ENG-CARD by squash; tsc x3 EXIT 0), report awaited. ENG-46A fixing its own F2 defect (levelCheck reverted). The lead's t-eng-46r run: only darkBots left. DIRECT-43 mist stills in progress; DIRECT-44 merged the chime card, petals adjusted after its page plays.
 - 1:54 PM: REL-44 phase 1 done (trial union read; rulings a-d); R2 -> DIRECT-43 (petal gap), R3 -> ENG-44D woken (realReach on 4-3). ENG-46A's corrected head 879bc6b6f named to DIRECT-46 and ENG-46B.
+- 1:56 PM: ENG-46B found the bot fault (route take-off clamped to the wrong floor node; diveStep dir from an in-air target); toy and 4-6 seed 1 green on scratch. The lead LOOKED at 4-6's stills: the wake look, the lip order, the twist line and two seams -> ENG-46C (queued). ENG-44E on 5d1bb66b1 (REL-44's F1 not pushed; told to push).
