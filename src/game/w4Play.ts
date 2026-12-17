@@ -136,7 +136,9 @@ export interface W4Host {
   hurt(dir: number): void;
   /** a Dot line, once per stage (`key` remembers it); `who` another speaker's (Pokey's) */
   /** `o.teach`: the stage's own teach (GuideOpts.teach): said on Tips too */
-  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', o?: { teach?: true }): void;
+  /** a tip once a stage; `who` speaks it; o.teach: the lesson for its beat; o.story: the stage's own story moment, said after whatever card
+   *  is up, never dropped (a story line the stage lays: engine.ts GuideOpts `laid`, its 60 s wait; the caught lines, ENG-45B) */
+  tip(key: string, text: string, seconds: number, who?: 'Dot' | 'Pokey', o?: { teach?: true; story?: true }): void;
   float(text: string, x: number, y: number, color: string): void;
   /** a lookout called the Sovereign */
   screech(x: number): void;
@@ -480,9 +482,10 @@ export class W4Play {
       // caught (DotKnot.snag): he frees her by keeping still beside her (on the net or on ground)
       const by = was.phase === 'caught' && besideDot(k, p.x, p.y);
       if (by) {
-        // (the lead's lines, 4-5: said once, as he comes to her)
-        h.tip('w4:caughtPokey', CAUGHT_LINES.pokey, 2.4, 'Pokey');
-        h.tip('w4:caughtDot', CAUGHT_LINES.dot, 3.4);
+        // (the lead's lines, 4-5: said once, as he comes to her, as story lines: after whatever card is up, never dropped. As a race's end
+        //  and as information each waited only 9 s, and behind a card held longer (the chime card on Easy) both went unsaid: ENG-45B)
+        h.tip('w4:caughtPokey', CAUGHT_LINES.pokey, 2.4, 'Pokey', { story: true });
+        h.tip('w4:caughtDot', CAUGHT_LINES.dot, 3.4, 'Dot', { story: true });
       }
       // a timed trip (DotKnot.timed): a gust over her path or a rock across it turns her back, unhurt (w4Net.ts tripHazard)
       const hazard = tripHazard(k, h.zones, w4.rocks ?? [], h.t);

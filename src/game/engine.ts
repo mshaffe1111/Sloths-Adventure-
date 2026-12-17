@@ -10936,7 +10936,11 @@ export class GameEngine {
       tip: (key, text, seconds, who, o) => {
         if (tipHeard(id, key)) return;
         markTipHeard(id, key);
-        const g = { ...(who && who !== 'Dot' ? { who } : {}), ...(o?.teach ? { teach: true as const } : {}) };
+        // (a story moment, o.story: its speaker named and held as a story line the stage lays, GuideOpts `laid`: the 60 s wait)
+        const g = {
+          ...(o?.story ? { who: who ?? ('Dot' as const), laid: true as const } : who && who !== 'Dot' ? { who } : {}),
+          ...(o?.teach ? { teach: true as const } : {}),
+        };
         this.guide(text, seconds, Object.keys(g).length ? g : undefined);
       },
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),
