@@ -1,13 +1,41 @@
 # DIRECT-45: 4-5 "Together", the whole level as data
 
-**WHERE IT STANDS (12:08 PM ET):** 4-5 is laid, plays to the shrine on every tier both settings (358/360 castBots, 3/3 real-page plays),
-every teach line shows, lock: ONLY 4-5 moved, drawcheck and paintcheck PASS. NOT DONE until the lead rules on the open items below; the
-netBot fix every bot count leans on is LOCAL and UNCOMMITTED (tools/inspect/netBot.ts, ruling 1). **NEXT STEP:** the lead's rulings 1-7;
-then merge ENG-45A's net-knot tip head, re-run directLevel45 + w4Runtime + castBots once, and the stills of the first knot.
+**WHERE IT STANDS (12:54 PM ET), FINAL HEAD fdcffbb45 + logs** (merged ENG-45A's accepted e989a850b at 7b61b0efe): 4-5 plays to the shrine on
+every tier both settings (castBots 358/360 with ENG-45A's netBot; my local bot fix dropped, every count made with it VOID), 4/4 real-page
+plays BAR PASS with ONE knot card, the lock ONLY 4-5, drawcheck PASS, final stills both shapes (stills-final/). OPEN, with the lead / the
+engine line: (1) the caught pair: on each page play one of Pokey's / Dot's lines is lost in the queue (dotGuide.ts:544, 9 s wait; dotLines.ts:205,
+dotGuide.ts:152); the scratch merge with t-eng-queue 2e3d0d565 is NOT clean (37 files), so that play waits on ENG-QUEUE on this line or a
+REL union (the lead's item 4: STOPPED there); (2) ENG-45B's job (6): climbTime ('the time model reads 145.3 s, as played 121.3 s') and
+w4Runtime 'Dot explains each piece' (its walker never hangs on a net): merge its head when named; (3) the suite on 88378b73f still running.
+**NEXT STEP:** merge ENG-45B's head and ENG-QUEUE's when named; re-run the Easy play (caught lines), climbTime, w4Runtime, directLevel45.
 
-DATA HEAD c694be25d (no src change after it; later commits are logs, stills, the trace and this page). Base
-0b5a3d8a2444146ead6acca6468d2810ae55b91d (ENG-45A's accepted head), branch t-direct-45. Plan: PLAN.md (the lead's GO 10:57 AM ET Thu 12-17,
-answers A-D). Brief read from 10:51 AM ET.
+DATA HEAD fdcffbb45. Base 0b5a3d8a2444146ead6acca6468d2810ae55b91d, branch t-direct-45. Plan: PLAN.md (the lead's GO 10:57 AM ET Thu 12-17).
+Brief read from 10:51 AM ET.
+
+## The final round on the merged head (counts copied from the logs)
+| Bar item | Counts line | Log |
+|---|---|---|
+| merge e989a850b | one conflict (w4Runtime's lookout test: ENG-45A's toy kept); tsc 0 errors | 7b61b0efe |
+| castBots 1-40 both settings on fdcffbb45 (ENG-45A's netBot) | kid N 40/40 med 160.5, kid E 40/40 149.7, adult N 40/40 160.5, adult E 40/40 149.8, child N 39/40 174.1, child E 40/40 156.2, middle N 39/40 166.9, middle E 40/40 150.4, expert N 40/40 160.7 (min 160.1); hits 0, lives 0, under the floor 0; least run 149.2 s; quick median 160.7 s. The 2 misses: child N 28 / middle N 30 'on a trunk' x 16788, the top-corner vault, CARRIED on the net bot's list (the lead) | castbots-FINAL2.txt + rows |
+| the same on 88378b73f (before the tangle mesh fix) | 358/360, the same 2 | castbots-FINAL.txt |
+| lines trace run3 on fdcffbb45 (lessons off, fresh save; cards that wait tapped after 2 s) | adult N upright 2:40 and sideways 2:41, kid E sideways 2:30, adult E upright 2:31: all to the shrine, 0 rescues, 0 hits, BAR PASS. ONE knot card ('Hang still under the knot. I'll untie it.' ~15 s at x 2676; '+1' is its queue count). way.4-5 once, ~45 s at x ~5660 (N) / ~40 s x ~5300 (E), held behind the knot card, before the scout teach (accepted). 'Rocks!' up from ~78 s to ~95 s. The caught pair: Normal shows Pokey's 'Hold still.' (112 s), Easy shows Dot's 'I AM holding still...' (105 s): the other line of the pair is lost each run (OPEN 1) | trace/run3/ |
+| lines trace run2 on 025dd3108 (before the mesh fix) | 4/4 shrine, BAR PASS; the tangle said the vine's 'Tied too high for you!' (fixed fdcffbb45); Easy: the kit's 'Chimes! Wind's coming.' late (95.8 s, x 12195) and the caught pair both lost | trace/run2/ |
+| the lock on the merged head vs 0b5a3d8a2 | `lock: 101/102 stages unchanged`, only 4-5 | lock-check-merged.txt |
+| drawcheck 4-5 alone on fdcffbb45 | `PASS (80 s` | drawcheck-45-final.txt |
+| named reds on the merged head | `# tests 132` `# pass 129` `# fail 2`: climbTime and w4Runtime 'Dot explains' (ENG-45B job 6) | named-merged.txt |
+| wayside / storyNoTwice / directLevel45 after moving way.4-5 | `# pass 31` `# fail 0` | wayside-move.txt |
+| the suite once on 88378b73f (all but the tangle's mesh flag) | running; at 1,863 results one red: 778 climbTime (ENG-45B) | suite-final.txt |
+| the first suite (on 1c8c770c7, mixed heads) | stopped at 12:11 PM when superseded; its reds read and named below | suite-first.txt |
+
+Final stills: `stills-final/4-5-normal-{upright,sideways}-NN-*.jpg` on fdcffbb45, looked at. One Dot at the scout and the slit now (ENG-45A's
+B). Rough, plainly: sideways at the last net's knots (30-32) Pokey sits at the bottom-left corner, partly cut (the knot view's tilt, ENG-45A
+named it); my shooter's card-tap loop adds game time, so 03-04 show the first knot already picked and 28 Dot already free (the earlier
+stills/ show the pick); 'DOT PICKED THE KNOT!' (w4Play.ts:498, a 0.8 s float, engine.ts:10942/11373) shows in shots taken right after a pick.
+
+## Since the plan, also changed (the lead's rulings)
+- way.4-5: wayside.ts World 4 row 5 `dotOn('knot:first:free', ...)` (the words kept), K1 named 'first': once, after the nets' teach.
+- The tangle knot laid `mesh` (its spot the old netting's foot): the net knot's teach, already said; no second knot card.
+- stageClue '4-5' "A Shadow Overhead": KEPT (the lead 7b).
 
 ## What changed (file: what)
 - `src/game/direct/level45.ts` (new): the level. Eleven beats in the design's order: the start (the nets' teach), the first net over solid

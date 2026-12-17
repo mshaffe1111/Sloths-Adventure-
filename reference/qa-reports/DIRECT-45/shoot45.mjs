@@ -90,7 +90,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     await page.evaluate((s) => { window.__pin = { x: s.x, y: s.y, net: s.net }; Object.assign(window.__engine().player, { x: s.x, y: s.y }); if (s.before) (0, eval)(s.before); window.__engine().clearGuide?.(); }, s);
     await sleep(s.wait ?? 800);
     // (Dot's cards tapped as a player would, once read: every shot but a teach's or the panel's, which show their card)
-    if (!/teach|panel/.test(s.name)) for (let i = 0; i < 6; i++) { const c = page.locator('text=/Tap here/').first(); if (!(await c.isVisible().catch(() => false))) break; await c.click({ timeout: 800 }).catch(() => {}); await sleep(250); }
+    if (!/teach|panel/.test(s.name)) for (let i = 0; i < 6; i++) { const c = page.locator('.dg-bub').first(); if (!(await c.isVisible().catch(() => false))) break; await c.click({ timeout: 800 }).catch(() => {}); await sleep(250); }
     const file = path.join(outDir, `${toy}-${setting}-${o.id}-${s.name}.png`);
     if (s.name.includes('panel')) { /* (the panel holds play: let it run) */ }
     await page.screenshot({ path: file });
