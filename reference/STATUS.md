@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:56 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -69,9 +69,12 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   2309/0, lock 102/102 vs da6d54f1d, only reference/ after the head; CHECKED. REPORTED: drawcheck 48/48, bots 1512/1512 + touch 504/504,
   page bot 18/18). GO the art job from 671f4819d: cut/48 (fe0c2938e) into src/assets + inventory, stand-ins replaced, stills of each moment
   both shapes, paintcheck, drawcheck, touched --base 671f4819d, lock. Budget 1 h, hard stop 1 h 30.
-- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces, code head a8f2d4d04 (four look items ACCEPTED Tue). RESUMED: prove
-  whose the rows of oval puffs over the world's bottom in the 4-94 stills are (its piece -> fix + retake; World 4's deep mist -> file:line
-  to the lead), then the checks once; budget 1 h 45.
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces ACCEPTED 4609d2d7a (the lead's accept.ts PASS: touched 262 files
+  2164/0, lock 102/102 vs 6f4d441e9, only reference/ after the head; the lead LOOKED at the 4-94 retakes earlier; CHECKED). Rough, named:
+  the wake reads as a second white fall in a still; her second line faint on white falls. Lane IDLE (woken only for a piece fault).
+- DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
+  'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride "She's going!
+  Jump into her wind and hold on!"; her line; the early drop; the ending; the journal). Plan (a) due in 20 min, then GO.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. Final head 6e9e0baaa (union merged 4052dadd7). REPORTED green:
   tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
   above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
@@ -87,7 +90,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 
 ## Next, in order (each item's detail: reference/archive/status/2026-12-15.md "Next")
 1. 4-3 + 4-4 release (0.10.14): one REL lane (xhigh) once DIRECT-43 and DIRECT-44 finish; the lead plays both; Matt's "push".
-2. DIRECT-45 (4-5 "Together", brief ebd44010b) after ENG-45A's accept. Then 4-6 (ENG-46A) -> DIRECT-46.
+2. 4-5: ENG-45A's accept (~1:20 PM, final code head e989a850b --base 0b5a3d8a2) and DIRECT-45's final round -> REL-45.
+   4-6: DIRECT-46 building from 4609d2d7a (plan, GO, build). Then 4-7 (ENG-47A resumes with its art) and 4-9 (ENG-49A).
 3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
    spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade). That run also brings back the PICKED SOURCE images (lossless), so
    any later re-cut is free and local.
@@ -118,3 +122,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 11:49 AM: LANE LOOK (branches opened): ENG-45A pushed e89490b44 ((2)/(C)+(3); named to DIRECT-45) and 465a7c759 (netBot reach, toy 4-55); ENG-48A checks 76ae3a776 (lock 102/102, bots 1512/1512, touch 504/504, page bot 18/18; touched log not yet in); ENG-MIST job 2 at 2fa86d215 (no retakes yet); ENG-46A no push in 51 min (touched running); DIRECT-45 stills of every beat 01f148d12: the lead LOOKED at all 33 upright: a level; 4 items sent (a lasting 'DOT PICKED THE KNOT!' label, the rocks card up at the tangle, ONE knot card after the merge, the slit teach). Re-armed the lane look for 12:19 PM.
 - 11:55 AM: ENG-48A ACCEPTED 671f4819d (accept.ts PASS, CHECKED); art job GO. ENG-45A head 766cf3818 ((1)-(5), (A)) named to DIRECT-45; (B) two Dots covers laid cards too. DIRECT-45 words: way.4-5 kept, once, after the net teach.
 - 11:56 AM: ENG-MIST job 2 ACCEPTED 2fa86d215 (accept.ts PASS + stills LOOKED, CHECKED); lane idle. ENG-QUEUE ca97bb9a2 accept-clean (REPORTED) but loses 4-2's headwind teach: lands only with ruling (c).
+- 12:17 PM: ENG-46A ACCEPTED 4609d2d7a (accept.ts PASS, CHECKED); lane idle. DIRECT-46 STARTED (session_01FhBbYJYUHWeTcZkZePpFYm, brief 2fb29d42f). DIRECT-45 merged ENG-45A's e989a850b (7b61b0efe), local bot fix dropped, final round running.
