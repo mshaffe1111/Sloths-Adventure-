@@ -19,29 +19,30 @@ fs.mkdirSync(outDir, { recursive: true });
 const port = Number(process.env.PORT || 5246);
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-/** the dives in the order the level lays them: 0 D1 first ride, 1 her line, 2 the wall's first ride, 3 her line again, 4-6 the wall,
- *  7-8 the crosswind twice, 9-10 the twist, 11 her great dive */
+/** the dives in the order the level lays them: 0 the first ride, 1 her line, 2 the wall's first ride, 3 her line again, 4-7 the wall,
+ *  8-9 the crosswind twice, 10 her line a third time, 11-12 the twist, 13 her great dive */
 const SHOTS = [
   { name: '01-feather', x: 1900, row: 0, phase: 'wake', u: 0.45 },
-  { name: '02-first-ride', x: 2140, y: 5360, leaf: true, row: 0, phase: 'wake', u: 0.5 },
+  { name: '02-first-ride', x: 2140, y: 5760, leaf: true, row: 0, phase: 'wake', u: 0.5 },
   { name: '03-line-told', x: 3150, row: 1, phase: 'tell', u: 0.7 },
   { name: '04-line-dive-out', x: 3150, row: 1, phase: 'dive', u: 0.5 },
   { name: '05-under-lip', x: 4110, row: 1, phase: 'dive', u: 0.8 },
   { name: '06-wall-wait', x: 5040, row: 2, phase: 'tell', u: 0.6 },
-  { name: '07-wall-ride', x: 5240, y: 5000, leaf: true, row: 2, phase: 'wake', u: 0.5 },
+  { name: '07-wall-ride', x: 5240, y: 5400, leaf: true, row: 2, phase: 'wake', u: 0.5 },
   { name: '08-line-again-lip', x: 6490, row: 3, phase: 'dive', u: 0.8 },
-  { name: '09-wall-top', x: 8500, row: 6, phase: 'wake', u: 0.4 },
-  { name: '10-halfway', x: 9140, row: 6, phase: 'quiet', u: 0 },
-  { name: '11-rest-panel', x: 10480, row: 6, phase: 'any', u: 0, wait: 2500 },
-  { name: '12-cross-lean', x: 11100, y: 3800, leaf: true, row: 7, phase: 'wake', u: 0.35 },
-  { name: '13-cross2-lean', x: 12620, y: 3420, leaf: true, row: 8, phase: 'wake', u: 0.35 },
-  { name: '14-drop-teach', x: 14120, row: 9, phase: 'quiet', u: 0 },
-  { name: '15-twist-second-told', x: 14630, y: 2720, leaf: true, row: 10, phase: 'tell', u: 0.8 },
-  { name: '16-twist-dropped', x: 14630, row: 10, phase: 'dive', u: 0.6 },
-  { name: '17-great-spray', x: 15800, row: 11, phase: 'dive', u: 0.8 },
-  { name: '18-great-ride', x: 16180, y: 1920, leaf: true, row: 11, phase: 'wake', u: 0.3 },
-  { name: '19-above-mist', x: 16600, row: 11, phase: 'any', u: 0, wait: 2500 },
-  { name: '20-exit', x: 17750, row: 11, phase: 'any', u: 0 },
+  { name: '09-wall-top', x: 9260, row: 7, phase: 'wake', u: 0.4 },
+  { name: '10-halfway', x: 10200, row: 7, phase: 'quiet', u: 0 },
+  { name: '11-rest-panel', x: 11260, row: 7, phase: 'any', u: 0, wait: 2500, after: 9000 },
+  { name: '12-cross-lean', x: 11880, y: 3850, leaf: true, row: 8, phase: 'wake', u: 0.35 },
+  { name: '13-cross2-lean', x: 13400, y: 3450, leaf: true, row: 9, phase: 'wake', u: 0.35 },
+  { name: '14-line-third-lip', x: 15490, row: 10, phase: 'dive', u: 0.8 },
+  { name: '15-drop-teach', x: 16320, row: 11, phase: 'quiet', u: 0 },
+  { name: '16-twist-second-told', x: 16830, y: 2900, leaf: true, row: 12, phase: 'tell', u: 0.8 },
+  { name: '17-twist-dropped', x: 16830, row: 12, phase: 'dive', u: 0.6 },
+  { name: '18-great-spray', x: 18000, row: 13, phase: 'dive', u: 0.8 },
+  { name: '19-great-ride', x: 18380, y: 1950, leaf: true, row: 13, phase: 'wake', u: 0.3 },
+  { name: '20-above-mist', x: 18900, row: 13, phase: 'any', u: 0, wait: 2500 },
+  { name: '21-exit', x: 19950, row: 13, phase: 'any', u: 0 },
 ];
 
 const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
@@ -101,6 +102,8 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     await page.screenshot({ path: file });
     console.log(o.id, s.name, JSON.stringify(st));
     if (!st || (s.phase !== 'any' && st.phase !== s.phase)) bad++;
+    // (a panel holds play while its lines show: let it finish before the next shot)
+    if (s.after) await sleep(s.after);
   }
   await ctx.close();
 }
