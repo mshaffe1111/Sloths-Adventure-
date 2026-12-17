@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:16 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:37 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -33,11 +33,11 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 2. 4-3 + 4-4 together (0.10.14): both levels are built and wait only on engine acceptances (4-3: ENG-QUEUE + ENG-MIST; 4-4: the
    ENG-CHIME union). Aim: a candidate on his test link tonight. NOT promised: no date until the lead runs the registration checks himself.
 3. 4-5: ENG-45A's checks -> the lead's accept -> DIRECT-45 builds it (brief ebd44010b).
-4. ART: Tuesday's run (sandbox 6b21f865b9ed41260c18f4f2) was LOST (the limit stopped the lead before the pictures came back; the sandbox
-   ran out its 50 min; ~$4.17, nothing bought). PAINT (Matt 10:52 AM: "Just add 55. So total is 58.93 now"): the true balance before was $3.93,
-   the lead's estimate was ~$5.57 high (HF-SPEND). RE-RUN started: sandbox 6b2404ceecc075d8acb99e2e (h200, 50 min) running run789.sh
-   (59dc65fbc): spec-789a's 66 takes, each half's contact sheet written the moment it ends. Then pick, cut to the lanes' sizes, bring
-   back, terminate, log; ENG-47A, ENG-48A and ENG-49A get their files.
+4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
+   upper bound; balance ~$54.76 (ESTIMATED). 20 files in reference/art/hf789/cut (fe0c2938e), every one LOOKED at over a checkerboard: 4-7
+   (Pokey's 4 slide frames + surprised, the moss crust/top/dip/lip), 4-8 (gate, horn, collar, 5 capuchin poses), 4-9 (her doors, her
+   ledge, the ledge lip). HELD BACK: 4-9's crown-band and spire-wall (seam ghosting where they repeat); re-cut on the next HF run.
+   ENG-48A wires its files after its accept; ENG-47A and ENG-49A get theirs when they resume.
 
 ## Lanes (about five working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/. accept.ts lives on branch t-eng-accept (b70dfd33d); worktree scratchpad/wt-accept.
@@ -63,7 +63,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   the knots. I hung on. We take turns."; knot-gated ledges >= 180 px over the net (ACCEPTED). LAID 1c8c770c7 (tsc, validateStage both
   settings, REPORTED). Two engine reds sent to ENG-45A. 2 h from GO, hard stop 4 h.
 - ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces, code head 671f4819d (framing ACCEPTED on the look Tue). RESUMED: the
-  checks once, base da6d54f1d; budget 1 h 30. Its monkey/horn/gate art waits for the re-run.
+  checks once, base da6d54f1d; budget 1 h 30. Its art is in (cut/48, fe0c2938e): told; it wires it after its accept, on GO.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces, code head a8f2d4d04 (four look items ACCEPTED Tue). RESUMED: prove
   whose the rows of oval puffs over the world's bottom in the 4-94 stills are (its piece -> fix + retake; World 4's deep mist -> file:line
   to the lead), then the checks once; budget 1 h 45.
@@ -83,8 +83,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 ## Next, in order (each item's detail: reference/archive/status/2026-12-15.md "Next")
 1. 4-3 + 4-4 release (0.10.14): one REL lane (xhigh) once DIRECT-43 and DIRECT-44 finish; the lead plays both; Matt's "push".
 2. DIRECT-45 (4-5 "Together", brief ebd44010b) after ENG-45A's accept. Then 4-6 (ENG-46A) -> DIRECT-46.
-3. Art re-run for 4-7/4-8/4-9 on Matt's "paint" (spec-789a at e1b5941fe, gen789.py/mk789.py/sheet789.py in reference/art/hf789/;
-   bring the sheets back the moment the run ends; ENG-49A's exact sizes are in the 12-15 archive, section ENG-49A).
+3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
+   spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade).
 4. Carried engine items: the door label under the menu leaf (labelSafe.ts ignores HUD corners); the page bot's process shim
    (firsttimer.ts:8310); "Gusts blow on a beat." said twice; drawcheck's 7 inherited breaches; vite outliving npx (netshoot/feathershoot);
    soil fills; the W4 rest pool; 3-8's dark shrine; job 26 (realReach pushes boulders only in its first loop); Easy sparkle; and the
@@ -107,3 +107,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 11:14 AM: DIRECT-45 laid 4-5; three engine faults to ENG-45A (net-knot tip, stageTime nets/knots, zones.test for direct levels). ENG-QUEUE fixed
   its own two w5Order reds at fc2960f7a (checks re-running). ENG-MIST named job 2's cause (61 puff images a frame, w4Play.ts:867-888). Art: round-1 cuts done.
 - 11:16 AM: DIRECT-44 STOP (chime card missing on 3 of 4 page plays) -> ruled (A), fault job to ENG-CHIME; ENG-QUEUE new head ca97bb9a2.
+- 11:37 AM: ART 789b done: 20 files committed fe0c2938e (2 held back for seams); sandbox terminated (CANCELED, CHECKED); HF-SPEND logged. DIRECT-45 lookout test ruled an engine job: ENG-45A job (4), a toy row.
