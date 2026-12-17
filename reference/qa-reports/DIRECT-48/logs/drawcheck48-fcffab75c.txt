@@ -1,1 +1,18 @@
 draw check: 4-8 at q0, upright and sideways, 4 spots each
+[land 22:39:03] 4-8 land 41s 4 spots, 33 counted frames, 170 sites 
+[port 22:39:03] 4-8 port 42s 4 spots, 33 counted frames, 137 sites 
+
+✓ 4-8 port
+  note shrunkOver2_5x 4.50 at spot 0 (x 1665) (reported; fails over 32)
+      src/game/w4Grit.ts:66 (piece) 1.06/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 0.33/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+✓ 4-8 land
+  note shrunkOver2_5x 12.25 at spot 0 (x 1665) (reported; fails over 32)
+      src/game/w4Grit.ts:66 (piece) 2.88/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 1.24/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+      src/game/sheetBake.ts:125 (drawSheet) 0.55/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (62 s; raw results in /tmp/drawcheck-Alv6HP)
+EXIT 0
