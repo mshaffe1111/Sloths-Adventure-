@@ -23,7 +23,8 @@ import { diveFaults, diveEasy, layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { DIVE, DIVE_EASY, bodyMeets, diveBody, divePhase, wakeRide, type DiveRow } from './dive.ts';
-import type { DivePiece } from './pieces/divePiece.ts';
+import { DIVE_PIECE, type DivePiece } from './pieces/divePiece.ts';
+import { fallsArtReady } from './w4FallsArt.ts';
 import { PIECE_KINDS } from './pieces/index.ts';
 import {
   CROSS_ROW, DIVE_CROSS_TOY, DIVE_GREAT_TOY, DIVE_LETGO_TOY, DIVE_LINE_TOY, DIVE_TOYS, DIVE_WAKE_TOY, GREAT_ROW, LETGO_ROW, LINE_ROW, WAKE_ROW,
@@ -417,4 +418,67 @@ test('every dive toy lays on both settings and passes the stage check', () => {
     assert.deepEqual(validateStage(st).errors, [], `${id} ${s}`);
   }
   setDifficulty('normal');
+});
+
+test('her great dive\'s spray stamps no picture over the view (one soft veil there: stamped mist puffs read as rows of ovals); its painted plumes rise only off her water', async () => {
+  // (the falls set "loads" here, so its pictures are drawn and can be counted: a stand-in Image that loads at once)
+  const made: object[] = [];
+  const g = globalThis as { Image?: unknown };
+  const had = g.Image;
+  g.Image = class { onload: (() => void) | null = null; onerror: (() => void) | null = null; width = 2048; height = 2048; naturalWidth = 2048; naturalHeight = 2048; complete = true; private s = '';
+    constructor() { made.push(this); }
+    get src() { return this.s; }
+    set src(v: string) { this.s = v; setTimeout(() => this.onload?.(), 0); } };
+  try {
+    fallsArtReady();
+    await new Promise((r) => setTimeout(r, 20));
+    assert.ok(fallsArtReady(), 'the falls set is in');
+    const T = GREAT_ROW;
+    const st = layDirect(threadFixtureLevel(DIVE_GREAT_TOY), layOf(DIVE_GREAT_TOY)('normal'), 'normal');
+    const piece = DIVE_PIECE.start(st as never, undefined as never) as unknown as DivePiece & { step(dt: number, h: unknown): void; draw(c: unknown, l: string, h: unknown): void };
+    const d = st.dives![0];
+    const host = { t: 0, easy: false, player: { x: T.at + 20, y: T.low, height: 60, grounded: true }, platforms: [], say() {},
+      view: { x: d.to.x - 422, y: d.wake.bottom - 300, w: 844, h: 390, zoom: 1 } };
+    piece.step(1 / 30, host);
+    assert.ok(Number.isFinite(piece.armed[0]), 'armed at its mark');
+    for (const [phase, at] of [['dive', d.tell + d.dive * 0.8], ['wake', d.tell + d.dive + d.wake.time * 0.2]] as const) {
+      host.t = piece.armed[0] + at;
+      piece.step(1 / 30, host);
+      assert.equal(piece.phase(0).phase, phase);
+      const drawn = (layer: string) => {
+        // (each call kept with where it lands: the translate and flip in force, kept through save/restore)
+        const calls: Array<{ k: string; a: unknown[]; at: { x: number; y: number; sx: number } }> = [];
+        let at = { x: 0, y: 0, sx: 1 };
+        const kept: Array<typeof at> = [];
+        const ctx = new Proxy({ globalAlpha: 1 } as Record<string | symbol, unknown>, {
+          get(o, k) {
+            if (k in o) return o[k];
+            if (k === 'createLinearGradient' || k === 'createRadialGradient') return () => ({ addColorStop() {} });
+            if (k === 'save') return () => { kept.push(at); };
+            if (k === 'restore') return () => { at = kept.pop() ?? at; };
+            if (k === 'translate') return (x: number, y: number) => { at = { ...at, x: at.x + x * at.sx, y: at.y + y }; };
+            if (k === 'scale') return (x: number) => { at = { ...at, sx: at.sx * Math.sign(x) }; };
+            return (...a: unknown[]) => { calls.push({ k: String(k), a, at }); };
+          },
+          set(o, k, v) { o[k] = v; return true; },
+        });
+        piece.draw(ctx, layer, host);
+        return calls;
+      };
+      const falls = (c: Array<{ k: string; a: unknown[]; at: { x: number; y: number; sx: number } }>) => c.filter((q) => q.k === 'drawImage' && made.includes(q.a[0] as object));
+      const screen = drawn('screen');
+      assert.equal(screen.filter((q) => q.k === 'drawImage').length, 0, `${phase}: nothing stamped over the view`);
+      assert.equal(screen.filter((q) => q.k === 'fillRect').length, 1, `${phase}: one veil`);
+      const rise = falls(drawn('world'));
+      assert.ok(rise.length >= 5, `${phase}: the spray rises off her water (${rise.length} plumes)`);
+      for (const q of rise) {
+        const [, , , , , x, y, w, h] = q.a as number[];
+        const mid = q.at.x + (x + w / 2) * q.at.sx, foot = q.at.y + y + h;
+        assert.ok(mid > d.wake.x0 - 150 && mid < d.wake.x1 + 150, `${phase}: a plume over her water (x ${Math.round(mid)})`);
+        assert.ok(Math.abs(foot - (d.wake.bottom + 20)) < 1, `${phase}: standing on her water (foot ${Math.round(foot)})`);
+      }
+    }
+  } finally {
+    g.Image = had;
+  }
 });
