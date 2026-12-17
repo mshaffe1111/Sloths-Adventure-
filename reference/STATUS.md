@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -82,6 +82,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   line saying leaf/glide (firsttimer.ts:3835) -> it must know what earlier stages taught (data, no stage ids); castBots 4-2/4-3/4-4 before/
   after; (B) w4.nests used by no stage -> retire or toy; the journal's "Harpy Eaglets" stage (journalMet.ts eaglet ['4-6']) for the lead
   to rule; (C) stageTime's dive waits (rollGuard 4-6 says 76 s). Budget 1 h 30, hard stop 2 h 15; accept --base 4609d2d7a.
+  Checkpoint (1) 12:52 PM RULED: A1 taughtBefore (moves an earlier stage of the same world taught, from the game's own move words; reaches
+  every world: any LIVE stage's bots worse = STOP); A2 its own wakeSteer steered for the first blowing wake on the stage, not his (GO);
+  B journal eaglet -> 4-8 (her chicks); the old nests piece retired on t-eng-46r cut from t-direct-46 + its head; C diveTime.ts in
+  ENG-45B's style. Cross-world carry-over: a carried item.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -151,3 +155,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:43 PM: DIRECT-45: the caught lines are dropped behind a held card (9 s waits) -> ENG-45B job (c). NOTE for the 0.10.14 REL lane: t-eng-queue and the 4-5/4-6 line conflict in 37 files (two lines: pre-release W4 base vs main after 0.10.13); the union is REL's.
 - 12:45 PM: ENG-QUEUE ACCEPTED 2e3d0d565 (the lead's accept.ts PASS, CHECKED). DIRECT-43 woken for its final round (queue + mist merged).
 - 12:51 PM: LANE LOOK (branches opened): ENG-48A gate 24cd71195 (the lead's panel in, posts hug it): the lead LOOKED at 4-62 shut/up both shapes: reads shut, CHECKED; its touched + lock on the new head pending. DIRECT-43 merged queue + mist, molting back (599308601), checks running. ENG-45B (a) 4393446be, (b) 787ac378a (the lead's option 1: laid-hint stages hear the kit's words too), (c) next. DIRECT-45 03c99f778: trace run3 BAR PASS, the caught pair loses a line each run (= ENG-45B (c)). ENG-CHIME no push since 596171612 (report next). ENG-46A no push yet. DIRECT-46 2f33bc3cd. Re-armed 1:20 PM.
+- 12:52 PM: ENG-46A checkpoint (1): two bot causes red (no carried skills; wakeSteer on the wrong wake) -> rulings A1/A2/B/C sent.
