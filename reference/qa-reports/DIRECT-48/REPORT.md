@@ -75,7 +75,8 @@ the gap itself is just off screen upright. The level does not ship without the v
 | (the first page play, before taps) | 12 rescues at the lookouts' trees: the page bot dropped every punch; lines BAR PASS | trace/logs-fcffab75c-notaps/ |
 
 ## Rough spots, plainly
-- On kid Easy with a fresh save the collar teach is held behind the fern clue's second showing and the kit's lookout tip (above).
+- HELD (engine; the lead's ruling 5:39 PM, queued after ENG-QUEUE3): on kid Easy with a fresh save the collar teach is held to x3832, past the first lookout (3260), behind the fern clue's second showing (x2627-2941) and the kit's keeper must-tip (x3217-3593). Its red: trace/logs-fcffab75c/trace-4-8-kid-easy-sideways-fresh.txt and trace/logs-fcffab75c/4-8-kid-easy-sideways-fresh/log.json. The line and the lookout are not moved.
+- castBots' `--input touch` never sets taps (engine-line tool fault, queued); tools/inspect/touch48.ts is 4-8's touch record.
 - The kit's veil tip says "...while she goes by" (ENG-48C changes the words).
 - The kit's chime/zone card "Gusts blow on a beat. Watch the leaves." shows on 4-8, where nothing shows leaves (stills-final, sideways).
 - The cliff face behind floor I's first overhang ends in hard straight edges (a rectangle) both ways up; without it the shelf read as a rock
