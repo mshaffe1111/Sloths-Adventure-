@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -54,6 +54,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   card is dropped at the shrine; condition: a new player still sees it on 1-1 before its shrine (by rule, no stage ids). Bar: red/green +
   plants, queue tests, touched/lock, the 4-6 trace on the trial + fix, real-page lessons-ON on 1-1/4-2/4-3/4-4 none worse. Budget 1 h,
   hard stop 6:15 PM.
+  ENG-QUEUE2 REPORT be1064eaa (4:57; it read the lead's stop only at 4:56): disclosed one gust fix tried in the working tree, never
+  committed, reverted, kept as notes/gust-trial-not-applied.patch (gust then shown x12242, after the chime): a lead for ENG-QUEUE3.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
@@ -121,6 +123,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   4:58: quick = kid tier; bar none under 2:00, kid median aim 2:30, 2:15+ accepted if every beat is real; Easy keeps both per floor;
   time from beats nobody can walk through (horn clocks, clocked winch gates, veils, the lookout's eat window, 4-3's patience pieces);
   kid median after III and after V; if still under 2:00 after V, STOP with numbers.
+  REPORTED 4:59: III-V rebuilt f35fbfd8e. 580 px horn walks: every bot rescued (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 at
+  200 px/s: ENGINE MISMATCH, CARRIED) -> back to 330. 6 veils: kid 125, adult 111 (under 2:00). 9 veils: s1-2 none under 2:00, kid 146,
+  adult 132. RULED 5:00 PM: at most 6 veils (nine is the same walk again); the missing seconds from 4-3's patience pieces as a reprise
+  (III, where the taught gate was met open, and one more floor); bar unchanged (none under 2:00 s1-40, kid median 2:15+); s1-40 on
+  f35fbfd8e finishes as the 9-veil reference.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -185,16 +192,15 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-LIP, ENG-CI, ENG-39A, ENG-39B, ENG-39C, ENG-41A.
 
 ## Next, in order (each item's detail: reference/archive/status/2026-12-15.md "Next")
-1. 4-3 + 4-4 release (0.10.14): one REL lane (xhigh) once DIRECT-43 and DIRECT-44 finish; the lead plays both; Matt's "push".
-   THE UNION IS BIG (the lead's merge-tree, 1:07 PM): main + t-direct-44 conflicts in 24 files, main + t-direct-43 in 24 (the W4 base line
-   never took main's 0.10.12/0.10.13 release fixes); t-eng-queue vs the 4-5 line 37. Budget the REL lane for it (xhigh), and start it the
-   moment a lane frees, on the accepted engine heads, before the levels' last data lands.
-2. 4-5: ENG-45A's accept (~1:20 PM, final code head e989a850b --base 0b5a3d8a2) and DIRECT-45's final round -> REL-45.
-   4-6: DIRECT-46 building from 4609d2d7a (plan, GO, build). Then 4-7 (ENG-47A resumes with its art) and 4-9 (ENG-49A).
+1. 0.10.14 (4-3 + 4-4): REL-44 re-freezes once ENG-R6 lands; the lead plays both, republishes EnK5, tells Matt; Matt's "push".
+2. REL-45 (4-5 + 4-6) after 0.10.14 merges: the union with main brings the queue work; adds ENG-46E 9961c5989, ENG-46F's head, ENG-46B
+   job 2, ENG-QUEUE3's head, ENG-45A e89490b44 (zones #14); its bar names the lessons-ON spy trace on 4-6 on the union.
+   Then 4-7 (ENG-47A resumes with its art) and 4-9 (ENG-49A); 4-8 in DIRECT-48 (+ ENG-48C part 1, ENG-48E parts 2-5, ENG-48D waits).
 3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
    spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade). That run also brings back the PICKED SOURCE images (lossless), so
    any later re-cut is free and local.
-4. Carried engine items: the door label under the menu leaf (labelSafe.ts ignores HUD corners); the page bot's process shim
+4. Carried engine items: the horn walk mismatch (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 px at 200 px/s, DIRECT-48 12-17);
+   R5's 4-3 over-read vs castBots (ENG-R6's final numbers); 4-3's bot rescues at the mist stands (tools); the door label under the menu leaf (labelSafe.ts ignores HUD corners); the page bot's process shim
    (firsttimer.ts:8310); "Gusts blow on a beat." said twice; drawcheck's 7 inherited breaches; vite outliving npx (netshoot/feathershoot);
    soil fills; the W4 rest pool; 3-8's dark shrine; job 26 (realReach pushes boulders only in its first loop); Easy sparkle; and the
    tools list (item 4 of the archive).
@@ -334,3 +340,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   hard stop 6:15). SLIP: the lead's ENG-QUEUE3 message said 4:57; date said 4:56 (typed ahead by a minute). Owned.
 - 4:59 PM: ENG-R6 found its own double count (4-3 quick 131.1 s, no route over-read); REL-44 rebuilt 4-3 (M1b); spire view draws
   (looked at); ENG-48C stops after part (1), ENG-48E (fresh) takes parts 2-5; DIRECT-48 floors I-II rebuilt, kid 84 s, ruled on time sources.
+- 5:00 PM: 4-8 rebuilt I-V (9 veils: none under 2:00 at s1-2) -> ruled back to <=6 veils + 4-3 patience pieces as reprise.
+  NEW CARRIED (engine/tools): the bots' hide dash (170 px/s + 0.4 s) vs hornFaults (680 px at 200 px/s) disagree on how long a horn walk may be.
