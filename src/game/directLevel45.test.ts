@@ -128,6 +128,8 @@ test('every knot is the only way on: the ledge its net leads to stands out of a 
     const [m0, m1, m2] = [X.m0, X.m1, X.m2];
     assert.ok(m1.bottom < m0.top + NET.hands - LEAP_RISE - NET.hands, `${s}: M1 in a leap off M0`);
     assert.ok(m2.bottom < m1.top + NET.hands - LEAP_RISE - NET.hands, `${s}: M2 in a leap off M1`);
+    // (the top's catch shelf, under B3 and M2's end: out of a leap off M1, so B2's knot is still the way to M2)
+    assert.ok(X.catch.y < m1.top + NET.hands - LEAP_RISE - 26, `${s}: the catch shelf in a leap off M1`);
   }
 });
 

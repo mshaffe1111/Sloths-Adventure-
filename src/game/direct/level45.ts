@@ -112,9 +112,11 @@ export const X = {
   b2: { x0: 15444, x1: 15764, top: 580, bottom: 1120 },
   m2: { x0: 15764, x1: 16468, top: 460, bottom: 680 }, k8Spot: { x0: 16388, x1: 16468, feet: 530 },
   b3: { x0: 16468, x1: 16788, top: 210, bottom: 720 },
-  /** a catch shelf on the top's cliff face under B3, at its foot: a slip back off the top's lip after the vault lands here, and he takes
-   *  B3 again (STAGE-RULES' catch under a high climb: without it the fall was to L8, 1,540 px, castBots r4: 19 of 23 misses) */
-  catch: { x0: 16468, x1: 16788, y: 720 },
+  /** a catch shelf on the top's cliff face under B3, at its foot, reaching on under M2's end: a slip back off the top's lip after the
+   *  vault lands here (a child's leap back with the leaf open came down 40 px short of B3's end, castBots r5), and he takes B3 again
+   *  (STAGE-RULES' catch under a high climb: without it the fall was to L8, 1,540 px, castBots r4: 19 of 23 misses). Out of a leap off
+   *  M1 (its top's leap reaches 810): B2's knot is still the only way to M2 */
+  catch: { x0: 16148, x1: 16788, y: 720 },
   l9: [16788, 17570] as const,
   /** the flags (levels.test: none over 2,300 apart): the rock, L2, L3, L4, the step down, L6, the rest, before the last net, under its
    *  middle (a fall off M1 or M2 lands there), the top */
