@@ -1,0 +1,25 @@
+ENG-46F (engine, Opus 5.5 high, tag engine). Owner: the ENG-HANG / ENG-46C session, woken. Brief by the lead, 12-17.
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+TWO LOOK FAULTS on 4-6's final head (DIRECT-46, t-direct-46 5dfb549d3; code = 0b394726b, which holds your a22375c48):
+(1) THE TOLD LINE OVER A RISING RIDER IS HIDDEN UPRIGHT. At the twist, her second line is told while he rides her first wake up.
+    DIRECT-46's numbers (its REPORT.md and message, 4:09 PM): cameraFollow.ts puts his feet 55% down a 952 world px view upright
+    (zoom 0.886); the HUD band is ~158 world px; ~366 px clear over his feet, LESS while he rises (the camera trails a rise: stills
+    16b/16c show feet ~28% down, ~270 px over them, most under the HUD). The line is told 6.0-7.6 s (Normal) 349-733 px over his feet,
+    so it is in or above the HUD band, and her told lane is off the screen in 16b/16c. Toy 4-92 has the same fault (ENG-46A's rough
+    spot 2). Rule (Matt): nothing he needs is behind the HUD. THE JOB: while a dive's line is told within reach of him, the camera
+    frames that line in the clear view under the HUD (as the shelter framing does for an overhang), both shapes, both settings; no
+    stage ids; the level's data unchanged (the twist's timing is toy-proven: do not move the line).
+(2) A FAINT HORIZONTAL JOIN IN THE FALLS behind the twist, where the falls' tiles change, just over his head on the basin floor:
+    reference/qa-reports/DIRECT-46/stills-final/falls-join-twist.jpg on t-direct-46 (the seam boxed in red; also in still 16a).
+    THE JOB: find it in the falls draw (file:line) and make the join invisible in the real game, upright and sideways.
+BASE: origin/t-direct-46 5dfb549d3. Branch t-eng-46f. Push there only.
+BAR: (1) a test red on the base, green after (the told line's y inside the clear view for every frame of the tell, a rising rider,
+both shapes), a plant red; toy 4-92 and 4-6's twist: stills upright + sideways while the line is told (the lead looks); the shelter
+framing and every other camera test unchanged. (2) a still of the same spot before/after, 2x crop. Then: castBots 4-6 1-40 both
+settings fake (still 360/360, 0 rescues), dive bots 540/540, drawcheck 4-6, frame cost of 4-6's worst frame base -> head
+(PERFORMANCE-RULES 8.1), tsc, `npx tsx tools/team/touched.ts 5dfb549d3 > log` with FIRST LINE '# touched <head> base 5dfb549d3' then
+the listed files, lockall --layouts 16 record on 5dfb549d3, check on your head. Inherited reds on this base: validate 40-43, zones #14,
+stageQuality 1 and 8 (ENG-46E): name them, never fix them here.
+Logs under reference/qa-reports/ENG-46F/. Report head, counts, pictures to the lead. Times pasted from date.
+CLOCK: causes in 15 min to the lead; about 1 h, hard stop 1 h 30 from your start.
