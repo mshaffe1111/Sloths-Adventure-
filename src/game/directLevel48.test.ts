@@ -17,7 +17,7 @@ import { DOT_LINES } from './dotLinesData.ts';
 import { DOT_HINTS, findForStage } from './finds.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { END, FIVE, LEVEL_48, LINE_IDS_48, LINES_48, ONE, OUTCROP, PANEL_48, RISE, STAIR, TOP, Y } from './direct/level48.ts';
+import { BUD, END, FIVE, LEVEL_48, LINE_IDS_48, LINES_48, ONE, OUTCROP, PANEL_48, RISE, STAIR, TOP, Y } from './direct/level48.ts';
 import { validateStage } from './levelCheck.ts';
 import { CAP } from './capuchin.ts';
 import { KEEP } from './direct/cliffKeep.ts';
@@ -92,13 +92,18 @@ test('five floors climbing left to right, each a run ending in a stair RISE high
   for (const s of SETTINGS) {
     const climbs = all(s, 'climbs').sort((a, b) => a.x - b.x);
     assert.deepEqual(climbs.filter((c) => stairs.includes(c.x)).map((c) => [c.x, c.bottom, c.top]), stairs.map((x, i) => [x, ys[i], ys[i + 1]]), `${s}: the five stairs`);
-    // (the outcrops: RISE up, OUTCROP.w across, and the floor past it back at the floor it rose from)
-    const outcrops = climbs.filter((c) => !stairs.includes(c.x));
-    assert.equal(outcrops.length, 3, `${s}: the outcrops on I, II and IV`);
-    for (const c of outcrops) {
-      assert.equal(c.bottom - c.top, RISE);
-      const past = all(s, 'floors').find((f) => !f.thin && f.x0 === c.x + STAIR.in + OUTCROP.w);
-      assert.ok(past && past.y === c.bottom, `${s}: past the outcrop at ${c.x}, the floor it rose from`);
+    // (the outcrops: RISE up, OUTCROP.w across, and the floor past it back at the floor it rose from; the way up a climb on I and IV, a
+    //  bud on II and III (4-3's patience piece: a wait nobody walks through, the lead's ruling 5:01 PM) lifting him the RISE)
+    const climbUps = climbs.filter((c) => !stairs.includes(c.x));
+    assert.equal(climbUps.length, 2, `${s}: the outcrops climbed on I and IV`);
+    const buds = all(s, 'patience');
+    assert.deepEqual(buds.map((b) => [b.kind, b.rise, b.x1 - b.x0, b.fill]), [0, 1].map(() => ['bud', RISE, BUD.pad, s === 'easy' ? BUD.easyFill : BUD.fill]), `${s}: the buds on II and III`);
+    const faces = [...climbUps.map((c) => ({ x: c.x + STAIR.in, floor: c.bottom })), ...buds.map((b) => ({ x: b.x1, floor: b.floor }))];
+    assert.equal(faces.length, 4);
+    for (const f of faces) {
+      const top = all(s, 'floors').find((q) => !q.thin && q.x0 === f.x);
+      const past = all(s, 'floors').find((q) => !q.thin && q.x0 === f.x + OUTCROP.w);
+      assert.ok(top && top.y === f.floor - RISE && past && past.y === f.floor, `${s}: the outcrop at ${f.x}: up RISE, and down again to its floor`);
     }
     for (let i = 0; i + 1 < ys.length; i++) assert.equal(ys[i] - ys[i + 1], RISE);
     assert.deepEqual(all(s, 'notches').sort((a, b) => a.n - b.n).map((q) => [q.n, q.floor]), [1, 2, 3, 4, 5].map((n, i) => [n, ys[i]]), `${s}: notches I-V`);
