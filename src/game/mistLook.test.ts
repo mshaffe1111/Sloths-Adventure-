@@ -17,7 +17,8 @@
  *      mist settles, he is in the view at EVERY frame (the lead, 12-15: he still has control while it is framed), and at some moment the
  *      view holds the next three hidden ledges (each at least 3/4 of it across the view), or, where three and him do not fit at the
  *      readable cap (bossCamera.ts GIANT_FRAME.max), as many of them as fit with him at the view's near edge; then, while he still
- *      stands, the view is back to its usual width (after MIST_LOOK's hold and ease back), and at no frame does it jump: 40 px sideways a frame at most
+ *      stands, after MIST_LOOK's hold and ease back, the view is exactly the same stand's view with no mist look (no trace: the lead's
+ *      ruling 12-17, ENG-MISTREST; the at-rest look included), and at no frame does it jump: 40 px sideways a frame at most
  *      (cameraTurn.test.ts's standard, QA `camjump`), after any eased widening's own move.
  */
 import test from 'node:test';
@@ -415,6 +416,39 @@ type Eng = {
   updateCamera: () => void; viewCssW: number; viewCssH: number; introT: number; zoom: number; applyZoom(): void;
 };
 
+/**
+ * the view at 14 s on the stand, standing still, the same frames and input as test 2's (walk on, stand), with the mist's look ON or OFF
+ * (off: the World 4 kit's look gives no mist look; anything else it looks at is as it was). The lead's ruling (12-17, ENG-MISTREST): the
+ * at-rest look is the game's rule everywhere, and the mist look leaves NO trace once its hold and ease back are over: from then on the view
+ * is exactly the one the same stand gives with no mist
+ */
+function standView(w: number, h: number, mist: boolean): { x: number; vw: number } {
+  setDifficulty('normal');
+  const was = DIRECT_LEVELS[STILL_TOY];
+  DIRECT_LEVELS[STILL_TOY] = { id: STILL_TOY, layouts: [{ normal: roomLayout(), easy: roomLayout() }] };
+  try {
+    const r = withFixtureConfig(threadFixtureLevel(STILL_TOY), () => new RealPlay(STILL_TOY, 1));
+    const e = r.e as unknown as Eng;
+    e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e);
+    e.viewCssW = w;
+    e.viewCssH = h;
+    e.introT = 99;
+    e.applyZoom();
+    if (!mist) {
+      const kit = (r.e as unknown as { w4: { look: (x: number, y: number) => { mist?: boolean } | null } }).w4;
+      const look = kit.look.bind(kit);
+      kit.look = (x, y) => { const l = look(x, y); return l?.mist ? null : l; };
+    }
+    r.stand(R.edge - STAND - 200, U);
+    for (let i = 0; i < 30; i++) r.frame();
+    for (let i = 0; i < 200 && e.player.x < R.edge - STAND / 2; i++) r.frame({ right: true });
+    for (let i = 0; i <= 30 * 14; i++) r.frame();
+    return { x: e.camera.x, vw: e.camera.viewportWidth };
+  } finally {
+    DIRECT_LEVELS[STILL_TOY] = was;
+  }
+}
+
 for (const [w, h] of [[390, 844], [844, 390]] as const) {
   test(`2 shown, ${w}x${h}: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him`, () => {
     setDifficulty('normal');
@@ -444,7 +478,7 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
       // (how many of the next three fit with him at the near edge of the widest readable view: 3/4 of each ledge inside it)
       const usual = e.camera.viewportWidth, far = e.player.x - HERO_KEEP - GIANT_FRAME.padX + usual * GIANT_FRAME.max;
       const need = [0, 1, 2].filter((k) => R.hid[k][0] + 0.75 * (R.hid[k][1] - R.hid[k][0]) <= far - 1).length;
-      let best = '', cut = '', lost = '', wideLate = 0;
+      let best = '', cut = '', lost = '', late = { x: NaN, vw: NaN };
       for (let i = 0; i < 30 * 18; i++) {
         const was = e.camera.x, wide = e.camera.viewportWidth;
         r.frame(i < 30 * 15 ? undefined : { right: e.player.x < R.edge - 10 });
@@ -458,16 +492,23 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
         // (his body, 20 px each side of his middle, in the view at every frame)
         if (!lost && (px - 20 < e.camera.x || px + 20 > e.camera.x + vw)) lost = `at ${(i / 30).toFixed(1)} s he is at ${Math.round(px)}, the view ${Math.round(e.camera.x)}..${Math.round(e.camera.x + vw)}`;
         // (still standing, well after the hold and the ease back: how wide the view is)
-        if (i === 30 * 14) wideLate = vw;
+        if (i === 30 * 14) late = { x: e.camera.x, vw };
       }
       assert.ok(need >= 2, `${w}x${h}: the room proves nothing (only ${need} of the next ledges can fit)`);
       assert.equal(lost, '', `${w}x${h}: he left the view`);
       assert.ok(framed, `${w}x${h}: the view never held the next ${need} ledges that fit with him (at most ${shown}, ${best}; ledges ${R.hid.slice(0, 3).map((q) => `${q[0]}..${q[1]}`).join(', ')})`);
       assert.equal(cut, '', `${w}x${h}: the view jumped`);
-      // (back to the usual view while he still stands: the mist is fully shown about 4 s in, then the hold and the ease back, then the
-      //  widening's own ease in; 14 s is well past them all)
+      // (NO TRACE once it is over, the lead's ruling 12-17: still standing at 14 s, the view is exactly the same stand's view with the mist's
+      //  look off, the same frames and input (standView), the at-rest look included, never a fixed "usual" width: until ENG-MISTREST this
+      //  read the width as he stepped on, mid-ease of an earlier widening, and missed that the at-rest look never came back. The mist is
+      //  fully shown about 4 s in, then the hold and the ease back, then the widening's own ease; 14 s is well past them all)
       assert.ok(4 + LOOK.hold + LOOK.back + 3 <= 14, 'the hold is longer than the test waits');
-      assert.ok(Math.abs(wideLate - usual) < 1, `${w}x${h}: still standing at 14 s, the view is ${wideLate.toFixed(0)} wide, not back to its usual ${usual.toFixed(0)}`);
+      const off = standView(w, h, false);
+      assert.ok(Math.abs(late.vw - off.vw) < 1 && Math.abs(late.x - off.x) < 1,
+        `${w}x${h}: still standing at 14 s, the view is ${Math.round(late.x)}..${Math.round(late.x + late.vw)} (${late.vw.toFixed(0)} wide); with no mist look the same stand shows ${Math.round(off.x)}..${Math.round(off.x + off.vw)} (${off.vw.toFixed(0)} wide)`);
+      // (and the run with it on is the test's own run: standView with the look on lands on the same view, so the two are like with like)
+      const on = standView(w, h, true);
+      assert.ok(Math.abs(on.vw - late.vw) < 1 && Math.abs(on.x - late.x) < 1, `${w}x${h}: standView does not replay the test's own run (${Math.round(on.x)} vs ${Math.round(late.x)})`);
     } finally {
       DIRECT_LEVELS[STILL_TOY] = was;
     }
