@@ -1,5 +1,25 @@
 # DIRECT-43: 4-3 "Not in a Hurry" as data (branch t-direct-43)
 
+## The chimes' line (the lead 6:20 PM ET 12-17, 0.10.14 freeze 3), by 6:30 PM ET (container `date`)
+
+The release head 261a94d68 failed w4Runtime "Dot explains each World 4 piece": '4-3: nothing Tips shows says "chime|wind" before the first of chimes at (2440, 1500)'. My two wind lanes (26e76a9aa) came without a teach row; the root of that miss is under Learned below. The fix is data only, and only in 4-3:
+- 787248b5a: the kit's own line (dotTips.ts ZONE_LINE.windChimes, read and never retyped) laid as 4-3's teach row, `thing: 'chimes'`. It stands at x 1990: CHIME_SAY 450 before the first chime (as level44.ts lays it) and past the first frond's landing (1800).
+- d66dd41df: directLevel43 holds it as the third laid teach line.
+
+Only the release has ZONE_LINE.windChimes (ENG-CHIME), not t-direct-43. So every check below ran on the release tip e48fc3aac (which contains 261a94d68, with level43.ts byte-identical to 26e76a9aa) with both commits cherry-picked on top. On t-direct-43 alone, directLevel43's chime assertion fails, by design: that branch has no line to read.
+
+| check (e48fc3aac + the two commits) | result | log |
+|---|---|---|
+| tsc | 0 | - |
+| w4Runtime.test.ts, whole file, fresh process (`node --import tsx --test`) | 16/0 (was 15/16) | logs/chime-w4Runtime.txt |
+| directLevel43, storyNoTwice, chimeOnce, whole | 6/0, 5/0, 5/0 | logs/chime-*.txt |
+| castBots 4-3 s1-10 both settings | 0 under 2:00, 0 hits; kid/adult 10/10 both; child N 10 E 9, middle N 10 E 9, expert 9 (rescued at the mist stand, as before) | logs/castbots-chime-1-10.* |
+| fresh-save page play, lessons ON, adult Normal upright (REL-44's pagebot44) | SHRINE 144.3 s, 0 rescues, 0 errors. The chime card's words are in the page at x2194 (the "Flick up" tip held it from 1990) and the card is up by x2351 / x2406, before the first chime at 2440 | chime-play/ |
+| a still of it | chime-play/m-016-x2406.png: the card reads "When the chimes ring, a gust is coming. Hold tight!", Pokey at the chimes. Taken by a scratch copy of pagebot44 that only shoots every 0.15 s instead of 1 s | chime-play/ |
+| lock vs e48fc3aac | LOCKLINE2 | logs/lock-chime-vs-e48fc3aac.txt |
+
+Learned: a lane of a World's hazard laid in a level is a FIRST meeting on that level's own save path, even when another stage taught it. "Taught in 4-2" was true for the player who played 4-2, but the w4Runtime check (and a fresh save) asks every stage that lays chimes to show the kit's line before its first chime. Next time a builder adds any zone row, they should grep the World's teach tests (w4Runtime "explains each piece") before reporting.
+
 ## Round 12-17 (base b7ed322ba): final state at 4:48 PM ET Thu 12-17 (container `date`)
 
 Merged by hash: ENG-QUEUE 2e3d0d565, ENG-MIST 2fa86d215 (both hunks kept at w4Play.ts), t-eng-hang 59f42e01f. Data since:
