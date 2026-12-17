@@ -22061,3 +22061,4 @@ ok 3161 - NO BED FLOATS (ENG-THORN box 4, the lead 11/28): every hurt bed no pit
   duration_ms: 57941.652627
   type: 'test'
   ...
+STOPPED by the 90-min background limit at 2:02 PM ET after 3161 tests; not ok (non-TODO): 3 (artUse 393, climbTime 778, directLevel32 872: all three fixed after, on 7cc3d516e / the time model)
