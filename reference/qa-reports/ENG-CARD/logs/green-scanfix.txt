@@ -1,0 +1,19 @@
+# phonePointer.test.ts on the fix of the scan (working tree: the scan per line, '(planted)' exempts that line only)
+Tue Dec 15 18:30:35 EST 2026
+ok 1 - the first-timer bot (tools/inspect/firsttimer.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+ok 2 - Dot's pace bot (tools/inspect/dotPace.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+ok 3 - in Node (no real page), each tool keeps the answers it always had: the pointer yes, everything else its own `rest`
+ok 4 - in a real page it can be asked twice and still answers as the page does
+ok 5 - no tool or game file replaces window.matchMedia by hand: only phonePointer.ts and the two no-screen stubs set it
+# tests 5
+# pass 5
+# fail 0
+EXIT 0
+## plant P3: clipcheck's plant line without its (planted) mark
+not ok 5 - no tool or game file replaces window.matchMedia by hand: only phonePointer.ts and the two no-screen stubs set it
+    +   'tools/perf/clipcheck.mjs'
+    0: 'tools/perf/clipcheck.mjs'
+# pass 4
+# fail 1
+EXIT 1
+1
