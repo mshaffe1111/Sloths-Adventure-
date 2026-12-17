@@ -1,0 +1,2 @@
+{"stage":"4-2","shape":"upright","ride":{"frames":206,"top":274},"headUnderHudFrames":0,"landedAfterRelease":2.03,"landedY":1930,"camAfterLanding":{"turns":1,"maxStep":11,"first":1095,"last":1360}}
+{"stage":"4-2","shape":"sideways","ride":{"frames":206,"top":274},"headUnderHudFrames":0,"landedAfterRelease":2.03,"landedY":1930,"camAfterLanding":{"turns":1,"maxStep":11,"first":1405,"last":1456}}

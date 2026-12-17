@@ -68,6 +68,24 @@ every limit. The +30 a frame everywhere is the 4 px fade slices.
    - stills/4-2-first-updraft-ride-upright-base-head.jpg (base row over head row) and -sideways-base-head.jpg (base | head).
 3. **Every camera test file** (the 22 camera files plus every test that drives updateCamera, 351 tests): head 351/351 (above).
 
+
+## The lead's 5:17 PM items
+- **Camera tests that drive a rising-air ride:** of the 351, only `diveCam.test.ts` (4 tests). A grep of every camera file for updraft,
+  geyser, vent, glide, wake, DIVE_, lifts: dotBox mentions 4-2's glide tip (Dot's box, no ride); the rest match "wake" as in waking a
+  creature. No existing camera test rode rising air.
+- **4-2's first updraft, ride up and LAND, the real camera headless (landbob.mts; logs/4-2-landing-{head,base}.txt):**
+  | | head under the HUD (frames) | camera after landing |
+  |---|---|---|
+  | upright, base | 0 | one 28.7 px step, then settles; 1 turn of 1 px |
+  | upright, head | 0 | steps of 11 at most, settles; 1 turn of 1 px (no bob) |
+  | sideways, base | 10 | still 460 px behind him a second after landing, catching up at 11 px a frame |
+  | sideways, head | 0 | follows him down; after landing it eases back up 54 px over about a second (1513 -> 1459): the air framing settling to the standing one, no jolt (steps <= 11) |
+  Named for the lead: that 54 px settle sideways is the one place the head moves after landing where it is not still.
+- **A non-World-4 stage:** World 9's geysers (9-1, 9-3) sit at the level's top: on base and head alike the view is held at the level's
+  edge in both shapes (camY 0 upright, 283 sideways at every frame of the page runs), so this rule cannot move it there. A clean before/
+  after ride was not got: the geyser has to be erupting when he is set in it, and the page runs met it on base but not on the head
+  (logs/9-3-ride-*.txt). Not done, named.
+
 ## Named, not done
 - Sideways at the very start of the tell (her line 555 px over his feet), even the 1.65 view is short: the line shows from about the
   tell's second fifth (37/48 Normal, 44/59 Easy frames). A wider cap would cost more frame (more world drawn).

@@ -1,0 +1,10 @@
+upright updraft {"x0":9191.328310781833,"x1":9263.328310781833,"top":330,"bottom":594,"geyser":true}
+upright 0 {"t":0.3,"x":9227,"y":569,"camY":0,"zoom":0.938,"glide":true}
+upright 1 {"t":1,"x":9227,"y":576,"camY":0,"zoom":0.938,"glide":true}
+upright 2 {"t":2,"x":9227,"y":580,"camY":0,"zoom":0.938,"glide":false}
+upright LANDING {"landedAt":2.03,"framesAfter":135,"camTurnsAfterLanding":0,"maxCamStepAfter":0,"last":[6.5,0,1,580]}
+sideways updraft {"x0":9191.328310781833,"x1":9263.328310781833,"top":330,"bottom":594,"geyser":true}
+sideways 0 {"t":0.3,"x":9227,"y":569,"camY":283,"zoom":0.722,"glide":true}
+sideways 1 {"t":1,"x":9227,"y":580,"camY":283,"zoom":0.722,"glide":false}
+sideways 2 {"t":2,"x":9227,"y":580,"camY":283,"zoom":0.722,"glide":false}
+sideways LANDING {"landedAt":2.07,"framesAfter":136,"camTurnsAfterLanding":0,"maxCamStepAfter":0,"last":[6.57,283,1,580]}

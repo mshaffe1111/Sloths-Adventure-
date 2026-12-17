@@ -1,0 +1,6 @@
+upright NOT PLAYED
+sideways updraft {"x0":9191.328310781833,"x1":9263.328310781833,"top":330,"bottom":594,"geyser":true}
+sideways 0 {"t":0.3,"x":9227,"y":580,"camY":283,"zoom":0.722,"glide":false}
+sideways 1 {"t":1,"x":9227,"y":580,"camY":283,"zoom":0.722,"glide":false}
+sideways 2 {"t":2,"x":9227,"y":580,"camY":283,"zoom":0.722,"glide":false}
+sideways LANDING {"landedAt":2.07,"framesAfter":136,"camTurnsAfterLanding":0,"maxCamStepAfter":0,"last":[6.57,283,1,580]}
