@@ -1,0 +1,36 @@
+ENG-QUEUE4 (engine, Opus 5.5 high, tag engine). Owner: a fresh engine session. Brief by the lead, 12-17 evening (times from date).
+Read reference/RULES.md, reference/cards/engine.md, this page, and reference/qa-reports/ENG-QUEUE3/REPORT.md on t-eng-queue3 (the
+queue as it stands, and why its shrine rule was held). Nothing else unless named here.
+
+WHY: Dot's line queue still lets three things happen that a new player would notice. Each was found on a real play today:
+1. 4-8, a teach line pushed past the thing it teaches (DIRECT-48, REPORTED 5:37 PM; layout fcffab75c, t-direct-48 head 3d5d30331):
+   kid, Easy, sideways, FRESH save: the fern clue (wayside fernLine "One of these plants isn't like the others") is shown at x482 AND
+   again at x2627-2941; then the keeper's must-tip at x3217-3593; so the collar teach laid at x2850 is shown at x3832, PAST the first
+   lookout it teaches (x3260). With lessons off it shows at x3051 (fine). Trace on t-direct-48:
+   reference/qa-reports/DIRECT-48/trace/logs-fcffab75c/trace-4-8-kid-easy-sideways-fresh.txt and its log.json.
+2. 1-1, the goal line never sent (ENG-QUEUE3, REPORTED 5:43 PM; base c609c46d2 too): the flag lesson (sent x30460) starts the 6 s
+   harmless-lesson breather; he reaches the shrine (x31973) inside it; the shrine lesson is picked only within 340 px of the shrine
+   (lessons.ts, the shrine pick). So a new player never sees "Reach the shrine" on 1-1. ENG-QUEUE3's held part (2) (the goal line
+   LEARNED at the first stage clear, a waiting goal card dropped at the shrine) is in its notes folder; it may come in only once (2) here
+   makes the line SEEN first.
+   Also: no page bot can play 1-1's opening (adult and middle rescued from x84 to x26025). Say why in one line (tool or engine). You do
+   not need to fix the bots: a RealPlay (or page) play from 1-1's last stretch on a fresh save is enough proof.
+3. 4-2, a laid line never shown (ENG-QUEUE3, base and fix): 4-2's laid row "Hear the chimes? A gust is coming. Ride it!" (x5500) is
+   never on the card. Find why (file:line). If the queue drops it as a repeat of the kit's chime teach, say so and STOP there for this
+   item: whether the row stays is level data and the lead's call (rule 3). If the queue drops it wrongly, fix the queue.
+THE LEAD'S RULINGS (design), by rule, never by stage id:
+- A teach line for a thing still AHEAD is shown before he reaches that thing. A repeat of a line he has already been shown (a wayside
+  line shown again, a reminder) never pushes it past. A must line (danger, a locked exit) still goes first (4-3's shrine-door line stays
+  never held back: ENG-MUST).
+- Say why the fern clue is shown twice. If a wayside line is meant to come back at each of its places, it still yields to a NEW teach.
+- The goal line is picked when the shrine first comes on screen, and the harmless breather does not hold it. A new player sees it on 1-1
+  before the shrine. Only then may it be learned at the first clear (ENG-QUEUE3's (2), from its notes).
+BASE: the accepted t-eng-queue3 head the lead names in your start message (the release line, base c609c46d2 plus the wind-line fix).
+Branch t-eng-queue4. Push there only. For 4-8's proof, use a SCRATCH merge with origin/t-direct-48 (never pushed; say its parents).
+BAR: new tests, red on your base and green on your head, one per ruling (a teach line before its thing; a repeat yields; the goal line
+seen before the shrine on a fresh 1-1). Plants red (each rule taken out). The queue tests whole (storyNoTwice, queueThree, the lessons
+tests); the fail count only from inherited reds, named. Real plays, lessons ON, untapped and tapped, base vs head, none worse: 1-1
+(fresh; the goal line before the shrine), 4-2 (and say what item 3 found), 4-3, 4-4, and 4-8 kid E sideways fresh on the scratch merge
+(the collar teach before x3260). tsc; generality; touched.ts <base> log (FIRST LINE '# touched <head> base <base>'); lockall --layouts
+16 record/check (102/102). Logs under reference/qa-reports/ENG-QUEUE4/, REPORT.md last.
+CLOCK: budget 1 h 15, hard stop 1 h 45 from your start. Times from date. At the stop: push what you have, say what is left, stop.
