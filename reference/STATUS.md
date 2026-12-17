@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -74,7 +74,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   the wake reads as a second white fall in a still; her second line faint on white falls. Lane IDLE (woken only for a piece fault).
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride "She's going!
-  Jump into her wind and hold on!"; her line; the early drop; the ending; the journal). Plan (a) due in 20 min, then GO.
+  Jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
+  its line alone before the twist, first-timer hits at the twist named; Q3 way.4-6 on 'half' at H4's calm start; "She's going!" on D1's own
+  dive line, shown on Tips, or STOP). Budget 2 h, hard stop 4 h.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. Final head 6e9e0baaa (union merged 4052dadd7). REPORTED green:
   tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
   above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
@@ -124,3 +126,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 11:56 AM: ENG-MIST job 2 ACCEPTED 2fa86d215 (accept.ts PASS + stills LOOKED, CHECKED); lane idle. ENG-QUEUE ca97bb9a2 accept-clean (REPORTED) but loses 4-2's headwind teach: lands only with ruling (c).
 - 12:17 PM: ENG-46A ACCEPTED 4609d2d7a (accept.ts PASS, CHECKED); lane idle. DIRECT-46 STARTED (session_01FhBbYJYUHWeTcZkZePpFYm, brief 2fb29d42f). DIRECT-45 merged ENG-45A's e989a850b (7b61b0efe), local bot fix dropped, final round running.
 - 12:19 PM: LANE LOOK (branches opened): ENG-QUEUE ruling (c) pushed 2e3d0d565; ENG-CHIME's chime-card fix pushed on t-eng-chime-44 (8932383bd engine.ts + f7211cb46 stormRow page-path test); ENG-48A art wired 5e21374fb (stills to look at); DIRECT-45 merged e989a850b, way.4-5 once (88378b73f), castBots 358/360 on the merged head (025dd3108); ENG-45A final e989a850b, accept running; DIRECT-46 planning (no branch yet). Re-armed 12:50 PM.
+- 12:29 PM: DIRECT-46 plan GO (three rulings + the first dive's words on D1's own line).
