@@ -3,7 +3,8 @@
  *   - a level row lays it with its horn and look clock, and the veils as falls he hides in; Easy's bristle twice and its rock's shadow longer;
  *   - turned away, it sees nothing: he crosses open floor unseen;
  *   - watching, it sees him in the open: it bristles, then blows the horn, and one rock is dropped where he is heading, its shadow first,
- *     never inside a veil; standing on, he is hit; stepping back, he is not;
+ *     never inside a veil; and he scoots back behind the last veil he left (ENG-48F's send-back: no heart, no life, no cut), its watch
+ *     starting again from there; caught before any veil, back out past the stretch's start; walking on in its sight gets him nowhere;
  *   - hidden in a veil while it watches, it never bristles and no rock comes;
  *   - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again;
  *   - the lay refuses a stretch with no veil, a walk between covers longer than its turn-away, a shelf over the stretch, a narrow veil.
@@ -12,7 +13,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
 import { RealPlay, withFixtureConfig, DT } from './realPlay.ts';
-import { CAP, HORN, awayLeft, looking } from './capuchin.ts';
+import { CAP, HORN, SCOOT, awayLeft, looking, watchLeft } from './capuchin.ts';
 import { rockAt } from './rockfall.ts';
 import { fumbledHorn, hornRock } from './w4Play.ts';
 import { threadFixtureLevel, buildThreadFixtureStage } from './threadFixtureStage.ts';
@@ -40,10 +41,10 @@ function play<R>(setting: 'normal' | 'easy', fn: (sim: RealPlay) => R): R {
 const hornOf = (sim: RealPlay) => ({ m: (sim.w4!.w4 as W4).monkeys[0], s: () => sim.w4!.monkeys[0], w4: sim.w4! as unknown as W4 });
 /** run until the lookout is in the phase asked (watching or turned away) with at least `left` s of it to go */
 function until(sim: RealPlay, watching: boolean, left = 1.5) {
-  const { m } = hornOf(sim);
+  const { m, s: st } = hornOf(sim);
   for (let f = 0; f < 30 * 20; f++) {
-    const lk = looking(m, sim.t);
-    const rest = lk ? m.horn.look - (((sim.t + m.horn.offset) % (m.horn.look + m.horn.away))) : awayLeft(m, sim.t);
+    const lk = looking(m, sim.t, st());
+    const rest = lk ? watchLeft(m, sim.t, st()) : awayLeft(m, sim.t, st());
     if (lk === watching && rest >= left) return;
     sim.frame();
   }
@@ -71,34 +72,81 @@ test('the row lays the horn lookout with its look clock and horn, and the veils 
 test('turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)', () => {
   for (const s of SETTINGS) play(s, (sim) => {
     const { s: st } = hornOf(sim);
-    sim.stand(T.stretch[0] + 20, T.floor);
+    // (waiting in the water before its stretch's first walk, as a player does)
+    sim.stand(T.veils[0] + T.veilW / 2, T.floor);
     until(sim, false, 3);
+    sim.stand(T.stretch[0] + 20, T.floor);
     let seen = false;
     for (let f = 0; f < 30 * 1.5; f++) { sim.frame({ right: true }); seen ||= st().mode === 'stare' || st().mode === 'screech'; }
     assert.ok(!seen && sim.p.x > T.stretch[0] + 200, `${s}: seen while it looked away (x ${Math.round(sim.p.x)})`);
   });
 });
 
-test('watching, it sees him standing in the open: it bristles for its stare, then blows and drops one rock on him, shadow first; stood on, it hits; stepped back, it does not', () => {
-  for (const s of SETTINGS) for (const dodge of [false, true]) play(s, (sim) => {
-    const { m, s: st, w4 } = hornOf(sim);
-    sim.stand(1180, T.floor);
-    until(sim, true, 2.5);
-    sim.safe = false;
-    sim.p.invincibleTimer = 0;
+/** he stands at `from` (its floor), then at `at` in the open while it watches: until it blows. Returns the lookout and its state */
+function caughtAt(sim: RealPlay, from: number, at: number) {
+  const { m, s: st, w4 } = hornOf(sim);
+  sim.stand(from, T.floor);
+  sim.frame();
+  sim.stand(at, T.floor);
+  until(sim, true, 2.5);
+  sim.safe = false;
+  sim.p.invincibleTimer = 0;
+  let stare = 0;
+  for (let f = 0; f < 30 * 4 && st().mode !== 'screech'; f++) { sim.frame(); if (st().mode === 'stare') stare += DT; }
+  assert.equal(st().mode, 'screech', 'it never blew');
+  return { m, st, w4, stare };
+}
+
+test('watching, it sees him standing in the open: it bristles for its stare, then blows: one rock called down, shadow first, and he scoots back behind the last veil he left (no heart, no life, readable: never a cut), and its watch starts again from there (both settings)', () => {
+  const veil1 = T.veils[1] + T.veilW / 2;
+  for (const s of SETTINGS) play(s, (sim) => {
     const hp = sim.p.hp;
-    let stare = 0;
-    for (let f = 0; f < 30 * 4 && st().mode !== 'screech'; f++) { sim.frame(); if (st().mode === 'stare') stare += DT; }
-    assert.equal(st().mode, 'screech', `${s}: it never blew`);
+    const { m, st, w4, stare } = caughtAt(sim, veil1, 1760);
     assert.ok(Math.abs(stare - m.stare) < 0.1, `${s}: bristled ${stare.toFixed(2)} s, not ${m.stare}`);
     assert.equal(w4.hornRocks.length, 1, `${s}: one rock called down`);
-    const r = w4.hornRocks[0];
-    assert.equal(rockAt(r, sim.t + 0.01).phase, 'warn', `${s}: its shadow first`);
-    assert.ok(Math.abs(r.x - sim.p.x) < 2, `${s}: standing still, the rock is his (rock ${Math.round(r.x)}, him ${Math.round(sim.p.x)})`);
-    // (stood under it, he is hit; stepping back from its shadow into the veil behind him, he is not)
-    // (its shadow, Easy's longer, then its fall: all over within 4 s)
-    for (let f = 0; f < 30 * 4; f++) sim.frame(dodge ? { left: true } : {});
-    assert.equal(sim.p.hp < hp, !dodge, `${s} ${dodge ? 'stepped back' : 'stood under it'}: hp ${hp} -> ${sim.p.hp}`);
+    assert.equal(rockAt(w4.hornRocks[0], sim.t + 0.01).phase, 'warn', `${s}: its shadow first`);
+    assert.ok(w4.scoot && w4.sendBacks === 1, `${s}: no send-back`);
+    // (a scoot he can follow: every frame a step back toward the water, none longer than SCOOT.speed allows, all of it inside SCOOT.most)
+    let x = sim.p.x, frames = 0, most = 0;
+    while (w4.scoot && frames < 30 * 3) {
+      sim.frame({ right: true });
+      frames++;
+      assert.ok(sim.p.x <= x + 0.01, `${s}: moved on toward the lookout while sent back (${Math.round(x)} -> ${Math.round(sim.p.x)})`);
+      most = Math.max(most, x - sim.p.x);
+      x = sim.p.x;
+    }
+    assert.equal(w4.scoot, null, `${s}: the scoot never ended`);
+    assert.ok(frames * DT <= SCOOT.most + 0.1, `${s}: the scoot took ${(frames * DT).toFixed(2)} s, over ${SCOOT.most}`);
+    assert.ok(most <= Math.max(SCOOT.speed, (1760 - veil1) / SCOOT.most) * DT + 1, `${s}: a jump of ${most.toFixed(0)} px in one frame (a cut)`);
+    assert.ok(Math.abs(sim.p.x - veil1) < 1, `${s}: sent back to ${Math.round(sim.p.x)}, not behind the veil he left (${veil1})`);
+    assert.ok(sim.p.hp === hp && !sim.died, `${s}: it cost him (hp ${hp} -> ${sim.p.hp}, died ${sim.died})`);
+    // (its watch starts again as he gets there: it watches a whole look, then turns away)
+    const back = sim.t;
+    assert.ok(Math.abs(st().lookFrom - back) < DT + 1e-6 && looking(m, back, st()), `${s}: its watch did not start again (lookFrom ${st().lookFrom}, now ${back})`);
+    assert.ok(looking(m, back + m.horn.look - 0.1, st()) && !looking(m, back + m.horn.look + 0.1, st()), `${s}: its watch is not a whole look from there`);
+    assert.ok(awayLeft(m, back + m.horn.look + 0.1, st()) > m.horn.away - 0.2, `${s}: its turn-away is not whole`);
+    // (the rock lands on the floor he was heading over, never on him in the water: standing there, no heart and it never blows again)
+    let seen = false;
+    for (let f = 0; f < 30 * 4; f++) { sim.frame(); seen ||= st().mode === 'stare' || st().mode === 'screech'; }
+    assert.ok(!seen && sim.p.hp === hp && w4.hornBlows === 1, `${s}: behind the water after the send-back (seen ${seen}, hp ${sim.p.hp}, blows ${w4.hornBlows})`);
+  });
+});
+
+test('caught before he has reached any veil, he is sent back out past the end of its stretch he came in by; walking on in its sight never gets him past the water he left (both settings)', () => {
+  for (const s of SETTINGS) play(s, (sim) => {
+    const { w4 } = caughtAt(sim, T.stretch[0] - 60, T.stretch[0] + 120);
+    for (let f = 0; f < 30 * 3 && w4.scoot; f++) sim.frame();
+    assert.ok(Math.abs(sim.p.x - (T.stretch[0] - SCOOT.outside)) < 1, `${s}: sent back to ${Math.round(sim.p.x)}, not out past the stretch's start`);
+    // (walking straight on into its sight: blown at again, and back out past the start; its watch starting again each time, the walk
+    //  never reaches its turn-away, so it never gets him across)
+    const { m, s: st } = hornOf(sim);
+    let far = 0, away = 0;
+    for (let f = 0; f < 30 * 12; f++) {
+      sim.frame({ right: true });
+      far = Math.max(far, sim.p.x);
+      if (!looking(m, sim.t, st()) && !st().fumbled) away++;
+    }
+    assert.ok(w4.sendBacks >= 3 && far < T.veils[1] && away === 0, `${s}: walked on in its sight to ${Math.round(far)} (${w4.sendBacks} send-backs, ${away} frames turned away)`);
   });
 });
 

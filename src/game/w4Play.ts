@@ -19,7 +19,7 @@ import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { COLLAR_AT, drawCollar } from './collarArt.ts';
 import { drawKeepHorn, drawKeepPose, isKeepPose, keepPoseSize, type KeepPose } from './keepArt.ts';
-import { CAP, capBlocks, fumbleHorn, HORN, looking, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
+import { CAP, capBlocks, fumbleHorn, HORN, looking, newCapuchin, SCOOT, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { sound } from './audio.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
@@ -199,6 +199,15 @@ export class W4Play {
   readonly fumbles = new Map<number, { t: number; x: number; y: number; dir: 1 | -1 }>();
   /** how many times a horn lookout has blown this visit (the bots' and tests' count: seen in the open) */
   hornBlows = 0;
+  /**
+   * the send-back under way (capuchin.ts SCOOT): the x he is scooting back to (behind the water he last left), which way, how fast, and
+   * the horn lookout whose watch starts again when he gets there. Null: none
+   */
+  scoot: { to: number; dir: 1 | -1; speed: number; until: number; m: number } | null = null;
+  /** how many times a horn lookout has sent him back this visit (the bots' and tests' count) */
+  sendBacks = 0;
+  /** by horn lookout: the last place on its floor it could not see him (a veil's middle, or just past its stretch's end) */
+  private lastCover = new Map<number, number>();
   private chimeRang: number[];
   private rockHit = new Set<string>();
   /**
@@ -347,7 +356,7 @@ export class W4Play {
       if (!this.rockHit.has(key) && p.invincibleTimer <= 0 && rockHits(r, h.t, p.x, p.y, 64)) {
         this.rockHit.add(key);
         h.hurt(p.x >= r.x ? 1 : -1);
-        h.tip('w4:hornHit', 'Ouch! When it blows its horn, get behind the falling water', 3.2, true);
+        h.tip('w4:rockHit', 'Ouch! Stop before the shadow, and go once the rock has fallen', 3.2);
       }
       if (h.t - r.at > HORN_ROCK_LIFE) this.hornRocks.splice(k, 1);
     }
@@ -554,7 +563,9 @@ export class W4Play {
           h.float('IT DROPPED IT!', s.x, s.y - 60, '#fde68a');
         }
       } else if (m.job === 'lookout') {
-        const ev = stepLookout(m, s, p.x, h.hidden, lying, dt, h.t);
+        // (a horn lookout: the last place on its floor it could not see him, where a send-back takes him)
+        if (m.horn) this.noteCover(i, m, s, p.x, p.y);
+        const ev = stepLookout(m, s, p.x, h.hidden || this.scoot?.m === i, lying, dt, h.t);
         const keeper = m.stair !== undefined;
         // (the horn lookout fumbles its horn as he reaches the top: the played beat, once a visit)
         if (m.horn && !s.fumbled && Math.abs(p.x - m.horn.fumble) < 40 && Math.abs(p.y - s.y) < 200) {
@@ -576,6 +587,9 @@ export class W4Play {
             this.hornBlows++;
             h.float('HOOOO!', s.x, s.y - 80, '#fca5a5');
             this.hornRocks.push(hornRock(m, p.x, p.vx, h.t, w4.falls ?? []));
+            // (and he scoots back behind the water he last left: no life, no heart; its watch starts again when he is there)
+            this.sendBack(i, m, s, p.x, p.facing, h.t);
+            h.tip('w4:hornHit', 'It spotted you! Back behind the falling water.', 3.2, true);
           } else {
             h.float('EEK EEK!', s.x, s.y - 70, '#fca5a5');
             // (a gatekeeper shoos him back a step, and calls nobody: the lead's ruling A, 12-15; any other lookout calls the Sovereign)
@@ -620,6 +634,30 @@ export class W4Play {
     // (a gatekeeper's screech shoos him back a step: away from it, a moment, no hurt)
     if (this.shoo && h.t < this.shoo.until && !p.climbing) p.vx = this.shoo.dir * CAP.shoo;
     else this.shoo = null;
+    // (a horn lookout's send-back: he scoots back to the water he left, his thumb's steering held off (knocked); there, its watch restarts)
+    const sc = this.scoot;
+    if (sc) {
+      // (the last step is no longer than any other: within one frame's run of the water he is set in it)
+      const close = (sc.to - p.x) * sc.dir <= sc.speed * dt || h.t >= sc.until;
+      if (close || p.climbing || p.hanging || p.isVineSwinging) {
+        if (close) {
+          p.x = sc.to;
+          p.vx = 0;
+        }
+        // (there: its watch starts again, and the horn's beat is over: it looks, so stepping straight back out is seen)
+        const ms = this.monkeys[sc.m];
+        ms.lookFrom = h.t;
+        if (ms.mode === 'screech') {
+          ms.mode = 'sit';
+          ms.t = 0;
+        }
+        this.scoot = null;
+      } else {
+        p.vx = sc.dir * sc.speed;
+        p.facing = sc.dir;
+        knocked = true;
+      }
+    }
     // the Sovereign overhead (4-9): each omen plays once, the first time he passes it
     (w4.omens ?? []).forEach((o, i) => {
       if (!Number.isNaN(this.omenAt[i]) || p.x < o.x) return;
@@ -640,7 +678,7 @@ export class W4Play {
       const m = ms[i], s = this.monkeys[i];
       if (!m.horn || s.fumbled || px < (m.x0 ?? 0) - 150 || px > (m.x1 ?? 0)) continue;
       if (s.x >= camX && s.x <= camX + viewW) continue;
-      const k = s.mode === 'stare' || s.mode === 'screech' ? 0.6 + 0.4 * Math.sin(t * 11) : looking(m, t) ? 0.28 : 0;
+      const k = s.mode === 'stare' || s.mode === 'screech' ? 0.6 + 0.4 * Math.sin(t * 11) : looking(m, t, s) ? 0.28 : 0;
       if (k > 0) return { fromLeft: s.x < camX, k };
     }
     return null;
@@ -901,6 +939,46 @@ export class W4Play {
         if (pl) drawMist(ctx, pl, 1 - show, t);
       }
     });
+  }
+
+  /** a horn lookout's veils: the falls with a veil over its stretch, on its floor */
+  private hornVeils(m: Capuchin): Waterfall[] {
+    return (this.w4.falls ?? []).filter((w) => w.veil && w.x + w.width > (m.x0 ?? 0) && w.x < (m.x1 ?? 0) && Math.abs(w.bottom - m.horn!.ground) < 2);
+  }
+
+  /** he is on a horn lookout's floor where it cannot see him: inside one of its veils, or past either end of its stretch. Kept per lookout.
+   *  A veil he dashes through while it bristles at him is not cover he was safe in (capuchin.ts HORN.calm): only a calm one counts */
+  private noteCover(i: number, m: Capuchin, s: CapState, px: number, py: number) {
+    if (Math.abs(py - m.horn!.ground) > 40 || s.mode === 'stare' || s.mode === 'screech') return;
+    const x0 = m.x0 ?? px, x1 = m.x1 ?? px;
+    if (px < x0) this.lastCover.set(i, x0 - SCOOT.outside);
+    else if (px > x1) this.lastCover.set(i, x1 + SCOOT.outside);
+    else {
+      const v = this.hornVeils(m).find((w) => inFall(w, px, py, 64));
+      if (v) this.lastCover.set(i, v.x + v.width / 2);
+    }
+  }
+
+  /**
+   * A horn lookout `i` has blown at him in the open at px: the scoot back to the last place on its floor it could not see him (when he
+   * was never in cover there, the nearest cover behind him), at SCOOT.speed or faster, so it always takes at most SCOOT.most (capuchin.ts)
+   */
+  private sendBack(i: number, m: Capuchin, s: CapState, px: number, facing: number, t: number) {
+    // (no cover noted on its floor (he came onto it in its sight): the nearest behind him, a veil or past the stretch's end; never ahead)
+    const covers = [...this.hornVeils(m).map((w) => w.x + w.width / 2), (m.x0 ?? px) - SCOOT.outside, (m.x1 ?? px) + SCOOT.outside];
+    const behind = covers.filter((x) => (x - px) * facing <= 0).sort((a, b) => Math.abs(a - px) - Math.abs(b - px))[0];
+    const to = this.lastCover.get(i) ?? behind ?? covers.sort((a, b) => Math.abs(a - px) - Math.abs(b - px))[0];
+    const d = Math.abs(to - px);
+    // (it blew: the screech's own rest must not hide the watch that starts again behind the water; it watches him all the way back)
+    s.cool = 0;
+    s.lookFrom = t;
+    this.sendBacks++;
+    if (d < 1) {
+      s.lookFrom = t;
+      return;
+    }
+    const speed = Math.max(SCOOT.speed, d / SCOOT.most);
+    this.scoot = { to, dir: to > px ? 1 : -1, speed, until: t + d / speed + 0.2, m: i };
   }
 
   /** is he behind a pouring fall? (a hiding place from lookouts and the Sovereign) */
@@ -1663,7 +1741,7 @@ export function monkeyDrawn(m: Capuchin, s: CapState, t: number): { pose: W4Piec
   }
   const moving = s.mode === 'flee' || s.mode === 'lured' || s.mode === 'pace';
   const left = m.job === 'guard' ? s.dir < 0 : s.mode === 'flee' ? (m.path?.[s.post]?.x ?? s.x) < s.x : s.mode === 'lured' ? (s.fruit?.x ?? s.x) < s.x
-    : m.horn ? (looking(m, t) && !s.fumbled ? -lookAway(m, s) : lookAway(m, s)) < 0 : false;
+    : m.horn ? (looking(m, t, s) && !s.fumbled ? -lookAway(m, s) : lookAway(m, s)) < 0 : false;
   const bob = moving ? Math.abs(Math.sin(t * 14)) * 3 : 0;
   const pose = monkeyPose(m, s);
   if (s.mode === 'blown') {
