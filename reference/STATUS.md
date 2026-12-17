@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:32 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -69,6 +69,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   2309/0, lock 102/102 vs da6d54f1d, only reference/ after the head; CHECKED. REPORTED: drawcheck 48/48, bots 1512/1512 + touch 504/504,
   page bot 18/18). GO the art job from 671f4819d: cut/48 (fe0c2938e) into src/assets + inventory, stand-ins replaced, stills of each moment
   both shapes, paintcheck, drawcheck, touched --base 671f4819d, lock. Budget 1 h, hard stop 1 h 30.
+  Art wired 5e21374fb; the lead LOOKED at all 26 stills (4-60/61/62/64, both shapes) and close crops: the painted bristle, screech,
+  dazed, horn-blow and fumble poses read at Pokey's scale, same hand as Pokey; gate and horn painted (CHECKED). Waits on its checks + report.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces ACCEPTED 4609d2d7a (the lead's accept.ts PASS: touched 262 files
   2164/0, lock 102/102 vs 6f4d441e9, only reference/ after the head; the lead LOOKED at the 4-94 retakes earlier; CHECKED). Rough, named:
   the wake reads as a second white fall in a still; her second line faint on white falls. Lane IDLE (woken only for a piece fault).
@@ -129,3 +131,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:19 PM: LANE LOOK (branches opened): ENG-QUEUE ruling (c) pushed 2e3d0d565; ENG-CHIME's chime-card fix pushed on t-eng-chime-44 (8932383bd engine.ts + f7211cb46 stormRow page-path test); ENG-48A art wired 5e21374fb (stills to look at); DIRECT-45 merged e989a850b, way.4-5 once (88378b73f), castBots 358/360 on the merged head (025dd3108); ENG-45A final e989a850b, accept running; DIRECT-46 planning (no branch yet). Re-armed 12:50 PM.
 - 12:29 PM: DIRECT-46 plan GO (three rulings + the first dive's words on D1's own line).
 - 12:31 PM: DIRECT-46 STOP on the first-ride words (a dive row's line is by x and a warn) -> the words changed to "When she dives, jump into her wind and hold on!", a stage teach by x; no engine job.
+- 12:32 PM: ENG-48A's art stills LOOKED (26, both shapes): painted monkeys read; waits on its checks. ENG-CHIME pushed 596171612 (the kit tip waits only for a row laid at or before its chime).
