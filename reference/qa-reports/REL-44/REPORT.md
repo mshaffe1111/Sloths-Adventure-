@@ -73,6 +73,11 @@ hidden ledges show, Dot's card sits under him); `pagebot44-<stage>-<shape>-{shee
 - My first M2 block replace matched the first of two identical comment starts; the code in the span was identical and the file came
   out equal to `e3b18d996`'s (CHECKED).
 - I started main's lock record before the lead's word (stopped on "nothing else runs", restarted on his word).
+- I hand-typed "5:40 PM ET" in my first REPORT draft's top line (commit 8ef9c61b, 5:37:01 PM): freeze 2's CI timecheck failed on it
+  (REL-42's owned trap, repeated). The line is gone; timecheck on the head after it: PASS. Every time since is pasted from `date`.
+- After M1b changed level43.ts I picked the touched tests by name (directLevel43, zones, storyNoTwice), not by what builds 4-3, and
+  never ran w4Runtime.test.ts (it walks every World 4 stage) on a tree with 4-3's chimes; the lead found its red. My method now: after a
+  level-data merge, every test naming the stage or walking its world, in a fresh process.
 - I edited plays44.sh while its last loop ran: a "command not found" and a syntax error after all plays had been committed; its vite
   (mine) left running, stopped by hand; no stray commit.
 
