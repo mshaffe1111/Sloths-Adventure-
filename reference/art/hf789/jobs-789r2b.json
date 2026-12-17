@@ -1,0 +1,67 @@
+{
+ "jobs": [
+  {
+   "op": "sprite",
+   "out": "47/moss-lip.webp",
+   "src": "moss-lip2-s23",
+   "size": [
+    384,
+    224
+   ],
+   "anchor": "bottom",
+   "despill": 1.0
+  },
+  {
+   "op": "strip",
+   "out": "49/crown-band.webp",
+   "src": "crown-band-s11",
+   "box": [
+    0,
+    60,
+    1300,
+    576
+   ],
+   "size": [
+    2010,
+    400
+   ],
+   "tile": 2,
+   "fade": 40,
+   "despill": 1.0
+  },
+  {
+   "op": "band",
+   "out": "49/spire-wall.webp",
+   "src": "spire-wall-s37",
+   "box": [
+    0,
+    0,
+    1664,
+    928
+   ],
+   "size": [
+    2010,
+    540
+   ],
+   "wrap": "hv",
+   "tile": 2
+  },
+  {
+   "op": "sheet",
+   "out": "47/pk-surprised.webp",
+   "src": [
+    "pk-surprised3-s1"
+   ],
+   "cell": [
+    200,
+    200
+   ],
+   "contact": [
+    100,
+    190
+   ],
+   "scale": 0.229,
+   "fill": 1
+  }
+ ]
+}
