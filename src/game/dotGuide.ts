@@ -884,6 +884,10 @@ export class GuideQueue {
       this.cur = null;
       this.clearCur = false;
       this.endedAt = now;
+      // (ENG-QUEUE ruling 3, every card: one that goes having had its reading time (read, its move done, or capped) gives way to the lines
+      //  waiting as a tap does: they count as asked, only the breath between. A move tip ends by its own branch, not handOff, and 4-2's
+      //  climb lesson left the leaf's line and the chimes' waiting out Tips' 30 s gap with nothing on the card, both lost)
+      if ((why === 'read' || why === 'done' || why === 'cap') && this.fadeK > 1 && age >= Math.max(GUIDE.minShowMs, readMs(l.text))) this.tapSeq = Math.max(this.tapSeq, this.seq);
       // a move tip that ran out of time without its move comes back once more, later (it waits for the move as any other does)
       if (why === 'cap' && l.move && !this.capped.has(l.key) && !this.calm) {
         this.capped.add(l.key);
