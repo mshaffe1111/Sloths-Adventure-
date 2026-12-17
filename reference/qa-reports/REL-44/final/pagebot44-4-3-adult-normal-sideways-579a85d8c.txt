@@ -75,3 +75,6 @@ Grandma said it only opens for people who aren't in a
 # CHIME x2440 for the lane x2500-3200 (dir 1): heard and in view before the lane: YES, first at t 11.2 s, he at x1743, view x1274-2443 (3 rings so; 3 rings with it in view in all)
 # CHIME x20160 for the lane x19500-20100 (dir -1): heard and in view before the lane: NO (0 rings so; 12 rings with it in view in all)
 # other chime lines on the card (the kit / zone): 4 ['12.7s x2157: DotWhen the chimes ring, a gust is coming. Hold tight!', '13.3s x2323: Dot+1When the chimes ring, a gust is coming. Hold tight!', 'CARD SHOWN 3 x2609: {"op":1,"vis":"visible","x":256,"y":256,"w":371,"h":65,"vw":844,"vh":3']
+# RE-READ against the laid lines dumped from freeze 3 itself (laid-4-3.json re-dumped after M1c: 3 lines; the dump the play used had 2):
+#   LAID x620 fern: YES x3, first at 3.1 s x752 (132 px); LAID x1990 the chimes (thing chimes): YES x4, first at 12.7 s x2157 (167 px);
+#   LAID x7400 mist: YES x2, first at 55.8 s x7896 (496 px); other chime lines (kit / zone): 0.
