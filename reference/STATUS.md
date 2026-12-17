@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:11 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -103,6 +103,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-46A). Meanwhile: lines trace, real-page stills by hand, every beat both shapes.
   TOO SHORT (ENG-46A's castBots: Easy quick ~92 s, kid Normal 11/40 under 100): DIRECT-46 adds ~20 s of real stage on both settings
   from 4-6's own pieces (sent 12:58 PM).
+- REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release, xhigh; started 1:11 PM): 0.10.14 = 4-3 + 4-4 + ENG-CARD 2a9832329 + 4-2's chimes row,
+  brief 6c737abe0. PHASE 1 now: a trial union on the levels' current heads, rerere on, squash-aware from ae51d398c (the lead's merge-tree:
+  4-3 11 conflicting files, 4-4 6), reports every resolution, waits. PHASE 2 on the lead's word with the final heads: lock, seedlists,
+  What's New (to the lead), freeze, the full set, castBots, the mist speed, page plays. NOT in it: ENG-ROUTE job 2, ENG-WIND job 2,
+  ENG-CAM39 job 25 (it says whether each is already in). Phase 1 1 h 15; hard stop 5 h.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): WOKEN 12:45 PM from b7ed322ba: merge ENG-QUEUE 2e3d0d565 (clean) + ENG-MIST
   2fa86d215 (one conflict, w4Play.ts ~395, two independent hunks: keep both, the lead checked), the molting line back, lines trace both
   settings, mist stills both shapes, castBots, drawcheck, lock, the whole suite once. Budget 1 h 30, hard stop 2 h 15.
@@ -182,3 +187,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:03 PM: ENG-46A (D) written: the "rescue" was the bot harness's 20 s no-progress rule, now holding while he waits at a ride (capped at one cycle; plant P15). t-eng-46r at risk (its touched run ~78 min after ENG-46A's own ~60 min) -> ruled (1): ENG-46A writes + pushes it "touched not run"; the LEAD runs its touched run in his own container in parallel.
 - 1:07 PM: DIRECT-44 suite: 14 reds ruled (A main has them, B+D -> new lane ENG-44D, C GO data). The 0.10.14 union measured: 24 conflicting files per level line vs main.
 - 1:08 PM: ENG-CHIME's chime card ACCEPTED BY RULING 596171612 (logs read); named to DIRECT-44; ENG-CHIME idle.
+- 1:11 PM: REL-44 STARTED (xhigh, brief 6c737abe0): the 0.10.14 trial union now, so tonight's candidate is not waiting on the merge. Lanes: 7 working for about an hour (ENG-45B and ENG-44D end soon), over the ~5 pace on purpose for the release's long pole.
