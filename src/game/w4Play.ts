@@ -18,6 +18,7 @@ import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { COLLAR_AT, drawCollar } from './collarArt.ts';
+import { drawKeepHorn, drawKeepPose, isKeepPose, keepPoseSize, type KeepPose } from './keepArt.ts';
 import { CAP, capBlocks, fumbleHorn, HORN, looking, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { sound } from './audio.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
@@ -1629,8 +1630,19 @@ function drawFruit(ctx: CanvasRenderingContext2D, x: number, y: number) {
   ctx.restore();
 }
 
-/** the painted pose for what a monkey is doing */
-export function monkeyPose(m: Capuchin, s: CapState): W4Piece {
+/**
+ * the painted pose for what a monkey is doing. A collared one (4-8's: the General's) wears its painted 4-8 pose where there is one
+ * (keepArt.ts): staring at him in the open it bristles, knocked over it sits dazed once its roll stops, and a horn lookout holding its horn
+ * sits with it, blows it and fumbles it; everything else is World 4's pose with the painted collar drawn on at its neck
+ */
+export function monkeyPose(m: Capuchin, s: CapState): W4Piece | KeepPose {
+  if (m.collar) {
+    if (s.mode === 'stare') return 'mkBristle';
+    if (s.mode === 'blown' && !m.blowOff && s.t >= CAP.tumble) return 'mkDazed';
+    if (m.horn && s.mode === 'fumble') return 'mkFumble';
+    if (m.horn && !s.fumbled && s.mode === 'screech') return 'mkHornblow';
+    if (m.horn && !s.fumbled && s.mode === 'sit') return 'mkHornsit';
+  }
   switch (s.mode) {
     case 'flee': return s.carrying ? 'capRunPetal' : 'capWalk';
     case 'tease': return s.carrying ? 'capHoldPetal' : 'capFists';
@@ -1647,8 +1659,8 @@ export function monkeyPose(m: Capuchin, s: CapState): W4Piece {
 /** how a monkey is drawn this frame: its painted pose, where its feet's middle is (x, y), its width, its turn about its middle (rad),
  *  its fade, mirrored. drawMonkey draws exactly this; the tests read it (guardRow.test.ts: a knocked-over guard never leaves its ledge).
  *  Not for a 4-9 guard blown clean off (drawBlownOff) */
-export function monkeyDrawn(m: Capuchin, s: CapState, t: number): { pose: W4Piece; x: number; y: number; w: number; rot: number; alpha: number; flip: boolean } {
-  if (s.mode === 'blown') {
+export function monkeyDrawn(m: Capuchin, s: CapState, t: number): { pose: W4Piece | KeepPose; x: number; y: number; w: number; rot: number; alpha: number; flip: boolean } {
+  if (s.mode === 'blown' && s.t < CAP.tumble) {
     // knocked over: one roll the wind's way along its ledge (tumbleX moves it), then it lies dazed where it stopped
     const dir = s.fell ?? 1, u = Math.min(1, s.t / CAP.tumble);
     return { pose: 'capStartled', x: s.x, y: s.y, w: 64, rot: u < 1 ? dir * u * Math.PI * 2 : 0, alpha: 1, flip: dir < 0 };
@@ -1657,9 +1669,22 @@ export function monkeyDrawn(m: Capuchin, s: CapState, t: number): { pose: W4Piec
   const left = m.job === 'guard' ? s.dir < 0 : s.mode === 'flee' ? (m.path?.[s.post]?.x ?? s.x) < s.x : s.mode === 'lured' ? (s.fruit?.x ?? s.x) < s.x
     : m.horn ? (looking(m, t) && !s.fumbled ? -lookAway(m, s) : lookAway(m, s)) < 0 : false;
   const bob = moving ? Math.abs(Math.sin(t * 14)) * 3 : 0;
-  // (staring, its fur bristling: a quick shiver, the fair warning, until the painted bristle pose)
-  const shiver = s.mode === 'stare' ? Math.sin(t * 60) * 1.5 : 0;
-  return { pose: monkeyPose(m, s), x: s.x + shiver, y: s.y - bob, w: 70, rot: 0, alpha: 1, flip: left };
+  const pose = monkeyPose(m, s);
+  if (s.mode === 'blown') {
+    // (its roll over: it lies where it stopped, facing the way it rolled)
+    const dir = s.fell ?? 1;
+    return { pose, x: s.x, y: s.y, w: isKeepPose(pose) ? keepPoseSize(pose).w : 64, rot: 0, alpha: 1, flip: dir < 0 };
+  }
+  return { pose, x: s.x, y: s.y - bob, w: isKeepPose(pose) ? keepPoseSize(pose).w : 70, rot: 0, alpha: 1, flip: left };
+}
+
+/** a staring monkey's '?' over its head (its bottom at y) */
+function drawStareMark(ctx: CanvasRenderingContext2D, x: number, y: number) {
+  ctx.save();
+  ctx.fillStyle = '#fbbf24';
+  ctx.font = `bold 20px ${FONT_UI}`;
+  ctx.fillText('?', x - 5, y);
+  ctx.restore();
 }
 
 /** a knocked-over guard lying dazed (after its roll): three little sparks circling over its head (a small code-drawn touch) */
@@ -1682,6 +1707,14 @@ function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: 
   }
   const d = monkeyDrawn(m, s, t);
   const dazed = s.mode === 'blown' && s.t >= CAP.tumble;
+  if (isKeepPose(d.pose)) {
+    // (4-8's painted pose, the collar and any horn painted on: keepArt.ts; preloaded with the stage, stagePreload.ts 'w4-48')
+    drawKeepPose(ctx, d.pose, d.x, d.y, d.flip);
+    const h = keepPoseSize(d.pose).h;
+    if (s.mode === 'stare') drawStareMark(ctx, d.x, d.y - h - 6);
+    if (dazed) drawDazed(ctx, d.x, d.y - h + 10, t);
+    return;
+  }
   if (w4ArtReady()) {
     const h = w4Height(d.pose, d.w);
     if (d.rot) {
@@ -1696,15 +1729,9 @@ function drawMonkey(ctx: CanvasRenderingContext2D, m: Capuchin, s: CapState, t: 
       drawW4(ctx, d.pose, d.x, d.y, d.w, { flip: d.flip });
       // (the General's collar, at the pose's neck: collarArt.ts; the horn lookout's horn hangs from it until it is fumbled)
       if (m.collar) drawCollar(ctx, d.pose, d.x, d.y, d.w, h, d.flip);
-      if (m.horn && !s.fumbled) drawHeldHorn(ctx, d.pose, d.x, d.y, d.w, h, d.flip, s.mode === 'screech');
+      if (m.horn && !s.fumbled) drawHeldHorn(ctx, d.pose, d.x, d.y, d.w, h, d.flip);
     }
-    if (s.mode === 'stare') {
-      ctx.save();
-      ctx.fillStyle = '#fbbf24';
-      ctx.font = `bold 20px ${FONT_UI}`;
-      ctx.fillText('?', s.x - 5, s.y - 82);
-      ctx.restore();
-    }
+    if (s.mode === 'stare') drawStareMark(ctx, s.x, s.y - 76);
     if (dazed) drawDazed(ctx, d.x, d.y - h, t);
     return;
   }
@@ -2100,37 +2127,23 @@ export function hornRock(m: Capuchin, px: number, vx: number, at: number, falls:
   return { x, top, land, every, warn: c.warn, offset: warnAt - at, at };
 }
 
-/** the horn on its collar cord (a stand-in until the lead's painted horn: an ivory crescent with a dark mouth), at the pose's neck; to its
- *  lips while it blows */
-function drawHeldHorn(ctx: CanvasRenderingContext2D, pose: W4Piece, x: number, bottom: number, w: number, h: number, flip: boolean, blowing: boolean) {
+/** the horn on its collar cord (the painted horn, keepArt.ts), at the pose's neck: only on a World 4 pose (a horn lookout lured off its post
+ *  by a fruit); its painted 4-8 poses hold the horn themselves */
+function drawHeldHorn(ctx: CanvasRenderingContext2D, pose: W4Piece, x: number, bottom: number, w: number, h: number, flip: boolean) {
   const a = COLLAR_AT[pose];
   if (!a) return;
   const m = flip ? -1 : 1;
-  const cx = x + (a.x - 0.5) * w * m + (blowing ? 6 * m : 10 * m), cy = bottom - h + a.y * h + (blowing ? -10 : 8);
-  drawHorn(ctx, cx, cy, w * 0.32, (blowing ? -0.6 : 0.5) * m, m);
+  const cx = x + (a.x - 0.5) * w * m + 10 * m, cy = bottom - h + a.y * h + 8;
+  drawHorn(ctx, cx, cy, w * 0.32, 0.5 * m, m);
 }
 
-/** the horn (stand-in): a curved ivory horn `len` long, turned `rot`, its bell the way `m` faces */
+/** the painted horn (keepArt.ts) `len` long, its middle at (x, y), turned `rot`, its bell the way `m` faces */
 export function drawHorn(ctx: CanvasRenderingContext2D, x: number, y: number, len: number, rot: number, m: number) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(rot);
   ctx.scale(m, 1);
-  ctx.fillStyle = '#f5e6c8';
-  ctx.strokeStyle = '#5b3a1e';
-  ctx.lineWidth = 1.5;
-  ctx.beginPath();
-  ctx.moveTo(-len / 2, -2);
-  ctx.quadraticCurveTo(0, -len * 0.45, len / 2, -len * 0.18);
-  ctx.lineTo(len / 2, len * 0.1);
-  ctx.quadraticCurveTo(0, -len * 0.18, -len / 2, 2);
-  ctx.closePath();
-  ctx.fill();
-  ctx.stroke();
-  ctx.fillStyle = '#3f2a14';
-  ctx.beginPath();
-  ctx.ellipse(len / 2, -len * 0.04, 2.5, len * 0.14, 0, 0, Math.PI * 2);
-  ctx.fill();
+  drawKeepHorn(ctx, len);
   ctx.restore();
 }
 

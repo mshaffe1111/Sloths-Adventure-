@@ -7,7 +7,7 @@
  *   open   the soldiers above haul it up over GATE.move s and hold it there: its foot GATE.lift over the floor, room to walk under
  *   calm   it comes down over GATE.move s and stays shut till the next horn
  * It NEVER comes down on him: while he is under it, it holds where it is. On Easy the lay doubles the warn and the open spell.
- * The gate panel is a plain stand-in (lashed poles) until the lead's painted gate; its frame is 4-4's posts, rope and pulley (lineArt.ts
+ * The gate is the lead's painted gate (keepArt.ts 'gate', w4-48#gate: two lashed stakes); its frame is 4-4's posts, rope and pulley (lineArt.ts
  * drawWinchFrame: the lead's ruling 12-15, a piece built once and reused).
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
@@ -18,6 +18,7 @@ import type { Platform } from '../types.ts';
 import { sound } from '../audio.ts';
 import { warmDot } from '../dotSprite.ts';
 import { drawWinchFrame, warmLineArt } from '../lineArt.ts';
+import { drawKeepGate } from '../keepArt.ts';
 import { drawHornLook, hornLookAt, winchPhase, type Winch } from './winchPiece.ts';
 
 /** a laid gate: its platform (id), where it stands (x, its middle; the floor's y), and its horn clock (winchPiece.ts Winch; `jerk` = open) */
@@ -101,7 +102,8 @@ class GatePiece implements StagePiece {
         ctx.lineTo(g.x, pl.y);
         ctx.stroke();
       }
-      drawGatePanel(ctx, pl);
+      // (the lead's painted gate, drawn into its own block: keepArt.ts; preloaded with the stage, stagePreload.ts 'w4-48')
+      drawKeepGate(ctx, pl.x, pl.y, pl.width, pl.height);
     });
   }
 
@@ -116,30 +118,6 @@ class GatePiece implements StagePiece {
   respawn(): void {
     this.look = null;
   }
-}
-
-/** the gate's panel (a stand-in until the lead's painted gate): lashed poles, two cross-lashings, pointed feet */
-function drawGatePanel(ctx: CanvasRenderingContext2D, pl: Pick<Platform, 'x' | 'y' | 'width' | 'height'>) {
-  const n = 4, pw = pl.width / n;
-  ctx.save();
-  for (let k = 0; k < n; k++) {
-    const x = pl.x + k * pw;
-    ctx.fillStyle = k % 2 ? '#7c5a36' : '#8b6a43';
-    ctx.strokeStyle = '#3b2a17';
-    ctx.lineWidth = 1.5;
-    ctx.beginPath();
-    ctx.moveTo(x + 1, pl.y + 4);
-    ctx.lineTo(x + pw - 1, pl.y + 4);
-    ctx.lineTo(x + pw - 1, pl.y + pl.height - 8);
-    ctx.lineTo(x + pw / 2, pl.y + pl.height);
-    ctx.lineTo(x + 1, pl.y + pl.height - 8);
-    ctx.closePath();
-    ctx.fill();
-    ctx.stroke();
-  }
-  ctx.fillStyle = '#5b4426';
-  for (const f of [0.22, 0.7]) ctx.fillRect(pl.x - 3, pl.y + pl.height * f, pl.width + 6, 7);
-  ctx.restore();
 }
 
 export const GATE_PIECE: PieceKind = {
