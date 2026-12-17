@@ -54,22 +54,47 @@ export const Y = { I: 2000, II: 1720, III: 1440, IV: 1160, V: 880, top: 600, mis
  * `carve` past the climb on the floor below (the toys' ledge0 + 60). Each floor's run is at most FLAG_GAP from the flag before it
  * (levels.test.ts: a flag every 2,300 px), its flag `flagIn` past its stair-head
  */
-export const STAIR = { I: 2400, II: 4650, III: 6880, IV: 8700, V: 10700, in: 30, carve: 90, flagIn: 50 } as const;
-/** the top's lip (its far end over the gap) and the world's width past it (the gap, her spire across it, the mist in it) */
-export const TOP = { lip: 11080, gap: 900 } as const;
+/** each floor's run: from the stair-head before it (the spawn's 0 on floor I) to its stair's climb (px) */
+export const RUN = { I: 4330, II: 3500, III: 2200, IV: 1790, V: 1970 } as const;
+const IN = 30;
+const at = (...runs: number[]) => runs.reduce((x, r, i) => x + r + (i ? IN : 0), 0);
+export const STAIR = {
+  I: at(RUN.I), II: at(RUN.I, RUN.II), III: at(RUN.I, RUN.II, RUN.III), IV: at(RUN.I, RUN.II, RUN.III, RUN.IV),
+  V: at(RUN.I, RUN.II, RUN.III, RUN.IV, RUN.V), in: IN, carve: 90, flagIn: 50,
+} as const;
+/** the top's lip (its far end over the gap, `lip` past stair V) and the world's width past it (the gap, her spire across it, the mist) */
+export const TOP = { lip: STAIR.V + 380, gap: 900 } as const;
+
+/**
+ * EVERY FLOOR MEETS ITS GATEKEEPER TWICE (the lead's ruling, 12-17 4:55 PM: one KIND of gatekeeper a floor; first taught and safe, then
+ * turned over that floor's own reprise, never a copy). The first guards an OUTCROP mid-floor: a climb RISE up a rock, `w` across its top,
+ * and down again to the same floor (so the five floors and their notches stay the stairs I-V). Its climb `at` past the floor's start.
+ */
+export const OUTCROP = { w: 300, I: 3300, II: 2240 } as const;
 
 /** I: the loose rocks (4-1's: A, the overhang a step past it, B past that), and the collared lookout at stair I (4-60's spacing from
  *  its climb: the tree 160 short, the lookout 40 short, its watch the last 140) */
-export const ONE = { spawn: 160, flag: 260, rocksSay: 560, rockA: 1100, over: [1200, 1380] as const, rockB: 1600, say: 1950 } as const;
+/** I: the rocks on two rhythms (4-1's master: 4 s and 6 s), each pair split by an overhang to stand under; a flag past them; the collar's
+ *  teach as the first (taught) lookout at the outcrop comes into view; the second lookout at stair I with a rock between its tree and its
+ *  stair (`rock` short of the climb: the floor's rocks joined to it) */
+export const ONE = {
+  spawn: 160, flag: 260, rocksSay: 560, flag2: 2550, say: OUTCROP.I - 450, rock: 100,
+  rocks: [{ x: 1100, every: 4, offset: 0 }, { x: 1600, every: 6, offset: 2 }, { x: 1850, every: 4, offset: 2 }, { x: 2400, every: 6, offset: 4 }] as const,
+  overs: [[1200, 1380], [2000, 2180]] as const,
+} as const;
 export const KEEPER = { tree: 160, monkey: 40, watch: 140 } as const;
 /** a rock's cycle (s): every, warn; Easy a second slower and a second longer warned (4-1's own Easy) */
-export const ROCK = { every: 5, warn: 1.6, offsetB: 2.5 } as const;
+export const ROCK = { every: 5, warn: 1.6 } as const;
 /** an overhang's shelf stands this far over its floor (4-1's OVER_UP: over a double jump's climb, its lip under the sideways HUD band) */
 export const OVER_UP = 240;
 
 /** II: the gust lane from `lane` short of the stair to `past` beyond it (met on open floor first), its chime `chime` into it; the guard
  *  at the stair-head (4-61's spacing from its climb: its beat 300..100 short, it paces at 200 short), the gust's cycle 9 s (4-61's) */
-export const TWO = { lane: 1550, past: 60, chime: 50, beat: [300, 100] as const, guard: 200, period: 9 } as const;
+export const TWO = { lane: 740, past: 60, chime: 600, beat: [300, 100] as const, guard: 200, period: 9 } as const;
+/** II: the wind WITH him over two rocks (the lead's B: its push carries him toward them, so he goes in its quiet spells), from `x0` to `x1`
+ *  past the stair-head, its chime `chime` in, the rocks at `rocks`; the taught guard at the outcrop; the turned guard at stair II with a
+ *  rock `rock` short of the climb (knocked over, it gets up again: he passes it and the rock inside CAP.down); a flag on the outcrop */
+export const TWO_B = { x0: 340, x1: 1340, chime: 50, rocks: [790, 1090] as const, rock: 50, rockEvery: 6 } as const;
 
 /** III: the headwind (dir -1) from `x0` to `x1` past the stair-head, its chime at its upwind end; the winch-gate `gate` short of stair
  *  III on 4-62's clock (Easy's cycle longer: the lay doubles its warn and its open spell) */
@@ -116,7 +141,6 @@ function layout(setting: Setting): DirectLayout {
   const flag = (x: number, floor: number): Spot => ({ x, floor });
   /** Easy: a heart beside every flag (easyMode.test.ts), just past it */
   const heartBy = (f: Spot): Spot[] => only([{ x: f.x + 70, floor: f.floor }]);
-  const rock = (x: number, floor: number, offset = 0) => ({ x, floor, every: ROCK.every + (easy ? 1 : 0), warn: ROCK.warn + (easy ? 1 : 0), offset });
   const petals = (x0: number, x1: number, floor: number): NonNullable<Beat['petals']> => {
     const n = Math.max(1, Math.floor((x1 - x0) / PETAL_APART));
     return [{ x: x0, floor, n, apart: PETAL_APART }];
@@ -126,13 +150,31 @@ function layout(setting: Setting): DirectLayout {
     monkey: { job: 'lookout', x: s - KEEPER.monkey, floor, x0: s - KEEPER.watch, x1: s, stair: s },
   });
 
+  /** an outcrop at climb x on a floor: the climb, its top (RISE up, OUTCROP.w across) and the ground either side, x0..x1 */
+  const outcrop = (x: number, floor: number, x0: number, x1: number) => ({
+    floors: [ground(x0, head(x), floor), ground(head(x), head(x) + OUTCROP.w, floor - RISE), ground(head(x) + OUTCROP.w, x1, floor)],
+    climbs: [climb(x, floor - RISE, floor)],
+  });
+  const rockRow = (x: number, floor: number, every: number, offset = 0) => ({ x, floor, every: every + (easy ? 1 : 0), warn: ROCK.warn + (easy ? 1 : 0), offset });
+  /** a guard at stair x with its lane (4-61's spacing) */
+  const guardAt = (x: number, floor: number) => ({
+    gust: { x0: x - TWO.lane, x1: x + TWO.past, floor, dir: 1 as const, chimes: [x - TWO.chime], period: TWO.period },
+    guard: { job: 'guard' as const, x: x - TWO.guard, floor, x0: x - TWO.beat[0], x1: x - TWO.beat[1] },
+  });
+
   // I
-  const over = overhang(ONE.over[0], ONE.over[1], Y.I);
-  const k1 = keeper(S.I, Y.I);
-  const flagI = flag(ONE.flag, Y.I);
+  const overs = ONE.overs.map(([a, b]) => overhang(a, b, Y.I));
+  const p1 = OUTCROP.I;
+  const o1 = outcrop(p1, Y.I, 0, head(S.I));
+  const k0 = keeper(p1, Y.I), k1 = keeper(S.I, Y.I);
+  const flagI = flag(ONE.flag, Y.I), flagI2 = flag(ONE.flag2, Y.I);
   // II
   const flagII = flag(head(S.I) + S.flagIn, Y.II);
-  const lane2 = { x0: S.II - TWO.lane, x1: S.II + TWO.past };
+  const p2 = head(S.I) + OUTCROP.II;
+  const o2 = outcrop(p2, Y.II, head(S.I), head(S.II));
+  const flagII2 = flag(head(p2) + 70, Y.II - RISE);
+  const laneB = { x0: head(S.I) + TWO_B.x0, x1: head(S.I) + TWO_B.x1 };
+  const g0 = guardAt(p2, Y.II), g1 = guardAt(S.II, Y.II);
   // III
   const flagIII = flag(head(S.II) + S.flagIn, Y.III);
   const lane3 = { x0: head(S.II) + THREE.x0, x1: head(S.II) + THREE.x1 };
@@ -148,27 +190,28 @@ function layout(setting: Setting): DirectLayout {
   const beats: Beat[] = [
     {
       name: 'I the collared lookout', x0: 0, x1: head(S.I),
-      floors: [ground(0, head(S.I), Y.I), ...over.floors], lips: over.lips,
-      // (the cliff's face behind the overhang down to the floor: the shelf reads as a ledge of the cliff he stands in under, an alcove, not a
-      //  rock in the sky (the stills, 4:45 PM); art only, behind him)
-      face: { x0: ONE.over[0] - 110, x1: ONE.over[1] + 60, top: Y.I - OVER_UP - 12, bottom: Y.I },
-      rocks: [rock(ONE.rockA, Y.I), rock(ONE.rockB, Y.I, ROCK.offsetB)],
-      climbs: [climb(S.I, Y.II, Y.I)], notches: [notch(S.I, Y.I, 1)],
-      flags: [flagI], hearts: heartBy(flagI),
-      petals: [...petals(420, 820, Y.I), ...petals(1720, 2000, Y.I)],
-      fruit: k1.fruit, monkeys: [k1.monkey],
+      floors: [...o1.floors, ...overs.flatMap((o) => o.floors)], lips: overs.flatMap((o) => o.lips),
+      // (the cliff's face behind the first overhang down to the floor: the shelf reads as a ledge of the cliff he stands in under, an alcove,
+      //  not a rock in the sky (the stills, 4:45 PM); art only, behind him)
+      face: { x0: ONE.overs[0][0] - 110, x1: ONE.overs[0][1] + 60, top: Y.I - OVER_UP - 12, bottom: Y.I },
+      rocks: [...ONE.rocks.map((r) => rockRow(r.x, Y.I, r.every, r.offset)), rockRow(S.I - ONE.rock, Y.I, ROCK.every)],
+      climbs: [...o1.climbs, climb(S.I, Y.II, Y.I)], notches: [notch(S.I, Y.I, 1)],
+      flags: [flagI, flagI2], hearts: [...heartBy(flagI), ...heartBy(flagI2)],
+      petals: [...petals(420, 820, Y.I), ...petals(2700, 2900, Y.I), ...petals(head(p1) + OUTCROP.w + 80, S.I - KEEPER.tree - 120, Y.I)],
+      fruit: [...k0.fruit, ...k1.fruit], monkeys: [k0.monkey, k1.monkey],
       // (the rocks' teach (the lead's words, 12-17 4:46 PM: the rocks have no kit line before the first one) a read before rock A, past
       //  the stage's opening card; the collar's where the first lookout comes into an upright view)
       says: [{ x: ONE.rocksSay, text: LINES_48.rocks, teach: true }, { x: ONE.say, text: LINES_48.collar, teach: true }],
     },
     {
       name: 'II the guard', x0: head(S.I), x1: head(S.II),
-      floors: [ground(head(S.I), head(S.II), Y.II)],
-      climbs: [climb(S.II, Y.III, Y.II)], notches: [notch(S.II, Y.II, 2)],
-      flags: [flagII], hearts: heartBy(flagII),
-      petals: [...petals(head(S.I) + 260, lane2.x0 - 60, Y.II), ...petals(lane2.x0 + 200, S.II - TWO.beat[0] - 120, Y.II)],
-      gusts: [{ x0: lane2.x0, x1: lane2.x1, floor: Y.II, dir: 1, chimes: [lane2.x0 + TWO.chime], period: TWO.period }],
-      monkeys: [{ job: 'guard', x: S.II - TWO.guard, floor: Y.II, x0: S.II - TWO.beat[0], x1: S.II - TWO.beat[1] }],
+      floors: o2.floors,
+      climbs: [...o2.climbs, climb(S.II, Y.III, Y.II)], notches: [notch(S.II, Y.II, 2)],
+      flags: [flagII, flagII2], hearts: [...heartBy(flagII), ...heartBy(flagII2)],
+      petals: [...petals(head(S.I) + 260, laneB.x0 - 60, Y.II), ...petals(head(p2) + OUTCROP.w + 60, g1.gust.x0 - 60, Y.II)],
+      gusts: [{ x0: laneB.x0, x1: laneB.x1, floor: Y.II, dir: 1, chimes: [laneB.x0 + TWO_B.chime], period: TWO.period }, g0.gust, g1.gust],
+      rocks: [...TWO_B.rocks.map((dx, i) => rockRow(head(S.I) + dx, Y.II, ROCK.every, i * 2.5)), rockRow(S.II - TWO_B.rock, Y.II, TWO_B.rockEvery)],
+      monkeys: [g0.guard, g1.guard],
     },
     {
       name: 'III the winch-gate', x0: head(S.II), x1: head(S.III),
