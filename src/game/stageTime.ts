@@ -27,6 +27,7 @@ import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
 import { stretchLen } from './gait.ts';
+import { PATIENCE, type PatienceSpot } from './patience.ts';
 
 export interface ModelParams {
   name: 'fast' | 'typical' | 'slow';
@@ -173,7 +174,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) {
     if (!played) return modelAscent(stage, P);
     const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
-    return { total: played.seconds + fight, walk: played.seconds, special: 0, zone: 0, fight, collect: 0, forks: [] };
+    const wait = patienceSeconds(stage, played.through);
+    return { total: played.seconds + wait + fight, walk: played.seconds, special: wait, zone: 0, fight, collect: 0, forks: [] };
   }
   const v = walkSpeed(P);
   const forks = stage.lanes ?? [];
@@ -216,6 +218,7 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
     special += (gw + 88) / ropeSpeed(r) + TIME.ropeOverhead - gw / v;
   }
   special += (stage.rivers ?? []).length * TIME.riverExtra;
+  special += patienceSeconds(stage, played?.through);
 
   let zone = 0;
   for (const z of stage.zones ?? []) {
@@ -271,7 +274,8 @@ function modelAscent(stage: GeneratedStage, P: ModelParams): TimeBreakdown {
     else if (s.kind === 'cross') t += s.w / v;
   }
   const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
-  return { total: t + fight, walk: t, special: 0, zone: 0, fight, collect: 0, forks: [] };
+  const wait = patienceSeconds(stage);
+  return { total: t + wait + fight, walk: t, special: wait, zone: 0, fight, collect: 0, forks: [] };
 }
 
 /** all three players at once */
@@ -300,7 +304,7 @@ const EXIT_ON = 40;
  * the px walked along it (from the start across each piece to where he leaves it, the gaps between; a vine's foot). Null when the graph
  * does not reach the exit. Moved here from climbTime.ts (ENG-GROW 12-09), which reads it still; ENG-43A job 3 added the px
  */
-export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): { seconds: number; px: number } | null {
+export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): { seconds: number; px: number; through: ReadonlySet<number> } | null {
   let g: CheckGraph | null = null;
   validateStage(stage, { inspect: (x) => { g = x; }, rooms: false, slots: false });
   const graph = g as CheckGraph | null;
@@ -378,5 +382,34 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
     x = land;
   }
   px += Math.abs(stage.exitTotemX - x);
-  return { seconds: A.hop * k + dist.get(end!)!, px };
+  return { seconds: A.hop * k + dist.get(end!)!, px, through: new Set(path.map((q) => byKey.get(q.key)!.id)) };
 }
+
+// ───────────────────────────── World 4's patience spots: the one place their wait is reckoned ─────────────────────────────
+
+/**
+ * His wait at the patience spots he must grow on his way (patience.ts; ENG-R5, 4-3 read 123 s with about a minute of waiting uncounted):
+ * at each, he keeps still PATIENCE.settle s before it starts and its `fill` s while it fills; a bud that lifts carries him its `rise` at
+ * PATIENCE.lift px/s while he keeps still (the route itself costs only the step up). The same for every player and setting: it is the
+ * spot's clock, not his thumb. A spot is on his way when the played route (playedRoute `through`, the platforms it crosses) stands on
+ * what it makes: a frond's bridge or a bud's pad (`platformId`), a ledge a mist shows (`hides`); a great bud before the exit always (the
+ * shrine is shut until it opens). A bud that only opens (no `rise`, no `exit`: Meeca's leaf, a find) is never on the way. With no route
+ * (a stage not timed by one), every spot that does its work on the way: each frond, mist, lifting bud and great bud
+ */
+export function patienceSeconds(stage: GeneratedStage, through?: ReadonlySet<number> | null): number {
+  let t = 0;
+  for (const s of spotsOf(stage)) if (patienceOnWay(s, through)) t += PATIENCE.settle + s.fill + (s.kind === 'bud' && s.rise ? s.rise / PATIENCE.lift : 0);
+  return t;
+}
+
+/** is this spot one he must grow on his way? (patienceSeconds) */
+export function patienceOnWay(s: PatienceSpot, through?: ReadonlySet<number> | null): boolean {
+  if (s.kind === 'bud' && s.exit) return true;
+  if (s.kind === 'bud' && !s.rise) return false;
+  if (!through) return true;
+  if (s.kind === 'mist') return (s.hides ?? []).some((id) => through.has(id));
+  return s.platformId !== undefined && through.has(s.platformId);
+}
+
+/** the stage's patience spots (World 4: protoStage.ts, direct/lay.ts PatienceRow) */
+const spotsOf = (stage: GeneratedStage): readonly PatienceSpot[] => (stage as { proto?: { w4?: { patience?: PatienceSpot[] } } }).proto?.w4?.patience ?? [];
