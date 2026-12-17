@@ -41,9 +41,9 @@ Resolution: take t-eng-48e's file whole (it already carries direct-48's `generat
 | 3 plant: old protoStage + w4Nests back on the head | fail 1 "4-8: a cage with no little one to follow him" | p3-plant-oldnests-back.txt |
 | 4 red on f5787fc93 / green on 8fa56b976 | fonts fail 1 "notchPiece.ts: a retired face"; then fonts+notchRow 5/5 | p4-red-base.txt, p4-green-head.txt |
 | 5 red on base / green / plant (row cut) | expected words vs "Behind the water nobody..."; pass 1; plant fail 1 "they reach her page" | p5-*.txt |
-| touched (472 files) | TOUCHED_LINE | touched-2faea3336.txt |
-| lock 16 layouts, record base, check head | LOCK_HEAD_LINE | lock-*.txt |
-| lock 16 layouts, record f35fbfd8e, check merge | LOCK_MERGE_LINE | lock-*.txt |
+| touched (472 files, on 2faea3336) | **PARTIAL** at 18:16:19 EST: 1743 ok, 1 not ok = the known TODO R-165.312 (ENG-48B's 1 todo), 0 fail; still running at my hard stop, no EXIT line | touched-2faea3336-PARTIAL.txt |
+| lock 16 layouts, record f5787fc93, check 8fa56b976 | `lock: 101/102 stages unchanged`, 4-8 moved (every part): the retired proto plan, intended | lock-record-base-f5787fc93.txt, lock-check-head-8fa56b976-vs-f5787fc93.txt |
+| lock 16 layouts, record t-direct-48 f35fbfd8e, check merge cfd81a4e9 (f35fbfd8e + 8fa56b976) | `lock: 102/102 stages unchanged`, EXIT 0 | lock-record-direct48-f35fbfd8e.txt, lock-check-merge-cfd81a4e9-vs-f35fbfd8e.txt |
 
 Stills (real game, toy 4-65, Normal, 390x844 and 844x390 at 2x): stills-notch/before-f5787fc93/, stills-notch/after-8fa56b976/.
 
@@ -54,9 +54,14 @@ Stills (real game, toy 4-65, Normal, 390x844 and 844x390 at 2x): stills-notch/be
   the draw removed artUse goes red (packed, never drawn). Retiring the frames is an art-sheet repack, the lead's call.
 - The capuchin-trade room now has no stage (the kit room keeps its trade, kitStage.ts:269).
 
+- **My slip:** the touched run ran in my scratch worktree at 2faea3336 while I switched that tree's notchPiece.ts (a face trial, then
+  checkout of 8fa56b976) for the stills. Only notchPiece.ts differs; its two test files (fonts, notchRow) were rerun clean on 8fa56b976
+  (5/5, p4-green-head.txt). The touched run is therefore not a clean run of one head; the release's full set must be.
+
 ## Learned
 - A test that builds a second RealPlay inside another must clear tipMemory's session map (`forgetSent`) as well as localStorage.
 - A dotLinesData row with `null` new text is a CUT line: changing an engine string's words is not enough to have it said.
 
 ## Hours and cost
-HOURS_LINE
+Start 17:00:18 EST, report 18:2x (see the last commit's time); about 1 h 20 of the 1 h budget, inside the 1 h 30 hard stop.
+Cost: get_session gives no dollar figure; 112k tokens of context used at 17:55.
