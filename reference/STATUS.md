@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:37 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -206,6 +206,13 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (ENG-45B's session, base 6ce526f55, hard stop ~6:25). REL-44 freezes ONCE after M-R6 + ENG-MISTREST. clipcheck on M1b PASS (83 known).
   REPORTED (stamped 5:27; the server read 5:23): M-R6 IN 995e568a5 (clean squash; tsc 0); rollGuard + touched since c609c46d2 running;
   the 8 page plays restarted 5:22 on M1b (its chime hook fixed: the kit plays it through sound.playWindChime).
+  REPORTED 5:38: touched since c609c46d2 on M-R6 221/220/1 (mistLook, ENG-MISTREST's); candidate CI 50161519137 COMPLETED 29/31 (reds
+  = the named ones only); suite 5,903 by name (0.10.13 5,734: +180/-11); test page on M-R6 430 files, smoke OK (not published); PR-BODY
+  draft fdc22e5a8. 4-3 PAGE PLAYS (lessons ON) 4/4 SHRINE, 0 lost/hits/rescues/errors (144.8, 144.7, 126.3, 162.5 s); fern + mist lines
+  on the card, none late. CHIME CHECK: lane 1 heard + seen before the lane 3/4 (upright: heard, pole seen as he passes); lane 2 (chime
+  20160 past its far end) heard before the lane 0/4: the kit rings by distance to the POLE (w4Play.ts:515-517, 700 px). 4-4 lane 2's
+  chime (9650) stands inside its lane: same. RULED 5:37 PM: SHIP as laid (the leaves/streaks telegraph is there); the engine fix (a chime
+  rings by its lane's near edge) is queued for the next release (ENG-CHIME2); one known-items line in the PR body.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -258,7 +265,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
    spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade). That run also brings back the PICKED SOURCE images (lossless), so
    any later re-cut is free and local.
-4. Carried engine items: the horn walk mismatch (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 px at 200 px/s, DIRECT-48 12-17);
+4. Carried engine items: ENG-CHIME2 (a chime rings by its LANE's near edge, not its pole: 4-3 lane 2, 4-4 lane 2 ring only as he
+   enters; REL-44 5:38); the horn walk mismatch (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 px at 200 px/s, DIRECT-48 12-17);
    R5's 4-3 over-read vs castBots (ENG-R6's final numbers); 4-3's bot rescues at the mist stands (tools); the door label under the menu leaf (labelSafe.ts ignores HUD corners); the page bot's process shim
    (firsttimer.ts:8310); "Gusts blow on a beat." said twice; drawcheck's 7 inherited breaches; vite outliving npx (netshoot/feathershoot);
    soil fills; the W4 rest pool; 3-8's dark shrine; job 26 (realReach pushes boulders only in its first loop); Easy sparkle; and the
@@ -409,3 +417,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 5:23 PM: candidate CI found a camera meeting red (mistLook vs main's at-rest look) -> ENG-MISTREST on ENG-45B's session; REL-44 holds the freeze.
 - 5:36 PM: LANE LOOK (trigger): DIRECT-48's branch and four final stills opened; ENG-MISTREST pushed f3205c007; ENG-48E not yet pushed;
   ENG-46F on the rising-air proof; ENG-QUEUE3 6b0579301 + plays; REL-44 page plays on M1b, PR-BODY drafted. Next look 6:05 PM.
+- 5:37 PM: REL-44: candidate CI 29/31 (named reds only); 4-3 page plays 4/4 clean; headwind chimes ring only at the lane (kit's pole radius):
+  ships, ENG-CHIME2 queued, named in the PR body.
