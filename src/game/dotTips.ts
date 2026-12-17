@@ -264,10 +264,21 @@ const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }, 
  * `x`). The engine's zone loop asks this BEFORE it marks the kind hinted, so the zone is tried again on the next frame; once the teach has
  * played, zoneLine says nothing. (3-1's first dark box is close on his first frame, before the kit's arrival teach: both were said.)
  */
-export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; thing?: string; shown?: boolean; beforeX?: number }[], x: number): boolean {
-  const text = ZONE_LINE[zoneKind(z)];
+export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; thing?: string; shown?: boolean; beforeX?: number }[], x: number, chimed = false): boolean {
+  // (the same kind zoneLine says, `chimed` included: asked of the leaves' line, 4-4's chimed lane never waited for its own chime row,
+  //  and its fallback, in the row's very words, was said first and the row dropped as the same line. DIRECT-44's page trace, 12-17)
+  const text = ZONE_LINE[zoneKind(z, chimed)];
   const thing = text ? FIRST_OF[text] : undefined;
   if (!thing) return false;
+  return teachDue(thing, hints, x);
+}
+
+/**
+ * A stage's own teach of this thing (StageHint.teach, its thing by hintThing) is still to come: not shown yet, its window not closed (past
+ * its beforeX at `x`). A fallback for the thing (a zone's line, a kit's tip) waits for it: one line for one lesson (ENG-DARKW; the kit's
+ * chime tip on 4-4, DIRECT-44's page trace 12-17)
+ */
+export function teachDue(thing: string, hints: readonly { text: string; teach?: true; thing?: string; shown?: boolean; beforeX?: number }[], x: number): boolean {
   return hints.some((h) => h.teach && hintThing(h) === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX));
 }
 
