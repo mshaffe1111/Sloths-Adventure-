@@ -15,7 +15,7 @@ import { withGoals } from '../../src/game/goals.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { surfaceOf } from '../../src/game/stageMetrics.ts';
 import { gaitFloor } from '../../src/game/gaitTime.ts';
-import { beadRoomSeconds, MODEL_FAST } from '../../src/game/stageTime.ts';
+import { beadRoomSeconds, MODEL_FAST, patienceSeconds } from '../../src/game/stageTime.ts';
 import { railFloor, type RailHead } from '../../src/game/railTime.ts';
 import { wantFloor, type WantTimeStage } from '../../src/game/wantTime.ts';
 import { castDef } from '../../src/game/predators/registry.ts';
@@ -202,8 +202,12 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   //  the QUICK player, stageTime.ts beadRoomSeconds, the same count the time model reads; ENG-QUICK, 3-8)
   // (and at each wall a want opens, the least its own test holds him there, wantTime.ts: the route walks through a shut wall that lifts
   //  only once its want is calmed; ENG-CAM39 job 11, 3-9)
+  // (and at each patience spot on this route, its wait, stageTime.ts patienceSeconds: PATIENCE.settle + its fill + a lifting bud's rise at
+  //  PATIENCE.lift, the spot's clock, which no player is quicker than; on his way where this route stands on what it makes (a frond's
+  //  bridge, a bud's pad, a ledge a mist shows), a great bud always: the same function and numbers as the time model; ENG-R6, 4-3)
+  const through = new Set<number>(route.segs.flatMap((s) => (s.plat ? [s.plat.id] : [])));
   const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX) + beadRoomSeconds(st as never, MODEL_FAST)
-    + wantFloor(st as unknown as WantTimeStage, ownX);
+    + wantFloor(st as unknown as WantTimeStage, ownX) + patienceSeconds(st as never, through);
   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 
