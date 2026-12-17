@@ -1,0 +1,20 @@
+ENG-48C (engine, Opus 5.5 high, tag engine). Owner: ENG-48A's session (after ENG-48B). Brief by the lead, 12-17.
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+WHY: 4-8 ends at the top of her cliff with Dot's line "Her spire. That's where we're going, isn't it?" and the journal meets her
+eaglets there. DIRECT-48 found no piece and no art for the view (its plan (a), 4:02 PM). The lead painted it:
+reference/art/hf48v/cut/spire-far.webp on ccr-30301e37-pzupmq (6c11032f5; README beside it): her stone spire, her nest on top,
+two eaglet chicks peeking over the rim; 500x1140 RGBA, 2x world.
+THE JOB: one far-scenery piece a direct level lays as data (a Beat row, e.g. `views: [{ art, x, y, scale }]`, your names): the painted
+image drawn behind the playfield, far (its own parallax, softened as the far World 4 layers are), never solid, never in front of Pokey,
+Dot, a card or the HUD. Add the art to the catalog the engine reads (src/game/art/inventory.ts, w4.json, CATALOG-MASTER.csv; the
+catalog script, never by hand) as w4-48#spire-far. Its foot may sit in a mist band. A layDirect check that refuses a view whose art is
+not in the catalog or that sits where no camera can show it. No stage ids in engine code.
+BASE: your t-eng-48b head (the A1 port, as ruled). Branch t-eng-48c. Push there only.
+BAR: a toy (e.g. 4-66: a short top ledge, the gap, the view) both shapes: stills where the view is seen in one upright screen with the
+ledge and in one sideways screen (the lead looks); a test the row is drawn (red on base, green after) + a plant; the check's two refusals
+red/green; frame cost of the toy's worst frame vs a toy without the view (PERFORMANCE-RULES 8.1: drawImage calls, screens drawn,
+0 new canvases per frame); artcheck/paintcheck clean; tsc; touched.ts <base> > log with FIRST LINE '# touched <head> base <base>' then
+the listed files; lockall --layouts 16 record on the base, check on the head (102/102: no stage lays it yet).
+Logs under reference/qa-reports/ENG-48C/. Report head, counts, stills to the lead. DIRECT-48 then lays the row at the spot it names.
+CLOCK: about 1 h, hard stop 1 h 30 from your start. Times pasted from date.
