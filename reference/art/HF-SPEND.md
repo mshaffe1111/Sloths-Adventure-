@@ -233,4 +233,6 @@ at R 160, rings of 270) wait only on their art. ONE run: spec reference/art/hf78
 style LoRA, 27 Qwen-Image-Edit-2511 edits, Pokey's with the Pokey LoRA). Balance before: ~$13.67 (ESTIMATED); cap ~$3.7 (reserve ~$10).
 | When (ET) | Job | Decided by | Cost | What it bought |
 |---|---|---|---|---|
-| 9:33 PM- | sandbox 6b21f865b9ed41260c18f4f2 (h200, ostris/aitoolkit, --forward-hf-token, limit 50 min): spec-789a, 66 takes (running) | the lead | (running) | (running) |
+| 9:33-~10:23 PM | sandbox 6b21f865b9ed41260c18f4f2 (h200, ostris/aitoolkit, --forward-hf-token, limit 50 min): spec-789a, 66 takes. The weekly limit stopped the lead at ~9:41 PM before the contact sheets were brought back; the sandbox ran to its own 50-min limit and ended (status STOPPED / COMPLETED, CHECKED Thu 12-17 10:40 AM). Its files went with it | the lead | ~$4.17 (ESTIMATED as the full 50 min at ~$5/hour; not read from the bill) | NOTHING: no picture came back. Re-run the same spec on Matt's "paint" |
+Balance after: ~$9.50 (ESTIMATED), under the ~$10 reserve: no new run until Matt tops it up. Logged Thu 12-17 by the lead.
+Lesson made a check, not a sentence: the next run brings each contact sheet back as soon as it exists (the runner writes the sheet after the gen half, before the edits), so a stop mid-run still leaves pictures.
