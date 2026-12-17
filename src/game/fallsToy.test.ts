@@ -76,8 +76,10 @@ test('pouring water (the falls toy): it pushes him down in the air and folds the
     throw new Error(`no open air at ${x}`);
   };
   const fallFor = (x: number) => {
-    sim.fly(x, air(x), 0, 60);
-    sim.frame({ jump: true });
+    // (the leaf as a thumb opens it: a flick, then the thumb kept on the glass (realPlay.ts jumpHold); no air jump left, so the flick
+    //  starts the hold and nothing else: w4Runtime's copy of this test, ENG-WIND job 2 7275bc1c8)
+    sim.fly(x, air(x), 0, 60, 0);
+    sim.frame({ jump: true, press: true });
     const vy = sim.p.vy;
     let leaf = false;
     for (let f = 0; f < 5; f++) {
