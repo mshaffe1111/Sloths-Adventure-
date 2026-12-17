@@ -56,8 +56,9 @@ export function viewRect(v: View, cam: { x: number; y: number; w: number; h: num
 }
 
 /** the look toward a view from its stand: how near its stand he stands (px, across and up or down), how long it takes to turn (s), and
- *  how much behind him it keeps (px: what he stands by, 4-8's exit door and its card, was cut at the edge upright) */
-export const VIEW_LOOK = { reach: 160, up: 120, ease: 1.2, back: 90 } as const;
+ *  how much of his stand it keeps on the side away from the view (px from the stand: what stands there, 4-8's exit door and its card,
+ *  was cut at the edge upright; kept from HIM, the view stood behind the top's rock instead) */
+export const VIEW_LOOK = { reach: 160, up: 120, ease: 1.2, back: 130 } as const;
 
 /** the cameras that keep him in view at a stand: his middle at least STAND.side px in from either side, his feet STAND.feet of the
  *  way down the view, the view inside the stage */
@@ -173,8 +174,9 @@ class ViewPiece implements StagePiece {
     if (!this.look || !this.toward) return;
     // (the box from him to the view's x, grown with the look, eased at both ends)
     const k = this.look * this.look * (3 - 2 * this.look), me = focusHero(p.x, p.y), tx = this.toward.x, side = Math.sign(tx - p.x) || 1;
-    if (side > 0) me.x0 -= VIEW_LOOK.back;
-    else me.x1 += VIEW_LOOK.back;
+    const at = this.toward.at!;
+    if (side > 0) me.x0 = Math.min(me.x0, at.x - VIEW_LOOK.back);
+    else me.x1 = Math.max(me.x1, at.x + VIEW_LOOK.back);
     host.frame({ x0: Math.min(me.x0, me.x0 + (tx - me.x0) * k), x1: Math.max(me.x1, me.x1 + (tx - me.x1) * k), y0: me.y0, y1: me.y1 });
   }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
