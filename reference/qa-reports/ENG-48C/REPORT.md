@@ -47,6 +47,16 @@ context ran short, as the checkpoint at 4:56 PM told the lead, so a fresh sessio
 - The first take showed a hard foot edge above the mist and was cut by the right edge upright. FIXED in the toy's data: the foot set
   lower, into the band, and the spire moved left. Whoever lays it must set its foot in a mist band too: the painting ends in a straight cut.
 
+## The lead's look item (4:58 PM): the mist band's straight left edge (named, not fixed)
+In both lip stills the mist under the gap starts with a straight vertical edge (upright x ~375, sideways x ~745). It is the toy's
+**Beat.mist band, drawn by pieces/gorgePiece.ts** (4-1's painted gorge mist, layer 'front'), not the deep-fall mist: the toy lays
+no `deepFall`, so w4Play drawAbyss never draws. Both of the band's draws start at its row's `x0` with no fade: its painted mist tiles from
+`m.x0`, and its white fill below them as a rect from `max(m.x0, view)`. The toy sets `x0` to its gap x (VIEW_ROW.lip 1300, the ledge's
+end), so the edge sits exactly at the toy's gap x, beside the cliff's ragged painted face. The deep-fall mist (4-6/4-7, drawAbyss) is a
+full-width band across the view with no x edge, so 4-6 cannot show this edge. Where 4-8 lays a mist band, its x0 wants to sit under a
+painted face or lip (Beat.face / Beat.lips, as 4-1 lays them), or the band needs a soft left end. A level-data choice, or a gorgePiece
+change for whoever owns it.
+
 ## Handed on (not started): parts (2)-(5) of the brief
 2. w4Runtime "Dot explains each World 4 piece..." must hear the kit's own lines (W4Host.tip must) on any stage.
 3. w4Runtime's freed-chick test: retire the old nests/netting piece whole, or keep it as a toy if a test needs it.
