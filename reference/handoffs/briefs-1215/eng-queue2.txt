@@ -1,0 +1,24 @@
+ENG-QUEUE2 (engine, Opus 5.5 high, tag engine). Owner: ENG-CHIME's session (it did ENG-QUEUE), woken. Brief by the lead, 12-17.
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+THE FAULT (DIRECT-46's lessons-ON real-page trace, adult Normal sideways, a fresh save, a spy on Dot's queue: t-direct-46 5ca62541b,
+reference/qa-reports/DIRECT-46/trace/run-lon/; shrine 2:28, 0 rescues):
+- The kit's CHIME line "Chimes! Wind's coming." is pushed at ~84 s, waits behind the GUST line, and is DROPPED: never shown.
+- The wayside line way.4-6, queued at x 10261 (75.8 s) on H6's calm stretch where it is laid, waits ~34 s behind Pokey's halfway bubble
+  and the gust card and shows at x 15568 (109.9 s), on the far shelf by her third line: not where it belongs.
+- "A flag! Fall, and you start again here." waits from x 4730, shown at x 8403. "Reach the shrine to finish the stage." was still waiting
+  at the shrine (never shown).
+- Pokey's halfway bubble stays up ~18 s (75.8 s to ~94 s) with "+1"/"+2" waiting.
+Rules (Matt's): one card per moment; a line is said where it is laid or not at all if its moment has passed (a lesson must still be
+taught before the thing it teaches); nothing a player needs is dropped. ENG-QUEUE's ruling 1 and ENG-MUST (3) stand.
+THE JOB: find in the queue (dotGuide.ts / engine.ts) why each of the four happens (file:line), then fix the queue so: a lesson is never
+dropped while its thing is still ahead (the chime line before the first chimed lane he meets); a place line (wayside, story) is said at
+its place or, if held there too long, let go, never said a screen later; the halfway bubble holds no longer than its reading time; the
+goal line ("Reach the shrine") shows before the shrine or is retired as told elsewhere. No stage ids.
+BASE: origin/t-direct-46 5dfb549d3 (4-6's final head). Branch t-eng-queue2. Push there only.
+BAR: a red/green test for each of the four (+ a plant each); the same lessons-ON trace on your head (each line once, at its spot, the
+chime line shown); the lessons-ON real-page check on 4-2 and 4-4 (live and candidate stages: every laid line shown, none later than its
+beat; worse = STOP); every queue test (dotGuide*, dotLines*, storyNoTwice, the ENG-QUEUE/ENG-MUST tests) green; tsc;
+`npx tsx tools/team/touched.ts 5dfb549d3 > log` FIRST LINE '# touched <head> base 5dfb549d3', then the listed files; lockall --layouts 16
+record on 5dfb549d3, check on your head. Logs under reference/qa-reports/ENG-QUEUE2/. Times pasted from date.
+CLOCK: causes in 20 min to the lead; about 1 h 15, hard stop 1 h 45.

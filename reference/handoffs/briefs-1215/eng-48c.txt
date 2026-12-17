@@ -16,5 +16,13 @@ ledge and in one sideways screen (the lead looks); a test the row is drawn (red 
 red/green; frame cost of the toy's worst frame vs a toy without the view (PERFORMANCE-RULES 8.1: drawImage calls, screens drawn,
 0 new canvases per frame); artcheck/paintcheck clean; tsc; touched.ts <base> > log with FIRST LINE '# touched <head> base <base>' then
 the listed files; lockall --layouts 16 record on the base, check on the head (102/102: no stage lays it yet).
+ALSO IN THIS JOB (DIRECT-48's reds on t-direct-48 eb28cfc8a, its logs/named-a6fbe5907.txt; each yours, none data):
+2. w4Runtime "Dot explains each World 4 piece before he first meets it" counts only LAID hints on a non-loop stage; it cannot hear the
+   kit's own lines (your W4Host.tip must). The test hears the kit's lines on ANY stage, the same way the game says them (no stage ids).
+3. w4Runtime's freed-chick test throws "no World 4 stage lays a cliff nest": the old nests/netting piece (w4Nests.ts, the w4Play nests
+   draw, the freed eaglet follow) has no stage now. Retire it whole (as ENG-46A retired eaglet.ts), or keep it as a toy if a test needs it.
+4. fonts.test "src/game/pieces/notchPiece.ts: a retired face": your notch numerals use a retired font; use a live one.
+5. The kit's veil tip w4:veil, the lead's new words (the watcher is not always her): "Behind falling water, nobody can see you. Wait here."
+Run these on a scratch merge with t-direct-48's head so 4-8 itself is heard; push the engine change on t-eng-48c only.
 Logs under reference/qa-reports/ENG-48C/. Report head, counts, stills to the lead. DIRECT-48 then lays the row at the spot it names.
-CLOCK: about 1 h, hard stop 1 h 30 from your start. Times pasted from date.
+CLOCK: about 1 h 30 for all five, hard stop 2 h from your start. Times pasted from date.
