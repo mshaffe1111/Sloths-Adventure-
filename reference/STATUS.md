@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -240,6 +240,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   4-4 PAGE PLAYS on M1b (REPORTED 5:46): 4/4 SHRINE, 0 lost/hits/rescues/errors (154.3-177.1 s); every laid line on the card, none late
   (max 282 px); the chime card once. 4-4 chimes: sideways all heard before their lanes; upright lane 2 never, lane 1 not in kid E (its
   chimes hang inside lanes 1, 2, 4): ENG-CHIME2's; the PR known item names them.
+  FREEZE 2 RESULTS (REPORTED 6:00): camera tests + touched since c609c46d2, 88 files 833/833/0; mistLook 9/9; lock vs main 8939dee94
+  99/102 (4-2 proto.hints, 4-3, 4-4 intended); 4-3 page plays on the freeze SHRINE 144.1/144.4 s, 0 lost/hits/rescues/errors; the mist
+  stands' stills looked at by REL-44; test page 430 files, smoke OK (not published). CI 50175520613 running. The lead's own plays on
+  261a94d68 started 6:00 PM (vite, wt-rel).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
