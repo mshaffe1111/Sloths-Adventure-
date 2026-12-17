@@ -11,18 +11,22 @@
  *                      the leaf, and it lifts him to the high ledge. A miss lands in the basin, a vine back up
  *   3 HER LINE         on the high ledge her line comes down long and shallow along his way (4-90's shape): the mist parts along it
  *                      first; he steps out of it, or tucks under the rock lip in it. Dot teaches it where it is first told
- *   4 THE WALL         three wakes in steps up a tall wall, her dives closer together each step (4-91's shape, three times)
+ *   4 THE WALL         four wakes in steps up a tall wall, her dives closer together each step (4-91's shape, four times); on its first
+ *                      step her line again, along the ledge, its lip in it (4-90's)
  *   5 THE REST         a cave behind a fall: a flag, a heart, the panel 'dive.rest' (storyStage.ts)
- *   6 CROSSWIND        the chimes swing, a gust leans her wake; he goes in from the upwind side and rides the lean to the far high shelf
- *                      (4-93's shape; the kit says its own chime line)
+ *   6 CROSSWIND        the chimes swing, a gust leans her wake; he goes in from the upwind side and rides the lean to the far high shelf,
+ *                      twice, up (4-93's shape; the kit says its own chime line)
  *   7 LET GO EARLY     Dot's line alone on calm ground, then the twist: two dives, the first wake carries him up into her second line,
  *                      so he lets go and drops back into the basin; the second dive's own wake carries him up (4-92's shape)
  *   8 HER GREAT DIVE   a whole screen of spray, the longest wake: he lands above the mist, the highest ground in the level, for the first
  *                      time; she pulls up to her spire and is gone (4-94's shape); Dot lets out a breath; the exit
  *
- * Every dive is its toy's shape and clock, moved (ENG-46A, diveHarness.ts 4-90 .. 4-94, flown by the dive bots), the wall's three cycles
+ * Every dive is its toy's shape and clock, moved (ENG-46A, diveHarness.ts 4-90 .. 4-94, flown by the dive bots), the wall's four cycles
  * shortened in turn and kept with their quiet spells. Easy (never harder in any number): the dives' Easy is lay.ts diveEasy, in ONE place
  * (a longer tell, a wider and longer wake, the cycle slower, so the twist is slower with its order kept); and a heart by every flag.
+ *
+ * Length (the lead, 12-17: at least 100 s for a quick player on both settings, a climb; more level, never slower dives): the fourth step,
+ * her line again on H2 and the second crosswind are that length, each a piece the level already has.
  *
  * Left out (the brief): a mark that follows him (her 4-10 fight), "She has orders" and the gold-eye look (4-10's), any halfway scene.
  *
@@ -53,60 +57,65 @@ export const PANEL_46 = 'dive.rest' as const;
 
 /**
  * Heights (y of a top; y grows down). Each ride is its toy's: the ledge he waits on, a basin BASIN under it with a vine back up, the wake
- * over the basin, its top WAKE_OVER over the next ledge. The level climbs: the low path, H1 (her line), up the wall H2, H3, H4 (the rest),
- * the crosswind's far shelf (`cross`), the twist's high ledge (`twist`), above the mist (`top`)
+ * over the basin, its top WAKE_OVER over the next ledge. The level climbs: the low path, H1 (her line), up the wall H2 (her line again),
+ * H3, H4, H5 (the rest), the crosswind's two far shelves (`cross`, `cross2`), the twist's high ledge (`twist`), above the mist (`top`)
  */
-export const Y = { low: 4800, h1: 4400, h2: 4000, h3: 3600, h4: 3200, cross: 2820, twist: 1970, top: 1130, pocket: 4000, height: 5200 } as const;
+export const Y = {
+  low: 6000, h1: 5600, h2: 5200, h3: 4800, h4: 4400, h5: 4000, cross: 3620, cross2: 3240, twist: 2390, top: 1550, pocket: 5200, height: 6400,
+} as const;
 /** a basin this far under the ledge before it; a wake's top this far over the ledge it carries him to (4-91: 120; 4-94: 140) */
 export const BASIN = 100;
 export const WAKE_OVER = 120;
 export const GREAT_OVER = 140;
-/** a thin shelf (the crosswind's far shelf, the pocket's shelf, the cave's roof) is this deep, so the layers under it show */
+/** a thin shelf (the crosswind's far shelves, the pocket's shelf, the cave's roof) is this deep, so the layers under it show */
 const THIN = 40;
+/** her line (4-90's shape) on a ledge from its start `at`: the lane from `at` + 300 (LINE.up over the ledge) to `at` + 1300 (LINE.down over
+ *  it), LINE.w wide; the rock lip in her lane `lip` in, LIP.w wide, its underside LIP.up over the ledge, LIP.thin deep; her small wake
+ *  past the line's foot */
+const LINE = { from: 300, to: 1300, up: 350, down: 30, w: 160, lip: 1050, wake: [1420, 1520] as const } as const;
+const LIP = { w: 120, up: 126, thin: 30 } as const;
 
 /** where each piece stands (x) */
 export const X = {
-  width: 14700, spawn: 200, exit: 14400,
+  width: 18200, spawn: 200, exit: 17900,
   /** the wayside's 'half': the bar reads the met order (flagsMet; routeBar.ts MetBar: spawn -> each flag -> the totem, each leg its straight
-   *  line), so it is half way where half the route's length is passed: on the leg from the H3 flag to the rest's flag, which a walker on
-   *  H4 reaches about here (directLevel46.test.ts works it out), before the cave's roof and its panel: calm ground after every ride */
-  half: 7405,
+   *  line), so it is half way where half the route's length is passed: a walker on H5 reaches it here (directLevel46.test.ts works it out),
+   *  after every ride before it and before the cave's roof and its panel: calm ground */
+  half: 9140,
   /** 2: the first ride's basin (the low path ends at its near wall), D1's line over it */
   b1: [2000, 2280] as const,
   /** 2: the first ride's teach, on the low path's calm ground before the basin (the wake in view ahead) */
   rideSay: 1700,
-  /** 3: her line on H1, from high on the left down to its foot on the right; the rock lip in her lane (its underside LIP_UP over H1, LIP_THIN
-   *  deep: 4-90's); her small wake past the line's foot; Dot's line where the lane first shows ahead of him */
-  line: { from: { x: 3300, y: 4050 }, to: { x: 4300, y: 4370 }, w: 160 }, lip: [4050, 4170] as const, lipUp: 126, lipThin: 30,
-  wake2: [4420, 4520] as const, lineSay: 3100,
-  /** 3: Dot's lost button (w4_pocket, 4-6's find, under its fern): a shelf over H1's end, reached by riding D3's wake to its top and
-   *  drifting left (the grown-up's route) */
+  /** 3: her line on H1 (from H1's start `line1`: the lane, the lip, the small wake, LINE); Dot's line where the lane first shows ahead */
+  line1: 3000, lineSay: 3100,
+  /** 3: Dot's lost button (w4_pocket, 4-6's find, under its fern): a shelf over H1's end, reached by riding the wall's first wake to its top
+   *  and drifting left (the grown-up's route) */
   pocketShelf: [4800, 5080] as const, pocket: 4950,
-  /** 4: the wall's three basins (H1 -> H2 -> H3 -> H4), each 280 wide, and its ledges between */
-  wall: [[5100, 5380], [5880, 6160], [6660, 6940]] as const,
-  /** 5: H4 from its start; the cave's rock roof (ROOF_UP over H4), the falls behind it, the flag, the heart, the panel */
-  h4: 6940, roof: [8100, 8800] as const, roofUp: 220, restFall: [8050, 8850] as const, restFlag: 8200, panel: 8500,
-  /** 6: the crosswind (4-93's shape, from its basin's near wall `b6`): the basin's floor runs on under the far shelf to the next ground */
-  b6: 9000, crossShelf: [9300, 10100] as const,
+  /** 4: the wall's four basins (H1 -> H2 -> H3 -> H4 -> H5), each 280 wide, and its ledges between; her line again on H2 (from `line2`) */
+  wall: [[5100, 5380], [7080, 7360], [7860, 8140], [8640, 8920]] as const, line2: 5380,
+  /** 5: H5 from its start; the cave's rock roof (ROOF_UP over H5), the falls behind it, the flag, the heart, the panel */
+  h5: 8920, roof: [10080, 10780] as const, roofUp: 220, restFall: [10030, 10830] as const, restFlag: 10180, panel: 10480,
+  /** 6: the crosswind twice (4-93's shape, each from its basin's near wall): the basin's floor runs on under its far shelf to the next ground */
+  cross: [{ b: 10980, shelf: [11280, 12080] }, { b: 12500, shelf: [12800, 13600] }] as const,
   /** 7: the calm ground before the twist, Dot's line alone on it; the twist's basin (4-92's shape) */
-  dropSay: 10600, b7: [11000, 11260] as const,
+  dropSay: 14100, b7: [14500, 14760] as const,
   /** 8: her great dive (4-94's shape): armed as he passes `at`; its basin; above the mist from its far wall; Dot's breath */
-  greatAt: 12250, b8: [12500, 12860] as const, goneSay: 13200,
+  greatAt: 15750, b8: [16000, 16360] as const, goneSay: 16700,
   /** flags in the order he meets them (no two over 2,300 apart) */
-  flags: [1000, 2500, 4700, 6400, 8200, 10300, 11500, 13000] as const,
+  flags: [1000, 2500, 4700, 6950, 8400, 10180, 12200, 13800, 15000, 16600] as const,
   /** petals (x, how many) along the walks */
-  petals: [[600, 2], [1500, 2], [2900, 2], [3700, 1], [7200, 2], [7700, 1], [9700, 1], [10900, 1], [11900, 2], [13500, 2], [14000, 1]] as const,
+  petals: [[600, 2], [1500, 2], [2900, 2], [3700, 1], [5600, 2], [6300, 1], [9200, 2], [9700, 1], [11700, 1], [12300, 1], [13200, 1], [14300, 1], [15400, 2], [17000, 2], [17500, 1]] as const,
 } as const;
 
 /** the dives' clocks (s), their toys': period, tell, dive, the wake's blowing, offset */
 const CLOCK = {
-  /** 4-91 (the first ride; the wall's steps shorten the period in turn, her dives closer together, each with a quiet spell of 1 s or more) */
+  /** 4-91 (the first ride; the wall's four steps shorten the period in turn, her dives closer together, each with a quiet spell of 1 s or more) */
   ride: { tell: 1.6, dive: 1, wake: 3.8 },
-  ridePeriods: [9, 9, 8.2, 7.6] as const, rideOffsets: [3, 2, 4, 1] as const,
-  /** 4-90 her line */
-  line: { period: 6.4, tell: 1.6, dive: 0.9, wake: 1.4, offset: 0.5 },
-  /** 4-93 the crosswind (the lean, the gust's push, its lane's height) */
-  cross: { period: 10, tell: 1.6, dive: 1, wake: 3.8, offset: 3, lean: 0.25, force: 90, laneUp: 760 },
+  ridePeriods: [9, 9, 8.4, 7.9, 7.5] as const, rideOffsets: [3, 2, 4, 1, 5] as const,
+  /** 4-90 her line (its two, offsets apart) */
+  line: { period: 6.4, tell: 1.6, dive: 0.9, wake: 1.4, offsets: [0.5, 3.5] as const },
+  /** 4-93 the crosswind (the lean, the gust's push, its lane's height; its two, offsets apart) */
+  cross: { period: 10, tell: 1.6, dive: 1, wake: 3.8, offsets: [3, 6] as const, lean: 0.25, force: 90, laneUp: 760 },
   /** 4-92 the twist: the second dive dives `twoAfter` s into the first's wake */
   twist: { period: 13, tell: 1.6, dive: 1, wake: 5.4, offset: 3, twoAfter: 2.0 },
   /** 4-94 her great dive */
@@ -118,7 +127,7 @@ const shelf = (x0: number, x1: number, y: number, thin = THIN): Floor => ({ x0, 
 const f = (x: number, floor: number) => ({ x, floor });
 
 /** a ride (4-91's shape) from the ledge at `ledge` over the basin [b0, b1] to the ledge at `next`: the dive down the basin's middle from
- *  `fromUp` over the ledge, the wake from the basin's floor to WAKE_OVER over the next ledge */
+ *  1000 over the ledge, the wake from the basin's floor to WAKE_OVER over the next ledge */
 function ride(b: readonly [number, number], ledge: number, next: number, period: number, offset: number, more: Partial<DiveRow> = {}): DiveRow {
   const basin = ledge + BASIN, lineX = b[0] + 180;
   return {
@@ -128,54 +137,83 @@ function ride(b: readonly [number, number], ledge: number, next: number, period:
   };
 }
 /** a ride's basin, its vine back up the near wall, and the falls she dives down painted behind it (4-91's) */
-const basinRows = (b: readonly [number, number], ledge: number): Pick<Beat, 'floors' | 'climbs' | 'cascades'> => ({
+const basinRows = (b: readonly [number, number], ledge: number): Required<Pick<Beat, 'floors' | 'climbs' | 'cascades'>> => ({
   floors: [ground(b[0], b[1], ledge + BASIN)],
   climbs: [{ x: b[0] + 24, top: ledge, bottom: ledge + BASIN }],
   cascades: [{ x0: b[0] + 60, x1: b[1], top: 0, floor: ledge + BASIN }],
 });
+/** her line on the ledge at `y` from its start `at` (4-90's): the dive, and the rock lip in her lane */
+function herLine(at: number, y: number, offset: number): { dive: DiveRow; lip: Floor } {
+  const L = CLOCK.line;
+  return {
+    dive: {
+      from: { x: at + LINE.from, y: y - LINE.up }, to: { x: at + LINE.to, y: y - LINE.down }, width: LINE.w, period: L.period, offset, tell: L.tell, dive: L.dive,
+      wake: { x0: at + LINE.wake[0], x1: at + LINE.wake[1], top: y - WAKE_OVER, bottom: y, time: L.wake },
+    },
+    // (its underside just over his head, so tucked under it her wings brush the rock, never him: dive.ts underLip)
+    lip: shelf(at + LINE.lip, at + LINE.lip + LIP.w, y - LIP.up, LIP.thin),
+  };
+}
+/** the lip of her line on H1 (x0, x1, the underside over H1): the tests and the stills stand him under it */
+export const LIP1 = { x0: X.line1 + LINE.lip, x1: X.line1 + LINE.lip + LIP.w, from: X.line1 + LINE.from } as const;
 
 /** the first ride's dive (the feather rides each wake; the tall fall painted behind) */
 export const D1 = ride(X.b1, Y.low, Y.h1, CLOCK.ridePeriods[0], CLOCK.rideOffsets[0], { feather: true, fall: { x: X.b1[0] + 180, bottom: Y.low + BASIN + 40, w: 760 } });
 
-function layout(s: Setting): DirectLayout {
-  const easy = s === 'easy';
-  const [w1, w2, w3] = X.wall;
-  const flagY = [Y.low, Y.h1, Y.h1, Y.h3, Y.h4, Y.cross, Y.twist, Y.top];
-  const flags = X.flags.map((x, i) => f(x, flagY[i]));
-  const flagsIn = (x0: number, x1: number) => flags.filter((q) => q.x >= x0 && q.x < x1);
-  const hearts = (q: Array<{ x: number; floor: number }>, normal = false) => (easy || normal ? q.map((h) => ({ x: h.x + 60, floor: h.floor })) : []);
-  const walkAt = (x: number): number =>
-    x < X.b1[0] ? Y.low : x < w1[0] ? Y.h1 : x < w2[0] ? Y.h2 : x < w3[0] ? Y.h3 : x < X.b6 ? Y.h4 : x < X.b7[0] ? Y.cross : x < X.b8[0] ? Y.twist : Y.top;
-  const petals = (x0: number, x1: number) => X.petals.filter(([x]) => x >= x0 && x < x1).map(([x, n]) => ({ x, floor: walkAt(x), n, apart: 170 }));
-
-  // 3: her line (4-90): long and shallow along H1, the small wake past its foot
-  const D2: DiveRow = {
-    from: { ...X.line.from }, to: { ...X.line.to }, width: X.line.w, period: CLOCK.line.period, offset: CLOCK.line.offset, tell: CLOCK.line.tell, dive: CLOCK.line.dive,
-    wake: { x0: X.wake2[0], x1: X.wake2[1], top: Y.h1 - WAKE_OVER, bottom: Y.h1, time: CLOCK.line.wake },
-  };
-  // 4: the wall's three rides, her dives closer together
-  const D3 = ride(w1, Y.h1, Y.h2, CLOCK.ridePeriods[1], CLOCK.rideOffsets[1]);
-  const D4 = ride(w2, Y.h2, Y.h3, CLOCK.ridePeriods[2], CLOCK.rideOffsets[2]);
-  const D5 = ride(w3, Y.h3, Y.h4, CLOCK.ridePeriods[3], CLOCK.rideOffsets[3]);
-
-  // 6: the crosswind (4-93): its basin from b6 (its floor on under the far shelf), the column leaning with a gust blowing right
-  const C = CLOCK.cross, b6 = X.b6, cBasin = Y.h4 + BASIN;
-  const D6: DiveRow = {
-    from: { x: b6 + 120, y: Y.h4 - 1000 }, to: { x: b6 + 120, y: cBasin - 40 }, width: 110, period: C.period, offset: C.offset, tell: C.tell, dive: C.dive, lean: C.lean,
-    wake: { x0: b6 + 40, x1: b6 + 200, top: Y.cross - WAKE_OVER, bottom: cBasin, time: C.wake },
+/** a crosswind ride (4-93's shape) from the ledge at `ledge` over its basin from `b` (its floor on under the far shelf) to the far shelf at
+ *  `next`, the gust blowing right through its wake on this setting's clock: its dive, its rows */
+function crosswind(c: (typeof X.cross)[number], ledge: number, next: number, offset: number, easy: boolean): { dive: DiveRow; rows: Required<Pick<Beat, 'floors' | 'climbs' | 'cascades' | 'gusts'>> } {
+  const C = CLOCK.cross, b = c.b, basin = ledge + BASIN;
+  const dive: DiveRow = {
+    from: { x: b + 120, y: ledge - 1000 }, to: { x: b + 120, y: basin - 40 }, width: 110, period: C.period, offset, tell: C.tell, dive: C.dive, lean: C.lean,
+    wake: { x0: b + 40, x1: b + 200, top: next - WAKE_OVER, bottom: basin, time: C.wake },
   };
   // (the gust on the dive's cycle as this setting lays it: its chime swings as she dives and it blows through her wake: 4-93's own sum.
   //  A gust lane is active from (period - active) on its own clock (zones.ts zoneState): that moment is set to the wake's start; a gust
   //  blows at most 3 s, levelCheck.ts)
-  const d6 = easy ? diveEasy(D6) : D6, wakeStart = d6.offset + d6.tell + d6.dive;
-  const gustOn = Math.min(3, d6.wake.time), gustOffset = (((d6.period - gustOn - wakeStart) % d6.period) + d6.period) % d6.period;
+  const d = easy ? diveEasy(dive) : dive, wakeStart = d.offset + d.tell + d.dive;
+  const gustOn = Math.min(3, d.wake.time), gustOffset = (((d.period - gustOn - wakeStart) % d.period) + d.period) % d.period;
+  return {
+    dive,
+    rows: {
+      floors: [ground(b, c.shelf[1], basin), shelf(c.shelf[0], c.shelf[1], next)],
+      climbs: [{ x: b + 24, top: ledge, bottom: basin }],
+      cascades: [{ x0: b + 40, x1: b + 220, top: 0, floor: basin }],
+      gusts: [{ x0: b - 50, x1: b + 500, floor: basin, up: C.laneUp, dir: 1, chimes: [b + 320], force: C.force, period: d.period, warn: 1.4, active: gustOn, offset: gustOffset }],
+    },
+  };
+}
+
+function layout(s: Setting): DirectLayout {
+  const easy = s === 'easy';
+  const [w1, w2, w3, w4] = X.wall;
+  const [c1, c2] = X.cross;
+  const flagY = [Y.low, Y.h1, Y.h1, Y.h2, Y.h4, Y.h5, Y.cross, Y.cross2, Y.twist, Y.top];
+  const flags = X.flags.map((x, i) => f(x, flagY[i]));
+  const flagsIn = (x0: number, x1: number) => flags.filter((q) => q.x >= x0 && q.x < x1);
+  const hearts = (q: Array<{ x: number; floor: number }>, normal = false) => (easy || normal ? q.map((h) => ({ x: h.x + 60, floor: h.floor })) : []);
+  const walkAt = (x: number): number =>
+    x < X.b1[0] ? Y.low : x < w1[0] ? Y.h1 : x < w2[0] ? Y.h2 : x < w3[0] ? Y.h3 : x < w4[0] ? Y.h4 : x < c1.b ? Y.h5 : x < c2.b ? Y.cross : x < X.b7[0] ? Y.cross2 : x < X.b8[0] ? Y.twist : Y.top;
+  const petals = (x0: number, x1: number) => X.petals.filter(([x]) => x >= x0 && x < x1).map(([x, n]) => ({ x, floor: walkAt(x), n, apart: 170 }));
+
+  // 3: her line (4-90) on H1; 4: again on H2
+  const L1 = herLine(X.line1, Y.h1, CLOCK.line.offsets[0]);
+  const L2 = herLine(X.line2, Y.h2, CLOCK.line.offsets[1]);
+  // 4: the wall's four rides, her dives closer together
+  const D3 = ride(w1, Y.h1, Y.h2, CLOCK.ridePeriods[1], CLOCK.rideOffsets[1]);
+  const D4 = ride(w2, Y.h2, Y.h3, CLOCK.ridePeriods[2], CLOCK.rideOffsets[2]);
+  const D5 = ride(w3, Y.h3, Y.h4, CLOCK.ridePeriods[3], CLOCK.rideOffsets[3]);
+  const D5b = ride(w4, Y.h4, Y.h5, CLOCK.ridePeriods[4], CLOCK.rideOffsets[4]);
+  // 6: the crosswind twice (4-93)
+  const C1 = crosswind(c1, Y.h5, Y.cross, CLOCK.cross.offsets[0], easy);
+  const C2 = crosswind(c2, Y.cross, Y.cross2, CLOCK.cross.offsets[1], easy);
 
   // 7: the twist (4-92): the first dive down the column, the second from high on the right across its upper part, under the high ledge
-  const T = CLOCK.twist, b7 = X.b7, tBasin = Y.cross + BASIN;
+  const T = CLOCK.twist, b7 = X.b7, tBasin = Y.cross2 + BASIN;
   const tWake = { x0: b7[0] + 40, x1: b7[0] + 220, top: Y.twist - WAKE_OVER, bottom: tBasin, time: T.wake };
-  const D7a: DiveRow = { from: { x: b7[0] + 140, y: Y.cross - 1240 }, to: { x: b7[0] + 140, y: tBasin - 40 }, width: 110, period: T.period, offset: T.offset, tell: T.tell, dive: T.dive, wake: tWake };
+  const D7a: DiveRow = { from: { x: b7[0] + 140, y: Y.cross2 - 1240 }, to: { x: b7[0] + 140, y: tBasin - 40 }, width: 110, period: T.period, offset: T.offset, tell: T.tell, dive: T.dive, wake: tWake };
   const twoDive = T.offset + T.tell + T.dive + T.twoAfter;
-  const D7b: DiveRow = { from: { x: b7[0] + 750, y: Y.cross - 1260 }, to: { x: b7[0] + 50, y: Y.cross - 660 }, width: 120, period: T.period, offset: twoDive - T.tell, tell: T.tell, dive: T.dive, wake: { ...tWake } };
+  const D7b: DiveRow = { from: { x: b7[0] + 750, y: Y.cross2 - 1260 }, to: { x: b7[0] + 50, y: Y.cross2 - 660 }, width: 120, period: T.period, offset: twoDive - T.tell, tell: T.tell, dive: T.dive, wake: { ...tWake } };
 
   // 8: her great dive (4-94), armed as he passes greatAt; above the mist from its basin's far wall
   const G = CLOCK.great, b8 = X.b8, gBasin = Y.twist + BASIN;
@@ -186,7 +224,7 @@ function layout(s: Setting): DirectLayout {
     fall: { x: b8[0] + 200, bottom: gBasin + 40, w: 760 },
   };
 
-  const r1 = basinRows(X.b1, Y.low), rw = X.wall.map((w, i) => basinRows(w, [Y.h1, Y.h2, Y.h3][i])), r7 = basinRows(b7, Y.cross), r8 = basinRows(b8, Y.twist);
+  const r1 = basinRows(X.b1, Y.low), rw = X.wall.map((w, i) => basinRows(w, [Y.h1, Y.h2, Y.h3, Y.h4][i])), r7 = basinRows(b7, Y.cross2), r8 = basinRows(b8, Y.twist);
   return {
     // (the water line at the world's foot: every floor here is solid down to it, never seen or met; levels.test's lives-safe spawn)
     // (flagsMet: the bar reads the climb along the flags in order (routeBar.ts MetBar), not by x alone, and so does the wayside's 'half')
@@ -200,7 +238,7 @@ function layout(s: Setting): DirectLayout {
       },
       {
         name: '2 the first ride', x0: X.b1[0] - 700, x1: X.b1[1],
-        floors: [ground(X.b1[0] - 700, X.b1[0], Y.low), ...r1.floors!],
+        floors: [ground(X.b1[0] - 700, X.b1[0], Y.low), ...r1.floors],
         climbs: r1.climbs, cascades: r1.cascades,
         dives: [D1],
         says: [{ x: X.rideSay, text: LINES_46.ride, teach: true, band: [Y.low - 50, Y.low + 50] }],
@@ -209,54 +247,53 @@ function layout(s: Setting): DirectLayout {
       {
         name: '3 her line', x0: X.b1[1], x1: w1[0],
         floors: [
-          ground(X.b1[1], w1[0], Y.h1),
-          // (the rock lip in her lane: its underside just over his head, so tucked under it her wings brush the rock, never him: dive.ts underLip)
-          shelf(X.lip[0], X.lip[1], Y.h1 - X.lipUp, X.lipThin),
-          // (the pocket's shelf, over H1's end: off D3's wake top, a drift left)
+          ground(X.b1[1], w1[0], Y.h1), L1.lip,
+          // (the pocket's shelf, over H1's end: off the wall's first wake top, a drift left)
           shelf(X.pocketShelf[0], X.pocketShelf[1], Y.pocket),
         ],
-        dives: [D2],
+        dives: [L1.dive],
         says: [{ x: X.lineSay, text: LINES_46.line, teach: true, band: [Y.h1 - 50, Y.h1 + 50] }],
         finds: [{ id: 'w4_pocket', x: X.pocket, floor: Y.pocket }],
         petals: petals(X.b1[1], w1[0]),
         flags: flagsIn(X.b1[1], w1[0]), hearts: hearts(flagsIn(X.b1[1], w1[0])),
       },
       {
-        name: '4 the wall', x0: w1[0], x1: X.h4,
-        floors: [ground(w1[1], w2[0], Y.h2), ground(w2[1], w3[0], Y.h3), ...rw.flatMap((r) => r.floors!)],
-        climbs: rw.flatMap((r) => r.climbs!), cascades: rw.flatMap((r) => r.cascades!),
-        dives: [D3, D4, D5],
-        flags: flagsIn(w1[0], X.h4), hearts: hearts(flagsIn(w1[0], X.h4)),
+        name: '4 the wall', x0: w1[0], x1: X.h5,
+        floors: [ground(w1[1], w2[0], Y.h2), L2.lip, ground(w2[1], w3[0], Y.h3), ground(w3[1], w4[0], Y.h4), ...rw.flatMap((r) => r.floors)],
+        climbs: rw.flatMap((r) => r.climbs), cascades: rw.flatMap((r) => r.cascades),
+        dives: [D3, L2.dive, D4, D5, D5b],
+        petals: petals(w1[0], X.h5),
+        flags: flagsIn(w1[0], X.h5), hearts: hearts(flagsIn(w1[0], X.h5)),
       },
       {
-        name: '5 the rest', x0: X.h4, x1: X.b6,
-        floors: [ground(X.h4, X.b6, Y.h4), shelf(X.roof[0], X.roof[1], Y.h4 - X.roofUp)],
-        cascades: [{ x0: X.restFall[0], x1: X.restFall[1], top: 0, floor: Y.h4 }],
-        panels: [{ id: PANEL_46, x: X.panel, floor: Y.h4 }],
-        petals: petals(X.h4, X.b6),
-        flags: flagsIn(X.h4, X.b6), hearts: hearts(flagsIn(X.h4, X.b6), true),
+        name: '5 the rest', x0: X.h5, x1: c1.b,
+        floors: [ground(X.h5, c1.b, Y.h5), shelf(X.roof[0], X.roof[1], Y.h5 - X.roofUp)],
+        cascades: [{ x0: X.restFall[0], x1: X.restFall[1], top: 0, floor: Y.h5 }],
+        panels: [{ id: PANEL_46, x: X.panel, floor: Y.h5 }],
+        petals: petals(X.h5, c1.b),
+        flags: flagsIn(X.h5, c1.b), hearts: hearts(flagsIn(X.h5, c1.b), true),
       },
       {
-        name: '6 crosswind', x0: X.b6, x1: X.crossShelf[1],
-        floors: [ground(b6, X.crossShelf[1], cBasin), shelf(X.crossShelf[0], X.crossShelf[1], Y.cross)],
-        climbs: [{ x: b6 + 24, top: Y.h4, bottom: cBasin }],
-        cascades: [{ x0: b6 + 40, x1: b6 + 220, top: 0, floor: cBasin }],
-        dives: [D6],
-        gusts: [{ x0: b6 - 50, x1: b6 + 500, floor: cBasin, up: C.laneUp, dir: 1, chimes: [b6 + 320], force: C.force, period: d6.period, warn: 1.4, active: gustOn, offset: gustOffset }],
-        petals: petals(X.crossShelf[0], X.crossShelf[1]),
+        name: '6 crosswind', x0: c1.b, x1: c2.shelf[1],
+        floors: [...C1.rows.floors, ground(c1.shelf[1], c2.b, Y.cross), ...C2.rows.floors],
+        climbs: [...C1.rows.climbs, ...C2.rows.climbs], cascades: [...C1.rows.cascades, ...C2.rows.cascades],
+        dives: [C1.dive, C2.dive],
+        gusts: [...C1.rows.gusts, ...C2.rows.gusts],
+        petals: petals(c1.b, c2.shelf[1]),
+        flags: flagsIn(c1.b, c2.shelf[1]), hearts: hearts(flagsIn(c1.b, c2.shelf[1])),
       },
       {
-        name: '7 let go early', x0: X.crossShelf[1], x1: b7[1],
-        floors: [ground(X.crossShelf[1], b7[0], Y.cross), ...r7.floors!],
+        name: '7 let go early', x0: c2.shelf[1], x1: b7[1],
+        floors: [ground(c2.shelf[1], b7[0], Y.cross2), ...r7.floors],
         climbs: r7.climbs, cascades: r7.cascades,
         dives: [D7a, D7b],
-        says: [{ x: X.dropSay, text: LINES_46.drop, teach: true, band: [Y.cross - 50, Y.cross + 50] }],
-        petals: petals(X.crossShelf[1], b7[1]),
-        flags: flagsIn(X.crossShelf[1], b7[1]), hearts: hearts(flagsIn(X.crossShelf[1], b7[1])),
+        says: [{ x: X.dropSay, text: LINES_46.drop, teach: true, band: [Y.cross2 - 50, Y.cross2 + 50] }],
+        petals: petals(c2.shelf[1], b7[1]),
+        flags: flagsIn(c2.shelf[1], b7[1]), hearts: hearts(flagsIn(c2.shelf[1], b7[1])),
       },
       {
         name: '8 her great dive', x0: b7[1], x1: X.width,
-        floors: [ground(b7[1], b8[0], Y.twist), ...r8.floors!, ground(b8[1], X.width, Y.top)],
+        floors: [ground(b7[1], b8[0], Y.twist), ...r8.floors, ground(b8[1], X.width, Y.top)],
         climbs: r8.climbs, cascades: r8.cascades,
         dives: [D8],
         says: [{ x: X.goneSay, text: LINES_46.gone, story: 'Dot', band: [Y.top - 50, Y.top + 50] }],
