@@ -1,0 +1,72 @@
+DIRECT-46: 4-6 "MID-DIVE", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, pasted.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Other levels run beside you (4-3, 4-4, 4-5, 4-8 art).
+Touch only 4-6's files and rows. Every push carries [skip ci]. Never type a hash: paste it from git's own output.
+
+BASE: ENG-46A's accepted code head 4609d2d7a (t-eng-46a; the lead's accept.ts PASS 12-17). All of 4-6's pieces and her paintings are
+wired there. BRANCH t-direct-46 (checked free 12-17). The release unions it later (REL-46), as 4-3's, 4-4's and 4-5's do. A merge
+conflict or a red that is not your data: STOP, tell the lead.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md. The design: FETCH_HEAD's reference/design/v2/w4-mix.md, "Rulings
+across the world" (rule 2: she is FISHING, never hunting him; rule 5: no long single glide) and "4-6 Mid-Dive". On your base:
+reference/qa-reports/ENG-46A/REPORT.md (dive.ts's rules, divePiece.ts, lay.ts Beat.dives / diveEasy / diveFaults, the five toys
+4-90..4-94, the dive bots and diveshoot.mjs, what looks rough), and src/game/direct/level44.ts / level42.ts for how a direct level is
+written, its panels and its story cards. For how 4-5 laid its panel and its once-only wayside line: `git fetch origin t-direct-45`,
+then its level45.ts and storyStage.ts row (read only; do not merge it).
+
+THE LEVEL ("the giant eagle dives down her falls for fish, and you ride the wind she leaves straight up"): about 2:30 quick (never
+under 2:00), Normal target 37. In the design's order: her falls, the tallest, her shadow in the mist far above; the wake shown FIRST
+with no danger (from a safe ledge a feather rides the rising column up); the first ride (a far dive that can't reach him: jump into
+the wake, hold, the leaf lifts him; a miss drops him back on his ledge); her line (the mist parts in a straight line where she will
+come: step out of it or tuck under a rock lip); wakes in steps up a tall wall, her dives closer together; the rest (a cave behind a
+fall, a flag, a heart, the panel); crosswind (the chimes swing, the column leans; drift in from the right side); the early drop taught
+ALONE, then the twist (two dives: the first wake carries him into the second line, so he lets go early to drop out of it); her great
+dive (a whole screen of spray, the longest wake; he lands above the mist for the first time; she pulls up to her spire and is gone).
+EASY (never harder in any number): lay.ts diveEasy is Easy in ONE place (a longer tell, a wider and longer wake, the cycle slower);
+the two-dive twist slower, softened, never removed. LEFT OUT: a mark that follows him (her 4-10 fight), "She has orders" and the
+gold-eye look (4-10's), any halfway scene. UPRIGHT and SIDEWAYS: every ledge he must reach, every wake's foot and her told line where
+he stands, in one screen.
+
+STORY IN A BOX (Matt 12-15): ONE panel 'dive.rest' in the cave behind the fall, where he is safe, laid by id; its two lines go in
+storyStage.ts ONLY (one row; storyNoTwice stays green), on the plate that room shows (name it at (a)):
+   P: "She dives right past us and never even looks."
+   D: "Good. Small and quiet. That's us today."
+THE OTHER WORDS (the lead's; verbatim; each held in ONE place and pinned in directLevel46.test.ts; every teach row `teach: true`, so
+Tips shows it):
+- the stage row (stagePlan world 4 row 6): name 'Mid-Dive', line 'Her falls, the tallest. Ride the wind she leaves.'
+- the wake shown first (the feather): NO words; the feather teaches it.
+- the first ride, as her first dive starts (a teach; ONE card): Dot "She's going! Jump into her wind and hold on!"
+- her line, the first time it is told where he stands (a teach): Dot "See the line in the mist? Get out of it!"
+- the early drop, taught alone (a teach): Dot "Let go early to drop out of her next dive."
+- the chimes, if a chimed lane is in the level: the KIT's own line; do not lay it, and taught in 4-2/4-4 already, so none is needed.
+- the ending, once he lands above the mist and she is gone: Dot "She's gone. Okay. I can breathe again."
+- Pokey's journal '4-6' (pokeyJournal.ts, replacing the old row): "She dove past to fish. Her wind carried me above the mist."
+- KEEP, not yours to change: the wayside line way.4-6 (World 4's thread: Dot flying lower), said ONCE, laid at a calm spot after the
+  first ride (as 4-5 laid way.4-5 on 'knot:first:free'); stageClue '4-6' "Old Orders" stays.
+- The old 4-6's hint rows go dead as the old 4-3's, 4-4's and 4-5's did; none may show. Invent no other line: if a beat needs one, ask.
+- ONE card per moment. If the line queue holds or drops any line above on the page, that is the engine line's (ENG-QUEUE is changing
+  the queue now): STOP and tell the lead with the trace; never move a row to dodge it without the lead's ruling.
+
+THE JOB (data only): src/game/direct/level46.ts, its line in direct/registry.ts, directLevel46.test.ts, the panel row in storyStage.ts,
+the stage row, the journal row, the wayside row's trigger. An engine or piece fault STOPS you: one line to the lead with the log; never
+patch it here. Any test that pinned the OLD 4-6 by id is re-found BY PROPERTY (throwing when nothing is found), each named in the
+REPORT; run every test file naming '4-6' or the old 4-6's name ('Above the Mist'), tools/** included, right after the level is laid.
+CHECKPOINTS (evidence each): (a) 20 min: the plan (each beat with x and y ranges; every dive: its line, tell, wake foot and top, cycle,
+lip cover, crosswind; the feather; each ledge between wakes; the rest cave, each flag and heart; the twist's two dives; the great dive
+and the landing above the mist; the panel's spot and plate; Easy's changes) and WAIT FOR GO; (b) the whole level playable: castBots'
+counts line; (c) final.
+THE BAR (the level card, plus): your FIRST full run right after it is laid: the whole unit suite in the background (every red read)
+AND, by name: rollGuard, groundwork, thread, storyNoTwice, w4Runtime, `npx tsx tools/difficulty/coveragecheck.ts`,
+`node tools/perf/knowncheck.mjs`, registrycheck. Then: tsc; layDirect's checks clean on 4-6 both settings (diveFaults, gustFaults if
+a chimed lane, the level check's updraft joins); directLevel46.test.ts green; castBots 4-6 seeds 1-40 both settings: every tier to the
+exit, NO RUN UNDER 2:00, quick median >= 2:30, 0 strands, rescues named; the dive bots' skills on 4-6 (step out or tuck at her line,
+wait at the lip, ride the wake, let go early), fake AND touch input; seedlist --check both settings; paintcheck on 4-6; the lock vs
+your base: ONLY 4-6 moved (named); drawcheck 4-6 ALONE both ways; the lines trace on 4-6 (lessons off, a fresh save): every line ok;
+a real-page play (cards tapped as a player would) where each teach line SHOWS on Dot's card (x, still); stills of every beat from the
+real game, 390x844 and 844x390 (the feather riding the wake, the first ride, her told line with him out of it, him tucked under a lip
+as she passes, the steps up the wall, the rest and the panel, the crosswind lean, the twist's early drop, her great dive's spray, the
+landing above the mist, the exit). Look at each; say plainly what looks rough (ENG-46A named two: the wake reads as a second white
+waterfall in a still; her second line is faint against white falls; say whether either shows in YOUR level and where).
+BUDGET 2 h from GO, hard stop 4 h. If you stop, push, and write the exact next step at the top of your REPORT.
+Not yours: the words (the lead), the art (the lead), any engine piece (the engine line), the release (REL).
