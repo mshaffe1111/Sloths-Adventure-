@@ -903,6 +903,17 @@ export class Progress {
     this.hi = bi;
     this.floor = 0;
   }
+  /** which way in x the way runs on from point `q` (one of its points): the sign of the first point past it more than `by` px across from
+   *  it; 0 where it runs straight up or down to its end, or `q` is not on it */
+  runsFrom(q: Pt, by = 16): -1 | 0 | 1 {
+    const i = this.pts.indexOf(q);
+    if (i < 0) return 0;
+    for (let k = i + 1; k < this.pts.length; k++) {
+      const dx = this.pts[k].x - q.x;
+      if (Math.abs(dx) > by) return dx > 0 ? 1 : -1;
+    }
+    return 0;
+  }
   /** the point he heads for: the first one ahead that is more than `far` px from him */
   target(p: Pt & { hanging?: boolean }, far = 90): Pt | null {
     if (!this.pts.length) return null;
@@ -1610,9 +1621,10 @@ const LIFT_STEADY = 30;
  * his floor's end is this near (px) as it blows; `spare`: the wake must still blow his climb's time and this (s) for him
  * to go; `over`: a line crossing his column at most this far over him (px) is one the wake would carry him into; `fold`: once he lets go,
  * he keeps off the leaf this long (s) inside the lift, or until he stands; `seek`: in the air with the leaf, a blowing wake's column this near
- * (px, at his height) is one he steers into; `topNear`: within this (px) of a wake's top, a spent rise hands his steer back to his route
+ * (px, at his height) is one he steers into; `topNear`: within this (px) of a wake's top, a spent rise hands his steer back to his route;
+ * `jumpIn`: for this long (s) after he jumps into a blowing wake from its lip or its foot, he steers for its column until it holds him
  */
-export const DIVE_SKILL = { look: 70, scan: 420, reach: 300, edge: 90, stop: 260, spare: 0.5, over: 520, fold: 1.6, seek: 220, topNear: 120 } as const;
+export const DIVE_SKILL = { look: 70, scan: 420, reach: 300, edge: 90, stop: 260, spare: 0.5, over: 520, fold: 1.6, seek: 220, topNear: 120, jumpIn: 1.2 } as const;
 /** the dive piece as the bot reads it (pieces/divePiece.ts DivePiece) */
 interface DiveSight { rows: readonly DiveRow[]; phase(i: number): { phase: DivePhase; u: number; since: number }; lifts(x: number, y: number): boolean; wakeMiddle(i: number, y: number): number }
 export type DrawnThumb = { drift: number[]; slip: number[]; release: number[] };
@@ -8109,6 +8121,8 @@ export class FirstTimerRun {
     return (ps?.find((q) => q.kind === 'dive') as unknown as DiveSight | undefined) ?? null;
   }
 
+  /** the wake he last jumped into from its lip or its foot (diveStep), and when: in the air he steers for its column (wakeSteer) */
+  private rideJump: { row: number; t: number } | null = null;
   /** he lets go of the leaf in a wake until this game time (wakeSteer) */
   private foldUntil = -1;
   /** times he let go of the leaf in a wake, out of her line (FTRun.letGo) */
@@ -8154,7 +8168,11 @@ export class FirstTimerRun {
       return null;
     }
     const tgt = this.prog.target(p);
-    const dir = tgt ? (tgt.x > p.x + 16 ? 1 : tgt.x < p.x - 16 ? -1 : 0) : 1;
+    let dir = tgt ? (tgt.x > p.x + 16 ? 1 : tgt.x < p.x - 16 ? -1 : 0) : 1;
+    // (the way on rises over him, a ride's line up out of the flat: the point he heads for is in the air over him, or just behind him once
+    //  he has walked on under the line, so its x says nothing of his way along the floor; the way the route runs on from it does. Read
+    //  from that point alone, he walked back from the lip each time her wake began: 4-6 Normal and Easy, kid and adult, 0/40, ENG-46B)
+    if (tgt && tgt.y < p.y - 40) dir = this.prog.runsFrom(tgt) || dir;
     if (dir && this.herLineAt(ds, p.x + dir * DIVE_SKILL.look, p.y)) return {};
     // (her wake: a column whose top is far over him, standing just past his floor's end, or he is down at its foot; two dives may share
     //  one column: he goes on whichever blows long enough, and waits while none does)
@@ -8177,7 +8195,12 @@ export class FirstTimerRun {
       const ph = ds.phase(i), need = (p.y - w.top) / GLIDE.liftMax + DIVE_SKILL.spare;
       const left = ph.phase === 'wake' ? w.time * (1 - ph.u) : 0;
       const mid = (w.x0 + w.x1) / 2, into = mid > p.x ? 1 : -1;
-      if (left >= need + (end > DIVE_SKILL.edge ? (end - DIVE_SKILL.edge) / 200 : 0)) return end > DIVE_SKILL.edge ? side(dir || 1) : { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
+      if (left >= need + (end > DIVE_SKILL.edge ? (end - DIVE_SKILL.edge) / 200 : 0)) {
+        if (end > DIVE_SKILL.edge) return side(dir || 1);
+        // (he jumps in: in the air he steers for her column until it holds him (wakeSteer, rideJump))
+        this.rideJump = { row: i, t: this.t };
+        return { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
+      }
       // (at its foot, out of her lane, he stands under it: a step toward its middle, never into her line)
       if (!wait) waitRow = i;
       wait ??= atFoot && Math.abs(mid - p.x) > (w.x1 - w.x0) / 2 - 20 && !this.herLineAt(ds, p.x + into * 30, p.y) ? side(into) : {};
@@ -8207,6 +8230,16 @@ export class FirstTimerRun {
       return ds.phase(k).phase === 'wake' && y >= w.top && y <= w.bottom && Math.abs(ds.wakeMiddle(k, y) - p.x) <= (w.x1 - w.x0) / 2;
     };
     const i = ds.rows.findIndex((_d, k) => holds(k));
+    // (JUMPED IN: just off the lip or its foot for a wake that blows, before the leaf opens in it, he steers for its column at his height.
+    //  His route's point there rises straight over the lip, so his steer stood and a jump from standing came down on the lip, short of the
+    //  column, blow after blow: 4-6's twist after a let-go, back up its basin's vine, kid Normal seeds 1, 14, 19, 39 rescued, ENG-46B (2))
+    const jr = this.rideJump;
+    if (i < 0 && jr && this.t - jr.t <= DIVE_SKILL.jumpIn && this.t >= this.foldUntil && ds.phase(jr.row).phase === 'wake') {
+      const w = ds.rows[jr.row].wake, mid = ds.wakeMiddle(jr.row, Math.min(w.bottom, Math.max(w.top, p.y - 32)));
+      out.left = p.x > mid + 15;
+      out.right = p.x < mid - 15;
+      return;
+    }
     if (i < 0) {
       // (SEEK: in the air with the leaf by a wake that blows, the way on up, he steers into the column where it stands at his height: a
       //  gust leans it off his lip, so jumped straight in he came down short of it and his route turned him back: 4-93 touch, ENG-46A)

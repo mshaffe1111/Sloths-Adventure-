@@ -483,3 +483,117 @@ test('waiting at a ride for her next blow holds the stuck clock, for one of her 
   assert.equal(at(100 + 9 + 1.6 + 1 - 0.1), true, 'within one of her cycles: still a wait');
   assert.equal(at(100 + 9 + 1.6 + 1 + 0.5), false, 'past one cycle with no blow he can take: a stall');
 });
+
+// RIDE HER WAKE FROM FLAT GROUND (ENG-46B, 12-17: 4-6's second crosswind, kid and adult 0/40 on both settings, every run to the cap):
+// his ground runs on to the basin as two floors end to end (a shelf, then the ground), and the check links the first floor to her wake.
+// The way rose from that floor's end in a straight line 420 px short of the lip, and diveStep read his way from a point of it in the air:
+// over him, then behind him once he walked on under it, so he walked back from the lip each time her wake began.
+// The toy: 4-93's crosswind with its low path laid as two floors at one height (`split`); 4-6 itself, kid Normal seed 1
+const FLAT_SPLIT = 1080;
+test('a ride from flat ground laid as two floors: the way goes in from the lip, and kid and adult ride her wake on both settings', async () => {
+  await import('../../src/game/headlessDom.ts');
+  const { withFixtureConfig, RealPlay } = await import('../../src/game/realPlay.ts');
+  const { DIRECT_LEVELS } = await import('../../src/game/direct/registry.ts');
+  const { threadFixtureLevel } = await import('../../src/game/threadFixtureStage.ts');
+  const { crossToyLayout, DIVE_CROSS_TOY, CROSS_ROW } = await import('../../src/game/direct/diveHarness.ts');
+  const { findRoute } = await import('./route.ts');
+  const { castRun } = await import('./castBots.ts');
+  const id = DIVE_CROSS_TOY;
+  const flat = (s: 'normal' | 'easy') => {
+    const L = crossToyLayout(s), a = L.beats[0], f0 = a.floors![0];
+    a.floors = [{ ...f0, x1: FLAT_SPLIT }, { ...f0, x0: FLAT_SPLIT }, ...a.floors!.slice(1)];
+    return L;
+  };
+  const was = DIRECT_LEVELS[id];
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: flat('normal'), easy: flat('easy') }] };
+  try {
+    withFixtureConfig(threadFixtureLevel(id), () => {
+      const st = new RealPlay(id, 1).stage;
+      assert.equal(st.platforms.filter((q) => q.y === CROSS_ROW.low && q.type === 'solid').length, 2, 'the toy: the low path is two floors at one height');
+      const ride = findRoute(st).segs.find((g) => g.kind === 'draft');
+      assert.ok(ride, 'the route rides the wake');
+      assert.equal(Math.round(ride!.x0), CROSS_ROW.basin0, `the ride goes in from the lip (x ${CROSS_ROW.basin0}), not from the first floor's end (${FLAT_SPLIT}): ${JSON.stringify(ride)}`);
+      for (const bot of ['kid', 'adult']) for (const setting of ['normal', 'easy'] as const) {
+        const r = castRun(bot, setting, id, 1);
+        assert.ok(r.pass, `${bot} ${setting}: to the shrine with no rescue: end ${r.end}, ${r.time.toFixed(1)} s, rescues ${r.rescues}, stuck ${JSON.stringify(r.stuck)}`);
+      }
+    });
+  } finally {
+    if (was) DIRECT_LEVELS[id] = was; else delete DIRECT_LEVELS[id];
+  }
+});
+
+test('4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground, and the twist from its lip, to the shrine', async () => {
+  await import('../../src/game/headlessDom.ts');
+  // (4-6's second crosswind as level46.ts lays it: the ground on to the lip, her wake in the basin past it, the far shelf from SHELF.x0:
+  //  he stands on it with no rescue and no life lost. Then the twist: let go, down its basin, back up its vine, and in again from its lip
+  //  (ENG-46B (2)): to the shrine with no rescue, the cast's own pass)
+  const SHELF = { x0: 13580, x1: 14380, y: 3240 }, WAKE = { x0: 13320, x1: 13480 };
+  let at: { t: number; rescues: number; lives: number } | null = null, lives0 = -1;
+  const r = firstTimer('4-6', 1, { ...FT_KID, setting: 'normal' }, { cap: 400, dotSetting: true, onFrame: (sim, bot) => {
+    const b = bot as unknown as { t: number; rescues: number; diveSight: () => { rows: Array<{ wake: { x0: number; x1: number } }> } }, e = sim.e as unknown as { lives: number };
+    if (lives0 < 0) {
+      lives0 = e.lives;
+      assert.ok(sim.platforms.some((q) => q.x === SHELF.x0 && q.x + q.width === SHELF.x1 && q.y === SHELF.y), "4-6's second crosswind's far shelf is where this test reads it");
+      assert.ok(b.diveSight().rows.some((d) => d.wake.x0 === WAKE.x0 && d.wake.x1 === WAKE.x1), 'and her wake under it');
+    }
+    if (!at && sim.p.grounded && sim.p.y === SHELF.y && sim.p.x >= SHELF.x0 && sim.p.x <= SHELF.x1) at = { t: b.t, rescues: b.rescues, lives: lives0 - e.lives };
+  } });
+  assert.ok(at, `he stands on the far shelf (${SHELF.x0}-${SHELF.x1} at y ${SHELF.y}): end ${r.end} at ${r.time.toFixed(1)} s, stuck ${JSON.stringify(r.stuck)}`);
+  assert.deepEqual({ rescues: at!.rescues, lives: at!.lives }, { rescues: 0, lives: 0 }, `there with no rescue and no life lost (at ${at!.t.toFixed(1)} s)`);
+  assert.ok(r.end === 'shrine' && r.rescues === 0, `on to the shrine with no rescue: end ${r.end} at ${r.time.toFixed(1)} s, rescues ${r.rescues}, stuck ${JSON.stringify(r.stuck)}`);
+});
+
+// diveStep's way along the floor, the route's point in the air over him or just behind him: the way the route runs on from it (ENG-46B)
+test('waiting on the flat for her wake, with the way on a line up in the air over and behind him, he goes on to the lip as it blows', () => {
+  const run = new FirstTimerRun('4-6', 1, FT_KID) as unknown as {
+    sim: { p: Record<string, unknown>; platforms: Platform[] }; e: Record<string, unknown>; prog: Progress;
+    diveSight: () => unknown; diveStep: (p: unknown) => Record<string, boolean> | null;
+  };
+  // (the ground 4000-4420 at y 1000; the basin past it; the wake 4460-4620 from the basin floor 1100 to 500, blowing, just begun)
+  const row = { from: { x: 4540, y: 0 }, to: { x: 4540, y: 1060 }, width: 110, period: 10, offset: 0, tell: 1.6, dive: 1, wake: { x0: 4460, x1: 4620, top: 500, bottom: 1100, time: 3.8 } };
+  run.diveSight = () => ({ rows: [row], phase: () => ({ phase: 'wake', u: 0.02, since: 0 }), lifts: () => false, wakeMiddle: () => 4540 });
+  const ground = { id: 9001, x: 4000, y: 1000, width: 420, height: 40, type: 'solid' } as unknown as Platform;
+  run.sim.platforms.push(ground);
+  run.e.standingOnId = ground.id;
+  // (the way: along the ground to 4000, then a straight line up from there to the wake's top over the column, then on to the far shelf)
+  const pts = [...Array.from({ length: 11 }, (_, i) => ({ x: 3760 + i * 24, y: 1000 })), ...Array.from({ length: 29 }, (_, i) => ({ x: 4000 + (i + 1) * 16, y: 1000 - (i + 1) * 16 })), { x: 4560, y: 520 }, { x: 4700, y: 600 }];
+  (run as unknown as { prog: Progress }).prog = new Progress(pts);
+  for (const x of [4170, 4240, 4300]) {
+    Object.assign(run.sim.p, { x, y: 1000, vx: 0, vy: 0, grounded: true, climbing: false });
+    run.prog.step(run.sim.p as never);
+    const tgt = run.prog.target(run.sim.p as never)!;
+    const out = run.diveStep(run.sim.p);
+    assert.ok(out && out.right && !out.left, `at x ${x} (the point he heads for ${Math.round(tgt.x)},${Math.round(tgt.y)}, over or behind him) her wake blows: he goes right, to the lip: ${JSON.stringify(out)}`);
+  }
+});
+
+// JUMPED IN FROM STANDING AT THE LIP (ENG-46B (2), the lead 12-17: 4-6's twist, after a let-go and the climb back up its basin's vine, kid
+// Normal seeds 1, 14, 19, 39 rescued): his route rises straight over the lip, so in the air his steer stood and he came down on the lip,
+// short of her column, every blow. Jumped in for a blowing wake, he steers for its column until it holds him
+test('jumping into her blowing wake from standing at its lip, in the air he steers for its column, not straight up', () => {
+  const run = new FirstTimerRun('4-6', 1, FT_KID) as unknown as {
+    sim: { p: Record<string, unknown>; platforms: Platform[] }; e: Record<string, unknown>; prog: Progress;
+    diveSight: () => unknown; diveStep: (p: unknown) => Record<string, boolean> | null; wakeSteer: (o: Record<string, boolean>) => void;
+  };
+  // (the lip: a ledge 4000-4400 at y 1000; her wake 4440-4620 from the basin floor 1100 up to 300, blowing, just begun)
+  const row = { from: { x: 4530, y: 0 }, to: { x: 4530, y: 1060 }, width: 110, period: 13, offset: 0, tell: 1.6, dive: 1, wake: { x0: 4440, x1: 4620, top: 300, bottom: 1100, time: 5.4 } };
+  const inCol = (x: number, y: number) => x >= 4440 && x <= 4620 && y >= 300 && y <= 1100;
+  run.diveSight = () => ({ rows: [row], phase: () => ({ phase: 'wake', u: 0.02, since: 0 }), lifts: inCol, wakeMiddle: () => 4530 });
+  const lip = { id: 9002, x: 4000, y: 1000, width: 400, height: 40, type: 'solid' } as unknown as Platform;
+  run.sim.platforms.push(lip);
+  run.e.standingOnId = lip.id;
+  // (the way: along the ledge to the lip, straight up over it to the wake's top, then on)
+  (run as unknown as { prog: Progress }).prog = new Progress([...Array.from({ length: 9 }, (_, i) => ({ x: 4200 + i * 25, y: 1000 })), ...Array.from({ length: 28 }, (_, i) => ({ x: 4400 + i, y: 1000 - (i + 1) * 25 })), { x: 4530, y: 336 }, { x: 4700, y: 400 }]);
+  Object.assign(run.sim.p, { x: 4385, y: 1000, vx: 0, vy: 0, grounded: true, climbing: false });
+  run.prog.step(run.sim.p as never);
+  const jump = run.diveStep(run.sim.p);
+  assert.ok(jump?.jump && jump.press, `standing at the lip as her wake blows, he jumps in: ${JSON.stringify(jump)}`);
+  // (in the air a moment later, over the lip, short of her column, the leaf not open: whatever his route said, he steers for the column)
+  Object.assign(run.sim.p, { x: 4400, y: 900, vx: 0, vy: -300, grounded: false });
+  for (const was of [{}, { left: true }]) {
+    const out: Record<string, boolean> = { ...was };
+    run.wakeSteer(out);
+    assert.ok(out.right && !out.left, `in the air at x 4400 (her column 4440-4620) he steers right, for it: ${JSON.stringify(out)}`);
+  }
+});
