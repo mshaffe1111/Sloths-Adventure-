@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:24 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -332,3 +332,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   `through` both touch stageTime.ts playedRoute (a text merge at 4-6's release). DIRECT-43 290a39468: traces Easy 126.1 s / Normal 144.8 s
   sideways BAR PASS (REPORTED), final lock + suite running. DIRECT-44 suite running. ENG-46C mapping causes. The lead's retirement lock:
   record done on 2677ceb61 (3264 builds), check on ae671ac5d running.
+- 2:24 PM: ENG-44E ACCEPTED BY RULING e3b18d996 (accept.ts misread the log's file list; the lead read it: the same 4 files as his touched.ts,
+  44 tests 42/2, the reds 4-3 platform 32 = data fixed in R6 and R5 inherited; lock 102/102; plants 1 and 2 red; 28 min). Lane IDLE. Named
+  to REL-44 for the union (w4RealReach 4-3 must go green there). REL-44's dry union: stageQuality 25/1, the one red R5; flower rows 192
+  pairs, 1 mixed. 0.10.14 now waits on: ENG-R5, DIRECT-43's suite, DIRECT-44's suite (~4:10 PM).
