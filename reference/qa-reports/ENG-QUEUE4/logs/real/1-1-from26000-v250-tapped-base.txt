@@ -1,0 +1,9 @@
+# on 217e7ea6a 18:18
+# 1-1 last stretch from x26000 at 250 px/s, tapped once read, Tips, fresh save; shrine at x34084; camera view 960 px wide; flags at x3999 x6544 x10524 x14389 x18004 x18908 x22751 x25504 x27445 x29425 x31405 x33385
+  LESSON gap sent at x26650 t 2.6s (its thing x26737)
+  LESSON checkpoint sent at x29400 t 13.6s (its thing x29425)
+  LESSON shrine sent at x33750 t 31.0s (its thing x-)
+  SAID 2.5s x26625 [4533 ms] Up the bank! Step to step
+  SAID 32.5s x34133 [up at the end] Reach the shrine to finish the stage.
+# GOAL LINE: shown at x34133, -49 px before the shrine; up to the end
+EXIT 0

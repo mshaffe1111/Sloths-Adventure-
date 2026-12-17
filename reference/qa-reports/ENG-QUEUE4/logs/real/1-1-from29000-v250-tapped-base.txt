@@ -1,0 +1,8 @@
+# on 217e7ea6a 18:19
+# 1-1 last stretch from x29000 at 250 px/s, tapped once read, Tips, fresh save; shrine at x34084; camera view 960 px wide; flags at x3999 x6544 x10524 x14389 x18004 x18908 x22751 x25504 x27445 x29425 x31405 x33385
+  LESSON gap sent at x29650 t 2.6s (its thing x29885)
+  LESSON checkpoint sent at x31350 t 9.4s (its thing x31405)
+  LESSON shrine sent at x33750 t 19.0s (its thing x-)
+  SAID 2.5s x29625 [4533 ms] Up the bank! Step to step
+# GOAL LINE: NEVER SHOWN
+EXIT 0
