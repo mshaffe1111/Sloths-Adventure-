@@ -1,0 +1,17 @@
+ENG-48B (engine, Opus 5.5 high, tag engine). Owner: ENG-48A's session, woken. Brief by the lead, 12-17.
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+WHY: DIRECT-48 lays 4-8 on your accepted head 24cd71195. Its bots lack ENG-46A's A1 (accepted 12-17, on the 4-6 line, which shares
+no recent base with yours): a bot brings the moves that EARLIER stages of its world taught (taughtBefore, from the game's own move
+words; no stage ids). Without it a castBots run on 4-8 can fail where a player who played 4-1..4-7 would not.
+THE JOB: port A1 ALONE onto t-eng-48a. Source: `git show 02cad8d9a -- tools/inspect/firsttimer.ts tools/inspect/firsttimer.test.ts
+tools/inspect/eraRoll.ts` (that commit also holds A2 wakeSteer and diveTime: NOT yours, leave them), and 1185e555a (the 5-9 re-record,
+ruled (a) by the lead: firstTimerBot.test 5-9 Easy KID_RUNS_59 re-recorded with a dated reason line, EASY_GOAL_59 stays 5). Keep your
+KEEP skills (fruit, hide) whole. If any OTHER recorded bot measurement moves, re-record it the same way only if it is a tool number;
+anything game-facing moved: STOP and tell the lead.
+BASE: origin/t-eng-48a 24cd71195. Branch t-eng-48b. Push there only.
+BAR: firsttimer.test green with A1's tests; a plant (taughtBefore off -> its test red); bots48 final rows (fake, seeds 1-12) unchanged;
+castBots 4-2 before/after (live: worse = STOP); tsc; `npx tsx tools/team/touched.ts 24cd71195 > log`, FIRST LINE
+'# touched <head> base 24cd71195', then the listed files; lockall --layouts 16 record on 24cd71195, check on your head.
+Logs under reference/qa-reports/ENG-48B/. Report head, counts, any moved recording, to the lead. Times pasted from date.
+CLOCK: about 40 min, hard stop 1 h from your start.
