@@ -1,6 +1,6 @@
 # DIRECT-45: 4-5 "Together", the whole level as data
 
-**FINAL (1:51 PM ET): MERGED HEAD 244bafe7b** = data head fdcffbb45 + ENG-45A's accepted e989a850b + ENG-45B's accepted f247561b7 (a clean
+**FINAL (1:41 PM ET): MERGED HEAD 244bafe7b** = data head fdcffbb45 + ENG-45A's accepted e989a850b + ENG-45B's accepted f247561b7 (a clean
 merge). Every item of the lead's final round green on it:
 | Item | Counts line | Log |
 |---|---|---|
@@ -14,7 +14,7 @@ merge). Every item of the lead's final round green on it:
 | stills both shapes | stills-final/ on fdcffbb45 (the lead looked at all 66) | |
 
 Carried, not mine (the lead): the top-corner vault after a leap back (2/360, both reach the shrine with one rescue); Dot faint behind the mesh
-at the tangle; sideways at the last net's knots Pokey sits at the corner (the knot view's tilt). Time: GO 10:57 AM ET, this line 1:51 PM ET.
+at the tangle; sideways at the last net's knots Pokey sits at the corner (the knot view's tilt). Time: GO 10:57 AM ET, this line 1:41 PM ET.
 
 DATA HEAD fdcffbb45. Base 0b5a3d8a2444146ead6acca6468d2810ae55b91d, branch t-direct-45. Plan: PLAN.md (the lead's GO 10:57 AM ET Thu 12-17).
 Brief read from 10:51 AM ET.
