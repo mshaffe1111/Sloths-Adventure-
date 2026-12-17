@@ -18,7 +18,8 @@ import { findNooks, NOOK, NOOK_PIECE } from './pieces/nookPiece.ts';
 import { DIVE_LINE_TOY, DIVE_TOYS, DIVE_WAKE_TOY } from './direct/diveHarness.ts';
 import { builtStageKeys, type BuiltStage } from './stageManifest.ts';
 import { plainUrls } from './plainSheets.ts';
-import { nookArtUrls } from './nookArt.ts';
+import { NOOK_ART, NOOK_INV, nookArtUrls } from './nookArt.ts';
+import { loadInventory } from './art/inventory.ts';
 import { divePic } from './diveArt.ts';
 import type { Platform } from './types.ts';
 
@@ -145,7 +146,7 @@ test('her lane is drawn from the shaded lane picture (baked once), not the clear
 test('the rest nook: only under a ROOF over a story panel (thin, at roof height, reaching well past the panel both ways)', () => {
   const plat = (x: number, y: number, width: number, height = 40) => ({ id: 1, x, y, width, height, type: 'solid' }) as unknown as Platform;
   const panel = { x: 1000, y: 2000 };
-  assert.deepEqual(findNooks([panel], [plat(700, 1780, 700)]), [{ x0: 700, x1: 1400, top: 1780, floor: 2000 }], 'a roof over the panel');
+  assert.deepEqual(findNooks([panel], [plat(700, 1780, 700)]), [{ x0: 700, x1: 1400, top: 1780, under: 1820, floor: 2000 }], 'a roof over the panel');
   assert.deepEqual(findNooks([panel], [plat(800, 1780, 375)]), [], 'a ledge he hops to (the panel near one end): no nook');
   assert.deepEqual(findNooks([panel], [plat(700, 1780, 700, 300)]), [], 'a thick block over him: no nook');
   assert.deepEqual(findNooks([panel], [plat(700, 2000 - NOOK.up[1] - 40, 700)]), [], 'too high to be his roof');
@@ -159,4 +160,14 @@ test('the rest nook: only under a ROOF over a story panel (thin, at roof height,
   assert.ok(keys.includes('nook-art'), 'its picture is asked for');
   for (const u of nookArtUrls()) assert.ok(plainUrls(keys).includes(u), u);
   assert.ok(!builtStageKeys({ ...st, panels: [] } as unknown as BuiltStage).includes('nook-art'));
+});
+
+test('the rest nook\'s picture: in the game at 2x its world size, with its catalog row', async () => {
+  const cast = await loadInventory('cast');
+  const r = cast.byId(NOOK_INV);
+  assert.ok(r, `${NOOK_INV} is in the inventory`);
+  assert.equal(r!.file, 'src/assets/w4-46/rest-nook.webp');
+  assert.deepEqual([r!.w, r!.h], [NOOK_ART.w * 2, Math.round(NOOK_ART.h * 2)], 'its pixels are 2x its world size');
+  assert.equal(r!.status, 'in game');
+  assert.ok(NOOK_ART.under < NOOK_ART.floor, 'its overhang is over its floor');
 });

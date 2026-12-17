@@ -304,18 +304,21 @@ function wakeStreak(): HTMLCanvasElement | null {
   cv.height = 96;
   const c = cv.getContext('2d');
   if (!c) return null;
-  const g = c.createLinearGradient(0, 0, 0, cv.height);
-  g.addColorStop(0, 'rgba(244,250,252,0)');
-  g.addColorStop(0.12, 'rgba(244,250,252,0.95)');
-  g.addColorStop(0.45, 'rgba(226,240,246,0.45)');
-  g.addColorStop(1, 'rgba(226,240,246,0)');
-  c.strokeStyle = g;
-  c.lineCap = 'round';
-  c.lineWidth = 5;
-  c.beginPath();
-  c.moveTo(12, 6);
-  c.quadraticCurveTo(4, 48, 12, 90);
-  c.stroke();
+  // (a soft teal-grey edge under a white core: it reads over the white column and over dark rock alike)
+  for (const [rgb, lw, k] of [['70,112,124', 7, 0.5], ['246,251,252', 3, 1]] as const) {
+    const g = c.createLinearGradient(0, 0, 0, cv.height);
+    g.addColorStop(0, `rgba(${rgb},0)`);
+    g.addColorStop(0.12, `rgba(${rgb},${0.95 * k})`);
+    g.addColorStop(0.45, `rgba(${rgb},${0.45 * k})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    c.strokeStyle = g;
+    c.lineCap = 'round';
+    c.lineWidth = lw;
+    c.beginPath();
+    c.moveTo(12, 6);
+    c.quadraticCurveTo(4, 48, 12, 90);
+    c.stroke();
+  }
   streakBaked = cv;
   return cv;
 }

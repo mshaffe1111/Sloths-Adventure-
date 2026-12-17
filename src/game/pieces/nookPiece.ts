@@ -14,15 +14,15 @@ import { NOOK_ART, nookPic, warmNookArt } from '../nookArt.ts';
  *  both ways (px): shelter over him, not a ledge he hops up to (4-2's shelf over its panel is one of those: 375 px, the panel near one end) */
 export const NOOK = { thin: 60, up: [140, 320] as const, over: 240 } as const;
 
-/** a nook: its box in the world (the roof's span, from the roof's top down to the floor) */
-export interface Nook { x0: number; x1: number; top: number; floor: number }
+/** a nook: its box in the world (the roof's span, from the roof's top down to the floor) and the roof's underside */
+export interface Nook { x0: number; x1: number; top: number; under: number; floor: number }
 
 /** the nooks a stage lays: one under each roof over a story panel (pure; the manifest asks it too) */
 export function findNooks(panels: ReadonlyArray<{ x: number; y: number }> | undefined, platforms: readonly Platform[]): Nook[] {
   const out: Nook[] = [];
   for (const q of panels ?? []) {
     const roof = platforms.find((p) => p.height <= NOOK.thin && q.x - p.x >= NOOK.over && p.x + p.width - q.x >= NOOK.over && q.y - p.y >= NOOK.up[0] && q.y - p.y <= NOOK.up[1]);
-    if (roof && !out.some((n) => n.x0 === roof.x && n.top === roof.y)) out.push({ x0: roof.x, x1: roof.x + roof.width, top: roof.y, floor: q.y });
+    if (roof && !out.some((n) => n.x0 === roof.x && n.top === roof.y)) out.push({ x0: roof.x, x1: roof.x + roof.width, top: roof.y, under: roof.y + roof.height, floor: q.y });
   }
   return out;
 }
@@ -42,17 +42,14 @@ export class NookPiece implements StagePiece {
     if (!pic) return;
     const v = host.view, vx0 = v.x, vx1 = v.x + v.w / v.zoom, vy0 = v.y, vy1 = v.y + v.h / v.zoom;
     for (const n of this.nooks) {
-      // (at its own shape: as tall as roof to floor plus its overhang's own rock over the roof, NOOK_FIT; as wide as that makes it,
-      //  centred on the roof)
-      const h = (n.floor - n.top) * NOOK_FIT, w = (h * NOOK_ART.w) / NOOK_ART.h, cx = (n.x0 + n.x1) / 2, y = n.floor - h;
+      // (at its own shape, sized so its sandy floor is the ground he stands on and its overhang's underside is the roof's underside:
+      //  the roof's slab is drawn in front of the painted ledge, inside it; centred on the roof)
+      const h = (n.floor - n.under) / (NOOK_ART.floor - NOOK_ART.under), w = (h * NOOK_ART.w) / NOOK_ART.h, cx = (n.x0 + n.x1) / 2, y = n.floor - NOOK_ART.floor * h;
       if (cx + w / 2 < vx0 || cx - w / 2 > vx1 || n.floor < vy0 || y > vy1) continue;
       ctx.drawImage(pic, cx - w / 2, y, w, h);
     }
   }
 }
-
-/** the picture's height over the roof-to-floor height: its overhang rock stands a little over the roof's top */
-const NOOK_FIT = 1.25;
 
 /** the stage's nook piece, if it lays a roof over a story panel */
 export const NOOK_PIECE: PieceKind = {

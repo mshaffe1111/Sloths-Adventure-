@@ -9,8 +9,9 @@ const URL_OF = new URL('../assets/w4-46/rest-nook.webp', import.meta.url).href;
 /** its row in the art inventory (src/game/art/inventory.ts; CATALOG-MASTER.csv) */
 export const NOOK_INV = 'w4-46#rest-nook';
 
-/** its world size (px): half its pixels */
-export const NOOK_ART = { w: 700, h: 300 } as const;
+/** its world size (px): half its pixels (1400x718); where in its height (0 top, 1 foot) its sandy floor is (he stands there) and the
+ *  underside of its overhang (the roof's underside sits there) */
+export const NOOK_ART = { w: 700, h: 359, floor: 0.83, under: 0.42 } as const;
 
 let pic: HTMLImageElement | null = null;
 let started = false;
