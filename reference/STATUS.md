@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:35 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -81,8 +81,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - ENG-48A / ENG-48B session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces ACCEPTED 24cd71195. ENG-48B (since 3:56): A1 ported
   ALONE, head f5787fc93 (REPORTED 4:25): tsc 0, A1 test + plant red, 5-9 re-measure identical to 1185e555a's, castBots 4-2 1-12 identical,
   bots48 1512/1512 PASS with 548 rows' time only moved -7..+4 s (the toys sit at miniIndex 9, so they bring all W4's taught moves):
-  RULED (a) 4:27 PM keep A1, re-record those rows with a dated reason. Touched (74 files) + lock running (~4:57). NEXT for it: the spire
-  view scenery piece on 4-8 (the lead paints the art, paint-48v).
+  RULED (a) 4:27 PM keep A1, re-record those rows with a dated reason. Touched (74 files) + lock running (~4:57). NEXT for it: ENG-48C (brief eng-48c.txt,
+  9a15ee818): the far spire view as a scenery row, art w4-48#spire-far from reference/art/hf48v/cut/spire-far.webp (painted 4:33 PM).
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
@@ -101,7 +101,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   more level); touch 356/360 (the bot's, ruled 4:01); dive bots 540/540 fake and touch; real-page traces adult N upright + sideways 2:28,
   kid E sideways 2:10, BAR PASS, every line once, way.4-6 once; lock vs 4609d2d7a 101/102 only 4-6; drawcheck PASS; realReach no traps;
   tsc 0. Its suite stopped at the 90-min limit (3,161 tests; its 3 reds fixed): the release runs the full set. Reds not its: zones #14
-  (REL-45 brings e89490b44), stageQuality 1 + 8 (ENG-46E). The lead's look at stills-final: TO DO. Waits for ENG-46E, ENG-46F and
+  (REL-45 brings e89490b44), stageQuality 1 + 8 (ENG-46E). The lead LOOKED at SHEET-normal-upright (all 24 beats): the wake reads as wind, the nook as a cave, her body beside him at the
+  lips; the hidden twist line (16a-c) and the falls join are ENG-46F's; OK otherwise (CHECKED). Waits for ENG-46E, ENG-46F and
   ENG-46B job 2 heads, then REL-45 (4-5 + 4-6). Last ask 4:28: one lessons-ON trace (does the kit's chime line show; what waits as
   +1/+2 behind Pokey's 18 s halfway bubble), then idle. $26.17, 3 h 45 from GO (REPORTED).
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release, xhigh; HARD STOP 8:00 PM): 0.10.14 = 4-3 + 4-4 + ENG-CARD + 4-2's chimes row.
@@ -262,3 +263,6 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   accepted 4:28; ENG-46F started (camera + falls join); ENG-48B ruled (a). DIRECT-48 GO 4:05 PM (plan: rightward terraces, one World 4
   reprise per floor for length, the horn taught by the kit, the spire view an engine piece + the lead's art, the new stageClue words
   'Eaglets' / "Her chicks peek over the nest. They've never seen a sloth before."). HF paint-48v running (spire-far x4 + 4-9's two).
+- 4:35 PM: ART paint-48v DONE and TERMINATED (CHECKED): spire-far-s51 picked (her stone spire, her nest, two chicks peeking; keyed
+  500x1140; LOOKED); 4-9's crown-band s11 + spire-wall s37 sources back (webp q92) for the hard-seam re-cut. ~$0.32, balance ~$52.66
+  (ESTIMATED). ENG-48C brief written (the view as a scenery piece), sent when ENG-48B finishes.
