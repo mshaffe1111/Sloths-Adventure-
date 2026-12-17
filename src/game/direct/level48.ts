@@ -55,7 +55,7 @@ export const Y = { I: 2000, II: 1720, III: 1440, IV: 1160, V: 880, top: 600, mis
  * (levels.test.ts: a flag every 2,300 px), its flag `flagIn` past its stair-head
  */
 /** each floor's run: from the stair-head before it (the spawn's 0 on floor I) to its stair's climb (px) */
-export const RUN = { I: 4330, II: 3500, III: 2200, IV: 1790, V: 1970 } as const;
+export const RUN = { I: 4330, II: 3500, III: 3000, IV: 2930, V: 4750 } as const;
 const IN = 30;
 const at = (...runs: number[]) => runs.reduce((x, r, i) => x + r + (i ? IN : 0), 0);
 export const STAIR = {
@@ -70,7 +70,7 @@ export const TOP = { lip: STAIR.V + 380, gap: 900 } as const;
  * turned over that floor's own reprise, never a copy). The first guards an OUTCROP mid-floor: a climb RISE up a rock, `w` across its top,
  * and down again to the same floor (so the five floors and their notches stay the stairs I-V). Its climb `at` past the floor's start.
  */
-export const OUTCROP = { w: 300, I: 3300, II: 2240 } as const;
+export const OUTCROP = { w: 300, I: 3300, II: 2240, IV: 1600 } as const;
 
 /** I: the loose rocks (4-1's: A, the overhang a step past it, B past that), and the collared lookout at stair I (4-60's spacing from
  *  its climb: the tree 160 short, the lookout 40 short, its watch the last 140) */
@@ -99,6 +99,9 @@ export const TWO_B = { x0: 340, x1: 1340, chime: 50, rocks: [790, 1090] as const
 /** III: the headwind (dir -1) from `x0` to `x1` past the stair-head, its chime at its upwind end; the winch-gate `gate` short of stair
  *  III on 4-62's clock (Easy's cycle longer: the lay doubles its warn and its open spell) */
 export const THREE = { x0: 470, x1: 1170, gate: 400, period: 8, easyPeriod: 11, warn: 1.5, open: 2.5 } as const;
+/** III: the taught gate alone `taught` past the stair-head (after the headwind), a flag `flag2` past the stair-head; then TWO gates in a row
+ *  short of stair III (4-4's two horns: one clock, the second `lag` s behind, so he waits between them) at `pair` short of the climb */
+export const THREE_B = { taught: 1600, flag2: 1900, pair: [750, 400] as const, lag: 3 } as const;
 
 /** THE REST at the top of stair III: its flag, its heart and the panel, past the stair-head */
 export const REST = { flag: 50, heart: 190, panel: 390, find: 490 } as const;
@@ -108,11 +111,17 @@ export const FIND_48 = 'w4_book' as const;
 /** IV: two on one ledge (4-63's spacing from its climb: the lane 730..370 short, its chime 690 short, the guard 550 short pacing 630..450
  *  short, the tree 150 short, the lookout 30 short watching the last 110) */
 export const FOUR = { lane: [730, 370] as const, chime: 690, guard: 550, beat: [630, 450] as const, tree: 150, monkey: 30, watch: 110, period: 9 } as const;
+/** IV: the taught pair at the outcrop, the turned pair at stair IV with a rock `rock` short of the climb between the guard and the tree
+ *  (the rocks joined to it); a flag on the outcrop */
+export const FOUR_B = { rock: 300, rockEvery: 6 } as const;
 
 /** V: the horn lookout's stretch from `x0` past the stair-head to `end` short of stair V; three veils (VEIL.w 90 or more wide, `top` over
  *  the floor) at `veils` past the stretch's start; the lookout sits on the top `monkey` past stair V, and fumbles its horn as he climbs
  *  stair V (`fumble` at the climb: within 306 px of it, hornFaults' upright frame) */
-export const FIVE = { x0: 370, end: 20, veils: [350, 800, 1250] as const, veilW: 120, veilUp: 500, monkey: 290, fumble: 0 } as const;
+export const FIVE = { x0: 370, end: 20, veils: [350, 800, 1250, 1700, 2150, 2600, 3050, 3500, 3950] as const, veilW: 120, veilUp: 500, monkey: 290, fumble: 0, flagIn: [2, 6] as const } as const;
+// (the stretch doubled and more (the lead's D): nine veils, each walk cover to cover 330 px (the toy's; walks of 580, inside hornFaults' 680, held
+//  every bot in cover till it was rescued: the bots' hide skill plans a dash at 170 px/s with 0.4 s spare, castBots 4:58 PM). A flag
+//  inside the third and the seventh veils (`flagIn`: which veils))
 /** the top: Dot's ending line `say` past stair V (once the horn has gone: it tumbles 2.2 s, about his climb), the exit `exit` past it */
 export const END = { say: 60, exit: 180 } as const;
 
@@ -176,14 +185,29 @@ function layout(setting: Setting): DirectLayout {
   const laneB = { x0: head(S.I) + TWO_B.x0, x1: head(S.I) + TWO_B.x1 };
   const g0 = guardAt(p2, Y.II), g1 = guardAt(S.II, Y.II);
   // III
-  const flagIII = flag(head(S.II) + S.flagIn, Y.III);
+  const flagIII = flag(head(S.II) + S.flagIn, Y.III), flagIII2 = flag(head(S.II) + THREE_B.flag2, Y.III);
   const lane3 = { x0: head(S.II) + THREE.x0, x1: head(S.II) + THREE.x1 };
+  const gate = (x: number, offset: number) => ({ x, floor: Y.III, period: easy ? THREE.easyPeriod : THREE.period, warn: THREE.warn, open: THREE.open, offset });
+  /** a guard and a lookout on one ledge at stair x (4-63's spacing); Easy: the lookout alone (the design's one gatekeeper where there are two) */
+  const pairAt = (x: number, floor: number) => ({
+    gusts: easy ? [] : [{ x0: x - FOUR.lane[0], x1: x - FOUR.lane[1], floor, dir: 1 as const, chimes: [x - FOUR.chime], period: FOUR.period }],
+    fruit: [{ x: x - FOUR.tree, floor }],
+    monkeys: [
+      ...(easy ? [] : [{ job: 'guard' as const, x: x - FOUR.guard, floor, x0: x - FOUR.beat[0], x1: x - FOUR.beat[1] }]),
+      { job: 'lookout' as const, x: x - FOUR.monkey, floor, x0: x - FOUR.watch, x1: x, stair: x },
+    ] as MonkeyRow[],
+  });
   // the rest, IV
   const flagIV = flag(head(S.III) + REST.flag, Y.IV);
+  const p4 = head(S.III) + OUTCROP.IV, iv0 = head(S.III) + REST.panel + 150;
+  const o4 = outcrop(p4, Y.IV, iv0, head(S.IV));
+  const flagIV2 = flag(head(p4) + 70, Y.IV - RISE);
+  const q0 = pairAt(p4, Y.IV), q1 = pairAt(S.IV, Y.IV);
   // V and the top
   const flagV = flag(head(S.IV) + S.flagIn, Y.V);
   const x0V = head(S.IV) + FIVE.x0, x1V = S.V - FIVE.end;
   const veils: VeilRow[] = FIVE.veils.map((dx) => ({ x: x0V + dx, width: FIVE.veilW, top: Y.V - FIVE.veilUp, floor: Y.V }));
+  const veilFlags = FIVE.flagIn.map((i) => flag(veils[i].x + FIVE.veilW / 2, Y.V));
   const horn: MonkeyRow = { job: 'horn', x: S.V + FIVE.monkey, floor: Y.top, x0: x0V, x1: x1V, ground: Y.V, fumble: S.V + FIVE.fumble };
   const width = TOP.lip + TOP.gap;
 
@@ -217,10 +241,11 @@ function layout(setting: Setting): DirectLayout {
       name: 'III the winch-gate', x0: head(S.II), x1: head(S.III),
       floors: [ground(head(S.II), head(S.III), Y.III)],
       climbs: [climb(S.III, Y.IV, Y.III)], notches: [notch(S.III, Y.III, 3)],
-      flags: [flagIII], hearts: heartBy(flagIII),
-      petals: [...petals(head(S.II) + 260, lane3.x0 - 40, Y.III), ...petals(lane3.x1 + 120, S.III - THREE.gate - 120, Y.III)],
+      flags: [flagIII, flagIII2], hearts: [...heartBy(flagIII), ...heartBy(flagIII2)],
+      petals: [...petals(head(S.II) + 260, lane3.x0 - 40, Y.III), ...petals(lane3.x1 + 120, head(S.II) + THREE_B.taught - 120, Y.III),
+        ...petals(flagIII2.x + 200, S.III - THREE_B.pair[0] - 120, Y.III)],
       gusts: [{ x0: lane3.x0, x1: lane3.x1, floor: Y.III, dir: -1, chimes: [lane3.x1], period: TWO.period }],
-      winchGates: [{ x: S.III - THREE.gate, floor: Y.III, period: easy ? THREE.easyPeriod : THREE.period, warn: THREE.warn, open: THREE.open, offset: 0 }],
+      winchGates: [gate(head(S.II) + THREE_B.taught, 0), gate(S.III - THREE_B.pair[0], 0), gate(S.III - THREE_B.pair[1], THREE_B.lag)],
     },
     {
       name: 'REST between III and IV', x0: head(S.III), x1: head(S.III) + REST.panel + 150,
@@ -231,22 +256,21 @@ function layout(setting: Setting): DirectLayout {
       finds: [{ x: head(S.III) + REST.find, floor: Y.IV, id: FIND_48 }],
     },
     {
-      name: 'IV two on one ledge', x0: head(S.III) + REST.panel + 150, x1: head(S.IV),
-      floors: [ground(head(S.III) + REST.panel + 150, head(S.IV), Y.IV)],
-      climbs: [climb(S.IV, Y.V, Y.IV)], notches: [notch(S.IV, Y.IV, 4)],
-      petals: petals(head(S.III) + REST.panel + 250, S.IV - FOUR.lane[0] - 60, Y.IV),
-      ...(easy ? {} : { gusts: [{ x0: S.IV - FOUR.lane[0], x1: S.IV - FOUR.lane[1], floor: Y.IV, dir: 1 as const, chimes: [S.IV - FOUR.chime], period: FOUR.period }] }),
-      fruit: [{ x: S.IV - FOUR.tree, floor: Y.IV }],
-      monkeys: [
-        ...(easy ? [] : [{ job: 'guard' as const, x: S.IV - FOUR.guard, floor: Y.IV, x0: S.IV - FOUR.beat[0], x1: S.IV - FOUR.beat[1] }]),
-        { job: 'lookout', x: S.IV - FOUR.monkey, floor: Y.IV, x0: S.IV - FOUR.watch, x1: S.IV, stair: S.IV },
-      ],
+      name: 'IV two on one ledge', x0: iv0, x1: head(S.IV),
+      floors: o4.floors,
+      climbs: [...o4.climbs, climb(S.IV, Y.V, Y.IV)], notches: [notch(S.IV, Y.IV, 4)],
+      flags: [flagIV2], hearts: heartBy(flagIV2),
+      petals: [...petals(iv0 + 100, p4 - FOUR.lane[0] - 60, Y.IV), ...petals(head(p4) + OUTCROP.w + 60, S.IV - FOUR.lane[0] - 60, Y.IV)],
+      gusts: [...q0.gusts, ...q1.gusts],
+      rocks: [rockRow(S.IV - FOUR_B.rock, Y.IV, FOUR_B.rockEvery)],
+      fruit: [...q0.fruit, ...q1.fruit],
+      monkeys: [...q0.monkeys, ...q1.monkeys],
     },
     {
       name: 'V the horn lookout', x0: head(S.IV), x1: head(S.V),
       floors: [ground(head(S.IV), head(S.V), Y.V)],
       climbs: [climb(S.V, Y.top, Y.V)], notches: [notch(S.V, Y.V, 5)],
-      flags: [flagV], hearts: heartBy(flagV),
+      flags: [flagV, ...veilFlags], hearts: [flagV, ...veilFlags].flatMap(heartBy),
       // (a petal row before the stretch, and one inside each veil: hiding is paid)
       petals: [...petals(head(S.IV) + 260, x0V - 60, Y.V), ...veils.map((v) => ({ x: v.x + v.width / 2, floor: Y.V, n: 1 }))],
       veils,

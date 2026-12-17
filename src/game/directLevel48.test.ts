@@ -17,7 +17,7 @@ import { DOT_LINES } from './dotLinesData.ts';
 import { DOT_HINTS, findForStage } from './finds.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
-import { END, FIVE, LEVEL_48, LINE_IDS_48, LINES_48, ONE, PANEL_48, RISE, STAIR, TOP, Y } from './direct/level48.ts';
+import { END, FIVE, LEVEL_48, LINE_IDS_48, LINES_48, ONE, OUTCROP, PANEL_48, RISE, STAIR, TOP, Y } from './direct/level48.ts';
 import { validateStage } from './levelCheck.ts';
 import { CAP } from './capuchin.ts';
 import { KEEP } from './direct/cliffKeep.ts';
@@ -86,12 +86,20 @@ test("the words, verbatim: the rocks' and the collar's teaches and the ending, t
   }
 });
 
-test('five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; the top past stair V', () => {
+test('five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; each outcrop a climb up and back down to its own floor; the top past stair V', () => {
   const ys = [Y.I, Y.II, Y.III, Y.IV, Y.V, Y.top];
   const stairs = [STAIR.I, STAIR.II, STAIR.III, STAIR.IV, STAIR.V];
   for (const s of SETTINGS) {
     const climbs = all(s, 'climbs').sort((a, b) => a.x - b.x);
-    assert.deepEqual(climbs.map((c) => [c.x, c.bottom, c.top]), stairs.map((x, i) => [x, ys[i], ys[i + 1]]), `${s}: the five stairs`);
+    assert.deepEqual(climbs.filter((c) => stairs.includes(c.x)).map((c) => [c.x, c.bottom, c.top]), stairs.map((x, i) => [x, ys[i], ys[i + 1]]), `${s}: the five stairs`);
+    // (the outcrops: RISE up, OUTCROP.w across, and the floor past it back at the floor it rose from)
+    const outcrops = climbs.filter((c) => !stairs.includes(c.x));
+    assert.equal(outcrops.length, 3, `${s}: the outcrops on I, II and IV`);
+    for (const c of outcrops) {
+      assert.equal(c.bottom - c.top, RISE);
+      const past = all(s, 'floors').find((f) => !f.thin && f.x0 === c.x + STAIR.in + OUTCROP.w);
+      assert.ok(past && past.y === c.bottom, `${s}: past the outcrop at ${c.x}, the floor it rose from`);
+    }
     for (let i = 0; i + 1 < ys.length; i++) assert.equal(ys[i] - ys[i + 1], RISE);
     assert.deepEqual(all(s, 'notches').sort((a, b) => a.n - b.n).map((q) => [q.n, q.floor]), [1, 2, 3, 4, 5].map((n, i) => [n, ys[i]]), `${s}: notches I-V`);
     // (nothing over another floor: every floor's top is the only ground over its x, so no shelf hangs over a watched stretch)
@@ -106,15 +114,20 @@ test("the design's order: I the collared lookout (after the rocks), II the guard
     const b = L(s).beats;
     assert.deepEqual(b.map((q) => q.name), ['I the collared lookout', 'II the guard', 'III the winch-gate', 'REST between III and IV', 'IV two on one ledge', 'V the horn lookout', 'TOP her spire across the gap']);
     const jobs = (q: Beat) => (q.monkeys ?? []).map((m) => m.job);
-    assert.deepEqual(jobs(b[0]), ['lookout']);
-    assert.ok(b[0].rocks!.length === 2 && Math.max(...b[0].rocks!.map((r) => r.x)) < b[0].monkeys![0].x0, `${s}: the rocks before the lookout`);
-    assert.deepEqual(jobs(b[1]), ['guard']);
-    assert.ok(b[1].gusts![0].x0 < b[1].monkeys![0].x0 - 600, `${s}: the lane met on open floor before the guard`);
+    // (each floor meets its gatekeeper twice, taught then turned (the lead's ruling 12-17 4:55 PM))
+    assert.deepEqual(jobs(b[0]), ['lookout', 'lookout']);
+    const firstKeeper = Math.min(...b[0].monkeys!.map((m) => m.x0));
+    assert.ok(b[0].rocks!.filter((r) => r.x < firstKeeper).length === 4, `${s}: the rocks on two rhythms before the first lookout`);
+    assert.ok(b[0].rocks!.some((r) => r.x > STAIR.I - 160 && r.x < STAIR.I), `${s}: the turned lookout's rock between its tree and its stair`);
+    assert.deepEqual(jobs(b[1]), ['guard', 'guard']);
+    assert.ok(b[1].gusts![0].x0 < Math.min(...b[1].monkeys!.map((m) => m.x0)) - 600 && b[1].rocks!.filter((r) => r.x > b[1].gusts![0].x0 && r.x < b[1].gusts![0].x1).length === 2, `${s}: the wind with him over two rocks before the guards`);
     assert.deepEqual(jobs(b[2]), []);
-    assert.ok(b[2].gusts![0].dir === -1 && b[2].gusts![0].x1 < b[2].winchGates![0].x, `${s}: the headwind before the gate`);
+    assert.equal(b[2].winchGates!.length, 3, `${s}: the taught gate, then two in a row`);
+    assert.ok(b[2].gusts![0].dir === -1 && b[2].gusts![0].x1 < b[2].winchGates![0].x, `${s}: the headwind before the gates`);
+    assert.ok((b[2].winchGates![2].offset ?? 0) > (b[2].winchGates![1].offset ?? 0), `${s}: the second of the pair behind the first`);
     assert.ok(b[3].flags!.length === 1 && b[3].hearts!.length === 1 && b[3].panels!.length === 1, `${s}: the rest`);
-    assert.deepEqual(jobs(b[4]), s === 'easy' ? ['lookout'] : ['guard', 'lookout'], `${s}: two on one ledge (Easy: one)`);
-    assert.equal(b[5].veils!.length, 3);
+    assert.deepEqual(jobs(b[4]), s === 'easy' ? ['lookout', 'lookout'] : ['guard', 'lookout', 'guard', 'lookout'], `${s}: two on one ledge, twice (Easy: the lookouts)`);
+    assert.equal(b[5].veils!.length, FIVE.veils.length);
     assert.deepEqual(jobs(b[6]), ['horn']);
     assert.ok(b[6].mist && b[6].mist.x0 === TOP.lip, `${s}: the mist in the gap past the lip`);
   }
