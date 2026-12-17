@@ -1,0 +1,4 @@
+# roll 1 of every World 1-4 stage on 7fd5ea20a: its patience spots
+4-3: frond,frond,frond,bud,mist,bud,bud,frond,bud,mist,frond,bud
+4-6: mist,mist,mist,mist,mist,mist,mist,mist,mist
+4-9: mist

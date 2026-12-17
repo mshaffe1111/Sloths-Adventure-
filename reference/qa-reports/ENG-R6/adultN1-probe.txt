@@ -1,0 +1,3 @@
+# c609c46d2 + 7fd5ea20a probe: castRun adult normal 4-3 seed 1, RealPlay.frame wrapped
+row adult normal 1 143 shrine true
+still 67.1 total 154.1

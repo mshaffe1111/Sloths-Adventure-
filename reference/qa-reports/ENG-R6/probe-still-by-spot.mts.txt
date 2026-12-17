@@ -1,0 +1,15 @@
+import '/home/user/Sloths-Adventure-/src/game/headlessDom.ts';
+import { RealPlay } from '/home/user/Sloths-Adventure-/src/game/realPlay.ts';
+import { castRun } from '/home/user/Sloths-Adventure-/tools/inspect/castBots.ts';
+const rec: Array<{ t: number; x: number; y: number; vx: number; g: boolean }> = [];
+let spots: any[] = [];
+const orig = RealPlay.prototype.frame;
+RealPlay.prototype.frame = function (this: any, pad: any) { const r = orig.call(this, pad); const p = this.p; if (!spots.length) spots = this.stage.proto?.w4?.patience ?? []; rec.push({ t: this.t, x: p.x, y: p.y, vx: p.vx, g: p.grounded }); return r; };
+const bot = process.argv[2] ?? 'adult', setting = (process.argv[3] ?? 'easy') as any, seed = Number(process.argv[4] ?? 1);
+const row = castRun(bot, setting, '4-3', seed);
+console.log('row', bot, setting, seed, row.time, row.end, row.pass);
+let i = 0; const runs: string[] = []; let tot = 0;
+while (i < rec.length) {
+  if (rec[i].g && Math.abs(rec[i].vx) < 18) { let j = i; while (j < rec.length && rec[j].g && Math.abs(rec[j].vx) < 18) j++; const d = (j - i) / 30; if (d >= 0.5) { const sp = spots.find((s) => rec[i].x >= s.x0 - 30 && rec[i].x <= s.x1 + 30); runs.push(`x ${Math.round(rec[i].x)} ${d.toFixed(1)}s ${sp ? sp.kind + ':' + (sp.id ?? '') : '-'}`); tot += d; } i = j; } else i++;
+}
+console.log('still', tot.toFixed(1), 'total', (rec.length / 30).toFixed(1)); console.log(runs.join(' | '));

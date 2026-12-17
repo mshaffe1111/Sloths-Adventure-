@@ -1,0 +1,18 @@
+# rollGuardPatience on t-eng-r6 working tree
+TAP version 13
+# Subtest: 4-3's first roll: the quick model reads one frond spot fewer (its bridge left) exactly that frond's settle + fill less
+ok 1 - 4-3's first roll: the quick model reads one frond spot fewer (its bridge left) exactly that frond's settle + fill less
+  ---
+  duration_ms: 327.638824
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1535.683864
+EXIT 0

@@ -1,0 +1,7 @@
+# c609c46d2 probe: castRun adult easy / kid normal 4-3 seed 1, still stretches by spot
+row adult easy 1 124.9 shrine true
+still 49.0 total 136.0
+x 1034 2.9s frond:r1 | x 3834 2.9s frond:r2 | x 4753 2.9s frond:r2b | x 7017 11.1s bud:r3 | x 8635 2.4s mist:r4 | x 10917 2.4s bud:r5 | x 12479 6.7s bud:B | x 13195 2.9s frond:A | x 15533 6.7s bud:r7b | x 16644 2.4s mist:r8m | x 18025 2.9s frond:r8f | x 20621 2.9s bud:great
+row kid normal 1 144.3 shrine true
+still 67.1 total 155.4
+x 1063 4.4s frond:r1 | x 3863 4.4s frond:r2 | x 4751 4.4s frond:r2b | x 7033 12.6s bud:r3 | x 8652 3.9s mist:r4 | x 10922 3.9s bud:r5 | x 12471 8.2s bud:B | x 13206 4.4s frond:A | x 15569 8.2s bud:r7b | x 16654 3.9s mist:r8m | x 18041 4.4s frond:r8f | x 20618 4.4s bud:great
