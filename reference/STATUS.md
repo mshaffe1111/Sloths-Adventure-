@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -62,6 +62,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   page bot plays 1-1's opening; the shrine line is never even sent (the flag lesson's 6 s breather covers the shrine; it is picked only
   within 340 px). RULED 5:45 PM (a): (1) SHIPS, (2) HELD (learned-but-never-seen is worse). Cut head with (1) only by 6:15, then idle.
   4-2's laid row 'Hear the chimes? A gust is coming. Ride it!' (x5500) is never on the card, base or fix: to ENG-QUEUE4.
+  ENG-QUEUE3 ACCEPTED BY RULING 6:03 PM at 217e7ea6a (logs 70efb567e): the wind line only; (2) held as notes. accept.ts FAIL only on
+  '# fail 1' = mistLook test 2 upright, red on c609c46d2 too (fixed by ENG-MISTREST on the release line); my touched list = its 69 files;
+  lock 102/102; queueThree test 1 red on base, green; plants red. Lands in REL-45. Lane idle.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
@@ -69,6 +72,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
 - ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
+- ENG-QUEUE4 session_01FhBbYMQabfxvLBhTeh9pdD (engine, high): CREATED 6:03 PM. Brief eng-queue4.txt (7bf7e3be8). Base 217e7ea6a (ENG-QUEUE3's
+  accepted head), branch t-eng-queue4. (1) 4-8's collar teach pushed past its lookout by the fern clue shown twice; (2) the goal line
+  picked when the shrine comes on screen, seen on 1-1, then learned at the first clear; (3) why 4-2's laid chime row is never shown.
+  Budget 1 h 15, hard stop 1 h 45 from its start.
 - ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine, high): CREATED 5:43 PM. Brief eng-chime2.txt (9bc72b45d). A chime rings for its LANE
   (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
@@ -304,7 +311,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
    its far end) and 4-4 lane 2 (with him, chime inside it) ring only as he enters; REL-44 5:38; PR line in REL-44's words);
    ENG-48G: a mist band's open end feathers (no straight vertical cut where it meets open air; ENG-48C's lip stills 5:57; the band
    is gorgePiece.ts's, built to start under a painted face or lip as 4-1 lays it, so DIRECT-48 lays it that way; low priority);
-   ENG-QUEUE4 after ENG-QUEUE3 on its base: 4-8 kid E sideways FRESH, the fern clue shown TWICE (x482, again x2627-2941) + the
+   ENG-QUEUE4 (RUNNING 6:03 PM): 4-8 kid E sideways FRESH, the fern clue shown TWICE (x482, again x2627-2941) + the
    keeper must-tip push the collar teach to x3832, past the first lookout 3260 (DIRECT-48 5:37, trace/logs-fcffab75c/trace-4-8-kid-
    easy-sideways-fresh.txt); with it the tool gap: castBots' CLI never sets taps for --input touch (0/36; touch48.ts is 4-8's record); the horn walk mismatch (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 px at 200 px/s, DIRECT-48 12-17);
    R5's 4-3 over-read vs castBots (ENG-R6's final numbers); 4-3's bot rescues at the mist stands (tools); the door label under the menu leaf (labelSafe.ts ignores HUD corners); the page bot's process shim
@@ -470,3 +477,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   lead's "5:46 PM" on the ENG-QUEUE3, ENG-46F and REL-44 messages was typed (the turn began 5:44; date read 5:47 after). From now: date
   in the same tool call as every message is written.
 - 5:58 PM: ENG-48C part (1) ACCEPTED 5da01ddcd (accept.ts PASS; stills LOOKED); the mist band's straight end queued as ENG-48G.
+- 6:03 PM: ENG-QUEUE3 ACCEPTED by ruling 217e7ea6a (one inherited red, touched SAME 69). ENG-QUEUE4 created on it.
