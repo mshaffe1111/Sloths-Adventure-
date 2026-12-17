@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:15 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -205,6 +205,13 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   fade in 4 px slices; 7355d3fe3 adds engine.ts airRide (riding rising air, the camera keeps his own height): a camera change for EVERY
   rising-air stage (live 4-2 too). Bar extended: name every rising-air stage, 4-2's first updraft before/after stills both shapes, every
   camera test file green. Its disk filled + an OOM; it removes its own finished worktrees. Fallback 6:15, hard stop 6:40.
+  ENG-46F DONE 5:14 (REPORTED): head 8a1d89684 (source 7355d3fe3; report f0e24fd3a): upright host.focus (his + her line's nearest 160
+  px within 900); sideways host.frame opens the view (cap 1.65); airRide; the wake's foot fade 4 px slices. diveCam red 4 on base, plant
+  red, head 4/4; camera tests 351/351; castBots 4-6 360/360 0 rescues; diveBots 540/540; drawcheck 4-6 PASS; touched 40 files 198/0;
+  lock 102/102 (on 7355d3fe3); frame cost within 8.1 (drawImage 201->231 sideways, widest opened view 116->214). The lead's touched
+  list = its 40 (CHECKED); the lead LOOKED at the twist before/after (both shapes) and the seam crop (CHECKED: reads; the join softer).
+  ACCEPT HELD 5:15 PM for the airRide proof: every rising-air stage named, 4-2's first updraft (+ one non-W4) before/after both shapes,
+  which camera tests drive a ride. 25 min.
 - ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY (engine, high): IDLE. ACCEPTED BY RULING 5ba0b91c7 3:45 PM (route.ts levelRun, firsttimer
   diveStep dir, the jump-in steer; carries 879bc6b6f). REPORTED: castBots 4-6 360/360, 0 rescued (kid N 135.7 / E 130.9 s, middle N
   217.4, expert N 189.2), 4-2 identical, dive toys 540/540, lock 102/102, tsc 0. Touched 178 files 1836/9: all 9 red alone on the base
