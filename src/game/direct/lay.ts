@@ -782,7 +782,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const m of b.monkeys ?? []) monkeyRows.push({ ...m, beat: b.name });
     for (const f of b.fruit ?? []) fruitRows.push({ ...f, beat: b.name });
     for (const q of b.notches ?? []) notches.push({ ...q });
-    for (const v of b.views ?? []) views.push({ ...v });
+    for (const v of b.views ?? []) views.push({ ...v, at: { ...(v.at ?? L.exit) } });
     for (const v of b.veils ?? []) veilRows.push({ ...v });
     for (const g of b.winchGates ?? []) gateRows.push({ ...g });
     for (const q of b.rocks ?? []) {

@@ -17,7 +17,7 @@ import { VIEW_ROW, VIEW_TOY, viewToyLayout } from './direct/viewHarness.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { layDirect } from './direct/lay.ts';
 import { PIECE_LAYERS } from './stagePiece.types.ts';
-import { haze, setViewArtForTest, VIEW, VIEW_ART, VIEW_PIECE, VIEW_URLS, viewFaults, viewRect, type View } from './pieces/viewPiece.ts';
+import { haze, setViewArtForTest, VIEW, VIEW_ART, VIEW_LOOK, VIEW_PIECE, VIEW_URLS, viewFaults, viewRect, type View } from './pieces/viewPiece.ts';
 import { builtStageKeys } from './stageManifest.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 
@@ -33,7 +33,7 @@ const pics = () => {
 
 test('the toy lays its view; the piece draws the painting on the far layer only, one picture, at its own parallax', () => onToy(() => {
   const st = buildThreadFixtureStage(threadFixtureLevel(VIEW_TOY), 'normal') as unknown as GeneratedStage;
-  assert.deepEqual(st.views, [{ art: 'w4-48#spire-far', ...VIEW_ROW.view }], 'the row is laid as written');
+  assert.deepEqual(st.views, [{ art: 'w4-48#spire-far', ...VIEW_ROW.view, at: viewToyLayout('normal').exit }], 'the row is laid as written, its stand the exit (none laid)');
   const pic = { tag: 'spire' };
   setViewArtForTest(VIEW_ART['w4-48#spire-far'].file, pic as never);
   try {
@@ -164,3 +164,38 @@ test("a far view's foot is never a hard cut: its hazed copy fades out to clear o
   assert.deepEqual([a[0][1], a[a.length - 1][1]], [0, 1], 'none cleared at its top, all of it at the foot');
   for (let i = 1; i < a.length; i++) assert.ok(a[i][1] >= a[i - 1][1] && a[i][1] - a[i - 1][1] <= 0.5, 'a ramp, never a step');
 });
+
+test('standing at its stand, the view LOOKS toward it: the engine\'s frame from him to the view\'s x, grown over VIEW_LOOK.ease, and let go when he leaves', () => onToy(() => {
+  const st = buildThreadFixtureStage(threadFixtureLevel(VIEW_TOY), 'normal') as unknown as GeneratedStage;
+  const v = st.views![0], at = v.at!;
+  const piece = VIEW_PIECE.start(st, {} as never)!;
+  const asked: Array<{ x0: number; x1: number }> = [];
+  const player = { x: at.x, y: at.floor, grounded: true };
+  const host = { player, frame: (b: { x0: number; x1: number }) => asked.push(b) } as never;
+  const dt = 1 / 30;
+  // (walking up, far back: no look)
+  player.x = at.x - VIEW_LOOK.reach - 50;
+  for (let i = 0; i < 30; i++) piece.step(dt, host);
+  assert.equal(asked.length, 0, 'away from its stand: nothing asked');
+  // (at its stand: a box from him toward the view, growing a little a frame, reaching the view's x)
+  player.x = at.x;
+  let last = -Infinity, most = 0;
+  for (let i = 0; i < Math.ceil(VIEW_LOOK.ease / dt) + 5; i++) {
+    piece.step(dt, host);
+    const b = asked[asked.length - 1];
+    assert.ok(b.x0 <= player.x - 30 && b.x1 >= player.x + 30, 'he is in the box');
+    if (Number.isFinite(last)) most = Math.max(most, b.x1 - last);
+    last = b.x1;
+  }
+  assert.ok(Math.abs(last - v.x) < 1e-6, `the box reaches the view's x (${last} vs ${v.x})`);
+  assert.ok(most <= 40, `its far end moves at most ${most.toFixed(1)} px a frame (no jump over 40)`);
+  // (in the air there: the look holds its last place and eases back; walked away: it eases back and stops asking)
+  player.x = at.x - VIEW_LOOK.reach - 50;
+  const n = asked.length;
+  for (let i = 0; i < Math.ceil(VIEW_LOOK.ease / dt) + 5; i++) piece.step(dt, host);
+  const back = asked.slice(n);
+  assert.ok(back.length > 10 && back.every((b, i) => i === 0 || b.x1 <= back[i - 1].x1 + 1e-9), 'it eases back');
+  const after = asked.length;
+  piece.step(dt, host);
+  assert.equal(asked.length, after, 'and then asks nothing');
+}));

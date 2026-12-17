@@ -13,7 +13,11 @@
  * SEEN WHOLE FROM ITS STAND, both shapes (ENG-48G; 4-8 upright showed only the nest's edge from the top): its drift across the screen is
  * a share of the screen, the same upright as sideways (viewRect: VIEW.par on the sideways view, times the view's width over that on a
  * narrower one), so one laid x reads in both; and the lay check refuses a view not whole, in both shapes, for every camera that keeps
- * him in view at its stand (viewWhole). No camera move: the view moves, he keeps his framing.
+ * him in view at its stand (viewWhole). And while he stands at its stand (on his feet, within VIEW_LOOK.reach), the view LOOKS toward it:
+ * the piece asks the engine's own framing look (PieceHost.frame) for the box from him to the view's x, grown over VIEW_LOOK.ease s
+ * (so the aim moves at most a few px a frame) and shrunk the same way when he leaves; the engine keeps him whole, widens no further
+ * than a readable Pokey allows, and holds an upright turn to its step a frame. Upright at 4-8's line the view showed only the top's
+ * rock, the spire stood behind the exit's door, and the gap was off the screen; looking toward it shows the lip, the gap and the spire.
  * ITS FOOT FADES (ENG-48G): the hazed copy's lowest VIEW.foot of its height fades out to clear (made once, at load), so a painting cut
  * straight at its foot never shows that cut over the mist or the haze below it.
  * viewFaults (direct/lay.ts): refuses a view whose art is not in the catalog, that no camera on the stage can show, or not whole from its stand.
@@ -21,7 +25,7 @@
 import type { PieceKind, PieceHost, PieceLayer, StagePiece } from '../stagePiece.types.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { trackAtlas } from '../atlasLoader.ts';
-import { PORTRAIT_VIEW_W, WORLD_VIEW_H } from '../cameraFollow.ts';
+import { focusHero, PORTRAIT_VIEW_W, WORLD_VIEW_H } from '../cameraFollow.ts';
 
 export interface View { art: string; x: number; y: number; scale?: number; at?: { x: number; floor: number } }
 
@@ -50,6 +54,9 @@ export function viewRect(v: View, cam: { x: number; y: number; w: number; h: num
   const sx = cam.w / 2 + (v.x - (cam.x + cam.w / 2)) * parX, foot = cam.h / 2 + (v.y - (cam.y + cam.h / 2)) * VIEW.par;
   return { x: sx - w / 2, y: foot - h, w, h };
 }
+
+/** the look toward a view from its stand: how near its stand he stands (px, across and up or down), and how long it takes to turn (s) */
+export const VIEW_LOOK = { reach: 160, up: 120, ease: 1.2 } as const;
 
 /** the cameras that keep him in view at a stand: his middle at least STAND.side px in from either side, his feet STAND.feet of the
  *  way down the view, the view inside the stage */
@@ -151,10 +158,22 @@ export function setViewArtForTest(file: string | null, im: CanvasImageSource | n
 class ViewPiece implements StagePiece {
   readonly kind = 'view';
   readonly layers: readonly PieceLayer[] = ['far'];
+  /** how far the look toward a view has turned (0..1), and the view it turns to */
+  private look = 0;
+  private toward: View | null = null;
   constructor(private readonly views: readonly View[]) {
     viewArtLoad();
   }
-  step(): void {}
+  step(dt: number, host: PieceHost): void {
+    const p = host.player;
+    const near = p.grounded ? this.views.find((v) => v.at && Math.abs(p.x - v.at.x) <= VIEW_LOOK.reach && Math.abs(p.y - v.at.floor) <= VIEW_LOOK.up) : undefined;
+    if (near) this.toward = near;
+    this.look = Math.max(0, Math.min(1, this.look + (near ? dt : -dt) / VIEW_LOOK.ease));
+    if (!this.look || !this.toward) return;
+    // (the box from him to the view's x, grown with the look, eased at both ends)
+    const k = this.look * this.look * (3 - 2 * this.look), me = focusHero(p.x, p.y), tx = this.toward.x;
+    host.frame({ x0: Math.min(me.x0, me.x0 + (tx - me.x0) * k), x1: Math.max(me.x1, me.x1 + (tx - me.x1) * k), y0: me.y0, y1: me.y1 });
+  }
   draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
     const cam = host.view;
     for (const v of this.views) {
