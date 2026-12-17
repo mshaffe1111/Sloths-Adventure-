@@ -70,7 +70,7 @@ test('her dive is drawn BEHIND him: on the world layer, last in it, over her lan
     await new Promise((r) => setTimeout(r, 20));
     assert.ok(!piece.layers.includes('front'), `layers ${piece.layers.join(', ')}: nothing over him`);
     const d = st.dives![0];
-    const host = { t: 0, easy: false, player: { x: d.to.x, y: d.to.y + 200, height: 60, grounded: true }, platforms: [], say() {},
+    const host = { t: 0, easy: false, player: { x: d.to.x, y: d.to.y + 200, height: 60, grounded: true }, platforms: [], say() {}, focus() {}, frame() {},
       view: { x: d.to.x - 422, y: d.to.y - 300, w: 844, h: 390, zoom: 1 } };
     // (mid-dive: her body down her line, her lane fading under her)
     host.t = d.offset + d.tell + d.dive * 0.6;
@@ -91,7 +91,7 @@ test('her wake: one strip up the column, each piece starting where the last ende
     const piece = DIVE_PIECE.start(st as never, undefined as never) as unknown as Piece;
     await new Promise((r) => setTimeout(r, 20));
     const d = st.dives![0];
-    const host = { t: 0, easy: false, player: { x: d.wake.x0 - 300, y: d.wake.bottom, height: 60, grounded: true }, platforms: [], say() {},
+    const host = { t: 0, easy: false, player: { x: d.wake.x0 - 300, y: d.wake.bottom, height: 60, grounded: true }, platforms: [], say() {}, focus() {}, frame() {},
       view: { x: d.wake.x0 - 300, y: d.wake.top - 100, w: 844, h: 2000, zoom: 1 } };
     const strip = (t: number) => {
       host.t = t;
@@ -124,7 +124,7 @@ test('her lane is drawn from the shaded lane picture (baked once), not the clear
     const piece = DIVE_PIECE.start(st as never, undefined as never) as unknown as Piece;
     await new Promise((r) => setTimeout(r, 20));
     const d = st.dives![0];
-    const host = { t: d.offset + d.tell * 0.9, easy: false, player: { x: d.to.x - 400, y: d.to.y, height: 60, grounded: true }, platforms: [], say() {},
+    const host = { t: d.offset + d.tell * 0.9, easy: false, player: { x: d.to.x - 400, y: d.to.y, height: 60, grounded: true }, platforms: [], say() {}, focus() {}, frame() {},
       view: { x: d.to.x - 422, y: d.to.y - 300, w: 844, h: 390, zoom: 1 } };
     piece.step(1 / 30, host);
     assert.equal(piece.phase(0).phase, 'tell');
