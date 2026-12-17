@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 3:57 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 3:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -260,3 +260,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   on 4-8 waits for it). Working lanes: REL-44, DIRECT-46, ENG-46E, ENG-48B, DIRECT-48; DIRECT-43 and DIRECT-44 finish their suites.
 - 3:57 PM: REL-44's What's New APPROVED (title 'Slow down, then hold on'; 4-3, 4-4, Dot warns before a new danger, a cut story
   told whole after; each line checked against the code by REL-44, file:line). DIRECT-46's reds settled (above).
+- 3:59 PM: DIRECT-46 STOP (touch-input castBots 356/360, 4 bot rescues) RULED the bot's, not a stop; queued to ENG-46B (tools).
+  Dive bots fake and touch 540/540 each (REPORTED).
