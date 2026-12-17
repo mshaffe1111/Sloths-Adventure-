@@ -1,0 +1,4 @@
+4-82-normal-face-upright px differing by more than 40 of 255: 355 of 1316640 box (199, 859, 292, 978)
+4-82-normal-face-sideways px differing by more than 40 of 255: 7462 of 1316640 box (134, 0, 1688, 437)
+4-82-normal-pit-upright px differing by more than 40 of 255: 19 of 1316640 box (201, 636, 271, 757)
+4-82-normal-pit-sideways px differing by more than 40 of 255: 7575 of 1316640 box (103, 0, 1369, 212)

@@ -1,0 +1,18 @@
++ cd /tmp/claude-0/s/301486048627/scratchpad/merge
++ PORT=5372
++ node tools/direct/shoot.mjs 4-8 /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48G/stills/after normal end18200:18200:stand end18270:18270:stand
+BUILT upright {"stage":"4-8","easy":false,"roots":0,"animals":0,"width":19420}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48G/stills/after/4-8-normal-end18200-upright.jpg {"x":18200,"y":600,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48G/stills/after/4-8-normal-end18270-upright.jpg {"x":18270,"y":600,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-8","easy":false,"roots":0,"animals":0,"width":19420}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48G/stills/after/4-8-normal-end18200-sideways.jpg {"x":18200,"y":600,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48G/stills/after/4-8-normal-end18270-sideways.jpg {"x":18270,"y":600,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
++ cd /tmp/claude-0/s/301486048627/scratchpad/merge
++ PORT=5374
++ node tools/direct/shoot.mjs 4-66 /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48G/stills/after normal lip:1250:stand
+BUILT upright {"stage":"4-66","easy":false,"roots":0,"animals":0,"width":2600}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48G/stills/after/4-66-normal-lip-upright.jpg {"x":1250,"y":620,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-66","easy":false,"roots":0,"animals":0,"width":2600}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48G/stills/after/4-66-normal-lip-sideways.jpg {"x":1250,"y":620,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
++ echo EXIT 0
+EXIT 0

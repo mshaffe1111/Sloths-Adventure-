@@ -1,0 +1,4 @@
+/tmp/drawcheck-TItKGA port spot 3 (x 18345) 8 frames: drawImageScreens 5.63, drawImageCalls 41.00, fillStrokeCalls 251.00, gradients 0.00, clips 1.00
+/tmp/drawcheck-TItKGA land spot 3 (x 18345) 8 frames: drawImageScreens 5.55, drawImageCalls 66.75, fillStrokeCalls 293.00, gradients 0.00, clips 2.00
+/tmp/drawcheck-RyoE0O port spot 3 (x 18345) 8 frames: drawImageScreens 5.77, drawImageCalls 43.00, fillStrokeCalls 250.00, gradients 0.00, clips 1.00
+/tmp/drawcheck-RyoE0O land spot 3 (x 18345) 8 frames: drawImageScreens 5.64, drawImageCalls 67.50, fillStrokeCalls 293.00, gradients 0.00, clips 2.00

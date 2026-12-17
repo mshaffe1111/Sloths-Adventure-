@@ -1,0 +1,24 @@
+# camera, pieceHook, viewRow, gorge tests whole on c29299910
+# file src/game/beadCamera.test.ts
+# file src/game/cameraBounce.test.ts
+# file src/game/cameraFollow.test.ts
+# file src/game/cameraLead.test.ts
+# file src/game/cameraReach.test.ts
+# file src/game/cameraTurn.test.ts
+# file src/game/cameraWall.test.ts
+# file src/game/chaseCamera.test.ts
+# file src/game/friendsCamera.test.ts
+# file src/game/gaitCamera.test.ts
+# file src/game/gorgeArt.test.ts
+# file src/game/meecaCamera.test.ts
+# file src/game/momentCamera.test.ts
+# file src/game/pieceHook.test.ts
+# file src/game/puzzleCamera.test.ts
+# file src/game/viewRow.test.ts
+# file src/game/wantCamera.test.ts
+# tests 99
+# pass 99
+# fail 0
+# cancelled 0
+# todo 0
+EXIT 0

@@ -1,0 +1,35 @@
+# drawcheck 4-8 AFTER: scratch merge of t-direct-48 a75a47bb2 + ENG-48G c292999103a3da3c881ebb6bc9dee073ba34b348 + the spire view line (never pushed)
+draw check: 4-8 at q0, upright and sideways, 4 spots each
+[land 23:45:33] 4-8 land 37s 4 spots, 32 counted frames, 171 sites 
+[port 23:45:33] 4-8 port 38s 4 spots, 32 counted frames, 138 sites 
+
+✓ 4-8 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.77 (limit 7.5)
+    drawImageCalls 75.63 (limit 400)
+    fillStrokeCalls 845.00 (limit 1800)
+    clips 6.00 (limit 19)
+    shrunkOver2_5x 4.50 (limit 32)
+  note shrunkOver2_5x 4.50 at spot 0 (x 1665) (reported; fails over 32)
+      src/game/w4Grit.ts:66 (piece) 1.09/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/bossFx.ts:64 (drawFx) 0.34/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+✓ 4-8 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.65 (limit 7.5)
+    drawImageCalls 133.75 (limit 400)
+    fillStrokeCalls 1181.00 (limit 1800)
+    clips 6.00 (limit 19)
+    shrunkOver2_5x 12.00 (limit 32)
+  note shrunkOver2_5x 12.00 at spot 0 (x 1665) (reported; fails over 32)
+      src/game/w4Grit.ts:66 (piece) 3.03/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, (-f.w * k) / 2, (-f.h * k) / 2, f.w * k, f.h * k);
+      src/game/sheetBake.ts:125 (drawSheet) 1.69/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+      src/game/bossFx.ts:64 (drawFx) 1.22/frame  | if (src) ctx.drawImage(src, 0, 0, f.w, f.h, -w * ax, -h * ay, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (57 s; raw results in /tmp/drawcheck-RyoE0O)
+EXIT 0
