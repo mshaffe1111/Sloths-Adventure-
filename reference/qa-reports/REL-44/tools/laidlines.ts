@@ -11,3 +11,6 @@ for (const s of ['normal', 'easy'] as const) {
   out[s] = (st.proto?.hints ?? []).map((h: any) => ({ x: h.x, beforeX: h.beforeX, band: h.band, teach: h.teach, thing: h.thing, story: h.story, text: h.text, pad: h.pad }));
 }
 console.log(JSON.stringify(out));
+// (and the stage's chimes and its wind zones, for the page plays' chime check)
+const st2: any = generateStage({ ...c, unlocked: true }, 'normal');
+console.error(JSON.stringify({ chimes: st2.proto?.w4?.chimes ?? [], zones: (st2.zones ?? []).map((z: any, i: number) => ({ i, kind: z.kind, x0: z.x0, x1: z.x1, dir: z.dir })) }));
