@@ -23,12 +23,13 @@ Brief: reference/handoffs/briefs-1215/eng-48b.txt (7f98a9b71). Started 3:57 PM E
 | Lock record on 24cd71195 / check on f5787fc93 | `lock: wrote 3264 builds of 102 stages` / `lock: 102/102 stages unchanged` `EXIT 0` | logs/lock-record-24cd71195.txt, lock-base-24cd71195.json.gz, lock-f5787fc9384ca4397308a5542570f401d6b40552.txt |
 | Touched, base 24cd71195 (74 files) | `# tests 795 # pass 794 # fail 0 # todo 1` `EXIT 0` | logs/touched-f5787fc9384ca4397308a5542570f401d6b40552.txt |
 
-## A moved recording, for the lead's ruling (nothing re-recorded)
+## A moved recording: ruled (a), re-recorded
 The bots48 rows are my own tool log (ENG-48A's proof), not a game number. They moved because `threadFixtureLevel` gives every toy
 miniIndex 9 in World 4 (from 4-1). With A1, a toy bot therefore brings everything 4-1..4-8 taught (climb, crouch, double, glide, grab,
 jump, leap, punch, push), as a player at 4-9's place would. Every end and verdict is the same, and so are the rescues, turn-backs, lives,
 hits and stuck spots. Options: (a) keep A1 and take the new rows as the record; (b) the toys pass `knows: []` to keep a first-timer on a
-toy. Sent to the lead at 4:25 PM.
+toy. Sent to the lead at 4:25 PM. **RULED (a) by the lead at 4:27 PM**: keep A1; logs/bots48-fake-f5787fc93.txt is re-recorded as
+the record, with its dated reason line (line 2).
 
 ## Learned
 - A toy row inherits its world position from its config (miniIndex 9). Any rule keyed on "earlier stages" reaches the toys too; check
