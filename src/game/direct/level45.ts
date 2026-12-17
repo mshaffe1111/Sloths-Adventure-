@@ -144,7 +144,8 @@ function layout(setting: Setting): DirectLayout {
       name: '3 the first knot', x0: X.rock[1], x1: X.l2[1],
       floors: [ground(X.rock[1], X.l2[0], Y.ground), ground(X.l2[0], X.l2[1], Y.l2)],
       nets: [net(X.n2), net(X.n3, { off: true })],
-      knots: [{ ...knotOf(X.n3), spot: { ...X.k1Spot }, frees: 1, mesh: true }],
+      // (named: its freeing is the moment World 4's wayside line for 4-5 waits on, wayside.ts)
+      knots: [{ ...knotOf(X.n3), spot: { ...X.k1Spot }, frees: 1, mesh: true, id: 'first' }],
       flags: flagsIn(X.l2[0], X.l2[1], Y.l2),
     },
     {

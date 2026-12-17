@@ -139,7 +139,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
     stages: {
       2: petal('start', 'The leaf is bigger than he is. He held it over his head and stepped off the edge before he could think about it.'),
       3: dot('start', 'Don\'t look at my tail. It\'s molting season. That\'s a real season. I looked it up.'),
-      5: dot('start', 'The mist got into the notes. Meeca\'s last one is now mostly weather.'),
+      // (5: on the first knot freed, a calm moment after the nets' teach, never at the start: the lead's ruling 12-17, as 4-3's molting aside;
+      //  4-5's first knot is named 'first' in direct/level45.ts)
+      5: dotOn('knot:first:free', 'The mist got into the notes. Meeca\'s last one is now mostly weather.'),
       6: pokey('start', 'Dot\'s flying lower than yesterday. I\'m pretending I haven\'t noticed. She\'s pretending I haven\'t.'),
       7: petal('half', 'Dot flies with her bare patch to the wind, so it won\'t show. It shows.'),
     },
