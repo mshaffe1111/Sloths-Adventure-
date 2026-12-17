@@ -259,8 +259,9 @@ function layout(setting: Setting): DirectLayout {
       name: '4 the storm', ...B.storm, ...decks(B.storm), lines: [l4, l5, l6],
       gusts: [{ x0: lane1.x0, x1: lane1.x1, floor: Y.mist, dir: 1, chimes: [l4.x1] }],
       // (the kit's own chime line, laid as this stage's teach so it is on the card as the first chimes ring (the lead's ruling C, 12-15):
-      //  read from dotTips, never retyped; the zone's own line then stays quiet, FIRST_OF)
-      says: [{ x: l4.x1 - CHIME_SAY, text: LINES_44.chimes, teach: true }],
+      //  read from dotTips, never retyped; it names the thing it teaches, 'chimes' (ENG-CHIME: the kit's own chime tip, which names it too, then
+      //  stays quiet: one card), and the zone's own line stays quiet, FIRST_OF)
+      says: [{ x: l4.x1 - CHIME_SAY, text: LINES_44.chimes, teach: true, thing: 'chimes' }],
     },
     {
       name: '5 the first horn', ...B.horn, ...decks(B.horn), lines: [l7, l8],

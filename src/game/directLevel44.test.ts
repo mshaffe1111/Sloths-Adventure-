@@ -17,6 +17,11 @@ import { layDirect, CHIME_POST, HUNG, LINE, type Beat, type DirectLayout, type L
 import { BROKEN_GAP, CATCH, CHIME_SAY, DECK_W, GAP, LEVEL_44, LINE_IDS_44, LINE_MAX, LINES_44, PANEL_44, TEMPO_44, TWO_HORNS, WINCH, Y } from './direct/level44.ts';
 import { ZONE_LINE } from './dotTips.ts';
 import { RealPlay } from './realPlay.ts';
+import { setDifficulty } from './difficulty.ts';
+import { engineGuideLine } from './dotLines.ts';
+import { FADE_K, GuideQueue, readMs } from './dotGuide.ts';
+import { DotSay } from './dotSay.ts';
+import { forgetSent } from './tipMemory.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { validateStage } from './levelCheck.ts';
 import { lineHop } from './lineReach.ts';
@@ -199,24 +204,55 @@ test("the game's own checks: the level check passes on both settings (the lines 
   }
 });
 
-// (the lead's ruling C, 12-15: the kit's chime line is laid as this stage's teach, CHIME_SAY before the first chimed gust's chime, so it is
-//  on the card on Tips as the chimes ring; the zone's own line (engine.ts zoneLine, FIRST_OF) then never says it again)
-test("the chimes' teach: laid once, CHIME_SAY before the first chime, on Tips and on Help; the zone's own line never says it again", () => {
+// (the lead's ruling C, 12-15: the kit's chime line is laid as this stage's teach, CHIME_SAY before the first chimed gust's chime, naming its
+//  thing, 'chimes'. The ENG-CHIME union (e6741fafb): ONE chime card on 4-4's storm. Judged as stormRow.test.ts judges the toy: through the
+//  page's guide path (engineGuideLine, DotSay, GuideQueue as on the phone), cards tapped once read, a fresh save; he creeps along the line
+//  into the first lane and hangs there through two gusts. The engine CALLS the line more than once (the zone's own line, the laid teach, the
+//  kit's tip); the card shows once)
+test("the chimes' teach: laid CHIME_SAY before the first chime, naming 'chimes'", () => {
   for (const s of SETTINGS) {
     const first = all(s, 'gusts').sort((a, b) => a.chimes[0] - b.chimes[0])[0];
     const say = all(s, 'says').find((q) => q.text === WORDS.chimes)!;
-    assert.ok(say && say.teach === true && say.x === first.chimes[0] - CHIME_SAY, `${s}: the chimes' teach before the first chime`);
+    assert.ok(say && say.teach === true && say.thing === 'chimes' && say.x === first.chimes[0] - CHIME_SAY, `${s}: the chimes' teach (thing 'chimes') before the first chime`);
   }
-  localStorage.clear();
-  const sim = new RealPlay('4-4', 1);
-  const first = sim.stage.zones!.filter((z) => z.kind === 'wind').sort((a, b) => a.x0 - b.x0)[0];
-  const line = sim.ropes.find((r) => r.look === 'line' && r.x0 < first.x0 && r.x1 > first.x0)!;
-  // (he creeps from before the teach's spot to the line's end in the lane, then hangs there through two gusts, then on along the lanes)
-  sim.hang(line, line.x1 - CHIME_SAY - 200, line.y + 86);
-  for (let f = 0; f < 30 * 30 && sim.p.x < line.x1 - 10; f++) sim.frame({ right: true });
-  sim.wait(2 * first.period);
-  const heard = sim.said.filter((q) => q.text === WORDS.chimes);
-  assert.equal(heard.length, 1, `said ${heard.length} times`);
-  assert.ok(heard[0].x <= line.x1 && heard[0].x >= line.x1 - CHIME_SAY - 10, `said at x ${Math.round(heard[0].x)}, before the chime at ${line.x1}`);
-  assert.ok(sim.shows(heard[0], 'reminders') && sim.shows(heard[0], 'teach'), 'on the card on Tips and on Help');
 });
+for (const [help, s] of [['reminders', 'normal'], ['teach', 'easy']] as const) {
+  test(`the first chimes show ONE chime card, the soldiers' line, before the first chime (${help === 'reminders' ? 'Tips' : 'Help'}, ${s})`, () => {
+    setDifficulty(s);
+    try {
+      try { localStorage.clear(); } catch { /* none */ }
+      forgetSent();
+      const sim = new RealPlay('4-4', 1);
+      const q = new GuideQueue(true);
+      q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+      const dot = new DotSay(q, help, new Set(), new Set());
+      let clock = 0;
+      const cb = (sim.e as unknown as { callbacks: { onGuide?: (t: string, sec: number, passed?: boolean, o?: object) => void } }).callbacks;
+      cb.onGuide = (text, sec, passed, o = {}) => {
+        if (passed || !text) return;
+        const l = engineGuideLine(text, '4-4', { dot: true, ms: sec * 1000, ...o });
+        if (l) dot.say(l, clock);
+      };
+      const first = sim.stage.zones!.filter((z) => z.kind === 'wind').sort((a, b) => a.x0 - b.x0)[0];
+      const line = sim.ropes.find((r) => r.look === 'line' && r.x0 < first.x0 && r.x1 > first.x0)!;
+      sim.hang(line, line.x1 - CHIME_SAY - 200, line.y + 86);
+      const out: Array<{ text: string; x: number }> = [];
+      const step = (pad: { right?: boolean }) => {
+        sim.frame(pad);
+        clock += 1000 / 30;
+        q.tick(clock, { danger: false, moveCount: () => 0 });
+        dot.keep(clock);
+        if (q.cur && clock - q.cur.startedAt >= readMs(q.cur.line.text)) q.tap(clock);
+        for (const ev of q.drain()) if (ev.type === 'start') out.push({ text: ev.show.line.text, x: Math.round(sim.p.x) });
+      };
+      for (let f = 0; f < 30 * 30 && sim.p.x < line.x1 - 10; f++) step({ right: true });
+      for (let f = 0; f < 30 * 2 * first.period; f++) step({});
+      const chimes = out.filter((c) => /chime/i.test(c.text));
+      assert.equal(chimes.length, 1, `${s}: ${chimes.length} chime cards: ${JSON.stringify(out)}`);
+      assert.equal(chimes[0].text, WORDS.chimes, `${s}: the soldiers' line is the one`);
+      assert.ok(chimes[0].x <= line.x1, `${s}: shown at x ${chimes[0].x}, before the chime at ${line.x1}`);
+    } finally {
+      setDifficulty('normal');
+    }
+  });
+}
