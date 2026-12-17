@@ -206,15 +206,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   vineSelfSwing + levels 21/0; petals + easyMode 20/0; castBots 1-40 360/360 0 rescues (medians 1-2 s longer); lock 99/102 (same three).
   The lead LOOKED at stills-c (L3 sideways + Easy upright, the moved deck, the swing to it): petals read at his paws, never on a post: OK
   (CHECKED). Told: merge 596171612 now; lines trace + 2 page plays now; ENG-44D + directLevel44 + the suite after.
-- ENG-HANG session_01FhBbYKnwxPDR8grg6tzqV4 (engine, high; started 1:33 PM): brief cfb1773c1. The 4-3 page freeze: STEP 1 find (a CDP
-  Debugger.pause on the frozen page names the loop: the GAME (a phone would freeze) or the page bot/harness; bisect 2866a7fc3 vs dfac770ad
-  if needed), checkpoint within 25 min; STEP 2 fix at the cause on t-eng-hang from 0d7da4ea6 (bounded red test, green, plant; Easy + Normal
-  sideways traces; touched --base 0d7da4ea6; lock). Budget 1 h 15, hard stop 1 h 45.
-  1:40 PM: FOUND (checkpoint 1; its "1:56 PM" was typed by hand, corrected by it): the GAME, not the bot. CDP pause x3, the same stack: w4Play.ts
-  sx :787 / drawBank :843 / drawMistBank :648 / drawBack :598 / render engine.ts:9177 / loop :1190. The puff field's wrap loop (w4Play.ts:931-937)
-  steps wx by F.w-u; when wx-drift lands a hair under a multiple of 680 the step (~1e-12) is under half a float step at x ~16,879 and wx never
-  moves: an endless loop, a phone would freeze. Not an Easy rule: any fractional x and drift can land on it (chance where it is met). Brought in by ENG-MIST 6608c7bd2 (merged dfac770ad). GO: fix on t-eng-hang, bounded red test,
-  plus any loop of the exact same shape; traces Easy + Normal sideways.
+- ENG-HANG / ENG-46C session_01FhBbYKnwxPDR8grg6tzqV4 (engine, high): ENG-HANG DONE, ACCEPTED BY RULING 59f42e01f 2:15 PM (the 4-3
+  page freeze: the mist puff field's wrap loop never advanced at a sub-float remainder, w4Play.ts:932-935; mistWrap.test bounded red/green/
+  plant; 41 min). WOKEN 2:16 PM as ENG-46C (brief eng-46c.txt): 4-6's look (1) draw order at the lips, (2) her wake reads as wind,
+  (3) the twist line upright, (4) two seams, (5) the rest shelter, (6) the old 4-6 builder's remains + w4Puzzles pinwheel test. Causes +
+  art ask within 20 min (art is the lead's, HF). Base t-direct-46 b43261f3e, branch t-eng-46c. 1 h 15, hard stop 1 h 45.
 - ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY (engine, high; started 1:46 PM): brief 453befd2f. The bot rides her wake from flat ground
   (4-6's C2): the route's way into a wake + diveStep's dir from a target above/behind him; base eedc2c96a, branch t-eng-46b; red/green in
   the real engine + a toy row + a plant; castBots 4-6 1-40 every tier both settings; castBots 4-2 before/after (live: worse = STOP);
