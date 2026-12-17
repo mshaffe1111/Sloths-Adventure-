@@ -63,5 +63,5 @@ Stills (real game, toy 4-65, Normal, 390x844 and 844x390 at 2x): stills-notch/be
 - A dotLinesData row with `null` new text is a CUT line: changing an engine string's words is not enough to have it said.
 
 ## Hours and cost
-Start 17:00:18 EST, report 18:2x (see the last commit's time); about 1 h 20 of the 1 h budget, inside the 1 h 30 hard stop.
+Start Thu Dec 17 17:00:18 EST 2026, report pushed Thu Dec 17 18:16:32 EST 2026 (date): 1 h 16 against the 1 h budget, inside the 1 h 30 stop.
 Cost: get_session gives no dollar figure; 112k tokens of context used at 17:55.
