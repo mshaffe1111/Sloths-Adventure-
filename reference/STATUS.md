@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -104,6 +104,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   with a dated reason line; EASY_GOAL_59 stays 5 (Matt's data, R-165.496); the test asks for a re-record when the bot changes (not a loosened
   check). Same for any other recorded bot measurement A1 moves; anything game-facing still STOP. (F) pushed 5a51ee394 (realReach rides her
   wakes, outside placeAt; w4RealReach 4-6 red -> green; plants P16/P17). On 7b39b672b: lock 102/102, build/chunkcheck/artcheck/tsc EXIT 0.
+  1:29 PM: (F2) DONE bdc0be979 (REPORTED; push held for the 5-9 ruling, then told to push): the level check's reach graph had no wakes, and
+  stageTime's playedRoute skipped draft nodes; now both ride her wakes (World 4's warm air left unrouted on purpose: routed, 4-2 read 258 s vs
+  bots' 144-196 s). 4-6: NaN -> 86.1 s (Easy 87.3), still under climbTime's 100 s bar -> DIRECT-46 (more level). Every other W4 number
+  unchanged. Plant P18 red. (F) touched --base 7b39b672b 5 files 46/0. F+F2 touched (119 files) running. (E) lip draw order CARRIED: must be
+  fixed before 4-6 ships (its own short job). Accept plan: 7b39b672b --base 4609d2d7a, then the last head --base 7b39b672b + a lock.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -114,6 +119,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-46A). Meanwhile: lines trace, real-page stills by hand, every beat both shapes.
   TOO SHORT (ENG-46A's castBots: Easy quick ~92 s, kid Normal 11/40 under 100): DIRECT-46 adds ~20 s of real stage on both settings
   from 4-6's own pieces (sent 12:58 PM).
+  1:29 PM: WOKEN, data only: 4-6 reads 86.1 s N / 87.3 s E with F2 -> longer by more level again (its design, 4-6's own pieces in new
+  places, no repeats, no padding), aim 105 s+ both settings; measured on a scratch merge with t-eng-46a; then STOP and report before bots and
+  traces. Budget 45 min, hard stop 1 h 15.
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release, xhigh; started 1:11 PM): 0.10.14 = 4-3 + 4-4 + ENG-CARD 2a9832329 + 4-2's chimes row,
   brief 6c737abe0. PHASE 1 now: a trial union on the levels' current heads, rerere on, squash-aware from ae51d398c (the lead's merge-tree:
   4-3 11 conflicting files, 4-4 6), reports every resolution, waits. PHASE 2 on the lead's word with the final heads: lock, seedlists,
@@ -211,3 +219,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:23 PM: LANE LOOK. The lead's touched run on t-eng-46r: 65 tests in, one RED (climbTime 4-6 NaN) -> ENG-46A (F2). DIRECT-43 round 2: castBots same as accepted, Normal trace BAR PASS, Easy trace stalled at 99 s (it is finding where). ENG-45B touched 510/511 0 fail, lock running (REPORTED by its title). ENG-44D: (B) fixed, flower tests running. REL-44: resolving 4-3's 11 conflicts. DIRECT-44: petals + deck reach pushed af7ac4c27, waits for ENG-44D. DIRECT-45, DIRECT-46 idle-waiting.
 - 1:24 PM: ENG-45B ACCEPTED f247561b7 (the lead's accept.ts PASS, CHECKED); lane idle; DIRECT-45 on its final round.
 - 1:26 PM: ENG-46A STOP on 5-9's recorded kid runs (A1 moved them); RULED re-record, goal stays 5. (F) pushed 5a51ee394.
+- 1:29 PM: ENG-46A (F2) done: 4-6 reached at last, 86.1 s (under 100) -> DIRECT-46 woken to lengthen it (data only). (E) carried to its own job. 7 lanes working for now (ENG-44D ends soon).
