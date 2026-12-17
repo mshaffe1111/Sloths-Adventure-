@@ -1,0 +1,37 @@
+{
+ "items": [
+  {
+   "name": "spire-far",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, soft distant haze, a single tall narrow tower of old weathered grey-green stone blocks seen from far away across a gorge, moss and hanging roots and small ferns on its stones, its top broken and jagged, a wide ledge near the top holding a big round nest of woven sticks and twigs, two fluffy pale grey eagle chicks peeking over the rim of the nest with big round eyes, the tower rising from the bottom edge of the picture to near the top, the whole tower inside the picture, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, sloth, monkey, adult eagle, flying bird, spread wings, sky, clouds, mist, fog, ground, grass, trees, scenery behind, second tower, castle, battlements, door, window, flag, cropped, cut off, gradient background, dark background",
+   "w": 928,
+   "h": 1664,
+   "seeds": [
+    11,
+    23,
+    37,
+    51
+   ]
+  },
+  {
+   "name": "crown-band",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a flat side view of the broken top edge of an old grey-green stone wall: jagged broken stone blocks of many different heights along its top edge, roots and hanging vines, tufts of moss and small ferns, the wall running level from the left edge to the right edge of the picture, plain stone wall filling the whole bottom of the picture, the whole thing inside the picture, isolated on a flat plain solid bright magenta background",
+   "neg": "text, letters, numbers, watermark, signature, frame, border, photo, 3d render, people, animal, sloth, monkey, bird, sky, clouds, cropped, cut off, gradient background, scenery behind, tower, round tower, turret, perspective, arch, door, window",
+   "w": 1664,
+   "h": 576,
+   "seeds": [
+    11
+   ]
+  },
+  {
+   "name": "spire-wall",
+   "prompt": "slothadv style, painted storybook illustration, hand-painted 2D storybook platformer game asset, painterly detail, a flat seamless texture of an old stone wall seen straight on: even level courses of weathered grey-green stone blocks, green moss in the joints, a few small ferns and thin hanging roots, flat even light, no shadows, the stonework filling the whole picture from edge to edge",
+   "neg": "text, letters, watermark, signature, frame, border, photo, 3d render, people, animal, sky, horizon, perspective, vanishing point, shadow, strong light from one side, vignette, dark corners, tower, round, cylinder, curved, top edge, battlements, ground, grass",
+   "w": 1664,
+   "h": 928,
+   "seeds": [
+    37
+   ]
+  }
+ ]
+}
