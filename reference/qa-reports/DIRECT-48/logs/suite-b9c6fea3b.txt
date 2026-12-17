@@ -17826,3 +17826,4 @@ ok 2919 - the boulder stair's second boulder leaves its bough flush or at least 
   duration_ms: 1138.346498
   type: 'test'
   ...
+STOPPED at 5:08 PM by DIRECT-48: the tree changed under it (layout rebuilt); rerun on the final head
