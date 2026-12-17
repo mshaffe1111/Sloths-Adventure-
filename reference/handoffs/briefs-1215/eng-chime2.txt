@@ -1,0 +1,27 @@
+ENG-CHIME2 (engine, Opus 5.5 high, tag engine). Owner: a fresh engine session. Brief by the lead, 12-17 evening (times from date).
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+WHY: REL-44's chime check on 0.10.14 (4-3 + 4-4), CHECKED by it on the built stages and the page: a chime rings only while Pokey is
+within 700 px of its POLE (src/game/w4Play.ts, the "the chimes" block: `Math.abs(c.x - p.x) > 700`). Where a level hangs the pole
+past its lane's near edge, the warning comes too late or not at all before he is in the wind:
+- 4-3's second lane (a headwind): its chime hangs at x 20160, PAST the lane's far end. Heard before the lane: 0 of 4 plays.
+- 4-4's second lane (with him, zone 1 x 9240-9750): its chime hangs at x 9650, INSIDE the lane. Heard only once he is in it.
+The chimes are a warning: "the wind is coming". A warning he hears only inside the wind is no warning. 0.10.14 ships them as laid, with
+a known-items line in its PR body; this job is the fix, for the next release (REL-45, 4-5 + 4-6).
+THE LEAD'S RULING (design): a chime rings for its LANE, wherever its pole hangs. It rings while he is near the lane (the lane's box
+x0..x1 from w4.chimes[i].zone, by the same 700 px) as well as near the pole, so he hears it before he walks into the wind from either
+side. The ring itself (chimeLean's warn/ringing, the 0.6 s spacing, the sound) does not change. The levels' data does NOT change
+(rule 3): no pole moves.
+THE JOB: confirm the rule (file:line). Change the ring test in the engine only. Say what the first-time line 'w4:chime' (the tip with
+place c.x) does now: if it can now be asked for while the pole is far ahead, say where its place should be and why, and do the least
+that keeps it honest (the line names the chimes swinging, so it should be shown where he can see them or not be asked early).
+BASE: origin/release-0.10.14 at 6ce526f55 (the 0.10.14 union M1b; its later freeze adds only a camera change in engine.ts, which this
+job does not touch). Branch t-eng-chime2. Push there only. REL-45 takes your accepted head.
+BAR: a NEW test, red on 6ce526f55 and green on your head: for EVERY chime on EVERY built stage that has one (find them from the stage
+builds, not a list typed by hand: 4-2, 4-3 and 4-4 on this base; 4-6's are checked again when REL-45 takes it), walking toward its lane from the side he comes from, the chime rings in
+a warn phase BEFORE he crosses the lane's near edge. Plants red: (a) the old pole-only rule; (b) a ring radius of 0. Your chime tests
+and w4Play/w4Kit tests whole; tsc; touched.ts 6ce526f55 log (FIRST LINE '# touched <head> base 6ce526f55'); lockall --layouts 16
+record/check (102/102: no stage data moves). One page or RealPlay trace per stage with chimes (4-2, 4-3, 4-4): x where the chime first rings, x of the
+lane's near edge, x where he enters it. Frame cost: the ring test runs every frame for every chime; say it costs nothing measurable.
+Logs under reference/qa-reports/ENG-CHIME2/, REPORT.md last.
+CLOCK: budget 45 min, hard stop 1 h 15 from your start. Times from date. At the stop: push what you have, say what is left, stop.
