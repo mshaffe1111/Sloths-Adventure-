@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -83,7 +83,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
 - ENG-48F session_01FhBbYMXXpCtgF8fPmT3gcm (engine, high): CREATED 6:25 PM. Brief eng-48f.txt (8b16fcaf6): caught in the open when a horn
   blows sends him back behind the last veil (no life lost); every horn stretch. Base 8fa56b976 (t-eng-48e), branch t-eng-48f; 4-8 checks on
-  a scratch merge with t-direct-48. Budget 1 h 15, hard stop 1 h 45 from its start. Reaches 4-4 in a later release.
+  a scratch merge with t-direct-48. Budget 1 h 15, hard stop 1 h 45 from its start.
+  STARTED 6:25 (its date); hard stop 8:10. CORRECTED 6:31 PM (its CHECK, git grep): 4-4 has NO horn lookout (4-4's horn is the winch horn);
+  the only lookouts are 4-8 floor V and toy 4-64. Plan approved: send-back for every lookout by rule, stills on 4-64 + 4-8 floor V,
+  castBots 4-8 s1-12 hide ON/OFF, no castBots 4-4 (4-4's horn tests whole if shared code moves). Its '6:44' stamp was typed: told.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
