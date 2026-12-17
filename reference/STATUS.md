@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -69,7 +69,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   page bot 18/18). GO the art job from 671f4819d: cut/48 (fe0c2938e) into src/assets + inventory, stand-ins replaced, stills of each moment
   both shapes, paintcheck, drawcheck, touched --base 671f4819d, lock. Budget 1 h, hard stop 1 h 30.
   Art wired 5e21374fb; the lead LOOKED at all 26 stills (4-60/61/62/64, both shapes) and close crops: the painted bristle, screech,
-  dazed, horn-blow and fumble poses read at Pokey's scale, same hand as Pokey; gate and horn painted (CHECKED). Waits on its checks + report.
+  dazed, horn-blow and fumble poses read at Pokey's scale, same hand as Pokey; gate and horn painted (CHECKED). ART DONE REPORTED 12:40 PM on 5e21374fb (touched 23 files 174/0, lock 102/102,
+  paintcheck PASS, drawcheck 48/48; its own accept.ts PASS). THE GATE read as two stakes with sky through (the lead LOOKED, agreed): the lead
+  composed a shut panel from the same painted stakes (f0808be86, no paint run); ENG-48A drops it in, brings the posts in to hug it (draw only),
+  re-takes 4-62, touched + lock; 30 min. Then the lead's accept --base 671f4819d.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces ACCEPTED 4609d2d7a (the lead's accept.ts PASS: touched 262 files
   2164/0, lock 102/102 vs 6f4d441e9, only reference/ after the head; the lead LOOKED at the 4-94 retakes earlier; CHECKED). Rough, named:
   the wake reads as a second white fall in a still; her second line faint on white falls. Lane IDLE (woken only for a piece fault).
@@ -133,3 +136,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:32 PM: ENG-48A's art stills LOOKED (26, both shapes): painted monkeys read; waits on its checks. ENG-CHIME pushed 596171612 (the kit tip waits only for a row laid at or before its chime).
 - 12:35 PM: DIRECT-45 round REPORTED (358/360, lock 101/102 only 4-5, trace BAR PASS). Sent: caught lines missing on Easy -> re-run tapped on a merge with ENG-QUEUE, STOP if still lost; two tool reds -> ENG-45A job (6).
 - 12:38 PM: ENG-45A ACCEPTED e989a850b (the lead's accept.ts PASS, CHECKED) and archived; job (6) to a fresh lane ENG-45B (brief 52e7b401f).
+- 12:40 PM: ENG-48A art done (REPORTED); the gate read as open: the lead made a shut panel from its own painted stakes (f0808be86); ENG-48A drops it in + hugs the posts.
