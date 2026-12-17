@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:42 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -32,7 +32,7 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 1. 4-2's APK link: now (above).
 2. 4-3 + 4-4 together (0.10.14) [AT RISK 1:33 PM: 4-3's Easy sideways page freeze, ENG-HANG finding it]: both levels are built and wait only on engine acceptances (4-3: ENG-QUEUE + ENG-MIST; 4-4: the
    ENG-CHIME union). Aim: a candidate on his test link tonight. NOT promised: no date until the lead runs the registration checks himself.
-3. 4-5: ENG-45A's checks -> the lead's accept -> DIRECT-45 builds it (brief ebd44010b).
+3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6 on its full round (119 s now).
 4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
    upper bound; balance ~$54.76 (ESTIMATED). 20 files in reference/art/hf789/cut (fe0c2938e), every one LOOKED at over a checkerboard: 4-7
    (Pokey's 4 slide frames + surprised, the moss crust/top/dip/lip), 4-8 (gate, horn, collar, 5 capuchin poses), 4-9 (her doors, her
@@ -79,6 +79,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   1:24 PM: FINAL ROUND sent: merge t-eng-45b (f247561b7), tsc, climbTime/stageTimeNets/w4Runtime/directLevel45 green, lines trace Normal AND
   Easy (both caught lines once each, Pokey's first; one knot card; way.4-5 once), castBots 1-40, lock vs e989a850b, drawcheck. Budget 1 h,
   hard stop 1 h 30. Then 4-5 waits for REL-45 (with 4-6).
+  1:43 PM: 4-5 DONE AS A LEVEL, final head 244bafe7b (fdcffbb45 + e989a850b + f247561b7; tip 18b6c09d6). REPORTED: tsc 0; climbTime +
+  stageTimeNets + w4Runtime + directLevel45 34/0; castBots 1-40 358/360 (the carried corner); drawcheck PASS. The lead READ the four run4 traces:
+  BAR PASS each, the caught pair both once, Pokey first (kid E side 105.1/109.6 s, adult N up 112.0/117.1 ...), lock 101/102 only 4-5 (CHECKED).
+  Its suite on 88378b73f ended without a summary (cause unknown): the full set runs in REL-45. Lane IDLE until REL-45 (4-5 + 4-6).
 - ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces + ART READY. ACCEPTED 24cd71195 12:52 PM (the lead's accept.ts
   PASS: touched 23 files 174/0, lock 102/102 vs 671f4819d, only reference/ after the head; the lead LOOKED at every art still and the gate
   retakes; CHECKED). Painted capuchin poses, collar, horn; the gate a shut panel of its own painted stakes, posts hugging it (draw only).
@@ -250,3 +254,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:33 PM: DIRECT-43 STOP: the 4-3 page freezes on Easy sideways at r7b (new since the queue + mist merges). ENG-HANG STARTED (brief cfb1773c1). ENG-46A pushed 1185e555a; hard stop 3:45 PM for checks only. 8 lanes working for now (ENG-44D ends soon).
 - 1:40 PM: ENG-HANG found the 4-3 freeze: the mist puff field's wrap loop never advances at a float edge (a real phone freeze; ENG-MIST 6608c7bd2). Fixing. ENG-46A: 4-2 after 360/360 byte for byte. DIRECT-46 merged head eedc2c96a, full round running.
 - 1:42 PM: ENG-44D ACCEPTED BY RULING c77e1fa4c (log read); named to DIRECT-44 (merge, directLevel44, the suite). Lane idle. Working lanes: DIRECT-43, DIRECT-44, DIRECT-45, DIRECT-46, ENG-46A (checks only), ENG-HANG, REL-44.
+- 1:43 PM: 4-5 DONE as a level (244bafe7b; traces read by the lead). DIRECT-45 idle until REL-45.
