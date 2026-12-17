@@ -130,9 +130,8 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   // (4-1 the direct level, direct/level41.ts: no animal, no bush; its gorge, lips, caps, mist, rocks, claw and panels draw from their own
   //  pictures, asked for by their pieces (gorgeArt.ts, w4Grit.ts, clawPiece.ts, StagePanel). The old 4-1's snake and bushes are gone)
   '4-5': ['foe:eagle', 'props2'],
-  // (4-6 the direct level, direct/level46.ts: no animal; her dives draw from their own pictures (stageManifest 'dive-art'). The old
-  //  4-6's snakes and eaglets are gone)
-  '4-6': ['props2'],
+  // (4-6 the direct level, direct/level46.ts: no animal, no prop sheet; her dives, wakes and tall falls draw from their own pictures
+  //  (stageManifest 'dive-art'), its falls and gusts from World 4's kit. The old 4-6's snakes, eaglets and props are gone)
   '5-1': ['foe:spider'],
   '5-2': ['foe:spider'],
   '5-3': ['foe:spider'],
