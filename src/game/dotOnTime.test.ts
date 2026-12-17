@@ -124,13 +124,22 @@ test('1. a FIRST-TIME lesson the level\'s line comes in over comes back once, ri
   assert.deepEqual(ks, [tip.key, own.key, tip.key], `the fern tip (a new mechanic) once more, right after (cards: ${ks.join(', ')})`);
 });
 
-test('1. the reverse: a general line, even a hazard\'s lesson, never cuts the level\'s card short before its reading time; read, it gives way (not its 3x)', () => {
+// (ENG-QUEUE ruling 1, the lead 12-15 8:15 PM: a first-time HAZARD lesson shows before the hazard: it comes in over the level's card once
+//  that card has had its minimum time, and the card comes back to be read in full. Was: "never cuts the level's card short before its
+//  reading time": the lesson came at the card's reading time, and 4-3's crumble tip showed on the shelf)
+test('1. the reverse, for a general line: it never cuts the level\'s card short; a first-time HAZARD lesson comes in at the card\'s minimum time, and the card comes back to be read in full', () => {
   const q = phoneQueue();
   const own = LAID(), lesson = lessonDotLine('gap', 'screen')!;
   const rows = run(q, T0, T0 + 40000, [[T0, own], [T0 + 500, lesson]]);
   const at = firstStart(rows, lesson.key);
-  assert.ok(at >= T0 + readMs(own.text) && at <= T0 + readMs(own.text) + 1000, `the lesson came at ${at - T0} ms (the level's line reads in ${readMs(own.text)})`);
-  assert.deepEqual(startsOf(rows, own.key), [T0], 'and the level\'s line was on screen once, read in full');
+  assert.ok(at >= T0 + GUIDE.minShowMs && at <= T0 + GUIDE.minShowMs + 1000, `the hazard lesson came at ${at - T0} ms (the level's card's minimum ${GUIDE.minShowMs})`);
+  assert.equal(startsOf(rows, own.key).length, 2, 'and the level\'s card came back to be read in full');
+  // (a general line that is no hazard's lesson still never cuts it short: the flag's lesson)
+  const q2 = phoneQueue();
+  const flag = lessonDotLine('checkpoint', 'screen')!;
+  const rows2 = run(q2, T0, T0 + 40000, [[T0, LAID()], [T0 + 500, flag]]);
+  const at2 = firstStart(rows2, flag.key);
+  assert.ok(at2 >= T0 + readMs(LAID().text), `the flag's lesson came at ${at2 - T0} ms, after the level's card's reading time`);
 });
 
 test('1. the urgent rules stay: a warning and a must line still come in at once over the line the level lays', () => {
@@ -144,14 +153,17 @@ test('1. the urgent rules stay: a warning and a must line still come in at once 
   }
 });
 
-test('1. the spacing stays for everything else: two general lines still keep the calm gap between them (Help 10 s, Tips 30 s)', () => {
+// (ENG-QUEUE ruling 3, the lead 12-15 8:15 PM: on the phone a card read in full gives way to the line waiting, only the breath between
+//  them. Was: "two general lines still keep the calm gap between them (Help 10 s, Tips 30 s)": the first card stayed its untapped 3x
+//  while the second waited out the gap)
+test('1. on the phone the second of two general lines comes once the first has been read in full (a breath after), not after the calm gap', () => {
   for (const gap of [10000, 30000]) {
     const q = phoneQueue(gap);
     const a: GuideLine = { key: 'a', text: 'A plain line of the game.', kind: 'info', who: 'Dot', source: 'engine', waitMs: 90000 };
     const b: GuideLine = { key: 'b', text: 'Another plain line of the game.', kind: 'info', who: 'Dot', source: 'engine', waitMs: 90000 };
     const rows = run(q, T0, T0 + 60000, [[T0, a], [T0 + 200, b]]);
     const sa = firstStart(rows, 'a'), sb = firstStart(rows, 'b');
-    assert.ok(sb - sa >= gap, `gap ${gap}: the second came ${sb - sa} ms after the first`);
+    assert.ok(sb - sa >= readMs(a.text) && sb - sa <= readMs(a.text) + GUIDE.breathMs + 500, `gap ${gap}: the second came ${sb - sa} ms after the first (its reading time ${readMs(a.text)})`);
   }
 });
 

@@ -117,6 +117,12 @@ export interface StageHint {
    */
   teach?: true;
   /**
+   * the THING this line teaches (a dotTips.ts FIRST_OF thing: 'chimes'): the level's data names it, so the line is that thing's teach.
+   * Tips says a thing once per save, by whichever line comes first (this one, a kit's tip about it, a zone's fallback); Help once a
+   * stage. A line that names no thing is as before (ENG-CHIME: 4-2's gust row and the kit's chime tip were both said)
+   */
+  thing?: string;
+  /**
    * a stage's own STORY beat (2-7's hand-over and race challenge, a line said once after a moment): said by this speaker as a story
    * line, on the story switch on every help setting (engine.ts GuideOpts `who`; dotLines.ts engineGuideLine). Without it a plain line
    * is chatter to Tips, Normal's default, and is dropped there (dotGuideHelp.ts helpAllows; ENG-JETTY's scan). The data says so
