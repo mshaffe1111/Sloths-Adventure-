@@ -1,0 +1,27 @@
+ENG-44D: TWO TOOL FAULTS 4-4 MEETS (realReach's deck-to-line catch, stageQuality's flower-row sample). Engine line, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write is pasted from `TZ=America/New_York date '+%-I:%M %p'`;
+never type a time or a hash by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+
+READ FIRST, nothing else unless the work needs it: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/engine.md, this brief. DIRECT-44's report only for these items: reference/qa-reports/DIRECT-44/REPORT.md top section on
+t-direct-44 (head 480ce061e; logs unit-final.txt, unit-reds-on-base.txt).
+
+BASE: e6741fafb (the accepted chime union 4-4 is built on). BRANCH: t-eng-44d (new; checked free). Never force-push.
+Touch only the two tools below and their tests. 4-4's data is DIRECT-44's; never change it. Rule 3: no listing 4-4 around a check.
+
+(B) w4RealReach.test.ts on 4-4: "stranded" on all 9 small decks (y 720). hungRow.test.ts (ENG-44B) proves in the real engine that a jump
+    from such a deck catches its line again, and castBots ran 360/360 with 0 rescues, so the game allows the move and realReach.ts's search
+    does not find it. Fix the search so it takes that move (a jump from a deck that catches a hung line), the way the engine does it, no wider.
+(D) stageQuality's flower-row sample guard: "142 neighbouring flowers in rows", needs over 150. The old generated 4-4 brought rows of
+    flowers; the direct 4-4 brings none. Precedent (INT-11): WIDEN THE SAMPLE, never lower the guard. Widen it with stages/settings that
+    truly have flower rows; say which join and why the sample stays true.
+
+THE BAR, each: the test RED on a scratch merge of t-direct-44 (480ce061e or later) and GREEN after; a plant that turns it red again;
+no stage id, world number or seed in engine code. Then once, on your final code head: `npx tsc --noEmit -p .`; touched in the accept form
+(tools/team/touched.ts --base e6741fafb, its WHOLE output to a log); the lock (102/102 unchanged, first line names the head). Push the logs
+under reference/qa-reports/ENG-44D/. The lead runs tools/team/accept.ts t-eng-44d <code hash> --kind engine --lane ENG-44D --base e6741fafb.
+
+CHECKPOINTS (message the lead, short): (1) both causes with file:line and the two reds on the scratch merge, within 25 min; (2) DONE:
+final code head, the logs' first lines, the plants, the time used. BUDGET 1 h from start, HARD STOP 1 h 45.
+NOT YOURS: the leaf pins (skills/glideStages/leafRow...: main already has them; the release union brings them), the chime card (ENG-CHIME),
+Dot's words, any level's data, the art. A fault outside these two: STOP, tell the lead.
