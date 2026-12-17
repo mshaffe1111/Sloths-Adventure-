@@ -1,0 +1,8 @@
+# 4-5-adult-normal-sideways-loff on 244bafe7b (vite dev, the lead's pagebot.mjs, lessons off, fresh save)
+{"stage":"4-5","bot":"adult","setting":"normal","orient":"sideways","wall":180,"end":"shrine","g":167.2,"x":17233,"exitX":17270,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Normal NEW MEDALS Not a scratch! TIME 2:47 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: A Shadow Overhead A great "}
+EXIT 0
+ok          760 -> x816    lag    56 @   4.5s  teach  A net! Climb it any way: up, down or acr
+ok         5900 -> x6183   lag   283 @  48.1s  teach  I'll sit on the next hold. Follow me up!
+ok         7400 -> x7707   lag   307 @  59.3s  teach  Too tight for me! Hang still by the tear
+ok         9960 -> x10225  lag   265 @  79.1s  teach  Rocks! Wait till they stop, then hang st
+BAR PASS

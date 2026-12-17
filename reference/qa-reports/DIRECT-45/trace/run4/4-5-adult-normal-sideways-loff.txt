@@ -1,0 +1,16 @@
+{"stage":"4-5","bot":"adult","setting":"normal","orient":"sideways","wall":180,"end":"shrine","g":167.2,"x":17233,"exitX":17270,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Normal NEW MEDALS Not a scratch! TIME 2:47 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: A Shadow Overhead A great "}
+  SAID 4.5s x816: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 16s x2649: DotHang still under the knot. I'll untie it.Skip tips
+  SAID 19s x2676: Dot+1Hang still under the knot. I'll untie it.Skip tips
+  SAID 46.1s x5660: DotThe mist got in the notes. Meeca's last one is mostly weather.
+  SAID 47.6s x6044: Dot+1The mist got in the notes. Meeca's last one is mostly weather.
+  SAID 48.1s x6183: DotI'll sit on the next hold. Follow me up!
+  SAID 59.3s x7707: DotToo tight for me! Hang still by the tear and hold it.
+  SAID 79.1s x10225: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID 93.4s x10768: Dot+1Rocks! Wait till they stop, then hang still. I'll go.
+  SAID 96.4s x11381: Dot+2Rocks! Wait till they stop, then hang still. I'll go.
+  SAID 99.9s x11755: Dot+1Chimes! Wind's coming.
+  SAID 105.6s x11776: DotChimes! Wind's coming.
+  SAID 118.9s x12969: Pokey+1Hold still.
+  SAID 123.5s x13204: DotI AM holding still. This is me holding still.
+EXIT 0

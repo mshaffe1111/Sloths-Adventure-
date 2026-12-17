@@ -1,13 +1,20 @@
 # DIRECT-45: 4-5 "Together", the whole level as data
 
-**WHERE IT STANDS (12:54 PM ET), FINAL HEAD fdcffbb45 + logs** (merged ENG-45A's accepted e989a850b at 7b61b0efe): 4-5 plays to the shrine on
-every tier both settings (castBots 358/360 with ENG-45A's netBot; my local bot fix dropped, every count made with it VOID), 4/4 real-page
-plays BAR PASS with ONE knot card, the lock ONLY 4-5, drawcheck PASS, final stills both shapes (stills-final/). OPEN, with the lead / the
-engine line: (1) the caught pair: on each page play one of Pokey's / Dot's lines is lost in the queue (dotGuide.ts:544, 9 s wait; dotLines.ts:205,
-dotGuide.ts:152); the scratch merge with t-eng-queue 2e3d0d565 is NOT clean (37 files), so that play waits on ENG-QUEUE on this line or a
-REL union (the lead's item 4: STOPPED there); (2) ENG-45B's job (6): climbTime ('the time model reads 145.3 s, as played 121.3 s') and
-w4Runtime 'Dot explains each piece' (its walker never hangs on a net): merge its head when named; (3) the suite on 88378b73f still running.
-**NEXT STEP:** merge ENG-45B's head and ENG-QUEUE's when named; re-run the Easy play (caught lines), climbTime, w4Runtime, directLevel45.
+**FINAL (1:51 PM ET): MERGED HEAD 244bafe7b** = data head fdcffbb45 + ENG-45A's accepted e989a850b + ENG-45B's accepted f247561b7 (a clean
+merge). Every item of the lead's final round green on it:
+| Item | Counts line | Log |
+|---|---|---|
+| tsc | 0 errors | |
+| climbTime, stageTimeNets, w4Runtime, directLevel45 | `# tests 35` `# pass 34` `# fail 0` (the 1 a `# TODO` not mine) | logs/named-final.txt |
+| castBots 4-5 1-40 both settings | kid N 40/40 med 160.5, kid E 40/40 149.7, adult N 40/40 160.5, adult E 40/40 149.8, child N 39/40 174.1, child E 40/40 156.2, middle N 39/40 166.9, middle E 40/40 150.4, expert N 40/40 160.7: 358/360, 0 hits, 0 lives, under the floor 0, least run 149.2 s, quick median 160.7 s. The 2: child N 28 / middle N 30, the top-corner vault, CARRIED (the lead) | logs/castbots-FINAL3.txt + rows |
+| the lines trace on the real page (lessons off, fresh save, cards that wait tapped) | adult N upright 160.8 s, adult N sideways 167.2 s, kid E sideways 150.3 s, adult E upright 150.5 s: all to the shrine, 0 rescues, 0 hits, BAR PASS. ONE knot card ('Hang still under the knot. I'll untie it.', ~15 s, x ~2660). way.4-5 ONCE (~45 s N / ~40 s E, before the scout teach). The caught pair BOTH, once each, Pokey's first: N up 112.0 s 'Hold still.' then 117.1 s 'I AM holding still...'; N side 118.9 / 123.5; kid E side 105.1 / 109.6; adult E up 105.3 / 109.9 | trace/run4/ |
+| the lock vs the base record (0b5a3d8a2's, = e989a850b's: ENG-45A 102/102 vs it, ENG-45B 102/102 vs e989a850b) | `lock: 101/102 stages unchanged`, the one moved: 4-5 | logs/lock-check-final.txt |
+| drawcheck 4-5 alone, upright + sideways | `PASS (55 s` | logs/drawcheck-45-merged-final.txt |
+| the suite (on 88378b73f) | 3030 results, then ended with no summary (cause not known); reds 778 climbTime (fixed by ENG-45B: climbTime green above) and a `# TODO` not mine | logs/suite-final.txt |
+| stills both shapes | stills-final/ on fdcffbb45 (the lead looked at all 66) | |
+
+Carried, not mine (the lead): the top-corner vault after a leap back (2/360, both reach the shrine with one rescue); Dot faint behind the mesh
+at the tangle; sideways at the last net's knots Pokey sits at the corner (the knot view's tilt). Time: GO 10:57 AM ET, this line 1:51 PM ET.
 
 DATA HEAD fdcffbb45. Base 0b5a3d8a2444146ead6acca6468d2810ae55b91d, branch t-direct-45. Plan: PLAN.md (the lead's GO 10:57 AM ET Thu 12-17).
 Brief read from 10:51 AM ET.
