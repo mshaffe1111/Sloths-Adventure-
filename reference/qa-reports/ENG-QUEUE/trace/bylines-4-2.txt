@@ -1,10 +1,10 @@
-same     613 -> 731    ( +118 px)  The leaf is bigger than he is. He steps off anyway.
+same     613 -> 750    ( +137 px)  The leaf is bigger than he is. He steps off anyway.
 LOST    1370                       Flick up, keep your thumb on the glass.
-LATER   2647 -> 5624   (+2977 px)  Chimes! Wind's coming.
-LATER   5537 -> 7279   (+1742 px)  Flick up to hop up or over.
-LOST    9686                       Chimes swinging at you? That's a headwind.
-EARLY  11382 -> 1065   (-10317 px)  Flick up into the trunk to grab it.
-EARLY  19458 -> 16110  (-3348 px)  A flag! Fall, and you start again here.
-same   27527 -> 27602  (  +75 px)  Slide down beside the fern to search it.
-NEW          -> 12409                Something shiny out there... too far, for now.
-LOST 2
+LATER   2647 -> 5635   (+2988 px)  Chimes! Wind's coming.
+LATER   5537 -> 7293   (+1756 px)  Flick up to hop up or over.
+EARLY   9686 -> 8981   ( -705 px)  Chimes swinging at you? That's a headwind.
+EARLY  11382 -> 1203   (-10179 px)  Flick up into the trunk to grab it.
+LATER  19458 -> 22878  (+3420 px)  A flag! Fall, and you start again here.
+same   27527 -> 27570  (  +43 px)  Slide down beside the fern to search it.
+NEW          -> 12310                Something shiny out there... too far, for now.
+LOST 1

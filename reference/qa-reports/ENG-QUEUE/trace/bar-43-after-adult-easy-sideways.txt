@@ -1,6 +1,6 @@
-ok          620 -> x687    lag    67 @   2.6s  teach  A curled fern! Ferns open for a sloth wh
-ok         7400 -> x7509   lag   109 @  48.1s  teach  Thick mist! Maybe it settles for sloths 
-ok        10860 -> x10997  lag   137 @  65.6s  Dot    Pokey, the soldiers keep asking me how t
-ok        20570 -> x20620  lag    50 @ 122.5s  Dot    A Heartbloom! And it's sitting right on 
-ok        15620 -> x15665  lag    45 @  99.2s  Dot    Don't look at my tail. It's molting seas
+ok          620 -> x678    lag    58 @   2.7s  teach  A curled fern! Ferns open for a sloth wh
+ok         7400 -> x7426   lag    26 @  48.0s  teach  Thick mist! Maybe it settles for sloths 
+ok        10860 -> x10951  lag    91 @  65.6s  Dot    Pokey, the soldiers keep asking me how t
+ok        20570 -> x20614  lag    44 @ 122.6s  Dot    A Heartbloom! And it's sitting right on 
+ok        15620 -> x15620  lag     0 @  99.1s  Dot    Don't look at my tail. It's molting seas
 BAR PASS

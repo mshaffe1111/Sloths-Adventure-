@@ -1,7 +1,7 @@
 # ENG-QUEUE: a line or a tip never lands in another beat
 
 Base 3fc614ebfc36a91c71ae7a3066d5e3d55222c4ec (ENG-MUST 5e2e23ba5 + ENG-CHIME 2d383f4c4, merged clean: no conflict-touched files).
-Branch t-eng-queue. **Code head ca97bb9a225dc213f6a0af4052b64ce0fe02b541** (fbd60250c and fc2960f7a superseded on 12-17: see "Found after GO"). GO at 8:55 PM ET (the union's hand-off); the times here come
+Branch t-eng-queue. **Code head 2e3d0d565d6c32e20cbef94d1a4c028b59e4232e** (fbd60250c, fc2960f7a and ca97bb9a2 superseded on 12-17: see "Found after GO"). GO at 8:55 PM ET (the union's hand-off); the times here come
 from `date`.
 
 ## The causes (CHECKED in the code; the trace is DIRECT-43's trace-final, one tap in the whole stage)
@@ -41,7 +41,10 @@ from `date`.
     tick's own ends (read, its move done, capped). Those lines count as asked (tapSeq), as after a tap: only the breath applies.
   - TickEnv.px is new. `DotGuide.tsx` and `tools/inspect/firsttimer.ts` (the bots' model of Dot) pass his x.
 
-## Deviation, put to the lead
+## Deviation: ACCEPTED by the lead's ruling (12-15, on checkpoint (b))
+A first-time hazard lesson does not cut the level's own TEACH card (stageTeach): it waits that card's reading time. dotTeach.test's P13 stays as it is. Over a laid story card or an aside it still cuts in after GUIDE.minShowMs. The lead also accepted the other three refinements (no cut by the level's line before the lesson's own minimum, a card coming back is never cut, the window clock stands still under the goal card or a camera hush) and the four rewritten tests named below.
+
+### What I wrote to the lead at the time
 The hazard cut-in does not apply over the level's own TEACH card (stageTeach). With it, dotTeach.test's P13 went red: the stock foe lesson
 cut a stage teach line at 2 s, which is 1-3's old trap-tip defect. 4-3's note is a laid story card, so 4-3 is fixed either way.
 
@@ -71,7 +74,7 @@ w5Order 5-2 and 5-3, "every first-time line comes before its thing", went red: `
 - Fix: every card that ends having had its reading time makes the waiting lines asked.
 - 309/309 on Dot's queue files, w5Order and queueBeats.
 
-### 3. Open, for the lead's ruling (4-2's headwind teach)
+### 3. 4-2's headwind teach: the lead's ruling (c), 12-17, done in 2e3d0d565
 - Ruling 1 lets the gap lesson show as soon as it is sent (x 7,279 vs x 9,503 on base), so it uses one of Tips' two starts per 30 s.
 - The headwind teach (FIRST_OF headwind) arrives about 7 s later, meets the busy limit, waits out its 9 s and drops.
 - Exempting first-time things from the busy limit breaks dotTips.test "no more than two lines start in any 30 s", so it was reverted.
@@ -79,6 +82,20 @@ w5Order 5-2 and 5-3, "every first-time line comes before its thing", went red: `
   - (a) leave it;
   - (b) first-time things skip the busy limit;
   - (c) a hazard lesson that comes in by ruling 1 does not count toward the busy limit (my recommendation).
+- RULED (c). `dotGuide.ts` hazardCuts / push: a hazard lesson that comes in by ruling 1 is not recorded toward the busy limit. The dotTips
+  30 s test is unchanged.
+- queueBeats.test (c): the gap lesson cut in over a card, then the headwind teach (hint.4-2.head) with nothing up. RED on ca97bb9a2, GREEN.
+- Dot's queue files: 336/336.
+- Page, 4-2 on 2e3d0d565: "Flick up to hop up or over." at x 7,293, and "Chimes swinging at you? That's a headwind." at x 8,981.
+
+### 4. 4-2's leaf teach (asked by the lead, 12-17): not live 4-2's
+- The 4-2 in these page plays is this base's old generated 4-2. Its leaf line ("Your leaf! Flick up, then keep your thumb on the glass as you
+  fall") is a plain stage hint, a move row with no `teach`.
+- On Tips the busy limit (`dotGuide.ts` mayStart, the busy check) holds it: its two starts are spent by the wayside opener (2.5 s) and the
+  climb lesson (4.6 s). It waits past its 12 s and drops, on base as on head.
+- Live 4-2 (main, the hand-made level42.ts:331) lays the leaf line as `teach: true`. A stage teach line is `soon` and skips both the gap
+  and the busy limit, so this mechanism does not hold it there.
+- Not changed: it is the old plan, and the busy limit is the pacing rule the dotTips test pins.
 - The leaf teach's loss on head is also seen on a second base play (trace/4-2-before-...-run2): page timing, not this change.
 
 ## Proof
@@ -89,20 +106,23 @@ w5Order 5-2 and 5-3, "every first-time line comes before its thing", went red: `
 | queueBeats on head | `# pass 4 # fail 0` EXIT 0 | logs/queueBeats-head.txt (on 8afab60ee; the file is unchanged since) |
 | plants, each red on its own test | centre-measure -> 1; hazard cut-in off -> 1; window 60 s -> 2; asked-on-read off -> 3 | logs/plant-*.txt and .diff |
 | touched on fbd60250c (superseded) | `# tests 1003 # pass 1000 # fail 2`: w5Order 5-2/5-3, "Found after GO" 1 | logs/touched-fbd60250c-superseded.txt |
-| touched (accept form, base 3fc614ebf) | `# tests 1003 # pass 1002 # fail 0 # todo 1` EXIT 0 (tierBots in it: 1-1's calibration did not move) | logs/touched-ca97bb9a2.txt |
-| lock vs 3fc614ebf | `lock: wrote 3264 builds of 102 stages` (base); `lock: 102/102 stages unchanged` (head) | logs/lock-base-3fc614ebf.txt, logs/lock-head-ca97bb9a2.txt |
+| touched on ca97bb9a2 (superseded) | `# tests 1003 # pass 1002 # fail 0 # todo 1` EXIT 0 | logs/touched-ca97bb9a2-superseded.txt |
+| touched (accept form, base 3fc614ebf) on 2e3d0d565 | `# tests 1004 # pass 1003 # fail 0 # todo 1` EXIT 0 (tierBots in it: 1-1's calibration did not move) | logs/touched-2e3d0d565.txt |
+| lock vs 3fc614ebf | `lock: wrote 3264 builds of 102 stages` (base); `lock: 102/102 stages unchanged` (2e3d0d565) | logs/lock-base-3fc614ebf.txt, logs/lock-head-2e3d0d565.txt |
 
 Page traces: the scratch merge t-direct-43 b7ed322ba + the head + the molting line put back, as `dotOn('patience:r7b:done', ...)`. Adult
 bot, no taps (tools/pagebot.mjs, REL-42's with PB_NOTAP), the bar by DIRECT-39's trace.py and DIRECT-43's spots43.json, by-line by
 tools/bylines.py.
 
-**4-3 Normal upright:** BAR PASS, shrine, 0 rescues.
-- Crumble tip at x 14,518 (the shelf starts at 14,760).
-- Molting line at x 15,562 (its moment is 15,620).
+**4-3 Normal upright (on 2e3d0d565):** BAR PASS, shrine, 0 rescues.
+- Crumble tip at x 14,536 (the shelf starts at 14,760).
+- Molting line at x 15,617 (its moment is 15,620).
 
-**4-3 Easy sideways:** BAR PASS.
-- Crumble tip at x 14,527.
-- Molting line at x 15,665.
+**4-3 Easy sideways (on 2e3d0d565):** BAR PASS.
+- Crumble tip at x 14,564.
+- Molting line at x 15,620.
+
+The rounds on fbd60250c, fc2960f7a and ca97bb9a2 are in trace/round2-4, as text.
 
 Base, for comparison (3fc614ebf + the molting line):
 - Normal: tip at 14,838, past the shelf's start; molting MISSING.
