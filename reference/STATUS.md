@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -127,6 +127,12 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   23 -> 109/360, equal or better every row.
   1:54 PM: corrected LAST code head 879bc6b6f (levelCheck as at 7b39b672b; playedRoute rides only her wakes; diveRow 25/25; 4-6 86.1 s on
   the old layout; P18b red). 1185e555a's runs void. Touched now 37 files --base 7b39b672b; 85-file run 51/85. Named to DIRECT-46 + ENG-46B.
+  2:04 PM: the LEAD's touched run on t-eng-46r ae671ac5d --base 2677ceb61 DONE (105 files, 966 tests: 960 pass, 4 fail, 2 todo; EXIT 1;
+  logs pushed b13def3cb, reference/qa-reports/ENG-46A/lead-retire/). All 4 reds are NOT the retirement's (CHECKED): climbTime 4-6 NaN and
+  w4RealReach 4-6 (answered by F/F2 + the longer level); stageSheets '4-6 STAGE_DRAWS lists props2' and w4Puzzles '4-6 ... the pinwheel'
+  (the OLD builder's rooms) both red on 2677ceb61 too (the lead ran both files there). props2 -> DIRECT-46 (its stageSheets row); the old
+  pinwheel test -> ENG-46C with the old 4-6 builder's retirement. The lock (record on 2677ceb61, check on ae671ac5d) RUNNING in the lead's
+  container; then the retirement is accepted by ruling.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
