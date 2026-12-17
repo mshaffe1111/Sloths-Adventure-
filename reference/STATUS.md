@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -142,6 +142,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   RULED 5:08 PM: (a) ENGINE: ENG-48F (brief eng-48f.txt 54ce4eecc), caught in the open when the horn blows sends him back behind the
   last veil (no life lost), every horn stretch (4-4 later, re-measured then); no (b). Meanwhile <=6 veils + patience piece(s), castBots,
   every bar item not tied to the horn's penalty; after ENG-48F: castBots s1-40 + the hide-OFF plant again (must be slower or fail).
+  REPORTED 5:08: fcffab75c: buds (patience.ts, on its base) up the taught guard's outcrop on II (its gust lane joined) and a new outcrop
+  on III; V six veils (three 330 taught, three 480 turned). s1-2: none under 2:00, kid 167 N, child 326-353 (5+ min is fine, STAGE-RULES
+  :84); hide-OFF kid 136 s (was 96): the buds hold everyone. ENG-48F stays queued (the horn's meaning, not the time). s1-40 + the bar run.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -174,6 +177,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   drawcheck 4-3, lock --intended 4-3; then clipcheck, the test page, page plays. Holds the freeze for ENG-R6.
   5:09 PM: told ENG-R6 is accepted: add M-R6 (7fd5ea20a) on 6ce526f55, tsc, rollGuard whole, touched of what moved, then ONE freeze when
   everything named is green; report the freeze head + CI candidate run id.
+  REPORTED 5:09 on 6ce526f55: the named reds GREEN (stageQuality + w4RealReach 34/34: R5's 4-3 123 s gone, the 4-2 lane check ok, R3
+  4-1..4-8 ok); castBots 4-3 s1-40 360/360, 0 under 2:00, 16 bot rescues identical per tier to DIRECT-43's; drawcheck 4-3 PASS; lock
+  101/102 (4-3 intended only). Logs 52049ede9. Then clipcheck, 8 page plays, the test page.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
