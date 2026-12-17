@@ -115,13 +115,13 @@ const FILL = { frond: { normal: 4, easy: 2.5 }, bud: { normal: 3.5, easy: 2 }, g
  */
 export const PETALS: ReadonlyArray<readonly [number, number, number]> = [
   [400, 2, G], [2200, 2, G],
-  [2600, 3, G], [5950, 2, S],
+  [2600, 2, G], [3420, 1, G - 80], [4640, 1, S], [5950, 2, S],
   [6200, 2, S],
-  [7600, 3, U],
-  [10620, 1, U], [11380, 2, U],
+  [7600, 2, U], [8350, 1, U],
+  [10330, 1, U], [11380, 2, U],
   [12580, 3, HIGH], [13010, 1, U],
   [14160, 2, U], [15240, 2, M],
-  [16060, 3, U], [18900, 3, U], [19700, 2, U],
+  [16060, 2, U], [17720, 1, U], [18900, 2, U], [19700, 2, U],
 ];
 
 const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });

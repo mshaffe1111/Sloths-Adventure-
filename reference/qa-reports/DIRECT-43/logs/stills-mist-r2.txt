@@ -24,3 +24,13 @@ shot reference/qa-reports/DIRECT-43/stills-mist-r2/4-3-normal-08-r4-mist-back-si
 shot reference/qa-reports/DIRECT-43/stills-mist-r2/4-3-normal-09-r4-on-L3-sideways.jpg {"x":9490,"y":770,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
 shot reference/qa-reports/DIRECT-43/stills-mist-r2/4-3-normal-10-r8-arrive-hidden-sideways.jpg {"x":16640,"y":820,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
 shot reference/qa-reports/DIRECT-43/stills-mist-r2/4-3-normal-11-r8-shown-sideways.jpg {"x":16640,"y":820,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /tmp/claude-0/s/008909401483/scratchpad/shoot43.mjs:93:27 {
+  log: []
+}
+
+Node.js v22.23.5
