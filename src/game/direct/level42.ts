@@ -351,8 +351,10 @@ function layout(s: Setting): DirectLayout {
         ],
         climbs: [hollowVine(h2), hollowVine(h3), hollowVine(h4), hollowVine(h5)],
         gusts: [lowLane(g1, h2.far), lowLane(g2, h3.far), lowLane(g3, h5.far)],
-        // (the first gust taught going east on the low road, before its chime; a teach line, so Tips (Normal's default) says it too)
-        says: [{ x: g1.chime - X.gustSay, beforeX: g1.chime, text: LINES_42.gust, teach: true, band: [h2.far - 50, h2.far + 50] }],
+        // (the first gust taught going east on the low road, before its chime; a teach line, so Tips (Normal's default) says it too; it
+        //  names the thing it teaches, the chimes (`thing`, as 4-4's chime row): the kit's chime tip, which names them too, is then not said
+        //  after it on Tips (dotTips.ts), so 4-2's chime teach is one card (the release brief, REL-44)
+        says: [{ x: g1.chime - X.gustSay, beforeX: g1.chime, text: LINES_42.gust, teach: true, thing: 'chimes', band: [h2.far - 50, h2.far + 50] }],
         petals: petals('low', h2.x0, X.rock),
         flags: flags.low.slice(3), hearts: hearts(flags.low.slice(3)),
       },
