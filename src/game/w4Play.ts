@@ -188,6 +188,8 @@ const MIST_WAVE = [16, 8] as const;
  *  billow: its radius as a share of the end's width [least, most], how far in from the ground its near side may sit (share), its
  *  strength against the wash there, and one every `step` px up the screen */
 const MIST_RAMP_IN = 0.55;
+/** the faintest a row of drifting puffs is drawn (drawBank): fainter rows cost as much and show nothing */
+const MIST_PUFF_MIN = 0.12;
 const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.55, alpha: 0.85, step: 20 } as const;
 /** a steady 0..1 from a number (the billows' sizes and reaches: the same every frame and every run) */
 const hash01 = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
@@ -873,7 +875,9 @@ export class W4Play {
     for (let y = Math.floor(top / gy) * gy; y < bottom + gy; y += gy) {
       // (as thin as the mist is anywhere across a puff, so none shows as a disc where the mist has settled or at its edges)
       const m = Math.min(at(y - 34), at(y), at(y + 34));
-      if (m <= 0.03) continue;
+      // (none where it would barely show: a row of puffs is two to three screens of blending wherever the bank fills the view, and where
+      //  the bank is thin, over open air, each showed at a tenth or less; they were most of 4-3's mist room's frame, ENG-MIST job 2)
+      if (0.4 * m * m < MIST_PUFF_MIN) continue;
       const row = Math.round(y / gy);
       const drift = (t * (14 + (Math.abs(row) % 3) * 6) + Math.abs(row) * 53) % gx;
       const pic = softPuff(row % 2 ? '248,250,252' : '203,213,225');
