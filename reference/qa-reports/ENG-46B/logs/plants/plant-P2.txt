@@ -1,0 +1,65 @@
+# plant P2 on 5ba0b91c7: diveStep's dir from the route's run planted out
+diff --git a/tools/inspect/firsttimer.ts b/tools/inspect/firsttimer.ts
+index 48da99f1b..cdace7f38 100644
+--- a/tools/inspect/firsttimer.ts
++++ b/tools/inspect/firsttimer.ts
+@@ -8172,7 +8172,7 @@ export class FirstTimerRun {
+     // (the way on rises over him, a ride's line up out of the flat: the point he heads for is in the air over him, or just behind him once
+     //  he has walked on under the line, so its x says nothing of his way along the floor; the way the route runs on from it does. Read
+     //  from that point alone, he walked back from the lip each time her wake began: 4-6 Normal and Easy, kid and adult, 0/40, ENG-46B)
+-    if (tgt && tgt.y < p.y - 40) dir = this.prog.runsFrom(tgt) || dir;
++    // PLANT P2: dir from the target alone
+     if (dir && this.herLineAt(ds, p.x + dir * DIVE_SKILL.look, p.y)) return {};
+     // (her wake: a column whose top is far over him, standing just past his floor's end, or he is down at its foot; two dives may share
+     //  one column: he goes on whichever blows long enough, and waits while none does)
+TAP version 13
+# Subtest: a ride from flat ground laid as two floors: the way goes in from the lip, and kid and adult ride her wake on both settings
+ok 1 - a ride from flat ground laid as two floors: the way goes in from the lip, and kid and adult ride her wake on both settings
+  ---
+  duration_ms: 3218.140968
+  type: 'test'
+  ...
+# Subtest: 4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground, and the twist from its lip, to the shrine
+ok 2 - 4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground, and the twist from its lip, to the shrine
+  ---
+  duration_ms: 734.820342
+  type: 'test'
+  ...
+# Subtest: waiting on the flat for her wake, with the way on a line up in the air over and behind him, he goes on to the lip as it blows
+not ok 3 - waiting on the flat for her wake, with the way on a line up in the air over and behind him, he goes on to the lip as it blows
+  ---
+  duration_ms: 161.708894
+  type: 'test'
+  location: '/tmp/claude-0/s/079982334409/scratchpad/plant/tools/inspect/firsttimer.test.ts:548:1'
+  failureType: 'testCodeFailure'
+  error: 'at x 4240 (the point he heads for 4160,840, over or behind him) her wake blows: he goes right, to the lip: null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/079982334409/scratchpad/plant/tools/inspect/firsttimer.test.ts:567:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: jumping into her blowing wake from standing at its lip, in the air he steers for its column, not straight up
+ok 4 - jumping into her blowing wake from standing at its lip, in the air he steers for its column, not straight up
+  ---
+  duration_ms: 3.793353
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5231.447967
+EXIT 1

@@ -1,0 +1,67 @@
+# plant P1 on 5ba0b91c7: route.ts plat->draft take-off back to ext(A) (levelRun planted out)
+diff --git a/tools/inspect/route.ts b/tools/inspect/route.ts
+index c56b5e9e5..7247be911 100644
+--- a/tools/inspect/route.ts
++++ b/tools/inspect/route.ts
+@@ -789,7 +789,7 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step
+     // (he goes in from the end of the floor he walks on to it: A and the still floors that join it end to end at its height. From A's own
+     //  end the way rose as a straight line 420 px short of the lip, over the second floor (4-6's second crosswind, a ground laid on from a
+     //  shelf), and the bots walked back under it each time her wake began: 0/40, ENG-46B)
+-    const tx = clamp((u.x0 + u.x1) / 2, ...levelRun(stage, A, (u.x0 + u.x1) / 2));
++    const tx = clamp((u.x0 + u.x1) / 2, ...ext(A));
+     walkTo(tx, A.y);
+     const mid = clamp(tx, u.x0, u.x1);
+     segs.push({ kind: 'draft', x0: tx, y0: A.y, x1: mid, y1: u.top + 36, dt: Math.abs(mid - tx) / RUN + Math.abs(A.y - u.top) / 260 + 0.5, from: A });
+TAP version 13
+# Subtest: a ride from flat ground laid as two floors: the way goes in from the lip, and kid and adult ride her wake on both settings
+not ok 1 - a ride from flat ground laid as two floors: the way goes in from the lip, and kid and adult ride her wake on both settings
+  ---
+  duration_ms: 96.145295
+  type: 'test'
+  location: '/tmp/claude-0/s/079982334409/scratchpad/plant/tools/inspect/firsttimer.test.ts:493:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the ride goes in from the lip (x 1500), not from the first floor's end (1080): {"kind":"draft","x0":1080,"y0":900,"x1":1540,"y1":436,"dt":4.037112010796221,"from":{"id":1,"x":20,"y":900,"width":1060,"height":400,"type":"solid","style":"moss_stone"}}
+    
+    1080 !== 1500
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1500
+  actual: 1080
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/079982334409/scratchpad/plant/tools/inspect/firsttimer.test.ts:515:14)
+    withFixtureConfig (/tmp/claude-0/s/079982334409/scratchpad/plant/src/game/realPlay.ts:132:16)
+    TestContext.<anonymous> (/tmp/claude-0/s/079982334409/scratchpad/plant/tools/inspect/firsttimer.test.ts:510:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground, and the twist from its lip, to the shrine
+ok 2 - 4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground, and the twist from its lip, to the shrine
+  ---
+  duration_ms: 1864.204901
+  type: 'test'
+  ...
+# Subtest: waiting on the flat for her wake, with the way on a line up in the air over and behind him, he goes on to the lip as it blows
+ok 3 - waiting on the flat for her wake, with the way on a line up in the air over and behind him, he goes on to the lip as it blows
+  ---
+  duration_ms: 765.151916
+  type: 'test'
+  ...
+# Subtest: jumping into her blowing wake from standing at its lip, in the air he steers for its column, not straight up
+ok 4 - jumping into her blowing wake from standing at its lip, in the air he steers for its column, not straight up
+  ---
+  duration_ms: 8.739507
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3972.555443
+EXIT 1

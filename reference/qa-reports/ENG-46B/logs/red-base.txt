@@ -1,0 +1,97 @@
+# red on base eedc2c96a4557f8da60d4702dc8cdbc12eb29d9e: ENG-46B's four tests (firsttimer.test.ts from t-eng-46b 5ba0b91c7) on eedc2c96a's code
+TAP version 13
+# Subtest: a ride from flat ground laid as two floors: the way goes in from the lip, and kid and adult ride her wake on both settings
+not ok 1 - a ride from flat ground laid as two floors: the way goes in from the lip, and kid and adult ride her wake on both settings
+  ---
+  duration_ms: 102.560435
+  type: 'test'
+  location: '/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:493:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the ride goes in from the lip (x 1500), not from the first floor's end (1080): {"kind":"draft","x0":1080,"y0":900,"x1":1540,"y1":436,"dt":4.037112010796221,"from":{"id":1,"x":20,"y":900,"width":1060,"height":400,"type":"solid","style":"moss_stone"}}
+    
+    1080 !== 1500
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1500
+  actual: 1080
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:515:14)
+    withFixtureConfig (/tmp/claude-0/s/079982334409/scratchpad/base/src/game/realPlay.ts:132:16)
+    TestContext.<anonymous> (/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:510:5)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground, and the twist from its lip, to the shrine
+not ok 2 - 4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground, and the twist from its lip, to the shrine
+  ---
+  duration_ms: 2376.267214
+  type: 'test'
+  location: '/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:526:1'
+  failureType: 'testCodeFailure'
+  error: 'he stands on the far shelf (13580-14380 at y 3240): end time at 400.0 s, stuck []'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:542:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: waiting on the flat for her wake, with the way on a line up in the air over and behind him, he goes on to the lip as it blows
+not ok 3 - waiting on the flat for her wake, with the way on a line up in the air over and behind him, he goes on to the lip as it blows
+  ---
+  duration_ms: 814.782478
+  type: 'test'
+  location: '/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:548:1'
+  failureType: 'testCodeFailure'
+  error: 'at x 4240 (the point he heads for 4160,840, over or behind him) her wake blows: he goes right, to the lip: null'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: ~
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:567:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: jumping into her blowing wake from standing at its lip, in the air he steers for its column, not straight up
+not ok 4 - jumping into her blowing wake from standing at its lip, in the air he steers for its column, not straight up
+  ---
+  duration_ms: 8.705342
+  type: 'test'
+  location: '/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:574:1'
+  failureType: 'testCodeFailure'
+  error: 'in the air at x 4400 (her column 4440-4620) he steers right, for it: {}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/079982334409/scratchpad/base/tools/inspect/firsttimer.test.ts:597:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 0
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4350.905804
+EXIT 1
