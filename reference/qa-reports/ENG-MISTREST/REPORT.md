@@ -39,7 +39,7 @@ Engine line, Opus 5.5 high. Base 6ce526f55 (release-0.10.14 M1b). Branch t-eng-m
 | tsc | `# tsc on head f3205c007...` `EXIT 0` | tsc-f3205c007.txt |
 | generality | `PASS` | generality-f3205c007.txt |
 | touched | first line `# touched f3205c007452bd7de9dac8c2c38771492e154973 base 6ce526f55`; `# 38 test files`; `# tests 173` `# pass 173` `# fail 0` | touched-f3205c007.txt |
-| lock | LOCK_LINE | lock-record-6ce526f55.txt, lock-check-f3205c007.txt |
+| lock | record on 6ce526f55 `lock: wrote 3264 builds of 102 stages`; check on f3205c007 `lock: 102/102 stages unchanged` | lock-record-6ce526f55.txt, lock-check-f3205c007.txt |
 | stills: 4-3's real first mist stand (x 8580-8700, the page, vite dev on f3205c007), 14.2 s of game time standing still | upright: view 8549..8989 (440), him at 8640 in it, the next ledge (8780..9000) 95% in view; sideways: view 8204..9373 (1169), him in, that ledge 100% | stills/4-3-first-mist-stand-14s-390x844.png, -844x390.png, stills-numbers.json |
 
 ## Found, not mine
@@ -53,4 +53,4 @@ Engine line, Opus 5.5 high. Base 6ce526f55 (release-0.10.14 M1b). Branch t-eng-m
   earlier moment was itself mid-ease, and the fixed number hid the real trace.
 
 ## Time
-Brief read 5:23 PM ET; report TIME_END. Budget 40 min, hard stop 6:23 PM.
+Brief read 5:23 PM ET; report 5:51 PM ET: about 28 min. Budget 40 min, hard stop 6:23 PM.
