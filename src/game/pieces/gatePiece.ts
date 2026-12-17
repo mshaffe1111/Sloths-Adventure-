@@ -7,7 +7,7 @@
  *   open   the soldiers above haul it up over GATE.move s and hold it there: its foot GATE.lift over the floor, room to walk under
  *   calm   it comes down over GATE.move s and stays shut till the next horn
  * It NEVER comes down on him: while he is under it, it holds where it is. On Easy the lay doubles the warn and the open spell.
- * The gate is the lead's painted gate (keepArt.ts 'gate', w4-48#gate: two lashed stakes); its frame is 4-4's posts, rope and pulley (lineArt.ts
+ * The gate is the lead's painted gate (keepArt.ts 'gate', w4-48#gate: a shut panel of four lashed stakes); its frame is 4-4's posts, rope and pulley (lineArt.ts
  * drawWinchFrame: the lead's ruling 12-15, a piece built once and reused).
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
@@ -29,7 +29,7 @@ export interface Gate { platform: number; x: number; floor: number; clock: Omit<
  * how long it takes to rise or come down, how far over its top (risen) the frame's beam is and how far either side its posts stand, and
  * how near (px across) he must be for its horn to sound
  */
-export const GATE = { w: 50, h: 200, lift: 125, move: 0.6, beam: 40, frame: 62, near: 900 } as const;
+export const GATE = { w: 50, h: 200, lift: 125, move: 0.6, beam: 40, frame: 33, near: 900 } as const;
 
 /** how far up the gate is (0 shut, 1 up) at its clock's time t, before the hold while he is under it */
 export function gateUp(c: Omit<Winch, 'rope'>, t: number): number {
