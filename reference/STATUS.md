@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:02 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:03 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -165,3 +165,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:54 PM: DIRECT-45 final round REPORTED; the lead LOOKED at its 33 sideways finals (a level). It waits only on ENG-45B.
 - 12:58 PM: ENG-46A: castBots 4-6 352/360 with the bot fixes; 4-6 too short (Easy ~92 s) -> DIRECT-46 lengthens it; the stuck help firing on a dive wait -> ENG-46A (D).
 - 1:02 PM: DIRECT-46 lengthened 4-6 (5186f5340, REPORTED): a fourth wall step, her line again on H2 with a lip, the crosswind twice; 12 dives, width 18,200; words unchanged, rest panel on H5 (x 10480); model 76 -> 95 s (no dive waits). Waits on ENG-46A's head. Lines trace earlier: BAR PASS 3 plays, each line once at its spot.
+- 1:03 PM: ENG-46A (D) written: the "rescue" was the bot harness's 20 s no-progress rule, now holding while he waits at a ride (capped at one cycle; plant P15). t-eng-46r at risk (its touched run ~78 min after ENG-46A's own ~60 min) -> ruled (1): ENG-46A writes + pushes it "touched not run"; the LEAD runs its touched run in his own container in parallel.
