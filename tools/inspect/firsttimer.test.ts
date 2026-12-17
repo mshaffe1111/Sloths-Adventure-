@@ -432,3 +432,36 @@ test('in the real engine, laid: a log drifting his way still mostly under the ba
     assert.ok(a.boarded && a.lost === 0 && b.boarded && b.lost === 0, `front ${f0}: no log under the lip, boarded with no life lost on as off (${JSON.stringify([a, b])})`);
   }
 });
+
+// THE SAVE HE BRINGS (ENG-46A fault job, 12-17: castBots 4-6 0/360, every bot stuck in a basin with the way on 100 px up): the leaf is
+// taught on 4-2 (its own line); 4-6 never says "leaf", and a bot that only learns from a line on its screen never held it there, so it
+// never rode a wake or held a lift. A player plays a world in order: a move an earlier stage of his world taught is his from the start
+test('a move an earlier stage of his world taught is his from the start; the stage that teaches it learns it from its own line', () => {
+  for (const who of [FT_ADULT, FT_CHILD_EASY]) {
+    assert.ok(new FirstTimerRun('4-6', 1, who).knows('glide'), `${who.name}/${who.setting}: on 4-6 he holds the leaf 4-2 taught from the start`);
+    assert.ok(new FirstTimerRun('4-3', 1, who).knows('glide'), `${who.name}/${who.setting}: and on 4-3, the stage after the one that taught it`);
+    assert.ok(!new FirstTimerRun('4-2', 1, who).knows('glide'), `${who.name}/${who.setting}: on 4-2 nothing before it taught the leaf: its own line does`);
+    assert.ok(!new FirstTimerRun('1-1', 1, who).knows('glide'), `${who.name}/${who.setting}: a world's first stage brings nothing`);
+    assert.ok(!new FirstTimerRun('4-6', 1, who, { knows: [] }).knows('glide'), `${who.name}/${who.setting}: a run told what he knows knows exactly that`);
+  }
+});
+
+// RIDE HIS OWN WAKE (ENG-46A fault job, 12-17: 4-6's wall rides, every bot carried up the first basin's wake and steered out of it, back
+// down into the basin): with two wakes blowing at once, a far one listed first, he keeps over the middle of the one that holds him
+test('riding a wake while another blows far off, he keeps over the middle of his own', () => {
+  const run = new FirstTimerRun('4-6', 1, FT_ADULT) as unknown as { sim: { p: Record<string, unknown> }; diveSight: () => unknown; wakeSteer: (o: Record<string, boolean>) => void };
+  const row = (x0: number) => ({ from: { x: x0 + 100, y: 3000 }, to: { x: x0 + 100, y: 3960 }, width: 110, period: 9, offset: 0, tell: 1.6, dive: 1, wake: { x0, x1: x0 + 200, top: 3500, bottom: 4000, time: 3.8 } });
+  const rows = [row(1000), row(5000)];
+  const inCol = (k: number, x: number, y: number) => y >= rows[k].wake.top && y <= rows[k].wake.bottom && x >= rows[k].wake.x0 && x <= rows[k].wake.x1;
+  run.diveSight = () => ({
+    rows, phase: () => ({ phase: 'wake', u: 0.3, since: 1 }),
+    lifts: (x: number, y: number) => inCol(0, x, y) || inCol(1, x, y),
+    wakeMiddle: (k: number) => (rows[k].wake.x0 + rows[k].wake.x1) / 2,
+  });
+  for (const [x, dir] of [[5030, 'right'], [5170, 'left']] as const) {
+    Object.assign(run.sim.p, { x, y: 3800, vx: 0, vy: -240, grounded: false, climbing: false });
+    const out: Record<string, boolean> = {};
+    run.wakeSteer(out);
+    assert.ok(out[dir] && !out[dir === 'right' ? 'left' : 'right'], `at x ${x} in the wake at 5000-5200 he steers ${dir}, to its middle (not to the far wake's): ${JSON.stringify(out)}`);
+  }
+});
