@@ -26,6 +26,7 @@ import { PHYS, reachGlide, reachJump, inSweetSpot, swingStep, TIMED } from './ph
 import { HANG_DROP, ropeYAt } from './rope.ts';
 import type { Collectible, Platform, Vine } from './types.ts';
 import { ORCHID, orchidAt, type Orchid } from './w5Kit.ts';
+import { nextWakeStart, type DiveRow } from './dive.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b';
 /** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced) */
@@ -143,6 +144,9 @@ export class RealReach {
   private pending: Array<{ id: number; x: number; fromId: number; fromX: number }> = [];
   private openArea = new Map<number, Array<[number, number]>>();
   private drafts: Updraft[];
+  /** each draft's dive row (dive.ts: her wake is a lift while it blows), or -1 for World 4's warm air */
+  private wakeRow: number[] = [];
+  private diveRows: readonly DiveRow[] = [];
   /** the puzzle kit's lift planks, stood aside (see the constructor) */
   private liftPlanks = new Set<number>();
   trials = 0;
@@ -159,7 +163,15 @@ export class RealReach {
     this.sim = new RealPlay(id, seed);
     this.opts = { traps: true, perTarget: 8, giveUps: 3, deepPlaces: 4, deepMoves: 120, single: false, ...opts, log: opts.log ?? (() => {}) };
     this.hasGlide = this.sim.e.skills.has('glide');
-    this.drafts = this.sim.w4?.w4?.updrafts ?? [];
+    this.drafts = [...(this.sim.w4?.w4?.updrafts ?? [])];
+    this.wakeRow = this.drafts.map(() => -1);
+    // (her wakes are ridden as warm air is, but only while one blows: a ride waits at the lip for her next blow; her great dive (`once`)
+    //  is armed as he walks on past its mark, as a player's is, run; ENG-46A fault job F, 4-6)
+    this.diveRows = (this.sim.stage as { dives?: DiveRow[] }).dives ?? [];
+    this.diveRows.forEach((d, i) => {
+      this.drafts.push({ x0: d.wake.x0, x1: d.wake.x1, top: d.wake.top, bottom: d.wake.bottom });
+      this.wakeRow.push(i);
+    });
     // a heart stays put while he is at full health (engine.ts), so he plays a heart short: every heart can then be picked up
     const frame = this.sim.frame.bind(this.sim);
     this.sim.frame = (pad?: Pad) => {
@@ -338,6 +350,11 @@ export class RealReach {
     this.trials++;
     this.placeAt(from, m);
     if (m.clock !== undefined) sim.vineClock = m.clock * TIMED.period;
+    // (by way of her wake: he waits at the lip for her next blow and goes as it starts)
+    const wake = m.via !== undefined ? this.wakeRow[m.via] : -1;
+    const dive = wake >= 0 ? (sim.e as unknown as { pieces?: Array<{ kind: string; lifts?: (x: number, y: number) => boolean }> }).pieces?.find((q) => q.kind === 'dive') : undefined;
+    // (her great dive needs no clock set: the move walks him on past its mark, and its wake blows within the move, MAX_FRAMES_VIA)
+    if (wake >= 0 && !this.diveRows[wake].once) sim.t = nextWakeStart(this.diveRows[wake], sim.t);
     const p = sim.p;
     const startVine = from.kind === 'v' || from.kind === 'l' ? from.id : -1;
     const startY = p.y;
@@ -418,7 +435,7 @@ export class RealReach {
       if (air < 0 && !p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging) air = 0;
       else if (air >= 0) air++;
       if (u && ride < 2) {
-        const inside = sim.w4!.inUpdraft(p.x, p.y - 32);
+        const inside = wake >= 0 ? !!dive?.lifts?.(p.x, p.y - 32) : sim.w4!.inUpdraft(p.x, p.y - 32);
         if (ride === 0 && inside) ride = 1;
         if (ride === 1) {
           slow = inside && p.vy > -25 ? slow + 1 : 0;
