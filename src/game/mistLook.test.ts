@@ -92,6 +92,8 @@ export class SoftCanvas {
   ox = 0;
   oy = 0;
   missed: string[] = [];
+  /** how many pixels the draws have blended (each draw's box on this canvas, clipped to it): the cost a canvas pays per pixel */
+  blended = 0;
   private st = { alpha: 1, fill: '#000' as string | Grad, m: [1, 0, 0, 1, 0, 0] as M };
   private stack: Array<typeof this.st> = [];
   private path: Shape[] = [];
@@ -152,6 +154,7 @@ export class SoftCanvas {
     const m = this.st.m;
     const b = this.box(m, x, y, w, h);
     const [X0, Y0, X1, Y1] = b;
+    this.blended += Math.max(0, X1 - X0) * Math.max(0, Y1 - Y0);
     const solid = typeof this.st.fill === 'string' ? parseColor(this.st.fill) : null;
     for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) {
       const [lx, ly] = this.local(m, X, Y);
@@ -175,6 +178,7 @@ export class SoftCanvas {
     const m = this.st.m;
     const b = this.box(m, dx, dy, dw, dh);
     const [X0, Y0, X1, Y1] = b;
+    this.blended += Math.max(0, X1 - X0) * Math.max(0, Y1 - Y0);
     for (let Y = Y0; Y < Y1; Y++) for (let X = X0; X < X1; X++) {
       const [lx, ly] = this.local(m, X, Y);
       // (bilinear, as a phone's smoothing draws it)
@@ -264,6 +268,7 @@ function drawRoom(view: { x0: number; x1: number; y0: number; y1: number }, leve
   ctx.fillStyle = '#2b2b30';
   for (const p of st.platforms) if (p.y < view.y1 && p.y > view.y0 - 100) ctx.fillRect(p.x, p.y, p.width, 90);
   c.missed.length = 0;
+  c.blended = 0;
   w.drawBack(ctx, t, view, [], st.platforms);
   return { c, st, w };
 }
@@ -468,3 +473,13 @@ for (const [w, h] of [[390, 844], [844, 390]] as const) {
     }
   });
 }
+
+test("1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens", () => {
+  // (the cause of 4-3's mist room's frame, ENG-MIST job 2: a drifting puff for every 170 x 64 cell, 300 x 92 each, blended about four
+  //  screens of puffs over the screen of wash, and in rows where the bank is thin each showed at a tenth)
+  const view = { x0: R.hid[1][0] - 100, x1: R.hid[1][0] + 340, y0: U - 500, y1: U + 452 };
+  const { c } = drawRoom(view, 0);
+  const screens = c.blended / (c.width * c.height);
+  console.log(`# blended ${screens.toFixed(2)} screens`);
+  assert.ok(screens <= 1.6, `(f) the mist draw blended ${screens.toFixed(2)} screens of area (wanted 1.6 or under)`);
+});
