@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:45 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -328,3 +328,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   44 tests 42/2, the reds 4-3 platform 32 = data fixed in R6 and R5 inherited; lock 102/102; plants 1 and 2 red; 28 min). Lane IDLE. Named
   to REL-44 for the union (w4RealReach 4-3 must go green there). REL-44's dry union: stageQuality 25/1, the one red R5; flower rows 192
   pairs, 1 mixed. 0.10.14 now waits on: ENG-R5, DIRECT-43's suite, DIRECT-44's suite (~4:10 PM).
+- 2:45 PM: ENG-46A's RETIREMENT t-eng-46r ae671ac5d ACCEPTED BY RULING (the lead's own runs, CHECKED: touched --base 2677ceb61 105 files
+  966 tests, 960/4/2 todo, none of the 4 reds the retirement's: climbTime 4-6 NaN and w4RealReach 4-6 answered by F/F2, stageSheets props2
+  (red on the base too; fixed by DIRECT-46 fb6343bf3), w4Puzzles 4-6 pinwheel (red on the base too; ENG-46C removes the dead test); lock
+  102/102 vs 2677ceb61). Logs reference/qa-reports/ENG-46A/lead-retire/. ENG-46C: rulings sent 2:26 (art + the nook (B) the lead's;
+  (1)-(4) built); (6) SPLIT, agreed 2:34: only the dead test now; the whole old-builder retirement (the mist flag through buildKapok,
+  ~600 lines, 8 test files) is its own later job ENG-46D (queued). HF run paint-46c (spec-46c 3ffd39882: wind-tile x4, wind-crown x3,
+  rest-nook x3; rtx-pro-6000, limit 25 min) created ~2:35, still pulling its image at 2:45 (a restart cost ~10 min).
