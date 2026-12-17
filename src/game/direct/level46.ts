@@ -7,7 +7,7 @@
  *   1 HER FALLS        the low path along the foot of her falls, the tallest, painted behind (the first dive's row `fall`); her lane
  *                      parting far above is the first sight of her. No words
  *   2 THE FIRST RIDE   a far dive down into a shallow basin, out of his reach (4-91's shape): a feather rides each wake up while he
- *                      watches from the path (the wake shown first, no danger, no words); then he jumps into the wake as it blows, holds
+ *                      watches from the path (the wake shown first, no danger); Dot's teach on the calm path before it; then he jumps into the wake as it blows, holds
  *                      the leaf, and it lifts him to the high ledge. A miss lands in the basin, a vine back up
  *   3 HER LINE         on the high ledge her line comes down long and shallow along his way (4-90's shape): the mist parts along it
  *                      first; he steps out of it, or tucks under the rock lip in it. Dot teaches it where it is first told
@@ -32,9 +32,8 @@
  * The words: Dot's lines are ONE row each in dotLinesData.ts (LINE_IDS_46); the panel by id (storyStage.ts STAGE_PANELS); World 4's
  * wayside line for 4-6 is wayside.ts's (at 'half': the exit is set so the bar's halfway falls on the rest ledge's calm first stretch,
  * X.half). directLevel46.test.ts holds them verbatim.
- * HELD (the lead, 12-17): Dot's first-ride line "She's going! Jump into her wind and hold on!" is said as her FIRST dive starts, as a teach:
- * a dive row's own line is said at an x and as a warn line (pieces/divePiece.ts, engine.ts PieceHost.say), so it is not laid until the
- * engine line gives a row's line that is said on the dive, as a teach. Not laid by x.
+ * The first ride's teach is a stage teach on calm ground before the first wake (X.rideSay), in words true whenever it shows (the lead,
+ * 12-17: a dive row's own line is said at an x and as a warn line, pieces/divePiece.ts, so none is laid on D1).
  */
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
 import { diveEasy } from './lay.ts';
@@ -42,7 +41,7 @@ import type { DiveRow } from '../dive.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-17: a change is a text edit in that one row) */
-export const LINE_IDS_46 = { line: 'say.4-6.line', drop: 'say.4-6.drop', gone: 'say.4-6.gone' } as const;
+export const LINE_IDS_46 = { ride: 'say.4-6.ride', line: 'say.4-6.line', drop: 'say.4-6.drop', gone: 'say.4-6.gone' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-6: no line '${id}' in dotLinesData.ts`);
@@ -74,6 +73,8 @@ export const X = {
   half: 7405,
   /** 2: the first ride's basin (the low path ends at its near wall), D1's line over it */
   b1: [2000, 2280] as const,
+  /** 2: the first ride's teach, on the low path's calm ground before the basin (the wake in view ahead) */
+  rideSay: 1700,
   /** 3: her line on H1, from high on the left down to its foot on the right; the rock lip in her lane (its underside LIP_UP over H1, LIP_THIN
    *  deep: 4-90's); her small wake past the line's foot; Dot's line where the lane first shows ahead of him */
   line: { from: { x: 3300, y: 4050 }, to: { x: 4300, y: 4370 }, w: 160 }, lip: [4050, 4170] as const, lipUp: 126, lipThin: 30,
@@ -202,6 +203,7 @@ function layout(s: Setting): DirectLayout {
         floors: [ground(X.b1[0] - 700, X.b1[0], Y.low), ...r1.floors!],
         climbs: r1.climbs, cascades: r1.cascades,
         dives: [D1],
+        says: [{ x: X.rideSay, text: LINES_46.ride, teach: true, band: [Y.low - 50, Y.low + 50] }],
         petals: petals(X.b1[0] - 700, X.b1[1]),
       },
       {
