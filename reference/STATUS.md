@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -81,6 +81,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   accepted head), branch t-eng-queue4. (1) 4-8's collar teach pushed past its lookout by the fern clue shown twice; (2) the goal line
   picked when the shrine comes on screen, seen on 1-1, then learned at the first clear; (3) why 4-2's laid chime row is never shown.
   Budget 1 h 15, hard stop 1 h 45 from its start.
+  STARTED 6:03 (its date) on 217e7ea6a; hard stop 7:48. CHECKPOINT 6:17 (REPORTED), ba1e4c7a2 local: queueThree base 2/3 fail (4a/4b/4c
+  new red), head 5/5; plants red. Item 3: dotSay.ts:55-58 drops 4-2's laid gust row because the kit's 'Chimes! Wind's coming.' (same
+  thing) was WAITING (queued x5149, shown x6685). RULED 6:17 PM: a level's laid line takes the place of a kit line for the same thing that
+  is still waiting (laid shown at its place, kit dropped, thing taught); once the kit line was SHOWN, a later laid line is still a repeat.
+  Fern twice on 4-8: one push cut in by the rocks teach (ownCutIn's unseen branch), so it came back: covered by 4b/4c.
 - ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine, high): CREATED 5:43 PM. Brief eng-chime2.txt (9bc72b45d). A chime rings for its LANE
   (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
