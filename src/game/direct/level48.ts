@@ -149,6 +149,9 @@ function layout(setting: Setting): DirectLayout {
     {
       name: 'I the collared lookout', x0: 0, x1: head(S.I),
       floors: [ground(0, head(S.I), Y.I), ...over.floors], lips: over.lips,
+      // (the cliff's face behind the overhang down to the floor: the shelf reads as a ledge of the cliff he stands in under, an alcove, not a
+      //  rock in the sky (the stills, 4:45 PM); art only, behind him)
+      face: { x0: ONE.over[0] - 110, x1: ONE.over[1] + 60, top: Y.I - OVER_UP - 12, bottom: Y.I },
       rocks: [rock(ONE.rockA, Y.I), rock(ONE.rockB, Y.I, ROCK.offsetB)],
       climbs: [climb(S.I, Y.II, Y.I)], notches: [notch(S.I, Y.I, 1)],
       flags: [flagI], hearts: heartBy(flagI),
