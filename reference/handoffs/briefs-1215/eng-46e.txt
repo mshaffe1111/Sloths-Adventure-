@@ -1,0 +1,28 @@
+ENG-46E (engine, Opus 5.5 high, tag engine). Owner: ENG-45B's session (it did ENG-R5), woken. Brief by the lead, 12-17.
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+THE RED (inherited on 4-6's line; ENG-46B's logs reference/qa-reports/ENG-46B/logs/inherited-stageQuality-base.txt on t-eng-46b):
+stageQuality test 1 "every ordinary stage takes the typical player at least 125 s ...": '4-6@null / @371001 / @664213: typical 119 s'.
+stageQuality test 8 "ascents take at least two minutes and ten seconds ...": red on the same base; say whether 4-6 is the one, and why.
+castBots measures 4-6 (ENG-46B, 5ba0b91c7, 360/360, 0 rescued): kid N 135.7 / E 130.9 s, adult 135.7 / 131, middle N 217.4, expert N 189.2.
+So the model reads about 17 s under the bots. Likely cause (unproven): her dive waits (he waits on a lip for her to come round, then
+rides her wake) are not counted in stageTime.ts's modelStage; src/game/diveTime.ts (ENG-46A's (C)) already times them for rollGuard.
+
+THE JOB: find the cause in the code first (15 min; file:line, numbers). If it is the dive wait: a dive term in modelStage for every
+dive on the played route, from diveTime.ts's numbers, never counting the same seconds twice with anything else in the model.
+ENG-R5's patience term (your own 3ed1927c2, on 4-3's line) is NOT on this base; the two meet later in a release union. Read its diff
+(git show 3ed1927c2 -- src/game/stageTime.ts src/game/climbTime.ts) and shape yours to sit beside it: separate names, no shared seconds.
+Never touch 4-6's data. Never lower a floor (a failing check is fixed, never loosened). If the cause is NOT the model (the level really is
+short for a typical player), STOP and tell the lead with the numbers.
+
+BASE: origin/t-eng-46b at 5ba0b91c7 (4-6's current layout + ENG-46A + ENG-46B). Branch t-eng-46e. Push there only.
+BAR:
+1. stageQuality whole file: tests 1 and 8 green for 4-6 (or test 8 named as not 4-6's, with proof); name 4-6's new typical/quick readings
+   and how far they sit from castBots' kid N 135.7 s. Over the bots by more than ~10% is as wrong as under: say so if it happens.
+2. Every other stage's typical/quick reading unchanged unless it has dives; list any that moved, old/new (4-2's toy dives included).
+3. A unit test for the term (a toy stage with one dive reads its wait more than without it); a plant: drop the term, the test goes red.
+4. npx tsc --noEmit -p .; npx tsx tools/team/touched.ts 5ba0b91c7 > log, FIRST LINE '# touched <head> base 5ba0b91c7', then the listed
+   files (npx tsx --test --test-concurrency=3 ...); the inherited reds on this base are validate 40-43, w4Puzzles (pinwheel), walkUnderSlot 6,
+   zones 7: name them, never fix them here. lockall --layouts 16 record on 5ba0b91c7, check on your head.
+5. Logs under reference/qa-reports/ENG-46E/. Report head, readings, reds named, to the lead. Times from `TZ=America/New_York date`, pasted.
+CLOCK: about 45 min, hard stop 1 h 15 from your start. At the stop, push what you have and say where it stands.
