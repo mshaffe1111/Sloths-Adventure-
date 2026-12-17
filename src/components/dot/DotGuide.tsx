@@ -722,6 +722,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     let flip = 0;
     let wings = false;
     let dotOn = false;
+    let dotCut = false;
     let bubIn = false;
     let bubOut = false;
     let bubSlow = false;
@@ -1241,6 +1242,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       // perched, with her painted poses loaded: the posed painting stands in for the sprite
       const perched = run.state === 'there' && p?.mode === 'perch' && perchArtReady() && !away;
       // (she holds his claw: the stage draws her at his paw, pieces/clawPiece.ts; here no second Dot)
+      dotCut = toggle(dotRef.current, 'cut', away, dotCut);
       dotOn = toggle(dotRef.current, 'on', vis && !perched && !v.light?.held, dotOn);
       if (run.state === 'flying' && p) {
         const u = Math.min(1, (now - run.flyT0) / FLY_MS);

@@ -96,7 +96,8 @@ for (const c of cases) {
   for (let i = 0; i < 40; i++) {
     const s = await page.evaluate(() => {
       const v = {}; window.__engine().guideView(v);
-      const on = (sel) => !!document.querySelector(sel)?.classList.contains('on');
+      // (what is painted: its opacity now, a fade included, not only its class)
+      const on = (sel) => { const el = document.querySelector(sel); return !!el && Number(getComputedStyle(el).opacity) > 0.05; };
       const body = document.querySelector('.dg-bub:not(.dg-toast) .dg-bub-body')?.textContent ?? '';
       return { out: !!v.dotOut, dot: on('.dg-dot') || on('.dg-perch'), body, phase: window.__engine().w4?.knots?.[0]?.phase };
     });
