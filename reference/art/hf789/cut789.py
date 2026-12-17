@@ -11,6 +11,7 @@ jobs.json = {"jobs": [ {...}, ... ]}; each job names its output (relative to <cu
   strip    {"src", "box", "size", "ov", "fade": px}  -> a keyed silhouette band made seamless left-right; its bottom 'fade' rows
               ramp to opaque so it sits on the rock strip
   sheet    {"src": [names], "cell": [W,H], "contact": [x,y], "scale": f} -> sprite cells side by side, each bottom-centre on contact
+Any keyed job may add "despill": k (0-1): a magenta cast (min(r,b) above g) taken out of the colour.
 Then: check.jpg (every output over a checkerboard) and a .b64 of every output (brought back by cat)."""
 import base64, glob, json, os, sys
 import numpy as np
@@ -32,6 +33,9 @@ def key(im, lo=38, hi=110, bg=None):
     al = np.clip((d - lo) / (hi - lo), 0, 1)
     m = al[..., None]
     c = np.where(m > 0.04, (a - (1 - m) * bg) / np.maximum(m, 0.04), a)
+    if DESPILL:
+        sp = np.clip(np.minimum(c[..., 0], c[..., 2]) - c[..., 1], 0, None) * DESPILL
+        c[..., 0] -= sp; c[..., 2] -= sp
     rgba = np.dstack([np.clip(c, 0, 255), al * 255]).astype(np.uint8)
     return Image.fromarray(rgba, 'RGBA'), bg
 
@@ -92,8 +96,10 @@ def save(im, rel):
 
 
 done = []
+DESPILL = 0
 for j in JOBS:
     op, rel = j['op'], j.get('out')
+    DESPILL = j.get('despill', 0)
     if op == 'preview':
         for n in j['src']:
             im = load(n)
