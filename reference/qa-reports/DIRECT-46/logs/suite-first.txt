@@ -21572,3 +21572,212 @@ ok 3099 - PLANTED (ENG-DROP, the lead's A): a designed drop whose finished fall 
   type: 'test'
   ...
 # 3-2 x both: laid 56 of 80; off its declared depth: []; refused by name: 10 [normal 1: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 531 px, not its declared 400 | normal 16: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 532 px, not its declared 400 | normal 22: w3-noise-toy-moss swapped out: w3-noise-toy-moss: its designed drop of 400 px falls 501 px, not its declared 400]
+# Subtest: the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+ok 3100 - the toy's twist node holds the puff shelves, and its '\#dark@puff' is laid (no refusal on it)
+  ---
+  duration_ms: 494513.195104
+  type: 'test'
+  ...
+# Subtest: each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+ok 3101 - each puff shelf carries its spore zone, the shelf is lit by the puff (a clocked light), and the patch is off the rim he waits at
+  ---
+  duration_ms: 0.604897
+  type: 'test'
+  ...
+# Subtest: the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3102 - the puff shelves declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.219637
+  type: 'test'
+  ...
+# Subtest: PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+ok 3103 - PLANTED: the puff bricks dropped from 3-1's pool -> the twist's '\#dark@puff' is refused by name
+  ---
+  duration_ms: 245530.174572
+  type: 'test'
+  ...
+# Subtest: the root bricks: World 3's level stages only, content 'rope', a root over the brick's own floor, the ocelot sockets bounded
+ok 3104 - the root bricks: World 3's level stages only, content 'rope', a root over the brick's own floor, the ocelot sockets bounded
+  ---
+  duration_ms: 0.710472
+  type: 'test'
+  ...
+# Subtest: laid on its toy row: the root over the floor, 190 up on Normal and 170 on Easy, an ocelot of the brick on that floor
+ok 3105 - laid on its toy row: the root over the floor, 190 up on Normal and 170 on Easy, an ocelot of the brick on that floor
+  ---
+  duration_ms: 4072.84287
+  type: 'test'
+  ...
+# Subtest: THE WATCH RULE on every root brick with an ocelot, 8 rolls x both settings; PLANT the patch bounds taken off -> red
+ok 3106 - THE WATCH RULE on every root brick with an ocelot, 8 rolls x both settings; PLANT the patch bounds taken off -> red
+  ---
+  duration_ms: 60638.992073
+  type: 'test'
+  ...
+# Subtest: 3-1.md names its node string (the test's source)
+ok 3107 - 3-1.md names its node string (the test's source)
+  ---
+  duration_ms: 0.626437
+  type: 'test'
+  ...
+# Subtest: 3-1's listed row lays its kit's graph, and that graph is 3-1.md's string word for word, with 3-1's brief
+ok 3108 - 3-1's listed row lays its kit's graph, and that graph is 3-1.md's string word for word, with 3-1's brief
+  ---
+  duration_ms: 1.031016
+  type: 'test'
+  ...
+# Subtest: every roll of the real row records the design string as its plan: the same 14 beats in order, job and content as asked
+ok 3109 - every roll of the real row records the design string as its plan: the same 14 beats in order, job and content as asked
+  ---
+  duration_ms: 3127.961875
+  type: 'test'
+  ...
+# Subtest: 3-1's teach node holds one section, the still teach brick, and the pool never runs short on it
+ok 3110 - 3-1's teach node holds one section, the still teach brick, and the pool never runs short on it
+  ---
+  duration_ms: 1821.593702
+  type: 'test'
+  ...
+# Subtest: 3-1's test and combine nodes each hold their own ground brick, and neither runs short
+ok 3111 - 3-1's test and combine nodes each hold their own ground brick, and neither runs short
+  ---
+  duration_ms: 1734.627896
+  type: 'test'
+  ...
+# Subtest: 3-1's combine node lays its own spore puff, and the puff lights its last landing
+ok 3112 - 3-1's combine node lays its own spore puff, and the puff lights its last landing
+  ---
+  duration_ms: 1687.777419
+  type: 'test'
+  ...
+# Subtest: 3-2's design string is the one the row was built from (the doc's, when it is in the tree)
+ok 3113 - 3-2's design string is the one the row was built from (the doc's, when it is in the tree)
+  ---
+  duration_ms: 0.548356
+  type: 'test'
+  ...
+# Subtest: 3-2's draft row lays its kit's graph, and that graph is 3-2.md's string with the ruled n2, with 3-2's brief
+ok 3114 - 3-2's draft row lays its kit's graph, and that graph is 3-2.md's string with the ruled n2, with 3-2's brief
+  ---
+  duration_ms: 1.246864
+  type: 'test'
+  ...
+# Subtest: every roll of the real row records the design string as its plan: the same 15 beats in order, job as asked
+ok 3115 - every roll of the real row records the design string as its plan: the same 15 beats in order, job as asked
+  ---
+  duration_ms: 2358.494178
+  type: 'test'
+  ...
+# Subtest: 3-2's teach node holds one section and no node holds more than two (the design's length, by count)
+ok 3116 - 3-2's teach node holds one section and no node holds more than two (the design's length, by count)
+  ---
+  duration_ms: 2052.364374
+  type: 'test'
+  ...
+# SHAFTDROPS31 counts: 4 builds
+#   normal 4: 1 hurt hollows in x [24, 880] y [6076, 6690] 408+92 y6399 w3-thorn
+#   easy 4: 1 hurt hollows in x [24, 1024] y [6085, 6699] 456+92 y6414 w3-moss
+#   normal 9: 1 hurt hollows in x [24, 874] y [6082, 6696] 403+93 y6401 w3-thorn
+#   easy 9: 1 hurt hollows in x [209, 1203] y [6091, 6705] 636+93 y6412 w3-moss
+# Subtest: w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+ok 3117 - w3-31-shaft-drops declares its level jump as a hurt place and its two walk-off drops plain
+  ---
+  duration_ms: 1.079849
+  type: 'test'
+  ...
+# Subtest: on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+ok 3118 - on the real row the combine's gap builds as one hurt hollow: thorns (a heart) on Normal, moss (soft) on Easy
+  ---
+  duration_ms: 3139.207878
+  type: 'test'
+  ...
+# Subtest: 3-2's f asks ('Pf1<', 'Wf1&>:&ocelot*1') lay the stone shelves on every roll: three free shelves rising SHELF.rise each, the exit out of the floor's reach, the ocelot on the brick's floor socket
+ok 3119 - 3-2's f asks ('Pf1<', 'Wf1&>:&ocelot*1') lay the stone shelves on every roll: three free shelves rising SHELF.rise each, the exit out of the floor's reach, the ocelot on the brick's floor socket
+  ---
+  duration_ms: 1616.57639
+  type: 'test'
+  ...
+# Subtest: PLANTS: the pool without the shelves refuses the f node on every roll; the shelves without their ocelot socket put no ocelot on it
+ok 3120 - PLANTS: the pool without the shelves refuses the f node on every roll; the shelves without their ocelot socket put no ocelot on it
+  ---
+  duration_ms: 4586.676829
+  type: 'test'
+  ...
+# BUILT normal 1 w3-31-sig-curtain-drop: 441-642 y5102 | 650-905 y5384; drops 282
+# BUILT normal 1 w3-31-sig-pool-drop: 742-951 y5731 | 518-731 y5932 | 174-508 y6175; drops 201, 243
+# BUILT easy 1 w3-31-sig-curtain-drop: 1023-1224 y5383 | 712-1015 y5665; drops 282
+# BUILT easy 1 w3-31-sig-pool-drop: 24-233 y6012 | 244-505 y6213 | 515-897 y6456; drops 201, 243
+# BUILT normal 2 w3-31-sig-pool-drop: 737-947 y5813 | 513-725 y6032 | 174-500 y6274; drops 219, 242
+# BUILT normal 2 w3-31-sig-curtain-drop: 848-1050 y7274 | 583-840 y7561; drops 287
+# BUILT easy 2 w3-31-sig-pool-drop: 141-351 y6094 | 363-623 y6313 | 636-1010 y6555; drops 219, 242
+# BUILT easy 2 w3-31-sig-curtain-drop: 86-288 y7555 | 296-601 y7842; drops 287
+# PLANT normal 1: box s's bricks in S 2 with, 0 without; S short 4 with, 6 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
+# PLANT easy 1: box s's bricks in S 2 with, 0 without; S short 8 with, 12 without; S slots 13 with, 13 without; filled as asked 9 with, 7 without
+# Subtest: the toy's signature node holds both of box s's falling bricks, and no refusal names either
+ok 3121 - the toy's signature node holds both of box s's falling bricks, and no refusal names either
+  ---
+  duration_ms: 446254.160192
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 3122 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.403291
+  type: 'test'
+  ...
+# Subtest: box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3123 - box s's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.279149
+  type: 'test'
+  ...
+# Subtest: PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+ok 3124 - PLANTED: box s's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes short without them
+  ---
+  duration_ms: 225329.288145
+  type: 'test'
+  ...
+# BUILT normal 1 w3-31-sig-thorn-drop: 409-638 y3683 | 731-960 y3868 | 969-1169 y4046; drops 185, 178
+# BUILT normal 1 w3-31-sig-puff-drop: 1002-1215 y4393 | 714-989 y4646 | 487-704 y4755; drops 253, 109
+# BUILT easy 1 w3-31-sig-thorn-drop: 1027-1256 y3964 | 657-934 y4149 | 400-648 y4327; drops 185, 178
+# BUILT easy 1 w3-31-sig-puff-drop: 354-567 y4674 | 580-903 y4927 | 913-1178 y5036; drops 253, 109
+# BUILT normal 2 w3-31-sig-puff-drop: 24-243 y7908 | 251-514 y8167 | 524-733 y8277; drops 259, 110
+# BUILT normal 2 w3-31-sig-thorn-drop: 1039-1256 y8624 | 729-951 y8821 | 501-719 y8999; drops 197, 178
+# BUILT easy 2 w3-31-sig-puff-drop: 1037-1256 y8189 | 718-1029 y8448 | 451-708 y8558; drops 259, 110
+# BUILT easy 2 w3-31-sig-thorn-drop: 24-241 y8905 | 329-599 y9102 | 609-875 y9280; drops 197, 178
+# PLANT normal 1: signature slots short 4 with box t's two, 4 without; own bricks 9 vs 7; not its own 8 vs 8; slots 13 vs 11; filled as asked 9 vs 7
+# PLANT easy 1: signature slots short 8 with box t's two, 8 without; own bricks 9 vs 7; not its own 12 vs 12; slots 13 vs 11; filled as asked 9 vs 7
+# PUFF normal 1: b 714-989 y4646; spore 797-989; clocked in it 893,4556
+# PUFF easy 1: b 580-903 y4927; spore 580-806; clocked in it 687,2678 693,4837
+# PUFF normal 2: b 251-514 y8167; spore 251-435; clocked in it 349,2360 343,8077
+# PUFF easy 2: b 718-1029 y8448; spore 811-1029; clocked in it 920,8358
+# Subtest: the toy's signature node holds both of box t's falling bricks, and no refusal names either
+ok 3125 - the toy's signature node holds both of box t's falling bricks, and no refusal names either
+  ---
+  duration_ms: 452308.683814
+  type: 'test'
+  ...
+# Subtest: each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+ok 3126 - each built drop is inside the down tower's sight (TOWER.see), as BUILT after the roll's tempo
+  ---
+  duration_ms: 1.615836
+  type: 'test'
+  ...
+# Subtest: box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+ok 3127 - box t's signature bricks declare their widest roll inside the down tower's bar, every piece 120 px+
+  ---
+  duration_ms: 0.382442
+  type: 'test'
+  ...
+# Subtest: PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+ok 3128 - PLANTED: box t's two bricks dropped from 3-1's pool -> neither is laid, and the signature goes 2 slots MORE short than with them
+  ---
+  duration_ms: 252273.675622
+  type: 'test'
+  ...
+# Subtest: the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+ok 3129 - the puff brick's lit shelf b carries its spore zone, and a CLOCKED light sits inside it (the drop is made on the puff's light)
+  ---
+  duration_ms: 1.137443
+  type: 'test'
+  ...
