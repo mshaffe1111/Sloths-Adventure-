@@ -257,3 +257,12 @@ alpha from light, as hf46's wake), rest-nook x3 (on magenta). Balance before: ~$
 |---|---|---|---|---|
 | 2:35-~3:10 PM | sandbox 6b243bb50b2303e815901d8d (rtx-pro-6000, ostris/aitoolkit:latest, --forward-hf-token, limit 25 min, name paint-46c): created ~2:35, hardware/image wait to ~2:46 (a worker restart in the lead's session in between), run46c.sh started 2:46 | the lead | <= ~$1.65 (upper bound: 36 min x $2.75/60 if the hardware wait is billed; 25 min = $1.15 if not) | ROUND 1 (10 takes): wind takes painted glass pillars (the word "column"), refused; rest-nook-s23 PICKED. ROUND 2 (7 takes, same sandbox, spec-46c2.json: no "column", a pillar/tube/pedestal negative): wind2-tile-s37 and wind2-crown-s37 PICKED. Cut by cut46c.py into reference/art/hf46c/cut (rest-nook.webp 1400x718, wind-tile.webp 400x860, wind-crown.webp 400x300), sheets sheet-46c-r1/r2.jpg; every pick LOOKED at by the lead, and in the game on ENG-46C's stills (CHECKED). TERMINATE NEVER CONFIRMED: three worker restarts in the lead's session interrupted the terminate (twice) and status (twice) calls; its 25-min limit ends it. |
 Balance after: ~$53.11 (ESTIMATED, upper bound charged).
+
+## 2026-12-17 late afternoon (4-8's spire view with her nest; 4-9's crown-band and spire-wall regenerated: the LEAD)
+Decided by the lead (4:05 PM ET): DIRECT-48's plan (a) found no spire piece or art on 4-8's base; the ending line ("Her spire.
+That's where we're going, isn't it?") and the journal's eaglets need her spire across the gap with two chicks peeking from her nest.
+The same run brings back 4-9's crown-band s11 and spire-wall s37 (Next item 3: re-cut with a hard seam). Spec reference/art/hf48v/
+spec-48v.json (2be08cbd7): spire-far x4 (seeds 11, 23, 37, 51; on magenta), crown-band x1, spire-wall x1. Balance before: ~$53.11 (ESTIMATED).
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 4:29 PM- | sandbox 6b2453d20b2303e815904099 (rtx-pro-6000, ostris/aitoolkit:latest, --forward-hf-token, limit 30 min, name paint-48v): created ~4:29 READY at once, run48v.sh started 4:28 PM | the lead | <= ~$1.38 (30 min x $2.75/60, the upper bound) | (filled in when cut) |
