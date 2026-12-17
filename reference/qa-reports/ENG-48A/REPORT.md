@@ -57,6 +57,12 @@ horn, the gate panel and its post, notches I-V. Each runs on a plain stand-in to
 | The lock vs B | `lock: 102/102 stages unchanged` `EXIT 0` (code ce77dd75a; 4fcf16fe2 after it only draws the edge glow) | logs/lock-base.txt, lock-head.txt |
 | Every test importing a changed file (478 files) | see below | logs/touched-head.txt |
 | Generality (no stage id, seed or x in engine code) | `PASS` `EXIT 0` | logs/generality.txt |
+| **CHECKS ONCE on code head 671f4819d, base da6d54f1d** (Thu 12/17, new container; the lead's 10:44 AM ask) | | |
+| Touched: t-eng-accept's tools/team/touched.ts (b70dfd33d), whole output, 278 files | `# tests 2310 # pass 2309 # fail 0 # todo 1` `EXIT 0` | logs/touched-671f4819dd87d266d4c460224fc2839fd5691ada.txt |
+| The lock vs the base record at B | `lock: 102/102 stages unchanged` `EXIT 0` | logs/lock-671f4819dd87d266d4c460224fc2839fd5691ada.txt |
+| Drawcheck, run alone | `played 48 of 48 asked` `PASS (943 s)` `EXIT 0` (notes only, all far under their limits) | logs/drawcheck-671f4819d.txt |
+| Bots, 8 toy rows, 5 bots, both settings, both shapes | `bots48 seeds 1-12 input fake: 1512/1512 PASS`; `bots48 seeds 1-4 input touch: 504/504 PASS` | logs/bots48-fake-671f4819d.txt, bots48-touch-671f4819d.txt |
+| Page bot (REAL page), all six toys, every bot, both settings, both ways up | 18/18 `end shrine`, 0 rescues, 0 lost, 0 page errors, 0 console errors | logs/pagebot48-671f4819d.txt |
 
 ## Pictures (real game, 390x844 upright and 844x390 sideways, Normal; each one looked at)
 stills/ (P1, P2), stills-collar/, stills-p3456/ (gate, two on a ledge, horn lookout, notches), stills-edge/ (the amber edge),
