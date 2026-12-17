@@ -1,0 +1,13 @@
+fast checks on the head f57c53649b521fd3ee44dbddc31f2d2ccb22744f (main tree, clean: 0 changed files), 3:12 PM ET
+== npx tsc --noEmit -p .
+EXIT 0
+== node tools/perf/artcheck.mjs (tail)
+PASS
+== npx tsx tools/engine/generalitycheck.ts
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0
+== npx tsx --test src/game/art/inventory.test.ts (the inventory's own checks: footing in the picture, scale)
+# tests 10
+# pass 10
+# fail 0

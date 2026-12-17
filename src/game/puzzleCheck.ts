@@ -24,6 +24,7 @@ import { NOISE } from './noise.ts';
 import { hopLimit, onRiver } from './river.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { Platform, Vine } from './types.ts';
+import { PATIENCE, type PatienceSpot } from './patience.ts';
 
 /** a wall that stands in the way (a shut gate's door, the root wall over a gate): as the level check takes pouring water */
 export interface KitWall {
@@ -804,4 +805,148 @@ function checkRoom(stage: GeneratedStage, ri: number, room: RoomSpec, graphFor: 
   }
   void THROW;
   return [...errors];
+}
+
+// ───────────── PATIENCE: the bud's lift, and no order of growing that strands him (ENG-43A; 4-3 Not in a Hurry) ─────────────
+
+const spotsOf = (stage: GeneratedStage): readonly PatienceSpot[] => (stage as { proto?: { w4?: { patience?: PatienceSpot[] } } }).proto?.w4?.patience ?? [];
+const rising = (s: PatienceSpot) => s.kind === 'bud' && (s.rise ?? 0) > 0 && s.platformId !== undefined;
+
+/**
+ * the stage as the level check walks it once every patience spot can be grown: a bud's pad is a lift with one stop where it rests and one
+ * at its top (levelCheck.ts joins the two, as World 2's basket). A frond's bridge is solid in the stage data already, and a mist's ledges
+ * always are. A stage with no rising bud is returned as it is.
+ */
+export function patienceSolved(stage: GeneratedStage): GeneratedStage {
+  const pads = new Map<number, { top: number; bottom: number }>();
+  for (const s of spotsOf(stage)) if (rising(s)) pads.set(s.platformId!, { top: s.y - s.rise!, bottom: s.y });
+  if (!pads.size) return stage;
+  return { ...stage, platforms: stage.platforms.map((p) => (pads.has(p.id) ? { ...p, lift: { ...pads.get(p.id)!, speed: PATIENCE.lift, wait: 0, phase: 0 } } : p)) };
+}
+
+/** the level check's graph for a set of platforms, with what it reached from the spawn (levelCheck.ts CheckGraph) */
+export type PatienceGraphFor = (platforms: Platform[]) => RoomGraph;
+/** the most growing orders' states the search visits */
+const MAX_GROW = 4096;
+/** the most spots whose order can matter on one stage */
+const MAX_SPOTS = 14;
+/** how far past a risen pad's end he lands when he steps off it (px: past his half width, 19, and the pad's own edge) */
+const WALK_OFF = 30;
+
+/**
+ * NO SOFT LOCK: for a stage's patience spots and their shades, no order of growing leaves him unable to reach the exit. A state is which
+ * spots have grown and where he stands (the spot he grew last, or the start); from it he can grow any spot whose stand he can get to that is
+ * not in the shade of one grown. Grown: a frond's bridge is there, a bud's pad is at its top (it never comes down), a shaded mist shows
+ * nothing, so its ledges are no way. The exit is reached when its platform is in reach and a great bud before it is open or can still
+ * open (not in shade). Every state he can get to must still have a way to such a state. Only stages where the order can matter are
+ * searched: a shade, a bud that lifts (its pad leaves where it rested), or a great bud. Errors in words; none: no soft lock.
+ * THE WALK BACK (the lead 12-15, DIRECT-43's dead end): after any ride, he may walk back across the risen pad and step off either end,
+ * onto whatever ground is under it; from there, too, the exit must still be reached. `settles` (the engine's, PATIENCE.sink): the pad he
+ * left settles back to its floor, so a second wait lifts him again; without it the pad stays at its top.
+ */
+export function patienceLocks(stage: GeneratedStage, graphFor: PatienceGraphFor, o: { settles?: boolean } = {}): string[] {
+  const settles = o.settles ?? PATIENCE.sink > 0;
+  const spots = spotsOf(stage);
+  const shaded = new Set(spots.flatMap((s) => s.shades ?? []));
+  if (!spots.some((s, i) => rising(s) || (s.kind === 'bud' && s.exit) || (s.shades ?? []).length || shaded.has(i))) return [];
+  const rel = spots.map((s, i) => i).filter((i) => {
+    const s = spots[i];
+    return s.kind === 'frond' || rising(s) || (s.kind === 'bud' && s.exit) || (s.shades ?? []).length > 0 || shaded.has(i);
+  });
+  if (rel.length > MAX_SPOTS) return [`patience: ${rel.length} spots whose order can matter, more than the check proves (${MAX_SPOTS})`];
+  const name = (i: number) => `spot ${i} (${spots[i].kind}${spots[i].exit ? ', the great bud' : ''} at x ${Math.round(spots[i].x0)}..${Math.round(spots[i].x1)})`;
+  const shadeOf = (g: number, i: number) => spots.some((q, j) => (g & (1 << j)) !== 0 && (q.shades ?? []).includes(i));
+  const graphs = new Map<number, RoomGraph>();
+  const graph = (g: number): RoomGraph => {
+    let G = graphs.get(g);
+    if (G) return G;
+    const drop = new Set<number>();
+    const lifted = new Map<number, number>();
+    spots.forEach((s, i) => {
+      const grown = (g & (1 << i)) !== 0;
+      if (s.kind === 'frond' && s.platformId !== undefined && !grown) drop.add(s.platformId);
+      if (rising(s)) lifted.set(s.platformId!, grown ? s.y - s.rise! : s.y);
+      if (s.kind === 'mist' && shadeOf(g, i)) for (const id of s.hides ?? []) drop.add(id);
+    });
+    G = graphFor(stage.platforms.filter((p) => !drop.has(p.id)).map((p) => (lifted.has(p.id) ? { ...p, y: lifted.get(p.id)! } : p)));
+    graphs.set(g, G);
+    return G;
+  };
+  /** the graph's pieces of ground at (x0..x1, y): his stand there */
+  const under = (G: RoomGraph, x0: number, x1: number, y: number, id?: number) =>
+    G.plats.filter((p) => (id === undefined || p.id === id) && Math.abs(p.y - y) <= 6 && p.x < x1 && p.x + p.width > x0).map((p) => G.key(p));
+  const standAt = (G: RoomGraph, i: number, g: number) => {
+    const s = spots[i];
+    if (rising(s)) return under(G, s.x0, s.x1, (g & (1 << i)) !== 0 ? s.y - s.rise! : s.y, s.platformId);
+    return under(G, s.x0, s.x1, s.y);
+  };
+  const reachFrom = (G: RoomGraph, from: readonly string[]) => {
+    const seen = new Set(from);
+    const q = [...from];
+    while (q.length) for (const m of G.adj.get(q.pop()!) ?? []) if (!seen.has(m)) { seen.add(m); q.push(m); }
+    return seen;
+  };
+  const exitBuds = spots.map((s, i) => i).filter((i) => spots[i].kind === 'bud' && spots[i].exit);
+  const exitOk = (g: number, G: RoomGraph, R: ReadonlySet<string>) =>
+    under(G, stage.exitTotemX, stage.exitTotemX + 1, stage.exitTotemY).some((k) => R.has(k)) && exitBuds.every((i) => (g & (1 << i)) !== 0 || !shadeOf(g, i));
+  interface St { g: number; from: string[]; order: number[]; next: string[]; ok: boolean; back?: string }
+  const states = new Map<string, St>();
+  const keyOf = (g: number, from: readonly string[]) => `${g}|${[...from].sort().join(',')}`;
+  const G0 = graph(0);
+  const start = under(G0, stage.spawnX, stage.spawnX + 1, stage.spawnY);
+  if (!start.length) return ['patience: no ground under the start'];
+  const todo: string[] = [keyOf(0, start)];
+  states.set(todo[0], { g: 0, from: start, order: [], next: [], ok: false });
+  while (todo.length) {
+    if (states.size > MAX_GROW) return [`patience: more than ${MAX_GROW} growing states; the check cannot prove it`];
+    const st = states.get(todo.shift()!)!;
+    const G = graph(st.g);
+    const R = reachFrom(G, st.from);
+    st.ok = exitOk(st.g, G, R);
+    for (const i of rel) {
+      if ((st.g & (1 << i)) !== 0 || shadeOf(st.g, i)) continue;
+      if (!standAt(G, i, st.g).some((k) => R.has(k))) continue;
+      const g2 = st.g | (1 << i);
+      const from = standAt(graph(g2), i, g2);
+      if (!from.length) continue;
+      const k = keyOf(g2, from);
+      st.next.push(k);
+      if (!states.has(k)) {
+        states.set(k, { g: g2, from, order: [...st.order, i], next: [], ok: false });
+        todo.push(k);
+      }
+    }
+    // the walk back: off either end of a risen pad he can reach, onto the ground under it (the pad then settles, or stays at its top)
+    for (const i of rel) {
+      const sp = spots[i];
+      if (!rising(sp) || (st.g & (1 << i)) === 0 || !standAt(G, i, st.g).some((k) => R.has(k))) continue;
+      const top = sp.y - sp.rise!;
+      const g2 = settles ? st.g & ~(1 << i) : st.g;
+      const G2 = graph(g2);
+      for (const [end, x] of [['near', sp.x0 - WALK_OFF], ['far', sp.x1 + WALK_OFF]] as const) {
+        const land = G2.plats.filter((p) => p.id !== sp.platformId && p.x <= x && p.x + p.width >= x && p.y >= top - 6).sort((a, b) => a.y - b.y)[0];
+        if (!land) continue;
+        const from = [G2.key(land)];
+        const k = keyOf(g2, from);
+        st.next.push(k);
+        if (!states.has(k)) {
+          states.set(k, { g: g2, from, order: st.order, next: [], ok: false, back: `walking back off the ${end === 'near' ? 'start' : 'far'} end of ${name(i)}'s risen pad (x ${Math.round(x)})` });
+          todo.push(k);
+        }
+      }
+    }
+  }
+  // which states still have a way to the exit (on their own, or by growing on)
+  let changed = true;
+  while (changed) {
+    changed = false;
+    for (const st of states.values()) if (!st.ok && st.next.some((k) => states.get(k)!.ok)) { st.ok = true; changed = true; }
+  }
+  const out: string[] = [];
+  for (const st of states.values()) {
+    if (st.ok) continue;
+    out.push(`patience: soft lock: growing ${st.order.length ? st.order.map(name).join(', then ') : 'nothing'}${st.back ? `, then ${st.back},` : ''} leaves him unable to reach the exit${st.order.length ? '' : ' (from the start)'}`);
+    if (out.length >= 4) break;
+  }
+  return out;
 }

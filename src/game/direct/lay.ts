@@ -58,8 +58,25 @@ import { wantFaults } from '../wants/check.ts';
 import { wantMomentNames, type WantLaid } from '../wantPlay.ts';
 import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
 import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
+import type { PatienceSpot } from '../patience.ts';
+import type { Pool, Waterfall } from '../waterfalls.ts';
+import type { Capuchin } from '../capuchin.ts';
 
 export type Setting = 'normal' | 'easy';
+/** a patience spot as a level lays it (Beat.patience) */
+export interface PatienceRow {
+  id: string; kind: 'frond' | 'bud' | 'mist'; x0: number; x1: number; floor: number; fill: number;
+  span?: number; dir?: 1 | -1; rise?: number; exit?: true; look?: 'bud' | 'great' | 'leaf'; say?: string;
+  hides?: Array<{ x0: number; x1: number; y: number }>; shades?: string[];
+  /** a mist spot's BAND (patience.ts PatienceSpot.area): one bank of mist drawn over everything in it, so the hidden ledges are not given
+   *  away by a puff over each; `x0`/`x1` keep it to one stretch (fading out past its ends). Unset: a puff over each hidden ledge */
+  area?: { top: number; bottom: number; x0?: number; x1?: number };
+  /** a mist spot's view: where the camera drifts while he stands on it (the middle of the way it shows), so the whole way fits */
+  view?: { x: number; y: number };
+  /** a bud's find (a note of this level's world, finds.ts), kept silently into the satchel as it opens: Dot reads its words off the leaf
+   *  (`say`), so there is no bell and no card (patience.ts PatienceSpot.find; patienceFaults) */
+  find?: string;
+}
 
 /** (petals in a row stand 150+ px apart: petals.ts ROW_GAP, the game's rule against solid rows) */
 /** a petal floats this far over its floor (px), a heart this far, the shrine this far */
@@ -241,7 +258,7 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
   easy?: GaitDef['easy'];
   closing?: Giant['closing'];
 }
-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
+export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
 export interface Beat {
@@ -388,6 +405,23 @@ export interface Beat {
   tug?: { x: number; toward: number };
   rocks?: Array<{ x: number; floor: number; top?: number; every: number; warn: number; offset?: number; air?: true; say?: string }>;
   /**
+   * PATIENCE SPOTS (patience.ts, ENG-43A; 4-3 Not in a Hurry): places he waits on, standing still. Each has an `id` (the level's own
+   * name for it: what `shades` names), its stand x0..x1 on the floor at `floor`, and `fill`, the seconds of stillness it takes (Easy's
+   * layout gives Easy's, faster). The kinds:
+   *   frond  a curled fern at the stand's edge unrolls a leafy bridge `span` px across, its way `dir` (default +1), level with `floor`:
+   *          it lands on a floor there. Once unrolled it stays
+   *   bud    a bud whose pad is the stand (laid by the row: a thin floor at `floor`); open, it lifts him `rise` px (one storey) while he
+   *          keeps still, stops where it is if he moves, never sinks, stays at the top. `rise` 0: it only opens: `exit` (the great bud
+   *          before the shrine: the shrine is shut until it opens, and Dot says why, `say`, required) or `look` 'leaf' (Meeca's broad
+   *          leaf: `say` is her note, required, read word for word as it opens)
+   *   mist   the mist settles while he stands, and the ledges it hides (`hides`, laid by the row: x0..x1 at y) show; move and it rises
+   * `shades`: the ids of the spots this one shades once grown (a spot in shade no longer fills): the order matters. The level check proves
+   * no order of growing strands him (puzzleCheck.ts patienceLocks). Checked (patienceFaults): every stand on a floor, a frond's bridge
+   * landing on one, a bud's top over it and in the world, a great bud before the shrine with Dot's words, a leaf with its note, shades
+   * that name spots of this level
+   */
+  patience?: PatienceRow[];
+  /**
    * SEARCH FERNS (fernPiece.ts, ENG-36F): ferns that all look alike. `holds` 'thing': one of the stage's things in it (a hidden relic,
    * crouched for, counted by the relic_hunt goal; `thing` its name on its card), and it GLINTS while a light is on it; 'wrong': nothing,
    * its dew flashes once as a light comes over it, a crouch gives a leaf puff; 'rude': the same, and a sneeze puff. `say`: Dot's line at
@@ -479,6 +513,26 @@ export interface DirectLevel {
   /** a TOY's own kit rooms, laid on its floors after everything its rows lay (a room no row lays: the lift toy's, direct/liftHarness.ts,
    *  ENG-W4 1d). Never a level's: a level lays only rows */
   rooms?: (platforms: readonly Platform[]) => RoomSpec[];
+  /** a TOY's own World 4 pieces no row lays (a fall, a boulder plug, a pool and its log, a thief and its petal), laid after everything
+   *  its rows lay (the falls toy's, direct/fallsHarness.ts). Never a level's: a level lays only rows */
+  w4?: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4;
+}
+
+/** what a toy's World 4 hook lays (DirectLevel.w4): its platforms (ids from `firstId` on), its collectibles (ids from `firstCid` on: a
+ *  thief's petal), its falls, its pools and its monkeys */
+export interface ToyW4 { platforms: Platform[]; collectibles?: Collectible[]; falls?: Waterfall[]; pools?: Pool[]; monkeys?: Array<Capuchin & { petalId?: number }> }
+/** a stage with a toy's own World 4 pieces added after its rows: their platforms and collectibles, and the falls, pools and monkeys in its
+ *  World 4 extras */
+export function withToyW4(st: GeneratedStage, make: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4): GeneratedStage {
+  const firstId = st.platforms.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+  const firstCid = st.collectibles.reduce((m, c) => Math.max(m, c.id), 0) + 1;
+  const { platforms, collectibles = [], falls = [], pools = [], monkeys = [] } = make(st.platforms, firstId, firstCid);
+  st.platforms.push(...platforms);
+  st.collectibles.push(...collectibles);
+  const proto = (st as GeneratedStage & { proto?: { w4?: { falls?: Waterfall[]; pools?: Pool[]; monkeys?: ToyW4['monkeys'] } } }).proto!;
+  const w4 = proto.w4 ?? {};
+  proto.w4 = { ...w4, falls: [...(w4.falls ?? []), ...falls], pools: [...(w4.pools ?? []), ...pools], monkeys: [...(w4.monkeys ?? []), ...monkeys] };
+  return st;
 }
 
 /** a stage with a toy's own kit rooms added after the rooms its rows laid (theirs keep their indices, and so their kit platforms' ids) */
@@ -517,6 +571,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const lamp: Array<{ x0: number; x1: number }> = [];
   const panels: PanelSpot[] = [];
   const rocks: RockDrop[] = [];
+  const patienceRows: Array<PatienceRow & { beat: string }> = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
@@ -696,6 +751,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     if (b.face) gorge.faces.push({ x0: b.face.x0, x1: b.face.x1, top: b.face.top, bottom: b.face.bottom ?? L.height });
     for (const q of b.lips ?? []) gorge.lips.push({ x: q.x, y: q.y, ...(q.w !== undefined ? { w: q.w } : {}), ...(q.flip ? { flip: true } : {}) });
     if (b.mist) gorge.mists.push({ x0: b.mist.x0, x1: b.mist.x1, top: b.mist.top, bottom: L.height });
+    for (const q of b.patience ?? []) patienceRows.push({ ...q, beat: b.name });
     for (const q of b.rocks ?? []) {
       rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
       rockTip ??= q.say;
@@ -729,7 +785,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const s of b.says ?? []) {
       for (const id of s.about ?? []) if (!levelWants.some((w) => w.id === id)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it is about '${id}', no want of this level (${levelWants.map((w) => w.id).join(', ') || 'none'})`);
       if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish (${[...levelMoments].join(', ') || 'none'})`);
-      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
+      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
     }
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
     for (const g of b.giants ?? []) {
@@ -904,13 +960,15 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     const bad = friendsFaults(f, { platforms, zones, wants: wantRows.map((w) => ({ id: w.id, ...(w.opens ? { opens: { x: w.opens.x } } : {}) })), spawnX: L.spawn.x, width: L.width }, f.beat);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // (the patience spots: their pads, bridges and hidden ledges laid as platforms, then checked against the floors; patienceFaults)
+  const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L, config.worldIndex, L.beats.flatMap((b) => (b.finds ?? []).map((f) => f.id))) : [];
   // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
   const updrafts = sprays.map((u) => ({ x0: u.x0, x1: u.x1, top: u.top, bottom: u.bottom }));
   const proto = {
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),
-    ...(rocks.length || sprays.length || chimes.length ? { w4: { ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}) } } : {}),
+    ...(rocks.length || sprays.length || chimes.length || patience.length ? { w4: { ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}), ...(patience.length ? { patience } : {}) } } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {
@@ -1244,5 +1302,115 @@ export function featherFaults(rows: readonly FeatherRow[], platforms: ReadonlyAr
     const way = Math.sign(f.to.x - f.from.x) || 1;
     if ((f.from.x - f.x) * way < 0) out.push(`${at} is let go at x ${f.x}, past where it starts (x ${f.from.x}): he never sees it fall`);
   }
+  return out;
+}
+
+/** a bud's pad: thin, so it is never a wall, and painted by World 4 (w4Play.ts drawBud), never drawn as a platform */
+export const BUD_PAD = { h: 24 } as const;
+/** a great bud's stand covers where the sealed shrine sets him back to (engine.ts: 35 px short of it) and his slide back from there: from
+ *  `back` px short of the shrine to `door` px short of it, at least (and no further on than the shrine) */
+export const GREAT_BUD_STAND = { back: 90, door: 30 } as const;
+
+/** the patience rows laid: each spot's platforms (a bud's pad, a frond's bridge, the mist's ledges) and the spots, checked (throws) */
+export function layPatience(id: string, rows: ReadonlyArray<PatienceRow & { beat: string }>, platforms: Platform[], nextId: () => number, L: Pick<DirectLayout, 'width' | 'height' | 'exit'>, world?: number, laidFinds: readonly string[] = []): PatienceSpot[] {
+  const floors = platforms.slice();
+  const bad = patienceFaults(rows, floors, L, world, laidFinds);
+  if (bad.length) throw new Error(`direct level ${id}: ${bad.join('; ')}`);
+  const index = new Map(rows.map((r, i) => [r.id, i]));
+  return rows.map((r) => {
+    const shades = (r.shades ?? []).map((n) => index.get(n)!);
+    const base = { x0: r.x0, x1: r.x1, y: r.floor, fill: r.fill, ...(shades.length ? { shades } : {}) };
+    if (r.kind === 'frond') {
+      const d = r.dir ?? 1;
+      const edge = d > 0 ? r.x1 : r.x0;
+      const bridge = { id: nextId(), x: d > 0 ? edge : edge - r.span!, y: r.floor, width: r.span!, height: BUD_PAD.h, type: 'solid', style: 'branch', art: 'frond' } as Platform;
+      platforms.push(bridge);
+      return { kind: 'frond', ...base, platformId: bridge.id, dir: d } as PatienceSpot;
+    }
+    if (r.kind === 'mist') {
+      const hides = (r.hides ?? []).map((h) => {
+        const pl = { id: nextId(), x: h.x0, y: h.y, width: h.x1 - h.x0, height: BUD_PAD.h, type: 'solid', style: 'branch' } as Platform;
+        platforms.push(pl);
+        return pl.id;
+      });
+      return { kind: 'mist', ...base, hides, ...(r.area ? { area: { ...r.area } } : {}), ...(r.view ? { view: { ...r.view } } : {}) } as PatienceSpot;
+    }
+    const pad = { id: nextId(), x: r.x0, y: r.floor, width: r.x1 - r.x0, height: BUD_PAD.h, type: 'solid', style: 'branch', art: 'bud', ...(r.rise ? { rises: true } : {}) } as Platform;
+    platforms.push(pad);
+    return {
+      kind: 'bud', ...base, platformId: pad.id, ...(r.rise ? { rise: r.rise } : {}), ...(r.exit ? { exit: true } : {}),
+      ...(r.say ? { say: r.say } : {}), look: r.look ?? (r.exit ? 'great' : 'bud'), ...(r.find ? { find: r.find } : {}),
+    } as PatienceSpot;
+  });
+}
+
+/**
+ * what is wrong with a level's patience rows, in words (none: they lay). `platforms`: the level's floors, before the rows lay theirs;
+ * `world`: the level's world (a find must be one of its notes); `laidFinds`: the finds the level lays as things to touch (Beat.finds)
+ */
+export function patienceFaults(rows: ReadonlyArray<PatienceRow & { beat?: string }>, platforms: readonly Platform[], L: Pick<DirectLayout, 'width' | 'height' | 'exit'>, world?: number, laidFinds: readonly string[] = []): string[] {
+  const out: string[] = [];
+  const firm = platforms.filter((q) => q.type === 'solid' || q.type === 'fragile');
+  /** a floor whose top is at y (within 2 px) under all of x0..x1 */
+  const floorUnder = (x0: number, x1: number, y: number) => firm.some((q) => Math.abs(q.y - y) <= 2 && q.x <= x0 + 1 && q.x + q.width >= x1 - 1);
+  const ids = new Set<string>();
+  for (const r of rows) {
+    const where = `patience spot '${r.id}'${r.beat ? ` in beat '${r.beat}'` : ''}`;
+    const say = (t: string) => out.push(`${where}: ${t}`);
+    if (ids.has(r.id)) say('its id is used twice');
+    ids.add(r.id);
+    if (!(r.x1 - r.x0 >= 40)) say(`its stand ${r.x0}..${r.x1} is under 40 px wide`);
+    if (!(r.fill > 0)) say('its fill is not over 0 s');
+    if (r.x0 < 0 || r.x1 > L.width || r.floor <= 0 || r.floor > L.height) say('not inside the world');
+    if (r.kind !== 'bud' && !floorUnder(r.x0, r.x1, r.floor)) say(`its stand ${r.x0}..${r.x1} is on no floor at y ${r.floor}`);
+    if (r.kind === 'bud' && !firm.some((q) => Math.abs(q.y - r.floor) <= 2 && q.x < r.x1 && q.x + q.width > r.x0) && !(r.rise ?? 0)) say(`it stands on no floor at y ${r.floor}`);
+    if (r.kind === 'frond') {
+      const d = r.dir ?? 1;
+      if (!(r.span !== undefined && r.span >= 60)) say('a frond needs its span (60 px or more)');
+      else {
+        const far = d > 0 ? r.x1 + r.span : r.x0 - r.span;
+        if (!firm.some((q) => Math.abs(q.y - r.floor) <= 2 && far >= q.x - 1 && far <= q.x + q.width + 1)) say(`its bridge ends at x ${far} on no floor at y ${r.floor}`);
+      }
+    }
+    if (r.kind === 'bud') {
+      const rise = r.rise ?? 0;
+      if (rise < 0) say('its rise is under 0');
+      if (r.floor - rise < 0) say('it lifts him out of the top of the world');
+      if (r.exit) {
+        if (rise) say('a great bud only opens (rise 0)');
+        if (!r.say?.trim()) say('a great bud holds the shrine shut, so Dot says why: it needs its words (say)');
+        if (!(Math.abs(r.floor - L.exit.floor) <= 2 && L.exit.x >= r.x1 && r.x1 >= L.exit.x - GREAT_BUD_STAND.door && r.x0 <= L.exit.x - GREAT_BUD_STAND.back)) say(`a great bud stands just before the shrine, on its floor: its stand covers x ${L.exit.x - GREAT_BUD_STAND.back}..${L.exit.x - GREAT_BUD_STAND.door}, where the shut shrine sets him back`);
+      }
+      if (r.look === 'leaf' && (rise || !r.say?.trim())) say("a leaf only opens (rise 0), and it needs Meeca's note (say)");
+    }
+    if (r.kind === 'mist' && !(r.hides ?? []).length) say('a mist spot hides at least one ledge');
+    if ((r.area || r.view) && r.kind !== 'mist') say('only a mist spot has a band (area) or a view');
+    if (r.kind === 'mist' && r.area) {
+      const a = r.area;
+      if (!(a.top < a.bottom)) say(`its band's top ${a.top} is not over its bottom ${a.bottom}`);
+      if (a.top < 0 || a.bottom > L.height) say(`its band ${a.top}..${a.bottom} is not inside the world`);
+      if ((a.x0 === undefined) !== (a.x1 === undefined)) say("its band's stretch needs both ends (x0 and x1), or neither");
+      else if (a.x0 !== undefined && !(a.x0 < a.x1!)) say(`its band's stretch ${a.x0}..${a.x1} is empty`);
+      // (the band is what hides the ledges: each hidden ledge's top in it, and under its stretch when it has one)
+      for (const h of r.hides ?? []) {
+        const inY = h.y >= a.top && h.y <= a.bottom, inX = a.x0 === undefined || (h.x0 >= a.x0 && h.x1 <= a.x1!);
+        if (!(inY && inX)) say(`its band does not cover the hidden ledge ${h.x0}..${h.x1} at y ${h.y}: a ledge out of the mist is seen before it is settled`);
+      }
+    }
+    if (r.kind === 'mist' && r.view && (r.view.x < 0 || r.view.x > L.width || r.view.y < 0 || r.view.y > L.height)) say(`its view ${r.view.x},${r.view.y} is not inside the world`);
+    if (r.find !== undefined) {
+      const f = FIND_BY_ID[r.find];
+      if (r.kind !== 'bud') say(`only a bud gives a find as it opens (its find '${r.find}')`);
+      if (!f) say(`its find '${r.find}' is no find (finds.ts)`);
+      else if (f.kind !== 'note' || (world !== undefined && f.world !== world)) say(`its find '${r.find}' is not a note of this world${world !== undefined ? ` (World ${world})` : ''}: a spot gives only a note, silently, as Dot reads it`);
+      if (!r.say?.trim()) say(`its find '${r.find}' is kept with no card, so Dot reads its words as it opens: it needs them (say)`);
+      if (laidFinds.includes(r.find)) say(`its find '${r.find}' is laid as a thing to touch too (Beat.finds): one or the other, never both`);
+    }
+  }
+  {
+    const given = rows.filter((r) => r.find !== undefined).map((r) => r.find!);
+    for (const f of new Set(given)) if (given.filter((g) => g === f).length > 1) out.push(`find '${f}' is given by ${given.filter((g) => g === f).length} patience spots: one`);
+  }
+  for (const r of rows) for (const n of r.shades ?? []) if (!ids.has(n) || n === r.id) out.push(`patience spot '${r.id}': it shades '${n}', ${n === r.id ? 'itself' : 'no spot of this level'}`);
   return out;
 }

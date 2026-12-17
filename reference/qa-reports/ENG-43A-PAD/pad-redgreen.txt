@@ -1,0 +1,38 @@
+RED/GREEN, 3:12 PM ET. budArt.test.ts (the head's, f57c53649b521fd3ee44dbddc31f2d2ccb22744f) run on the base 38e7b6f0dd5da6442d6cb6e1003afa27eb0d17cc (ENG-43A-art's accepted head: the code ellipse pad) in a clean worktree, then on the head.
+
+== A. the base, the head's test file copied in
+not ok 1 - src/game/budArt.test.ts
+  error: 'test failed'
+# tests 1
+# pass 0
+# fail 1
+
+== B. the head f57c53649b521fd3ee44dbddc31f2d2ccb22744f
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 6
+# fail 0
+ended 3:12 PM ET
+
+== A2. the base's code (budArt.ts, w4Play.ts, the inventory, all from 38e7b6f0dd5da6442d6cb6e1003afa27eb0d17cc) with only the two pad constants added so the head's test file loads (run in the main tree, put back after; 3:13 PM ET)
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+not ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+  error: |-
+    + actual - expected
+    -     'pad.webp',
+    +   shapes: [
+    +     'ellipse'
+    +   ]
+    -   shapes: []
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 5
+# fail 1
