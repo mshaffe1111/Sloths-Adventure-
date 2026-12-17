@@ -1,0 +1,23 @@
+{"stage":"4-8","bot":"adult","setting":"normal","orient":"upright","wall":204,"end":"shrine","g":188.2,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +2 Her spire. That's where we're going, isn't it?"}
+  SAID 3.2s x619: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 11.5s x2904: DotThat collar. That's his.Skip tips
+  SAID 12s x3061: Dot+1That collar. That's his.Skip tips
+  SAID 12.5s x3199: DotIt's watching its stair. Knock some fruit down!
+  SAID 13.1s x3232: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 19.2s x4049: DotThat collar. That's his.
+  SAID 20.8s x4330: Dot+2That collar. That's his.
+  SAID 24.4s x5019: DotGusts blow on a beat. Watch the leaves.
+  SAID 24.9s x5177: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 29.1s x6395: DotFlick up to hop up or over.
+  SAID 29.6s x6552: Dot+2Flick up to hop up or over.
+  SAID 32.7s x6559: Dot+1Flick up to hop up or over.
+  SAID 35.2s x6576: DotGusts blow on a beat. Watch the leaves.
+  SAID 49s x7584: DotIt won't let you pass. Wait for the wind.
+  SAID 54.1s x7924: Dot+1It won't let you pass. Wait for the wind.
+  SAID 118.8s x11370: DotFlick up into the trunk to grab it.
+  SAID 122.7s x12112: DotSlide your thumb up to climb.
+  SAID 123.2s x12269: Dot+1Slide your thumb up to climb.
+  SAID 124.3s x12580: DotSlide your thumb up to climb.
+  SAID 159s x16129: DotA flag! Fall, and you start again here.
+  SAID 188.2s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0

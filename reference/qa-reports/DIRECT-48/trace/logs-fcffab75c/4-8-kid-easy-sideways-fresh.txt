@@ -1,0 +1,29 @@
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":176,"end":"shrine","g":160.3,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":9,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 2.7s x482: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 3.2s x638: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 3.8s x795: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 10.4s x2627: DotOne of these plants isn't like the others. Hmm.Skip tips
+  SAID 11.1s x2803: Dot+1One of these plants isn't like the others. Hmm.Skip tips
+  SAID 11.6s x2941: Dot+2One of these plants isn't like the others. Hmm.Skip tips
+  SAID 12.6s x3217: DotIt's watching its stair. Knock some fruit down!
+  SAID 13.1s x3233: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 13.6s x3232: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 14.7s x3117: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 18.2s x3593: Dot+4It's watching its stair. Knock some fruit down!
+  SAID 19.2s x3832: DotThat collar. That's his.
+  SAID 19.8s x3988: Dot+2That collar. That's his.
+  SAID 21.8s x4330: Dot+3That collar. That's his.
+  SAID 24.4s x4752: DotIt gave you away! Tap some fruit down to distract it.
+  SAID 25s x4911: Dot+3It gave you away! Tap some fruit down to distract it.
+  SAID 30.7s x6522: Dot+2It gave you away! Tap some fruit down to distract it.
+  SAID 32.7s x6576: DotOne of these plants isn't like the others. Hmm.
+  SAID 48.7s x7599: DotIt won't let you pass. Wait for the wind.
+  SAID 54.8s x8117: Dot+1It won't let you pass. Wait for the wind.
+  SAID 55.9s x8403: DotFlick up into the trunk to grab it.
+  SAID 62.6s x9921: DotA flag! Fall, and you start again here.
+  SAID 97.4s x11626: DotSlide your thumb down to climb down.
+  SAID 99.3s x12141: DotSlide down beside the fern to search it.
+  SAID 158.6s x18140: DotReach the shrine to finish the stage.
+  SAID 159.7s x18221: DotHer spire. That's where we're going, isn't it?
+  SAID 160.3s x18285: Dot+1Her spire. That's where we're going, isn't it?
+EXIT 0
