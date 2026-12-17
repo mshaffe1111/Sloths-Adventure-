@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -99,6 +99,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   1:23 PM: the LEAD's touched run on t-eng-46r (running) found climbTime.test.ts:48 RED: "4-6 as played: NaN s" (the route does not reach 4-6's
   exit). Sent to ENG-46A as (F2) with (F); if 4-6 then reads under 100 s that is DIRECT-46's (more level). (F) itself: ENG-46A has realReach
   riding her wakes on a scratch (w4RealReach 4-6 green there, plants P16/P17), outside placeAt.
+  1:26 PM: STOP-AND-TELL (right): A1 moved a live stage's RECORDED bot runs: firstTimerBot.test 5-9 Easy KID_RUNS_59 [14,13,17,18,5,5] ->
+  [14,16,16,16,7,7] (5-9 now carries the double jump taught earlier in World 5; lower runs rose, seed 2's fell 1-2). RULED (a): re-record
+  with a dated reason line; EASY_GOAL_59 stays 5 (Matt's data, R-165.496); the test asks for a re-record when the bot changes (not a loosened
+  check). Same for any other recorded bot measurement A1 moves; anything game-facing still STOP. (F) pushed 5a51ee394 (realReach rides her
+  wakes, outside placeAt; w4RealReach 4-6 red -> green; plants P16/P17). On 7b39b672b: lock 102/102, build/chunkcheck/artcheck/tsc EXIT 0.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -200,3 +205,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:19 PM: ENG-46A pushed t-eng-46r (retirement ae671ac5d on the merge 2677ceb61 = t-direct-46 5186f5340 + its final head 7b39b672b); its targeted tests green (REPORTED). The LEAD's touched run on it (--base 2677ceb61) RUNNING in his container (scratchpad/logs46r). New: w4RealReach '4-6 in the real engine' fails (realReach doesn't ride wakes; not the retirement's) -> ENG-46A (F) before (E); word by 2:15 if at risk. ENG-44D: (B) cause = realReach's shrine latch after the search (fix in placeAt), (D) sample = first four GENERATED stages (187 pairs). Carried: nestEmpty art unused, PREDATORS.md eaglet row, the old 4-6 builder retired whole.
 - 1:23 PM: LANE LOOK. The lead's touched run on t-eng-46r: 65 tests in, one RED (climbTime 4-6 NaN) -> ENG-46A (F2). DIRECT-43 round 2: castBots same as accepted, Normal trace BAR PASS, Easy trace stalled at 99 s (it is finding where). ENG-45B touched 510/511 0 fail, lock running (REPORTED by its title). ENG-44D: (B) fixed, flower tests running. REL-44: resolving 4-3's 11 conflicts. DIRECT-44: petals + deck reach pushed af7ac4c27, waits for ENG-44D. DIRECT-45, DIRECT-46 idle-waiting.
 - 1:24 PM: ENG-45B ACCEPTED f247561b7 (the lead's accept.ts PASS, CHECKED); lane idle; DIRECT-45 on its final round.
+- 1:26 PM: ENG-46A STOP on 5-9's recorded kid runs (A1 moved them); RULED re-record, goal stays 5. (F) pushed 5a51ee394.
