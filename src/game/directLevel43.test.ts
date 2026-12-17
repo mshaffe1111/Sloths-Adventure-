@@ -13,8 +13,9 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type PatienceRow, type Setting } from './direct/lay.ts';
-import { FERN_SAY_X, MIST_SAY_X, GAP, LEVEL_43, LINE_IDS_43, LINES_43, PANEL_43, STOREY, X, Y } from './direct/level43.ts';
+import { CHIME_SAY, FERN_SAY_X, MIST_SAY_X, GAP, LEVEL_43, LINE_IDS_43, LINES_43, PANEL_43, STOREY, X, Y } from './direct/level43.ts';
 import { DOT_LINES } from './dotLinesData.ts';
+import { ZONE_LINE } from './dotTips.ts';
 import { validateStage } from './levelCheck.ts';
 import { DOT_HINTS, FIND_BY_ID, findStage } from './finds.ts';
 import { DOUBLE_RISE, PHYS, reachGlide } from './physics.ts';
@@ -46,7 +47,7 @@ test('the registry: 4-3 is its hand-made file on both settings, the same stage o
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
 });
 
-test("the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern and mist lines the two laid teach lines", () => {
+test("the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern and mist lines and the kit's chime line the three laid teach lines", () => {
   assert.equal(LINES_43.note, FIND_BY_ID.w4_note.pages[0].text, "the leaf's note is finds.ts's own page");
   assert.equal(LINES_43.shut, WORDS.shut);
   for (const k of ['fern', 'mist'] as const) {
@@ -71,7 +72,11 @@ test("the words, verbatim: Meeca's note the find's own page, the great bud's lin
   for (const s of SETTINGS) {
     // (the two laid lines, each its stage's TEACH line (so Tips shows it, dotGuideHelp.ts helpAllows): Dot names the fern in room 1 and
     //  the mist in room 4, each before its first spot, on its floor, the mist's over 10 s of walking after the fern's)
-    assert.deepEqual(all(s, 'says').map((q) => [q.x, q.text, q.story, q.teach]), [[FERN_SAY_X, WORDS.fern, 'Dot', true], [MIST_SAY_X, WORDS.mist, 'Dot', true]], `${s}: the two laid lines`);
+    // (and between them the World 4 kit's own chime line, read from dotTips, its thing 'chimes', CHIME_SAY before room 2's first chime and
+    //  past the first frond's landing: the lead's ruling C, 12-17 6:20 PM, as 4-4 lays it)
+    const chime = X.gust[0] - 60 - CHIME_SAY;
+    assert.deepEqual(all(s, 'says').map((q) => [q.x, q.text, q.story, q.teach, q.thing]), [[FERN_SAY_X, WORDS.fern, 'Dot', true, undefined], [chime, ZONE_LINE.windChimes, undefined, true, 'chimes'], [MIST_SAY_X, WORDS.mist, 'Dot', true, undefined]], `${s}: the three laid lines`);
+    assert.ok(ZONE_LINE.windChimes && chime > X.edge1 + GAP && chime < Math.min(...all(s, 'gusts').flatMap((g) => g.chimes)), `${s}: the chimes' line on the landing's floor, before the first chime`);
     assert.ok(FERN_SAY_X < spots(s)[0].x0 - 200 && FERN_SAY_X > L(s).spawn.x + 300, `${s}: past the opening seconds, before the fern`);
     const mist = spots(s).find((q) => q.kind === 'mist')!;
     assert.ok(MIST_SAY_X < mist.x0 - 200 && MIST_SAY_X > X.face3 && (MIST_SAY_X - FERN_SAY_X) / PHYS.maxRun >= 10, `${s}: the mist's line before its stand, after the bud`);

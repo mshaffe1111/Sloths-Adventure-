@@ -32,6 +32,7 @@
 import type { Beat, DirectLayout, DirectLevel, Floor, PatienceRow, Setting, Spot } from './lay.ts';
 import { FIND_BY_ID } from '../finds.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
+import { ZONE_LINE } from '../dotTips.ts';
 
 /** the level's own line by its dotLinesData id (the lead's words, 12-15: a change is a text edit in that one row) */
 export const LINE_IDS_43 = { fern: 'say.4-3.fern', mist: 'say.4-3.mist' } as const;
@@ -71,6 +72,8 @@ export const Y = { g: G, s: S, m: M, u: U, high: HIGH, height: 2000 } as const;
 
 /** a frond's gap (px: ENG-43A's Learned, 600 or more; over the model's leaf double jump, physics.ts reachGlide 543, by 150) and the crumble room's */
 export const GAP = 700, CRUMBLE_GAP = 700;
+/** the chimes' line stands this far before the first chime (px: 4-4's CHIME_SAY, the card read as the first chimes ring) */
+export const CHIME_SAY = 450;
 /** a spot's stand (px wide) */
 const STAND = 120;
 
@@ -169,6 +172,10 @@ function layout(s: Setting): DirectLayout {
       // (World 4's own wind (taught in 4-2, so no line): one chimed lane on the quiet ground before the little climb, both settings, clear
       //  of every spot; with the wind, so a gust only hurries him toward the step (the lead's ruling 12-17 4:44 PM, zones.test))
       gusts: [{ x0: X.gust[0], x1: X.gust[1], floor: G, dir: 1, chimes: [X.gust[0] - 60] }],
+      // (the kit's own chime line, laid as this stage's teach so it is on the card as the first chimes ring (the lead's ruling C, 12-15, as
+      //  4-4 lays it, level44.ts): read from dotTips, never retyped; it names the thing it teaches, 'chimes' (said once per save on Tips),
+      //  CHIME_SAY before the first chime, past the first frond's landing (the lead 12-17 6:20 PM, w4Runtime 'Dot explains each World 4 piece'))
+      says: [{ x: X.gust[0] - 60 - CHIME_SAY, text: ZONE_LINE.windChimes, teach: true, thing: 'chimes' }],
       patience: [
         spot({ id: 'r2', kind: 'frond', x0: X.edge2 - STAND, x1: X.edge2, floor: S, fill: fill('frond'), span: X.mid2[0] - X.edge2 }),
         spot({ id: 'r2b', kind: 'frond', x0: X.mid2[1] - STAND, x1: X.mid2[1], floor: S, fill: fill('frond'), span: GAP }),
