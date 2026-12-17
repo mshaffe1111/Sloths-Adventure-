@@ -5,6 +5,11 @@ Specs: ../spec-789a.json (round 1, 66 takes) and ../spec-789r.json (round 2, 12 
 ../jobs-789r1.json, ../jobs-789r2a.json and ../jobs-789r2b.json. Every file is keyed to a clean alpha, trimmed and sized against
 Pokey (his slide frames at scale 0.229, the same as his sheets). Sizes: sizes.json. The lead LOOKED at every file over a checkerboard.
 
+Touched up by the lead after the cut, from the files themselves (no new paint): crust.webp's repeats (the cut's crossfade left a
+pale half-clear slab above the slime and a lighter stripe at each repeat: the top edge is now rebuilt from the two sides' edges and the
+columns' brightness evened, so it still tiles); and a faint clear haze under ledge-lip-* and moss-dip.webp removed (it read as a pale
+line). The cut tool's crossfade is fixed properly on the next HF run (blend with the colour weighted by its alpha, the seam in plain wall).
+
 ## 4-7 (ENG-47A)
 - crust.webp 1024x96: the moss crust band, tiles left-right (3 repeats).
 - moss-top.webp 320x192, moss-dip.webp 512x160: the mossy top and the dip, bottom-anchored.

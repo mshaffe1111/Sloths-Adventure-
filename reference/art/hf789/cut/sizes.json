@@ -2,12 +2,12 @@
  "47/crust.webp": {
   "w": 1024,
   "h": 96,
-  "bytes": 28966
+  "bytes": 28590
  },
  "47/moss-dip.webp": {
   "w": 512,
   "h": 160,
-  "bytes": 18386
+  "bytes": 16706
  },
  "47/moss-lip.webp": {
   "w": 384,
@@ -87,16 +87,16 @@
  "49/ledge-lip-capL.webp": {
   "w": 48,
   "h": 92,
-  "bytes": 2138
+  "bytes": 1804
  },
  "49/ledge-lip-capR.webp": {
   "w": 48,
   "h": 92,
-  "bytes": 2112
+  "bytes": 1860
  },
  "49/ledge-lip-mid.webp": {
   "w": 480,
   "h": 92,
-  "bytes": 16908
+  "bytes": 14476
  }
 }
