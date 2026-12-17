@@ -30,9 +30,9 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 
 ## Today, Thu 12-17: what reaches Matt, and by when
 1. 4-2's APK link: now (above).
-2. 4-3 + 4-4 together (0.10.14): REL-44 PHASE 2 since 3:47 PM (release-0.10.14 402084d31, every merge clean, REPORTED). Left: the
-   lock, What's New, the two levels' suites (~4:30 PM), then the freeze and the full set (~2 h 30), the lead's own play, Matt's link.
-   Aim: a candidate on his test link tonight (~7:30-8 PM). NOT promised until the full set is green.
+2. 4-3 + 4-4 together (0.10.14): FROZEN 4:26 PM (c609c46d2); the full set running. 4-3 needs one more round (a wind lane for World 4's
+   zones rule, DIRECT-43; rollGuard's model, ENG-R6) and ONE re-freeze. Then the lead's own play and Matt's link: ~9 PM (moved from
+   7:30-8 at 4:44 PM; told Matt). NOT promised until the full set is green.
 3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6: its three engine jobs accepted 3:45 PM
    (ENG-46A, ENG-46B, ENG-46C); DIRECT-46's final round on 0b394726b; ENG-46E on the time model.
 4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
