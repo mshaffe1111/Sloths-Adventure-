@@ -304,6 +304,10 @@ export class RealReach {
   /** put him at a place, ready to move */
   private placeAt(a: Anchor, m: MoveSpec) {
     const sim = this.sim;
+    // (every move is played from a place on the way, before the shrine: the engine latches the exit once an earlier move reached it, and
+    // with it latched every frame is the win again (isGameOver), which refuses every rope grab (engine updateRope). The trap search runs
+    // after the shrine is reached, so a jump from a hung deck to the line over it was never caught there, though the engine allows it)
+    (sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached = false;
     const pool = a.kind === 'p' ? (sim.w4?.w4?.pools ?? []).find((q: { platformId: number }) => q.platformId === a.id) : undefined;
     if (pool) {
       // a log on a pool rides the water: he stands on it and waits for it to lift him as high as it goes (4-3's tide pool)
