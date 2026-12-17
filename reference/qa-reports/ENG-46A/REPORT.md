@@ -42,7 +42,7 @@ was tried and dropped: 104.8 s, over 11 real kid runs of 96.6-97.0 s, so not a f
 crouch; 4-3 glide; 4-4..4-10 climb, glide, jump, push and more; 5-M, 5-2..5-10 double (most also jump); 6-2..6-10 jump; 8-7..8-10 glide.
 1-1 brings nothing (the tier calibration). Cross-world carry-over (World 5 knowing 4-2's leaf) is not in this job: carried.
 
-**castBots 4-2, 4-3, 4-4 before/after (seeds 1-40, both settings, scratch):** __CAST4X__
+**castBots 4-2, 4-3, 4-4 before/after (seeds 1-40, both settings, scratch):** 4-2 360/360 -> 360/360, every row identical (it brings nothing). 4-3 (main's old generated stage, not the one that ships) 0/360 -> 0/360, rescues 10,166 -> 10,148, median 804 -> 786 s. 4-4 (likewise) 23/360 -> 109/360, rescues 1,517 -> 626, median 257 -> 244 s; every bot row equal or better. Logs in fault-12-17/runs/.
 
 **t-eng-46r (the eaglets' retirement):** merge point 2677ceb61 (t-direct-46 5186f5340 + 7b39b672b), code head ae671ac5d; tsc,
 generality, and the eaglet-touching tests green (w4Runtime 15/15, w4Stage46 11/11, w4Stage48 10/10, clockMove 5/5 with 225 rolls to keep
