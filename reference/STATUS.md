@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -72,6 +72,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
 - ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
+- ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
+  branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
+  edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
+  under-the-lip way tried by DIRECT-48: worse); (3) sideways the spire's foot a flat cut. Rulings: a far view is seen whole in both shapes
+  from its stand; a band's open end fades; a view's foot fades. Budget 1 h, hard stop 1 h 30.
 - ENG-QUEUE4 session_01FhBbYMQabfxvLBhTeh9pdD (engine, high): CREATED 6:03 PM. Brief eng-queue4.txt (7bf7e3be8). Base 217e7ea6a (ENG-QUEUE3's
   accepted head), branch t-eng-queue4. (1) 4-8's collar teach pushed past its lookout by the fern clue shown twice; (2) the goal line
   picked when the shrine comes on screen, seen on 1-1, then learned at the first clear; (3) why 4-2's laid chime row is never shown.
@@ -256,6 +261,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   at (title, chimes, ferns, mist, flower ledges, fern arch, Heartbloom door; storm ropes, posts, swing decks, the cleared cards). 4-4's
   card offers 'Next stage 4-5': the old 4-5, as World 4 has shipped since 4-1 (new replaces old as each passes). Test link BUILT from
   261a94d68 (430 files, 14 changed/14 removed), NOT yet published: waits for CI 50175520613 (6 of 31 done at 6:06 PM, 15 queued).
+  MIST SPEED on the freeze (REPORTED 6:05, headless): 1.19x 4-2 upright at the stand, 1.29x sideways (phone check owed). 4-3's
+  Stage Cleared clue is still the old 4-3's ('Behind the Falls', stageClue.ts:52): RULED 6:09 PM ships as is (true enough in a stage of
+  falls; no re-freeze for words); the lead writes 4-3's own clue for REL-45.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -312,9 +320,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
    spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade). That run also brings back the PICKED SOURCE images (lossless), so
    any later re-cut is free and local.
-4. Carried engine items: ENG-CHIME2 (RUNNING 5:43 PM; a chime rings by its LANE's near edge, not its pole: 4-3 lane 2 (a headwind, chime past
+4. REL-45 words: 4-3's own Stage Cleared clue (stageClue.ts:52; the lead's). Carried engine items: ENG-CHIME2 (RUNNING 5:43 PM; a chime rings by its LANE's near edge, not its pole: 4-3 lane 2 (a headwind, chime past
    its far end) and 4-4 lane 2 (with him, chime inside it) ring only as he enters; REL-44 5:38; PR line in REL-44's words);
-   ENG-48G: a mist band's open end feathers (no straight vertical cut where it meets open air; ENG-48C's lip stills 5:57; the band
+   ENG-48G (RUNNING 6:09 PM): a mist band's open end feathers (no straight vertical cut where it meets open air; ENG-48C's lip stills 5:57; the band
    is gorgePiece.ts's, built to start under a painted face or lip as 4-1 lays it, so DIRECT-48 lays it that way; low priority);
    ENG-QUEUE4 (RUNNING 6:03 PM): 4-8 kid E sideways FRESH, the fern clue shown TWICE (x482, again x2627-2941) + the
    keeper must-tip push the collar teach to x3832, past the first lookout 3260 (DIRECT-48 5:37, trace/logs-fcffab75c/trace-4-8-kid-
@@ -483,3 +491,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   in the same tool call as every message is written.
 - 5:58 PM: ENG-48C part (1) ACCEPTED 5da01ddcd (accept.ts PASS; stills LOOKED); the mist band's straight end queued as ENG-48G.
 - 6:03 PM: ENG-QUEUE3 ACCEPTED by ruling 217e7ea6a (one inherited red, touched SAME 69). ENG-QUEUE4 created on it.
+- 6:09 PM: LANE LOOK. ENG-48E pushed logs ea5f99691 (5:46; hard stop 6:30). DIRECT-48 spire stills LOOKED: upright cut -> ENG-48G
+  CREATED; the band stays at the lip; no layout change. 4-3 clue ships as is. Lane look re-armed for 6:38.
