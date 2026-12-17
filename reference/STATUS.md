@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -119,12 +119,18 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   round): RULED ships, carried as a tools item in the PR body; 4-1/4-2 1-12 IDENTICAL to main's own run; build, chunkcheck, build:store,
   Play Store 6 scan PASS. RULED ~4:37: three 4-3 reds coming (zones -> DIRECT-43 data; rollGuard -> ENG-R6; storyNoTwice -> 5003aaa30);
   the rest of the full set goes on; then ONE re-freeze with 4-3's new head + M-R6, re-running only what moved. Page plays lessons ON.
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 "Not in a Hurry". Head 5003aaa30 (290a39468 + storyNoTwice's list
-  gets bloom.hurry). Its suite (2 h cap): s1 931/0, s3 1103/2, s4 974/1, s5 896/3, s6 881/0, s2 froze after test 231 (re-running with
-  a per-test limit). Reds: storyNoTwice (fixed, its); ZONES "4-3: its layout declares no zone" = World 4's rule (every ordinary stage
-  has the world's wind) -> RULED ~4:37 PM (a) DATA: one chimed gust lane on a quiet stretch, both settings, then castBots, traces,
-  drawcheck, lock; 45 min, hard stop 1 h 15 (~5:52); rollGuard 118 s -> ENG-R6; stageQuality lane check red on b7ed322ba too (not its).
-  REL-44 re-squashes 4-3 from its new head.
+  4:51 PM: told to re-squash M1 from 26e76a9aa NOW (no wait for R6) and run on the union: touched of what moved, castBots 4-3
+  s1-40, lock, drawcheck 4-3, 4-3's lessons-ON page plays (both chimes heard and seen before each lane), each red left to the union shown
+  green; then add M-R6 when it lands, ONE freeze, re-run what R6 touches. No freeze around a red.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
+  only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
+  him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
+  tsc 0; directLevel43 6/0; zones ok; storyNoTwice 5/0; castBots 4-3 s1-40 every run at the shrine, 0 under 2:00, 0 strands, rescues
+  only at the mist stands / B's shelf (carried tools item); Easy + Normal sideways traces BAR PASS (126.4 / 144.9 s), all five lines;
+  drawcheck 4-3 PASS; lock 101/102 (4-3 only). The lead LOOKED at the four wind stills (CHECKED): both chimes stand on their floors,
+  streaks on the last floor; every still has the fern card open (the still tool's fresh load, not the level). Reds left to the union:
+  stageQuality 4-3 123 s (R5), w4RealReach 4-3 (R3), stageQuality's 4-2 lane check, rollGuard 4-3 (ENG-R6). Shard 2 froze once after
+  test 231, not on its rerun (REL-44's full suite answers it). Lane IDLE.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. FINAL HEAD 96fdb6156 (6e9e0baaa + petals af7ac4c27 +
   ENG-CHIME 596171612 + ENG-44D 95399866e; w4RealReach 4-4 green on its 9 decks, REPORTED). Its whole suite in two halves: part 1
   2,394 pass / 4 fail, the four = item A (glideStages, leafRow x2, meecaStage: main's, the union brings them; ruled 1:07 PM); part 2
@@ -294,3 +300,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   stamps (4:52, 4:57 at ~4:40-4:42) were typed by hand; told to take every stamp from date.
 - 4:46 PM: ENG-QUEUE2 amended: its finished port runs one lessons-ON trace on a trial branch (not merged); hard stop 5:30.
 - 4:50 PM: ENG-48B ACCEPTED f5787fc93 (accept.ts PASS, touched list matched); ENG-48C started on the same session; DIRECT-48 runs castBots on 4-8.
+- 4:51 PM: 4-3 DONE AS A LEVEL 26e76a9aa (two wind lanes; stills LOOKED at); REL-44 re-squashes now; DIRECT-43 idle.
