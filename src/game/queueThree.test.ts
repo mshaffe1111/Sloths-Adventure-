@@ -14,7 +14,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
 import { engineGuideLine } from './dotLines.ts';
-import { FADE_K, GuideQueue, readMs, TIPS_GAP_MS as TIPS_GAP, type GuideLine } from './dotGuide.ts';
+import { FADE_K, GUIDE, GuideQueue, readMs, TIPS_GAP_MS as TIPS_GAP, type GuideLine } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
 import { forgetSent } from './tipMemory.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from './lessons.ts';
@@ -150,13 +150,15 @@ function shrineRow(flagBack: number, width = 6000): DirectLayout {
   return l;
 }
 
-test('4a. the goal line: a flag just before the shrine does not keep "Reach the shrine" from being SEEN before the shrine (fresh save)', () => {
-  // (1-1's end on the page: the flag lesson at the last flag starts the lessons' 6 s breather, and he is at the shrine inside it)
-  for (const speed of [180, 300]) {
-    const l = shrineRow(1500);
-    const said = play(l, l.exit.x, { speed, hold: 3 });
+test('4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)', () => {
+  // (1-1's end on the page: the flag lesson at the last flag starts the lessons' 6 s breather, and he is at the shrine inside it; with the
+  //  flag further back nothing is up as the shrine comes on screen, and Tips' gap since the flag's line held it)
+  for (const c of [{ back: 1500, speed: 180 }, { back: 1500, speed: 300 }, { back: 2500, speed: 180 }]) {
+    const l = shrineRow(c.back);
+    const said = play(l, l.exit.x, { speed: c.speed, hold: 3 });
     const at = said.find((s) => s.text === SHRINE);
-    assert.ok(at && at.x < l.exit.x - 40, `speed ${speed}: the goal line came at x ${at?.x}, the shrine at ${l.exit.x}: ${trace(said)}`);
+    const seenBy = l.exit.x - (GUIDE.minShowMs / 1000) * c.speed;
+    assert.ok(at && at.x <= seenBy, `flag ${c.back} back, speed ${c.speed}: the goal line came at x ${at?.x}; up its minimum time before the shrine (${l.exit.x}) needs x <= ${Math.round(seenBy)}: ${trace(said)}`);
   }
 });
 
