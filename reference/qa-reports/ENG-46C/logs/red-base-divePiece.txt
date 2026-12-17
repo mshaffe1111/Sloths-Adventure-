@@ -1,0 +1,78 @@
+red on base: src/game/pieces/divePiece.ts from b43261f3e (the nook files kept: test 4 is red on b43261f3e by their absence)
+TAP version 13
+# Subtest: her dive is drawn BEHIND him: on the world layer, last in it, over her lane and her wake; no front layer
+not ok 1 - her dive is drawn BEHIND him: on the world layer, last in it, over her lane and her wake; no front layer
+  ---
+  duration_ms: 28.384918
+  type: 'test'
+  location: '/home/user/wt-46c/src/game/diveLook.test.ts:65:1'
+  failureType: 'testCodeFailure'
+  error: 'layers world, front: nothing over him'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/wt-46c/src/game/diveLook.test.ts:70:12)
+    async withPictures (/home/user/wt-46c/src/game/diveLook.test.ts:62:9)
+    async TestContext.<anonymous> (/home/user/wt-46c/src/game/diveLook.test.ts:66:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: her wake: one strip up the column, each piece starting where the last ended, its ends faded, its painting climbing
+not ok 2 - her wake: one strip up the column, each piece starting where the last ended, its ends faded, its painting climbing
+  ---
+  duration_ms: 21.704588
+  type: 'test'
+  location: '/home/user/wt-46c/src/game/diveLook.test.ts:87:1'
+  failureType: 'testCodeFailure'
+  error: 'the column is drawn (0 pieces)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/wt-46c/src/game/diveLook.test.ts:107:12)
+    async withPictures (/home/user/wt-46c/src/game/diveLook.test.ts:62:9)
+    async TestContext.<anonymous> (/home/user/wt-46c/src/game/diveLook.test.ts:88:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: her lane is drawn from the shaded lane picture (baked once), not the clear one
+not ok 3 - her lane is drawn from the shaded lane picture (baked once), not the clear one
+  ---
+  duration_ms: 21.067372
+  type: 'test'
+  location: '/home/user/wt-46c/src/game/diveLook.test.ts:120:1'
+  failureType: 'testCodeFailure'
+  error: 'from the baked, shaded copy, not the clear picture'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/wt-46c/src/game/diveLook.test.ts:136:34)
+    async withPictures (/home/user/wt-46c/src/game/diveLook.test.ts:62:9)
+    async TestContext.<anonymous> (/home/user/wt-46c/src/game/diveLook.test.ts:121:3)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the rest nook: only under a ROOF over a story panel (thin, at roof height, reaching well past the panel both ways)
+ok 4 - the rest nook: only under a ROOF over a story panel (thin, at roof height, reaching well past the panel both ways)
+  ---
+  duration_ms: 1.526219
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 560.070193
+EXIT 1
