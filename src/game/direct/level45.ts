@@ -84,10 +84,10 @@ export const X = {
   h6: [{ x0: 6400, x1: 6592, y0: 2722, y1: 2914 }, { x0: 6720, x1: 6880, y0: 2882, y1: 3042 }, { x0: 6912, x1: 7104, y0: 2530, y1: 2722 }],
   scout: [{ x: 6640, y: 3050 }, { x: 6640, y: 2790 }, { x: 6900, y: 2790 }, { x: 7150, y: 2650 }, { x: 7160, y: 2560 }],
   l4: [7200, 7900] as const, slitSay: 7400,
-  /** 6: the slit's net, the slit (its patch box's left at x0 + 32 x 16, at the net's right side, top at top + 32: its far knot in one
-   *  upright screen with him at its near edge), the far knot's bundle, the ledge */
-  n7: { x0: 7900, x1: 8540, top: 2500, bottom: Y.ground }, slit: { x: 8476, y: 2612, side: -1 as const },
-  n8: { x0: 8540, x1: 8780, top: 2250, bottom: 2900 }, l5: [8780, 9500] as const,
+  /** 6: the slit's net, the slit (its patch box's left at x0 + 32 x 14, top at top + 32: two cells of net past it, so it is a tear IN
+   *  the net, not its edge), the far knot's bundle (200 wide: the knot in one upright screen with him at the slit's near edge), the ledge */
+  n7: { x0: 7900, x1: 8540, top: 2500, bottom: Y.ground }, slit: { x: 8412, y: 2612, side: -1 as const },
+  n8: { x0: 8540, x1: 8740, top: 2250, bottom: 2900 }, l5: [8740, 9500] as const,
   /** 7: down two steps to the trips' floor (a walk off each); trip A (rocks): its net, spot, bundle, rock, the ledge past it */
   step: [9500, 9800, 2700] as const, rocksSay: 9960,
   n10: { x0: 10300, x1: 10600, top: 2760, bottom: Y.trips }, k3Spot: { x0: 10520, x1: 10600, feet: 2830 },
@@ -112,6 +112,9 @@ export const X = {
   b2: { x0: 15444, x1: 15764, top: 580, bottom: 1120 },
   m2: { x0: 15764, x1: 16468, top: 460, bottom: 680 }, k8Spot: { x0: 16388, x1: 16468, feet: 530 },
   b3: { x0: 16468, x1: 16788, top: 210, bottom: 720 },
+  /** a catch shelf on the top's cliff face under B3, at its foot: a slip back off the top's lip after the vault lands here, and he takes
+   *  B3 again (STAGE-RULES' catch under a high climb: without it the fall was to L8, 1,540 px, castBots r4: 19 of 23 misses) */
+  catch: { x0: 16468, x1: 16788, y: 720 },
   l9: [16788, 17570] as const,
   /** the flags (levels.test: none over 2,300 apart): the rock, L2, L3, L4, the step down, L6, the rest, before the last net, under its
    *  middle (a fall off M1 or M2 lands there), the top */
@@ -192,7 +195,7 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '10 the last net', x0: X.l8[0], x1: X.l8[1],
-      floors: [ground(X.l8[0], X.l8[1], Y.l8)],
+      floors: [ground(X.l8[0], X.l8[1], Y.l8), { x0: X.catch.x0, x1: X.catch.x1, y: X.catch.y, style: 'moss_stone', thin: 40 }],
       nets: [net(X.m0), net(X.b1, { off: true }), net(X.m1), net(X.b2, { off: true }), net(X.m2), net(X.b3, { off: true })],
       knots: [
         { ...knotOf(X.b1), spot: { ...X.k6Spot }, frees: 1, mesh: true },
