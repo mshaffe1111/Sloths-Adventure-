@@ -1,0 +1,28 @@
+# stills: the stage-cleared card after a real clear of 4-2 (vite dev; Pokey held at the door until the engine's own win; shot 4 s after the card opens). base = wt-card-base at 6f4d441e9 (port 5421), head = wt-card-head at 676c0f9b2 (port 5422). 'bot' = tools/inspect/firsttimer.ts imported into the page first, as REL-41's page player does
+Tue Dec 15 17:21:09 EST 2026
+## base-side844
+{"tag":"card","short":true,"iw":844,"ih":390,"cw":844,"ch":390,"sw":844,"vv":[844,390,1],"screen":"card"}
+CARD {"card":"41-371","bs":["Next stage 4-3@293-339","Previous@293-339","Play again@293-339","World map@293-339"]}
+## base-side844-bot
+{"tag":"card","short":false,"iw":844,"ih":390,"cw":844,"ch":390,"sw":844,"vv":[844,390,1],"screen":"card"}
+CARD {"card":"34-468","bs":["Next stage 4-3@390-436","Previous@390-436","Play again@390-436","World map@390-436"]}
+## base-up390
+{"tag":"card","short":false,"iw":390,"ih":844,"cw":390,"ch":844,"sw":390,"vv":[390,844,1],"screen":"card"}
+CARD {"card":"106-760","bs":["Next stage 4-3@615-665","Previous@672-724","Play again@672-724","World map@672-724"]}
+## base-up390-bot
+{"tag":"card","short":false,"iw":390,"ih":844,"cw":390,"ch":844,"sw":390,"vv":[390,844,1],"screen":"card"}
+CARD {"card":"112-754","bs":["Next stage 4-3@610-660","Previous@667-718","Play again@667-718","World map@667-718"]}
+## head-side844
+{"tag":"card","short":true,"iw":844,"ih":390,"cw":844,"ch":390,"sw":844,"vv":[844,390,1],"screen":"card"}
+CARD {"card":"41-371","bs":["Next stage 4-3@293-339","Previous@293-339","Play again@293-339","World map@293-339"]}
+## head-side844-bot
+{"tag":"card","short":true,"iw":844,"ih":390,"cw":844,"ch":390,"sw":844,"vv":[844,390,1],"screen":"card"}
+CARD {"card":"41-371","bs":["Next stage 4-3@293-339","Previous@293-339","Play again@293-339","World map@293-339"]}
+## head-up390
+{"tag":"card","short":false,"iw":390,"ih":844,"cw":390,"ch":844,"sw":390,"vv":[390,844,1],"screen":"card"}
+CARD {"card":"106-760","bs":["Next stage 4-3@615-665","Previous@672-724","Play again@672-724","World map@672-724"]}
+## head-up390-bot
+{"tag":"card","short":false,"iw":390,"ih":844,"cw":390,"ch":844,"sw":390,"vv":[390,844,1],"screen":"card"}
+CARD {"card":"106-760","bs":["Next stage 4-3@615-665","Previous@672-724","Play again@672-724","World map@672-724"]}
+EXIT 0
+Tue Dec 15 17:40:42 EST 2026

@@ -1,0 +1,11 @@
+# phonePointer.test.ts GREEN with the fix (working tree on 6f4d441e9 + the fix)
+Tue Dec 15 17:03:50 EST 2026
+ok 1 - the first-timer bot (tools/inspect/firsttimer.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+ok 2 - Dot's pace bot (tools/inspect/dotPace.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+ok 3 - in Node (no real page), each tool keeps the answers it always had: the pointer yes, everything else its own `rest`
+ok 4 - in a real page it can be asked twice and still answers as the page does
+ok 5 - no tool or game file replaces window.matchMedia by hand: only phonePointer.ts and the two no-screen stubs set it
+# tests 5
+# pass 5
+# fail 0
+EXIT 0

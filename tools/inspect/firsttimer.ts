@@ -29,6 +29,7 @@
  */
 import { FRIENDS } from '../../src/game/friends.ts';
 import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
+import { phonePointer } from '../../src/game/phonePointer.ts';
 import { glanceView, glancing, hurt, reachBox, sparedPass, tellOf, touches } from '../../src/game/predators/core.ts';
 import type { PredatorDef, PredatorState } from '../../src/game/predators/types.ts';
 import { LEAD, leashOf, type Led, type LeadRow } from '../../src/game/lead.ts';
@@ -374,11 +375,9 @@ export function vineReaches(dx: number): boolean {
   return dx > k.x - 24 + 8 && dx < k.x + k.w + 24 - 8;
 }
 
-// a phone: the lessons and tips say "slide" and "flick", not keys (lessons.ts lessonInputMode reads pointer: coarse)
-{
-  const w = (globalThis as Record<string, any>).window;
-  if (w) w.matchMedia = (q: string) => ({ matches: /coarse/.test(q), addEventListener() {}, removeEventListener() {} });
-}
+// a phone: the lessons and tips say "slide" and "flick", not keys (lessons.ts lessonInputMode reads pointer: coarse); every other query says
+// no in Node and keeps a real page's own answer when a page player imports this bot into the game (phonePointer.ts, ENG-CARD)
+phonePointer(false);
 
 // ───────────────────────────── who plays ─────────────────────────────
 

@@ -1,0 +1,27 @@
+# plants on the fix (working tree), each undone after
+Tue Dec 15 17:04:00 EST 2026
+## P1: phonePointer.ts ignores the real page (real = null)
+1
+not ok 1 - the first-timer bot (tools/inspect/firsttimer.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+not ok 2 - Dot's pace bot (tools/inspect/dotPace.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+ok 3 - in Node (no real page), each tool keeps the answers it always had: the pointer yes, everything else its own `rest`
+not ok 4 - in a real page it can be asked twice and still answers as the page does
+ok 5 - no tool or game file replaces window.matchMedia by hand: only phonePointer.ts and the two no-screen stubs set it
+# pass 2
+# fail 3
+EXIT 1
+## P2: firsttimer.ts sets window.matchMedia by hand again (the base's line, added after phonePointer(false))
+# Subtest: the first-timer bot (tools/inspect/firsttimer.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+not ok 1 - the first-timer bot (tools/inspect/firsttimer.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+# Subtest: Dot's pace bot (tools/inspect/dotPace.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+ok 2 - Dot's pace bot (tools/inspect/dotPace.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+ok 3 - in Node (no real page), each tool keeps the answers it always had: the pointer yes, everything else its own `rest`
+ok 4 - in a real page it can be asked twice and still answers as the page does
+not ok 5 - no tool or game file replaces window.matchMedia by hand: only phonePointer.ts and the two no-screen stubs set it
+    +   'tools/inspect/firsttimer.ts'
+    0: 'tools/inspect/firsttimer.ts'
+# pass 3
+# fail 2
+EXIT 1
+## undone
+ 1 file changed, 4 insertions(+), 5 deletions(-)
