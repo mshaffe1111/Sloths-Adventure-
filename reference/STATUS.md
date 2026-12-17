@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:42 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -170,9 +170,12 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   steps wx by F.w-u; when wx-drift lands a hair under a multiple of 680 the step (~1e-12) is under half a float step at x ~16,879 and wx never
   moves: an endless loop, a phone would freeze. Not an Easy rule: any fractional x and drift can land on it (chance where it is met). Brought in by ENG-MIST 6608c7bd2 (merged dfac770ad). GO: fix on t-eng-hang, bounded red test,
   plus any loop of the exact same shape; traces Easy + Normal sideways.
-- ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high; started 1:07 PM): from e6741fafb, brief 1240902cd: (B) realReach's deck-to-line
-  catch, (D) widen stageQuality's flower-row sample. Red on a scratch with t-direct-44, green, plants; touched --base e6741fafb, lock.
-  Budget 1 h, hard stop 1 h 45.
+- ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high): DONE, ACCEPTED BY RULING c77e1fa4c at 1:42 PM (accept.ts: lock 102/102 PASS; its
+  touched log's first line is "head ..." not "# touched ...", so the lead READ it: touched.ts's whole output, the same 4 files the lead's own
+  touched.ts lists for e6741fafb..c77e1fa4c, 44/0, EXIT 0; CHECKED). (B) realReach.ts placeAt clears the latched exit before each placement
+  (4-4's 9 decks reached; every other realReach user unchanged); (D) stageQuality's flower-row sample = each world's first four GENERATED
+  stages, 187 pairs, guard unchanged. Plants red. 33 min. CARRIED: RealPlay.settle (realPlay.ts:252) leaves the exit latched for every other
+  RealPlay user after a win: its own later engine job (needs castBots + trace re-runs). Lane IDLE; named to DIRECT-44.
 - ENG-46A (above) found the bottom puffs are ITS OWN: drawSprayScreen (pieces/divePiece.ts:287) stamped 26 hard-rimmed falls.webp mist
   ovals over the view; fix = one soft veil (a cached gradient, one fillRect) + 7 painted plumes off her water; plant P10 (REPORTED); retaking.
 - IDLE until needed (no message sent, no cost): ENG-47A
@@ -246,3 +249,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:29 PM: ENG-46A (F2) done: 4-6 reached at last, 86.1 s (under 100) -> DIRECT-46 woken to lengthen it (data only). (E) carried to its own job. 7 lanes working for now (ENG-44D ends soon).
 - 1:33 PM: DIRECT-43 STOP: the 4-3 page freezes on Easy sideways at r7b (new since the queue + mist merges). ENG-HANG STARTED (brief cfb1773c1). ENG-46A pushed 1185e555a; hard stop 3:45 PM for checks only. 8 lanes working for now (ENG-44D ends soon).
 - 1:40 PM: ENG-HANG found the 4-3 freeze: the mist puff field's wrap loop never advances at a float edge (a real phone freeze; ENG-MIST 6608c7bd2). Fixing. ENG-46A: 4-2 after 360/360 byte for byte. DIRECT-46 merged head eedc2c96a, full round running.
+- 1:42 PM: ENG-44D ACCEPTED BY RULING c77e1fa4c (log read); named to DIRECT-44 (merge, directLevel44, the suite). Lane idle. Working lanes: DIRECT-43, DIRECT-44, DIRECT-45, DIRECT-46, ENG-46A (checks only), ENG-HANG, REL-44.
