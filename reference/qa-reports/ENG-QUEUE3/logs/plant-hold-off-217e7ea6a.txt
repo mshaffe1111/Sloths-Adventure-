@@ -1,0 +1,40 @@
+TAP version 13
+# Subtest: 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+not ok 1 - 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+  ---
+  duration_ms: 94.462592
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/queueThree.test.ts:127:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the wind's first line said once: 5.5s x1150 Dot is flying low again tonight. I prete | 18s x3400 Chimes! Wind's coming.
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/queueThree.test.ts:131:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+ok 2 - 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+  ---
+  duration_ms: 25.825126
+  type: 'test'
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1128.496847

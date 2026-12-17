@@ -4,6 +4,29 @@ Engine lane (ENG-CHIME's session). Job from the lead, 4:57 PM ET 12-17; hard sto
 origin/release-0.10.14 has since moved on to 6ce526f55, which adds 4-3's final squash and a storyNoTwice fix.
 Branch **t-eng-queue3**, head **6b0579301** (the fix).
 
+## FINAL: the lead's ruling (a), 5:46 PM. The head carries (1) only
+
+- **(1) the wind line SHIPS. (2) the shrine rule is HELD.** Learning the goal line at the first clear, when no new player ever sees it on
+  1-1, would mean it is never shown at all.
+- Final head **217e7ea6a**: dotGuide.ts THING_AHEAD_MS, engine.ts's zone line with `pastX`, and queueThree.test.ts with tests 1 and 1b
+  only.
+- (2)'s code and tests are kept as notes, not in src:
+  - notes/shrine-learned-held.patch: lessons.ts and the engine diff of 6b0579301, which carries (1)'s pastX line too;
+  - notes/queueThree-with-shrine-tests.test.ts.txt.
+- Re-run on 217e7ea6a:
+  - queueThree: test 1 RED on c609c46d2 (logs/queueThree-base-red-c609c46d2-1only.txt), green on the head, 2/2
+    (logs/queueThree-head1-only.txt).
+  - Plants for (1), each red: logs/plant-hold-off-217e7ea6a.txt, logs/plant-zone-nopastx-217e7ea6a.txt.
+  - Queue tests (18 files): **231 / 230 / 1**. The fail is storyNoTwice #3, red on c609c46d2 too (logs/queue-tests-217e7ea6a.txt).
+  - tsc 0; generality PASS.
+  - Touched and lock: logs/touched-217e7ea6a.txt and logs/lock-head-217e7ea6a.txt (results below, in the lead's message).
+- The page plays and the 4-6 trial below were run on 6b0579301, which had (1) and (2). Their wind-line findings stand for (1). Their
+  goal-line findings belong to the held (2).
+- Goes to **ENG-QUEUE4** (a fresh session):
+  - the shrine line picked when the shrine first comes on screen and not held in the harmless breather, with a real 1-1 play;
+  - why the bots cannot play 1-1's opening;
+  - why 4-2's laid row "Hear the chimes? A gust is coming. Ride it!" (x5500) is never on the card.
+
 ## The fix (6b0579301)
 
 1. **The wind's first line is no longer dropped by time with the wind still ahead.**
