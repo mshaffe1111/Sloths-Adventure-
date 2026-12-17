@@ -432,3 +432,16 @@ test('in the real engine, laid: a log drifting his way still mostly under the ba
     assert.ok(a.boarded && a.lost === 0 && b.boarded && b.lost === 0, `front ${f0}: no log under the lip, boarded with no life lost on as off (${JSON.stringify([a, b])})`);
   }
 });
+
+// THE SAVE HE BRINGS (ENG-46A fault job, 12-17: castBots 4-6 0/360, every bot stuck in a basin with the way on 100 px up): the leaf is
+// taught on 4-2 (its own line); 4-6 never says "leaf", and a bot that only learns from a line on its screen never held it there, so it
+// never rode a wake or held a lift. A player plays a world in order: a move an earlier stage of his world taught is his from the start
+test('a move an earlier stage of his world taught is his from the start; the stage that teaches it learns it from its own line', () => {
+  for (const who of [FT_ADULT, FT_CHILD_EASY]) {
+    assert.ok(new FirstTimerRun('4-6', 1, who).knows('glide'), `${who.name}/${who.setting}: on 4-6 he holds the leaf 4-2 taught from the start`);
+    assert.ok(new FirstTimerRun('4-3', 1, who).knows('glide'), `${who.name}/${who.setting}: and on 4-3, the stage after the one that taught it`);
+    assert.ok(!new FirstTimerRun('4-2', 1, who).knows('glide'), `${who.name}/${who.setting}: on 4-2 nothing before it taught the leaf: its own line does`);
+    assert.ok(!new FirstTimerRun('1-1', 1, who).knows('glide'), `${who.name}/${who.setting}: a world's first stage brings nothing`);
+    assert.ok(!new FirstTimerRun('4-6', 1, who, { knows: [] }).knows('glide'), `${who.name}/${who.setting}: a run told what he knows knows exactly that`);
+  }
+});
