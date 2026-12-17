@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -37,8 +37,11 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
    it and re-freezes ONCE; then the full set, the lead's play, EnK5 republished, Matt's link.
    6:21 PM STOP-LINE: w4Runtime.test.ts 'Dot explains each World 4 piece...' is RED in a clean process on 261a94d68 (and 995e568a5,
    6ce526f55): '4-3: nothing Tips shows says chime|wind before the first of chimes at (2440, 1500)' (CHECKED by the lead in two worktrees;
-   ENG-CHIME2 on its clone). CI 50161519137 passed it (test (1) ok 816) and REL-44's touched run did not flag it: a tool fault, REL-44
-   to name it. 4-3's two wind lanes (26e76a9aa) came with no teach row; the lead's fresh-save page play showed the kit's chime line at
+   ENG-CHIME2 on its clone). CORRECTED 6:23 PM (REL-44, CHECKED via gh api): CI 50161519137 ran c609c46d2 (freeze 1, 4-3 with NO chimes),
+   not 995e568a5 as the lead had said; NOT a tool fault. The gap: after M1b changed level43.ts no full suite ran before freeze 2, and
+   touched.ts lists direct importers only (by design; w4Runtime walks W4_IDS), so REL-44's and DIRECT-43's touched runs missed it; freeze
+   2's CI would have shown it. LEAD'S SLIP OWNED: read 'ok 816' without checking the run's head. Countermeasure (REL-44's method): after a
+   level-data merge, also run every test that names the stage or walks its world, in a fresh process. 4-3's two wind lanes (26e76a9aa) came with no teach row; the lead's fresh-save page play showed the kit's chime line at
    x3281, after lane 1 (2500-3200). FIX: DIRECT-43 lays the kit's own chime line as 4-3's teach (ruling C, as 4-4 does), hard stop 7:05;
    then FREEZE 3, CI again. Matt's link moves later (~9:30-10 PM, not promised); REL-44's stop moves to 9 PM.
 3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6: its three engine jobs accepted 3:45 PM
@@ -517,3 +520,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   CREATED; the band stays at the lip; no layout change. 4-3 clue ships as is. Lane look re-armed for 6:38.
 - 6:21 PM: STOP-LINE on 0.10.14: w4Runtime's 4-3 chime teach check red in a clean process (CI passed it). DIRECT-43 resumed
   for the teach row (the kit's own line); FREEZE 3 to follow; REL-44 names why CI passed it.
+- 6:23 PM: REL-44 named the cause: the earlier CI ran freeze 1 (4-3 without chimes); touched runs are direct-import only. Lead's
+  misread of that run owned. Freeze 3 waits for DIRECT-43's teach row.
