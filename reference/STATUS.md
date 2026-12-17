@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:54 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -85,6 +85,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   every world: any LIVE stage's bots worse = STOP); A2 its own wakeSteer steered for the first blowing wake on the stage, not his (GO);
   B journal eaglet -> 4-8 (her chicks); the old nests piece retired on t-eng-46r cut from t-direct-46 + its head; C diveTime.ts in
   ENG-45B's style. Cross-world carry-over: a carried item.
+  Checkpoint (2) 12:58 PM (REPORTED): castBots 4-6 on a scratch with A1+A2: 352/360 (was 0/360); 2 kid-normal falls at the twist (accepted);
+  6 tier misses = the game's stuck help firing while he waits for a dive -> (D) ruled the dive piece's (a wait at a ride spot is on purpose;
+  patience spots are toy-only). (B) journal eaglet -> 4-8 done; (C) diveTime.ts: 4-6's roll guard 75.6 -> 85.5 s, still under 100, honestly.
+  Code head 34fddf2bd; plants P11-P14 red. Next: (D), touched/lock/castBots 4-2/4-3/4-4 before-after, then t-eng-46r.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -93,6 +97,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   so they are true whenever they fire, laid as a stage teach by x before the first wake, D1's row line empty). Budget 2 h, hard stop 4 h.
   LAID 12:41 PM (head 2f33bc3cd; level check PASS both settings, directLevel46 8/8, REPORTED). STOP: castBots 0/360 (bot fault, above,
   ENG-46A). Meanwhile: lines trace, real-page stills by hand, every beat both shapes.
+  TOO SHORT (ENG-46A's castBots: Easy quick ~92 s, kid Normal 11/40 under 100): DIRECT-46 adds ~20 s of real stage on both settings
+  from 4-6's own pieces (sent 12:58 PM).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): WOKEN 12:45 PM from b7ed322ba: merge ENG-QUEUE 2e3d0d565 (clean) + ENG-MIST
   2fa86d215 (one conflict, w4Play.ts ~395, two independent hunks: keep both, the lead checked), the molting line back, lines trace both
   settings, mist stills both shapes, castBots, drawcheck, lock, the whole suite once. Budget 1 h 30, hard stop 2 h 15.
@@ -157,3 +163,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:52 PM: ENG-46A checkpoint (1): two bot causes red (no carried skills; wakeSteer on the wrong wake) -> rulings A1/A2/B/C sent.
 - 12:52 PM: ENG-48A ACCEPTED 24cd71195 (the lead's accept.ts PASS, CHECKED): 4-8's pieces and art READY; lane idle. DIRECT-48 waits for a free lane + ENG-46A's A1.
 - 12:54 PM: DIRECT-45 final round REPORTED; the lead LOOKED at its 33 sideways finals (a level). It waits only on ENG-45B.
+- 12:58 PM: ENG-46A: castBots 4-6 352/360 with the bot fixes; 4-6 too short (Easy ~92 s) -> DIRECT-46 lengthens it; the stuck help firing on a dive wait -> ENG-46A (D).
