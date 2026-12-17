@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -123,3 +123,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 11:55 AM: ENG-48A ACCEPTED 671f4819d (accept.ts PASS, CHECKED); art job GO. ENG-45A head 766cf3818 ((1)-(5), (A)) named to DIRECT-45; (B) two Dots covers laid cards too. DIRECT-45 words: way.4-5 kept, once, after the net teach.
 - 11:56 AM: ENG-MIST job 2 ACCEPTED 2fa86d215 (accept.ts PASS + stills LOOKED, CHECKED); lane idle. ENG-QUEUE ca97bb9a2 accept-clean (REPORTED) but loses 4-2's headwind teach: lands only with ruling (c).
 - 12:17 PM: ENG-46A ACCEPTED 4609d2d7a (accept.ts PASS, CHECKED); lane idle. DIRECT-46 STARTED (session_01FhBbYJYUHWeTcZkZePpFYm, brief 2fb29d42f). DIRECT-45 merged ENG-45A's e989a850b (7b61b0efe), local bot fix dropped, final round running.
+- 12:19 PM: LANE LOOK (branches opened): ENG-QUEUE ruling (c) pushed 2e3d0d565; ENG-CHIME's chime-card fix pushed on t-eng-chime-44 (8932383bd engine.ts + f7211cb46 stormRow page-path test); ENG-48A art wired 5e21374fb (stills to look at); DIRECT-45 merged e989a850b, way.4-5 once (88378b73f), castBots 358/360 on the merged head (025dd3108); ENG-45A final e989a850b, accept running; DIRECT-46 planning (no branch yet). Re-armed 12:50 PM.
