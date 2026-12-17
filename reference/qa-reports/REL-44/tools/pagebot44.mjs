@@ -1,4 +1,4 @@
-// REL-44: a copy of REL-42/tools/pagebot42.mjs (12-17) with ONE addition, recording only: each chime ring (sound.playWindChime) with his x
+// REL-44: a copy of REL-42/tools/pagebot42.mjs (12-17) with TWO additions, recording only (PB_SHOT_X: a still each second in given x spans): each chime ring (sound.playWindChime) with his x
 // and the camera's span, in det.chimes (the lead 4:53 PM: both wind chimes heard and seen before each lane). Nothing else changed.
 // REL-42 COPY of REL-41's pagebot41.mjs (harness only, 12-15; the lead's ruling for freeze 3): EVERY Dot card is tapped as a player would,
 // once it has been on screen its read time (dotGuide.ts readMs: max(4 s, 1.5 s + 0.5 s a word), its words without the badge, "Dot",
@@ -174,6 +174,11 @@ while (Date.now() - t0 < 600 * 1000) {
     } else storyText = ''; }
   log.push(st);
   if (Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
+  // (REL-44, recording only: PB_SHOT_X="x0-x1,x0-x1" also saves a still each second while his x is in one of those spans, m-<s>-x<x>.png)
+  if (process.env.PB_SHOT_X && st.x != null && Date.now() - (globalThis.__mLast ?? 0) > 1000 && process.env.PB_SHOT_X.split(',').some((r) => { const [a, b] = r.split('-').map(Number); return st.x >= a && st.x <= b; })) {
+    globalThis.__mLast = Date.now();
+    await page.screenshot({ path: `${out}/m-${String(Math.round((Date.now() - t0) / 1000)).padStart(3, '0')}-x${st.x}.png` }).catch(() => {});
+  }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
   if (st.done) { await sleep(4000); break; }
 }
