@@ -1,0 +1,92 @@
+PLANT on 3ed1927c2 (t-eng-r5): the patience term dropped from modelStage (its three places)
+diff --git a/src/game/stageTime.ts b/src/game/stageTime.ts
+index 421338ce7..913b249ca 100644
+--- a/src/game/stageTime.ts
++++ b/src/game/stageTime.ts
+@@ -174,7 +174,7 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
+   if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) {
+     if (!played) return modelAscent(stage, P);
+     const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
+-    const wait = patienceSeconds(stage, played.through);
++    const wait = 0;
+     return { total: played.seconds + wait + fight, walk: played.seconds, special: wait, zone: 0, fight, collect: 0, forks: [] };
+   }
+   const v = walkSpeed(P);
+@@ -218,7 +218,6 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
+     special += (gw + 88) / ropeSpeed(r) + TIME.ropeOverhead - gw / v;
+   }
+   special += (stage.rivers ?? []).length * TIME.riverExtra;
+-  special += patienceSeconds(stage, played?.through);
+ 
+   let zone = 0;
+   for (const z of stage.zones ?? []) {
+@@ -274,7 +273,7 @@ function modelAscent(stage: GeneratedStage, P: ModelParams): TimeBreakdown {
+     else if (s.kind === 'cross') t += s.w / v;
+   }
+   const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
+-  const wait = patienceSeconds(stage);
++  const wait = 0;
+   return { total: t + wait + fight, walk: t, special: wait, zone: 0, fight, collect: 0, forks: [] };
+ }
+ 
+TAP version 13
+# Subtest: 4-3, timed by its route: the same stage with one frond spot fewer (its bridge left) reads exactly that frond's settle + fill less
+not ok 1 - 4-3, timed by its route: the same stage with one frond spot fewer (its bridge left) reads exactly that frond's settle + fill less
+  ---
+  duration_ms: 68.840791
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/r5mrg/src/game/stageTimePatience.test.ts:38:1'
+  failureType: 'testCodeFailure'
+  error: "typical: the frond's wait: 0 vs 4.35"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    near (/tmp/claude-0/s/881042970637/scratchpad/r5mrg/src/game/stageTimePatience.test.ts:21:61)
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/r5mrg/src/game/stageTimePatience.test.ts:49:48)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 4-34 (one frond; no route through the check's graph, so the chain model): it reads its settle + fill more than without it
+not ok 2 - 4-34 (one frond; no route through the check's graph, so the chain model): it reads its settle + fill more than without it
+  ---
+  duration_ms: 12.333842
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/r5mrg/src/game/stageTimePatience.test.ts:52:1'
+  failureType: 'testCodeFailure'
+  error: "typical: the frond's wait: 0 vs 4.35"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    near (/tmp/claude-0/s/881042970637/scratchpad/r5mrg/src/game/stageTimePatience.test.ts:21:61)
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/r5mrg/src/game/stageTimePatience.test.ts:60:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a spot is on his way only when the route stands on what it makes; a lifting bud adds its rise at the lift speed; a great bud always
+ok 3 - a spot is on his way only when the route stands on what it makes; a lifting bud adds its rise at the lift speed; a great bud always
+  ---
+  duration_ms: 0.967414
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 1
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3214.509496
+EXIT 1
