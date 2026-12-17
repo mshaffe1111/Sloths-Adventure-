@@ -1,8 +1,8 @@
 /**
  * World 4's puzzle rooms (2026-10-28), built from the puzzle kit (puzzleKit.ts): Dot's knot pulley on the cliff (4-1: a stone from the
  * broken ledge in the basket winds the lift up), the wind shutter and the pinwheel lift (4-6, twice: pull the lever, the shutter opens,
- * the gusts spin the pinwheel and its winch winds the lift up with him on it), and the capuchin's trade (4-8: it took the pulley's
- * stone; a mango gets it back, and the pulley takes him up to a nest). Each room is proven by the validator on every roll and fails
+ * the gusts spin the pinwheel and its winch winds the lift up with him on it). (The capuchin's trade went with the old 4-8's nests,
+ * ENG-48E; the kit room keeps its trade, kitStage.ts.) Each room is proven by the validator on every roll and fails
  * without what it needs, cannot be passed by, fits an upright phone, has no animal and no falling rock in it, says what it is as he
  * comes in, and is played through in the real engine.
  */
@@ -25,7 +25,6 @@ const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 const STAGES: Array<{ id: StagePlan; type: LevelConfig['objectiveType']; rooms: RegExp[] }> = [
   { id: '4-1', type: 'ascent', rooms: [/^knot-pulley-/] },
   { id: '4-6', type: 'ascent', rooms: [/^pinwheel-lift-/, /^pinwheel-lift-/] },
-  { id: '4-8', type: 'rescue', rooms: [/^capuchin-trade-/] },
 ];
 
 test('World 4\'s rooms: the validator solves each on every roll, each fails without its stone, mango or lever, and none can be passed by', () => {
@@ -128,45 +127,3 @@ test('4-6 in the real engine: shut, the pinwheel stands still; the lever opens t
   }
 });
 
-test('4-8 in the real engine: a mango for the capuchin, its stone back, the stone in the basket, up to the nest, and the chick freed', () => {
-  const r = new RealPlay('4-8', 1);
-  const kit = kitOf(r);
-  const room = kit.rooms[0];
-  const tr = room.traders[0];
-  const lift = room.lifts[0];
-  const top = r.platforms.find((p) => p.id === room.spec.beyond.on)!;
-  const src = room.sources[0];
-  // a tap by the mangoes picks one up; offered, the capuchin takes it and drops the stone
-  r.stand(src.x - 40, src.y);
-  face(r, 1);
-  r.frame({ punch: true });
-  assert.ok(kit.holding, 'a mango in his hands');
-  walkTo(r, tr.x - 50);
-  face(r, 1);
-  r.frame({ punch: true });
-  r.wait(1.2);
-  assert.ok(!kit.holding && tr.done, 'the capuchin took the mango');
-  const stone = room.items.find((it) => it.variant === 'stone')!;
-  assert.equal(stone.mode, 'rest', 'and dropped the stone');
-  walkTo(r, stone.x - 24);
-  face(r, 1);
-  r.frame({ punch: true });
-  assert.ok(kit.holding, 'the stone in his hands');
-  walkTo(r, lift.plat.x + 20);
-  face(r, -1);
-  const y0 = r.p.y;
-  r.frame({ punch: true });
-  r.wait(3.5);
-  assert.ok(!kit.holding && room.baskets[0].count === 1, 'the stone is in the basket');
-  assert.ok(r.p.y < y0 - 250, `he rode the lift up (${Math.round(y0)} -> ${Math.round(r.p.y)})`);
-  // the nest on the terrace: two blows tear its netting
-  const cage = r.e.collectibles.find((c: Collectible) => c.type === 'cage' && c.y === top.y - 26 && c.x > top.x && c.x < top.x + top.width)!;
-  assert.ok(cage && !cage.collected, 'a chick caught on the terrace');
-  walkTo(r, cage.x - 45);
-  face(r, 1);
-  for (let k = 0; k < 3 && !cage.collected; k++) {
-    r.frame({ punch: true });
-    r.wait(0.6);
-  }
-  assert.ok(cage.collected, 'the chick is free');
-});
