@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -30,7 +30,7 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 
 ## Today, Thu 12-17: what reaches Matt, and by when
 1. 4-2's APK link: now (above).
-2. 4-3 + 4-4 together (0.10.14): both levels are built and wait only on engine acceptances (4-3: ENG-QUEUE + ENG-MIST; 4-4: the
+2. 4-3 + 4-4 together (0.10.14) [AT RISK 1:33 PM: 4-3's Easy sideways page freeze, ENG-HANG finding it]: both levels are built and wait only on engine acceptances (4-3: ENG-QUEUE + ENG-MIST; 4-4: the
    ENG-CHIME union). Aim: a candidate on his test link tonight. NOT promised: no date until the lead runs the registration checks himself.
 3. 4-5: ENG-45A's checks -> the lead's accept -> DIRECT-45 builds it (brief ebd44010b).
 4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
@@ -109,6 +109,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   bots' 144-196 s). 4-6: NaN -> 86.1 s (Easy 87.3), still under climbTime's 100 s bar -> DIRECT-46 (more level). Every other W4 number
   unchanged. Plant P18 red. (F) touched --base 7b39b672b 5 files 46/0. F+F2 touched (119 files) running. (E) lip draw order CARRIED: must be
   fixed before 4-6 ships (its own short job). Accept plan: 7b39b672b --base 4609d2d7a, then the last head --base 7b39b672b + a lock.
+  1:33 PM: pushed t-eng-46a 1185e555a (F 5a51ee394, F2 bdc0be979, the 5-9 re-record as ruled). Its two touched runs (85 files on
+  7b39b672b, 36 done, only the 5-9 red the re-record answers; 127 files on 1185e555a --base 7b39b672b) share 4 CPUs -> HARD STOP moved to
+  3:45 PM for CHECKS ONLY (the lead's container is busy with t-eng-46r's run).
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -133,6 +136,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   Round 2 logs (c96dbb757; the lead READ them 1:24 PM): castBots 1-40 the SAME as the accepted round (child/middle/expert rescues at x 8640,
   unchanged); Normal trace BAR PASS (molting line said at x 15681); Easy trace page CLOSED at 99 s, the Heartbloom line missing (BAR FAIL 1):
   a stalled run (600 s wall), DIRECT-43 finding where; lock 99/102 (4-3, 4-2 collectibles, 4-6: it says as accepted; REL checks vs main).
+  1:33 PM: STOP (head 0d7da4ea6; evidence hang-easy/): the real page FREEZES on adult EASY SIDEWAYS at r7b's pad mid-lift (x ~15,560, game
+  ~99 s), 3 of 3 (one probe with the molting line out); Normal sideways + upright reach the shrine; headless castBots Easy 40/40. On d76f6a15e
+  (before the queue + mist merges) Easy sideways reached the shrine (125.8 s). The lead LOOKED at the last frame (Pokey on the pad beside the
+  tall cliff, no mist in view). RULED: engine fault -> NEW lane ENG-HANG. DIRECT-43 meanwhile: mist stills, drawcheck, lock vs b7ed322ba, the
+  whole suite; holds only the Easy sideways trace until ENG-HANG's head.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. Final head 6e9e0baaa (union merged 4052dadd7). REPORTED green:
   tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
   above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
@@ -146,6 +154,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   vineSelfSwing + levels 21/0; petals + easyMode 20/0; castBots 1-40 360/360 0 rescues (medians 1-2 s longer); lock 99/102 (same three).
   The lead LOOKED at stills-c (L3 sideways + Easy upright, the moved deck, the swing to it): petals read at his paws, never on a post: OK
   (CHECKED). Told: merge 596171612 now; lines trace + 2 page plays now; ENG-44D + directLevel44 + the suite after.
+- ENG-HANG session_01FhBbYKnwxPDR8grg6tzqV4 (engine, high; started 1:33 PM): brief cfb1773c1. The 4-3 page freeze: STEP 1 find (a CDP
+  Debugger.pause on the frozen page names the loop: the GAME (a phone would freeze) or the page bot/harness; bisect 2866a7fc3 vs dfac770ad
+  if needed), checkpoint within 25 min; STEP 2 fix at the cause on t-eng-hang from 0d7da4ea6 (bounded red test, green, plant; Easy + Normal
+  sideways traces; touched --base 0d7da4ea6; lock). Budget 1 h 15, hard stop 1 h 45.
 - ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high; started 1:07 PM): from e6741fafb, brief 1240902cd: (B) realReach's deck-to-line
   catch, (D) widen stageQuality's flower-row sample. Red on a scratch with t-direct-44, green, plants; touched --base e6741fafb, lock.
   Budget 1 h, hard stop 1 h 45.
@@ -220,3 +232,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:24 PM: ENG-45B ACCEPTED f247561b7 (the lead's accept.ts PASS, CHECKED); lane idle; DIRECT-45 on its final round.
 - 1:26 PM: ENG-46A STOP on 5-9's recorded kid runs (A1 moved them); RULED re-record, goal stays 5. (F) pushed 5a51ee394.
 - 1:29 PM: ENG-46A (F2) done: 4-6 reached at last, 86.1 s (under 100) -> DIRECT-46 woken to lengthen it (data only). (E) carried to its own job. 7 lanes working for now (ENG-44D ends soon).
+- 1:33 PM: DIRECT-43 STOP: the 4-3 page freezes on Easy sideways at r7b (new since the queue + mist merges). ENG-HANG STARTED (brief cfb1773c1). ENG-46A pushed 1185e555a; hard stop 3:45 PM for checks only. 8 lanes working for now (ENG-44D ends soon).
