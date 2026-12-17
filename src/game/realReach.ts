@@ -749,30 +749,24 @@ export class RealReach {
     return false;
   }
 
-  /** the moment to move: a calm spell in any wind nearby, the eaglets asleep (a player can wait for these) */
+  /** the moment to move: a calm spell in any wind nearby (a player can wait for these) */
   private prepareTime(a: Anchor, target?: Target) {
     const sim = this.sim;
     const x = a.kind === 'p' ? (a.a! + a.b!) / 2 : a.x ?? sim.p.x;
     const zones = (sim.stage.zones ?? []).filter((z) => z.kind === 'wind' && z.x0 < x + 1200 && z.x1 > x - 1200);
-    const nests: Array<{ x: number; every: number; offset: number }> = sim.w4?.w4?.nests?.filter((n: { x: number }) => Math.abs(n.x - x) < 900) ?? [];
     const surges: Array<{ surge: { pour: number; ease: number; quiet: number; offset: number } }> = (sim.w4?.w4?.falls ?? []).filter((w: { surge?: unknown; plug?: unknown; x: number }) => w.surge && !w.plug && Math.abs(w.x - x) < 900);
     // World 5's closing orchids near where the move starts or ends (w5Kit orchidAt: open, then closing, still a ledge)
     const ax0 = a.kind === 'p' ? a.a! : x, ax1 = a.kind === 'p' ? a.b! : x;
     const near = (ox: number) => (ox > ax0 - 420 && ox < ax1 + 420) || (!!target && ox > target.x0 - 300 && ox < target.x1 + 300);
     const orchids: Array<{ x: number; period: number; open: number; offset: number; platformId?: number }> = (sim.e.w5?.w5?.orchids ?? []).filter((o: { x: number }) => near(o.x));
-    if (!zones.length && !nests.length && !surges.length && !orchids.length) return;
-    // how long it stays calm from t: until the next gust blows (its warning is still calm), until the eaglets next stir
+    if (!zones.length && !surges.length && !orchids.length) return;
+    // how long it stays calm from t: until the next gust blows (its warning is still calm)
     const calmFor = (t: number) => {
       let m = 4;
       for (const z of zones) {
         const s = cyclePos(t, z.offset, z.period);
         const quiet = z.period - z.active;
         m = Math.min(m, s < quiet ? quiet - s : 0);
-      }
-      for (const n of nests) {
-        const c = cyclePos(t, n.offset, n.every);
-        const sleep = n.every - 1.2 - 1.6;
-        m = Math.min(m, c < sleep ? sleep - c : 0);
       }
       // a surging fall: its quiet spell, and the last of its easing (waterfalls.ts surgeFlow)
       for (const { surge: q } of surges) {
