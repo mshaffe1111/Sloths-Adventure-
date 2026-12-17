@@ -84,7 +84,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 1. 4-3 + 4-4 release (0.10.14): one REL lane (xhigh) once DIRECT-43 and DIRECT-44 finish; the lead plays both; Matt's "push".
 2. DIRECT-45 (4-5 "Together", brief ebd44010b) after ENG-45A's accept. Then 4-6 (ENG-46A) -> DIRECT-46.
 3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
-   spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade).
+   spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade). That run also brings back the PICKED SOURCE images (lossless), so
+   any later re-cut is free and local.
 4. Carried engine items: the door label under the menu leaf (labelSafe.ts ignores HUD corners); the page bot's process shim
    (firsttimer.ts:8310); "Gusts blow on a beat." said twice; drawcheck's 7 inherited breaches; vite outliving npx (netshoot/feathershoot);
    soil fills; the W4 rest pool; 3-8's dark shrine; job 26 (realReach pushes boulders only in its first loop); Easy sparkle; and the
