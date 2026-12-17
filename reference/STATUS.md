@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:56 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 11:14 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -51,12 +51,14 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   CHECKED). Rough spot named: upright, low in the gorge, the thin rows read as a column of round beads. JOB 2 GO: the room's render
   cost (~72 ms headless upright vs ~20 for 4-2, inherited), cause first, to within 1.25x 4-2; with it, the thin rows as fewer, larger,
   uneven puffs, 1e green, retakes; GO given this morning. Budget 1 h 30, hard stop 2 h 15. DIRECT-43 merges its final head with ENG-QUEUE's.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): DONE. 4-5's pieces ACCEPTED 0b5a3d8a2 by the standing ruling (the lead read
-  touched-0b5a3d8a2.txt: 4043 pass, the only reds validate.test 40-43, the same four names as its base log; lock 102/102; netBots 1-3
-  135/135, page bot matrix 90/90 to the shrine, drawcheck PASS REPORTED; logs on t-eng-45a b54bff197; CHECKED). Its checks had finished
-  Tue night; the logs survived uncommitted. Frozen; told to stop.
-- DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b, branch t-direct-45. Started
-  this morning; checkpoint (a) the plan in 20 min, then the lead's GO; 2 h from GO, hard stop 4 h.
+- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): 4-5's pieces ACCEPTED 0b5a3d8a2 (logs read by the lead; CHECKED). Fault jobs
+  for DIRECT-45 on one head line: (1) a net knot gets its own tip 'w4:knotNet', "Hang still under the knot. I'll untie it." (the shared
+  'w4:knot' vine tip would never teach 4-5); (2) stageTime.ts learns nets and knots (4-5 models 63 s, stageQuality #42/#49 red); (3)
+  zones.test #113 judges a direct level by its own data, the check still biting. Budget to ~1:15 PM. DIRECT-45 merges its final head.
+- DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. PLAN (dceaaf1c3) GO: type
+  'ascent'; words as level44 (dotLinesData rows); pokeyJournal '4-5' = the lead's "Climbed the soldiers' old nets across the falls. Dot untied
+  the knots. I hung on. We take turns."; knot-gated ledges >= 180 px over the net (ACCEPTED). LAID 1c8c770c7 (tsc, validateStage both
+  settings, REPORTED). Two engine reds sent to ENG-45A. 2 h from GO, hard stop 4 h.
 - ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces, code head 671f4819d (framing ACCEPTED on the look Tue). RESUMED: the
   checks once, base da6d54f1d; budget 1 h 30. Its monkey/horn/gate art waits for the re-run.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces, code head a8f2d4d04 (four look items ACCEPTED Tue). RESUMED: prove
@@ -98,3 +100,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   dde67c4c8 (accept.ts PASS, stills looked at); its job 2 GO with the thin-row beads folded in.
 - 10:52 AM: Matt topped up HF by $55 (total $58.93; the true balance before was $3.93). The art re-run started (6b2404ceecc075d8acb99e2e).
 - 10:56 AM: the chime union e6741fafb ACCEPTED by ruling (logs read); DIRECT-44 GO for its final round. ENG-46A: the bottom puffs are its own spray screen; fixing.
+- 11:14 AM: DIRECT-45 laid 4-5; three engine faults to ENG-45A (net-knot tip, stageTime nets/knots, zones.test for direct levels). ENG-QUEUE fixed
+  its own two w5Order reds at fc2960f7a (checks re-running). ENG-MIST named job 2's cause (61 puff images a frame, w4Play.ts:867-888). Art: round-1 cuts done.
