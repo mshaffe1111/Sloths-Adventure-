@@ -96,8 +96,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   the old 4-6 builder's full retirement (buildKapok's mist flag, ~600 lines, 8 test files).
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" (brief 2fb29d42f, the lead's words in it). Layout
   bf3a815cc (20,400 wide, 14 dives, the wall's fifth step). Earlier rounds today: its REPORT.md on t-direct-46. FINAL ROUND sent 3:45 PM:
-  merged head 0b394726b (b43261f3e + ENG-46B 5ba0b91c7 + ENG-46C a22375c48, both clean, tsc 0; REPORTED 3:46). Running: castBots 1-40
-  both settings; then dive bots, seedlist, lines traces Normal + Easy on the real page, lock vs 4609d2d7a, drawcheck, stills (the lead
+  merged head 0b394726b (b43261f3e + ENG-46B 5ba0b91c7 + ENG-46C a22375c48, both clean, tsc 0; REPORTED 3:46). 3:53 PM (REPORTED): castBots 1-40 both
+  settings 360/360, 0 rescues (quick medians kid N 135.7 / E 130.9, adult 135.7 / 131.0); walkUnderSlot #6 its own (pinned the old
+  4-6's planks) re-found by property, head f0ac9c610; zones #14 not its (ENG-45A's e89490b44 on t-direct-45 makes it green: carried to
+  REL-45 by name). Next: dive bots, seedlist, lines traces Normal + Easy on the real page, lock vs 4609d2d7a, drawcheck, stills (the lead
   looks). Reds: stageQuality 1 + 8 = ENG-46E's; zones 7 and walkUnderSlot 6: whose (run on 4609d2d7a and on the head); validate 40-43
   inherited by ruling. LOOK items: the twist's second line high upright behind the HUD (where it is laid = data, the camera = engine);
   a faint line in the falls behind the twist. Budget 1 h 30, hard stop 2 h (~5:45 PM). Then REL-45 (4-5 + 4-6).
@@ -256,3 +258,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (round 2, picks; terminate unconfirmed, the 25-min limit ends it; balance ~$53.11 ESTIMATED). DIRECT-48 next when a lane frees.
 - 3:57 PM: 4-8 STARTED: DIRECT-48 (new session, plan first) on ENG-48A's head; ENG-48A woken as ENG-48B to port A1 (castBots
   on 4-8 waits for it). Working lanes: REL-44, DIRECT-46, ENG-46E, ENG-48B, DIRECT-48; DIRECT-43 and DIRECT-44 finish their suites.
+- 3:57 PM: REL-44's What's New APPROVED (title 'Slow down, then hold on'; 4-3, 4-4, Dot warns before a new danger, a cut story
+  told whole after; each line checked against the code by REL-44, file:line). DIRECT-46's reds settled (above).
