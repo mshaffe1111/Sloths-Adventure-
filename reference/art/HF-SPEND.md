@@ -248,3 +248,12 @@ each half's contact sheet the moment that half ends. Balance before: $58.93 (Mat
 |---|---|---|---|---|
 | 10:51-11:35 AM | sandbox 6b2404ceecc075d8acb99e2e (h200, ostris/aitoolkit, --forward-hf-token, limit 50 min, name paint-789b): spec-789a via run789.sh (66 takes), then round 2 spec-789r via run789r.sh (12 takes: the mossy lip again with no faces, the spire's crown and wall, Pokey surprised); cut in the sandbox with cut789.py (jobs-789r1, -r2a, -r2b), brought back as one tar (checksum matched), TERMINATED by the lead (status CANCELED, CHECKED 11:35 AM) | the lead | ~$4.17 (the full 50-min limit at ~$5/hour: the upper bound, not read from the bill) | 20 files in reference/art/hf789/cut for 4-7, 4-8 and 4-9 (Pokey's 4 slide frames + surprised, 5 capuchin poses, the moss pieces, gate, horn, collar, her doors, ledge and lip). Held back: crown-band and spire-wall (seam ghosting), re-cut on the next run |
 Balance after: ~$54.76 (ESTIMATED: Matt's $58.93 less this run's upper bound). Logged by the lead.
+
+## 2026-12-17 afternoon (4-6's wind and rest nook: the LEAD, for ENG-46C)
+Decided by the lead (2:26 PM ET): ENG-46C found 4-6's wake painting itself reads as falling water (white vertical streaks) and the rest
+panel's roof reads as a slab. Spec reference/art/hf46c/spec-46c.json (3ffd39882): wind-tile x4 and wind-crown x3 (rising air on black,
+alpha from light, as hf46's wake), rest-nook x3 (on magenta). Balance before: ~$54.76 (ESTIMATED from Matt's $58.93).
+| When (ET) | Job | Decided by | Cost | What it bought |
+|---|---|---|---|---|
+| 2:35-~3:10 PM | sandbox 6b243bb50b2303e815901d8d (rtx-pro-6000, ostris/aitoolkit:latest, --forward-hf-token, limit 25 min, name paint-46c): created ~2:35, hardware/image wait to ~2:46 (a worker restart in the lead's session in between), run46c.sh started 2:46 | the lead | <= ~$1.15 (25 min x $2.75/60, the upper bound) | (filled in when cut) |
+Balance after: ~$53.61 (ESTIMATED, upper bound charged).
