@@ -1,0 +1,305 @@
+head c77e1fa4c5348edc43a7724c68cd89f4abe81acf
+# touched.ts e6741fafb..HEAD: 1 changed source files (realReach)
+src/game/stage11.test.ts
+src/game/stageQuality.test.ts
+src/game/w4RealReach.test.ts
+src/game/w5RealReach.test.ts
+# 4 test files
+TAP version 13
+# Subtest: 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+ok 1 - 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+  ---
+  duration_ms: 8010.24969
+  type: 'test'
+  ...
+# Subtest: 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+ok 2 - 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+  ---
+  duration_ms: 8776.128565
+  type: 'test'
+  ...
+# Subtest: 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+ok 3 - 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+  ---
+  duration_ms: 0.616679
+  type: 'test'
+  ...
+# Subtest: the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+ok 4 - the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+  ---
+  duration_ms: 0.516762
+  type: 'test'
+  ...
+# Subtest: in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+ok 5 - in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+  ---
+  duration_ms: 623.866222
+  type: 'test'
+  ...
+# PLAYED World 1: 1-1 189.2 gen2 | 1-2 212.6 gen2 | 1-3 240.5 gen2 | 1-4 299.7 gen2 | 1-5 261.2 gen2 | 1-6 277.0 gen2 | 1-7 204.6 gen2 | 1-8 206.4 gen2 | 1-9 194.0 gen2
+# PLAYED World 2: 2-1 223.7 gen2 | 2-2 257.3 gen2 | 2-3 179.0 gen2 | 2-4 245.7 gen2 | 2-5 225.4 gen2 | 2-6 172.0 gen2 | 2-7 207.7 gen2 | 2-8 185.1 | 2-9 245.1 gen2
+# PLAYED World 3: 3-1 169.7 gen2 | 3-2 173.0 | 3-3 160.2 | 3-4 201.3 | 3-5 172.6 | 3-6 212.9 | 3-7 126.5 | 3-8 148.6 | 3-9 139.2
+# PLAYED World 4: 4-1 146.3 | 4-2 232.5 | 4-3 224.0 | 4-4 324.1 | 4-5 199.3 | 4-D 126.1 | 4-6 197.8 | 4-7 103.9 | 4-8 303.0 | 4-9 291.5
+# PLAYED World 5: 5-M 32.5 | 5-1 247.0 | 5-2 316.5 | 5-3 243.8 | 5-4 350.1 | 5-5 251.7 | 5-6 197.2 | 5-7 189.4 gen2 | 5-8 186.6 | 5-9 219.8 gen2
+# PLAYED World 6: 6-1 196.9 gen2 | 6-2 195.8 gen2 | 6-3 192.3 gen2 | 6-4 201.6 gen2 | 6-5 207.2 gen2 | 6-6 198.6 gen2 | 6-7 197.0 gen2 | 6-8 178.5 | 6-9 251.6 gen2
+# PLAYED World 7: 7-1 211.3 gen2 | 7-2 210.0 | 7-3 227.8 gen2 | 7-4 40.4 | 7-5 205.5 gen2 | 7-6 193.3 gen2 | 7-7 211.8 gen2 | 7-8 213.6 | 7-9 219.0 gen2
+# PLAYED World 8: 8-1 217.9 gen2 | 8-2 218.2 gen2 | 8-3 206.9 gen2 | 8-4 231.1 | 8-5 224.0 gen2 | 8-6 200.7 gen2 | 8-7 242.9 | 8-8 218.3 gen2 | 8-9 287.5 gen2
+# PLAYED World 9: 9-1 215.9 | 9-2 229.5 | 9-3 220.2 | 9-4 234.7 | 9-5 225.0 | 9-6 234.7 | 9-7 221.8 | 9-8 244.5 | 9-9 242.5
+# PLAYED World 10: 10-1 230.7 | 10-2 234.5 | 10-3 238.2 | 10-4 238.5 | 10-5 220.7 | 10-6 223.4 | 10-7 241.5 | 10-8 257.3 | 10-9 255.7
+# GROWTH World 1 -> 2 (gen2 9g+0o -> gen2 8g+1o): whole 212.6 -> 223.7 JUDGED; gen2 212.6 (9) -> 225.4 (8); old NaN (0) -> 185.1 (1); line: at most 6 s shorter (as played)
+# GROWTH World 2 -> 3 (gen2 8g+1o -> old 1g+8o): whole 223.7 -> 169.7; gen2 225.4 (8) -> 169.7 (1); old 185.1 (1) -> 172.6 (8); line: at most 6 s shorter (as played)
+# GROWTH World 3 -> 4 (old 1g+8o -> old 0g+10o): whole 169.7 -> 224.0 JUDGED; gen2 169.7 (1) -> NaN (0); old 172.6 (8) -> 224.0 (10); line: at most 6 s shorter (as played)
+# GROWTH World 4 -> 5 (old 0g+10o -> old 2g+8o): whole 224.0 -> 243.8 JUDGED; gen2 NaN (0) -> 219.8 (2); old 224.0 (10) -> 247.0 (8); line: at most 6 s shorter (as played)
+# GROWTH World 5 -> 6 (old 2g+8o -> gen2 8g+1o): whole 243.8 -> 197.0; gen2 219.8 (2) -> 198.6 (8); old 247.0 (8) -> 178.5 (1); line: at most 6 s shorter (as played)
+# GROWTH World 6 -> 7 (gen2 8g+1o -> mix 6g+3o): whole 197.0 -> 211.3; gen2 198.6 (8) -> 211.8 (6) JUDGED; old 178.5 (1) -> 210.0 (3); line: at most 6 s shorter (as played)
+# GROWTH World 7 -> 8 (mix 6g+3o -> gen2 7g+2o): whole 211.3 -> 218.3; gen2 211.8 (6) -> 218.2 (7) JUDGED; old 210.0 (3) -> 242.9 (2); line: at most 6 s shorter (as played)
+# GROWTH World 8 -> 9 (gen2 7g+2o -> old 0g+9o): whole 218.3 -> 229.5; gen2 218.2 (7) -> NaN (0); old 242.9 (2) -> 229.5 (9); line: at most 6 s shorter (as played)
+# GROWTH World 9 -> 10 (old 0g+9o -> old 0g+9o): whole 229.5 -> 238.2 JUDGED; gen2 NaN (0) -> NaN (0); old 229.5 (9) -> 238.2 (9); line: at most 6 s shorter (as played)
+# FORKS counts: the old population, designed layouts: odd stages ordinary 20 reversed 19; every old-generator stage ordinary 34 reversed 34. 31 old-generator stages (the fixed 0.10.7 population; 3-5, 3-6, 3-7, 3-8, 3-9 now direct, built here as the old generator laid it) x 3 variants: 14 builds with one fork, 6 of them reversed (at most half); 78 builds with 2+ forks, 16 of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)
+# FORKS counts: the reversed share 34 of 68 = 50% (at most 60%)
+# FORKS counts, AS SHIPPED (printed, not a rule): 26 old-generator stages: designed layouts ordinary 31 reversed 31; 6 builds with one fork, 3 of them reversed
+# speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 43.7 ms median of 75 (min 35, max 96; 58 ms on the CI runner of run 48453927816 (raw p90 296 ms)), scale 1.33; raw thread CPU p90 265 ms, max 567 ms; scaled p90 391 ms, max 829 ms (25 stages)
+# Subtest: every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 6 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  ---
+  duration_ms: 78072.243976
+  type: 'test'
+  ...
+# Subtest: the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 7 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 23307.679398
+  type: 'test'
+  ...
+# Subtest: the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+ok 8 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+  ---
+  duration_ms: 0.497099
+  type: 'test'
+  ...
+# Subtest: two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 9 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+  ---
+  duration_ms: 0.20812
+  type: 'test'
+  ...
+# Subtest: the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 10 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+  ---
+  duration_ms: 0.280093
+  type: 'test'
+  ...
+# Subtest: a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+ok 11 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+  ---
+  duration_ms: 0.339366
+  type: 'test'
+  ...
+# Subtest: the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 12 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+  ---
+  duration_ms: 946.930884
+  type: 'test'
+  ...
+# Subtest: ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 13 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+  ---
+  duration_ms: 8945.801246
+  type: 'test'
+  ...
+# Subtest: every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 14 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+  ---
+  duration_ms: 2010.244477
+  type: 'test'
+  ...
+# Subtest: both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 15 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+  ---
+  duration_ms: 61284.866781
+  type: 'test'
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 16 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 3989.301877
+  type: 'test'
+  ...
+# Subtest: the lane check catches a lane that cannot be crossed
+ok 17 - the lane check catches a lane that cannot be crossed
+  ---
+  duration_ms: 13.276709
+  type: 'test'
+  ...
+# Subtest: a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 18 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+  ---
+  duration_ms: 4148.651521
+  type: 'test'
+  ...
+# Subtest: skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 19 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+  ---
+  duration_ms: 299.30668
+  type: 'test'
+  ...
+# Subtest: every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 20 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+  ---
+  duration_ms: 2259.832827
+  type: 'test'
+  ...
+# Subtest: fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 21 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+  ---
+  duration_ms: 326.287278
+  type: 'test'
+  ...
+# Subtest: no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 22 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+  ---
+  duration_ms: 1673.111776
+  type: 'test'
+  ...
+# Subtest: animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 23 - animals stand clear of take-offs and landings; narrow landings are rare and late
+  ---
+  duration_ms: 16839.6175
+  type: 'test'
+  ...
+# Subtest: checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 24 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+  ---
+  duration_ms: 724.609561
+  type: 'test'
+  ...
+# Subtest: platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 25 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+  ---
+  duration_ms: 598.770915
+  type: 'test'
+  ...
+# Subtest: a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 26 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+  ---
+  duration_ms: 72.553858
+  type: 'test'
+  ...
+# Subtest: a row or an arc of flowers is one species
+ok 27 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 4780.288588
+  type: 'test'
+  ...
+# Subtest: every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 28 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+  ---
+  duration_ms: 17152.07969
+  type: 'test'
+  ...
+# Subtest: the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 29 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+  ---
+  duration_ms: 7452.05672
+  type: 'test'
+  ...
+# Subtest: generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 30 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+  ---
+  duration_ms: 12858.956022
+  type: 'test'
+  ...
+# Subtest: the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 31 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+  ---
+  duration_ms: 2200.967014
+  type: 'test'
+  ...
+# Subtest: 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 32 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 2485.579986
+  type: 'test'
+  ...
+# Subtest: 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 33 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 37216.296261
+  type: 'test'
+  ...
+# Subtest: 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 34 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 10102.56782
+  type: 'test'
+  ...
+# Subtest: 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 35 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 27412.756274
+  type: 'test'
+  ...
+# Subtest: 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 36 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 13860.67944
+  type: 'test'
+  ...
+# Subtest: 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 37 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 5821.079718
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 38 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 3707.62007
+  type: 'test'
+  ...
+# Subtest: 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 39 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 18214.98566
+  type: 'test'
+  ...
+# Subtest: 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 40 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 10994.935327
+  type: 'test'
+  ...
+# Subtest: 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 41 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 6281.453223
+  type: 'test'
+  ...
+# Subtest: 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 42 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 7336.600519
+  type: 'test'
+  ...
+# Subtest: 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 43 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 21914.897746
+  type: 'test'
+  ...
+# Subtest: 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 44 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 3910.60395
+  type: 'test'
+  ...
+1..44
+# tests 44
+# suites 0
+# pass 44
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 254969.503117
+EXIT 0

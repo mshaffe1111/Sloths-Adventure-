@@ -1,0 +1,18 @@
+head c8175569c884369c0f507d2104014ad90b49f95d
+TAP version 13
+# Subtest: a row or an arc of flowers is one species
+ok 1 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 13241.546772
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 14324.89756
+EXIT 0

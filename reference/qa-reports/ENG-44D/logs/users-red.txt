@@ -1,0 +1,407 @@
+head 480ce061e708b48df4f5411f48e12af3a366bee7
+TAP version 13
+# Subtest: standing still past the end of a ledge, he is drawn back until about a quarter of him is over the air, and teeters there
+ok 1 - standing still past the end of a ledge, he is drawn back until about a quarter of him is over the air, and teeters there
+  ---
+  duration_ms: 354.160405
+  type: 'test'
+  ...
+# Subtest: moving off the spot, the picture rejoins his footing within a few frames
+ok 2 - moving off the spot, the picture rejoins his footing within a few frames
+  ---
+  duration_ms: 80.853383
+  type: 'test'
+  ...
+# Subtest: the end of a ledge that carries on at the same height is no edge: he stays where he stopped
+ok 3 - the end of a ledge that carries on at the same height is no edge: he stays where he stopped
+  ---
+  duration_ms: 41.204718
+  type: 'test'
+  ...
+# Subtest: walking off a ledge happens where it always did (the footing is unchanged), and a held steer is never pulled back
+ok 4 - walking off a ledge happens where it always did (the footing is unchanged), and a held steer is never pulled back
+  ---
+  duration_ms: 36.813964
+  type: 'test'
+  ...
+# Subtest: a ledge too narrow to step back on is left alone
+ok 5 - a ledge too narrow to step back on is left alone
+  ---
+  duration_ms: 56.093262
+  type: 'test'
+  ...
+# Subtest: 1-1: every sampled roll is long enough and passes the level check
+ok 6 - 1-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1167.329823
+  type: 'test'
+  ...
+# Subtest: 1-2: every sampled roll is long enough and passes the level check
+ok 7 - 1-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1287.344542
+  type: 'test'
+  ...
+# Subtest: 1-3: every sampled roll is long enough and passes the level check
+ok 8 - 1-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 937.256327
+  type: 'test'
+  ...
+# Subtest: 1-4: every sampled roll is long enough and passes the level check
+ok 9 - 1-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 3318.676004
+  type: 'test'
+  ...
+# Subtest: 1-5: every sampled roll is long enough and passes the level check
+ok 10 - 1-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1249.867873
+  type: 'test'
+  ...
+# Subtest: 1-6: every sampled roll is long enough and passes the level check
+ok 11 - 1-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 20791.471394
+  type: 'test'
+  ...
+# Subtest: 1-7: every sampled roll is long enough and passes the level check
+ok 12 - 1-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 6804.175845
+  type: 'test'
+  ...
+# Subtest: 1-8: every sampled roll is long enough and passes the level check
+ok 13 - 1-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 844.7845
+  type: 'test'
+  ...
+# Subtest: 1-9: every sampled roll is long enough and passes the level check
+ok 14 - 1-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 829.859968
+  type: 'test'
+  ...
+# Subtest: 2-1: every sampled roll is long enough and passes the level check
+ok 15 - 2-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 13471.557468
+  type: 'test'
+  ...
+# Subtest: 2-2: every sampled roll is long enough and passes the level check
+ok 16 - 2-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 598.52258
+  type: 'test'
+  ...
+# Subtest: 2-3: every sampled roll is long enough and passes the level check
+ok 17 - 2-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 464.070289
+  type: 'test'
+  ...
+# Subtest: 2-4: every sampled roll is long enough and passes the level check
+ok 18 - 2-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4800.998812
+  type: 'test'
+  ...
+# Subtest: 2-5: every sampled roll is long enough and passes the level check
+ok 19 - 2-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 511.429382
+  type: 'test'
+  ...
+# Subtest: 2-6: every sampled roll is long enough and passes the level check
+ok 20 - 2-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 585.155978
+  type: 'test'
+  ...
+# Subtest: 2-7: every sampled roll is long enough and passes the level check
+ok 21 - 2-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 531.814535
+  type: 'test'
+  ...
+# Subtest: 2-8: every sampled roll is long enough and passes the level check
+ok 22 - 2-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2109.985479
+  type: 'test'
+  ...
+# Subtest: 2-9: every sampled roll is long enough and passes the level check
+ok 23 - 2-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 724.34734
+  type: 'test'
+  ...
+# Subtest: 3-1: every sampled roll is long enough and passes the level check
+ok 24 - 3-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 16151.133054
+  type: 'test'
+  ...
+# Subtest: 3-2: every sampled roll is long enough and passes the level check
+ok 25 - 3-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 47.487863
+  type: 'test'
+  ...
+# Subtest: 3-3: every sampled roll is long enough and passes the level check
+ok 26 - 3-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 46.570347
+  type: 'test'
+  ...
+# Subtest: 3-4: every sampled roll is long enough and passes the level check
+ok 27 - 3-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 68.126831
+  type: 'test'
+  ...
+# Subtest: 3-5: every sampled roll is long enough and passes the level check
+ok 28 - 3-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 51.799381
+  type: 'test'
+  ...
+# Subtest: 3-6: every sampled roll is long enough and passes the level check
+ok 29 - 3-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 151.252098
+  type: 'test'
+  ...
+# Subtest: 3-7: every sampled roll is long enough and passes the level check
+ok 30 - 3-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 56.921177
+  type: 'test'
+  ...
+# Subtest: 3-8: every sampled roll is long enough and passes the level check
+ok 31 - 3-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 72319.457587
+  type: 'test'
+  ...
+# Subtest: 3-9: every sampled roll is long enough and passes the level check
+ok 32 - 3-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 28.916875
+  type: 'test'
+  ...
+# Subtest: 4-1: every sampled roll is long enough and passes the level check
+ok 33 - 4-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2029.688443
+  type: 'test'
+  ...
+# Subtest: 4-2: every sampled roll is long enough and passes the level check
+ok 34 - 4-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2530.625877
+  type: 'test'
+  ...
+# Subtest: 4-3: every sampled roll is long enough and passes the level check
+ok 35 - 4-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 971.09698
+  type: 'test'
+  ...
+# Subtest: 4-4: every sampled roll is long enough and passes the level check
+ok 36 - 4-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 513.697676
+  type: 'test'
+  ...
+# Subtest: 4-5: every sampled roll is long enough and passes the level check
+ok 37 - 4-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 784.608146
+  type: 'test'
+  ...
+# Subtest: 4-6: every sampled roll is long enough and passes the level check
+ok 38 - 4-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 11696.005052
+  type: 'test'
+  ...
+# Subtest: 4-7: every sampled roll is long enough and passes the level check
+ok 39 - 4-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 867.10588
+  type: 'test'
+  ...
+# Subtest: 4-8: every sampled roll is long enough and passes the level check
+ok 40 - 4-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4819.018883
+  type: 'test'
+  ...
+# Subtest: 4-9: every sampled roll is long enough and passes the level check
+ok 41 - 4-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4844.079363
+  type: 'test'
+  ...
+# Subtest: 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+ok 42 - 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+  ---
+  duration_ms: 5884.773355
+  type: 'test'
+  ...
+# Subtest: 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+ok 43 - 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+  ---
+  duration_ms: 5500.257978
+  type: 'test'
+  ...
+# Subtest: 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+ok 44 - 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+  ---
+  duration_ms: 0.902296
+  type: 'test'
+  ...
+# Subtest: the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+ok 45 - the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+  ---
+  duration_ms: 0.35099
+  type: 'test'
+  ...
+# Subtest: in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+ok 46 - in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+  ---
+  duration_ms: 213.332738
+  type: 'test'
+  ...
+# Subtest: 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 47 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 1666.747436
+  type: 'test'
+  ...
+# Subtest: 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 48 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 26886.401076
+  type: 'test'
+  ...
+# Subtest: 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 49 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 8383.825665
+  type: 'test'
+  ...
+# Subtest: 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 50 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4174.431366
+  type: 'test'
+  location: '/tmp/claude-0/s/920056889638/scratchpad/red/src/game/w4RealReach.test.ts:26:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: stranded at p2.1 (x 3071..3327, y 720)',
+    +   'seed 1: stranded at p3.2 (x 4431..4687, y 720)',
+    +   'seed 1: stranded at p4.3 (x 6501..6757, y 720)',
+    +   'seed 1: stranded at p5.4 (x 8211..8467, y 720)',
+    +   'seed 1: stranded at p6.5 (x 10154..10410, y 720)',
+    +   'seed 1: stranded at p8.7 (x 13717..13963, y 720)',
+    +   'seed 1: stranded at p9.8 (x 14571..14827, y 720)',
+    +   'seed 1: stranded at p10.9 (x 16774..17030, y 720)',
+    +   'seed 1: stranded at p11.10 (x 18791..19047, y 720)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: stranded at p2.1 (x 3071..3327, y 720)'
+    1: 'seed 1: stranded at p3.2 (x 4431..4687, y 720)'
+    2: 'seed 1: stranded at p4.3 (x 6501..6757, y 720)'
+    3: 'seed 1: stranded at p5.4 (x 8211..8467, y 720)'
+    4: 'seed 1: stranded at p6.5 (x 10154..10410, y 720)'
+    5: 'seed 1: stranded at p8.7 (x 13717..13963, y 720)'
+    6: 'seed 1: stranded at p9.8 (x 14571..14827, y 720)'
+    7: 'seed 1: stranded at p10.9 (x 16774..17030, y 720)'
+    8: 'seed 1: stranded at p11.10 (x 18791..19047, y 720)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/920056889638/scratchpad/red/src/game/w4RealReach.test.ts:46:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 51 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 15900.444815
+  type: 'test'
+  ...
+# Subtest: 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 52 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 6519.064735
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 53 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4418.238082
+  type: 'test'
+  ...
+# Subtest: 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 54 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 19157.421698
+  type: 'test'
+  ...
+# Subtest: 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 55 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 8616.535111
+  type: 'test'
+  ...
+# Subtest: 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 56 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4974.422551
+  type: 'test'
+  ...
+# Subtest: 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 57 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 5793.312351
+  type: 'test'
+  ...
+# Subtest: 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 58 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 21167.889208
+  type: 'test'
+  ...
+# Subtest: 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 59 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 3031.732331
+  type: 'test'
+  ...
+1..59
+# tests 59
+# suites 0
+# pass 58
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 332379.543101
+EXIT 1
