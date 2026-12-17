@@ -43,6 +43,8 @@ const WORDS = {
   way: ['Pokey', 'half', "Dot's flying lower than yesterday. I'm pretending I haven't noticed. She's pretending I haven't."],
 } as const;
 
+/** the rides in the order he meets them: the dives straight down a basin (4-91's, 4-93's, the twist's first), never her great dive */
+const ridesOf = (s: Setting): DiveRow[] => all(s, 'dives').filter((q) => q.from.x === q.to.x && !q.once);
 /** how high a double jump lifts his feet (px): no ledge he must ride to stands within it of the ledge he rides from */
 const JUMP_RISE = (PHYS.jumpV ** 2) / (2 * PHYS.gravUp) + (PHYS.doubleV ** 2) / (2 * PHYS.gravUp);
 
@@ -84,18 +86,19 @@ test("the words, verbatim: Dot's three teach lines and the ending (one row each)
 test("the design's order, and each teach before its thing, on calm ground", () => {
   for (const s of SETTINGS) {
     const b = L(s).beats;
-    assert.deepEqual(b.map((q) => q.name), ['1 her falls', '2 the first ride', '3 her line', '4 the wall', '5 the rest', '6 crosswind', '7 let go early', '8 her great dive']);
+    assert.deepEqual(b.map((q) => q.name), ['1 her falls', '2 the first ride', '3 her line', '4 the wall', '5 the rest', '6 crosswind', '7 her line on the shelf', '8 let go early', '9 her great dive']);
     const d = (i: number) => b[i].dives ?? [];
     assert.ok(!b[0].dives?.length && !b[0].says?.length, `${s}: her falls: nothing but the ground`);
     assert.ok(d(1).length === 1 && d(1)[0].feather && d(1)[0].fall, `${s}: the first ride: a feather rides its wake, the tall fall behind`);
     assert.ok(d(2).length === 1 && d(2)[0].to.x - d(2)[0].from.x >= 800, `${s}: her line, long and shallow along his way`);
     // (the wall: four wakes up it, and her line again on its first step, long and shallow along the ledge)
-    assert.equal(d(3).filter((q) => q.wake.bottom - q.wake.top > 400).length, 4, `${s}: four wakes up the wall`);
+    assert.equal(d(3).filter((q) => q.wake.bottom - q.wake.top > 400).length, 5, `${s}: five wakes up the wall`);
     assert.equal(d(3).filter((q) => q.to.x - q.from.x >= 800).length, 1, `${s}: her line again on the wall`);
     assert.ok(b[4].panels?.length === 1 && b[4].hearts?.length === 1 && b[4].flags?.length === 1 && !b[4].dives?.length, `${s}: the rest`);
     assert.ok(d(5).length === 2 && d(5).every((q) => (q.lean ?? 0) > 0) && b[5].gusts?.length === 2, `${s}: the crosswind, twice`);
-    assert.equal(d(6).length, 2, `${s}: the twist's two dives`);
-    assert.ok(d(7).length === 1 && d(7)[0].once && d(7)[0].fall, `${s}: her great dive, once`);
+    assert.ok(d(6).length === 1 && d(6)[0].to.x - d(6)[0].from.x >= 800 && (b[6].floors ?? []).some((q) => (q.thin ?? 0) <= 30), `${s}: her line a third time, its lip`);
+    assert.equal(d(7).length, 2, `${s}: the twist's two dives`);
+    assert.ok(d(8).length === 1 && d(8)[0].once && d(8)[0].fall, `${s}: her great dive, once`);
     // (each teach before its thing: the ride's before the first basin, her line's before her lane starts, the drop's before the twist's
     //  basin; the ending once he stands above the mist)
     const [ride, line, drop, gone] = all(s, 'says');
@@ -113,8 +116,9 @@ test("the design's order, and each teach before its thing, on calm ground", () =
 test('every ride is the only way up: the next ledge out of a double jump, the wake from the basin floor to WAKE_OVER over it, clear of her line', () => {
   // (ledge he rides from, the ledge it carries him to, its dive) for the first ride, the wall's three, the crosswind, the twist
   const rides = (s: Setting) => {
-    const d = all(s, 'dives');
-    return [[Y.low, Y.h1, d[0]], [Y.h1, Y.h2, d[2]], [Y.h2, Y.h3, d[4]], [Y.h3, Y.h4, d[5]], [Y.h4, Y.h5, d[6]], [Y.h5, Y.cross, d[7]], [Y.cross, Y.cross2, d[8]], [Y.cross2, Y.twist, d[9]]] as const;
+    const r = ridesOf(s), ledges = [Y.low, Y.h1, Y.h2, Y.h3, Y.h4, Y.h5, Y.h6, Y.cross, Y.cross2, Y.twist];
+    assert.equal(r.length, ledges.length - 1, `${s}: a ride between every two ledges`);
+    return r.map((d, i) => [ledges[i], ledges[i + 1], d] as const);
   };
   for (const s of SETTINGS) {
     for (const [from, to, d] of rides(s)) {
@@ -125,7 +129,7 @@ test('every ride is the only way up: the next ledge out of a double jump, the wa
       for (let u = 0; u <= 1; u += 0.05) assert.ok(!bodyMeets(d, diveBody(d, u), d.wake.x0 - 60, from, 64), `${s}: her dive from ${from} reaches his ledge`);
     }
     // her great dive: above the mist is the highest ground he stands on, and its wake carries him there
-    const g = all(s, 'dives')[11];
+    const g = all(s, 'dives').find((q) => q.once)!;
     assert.ok(g.wake.top < Y.top && g.wake.bottom === Y.twist + BASIN && g.once!.above === Y.top + 1, `${s}: the great dive's wake`);
     assert.equal(Math.min(...all(s, 'floors').map((f) => f.y)), Y.top, `${s}: above the mist is the highest ground`);
     assert.ok(L(s).exit.floor === Y.top && L(s).exit.x > X.b8[1], `${s}: the exit above the mist`);
@@ -147,10 +151,11 @@ test('her line: the rock lip in her lane covers him; out of her lane she never m
 
 test('up the wall her dives come closer together; the twist\'s second dive comes inside the first\'s wake; Easy never harder', () => {
   const n = all('normal', 'dives'), e = all('easy', 'dives');
-  const wall = [n[2], n[4], n[5], n[6]].map((d) => d.period);
+  const wall = ridesOf('normal').slice(1, 6).map((d) => d.period);
   assert.ok(wall.every((p, i) => i === 0 || p < wall[i - 1]), `the wall's periods ${wall.join(', ')}`);
   for (const [s, ds] of [['normal', n], ['easy', e]] as const) {
-    const [one, second] = [ds[9], ds[10]];
+    const [one, second] = L(s).beats.find((b) => b.name === '8 let go early')!.dives!;
+    void ds;
     const wakeAt = one.offset + one.tell + one.dive, diveAt = second.offset + second.tell;
     assert.ok(diveAt > wakeAt && diveAt < wakeAt + one.wake.time, `${s}: the second dive at ${diveAt} s is not inside the first wake (${wakeAt}..${wakeAt + one.wake.time})`);
   }
@@ -174,9 +179,9 @@ test("the wayside's halfway falls on the rest ledge's calm ground, after every r
     const way: Array<{ x: number; y: number; ride?: true }> = [];
     const walk = (x0: number, x1: number, y: number) => { for (let x = x0; x <= x1; x += 20) way.push({ x, y }); };
     const up = (d: DiveRow) => { const cx = (d.wake.x0 + d.wake.x1) / 2; for (let y = d.wake.bottom; y >= d.wake.top; y -= 20) way.push({ x: cx, y, ride: true }); };
-    const d = all(s, 'dives');
-    walk(X.spawn, X.b1[0], Y.low); up(d[0]); walk(X.b1[1], X.wall[0][0], Y.h1); up(d[2]); walk(X.wall[0][1], X.wall[1][0], Y.h2); up(d[4]);
-    walk(X.wall[1][1], X.wall[2][0], Y.h3); up(d[5]); walk(X.wall[2][1], X.wall[3][0], Y.h4); up(d[6]); walk(X.h5, X.panel, Y.h5);
+    const r = ridesOf(s), W = X.wall;
+    walk(X.spawn, X.b1[0], Y.low); up(r[0]); walk(X.b1[1], W[0][0], Y.h1); up(r[1]); walk(W[0][1], W[1][0], Y.h2); up(r[2]);
+    walk(W[1][1], W[2][0], Y.h3); up(r[3]); walk(W[2][1], W[3][0], Y.h4); up(r[4]); walk(W[3][1], W[4][0], Y.h5); up(r[5]); walk(X.h6, X.panel, Y.h6);
     let half: (typeof way)[number] | undefined;
     for (const q of way) {
       for (const f of flags) if (!f.reached && q.x >= f.x && Math.abs(q.y - f.y) < 60) f.reached = true;
@@ -184,7 +189,7 @@ test("the wayside's halfway falls on the rest ledge's calm ground, after every r
       if (bar.ratio() >= 0.5) { half = q; break; }
     }
     assert.ok(half, `${s}: never halfway before the panel`);
-    assert.ok(!half.ride && half.y === Y.h5 && half.x >= X.h5 && half.x < X.roof[0] && Math.abs(half.x - X.half) <= 60, `${s}: halfway at x ${half.x} y ${half.y}`);
+    assert.ok(!half.ride && half.y === Y.h6 && half.x >= X.h6 && half.x < X.roof[0] && Math.abs(half.x - X.half) <= 60, `${s}: halfway at x ${half.x} y ${half.y}`);
   }
 });
 
@@ -194,6 +199,6 @@ test("the game's own checks pass on both settings: the level check, the dives' f
     const v = validateStage(st as never) as { ok: boolean; errors: string[] };
     assert.ok(v.ok, `${s}: ${v.errors.slice(0, 3).join('; ')}`);
     assert.deepEqual(diveFaults(st.dives ?? [], st.platforms, { width: L(s).width, height: L(s).height }), [], `${s}: the dives`);
-    assert.equal(st.dives?.length, 12, `${s}: twelve dives`);
+    assert.equal(st.dives?.length, 14, `${s}: fourteen dives`);
   }
 });
