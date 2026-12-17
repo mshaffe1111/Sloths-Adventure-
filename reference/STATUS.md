@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 2:45 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 3:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -30,9 +30,11 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 
 ## Today, Thu 12-17: what reaches Matt, and by when
 1. 4-2's APK link: now (above).
-2. 4-3 + 4-4 together (0.10.14) [freeze FIXED 2:16 PM: ENG-HANG 59f42e01f accepted; 4-3 waits on its trace + suite, ENG-44E and ENG-R5]: both levels are built and wait only on engine acceptances (4-3: ENG-QUEUE + ENG-MIST; 4-4: the
-   ENG-CHIME union). Aim: a candidate on his test link tonight. NOT promised: no date until the lead runs the registration checks himself.
-3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6 on its full round (119 s now).
+2. 4-3 + 4-4 together (0.10.14): REL-44 PHASE 2 since 3:47 PM (release-0.10.14 402084d31, every merge clean, REPORTED). Left: the
+   lock, What's New, the two levels' suites (~4:30 PM), then the freeze and the full set (~2 h 30), the lead's own play, Matt's link.
+   Aim: a candidate on his test link tonight (~7:30-8 PM). NOT promised until the full set is green.
+3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6: its three engine jobs accepted 3:45 PM
+   (ENG-46A, ENG-46B, ENG-46C); DIRECT-46's final round on 0b394726b; ENG-46E on the time model.
 4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
    upper bound; balance ~$54.76 (ESTIMATED). 20 files in reference/art/hf789/cut (fe0c2938e), every one LOOKED at over a checkerboard: 4-7
    (Pokey's 4 slide frames + surprised, the moss crust/top/dip/lip), 4-8 (gate, horn, collar, 5 capuchin poses), 4-9 (her doors, her
@@ -46,14 +48,6 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (the lead read its logs: conflict-touched 88 files 777/0, lock 102/102 vs 3d07379e7; only reference/ after the head; its page plays on
   6e9e0baaa + 596171612 BAR PASS all four, one chime card, the soldiers' line). Cause: engine.ts asked zoneLineWaits without 'chimed', so the
   fallback said the row's words first and the row was dropped; the W4 kit tip fired 240 px early. Named to DIRECT-44. ENG-QUEUE ACCEPTED 2e3d0d565.
-- (history) ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (1) the union e6741fafb was ACCEPTED BY RULING on its logs, but DIRECT-44's
-  page trace found a RED: the one storm card is missing on 3 of 4 real-page plays (adult Normal fresh: none; kid Easy fresh and lessons-off: the
-  kit tip "Chimes! Wind's coming." wins). RULED (A): ENG-CHIME fixes the page path (a laid chime teach outranks the kit tip, never dropped),
-  a page-path test red on e6741fafb, the 4 plays on a scratch merge with 6e9e0baaa, touched + lock; budget 1 h 30. (2) ENG-QUEUE ACCEPTED 2e3d0d565 12:45 PM (the lead's accept.ts PASS: touched 96 files 1003/0, lock 102/102 vs 3fc614ebf, only reference/
-  after the head; CHECKED; 4-2 page shows the leaf and headwind teaches; 4-3 both settings BAR PASS, REPORTED). Earlier: NEW HEAD
-  ca97bb9a2 (fc2960f7a superseded: lines waiting behind a MOVE tip that ended were never counted as asked, so 4-2 lost its leaf and headwind
-  teaches; fix: any card that had its reading time marks the waiting lines asked; queue tests 309/309 REPORTED). Touched + lock + 4 page plays
-  running, about 60 min.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
@@ -61,10 +55,12 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
 - ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
-- ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high): WORKING as ENG-R5 since 2:07 PM (brief briefs-1215/eng-r5.txt): the trial red R5,
-  stageQuality 4-3 typical 123 s (floor 125) because stageTime.ts modelStage counts no patience wait. Job: a patience term (settle + fill
-  + a bud's rise), never twice with playedKnotSeconds; no 4-3 data change; floor never lowered. Base 233f706b3, branch t-eng-r5; bar
-  includes a scratch merge with t-direct-43 b8f3408a9. About 45 min, hard stop 1 h 15. (Earlier: ACCEPTED f247561b7 at 1:24 PM.)
+- ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high): ENG-R5 ACCEPTED BY RULING 3ed1927c2 3:45 PM (the patience term in
+  stageTime/climbTime; the lead's own touched list = its 19 files, 213/0; lock 102/102; accept.ts misread only the log's layout). 4-3
+  typical 122.8 -> ~177 s, quick 101 -> ~155 s; only 4-3 moved. CARRIED: it over-reads castBots kid N 143.5 by ~+34 s (walk pace for
+  direct levels). In REL-44's union (M-R5). WORKING as ENG-46E since 3:45 PM (brief eng-46e.txt, 91c62e222): 4-6's model reads 119 s
+  typical vs castBots kid N 135.7 (stageQuality tests 1 and 8 red on 4-6's line); cause first (15 min), likely her dive waits uncounted
+  (diveTime.ts has them); base t-eng-46b 5ba0b91c7, branch t-eng-46e; 45 min, hard stop 1 h 15 (~5:00 PM).
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
@@ -86,141 +82,54 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   PASS: touched 23 files 174/0, lock 102/102 vs 671f4819d, only reference/ after the head; the lead LOOKED at every art still and the gate
   retakes; CHECKED). Painted capuchin poses, collar, horn; the gate a shut panel of its own painted stakes, posts hugging it (draw only).
   Lane IDLE. DIRECT-48 starts when a lane frees AND ENG-46A's carried-skills bot fix (A1) has landed (4-8 would meet the same bot fault).
-- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces ACCEPTED 4609d2d7a (the lead's accept.ts PASS, CHECKED).
-  WOKEN 12:42 PM (12% context) for a FAULT JOB from DIRECT-46, on t-eng-46a: (A) castBots 4-6 0/360: the bot learns the leaf only from a
-  line saying leaf/glide (firsttimer.ts:3835) -> it must know what earlier stages taught (data, no stage ids); castBots 4-2/4-3/4-4 before/
-  after; (B) w4.nests used by no stage -> retire or toy; the journal's "Harpy Eaglets" stage (journalMet.ts eaglet ['4-6']) for the lead
-  to rule; (C) stageTime's dive waits (rollGuard 4-6 says 76 s). Budget 1 h 30, hard stop 2 h 15; accept --base 4609d2d7a.
-  Checkpoint (1) 12:52 PM RULED: A1 taughtBefore (moves an earlier stage of the same world taught, from the game's own move words; reaches
-  every world: any LIVE stage's bots worse = STOP); A2 its own wakeSteer steered for the first blowing wake on the stage, not his (GO);
-  B journal eaglet -> 4-8 (her chicks); the old nests piece retired on t-eng-46r cut from t-direct-46 + its head; C diveTime.ts in
-  ENG-45B's style. Cross-world carry-over: a carried item.
-  Checkpoint (2) 12:58 PM (REPORTED): castBots 4-6 on a scratch with A1+A2: 352/360 (was 0/360); 2 kid-normal falls at the twist (accepted);
-  6 tier misses = the game's stuck help firing while he waits for a dive -> (D) ruled the dive piece's (a wait at a ride spot is on purpose;
-  patience spots are toy-only). (B) journal eaglet -> 4-8 done; (C) diveTime.ts: 4-6's roll guard 75.6 -> 85.5 s, still under 100, honestly.
-  Code head 34fddf2bd; plants P11-P14 red. Next: (D), touched/lock/castBots 4-2/4-3/4-4 before-after, then t-eng-46r.
-  1:23 PM: the LEAD's touched run on t-eng-46r (running) found climbTime.test.ts:48 RED: "4-6 as played: NaN s" (the route does not reach 4-6's
-  exit). Sent to ENG-46A as (F2) with (F); if 4-6 then reads under 100 s that is DIRECT-46's (more level). (F) itself: ENG-46A has realReach
-  riding her wakes on a scratch (w4RealReach 4-6 green there, plants P16/P17), outside placeAt.
-  1:26 PM: STOP-AND-TELL (right): A1 moved a live stage's RECORDED bot runs: firstTimerBot.test 5-9 Easy KID_RUNS_59 [14,13,17,18,5,5] ->
-  [14,16,16,16,7,7] (5-9 now carries the double jump taught earlier in World 5; lower runs rose, seed 2's fell 1-2). RULED (a): re-record
-  with a dated reason line; EASY_GOAL_59 stays 5 (Matt's data, R-165.496); the test asks for a re-record when the bot changes (not a loosened
-  check). Same for any other recorded bot measurement A1 moves; anything game-facing still STOP. (F) pushed 5a51ee394 (realReach rides her
-  wakes, outside placeAt; w4RealReach 4-6 red -> green; plants P16/P17). On 7b39b672b: lock 102/102, build/chunkcheck/artcheck/tsc EXIT 0.
-  1:29 PM: (F2) DONE bdc0be979 (REPORTED; push held for the 5-9 ruling, then told to push): the level check's reach graph had no wakes, and
-  stageTime's playedRoute skipped draft nodes; now both ride her wakes (World 4's warm air left unrouted on purpose: routed, 4-2 read 258 s vs
-  bots' 144-196 s). 4-6: NaN -> 86.1 s (Easy 87.3), still under climbTime's 100 s bar -> DIRECT-46 (more level). Every other W4 number
-  unchanged. Plant P18 red. (F) touched --base 7b39b672b 5 files 46/0. F+F2 touched (119 files) running. (E) lip draw order CARRIED: must be
-  fixed before 4-6 ships (its own short job). Accept plan: 7b39b672b --base 4609d2d7a, then the last head --base 7b39b672b + a lock.
-  1:33 PM: pushed t-eng-46a 1185e555a (F 5a51ee394, F2 bdc0be979, the 5-9 re-record as ruled). Its two touched runs (85 files on
-  7b39b672b, 36 done, only the 5-9 red the re-record answers; 127 files on 1185e555a --base 7b39b672b) share 4 CPUs -> HARD STOP moved to
-  3:45 PM for CHECKS ONLY (the lead's container is busy with t-eng-46r's run).
-  1:35 PM: tip 287a22ed3 (code 1185e555a). castBots BEFORE on its scratch: 4-2 360/360; 4-3 0/360 and 4-4 23/360 = main's OLD generated
-  4-3/4-4 (not live; replaced by the direct levels in 0.10.14): report after vs before, not a STOP. Live = worlds 1-3, 4-1, 4-2.
-  1:47 PM: lock on 1185e555a 102/102, line for line the same as 7b39b672b's (F2 moved no stage or verdict); build, chunkcheck, artcheck,
-  tsc, generality EXIT 0 (REPORTED; tip 0f6ea3c57). Both touched runs still going.
-  1:53 PM: OWN DEFECT found by its 127-file run: diveRow.test 'the wake is shown first...' fails on 1185e555a: lay.ts ALREADY lays her
-  wakes into stage.updrafts, so F2's levelCheck change was redundant and broke that test's negative check (its F2 claim 'no wakes in the reach
-  graph' was wrong). Fix allowed inside the checks window: levelCheck reverted whole; playedRoute rides only drafts that are her wakes. Then
-  red/green, P18, diveRow, a new head, lock, touched restarted (ends ~3:05-3:20). castBots after: 4-3 (old, not live) 0 -> 0/360, 4-4 (old)
-  23 -> 109/360, equal or better every row.
-  1:54 PM: corrected LAST code head 879bc6b6f (levelCheck as at 7b39b672b; playedRoute rides only her wakes; diveRow 25/25; 4-6 86.1 s on
-  the old layout; P18b red). 1185e555a's runs void. Touched now 37 files --base 7b39b672b; 85-file run 51/85. Named to DIRECT-46 + ENG-46B.
-  2:04 PM: the LEAD's touched run on t-eng-46r ae671ac5d --base 2677ceb61 DONE (105 files, 966 tests: 960 pass, 4 fail, 2 todo; EXIT 1;
-  logs pushed b13def3cb, reference/qa-reports/ENG-46A/lead-retire/). All 4 reds are NOT the retirement's (CHECKED): climbTime 4-6 NaN and
-  w4RealReach 4-6 (answered by F/F2 + the longer level); stageSheets '4-6 STAGE_DRAWS lists props2' and w4Puzzles '4-6 ... the pinwheel'
-  (the OLD builder's rooms) both red on 2677ceb61 too (the lead ran both files there). props2 -> DIRECT-46 (its stageSheets row); the old
-  pinwheel test -> ENG-46C with the old 4-6 builder's retirement. The lock (record on 2677ceb61, check on ae671ac5d) RUNNING in the lead's
-  container; then the retirement is accepted by ruling.
-- DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
-  'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
-  12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
-  its line alone before the twist, first-timer hits at the twist named; Q3 way.4-6 on 'half' at H4's calm start; first-ride words: STOP 12:31 PM
-  (a dive row's line fires by x and as a warn, not a teach: divePiece.ts:70, engine.ts:900) -> no engine job; the lead changed the WORDS
-  so they are true whenever they fire, laid as a stage teach by x before the first wake, D1's row line empty). Budget 2 h, hard stop 4 h.
-  LAID 12:41 PM (head 2f33bc3cd; level check PASS both settings, directLevel46 8/8, REPORTED). STOP: castBots 0/360 (bot fault, above,
-  ENG-46A). Meanwhile: lines trace, real-page stills by hand, every beat both shapes.
-  TOO SHORT (ENG-46A's castBots: Easy quick ~92 s, kid Normal 11/40 under 100): DIRECT-46 adds ~20 s of real stage on both settings
-  from 4-6's own pieces (sent 12:58 PM).
-  1:29 PM: WOKEN, data only: 4-6 reads 86.1 s N / 87.3 s E with F2 -> longer by more level again (its design, 4-6's own pieces in new
-  places, no repeats, no padding), aim 105 s+ both settings; measured on a scratch merge with t-eng-46a; then STOP and report before bots and
-  traces. Budget 45 min, hard stop 1 h 15.
-  1:35 PM: LONGER AGAIN, head 54ae75774 (level bf3a815cc; REPORTED): the wall's fifth step (periods 9/8.6/8.2/7.8/7.5), her line a third
-  time on the second crosswind's far ground; width 20,400, 14 dives; rest panel H6 x 11260, way.4-6 x 10200, drop teach x 16300, exit 20100;
-  words unchanged. On a scratch merge with t-eng-46a: climbTime 4-6 118.9 s N / 120.1 s E (PASS), rollGuard 119.4 s, directLevel46 8/8.
-  (The 86 s was the older head.) GO: merge t-eng-46a 287a22ed3 + t-eng-46r ae671ac5d, then castBots, dive bots, seedlist, traces, stills
-  (LOOK), lock, drawcheck, once each, in parallel with the two engine acceptances. Budget 1 h 15, hard stop 1 h 45.
-  1:46 PM: merged head eedc2c96a (t-eng-46a 287a22ed3 + t-eng-46r ae671ac5d, clean); directLevel46/climbTime/w4RealReach 20/0. STOP:
-  castBots kid + adult 0/40 both settings (stuck at x ~13030 on the ground before C2's basin: the route leaves the ground in a diagonal, diveStep's
-  dir from a target above/behind him skips the wake; traced by it). Tiers: child 22/27, middle 25/19, expert 25 of 40, one rescue each (C2's
-  basin, a 480 px wall at 14400, the twist's basin, child waits). RULED: (b) reshape C2 around the bot = NO; Cause 1 -> new lane ENG-46B.
-  Cause 2: DIRECT-46 settles with the real engine whether a PLAYER can leave each basin (no = a dead end, fix the layout as design; yes = to
-  ENG-46B). Meanwhile stills (LOOK), lock, drawcheck; HOLD castBots, dive bots, traces until ENG-46B's head.
-  1:47 PM: CAUSE 2 settled with the REAL ENGINE (RealReach 4-6 seed 1 traps, both settings, eedc2c96a; REPORTED): exit reached, traps none;
-  C2's basin and the twist's basin are reached anchors with a vine back up (13304; 16724): NOT dead ends, layout unchanged. The child's
-  rescues sit at ride lips (job D's wait cap, likely). Both forwarded to ENG-46B as (2) and (3). Its hand-typed stamps (ahead of the clock)
-  corrected: paste from date.
-  1:56 PM: STILLS pushed (859498266; 21 beats x both shapes x both settings, on eedc2c96a). The lead LOOKED (sheets + 05, 07, 16): ROUGH,
-  agreed: (1) under the lips her body drawn over Pokey (E); (2) her wake reads as one more white waterfall, not wind; (3) the twist's second
-  line lost against the falls upright; plus seams: a hard lighter rectangle in the wake column (16 upright), a white stair-stepped block at a
-  fall's foot (05). -> ONE engine look job ENG-46C before 4-6 ships (starts when a lane frees). (4) the rest 'cave' reads as a slab: asked what
-  it is built from, to route it. Not data patches.
-- REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release, xhigh; started 1:11 PM): 0.10.14 = 4-3 + 4-4 + ENG-CARD 2a9832329 + 4-2's chimes row,
-  brief 6c737abe0. PHASE 1 now: a trial union on the levels' current heads, rerere on, squash-aware from ae51d398c (the lead's merge-tree:
-  4-3 11 conflicting files, 4-4 6), reports every resolution, waits. PHASE 2 on the lead's word with the final heads: lock, seedlists,
-  What's New (to the lead), freeze, the full set, castBots, the mist speed, page plays. NOT in it: ENG-ROUTE job 2, ENG-WIND job 2,
-  ENG-CAM39 job 25 (it says whether each is already in). Phase 1 1 h 15; hard stop 5 h.
-  1:54 PM: PHASE 1 DONE (trial-0.10.14; REPORTED, the lead read the report): M1 dfcda9230 = 4-3 c96dbb757 squash (base ae51d398c, 11
-  conflicts), M2 fdd8a20d0 = 4-4 af7ac4c27 squash (base 2d383f4c4: 8 real conflicts), M3 fbc3215fd = ENG-CARD squash (clean), F1 eb1fa58b2
-  (fallsToy test's held jump, per the 7275bc1c8 ruling). tsc + registrycheck PASS after each; rerere 19 resolutions saved. Main's glide-line
-  pins GREEN on the union (DIRECT-44's 10 'A' reds gone). Left out, checked: ENG-WIND job 2 already in main; ENG-ROUTE job 2 and ENG-CAM39
-  job 25 truly outside. RULED: F1 yes; no report picture reaches main; M3 squash; 4-3's note words confirmed. REDS: R2 petals 3010 px on 4-3
-  -> DIRECT-43 (data); R3 w4RealReach 4-3 (platforms 29/32/38/12, the shrine ledge among them; castBots reach the shrine) -> ENG-44D's
-  realReach (not an OPEN entry, rule 3); R4 = ENG-44D's B (in 4-4's final). WAITS for the final heads.
-  1:57 PM: stageQuality on the union 25/26: R5 '4-3 typical 123 s' under 125 (red on 4-3's own head too) -> DIRECT-43 settles whose:
-  the model missing a wait (engine; castBots medians 144 s) or the level 2 s short (more level, data). REL-44 WAITS (nothing runs).
-- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): WOKEN 12:45 PM from b7ed322ba: merge ENG-QUEUE 2e3d0d565 (clean) + ENG-MIST
-  2fa86d215 (one conflict, w4Play.ts ~395, two independent hunks: keep both, the lead checked), the molting line back, lines trace both
-  settings, mist stills both shapes, castBots, drawcheck, lock, the whole suite once. Budget 1 h 30, hard stop 2 h 15.
-  Round 2 logs (c96dbb757; the lead READ them 1:24 PM): castBots 1-40 the SAME as the accepted round (child/middle/expert rescues at x 8640,
-  unchanged); Normal trace BAR PASS (molting line said at x 15681); Easy trace page CLOSED at 99 s, the Heartbloom line missing (BAR FAIL 1):
-  a stalled run (600 s wall), DIRECT-43 finding where; lock 99/102 (4-3, 4-2 collectibles, 4-6: it says as accepted; REL checks vs main).
-  1:33 PM: STOP (head 0d7da4ea6; evidence hang-easy/): the real page FREEZES on adult EASY SIDEWAYS at r7b's pad mid-lift (x ~15,560, game
-  ~99 s), 3 of 3 (one probe with the molting line out); Normal sideways + upright reach the shrine; headless castBots Easy 40/40. On d76f6a15e
-  (before the queue + mist merges) Easy sideways reached the shrine (125.8 s). The lead LOOKED at the last frame (Pokey on the pad beside the
-  tall cliff, no mist in view). RULED: engine fault -> NEW lane ENG-HANG. DIRECT-43 meanwhile: mist stills, drawcheck, lock vs b7ed322ba, the
-  whole suite; holds only the Easy sideways trace until ENG-HANG's head.
-  1:59 PM: ONE DATA ROUND for three union reds, all 4-3's own: R2 a petal gap of 3010 px from x 2940; R5 typical 123 s (first settle
-  model vs level); R6 frond r7's spot on a fragile ledge (move it to solid ground, the shaky-branch lesson kept where stopping is never
-  asked). One castBots run after. Plus ENG-HANG's freeze fix and ENG-44E's realReach fix when named.
-- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. Final head 6e9e0baaa (union merged 4052dadd7). REPORTED green:
-  tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
-  above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
-  trace, 2 page plays, directLevel44.
-  SUITE on 6e9e0baaa (REPORTED 1:05 PM): 14 reds, all new with the branch. RULED 1:07 PM: (A) 10 leaf pins ("4-7 first needs the leaf"):
-  main already has them at 4-2 (REL-42), the release union brings them; (B) w4RealReach 'stranded' on 9 decks = realReach misses the
-  deck-to-line catch -> ENG-44D; (D) the flower-row sample guard (142 < 150) -> widen the sample, ENG-44D; (C) GO, data: petals along
-  the lines, the Easy deck at 18791 past the 700 px reach; castBots, lock, stills. Then it merges ENG-44D + ENG-CHIME's heads.
-  1:27 PM: C DONE af7ac4c27 (report bef43ed75; REPORTED): petals under every shimmy line (19 rows a setting, 56 px under, one per 400 px),
-  no small deck within 720 px past a swing (L13 800 -> 1000; the deck 18800 -> 19020); directLevel44 12/0 (new test 10, both plants red);
-  vineSelfSwing + levels 21/0; petals + easyMode 20/0; castBots 1-40 360/360 0 rescues (medians 1-2 s longer); lock 99/102 (same three).
-  The lead LOOKED at stills-c (L3 sideways + Easy upright, the moved deck, the swing to it): petals read at his paws, never on a post: OK
-  (CHECKED). Told: merge 596171612 now; lines trace + 2 page plays now; ENG-44D + directLevel44 + the suite after.
-- ENG-HANG / ENG-46C session_01FhBbYKnwxPDR8grg6tzqV4 (engine, high): ENG-HANG DONE, ACCEPTED BY RULING 59f42e01f 2:15 PM (the 4-3
-  page freeze: the mist puff field's wrap loop never advanced at a sub-float remainder, w4Play.ts:932-935; mistWrap.test bounded red/green/
-  plant; 41 min). WOKEN 2:16 PM as ENG-46C (brief eng-46c.txt): 4-6's look (1) draw order at the lips, (2) her wake reads as wind,
-  (3) the twist line upright, (4) two seams, (5) the rest shelter, (6) the old 4-6 builder's remains + w4Puzzles pinwheel test. Causes +
-  art ask within 20 min (art is the lead's, HF). Base t-direct-46 b43261f3e, branch t-eng-46c. 1 h 15, hard stop 1 h 45.
-- ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY (engine, high; started 1:46 PM): brief 453befd2f. The bot rides her wake from flat ground
-  (4-6's C2): the route's way into a wake + diveStep's dir from a target above/behind him; base eedc2c96a, branch t-eng-46b; red/green in
-  the real engine + a toy row + a plant; castBots 4-6 1-40 every tier both settings; castBots 4-2 before/after (live: worse = STOP);
-  touched --base eedc2c96a; lock. Budget 1 h 15, hard stop 1 h 45.
+- ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
+  RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
+  Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
+  her wakes). REPORTED: 85-file touched 931/1 (the 1 = the 5-9 re-record, answered), 37-file 404/0, lock 102/102, build/tsc 0; its own
+  accept.ts PASS on part 2. The retirement t-eng-46r ae671ac5d ACCEPTED BY RULING 2:45 PM (the lead's own runs, CHECKED). Carried:
+  cross-world carry-over; 2 tier misses at x ~10745; warm air unrouted in playedRoute; nestEmpty + the PREDATORS.md row. QUEUED: ENG-46D,
+  the old 4-6 builder's full retirement (buildKapok's mist flag, ~600 lines, 8 test files).
+- DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" (brief 2fb29d42f, the lead's words in it). Layout
+  bf3a815cc (20,400 wide, 14 dives, the wall's fifth step). Earlier rounds today: its REPORT.md on t-direct-46. FINAL ROUND sent 3:45 PM:
+  merged head 0b394726b (b43261f3e + ENG-46B 5ba0b91c7 + ENG-46C a22375c48, both clean, tsc 0; REPORTED 3:46). Running: castBots 1-40
+  both settings; then dive bots, seedlist, lines traces Normal + Easy on the real page, lock vs 4609d2d7a, drawcheck, stills (the lead
+  looks). Reds: stageQuality 1 + 8 = ENG-46E's; zones 7 and walkUnderSlot 6: whose (run on 4609d2d7a and on the head); validate 40-43
+  inherited by ruling. LOOK items: the twist's second line high upright behind the HUD (where it is laid = data, the camera = engine);
+  a faint line in the falls behind the twist. Budget 1 h 30, hard stop 2 h (~5:45 PM). Then REL-45 (4-5 + 4-6).
+- REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release, xhigh; started 1:12 PM; HARD STOP moved to 8:00 PM at 3:52): 0.10.14 = 4-3 +
+  4-4 + ENG-CARD + 4-2's chimes row, brief 6c737abe0. Phase 1 (trial-0.10.14) done 1:54 PM. PHASE 2 GO 3:47 PM on 4-3 290a39468, 4-4
+  96fdb6156, ENG-44E e3b18d996, ENG-R5 3ed1927c2. 3:52 PM (REPORTED): release-0.10.14 head 402084d31: M1, M2 (rerere replayed every
+  resolution), F1, M-44E, M-R5, M3 all clean, tsc 0 after each, registrycheck PASS after M1; report files left off main
+  (STILLS-OFF-MAIN.md); F2 = directLevel42 #12's pin follows 4-3's new note words (the lead's 1:57 PM ruling), CONFIRMED; 4-2's chimes
+  row level42.ts:356. Now: registrycheck, the lock vs main's record (~12 min), seedlists, VERSION, What's New to the lead. FREEZE only on
+  the lead's word (both levels' suites). The full set after the freeze is about 2 h 30.
+- DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 "Not in a Hurry". FINAL HEAD 290a39468 (data round R2 petals +
+  R6 frond, b8f3408a9, + ENG-HANG 59f42e01f). REPORTED 2:20 PM: real-page traces sideways Easy SHRINE 126.1 s and Normal 144.8 s, BAR
+  PASS, the freeze gone; lock vs b7ed322ba 101/102, only 4-3. The lead LOOKED at its mist stills (2:07, OK). Its whole suite (6 shards)
+  runs since ~2:20 PM: shards 1-3 1,179 ok, 0 not ok at 2:32 (partial; CHECKED from its pushed logs). Known reds not its: w4RealReach
+  4-3 (ENG-44E), stageQuality 4-3 (ENG-R5). In REL-44's union.
+- DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. FINAL HEAD 96fdb6156 (6e9e0baaa + petals af7ac4c27 +
+  ENG-CHIME 596171612 + ENG-44D 95399866e; w4RealReach 4-4 green on its 9 decks, REPORTED). Its whole suite in two halves: part 1
+  2,394 pass / 4 fail, the four = item A (glideStages, leafRow x2, meecaStage: main's, the union brings them; ruled 1:07 PM); part 2
+  running (~4:30 PM). In REL-44's union.
+- ENG-HANG / ENG-46C session_01FhBbYKnwxPDR8grg6tzqV4 (engine, high): IDLE. ENG-HANG ACCEPTED BY RULING 59f42e01f 2:15 PM
+  (the 4-3 page freeze: the mist wrap loop, w4Play.ts:932-935). ENG-46C ACCEPTED BY RULING a22375c48 3:45 PM (the lead's own touched
+  list = its 19 files, 183 tests 182 pass 0 fail; lock 102/102; drawcheck 4-6 PASS; the lead LOOKED at both stills sheets, CHECKED:
+  Pokey drawn over her at the lips; the wake reads as teal rising wind, apart from the white falls; the rest nook a cave shelter beside
+  the panel). Its parts: her draw on the world layer, last; the wake one climbing sheared strip with the painted wind (hf46c), seamless;
+  the lane shaded; the nook under the roof over the panel (catalog w4-46#rest-nook); the dead pinwheel test removed. Frame cost vs
+  PERFORMANCE-RULES 8.1, 4-6's worst frame base -> head (REPORTED 3:41, REPORT.md 33468a9a1): drawImage calls 182 -> 202 sideways,
+  90 -> 109 upright (limit 400); screens drawn 6.70 -> 6.68, 5.35 -> 5.34 (limit 7.5); clips 6 -> 5, 4 -> 3; 0 new canvases. Named to
+  DIRECT-46.
+- ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY (engine, high): IDLE. ACCEPTED BY RULING 5ba0b91c7 3:45 PM (route.ts levelRun, firsttimer
+  diveStep dir, the jump-in steer; carries 879bc6b6f). REPORTED: castBots 4-6 360/360, 0 rescued (kid N 135.7 / E 130.9 s, middle N
+  217.4, expert N 189.2), 4-2 identical, dive toys 540/540, lock 102/102, tsc 0. Touched 178 files 1836/9: all 9 red alone on the base
+  eedc2c96a (the lead READ its inherited-*-base logs: stageQuality 24/2, validate 39/4, w4Puzzles 4/1, walkUnderSlot 6/1, zones 20/1).
+  Named to DIRECT-46.
 - ENG-44D / ENG-44E session_01FhBbYKeu1wMgZWL2caGdgW (engine, high): IDLE. ENG-44D ACCEPTED BY RULING c77e1fa4c 1:42 PM ((B) realReach
   placeAt clears the latched exit, 4-4's 9 decks; (D) the flower-row sample = each world's first four generated stages). ENG-44E (R3)
   ACCEPTED BY RULING e3b18d996 2:24 PM (realReach rides a rising bud's pad and credits bud pads stood on; 4-3 reaches all but platform 32,
   the data R6 fixed). Both in REL-44's union. Carried: RealPlay.settle's latch (realPlay.ts:252).
-- ENG-46A (above) found the bottom puffs are ITS OWN: drawSprayScreen (pieces/divePiece.ts:287) stamped 26 hard-rimmed falls.webp mist
-  ovals over the view; fix = one soft veil (a cached gradient, one fillRect) + 7 painted plumes off her water; plant P10 (REPORTED); retaking.
 - IDLE until needed (no message sent, no cost): ENG-47A
   session_01FhBbYNvLnUNiSK1rnMUugD (4-7, piece 7 done c9dd4921d, polish a2dae1286; waits for art; then the no-stills frame-gap pass on
   4-41/4-43). ENG-49A session_01FhBbYLnpXvcEfSwqko1mME (4-9's spire; pieces 2-8 were GO Tue; art sizes in hand; held for pace until 4-5..4-8 clear).
@@ -335,3 +244,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (1)-(4) built); (6) SPLIT, agreed 2:34: only the dead test now; the whole old-builder retirement (the mist flag through buildKapok,
   ~600 lines, 8 test files) is its own later job ENG-46D (queued). HF run paint-46c (spec-46c 3ffd39882: wind-tile x4, wind-crown x3,
   rest-nook x3; rtx-pro-6000, limit 25 min) created ~2:35, still pulling its image at 2:45 (a restart cost ~10 min).
+- 3:53 PM: ACCEPTED BY RULING 3:45 PM (accept.ts misread two logs' layout and failed one on named inherited reds; the lead compared
+  his own touched lists, read the counts and the base logs, LOOKED at ENG-46C's two sheets): ENG-R5 3ed1927c2, ENG-46C a22375c48,
+  ENG-46B 5ba0b91c7; ENG-46A 879bc6b6f recorded (ruling (a)). Sent: ENG-46E to ENG-45B's session (91c62e222); DIRECT-46 its final round
+  (merged 0b394726b 3:46); REL-44 PHASE 2 GO 3:47 (merges done 3:52, F2 confirmed, hard stop 8:00 PM). Art 46c logged in HF-SPEND
+  (round 2, picks; terminate unconfirmed, the 25-min limit ends it; balance ~$53.11 ESTIMATED). DIRECT-48 next when a lane frees.
