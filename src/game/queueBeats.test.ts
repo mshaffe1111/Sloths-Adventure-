@@ -158,3 +158,35 @@ test('3. a card read in full gives way to the line waiting behind it (Tips\' 30 
   const up = first.ms ?? Infinity;
   assert.ok(up <= readMs(FIRST) + GUIDE.breathMs + 500, `the read card stayed ${up} ms (its reading time ${readMs(FIRST)} ms) with a line waiting: ${trace(said)}`);
 });
+
+// (the lead's ruling (c), 12-17: a hazard lesson that ruling 1 brings forward does not count toward Tips' busy limit (2 starts in 30 s). On
+//  4-2's page trace the gap lesson came in over a card at once, and the headwind teach ~7 s later met the limit, waited out its wait and was
+//  lost. The phone's Tips queue, as DotGuide.tsx runs it; the pair as the page said them: a plain card, the gap lesson cut in at its minimum,
+//  he jumps, the card goes, then, with nothing up, the headwind teach (FIRST_OF 'headwind', the stage's own row hint.4-2.head))
+test('(c) the gap lesson brought forward does not spend a busy slot: the headwind teach after it is said (Tips, the phone)', async () => {
+  const { DotSay } = await import('./dotSay.ts');
+  const q = new GuideQueue(true);
+  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+  const dot = new DotSay(q, 'reminders', new Set(), new Set());
+  // (the card the gap lesson cuts is about a thing he has passed by the time it could come back, as on the page: it does not come back)
+  const first = { ...engineGuideLine("Chimes! Wind's coming, and they swing the way it blows.", '4-2', { dot: true, thing: 'chimes' })!, pastX: 1000 };
+  const gap = lessonDotLine('gap', 'screen')!;
+  const head = engineGuideLine('The chimes swing back at you: the wind will blow against you. Wait for it to drop', '4-2', { dot: true })!;
+  assert.equal(head.mech, 'headwind', 'the headwind row teaches the headwind');
+  let jumps = 0, sent = 0;
+  const starts: Array<[string, number]> = [];
+  for (let t = 3000; t <= 60000; t += 1000 / 30) {
+    if (Math.abs(t - 3000) < 1) dot.say(first, t);
+    if (Math.abs(t - 5000) < 17) dot.say(gap, t);
+    if (t >= 9000) jumps = 1;
+    if (!sent && t >= 15000 && !q.cur) { sent = t; dot.say(head, t); }
+    q.tick(t, { danger: false, moveCount: (m) => (m === 'jump' ? jumps : 0), behind: (l) => t >= 6000 && l.pastX !== undefined });
+    q.onScreen(t);
+    dot.keep(t);
+    for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, Math.round(t)]);
+  }
+  const keys = starts.map(([k]) => k);
+  assert.ok(keys.includes(gap.key), `the gap lesson was said (${JSON.stringify(starts)})`);
+  assert.ok(sent > 0 && sent < 3000 + 30000, `sent with nothing up, inside the busy window (${sent})`);
+  assert.ok(keys.includes(head.key), `the headwind teach was said, not lost to the busy limit (${JSON.stringify(starts)})`);
+});

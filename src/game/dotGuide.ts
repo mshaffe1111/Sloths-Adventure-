@@ -484,6 +484,11 @@ export class GuideQueue {
    * aside (in 2-2 the opening aside held the first river's tip until he was at the water); only once the line up has been read its
    * minimum time (one cut sooner came back 10-15 s later, said twice: DOT-6). Until then it waits in the queue (tick tries again).
    */
+  /** (ruling 1) the first-time hazard lesson that comes in over the card up: the one ruling 1 brings forward (cutsIn) */
+  private hazardCuts(line: GuideLine, now: number): boolean {
+    const cur = this.cur;
+    return this.calm && !!line.hazard && !!cur && !isUrgent(cur.line) && !cur.line.hazard && !cur.line.stageTeach && !this.saidAt.has(line.key) && now >= CALM.startMs && now - cur.startedAt >= GUIDE.minShowMs;
+  }
   private cutsIn(line: GuideLine, now: number): boolean {
     const cur = this.cur;
     // (on the phone a plain lesson waits until the card up has been read; a hazard about to hit or the stage's own teach line comes in at
@@ -495,7 +500,7 @@ export class GuideQueue {
     //  Only the first time it is shown: coming back once after a level's line came in over it, it waits its turn (no taking turns)
     //  Not over the level's own TEACH card (StageHint.teach, stageTeach) either: that card is its beat's lesson, and a stock lesson cutting it
     //  was P13's defect (1-3's trap tip, cut at 1.5 s by the snake's punch lesson: dotTeach.test). A deviation from "any card" put to the lead
-    if (this.calm && line.hazard && cur && !isUrgent(cur.line) && !cur.line.hazard && !cur.line.stageTeach && !this.saidAt.has(line.key) && now >= CALM.startMs && now - cur.startedAt >= GUIDE.minShowMs) return true;
+    if (this.hazardCuts(line, now)) return true;
     // (ENG-DQ: the level's own line over a general card comes in by ownCutIn, from tick; a general line never cuts the level's own card
     //  before its whole reading time, whatever it is, and once read that card has been heard)
     if (cur && ownLine(line) && !ownLine(cur.line)) return false;
@@ -597,6 +602,9 @@ export class GuideQueue {
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
     const cur = this.cur;
     const lessonCut = this.cutsIn(line, now);
+    // (the lead's ruling (c), 12-17: a hazard lesson ruling 1 brings forward does not count toward Tips' busy limit: it is one more, as the
+    //  busy rule allows a first-time hazard about to hit. 4-2's headwind teach met the limit behind the gap lesson and was lost)
+    const forward = lessonCut && this.hazardCuts(line, now);
     if (cur && ((isUrgent(line) && !isUrgent(cur.line) && PRIORITY[line.kind] > PRIORITY[cur.line.kind]) || lessonCut || this.mustOver(line, now))) {
       this.events.push({ type: 'end', show: cur, why: 'cut' });
       // (it goes back in front of everything of its own priority, to be said again in full; a scene's line that was mostly read
@@ -611,6 +619,7 @@ export class GuideQueue {
       if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}) });
       this.cur = null;
       this.begin(line, now, 0);
+      if (forward) this.starts.pop();
       return;
     }
     this.waiting.push({ line, until: now + waitFor(line), seq: ++this.seq, base: line.move ? -1 : undefined, t0: now });
