@@ -68,9 +68,10 @@ const THIN = 40;
 /** where each piece stands (x) */
 export const X = {
   width: 14700, spawn: 200, exit: 14400,
-  /** the wayside's 'half': the bar (a right stage's, by x) is half way at (spawn + exit) / 2, on H4 a little after its start (X.h4) and
-   *  before the cave's roof and its panel: calm ground after every ride before it */
-  half: (200 + 14400) / 2,
+  /** the wayside's 'half': the bar reads the met order (flagsMet; routeBar.ts MetBar: spawn -> each flag -> the totem, each leg its straight
+   *  line), so it is half way where half the route's length is passed: on the leg from the H3 flag to the rest's flag, which a walker on
+   *  H4 reaches about here (directLevel46.test.ts works it out), before the cave's roof and its panel: calm ground after every ride */
+  half: 7405,
   /** 2: the first ride's basin (the low path ends at its near wall), D1's line over it */
   b1: [2000, 2280] as const,
   /** 3: her line on H1, from high on the left down to its foot on the right; the rock lip in her lane (its underside LIP_UP over H1, LIP_THIN
@@ -187,7 +188,8 @@ function layout(s: Setting): DirectLayout {
   const r1 = basinRows(X.b1, Y.low), rw = X.wall.map((w, i) => basinRows(w, [Y.h1, Y.h2, Y.h3][i])), r7 = basinRows(b7, Y.cross), r8 = basinRows(b8, Y.twist);
   return {
     // (the water line at the world's foot: every floor here is solid down to it, never seen or met; levels.test's lives-safe spawn)
-    width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.low }, exit: { x: X.exit, floor: Y.top }, waterY: Y.height,
+    // (flagsMet: the bar reads the climb along the flags in order (routeBar.ts MetBar), not by x alone, and so does the wayside's 'half')
+    width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.low }, exit: { x: X.exit, floor: Y.top }, waterY: Y.height, flagsMet: true,
     beats: [
       {
         name: '1 her falls', x0: 0, x1: X.b1[0] - 700,

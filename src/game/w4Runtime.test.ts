@@ -5,6 +5,7 @@
  */
 import { forgetSent } from './tipMemory.ts';
 import { RealPlay, DT, withFixtureConfig } from './realPlay.ts';
+import { generateAllLevels } from './worldsData.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
@@ -233,8 +234,15 @@ test('a guard (4-8): on its feet it will not let him by; once a gust knocks it o
   assert.ok(walkPast(), 'past it once it is down');
 });
 
-test('the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens', () => {
-  const sim = new RealPlay('4-6', 1);
+// (found BY PROPERTY, the first World 4 stage that lays the eaglets' nests (the piece is World 4's kit): the old 4-6 was the only one until 4-6 went direct without them,
+//  DIRECT-46 12-17; nothing found is a failure, never a skip)
+const nestStage = (): string => {
+  const id = generateAllLevels().filter((l) => l.worldIndex === 4 && !l.secret).find((l) => { const w4 = new RealPlay(l.id, 1).w4?.w4 as W4 | undefined; return !!w4?.nests?.length; })?.id;
+  if (!id) throw new Error('no stage lays the eaglets\' nests (w4.nests): the piece needs a toy of its own (engine line) or to be retired');
+  return id;
+};
+test('the eaglets: moving near the nest while they look blows him back; standing still, nothing happens', () => {
+  const sim = new RealPlay(nestStage(), 1);
   const n = w4Of(sim).nests[0];
   const ledge = floorAt(sim, (n.x0 + n.x1) / 2, n.y)!;
   const lookAt = (t: number) => {
