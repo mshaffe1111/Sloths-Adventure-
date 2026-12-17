@@ -16,7 +16,7 @@ Only the release has ZONE_LINE.windChimes (ENG-CHIME), not t-direct-43. So every
 | castBots 4-3 s1-10 both settings | 0 under 2:00, 0 hits; kid/adult 10/10 both; child N 10 E 9, middle N 10 E 9, expert 9 (rescued at the mist stand, as before) | logs/castbots-chime-1-10.* |
 | fresh-save page play, lessons ON, adult Normal upright (REL-44's pagebot44) | SHRINE 144.3 s, 0 rescues, 0 errors. The chime card's words are in the page at x2194 (the "Flick up" tip held it from 1990) and the card is up by x2351 / x2406, before the first chime at 2440 | chime-play/ |
 | a still of it | chime-play/m-016-x2406.png: the card reads "When the chimes ring, a gust is coming. Hold tight!", Pokey at the chimes. Taken by a scratch copy of pagebot44 that only shoots every 0.15 s instead of 1 s | chime-play/ |
-| lock vs e48fc3aac | LOCKLINE2 | logs/lock-chime-vs-e48fc3aac.txt |
+| lock vs e48fc3aac | `lock: 101/102 stages unchanged`; 4-3 only: proto.hints (its says row). Exit 1 as intended | logs/lock-chime-vs-e48fc3aac.txt |
 
 Learned: a lane of a World's hazard laid in a level is a FIRST meeting on that level's own save path, even when another stage taught it. "Taught in 4-2" was true for the player who played 4-2, but the w4Runtime check (and a fresh save) asks every stage that lays chimes to show the kit's line before its first chime. Next time a builder adds any zone row, they should grep the World's teach tests (w4Runtime "explains each piece") before reporting.
 
