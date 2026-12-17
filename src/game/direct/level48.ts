@@ -55,7 +55,7 @@ export const Y = { I: 2000, II: 1720, III: 1440, IV: 1160, V: 880, top: 600, mis
  * (levels.test.ts: a flag every 2,300 px), its flag `flagIn` past its stair-head
  */
 /** each floor's run: from the stair-head before it (the spawn's 0 on floor I) to its stair's climb (px) */
-export const RUN = { I: 4330, II: 3500, III: 3000, IV: 2930, V: 4750 } as const;
+export const RUN = { I: 4330, II: 3500, III: 3000, IV: 2930, V: 5590 } as const;
 const IN = 30;
 const at = (...runs: number[]) => runs.reduce((x, r, i) => x + r + (i ? IN : 0), 0);
 export const STAIR = {
@@ -118,10 +118,11 @@ export const FOUR_B = { rock: 300, rockEvery: 6 } as const;
 /** V: the horn lookout's stretch from `x0` past the stair-head to `end` short of stair V; three veils (VEIL.w 90 or more wide, `top` over
  *  the floor) at `veils` past the stretch's start; the lookout sits on the top `monkey` past stair V, and fumbles its horn as he climbs
  *  stair V (`fumble` at the climb: within 306 px of it, hornFaults' upright frame) */
-export const FIVE = { x0: 370, end: 20, veils: [350, 800, 1250, 1700, 2150, 2600, 3050, 3500, 3950] as const, veilW: 120, veilUp: 500, monkey: 290, fumble: 0, flagIn: [2, 6] as const } as const;
-// (the stretch doubled and more (the lead's D): nine veils, each walk cover to cover 330 px (the toy's; walks of 580, inside hornFaults' 680, held
-//  every bot in cover till it was rescued: the bots' hide skill plans a dash at 170 px/s with 0.4 s spare, castBots 4:58 PM). A flag
-//  inside the third and the seventh veils (`flagIn`: which veils))
+export const FIVE = { x0: 370, end: 20, veils: [350, 910, 1470, 2030, 2590, 3150, 3710, 4270, 4830] as const, veilW: 120, veilUp: 500, monkey: 290, fumble: 0, flagIn: [2, 6] as const } as const;
+// (the stretch doubled and more (the lead's D): nine veils, each walk cover to cover 440 px. Not closer: at 330 the rock aimed where he
+//  heads was moved out of a veil onto no one, and a bot that never hid crossed unhurt (skills48 plant, 5:05 PM). Not wider: at 580,
+//  inside hornFaults' 680, every bot was held in cover till rescued (its hide skill plans a dash at 170 px/s with 0.4 s spare, castBots
+//  4:58 PM). A flag inside the third and the seventh veils (`flagIn`: which veils))
 /** the top: Dot's ending line `say` past stair V (once the horn has gone: it tumbles 2.2 s, about his climb), the exit `exit` past it */
 export const END = { say: 60, exit: 180 } as const;
 
