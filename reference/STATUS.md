@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:40 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -165,6 +165,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   Debugger.pause on the frozen page names the loop: the GAME (a phone would freeze) or the page bot/harness; bisect 2866a7fc3 vs dfac770ad
   if needed), checkpoint within 25 min; STEP 2 fix at the cause on t-eng-hang from 0d7da4ea6 (bounded red test, green, plant; Easy + Normal
   sideways traces; touched --base 0d7da4ea6; lock). Budget 1 h 15, hard stop 1 h 45.
+  1:40 PM: FOUND (checkpoint 1; its container clock reads ~16 min ahead): the GAME, not the bot. CDP pause x3, the same stack: w4Play.ts
+  sx :787 / drawBank :843 / drawMistBank :648 / drawBack :598 / render engine.ts:9177 / loop :1190. The puff field's wrap loop (w4Play.ts:931-937)
+  steps wx by F.w-u; when wx-drift lands a hair under a multiple of 680 the step (~1e-12) is under half a float step at x ~16,879 and wx never
+  moves: an endless loop, a phone would freeze. Brought in by ENG-MIST 6608c7bd2 (merged dfac770ad). GO: fix on t-eng-hang, bounded red test,
+  plus any loop of the exact same shape; traces Easy + Normal sideways.
 - ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high; started 1:07 PM): from e6741fafb, brief 1240902cd: (B) realReach's deck-to-line
   catch, (D) widen stageQuality's flower-row sample. Red on a scratch with t-direct-44, green, plants; touched --base e6741fafb, lock.
   Budget 1 h, hard stop 1 h 45.
@@ -240,3 +245,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:26 PM: ENG-46A STOP on 5-9's recorded kid runs (A1 moved them); RULED re-record, goal stays 5. (F) pushed 5a51ee394.
 - 1:29 PM: ENG-46A (F2) done: 4-6 reached at last, 86.1 s (under 100) -> DIRECT-46 woken to lengthen it (data only). (E) carried to its own job. 7 lanes working for now (ENG-44D ends soon).
 - 1:33 PM: DIRECT-43 STOP: the 4-3 page freezes on Easy sideways at r7b (new since the queue + mist merges). ENG-HANG STARTED (brief cfb1773c1). ENG-46A pushed 1185e555a; hard stop 3:45 PM for checks only. 8 lanes working for now (ENG-44D ends soon).
+- 1:40 PM: ENG-HANG found the 4-3 freeze: the mist puff field's wrap loop never advances at a float edge (a real phone freeze; ENG-MIST 6608c7bd2). Fixing. ENG-46A: 4-2 after 360/360 byte for byte. DIRECT-46 merged head eedc2c96a, full round running.
