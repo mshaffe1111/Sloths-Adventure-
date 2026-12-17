@@ -210,7 +210,7 @@ const LANE_SHADE = [[0, 0], [0.32, 0], [0.38, 0.92], [0.5, 0.78], [0.62, 0.92], 
  *  rectangle under its crown: ENG-46C, the lead's look at stills 05 and 16), its crown on top; a few streaks rising up it, faster than
  *  its painting, so it reads as air going UP; strong as it starts, thinning as it ends */
 function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: number, t: number) {
-  const tile = wakeLoop(), crown = divePic('wakeCrown');
+  const tile = wakeLoop(), crown = crownFaded();
   if (!tile) return;
   const w = d.wake.x1 - d.wake.x0, s = w / DIVE_ART.wakeTile.w, th = DIVE_ART.wakeTile.h * s * (tile.height / (divePic('wakeTile')?.height || tile.height)), ch = DIVE_ART.wakeCrown.h * s;
   const a = Math.min(1, u * 6) * Math.min(1, (1 - u) * 4);
@@ -298,8 +298,34 @@ function wakeLoop(): HTMLCanvasElement | HTMLImageElement | null {
   return cv;
 }
 
+/** the wake's crown with its foot faded out (baked once): the painting's stem is cut flat at its foot (the ground under it was cut off),
+ *  a hard line across the column; faded, it melts into the column's own faded top under it (ENG-46C) */
+let crownBaked: HTMLCanvasElement | null = null;
+function crownFaded(): HTMLCanvasElement | HTMLImageElement | null {
+  if (crownBaked) return crownBaked;
+  const pic = divePic('wakeCrown');
+  if (!pic || typeof document === 'undefined') return pic;
+  const cv = document.createElement('canvas');
+  cv.width = pic.width;
+  cv.height = pic.height;
+  const c = cv.getContext('2d');
+  if (!c) return pic;
+  c.drawImage(pic, 0, 0);
+  c.globalCompositeOperation = 'destination-out';
+  const g = c.createLinearGradient(0, 0, 0, cv.height);
+  g.addColorStop(CROWN_FADE, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,1)');
+  c.fillStyle = g;
+  c.fillRect(0, 0, cv.width, cv.height);
+  crownBaked = cv;
+  return cv;
+}
+
+/** where down the crown (0 top, 1 foot) its fade-out starts: the column under it fades in from 0.6 */
+const CROWN_FADE = 0.6;
+
 /** the share of the wake tile cross-faded from its foot into its top, and the share of its width faded at each side */
-const WAKE_LOOP = 0.12, WAKE_SIDE = 0.16;
+const WAKE_LOOP = 0.12, WAKE_SIDE = 0.26;
 
 /** a streak of rising air (code-drawn, baked once): a thin soft stroke, bright at its head (its top) and trailing off below */
 let streakBaked: HTMLCanvasElement | null = null;
