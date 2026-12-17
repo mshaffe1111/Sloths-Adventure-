@@ -17,7 +17,8 @@ import { CHIME_POST, GUST, gustFaults, layDirect, type DirectLayout } from './di
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { HANG_DROP } from './rope.ts';
 import { inZone, zoneState, type Zone } from './zones.ts';
-import { zoneLine } from './dotTips.ts';
+import { ZONE_LINE, zoneLine } from './dotTips.ts';
+import { lessonDotLine, lessonSaidBy, type LessonId } from './lessons.ts';
 import { engineGuideLine } from './dotLines.ts';
 import { FADE_K, GuideQueue, readMs } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
@@ -256,5 +257,62 @@ for (const [help, s] of [['reminders', 'normal'], ['teach', 'easy']] as const) {
     const chimes = said.filter((c) => /chime/i.test(c.text));
     assert.equal(chimes.length, 1, `${s}: ${chimes.length} chime cards: ${JSON.stringify(said)}`);
     assert.equal(chimes[0].text, 'When the chimes ring, a gust is coming. Hold tight!', `${s}: the soldiers' line is the one (${JSON.stringify(said)})`);
+  });
+}
+
+// (DIRECT-44's lines trace on the REAL PAGE, 12-17, t-direct-44 6e9e0baaa: the one storm card missing on 3 of 4 plays. A stage that lays its
+//  own chime teach row (4-4: the soldiers' words, teach, thing 'chimes', 450 px before the first chime) says THAT line, once, before the
+//  chime, and the kit's chime tip never where the row is due; with the engine's own lessons on (and off), a fresh save each run, Dot's cards
+//  tapped once read, through the page's path (engine lines and lessons into DotSay and the phone's GuideQueue). RED on e6741fafb: the zone's
+//  fallback in the row's words went first (zoneLineWaits asked without `chimed`), or the kit's tip at the first ring)
+const ROW_AT = S.chime - 300;
+const withChimeRow = (s: Setting): DirectLayout => {
+  const l = stormToyLayout(s);
+  const b = l.beats.find((q) => q.x0 <= ROW_AT && q.x1 > ROW_AT)!;
+  b.says = [...(b.says ?? []), { x: ROW_AT, text: ZONE_LINE.windChimes, teach: true, thing: 'chimes' }];
+  return l;
+};
+for (const [help, s] of [['reminders', 'normal'], ['teach', 'easy']] as const) for (const lessons of [true, false]) {
+  test(`a stage's own chime row on the storm: ONE chime card, that row, before the chime (${help === 'reminders' ? 'Tips' : 'Help'}, ${s}, lessons ${lessons ? 'on' : 'off'})`, () => {
+    const said = play(withChimeRow, s, (r) => {
+      try { localStorage.clear(); } catch { /* none */ }
+      forgetSent();
+      const e = r.e as unknown as Record<string, unknown> & { callbacks: { onGuide?: (t: string, sec: number, passed?: boolean, o?: object) => void; onLesson?: (id: LessonId, x?: number) => void } };
+      if (lessons) for (const m of ['lessonTick', 'updateCamera']) delete e[m];
+      (r as unknown as { safe: boolean }).safe = false;
+      const q = new GuideQueue(true);
+      q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+      const dot = new DotSay(q, help, new Set(), new Set());
+      let clock = 0;
+      e.callbacks.onGuide = (text, sec, passed, o = {}) => {
+        if (passed || !text) return;
+        const l = engineGuideLine(text, STORM_TOY, { dot: true, ms: sec * 1000, ...o });
+        if (l) dot.say(l, clock);
+      };
+      e.callbacks.onLesson = (id, tx) => {
+        const l0 = lessonDotLine(id, 'screen', false);
+        const l = l0 && tx !== undefined && l0.pastX === undefined ? { ...l0, pastX: tx } : l0;
+        if (l) dot.say(lessonSaidBy(l, true), clock);
+      };
+      const out: Array<{ text: string; x: number; teach: boolean }> = [];
+      let x = T.ledge - 30;
+      for (let i = 0; i < 30 * 40; i++) {
+        if (x < S.chime + 600) x += 4;
+        r.stand(x, T.floor);
+        r.frame({});
+        clock += 1000 / 30;
+        q.tick(clock, { danger: false, moveCount: () => 0 });
+        q.onScreen(clock);
+        dot.keep(clock);
+        if (q.cur && clock - q.cur.startedAt >= readMs(q.cur.line.text)) q.tap(clock);
+        for (const ev of q.drain()) if (ev.type === 'start') out.push({ text: ev.show.line.text, x: Math.round(x), teach: !!ev.show.line.stageTeach });
+      }
+      return out;
+    });
+    const chimes = said.filter((c) => /chime/i.test(c.text));
+    assert.equal(chimes.length, 1, `${chimes.length} chime cards: ${JSON.stringify(said)}`);
+    assert.equal(chimes[0].text, ZONE_LINE.windChimes, `the soldiers' line (${JSON.stringify(said)})`);
+    assert.ok(chimes[0].teach, `it is the stage's own row, not the zone's fallback in its words (${JSON.stringify(said)})`);
+    assert.ok(chimes[0].x < S.chime, `before the chime at x ${S.chime} (${JSON.stringify(said)})`);
   });
 }
