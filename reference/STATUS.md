@@ -68,15 +68,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   accepted). OPEN: (i) Easy run: the CAUGHT lines (the level's story) not seen -> asked: were cards tapped? re-run on a scratch merge with
   ENG-QUEUE 2e3d0d565 -> ANSWER: dropped, not delayed (an engine fault, ENG-45B (c)); the scratch merge with t-eng-queue
   conflicts in 37 files (the queue line sits on the pre-release W4 base, 4-5's on main after 0.10.13): that union is the RELEASE lane's job. (ii) two tool reds (climbTime nets, w4Runtime walker) -> ENG-45A job (6).
-- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces ACCEPTED 671f4819d (the lead's accept.ts PASS: touched 278 files
-  2309/0, lock 102/102 vs da6d54f1d, only reference/ after the head; CHECKED. REPORTED: drawcheck 48/48, bots 1512/1512 + touch 504/504,
-  page bot 18/18). GO the art job from 671f4819d: cut/48 (fe0c2938e) into src/assets + inventory, stand-ins replaced, stills of each moment
-  both shapes, paintcheck, drawcheck, touched --base 671f4819d, lock. Budget 1 h, hard stop 1 h 30.
-  Art wired 5e21374fb; the lead LOOKED at all 26 stills (4-60/61/62/64, both shapes) and close crops: the painted bristle, screech,
-  dazed, horn-blow and fumble poses read at Pokey's scale, same hand as Pokey; gate and horn painted (CHECKED). ART DONE REPORTED 12:40 PM on 5e21374fb (touched 23 files 174/0, lock 102/102,
-  paintcheck PASS, drawcheck 48/48; its own accept.ts PASS). THE GATE read as two stakes with sky through (the lead LOOKED, agreed): the lead
-  composed a shut panel from the same painted stakes (f0808be86, no paint run); ENG-48A drops it in, brings the posts in to hug it (draw only),
-  re-takes 4-62, touched + lock; 30 min. Then the lead's accept --base 671f4819d.
+- ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces + ART READY. ACCEPTED 24cd71195 12:52 PM (the lead's accept.ts
+  PASS: touched 23 files 174/0, lock 102/102 vs 671f4819d, only reference/ after the head; the lead LOOKED at every art still and the gate
+  retakes; CHECKED). Painted capuchin poses, collar, horn; the gate a shut panel of its own painted stakes, posts hugging it (draw only).
+  Lane IDLE. DIRECT-48 starts when a lane frees AND ENG-46A's carried-skills bot fix (A1) has landed (4-8 would meet the same bot fault).
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): 4-6's pieces ACCEPTED 4609d2d7a (the lead's accept.ts PASS, CHECKED).
   WOKEN 12:42 PM (12% context) for a FAULT JOB from DIRECT-46, on t-eng-46a: (A) castBots 4-6 0/360: the bot learns the leaf only from a
   line saying leaf/glide (firsttimer.ts:3835) -> it must know what earlier stages taught (data, no stage ids); castBots 4-2/4-3/4-4 before/
@@ -156,3 +151,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:45 PM: ENG-QUEUE ACCEPTED 2e3d0d565 (the lead's accept.ts PASS, CHECKED). DIRECT-43 woken for its final round (queue + mist merged).
 - 12:51 PM: LANE LOOK (branches opened): ENG-48A gate 24cd71195 (the lead's panel in, posts hug it): the lead LOOKED at 4-62 shut/up both shapes: reads shut, CHECKED; its touched + lock on the new head pending. DIRECT-43 merged queue + mist, molting back (599308601), checks running. ENG-45B (a) 4393446be, (b) 787ac378a (the lead's option 1: laid-hint stages hear the kit's words too), (c) next. DIRECT-45 03c99f778: trace run3 BAR PASS, the caught pair loses a line each run (= ENG-45B (c)). ENG-CHIME no push since 596171612 (report next). ENG-46A no push yet. DIRECT-46 2f33bc3cd. Re-armed 1:20 PM.
 - 12:52 PM: ENG-46A checkpoint (1): two bot causes red (no carried skills; wakeSteer on the wrong wake) -> rulings A1/A2/B/C sent.
+- 12:52 PM: ENG-48A ACCEPTED 24cd71195 (the lead's accept.ts PASS, CHECKED): 4-8's pieces and art READY; lane idle. DIRECT-48 waits for a free lane + ENG-46A's A1.
