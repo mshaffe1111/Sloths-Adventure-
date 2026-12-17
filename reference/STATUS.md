@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -67,7 +67,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
   accepted). OPEN: (i) Easy run: the CAUGHT lines (the level's story) not seen -> asked: were cards tapped? re-run on a scratch merge with
   ENG-QUEUE 2e3d0d565 -> ANSWER: dropped, not delayed (an engine fault, ENG-45B (c)); the scratch merge with t-eng-queue
-  conflicts in 37 files (the queue line sits on the pre-release W4 base, 4-5's on main after 0.10.13): that union is the RELEASE lane's job. (ii) two tool reds (climbTime nets, w4Runtime walker) -> ENG-45A job (6).
+  conflicts in 37 files (the queue line sits on the pre-release W4 base, 4-5's on main after 0.10.13): that union is the RELEASE lane's job.
+  FINAL ROUND 12:54 PM (head f8a39ee1d, data fdcffbb45; REPORTED): castBots 358/360 (quick median 160.7 s, least 149.2 s), trace run3 4/4 BAR PASS
+  (2:30-2:41), one knot card, way.4-5 once, lock 101/102 only 4-5, drawcheck PASS. The lead LOOKED at all 33 final stills sideways (uprights
+  earlier): a level both shapes (CHECKED). Look item carried: Dot faint behind the mesh in the tangle; Pokey covers her at 'beside'.
+  Waits on ENG-45B's head only (then the caught pair on both settings, climbTime + w4Runtime green, lock). (ii) two tool reds (climbTime nets, w4Runtime walker) -> ENG-45A job (6).
 - ENG-48A session_01FhBbYL2UJVEEwMkGmLarkD (engine, high): 4-8's pieces + ART READY. ACCEPTED 24cd71195 12:52 PM (the lead's accept.ts
   PASS: touched 23 files 174/0, lock 102/102 vs 671f4819d, only reference/ after the head; the lead LOOKED at every art still and the gate
   retakes; CHECKED). Painted capuchin poses, collar, horn; the gate a shut panel of its own painted stakes, posts hugging it (draw only).
@@ -152,3 +156,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:51 PM: LANE LOOK (branches opened): ENG-48A gate 24cd71195 (the lead's panel in, posts hug it): the lead LOOKED at 4-62 shut/up both shapes: reads shut, CHECKED; its touched + lock on the new head pending. DIRECT-43 merged queue + mist, molting back (599308601), checks running. ENG-45B (a) 4393446be, (b) 787ac378a (the lead's option 1: laid-hint stages hear the kit's words too), (c) next. DIRECT-45 03c99f778: trace run3 BAR PASS, the caught pair loses a line each run (= ENG-45B (c)). ENG-CHIME no push since 596171612 (report next). ENG-46A no push yet. DIRECT-46 2f33bc3cd. Re-armed 1:20 PM.
 - 12:52 PM: ENG-46A checkpoint (1): two bot causes red (no carried skills; wakeSteer on the wrong wake) -> rulings A1/A2/B/C sent.
 - 12:52 PM: ENG-48A ACCEPTED 24cd71195 (the lead's accept.ts PASS, CHECKED): 4-8's pieces and art READY; lane idle. DIRECT-48 waits for a free lane + ENG-46A's A1.
+- 12:54 PM: DIRECT-45 final round REPORTED; the lead LOOKED at its 33 sideways finals (a level). It waits only on ENG-45B.
