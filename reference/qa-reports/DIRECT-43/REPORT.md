@@ -1,5 +1,41 @@
 # DIRECT-43: 4-3 "Not in a Hurry" as data (branch t-direct-43)
 
+## Round 12-17 (base b7ed322ba): final state at 4:48 PM ET Thu 12-17 (container `date`)
+
+Merged by hash: ENG-QUEUE 2e3d0d565, ENG-MIST 2fa86d215 (both hunks kept at w4Play.ts), t-eng-hang 59f42e01f. Data since:
+- the molting line back (wayside.ts, `patience:r7b:done`);
+- R2 petal gaps (largest now 1980 px);
+- R6: no frond on the crumbling ledge;
+- storyNoTwice's panel list holds bloom.hurry (5003aaa30);
+- the lead's 4:44 PM zones ruling (26e76a9aa). World 4's recipe for 4-3 asks two wind lanes (zones.ts windRecipes(3)), so there are two:
+  - one with him on room 2's quiet ground, x 2500..3200 at G, chime 2440;
+  - one against him (110 px/s) on the last floor, x 19500..20100 at U, chime 20160. Its near end is far enough past the frond's water (18800) that a whole gust never blows him back in.
+  - Both lanes are clear of every spot and chimed. There is no line: wind is taught in 4-2.
+
+| check (on 26e76a9aa unless named) | result | log |
+|---|---|---|
+| tsc | 0 | - |
+| directLevel43 | 6/0 | - |
+| zones "every ordinary World 3 to 10 stage has its zones" | ok (was red: "4-3: its layout declares no zone") | - |
+| castBots 4-3 s1-40 both settings | every run to the shrine; 0 under 2:00, 0 hits, 0 strands. kid N/E 40/40 (143.5 / 125.3 s), adult N/E 40/40 (143.1 / 124.8 s), child N 37 E 32, middle N 39 E 38, expert 38 (rescued). Every rescue is at the mist stands (8640, 16640) or B's shelf (12963), as before the wind; none near either lane | logs/castbots-wind-1-40.* |
+| page trace, adult Easy sideways | BAR PASS, SHRINE 126.4 s; 0 rescues, 0 errors; fern, mist, note, molting and great bud lines all ok | trace-wind/ |
+| page trace, adult Normal sideways | BAR PASS, SHRINE 144.9 s; 0 rescues, 0 errors; all five lines ok (mist lag 450, was 423) | trace-wind/ |
+| drawcheck 4-3 | PASS (65 s) | logs/drawcheck-4-3-wind.txt |
+| lock vs b7ed322ba | `lock: 101/102 stages unchanged`; 4-3 only: platforms, collectibles, zones, proto.w4 (the gen2 "gained verdicts" note is the same as in the 12-17 lock before the wind, not hashed) | logs/lock-wind-vs-b7ed322ba.txt |
+| stills of both lanes, both shapes | both chimes stand on their floors; the wind streaks show on the last floor. (The fern card in the stills is the tool's: it drops him in without the card having been read) | stills-wind/ |
+
+Whole unit suite on 290a39468 (deploy.yml's 6 shards, 3 at a time). The 2 h cap stopped it:
+- s1 931/0; s3 1103/2; s4 974/1; s5 896/3; s6 881/0.
+- s2 froze after its test 231 (easyMode's last). The rest of s2, rerun as one run with a 10-min limit per test, ran 750/1, so the freeze did not come back and I can't name a test for it.
+
+The reds:
+- storyNoTwice panel list: mine, fixed.
+- zones: mine, fixed (above).
+- rollGuard 4-3 "118 s for a quick player": the model's; ENG-R6.
+- stageQuality lane check: builds 4-2, red on b7ed322ba too.
+- w4RealReach 4-3: known (R3, ENG-44E).
+- stageQuality 4-3 typical 123 s: known (R5).
+
 **FINAL STATE at 8:12 PM ET (container `date`), head 0191642c9 (layout d76f6a15e).** The level is laid. Every engine head the lead
 sent is merged by hash:
 - pad f57c53649 and 419951bf1;
