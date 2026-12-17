@@ -8658,6 +8658,8 @@ export class GameEngine {
       setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
       renderDrift(ctx, world.id, this.camera.x, vw, vh, this.gameTime, this.quality > 0);
     }
+    // (a far view laid by its level, pieces/viewPiece.ts: behind everything in the world, with its own parallax, after the strips)
+    if (this.pieces.length) drawPieces(this.pieces, ctx, 'far', this.pieceHost);
     // 4-7: under the ledges is a long drop into the mist, never the painted ground (w4Play drawAbyss)
     if (this.proto?.w4?.deepFall !== undefined) {
       const lipY = this.camLedge?.y ?? this.player.y;

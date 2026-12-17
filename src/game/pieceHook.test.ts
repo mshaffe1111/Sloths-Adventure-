@@ -106,6 +106,10 @@ test("piece hook: render() draws every layer once, in the frame's order: 'back' 
   const worldEnd = at('ctx.restore(); // end world transform');
   const platforms = at('else renderWorldObjects(');
   const under = at('this.drawRivers(ctx, world, false)');
+  // ('far' (ENG-48C): a far view, behind everything in the world: after the painted scenery strips, before the deep-fall mist, the world
+  //  transform and every other layer)
+  const strips = at('renderScenery(ctx, world.id'), abyss = at('drawAbyss(ctx, '), bg = at("profMark(ctx, 'bg')");
+  assert.ok(strips < layer.far && layer.far < abyss && layer.far < bg && layer.far < under && layer.far < layer.under, "'far' is after the scenery strips, before the mist and the world");
   assert.ok(under < layer.back && layer.back < platforms, "'back' is over the water's body, BEHIND the platforms (a wheel turning behind its jetty and street)");
   // ('under' (ENG-27d, the lead's ruling 11-21): over the water's body, BEHIND the ground's earth and every platform, either ground: drawn
   //  once, before the drawn platforms, the water's sheet and the painted ground; pacerBehindBanks.test.ts proves the boat behind the banks)
