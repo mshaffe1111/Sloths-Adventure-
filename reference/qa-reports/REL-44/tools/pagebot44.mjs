@@ -1,4 +1,4 @@
-// REL-44: a copy of REL-42/tools/pagebot42.mjs (12-17) with ONE addition, recording only: each chime ring (fieldSfx 'chime') with his x
+// REL-44: a copy of REL-42/tools/pagebot42.mjs (12-17) with ONE addition, recording only: each chime ring (sound.playWindChime) with his x
 // and the camera's span, in det.chimes (the lead 4:53 PM: both wind chimes heard and seen before each lane). Nothing else changed.
 // REL-42 COPY of REL-41's pagebot41.mjs (harness only, 12-15; the lead's ruling for freeze 3): EVERY Dot card is tapped as a player would,
 // once it has been on screen its read time (dotGuide.ts readMs: max(4 s, 1.5 s + 0.5 s a word), its words without the badge, "Dot",
@@ -36,14 +36,18 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
       try {
         const em = await import('/src/game/engine.ts');
         const U = em.GameEngine.prototype.update;
-        // (REL-44, recording only: every chime ring the page plays, with his x and the camera's span then, so a play can say each wind
-        //  lane's chime was heard and in view before he reached the lane; the game is not changed)
+        // (REL-44, recording only: every chime ring the page plays (the World 4 kit's host: sound.playWindChime, engine.ts), with his x and
+        //  the camera's span then, so a play can say each wind lane's chime was heard and in view before he reached the lane; the game is
+        //  not changed)
         PB.chimes = [];
-        const FS = em.GameEngine.prototype.fieldSfx;
-        if (FS) em.GameEngine.prototype.fieldSfx = function (kind) {
-          if (kind === 'chime') try { PB.chimes.push({ t: +(this.gameTime ?? 0).toFixed(2), px: Math.round(this.player.x), cx: Math.round(this.camera.x), vw: Math.round(this.camera.viewportWidth), z: this.zoom }); } catch {}
-          return FS.call(this, kind);
-        };
+        try {
+          const au = await import('/src/game/audio.ts');
+          const PW = au.sound.playWindChime.bind(au.sound);
+          au.sound.playWindChime = function () {
+            try { const e = window.__E; PB.chimes.push({ t: +((e && e.gameTime) ?? 0).toFixed(2), px: Math.round(e.player.x), cx: Math.round(e.camera.x), vw: Math.round(e.camera.viewportWidth) }); } catch {}
+            return PW();
+          };
+        } catch (err) { PB.chimeHookErr = String(err).slice(0, 120); }
         let inBot = false, run = null, sim = null, pending = false, lastXY = null, pendT = 0;
         const DT = 1 / 30;
         const start = async (P) => {
@@ -174,7 +178,7 @@ while (Date.now() - t0 < 600 * 1000) {
   if (st.done) { await sleep(4000); break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
-const det = await page.evaluate(() => ({ chimes: window.__PB.chimes, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
+const det = await page.evaluate(() => ({ chimes: window.__PB.chimes, chimeHookErr: window.__PB.chimeHookErr, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
 const lastSt = log[log.length - 1];
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));
 console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, taps, cardTaps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160) }));

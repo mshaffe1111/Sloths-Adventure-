@@ -41,7 +41,7 @@ for L in laid:
 # every wind lane's chime: HEARD (a chime ring the page played, det.chimes) with that chime IN VIEW (camera.x <= its x <= camera.x +
 # viewportWidth, world px) while he was still short of the lane (his x < the lane's x0): the lead 4:53 PM
 ch = json.load(open(chf)); rings = d['det'].get('chimes') or []
-print('# chime rings recorded:', len(rings))
+print('# chime rings recorded:', len(rings), 'hook error:', d['det'].get('chimeHookErr'))
 for c in ch['chimes']:
     z = ch['zones'][c['zone']]
     ok = [r for r in rings if r['px'] < z['x0'] and r['cx'] <= c['x'] <= r['cx'] + r['vw']]
