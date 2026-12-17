@@ -1,10 +1,8 @@
 # Release 0.10.14: World 4's third and fourth levels, Not in a Hurry (4-3) and Both Hands (4-4)
 
-**DRAFT (5:30 PM ET 12-17): the lines marked [AT THE FREEZE] are filled from the final frozen head and its CI run; nothing below is
-claimed for the freeze until then.**
-
-**Candidate:** `release-0.10.14`, frozen at **[AT THE FREEZE]**. Commits after it are report-only (`[skip ci]`). Its full candidate
-run: **[AT THE FREEZE]**. An earlier freeze, `c609c46d2` (run 50161519137: 29 of 31 jobs green), found the four reds fixed below.
+**Candidate:** `release-0.10.14`, frozen at **FREEZE 2 `261a94d6860a2c94fba8751357ba8c04e4dfdcff`**. Commits after it are report-only
+(`[skip ci]`). Its full candidate run: **50175520613** [CI RESULT]. An earlier freeze, `c609c46d2` (run 50161519137: 29 of 31 jobs
+green), found the four reds fixed below.
 
 ## What's new for a player, in plain words
 - **4-3, Not in a Hurry** (The Falls). The one where nothing happens for a sloth in a hurry: he stands still and a curled fern unrolls
@@ -24,8 +22,8 @@ run: **[AT THE FREEZE]**. An earlier freeze, `c609c46d2` (run 50161519137: 29 of
   after."
 - **Nothing else in the game moves.** The lock builds every stage, 16 layouts on both settings, against 0.10.13's own record (main
   `8939dee94`, built here and self-checked against REL-42's records): 3264 of 3264 builds, **99 of 102 stages identical**: 4-3 and 4-4
-  (the new levels) and 4-2's hints only (the chimes row; CHECKED: one commit before it, 4-2 locks identical to main).
-  [AT THE FREEZE: the lock on the final head.]
+  (the new levels) and 4-2's hints only (the chimes row; CHECKED: one commit before it, 4-2 locks identical to main). The same on
+  freeze 2 (`--intended 4-2,4-3,4-4`, EXIT 0).
 
 ## Merged into this branch (by hash, never rebased; each level by SQUASH, no level-branch history and no report picture reaches main)
 main `8939dee94` (PR #90, 0.10.13) ->
@@ -40,7 +38,7 @@ main `8939dee94` (PR #90, 0.10.13) ->
   matchMedia). **F2** `087d4bc56`: directLevel42.test pins the note's hint in the lead's confirmed words. `402084d31`: 4-2's chimes row.
 - `cb888af29`: VERSION 0.10.14 and What's New. **M1b** `6ce526f55`: 4-3's final head `26e76a9aa` (two chimed wind lanes; storyNoTwice
   holds both levels' panels). **M-R6** `995e568a5`: ENG-R6 `7fd5ea20a` (eraRoll's quick model counts the patience wait).
-  [AT THE FREEZE: M-MISTREST.]
+  **M-MISTREST** `9abc4f766`: ENG-MISTREST `f3205c007` (the mist look leaves no trace once over). **FREEZE 2** `261a94d68`.
 - Report pictures and files over 1 MiB of every squash are left out, each named in its folder's `STILLS-OFF-MAIN.md`.
 
 ## Fixed on the candidate, at its root (the lead's rulings)
@@ -49,11 +47,24 @@ main `8939dee94` (PR #90, 0.10.13) ->
 | fallsToy.test "pouring water": 4-3's copy of the old test held Jump with no press; main's jumpHold drops that hold | the trial union (green on 4-3's own head) | F1: the flick the lead ruled for w4Runtime's copy (7275bc1c8) |
 | directLevel42.test pinned the note's hint to the old 4-3's words | the merge (red on the union) | F2: the pin kept verbatim, in the lead's confirmed words |
 | zones.test (4-3 declared no wind), storyNoTwice (4-3's panel), rollGuard 4-3 118 s (needs 120) | CI 50161519137 test (2), (5); DIRECT-43 | 4-3's final head (two chimed wind lanes; the panel list), M1b; ENG-R6 (M-R6) |
-| mistLook.test 390x844 "still standing at 14 s, the view is 440 wide, not back to its usual 469": main's at-rest look (ENG-CAM39 job 17, REST_LAND) met ENG-MIST's framing test | CI 50161519137 test (2) #655; red at M1 (main + 4-3), green on 4-3's own head, green with the at-rest look off | ENG-MISTREST on the engine line (the lead: the at-rest look stays; the mist look leaves no trace) [AT THE FREEZE] |
+| mistLook.test 390x844 "still standing at 14 s, the view is 440 wide, not back to its usual 469": main's at-rest look (ENG-CAM39 job 17, REST_LAND) met ENG-MIST's framing test | CI 50161519137 test (2) #655; red at M1 (main + 4-3), green on 4-3's own head, green with the at-rest look off | ENG-MISTREST on the engine line (the lead: the at-rest look stays; the mist look leaves no trace), M-MISTREST: mistLook 9/9 |
 
 ## The checks
-[AT THE FREEZE: the table, REL-42's shape: CI run, suite by name vs 0.10.13's 5,734, gates, lock, registrycheck, castBots, drawcheck,
-clipcheck, builds, the page plays, the test page.]
+| Check | Counts line | Result |
+|---|---|---|
+| CI candidate 50175520613 (freeze 2) | [CI RESULT] | [..] |
+| CI candidate 50161519137 (freeze 1 `c609c46d2`) | 29 of 31 jobs success: every gate (art, build + chunkcheck, knowncheck, generality 26/26, coveragecheck, roadmap, timecheck, clipcheck "PASS (83 known)", kbdcheck), drawcheck "48 of 48" PASS, paintcheck 0-2 PASS, slotcheck 0 slots, rolled 1-10 0 fail, seedlists 1-7 every listed stage PASS; red: test (2) rollGuard 4-3, zones, mistLook 390x844; test (5) storyNoTwice | the 4 reds fixed in freeze 2 |
+| lock vs 0.10.13's own record (`8939dee94`), 16 layouts x both settings, freeze 2 | "99/102 stages unchanged": 4-2 hints (the chimes row), 4-3, 4-4 | EXIT 0 |
+| registrycheck | PASS (12 hand-made levels' sheets, 3-2 ... 3-9, 4-1 ... 4-4) | EXIT 0 |
+| every camera test + the files touched since freeze 1 (88 files) | "# tests 833 # pass 833 # fail 0" | EXIT 0 |
+| castBots 4-3 s1-40 both settings, every tier | 360/360 to the shrine, 0 under 2:00, 0 strands, 0 hits; 16 bot rescues (carried, below) | 360/360 |
+| castBots 4-4 s1-40 both settings, every tier | 360/360 to the shrine, 0 rescues, 0 strands, 0 under 2:00 (quickest 144.8 s); 37 water lives (named) | EXIT 0 |
+| castBots 4-1, 4-2 s1-12 both, beside main | identical (0 of 108 rows differ, each) | match |
+| drawcheck alone (the gate's 24 scenarios; 4-3 alone) | "played 48 of 48", "PASS (1035 s)"; "played 2 of 2", "PASS (58 s)" | EXIT 0 |
+| clipcheck; vite build + chunkcheck; build:store | "PASS (83 known)"; "chunkcheck: PASS" (largest cast 1,811,164 B, 2,183,140 spare); "Store build check passed" | EXIT 0 |
+| page plays (fresh saves, lessons ON, every Dot card tapped after its read time): 4-3 adult N upright / sideways, kid E upright, middle E sideways (+ adult N upright and sideways on freeze 2, + the mist stands each second); 4-4 the same four | all 12 to the SHRINE (126-177 s), 0 lives lost, 0 hits, 0 rescues, 0 page / 0 console errors; every laid line on Dot's card at its spot (none late); 4-4's chime card once, no kit or zone chime line | SHRINE x12 |
+| test page build + smoke (freeze 2) | "test link: 430 files (limit 480, 50 free)"; "smoke: OK" | EXIT 0 x2; NOT published (the lead publishes) |
+| seedlist 4-2, 4-3, 4-4 | no seed list (hand-made levels) | CANNOT RUN, not a pass; the lock and registrycheck stand in |
 
 ## Carried, named (the lead's rulings)
 - **A lane's chime that hangs past the lane's near edge rings only as he enters it; the engine fix is queued** (the lead, 5:41 PM): a
@@ -69,15 +80,27 @@ clipcheck, builds, the page plays, the test page.]
   2:00, Normal quick medians 2:20 or more: 143.5 / 143.1 s) is met; the rescues ship as accepted on DIRECT-43.
 - **4-4's water lives:** castBots 4-4 seeds 1-40: 360/360, 0 rescues, 0 under 2:00; 37 lives lost, all to water (kid Normal 14, child
   8 + 10, middle 1 + 3, expert 1). Named.
-- **4-3's mist, speed (headless):** render + flush median standing upright at the first mist stand 34.45 ms against 4-2's 25.90 ms in
-  the same run = **1.33x** (1.47x on ENG-MIST's head); the second mist stand upright 1.57x; the first sideways 1.55x. Headless numbers
-  cannot prove 30 fps on a phone (PERFORMANCE-RULES §5): a phone check of 4-3's mist rooms is owed.
+- **4-3's mist, speed (headless):** render + flush median standing upright at the first mist stand on freeze 2: 32.25 ms against 4-2's
+  27.18 ms in the same run = **1.19x** (freeze 1: 1.33x; ENG-MIST's head: 1.47x); sideways 1.29x; the second stand 1.27x / 1.26x.
+  Headless numbers cannot prove 30 fps on a phone (PERFORMANCE-RULES §5): a phone check of 4-3's mist rooms is owed.
+- **4-3's Stage Cleared clue is still the old 4-3's** ("Meeca's trail: Behind the Falls. Behind the water the rock is dry and quiet..."
+  `src/components/stageClue.ts:52`, from 10-29): the hand-made 4-3 has no falls to go behind. Player words: the lead's call.
 
 ## Google Play: PLAY-STORE-RULES §6
 What 0.10.14 changes in the app (`git diff 8939dee94 c609c46d2 -- src`: 128 files, 8,120 lines added): two stages and their pieces,
 painted pictures in the bundle, Dot's card queue. A grep of the added lines for fetch, XHR, beacon, socket, http(s) address, wake lock,
 visibility, back/history, indexedDB, AudioContext, navigator: **0 hits in game code** (every localStorage / `import(` hit is in a
-`.test.ts`, one is a TypeScript type) (`logs/playstore-scan.txt`). [AT THE FREEZE: the table, items 1-8.]
+`.test.ts`, one is a TypeScript type) (`logs/playstore-scan.txt`).
+| # | Item | Proof / not checked, and why |
+|---|---|---|
+| 1 | Nothing under the bars, notch, camera hole or nav bar, both ways | clipcheck "PASS (83 known)" here and in CI; the page plays' stills at 390x844 and 844x390 (the end card whole, its buttons on screen, both ways) |
+| 2 | Back does something sensible | No new menu screen; no back/history code added (0 hits) |
+| 3 | Nothing new sent off the phone | build:store "Store build check passed"; 0 hits in the diff |
+| 4 | Nothing loads from the web; airplane mode | The new pictures are in the bundle; no new address. **Not checked:** airplane mode on a real phone (no phone here) |
+| 5 | Sound stops in the background; nothing keeps the phone awake | No new sound engine code or AudioContext (0 hits); no wake lock |
+| 6 | Leaving and coming back (and rotating) keeps the place | No save code changed (0 storage hits in game code); both levels played to the shrine upright and sideways on the page |
+| 7 | No dead ends or placeholder screens | Every page play (12) and every bot run (720 on 4-3 + 4-4) reached the shrine |
+| 8 | Saves survive everything | **NOT RUN:** the "kill it at the worst moment" check needs a real phone |
 
 🤖 Generated with [Claude Code](https://claude.com/claude-code)
 
