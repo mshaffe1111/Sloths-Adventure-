@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -65,6 +65,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
 - ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
+- ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine, high): CREATED 5:43 PM. Brief eng-chime2.txt (9bc72b45d). A chime rings for its LANE
+  (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
+  t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
+  plants red, lock 102/102, a trace per stage (4-2, 4-3, 4-4). Budget 45 min, hard stop 1 h 15 from its start.
 - ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high): ENG-R5 ACCEPTED BY RULING 3ed1927c2 (4-3 patience term; over-reads
   castBots by ~+34 s, CARRIED). ENG-46E ACCEPTED BY RULING 9961c5989 ~4:38 PM (the lead's touched list = its 20 files, 216/0; lock
   102/102): the cause was the WAIT at each cycling ride (diveWaitSeconds, diveTime.ts:54-93; 37.6 s measured), not the rise; 4-6 typical
@@ -269,7 +273,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
    spire-wall-s37 from spec-789r at the same seeds, then cut789.py with a hard seam, not a crossfade). That run also brings back the PICKED SOURCE images (lossless), so
    any later re-cut is free and local.
-4. Carried engine items: ENG-CHIME2 (a chime rings by its LANE's near edge, not its pole: 4-3 lane 2 (a headwind, chime past
+4. Carried engine items: ENG-CHIME2 (RUNNING 5:43 PM; a chime rings by its LANE's near edge, not its pole: 4-3 lane 2 (a headwind, chime past
    its far end) and 4-4 lane 2 (with him, chime inside it) ring only as he enters; REL-44 5:38; PR line in REL-44's words);
    ENG-QUEUE4 after ENG-QUEUE3 on its base: 4-8 kid E sideways FRESH, the fern clue shown TWICE (x482, again x2627-2941) + the
    keeper must-tip push the collar teach to x3832, past the first lookout 3260 (DIRECT-48 5:37, trace/logs-fcffab75c/trace-4-8-kid-
@@ -429,3 +433,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 5:40 PM: DIRECT-48 bar on fcffab75c: lock 101/102, paintcheck PASS, touch48 72/72, page plays 4/4 clean; lines trace 3 of 4,
   ONE HELD (engine: the fern clue twice pushes the collar teach past the first lookout): ENG-QUEUE4 queued, the line not moved.
 - 5:41 PM: ENG-MISTREST ACCEPTED f3205c007 (touched SAME 38; stills LOOKED). REL-44 told to add it and freeze ONCE.
+- 5:43 PM: ENG-CHIME2 created (fresh engine session; for REL-45). SLIP OWNED: the lead's "5:44 PM" on the ENG-MISTREST and REL-44
+  messages was typed, not from date (date read 5:39 then 5:43 around them).
