@@ -523,11 +523,24 @@ test('a ride from flat ground laid as two floors: the way goes in from the lip, 
   }
 });
 
-test('4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground to the shrine', async () => {
+test('4-6 in the real engine: the kid on Normal, seed 1, rides the second crosswind from its ground to its far shelf, no rescue', async () => {
   await import('../../src/game/headlessDom.ts');
-  const { castRun } = await import('./castBots.ts');
-  const r = castRun('kid', 'normal', '4-6', 1);
-  assert.ok(r.pass, `to the shrine with no rescue: end ${r.end}, ${r.time.toFixed(1)} s, rescues ${r.rescues}, stuck ${JSON.stringify(r.stuck)}`);
+  // (4-6's second crosswind as level46.ts lays it: the ground on to the lip, her wake in the basin past it, the far shelf from SHELF.x0;
+  //  the twist further on is DIRECT-46's to judge (its basin's climb-out), so this asks the crosswind alone: he stands on its far shelf
+  //  with no rescue and no life lost)
+  const SHELF = { x0: 13580, x1: 14380, y: 3240 }, WAKE = { x0: 13320, x1: 13480 };
+  let at: { t: number; rescues: number; lives: number } | null = null, lives0 = -1;
+  const r = firstTimer('4-6', 1, { ...FT_KID, setting: 'normal' }, { cap: 400, dotSetting: true, onFrame: (sim, bot) => {
+    const b = bot as unknown as { t: number; rescues: number; diveSight: () => { rows: Array<{ wake: { x0: number; x1: number } }> } }, e = sim.e as unknown as { lives: number };
+    if (lives0 < 0) {
+      lives0 = e.lives;
+      assert.ok(sim.platforms.some((q) => q.x === SHELF.x0 && q.x + q.width === SHELF.x1 && q.y === SHELF.y), "4-6's second crosswind's far shelf is where this test reads it");
+      assert.ok(b.diveSight().rows.some((d) => d.wake.x0 === WAKE.x0 && d.wake.x1 === WAKE.x1), 'and her wake under it');
+    }
+    if (!at && sim.p.grounded && sim.p.y === SHELF.y && sim.p.x >= SHELF.x0 && sim.p.x <= SHELF.x1) at = { t: b.t, rescues: b.rescues, lives: lives0 - e.lives };
+  } });
+  assert.ok(at, `he stands on the far shelf (${SHELF.x0}-${SHELF.x1} at y ${SHELF.y}): end ${r.end} at ${r.time.toFixed(1)} s, stuck ${JSON.stringify(r.stuck)}`);
+  assert.deepEqual({ rescues: at!.rescues, lives: at!.lives }, { rescues: 0, lives: 0 }, `there with no rescue and no life lost (at ${at!.t.toFixed(1)} s)`);
 });
 
 // diveStep's way along the floor, the route's point in the air over him or just behind him: the way the route runs on from it (ENG-46B)
