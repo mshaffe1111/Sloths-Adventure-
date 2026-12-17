@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 4:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -50,7 +50,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   fixes (the chime line plain info with a 9 s wait; wayside waitMs 60000 with no place window; no hand-off after a read card). RULED
   ~4:43: NO PORT (the same changes would land twice); they reach 4-6 in REL-45's union with main after 0.10.14. REL-45's bar: the
   lessons-ON spy trace on 4-6 on the union, by name. AMENDED 4:46 PM: its port was already green
-  locally (229/229), so it goes on t-eng-queue2-trial (never merged) for ONE lessons-ON trace on 4-6: which of the five findings still
+  locally (229/229), so its push t-eng-queue2 6ba88b0a5 (queue files only from 2e3d0d565, 596171612,
+  2d383f4c4; ENG-MUST's great-bud left out; tsc 0, 229/229 REPORTED) is a TRIAL, never merged, for ONE lessons-ON trace on 4-6: which of the five findings still
   show with the queue in. Causes + that answer in reference/qa-reports/ENG-QUEUE2/REPORT.md. Hard stop 5:30 PM, then idle.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
