@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:03 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -106,6 +106,13 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
   above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
   trace, 2 page plays, directLevel44.
+  SUITE on 6e9e0baaa (REPORTED 1:05 PM): 14 reds, all new with the branch. RULED 1:07 PM: (A) 10 leaf pins ("4-7 first needs the leaf"):
+  main already has them at 4-2 (REL-42), the release union brings them; (B) w4RealReach 'stranded' on 9 decks = realReach misses the
+  deck-to-line catch -> ENG-44D; (D) the flower-row sample guard (142 < 150) -> widen the sample, ENG-44D; (C) GO, data: petals along
+  the lines, the Easy deck at 18791 past the 700 px reach; castBots, lock, stills. Then it merges ENG-44D + ENG-CHIME's heads.
+- ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high; started 1:07 PM): from e6741fafb, brief 1240902cd: (B) realReach's deck-to-line
+  catch, (D) widen stageQuality's flower-row sample. Red on a scratch with t-direct-44, green, plants; touched --base e6741fafb, lock.
+  Budget 1 h, hard stop 1 h 45.
 - ENG-46A (above) found the bottom puffs are ITS OWN: drawSprayScreen (pieces/divePiece.ts:287) stamped 26 hard-rimmed falls.webp mist
   ovals over the view; fix = one soft veil (a cached gradient, one fillRect) + 7 painted plumes off her water; plant P10 (REPORTED); retaking.
 - IDLE until needed (no message sent, no cost): ENG-47A
@@ -116,6 +123,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 
 ## Next, in order (each item's detail: reference/archive/status/2026-12-15.md "Next")
 1. 4-3 + 4-4 release (0.10.14): one REL lane (xhigh) once DIRECT-43 and DIRECT-44 finish; the lead plays both; Matt's "push".
+   THE UNION IS BIG (the lead's merge-tree, 1:07 PM): main + t-direct-44 conflicts in 24 files, main + t-direct-43 in 24 (the W4 base line
+   never took main's 0.10.12/0.10.13 release fixes); t-eng-queue vs the 4-5 line 37. Budget the REL lane for it (xhigh), and start it the
+   moment a lane frees, on the accepted engine heads, before the levels' last data lands.
 2. 4-5: ENG-45A's accept (~1:20 PM, final code head e989a850b --base 0b5a3d8a2) and DIRECT-45's final round -> REL-45.
    4-6: DIRECT-46 building from 4609d2d7a (plan, GO, build). Then 4-7 (ENG-47A resumes with its art) and 4-9 (ENG-49A).
 3. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall (regenerate crown-band-s11 and
@@ -166,3 +176,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:58 PM: ENG-46A: castBots 4-6 352/360 with the bot fixes; 4-6 too short (Easy ~92 s) -> DIRECT-46 lengthens it; the stuck help firing on a dive wait -> ENG-46A (D).
 - 1:02 PM: DIRECT-46 lengthened 4-6 (5186f5340, REPORTED): a fourth wall step, her line again on H2 with a lip, the crosswind twice; 12 dives, width 18,200; words unchanged, rest panel on H5 (x 10480); model 76 -> 95 s (no dive waits). Waits on ENG-46A's head. Lines trace earlier: BAR PASS 3 plays, each line once at its spot.
 - 1:03 PM: ENG-46A (D) written: the "rescue" was the bot harness's 20 s no-progress rule, now holding while he waits at a ride (capped at one cycle; plant P15). t-eng-46r at risk (its touched run ~78 min after ENG-46A's own ~60 min) -> ruled (1): ENG-46A writes + pushes it "touched not run"; the LEAD runs its touched run in his own container in parallel.
+- 1:07 PM: DIRECT-44 suite: 14 reds ruled (A main has them, B+D -> new lane ENG-44D, C GO data). The 0.10.14 union measured: 24 conflicting files per level line vs main.
