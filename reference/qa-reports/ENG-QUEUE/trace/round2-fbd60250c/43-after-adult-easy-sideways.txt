@@ -1,0 +1,27 @@
+# 4-3 after (scratch a682f6219 = t-direct-43 b7ed322ba + fbd60250c + the molting line), adult easy sideways, PB_NOTAP=1, Tue Dec 15 21:34:37 EST 2026
+{"stage":"4-3","bot":"adult","setting":"easy","orient":"sideways","wall":142,"end":"shrine","g":126.2,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Easy NEW MEDALS Not a scratch! TIME 2:06 SCORE 6,200 BEST New! PETALS 32/33 FOES 0 HITS 0 Meeca's trail: Behind the Fa"}
+  SAID 2.7s x696: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.4s x872: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.9s x1009: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 8.1s x1347: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 9.2s x1660: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.4s x2001: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 12.6s x2599: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 18s x3840: DotA flag! Fall, and you start again here.Skip tips
+  SAID 18.7s x3840: Dot+1A flag! Fall, and you start again here.Skip tips
+  SAID 19.7s x3840: DotFlick up to hop up or over.
+  SAID 20.4s x3840: Dot+1Flick up to hop up or over.
+  SAID 22s x4170: DotFlick up to hop up or over.
+  SAID 24.7s x4758: DotSlide your thumb down to climb down.
+  SAID 48s x7436: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 56.1s x8999: DotThe mist is coming back!
+  SAID 65.7s x10979: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 88.3s x14509: DotShaky branches drop. Don't stop on them!
+  SAID 99.1s x15610: DotDon't look at my tail. Molting season. A real season.
+  SAID 122.2s x20503: DotReach the shrine to finish the stage.
+  SAID 122.9s x20622: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 123.5s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+  SAID 126.2s x20667: DotReach the shrine to finish the stage.
+EXIT 0

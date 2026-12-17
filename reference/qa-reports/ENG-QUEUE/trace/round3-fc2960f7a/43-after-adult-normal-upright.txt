@@ -1,0 +1,22 @@
+# 4-3 after (scratch 758b5bc30 = t-direct-43 b7ed322ba + fc2960f7a + the molting line), adult normal upright, PB_NOTAP=1, Thu Dec 17 10:59:39 EST 2026
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":160,"end":"shrine","g":145.5,"x":20668,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[38,38],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 6,200 BEST New! PETALS 32/33"}
+  SAID 2.7s x669: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.3s x835: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 11s x1733: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 12.1s x2047: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 19.8s x3840: DotFlick up to hop up or over.Skip tips
+  SAID 20.9s x3840: Dot+1Flick up to hop up or over.Skip tips
+  SAID 25s x4161: DotFlick up to hop up or over.Skip tips
+  SAID 27.1s x4741: DotSlide your thumb down to climb down.
+  SAID 54.3s x7528: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 54.9s x7684: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 55.4s x7823: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 69.4s x10594: DotA flag! Fall, and you start again here.
+  SAID 74.7s x10960: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 100.5s x14536: DotShaky branches drop. Don't stop on them!
+  SAID 113.9s x15580: DotDon't look at my tail. Molting season. A real season.
+  SAID 140.9s x20632: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 141.4s x20632: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0
