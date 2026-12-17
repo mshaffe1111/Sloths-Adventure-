@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -165,10 +165,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   Debugger.pause on the frozen page names the loop: the GAME (a phone would freeze) or the page bot/harness; bisect 2866a7fc3 vs dfac770ad
   if needed), checkpoint within 25 min; STEP 2 fix at the cause on t-eng-hang from 0d7da4ea6 (bounded red test, green, plant; Easy + Normal
   sideways traces; touched --base 0d7da4ea6; lock). Budget 1 h 15, hard stop 1 h 45.
-  1:40 PM: FOUND (checkpoint 1; its container clock reads ~16 min ahead): the GAME, not the bot. CDP pause x3, the same stack: w4Play.ts
+  1:40 PM: FOUND (checkpoint 1; its "1:56 PM" was typed by hand, corrected by it): the GAME, not the bot. CDP pause x3, the same stack: w4Play.ts
   sx :787 / drawBank :843 / drawMistBank :648 / drawBack :598 / render engine.ts:9177 / loop :1190. The puff field's wrap loop (w4Play.ts:931-937)
   steps wx by F.w-u; when wx-drift lands a hair under a multiple of 680 the step (~1e-12) is under half a float step at x ~16,879 and wx never
-  moves: an endless loop, a phone would freeze. Brought in by ENG-MIST 6608c7bd2 (merged dfac770ad). GO: fix on t-eng-hang, bounded red test,
+  moves: an endless loop, a phone would freeze. Not an Easy rule: any fractional x and drift can land on it (chance where it is met). Brought in by ENG-MIST 6608c7bd2 (merged dfac770ad). GO: fix on t-eng-hang, bounded red test,
   plus any loop of the exact same shape; traces Easy + Normal sideways.
 - ENG-44D session_01FhBbYKeu1wMgZWL2caGdgW (engine, high; started 1:07 PM): from e6741fafb, brief 1240902cd: (B) realReach's deck-to-line
   catch, (D) widen stageQuality's flower-row sample. Red on a scratch with t-direct-44, green, plants; touched --base e6741fafb, lock.
