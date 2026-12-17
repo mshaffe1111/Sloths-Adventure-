@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -316,6 +316,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   streaks on the last floor; every still has the fern card open (the still tool's fresh load, not the level). Reds left to the union:
   stageQuality 4-3 123 s (R5), w4RealReach 4-3 (R3), stageQuality's 4-2 lane check, rollGuard 4-3 (ENG-R6). Shard 2 froze once after
   test 231, not on its rerun (REL-44's full suite answers it). Lane IDLE.
+  CHIME TEACH ROUND ACCEPTED 6:41 PM: code 787248b5a + d66dd41df (tip f881c2c96): the kit's own chime line (ZONE_LINE.windChimes) laid
+  as 4-3's teach row at x 1990, thing 'chimes'. Checks on the release tip e48fc3aac + the two: w4Runtime fresh 16/0 (was 15/16),
+  directLevel43 6/0, storyNoTwice 5/0, chimeOnce 5/0, castBots 4-3 s1-10 0 under 2:00, lock 101/102 (4-3 hints only), fresh-save page
+  play SHRINE 144.3 s; still LOOKED (card up as he reaches the chimes). Lane idle. Learned: a laid zone row is a first meeting on a
+  fresh save; grep the World's teach tests.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands DONE. Code head 96fdb6156 (tip fe5082274, report/logs
   only). Whole suite on 96fdb6156 REPORTED 4:52 PM: 5,699 tests, 10 fail = exactly item A's 10 (main's; the union brings them; ruled 1:07
   PM); w4RealReach 4-4 + the flower row green. In REL-44's union. Lane IDLE.
@@ -547,3 +552,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   checks 29af99872, report awaited). ENG-48G 4 code commits to 6cb9953f7 (view look + foot fade, soft band end faded once at load).
   ENG-QUEUE4 logs 54ceb7f53. ENG-48F not pushed yet. The lead's touched run on 8fa56b976: 664 top-level ok, 0 not ok so far.
   Re-armed for 7:08.
+- 6:41 PM: DIRECT-43's chime teach row ACCEPTED (still LOOKED); REL-44 told to freeze 3 with it.
