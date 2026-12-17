@@ -22,7 +22,8 @@
  *  11 THE EXIT       a flag and the exit. No words
  *
  * Easy (never harder in any number): the engine's own Easy (she picks faster, frees sooner, the slit wider: w4Kit.ts DOT_HELP_EASY,
- * w4Net.ts SLIT_EASY), the tangle's climb one turn shorter (no hole on the way up to her), the gust gentler (less push, a shorter gust).
+ * w4Net.ts SLIT_EASY), the tangle's climb one turn shorter (no hole on the way up to her), the gust gentler (less push, a shorter gust),
+ * a heart by every flag.
  *
  * Left out (the brief): the last knot picked by his own claw (no piece), R2's barbs, any halfway scene, a slower Dot after the tangle.
  *
@@ -203,6 +204,10 @@ function layout(setting: Setting): DirectLayout {
       flags: flagsIn(X.l9[0], X.l9[1], Y.l9),
     },
   ];
+  // (Easy: a heart by every flag that has none near it, easyMode.test.ts, as 4-2's)
+  if (easy) for (const b of beats) for (const f of b.flags ?? []) {
+    if (!(b.hearts ?? []).some((h) => Math.abs(h.x - f.x) < 200 && h.floor === f.floor)) b.hearts = [...(b.hearts ?? []), { x: f.x + 110, floor: f.floor }];
+  }
   return { width: X.width, height: Y.height, spawn: { x: X.spawn, floor: Y.ground }, exit: { x: X.exit, floor: Y.l9 }, beats };
 }
 
