@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -81,6 +81,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
 - ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
+- ENG-48F session_01FhBbYMXXpCtgF8fPmT3gcm (engine, high): CREATED 6:25 PM. Brief eng-48f.txt (8b16fcaf6): caught in the open when a horn
+  blows sends him back behind the last veil (no life lost); every horn stretch. Base 8fa56b976 (t-eng-48e), branch t-eng-48f; 4-8 checks on
+  a scratch merge with t-direct-48. Budget 1 h 15, hard stop 1 h 45 from its start. Reaches 4-4 in a later release.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
@@ -180,6 +183,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   with t-direct-48 213/213; lock 101/102 alone (old 4-8 retired), 102/102 on the merge; notch numerals FONT_DISPLAY (stills). NOT DONE:
   the touched run (edited mid-run). RULED 6:22 PM: the netting frames stay (art repack carried); one clean touched run on 8fa56b976, then
   accept, then ENG-48F on the same session.
+  STOPPED at its hard stop (6:24, REPORTED): touched never rerun (worker restart; partial 1756 ok, 1 TODO, 0 fail, no EXIT). The lead
+  runs it himself on 8fa56b976 (6:25 PM, wt-tl, background); accept on that. ENG-48F moved to a FRESH session (below).
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
