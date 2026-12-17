@@ -82,6 +82,8 @@ export const X = {
   /** 2: the little climb's step and the shelf; the shelf's edge (the first frond's spot); the mid ledge the first frond lands on (the
    *  second frond's spot at its end): the two-frond chain (the lead's ruling 12-15 5:58 PM: each room used, then turned) */
   step: 3300, shelf: 3500, edge2: 3900, mid2: [4600, 4820] as const,
+  /** 2: the gust lane on the ground before the step (World 4's wind, zones.test), its chime just before it */
+  gust: [2500, 3200] as const,
   /** 3: the face the bud lifts him up, two storeys (S to U) */
   face3: 7100,
   /** 4: the mist's stand ends here (the upper floor's end); its hidden ledges [x0, x1, y]; the far floor */
@@ -95,6 +97,9 @@ export const X = {
   /** 8: the finale, the idea asked for in full (the lead's bar 12-15: 2:20 on the quickest runs): the mist's stand at the floor's end
    *  (`edge8`), its three hidden ledges, the landing with the frond's stand at its end (`land8`), the frond's far floor (`far8`), the exit */
   edge8: 16700, land8: [17680, 18100] as const, far8: 18800,
+  /** 8: the headwind lane on the last floor (World 4's second wind, its 4-3 recipe: one with him, one against): its far end clear of the
+   *  great bud's stand, its near end far enough past the frond's water (18800) that a whole gust (110 px/s, 2.2 s) never blows him back in */
+  head8: [19500, 20100] as const,
   exit: 20700, width: 21000,
 } as const;
 /** the mist's hidden ledges [x0, x1, y]: five, 220 wide, 80 apart (short hops he makes from memory, never a long one; kinder than the
@@ -161,6 +166,9 @@ function layout(s: Setting): DirectLayout {
       ],
       // (a slip from either frond: a vine back up to that frond's own stand, never past it)
       climbs: [{ x: X.edge2 + 24, top: S, bottom: S + CATCH + 80 }, { x: X.mid2[1] + 24, top: S, bottom: S + CATCH + 80 }],
+      // (World 4's own wind (taught in 4-2, so no line): one chimed lane on the quiet ground before the little climb, both settings, clear
+      //  of every spot; with the wind, so a gust only hurries him toward the step (the lead's ruling 12-17 4:44 PM, zones.test))
+      gusts: [{ x0: X.gust[0], x1: X.gust[1], floor: G, dir: 1, chimes: [X.gust[0] - 60] }],
       patience: [
         spot({ id: 'r2', kind: 'frond', x0: X.edge2 - STAND, x1: X.edge2, floor: S, fill: fill('frond'), span: X.mid2[0] - X.edge2 }),
         spot({ id: 'r2b', kind: 'frond', x0: X.mid2[1] - STAND, x1: X.mid2[1], floor: S, fill: fill('frond'), span: GAP }),
@@ -230,6 +238,9 @@ function layout(s: Setting): DirectLayout {
       floors: [ground(far7, X.edge8, U), ground(X.land8[0], X.land8[1], U), ground(X.far8, X.width, U)],
       // (a slip from the mist or the frond: soft water, back on that spot's own stand)
       softWater: [{ x0: X.edge8, x1: X.land8[0], back: f(X.edge8 - STAND / 2, U) }, { x0: X.land8[1], x1: X.far8, back: f(X.land8[1] - STAND / 2, U) }],
+      // (the second wind (the lead's ruling 12-17 4:44 PM, zones.test: World 4's 4-3 recipe asks two lanes): against him on the run in,
+      //  its chime just past its far end in the wind's way)
+      gusts: [{ x0: X.head8[0], x1: X.head8[1], floor: U, dir: -1, force: 110, chimes: [X.head8[1] + 60] }],
       patience: [
         spot({
           id: 'r8m', kind: 'mist', x0: X.edge8 - STAND, x1: X.edge8, floor: U, fill: fill('bud'), hides: HIDDEN8.map(([x0, x1, y]) => ({ x0, x1, y })),
