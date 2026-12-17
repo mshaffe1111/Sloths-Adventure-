@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -315,6 +315,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   OWNED 6:42 (CHECKED by it via candidate.yml:11-13 concurrency cancel-in-progress): the freeze-3 push cancelled freeze 2's last two
   rolled shards; nothing lost (freeze 3's run re-runs all of rolled). Countermeasure: read the concurrency before a freeze push.
   6:49 PM: candidate run 50185521514 on 579a85d8c mostly QUEUED (test (4) running).
+  REPORTED 6:49 (freeze 3): the 4-3 grep set (24 files) fresh 239/239; 4-3 page plays lessons ON upright 144.0 s / sideways 144.2 s SHRINE,
+  0 lost/hits/rescues/errors; laid lines fern x620, chimes x1990, mist x7400 each on the card before its thing; one chime card. The lead
+  LOOKED at its still chimecard-4-3-upright-579a85d8c.jpg: the card reads as he reaches the pole, clear of him. Commits after the freeze
+  are reports only (diff 579a85d8c..16589c1a0 = reference/qa-reports/ only; CHECKED). Next: lock vs main, test page + smoke, CI by name.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
