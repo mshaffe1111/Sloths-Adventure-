@@ -19,3 +19,11 @@ main 8939dee94 (PR #90, 0.10.13) ->
 
 Every report picture of every squash left out (STILLS-OFF-MAIN.md in each folder; the lead's ruling b).
 Before this commit, on 86ed8c1b6's tree: coveragecheck.test + ciTests.test "# tests 12 # pass 12 # fail 0".
+
+# FREEZE 2 (the release head): committed 5:41 PM ET by `date`, on the lead's word (5:44 PM: ENG-MISTREST accepted, "freeze ONCE")
+Freeze 1 c609c46d2's candidate run 50161519137 found four reds (29/31 jobs green): zones, storyNoTwice, rollGuard 4-3 and mistLook
+390x844. Since freeze 1, outside reference:
+- M1b 6ce526f55: 4-3's final head 26e76a9aa (two chimed wind lanes; storyNoTwice holds both levels' panels).
+- M-R6 995e568a5: ENG-R6 7fd5ea20a (eraRoll's quick model counts the patience wait; rollGuard 4-3).
+- M-MISTREST 9abc4f766ec50b7453c43ed3be93cc956b220031: ENG-MISTREST f3205c007 (the mist look leaves no trace once over; main's at-rest look stays).
+On the tree before this commit: tsc 0; mistLook.test.ts 9/9; on M-R6 the touched files since c609c46d2 221/220 (the 1 = mistLook).
