@@ -346,7 +346,8 @@ export interface LessonScene {
 /** what a lesson's done-check reads: the stage's things (their collected and defeated flags) and his hearts */
 export interface LessonState extends Pick<LessonScene, 'hp' | 'maxHp' | 'hanging'> {
   enemies: readonly { type: string; defeated: boolean }[];
-  collectibles: readonly { type: string; collected: boolean }[];
+  /** `touched`: the exit shrine's, once he is in it (types.ts Collectible.touched): the shrine's lesson is learned by doing (ENG-QUEUE3) */
+  collectibles: readonly { type: string; collected: boolean; touched?: boolean }[];
 }
 
 const FRUIT = ['fruit', 'flower', 'leaf'];
@@ -377,6 +378,10 @@ export function lessonDone(id: LessonId, s: LessonState): boolean {
     case 'eagle': return beat((t) => t === 'eagle');
     case 'nostomp': return beat((t) => NO_STOMP.has(t));
     case 'tough': return beat((t) => TOUGH.has(t));
+    // (the shrine's is learned by touching it, the first stage clear: never asked again on that save, and a card about it still waiting is
+    //  dropped there, never shown after it. ENG-QUEUE3, the lead's ruling 12-17 4:57 PM: 4-6's goal card waited at the shrine behind the
+    //  level's story card)
+    case 'shrine': return s.collectibles.some((c) => c.type === 'exit_totem' && !!c.touched);
     default: return false;
   }
 }
@@ -396,7 +401,7 @@ export function lessonOfLine(l: Pick<GuideLine, 'key' | 'source'>): LessonId | n
 }
 
 /** the lessons a done-check can close (the rest close on their move, or are about a place) */
-export const DONE_LESSONS: readonly LessonId[] = ['fruit', 'heart', 'cage', 'idol', 'power', 'foe', 'eagle', 'nostomp', 'tough'];
+export const DONE_LESSONS: readonly LessonId[] = ['fruit', 'heart', 'cage', 'idol', 'power', 'foe', 'eagle', 'nostomp', 'tough', 'shrine'];
 
 /** how far ahead of the hero something has to be before it is "here", and how far above or below */
 export const NEAR = { foe: 400, thing: 340, climb: 170, dy: 230 } as const;

@@ -323,6 +323,9 @@ export interface TickEnv {
  * Must, warn and teach lines are outside it, and a card cut short mid-read and coming back to be finished (Waiting.back) is too.
  */
 export const LATE = { ms: 8000, px: 600 } as const;
+/** (ENG-QUEUE2) how much longer than its wait a first-time line about a thing still ahead of him may wait (tick): its place is known
+ *  (GuideLine.pastX) and it goes the moment the thing is behind him; this bounds it where the stage does not travel sideways */
+export const THING_AHEAD_MS = 60000;
 /** is this line under ruling 2's window? */
 /** (ruling 2) is this waiting line still IN its window: queued fresh with its moment (t0), not a card coming back to be finished, nor one that
  *  stepped aside and comes back once (those are outside the window, and keep the gaps they always had) */
@@ -778,7 +781,10 @@ export class GuideQueue {
         if (SAME_TIP.get(w.line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs)) return false;
       }
       const m = w.line.move;
-      if (!m || w.line.thing) return now <= w.until;
+      // (ENG-QUEUE2: a first-time line about a thing whose place is known (mech, pastX: a zone's first line) is not dropped by time while
+      //  that thing is still ahead of him: it waits as long as THING_AHEAD_MS more, and goes once the thing is behind him (above). 4-6 on the
+      //  page: the wind's first line waited out Pokey's aside and the chime card, 9 s as information, and was dropped with the wind ahead)
+      if (!m || w.line.thing) return now <= w.until || (!!w.line.mech && w.line.pastX !== undefined && !w.back && now <= w.until + THING_AHEAD_MS);
       // (a first-time hazard or a new thing is not taught by a jump made somewhere else: 2-1's first river lost the water's lesson
       // because he had jumped a bank before it came. It waits as a line does, and once up stays until he does the move. A tip whose
       // thing is the move itself, the double jump's, is learned by doing it: QA v189)
