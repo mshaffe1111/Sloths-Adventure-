@@ -191,11 +191,12 @@ const MIST_RAMP_IN = 0.55;
 /** the faintest a row of drifting puffs is drawn (drawBank): fainter rows cost as much and show nothing */
 const MIST_PUFF_MIN = 0.12;
 /** the drifting puffs' field (puffField, drawBank): its rows (px), how fast it drifts (px/s), how far past ground beside a band's end it
- *  starts (px), and the width of the columns its fades are drawn in (px) */
+ *  starts and how far it then takes to fade in (px), and the width of the columns its fades are drawn in (px) */
 const PUFF_ROW = 64;
 const PUFF_DRIFT = 18;
 const PUFF_OFF = 120;
-const PUFF_STEP = 20;
+const PUFF_STEP = 12;
+const PUFF_FADE = 240;
 const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.55, alpha: 0.85, step: 20, thin: 0.8, thinGrow: 1.7 } as const;
 /** a steady 0..1 from a number (the billows' sizes and reaches: the same every frame and every run) */
 const hash01 = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
@@ -891,8 +892,9 @@ export class W4Play {
     const spans: Array<{ x0: number; x1: number; k: (x: number) => number }> = [];
     if (!ends) spans.push({ x0: xa, x1: xb, k: () => 1 });
     else {
-      const n0 = ends.near[0] + (ends.nearGround ? PUFF_OFF : 0), n1 = ends.near[1] + (ends.nearGround ? PUFF_OFF : 0);
-      const f0 = ends.far[0] - (ends.farGround ? PUFF_OFF : 0), f1 = ends.far[1] - (ends.farGround ? PUFF_OFF : 0);
+      // (beside ground the field fades in over PUFF_FADE from PUFF_OFF past the ground, in columns fine enough that no step shows)
+      const n0 = ends.near[0] + (ends.nearGround ? PUFF_OFF : 0), n1 = ends.nearGround ? n0 + PUFF_FADE : ends.near[1];
+      const f0 = ends.far[0] - (ends.farGround ? PUFF_OFF : 0), f1 = ends.farGround ? f0 - PUFF_FADE : ends.far[1];
       // (the fades, in PUFF_STEP columns; the middle, whole)
       for (let x = n0; x < n1; x += PUFF_STEP) spans.push({ x0: x, x1: Math.min(n1, x + PUFF_STEP), k: (c) => ease((c - n0) / (n1 - n0)) });
       if (f1 > n1) spans.push({ x0: n1, x1: f1, k: () => 1 });

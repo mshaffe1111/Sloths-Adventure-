@@ -358,7 +358,8 @@ test("1d hidden: no straight mist edge: the band's near end is soft and uneven",
     const full = thickness(c, bare, R.hid[0][0] + 40, y);
     let prev = thickness(c, bare, R.edge - 40, y), half = NaN;
     // (every device pixel across: a seam is one pixel wide)
-    for (let x = R.edge - 40 + 1 / K; x < R.edge + 200; x += 1 / K) {
+    // (across the soft end and on past where the drifting puffs fade in, 500 px)
+    for (let x = R.edge - 40 + 1 / K; x < R.edge + 500; x += 1 / K) {
       const k = thickness(c, bare, x, y);
       // (only where the backdrop does not change under it: a column's own edge is the backdrop's, not the mist's)
       if (Math.floor(x / 160) === Math.floor((x - 1 / K) / 160) && Math.abs(k - prev) > step) { step = Math.abs(k - prev); stepAt = `${x},${y}`; }
