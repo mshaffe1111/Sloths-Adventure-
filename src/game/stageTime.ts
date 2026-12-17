@@ -179,7 +179,7 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) {
     if (!played) return modelAscent(stage, P);
     const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
-    const knots = knotSeconds(knotsOf(stage), P.easy);
+    const knots = playedKnotSeconds(stage, P);
     return { total: played.seconds + knots + fight, walk: played.seconds, special: knots, zone: 0, fight, collect: 0, forks: [] };
   }
   const v = walkSpeed(P);
@@ -223,7 +223,7 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
     special += (gw + 88) / ropeSpeed(r) + TIME.ropeOverhead - gw / v;
   }
   special += (stage.rivers ?? []).length * TIME.riverExtra;
-  special += knotSeconds(knotsOf(stage), P.easy);
+  special += playedKnotSeconds(stage, P);
 
   let zone = 0;
   for (const z of stage.zones ?? []) {
@@ -279,7 +279,7 @@ function modelAscent(stage: GeneratedStage, P: ModelParams): TimeBreakdown {
     else if (s.kind === 'cross') t += s.w / v;
   }
   const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
-  const knots = knotSeconds(knotsOf(stage), P.easy);
+  const knots = playedKnotSeconds(stage, P);
   return { total: t + knots + fight, walk: t, special: knots, zone: 0, fight, collect: 0, forks: [] };
 }
 
@@ -313,6 +313,12 @@ export function knotSeconds(knots: readonly DotKnot[], easy = false): number {
 
 /** the stage's knots (World 4: protoStage.ts W4Extras, direct/netLay.ts withNets) */
 const knotsOf = (stage: GeneratedStage): readonly DotKnot[] => (stage as { proto?: { w4?: { knots?: DotKnot[] } } }).proto?.w4?.knots ?? [];
+
+/**
+ * His wait at a stage's own knots, in the setting P plays (P.easy): the one place every time model takes it from (modelStage's every
+ * branch, and climbTime.ts modelPlayed, which held none until ENG-45B: a laid climb with knots read 24 s short of the model on 4-5)
+ */
+export const playedKnotSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number => knotSeconds(knotsOf(stage), P.easy);
 
 /** all three players at once */
 export function modelAll(stage: GeneratedStage) {
