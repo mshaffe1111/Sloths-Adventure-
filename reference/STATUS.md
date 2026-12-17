@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:08 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -74,6 +74,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   fixed 7fd5ea20a: the quick model takes the beats' fills out and adds R5's patienceSeconds once: 4-3 quick 118.1 -> 131.1 s on all 10
   rolls (+6.5 over castBots' fastest 124.6; within the ~10% asked); moved besides: 4-6 (+6-15 s), 4-9 (+0.4-4.8); plant red. rollGuard,
   touched and lock running; final report next.
+  ENG-R6 ACCEPTED BY RULING 5:09 PM 7fd5ea20a (base c609c46d2; eraRoll.ts:205-213: the beats' fills out, R5's patienceSeconds in, once):
+  accept.ts misparsed ("misses 16 of 16"); the lead's own touched list = the log's 16 files, 146/146/0, lock 102/102 (CHECKED).
+  REPORTED: rollGuard 36/0; 4-3 131.1 s every roll (132.5 with the wind lanes); only 4-3, 4-6 (+6-15 s), 4-9 (+0.4-4.8) move; the
+  route hypothesis tested: no over-read (the 38% was its own double count, withdrawn). -> M-R6 to REL-44. ENG-48D HELD (4-8's layout
+  still moving; base question: R5/R6 live on the release line, not 4-8's). Lane IDLE.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
@@ -107,6 +112,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   lines on any stage; retire w4Nests whole; notchPiece's live face; the veil tip words). Brief eng-48e.txt (beae54c22). Base f5787fc93,
   branch t-eng-48e (parts 2-3 also on a scratch merge with t-direct-48). Budget 1 h, hard stop 1 h 30 from its start.
   Started 5:00:18 PM on f5787fc93 (hard stop 6:30). QUEUED NEXT on it: ENG-48F (the horn's send-back; budget 1 h 15, hard stop 1 h 45).
+  5:06 heads-up: on f5787fc93 4-8 is still the old proto stage (protoStage.ts:4062 lays the nests); RULED 5:09 PM: retire it whole (the
+  block, w4Stage48.test.ts, w4Nests.ts, drawNest, cliffNests/nestWind); lock 101/102 base->head (4-8, intended), 102/102 on the scratch merge.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
@@ -165,6 +172,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   storyNoTwice's panel list, resolved as both in STAGE_PANELS order, recorded in rerere); tsc 0; storyNoTwice + directLevel43 + zones
   32/32. drawcheck ALONE on c609c46d2 48/48 PASS (1035 s). Running on 6ce526f55: stageQuality + w4RealReach, castBots 4-3 s1-40,
   drawcheck 4-3, lock --intended 4-3; then clipcheck, the test page, page plays. Holds the freeze for ENG-R6.
+  5:09 PM: told ENG-R6 is accepted: add M-R6 (7fd5ea20a) on 6ce526f55, tsc, rollGuard whole, touched of what moved, then ONE freeze when
+  everything named is green; report the freeze head + CI candidate run id.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -357,3 +366,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   its messages); ENG-46F's camera change reaches every rising-air stage -> bar extended. Next look 5:35 PM.
 - 5:08 PM: 4-8's horn stretch is walked through (hide-OFF kid 96 s) -> ENG-48F (engine): caught in the open sends him back behind the last
   veil; queued on ENG-48E's session. ENG-QUEUE3 checkpoint 5:04: both fixes red/green (queueThree.test 4/4), plays running.
+- 5:09 PM: ENG-R6 ACCEPTED by ruling (7fd5ea20a) -> REL-44 adds M-R6 and freezes once; ENG-45B idle (ENG-48D held). ENG-48E retires the old proto 4-8.
