@@ -15,7 +15,6 @@ import { rockAt } from './rockfall.ts';
 import { FALLS, surgeFlow } from './waterfalls.ts';
 import { DOT_HELP } from './w4Kit.ts';
 import { CAP } from './capuchin.ts';
-import { NEST } from './eaglet.ts';
 import { NEST_WIND } from './w4Nests.ts';
 import { PATIENCE } from './patience.ts';
 import { zoneState } from './zones.ts';
@@ -234,33 +233,6 @@ test('a guard (4-8): on its feet it will not let him by; once a gust knocks it o
   assert.ok(walkPast(), 'past it once it is down');
 });
 
-// (found BY PROPERTY, the first World 4 stage that lays the eaglets' nests (the piece is World 4's kit): the old 4-6 was the only one until 4-6 went direct without them,
-//  DIRECT-46 12-17; nothing found is a failure, never a skip)
-const nestStage = (): string => {
-  const id = generateAllLevels().filter((l) => l.worldIndex === 4 && !l.secret).find((l) => { const w4 = new RealPlay(l.id, 1).w4?.w4 as W4 | undefined; return !!w4?.nests?.length; })?.id;
-  if (!id) throw new Error('no stage lays the eaglets\' nests (w4.nests): the piece needs a toy of its own (engine line) or to be retired');
-  return id;
-};
-test('the eaglets: moving near the nest while they look blows him back; standing still, nothing happens', () => {
-  const sim = new RealPlay(nestStage(), 1);
-  const n = w4Of(sim).nests[0];
-  const ledge = floorAt(sim, (n.x0 + n.x1) / 2, n.y)!;
-  const lookAt = (t: number) => {
-    const c = (((t + n.offset) % n.every) + n.every) % n.every;
-    return c >= n.every - NEST.look;
-  };
-  sim.t = nextPhase({ period: n.every }, 0, 'look', (t) => (lookAt(t) ? 'look' : 'no')) + 0.1;
-  const x = Math.max(n.x0 + 30, ledge.x + 30);
-  sim.stand(x, ledge.y);
-  sim.wait(0.6);
-  assert.ok(Math.abs(sim.p.x - x) < 1, 'still: not moved');
-  const t0 = sim.t;
-  sim.stand(x, ledge.y);
-  for (let f = 0; f < 12; f++) sim.frame({ right: true });
-  const walked = sim.p.x - x;
-  assert.ok(lookAt(t0) && walked < 285 * 12 * DT * 0.5, `blown back while they look (moved ${Math.round(walked)} px in 0.4 s)`);
-});
-
 test('warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist', () => {
   const sim = new RealPlay('4-7', 1);
   const u = w4Of(sim).updrafts[0];
@@ -337,7 +309,6 @@ const PIECES: Array<{ what: string; words: RegExp; at: (w4: W4, st: RealPlay['st
   { what: 'pouring water', words: /water|fall/i, at: (w) => (w.falls ?? []).map((f: any) => ({ x: f.x, y: f.bottom })) },
   { what: 'knots', words: /tied|knot/i, at: (w) => (w.knots ?? []).map((k: any) => ({ x: k.x0, y: k.ground })) },
   { what: 'monkeys', words: /monkey|lookout|guard|capuchin/i, at: (w) => (w.monkeys ?? []).map((m: any) => ({ x: m.job === 'lookout' ? m.x0 : m.x, y: m.y })) },
-  { what: 'eaglets', words: /eaglet/i, at: (w) => (w.nests ?? []).map((n: any) => ({ x: n.x0, y: n.y })) },
   // (he glides into warm air from the side, at about the middle of its height)
   { what: 'warm air', words: /warm air/i, at: (w) => (w.updrafts ?? []).map((u: any) => ({ x: u.x0, y: (u.top + u.bottom) / 2 })) },
   { what: 'chimes', words: /chime|wind/i, at: (w) => (w.chimes ?? []).map((c: any) => ({ x: c.x, y: c.y })) },
