@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:53 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:54 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -125,6 +125,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   graph' was wrong). Fix allowed inside the checks window: levelCheck reverted whole; playedRoute rides only drafts that are her wakes. Then
   red/green, P18, diveRow, a new head, lock, touched restarted (ends ~3:05-3:20). castBots after: 4-3 (old, not live) 0 -> 0/360, 4-4 (old)
   23 -> 109/360, equal or better every row.
+  1:54 PM: corrected LAST code head 879bc6b6f (levelCheck as at 7b39b672b; playedRoute rides only her wakes; diveRow 25/25; 4-6 86.1 s on
+  the old layout; P18b red). 1185e555a's runs void. Touched now 37 files --base 7b39b672b; 85-file run 51/85. Named to DIRECT-46 + ENG-46B.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -158,6 +160,13 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   4-3 11 conflicting files, 4-4 6), reports every resolution, waits. PHASE 2 on the lead's word with the final heads: lock, seedlists,
   What's New (to the lead), freeze, the full set, castBots, the mist speed, page plays. NOT in it: ENG-ROUTE job 2, ENG-WIND job 2,
   ENG-CAM39 job 25 (it says whether each is already in). Phase 1 1 h 15; hard stop 5 h.
+  1:54 PM: PHASE 1 DONE (trial-0.10.14; REPORTED, the lead read the report): M1 dfcda9230 = 4-3 c96dbb757 squash (base ae51d398c, 11
+  conflicts), M2 fdd8a20d0 = 4-4 af7ac4c27 squash (base 2d383f4c4: 8 real conflicts), M3 fbc3215fd = ENG-CARD squash (clean), F1 eb1fa58b2
+  (fallsToy test's held jump, per the 7275bc1c8 ruling). tsc + registrycheck PASS after each; rerere 19 resolutions saved. Main's glide-line
+  pins GREEN on the union (DIRECT-44's 10 'A' reds gone). Left out, checked: ENG-WIND job 2 already in main; ENG-ROUTE job 2 and ENG-CAM39
+  job 25 truly outside. RULED: F1 yes; no report picture reaches main; M3 squash; 4-3's note words confirmed. REDS: R2 petals 3010 px on 4-3
+  -> DIRECT-43 (data); R3 w4RealReach 4-3 (platforms 29/32/38/12, the shrine ledge among them; castBots reach the shrine) -> ENG-44D's
+  realReach (not an OPEN entry, rule 3); R4 = ENG-44D's B (in 4-4's final). WAITS for the final heads.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): WOKEN 12:45 PM from b7ed322ba: merge ENG-QUEUE 2e3d0d565 (clean) + ENG-MIST
   2fa86d215 (one conflict, w4Play.ts ~395, two independent hunks: keep both, the lead checked), the molting line back, lines trace both
   settings, mist stills both shapes, castBots, drawcheck, lock, the whole suite once. Budget 1 h 30, hard stop 2 h 15.
@@ -201,6 +210,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (4-4's 9 decks reached; every other realReach user unchanged); (D) stageQuality's flower-row sample = each world's first four GENERATED
   stages, 187 pairs, guard unchanged. Plants red. 33 min. CARRIED: RealPlay.settle (realPlay.ts:252) leaves the exit latched for every other
   RealPlay user after a win: its own later engine job (needs castBots + trace re-runs). Lane IDLE; named to DIRECT-44.
+  1:54 PM: WOKEN for R3: realReach misses 4-3's platforms 29/32/38/12 on the trial union (the game reaches them); branch t-eng-44e from
+  eb1fa58b2 + c77e1fa4c; a platform a player truly cannot reach = 4-3's data: STOP and tell. Budget 1 h, hard stop 1 h 30.
 - ENG-46A (above) found the bottom puffs are ITS OWN: drawSprayScreen (pieces/divePiece.ts:287) stamped 26 hard-rimmed falls.webp mist
   ovals over the view; fix = one soft veil (a cached gradient, one fillRect) + 7 painted plumes off her water; plant P10 (REPORTED); retaking.
 - IDLE until needed (no message sent, no cost): ENG-47A
@@ -278,3 +289,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:43 PM: 4-5 DONE as a level (244bafe7b; traces read by the lead). DIRECT-45 idle until REL-45.
 - 1:46 PM: DIRECT-46 STOP: castBots kid/adult 0/40 at 4-6's second crosswind (a bot fault: it cannot go into her wake from flat ground). Reshaping the level for the bot REFUSED. ENG-46B STARTED (brief 453befd2f). DIRECT-46 checks the basins for a player's way out.
 - 1:53 PM: LANE LOOK. REL-44 trial union pushed (trial-0.10.14 5d1bb66b1: 4-3, 4-4, ENG-CARD by squash; tsc x3 EXIT 0), report awaited. ENG-46A fixing its own F2 defect (levelCheck reverted). The lead's t-eng-46r run: only darkBots left. DIRECT-43 mist stills in progress; DIRECT-44 merged the chime card, petals adjusted after its page plays.
+- 1:54 PM: REL-44 phase 1 done (trial union read; rulings a-d); R2 -> DIRECT-43 (petal gap), R3 -> ENG-44D woken (realReach on 4-3). ENG-46A's corrected head 879bc6b6f named to DIRECT-46 and ENG-46B.
