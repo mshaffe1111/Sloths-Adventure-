@@ -51,7 +51,8 @@ export class DivePiece implements StagePiece {
     this.said = rows.map(() => false);
     this.met = rows.map(() => NaN);
     this.gusts = rows.map(() => 0);
-    this.layers = [...(rows.some((d) => d.fall) ? ['under' as const] : []), 'world', 'front', ...(rows.some((d) => d.once) ? ['screen' as const] : [])];
+    // (no 'front': she is drawn behind him, ENG-46C; under a lip or riding her wake he is on top)
+    this.layers = [...(rows.some((d) => d.fall) ? ['under' as const] : []), 'world', ...(rows.some((d) => d.once) ? ['screen' as const] : [])];
     fallsArtReady();
     warmDiveArt();
     if (rows.some((d) => d.feather)) warmFeatherArt();
@@ -116,35 +117,43 @@ export class DivePiece implements StagePiece {
   }
 
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost): void {
-    const v = host.view, vx0 = v.x - 300, vx1 = v.x + v.w / v.zoom + 300, vy0 = v.y - 300, vy1 = v.y + v.h / v.zoom + 300;
+    const v = host.view, vx0 = v.x - 300, vx1 = v.x + v.w / v.zoom + 300;
     this.rows.forEach((d, i) => {
       const ph = this.phase(i);
-      const seen = Math.max(d.from.x, d.to.x, d.wake.x1) + d.width > vx0 && Math.min(d.from.x, d.to.x, d.wake.x0) - d.width < vx1
-        && Math.max(d.to.y, d.wake.bottom) > vy0 && Math.min(d.from.y, d.wake.top) < vy1;
+      const seen = this.seen(d, v);
       if (layer === 'screen') {
         if (d.once && (ph.phase === 'dive' || ph.phase === 'wake')) drawSprayVeil(ctx, v.w, v.h, sprayOf(ph), (d.wake.bottom - v.y) * v.zoom);
         return;
       }
       if (layer === 'under') { if (d.fall && d.fall.x + (d.fall.w ?? DIVE_ART.tallfall.w) > vx0 && d.fall.x - (d.fall.w ?? DIVE_ART.tallfall.w) < vx1) drawFall(ctx, d); return; }
-      if (!seen) return;
-      if (layer === 'world') {
-        if (ph.phase === 'tell' || ph.phase === 'dive') drawLane(ctx, d, ph.phase === 'tell' ? Math.min(1, ph.u * 2.5) : 1 - ph.u * 0.6);
-        if (d.once && (ph.phase === 'dive' || ph.phase === 'wake')) drawSprayRise(ctx, d, sprayOf(ph), host.t);
-        if (ph.phase === 'wake') {
-          drawWake(ctx, d, this.gusts[i], ph.u, host.t);
-          if (d.feather) drawRider(ctx, d, this.gusts[i], ph.u);
-        }
-      } else if (layer === 'front') drawHer(ctx, d, ph);
+      if (!seen || layer !== 'world') return;
+      if (ph.phase === 'tell' || ph.phase === 'dive') drawLane(ctx, d, ph.phase === 'tell' ? Math.min(1, ph.u * 2.5) : 1 - ph.u * 0.6);
+      if (d.once && (ph.phase === 'dive' || ph.phase === 'wake')) drawSprayRise(ctx, d, sprayOf(ph), host.t);
+      if (ph.phase === 'wake') {
+        drawWake(ctx, d, this.gusts[i], ph.u, host.t);
+        if (d.feather) drawRider(ctx, d, this.gusts[i], ph.u);
+      }
     });
+    // her, last in the world layer: over every lane and wake, BEHIND him (the world layer is drawn before him: under a lip, or riding
+    // her wake, he is on top; ENG-46C, the lead's look at 4-6's stills 05)
+    if (layer === 'world') this.rows.forEach((d, i) => { if (this.seen(d, v)) drawHer(ctx, d, this.phase(i)); });
+  }
+
+  /** is any of dive row d's line, wake or her body in (or near) the view */
+  private seen(d: DiveRow, v: PieceHost['view']): boolean {
+    const vx0 = v.x - 300, vx1 = v.x + v.w / v.zoom + 300, vy0 = v.y - 300, vy1 = v.y + v.h / v.zoom + 300;
+    return Math.max(d.from.x, d.to.x, d.wake.x1) + d.width > vx0 && Math.min(d.from.x, d.to.x, d.wake.x0) - d.width < vx1
+      && Math.max(d.to.y, d.wake.bottom) > vy0 && Math.min(d.from.y, d.wake.top) < vy1;
   }
 }
 
 // ───────────────────────────── drawing (the lead's paintings, diveArt.ts; the spray screen from the falls set's own mist) ─────────────────────────────
 
 /** her told line: the lane tile (the mist parting, clear between two walls of mist) repeated along her line, turned to it, at the line's
- *  width; its strength `a` (it fades in over the tell and out as she comes) */
+ *  width; its strength `a` (it fades in over the tell and out as she comes). Drawn from the lane picture with its clear channel shaded
+ *  (laneShaded, baked once): clear, it was white on white over a fall (4-6's twist, upright: the line lost on the falls, ENG-46C) */
 function drawLane(ctx: CanvasRenderingContext2D, d: DiveRow, a: number) {
-  const pic = divePic('laneTile');
+  const pic = laneShaded();
   if (!pic || a <= 0.01) return;
   const dx = d.to.x - d.from.x, dy = d.to.y - d.from.y, len = Math.hypot(dx, dy);
   const s = d.width / DIVE_ART.laneTile.w, th = DIVE_ART.laneTile.h * s;
@@ -169,42 +178,195 @@ function drawLane(ctx: CanvasRenderingContext2D, d: DiveRow, a: number) {
   ctx.restore();
 }
 
-/** the wake: its tile repeated up the column at the column's width, rising as it blows, each tile stood over by the gust's lean at its
- *  middle, its crown on top; strong as it starts, thinning as it ends */
+/** the lane picture with its clear channel shaded: a dark wash laid UNDER the painting across its middle, darkest at the two mist walls'
+ *  inner edges, so the line reads on a white fall as on a light sky (the walls themselves are opaque and stay as painted). Baked once */
+let laneBaked: HTMLCanvasElement | null = null;
+function laneShaded(): HTMLCanvasElement | HTMLImageElement | null {
+  if (laneBaked) return laneBaked;
+  const pic = divePic('laneTile');
+  if (!pic || typeof document === 'undefined') return pic;
+  const cv = document.createElement('canvas');
+  cv.width = pic.width;
+  cv.height = pic.height;
+  const c = cv.getContext('2d');
+  if (!c) return pic;
+  c.drawImage(pic, 0, 0);
+  c.globalCompositeOperation = 'destination-over';
+  const g = c.createLinearGradient(0, 0, cv.width, 0);
+  for (const [at, al] of LANE_SHADE) g.addColorStop(at, `rgba(${LANE_SHADE_RGB},${al})`);
+  c.fillStyle = g;
+  c.fillRect(0, 0, cv.width, cv.height);
+  laneBaked = cv;
+  return cv;
+}
+
+/** the channel's shade across the lane picture (0..1 of its width: the channel is its middle fifth): its colour and strength */
+const LANE_SHADE_RGB = '26,46,58';
+const LANE_SHADE = [[0, 0], [0.32, 0], [0.38, 0.92], [0.5, 0.78], [0.62, 0.92], [0.68, 0], [1, 0]] as const;
+
+/** the wake: rising AIR, not water. Its tile repeated up the column at the column's width, the whole column leaned with the gust as one
+ *  sheared piece (its lean is straight in height, dive.ts wakeShift, so no step between tiles), each tile cut exactly at the next on a
+ *  whole device pixel (no overlap, no hairline), its foot and its top faded out in slices (no straight cut, no stair at its foot, no hard
+ *  rectangle under its crown: ENG-46C, the lead's look at stills 05 and 16), its crown on top; a few streaks rising up it, faster than
+ *  its painting, so it reads as air going UP; strong as it starts, thinning as it ends */
 function drawWake(ctx: CanvasRenderingContext2D, d: DiveRow, g: number, u: number, t: number) {
-  const tile = divePic('wakeTile'), crown = divePic('wakeCrown');
+  const tile = wakeLoop(), crown = crownFaded();
   if (!tile) return;
-  const w = d.wake.x1 - d.wake.x0, s = w / DIVE_ART.wakeTile.w, th = DIVE_ART.wakeTile.h * s, ch = DIVE_ART.wakeCrown.h * s;
+  const w = d.wake.x1 - d.wake.x0, s = w / DIVE_ART.wakeTile.w, th = DIVE_ART.wakeTile.h * s * (tile.height / (divePic('wakeTile')?.height || tile.height)), ch = DIVE_ART.wakeCrown.h * s;
   const a = Math.min(1, u * 6) * Math.min(1, (1 - u) * 4);
-  const body = d.wake.top + ch * 0.6, rise = (t * WAKE_RISE) % th;
+  if (a <= 0.01) return;
+  // (the tile's painting runs up under the crown's lower part: the crown covers that join)
+  const top = d.wake.top + ch * 0.6, foot = d.wake.bottom, len = foot - top;
+  if (len <= 0) return;
+  const k = (d.lean ?? 0) * g;
   ctx.save();
   ctx.globalAlpha *= a;
-  // (only between its foot and its crown: never under the floor it rises from)
-  ctx.beginPath();
-  ctx.rect(Math.min(d.wake.x0, d.wake.x0 + wakeShift(d, g, d.wake.top)) - 40, body, w + 80 + Math.abs(wakeShift(d, g, d.wake.top)), d.wake.bottom - body);
-  ctx.clip();
-  // (each tile swayed a little across and drawn a touch wider or narrower than the next, so its sides break like water, never one
-  //  straight line top to bottom)
-  for (let b = d.wake.bottom + rise, k = Math.floor(rise / th); b > body; b -= th, k++) {
-    const box = wakeAt(d, g, b - th / 2), n = Math.floor((d.wake.bottom + rise - b) / th) - Math.floor((t * WAKE_RISE) / th);
-    const sway = Math.sin(n * 2.3 + t * 1.7) * WAKE_SWAY, ww = w * (1 + 0.12 * Math.sin(n * 1.9));
-    ctx.drawImage(tile, box.x0 + sway - (ww - w) / 2, b - th, ww, th + 2);
+  // (leaned with the gust: x + k * (foot - y), exactly wakeAt's box at every height)
+  ctx.transform(1, 0, -k, 1, k * foot, 0);
+  const m = ctx.getTransform();
+  const ok = typeof m?.d === 'number' && m.d !== 0;
+  const snap = (y: number) => (ok ? (Math.round(m.d * y + m.f) - m.f) / m.d : y);
+  const base = ctx.globalAlpha, rise = (t * WAKE_RISE) % th, fade = Math.min(WAKE_ENDS, len / 3);
+  // (from its top down: the painting's phase at height y is (y - foot + rise) mod th, so it CLIMBS as t runs; before ENG-46C the tiles
+  //  were laid from foot + rise, and the painting ran DOWN the column like falling water)
+  for (let y = snap(top); y < foot; ) {
+    const off = (((y - foot + rise) % th) + th) % th, tileEnd = y + (th - off);
+    const inEnd = y - top < fade || foot - y <= fade;
+    let next = Math.min(foot, tileEnd, inEnd ? y + WAKE_SLICE : Math.max(y + WAKE_SLICE, foot - fade));
+    next = Math.min(foot, Math.max(snap(next), y + 1));
+    const h = next - y, mid = y + h / 2;
+    ctx.globalAlpha = base * Math.min(1, (mid - top) / fade, (foot - mid) / fade);
+    if (h > 0) ctx.drawImage(tile, 0, (off / th) * tile.height, tile.width, (h / th) * tile.height, d.wake.x0, y, w, h);
+    y = next;
   }
+  ctx.globalAlpha = base;
+  // (the streaks: each its own place across, speed and length, climbing the column and fading in at its foot and out at its top)
+  const streak = wakeStreak();
+  if (streak) {
+    for (const q of WAKE_STREAKS) {
+      const c = (t * q.speed + q.phase) % 1, y = foot - c * (foot - d.wake.top), sl = q.len * s;
+      const al = q.alpha * Math.min(1, c * 5, (1 - c) * 4);
+      if (al <= 0.02) continue;
+      ctx.globalAlpha = base * al;
+      ctx.drawImage(streak, d.wake.x0 + w * q.x - (sl * 0.25) / 2 + Math.sin(t * 2 + q.phase * 9) * 4, y - sl / 2, sl * 0.25, sl);
+    }
+    ctx.globalAlpha = base;
+  }
+  if (crown) ctx.drawImage(crown, d.wake.x0, d.wake.top, w, ch);
   ctx.restore();
-  if (crown) {
-    const box = wakeAt(d, g, d.wake.top + ch / 2);
-    ctx.save();
-    ctx.globalAlpha *= a;
-    ctx.drawImage(crown, box.x0, d.wake.top, w, ch);
-    ctx.restore();
-  }
 }
+
+/** the wake tile made to repeat with no join (baked once): its last WAKE_LOOP share cross-faded into its first, the copy that much
+ *  shorter (the first painting's foot ended on a hard cut, a line across the column at every repeat), and its sides faded (ENG-46C) */
+let loopBaked: HTMLCanvasElement | null = null;
+function wakeLoop(): HTMLCanvasElement | HTMLImageElement | null {
+  if (loopBaked) return loopBaked;
+  const pic = divePic('wakeTile');
+  if (!pic || typeof document === 'undefined') return pic;
+  const W = pic.width, H = pic.height, o = Math.round(H * WAKE_LOOP), h = H - o;
+  const cv = document.createElement('canvas'), part = document.createElement('canvas');
+  cv.width = W;
+  cv.height = h;
+  part.width = W;
+  part.height = o;
+  const c = cv.getContext('2d'), q = part.getContext('2d');
+  if (!c || !q) return pic;
+  // (the top o rows: the painting's foot fading out over its own top, so row h-1 runs on into row 0 as it does in the painting)
+  q.drawImage(pic, 0, h, W, o, 0, 0, W, o);
+  q.globalCompositeOperation = 'destination-in';
+  const g = q.createLinearGradient(0, 0, 0, o);
+  g.addColorStop(0, 'rgba(0,0,0,1)');
+  g.addColorStop(1, 'rgba(0,0,0,0)');
+  q.fillStyle = g;
+  q.fillRect(0, 0, W, o);
+  c.drawImage(pic, 0, 0, W, h, 0, 0, W, h);
+  c.globalCompositeOperation = 'destination-out';
+  const g2 = c.createLinearGradient(0, 0, 0, o);
+  g2.addColorStop(0, 'rgba(0,0,0,1)');
+  g2.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = g2;
+  c.fillRect(0, 0, W, o);
+  c.globalCompositeOperation = 'lighter';
+  c.drawImage(part, 0, 0);
+  // (its two sides faded: the painting is cut straight down each side)
+  c.globalCompositeOperation = 'destination-in';
+  const gs = c.createLinearGradient(0, 0, W, 0);
+  for (const [at, al] of [[0, 0], [WAKE_SIDE, 1], [1 - WAKE_SIDE, 1], [1, 0]] as const) gs.addColorStop(at, `rgba(0,0,0,${al})`);
+  c.fillStyle = gs;
+  c.fillRect(0, 0, W, h);
+  loopBaked = cv;
+  return cv;
+}
+
+/** the wake's crown with its foot faded out (baked once): the painting's stem is cut flat at its foot (the ground under it was cut off),
+ *  a hard line across the column; faded, it melts into the column's own faded top under it (ENG-46C) */
+let crownBaked: HTMLCanvasElement | null = null;
+function crownFaded(): HTMLCanvasElement | HTMLImageElement | null {
+  if (crownBaked) return crownBaked;
+  const pic = divePic('wakeCrown');
+  if (!pic || typeof document === 'undefined') return pic;
+  const cv = document.createElement('canvas');
+  cv.width = pic.width;
+  cv.height = pic.height;
+  const c = cv.getContext('2d');
+  if (!c) return pic;
+  c.drawImage(pic, 0, 0);
+  c.globalCompositeOperation = 'destination-out';
+  const g = c.createLinearGradient(0, 0, 0, cv.height);
+  g.addColorStop(CROWN_FADE, 'rgba(0,0,0,0)');
+  g.addColorStop(1, 'rgba(0,0,0,1)');
+  c.fillStyle = g;
+  c.fillRect(0, 0, cv.width, cv.height);
+  crownBaked = cv;
+  return cv;
+}
+
+/** where down the crown (0 top, 1 foot) its fade-out starts: the column under it fades in from 0.6 */
+const CROWN_FADE = 0.6;
+
+/** the share of the wake tile cross-faded from its foot into its top, and the share of its width faded at each side */
+const WAKE_LOOP = 0.12, WAKE_SIDE = 0.26;
+
+/** a streak of rising air (code-drawn, baked once): a thin soft stroke, bright at its head (its top) and trailing off below */
+let streakBaked: HTMLCanvasElement | null = null;
+function wakeStreak(): HTMLCanvasElement | null {
+  if (streakBaked || typeof document === 'undefined') return streakBaked;
+  const cv = document.createElement('canvas');
+  cv.width = 24;
+  cv.height = 96;
+  const c = cv.getContext('2d');
+  if (!c) return null;
+  // (a soft teal-grey edge under a white core: it reads over the white column and over dark rock alike)
+  for (const [rgb, lw, k] of [['70,112,124', 7, 0.5], ['246,251,252', 3, 1]] as const) {
+    const g = c.createLinearGradient(0, 0, 0, cv.height);
+    g.addColorStop(0, `rgba(${rgb},0)`);
+    g.addColorStop(0.12, `rgba(${rgb},${0.95 * k})`);
+    g.addColorStop(0.45, `rgba(${rgb},${0.45 * k})`);
+    g.addColorStop(1, `rgba(${rgb},0)`);
+    c.strokeStyle = g;
+    c.lineCap = 'round';
+    c.lineWidth = lw;
+    c.beginPath();
+    c.moveTo(12, 6);
+    c.quadraticCurveTo(4, 48, 12, 90);
+    c.stroke();
+  }
+  streakBaked = cv;
+  return cv;
+}
+
+/** the rising streaks across a wake: x (0..1 of its width), speed (columns a second), phase, length (world px at the set's width) and
+ *  strength; a fixed table, no random at run time */
+const WAKE_STREAKS = Array.from({ length: 7 }, (_, k) => {
+  const f = (m: number) => Math.abs((Math.sin((k + 2) * m) * 43758.5453) % 1);
+  return { x: 0.2 + ((k + 0.5) / 7) * 0.6 + (f(12.9898) - 0.5) * 0.08, speed: 0.55 + f(5.31) * 0.35, phase: f(3.3), len: 70 + f(39.42) * 60, alpha: 0.5 + f(6.47) * 0.3 };
+});
 
 /** her lane's strength at its strongest, how far its two ends fade (world px along her line), and the slices they fade in */
 const LANE_ALPHA = 0.7, LANE_ENDS = 120, LANE_SLICE = 24;
 
-/** how far (world px) each wake tile sways across */
-const WAKE_SWAY = 10;
+/** how far (world px) the wake's foot and top fade, and the slices they fade in */
+const WAKE_ENDS = 80, WAKE_SLICE = 16;
 
 /** how fast the wake's painting rises (world px/s): a little slower than the lift's top speed (GLIDE.liftMax), so he rises past it */
 const WAKE_RISE = 180;

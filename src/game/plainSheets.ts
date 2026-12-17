@@ -10,6 +10,7 @@
 import { HERO_CLIPS } from './heroClipsData.ts';
 import { heroClipsEnabled } from './heroClips.ts';
 import { diveArtUrls } from './diveArt.ts';
+import { nookArtUrls } from './nookArt.ts';
 
 // (no bundler under the test runner: no pickups there)
 let PICKUPS: string[] = [];
@@ -29,6 +30,8 @@ export function plainUrls(keys: readonly string[]): string[] {
   if (keys.includes('pickups')) out.push(...PICKUPS);
   // (4-6's dive: her four frames, her lane, the wake and its crown, the tall fall: diveArt.ts, pieces/divePiece.ts)
   if (keys.includes('dive-art') && typeof document !== 'undefined') out.push(...diveArtUrls());
+  // (the rest nook under a roof over a story panel: nookArt.ts, pieces/nookPiece.ts)
+  if (keys.includes('nook-art') && typeof document !== 'undefined') out.push(...nookArtUrls());
   return out;
 }
 
