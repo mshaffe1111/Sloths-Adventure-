@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:08 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -42,7 +42,11 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 ## Lanes (about five working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/. accept.ts lives on branch t-eng-accept (b70dfd33d); worktree scratchpad/wt-accept.
 Accept form: the touched log is touched.ts's WHOLE output; the lock log's first line names the head. Inherited reds by ruling: validate.test 40-43.
-- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (1) the union e6741fafb was ACCEPTED BY RULING on its logs, but DIRECT-44's
+- ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): BOTH JOBS DONE, lane IDLE 1:08 PM. The chime card ACCEPTED BY RULING 596171612
+  (the lead read its logs: conflict-touched 88 files 777/0, lock 102/102 vs 3d07379e7; only reference/ after the head; its page plays on
+  6e9e0baaa + 596171612 BAR PASS all four, one chime card, the soldiers' line). Cause: engine.ts asked zoneLineWaits without 'chimed', so the
+  fallback said the row's words first and the row was dropped; the W4 kit tip fired 240 px early. Named to DIRECT-44. ENG-QUEUE ACCEPTED 2e3d0d565.
+- (history) ENG-CHIME session_01FhBbYMp8wUe1qx3vhTfktP (engine, high): (1) the union e6741fafb was ACCEPTED BY RULING on its logs, but DIRECT-44's
   page trace found a RED: the one storm card is missing on 3 of 4 real-page plays (adult Normal fresh: none; kid Easy fresh and lessons-off: the
   kit tip "Chimes! Wind's coming." wins). RULED (A): ENG-CHIME fixes the page path (a laid chime teach outranks the kit tip, never dropped),
   a page-path test red on e6741fafb, the 4 plays on a scratch merge with 6e9e0baaa, touched + lock; budget 1 h 30. (2) ENG-QUEUE ACCEPTED 2e3d0d565 12:45 PM (the lead's accept.ts PASS: touched 96 files 1003/0, lock 102/102 vs 3fc614ebf, only reference/
@@ -177,3 +181,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:02 PM: DIRECT-46 lengthened 4-6 (5186f5340, REPORTED): a fourth wall step, her line again on H2 with a lip, the crosswind twice; 12 dives, width 18,200; words unchanged, rest panel on H5 (x 10480); model 76 -> 95 s (no dive waits). Waits on ENG-46A's head. Lines trace earlier: BAR PASS 3 plays, each line once at its spot.
 - 1:03 PM: ENG-46A (D) written: the "rescue" was the bot harness's 20 s no-progress rule, now holding while he waits at a ride (capped at one cycle; plant P15). t-eng-46r at risk (its touched run ~78 min after ENG-46A's own ~60 min) -> ruled (1): ENG-46A writes + pushes it "touched not run"; the LEAD runs its touched run in his own container in parallel.
 - 1:07 PM: DIRECT-44 suite: 14 reds ruled (A main has them, B+D -> new lane ENG-44D, C GO data). The 0.10.14 union measured: 24 conflicting files per level line vs main.
+- 1:08 PM: ENG-CHIME's chime card ACCEPTED BY RULING 596171612 (logs read); named to DIRECT-44; ENG-CHIME idle.
