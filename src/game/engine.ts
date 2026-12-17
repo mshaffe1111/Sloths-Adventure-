@@ -7634,7 +7634,12 @@ export class GameEngine {
       : span && mid >= span.x0 && mid <= span.x1 ? mid - chaseBack(vw, span.ahead) : eased.x - vw * FRAME.across + this.camLookX + runX;
     this.camera.targetY = eased.y - vh * feetAt;
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
-    const look = this.w4?.look(p.x, p.y);
+    // (a mist band's look over one stretch is OVER once its hold and ease back are (MIST_LOOK): from then on it is no look at all, so the
+    //  view is the one the same stand gives with no mist, the at-rest look and the landing included (the lead's ruling 12-17, ENG-MISTREST:
+    //  it stayed a look while he stood on the settled spot, and the landing look, which runs only with no look, never came back))
+    const seen = this.w4?.look(p.x, p.y) ?? null;
+    const over = !!seen?.mist && !!seen.ahead && (seen.since ?? -1) >= MIST_LOOK.hold + MIST_LOOK.back;
+    const look = over ? null : seen;
     if (!look) this.lookFrame = null;
     let aim: { x: number; y: number; u: number } | null = null;
     if (look) {
@@ -7652,12 +7657,12 @@ export class GameEngine {
         if (withHim) lx = keepInView(lx, vw, x0, x1, pad);
         else lx = a.x0 + a.x1 >= 2 * p.x ? p.x - HERO_KEEP - pad : p.x + HERO_KEEP + pad - vw;
         this.lookFrame = u > 0.5 ? { x0, x1, y0: a.y0, y1: Math.max(a.y1, p.y) } : null;
-        if (!withHim) {
-          const since = look.since ?? -1;
-          const k = since < 0 ? 0 : Math.max(0, Math.min(1, (since - MIST_LOOK.hold) / MIST_LOOK.back));
-          u *= 1 - k * k * (3 - 2 * k);
-          if (k >= 1) this.lookFrame = null;
-        }
+        // (held MIST_LOOK.hold s after the mist is fully shown, then eased back over MIST_LOOK.back s, whether the run ahead fit beside him
+        //  (the view leaned just enough) or not (the view opened): either way it then ends, `over` above)
+        const since = look.since ?? -1;
+        const k = since < 0 ? 0 : Math.max(0, Math.min(1, (since - MIST_LOOK.hold) / MIST_LOOK.back));
+        u *= 1 - k * k * (3 - 2 * k);
+        if (k >= 1) this.lookFrame = null;
       } else this.lookFrame = null;
       aim = { x: lx, y: look.y - vh / 2, u };
       if (look.mist) this.mistAim = { x: lx, y: look.y - vh / 2 };
