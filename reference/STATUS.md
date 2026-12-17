@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -132,6 +132,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   LOOKED at both lip stills (CHECKED): the hazed spire, nest and both chicks across the gap, behind everything, foot in the mist. LOOK ITEM
   (no fix yet): the mist band under the gap starts with a straight vertical edge against the cliff's ragged face; it names the piece.
   Context SHORT: finishes part (1)'s bar and stops clean. Parts (2)-(5) -> ENG-48E (fresh).
+  ENG-48C PART (1) ACCEPTED 5:58 PM at 5da01ddcd (tip 4d6e72681): the far view piece (layer 'far', viewFaults, w4-48#spire-far, toy
+  4-66). CHECKED: accept.ts PASS (242 files, 1861/1860/0/todo 1; lock 102/102); both final lip stills LOOKED (spire, nest, chicks far,
+  foot in the mist). LOOK ITEM OPEN -> ENG-48G (queued): a mist band's open end is a straight vertical cut below the lip. Parts (2)-(5)
+  are ENG-48E's. DIRECT-48 told the view's numbers and the foot-in-mist rule. Lane idle.
 - ENG-48E session_01FhBbYNks2Sgy7yGVg9TxzT (engine, high; created 4:59 PM): eng-48c.txt parts (2)-(5) (w4Runtime hears the kit's
   lines on any stage; retire w4Nests whole; notchPiece's live face; the veil tip words). Brief eng-48e.txt (beae54c22). Base f5787fc93,
   branch t-eng-48e (parts 2-3 also on a scratch merge with t-direct-48). Budget 1 h, hard stop 1 h 30 from its start.
@@ -294,6 +298,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
    any later re-cut is free and local.
 4. Carried engine items: ENG-CHIME2 (RUNNING 5:43 PM; a chime rings by its LANE's near edge, not its pole: 4-3 lane 2 (a headwind, chime past
    its far end) and 4-4 lane 2 (with him, chime inside it) ring only as he enters; REL-44 5:38; PR line in REL-44's words);
+   ENG-48G: a mist band's open end feathers (no straight vertical cut where it meets open air; ENG-48C's lip stills 5:57);
    ENG-QUEUE4 after ENG-QUEUE3 on its base: 4-8 kid E sideways FRESH, the fern clue shown TWICE (x482, again x2627-2941) + the
    keeper must-tip push the collar teach to x3832, past the first lookout 3260 (DIRECT-48 5:37, trace/logs-fcffab75c/trace-4-8-kid-
    easy-sideways-fresh.txt); with it the tool gap: castBots' CLI never sets taps for --input touch (0/36; touch48.ts is 4-8's record); the horn walk mismatch (bots' hide dash 170 px/s + 0.4 s vs hornFaults 680 px at 200 px/s, DIRECT-48 12-17);
@@ -459,3 +464,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 5:47 PM: ENG-QUEUE4 brief 7bf7e3be8; starts on a fresh session once ENG-QUEUE3's cut head is accepted. SLIP OWNED again: the
   lead's "5:46 PM" on the ENG-QUEUE3, ENG-46F and REL-44 messages was typed (the turn began 5:44; date read 5:47 after). From now: date
   in the same tool call as every message is written.
+- 5:58 PM: ENG-48C part (1) ACCEPTED 5da01ddcd (accept.ts PASS; stills LOOKED); the mist band's straight end queued as ENG-48G.
