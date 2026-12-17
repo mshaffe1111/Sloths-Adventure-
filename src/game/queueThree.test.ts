@@ -1,11 +1,10 @@
 /**
- * ENG-QUEUE3: the two faults left on 4-6's lessons-ON page trace with the queue in (ENG-QUEUE2's trial, t-eng-queue2 6ba88b0a5):
+ * ENG-QUEUE3: the first of the two faults left on 4-6's lessons-ON page trace with the queue in (ENG-QUEUE2's trial, t-eng-queue2 6ba88b0a5):
  *   1. a zone's first line ("Gusts blow on a beat. Watch the leaves.") waited behind the level's laid card and was dropped by time, its
  *      wind still ahead. A first-time line about a thing with a known place (GuideLine.pastX) is never dropped by time while that thing is
- *      ahead; it goes once the thing is behind him (dotGuide.ts THING_AHEAD_MS; engine.ts sends the zone's far end);
- *   2. "Reach the shrine to finish the stage." waited at the shrine behind the level's story card. The lead's ruling (12-17 4:57 PM): it
- *      is LEARNED by touching the shrine, the first stage clear (lessons.ts DONE_LESSONS), kept on the save; a goal card still waiting is
- *      dropped once he is at the shrine, never shown after.
+ *      ahead; it goes once the thing is behind him (dotGuide.ts THING_AHEAD_MS; engine.ts sends the zone's far end).
+ *   (2: "Reach the shrine" learned at the first clear is HELD by the lead's ruling, 12-17 5:46 PM, until 1-1 shows the goal line to a
+ *   new player; its code and tests are a note under reference/qa-reports/ENG-QUEUE3/notes/, not here)
  * Played in the REAL engine (RealPlay, its own lessonTick put back) on a toy row laid by lay.ts, through the page's path (engineGuideLine,
  * lessonDotLine, DotSay, GuideQueue as on the phone: readDone, FADE_K, seesScreen), cards NOT tapped, Tips. A fresh save each run.
  * (The harness is queueBeats.test.ts's.)
@@ -18,7 +17,7 @@ import { engineGuideLine } from './dotLines.ts';
 import { FADE_K, GuideQueue, readMs, type GuideLine } from './dotGuide.ts';
 import { DotSay } from './dotSay.ts';
 import { forgetSent } from './tipMemory.ts';
-import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, type LessonId } from './lessons.ts';
+import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from './lessons.ts';
 import { thingBehind } from './dotBehind.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
@@ -138,22 +137,4 @@ test('1b. ... and once the wind is behind him it is old news: dropped, never sai
   const said = play(gustRow(), 6000, { speed: 420 });
   const g = said.find((s) => s.text === GUST);
   assert.ok(!g || g.x <= LANE.x1 + 600, `the wind's line came at x ${g?.x}, its lane ends at ${LANE.x1}: ${trace(said)}`);
-});
-
-const SHRINE = 'Reach the shrine to finish the stage.';
-test('2. "Reach the shrine" waiting behind the level\'s card at the shrine is never shown after it, and the shrine is learned for the save', () => {
-  // (the card laid 400 px before the shrine: its 11.5 s outlasts his walk in; he stands at the shrine 14 s more)
-  const l = layout([{ x: 5400, text: CARD, story: 'Pokey' }], undefined, 6000);
-  const said = play(l, l.exit.x, { hold: 14 });
-  assert.ok(said.some((s) => s.text === CARD), `the level's card was said: ${trace(said)}`);
-  const at = said.find((s) => s.text === SHRINE);
-  assert.ok(!at || at.x < l.exit.x - 40, `the goal card came at x ${at?.x}, the shrine at ${l.exit.x}: ${trace(said)}`);
-  assert.ok(lessonsSeen().has('shrine'), 'the shrine lesson is learned at the first clear, kept on the save');
-});
-
-test('2b. with nothing in its way, "Reach the shrine" is shown before the shrine (a new player still sees it)', () => {
-  const l = layout([], undefined, 3000);
-  const said = play(l, l.exit.x, { hold: 4 });
-  const at = said.find((s) => s.text === SHRINE);
-  assert.ok(at && at.x < l.exit.x, `the goal card came at x ${at?.x}, the shrine at ${l.exit.x}: ${trace(said)}`);
 });
