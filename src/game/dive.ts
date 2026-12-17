@@ -70,6 +70,17 @@ export function divePhase(d: DiveRow, t: number, t0 = NaN): { phase: DivePhase; 
   return { phase: 'quiet', u: 0, since: c - d.wake.time };
 }
 
+/** when the next wake of a dive on her cycle starts, at or after game time t (`tell + dive` into the first cycle that starts it then);
+ *  NaN for a great dive (`once`: it waits on his mark) or a row with no cycle. Where a rider who waits for her next blow goes in: the
+ *  reach check (realReach.ts) starts its rides here */
+export function nextWakeStart(d: DiveRow, t: number): number {
+  if (d.once || !(d.period > 0)) return NaN;
+  for (let n = Math.max(0, Math.floor((t - d.offset) / d.period)); ; n++) {
+    const start = d.offset + n * d.period + d.tell + d.dive;
+    if (start >= t) return start;
+  }
+}
+
 /** her body's middle `u` (0..1) of the way through the dive: down the line, faster as she goes (a stoop, not a glide) */
 export function diveBody(d: DiveRow, u: number): { x: number; y: number } {
   const s = u * u * 0.6 + u * 0.4;

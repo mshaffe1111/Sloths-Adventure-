@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: the registry: 4-6 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-6 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 59.158985
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's three teach lines and the ending (one row each), the panel, the journal, the wayside; nothing else is laid
+ok 2 - the words, verbatim: Dot's three teach lines and the ending (one row each), the panel, the journal, the wayside; nothing else is laid
+  ---
+  duration_ms: 3.273553
+  type: 'test'
+  ...
+# Subtest: the design's order, and each teach before its thing, on calm ground
+ok 3 - the design's order, and each teach before its thing, on calm ground
+  ---
+  duration_ms: 0.767714
+  type: 'test'
+  ...
+# Subtest: every ride is the only way up: the next ledge out of a double jump, the wake from the basin floor to WAKE_OVER over it, clear of her line
+ok 4 - every ride is the only way up: the next ledge out of a double jump, the wake from the basin floor to WAKE_OVER over it, clear of her line
+  ---
+  duration_ms: 0.869761
+  type: 'test'
+  ...
+# Subtest: her line: the rock lip in her lane covers him; out of her lane she never meets him
+ok 5 - her line: the rock lip in her lane covers him; out of her lane she never meets him
+  ---
+  duration_ms: 9.688903
+  type: 'test'
+  ...
+# Subtest: up the wall her dives come closer together; the twist's second dive comes inside the first's wake; Easy never harder
+ok 6 - up the wall her dives come closer together; the twist's second dive comes inside the first's wake; Easy never harder
+  ---
+  duration_ms: 0.384801
+  type: 'test'
+  ...
+# Subtest: the wayside's halfway falls on the rest ledge's calm ground, after every ride before it and before the panel, never mid-ride
+ok 7 - the wayside's halfway falls on the rest ledge's calm ground, after every ride before it and before the panel, never mid-ride
+  ---
+  duration_ms: 8.494766
+  type: 'test'
+  ...
+# Subtest: the game's own checks pass on both settings: the level check, the dives' faults
+ok 8 - the game's own checks pass on both settings: the level check, the dives' faults
+  ---
+  duration_ms: 211.646154
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12927.389657
+EXIT 0

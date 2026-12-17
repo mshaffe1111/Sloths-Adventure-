@@ -26,6 +26,8 @@ import { validateStage, type CheckGraph } from './levelCheck.ts';
 import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
+import { GLIDE } from './glide.ts';
+import { diveSeconds } from './diveTime.ts';
 import { stretchLen } from './gait.ts';
 
 export interface ModelParams {
@@ -173,7 +175,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
   if (stage.config.objectiveType === 'ascent' && towerWalk === undefined) {
     if (!played) return modelAscent(stage, P);
     const fight = stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
-    return { total: played.seconds + fight, walk: played.seconds, special: 0, zone: 0, fight, collect: 0, forks: [] };
+    const dives = playedDiveSeconds(stage, P);
+    return { total: played.seconds + dives + fight, walk: played.seconds, special: dives, zone: 0, fight, collect: 0, forks: [] };
   }
   const v = walkSpeed(P);
   const forks = stage.lanes ?? [];
@@ -233,6 +236,8 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
 
   // (a bead room's ledges and cradles: TIME.beadPiece each, the typical player's, scaled by speed as climbs are)
   special += beadRoomSeconds(stage, P);
+  // (her dives: each ride's rise and a great dive's forced wait, diveTime.ts; read alike in every branch, as Dot's knots are)
+  special += playedDiveSeconds(stage, P);
 
   let collect = 0;
   for (const c of stage.collectibles) {
@@ -350,6 +355,18 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
     for (const n of graph.adj.get(at) ?? []) {
       const q = byKey.get(n);
       if (q) { relax(n, hop(p, q)); continue; }
+      // (her wake (graph.drafts, node u<i>, `wake`): glide in, rise to its top with the open leaf, drift out onto the next piece. Without
+      //  it a laid climb of rides, 4-6, had no route at all (NaN); ENG-46A fault job F2. World 4's warm air is not routed here, as before:
+      //  routed, 4-2's loop read 258 s against its bots' 144-196 s, so it keeps its own reading until a job times it truly)
+      const u = /^u\d+$/.test(n) ? graph.drafts[Number(n.slice(1))] : undefined;
+      if (u && !u.wake) continue;
+      if (u) {
+        for (const m of graph.adj.get(n) ?? []) {
+          const r = byKey.get(m);
+          if (r) relax(m, (gapX(p, r) + 0.5 * r.width) / v + Math.max(0, Math.min(p.y, u.bottom) - u.top) / GLIDE.liftMax);
+        }
+        continue;
+      }
       const vn = vines.get(n);
       if (!vn) continue;
       // (a vine: walk to it, climb from where he grabs it to the piece he leaves it for, or swing across)
@@ -380,3 +397,10 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
   px += Math.abs(stage.exitTotemX - x);
   return { seconds: A.hop * k + dist.get(end!)!, px };
 }
+
+/**
+ * His time at her dives (dive.ts: World 4's rides), in the setting the stage was built for (its rows carry Easy's longer clock): every
+ * ride's rise and a great dive's forced wait, diveTime.ts diveSeconds. The one place every time model takes it from (modelStage's played
+ * and run branches, climbTime.ts modelPlayed), as playedKnotSeconds is for Dot's knots (ENG-45B). ENG-46A fault job C, 12-17
+ */
+export const playedDiveSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number => diveSeconds(stage.dives ?? [], walkSpeed(P));

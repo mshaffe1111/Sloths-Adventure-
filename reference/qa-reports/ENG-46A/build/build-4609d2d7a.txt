@@ -1,0 +1,14 @@
+# build + chunkcheck + artcheck on 4609d2d7ad419f769a7844cd52471badfe82af66
+  - plugin vite:asset-import-meta-url transform (161 calls)
+  - plugin vite:css transform (10 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+build EXIT 0
+  ok       292,443 B    3,701,861 spare  assets/world-1-parts-_wghoG_E.js
+  ok       282,947 B    3,711,357 spare  assets/story-E32kIc_2.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+chunkcheck EXIT 0
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+artcheck EXIT 0
