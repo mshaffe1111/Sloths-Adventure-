@@ -1,0 +1,18 @@
+# w4Runtime 'a lookout' on 13dc446b5 + ENG-45A's toy AFTER; Thu Dec 17 11:51:06 EST 2026
+TAP version 13
+# Subtest: a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 1 - a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 27.134284
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 865.58049
+EXIT 0

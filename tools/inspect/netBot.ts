@@ -9,6 +9,9 @@
  *     the net) and keeps still until she has it (a timed trip turned back by a gust or a rock: he keeps still, she goes again).
  *   - HOLD A SLIT: a slit whose far knot is still tied: he climbs to its place and keeps still until she is through and has the knot.
  *   - GO TO A CAUGHT DOT AND WAIT: he climbs to beside her and keeps still until she is out.
+ *   Dot's work is his task only where he can REACH it from where he is (job 5, DIRECT-45's 4-5: every tier walked for the nearest tied knot
+ *   however far, into the wall under the first net, 0/40): a place on the floor he stands on, or on the nets he holds or can take from it
+ *   (and the nets hung beside them), or at their foot. Anything else waits: he climbs on toward the exit, and meets it when it is in reach.
  * The same for every tier: a tier's thumb (its rhythm, its slips) is not modelled on a net (named in ENG-45A's report). Holes in a net
  * are not routed round (no toy has one on his way). No stage is named here.
  */
@@ -49,7 +52,9 @@ export function netBotStep(ft: NetBotHost): NetBotPad | null {
   }
   const ahead = (x: number) => (dir > 0 ? x > p.x - 400 && x < exit.x + 100 : x < p.x + 400 && x > exit.x - 100);
 
-  // 1. Dot's work on his way, nearest first: a caught Dot, a slit to hold, a knot to wait under
+  // 1. Dot's work on his way and in his reach, nearest first: a caught Dot, a slit to hold, a knot to wait under
+  const floor = p.grounded ? sim.platforms.find((q) => !q.broken && Math.abs(q.y - p.y) < 3 && p.x >= q.x - 4 && p.x <= q.x + q.width + 4) : undefined;
+  const reach = inReach(nets, onNet ? p.netId : undefined, floor, p.y);
   const tasks: Array<{ x: number; feet: number; mesh: boolean }> = [];
   defs.forEach((k, i) => {
     const s = ks[i];
@@ -60,12 +65,12 @@ export function netBotStep(ft: NetBotHost): NetBotPad | null {
       tasks.push({ x: d.x + (knotSpotX(k) < d.x ? -40 : 40), feet: d.y + 45, mesh: true });
       return;
     }
-    if (s.phase === 'free' || k.from || !ahead(knotSpotX(k))) return;
+    if (s.phase === 'free' || k.from || !ahead(knotSpotX(k)) || !reach(knotSpotX(k), k.ground, !!k.mesh)) return;
     tasks.push({ x: knotSpotX(k), feet: k.ground, mesh: !!k.mesh });
   });
   sdefs.forEach((s, i) => {
     const far = ks[s.knot];
-    if (!ss[i] || !far || far.phase === 'free' || !ahead(s.x)) return;
+    if (!ss[i] || !far || far.phase === 'free' || !ahead(s.x) || !reach((s.x0 + s.x1) / 2, s.feet, true)) return;
     tasks.push({ x: (s.x0 + s.x1) / 2, feet: s.feet, mesh: true });
   });
   tasks.sort((a, b) => Math.abs(a.x - p.x) - Math.abs(b.x - p.x));
@@ -96,6 +101,33 @@ export function netBotStep(ft: NetBotHost): NetBotPad | null {
   return null;
 }
 
+/**
+ * can he reach a place (his middle x, his feet y; on a net's mesh or on the ground) from where he is, without going on past other work? On
+ * the floor he stands on; on a net of the group he holds (`netId`) or can take from that floor (untied, his hands inside it), with the nets
+ * hung beside them (their sides meeting, as net.ts netJoins groups them); or on the ground at that group's foot
+ */
+function inReach(nets: readonly Net[], netId: number | undefined, floor: { x: number; y: number; width: number } | undefined, feet: number): (x: number, y: number, mesh: boolean) => boolean {
+  const seeds = nets.filter((n) => !n.off && (n.id === netId || (!!floor && n.x0 - NET.grabSide < floor.x + floor.width && n.x1 + NET.grabSide > floor.x && feet - NET.hands >= n.top && feet <= n.bottom + 2)));
+  const group = new Set(seeds);
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const b of nets) {
+      if (b.off || group.has(b)) continue;
+      const meets = [...group].some((a) => (Math.abs(a.x1 - b.x0) <= 4 || Math.abs(b.x1 - a.x0) <= 4 || (a.x0 < b.x1 && b.x0 < a.x1)) && a.top < b.bottom - NET.hands && b.top < a.bottom - NET.hands);
+      if (meets) { group.add(b); grew = true; }
+    }
+  }
+  return (x, y, mesh) => {
+    if (!mesh && floor && x >= floor.x - 4 && x <= floor.x + floor.width + 4 && Math.abs(y - floor.y) < 30) return true;
+    for (const n of group) {
+      if (x < n.x0 - 2 || x > n.x1 + 2) continue;
+      if (mesh && y >= n.top + NET.hands - 2 && y <= n.bottom + 2) return true;
+      if (!mesh && Math.abs(y - n.bottom) <= 12) return true;
+    }
+    return false;
+  };
+}
+
 /** to a place (his middle x, his feet y): on the net, or walking and then onto the net, or walking to a ground spot; still once there */
 function goTo(sim: RealPlay, nets: readonly Net[], to: { x: number; feet: number; mesh: boolean }): NetBotPad | null {
   const p = sim.p;
@@ -108,6 +140,10 @@ function goTo(sim: RealPlay, nets: readonly Net[], to: { x: number; feet: number
     if (Math.abs(dy) > NEAR.y) Object.assign(pad, dy > 0 ? { down: true } : { up: true });
     // (a place on the ground: down to its foot, and off)
     if (!to.mesh && Math.abs(dx) <= NEAR.x) pad.down = true;
+    // (a place on a ledge off the net's side, level with its top: the vault, toward it with up held, as the engine takes it; pressing
+    //  only toward it he hangs at the corner for good: toy 4-55, job 5)
+    const n = nets.find((q) => q.id === p.netId);
+    if (!to.mesh && n && (to.x > n.x1 || to.x < n.x0) && to.feet <= n.top + NET.hands + 12) { pad.up = true; delete pad.down; }
     return { pad, wait: false };
   }
   if (!to.mesh) {

@@ -15,7 +15,7 @@ import { FRIENDS_TOY, friendsToyLayout } from './direct/friendsHarness.ts';
 import type { LevelConfig, Platform } from './types.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
 import type { ClockDef } from './stageKit.types.ts';
-import { layDirect, withPatience, withRooms, type DirectLayout, type Setting, type ToyPatience } from './direct/lay.ts';
+import { layDirect, withPatience, withRooms, withW4Extras, type DirectLayout, type Setting, type ToyPatience } from './direct/lay.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { ROOT_SPEED } from './rope.ts';
 import { tempoBeat, type TempoSpec } from './tempo.ts';
@@ -43,6 +43,9 @@ import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { NET_CAUGHT_TOY, netCaughtToyLayout } from './direct/netCaughtHarness.ts';
+import { NET_FAR_TOY, netFarToyLayout } from './direct/netFarHarness.ts';
+import { LOOKOUT_TOY, lookoutToyLayout, lookoutToyW4 } from './direct/lookoutHarness.ts';
+import type { W4Extras } from './w4Play.ts';
 import { NET_SLIT_TOY, netSlitToyLayout } from './direct/netSlitHarness.ts';
 import { NET_TIME_TOY, netTimeToyLayout } from './direct/netTimeHarness.ts';
 import { FEATHER_TOY, featherToyLayout } from './direct/featherHarness.ts';
@@ -256,7 +259,7 @@ export function threadFixtureLevel(id: string = THREAD_FIXTURE_ID): LevelConfig 
 }
 
 /** World 3's toy rows by the page's `?fixture=` word and by stage id */
-const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own patience spots, after its rows (lay.ts DirectLevel.patience) */ patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string }> = {
+const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; lures?: () => LurePost[]; /** the toy's own kit rooms, laid on its floors (a room no direct row lays: the lift toy's) */ rooms?: (platforms: readonly Platform[]) => RoomSpec[]; /** the toy's own patience spots, after its rows (lay.ts DirectLevel.patience) */ patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience; /** the toy's own World 4 extras where no direct row lays them (a capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' */ w4?: () => Partial<W4Extras>; /** the toy's own goal, where it is not 3-2's; `asides: false` no wayside asides (wayside.ts waysideApplies) */ cfg?: Partial<LevelConfig> & { asides?: false }; /** the stage whose config the toy plays on (its world's look; default 3-2) */ from?: string }> = {
   thread: { id: THREAD_FIXTURE_ID, layout: threadToyLayout },
   frogs: { id: FROG_FIXTURE_ID, layout: frogToyLayout },
   hum: { id: HUM_FIXTURE_ID, layout: humToyLayout },
@@ -287,6 +290,9 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   net: { id: NET_TOY, layout: netToyLayout, from: '4-1', cfg: { asides: false } },
   netKnot: { id: NET_KNOT_TOY, layout: netKnotToyLayout, from: '4-1', cfg: { asides: false } },
   netCaught: { id: NET_CAUGHT_TOY, layout: netCaughtToyLayout, from: '4-1', cfg: { asides: false } },
+  netFar: { id: NET_FAR_TOY, layout: netFarToyLayout, from: '4-1', cfg: { asides: false } },
+  // (the veiled lookout, ENG-45A job 4: its own World 4 extras, no direct row lays a capuchin or a veil)
+  lookout: { id: LOOKOUT_TOY, layout: lookoutToyLayout, w4: lookoutToyW4, from: '4-1', cfg: { asides: false } },
   netSlit: { id: NET_SLIT_TOY, layout: netSlitToyLayout, from: '4-1', cfg: { asides: false } },
   netTime: { id: NET_TIME_TOY, layout: netTimeToyLayout, from: '4-1', cfg: { asides: false } },
   feather: { id: FEATHER_TOY, layout: featherToyLayout, from: '4-1', cfg: { asides: false } },
@@ -320,5 +326,7 @@ export function buildThreadFixtureStage(config: LevelConfig, difficulty: Setting
   if (toy?.lures && cast) cast.lures = [...(cast.lures ?? []), ...toy.lures()];
   // (a toy's own kit rooms and patience spots, after its rows': lay.ts DirectLevel.rooms and .patience)
   const roomed = toy?.rooms ? withRooms(st, toy.rooms) : st;
-  return toy?.patience ? withPatience(roomed, toy.patience) : roomed;
+  const patient = toy?.patience ? withPatience(roomed, toy.patience) : roomed;
+  // (a toy's own World 4 extras, after its rows': the veiled lookout's capuchin and curtain)
+  return toy?.w4 ? withW4Extras(patient, toy.w4()) : patient;
 }

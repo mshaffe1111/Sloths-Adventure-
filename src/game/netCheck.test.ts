@@ -17,8 +17,9 @@ import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { NET_SLIT_TOY, netSlitToyLayout } from './direct/netSlitHarness.ts';
 import { NET_TIME_TOY, netTimeToyLayout } from './direct/netTimeHarness.ts';
 import { NET_CAUGHT_TOY, netCaughtToyLayout } from './direct/netCaughtHarness.ts';
+import { NET_FAR_TOY, netFarToyLayout } from './direct/netFarHarness.ts';
 
-const TOYS = [[NET_TOY, netToyLayout], [NET_KNOT_TOY, netKnotToyLayout], [NET_SLIT_TOY, netSlitToyLayout], [NET_TIME_TOY, netTimeToyLayout], [NET_CAUGHT_TOY, netCaughtToyLayout]] as const;
+const TOYS = [[NET_TOY, netToyLayout], [NET_KNOT_TOY, netKnotToyLayout], [NET_SLIT_TOY, netSlitToyLayout], [NET_TIME_TOY, netTimeToyLayout], [NET_CAUGHT_TOY, netCaughtToyLayout], [NET_FAR_TOY, netFarToyLayout]] as const;
 
 test('a net joins the ledge under it to the ledge at its top, both ways only where he can take it; side by side nets are one way', () => {
   const ground = { x: 0, y: 700, width: 1000 };

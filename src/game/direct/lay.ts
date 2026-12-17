@@ -371,9 +371,18 @@ export interface DirectLevel {
   /** a TOY's own World 4 patience spots (patience.ts) and the platforms they make (a frond's bridge), laid after everything its rows lay
    *  (no row lays one on this base: the frond toy's, direct/frondHarness.ts). Never a level's: a level lays only rows */
   patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience;
+  /** a TOY's own World 4 extras where no row lays them (a lookout capuchin, a curtain of water: w4Play.ts W4Extras), after its rows'
+   *  (the veiled lookout's toy, direct/lookoutHarness.ts, ENG-45A job 4). Never a level's: a level lays only rows */
+  w4?: () => Partial<import('../w4Play.ts').W4Extras>;
 }
 /** what a toy's patience hook lays: the platforms its spots make (their ids from `firstId` on) and the spots */
 export interface ToyPatience { platforms: Platform[]; spots: PatienceSpot[] }
+
+/** a TOY's own World 4 extras (DirectLevel.w4) merged over what its rows laid: a fresh stage, the laid one untouched */
+export function withW4Extras(st: GeneratedStage, extras: Partial<import('../w4Play.ts').W4Extras>): GeneratedStage {
+  const proto = (st as GeneratedStage & { proto?: { w4?: object } }).proto;
+  return { ...st, proto: { ...(proto ?? {}), w4: { ...(proto?.w4 ?? {}), ...extras } } } as GeneratedStage;
+}
 
 /** a stage with a toy's own patience spots added after its rows (DirectLevel.patience): their platforms, and the spots in its World 4 extras */
 export function withPatience(st: GeneratedStage, make: (platforms: readonly Platform[], firstId: number) => ToyPatience): GeneratedStage {

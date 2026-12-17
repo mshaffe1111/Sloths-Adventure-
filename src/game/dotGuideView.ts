@@ -221,3 +221,8 @@ export function emptyGuideView(): GuideView {
 /** world to screen (css px) */
 export const toScreenX = (v: GuideView, x: number) => (x - v.camX) * v.zoom;
 export const toScreenY = (v: GuideView, y: number) => (y - v.camY) * v.zoom;
+
+/** Is Dot away from the guide's place by him: flying her own stage (GuideView.flight), or out in the stage itself (World 4's nets and knots,
+ *  GuideView.dotOut)? A line begun then is said from the band under the top HUD with no Dot by him (DotGuide.tsx planFor); while she is
+ *  out in the stage the guide draws no Dot of its own at all, card or not (DotGuide.tsx, ENG-45A B) */
+export const dotAwayFromGuide = (v: Pick<GuideView, 'flight' | 'dotOut'>): boolean => !!(v.flight || v.dotOut);
