@@ -92,8 +92,10 @@ test('goals: every hand-built stage of Worlds 1-4 with a count lands in Matt\'s 
   //  3-3, 3-9, 4-8 and 4-9, the same counts as on main 49fdc8cb6. 4, not 5, since DIRECT-33G: 3-3 is the direct level direct/level33.ts,
   //  its plan row 'stealth' with no count (the lead's ruling 12-06), so its old hand build has nothing to judge here. 3, not 4, since
   //  DIRECT-39: 3-9 is the direct level direct/level39.ts, its plan row 'sprint' ("Everyone Who Hurried") with no count, so the same; its
-  //  goal (every want calmed, the door) is judged in directLevel39.test.ts. The hand path's counts: 2-8, 4-8 and 4-9)
-  assert.ok(checked >= 3, `${checked} stages checked`);
+  //  goal (every want calmed, the door) is judged in directLevel39.test.ts. 2, not 3, since DIRECT-48: 4-8 is the direct level
+  //  direct/level48.ts, its plan row 'sprint' ("Her Cliff, Floor by Floor": nobody to free, the shrine at the top), so its old hand build
+  //  (the nests) has nothing to judge here. The hand path's counts: 2-8 and 4-9)
+  assert.ok(checked >= 2, `${checked} stages checked`);
 });
 
 // ───────────────────────────── crumbling platforms ─────────────────────────────

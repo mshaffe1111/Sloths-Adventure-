@@ -16,6 +16,7 @@ import { PATIENCE } from './patience.ts';
 import { zoneState } from './zones.ts';
 import type { Platform } from './types.ts';
 import type { ProtoExtras } from './protoStage.ts';
+import { generateAllLevels } from './worldsData.ts';
 
 type W4 = Record<string, any>;
 const w4Of = (sim: RealPlay): W4 => sim.w4!.w4;
@@ -262,8 +263,17 @@ test('warm air (4-7): the open leaf rises in it; without the leaf he falls; far 
   assert.ok(sim.died, 'a fall into the mist');
 });
 
-test('a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead', () => {
-  const sim = new RealPlay('4-8', 1);
+// (found by the property: the old 4-8's nests were pinned by id; 4-8 became the direct level 'Her Cliff, Floor by Floor', DIRECT-48, 12-17.
+//  No stage lays a cliff nest now: this throws until the piece is retired or a toy lays one, the engine line's call)
+const nestStage = (): RealPlay => {
+  for (const l of generateAllLevels().filter((c) => c.worldIndex === 4)) {
+    const sim = new RealPlay(l.id, 1);
+    if ((sim.stage as { proto?: { w4?: { cliffNests?: unknown[] } } }).proto?.w4?.cliffNests?.length) return sim;
+  }
+  throw new Error('no World 4 stage lays a cliff nest (the freed chick): the old 4-8 was the last');
+};
+test('a freed chick: two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead', () => {
+  const sim = nestStage();
   const nest = w4Of(sim).cliffNests[0];
   const c = sim.collectibles.find((q) => q.id === nest.cageId)!;
   const ledge = sim.platforms.find((q) => q.id === nest.platformId)!;
