@@ -1,0 +1,21 @@
+# 4-3 before (scratch e868c18e9 = t-direct-43 b7ed322ba + 3fc614ebf + the molting line), adult easy sideways, PB_NOTAP=1, Tue Dec 15 21:12:16 EST 2026
+{"stage":"4-3","bot":"adult","setting":"easy","orient":"sideways","wall":145,"end":"shrine","g":127.3,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Easy NEW MEDALS Not a scratch! TIME 2:07 SCORE 6,200 BEST New! PETALS 32/33 FOES 0 HITS 0 Meeca's trail: Behind the Fa"}
+  SAID 2.7s x374: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 3.6s x632: DotA curled fern! Ferns open for a sloth who waits.Skip tips
+  SAID 4.3s x825: Dot+1A curled fern! Ferns open for a sloth who waits.Skip tips
+  SAID 10.6s x1733: DotA curled fern! Ferns open for a sloth who waits.Skip tips
+  SAID 12.6s x2286: DotA flag! Fall, and you start again here.
+  SAID 19s x3840: DotFlick up to hop up or over.
+  SAID 25.6s x4758: DotSlide your thumb down to climb down.
+  SAID 49.4s x7518: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 56.5s x8806: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 65s x10915: DotThe mist is coming back!
+  SAID 66.8s x10969: Dot+1The mist is coming back!
+  SAID 67.4s x11135: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 90.5s x14804: DotShaky branches drop. Don't stop on them!
+  SAID 105.4s x16630: DotDon't look at my tail. Molting season. A real season.
+  SAID 124.2s x20622: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 125.1s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

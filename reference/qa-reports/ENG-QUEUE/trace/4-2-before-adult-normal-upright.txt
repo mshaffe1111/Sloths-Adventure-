@@ -1,0 +1,23 @@
+# 4-2 before (scratch e868c18e9 = t-direct-43 b7ed322ba + 3fc614ebf + the molting line), adult normal upright, PB_NOTAP=1, Tue Dec 15 21:25:59 EST 2026
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":165,"end":"shrine","g":154.3,"x":32193,"exitX":32232.328459745273,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":85.2,"x":17017,"y":710,"stuck":"{\"x\":17017,\"y\":710,\"t\":76.7,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[275,275],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:34 SCORE 8,100 BEST New! PETALS 46/110 H"}
+  SAID 2.9s x613: The leaf is bigger than he is. He steps off anyway.
+  SAID 4.6s x1084: +1The leaf is bigger than he is. He steps off anyway.
+  SAID 5.6s x1370: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 6.2s x1461: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 7.3s x1550: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 7.8s x1657: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 11s x2263: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 13.7s x2647: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 14.3s x2704: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 16.4s x3340: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 16.9s x3488: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 20.9s x4139: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 22.7s x4608: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 24.4s x5177: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 25.7s x5537: DotFlick up to hop up or over.
+  SAID 43.6s x9686: DotChimes swinging at you? That's a headwind.
+  SAID 50.3s x11382: DotFlick up into the trunk to grab it.
+  SAID 51s x11566: Dot+1Flick up into the trunk to grab it.
+  SAID 96.9s x19458: DotA flag! Fall, and you start again here.
+  SAID 132.3s x27527: DotSlide down beside the fern to search it.
+EXIT 0

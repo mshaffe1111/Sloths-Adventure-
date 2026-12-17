@@ -1,0 +1,13 @@
+diff --git a/src/game/lessons.ts b/src/game/lessons.ts
+index f437fc7b8..0714a687d 100644
+--- a/src/game/lessons.ts
++++ b/src/game/lessons.ts
+@@ -494,7 +494,7 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
+     //  15,122. Its place, for 'behind him' (GuideLine.pastX), stays the middle: a waiting tip is not old news any sooner)
+     const nx = Math.max(p.x, Math.min(p.x + p.width, s.px));
+     if (p.type === 'bouncy' && want('bounce') && near(nx, p.y, NEAR.thing)) return pin('bounce', cx);
+-    if (p.type === 'fragile' && want('crumble') && near(nx, p.y, NEAR.thing)) return pin('crumble', cx);
++    if (p.type === 'fragile' && want('crumble') && near(cx, p.y, NEAR.thing)) return pin('crumble', cx);
+     if (p.type === 'moving' && want('moving') && near(nx, p.y, NEAR.thing)) return pin('moving', cx);
+   }
+   { const rv = want('water') ? s.rivers.find((r) => (r.x0 <= s.px + NEAR.thing && r.x1 >= s.px - 40) && s.py >= 0 && Math.abs(r.x0 - s.px) <= 500 && waterNear(r, s.px, s.py, s.platforms)) : undefined;

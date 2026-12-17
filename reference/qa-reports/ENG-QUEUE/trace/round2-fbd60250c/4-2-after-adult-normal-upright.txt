@@ -1,0 +1,23 @@
+# 4-2 after (scratch a682f6219 = t-direct-43 b7ed322ba + fbd60250c + the molting line), adult normal upright, PB_NOTAP=1, Tue Dec 15 21:38:46 EST 2026
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":161,"end":"shrine","g":152.8,"x":32201,"exitX":32232.328459745273,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":82.3,"x":17017,"y":710,"stuck":"{\"x\":17017,\"y\":710,\"t\":73.8,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[275,275],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:33 SCORE 7,700 BEST New! PETALS 44/110 H"}
+  SAID 3.2s x759: The leaf is bigger than he is. He steps off anyway.
+  SAID 4.4s x1102: +1The leaf is bigger than he is. He steps off anyway.
+  SAID 4.9s x1240: +2The leaf is bigger than he is. He steps off anyway.
+  SAID 6s x1461: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 7.2s x1574: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 8.9s x1916: DotFlick up to hop up or over.
+  SAID 9.9s x2023: Dot+1Flick up to hop up or over.
+  SAID 12.2s x2577: Dot+2Flick up to hop up or over.
+  SAID 13.8s x2647: Dot+4Flick up to hop up or over.
+  SAID 15.4s x3051: DotFlick up, keep your thumb on the glass.
+  SAID 16.6s x3460: Dot+2Flick up, keep your thumb on the glass.
+  SAID 20.9s x4207: Dot+1Flick up, keep your thumb on the glass.
+  SAID 23.1s x4767: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 23.7s x4982: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 24.2s x5195: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 39.2s x9090: DotChimes swinging at you? That's a headwind.
+  SAID 51s x11450: DotFlick up into the trunk to grab it.
+  SAID 51.7s x11644: Dot+1Flick up into the trunk to grab it.
+  SAID 94s x19551: DotA flag! Fall, and you start again here.
+  SAID 131.4s x27509: DotSlide down beside the fern to search it.
+EXIT 0

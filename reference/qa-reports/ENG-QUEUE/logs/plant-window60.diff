@@ -1,0 +1,13 @@
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index 92db935bb..273aa1973 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -312,7 +312,7 @@ export interface TickEnv {
+  * 3,052 px past its moment, over the finale). The clock stands still while the stage-start goal card holds every line (TickEnv.hold).
+  * Must, warn and teach lines are outside it, and a card cut short mid-read and coming back to be finished (Waiting.back) is too.
+  */
+-export const LATE = { ms: 8000, px: 600 } as const;
++export const LATE = { ms: 60000, px: 60000 } as const;
+ /** is this line under ruling 2's window? */
+ export const lateWindowed = (l: GuideLine): boolean =>
+   !isUrgent(l) && l.kind !== 'teach' && l.kind !== 'goal' && !l.step && !l.scene && !l.stageWarn && (!!l.laid || (l.source === 'story' && l.key.startsWith('story:')));
