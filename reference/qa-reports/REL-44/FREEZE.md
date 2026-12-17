@@ -27,3 +27,11 @@ Freeze 1 c609c46d2's candidate run 50161519137 found four reds (29/31 jobs green
 - M-R6 995e568a5: ENG-R6 7fd5ea20a (eraRoll's quick model counts the patience wait; rollGuard 4-3).
 - M-MISTREST 9abc4f766ec50b7453c43ed3be93cc956b220031: ENG-MISTREST f3205c007 (the mist look leaves no trace once over; main's at-rest look stays).
 On the tree before this commit: tsc 0; mistLook.test.ts 9/9; on M-R6 the touched files since c609c46d2 221/220 (the 1 = mistLook).
+
+# FREEZE 3 (the release head): committed 6:41 PM ET by `date`, on the lead's word (6:41 PM: DIRECT-43's chime row accepted, "FREEZE 3 ONCE")
+Freeze 2 261a94d68's candidate run 50175520613 found: w4Runtime "Dot explains each World 4 piece..." red on 4-3's chimes (test (2)),
+and the gates job cut at its 30-min cap (after timecheck failed on my hand-typed REPORT stamp, gone since). Since freeze 2, outside
+reference:
+- b14a9ba5f: .github/workflows/gates.yml gates job timeout-minutes 30 -> 45 (the lead's ruling 6:28 PM).
+- M1c 38d5265117e4f897a3704a40c06a65812a6f2cad: 4-3's chime teach row (DIRECT-43 787248b5a + d66dd41df).
+On the tree before this commit: tsc 0; w4Runtime + directLevel43 + storyNoTwice + chimeOnce (a fresh process) 32/32; timecheck PASS.
