@@ -1,0 +1,22 @@
+ENG-48E (engine, Opus 5.5 high, tag engine). Fresh session. Brief by the lead, 12-17 (5:00 PM ET).
+Read reference/RULES.md, reference/cards/engine.md, this page, and parts 2-5 of reference/handoffs/briefs-1215/eng-48c.txt (its lines
+"ALSO IN THIS JOB" to the end). Nothing else unless named there.
+
+WHY: ENG-48C's session ran short of context after part (1), the far spire view (t-eng-48c, the lead looked at its stills). Parts 2-5
+are DIRECT-48's four named reds on 4-8 plus the lead's new veil tip words. Each is engine work, none is level data.
+THE JOB: eng-48c.txt parts 2, 3, 4 and 5, exactly as written there:
+ 2. w4Runtime's "Dot explains each World 4 piece before he first meets it" hears the kit's own lines (W4Host.tip) on ANY stage, the way
+    the game says them; no stage ids.
+ 3. Retire the old nests/netting piece whole (w4Nests.ts, w4Play's nests draw, the freed-eaglet follow), as ENG-46A retired
+    eaglet.ts, or keep it as a toy only if a test needs it; the freed-chick test then has nothing to throw on.
+ 4. fonts.test: notchPiece's numerals move to a live face.
+ 5. The kit's veil tip w4:veil says "Behind falling water, nobody can see you. Wait here."
+BASE: origin/t-eng-48b f5787fc93 (the A1 port, accepted). Branch t-eng-48e. Push there only. Do NOT touch part (1)'s files
+(pieces/viewPiece.ts and its catalog rows); DIRECT-48 merges t-eng-48c and t-eng-48e both.
+BAR: for each part a red/green test (red on the base, green after) and a plant; run 2 and 3 also on a scratch merge with
+origin/t-direct-48's current head so 4-8 itself is heard (say which head); every World 4 runtime and kit test green; tsc;
+`npx tsx tools/team/touched.ts f5787fc93 > log` with FIRST LINE '# touched <head> base f5787fc93', then the listed files;
+lockall --layouts 16 record on the base, check on the head (102/102 expected: no stage data moves).
+Logs under reference/qa-reports/ENG-48E/. REPORT.md there: head, counts lines, what each part changed (file:line).
+CLOCK: budget 1 h, hard stop 1 h 30 from your start. Every time pasted from `TZ=America/New_York date`, never typed.
+Report to the lead (session_01FhBbYNaMzqjyr4Y3Ldjhke) by send_message: head, counts, anything you could not do.
