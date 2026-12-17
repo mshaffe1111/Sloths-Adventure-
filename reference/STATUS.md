@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -93,6 +93,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   6 tier misses = the game's stuck help firing while he waits for a dive -> (D) ruled the dive piece's (a wait at a ride spot is on purpose;
   patience spots are toy-only). (B) journal eaglet -> 4-8 done; (C) diveTime.ts: 4-6's roll guard 75.6 -> 85.5 s, still under 100, honestly.
   Code head 34fddf2bd; plants P11-P14 red. Next: (D), touched/lock/castBots 4-2/4-3/4-4 before-after, then t-eng-46r.
+  1:23 PM: the LEAD's touched run on t-eng-46r (running) found climbTime.test.ts:48 RED: "4-6 as played: NaN s" (the route does not reach 4-6's
+  exit). Sent to ENG-46A as (F2) with (F); if 4-6 then reads under 100 s that is DIRECT-46's (more level). (F) itself: ENG-46A has realReach
+  riding her wakes on a scratch (w4RealReach 4-6 green there, plants P16/P17), outside placeAt.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -111,6 +114,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): WOKEN 12:45 PM from b7ed322ba: merge ENG-QUEUE 2e3d0d565 (clean) + ENG-MIST
   2fa86d215 (one conflict, w4Play.ts ~395, two independent hunks: keep both, the lead checked), the molting line back, lines trace both
   settings, mist stills both shapes, castBots, drawcheck, lock, the whole suite once. Budget 1 h 30, hard stop 2 h 15.
+  Round 2 logs (c96dbb757; the lead READ them 1:24 PM): castBots 1-40 the SAME as the accepted round (child/middle/expert rescues at x 8640,
+  unchanged); Normal trace BAR PASS (molting line said at x 15681); Easy trace page CLOSED at 99 s, the Heartbloom line missing (BAR FAIL 1):
+  a stalled run (600 s wall), DIRECT-43 finding where; lock 99/102 (4-3, 4-2 collectibles, 4-6: it says as accepted; REL checks vs main).
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. Final head 6e9e0baaa (union merged 4052dadd7). REPORTED green:
   tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
   above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
@@ -189,3 +195,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:08 PM: ENG-CHIME's chime card ACCEPTED BY RULING 596171612 (logs read); named to DIRECT-44; ENG-CHIME idle.
 - 1:11 PM: REL-44 STARTED (xhigh, brief 6c737abe0): the 0.10.14 trial union now, so tonight's candidate is not waiting on the merge. Lanes: 7 working for about an hour (ENG-45B and ENG-44D end soon), over the ~5 pace on purpose for the release's long pole.
 - 1:19 PM: ENG-46A pushed t-eng-46r (retirement ae671ac5d on the merge 2677ceb61 = t-direct-46 5186f5340 + its final head 7b39b672b); its targeted tests green (REPORTED). The LEAD's touched run on it (--base 2677ceb61) RUNNING in his container (scratchpad/logs46r). New: w4RealReach '4-6 in the real engine' fails (realReach doesn't ride wakes; not the retirement's) -> ENG-46A (F) before (E); word by 2:15 if at risk. ENG-44D: (B) cause = realReach's shrine latch after the search (fix in placeAt), (D) sample = first four GENERATED stages (187 pairs). Carried: nestEmpty art unused, PREDATORS.md eaglet row, the old 4-6 builder retired whole.
+- 1:23 PM: LANE LOOK. The lead's touched run on t-eng-46r: 65 tests in, one RED (climbTime 4-6 NaN) -> ENG-46A (F2). DIRECT-43 round 2: castBots same as accepted, Normal trace BAR PASS, Easy trace stalled at 99 s (it is finding where). ENG-45B touched 510/511 0 fail, lock running (REPORTED by its title). ENG-44D: (B) fixed, flower tests running. REL-44: resolving 4-3's 11 conflicts. DIRECT-44: petals + deck reach pushed af7ac4c27, waits for ENG-44D. DIRECT-45, DIRECT-46 idle-waiting.
