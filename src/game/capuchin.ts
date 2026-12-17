@@ -283,6 +283,9 @@ export function stepLookout(
     }
     return {};
   }
+  // (the horn lookout bristling at him that has seen him dash through its water does not turn away mid-bristle: its watch lasts until the
+  //  bristle is settled. Seen out in the open only, the turn-away still comes on its clock, as before)
+  if (c.horn && s.mode === 'stare' && (s.hid ?? 0) > 0 && !looking(c, t, s)) s.lookFrom = t - c.horn.look + 1e-3;
   const sees = !hidden && !s.fumbled && looking(c, t, s) && px >= (c.x0 ?? c.x - 300) && px <= (c.x1 ?? c.x + 300);
   // (a gatekeeper away from its post, after a fruit, walks back to it, watching as it goes)
   if (c.stair !== undefined && (s.mode === 'sit' || s.mode === 'stare') && s.x !== c.x) {
