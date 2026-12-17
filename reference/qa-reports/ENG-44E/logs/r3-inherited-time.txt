@@ -1,0 +1,45 @@
+head 5d1bb66b14ead25153b5730997bc34ac98549d0f
+TAP version 13
+# Subtest: every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+not ok 1 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  ---
+  duration_ms: 60121.862684
+  type: 'test'
+  location: '/tmp/claude-0/s/920056889638/scratchpad/trial/src/game/stageQuality.test.ts:83:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '4-3@null: typical 123 s',
+    +   '4-3@371001: typical 123 s',
+    +   '4-3@664213: typical 123 s'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '4-3@null: typical 123 s'
+    1: '4-3@371001: typical 123 s'
+    2: '4-3@664213: typical 123 s'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/920056889638/scratchpad/trial/src/game/stageQuality.test.ts:94:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 60639.421146
+EXIT 1
