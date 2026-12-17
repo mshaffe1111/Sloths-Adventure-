@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -185,6 +185,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (before the queue + mist merges) Easy sideways reached the shrine (125.8 s). The lead LOOKED at the last frame (Pokey on the pad beside the
   tall cliff, no mist in view). RULED: engine fault -> NEW lane ENG-HANG. DIRECT-43 meanwhile: mist stills, drawcheck, lock vs b7ed322ba, the
   whole suite; holds only the Easy sideways trace until ENG-HANG's head.
+  1:59 PM: ONE DATA ROUND for three union reds, all 4-3's own: R2 a petal gap of 3010 px from x 2940; R5 typical 123 s (first settle
+  model vs level); R6 frond r7's spot on a fragile ledge (move it to solid ground, the shaky-branch lesson kept where stopping is never
+  asked). One castBots run after. Plus ENG-HANG's freeze fix and ENG-44E's realReach fix when named.
 - DIRECT-44 session_01FhBbYKc1diVjC7LweBDhLM (level, high): 4-4 Both Hands. Final head 6e9e0baaa (union merged 4052dadd7). REPORTED green:
   tsc 0, directLevel44 11/0, castBots 360/360, 0 rescues, none under 143 s; lock 99/102 as ruled. ONE STOP item: the chime card (ENG-CHIME
   above). Ruled (A); its laid row stays at 450. It finishes the suite and its report, then waits for ENG-CHIME's head: merge, re-run the lines
@@ -219,6 +222,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   RealPlay user after a win: its own later engine job (needs castBots + trace re-runs). Lane IDLE; named to DIRECT-44.
   1:54 PM: WOKEN for R3: realReach misses 4-3's platforms 29/32/38/12 on the trial union (the game reaches them); branch t-eng-44e from
   eb1fa58b2 + c77e1fa4c; a platform a player truly cannot reach = 4-3's data: STOP and tell. Budget 1 h, hard stop 1 h 30.
+  1:59 PM: R3 checkpoint (as ENG-44E; t-eng-44e = 5d1bb66b1 + its two 44D commits cherry-picked): red reproduced. Causes: (1) realReach
+  never waits on a RISING bud (realReach.ts:845 works only 'frond' spots): platform 12 + flowers 20-22; (2) buds' pads laid flush on the ground
+  (29, 38) count as the ground: use the engine's onSpot. GO both. (3) platform 32: frond r7's spot lies wholly on FRAGILE ledge 15 (crumbles
+  1.1 s, regrows ~30 s; the frond needs 4 s still) = 4-3's DATA, not fair play -> DIRECT-43 (R6); realReach does NOT model repeat visits.
 - ENG-46A (above) found the bottom puffs are ITS OWN: drawSprayScreen (pieces/divePiece.ts:287) stamped 26 hard-rimmed falls.webp mist
   ovals over the view; fix = one soft veil (a cached gradient, one fillRect) + 7 painted plumes off her water; plant P10 (REPORTED); retaking.
 - IDLE until needed (no message sent, no cost): ENG-47A
