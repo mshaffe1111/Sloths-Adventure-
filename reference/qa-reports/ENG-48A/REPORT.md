@@ -69,12 +69,12 @@ stills/ (P1, P2), stills-collar/, stills-p3456/ (gate, two on a ledge, horn look
 stills-final/ (4-60 respaced, with the approved short line).
 
 ## Polish check
-- Guard: tumbles and lies on its ledge; he passes in front. ROUGH (art): the dazed stand-in is the startled pose, arms up.
-- Lookout: bristle, screech, eating read. ROUGH: the bristle is a shiver and "?" until the painted pose; Dot's gatekeeper lines are long
+- Guard: tumbles and lies on its ledge; he passes in front. (Art: now the painted dazed pose, below.)
+- Lookout: bristle, screech, eating read. (the bristle is now the painted pose, below); Dot's gatekeeper lines are long
   were replaced by the lead's short ones (stills-final: whole on the card). Upright, the eating monkey is now on screen but half cut at the
   left edge (the camera leads ahead of him): within the 180 px rule; a little closer would show it whole.
 - Horn lookout: the veils read as falls with a splash; the rock comes from above onto him; the fumble shouts "NO, NO, NO!" and the horn
-  goes over the lip. FIXED: it was off screen with no cue (now the amber edge). ROUGH (art): the stand-in horn is small and thin.
+  goes over the lip. FIXED: it was off screen with no cue (now the amber edge). (Art: now the painted horn and poses, below.)
 - Winch-gate: shut on the floor; risen, room to stand under it. ROUGH (art): it hangs from a rope that runs up out of view, no frame or
   post yet (the painted post is on the lead's list; 4-4's post art could make a frame: the lead's call).
 - Notches: carved serif numerals beside each stair; stand-ins until painted.
@@ -104,6 +104,48 @@ not (engine.ts passes the view's width). The engine keeps him in the view (keepH
 lookout's fumble spot must be within 400 px of it to frame both (cliffKeep.ts KEEP.upright, hornFaults); the toy's fumble x (its data)
 moved from 1960 to 2150 to meet it. momentCamera.test.ts on the real camera (RealPlay's cosmetic stub taken off), upright and sideways: 3/3,
 RED on B, plants A (no framing), B2 (the plain midpoint), C (no distance check) RED (logs/moment-camera.txt). Stills: stills-moment/.
+
+## The painted 4-8 art (the lead's GO 11:55 AM, Thu 12/17; code head 5e21374fb, base 671f4819d)
+The lead's cut (ccr-30301e37-pzupmq fe0c2938e, reference/art/hf789/cut/48) is in src/assets/w4-48, with catalog rows w4-48#* in
+CATALOG-MASTER.csv (part ENG-48A-art) and World 4's inventory re-emitted by `catalog_master.py --emit`. `keepArt.ts` loads it, and the
+preload key `w4-48` (stageManifest.ts) asks for it before the first frame of a stage with a collared capuchin or a winch-gate. The stand-ins
+are deleted outright: the code-drawn collar, the code-drawn horn, the lashed-pole gate panel and the stare shiver.
+**Which pose goes where** (w4Play.ts `monkeyPose`; all of 4-8's capuchins are collared):
+| Moment | Pose | Still (stills-art/, both shapes) |
+|---|---|---|
+| A gatekeeper or horn lookout staring at him in the open (its fair warning) | mk-bristle (with the "?" over it) | 4-60 1-bristle, 4-64 2-bristle |
+| A gatekeeper's screech and shoo | World 4's capScreech + the painted collar | 4-60 2-screech |
+| A gatekeeper eating the knocked-down fruit | World 4's capEat + the painted collar (not hornsit: hornsit holds a horn, and this moment is eating) | 4-60 3-eating |
+| A guard pacing; rolling in the gust | capGuard; capStartled turning, + the painted collar | 4-61 1-pace, 2-roll |
+| A guard once its roll stops | mk-dazed (+ the three code sparks) | 4-61 3-dazed (2-roll at t 0.37 s has already stopped: it shows dazed too) |
+| The horn lookout holding its horn (watching or turned away) | mk-hornsit | 4-64 1-sit |
+| The horn lookout blowing (the rock is called down) | mk-hornblow | 4-64 3-blow |
+| The horn lookout fumbling as he reaches the top | mk-fumble; the painted horn tumbles over the lip into the mist | 4-64 4-fumble |
+| After the fumble (no horn) | World 4's capPoint + the painted collar | 4-64 5-after |
+| The winch-gate shut; risen | gate.webp drawn into the gate's block (50x200, the file's own 1:4), in 4-4's frame | 4-62 1-shut, 2-up |
+The painted horn also hangs from the collar of a horn lookout that a fruit has lured onto a World 4 pose.
+**Size against Pokey:** the poses are drawn at KEEP_SCALE 0.48 of the cut (200x170 becomes 96x82), so a capuchin stands 0.92 of Pokey's 89,
+beside the World 4 poses (0.75 to 0.93). The gate is 200 high, 2.24 Pokeys (GATE.h). The collar's band is the anchor's width (17 to 24 px);
+the horn is drawn 22 to 24 px long.
+
+| Check on 5e21374fb | Counts line | Log |
+|---|---|---|
+| keepArt.test.ts (new; RED on 671f4819d, where keepArt.ts does not exist) + collarArt.test.ts | `# tests 6 # pass 6 # fail 0` | in the touched run |
+| Touched, accept form, base 671f4819d (23 files) | `# tests 174 # pass 174 # fail 0` `EXIT 0` | logs/touched-5e21374fb427499ae08af6ebb30903d02609da2b.txt |
+| The lock vs the base record at B | `lock: 102/102 stages unchanged` `EXIT 0` | logs/lock-5e21374fb427499ae08af6ebb30903d02609da2b.txt |
+| paintcheck 4-8 (32 builds, both settings) | `PASS, no new painted style falls through to code terrain` (4-8's 1 known id, from before this change) `EXIT 0` | logs/paintcheck48-5e21374fb.txt |
+| drawcheck, run alone (its stage list holds no 4-8 toy: it guards the shipped stages; here a painted monkey is one drawImage where its stand-in drew several shapes) | `played 48 of 48 asked` `PASS (940 s)` `EXIT 0` | logs/drawcheck-5e21374fb.txt |
+
+**Polish check (looked at every still, both shapes, close up):**
+- Bristle: reads well (teeth bared, fur up, collar and red tag, the "?" over its head), the same size as Pokey's shoulder. The stand-in shiver is gone.
+- Dazed: reads well (swirl eyes, sitting, the collar on); the code sparks circle its head.
+- Horn lookout sitting, blowing ("HOOOO!") and fumbling ("NO, NO, NO!"): each reads, the horn is clear in its paws, and it faces him while
+  it watches. Upright, the blow at the foot of the climb has the lookout off screen (the amber edge and "HOOOO!" show at the right), as
+  before; sideways it is on screen.
+- The collar on the World 4 poses (screech, eating, pacing, after the fumble): the band and tag sit on the neck.
+- **The gate: TO THE LEAD (a re-paint call, not patched in code).** It reads as two separate stakes with a wide gap of open sky between
+  them (upright stills-art/4-62-normal-1-shut-upright.jpg), more a frame or a ladder than a shut gate. Drawn 50 wide, the gap is about
+  22 px, so a player could think Pokey fits through. A panel of 4-5 lashed stakes with no daylight between them would read as shut.
 
 ## Found and fixed (engine)
 - **The lessons were filtered out on Normal** (accepted by the lead): a gatekeeper's, a guard's and the horn lookout's lessons go through the
