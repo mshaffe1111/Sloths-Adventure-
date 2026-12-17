@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:40 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -33,7 +33,8 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 2. 4-3 + 4-4 together (0.10.14): FROZEN 4:26 PM (c609c46d2); the full set running. 4-3 needs one more round (a wind lane for World 4's
    zones rule, DIRECT-43; rollGuard's model, ENG-R6) and ONE re-freeze. Then the lead's own play and Matt's link: ~9 PM (moved from
    7:30-8 at ~4:41 PM; told Matt). NOT promised until the full set is green. 5:23 PM: one more engine meeting red (mistLook, ENG-MISTREST
-   by ~6:25) before the single re-freeze; 9 PM still holds if it lands by its stop.
+   by ~6:25) before the single re-freeze; 9 PM still holds if it lands by its stop. ACCEPTED 5:41 PM (f3205c007); REL-44 adds
+   it and re-freezes ONCE; then the full set, the lead's play, EnK5 republished, Matt's link.
 3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6: its three engine jobs accepted 3:45 PM
    (ENG-46A, ENG-46B, ENG-46C); DIRECT-46's final round on 0b394726b; ENG-46E on the time model.
 4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
@@ -86,6 +87,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   keeps returning the mist look while he stands on a settled spot (its weight only scaled to 0, engine.ts:7660-7664): the at-rest look
   never returns on that stand (27 px apart at 14 s vs mist off). The test's 'usual 469' was read mid-ease (true usual 440). Fix: an over
   mist look counts as no look; the test asserts equal to the mist-off frames, both shapes; plants endless hold/back.
+  ENG-MISTREST ACCEPTED 5:41 PM at f3205c007 (report 5afa377dc): a mist look whose hold + ease back are over is NO look, so the at-rest
+  look comes back on that stand; the ease back now runs in both shapes. CHECKED: the diff; my touched list = its 38 files (173/173); both
+  14 s stills of 4-3's first mist stand read. Red on base 0/2, green 9/9, plants red. Lock log still running (camera only). Lane idle after.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
@@ -424,3 +428,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ships, ENG-CHIME2 queued, named in the PR body.
 - 5:40 PM: DIRECT-48 bar on fcffab75c: lock 101/102, paintcheck PASS, touch48 72/72, page plays 4/4 clean; lines trace 3 of 4,
   ONE HELD (engine: the fern clue twice pushes the collar teach past the first lookout): ENG-QUEUE4 queued, the line not moved.
+- 5:41 PM: ENG-MISTREST ACCEPTED f3205c007 (touched SAME 38; stills LOOKED). REL-44 told to add it and freeze ONCE.
