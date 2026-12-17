@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -297,6 +297,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   4-2's first updraft LOOKED (upright the same; sideways him kept clear of the HUD where base was not); camera tests 351/351. Lands in
   REL-45. CARRIED (found, not its): at the top of 4-2's first updraft the view is at the level's top and his head goes under the HUD band
   (live since 0.10.13). Lane idle.
+  ENG-46F's last items (REPORTED 6:12, eb8ba246a): 4-2 ride + landing, head under the HUD 0 frames both shapes (base sideways 10);
+  upright landing steps <= 11 px (base 28.7 px once); sideways the view settles up 54 px over ~1 s after landing, <= 11 px a frame (base
+  ~460 px behind). RULED: a settle, not a jolt; stands. World 9 ride not done (its geysers sit at the level top; the view is pinned there).
 - ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY (engine, high): IDLE. ACCEPTED BY RULING 5ba0b91c7 3:45 PM (route.ts levelRun, firsttimer
   diveStep dir, the jump-in steer; carries 879bc6b6f). REPORTED: castBots 4-6 360/360, 0 rescued (kid N 135.7 / E 130.9 s, middle N
   217.4, expert N 189.2), 4-2 identical, dive toys 540/540, lock 102/102, tsc 0. Touched 178 files 1836/9: all 9 red alone on the base
