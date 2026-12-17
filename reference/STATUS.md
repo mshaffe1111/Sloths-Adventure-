@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:48 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -98,7 +98,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   mist look counts as no look; the test asserts equal to the mist-off frames, both shapes; plants endless hold/back.
   ENG-MISTREST ACCEPTED 5:41 PM at f3205c007 (report 5afa377dc): a mist look whose hold + ease back are over is NO look, so the at-rest
   look comes back on that stand; the ease back now runs in both shapes. CHECKED: the diff; my touched list = its 38 files (173/173); both
-  14 s stills of 4-3's first mist stand read. Red on base 0/2, green 9/9, plants red. Lock log still running (camera only). Lane idle after.
+  14 s stills of 4-3's first mist stand read. Red on base 0/2, green 9/9, plants red. Lock 102/102 (REPORTED 5:51, tip 5c3535583). DONE 5:51 PM; lane idle.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
