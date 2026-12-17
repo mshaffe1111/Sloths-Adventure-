@@ -471,7 +471,21 @@ test('a row or an arc of flowers is one species', () => {
   let mixed = 0;
   // (each world's first four stages: with three, 2-1's few petals (the keeper's number) left 148 neighbours, under the guard; with four,
   //  201, the share judged on more rows, never a lower guard: INT-11 11-15)
-  for (const l of horizontal.filter((x) => x.miniIndex <= 4)) {
+  // (each world's first four GENERATED stages, ENG-44D 12-17: 4-4 going direct took its rows and left 142. Two joins, measured on the
+  //  direct 4-4: "miniIndex <= 4" took fewer than four where a world's first slots are ascents or boss rooms (Worlds 1 and 9 one short; 4, 7 and 10 two):
+  //  four horizontal stages per world, 180; and a direct level (direct/registry.ts) lays its petals one by one, 150+ px apart, never in
+  //  rows, so it holds no row to judge: its place goes to the world's next generated stage, 187. Every stage added lays rows as the game
+  //  lays them (the designed layout); the same question asked of more rows, never a lower guard, as INT-11)
+  const taken = new Map<number, number>();
+  const sample = horizontal
+    .filter((x) => !DIRECT_LEVELS[x.id])
+    .sort((a, b) => a.worldIndex - b.worldIndex || a.miniIndex - b.miniIndex)
+    .filter((x) => {
+      const n = taken.get(x.worldIndex) ?? 0;
+      taken.set(x.worldIndex, n + 1);
+      return n < 4;
+    });
+  for (const l of sample) {
     const s = stage(l, null);
     const fl = s.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf').sort((a, b) => a.x - b.x);
     for (let i = 1; i < fl.length; i++) {
