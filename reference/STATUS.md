@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:53 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -120,6 +120,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   4-3/4-4 (not live; replaced by the direct levels in 0.10.14): report after vs before, not a STOP. Live = worlds 1-3, 4-1, 4-2.
   1:47 PM: lock on 1185e555a 102/102, line for line the same as 7b39b672b's (F2 moved no stage or verdict); build, chunkcheck, artcheck,
   tsc, generality EXIT 0 (REPORTED; tip 0f6ea3c57). Both touched runs still going.
+  1:53 PM: OWN DEFECT found by its 127-file run: diveRow.test 'the wake is shown first...' fails on 1185e555a: lay.ts ALREADY lays her
+  wakes into stage.updrafts, so F2's levelCheck change was redundant and broke that test's negative check (its F2 claim 'no wakes in the reach
+  graph' was wrong). Fix allowed inside the checks window: levelCheck reverted whole; playedRoute rides only drafts that are her wakes. Then
+  red/green, P18, diveRow, a new head, lock, touched restarted (ends ~3:05-3:20). castBots after: 4-3 (old, not live) 0 -> 0/360, 4-4 (old)
+  23 -> 109/360, equal or better every row.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -272,3 +277,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:42 PM: ENG-44D ACCEPTED BY RULING c77e1fa4c (log read); named to DIRECT-44 (merge, directLevel44, the suite). Lane idle. Working lanes: DIRECT-43, DIRECT-44, DIRECT-45, DIRECT-46, ENG-46A (checks only), ENG-HANG, REL-44.
 - 1:43 PM: 4-5 DONE as a level (244bafe7b; traces read by the lead). DIRECT-45 idle until REL-45.
 - 1:46 PM: DIRECT-46 STOP: castBots kid/adult 0/40 at 4-6's second crosswind (a bot fault: it cannot go into her wake from flat ground). Reshaping the level for the bot REFUSED. ENG-46B STARTED (brief 453befd2f). DIRECT-46 checks the basins for a player's way out.
+- 1:53 PM: LANE LOOK. REL-44 trial union pushed (trial-0.10.14 5d1bb66b1: 4-3, 4-4, ENG-CARD by squash; tsc x3 EXIT 0), report awaited. ENG-46A fixing its own F2 defect (levelCheck reverted). The lead's t-eng-46r run: only darkBots left. DIRECT-43 mist stills in progress; DIRECT-44 merged the chime card, petals adjusted after its page plays.
