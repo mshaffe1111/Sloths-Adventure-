@@ -1,6 +1,6 @@
 # DIRECT-45: 4-5 "Together", the whole level as data
 
-**WHERE IT STANDS (12:13 PM ET):** 4-5 is laid, plays to the shrine on every tier both settings (358/360 castBots, 3/3 real-page plays),
+**WHERE IT STANDS (12:08 PM ET):** 4-5 is laid, plays to the shrine on every tier both settings (358/360 castBots, 3/3 real-page plays),
 every teach line shows, lock: ONLY 4-5 moved, drawcheck and paintcheck PASS. NOT DONE until the lead rules on the open items below; the
 netBot fix every bot count leans on is LOCAL and UNCOMMITTED (tools/inspect/netBot.ts, ruling 1). **NEXT STEP:** the lead's rulings 1-7;
 then merge ENG-45A's net-knot tip head, re-run directLevel45 + w4Runtime + castBots once, and the stills of the first knot.
@@ -40,10 +40,10 @@ answers A-D). Brief read from 10:51 AM ET.
 4. **w4Runtime lookout test:** no stage lays a lookout capuchin now.
 5. **w4Runtime #83 / the net-knot tip:** the kit's knot tip says "vine" on a net ("Tied too high for you!" on the stills); ENG-45A's fix
    awaited (the lead's C), merged before the final checks.
-7. **Old 4-5 words still shown (not mine):** the wayside row 'way.4-5' ("The mist got in the notes...") shows on the page at x 669 and
-   again (trace SAID lines); stageClue.ts '4-5' ("A Shadow Overhead...") is on the end card (Meeca's trail).
 6. **Engine corner (net.ts / engine.ts updateNet):** grabbed exactly at a net's top corner beside its ledge, the vault waits for
    netTravel > 4 that a press into the corner never gives (castBots: middle N 30, child N 28, after a leap back off the top's lip).
+7. **Old 4-5 words still shown (not mine):** the wayside row 'way.4-5' ("The mist got in the notes...") shows on the page at x 669 and
+   again (trace SAID lines); stageClue.ts '4-5' ("A Shadow Overhead...") is on the end card (Meeca's trail).
 
 ## Proof (counts copied from the logs; all in logs/ unless named)
 | Bar item | Counts line | Log |
@@ -103,5 +103,5 @@ bundles unrolling. ROUGH, plainly:
 - I stamped two early messages with guessed times; every time now from `date`.
 
 ## Hours and cost
-Session created 10:48 AM ET; brief read 10:51; plan 10:57 (GO 10:57); data head c694be25d at ~11:41; this page 12:13 PM ET: about 1 h 16 m
+Session created 10:48 AM ET; brief read 10:51; plan 10:57 (GO 10:57); data head c694be25d at ~11:41; this page 12:08 PM ET: about 1 h 11 m
 from GO (budget 2 h). get_session at 11:44 AM ET: cost_usd 2.20.
