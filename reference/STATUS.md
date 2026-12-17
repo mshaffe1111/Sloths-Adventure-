@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 5:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -32,7 +32,8 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
 1. 4-2's APK link: now (above).
 2. 4-3 + 4-4 together (0.10.14): FROZEN 4:26 PM (c609c46d2); the full set running. 4-3 needs one more round (a wind lane for World 4's
    zones rule, DIRECT-43; rollGuard's model, ENG-R6) and ONE re-freeze. Then the lead's own play and Matt's link: ~9 PM (moved from
-   7:30-8 at ~4:41 PM; told Matt). NOT promised until the full set is green.
+   7:30-8 at ~4:41 PM; told Matt). NOT promised until the full set is green. 5:23 PM: one more engine meeting red (mistLook, ENG-MISTREST
+   by ~6:25) before the single re-freeze; 9 PM still holds if it lands by its stop.
 3. 4-5: DONE AS A LEVEL 1:43 PM (244bafe7b); ships with 4-6 in 0.10.15 (REL-45). 4-6: its three engine jobs accepted 3:45 PM
    (ENG-46A, ENG-46B, ENG-46C); DIRECT-46's final round on 0b394726b; ENG-46E on the time model.
 4. ART DONE (art 789b): sandbox 6b2404ceecc075d8acb99e2e ran 10:51 AM, TERMINATED by the lead (CANCELED, CHECKED 11:35 AM); ~$4.17
@@ -79,6 +80,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   REPORTED: rollGuard 36/0; 4-3 131.1 s every roll (132.5 with the wind lanes); only 4-3, 4-6 (+6-15 s), 4-9 (+0.4-4.8) move; the
   route hypothesis tested: no over-read (the 38% was its own double count, withdrawn). -> M-R6 to REL-44. ENG-48D HELD (4-8's layout
   still moving; base question: R5/R6 live on the release line, not 4-8's). Lane IDLE.
+  ENG-MISTREST STARTED 5:23 PM (brief eng-mistrest.txt 13d066d6a): base release-0.10.14 6ce526f55, branch t-eng-mistrest; budget 40 min,
+  hard stop 1 h; the test asserts 'no trace': at 14 s the view equals the same stand's with the mist look off (plants: endless hold red).
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
@@ -183,6 +186,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   REPORTED 5:09 on 6ce526f55: the named reds GREEN (stageQuality + w4RealReach 34/34: R5's 4-3 123 s gone, the 4-2 lane check ok, R3
   4-1..4-8 ok); castBots 4-3 s1-40 360/360, 0 under 2:00, 16 bot rescues identical per tier to DIRECT-43's; drawcheck 4-3 PASS; lock
   101/102 (4-3 intended only). Logs 52049ede9. Then clipcheck, 8 page plays, the test page.
+  REPORTED 5:24: candidate CI 50161519137 on c609c46d2: shards 1,3,4,6 green; reds = rollGuard 4-3 (R6), zones + storyNoTwice (fixed in
+  M1b) and a NEW one: mistLook.test.ts:470 upright ('still standing at 14 s, the view is 440 wide, not back to its usual 469'), red on
+  M1/M1b/M2, green on 26e76a9aa; its probe: REST_LAND (main's at-rest look, ENG-CAM39 job 17, live since 0.10.13) set to never -> green.
+  An engine meeting red: RULED 5:23 PM: the at-rest look stays everywhere; the mist look leaves no trace once over -> ENG-MISTREST
+  (ENG-45B's session, base 6ce526f55, hard stop ~6:25). REL-44 freezes ONCE after M-R6 + ENG-MISTREST. clipcheck on M1b PASS (83 known).
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -383,3 +391,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 5:08 PM: 4-8's horn stretch is walked through (hide-OFF kid 96 s) -> ENG-48F (engine): caught in the open sends him back behind the last
   veil; queued on ENG-48E's session. ENG-QUEUE3 checkpoint 5:04: both fixes red/green (queueThree.test 4/4), plays running.
 - 5:09 PM: ENG-R6 ACCEPTED by ruling (7fd5ea20a) -> REL-44 adds M-R6 and freezes once; ENG-45B idle (ENG-48D held). ENG-48E retires the old proto 4-8.
+- 5:23 PM: candidate CI found a camera meeting red (mistLook vs main's at-rest look) -> ENG-MISTREST on ENG-45B's session; REL-44 holds the freeze.
