@@ -53,7 +53,7 @@ commit's message, FREEZE.md. Report pictures and files over 1 MiB of each squash
   at-rest look off (CHECKED). Fixed on the engine line (ENG-MISTREST, M-MISTREST): the at-rest look stays; the mist look leaves no trace.
 - **A lane's chime that hangs past the lane's near edge rings only as he enters it; the engine fix is queued** (the kit rings by its
   pole, w4Play.ts:515-517). 4-3 lane 2 (chime past its far end): heard before the lane in 0 of 6 plays; 4-4's chimes hang inside lanes
-  1, 2 and 4. Ships as laid.
+  1, 2 and 4; 4-2's last two lanes too (REPORTED by ENG-CHIME2; live since 0.10.13). Ships as laid.
 - **4-3's 16 bot rescues** at the mist stands: ship (a tools item). **4-4's 37 water lives** (castBots): named.
 - **F1, F2** (two lines meeting): fallsToy's leaf hold; directLevel42's note pin. Each fixed at its root, the lead's word.
 - **NOT TOUCHED, player words (the lead's call):** 4-3's Stage Cleared clue is still the old 4-3's: "Meeca's trail: Behind the Falls.

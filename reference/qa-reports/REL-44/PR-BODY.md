@@ -72,8 +72,10 @@ main `8939dee94` (PR #90, 0.10.13) ->
   the far end (x 20160): heard before the lane in 0 of 4 page plays. 4-4's chimes hang 100 px inside lanes 1 and 4 (x 4840 in 4740-5680,
   x 19440 in 19340-19680) and inside lane 2 (x 9650 in 9240-9750); lane 3's stands before it (x 12770, lane from 13150). In the 4-4 plays
   every lane's chime was heard and in view before the lane sideways (2 of 2); upright, lane 2 in 0 of 2 and lane 1 in 1 of 2 (the narrow
-  view and the gust's beat). 4-3 lane 1 (chime x 2440, before the lane): 3 of 4 (upright its pole is in view as he walks past it). The
-  fix (a chime rings by its lane's near edge) is the kit's, for the next release; nothing in 4-3 or 4-4 changes.
+  view and the gust's beat). 4-3 lane 1 (chime x 2440, before the lane): 3 of 4 (upright its pole is in view as he walks past it).
+  Also 4-2's last two lanes (REPORTED by ENG-CHIME2's test over every built stage's chimes, on 6ce526f55: chimes 3 and 4 hang past their
+  lanes' far ends, both settings; live since 0.10.13). The fix (a chime rings by its lane's near edge) is the kit's, for the next
+  release; nothing in 4-2, 4-3 or 4-4 changes.
 - **4-3's bot rescues (a tools item):** castBots 4-3 seeds 1-40 both settings: every run reaches the shrine, none under 2:00, 0 strands,
   0 hits; **16 rescues** on the final 4-3 (child Normal 3, child Easy 8, middle 1 + 2, expert 2), at the mist stands (x 8640, 16640:
   "set down here 8 times") and one at x 12963: the same per tier as DIRECT-43's own run on its head. The lead's 4-3 bar (none under
