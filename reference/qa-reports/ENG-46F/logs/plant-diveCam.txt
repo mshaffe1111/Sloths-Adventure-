@@ -1,0 +1,98 @@
+plant: the focus call taken out (divePiece.ts step: host.focus(want) commented)
+TAP version 13
+# Subtest: normal upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+not ok 1 - normal upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+  ---
+  duration_ms: 68.722711
+  type: 'test'
+  location: '/home/user/wt-46f/src/game/diveCam.test.ts:84:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the line in the clear view on every tell frame (0/48; first miss t 6.03: line at 1450,640, feet 1194, clear view 906..1605)
+    
+    0 !== 48
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 48
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-46f/src/game/diveCam.test.ts:88:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# {"tellFrames":48,"seen":0,"heroOut":0,"maxStep":8.338596491227918,"worst":"t 6.03: line at 1450,640, feet 1194, clear view 906..1605","fit":48,"fitSeen":0}
+# Subtest: normal sideways: where him and her told line fit in the clear view, the line is in it
+ok 2 - normal sideways: where him and her told line fit in the clear view, the line is in it
+  ---
+  duration_ms: 22.237289
+  type: 'test'
+  ...
+# {"tellFrames":48,"seen":0,"heroOut":190,"maxStep":11,"worst":"t 6.03: line at 1450,640, feet 1194, clear view 1158..1489","fit":0,"fitSeen":0}
+# Subtest: easy upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+not ok 3 - easy upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+  ---
+  duration_ms: 38.783392
+  type: 'test'
+  location: '/home/user/wt-46f/src/game/diveCam.test.ts:84:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    the line in the clear view on every tell frame (0/59; first miss t 6.47: line at 1450,640, feet 1281, clear view 906..1605)
+    
+    0 !== 59
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 59
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-46f/src/game/diveCam.test.ts:88:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# {"tellFrames":59,"seen":0,"heroOut":0,"maxStep":8,"worst":"t 6.47: line at 1450,640, feet 1281, clear view 906..1605","fit":57,"fitSeen":0}
+# Subtest: easy sideways: where him and her told line fit in the clear view, the line is in it
+not ok 4 - easy sideways: where him and her told line fit in the clear view, the line is in it
+  ---
+  duration_ms: 51.788915
+  type: 'test'
+  location: '/home/user/wt-46f/src/game/diveCam.test.ts:94:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    in view on every frame it fits (0/12)
+    
+    0 !== 12
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 12
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/wt-46f/src/game/diveCam.test.ts:98:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# {"tellFrames":59,"seen":0,"heroOut":184,"maxStep":11,"worst":"t 6.47: line at 1450,640, feet 1281, clear view 1158..1489","fit":12,"fitSeen":0}
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1454.691828
+EXIT 1
