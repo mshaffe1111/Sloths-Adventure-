@@ -37,6 +37,11 @@ const SHOTS = [
   { name: '13-cross2-lean', x: 13400, y: 3450, leaf: true, row: 9, phase: 'wake', u: 0.35 },
   { name: '14-line-third-lip', x: 15490, row: 10, phase: 'dive', u: 0.8 },
   { name: '15-drop-teach', x: 16320, row: 11, phase: 'quiet', u: 0 },
+  // (the twist's second line as a rider sees it: told while he rises from the basin (her first wake from 5.6 s, the line told 6.0-7.6 s,
+  //  her dive 7.6-8.6 s, Normal), pinned where the rise has him then: about 100 px up early in the tell, 380 late in it, 480 as she dives)
+  { name: '16a-twist-told-early', x: 16830, y: 3240, leaf: true, row: 12, phase: 'tell', u: 0.25 },
+  { name: '16b-twist-told-late', x: 16830, y: 2960, leaf: true, row: 12, phase: 'tell', u: 0.85 },
+  { name: '16c-twist-second-dive', x: 16830, y: 2860, leaf: true, row: 12, phase: 'dive', u: 0.3 },
   { name: '16-twist-second-told', x: 16830, y: 2900, leaf: true, row: 12, phase: 'tell', u: 0.8 },
   { name: '17-twist-dropped', x: 16830, row: 12, phase: 'dive', u: 0.6 },
   { name: '18-great-spray', x: 18000, row: 13, phase: 'dive', u: 0.8 },
