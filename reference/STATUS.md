@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 12:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -54,13 +54,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
   64 -> 7.6 ms upright ledge; render within 1.25x of 4-2 everywhere; render+flush stand upright 1.47x (CARRIED: wider 1.65 view; checked on the
   release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
-- ENG-45A session_01FhBbYKiqPv149mGfLm3NLF (engine, high): 4-5's pieces ACCEPTED 0b5a3d8a2. Fault jobs for DIRECT-45 on ONE head line,
-  one accept at the end --base 0b5a3d8a2, hard stop 2:15 PM; JOB (6) sent 12:35 PM: climbTime reads nets unlike modelStage (145.3 vs 121.3 s), w4Runtime's walker never rides a net to a knot's tip: (1) net-knot tip 'w4:knotNet' DONE 71bbf0f18 (REPORTED: netKnotTeach 4/4,
-  plant red; touched 18 files 154/0; lock 102/102; still 683e23f95 on Easy) + ruling (A): it goes out as a stage teach so Normal shows it
-  (net knots only; 4-4/4-8 unchanged); (5) NEW: netBot.ts:52-64 takes every knot ahead as a task (4-5: 0/40 every tier), a task only
-  within reach + toy + plant, FIRST; (B) the guide draws a second Dot at a knot on Easy (it ignores dotOut): fixed in its line, and it
-  says first whether 4-4 shows it (then it goes into 4-4's release); (4) the lookout toy row; (3) zones #113; (2)+(C) stageTime prices every
-  knot's true wait (4-4/4-8/4-9 only go up, by exactly that, table in the REPORT).
+- ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
+  176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
+- ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high; started 12:38 PM): job (6) from e989a850b, brief 52e7b401f: (a) climbTime's
+  modelPlayed lacks the knot wait (climbTime.ts:33-35; 24.0 s on 4-5), one helper shared with stageTime; (b) w4Runtime's walker rides the
+  net to a knot's tip. Red on a scratch merge of DIRECT-45's head, green, plants; touched --base e989a850b, lock. Budget 1 h, hard stop 1 h 45.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
@@ -134,3 +132,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 12:31 PM: DIRECT-46 STOP on the first-ride words (a dive row's line is by x and a warn) -> the words changed to "When she dives, jump into her wind and hold on!", a stage teach by x; no engine job.
 - 12:32 PM: ENG-48A's art stills LOOKED (26, both shapes): painted monkeys read; waits on its checks. ENG-CHIME pushed 596171612 (the kit tip waits only for a row laid at or before its chime).
 - 12:35 PM: DIRECT-45 round REPORTED (358/360, lock 101/102 only 4-5, trace BAR PASS). Sent: caught lines missing on Easy -> re-run tapped on a merge with ENG-QUEUE, STOP if still lost; two tool reds -> ENG-45A job (6).
+- 12:38 PM: ENG-45A ACCEPTED e989a850b (the lead's accept.ts PASS, CHECKED) and archived; job (6) to a fresh lane ENG-45B (brief 52e7b401f).
