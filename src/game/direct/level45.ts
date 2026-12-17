@@ -12,7 +12,7 @@
  *                    Follow me up!" (a teach)
  *   6 HOLD IT OPEN   a slit torn in a net, too tight for her: he hangs still at its near edge and holds it wide; she slips through to a far
  *                    knot and the net past it unrolls. "Too tight for me! Hang still by the tear and hold it." (a teach)
- *   7 TIMED TRIPS    down a net to the trips' floor. A rock falls across her way to the first knot (send her between the rocks: "Rocks! Wait
+ *   7 TIMED TRIPS    down two steps to the trips' floor. A rock falls across her way to the first knot (send her between the rocks: "Rocks! Wait
  *                    till they stop, then hang still. I'll go.", a teach), then a gust lane over the second (after the chimes go quiet;
  *                    the kit says its own chime line). A rock or a gust turns her back; she is never struck
  *   8 THE REST       a ledge, a flag, a heart, the panel 'together.rest' (Dot close on its card)
@@ -49,7 +49,9 @@ export const LINES_45 = Object.fromEntries(Object.entries(LINE_IDS_45).map(([k, 
 export const PANEL_45 = 'together.rest' as const;
 
 /** heights (y of a top; y grows down), the level climbing from the ground to the top. A ledge a knot opens stands at least 180 over the top
- *  of the net he waits on (a leap off a net and the double jump rise about 200 with the hoist): the knot is the only way on */
+ *  of the net he waits on (a leap off a net and the double jump rise about 200 with the hoist): the knot is the only way on. A ledge he
+ *  vaults onto off a net's top stands NET.hands (70) under that top, as the toys' (his feet at the top are there: at 60 the bots climbed
+ *  for it and never got there, castBots r2) */
 export const Y = {
   ground: 4200, rock: 3720, l2: 3180, l3: 3120, l4: 2580, l5: 2320, trips: 3100, l6: 2580, l7: 2320, l8: 1820, l9: 280, height: 4400,
 } as const;
@@ -66,39 +68,39 @@ export const X = {
   /** 1: the nets' teach, before the first net */
   netSay: 760,
   /** 2: the first net, up the rock (480 over the ground: past any jump) */
-  n1: { x0: 1300, x1: 1660, top: 3660, bottom: Y.ground }, rock: [1660, 2400] as const,
+  n1: { x0: 1300, x1: 1660, top: 3650, bottom: Y.ground }, rock: [1660, 2400] as const,
   /** 3: the net he hangs on (his spot at its top right), the bundle beside it, the ledge it leads to */
   n2: { x0: 2400, x1: 2720, top: 3360, bottom: Y.ground }, k1Spot: { x0: 2640, x1: 2720, feet: 3430 },
-  n3: { x0: 2720, x1: 3040, top: 3120, bottom: 3740 }, l2: [3040, 3800] as const,
-  /** 4: the cascade, its two nets (a torn hole in each, on the way across), the far ledge */
+  n3: { x0: 2720, x1: 3040, top: 3110, bottom: 3740 }, l2: [3040, 3800] as const,
+  /** 4: the cascade, its two nets (a torn hole in each, under the way across: climbed round, never through, as the toy's), the far ledge */
   fall1: [3900, 5700] as const,
-  n4: { x0: 3800, x1: 4760, top: 3100, bottom: Y.ground }, h4: { x0: 4184, x1: 4376, y0: 3100, y1: 3292 },
-  n5: { x0: 4760, x1: 5720, top: 3060, bottom: Y.ground }, h5: { x0: 5208, x1: 5368, y0: 3156, y1: 3316 },
+  n4: { x0: 3800, x1: 4760, top: 3100, bottom: Y.ground }, h4: { x0: 4184, x1: 4376, y0: 3292, y1: 3484 },
+  n5: { x0: 4760, x1: 5720, top: 3050, bottom: Y.ground }, h5: { x0: 5208, x1: 5368, y0: 3274, y1: 3434 },
   l3: [5720, 6400] as const, scoutSay: 5900,
   /** 5: the scouted net (three holes in the way up), its holds (his hands' points) in order, the ledge at its top */
-  n6: { x0: 6400, x1: 7200, top: 2520, bottom: Y.ground },
-  h6: [{ x0: 6400, x1: 6592, y0: 2712, y1: 2904 }, { x0: 6720, x1: 6880, y0: 2872, y1: 3032 }, { x0: 6912, x1: 7104, y0: 2520, y1: 2712 }],
-  scout: [{ x: 6640, y: 3040 }, { x: 6640, y: 2780 }, { x: 6900, y: 2780 }, { x: 7150, y: 2640 }, { x: 7160, y: 2550 }],
+  n6: { x0: 6400, x1: 7200, top: 2510, bottom: Y.ground },
+  h6: [{ x0: 6400, x1: 6592, y0: 2702, y1: 2894 }, { x0: 6720, x1: 6880, y0: 2862, y1: 3022 }, { x0: 6912, x1: 7104, y0: 2510, y1: 2702 }],
+  scout: [{ x: 6640, y: 3030 }, { x: 6640, y: 2770 }, { x: 6900, y: 2770 }, { x: 7150, y: 2630 }, { x: 7160, y: 2540 }],
   l4: [7200, 7900] as const, slitSay: 7400,
   /** 6: the slit's net, the slit (its patch box's left at x0 + 32 x 16, at the net's right side, top at top + 32: its far knot in one
    *  upright screen with him at its near edge), the far knot's bundle, the ledge */
   n7: { x0: 7900, x1: 8540, top: 2500, bottom: Y.ground }, slit: { x: 8476, y: 2612, side: -1 as const },
-  n8: { x0: 8540, x1: 8780, top: 2260, bottom: 2900 }, l5: [8780, 9500] as const,
-  /** 7: down a net to the trips' floor; trip A (rocks): its net, spot, bundle, rock, the ledge past it */
-  n9: { x0: 9500, x1: 9800, top: 2240, bottom: Y.trips }, rocksSay: 9900,
+  n8: { x0: 8540, x1: 8780, top: 2250, bottom: 2900 }, l5: [8780, 9500] as const,
+  /** 7: down two steps to the trips' floor (a walk off each); trip A (rocks): its net, spot, bundle, rock, the ledge past it */
+  step: [9500, 9800, 2700] as const, rocksSay: 9960,
   n10: { x0: 10300, x1: 10600, top: 2760, bottom: Y.trips }, k3Spot: { x0: 10520, x1: 10600, feet: 2830 },
-  n11: { x0: 10600, x1: 10920, top: 2520, bottom: Y.trips }, stone: { x: 10690, top: 2000, every: 7.6, warn: 1.2, offset: 3.1 },
+  n11: { x0: 10600, x1: 10920, top: 2510, bottom: Y.trips }, stone: { x: 10690, top: 2000, every: 7.6, warn: 1.2, offset: 3.1 },
   l6: [10920, 11500] as const,
   /** trip B (the chimes): its net, spot, bundle, the gust lane (its floor L6, its chime on L6's end), the rest ledge past it */
   n12: { x0: 11500, x1: 11800, top: 2500, bottom: Y.trips }, k4Spot: { x0: 11720, x1: 11800, feet: 2570 },
-  n13: { x0: 11800, x1: 12120, top: 2260, bottom: 2900 }, lane: { x0: 11700, x1: 12120, chime: 11440 },
+  n13: { x0: 11800, x1: 12120, top: 2250, bottom: 2900 }, lane: { x0: 11700, x1: 12120, chime: 11440 },
   /** 8: the rest (on L7): its flag, heart, panel */
   l7: [12120, 13000] as const, restFlag: 12200, restHeart: 12320, panel: 12560,
   /** 9: the tangle: the old netting he climbs to her (a torn hole on his way up, Normal), his spot on the ledge under her knot, which is
    *  in the old netting's top; the net she frees (its bundle above) and the ledge it leads to */
   n14: { x0: 12600, x1: 13000, top: 2020, bottom: Y.l7 }, h14: { x0: 12856, x1: 12984, y0: 2084, y1: 2212 },
   k5: { x: 12960, y: 2060 }, k5Spot: { x0: 12900, x1: 12980, feet: Y.l7 },
-  n15: { x0: 13000, x1: 13320, top: 1760, bottom: 2400 }, l8: [13320, 16020] as const,
+  n15: { x0: 13000, x1: 13320, top: 1750, bottom: 2400 }, l8: [13320, 16020] as const,
   /** 10: the last net: three knots, sends and climbs taking turns: M0 from the ledge; her knot frees B1 up to M1; from M1 the next frees
    *  B2 up to M2; from M2 the last frees B3 up to the top. Each net he waits on stands out of a leap's reach of the next */
   m0: { x0: 14100, x1: 14420, top: 1420, bottom: Y.l8 }, k6Spot: { x0: 14340, x1: 14420, feet: 1490 },
@@ -106,10 +108,10 @@ export const X = {
   m1: { x0: 14740, x1: 15060, top: 940, bottom: 1160 }, k7Spot: { x0: 14980, x1: 15060, feet: 1010 },
   b2: { x0: 15060, x1: 15380, top: 580, bottom: 1120 },
   m2: { x0: 15380, x1: 15700, top: 460, bottom: 680 }, k8Spot: { x0: 15620, x1: 15700, feet: 530 },
-  b3: { x0: 15700, x1: 16020, top: 220, bottom: 720 },
+  b3: { x0: 15700, x1: 16020, top: 210, bottom: 720 },
   l9: [16020, 16800] as const,
-  /** the flags (levels.test: none over 2,300 apart): the rock, L2, L3, L4, the trips' floor, L6, the rest, before the last net, the top */
-  flags: [1800, 3700, 5800, 7300, 9560, 11100, 12200, 14000, 16100],
+  /** the flags (levels.test: none over 2,300 apart): the rock, L2, L3, L4, the step down, L6, the rest, before the last net, the top */
+  flags: [1800, 3700, 5800, 7300, 9600, 11100, 12200, 14000, 16100],
 } as const;
 
 function layout(setting: Setting): DirectLayout {
@@ -160,16 +162,16 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '7 timed trips', x0: X.l5[1], x1: X.l7[0],
-      floors: [ground(X.l5[1], X.l6[0], Y.trips), ground(X.l6[0], X.l6[1], Y.l6), ground(X.l6[1], X.l7[0], Y.trips)],
-      nets: [net(X.n9), net(X.n10), net(X.n11, { off: true }), net(X.n12), net(X.n13, { off: true })],
+      floors: [ground(X.step[0], X.step[1], X.step[2]), ground(X.step[1], X.l6[0], Y.trips), ground(X.l6[0], X.l6[1], Y.l6), ground(X.l6[1], X.l7[0], Y.trips)],
+      nets: [net(X.n10), net(X.n11, { off: true }), net(X.n12), net(X.n13, { off: true })],
       knots: [
-        { ...knotOf(X.n11), spot: { ...X.k3Spot }, frees: 2, mesh: true, timed: true },
-        { ...knotOf(X.n13), spot: { ...X.k4Spot }, frees: 4, mesh: true, timed: true },
+        { ...knotOf(X.n11), spot: { ...X.k3Spot }, frees: 1, mesh: true, timed: true },
+        { ...knotOf(X.n13), spot: { ...X.k4Spot }, frees: 3, mesh: true, timed: true },
       ],
       rocks: [{ x: X.stone.x, floor: Y.trips, top: X.stone.top, every: X.stone.every, warn: X.stone.warn, offset: X.stone.offset }],
       gusts: [{ x0: X.lane.x0, x1: X.lane.x1, floor: Y.l6, dir: 1, chimes: [X.lane.chime], ...GUST_45[setting] }],
       says: [{ x: X.rocksSay, text: LINES_45.rocks, teach: true }],
-      flags: [...flagsIn(X.l5[1], X.l6[0], Y.trips), ...flagsIn(X.l6[0], X.l6[1], Y.l6)],
+      flags: [...flagsIn(X.step[0], X.step[1], X.step[2]), ...flagsIn(X.l6[0], X.l6[1], Y.l6)],
       hearts: [{ x: X.l6[0] + 260, floor: Y.l6 }],
     },
     {
