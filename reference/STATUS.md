@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:11 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -188,3 +188,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 1:07 PM: DIRECT-44 suite: 14 reds ruled (A main has them, B+D -> new lane ENG-44D, C GO data). The 0.10.14 union measured: 24 conflicting files per level line vs main.
 - 1:08 PM: ENG-CHIME's chime card ACCEPTED BY RULING 596171612 (logs read); named to DIRECT-44; ENG-CHIME idle.
 - 1:11 PM: REL-44 STARTED (xhigh, brief 6c737abe0): the 0.10.14 trial union now, so tonight's candidate is not waiting on the merge. Lanes: 7 working for about an hour (ENG-45B and ENG-44D end soon), over the ~5 pace on purpose for the release's long pole.
+- 1:19 PM: ENG-46A pushed t-eng-46r (retirement ae671ac5d on the merge 2677ceb61 = t-direct-46 5186f5340 + its final head 7b39b672b); its targeted tests green (REPORTED). The LEAD's touched run on it (--base 2677ceb61) RUNNING in his container (scratchpad/logs46r). New: w4RealReach '4-6 in the real engine' fails (realReach doesn't ride wakes; not the retirement's) -> ENG-46A (F) before (E); word by 2:15 if at risk. ENG-44D: (B) cause = realReach's shrine latch after the search (fix in placeAt), (D) sample = first four GENERATED stages (187 pairs). Carried: nestEmpty art unused, PREDATORS.md eaglet row, the old 4-6 builder retired whole.
