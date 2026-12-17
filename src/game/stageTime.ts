@@ -27,7 +27,7 @@ import { JUMP_RISE, PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
 import { GLIDE } from './glide.ts';
-import { diveSeconds } from './diveTime.ts';
+import { diveSeconds, diveWaitSeconds } from './diveTime.ts';
 import { stretchLen } from './gait.ts';
 
 export interface ModelParams {
@@ -401,7 +401,9 @@ export function playedRoute(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
 
 /**
  * His time at her dives (dive.ts: World 4's rides), in the setting the stage was built for (its rows carry Easy's longer clock): every
- * ride's rise and a great dive's forced wait, diveTime.ts diveSeconds. The one place every time model takes it from (modelStage's played
+ * ride's rise and a great dive's forced wait, diveTime.ts diveSeconds, and his mean wait at a ride on her cycle for a usable blow,
+ * diveWaitSeconds (ENG-46E: a separate wait, never the rise again). The one place every time model takes it from (modelStage's played
  * and run branches, climbTime.ts modelPlayed), as playedKnotSeconds is for Dot's knots (ENG-45B). ENG-46A fault job C, 12-17
  */
-export const playedDiveSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number => diveSeconds(stage.dives ?? [], walkSpeed(P));
+export const playedDiveSeconds = (stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number =>
+  diveSeconds(stage.dives ?? [], walkSpeed(P)) + diveWaitSeconds(stage.dives ?? []);

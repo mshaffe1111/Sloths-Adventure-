@@ -43,6 +43,9 @@ test('the time model reads her dives from the pieces alone: each ride\'s rise on
   // (100 px from his mark to its lip at 200 px/s: 0.5 s of the 3.2 walked)
   assert.ok(Math.abs(diveSeconds([great], 200) - (rise(600) + 2.7)) < 1e-9);
   const { playedDiveSeconds, MODEL_TYPICAL, walkSpeed } = await import('./stageTime.ts');
+  const { diveWaitSeconds } = await import('./diveTime.ts');
   const st = { dives: [row(1000), great] } as never;
-  assert.ok(Math.abs(playedDiveSeconds(st) - diveSeconds([row(1000), great], walkSpeed(MODEL_TYPICAL))) < 1e-9);
+  // (and his mean wait for the ride on her cycle to come round, diveWaitSeconds (ENG-46E); none for the great dive)
+  assert.ok(diveWaitSeconds([row(1000), great]) > 1, 'the ride on her cycle is waited for');
+  assert.ok(Math.abs(playedDiveSeconds(st) - diveSeconds([row(1000), great], walkSpeed(MODEL_TYPICAL)) - diveWaitSeconds([row(1000), great])) < 1e-9);
 });
