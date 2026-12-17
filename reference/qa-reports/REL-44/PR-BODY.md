@@ -85,8 +85,6 @@ main `8939dee94` (PR #90, 0.10.13) ->
 - **4-3's mist, speed (headless):** render + flush median standing upright at the first mist stand on freeze 2: 32.25 ms against 4-2's
   27.18 ms in the same run = **1.19x** (freeze 1: 1.33x; ENG-MIST's head: 1.47x); sideways 1.29x; the second stand 1.27x / 1.26x.
   Headless numbers cannot prove 30 fps on a phone (PERFORMANCE-RULES §5): a phone check of 4-3's mist rooms is owed.
-- **4-3's Stage Cleared clue is still the old 4-3's** ("Meeca's trail: Behind the Falls. Behind the water the rock is dry and quiet..."
-  `src/components/stageClue.ts:52`, from 10-29): the hand-made 4-3 has no falls to go behind. Player words: the lead's call.
 
 ## Google Play: PLAY-STORE-RULES §6
 What 0.10.14 changes in the app (`git diff 8939dee94 c609c46d2 -- src`: 128 files, 8,120 lines added): two stages and their pieces,

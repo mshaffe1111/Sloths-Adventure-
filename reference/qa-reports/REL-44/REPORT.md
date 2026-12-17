@@ -56,7 +56,7 @@ commit's message, FREEZE.md. Report pictures and files over 1 MiB of each squash
   1, 2 and 4; 4-2's last two lanes too (REPORTED by ENG-CHIME2; live since 0.10.13). Ships as laid.
 - **4-3's 16 bot rescues** at the mist stands: ship (a tools item). **4-4's 37 water lives** (castBots): named.
 - **F1, F2** (two lines meeting): fallsToy's leaf hold; directLevel42's note pin. Each fixed at its root, the lead's word.
-- **NOT TOUCHED, player words (the lead's call):** 4-3's Stage Cleared clue is still the old 4-3's: "Meeca's trail: Behind the Falls.
+- **Ships as is (the lead, 6:08 PM: it says nothing untrue to play; 4-3's own clue in REL-45; not a known item):** 4-3's Stage Cleared clue is still the old 4-3's: "Meeca's trail: Behind the Falls.
   Behind the water the rock is dry and quiet. You could sleep here. You don't." (`src/components/stageClue.ts:52`, from 10-29); the
   hand-made 4-3 has no falls to go behind. 4-4's (":53", "The Wind Lane. The wind always blows the same way up here. North, mostly.")
   still reads true (its four lanes all blow one way). Seen on the end card, `stills/pagebot44-4-3-adult-normal-upright-end-261a94d68.jpg`.
