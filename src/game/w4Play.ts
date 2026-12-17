@@ -929,7 +929,10 @@ export class W4Play {
         // (the field is periodic across: a span is drawn in pieces where it wraps, each join on a whole device pixel)
         let wx = x0;
         while (wx < x1) {
-          const u = ((((wx - drift) % F.w) + F.w) % F.w);
+          let u = ((((wx - drift) % F.w) + F.w) % F.w);
+          // (a piece left to the wrap under half a float step at this x IS the wrap: wx + it is wx, and the loop never moved; the page
+          //  froze there, ENG-HANG 12-17. Start the field's next copy instead)
+          if (!(wx + (F.w - u) > wx)) u = 0;
           const end = Math.min(x1, wx + (F.w - u));
           const X0 = sx(wx), X1 = sx(end);
           if (X1 > X0) ctx.drawImage(F.cv, u * F.scale, v0, (end - wx) * F.scale, PUFF_ROW * F.scale, X0, Y0, X1 - X0, Y1 - Y0);
