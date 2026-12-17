@@ -204,10 +204,13 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   //  only once its want is calmed; ENG-CAM39 job 11, 3-9)
   // (and at each patience spot on this route, its wait, stageTime.ts patienceSeconds: PATIENCE.settle + its fill + a lifting bud's rise at
   //  PATIENCE.lift, the spot's clock, which no player is quicker than; on his way where this route stands on what it makes (a frond's
-  //  bridge, a bud's pad, a ledge a mist shows), a great bud always: the same function and numbers as the time model; ENG-R6, 4-3)
+  //  bridge, a bud's pad, a ledge a mist shows), a great bud always: the same function and numbers as the time model. It REPLACES the
+  //  fill the beats count at every spot near the route (beats.ts 'patience spots', kept there for the beat measures), so each spot's
+  //  wait is counted once, from one place; ENG-R6, 4-3)
   const through = new Set<number>(route.segs.flatMap((s) => (s.plat ? [s.plat.id] : [])));
-  const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX) + beadRoomSeconds(st as never, MODEL_FAST)
-    + wantFloor(st as unknown as WantTimeStage, ownX) + patienceSeconds(st as never, through);
+  const beatFills = br.beats.filter((b) => b.fam === 'beat:patience spots').reduce((sum, b) => sum + b.dur, 0);
+  const time = br.total - beatFills + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX)
+    + beadRoomSeconds(st as never, MODEL_FAST) + wantFloor(st as unknown as WantTimeStage, ownX) + patienceSeconds(st as never, through);
   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 
