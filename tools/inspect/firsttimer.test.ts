@@ -465,3 +465,21 @@ test('riding a wake while another blows far off, he keeps over the middle of his
     assert.ok(out[dir] && !out[dir === 'right' ? 'left' : 'right'], `at x ${x} in the wake at 5000-5200 he steers ${dir}, to its middle (not to the far wake's): ${JSON.stringify(out)}`);
   }
 });
+
+// WAITING FOR HER IS NO STALL (ENG-46A fault job D, the lead 12-17: 6 of 360 tier-bot runs on 4-6 were put forward at a ride's lip,
+// 'nothing in the way the bot can see', while they waited on purpose for her next blow): standing at a ride for her next blow holds the
+// stuck clock, for one of her cycles from when he began; a ride no blow lets him take in that long is a stall again
+test('waiting at a ride for her next blow holds the stuck clock, for one of her cycles', () => {
+  const run = new FirstTimerRun('4-6', 1, FT_CHILD) as unknown as {
+    sim: { p: Record<string, unknown>; t: number }; e: Record<string, unknown>; diveWaiting?: boolean;
+    diveSight: () => unknown; diveStep: (p: unknown) => unknown;
+  };
+  const row = { from: { x: 9000, y: 3000 }, to: { x: 9000, y: 3960 }, width: 110, period: 9, offset: 0, tell: 1.6, dive: 1, wake: { x0: 5000, x1: 5200, top: 3400, bottom: 4000, time: 3.8 } };
+  run.diveSight = () => ({ rows: [row], phase: () => ({ phase: 'quiet', u: 0, since: 0 }), lifts: () => false, wakeMiddle: () => 5100 });
+  Object.assign(run.sim.p, { x: 5100, y: 4000, vx: 0, vy: 0, grounded: true, climbing: false });
+  run.e.standingOnId = -1;
+  const at = (t: number) => { Object.defineProperty(run.sim, 't', { value: t, configurable: true, writable: true }); (run as { diveWaiting: boolean }).diveWaiting = false; assert.ok(run.diveStep(run.sim.p), `${t} s: he waits at its foot`); return run.diveWaiting; };
+  assert.equal(at(100), true, 'he has just begun to wait: a wait');
+  assert.equal(at(100 + 9 + 1.6 + 1 - 0.1), true, 'within one of her cycles: still a wait');
+  assert.equal(at(100 + 9 + 1.6 + 1 + 0.5), false, 'past one cycle with no blow he can take: a stall');
+});

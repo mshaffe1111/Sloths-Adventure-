@@ -117,7 +117,7 @@ import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../
 import { HAND_REACH, ropeSpeed } from '../../src/game/rope.ts';
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
-import { bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
+import { DIVE, bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
  *  (rootPlan; at the root's 85 px/s a thumb off stops him on the frame) */
@@ -2270,6 +2270,10 @@ export class FirstTimerRun {
   railHeldLongest = 0;
   /** this frame he waits out a sleeping head (its pass): the no-progress clock holds, as for a watcher's pass (ENG-WATCH) */
   private railWaiting = false;
+  /** he stands waiting at a ride for her next blow (diveStep): the stuck clock HOLDS, as for a rail head or a hide, for at most one of
+   *  her cycles from when he began (diveWait); a ride no blow of hers lets him take in that long is a stall again (ENG-46A fault job D) */
+  private diveWaiting = false;
+  private diveWait: { row: number; since: number } | null = null;
   /** the pebble past a sleeping head (railPlan): fetching one, carrying it to the throw, or thrown (when, and the head it was for) */
   private pebble: { phase: 'fetch' | 'carry' | 'thrown'; t: number; head: unknown } | null = null;
   /** when he last threw past a head (one try each RAIL_PEBBLE_AGAIN s) */
@@ -7982,6 +7986,7 @@ export class FirstTimerRun {
     this.rollHeld = false;
     this.steady = false;
     this.railWaiting = false;
+    this.diveWaiting = false;
     this.rootHeld = false;
     const intended = this.intend();
     if (TRACE_FRAMES) this.meantPad = intended;
@@ -8154,6 +8159,7 @@ export class FirstTimerRun {
     // (her wake: a column whose top is far over him, standing just past his floor's end, or he is down at its foot; two dives may share
     //  one column: he goes on whichever blows long enough, and waits while none does)
     let wait: Pad | null = null;
+    let waitRow = -1;
     for (let i = 0; i < ds.rows.length; i++) {
       const w = ds.rows[i].wake;
       // (a great dive not yet armed comes only when he walks on to its mark: he never waits for it)
@@ -8173,8 +8179,16 @@ export class FirstTimerRun {
       const mid = (w.x0 + w.x1) / 2, into = mid > p.x ? 1 : -1;
       if (left >= need + (end > DIVE_SKILL.edge ? (end - DIVE_SKILL.edge) / 200 : 0)) return end > DIVE_SKILL.edge ? side(dir || 1) : { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
       // (at its foot, out of her lane, he stands under it: a step toward its middle, never into her line)
+      if (!wait) waitRow = i;
       wait ??= atFoot && Math.abs(mid - p.x) > (w.x1 - w.x0) / 2 - 20 && !this.herLineAt(ds, p.x + into * 30, p.y) ? side(into) : {};
     }
+    // (waiting at a ride for her next blow is a wait, not a stall: the stuck clock holds for one of her cycles from when he began.
+    //  Without it the tier bots were put forward at 4-6's ride lips, 'nothing in the way the bot can see', 6 of 360 runs, ENG-46A job D)
+    if (wait && waitRow >= 0) {
+      const d = ds.rows[waitRow];
+      if (!this.diveWait || this.diveWait.row !== waitRow) this.diveWait = { row: waitRow, since: this.t };
+      this.diveWaiting = this.t - this.diveWait.since <= (d.period > 0 ? d.period : d.tell + d.dive + d.wake.time + DIVE.again) + d.tell + d.dive;
+    } else this.diveWait = null;
     return wait;
   }
 
@@ -8699,7 +8713,7 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.diveWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
       // (working a want, wantPlan: hanging for the bat, waiting out the cub's drop, sitting beside it; or the want's carry and lead,
       //  helpWorking: the clock holds, as for hiding)
       // (a STORY PANEL holds play, ENG-41A P6, stagePanel.ts: the stage itself stands still while its lines show and his thumbs do nothing;
