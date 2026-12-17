@@ -76,7 +76,9 @@ export const TWO = { lane: 1550, past: 60, chime: 50, beat: [300, 100] as const,
 export const THREE = { x0: 470, x1: 1170, gate: 400, period: 8, easyPeriod: 11, warn: 1.5, open: 2.5 } as const;
 
 /** THE REST at the top of stair III: its flag, its heart and the panel, past the stair-head */
-export const REST = { flag: 50, heart: 190, panel: 390 } as const;
+export const REST = { flag: 50, heart: 190, panel: 390, find: 490 } as const;
+/** the stage's find (finds.ts findForStage(4, 8)): Grandma's photo album, hidden in a fern */
+export const FIND_48 = 'w4_book' as const;
 
 /** IV: two on one ledge (4-63's spacing from its climb: the lane 730..370 short, its chime 690 short, the guard 550 short pacing 630..450
  *  short, the tree 150 short, the lookout 30 short watching the last 110) */
@@ -177,6 +179,8 @@ function layout(setting: Setting): DirectLayout {
       floors: [ground(head(S.III), head(S.III) + REST.panel + 150, Y.IV)],
       flags: [flagIV], hearts: [{ x: head(S.III) + REST.heart, floor: Y.IV }],
       panels: [{ id: PANEL_48, x: head(S.III) + REST.panel, floor: Y.IV }],
+      // (the stage's find (finds.ts findForStage: World 4's photo album, in a fern) at the calm rest, past the panel)
+      finds: [{ x: head(S.III) + REST.find, floor: Y.IV, id: FIND_48 }],
     },
     {
       name: 'IV two on one ledge', x0: head(S.III) + REST.panel + 150, x1: head(S.IV),
