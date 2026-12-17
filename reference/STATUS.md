@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -295,6 +295,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   MIST SPEED on the freeze (REPORTED 6:05, headless): 1.19x 4-2 upright at the stand, 1.29x sideways (phone check owed). 4-3's
   Stage Cleared clue is still the old 4-3's ('Behind the Falls', stageClue.ts:52): RULED 6:09 PM ships as is (true enough in a stage of
   falls; no re-freeze for words); the lead writes 4-3's own clue for REL-45.
+  CI 50175520613 on freeze 2 (REPORTED 6:28): test (2) 1014/1012/1/todo 1, the one red = w4Runtime's 4-3 chime teach (freeze 3's).
+  The 4-3 set in a fresh process (24 files naming 4-3 or walking World 4) 239/238, the same red only. GATES JOB cancelled at its
+  30-min cap: checkout 13.2 min (freeze 1: 2.2), clipcheck 847 s (611); timecheck FAIL on REL-44's own hand-typed report stamp (owned,
+  gone in freeze 3). RULED 6:28 PM: gates job timeout 30 -> 45 in freeze 3, with the cause in a comment (a time cap, not a pass rule;
+  main's deploy runs the same job). REL-44's message stamps run ~6 min ahead of the lead's date: asked to check its clock.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
