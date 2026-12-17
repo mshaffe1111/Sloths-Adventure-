@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -101,6 +101,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   found from the builds (4-2/4-3/4-4), bar = first ring at least 399 px (1.4 s at full run) before the near edge: base 0/1 (8 late or
   never: 4-2 chimes 3, 4 NEVER, live since 0.10.13; 4-3 chime 1 40 px; 4-4 chime 1 280/300 px), head 1/1, 28 in time; plants red; tip
   'w4:chime' only when the pole itself is near (as before). Touched/lock running. REL-44 told to name 4-2's last two lanes too.
+  ACCEPTED BY RULING 6:22 PM at 8b9ee920e (report de7c0a134): 28/28 chimes ring in time (4-3 lane 2 first rings x18800, edge 19500;
+  4-4 lane 2 x8540, edge 9240; 4-2 chimes 3, 4 now 700 px early); plants red; lock 102/102; my touched list = its 19 files; 2 inherited
+  fails (mistLook, fixed on the release; w4Runtime's 4-3 chime teach, DIRECT-43's row). REL-45 bar adds: count chimes ringing at once on
+  4-2 (its high lanes now ring along their length). Lane idle.
 - ENG-45B session_01FhBbYNrfXrFvXMagJ5WnPg (engine, high): ENG-R5 ACCEPTED BY RULING 3ed1927c2 (4-3 patience term; over-reads
   castBots by ~+34 s, CARRIED). ENG-46E ACCEPTED BY RULING 9961c5989 ~4:38 PM (the lead's touched list = its 20 files, 216/0; lock
   102/102): the cause was the WAIT at each cycling ride (diveWaitSeconds, diveTime.ts:54-93; 37.6 s measured), not the rise; 4-6 typical
@@ -169,6 +173,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   209/214: fonts, freed chick, Dot-explains, old 4-8 trade, old 4-8 realReach); plants red for (2), (3), (5). Found: the veil row's
   new-look text was null on the base (the line was CUT on every setting); now the lead's words. RULED 5:28 PM: retire netWhole/netTorn
   too (drawNetArt's only caller was w4Nests): repack the stage-art atlas by its packer, other frames byte-exact; STOP if no packer.
+  REPORT (REPORTED 6:16), t-eng-48e dbcfe30fc, code head 8fa56b976: parts 2-5 each red/green/plant; World 4 set on the scratch merge
+  with t-direct-48 213/213; lock 101/102 alone (old 4-8 retired), 102/102 on the merge; notch numerals FONT_DISPLAY (stills). NOT DONE:
+  the touched run (edited mid-run). RULED 6:22 PM: the netting frames stay (art repack carried); one clean touched run on 8fa56b976, then
+  accept, then ENG-48F on the same session.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
