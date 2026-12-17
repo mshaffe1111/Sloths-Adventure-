@@ -170,6 +170,53 @@ const sideFade = (b: { x0?: number; x1?: number }, x?: number) => {
   const k = Math.max(0, 1 - out / MIST_SIDE);
   return k * k * (3 - 2 * k);
 };
+/**
+ * A band over one stretch, drawn so the room reads as a room (ENG-MIST, the lead's look at 4-3's mist room, 12-15: he stood in a flat white
+ * screen, the mist over his own rock and the whole backdrop):
+ *   - its soft ends: where ground he can stand on lies within MIST_SIDE of an end (his stand's floor, the far floor), the end runs from that
+ *     ground's edge to the nearest hidden ledge, so the ground stays plain and every hidden ledge stays in the thick; elsewhere it fades
+ *     out MIST_SIDE past the end, as before. The edge wanders a little up the screen (MIST_WAVE), so it never reads as a ruled line;
+ *   - its thickness: thick only over the rows something stands in (the hidden ledges, their bodies under them, a vine in the band), and
+ *     thin (MIST_THIN of thick) over open air, so the backdrop's big shapes show faintly through it.
+ */
+const MIST_THIN = 0.48;
+/** over a hidden ledge's top this far, and under it this far (its painted body, its moss), the band is thick (px) */
+const MIST_OVER = 40;
+const MIST_BODY = 120;
+/** the least clear air between ground and the nearest hidden ledge for a soft end beside that ground (px), and how far a soft end's
+ *  edge wanders across as it goes up the screen (px, two waves) */
+const MIST_MIN_END = 40;
+const MIST_WAVE = [16, 8] as const;
+/** beside ground: the ramp starts this share of the way across the soft end, and the billows fill in toward the ground (drawBank). Each
+ *  billow: its radius as a share of the end's width [least, most], how far in from the ground its near side may sit (share), its
+ *  strength against the wash there, and one every `step` px up the screen */
+const MIST_RAMP_IN = 0.55;
+/** the faintest a row of drifting puffs is drawn (drawBank): fainter rows cost as much and show nothing */
+const MIST_PUFF_MIN = 0.12;
+/** the drifting puffs' field (puffField, drawBank): its rows (px), how fast it drifts (px/s), how far past ground beside a band's end it
+ *  starts and how far it then takes to fade in (px), and the width of the columns its fades are drawn in (px) */
+const PUFF_ROW = 64;
+const PUFF_DRIFT = 18;
+const PUFF_OFF = 120;
+const PUFF_STEP = 12;
+const PUFF_FADE = 240;
+const MIST_BILLOW = { r: [0.22, 0.42], reach: 0.55, alpha: 0.85, step: 20, thin: 0.8, thinGrow: 1.7 } as const;
+/** a steady 0..1 from a number (the billows' sizes and reaches: the same every frame and every run) */
+const hash01 = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
+/** a band's look, worked out from the spot and what stands round it: its soft ends [outer, inner] each side, the rows it is thick over */
+type BankShape = { near: [number, number]; far: [number, number]; nearGround: boolean; farGround: boolean; rows: Array<{ top: number; bottom: number }>; ledges: Array<{ x0: number; x1: number; y: number }> };
+/** where the view looks while he stands on a mist spot (or waits under a knot, or by a tree fall): look */
+export type MistLook = {
+  x: number; y: number; u: number; leftX?: number;
+  /** a mist spot's look (its end is eased: engine.ts updateCamera) */
+  mist?: boolean;
+  /** a band over one stretch: the box of its next ledges ahead of him (world px), and the seconds since the mist was fully shown (-1: not yet) */
+  ahead?: { x0: number; x1: number; y0: number; y1: number }; since?: number;
+};
+/** standing on a mist spot whose next ledges do not fit the view, the view goes to them a while once the mist has shown them, then back
+ *  to him (s): the hold from the moment it is fully shown, and the ease back; how many ledges ahead it frames; and how long any mist's look
+ *  takes to let go of the view as it ends (he steps off: engine.ts updateCamera) */
+export const MIST_LOOK = { hold: 2.5, back: 1, ahead: 3, out: 0.8 } as const;
 const KNOT_DROP = 0.8;
 /** how far a terrace's pool basin sits down behind the terrace's top edge (px), so it stands back from the path in front of it */
 const POOL_SET_BACK = 14;
@@ -192,6 +239,8 @@ export class W4Play {
   private vineSwing = new Map<number, number>();
   /** the host's clock at the last step (s) */
   private clock = 0;
+  /** each mist spot: the clock when its mist was fully shown while he has stood on it (undefined: not yet, or he has left it) */
+  private mistShown: Array<number | undefined> = [];
   private vineFull = new Map<number, number>();
   private vineTied = new Map<number, number>();
   private monkeys: CapState[];
@@ -220,7 +269,10 @@ export class W4Play {
   private fallSide: Array<-1 | 1>;
   private splashAt = -9;
 
+  /** the stage's platforms as laid (a mist band's shape reads its hidden ledges and the ground beside it: bankShape) */
+  private readonly laid: Platform[];
   constructor(private readonly w4: W4Extras, platforms: Platform[], private readonly vines: Vine[]) {
+    this.laid = platforms;
     // (start loading World 4's pieces now, so the painted ones are up before the first nest or boulder is on screen)
     w4ArtReady();
     // (and 4-3's painted buds and leaf, when the stage has a bud: budArt.ts)
@@ -346,6 +398,8 @@ export class W4Play {
         this.finished[i] = true;
         if (s.id) h.moment?.(`patience:${s.id}:done`);
       }
+      // (a mist band: when it is fully shown while he stands on its spot, for the view's look at the ledges ahead: look)
+      if (s.kind === 'mist' && s.area) this.mistShown[i] = !here ? undefined : this.mistShown[i] ?? (now.level >= 0.99 ? this.clock : undefined);
       if (s.kind === 'frond' && now.done && !was.done) {
         const pl = h.platforms.find((q) => q.id === s.platformId);
         if (pl) pl.broken = false;
@@ -701,21 +755,57 @@ export class W4Play {
     for (const { s, i } of spots) {
       const a = s.area!;
       if (a.x0 === undefined || a.x1 === undefined) continue;
-      const x0 = Math.max(v.x0 - 20, a.x0 - MIST_SIDE), x1 = Math.min(v.x1 + 20, a.x1 + MIST_SIDE);
+      const shape = this.bankShape(i);
+      const x0 = Math.max(v.x0 - 20, shape.near[0]), x1 = Math.min(v.x1 + 20, shape.far[0]);
       if (x1 <= x0) continue;
       const reveal = mistReveal(this.patience[i]);
       const at = (y: number) => {
         const gap = bandGap(a, y);
         return Math.max(0, 1 - gap / MIST_EDGE) * (1 - Math.max(0, 1 - gap / CLEAR_EDGE) * reveal);
       };
-      this.drawBank(ctx, t, v, [a], at, x0, x1, a);
+      // (thick over the rows something stands in, thin over open air)
+      const thick = (y: number) => MIST_THIN + (1 - MIST_THIN) * Math.max(0, ...shape.rows.map((b) => 1 - bandGap(b, y) / MIST_EDGE));
+      this.drawBank(ctx, t, v, [a], (y) => at(y) * thick(y), x0, x1, shape);
     }
+  }
+
+  /** a band over one stretch: its soft ends and the rows it is thick over (BankShape; worked out once, from the laid stage) */
+  private shapes = new Map<number, BankShape>();
+  private bankShape(i: number): BankShape {
+    const had = this.shapes.get(i);
+    if (had) return had;
+    const s = (this.w4.patience ?? [])[i];
+    const a = s.area!, x0 = a.x0!, x1 = a.x1!;
+    const hidden = new Set(s.hides ?? []);
+    const ledges = this.laid.filter((p) => hidden.has(p.id));
+    const inRows = (y: number) => y >= a.top - MIST_EDGE && y <= a.bottom + MIST_EDGE;
+    // (the ground beside each end: a floor he stands on, not one the mist hides, whose top is in the band's rows, ending within MIST_SIDE
+    //  of that end outside the stretch)
+    const ground = this.laid.filter((p) => !hidden.has(p.id) && inRows(p.y) && p.height > 0);
+    const nearGround = Math.max(-Infinity, ...ground.filter((p) => p.x + p.width <= x0 + 1 && p.x + p.width > x0 - MIST_SIDE).map((p) => p.x + p.width));
+    const farGround = Math.min(Infinity, ...ground.filter((p) => p.x >= x1 - 1 && p.x < x1 + MIST_SIDE).map((p) => p.x));
+    const inside = ledges.filter((p) => p.x + p.width > x0 && p.x < x1);
+    const firstLedge = Math.min(x1, ...inside.map((p) => p.x)), lastLedge = Math.max(x0, ...inside.map((p) => p.x + p.width));
+    // (an end is beside ground only with clear air between that ground and the nearest hidden ledge, MIST_MIN_END or more: where a hidden
+    //  ledge runs on into the ground (4-9's top shelf), a soft end there would show the ledge's end, so it fades out past the band as before)
+    const nearAt = Number.isFinite(nearGround) && firstLedge - nearGround >= MIST_MIN_END;
+    const farAt = Number.isFinite(farGround) && farGround - lastLedge >= MIST_MIN_END;
+    const near: [number, number] = nearAt ? [nearGround, Math.min(firstLedge, x0 + MIST_SIDE)] : [x0 - MIST_SIDE, x0];
+    const far: [number, number] = farAt ? [farGround, Math.max(lastLedge, x1 - MIST_SIDE)] : [x1 + MIST_SIDE, x1];
+    // (the rows: each hidden ledge from a little over its top to the foot of its body, and every vine hanging in the stretch)
+    const rows = [
+      ...ledges.map((p) => ({ top: p.y - MIST_OVER, bottom: p.y + Math.max(p.height, MIST_BODY) })),
+      ...this.vines.filter((q) => q.x > near[0] && q.x < far[0]).map((q) => ({ top: q.topY, bottom: q.bottomY })),
+    ].filter((b) => b.bottom > a.top && b.top < a.bottom);
+    const shape = { near, far, nearGround: nearAt, farGround: farAt, rows, ledges: inside.map((p) => ({ x0: p.x, x1: p.x + p.width, y: p.y })).sort((p, q) => p.x0 - q.x0) };
+    this.shapes.set(i, shape);
+    return shape;
   }
 
   /** one bank of mist over [xa, xb]: a wash of fog as thick as `at` says at each height, with drifting puffs on top */
   private drawBank(
     ctx: CanvasRenderingContext2D, t: number, v: { x0: number; x1: number; y0: number; y1: number },
-    bands: Array<{ top: number; bottom: number }>, at: (y: number) => number, xa: number, xb: number, ends?: { x0?: number; x1?: number },
+    bands: Array<{ top: number; bottom: number }>, at: (y: number) => number, xa: number, xb: number, ends?: BankShape,
   ) {
     const top = Math.max(v.y0, Math.min(...bands.map((b) => b.top)) - MIST_EDGE);
     const bottom = Math.min(v.y1, Math.max(...bands.map((b) => b.bottom)) + MIST_EDGE);
@@ -731,53 +821,143 @@ export class W4Play {
       g.addColorStop(k / stops, `rgba(223,231,238,${a.toFixed(3)})`);
     }
     ctx.fillStyle = g;
-    if (!ends || ends.x0 === undefined || ends.x1 === undefined) ctx.fillRect(xa, top, xb - xa, bottom - top);
+    if (!ends) ctx.fillRect(xa, top, xb - xa, bottom - top);
     else {
-      // a band over one stretch: solid over the stretch, thinning out over MIST_SIDE past each end
-      const STRIPS = 20;
-      const w = MIST_SIDE / STRIPS;
-      const lo = Math.max(xa, ends.x0), hi = Math.min(xb, ends.x1);
+      // a band over one stretch: solid between its soft ends; each end a ramp from nothing to the wash, a slab of rows at a time, as thick
+      // as the wash at those rows, its outer edge wandering up the screen (never a ruled line). The ramps are baked once (no gradient a
+      // frame) and end where the solid part starts, so nothing is drawn twice
+      // (every join, the ramps' inner ends against the solid part and one slab against the next, on a whole device pixel: a join at a
+      //  part pixel is drawn twice at part strength and showed as a hairline down the screen, the first stills)
+      const m = ctx.getTransform();
+      const ok = typeof m?.a === 'number' && typeof m.d === 'number' && m.a !== 0 && m.d !== 0;
+      const snapX = (x: number) => (ok ? (Math.round(m.a * x + m.e) - m.e) / m.a : x);
+      const snapY = (y: number) => (ok ? (Math.round(m.d * y + m.f) - m.f) / m.d : y);
+      const nIn = snapX(ends.near[1]), fIn = snapX(ends.far[1]);
+      const lo = Math.max(xa, nIn), hi = Math.min(xb, fIn);
       if (hi > lo) ctx.fillRect(lo, top, hi - lo, bottom - top);
-      for (let k = 0; k < STRIPS; k++) {
-        const q = 1 - (k + 0.5) / STRIPS;
-        ctx.globalAlpha = q * q * (3 - 2 * q);
-        const l = ends.x0 - (k + 1) * w, rr = ends.x1 + k * w;
-        if (l + w > xa && l < xb) ctx.fillRect(Math.max(xa, l), top, Math.min(xb, l + w) - Math.max(xa, l), bottom - top);
-        if (rr + w > xa && rr < xb) ctx.fillRect(Math.max(xa, rr), top, Math.min(xb, rr + w) - Math.max(xa, rr), bottom - top);
+      const SLAB = 16;
+      const up = mistRamp(false), down = mistRamp(true);
+      for (let y = snapY(top); y < bottom; ) {
+        const y1 = Math.min(bottom, snapY(y + SLAB)), h = y1 - y, my = y + h / 2;
+        if (h <= 0) break;
+        const inside = Math.max(0, ...bands.map((b) => 1 - bandGap(b, my) / MIST_EDGE));
+        const a = Math.min(1, MIST_THICK * at(my) + MIST_HAZE * inside);
+        if (a <= 0.01) { y = y1; continue; }
+        ctx.globalAlpha = a;
+        // (the wander: 0..wave px in from the ground's edge, two slow waves up the screen, drifting)
+        // (its outer edge only: the inner end stays where the thick starts, so a hidden ledge there is always in it, and never past half
+        //  the end's width, so the ramp is never a step)
+        const wv = MIST_WAVE[0] * (0.5 + 0.5 * Math.sin(my / 90 + t * 0.35)) + MIST_WAVE[1] * (0.5 + 0.5 * Math.sin(my / 37 - t * 0.6));
+        const w = Math.min(wv, 0.5 * Math.abs(ends.near[1] - ends.near[0])), wf = Math.min(wv, 0.5 * Math.abs(ends.far[0] - ends.far[1]));
+        // (beside ground the ramp itself starts MIST_RAMP_IN of the way across: the billows below carry the mist out toward the ground)
+        const n0 = ends.near[0] + (ends.nearGround ? MIST_RAMP_IN * (nIn - ends.near[0]) : w), n1 = nIn;
+        if (n1 > xa && n0 < xb && n1 > n0) ctx.drawImage(up, n0, y, n1 - n0, h);
+        const f0 = fIn, f1 = ends.far[0] - (ends.farGround ? MIST_RAMP_IN * (ends.far[0] - fIn) : wf);
+        if (f1 > xa && f0 < xb && f1 > f0) ctx.drawImage(down, f0, y, f1 - f0, h);
+        y = y1;
       }
+      // the billows: at an end beside ground, a column of soft puffs of different sizes, each reaching a different way toward the ground
+      // (never onto it), so the edge bulges and draws back up the screen like a bank of fog, never a box (the lead's look, 12-15 9:24 PM)
+      const billow = (e: [number, number], dir: number) => {
+        const gap = Math.abs(e[1] - e[0]);
+        const pic = flatPuff('223,231,238'), lumpy = lumpyPuff('223,231,238');
+        for (let k = Math.floor((top - MIST_BILLOW.step) / MIST_BILLOW.step); k * MIST_BILLOW.step < bottom + MIST_BILLOW.step; k++) {
+          // (its reach steps round the golden ratio, so no two billows side by side reach alike: the edge never runs straight)
+          const g = k * 0.6180339887 + 0.3;
+          const h1 = hash01(k * 3.1), h2 = g - Math.floor(g), h3 = hash01(k * 5.3 + 2.9);
+          const y = k * MIST_BILLOW.step + Math.sin(t * 0.4 + k) * 4;
+          const inside = Math.max(0, ...bands.map((b) => 1 - bandGap(b, y) / MIST_EDGE));
+          const wash = Math.min(1, MIST_THICK * at(y) + MIST_HAZE * inside), a = wash * MIST_BILLOW.alpha;
+          if (a <= 0.01) continue;
+          // (where the bank is thin, over the dark gorge, fewer and bigger billows with lumpy outlines: small round ones there read as a
+          //  string of beads, the lead's look 12-16)
+          const thinRow = wash < MIST_BILLOW.thin;
+          if (thinRow && k % 2 !== 0) continue;
+          const grow = thinRow ? MIST_BILLOW.thinGrow : 1;
+          const r = gap * (MIST_BILLOW.r[0] + (MIST_BILLOW.r[1] - MIST_BILLOW.r[0]) * h1) * grow, ry = r * (thinRow ? 0.9 + 0.3 * h3 : 1 + 0.35 * h3);
+          // (its near side reaches 0..MIST_BILLOW.reach of the way in from the ground: the ground itself is never under it)
+          const near = e[0] + dir * gap * MIST_BILLOW.reach * h2;
+          const cx = near + dir * r;
+          if (cx + r < xa || cx - r > xb) continue;
+          ctx.globalAlpha = a;
+          ctx.drawImage(thinRow ? lumpy : pic, cx - r, y - ry, 2 * r, 2 * ry);
+        }
+      };
+      if (ends.nearGround) billow(ends.near, 1);
+      if (ends.farGround) billow(ends.far, -1);
       ctx.globalAlpha = 1;
     }
-    // drifting puffs on top, so it reads as mist rather than a wall
-    const gx = 170, gy = 64;
-    const span = ends && ends.x0 !== undefined && ends.x1 !== undefined ? { x0: ends.x0, x1: ends.x1 } : null;
-    for (let y = Math.floor(top / gy) * gy; y < bottom + gy; y += gy) {
-      // (as thin as the mist is anywhere across a puff, so none shows as a disc where the mist has settled or at its edges)
-      const m = Math.min(at(y - 34), at(y), at(y + 34));
-      if (m <= 0.03) continue;
-      const row = Math.round(y / gy);
-      const drift = (t * (14 + (Math.abs(row) % 3) * 6) + Math.abs(row) * 53) % gx;
-      const pic = softPuff(row % 2 ? '248,250,252' : '203,213,225');
-      ctx.globalAlpha = 0.4 * m * m;
-      // (feathered puffs, not flat ovals: hard-edged white ovals read as shapes over the scene, testers 2026-10-25)
-      for (let x = Math.floor(xa / gx) * gx - gx; x < xb + gx; x += gx) {
-        const px = x + drift;
-        // (past the ends of a stretch the puffs thin out with the bank)
-        const side = span ? sideFade(span, px) : 1;
-        if (side <= 0.02) continue;
-        ctx.globalAlpha = 0.4 * m * m * side;
-        ctx.drawImage(pic, px - 150, y + Math.sin(t * 0.5 + x * 0.01) * 6 - 46, 300, 92);
+    // drifting puffs on top, so it reads as mist rather than a wall: ONE field of them, baked once (puffField) and drawn a 64 px row at a
+    // time as the bank is thick there. Drawn puff by puff, each row was four or five overlapping 300 px puffs, two to three screens of
+    // blending wherever the bank filled the view: most of 4-3's mist room's frame (ENG-MIST job 2)
+    const F = puffField();
+    const drift = (((t * PUFF_DRIFT) % F.w) + F.w) % F.w;
+    const m0 = ctx.getTransform();
+    const okT = typeof m0?.a === 'number' && typeof m0.d === 'number' && m0.a !== 0 && m0.d !== 0;
+    const sx = (x: number) => (okT ? (Math.round(m0.a * x + m0.e) - m0.e) / m0.a : x);
+    const sy = (y: number) => (okT ? (Math.round(m0.d * y + m0.f) - m0.f) / m0.d : y);
+    // (where the field may be: the whole bank; a band over one stretch fades it in past each end, and beside ground keeps all of it off
+    //  that ground: the field starts PUFF_OFF past the ground's edge, as the puffs' own fade did)
+    const ease = (k: number) => { const q = Math.max(0, Math.min(1, k)); return q * q * (3 - 2 * q); };
+    const spans: Array<{ x0: number; x1: number; k: (x: number) => number }> = [];
+    if (!ends) spans.push({ x0: xa, x1: xb, k: () => 1 });
+    else {
+      // (beside ground the field fades in over PUFF_FADE from PUFF_OFF past the ground, in columns fine enough that no step shows)
+      const n0 = ends.near[0] + (ends.nearGround ? PUFF_OFF : 0), n1 = ends.nearGround ? n0 + PUFF_FADE : ends.near[1];
+      const f0 = ends.far[0] - (ends.farGround ? PUFF_OFF : 0), f1 = ends.farGround ? f0 - PUFF_FADE : ends.far[1];
+      // (the fades, in PUFF_STEP columns; the middle, whole)
+      for (let x = n0; x < n1; x += PUFF_STEP) spans.push({ x0: x, x1: Math.min(n1, x + PUFF_STEP), k: (c) => ease((c - n0) / (n1 - n0)) });
+      if (f1 > n1) spans.push({ x0: n1, x1: f1, k: () => 1 });
+      for (let x = f1; x < f0; x += PUFF_STEP) spans.push({ x0: x, x1: Math.min(f0, x + PUFF_STEP), k: (c) => ease((f0 - c) / (f0 - f1)) });
+    }
+    for (let k = Math.floor((top - 46) / PUFF_ROW); k * PUFF_ROW < bottom + 46; k++) {
+      const y0 = k * PUFF_ROW, yc = y0 + PUFF_ROW / 2;
+      // (as thin as the mist is anywhere across the row, so none shows as a disc where the mist has settled or at its edges; and none
+      //  where it would barely show: over open air a row showed at a tenth and cost as much)
+      const m = Math.min(at(yc - 34), at(yc), at(yc + 34));
+      const a = 0.4 * m * m;
+      if (a < MIST_PUFF_MIN) continue;
+      const Y0 = sy(y0), Y1 = sy(y0 + PUFF_ROW);
+      if (Y1 <= Y0 || Y1 < v.y0 || Y0 > v.y1) continue;
+      const v0 = ((((y0 % F.h) + F.h) % F.h) * F.scale);
+      for (const sp of spans) {
+        const x0 = Math.max(sp.x0, xa), x1 = Math.min(sp.x1, xb);
+        if (x1 <= x0) continue;
+        const ka = a * sp.k((x0 + x1) / 2);
+        if (ka < 0.01) continue;
+        ctx.globalAlpha = ka;
+        // (the field is periodic across: a span is drawn in pieces where it wraps, each join on a whole device pixel)
+        let wx = x0;
+        while (wx < x1) {
+          const u = ((((wx - drift) % F.w) + F.w) % F.w);
+          const end = Math.min(x1, wx + (F.w - u));
+          const X0 = sx(wx), X1 = sx(end);
+          if (X1 > X0) ctx.drawImage(F.cv, u * F.scale, v0, (end - wx) * F.scale, PUFF_ROW * F.scale, X0, Y0, X1 - X0, Y1 - Y0);
+          wx = end;
+        }
       }
     }
     ctx.restore();
   }
 
   /** standing still on a mist spot, the view drifts over to the way up it is showing him: where to look, and how much (0..1) */
-  look(px: number, feetY: number): { x: number; y: number; u: number; leftX?: number } | null {
-    let best: { x: number; y: number; u: number; leftX?: number } | null = null;
+  look(px: number, feetY: number): MistLook | null {
+    let best: MistLook | null = null;
     (this.w4.patience ?? []).forEach((s, i) => {
       if (s.kind !== 'mist' || !s.area || !onSpot(s, px, feetY)) return;
       const u = Math.min(1, this.patience[i].level * 2);
-      if (u > 0 && (!best || u > best.u)) best = { x: s.view?.x ?? (s.x0 + s.x1) / 2, y: s.view?.y ?? (s.y + s.area.top) / 2, u };
+      if (!(u > 0 && (!best || u > best.u))) return;
+      best = { x: s.view?.x ?? (s.x0 + s.x1) / 2, y: s.view?.y ?? (s.y + s.area.top) / 2, u, mist: true };
+      // (a band over one stretch: the run ahead, its next MIST_LOOK.ahead ledges away from him, for the view to frame, and how long the
+      //  mist has been fully shown)
+      if (s.area.x0 === undefined || s.area.x1 === undefined) return;
+      const { ledges } = this.bankShape(i);
+      const dir = (s.area.x0 + s.area.x1) / 2 >= px ? 1 : -1;
+      const next = ledges.filter((l) => (dir > 0 ? l.x1 > px : l.x0 < px)).sort((a, b) => (dir > 0 ? a.x0 - b.x0 : b.x1 - a.x1)).slice(0, MIST_LOOK.ahead);
+      if (!next.length) return;
+      const shown = this.mistShown[i];
+      best.ahead = { x0: Math.min(...next.map((l) => l.x0)), x1: Math.max(...next.map((l) => l.x1)), y0: Math.min(...next.map((l) => l.y)) - 60, y1: Math.max(...next.map((l) => l.y)) + 40 };
+      best.since = shown === undefined ? -1 : this.clock - shown;
     });
     // 4-4's knots: waiting under one (and while Dot flies up and picks it), the view tilts up between him and the knot, so the knot and
     // Dot are on screen even held sideways (the engine keeps him in view)
@@ -1652,6 +1832,97 @@ function softPuff(rgb: string): HTMLCanvasElement {
   c.fillStyle = g;
   c.fillRect(0, 0, N, N);
   puffs.set(rgb, cv);
+  return cv;
+}
+
+/** a billow (drawBank): as soft-rimmed as a puff but flat across its middle, so a column of them, each reaching a different way, reads as one
+ *  bank with a bumpy edge rather than a string of bright beads */
+const flats = new Map<string, HTMLCanvasElement>();
+function flatPuff(rgb: string): HTMLCanvasElement {
+  let cv = flats.get(rgb);
+  if (cv) return cv;
+  const N = 128;
+  cv = document.createElement('canvas');
+  cv.width = N;
+  cv.height = N;
+  const c = cv.getContext('2d')!;
+  const g = c.createRadialGradient(N / 2, N / 2, 0, N / 2, N / 2, N / 2);
+  g.addColorStop(0, `rgba(${rgb},0.85)`);
+  g.addColorStop(0.55, `rgba(${rgb},0.8)`);
+  g.addColorStop(0.85, `rgba(${rgb},0.3)`);
+  g.addColorStop(1, `rgba(${rgb},0)`);
+  c.fillStyle = g;
+  c.fillRect(0, 0, N, N);
+  flats.set(rgb, cv);
+  return cv;
+}
+
+/**
+ * The drifting puffs of a mist bank, baked once (drawBank): a field 680 x 256 px that repeats both ways. Four rows 64 px apart, light and
+ * shadowed in turn, each of feathered 300 x 92 puffs every 170 px, each row set over by 53 px from the last, the puffs past its edges
+ * wrapped round so it joins itself without a seam. Drawn at PUFF_SCALE px a world px, as sharp as a phone shows it.
+ */
+const PUFF_SCALE = 2;
+let field: { cv: HTMLCanvasElement; w: number; h: number; scale: number } | undefined;
+function puffField(): { cv: HTMLCanvasElement; w: number; h: number; scale: number } {
+  if (field) return field;
+  const w = 680, h = 256, k = PUFF_SCALE;
+  const cv = document.createElement('canvas');
+  cv.width = w * k;
+  cv.height = h * k;
+  const c = cv.getContext('2d')!;
+  for (let r = 0; r < h / PUFF_ROW; r++) {
+    const pic = softPuff(r % 2 ? '248,250,252' : '203,213,225');
+    const cy = r * PUFF_ROW;
+    for (let i = 0; i < w / 170; i++) {
+      const cx = i * 170 + ((r * 53) % 170);
+      for (const dy of [-h, 0, h]) for (const dx of [-w, 0, w]) c.drawImage(pic, (cx + dx - 150) * k, (cy + dy - 46) * k, 300 * k, 92 * k);
+    }
+  }
+  field = { cv, w, h, scale: k };
+  return field;
+}
+
+/** a billow for the thin rows (drawBank): soft-rimmed blobs of different sizes run together, so its outline is lumpy, never a circle */
+const lumps = new Map<string, HTMLCanvasElement>();
+function lumpyPuff(rgb: string): HTMLCanvasElement {
+  let cv = lumps.get(rgb);
+  if (cv) return cv;
+  const N = 128;
+  cv = document.createElement('canvas');
+  cv.width = N;
+  cv.height = N;
+  const c = cv.getContext('2d')!;
+  const blob = flatPuff(rgb);
+  c.globalAlpha = 0.6;
+  for (let i = 0; i < 6; i++) {
+    const ang = i * 2.4 + 0.7, d = 8 + 18 * hash01(i * 4.1 + 0.5), r = 26 + 14 * hash01(i * 2.3 + 1.7);
+    const x = N / 2 + Math.cos(ang) * d, y = N / 2 + Math.sin(ang) * d * 0.8;
+    c.drawImage(blob, x - r, y - r, 2 * r, 2 * r);
+  }
+  lumps.set(rgb, cv);
+  return cv;
+}
+
+/** the soft end of a mist band (drawBank): a strip of the bank's colour from nothing to full across (`down`: from full to nothing), eased,
+ *  painted once and stretched over each slab of rows */
+const ramps: Array<HTMLCanvasElement | undefined> = [];
+function mistRamp(down: boolean): HTMLCanvasElement {
+  const had = ramps[down ? 1 : 0];
+  if (had) return had;
+  const W = 64;
+  const cv = document.createElement('canvas');
+  cv.width = W;
+  cv.height = 2;
+  const c = cv.getContext('2d')!;
+  for (let k = 0; k < W; k++) {
+    // (full a little before its end, so a hidden ledge at the end of the ramp is already in the thick)
+    const q = Math.min(1, (k + 0.5) / (W * 0.85));
+    const u = q * q * (3 - 2 * q);
+    c.fillStyle = `rgba(223,231,238,${(down ? Math.min(1, ((W - k - 0.5) / (W * 0.85))) ** 2 * (3 - 2 * Math.min(1, (W - k - 0.5) / (W * 0.85))) : u).toFixed(3)})`;
+    c.fillRect(k, 0, 1, 2);
+  }
+  ramps[down ? 1 : 0] = cv;
   return cv;
 }
 

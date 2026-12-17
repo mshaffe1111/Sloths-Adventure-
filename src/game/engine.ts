@@ -134,7 +134,7 @@ import { zoneState } from './zones.ts';
 import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
-import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
+import { drawAbyss, drawLandingShadow, MIST_LOOK, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
@@ -182,7 +182,7 @@ import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -1385,6 +1385,9 @@ export class GameEngine {
     this.skyZ = 1;
     this.frameWide = 1;
     this.camFrame = null;
+    this.lookFrame = null;
+    this.mistAim = null;
+    this.mistU = 0;
     this.skyLookPull = 0;
     this.skyLookAt = null;
     this.moonSteps = moonFlowers(this.currentStage, this.easy ? 'easy' : 'normal');
@@ -7477,9 +7480,14 @@ export class GameEngine {
   /** the want kit's boxes Dot's card keeps clear of (guideView: GuideView.wants), refilled in place */
   private readonly guideWants: Box[] = [];
   private frameWide = 1;
+  /** a mist band's run ahead and him, to frame (w4Play.ts look `ahead`; set by updateCamera's look, read by frameWideStep the next frame) */
+  private lookFrame: Box | null = null;
+  /** a mist's look: where it last aimed the view, and how much it holds it now (eased out as it ends: MIST_LOOK.out) */
+  private mistAim: { x: number; y: number } | null = null;
+  private mistU = 0;
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
-    const fb = this.camFrame, was = this.frameWide;
+    const fb = this.camFrame ?? this.lookFrame, was = this.frameWide;
     if (!fb && was === 1) return;
     const upright = this.viewCssH > this.viewCssW;
     // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
@@ -7578,11 +7586,44 @@ export class GameEngine {
     this.camera.targetY = eased.y - vh * feetAt;
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
     const look = this.w4?.look(p.x, p.y);
+    if (!look) this.lookFrame = null;
+    let aim: { x: number; y: number; u: number } | null = null;
     if (look) {
       // (a knot, on a wide view: kept 110 px in from the left edge, clear of Dot's banner across the middle of the screen)
-      const lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;
-      this.camera.targetX += (lx - this.camera.targetX) * look.u;
-      this.camera.targetY += (look.y - vh / 2 - this.camera.targetY) * look.u;
+      let lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;
+      let u = look.u;
+      // (a mist band over one stretch, 4-3: the run ahead, its next ledges, is FRAMED, and he is never off the screen (the lead, 12-15: he
+      //  still has control while it is framed). With him where it fits, the view moved just enough to hold both; where it does not, the
+      //  view opens as wide as a readable Pokey allows (frameWide, lookFrame), him at its near edge and as much of the run ahead as fits;
+      //  MIST_LOOK.hold s after the mist is fully shown it eases back to the usual view: w4Play.ts MIST_LOOK, ENG-MIST)
+      if (look.ahead) {
+        const a = look.ahead, pad = GIANT_FRAME.padX;
+        const x0 = Math.min(a.x0, p.x - HERO_KEEP), x1 = Math.max(a.x1, p.x + HERO_KEEP);
+        const withHim = x1 - x0 + 2 * pad <= vw;
+        if (withHim) lx = keepInView(lx, vw, x0, x1, pad);
+        else lx = a.x0 + a.x1 >= 2 * p.x ? p.x - HERO_KEEP - pad : p.x + HERO_KEEP + pad - vw;
+        this.lookFrame = u > 0.5 ? { x0, x1, y0: a.y0, y1: Math.max(a.y1, p.y) } : null;
+        if (!withHim) {
+          const since = look.since ?? -1;
+          const k = since < 0 ? 0 : Math.max(0, Math.min(1, (since - MIST_LOOK.hold) / MIST_LOOK.back));
+          u *= 1 - k * k * (3 - 2 * k);
+          if (k >= 1) this.lookFrame = null;
+        }
+      } else this.lookFrame = null;
+      aim = { x: lx, y: look.y - vh / 2, u };
+      if (look.mist) this.mistAim = { x: lx, y: look.y - vh / 2 };
+    }
+    // (a mist's look lets go gently: it ended at once as he stepped off his spot, and the view lurched 70-84 px in a frame. Its blend falls
+    //  over MIST_LOOK.out s, toward where it last looked; a knot's and a tree fall's are as they were)
+    if (look?.mist || (!look && this.mistAim)) {
+      const want = look?.mist ? aim!.u : 0;
+      this.mistU = want >= this.mistU ? want : Math.max(want, this.mistU - dt / MIST_LOOK.out);
+      if (this.mistAim && this.mistU > 0) aim = { ...this.mistAim, u: this.mistU };
+      if (this.mistU <= 0) this.mistAim = null;
+    }
+    if (aim) {
+      this.camera.targetX += (aim.x - this.camera.targetX) * aim.u;
+      this.camera.targetY += (aim.y - this.camera.targetY) * aim.u;
       // (never so far that he leaves the view: his feet stay above the bottom tenth)
       this.camera.targetY = Math.max(this.camera.targetY, p.y - vh * 0.9);
     }
