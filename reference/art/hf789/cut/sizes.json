@@ -1,0 +1,102 @@
+{
+ "47/crust.webp": {
+  "w": 1024,
+  "h": 96,
+  "bytes": 28966
+ },
+ "47/moss-dip.webp": {
+  "w": 512,
+  "h": 160,
+  "bytes": 18386
+ },
+ "47/moss-lip.webp": {
+  "w": 384,
+  "h": 224,
+  "bytes": 16718
+ },
+ "47/moss-top.webp": {
+  "w": 320,
+  "h": 192,
+  "bytes": 14692
+ },
+ "47/pk-slide.webp": {
+  "w": 800,
+  "h": 200,
+  "bytes": 31124
+ },
+ "47/pk-surprised.webp": {
+  "w": 200,
+  "h": 200,
+  "bytes": 8290
+ },
+ "48/collar.webp": {
+  "w": 120,
+  "h": 48,
+  "bytes": 2456
+ },
+ "48/gate.webp": {
+  "w": 100,
+  "h": 400,
+  "bytes": 16206
+ },
+ "48/horn.webp": {
+  "w": 64,
+  "h": 40,
+  "bytes": 2160
+ },
+ "48/mk-bristle.webp": {
+  "w": 200,
+  "h": 170,
+  "bytes": 10896
+ },
+ "48/mk-dazed.webp": {
+  "w": 200,
+  "h": 170,
+  "bytes": 9716
+ },
+ "48/mk-fumble.webp": {
+  "w": 200,
+  "h": 170,
+  "bytes": 10924
+ },
+ "48/mk-hornblow.webp": {
+  "w": 200,
+  "h": 170,
+  "bytes": 10260
+ },
+ "48/mk-hornsit.webp": {
+  "w": 200,
+  "h": 170,
+  "bytes": 6858
+ },
+ "49/door-dead.webp": {
+  "w": 160,
+  "h": 250,
+  "bytes": 11640
+ },
+ "49/door-open.webp": {
+  "w": 160,
+  "h": 250,
+  "bytes": 11728
+ },
+ "49/her-ledge.webp": {
+  "w": 900,
+  "h": 390,
+  "bytes": 59422
+ },
+ "49/ledge-lip-capL.webp": {
+  "w": 48,
+  "h": 92,
+  "bytes": 2138
+ },
+ "49/ledge-lip-capR.webp": {
+  "w": 48,
+  "h": 92,
+  "bytes": 2112
+ },
+ "49/ledge-lip-mid.webp": {
+  "w": 480,
+  "h": 92,
+  "bytes": 16908
+ }
+}
