@@ -314,6 +314,9 @@ export interface TickEnv {
  */
 export const LATE = { ms: 8000, px: 600 } as const;
 /** is this line under ruling 2's window? */
+/** (ruling 2) is this waiting line still IN its window: queued fresh with its moment (t0), not a card coming back to be finished, nor one that
+ *  stepped aside and comes back once (those are outside the window, and keep the gaps they always had) */
+const inWindow = (w: Waiting): boolean => w.t0 !== undefined && !w.back && lateWindowed(w.line);
 export const lateWindowed = (l: GuideLine): boolean =>
   !isUrgent(l) && l.kind !== 'teach' && l.kind !== 'goal' && !l.step && !l.scene && !l.stageWarn && (!!l.laid || (l.source === 'story' && l.key.startsWith('story:')));
 
@@ -386,6 +389,8 @@ export class GuideQueue {
   private endedAt = -1e9;
   /** (ruling 2) the clock at the last tick */
   private lastTick = -1;
+  /** (ruling 2) a windowed line's moment, kept as it starts: if it steps aside, it comes back only inside its window */
+  private moments = new Map<string, Pick<Waiting, 't0' | 'paused' | 'at'>>();
   /** her last lines, newest first (for the pause menu) */
   history: GuideLine[] = [];
   /** story asides that have already given way once (they come back once, not over and over) */
@@ -889,7 +894,9 @@ export class GuideQueue {
       // came twice in 5-5's pouch scene, QA v198, once in its turn and again after a tip it had stepped aside for)
       if (why === 'yield' && (l.kind !== 'story' || (!l.scene && !this.yielded.has(l.key)))) {
         this.yielded.add(l.key);
-        this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: ++this.seq, base: l.move ? cur.base : undefined });
+        // (ruling 2: a windowed line that steps aside keeps its moment: it comes back only inside its window. 5-2's opening aside stepped
+        //  aside at 9.7 s and came back at 66 s, over the soft chairs' line)
+        this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: ++this.seq, base: l.move ? cur.base : undefined, ...(this.moments.get(l.key) ?? {}) });
       }
     }
     // (1-1's help ladder line goes first, whatever waits: a line of the same kind queued before it, held back by the blink or the gaps
@@ -904,10 +911,11 @@ export class GuideQueue {
     if (!b) return null;
     // (an `anyway` line skips the breath too: her clock stands still while he blinks, so at a set-back every 2 s the breath never passed)
     // (ruling 2: an aside under the window takes the breath, not the story gap: 8 s of gap would spend its whole window)
-    const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid && !lateWindowed(b.line) ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
+    const gap = b.line.kind === 'story' && !b.line.scene && !b.line.laid && !inWindow(b) ? GUIDE.storyGapMs : isUrgent(b.line) || b.line.anyway ? 0 : GUIDE.breathMs;
     if (now - this.endedAt < gap) return null;
     if (!this.mayStart(b, now, env)) return null;
     this.waiting.splice(this.waiting.indexOf(b), 1);
+    if (inWindow(b)) this.moments.set(b.line.key, { t0: b.t0, paused: b.paused, at: b.at });
     this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0);
     return this.cur;
   }
@@ -930,14 +938,14 @@ export class GuideQueue {
       // (nor a story line the stage's data lays: it is said at its place, once)
       // (ENG-QUEUE: nor an aside under ruling 2's window: it is said at its moment or never, so the calm gaps that would only make it never
       //  do not hold it. 4-3's molting aside, queued with nothing up, waited out Tips' 30 s gap after the crumble tip and was dropped)
-      const tipsFirst = !!b.line.soon || !!b.line.mech || !!b.line.laid || b.line.source === 'coach' || (b.line.kind === 'teach' && !!b.line.move) || lateWindowed(b.line);
+      const tipsFirst = !!b.line.soon || !!b.line.mech || !!b.line.laid || b.line.source === 'coach' || (b.line.kind === 'teach' && !!b.line.move) || inWindow(b);
       // (on Tips a harmless lesson, the flag's or the heart's, waits too: it is not a hazard about to hit)
       const exempt = this.gapMs >= TIPS_GAP_MS ? tipsFirst : tipsFirst || teach;
       const gap = exempt ? 0 : this.gapMs;
       if (now - this.startedAt < gap) return false;
       // (at most TIPS_BUSY lines start in any 30 s on Tips, HELP_BUSY on Help; only a first-time hazard about to hit may make one more)
       const busy = this.gapMs >= TIPS_GAP_MS ? TIPS_BUSY : HELP_BUSY;
-      if (!b.line.soon && !b.line.laid && !lateWindowed(b.line) && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return false;
+      if (!b.line.soon && !b.line.laid && !inWindow(b) && this.starts.filter((t) => now - t < BUSY_WINDOW_MS).length >= busy) return false;
     }
     return true;
   }
