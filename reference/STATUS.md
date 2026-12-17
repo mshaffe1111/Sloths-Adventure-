@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -97,6 +97,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
   under-the-lip way tried by DIRECT-48: worse); (3) sideways the spire's foot a flat cut. Rulings: a far view is seen whole in both shapes
   from its stand; a band's open end fades; a view's foot fades. Budget 1 h, hard stop 1 h 30.
+  REPORTED 6:52: code head c29299910, report+stills 18a4521d9. A camera LOOK at the view's stand (PieceHost.frame eased, upright to the
+  1.65 cap; new optional `at`), the view's foot fades, a mist band's soft end is its end tile faded inside it. Plants 8/8 red; camera+
+  pieceHook+view+gorge 99/99; end-frame cost PASS. The lead LOOKED 6:52 PM (4-8 end18200 both shapes, 4-66 lip both shapes): spire with nest
+  and both eaglets across the gap, door and card whole, no hard mist edge, foot fades. Pokey small upright at 1.65: fine for a story beat.
+  Touched + lock still running. DIRECT-48's merge must add the TOP beat's views line (x 19070, y 1140, scale 0.62).
 - ENG-QUEUE4 session_01FhBbYMQabfxvLBhTeh9pdD (engine, high): CREATED 6:03 PM. Brief eng-queue4.txt (7bf7e3be8). Base 217e7ea6a (ENG-QUEUE3's
   accepted head), branch t-eng-queue4. (1) 4-8's collar teach pushed past its lookout by the fern clue shown twice; (2) the goal line
   picked when the shrine comes on screen, seen on 1-1, then learned at the first clear; (3) why 4-2's laid chime row is never shown.
