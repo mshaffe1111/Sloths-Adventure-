@@ -116,7 +116,9 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('stealth', "The Sovereign's Dive", 'The Sky Sovereign is hunting. Stay under cover.'),
     S('ascent', 'Above the Mist', 'Climb above the mist to the eagle nests.'),
     { ...S('sprint', 'The Long Drop', 'Glide down the long drops to the shrine.'), travel: 'down' },
-    S('rescue', 'Nests on the Cliff', 'Free the little ones caught on the cliff.'),
+    // (4-8 is a direct level (direct/level48.ts): her cliff climbed floor by floor past the General's lookouts. An ascent: nobody to free
+    //  on it now (the old rescue's nests are gone), the goal is the top)
+    S('ascent', 'Her Cliff, Floor by Floor', 'Her cliff, five floors. A lookout on every one.'),
     S('gauntlet', 'The Aerie', "Fight through the Sovereign's aerie and reach the shrine."),
   ],
   5: [

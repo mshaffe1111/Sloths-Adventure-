@@ -38,6 +38,13 @@ const FALLS = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: '
   D('She started it this morning. It\'s a very long way down.', '=', { sting: 'laugh' }),
 ]);
 
+// ── WORLD 4 · 4-8 Her Cliff, Floor by Floor: the rest between floors III and IV (new lines, the lead's 12-17; Matt 12-15: the story in a
+//    box). On the World 4 day scene, 'w4-day' (no cliff plate exists; the lead's ruling 4), Dot close by him ──
+const CLIFF = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'sparkles' } }, [
+  P('Five floors of his lookouts. And we\'re only on three.', 'P:idle@.3 D@.4^.35', { p: { plate: 'w4-day' } }),
+  D('Then we\'re over halfway. I\'m counting that as winning.', 'P:happy@.3 D:perch@.4^.35', { p: { plate: 'w4-day' } }),
+]);
+
 /** every in-stage story panel, by id (the id a stage lays): its lines, each a story panel the story player can draw */
 export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   /** the opening hang, at the vine's knot */
@@ -54,6 +61,8 @@ export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   'falls.feather': FALLS.slice(0, 1),
   /** 4-2: the Sovereign far off down her falls, mid-dive */
   'falls.sovereign': FALLS.slice(1, 4),
+  /** 4-8: the rest between floors III and IV of her cliff */
+  'cliff.rest': CLIFF,
 };
 
 /** every line any stage panel plays (for the no-line-twice test and the panel check) */
