@@ -4,10 +4,54 @@
 
 **Rough spots, named:** (1) in a still the wake reads like a second white waterfall beside the falls (it reads as rising only in motion); (2) her second line on 4-92 is faint against the white falls. **Stale:** `stills/toys/SHEET-*.png` were made on a8f2d4d04 and not rebuilt, so their 4-94 row still shows the ovals; the per-file 4-94 stills are current.
 
-**NEXT STEP:** none; lane idle. The lead wakes ENG-46A if DIRECT-46 finds a piece fault.
+**NEXT STEP:** the lead judges the fault job below (12-17); t-eng-46r (the eaglets' retirement) is the lead's touched run.
 
 Branch t-eng-46a, base 6f4d441e9e0bf1f0058bc5964bce5ac08dd597df. **Code head 4609d2d7ad419f769a7844cd52471badfe82af66** (nothing outside
 reference/ after it). GO 5:55 PM ET; this report 12:14 PM, Thu 12/17 ET.
+
+## Fault job 12-17 (DIRECT-46's 4-6 on my pieces): code head 1185e555a8dd13c39420ce237cec97169ed17b17, base 4609d2d7a
+
+Scratch = t-direct-46 2f33bc3cd (5186f5340 for t-eng-46r) + my files. Every red below is on the scratch WITHOUT the fix, green with it;
+every plant red, then restored (plants/ under `fault-12-17/`).
+
+| Job | Cause (file:line at 4609d2d7a) | Fix | Red -> green | Plant |
+|---|---|---|---|---|
+| A1 leaf never held on 4-6 | firsttimer.ts:3835 learns 'glide' only from a line on screen; :2431 starts every run knowing [] | `taughtBefore`: moves an earlier stage of his world taught (the game's moveOf over their lines), cached; `opts.knows` overrides | firsttimer.test 'a move an earlier stage...' 0/1 -> 1/1 | P11 red |
+| A2 rode out of his own wake | firsttimer.ts:8155 took the first row blowing ANYWHERE (4-6 has nine) | the row whose own column holds him | firsttimer.test 'riding a wake...' 0/1 -> 1/1 | P12 red |
+| C dives not in the time model | eraRoll.ts:205 and stageTime priced no dive | diveTime.ts (rise per ride, a great dive's forced wait; a floor), stageTime playedDiveSeconds as ENG-45B's knots | diveTime.test 4/4 | P13 red |
+| B eaglets card on 4-6 | journalMet ROAD_STAGES.eaglet ['4-6'] (direct 4-6 has none) | ['4-8'] (the lead's ruling: 4-8's chicks are eaglets) | journalMet.test 0/1 -> 1/1 | P14 red |
+| D bots put forward while waiting for her | firsttimer.ts stuck clock had no dive wait | `diveWaiting`: the clock holds at a ride for one of her cycles | firsttimer.test 'waiting at a ride...' 0/1 -> 1/1 | P15 red |
+| F reach check never rode a wake | realReach.ts knew warm air only | her wakes as drafts, ridden while one blows (dive.ts nextWakeStart); great dive armed walking past its mark; placeAt untouched | w4RealReach '4-6 in the real engine' red -> green (7 pass, 1 todo) | P16, P17 red |
+| F2 4-6 timed NaN | levelCheck reach graph had no wakes; stageTime playedRoute skipped draft nodes | wakes in the graph's drafts (`wake`), playedRoute rides them (warm air still unrouted: routed, 4-2 read 258 s vs bots 144-196 s) | climbTime.test '4-6 as played: NaN s' -> '86.1 s' (still under its 100 s: DIRECT-46's) | P18 red |
+
+**castBots 4-6, seeds 1-40, both settings (scratch):** 0/360 before -> 352/360 (A1+A2) -> **354/360 (A1+A2+D)**, 6 rescues in all.
+Medians: kid N 109.3 s (min 96.6), kid E 91.9, adult N 109.4, adult E 92.0, child N 293.3, child E 159, middle N 152.1, middle E 115.9,
+expert N 136.8. Under the 100 s floor: kid E 40/40, adult E 40/40, kid N 11/40 (the stage's length: DIRECT-46's).
+The 6 misses: kid N seeds 15, 19 fell back 3 times at the twist (x 11007; the lead accepted: the let-go lesson); middle N 5 (x 9582,
+fell back 8 times); middle N 32 and expert N 20 at x ~10745, 'nothing in the way' (not a dive wait: extending D to the told-line wait
+changed nothing, so it was not kept); expert N 40 at x 10081 (a 480 px wall). Named, not fixed.
+
+**The time model, 4-6:** roll guard (eraRoll quick route) 75.6 -> 85.5 s; modelPlayed NaN -> 86.1 s (Easy 87.3). An arrival-phase wait
+was tried and dropped: 104.8 s, over 11 real kid runs of 96.6-97.0 s, so not a floor. Every other World 4 stage reads as before
+(4-1 137.1, 4-2 130.7, 4-3 221.7, 4-4 324.1, 4-5 199.3, 4-7 103.9).
+
+**Recorded bot measurements re-recorded (the lead's ruling (a), A1 only, the game unchanged):**
+- gen2/game.ts KID_RUNS_59: [14, 13, 17, 18, 5, 5] -> [14, 16, 16, 16, 7, 7] (5-9 carries the double; EASY_GOAL_59 stays 5, Matt's).
+
+**What each stage now brings (A1), for the watch:** 1-2..1-10 double, jump (from 1-7 leap); 2-5..2-10 leap (from 2-6 kick); 3-7..3-10
+crouch; 4-3 glide; 4-4..4-10 climb, glide, jump, push and more; 5-M, 5-2..5-10 double (most also jump); 6-2..6-10 jump; 8-7..8-10 glide.
+1-1 brings nothing (the tier calibration). Cross-world carry-over (World 5 knowing 4-2's leaf) is not in this job: carried.
+
+**castBots 4-2, 4-3, 4-4 before/after (seeds 1-40, both settings, scratch):** __CAST4X__
+
+**t-eng-46r (the eaglets' retirement):** merge point 2677ceb61 (t-direct-46 5186f5340 + 7b39b672b), code head ae671ac5d; tsc,
+generality, and the eaglet-touching tests green (w4Runtime 15/15, w4Stage46 11/11, w4Stage48 10/10, clockMove 5/5 with 225 rolls to keep
+its 2,000,000-read bar, dotLines, dotTips, storyNoTwice, art 17/17); its touched run is the lead's. Carried: the art cut nestEmpty now drawn
+by nothing; PREDATORS.md's eaglets row; the old 4-6 mist builder itself (dead since direct 4-6, only w4Stage46 reaches it).
+
+**Checks:** __CHECKS__
+
+**Carried:** (E) her body drawn over Pokey under a rock lip (DIRECT-46): not started, no time left for its own checks.
 
 ## What changed (file:line on the code head)
 - `src/game/dive.ts` (new): the rules. `divePhase` her clock (tell, dive, wake, quiet; a great dive waits, goes, is gone), `diveBody` her

@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: a move an earlier stage of his world taught is his from the start; the stage that teaches it learns it from its own line
+not ok 1 - a move an earlier stage of his world taught is his from the start; the stage that teaches it learns it from its own line
+  ---
+  duration_ms: 121.717345
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/merge46/tools/inspect/firsttimer.test.ts:439:1'
+  failureType: 'testCodeFailure'
+  error: 'ADULT/normal: on 4-6 he holds the leaf 4-2 taught from the start'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/merge46/tools/inspect/firsttimer.test.ts:441:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1822.47215
