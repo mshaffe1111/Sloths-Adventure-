@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 1:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -118,6 +118,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   3:45 PM for CHECKS ONLY (the lead's container is busy with t-eng-46r's run).
   1:35 PM: tip 287a22ed3 (code 1185e555a). castBots BEFORE on its scratch: 4-2 360/360; 4-3 0/360 and 4-4 23/360 = main's OLD generated
   4-3/4-4 (not live; replaced by the direct levels in 0.10.14): report after vs before, not a STOP. Live = worlds 1-3, 4-1, 4-2.
+  1:47 PM: lock on 1185e555a 102/102, line for line the same as 7b39b672b's (F2 moved no stage or verdict); build, chunkcheck, artcheck,
+  tsc, generality EXIT 0 (REPORTED; tip 0f6ea3c57). Both touched runs still going.
 - DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm (level, high): 4-6 "Mid-Dive" from 4609d2d7a, brief 2fb29d42f (the lead's words: panel
   'dive.rest' P "She dives right past us and never even looks." D "Good. Small and quiet. That's us today."; first ride (changed
   12:31 PM by the lead) "When she dives, jump into her wind and hold on!"; her line; the early drop; the ending; the journal). PLAN GO 12:29 PM (8 beats, every dive a proven toy moved in x/y; Q1 crosswind the toy's way; Q2 the let-go taught by
@@ -142,6 +144,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   basin, a 480 px wall at 14400, the twist's basin, child waits). RULED: (b) reshape C2 around the bot = NO; Cause 1 -> new lane ENG-46B.
   Cause 2: DIRECT-46 settles with the real engine whether a PLAYER can leave each basin (no = a dead end, fix the layout as design; yes = to
   ENG-46B). Meanwhile stills (LOOK), lock, drawcheck; HOLD castBots, dive bots, traces until ENG-46B's head.
+  1:47 PM: CAUSE 2 settled with the REAL ENGINE (RealReach 4-6 seed 1 traps, both settings, eedc2c96a; REPORTED): exit reached, traps none;
+  C2's basin and the twist's basin are reached anchors with a vine back up (13304; 16724): NOT dead ends, layout unchanged. The child's
+  rescues sit at ride lips (job D's wait cap, likely). Both forwarded to ENG-46B as (2) and (3). Its hand-typed stamps (ahead of the clock)
+  corrected: paste from date.
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release, xhigh; started 1:11 PM): 0.10.14 = 4-3 + 4-4 + ENG-CARD 2a9832329 + 4-2's chimes row,
   brief 6c737abe0. PHASE 1 now: a trial union on the levels' current heads, rerere on, squash-aware from ae51d398c (the lead's merge-tree:
   4-3 11 conflicting files, 4-4 6), reports every resolution, waits. PHASE 2 on the lead's word with the final heads: lock, seedlists,
