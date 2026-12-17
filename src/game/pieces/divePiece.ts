@@ -83,19 +83,20 @@ export class DivePiece implements StagePiece {
     // (PieceHost.focus, cameraFollow.ts focusY). A rider rising under a line told over him had it in or over the HUD band upright (4-6's
     // twist, toy 4-92: the camera trails a rise). Where her line already comes down to him (a lip) the box is about him alone, and the
     // view does not move (focusY moves it only when the box is not already in the clear view). ENG-46F
-    const want = this.lineFocus(p.x, p.y);
+    const want = this.lineFocus(p.x, p.y, host.view ? host.view.h > host.view.w : true);
     if (want) host.focus(want);
   }
 
   /** the box the view should keep while a line is told near him (him and the part of her line nearest him), or null */
-  lineFocus(px: number, py: number): Box | null {
+  lineFocus(px: number, py: number, upright = true): Box | null {
+    const show = upright ? LINE_FOCUS.show : LINE_FOCUS.showSide;
     let box: Box | null = null;
     this.rows.forEach((d, i) => {
       if (!lineDue(d, this.t, this.armed[i])) return;
       const c = nearestOnLine(d, px, py - LINE_FOCUS.headAt);
       if (Math.hypot(c.x - px, c.y - (py - LINE_FOCUS.headAt)) > LINE_FOCUS.reach) return;
       const half = d.width / 2;
-      const b = { x0: c.x - half, x1: c.x + half, y0: c.y - LINE_FOCUS.show, y1: c.y + LINE_FOCUS.show };
+      const b = { x0: c.x - half, x1: c.x + half, y0: c.y - show, y1: c.y + show };
       const me = focusHero(px, py);
       const u = { x0: Math.min(me.x0, b.x0), x1: Math.max(me.x1, b.x1), y0: Math.min(me.y0, b.y0), y1: Math.max(me.y1, b.y1) };
       box = box ? { x0: Math.min(box.x0, u.x0), x1: Math.max(box.x1, u.x1), y0: Math.min(box.y0, u.y0), y1: Math.max(box.y1, u.y1) } : u;
@@ -520,8 +521,9 @@ const SPRAY_RISE = Array.from({ length: 7 }, (_, k) => {
 });
 
 /** how near (world px, from his head) her told line must pass for the view to keep it; how much of it either side of its nearest point
- *  the view keeps (along y); and how high over his feet his head is taken (HERO_HEAD's middle of him) */
-export const LINE_FOCUS = { reach: 900, show: 70, headAt: 80 } as const;
+ *  the view keeps (along y), upright and sideways (sideways the clear view is ~331 px tall: a longer stretch with him did not fit, and the
+ *  view then kept his feet at its foot, losing the point itself on the frames it could show); how high over his feet his head is taken */
+export const LINE_FOCUS = { reach: 900, show: 160, showSide: 70, headAt: 80 } as const;
 
 /** is dive d's line told now, or due within FOCUS_CAM.lead s (game time t; t0 its arming, a great dive) */
 export function lineDue(d: DiveRow, t: number, t0: number): boolean {

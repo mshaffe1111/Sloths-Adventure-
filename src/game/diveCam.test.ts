@@ -62,13 +62,15 @@ function rideUnderTell(setting: 'normal' | 'easy', w: number, h: number) {
         lastY = e.camera.y;
         const vh = e.camera.viewportHeight, vw = e.camera.viewportWidth;
         const y0 = e.camera.y + band, y1 = e.camera.y + vh * AHEAD.heroPad.b;
-        if (r.p.y - 104 < y0 - 1 || r.p.y > y1 + 1) heroOut++;
+        const out = r.p.y - 104 < y0 - 1 || r.p.y > y1 + 1;
+        if (out) heroOut++;
         if (piece.phase(1).phase !== 'tell') continue;
         const c = nearestOnLine(d, r.p.x, r.p.y - LINE_FOCUS.headAt);
         tellFrames++;
         const inView = c.y >= y0 && c.y <= y1 && c.x >= e.camera.x && c.x <= e.camera.x + vw;
-        // (can him and the line's nearest point both be in the clear view at all: its height against the box's)
-        if (r.p.y + 12 - (c.y - LINE_FOCUS.show) <= y1 - y0) { fit++; if (inView) fitSeen++; }
+        // (can he and the line's nearest point both be in the clear view at all: the clear view's height against theirs)
+        // (and the view is with him: sideways a rider outruns the camera's rise cap up the wake, on the base as here, a named limit)
+        if (!out && r.p.y + 12 - (c.y - LINE_FOCUS.showSide) <= y1 - y0) { fit++; if (inView) fitSeen++; }
         if (inView) seen++;
         else if (!worst) worst = `t ${r.t.toFixed(2)}: line at ${Math.round(c.x)},${Math.round(c.y)}, feet ${Math.round(r.p.y)}, clear view ${Math.round(y0)}..${Math.round(y1)}`;
       }
@@ -91,7 +93,7 @@ for (const setting of ['normal', 'easy'] as const) {
   });
   // (sideways the clear view is ~331 world px tall and her line 350-555 px over his feet while it is told: him and the line fit on few
   //  frames, or none. Where they fit, the line is in view; where they do not, it is a named limit, ENG-46F REPORT, the lead's ruling)
-  test(`${setting} sideways: where him and her told line fit in the clear view, the line is in it`, (t) => {
+  test(`${setting} sideways: where he is in the clear view and her told line can fit with him, the line is in it`, (t) => {
     const res = rideUnderTell(setting, 844, 390);
     t.diagnostic(JSON.stringify(res));
     assert.ok(res.tellFrames >= 30, `her second line was told while he rode (${res.tellFrames} frames)`);
