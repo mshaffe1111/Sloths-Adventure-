@@ -73,3 +73,5 @@ badge goes, not a second card.
 **Conflict-touched on 596171612** (the same 88 files, accept form, base 3d07379e7): `# tests 777 # pass 777 # fail 0 # cancelled 0
 # todo 0`, EXIT 0 (logs/touched-596171612.txt). On the way: f7211cb46's run went red on chimeOnce 2 and 5 (the kit's tip waited for a row
 laid PAST its chime), and was stopped; the `upTo` limit fixed it in 596171612.
+
+**Lock on 596171612** vs 3d07379e7: `lock: 102/102 stages unchanged` (logs/lock44-head-596171612.txt).
