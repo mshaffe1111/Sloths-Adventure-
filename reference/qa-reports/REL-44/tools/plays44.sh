@@ -28,7 +28,7 @@ print('# page errors', len(d.get('errs', [])), d.get('errs', [])[:3]); print('# 
 print('# lives', d['det'].get('lives'), 'hits', len(d['det'].get('hits') or []), 'respawns', d['det'].get('respawns'), 'rescueWhy', d['det'].get('rescueWhy'))
 cards = sorted(f for f in os.listdir(D) if f.startswith('card-'))
 # every LAID line of this level (its says rows, laid-<id>.json from laidlines.ts, this setting): on the card or not, and where
-laid = json.load(open(laidf))[setting]
+laid = json.load(open(laidf))[setting] if os.path.exists(laidf) else []  # (4-6 and 4-9, freeze 4: no laid list; their lines are read off `said`)
 for L in laid:
     pat = (L['text'] or '')[:28]
     hits = [s for s in said if pat and pat in s]
@@ -40,7 +40,7 @@ for L in laid:
     print(f'# LAID x{L["x"]} "{L["text"][:60]}": ON THE CARD: YES x{len(hits)}, first at {t} s x{x} ({(x - L["x"]) if x is not None else "?"} px from its spot){late}; frame {fr[0] if fr else "none saved"}')
 # every wind lane's chime: HEARD (a chime ring the page played, det.chimes) with that chime IN VIEW (camera.x <= its x <= camera.x +
 # viewportWidth, world px) while he was still short of the lane (his x < the lane's x0): the lead 4:53 PM
-ch = json.load(open(chf)); rings = d['det'].get('chimes') or []
+ch = json.load(open(chf)) if os.path.exists(chf) else {'chimes': [], 'zones': {}}; rings = d['det'].get('chimes') or []
 print('# chime rings recorded:', len(rings), 'hook error:', d['det'].get('chimeHookErr'))
 for c in ch['chimes']:
     z = ch['zones'][c['zone']]

@@ -22,6 +22,8 @@ cast() { local st=$1 sd=$2 tag=$3; local H=$(git rev-parse HEAD); local h=${H:0:
   cp $T/$n.txt $T/$n-rows.jsonl $T/$n-rowsread.txt $F/
   keep "REL-44: $n" $F/$n.txt $F/$n-rows.jsonl $F/$n-rowsread.txt; }
 FROZEN=c609c46d2c6cec2139565ec52465e0ee985fd634; MAIN=8939dee947f7bea567c810fb64bf5953ed649c1e
+# (freeze 4, the lead 8:16-8:17 PM: `cast44.sh <full head> "<stages>" <seeds>` runs only those stages at that head, e.g. 4-6 and 4-9 s1-12)
+if [ -n "$1" ]; then at $1; for s in $2; do cast $s ${3:-1-12}; done; echo "CAST DONE $(TZ=America/New_York date)"; exit 0; fi
 at $FROZEN; cast 4-3 1-40; cast 4-4 1-40; cast 4-1 1-12; cast 4-2 1-12
 at $MAIN; cast 4-1 1-12 -main; cast 4-2 1-12 -main
 echo "CAST DONE $(TZ=America/New_York date)"
