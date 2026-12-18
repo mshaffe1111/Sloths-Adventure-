@@ -91,3 +91,11 @@ export function warmGorgeArt(): void {
 export function gorgePic(k: GorgePiece): HTMLImageElement | null {
   return pics[k] ?? null;
 }
+
+/** the tests set a piece's picture and the mist's foot straight in (stand-ins), or clear them all (`k` null) */
+export function setGorgeArtForTest(k: GorgePiece | null, img: HTMLImageElement | null, foot?: MistFoot | null): void {
+  if (!k) { for (const p of Object.keys(pics) as GorgePiece[]) delete pics[p]; mistFoot = null; return; }
+  if (img) pics[k] = img;
+  else delete pics[k];
+  if (foot !== undefined) mistFoot = foot;
+}
