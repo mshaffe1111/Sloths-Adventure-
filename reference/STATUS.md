@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -86,6 +86,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   knocked down, cover-to-cover only while the horn lookout is turned away), by the pieces' own state; w4RealReach 4-8 green on a scratch merge
   with t-direct-48, plants red, every other RealReach unchanged. Base t-eng-48f 8ac91bc22; branch t-eng-48h; budget 1 h 15, stop 1 h 45.
   STARTED 7:46 PM (its date) on 8ac91bc22, t-eng-48h; scratch merges with t-direct-48 f19609dd2. Hard stop 9:31.
+  CHECKPOINT 7:57: 4-8 REACHES THE SHRINE in RealReach on scratch merge df2975714 (8ac91bc22 + t-direct-48 f19609dd2): base merge 0/1,
+  head 1/1; 4 keepers freed by fruit, 0 horn blows; plants fruit OFF / hide OFF each red. Guards pass by the walk's existing wait.
+  MERGE NOTE: ENG-48E took 4-8 out of w4RealReach.test.ts's STAGES (5ac38d053); DIRECT-48's merge must put '4-8' back.
 - ENG-48F session_01FhBbYMXXpCtgF8fPmT3gcm (engine, high): CREATED 6:25 PM. Brief eng-48f.txt (8b16fcaf6): caught in the open when a horn
   blows sends him back behind the last veil (no life lost); every horn stretch. Base 8fa56b976 (t-eng-48e), branch t-eng-48f; 4-8 checks on
   a scratch merge with t-direct-48. Budget 1 h 15, hard stop 1 h 45 from its start.
@@ -309,6 +312,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   REPORTED 7:25-7:26: pushed 4ed65170a/f19609dd2: flag (flags end 17810), petals (pickupCheck [] both), rock A phased (first fall 2.17-
   2.91 s, closest 149 px at top run 285 px/s, no heart in 6 s; stageStart green both shapes), old pins retired with what checks each.
   castBots 4-8 s1-40 both: 360/360 shrine, 359 PASS (kid E s20 rescue, named), min 145.9 s. Idle until ENG-48E/F/G.
+  ITS MERGE ORDER (when 48E/48F/48G/48H/48D are accepted): merge each by hash; add the TOP beat's views line (x 19070, y 1140, scale
+  0.62); put '4-8' back in w4RealReach.test.ts's STAGES; then the whole suite, castBots 4-8 s1-40, page plays, lock.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
