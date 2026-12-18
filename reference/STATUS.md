@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:25 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -96,6 +96,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   RED (horn toy, child Normal, one rescue) = a NEW red from the send-back (report :19). 7:07 PM: the lead WITHDREW ruling (A) for it
   (a failing check is fixed, never loosened): fix in the piece (turn-away/bristle sized to ~90 px/s over the 390 px widest cover gap),
   keepBots 3/3, wall still holds on Normal, child N re-run. Easy hide-OFF 2/12 (Easy's mercy): RULED keep the shipped hold. Stop 8:10.
+  REPORTED 7:24 'DONE' (e209d58f3): touched 918/914/3 (keepBots 1 = its own; w4Runtime guard + flags inherited from 48E's retirement,
+  green on the scratch merge; 1 unaccounted = a todo). Crossed the lead's 6:48 and 7:07 (unread). 7:25 PM: re-sent: NOT DONE, fix keepBots
+  test 1 in the piece; keep the shipped Easy hold. Stop 8:10.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
