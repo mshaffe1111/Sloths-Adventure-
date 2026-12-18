@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 9:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 9:18 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -335,7 +335,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ITS MERGE ORDER (when 48E/48F/48G/48H/48D are accepted): merge each by hash; add the TOP beat's views line (x 19070, y 1140, scale
   0.62); put '4-8' back in w4RealReach.test.ts's STAGES; groundwork.test.ts:96 'goals' (red on 48E: '2 stages checked', the old
   hand-built 4-8 retired): floor 3 -> 2 with its comment naming where the new 4-8's Normal goal is judged, and that judgement added to
-  directLevel48.test.ts (Matt's band, plants), as 3-9's was; then the whole suite, castBots 4-8 s1-40, page plays, lock. 8:44 PM LANE LOOK: the lead's ENG-48E run (143/223) found a second red that belongs to this merge: stageSheets.test.ts 'W4_FALL_STAGES: the stages with falls' lists '4-8' but 8fa56b976 builds no 4-8 with falls (48E retired the old hand-built 4-8; stageSheets.ts unchanged by 48E). At the merge: if the new 4-8 lays falls the test goes green; if not, drop '4-8' from W4_FALL_STAGES (stageSheets.ts:175), ruled by the lead as part of the retirement, and stills prove no falls sheet is asked for.
+  directLevel48.test.ts (Matt's band, plants), as 3-9's was; then the whole suite, castBots 4-8 s1-40, page plays, lock. 8:44 PM LANE LOOK: the lead's ENG-48E run (143/223) found a second red that belongs to this merge: stageSheets.test.ts 'W4_FALL_STAGES: the stages with falls' lists '4-8' but 8fa56b976 builds no 4-8 with falls (48E retired the old hand-built 4-8; stageSheets.ts unchanged by 48E). At the merge: if the new 4-8 lays falls the test goes green; if not, drop '4-8' from W4_FALL_STAGES (stageSheets.ts:175), ruled by the lead as part of the retirement, and stills prove no falls sheet is asked for. 9:18 PM: GO ON THE MERGE (lead's message): merge 3ee31a583, 61ac4e3a6, c29299910 into t-direct-48 (f19609dd2); then items 1-5 (views line, '4-8' in w4RealReach, groundwork floor 2 + the Normal-goal judgement in directLevel48.test, stageSheets 4-8 falls, w4Runtime guard+flags green); whole suite, castBots 4-8 s1-40, page plays both shapes, lock; expect ~163.8/~136.5; hide-OFF plant again. Budget 1 h 30, hard stop 11:35 PM; checkpoint after the merge and suite.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -693,3 +693,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 8:44 PM Lane look: ENG-43FIX stills not pushed yet (asked 8:40); REL-44 idle; 48E run 143/223 (stageSheets 4-8 falls red -> DIRECT-48's merge); 48F run 78/84.
 - 8:50 PM ENG-48F ACCEPTED BY RULING 8ac91bc22 (lead's touched run 915/2 inherited/1 todo). Left for DIRECT-48: 48E only.
 - 9:17 PM ENG-48E ACCEPTED BY RULING 8fa56b976. All five 4-8 engine jobs accepted (48E, 48F, 48G, 48H, 48D): DIRECT-48's merge starts.
+- 9:18 PM DIRECT-48 resumed: GO on the 4-8 merge (hard stop 11:35 PM).
