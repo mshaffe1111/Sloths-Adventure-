@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:25 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -218,6 +218,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   runs it himself on 8fa56b976 (6:25 PM, wt-tl, background); accept on that. ENG-48F moved to a FRESH session (below). 6:28 it had restarted a touched pass and meant to
   start ENG-48F itself; told 6:29 PM to STOP (the lead's run stands; ENG-48F is the fresh session's alone). Its list of what each retired 4-8
   test covered is in its 6:28 message (w4Stage48 deleted; w4Runtime freed-chick + 'netting' row, w4Puzzles/w4Water/w4RealReach 4-8 rows).
+  7:26 PM: the lead's touched run on 8fa56b976 STOPPED at the 30-min background cap after ~256 of 472 files (1756 ok, only TODO
+  R-165.312). Re-running files 250-472 one log per file (scratchpad/t48e-status.txt). Expected inherited on 48E alone: w4Runtime 'a guard
+  (4-8)' and 'the flags (World 4)' (null w4 after the old 4-8's retirement; green on the scratch merge with t-direct-48, ENG-48F REPORTED).
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
