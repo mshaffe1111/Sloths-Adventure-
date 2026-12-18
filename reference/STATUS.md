@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:22 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -97,6 +97,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   CHECKPOINT 7:57: 4-8 REACHES THE SHRINE in RealReach on scratch merge df2975714 (8ac91bc22 + t-direct-48 f19609dd2): base merge 0/1,
   head 1/1; 4 keepers freed by fruit, 0 horn blows; plants fruit OFF / hide OFF each red. Guards pass by the walk's existing wait.
   MERGE NOTE: ENG-48E took 4-8 out of w4RealReach.test.ts's STAGES (5ac38d053); DIRECT-48's merge must put '4-8' back.
+  ENG-48H ACCEPTED BY RULING 8:22 PM 3ee31a583 (report d269d9067): w4RealReach 4-8 base merge 0/1 -> head 1/1 (Normal and Easy, 0 missed,
+  0 traps, 0 blows); plants red (Easy hide OFF: 23 blows, still reaches: as ruled); new w4KeepReach.test 12/12; other RealReach stages
+  identical 22/22; touched 29/29/0 (accept.ts misparsed 'misses 4 of 4'; the 4 files are in its subtests, CHECKED); lock 102/102. Lane IDLE.
 - ENG-48F session_01FhBbYMXXpCtgF8fPmT3gcm (engine, high): CREATED 6:25 PM. Brief eng-48f.txt (8b16fcaf6): caught in the open when a horn
   blows sends him back behind the last veil (no life lost); every horn stretch. Base 8fa56b976 (t-eng-48e), branch t-eng-48f; 4-8 checks on
   a scratch merge with t-direct-48. Budget 1 h 15, hard stop 1 h 45 from its start.
