@@ -102,7 +102,10 @@ test('watching, it sees him standing in the open: it bristles for its stare, the
   for (const s of SETTINGS) play(s, (sim) => {
     const hp = sim.p.hp;
     const { m, st, w4, stare } = caughtAt(sim, veil1, 1760);
-    assert.ok(Math.abs(stare - m.stare) < 0.1, `${s}: bristled ${stare.toFixed(2)} s, not ${m.stare}`);
+    // (its bristle: its stare, plus the time a slow player needs to reach the nearest cover from 1760, the stretch's end 100 px on, less the
+    //  stare (HORN.slow, HORN.grace; the lead's ruling 7:07 PM 12-17))
+    const want = m.stare + Math.max(0, Math.min(HORN.grace, (T.stretch[1] - 1760) / HORN.slow - m.stare));
+    assert.ok(Math.abs(stare - want) < 0.1, `${s}: bristled ${stare.toFixed(2)} s, not ${want.toFixed(2)}`);
     assert.equal(w4.hornRocks.length, 1, `${s}: one rock called down`);
     assert.equal(rockAt(w4.hornRocks[0], sim.t + 0.01).phase, 'warn', `${s}: its shadow first`);
     assert.ok(w4.scoot && w4.sendBacks === 1, `${s}: no send-back`);

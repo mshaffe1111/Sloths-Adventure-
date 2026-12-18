@@ -95,7 +95,11 @@ export const CAP = {
 /** HORN: the horn lookout's numbers: its look clock's defaults (s), how high over the floor the soldiers' rock lets go (px), its shadow's
  *  warning (s, Easy longer: laid; never shorter than World 4's other falling rocks' 1.4 s, the lead's ruling 12-15, hornLookRow.test.ts), how far ahead of him it is aimed (his speed times the rock's warning and fall, at most `lead` px), and the
  *  fumble beat's length (s) */
-export const HORN = { look: 3, away: 4, top: 560, warn: 1.4, lead: 640, fumble: 2.2, calm: 0.5 } as const;
+export const HORN = { look: 3, away: 4, top: 560, warn: 1.4, lead: 640, fumble: 2.2, calm: 0.5, slow: 70, grace: 3 } as const;
+/* (`slow`, `grace`, ENG-48F, the lead's ruling 7:07 PM 12-17: when it starts to bristle at him out in the open, its bristle is long
+ *  enough for the slowest player (the child tier's stop-start thumb, about 70 px/s, logs/ENG-48F trace seed 4) to reach the nearest
+ *  water or the stretch's end, at most `grace` s more; the extra ends the moment he is in the water, so stopping there saves him and a
+ *  dash through it does not) */
 /* (`calm`, ENG-48F: once it bristles at him, only `calm` s still in the water settles it; a dash through a veil does not. Its bristle
  *  holds while he is in there and runs on when he comes out: on Easy's doubled bristle a walk veil to veil never stopping used to get
  *  across unseen, 4-8's kid bot hide OFF 129 s vs 160 s with it, ENG-48F logs/skills48-kid-probe.txt) */
@@ -118,6 +122,12 @@ const lookPos = (c: Capuchin, t: number, s?: CapState): number =>
 export function looking(c: Capuchin, t: number, s?: CapState): boolean {
   if (!c.horn) return true;
   return lookPos(c, t, s) < c.horn.look;
+}
+/** the extra bristle a horn lookout gives him at px when it starts to bristle: time for the slowest player to reach the nearest cover
+ *  (`covers`: each a span he is hidden in, or past), less its own bristle, at most HORN.grace (s) */
+export function bristleGrace(c: Capuchin, px: number, covers: ReadonlyArray<readonly [number, number]>): number {
+  const d = Math.min(...covers.map(([a, b]) => (px < a ? a - px : px > b ? px - b : 0)));
+  return Number.isFinite(d) ? Math.max(0, Math.min(HORN.grace, d / HORN.slow - (c.stare ?? CAP.stare))) : 0;
 }
 /** seconds left of the horn lookout's watch at time t (0 while it is turned away) */
 export function watchLeft(c: Capuchin, t: number, s?: CapState): number {
@@ -169,6 +179,8 @@ export interface CapState {
   lookFrom?: number;
   /** the horn lookout: seconds he has been hidden while it bristles (HORN.calm settles it) */
   hid?: number;
+  /** the horn lookout: seconds added to this bristle so a slow player can reach the nearest cover (HORN.slow, HORN.grace); 0 once in it */
+  grace?: number;
 }
 
 export function newCapuchin(c: Capuchin): CapState {
@@ -179,6 +191,7 @@ const go = (s: CapState, mode: CapMode): void => {
   s.mode = mode;
   s.t = 0;
   s.hid = 0;
+  s.grace = 0;
 };
 
 // ───────────────────────────── thief ─────────────────────────────
@@ -299,9 +312,10 @@ export function stepLookout(
   if (s.mode === 'stare') {
     // (the horn lookout: hidden in its sight, its bristle holds until he has been still in there HORN.calm s; out again sooner, it runs on)
     const hiding = !!c.horn && hidden && !s.fumbled && looking(c, t, s) && px >= (c.x0 ?? c.x - 300) && px <= (c.x1 ?? c.x + 300);
+    if (hiding) s.grace = 0;
     if (hiding && (s.hid = (s.hid ?? 0) + dt) < HORN.calm) s.t -= dt;
     else if (!sees) go(s, 'sit'); // he got back under cover in time
-    else if (s.t >= (c.stare ?? CAP.stare)) {
+    else if (s.t >= (c.stare ?? CAP.stare) + (s.grace ?? 0)) {
       go(s, 'screech');
       s.cool = CAP.rest;
       return { screech: true };

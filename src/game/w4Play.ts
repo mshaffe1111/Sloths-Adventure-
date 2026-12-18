@@ -19,7 +19,7 @@ import { drawLogArt } from './protoArt.ts';
 import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { COLLAR_AT, drawCollar } from './collarArt.ts';
 import { drawKeepHorn, drawKeepPose, isKeepPose, keepPoseSize, type KeepPose } from './keepArt.ts';
-import { CAP, capBlocks, fumbleHorn, HORN, looking, newCapuchin, SCOOT, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
+import { bristleGrace, CAP, capBlocks, fumbleHorn, HORN, looking, newCapuchin, SCOOT, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { sound } from './audio.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
@@ -566,6 +566,11 @@ export class W4Play {
         // (a horn lookout: the last place on its floor it could not see him, where a send-back takes him)
         if (m.horn) this.noteCover(i, m, s, p.x, p.y);
         const ev = stepLookout(m, s, p.x, h.hidden || this.scoot?.m === i, lying, dt, h.t);
+        // (a horn lookout starting to bristle: time for the slowest player to reach the nearest water or past its stretch, capuchin.ts)
+        if (m.horn && s.mode === 'stare' && s.t === 0) {
+          const big = 1e9;
+          s.grace = bristleGrace(m, p.x, [...this.hornVeils(m).map((w) => [w.x, w.x + w.width] as const), [-big, m.x0 ?? -big], [m.x1 ?? big, big]]);
+        }
         const keeper = m.stair !== undefined;
         // (the horn lookout fumbles its horn as he reaches the top: the played beat, once a visit)
         if (m.horn && !s.fumbled && Math.abs(p.x - m.horn.fumble) < 40 && Math.abs(p.y - s.y) < 200) {

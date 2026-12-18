@@ -3,19 +3,19 @@ TAP version 13
 # Subtest: the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer, never under World 4's other rocks' warning
 ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer, never under World 4's other rocks' warning
   ---
-  duration_ms: 51.151342
+  duration_ms: 69.444982
   type: 'test'
   ...
 # Subtest: turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
 ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
   ---
-  duration_ms: 27.891989
+  duration_ms: 26.300855
   type: 'test'
   ...
 # Subtest: watching, it sees him standing in the open: it bristles for its stare, then blows: one rock called down, shadow first, and he scoots back behind the last veil he left (no heart, no life, readable: never a cut), and its watch starts again from there (both settings)
 not ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows: one rock called down, shadow first, and he scoots back behind the last veil he left (no heart, no life, readable: never a cut), and its watch starts again from there (both settings)
   ---
-  duration_ms: 4.0505
+  duration_ms: 4.106184
   type: 'test'
   location: '/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:100:1'
   failureType: 'testCodeFailure'
@@ -26,7 +26,7 @@ not ok 3 - watching, it sees him standing in the open: it bristles for its stare
   actual: ~
   operator: '=='
   stack: |-
-    <anonymous> (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:108:12)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:111:12)
     <anonymous> (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:35:71)
     withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:123:16)
     play (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:35:12)
@@ -40,9 +40,9 @@ not ok 3 - watching, it sees him standing in the open: it bristles for its stare
 # Subtest: caught before he has reached any veil, he is sent back out past the end of its stretch he came in by; walking on in its sight never gets him past the water he left (both settings)
 not ok 4 - caught before he has reached any veil, he is sent back out past the end of its stretch he came in by; walking on in its sight never gets him past the water he left (both settings)
   ---
-  duration_ms: 2.226137
+  duration_ms: 2.433387
   type: 'test'
-  location: '/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:135:1'
+  location: '/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:138:1'
   failureType: 'testCodeFailure'
   error: "normal: sent back to 820, not out past the stretch's start"
   code: 'ERR_ASSERTION'
@@ -51,11 +51,11 @@ not ok 4 - caught before he has reached any veil, he is sent back out past the e
   actual: false
   operator: '=='
   stack: |-
-    <anonymous> (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:139:12)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:142:12)
     <anonymous> (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:35:71)
     withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:123:16)
     play (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:35:12)
-    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:136:29)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:139:29)
     Test.runInAsyncScope (node:async_hooks:214:14)
     Test.run (node:internal/test_runner/test:1047:25)
     Test.processPendingSubtests (node:internal/test_runner/test:744:18)
@@ -65,31 +65,31 @@ not ok 4 - caught before he has reached any veil, he is sent back out past the e
 # Subtest: the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
 ok 5 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
   ---
-  duration_ms: 0.414758
+  duration_ms: 0.330036
   type: 'test'
   ...
 # Subtest: hidden in a veil while it watches, it never bristles and no rock comes (both settings)
 ok 6 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
   ---
-  duration_ms: 6.108941
+  duration_ms: 5.715835
   type: 'test'
   ...
 # Subtest: reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
 ok 7 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
   ---
-  duration_ms: 17.193469
+  duration_ms: 20.285041
   type: 'test'
   ...
 # Subtest: the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, a narrow veil, or a fumble too far from it to frame both upright
 ok 8 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, a narrow veil, or a fumble too far from it to frame both upright
   ---
-  duration_ms: 2.169895
+  duration_ms: 1.607776
   type: 'test'
   ...
 # Subtest: watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen, or once it has fumbled
 ok 9 - watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen, or once it has fumbled
   ---
-  duration_ms: 7.888186
+  duration_ms: 5.325237
   type: 'test'
   ...
 1..9
@@ -100,5 +100,5 @@ ok 9 - watching his floor from off the screen, its edge glows: faint while it wa
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 966.949171
+# duration_ms 1193.555625
 EXIT 1
