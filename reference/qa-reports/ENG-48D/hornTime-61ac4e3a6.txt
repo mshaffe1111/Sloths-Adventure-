@@ -1,0 +1,36 @@
+# hornTime.test.ts on t-eng-48d working tree
+TAP version 13
+# Subtest: the stretch: open legs between the veils over its floor; a veil off its floor or a plain fall is no cover; the fumble ends it
+ok 1 - the stretch: open legs between the veils over its floor; a veil off its floor or a plain fall is no cover; the fumble ends it
+  ---
+  duration_ms: 1.308568
+  type: 'test'
+  ...
+# Subtest: one open leg that fits a turn-away: no hold at the best arrival; on average, the wait for a turn-away with the leg still in it
+ok 2 - one open leg that fits a turn-away: no hold at the best arrival; on average, the wait for a turn-away with the leg still in it
+  ---
+  duration_ms: 0.500319
+  type: 'test'
+  ...
+# Subtest: two open legs that do not fit one turn-away together: at the best arrival he waits once behind the veil for the next
+ok 3 - two open legs that do not fit one turn-away together: at the best arrival he waits once behind the veil for the next
+  ---
+  duration_ms: 0.441043
+  type: 'test'
+  ...
+# Subtest: summed over the stage: every horn lookout, a lookout with no horn none; nothing on a stage without World 4
+ok 4 - summed over the stage: every horn lookout, a lookout with no horn none; nothing on a stage without World 4
+  ---
+  duration_ms: 1.070185
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 240.7394
+EXIT 0

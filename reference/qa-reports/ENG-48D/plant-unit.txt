@@ -1,0 +1,53 @@
+PLANT on e32d5febc (scratch merge B): hornSeconds returns 0, hornTime.test.ts
+TAP version 13
+# Subtest: the stretch: open legs between the veils over its floor; a veil off its floor or a plain fall is no cover; the fumble ends it
+ok 1 - the stretch: open legs between the veils over its floor; a veil off its floor or a plain fall is no cover; the fumble ends it
+  ---
+  duration_ms: 1.306291
+  type: 'test'
+  ...
+# Subtest: one open leg that fits a turn-away: no hold at the best arrival; on average, the wait for a turn-away with the leg still in it
+ok 2 - one open leg that fits a turn-away: no hold at the best arrival; on average, the wait for a turn-away with the leg still in it
+  ---
+  duration_ms: 0.570382
+  type: 'test'
+  ...
+# Subtest: two open legs that do not fit one turn-away together: at the best arrival he waits once behind the veil for the next
+ok 3 - two open legs that do not fit one turn-away together: at the best arrival he waits once behind the veil for the next
+  ---
+  duration_ms: 2.754825
+  type: 'test'
+  ...
+# Subtest: summed over the stage: every horn lookout, a lookout with no horn none; nothing on a stage without World 4
+not ok 4 - summed over the stage: every horn lookout, a lookout with no horn none; nothing on a stage without World 4
+  ---
+  duration_ms: 1.178814
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/m48p/src/game/hornTime.test.ts:45:1'
+  failureType: 'testCodeFailure'
+  error: 'one horn lookout: 0 vs 2'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    near (/tmp/claude-0/s/881042970637/scratchpad/m48p/src/game/hornTime.test.ts:11:73)
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/m48p/src/game/hornTime.test.ts:47:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 432.278358
+EXIT 1

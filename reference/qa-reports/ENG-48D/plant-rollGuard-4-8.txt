@@ -1,0 +1,59 @@
+PLANT on e32d5febc (scratch merge B): hornSeconds returns 0, rollGuard 4-8
+TAP version 13
+# Subtest: 4-8: every sampled roll is long enough and passes the level check
+not ok 1 - 4-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 581.352357
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/m48p/src/game/rollGuard.test.ts:42:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   '?layout=0: 117 s for a quick player (needs 120)',
+    +   '?layout=72140: 117 s for a quick player (needs 120)',
+    +   '?layout=173901: 117 s for a quick player (needs 120)',
+    +   '?layout=932513: 117 s for a quick player (needs 120)',
+    +   '?layout=427189: 117 s for a quick player (needs 120)',
+    +   '?layout=217225: 117 s for a quick player (needs 120)',
+    +   '?layout=654936: 117 s for a quick player (needs 120)',
+    +   '?layout=896082: 117 s for a quick player (needs 120)',
+    +   '?layout=115806: 117 s for a quick player (needs 120)',
+    +   '?layout=978723: 117 s for a quick player (needs 120)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '?layout=0: 117 s for a quick player (needs 120)'
+    1: '?layout=72140: 117 s for a quick player (needs 120)'
+    2: '?layout=173901: 117 s for a quick player (needs 120)'
+    3: '?layout=932513: 117 s for a quick player (needs 120)'
+    4: '?layout=427189: 117 s for a quick player (needs 120)'
+    5: '?layout=217225: 117 s for a quick player (needs 120)'
+    6: '?layout=654936: 117 s for a quick player (needs 120)'
+    7: '?layout=896082: 117 s for a quick player (needs 120)'
+    8: '?layout=115806: 117 s for a quick player (needs 120)'
+    9: '?layout=978723: 117 s for a quick player (needs 120)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/m48p/src/game/rollGuard.test.ts:54:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1833.541968
+EXIT 1
