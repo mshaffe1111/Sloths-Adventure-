@@ -8,7 +8,7 @@
  *   2 somewhere else the gap's edge has no spot: the spot is up a little climb, on the shelf over the gap, and its frond bridges from there
  *   3 the bud        a face no jump climbs; a bud at its foot opens while he waits on it, then its pad lifts him one storey while he keeps
  *                    still (slow is not stopped; it never sinks)
- *   4 the mist       standing on the spot settles the mist and the hidden ledges show; moving brings it back, so the way is remembered
+ *   4 the mist       standing on the spot settles the mist and the hidden ledges show; once settled it stays settled (the lead, 12-17)
  *   5 Meeca's note   her broad leaf opens only while he stands before it, and Dot reads the note on it word for word (finds.ts w4_note,
  *                    never retyped); then a heart and a flag, and the panel 'bloom.hurry' past them, where he is safe (the pool is cut: the lead, 12-15)
  *   6 the order      bud B lifts him to a shelf of petals; frond A at the gap's edge is the way on. Grown, A's frond shades B (B stays

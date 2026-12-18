@@ -414,7 +414,7 @@ export interface Beat {
    *          keeps still, stops where it is if he moves, never sinks, stays at the top. `rise` 0: it only opens: `exit` (the great bud
    *          before the shrine: the shrine is shut until it opens, and Dot says why, `say`, required) or `look` 'leaf' (Meeca's broad
    *          leaf: `say` is her note, required, read word for word as it opens)
-   *   mist   the mist settles while he stands, and the ledges it hides (`hides`, laid by the row: x0..x1 at y) show; move and it rises
+   *   mist   the mist settles while he stands, and the ledges it hides (`hides`, laid by the row: x0..x1 at y) show; once settled it stays
    * `shades`: the ids of the spots this one shades once grown (a spot in shade no longer fills): the order matters. The level check proves
    * no order of growing strands him (puzzleCheck.ts patienceLocks). Checked (patienceFaults): every stand on a floor, a frond's bridge
    * landing on one, a bud's top over it and in the world, a great bud before the shrine with Dot's words, a leaf with its note, shades

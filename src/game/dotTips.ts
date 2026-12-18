@@ -173,7 +173,6 @@ export const REMINDS_OF: Readonly<Record<string, string>> = {
   'hint.4-5.shadow': 'sovereign',
   'Hide! Water or a bush!': 'veil',
   'hint.4-5.two': 'lookout',
-  'w4.mist': 'mist',
   'hint.4-6.mist2': 'mist',
   'hint.4-9.mist': 'mist',
   'hint.4-6.eagletsMist': 'eaglets',

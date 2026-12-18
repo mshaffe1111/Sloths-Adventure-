@@ -165,7 +165,6 @@ test('the mist: thick until he stands still on the spot, clear once it settles, 
     assert.ok(w.mistAt(step.y) < 0.05, `seed ${s}: the mist came back as he moved`);
     run(w, h, 10);
     assert.ok(w.mistAt(step.y) < 0.05, `seed ${s}: the mist came back`);
-    assert.ok(!tips.includes('w4:mist'), `seed ${s}: Dot says the mist is coming back`);
     // the hidden ledges stay solid the whole time (the engine never takes them away)
     for (const id of m.hides!) assert.ok(!plats.find((p) => p.id === id)!.broken);
   }
