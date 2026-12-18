@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -160,6 +160,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   runs lock on fa3eec972 in its own worktree (scratchpad/wt-q4), then accepts by ruling. Lane IDLE.
   7:43: it CONFIRMED the fa3eec972 lock log was its base (its checkout did not take); REPORT.md's 102/102 on fa3eec972 is wrong until
   the lead's own check lands. The lead's touched list from 217e7ea6a = 76 files, ALL in its log (CHECKED).
+  ENG-QUEUE4 ACCEPTED BY RULING 7:59 PM fa3eec972 (tip ddb31ea70): the lead's own lock on fa3eec972 vs its base record 102/102, EXIT 0
+  (reference/qa-reports/LEAD/lock-eng-queue4-fa3eec972.txt; its REPORT.md's 102/102 line was the base's); touched 76/76 files in its log,
+  552/551/1 (mistLook #7 inherited). Goes to REL-45. CARRIED: the 4-2 tapped wind-line drop (same on base).
 - ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine, high): CREATED 5:43 PM. Brief eng-chime2.txt (9bc72b45d). A chime rings for its LANE
   (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
