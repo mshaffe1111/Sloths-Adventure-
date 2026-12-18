@@ -18,7 +18,8 @@ if (!stage || !outDir || !['normal', 'easy'].includes(setting)) { console.error(
 const port = Number(process.env.PORT || 5198);
 fs.mkdirSync(outDir, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'] });
+// (its own process group: killing npx alone left vite serving after the stills, ENG-48F)
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: root, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
 let vout = '';
 vite.stdout.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
@@ -81,5 +82,5 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   await ctx.close();
 }
 await browser.close();
-vite.kill();
+try { process.kill(-vite.pid); } catch { vite.kill(); }
 process.exit(bad ? 1 : 0);
