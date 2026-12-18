@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -28,8 +28,10 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
   success; CHECKED): https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.13-58/app-debug.apk. Site: gh-pages
   d91b46b99 "Publish 8939dee" (run 49702613585 success; CHECKED via the API; the live host is blocked from here).
 - World 3: 9 of 9 live. World 4: 2 of 9 live (4-1 in 0.10.12, 4-2 in 0.10.13).
-- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 3 579a85d8c (HELD by Matt 8:10 PM; FREEZE 4 e6d5e1dad in its checks) (version 1797551176-ef44, 430 files,
-  smoke OK; CHECKED by the lead). SENT TO MATT 7:56 PM with the full set green; waiting for his "push".
+- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 4 e6d5e1dad (version 1797565676-e41a, 430 files,
+  smoke OK title/1-1/2-5 0 problems; CHECKED by the lead), updated 10:49 PM with the full set GREEN (CI 50212390097 completed success
+  31/31, CHECKED; REL-44's list green; the lead's own 4-3 play both shapes, every frame LOOKED). Freeze 3 was HELD by Matt 8:10 PM for
+  4-3's fern and mist; both fixed. REPORT.md and PR-BODY.md final on release-0.10.14 5ffe8e2b0. Waiting for Matt's play and his "push".
 - The next release merge adds `thing: 'chimes'` to 4-2's row (level42.ts:355).
 
 ## Today, Thu 12-17: what reaches Matt, and by when
@@ -492,7 +494,13 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-LIP, ENG-CI, ENG-39A, ENG-39B, ENG-39C, ENG-41A.
 
 ## Next, in order (each item's detail: reference/archive/status/2026-12-15.md "Next")
-1. 0.10.14 (4-3 + 4-4): REL-44 re-freezes once ENG-R6 lands; the lead plays both, republishes EnK5, tells Matt; Matt's "push".
+1. 0.10.14 (4-3 + 4-4) on FREEZE 4 e6d5e1dad: on Matt's link, full set green; Matt plays; on his "push" the lead opens the PR
+   release-0.10.14 -> main (body PR-BODY.md, not a draft), sends him the link, checks the deploy, gh-pages and the APK. CARRIED polish
+   (Matt told): the fern deck's lower edge shows a faint dotted line at a phone's density (3 px strips; REL-44's
+   f4-deck-edge-2x crop), and the bridges raise the frame's drawImage count to 384 sideways (limit 400): ONE small engine job
+   (ENG-43FIX's wider strips where the deck is flat) fixes both, plus a phone check of the bridges beside the mist rooms'.
+   4-8: DIRECT-48's merge 76da216d5 (all five engine jobs accepted 12-17); its suite and REPORT tonight; HELD before it ships: the
+   Dot-queue engine item (the collar line late; the spire line loses its slot to lesson.shrine; on the end card meanwhile).
 2. REL-45 (4-5 + 4-6) after 0.10.14 merges: the union with main brings the queue work; adds ENG-46E 9961c5989, ENG-46F's head, ENG-46B
    job 2, ENG-QUEUE3's head, ENG-45A e89490b44 (zones #14); its bar names the lessons-ON spy trace on 4-6 on the union.
    Then 4-7 (ENG-47A resumes with its art) and 4-9 (ENG-49A); 4-8 in DIRECT-48 (+ ENG-48C part 1, ENG-48E parts 2-5, ENG-48D waits).
@@ -710,3 +718,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 9:57 PM The lead's 4-3 play on freeze 4 DONE both shapes: the fern and the mist fixed (LOOKED, every frame).
 - 10:12 PM MATT: close up for tonight once current work is done. Told REL-44 (finish the freeze-4 list, report, stop) and DIRECT-48 (finish the suite, REPORT, stop). CI 22/31 green, 9 running.
 - 10:26 PM Lane look (closing up): freeze 4 CI 28/31 green, 3 test shards running (CHECKED); REL-44 finishing its list; DIRECT-48's suite lands ~11:40; test page pre-built from e6d5e1dad, not published.
+- 10:49 PM FREEZE 4 GREEN: CI 50212390097 success 31/31 (CHECKED); REL-44's list green (REPORT/PR-BODY final 5ffe8e2b0). Matt's link EnK5 UPDATED to freeze 4 (version 1797565676-e41a; smoke OK, CHECKED). REL-44 idle.
