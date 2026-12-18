@@ -4,7 +4,7 @@ Brief: `reference/handoffs/briefs-1215/eng-48f.txt`. Base 8fa56b976 (t-eng-48e).
 Scratch merge for every 4-8 check: 8fa56b976 + t-direct-48 a75a47bb2. One conflict, in w4Runtime.test.ts, was resolved on 48E's side
 (48E retired the nest test). Then this branch's commits were cherry-picked onto it: c8e05fc01, then eeb173d02, then fb959fcc9's rule
 applied on top ("eeb173d02+r3" in the log names).
-Clock (from `date`): start 6:25 PM, done 7:26 PM (1 h 01, inside the 1 h 15 budget). get_session shows no cost figure.
+Clock (from `date`): start 6:25 PM, report final 7:24 PM by date (inside the 1 h 15 budget). get_session shows no cost figure.
 
 ## Open for the lead (two calls I did not make)
 1. **Child tier on 4-8 Normal: 0/12, every seed rescued 1-4 times** (logs/cast48-eeb173d02+r3-s1-12.txt). Every seed still reaches the
