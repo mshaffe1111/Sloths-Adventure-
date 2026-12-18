@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 9:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 9:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -25,7 +25,7 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
   success; CHECKED): https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.13-58/app-debug.apk. Site: gh-pages
   d91b46b99 "Publish 8939dee" (run 49702613585 success; CHECKED via the API; the live host is blocked from here).
 - World 3: 9 of 9 live. World 4: 2 of 9 live (4-1 in 0.10.12, 4-2 in 0.10.13).
-- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 3 579a85d8c (version 1797551176-ef44, 430 files,
+- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 3 579a85d8c (HELD by Matt 8:10 PM; FREEZE 4 e6d5e1dad in its checks) (version 1797551176-ef44, 430 files,
   smoke OK; CHECKED by the lead). SENT TO MATT 7:56 PM with the full set green; waiting for his "push".
 - The next release merge adds `thing: 'chimes'` to 4-2's row (level42.ts:355).
 
@@ -431,7 +431,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   8:15: FREEZE 4 list written (FREEZE.md on 9e55f96ad): squash M-43FIX, freeze, CI whole, the 4-3 grep set, lock, castBots 4-3 s1-40,
   page plays both shapes with stills every 0.3 s across all 5 fronds and 2 mist runs, each frame judged, test page. OWNED: its freeze-2
   stills showed Pokey under haze on the mist ledges and it wrote 'the mist settles'; no still ever crossed a fern. 8:16 PM: told the fix
-  also changes words (hint.4-6.mist/mist2, hint.4-9.mist; w4.mist retired) and the live old 4-6/4-9's mist; CI takes ~71 min. 8:28 PM: BEFORE for 4-6/4-9 on freeze 3 DONE (final/BEFORE-4-6-4-9.md, 48a09d525; REPORTED). castBots s1-12: 4-6 15/108 pass, 4-9 0/108 (all stuck at Dot's knot x7400, pre-existing, CARRIED); read the after at the mist spots only (tools/mistrescues.py): 4-6 71/108 runs at a mist spot, 4-9 32/108. Page: 4-6 upright SHRINE, mist reachable, no mist hint showed on the card. LEAD RULED: 4-9 page look PLACED at the stand (labelled 'PLACED, not played'), before on freeze 3 and after on freeze 4; report what makes a hint row show. 8:35 PM: 4-9 PLACED look on freeze 3 done (d26a4077c; REPORTED). It corrected its own 8:28 spot (the page's layout: stand x31703-31903, y1791). Seen: the mist settles while he stands, then COMES STRAIGHT BACK when he walks on (Matt's fault, also on old 4-9; ENG-43FIX item 2 fixes it). Also: the mist band's ends draw as hard vertical edges on old 4-9 (pre-existing, CARRIED). How hints show (engine.ts:3729-3760): only the LAST hint that came due in a frame is said, so a rescue drops the rest (existing behaviour, CARRIED as a question for the hint system); freeze 4's player records every line the engine hands Dot.
+  also changes words (hint.4-6.mist/mist2, hint.4-9.mist; w4.mist retired) and the live old 4-6/4-9's mist; CI takes ~71 min. 8:28 PM: BEFORE for 4-6/4-9 on freeze 3 DONE (final/BEFORE-4-6-4-9.md, 48a09d525; REPORTED). castBots s1-12: 4-6 15/108 pass, 4-9 0/108 (all stuck at Dot's knot x7400, pre-existing, CARRIED); read the after at the mist spots only (tools/mistrescues.py): 4-6 71/108 runs at a mist spot, 4-9 32/108. Page: 4-6 upright SHRINE, mist reachable, no mist hint showed on the card. LEAD RULED: 4-9 page look PLACED at the stand (labelled 'PLACED, not played'), before on freeze 3 and after on freeze 4; report what makes a hint row show. 8:35 PM: 4-9 PLACED look on freeze 3 done (d26a4077c; REPORTED). It corrected its own 8:28 spot (the page's layout: stand x31703-31903, y1791). Seen: the mist settles while he stands, then COMES STRAIGHT BACK when he walks on (Matt's fault, also on old 4-9; ENG-43FIX item 2 fixes it). Also: the mist band's ends draw as hard vertical edges on old 4-9 (pre-existing, CARRIED). How hints show (engine.ts:3729-3760): only the LAST hint that came due in a frame is said, so a rescue drops the rest (existing behaviour, CARRIED as a question for the hint system); freeze 4's player records every line the engine hands Dot. 9:50 PM: FREEZE 4 = e6d5e1dad on release-0.10.14 (M-43FIX e57aeb80d squashed from e0c617cdc); CHECKED by the lead: origin head matches, no diff to e0c617cdc outside reference/, 579a85d8c an ancestor; Candidate run 50212390097 on e6d5e1dad in_progress (started 9:49 PM; ~71 min). Grep set, lock, castBots, plays, the placed look, the deck-edge 2x crop and the test page running.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -700,3 +700,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 9:33 PM DIRECT-48 owned a typed stamp ('9:33' sent at 9:32); now runs date first.
 - 9:43 PM DIRECT-48: child N s26 is a bot fault (a real child makes it, 0.29 s spare); page plays green so far.
 - 9:46 PM ENG-43FIX ACCEPTED BY RULING e0c617cdc; sent to REL-44 for FREEZE 4 (freeze 3 + e0c617cdc).
+- 9:50 PM FREEZE 4 e6d5e1dad pushed; CI 50212390097 running (CHECKED).
