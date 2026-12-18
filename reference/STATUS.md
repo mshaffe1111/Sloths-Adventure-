@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:15 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:16 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -417,6 +417,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   just guessing where you're stepping. Also... the curling out leaf. It disappears halfway through, and then you just float." Both are
   4-3's pieces (the frond, the mist; CHECKED in level43.ts/patience.ts; 4-4 lays neither): RELEASE HELD. ENG-43FIX (brief eng-43fix.txt):
   the frond drawn whole; the mist STAYS settled once full (the lead's ruling). Then FREEZE 4 + the full set again.
+  8:15: FREEZE 4 list written (FREEZE.md on 9e55f96ad): squash M-43FIX, freeze, CI whole, the 4-3 grep set, lock, castBots 4-3 s1-40,
+  page plays both shapes with stills every 0.3 s across all 5 fronds and 2 mist runs, each frame judged, test page. OWNED: its freeze-2
+  stills showed Pokey under haze on the mist ledges and it wrote 'the mist settles'; no still ever crossed a fern. 8:16 PM: told the fix
+  also changes words (hint.4-6.mist/mist2, hint.4-9.mist; w4.mist retired) and the live old 4-6/4-9's mist; CI takes ~71 min.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
