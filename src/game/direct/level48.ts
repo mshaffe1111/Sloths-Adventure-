@@ -32,6 +32,8 @@
 import type { Beat, DirectLayout, DirectLevel, Floor, Setting, Spot } from './lay.ts';
 import type { MonkeyRow, VeilRow } from './cliffKeep.ts';
 import { GORGE_ART } from '../gorgeArt.ts';
+import { ROCK as ROCK_FALL } from '../rockfall.ts';
+import { ROCK_ROW } from './lay.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-17: a change is a text edit in that one row) */
@@ -93,6 +95,12 @@ export const ONE = {
   rocks: [{ x: 1100, every: 4, offset: 0 }, { x: 1600, every: 6, offset: 2 }, { x: 1850, every: 4, offset: 2 }, { x: 2400, every: 6, offset: 4 }] as const,
   overs: [[1200, 1380], [2000, 2180]] as const,
 } as const;
+/** rock A's first fall (s of game time, its start), the same on both settings (the lead's ruling B, 12-17 7:19 PM: stageStart.test.ts,
+ *  nothing hurts a plain walk in the first 5 s): it falls in view at 2.16-2.90 s, before any Pokey can be under it (from spawn 160 at
+ *  his top run, 285 px/s, he is first within its hit (36 px) of x 1100 at about 3.3 s), and next at 6.16 s, after a plain walk has
+ *  gone by (x 1077 at 3.4 s). Its shadow shows from 0.56 s (Easy: from the start). The offset is worked out from the setting's own
+ *  every and warn (rockfall.ts rockAt) */
+export const ROCK_A = { fall: 2.16 } as const;
 export const KEEPER = { tree: 160, monkey: 40, watch: 140 } as const;
 /** a rock's cycle (s): every, warn; Easy a second slower and a second longer warned (4-1's own Easy) */
 export const ROCK = { every: 5, warn: 1.6 } as const;
@@ -129,11 +137,11 @@ export const FOUR_B = { rock: 300, rockEvery: 6 } as const;
 /** V: the horn lookout's stretch from `x0` past the stair-head to `end` short of stair V; three veils (VEIL.w 90 or more wide, `top` over
  *  the floor) at `veils` past the stretch's start; the lookout sits on the top `monkey` past stair V, and fumbles its horn as he climbs
  *  stair V (`fumble` at the climb: within 306 px of it, hornFaults' upright frame) */
-export const FIVE = { x0: 370, end: 20, veils: [350, 800, 1250, 1700, 2300, 2900] as const, veilW: 120, veilUp: 500, monkey: 290, fumble: 0, flagIn: [2] as const } as const;
+export const FIVE = { x0: 370, end: 20, veils: [350, 800, 1250, 1700, 2300, 2900] as const, veilW: 120, veilUp: 500, monkey: 290, fumble: 0, flagIn: [2, 5] as const } as const;
 // (the stretch doubled (the lead's D, at most six veils: 5:01 PM): three walks cover to cover of 330 px, the taught rhythm (the toy's),
 //  then the turn, a new rhythm: three of 480, each nearer the end of its turn-away. Not wider: at 580, inside hornFaults' 680, every bot
 //  was held in cover till rescued (its hide skill plans a dash at 170 px/s with 0.4 s spare, castBots 4:58 PM; the lead carries that
-//  mismatch). A flag inside the third veil (`flagIn`))
+//  mismatch). A flag inside the third veil and the last (`flagIn`: levels.test.ts keeps the last flag within 2,000 px of the exit))
 /** the top: Dot's ending line `say` past stair V (once the horn has gone: it tumbles 2.2 s, about his climb), the exit `exit` past it */
 export const END = { say: 60, exit: 180 } as const;
 
@@ -178,6 +186,11 @@ function layout(setting: Setting): DirectLayout {
     patience: bud ? [{ id: bud, kind: 'bud' as const, x0: head(x) - BUD.pad, x1: head(x), floor, fill: easy ? BUD.easyFill : BUD.fill, rise: RISE }] : [],
   });
   const rockRow = (x: number, floor: number, every: number, offset = 0) => ({ x, floor, every: every + (easy ? 1 : 0), warn: ROCK.warn + (easy ? 1 : 0), offset });
+  /** the offset that starts a row's first fall at `fall` s (rockfall.ts: a cycle falls from every - shatter - fallT to every - shatter) */
+  const fallOffset = (every: number, fall: number) => {
+    const e = every + (easy ? 1 : 0), c = e - ROCK_FALL.shatter - ROCK_ROW.top / ROCK_FALL.speed;
+    return (((c - fall) % e) + e) % e;
+  };
   /** a guard at stair x with its lane (4-61's spacing) */
   const guardAt = (x: number, floor: number) => ({
     gust: { x0: x - TWO.lane, x1: x + TWO.past, floor, dir: 1 as const, chimes: [x - TWO.chime], period: TWO.period },
@@ -233,10 +246,11 @@ function layout(setting: Setting): DirectLayout {
       // (the cliff's face behind the first overhang down to the floor: the shelf reads as a ledge of the cliff he stands in under, an alcove,
       //  not a rock in the sky (the stills, 4:45 PM); art only, behind him)
       face: { x0: ONE.overs[0][0] - 110, x1: ONE.overs[0][1] + 60, top: Y.I - OVER_UP - 12, bottom: Y.I },
-      rocks: [...ONE.rocks.map((r) => rockRow(r.x, Y.I, r.every, r.offset)), rockRow(S.I - ONE.rock, Y.I, ROCK.every)],
+      rocks: [...ONE.rocks.map((r, i) => rockRow(r.x, Y.I, r.every, i === 0 ? fallOffset(r.every, ROCK_A.fall) : r.offset)), rockRow(S.I - ONE.rock, Y.I, ROCK.every)],
       climbs: [...o1.climbs, climb(S.I, Y.II, Y.I)], notches: [notch(S.I, Y.I, 1)],
       flags: [flagI, flagI2], hearts: [...heartBy(flagI), ...heartBy(flagI2)],
-      petals: [...petals(420, 820, Y.I), ...petals(2700, 2900, Y.I), ...petals(head(p1) + OUTCROP.w + 80, S.I - KEEPER.tree - 120, Y.I)],
+      // (three in the opening row (petals.ts ROW_GAP: a row of four is a solid row), one under the first ledge: waiting is paid, as in V's veils)
+      petals: [...petals(420, 700, Y.I), { x: (ONE.overs[0][0] + ONE.overs[0][1]) / 2, floor: Y.I, n: 1 }, ...petals(2700, 2900, Y.I), ...petals(head(p1) + OUTCROP.w + 80, S.I - KEEPER.tree - 120, Y.I)],
       fruit: [...k0.fruit, ...k1.fruit], monkeys: [k0.monkey, k1.monkey],
       // (the rocks' teach (the lead's words, 12-17 4:46 PM: the rocks have no kit line before the first one) a read before rock A, past
       //  the stage's opening card; the collar's where the first lookout comes into an upright view)
@@ -247,7 +261,8 @@ function layout(setting: Setting): DirectLayout {
       floors: o2.floors, patience: o2.patience,
       climbs: [...o2.climbs, climb(S.II, Y.III, Y.II)], notches: [notch(S.II, Y.II, 2)],
       flags: [flagII, flagII2], hearts: [...heartBy(flagII), ...heartBy(flagII2)],
-      petals: [...petals(head(S.I) + 260, laneB.x0 - 60, Y.II), ...petals(head(p2) + OUTCROP.w + 60, g1.gust.x0 - 60, Y.II)],
+      // (one between the wind lane and the first guard's gust: petals.test.ts holds a floor to two screens without one)
+      petals: [...petals(head(S.I) + 260, laneB.x0 - 60, Y.II), ...petals(laneB.x1 + 60, g0.gust.x0 - 60, Y.II), ...petals(head(p2) + OUTCROP.w + 60, g1.gust.x0 - 60, Y.II)],
       gusts: [{ x0: laneB.x0, x1: laneB.x1, floor: Y.II, dir: 1, chimes: [laneB.x0 + TWO_B.chime], period: TWO.period }, g0.gust, g1.gust],
       rocks: [...TWO_B.rocks.map((dx, i) => rockRow(head(S.I) + dx, Y.II, ROCK.every, i * 2.5)), rockRow(S.II - TWO_B.rock, Y.II, TWO_B.rockEvery)],
       monkeys: [g0.guard, g1.guard],

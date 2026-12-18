@@ -128,45 +128,8 @@ test('4-6 in the real engine: shut, the pinwheel stands still; the lever opens t
   }
 });
 
-test('4-8 in the real engine: a mango for the capuchin, its stone back, the stone in the basket, up to the nest, and the chick freed', () => {
-  const r = new RealPlay('4-8', 1);
-  const kit = kitOf(r);
-  const room = kit.rooms[0];
-  const tr = room.traders[0];
-  const lift = room.lifts[0];
-  const top = r.platforms.find((p) => p.id === room.spec.beyond.on)!;
-  const src = room.sources[0];
-  // a tap by the mangoes picks one up; offered, the capuchin takes it and drops the stone
-  r.stand(src.x - 40, src.y);
-  face(r, 1);
-  r.frame({ punch: true });
-  assert.ok(kit.holding, 'a mango in his hands');
-  walkTo(r, tr.x - 50);
-  face(r, 1);
-  r.frame({ punch: true });
-  r.wait(1.2);
-  assert.ok(!kit.holding && tr.done, 'the capuchin took the mango');
-  const stone = room.items.find((it) => it.variant === 'stone')!;
-  assert.equal(stone.mode, 'rest', 'and dropped the stone');
-  walkTo(r, stone.x - 24);
-  face(r, 1);
-  r.frame({ punch: true });
-  assert.ok(kit.holding, 'the stone in his hands');
-  walkTo(r, lift.plat.x + 20);
-  face(r, -1);
-  const y0 = r.p.y;
-  r.frame({ punch: true });
-  r.wait(3.5);
-  assert.ok(!kit.holding && room.baskets[0].count === 1, 'the stone is in the basket');
-  assert.ok(r.p.y < y0 - 250, `he rode the lift up (${Math.round(y0)} -> ${Math.round(r.p.y)})`);
-  // the nest on the terrace: two blows tear its netting
-  const cage = r.e.collectibles.find((c: Collectible) => c.type === 'cage' && c.y === top.y - 26 && c.x > top.x && c.x < top.x + top.width)!;
-  assert.ok(cage && !cage.collected, 'a chick caught on the terrace');
-  walkTo(r, cage.x - 45);
-  face(r, 1);
-  for (let k = 0; k < 3 && !cage.collected; k++) {
-    r.frame({ punch: true });
-    r.wait(0.6);
-  }
-  assert.ok(cage.collected, 'the chick is free');
-});
+// (RETIRED with the old 4-8, DIRECT-48, the lead's ruling 12-17 7:16 PM: '4-8 in the real engine: a mango for the capuchin, its stone
+//  back, the stone in the basket, up to the nest, and the chick freed'. The new 4-8 (src/game/direct/level48.ts) has no capuchin room,
+//  basket or nest: the idea is gone with the stage (ENG-48C retires w4Nests). Its lookouts' fruit (the mango for a monkey) is checked by
+//  directLevel48.test.ts (the design's order: a keeper's fruit before each lookout) and in play by the bots' fruit skill (castBots 4-8 and
+//  the fruit-OFF plant, tools/inspect/skills48.ts, which fails at both floor-I lookouts).)
