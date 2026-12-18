@@ -697,3 +697,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 9:20 PM ENG-43FIX e0c617cdc: the lead looked at the fern and mist stills (good); lock 100/102 intended; touched running.
 - 9:29 PM DIRECT-48 merge done 76da216d5; suite + castBots running.
 - 9:32 PM DIRECT-48 castBots 358/360 PASS on the merge; child N s26 named; hide-OFF plant fails (as meant).
+- 9:33 PM DIRECT-48 owned a typed stamp ('9:33' sent at 9:32); now runs date first.
