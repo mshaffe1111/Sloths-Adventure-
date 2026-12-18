@@ -1,0 +1,7 @@
+# 4-8-kid-easy-sideways-fresh on 76da216d5 (vite dev, pagebot48.mjs, fresh)
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":180,"end":"shrine","g":160.1,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+EXIT 0
+ok          560 -> x684    lag   124 @   3.0s  teach  Rocks again! Wait under the ledge till t
+LATE       2850 -> x3943   lag  1093 @  19.2s  teach  That collar. That's his.
+MISSING   18200  story  Her spire. That's where we're going, isn't it?
+BAR FAIL (2)
