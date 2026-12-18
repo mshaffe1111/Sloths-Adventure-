@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:51 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:55 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -111,6 +111,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   7:44 pushed 82831872b: lock on 45b493926 102/102 (not the code head). 7:47 PM: the lead CHECKED 45b493926..8ac91bc22 = HORN.slow/grace only,
   read only by bristleGrace (capuchin.ts:130) at run time: lock holds BY RULING. The lead runs the whole touched set on 8ac91bc22 in
   scratchpad/wt-48f. Lane IDLE.
+  7:54: lock ON THE CODE HEAD 8ac91bc22 vs 8fa56b976: 102/102, EXIT 0 (first line names it; 7556924ab). STOPPED.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
