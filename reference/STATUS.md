@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:47 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -107,6 +107,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   water). keepBots 3/3, hornLookRow 9/9 (test 3's number changed with the rule), plants red, kid hide OFF N 0/12 vs ON 12/12, castBots
   4-8 s1-12 every row 12/12 incl. child N, 0 under 2:00; widest cover gap is 480 px. 7:43 PM: design accepted; it pushes lock on the code
   head by 8:10 and stops; the lead runs touched on 8ac91bc22 (own worktree) before the accept.
+  7:44 pushed 82831872b: lock on 45b493926 102/102 (not the code head). 7:47 PM: the lead CHECKED 45b493926..8ac91bc22 = HORN.slow/grace only,
+  read only by bristleGrace (capuchin.ts:130) at run time: lock holds BY RULING. The lead runs the whole touched set on 8ac91bc22 in
+  scratchpad/wt-48f. Lane IDLE.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
@@ -150,6 +153,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   untapped head: 4 laid lines shown, goal line 665 px before (base 240). 7:43 PM: accept.ts FAIL: touched 552/551/1 (mistLook #7, inherited)
   and logs/lock-head-fa3eec972.txt's first line names 217e7ea6a (the base checked against its own record): head lock UNPROVEN. The lead
   runs lock on fa3eec972 in its own worktree (scratchpad/wt-q4), then accepts by ruling. Lane IDLE.
+  7:43: it CONFIRMED the fa3eec972 lock log was its base (its checkout did not take); REPORT.md's 102/102 on fa3eec972 is wrong until
+  the lead's own check lands. The lead's touched list from 217e7ea6a = 76 files, ALL in its log (CHECKED).
 - ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine, high): CREATED 5:43 PM. Brief eng-chime2.txt (9bc72b45d). A chime rings for its LANE
   (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
@@ -190,6 +195,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   14 s stills of 4-3's first mist stand read. Red on base 0/2, green 9/9, plants red. Lock 102/102 (REPORTED 5:51, tip 5c3535583). DONE 5:51 PM; lane idle.
   7:46 PM: WOKEN for ENG-48D (brief eng-48d.txt, 7b8a10997): 4-8's keeper waits in stageQuality/rollGuard (typical 122 < 125, quick 118 < 120;
   castBots fastest 145.9 s). Base t-eng-48f 8ac91bc22, scratch merge with t-direct-48; branch t-eng-48d; budget 1 h, hard stop 1 h 30.
+  ENG-48D STARTED 7:46 PM on 8ac91bc22 (t-eng-48d; scratch merges with t-direct-48 f19609dd2); hard stop 9:16.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
