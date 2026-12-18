@@ -93,3 +93,25 @@ clear once he was on the ledges. Since freeze 3, outside reference:
   its tip in w4Play.ts, its dotTips entry and its test). 30 report pictures left out (ENG-43FIX/STILLS-OFF-MAIN.md).
 On the tree before this commit: tsc 0; timecheck PASS (78 commits, 83 stamps); `git grep "w4\.mist\b|w4:mist|mist is coming back"` 0 hits;
 the diff against e0c617cdc outside reference/ empty; 0 candidate runs in progress or queued on the branch before this push.
+
+# FREEZE 4: the list's verdicts (written 10:47 PM ET by `date`; the run and the set on e6d5e1dad, every log in REPORT.md's table)
+0. Step 0: base 579a85d8c an ancestor of e0c617cdc; the files and words as the lead named them (three hint rows, w4.mist retired): PASS.
+1. M-43FIX e57aeb80d by squash; tsc 0; timecheck PASS; w4.mist grep 0; the diff to e0c617cdc outside reference/ empty: PASS.
+2. FREEZE 4 e6d5e1dad pushed 9:49:28 PM after 0 runs in progress or queued: PASS.
+3. CI 50212390097: "completed success", 31 of 31 jobs; 5,909 tests, fail 0; +7 / -2 by name vs freeze 3, every name located: PASS.
+4. The 4-3 set, 72 files, a fresh process: 768/768: PASS.
+5. Lock vs main --intended 4-2,4-3,4-4,4-6,4-9: 97/102, EXIT 0; 4-6/4-9 proto.hints only, the three new texts only (hintswap 64/64);
+   lock-f4 vs lock-f3: only 4-6 and 4-9 moved: PASS.
+6. castBots 4-3 s1-40 both: 360/360, 0 under 2:00, 0 hits, 16 rescues as freeze 3: PASS. 4-6/4-9 s1-12 at the mist: unchanged against
+   the before (the bots fail there on the hops): as ruled. The mist speed: not re-run (the fix does not touch the mist's drawing).
+7. 4-3 page plays both shapes, 0.3 s stills: SHRINE x2, 0 lost/hits/rescues/errors, every laid line on the card: PASS.
+8. Every frame looked at: 5 fronds x 2 shapes, the painting under his feet the whole way; 2 mists x 2 shapes, settled and staying
+   settled: PASS. 4-6 played: SHRINE; 4-9 PLACED, NOT PLAYED: the mist stays settled (freeze 3: it came back): PASS. The hint lines:
+   recorded (mist2 handed and overtaken; mist and 4-9's never handed: the last-due-in-a-frame rule; w4.mist never handed). The deck
+   edge at DPR 2: SHOWS (beaded), named, not fixed. The lead's own 4-3 play on freeze 4, both shapes (fern and mist fixed;
+   reference/qa-reports/LEAD/freeze4/ on the lead's branch): cited, not redone.
+9. Test page 430 files + smoke OK, NOT published: PASS.
+10. REPORT.md and PR-BODY.md on freeze 4: done (5ffe8e2b0).
+Beyond the list (run 10:29-10:44 PM, before the lead's 10:12 PM "start nothing new" reached me at 10:47 PM): the Play Store scan and
+build:store on the change (0 hits; passed), drawcheck 4-3 alone (PASS), and the drawImage counts per frame (freeze 4 sideways 384 of
+the 400 limit on the bridges; named in REPORT and PR-BODY for the lead's word).
