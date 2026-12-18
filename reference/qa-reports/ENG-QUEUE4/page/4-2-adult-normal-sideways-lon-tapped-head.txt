@@ -1,0 +1,27 @@
+# 4-2-adult-normal-sideways-lon-tapped-head on ba1e4c7a2 clean 18:45
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"sideways","wall":167,"end":"shrine","g":145.4,"x":15363,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":8,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! TIME 2:25 SCORE 4,650 BEST New! PETALS 35/36 FOES 0 HITS 0 Meeca's trail: A Long Feather"}
+  SAID 2.6s x1407: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.2s x1564: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 5.2s x2125: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 10.3s x3544: DotFlick up to hop up or over.
+  SAID 10.9s x3710: Dot+1Flick up to hop up or over.
+  SAID 12.5s x4133: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 13.7s x4464: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 15.1s x4835: DotGusts blow on a beat. Watch the leaves.
+  SAID 16.3s x5149: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 21.9s x6705: DotChimes! Wind's coming.
+  SAID 25s x7589: Dot+1Chimes! Wind's coming.
+  SAID 26.1s x7875: Dot+2Chimes! Wind's coming.
+  SAID 27.1s x8160: DotSlide your thumb down to climb down.
+  SAID 48.2s x14206: DotFlick up into the trunk to grab it.
+  SAID 50.8s x13938: DotSlide your thumb up to climb.
+  SAID 70.8s x8714: DotWarm air off the spray! Glide into it and up you go.
+  SAID 71.4s x8548: Dot+1Warm air off the spray! Glide into it and up you go.
+  SAID 79.7s x6263: DotA flag! Fall, and you start again here.
+  SAID 143.3s x14810: DotReach the shrine to finish the stage.
+EXIT 0
+# LAID x1250 "Your leaf! Flick up, then keep your thumb on the glass as yo": SHOWN: NO
+# LAID x3650 "I've got you.": SHOWN at 12.5 s x4133 (+483 px from its spot)
+# LAID x5500 "Hear the chimes? A gust is coming. Ride it!": SHOWN: NO
+# LAID x8250 "Warm air off the spray! Glide into it and up you go.": SHOWN at 70.8 s x8714 (+464 px from its spot)
+# WAITING at the end: []

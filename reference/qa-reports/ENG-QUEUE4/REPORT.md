@@ -1,5 +1,11 @@
 # ENG-QUEUE4: the goal line seen on 1-1, and a repeat never pushes a teach line past its thing (Dot's queue)
 
+**LEFT (the exact next step):** the bar's 4-8 page play, kid Easy sideways fresh, on a merge with t-direct-48. It is NOT done.
+- t-direct-48 d12899647 sits on e0b7ba89a, before ENG-QUEUE, QUEUE2 and QUEUE3's queue work.
+- A merge with this head has 37 conflicted files. A `-X theirs` merge has 0 markers but 57 tsc errors.
+- That merge belongs to the merge/release lane. Once a real merge of the two exists, run
+  `tools/play48.sh <tree> <label> <port> <logdir>` on it and on its base twin. The bar: "That collar. That's his." shown before x3260.
+
 Engine lane, a fresh session. Brief: reference/handoffs/briefs-1215/eng-queue4.txt (the lead, 12-17 evening).
 - Start **6:03 PM ET** (date). Budget 1 h 15; hard stop 7:48 PM.
 - Base **217e7ea6a** (origin/t-eng-queue3, the lead's start message). Branch **t-eng-queue4**. Head **ba1e4c7a2** (code), logs and this
@@ -58,4 +64,129 @@ play of 1-1's last stretch stands in (below).
 
 ## Bar
 
-(filled in below as each run ends)
+**New tests, one per ruling** (src/game/queueThree.test.ts, after ENG-QUEUE3's 1 and 1b):
+- 4a: the goal line is SEEN (up its minimum time) before the shrine on a fresh save.
+  - It plays the real engine on a toy row with a flag before the shrine.
+  - Three cases: flag 1,500 px back at 180 and 300 px/s; flag 2,500 px back at 180 px/s.
+- 4b: a teach line for a thing ahead is SEEN before its thing, and the must line still goes first.
+- 4c: a repeat yields to a new teach line at once.
+- 4b and 4c play 4-8's opening as queue lines, with DIRECT-48's page timings at 200 and 240 px/s:
+  - the fern clue cut unseen at 3.2 s;
+  - the rocks card tapped at 10.4 s;
+  - the collar teach laid at x2850;
+  - the keeper's must line at x3217;
+  - the lookout at x3260.
+
+| | base 217e7ea6a | head ba1e4c7a2 |
+|---|---|---|
+| queueThree | **2 pass / 3 fail**: 4a, 4b, 4c red (logs/queueThree-base-red-217e7ea6a.txt) | **5 / 5** (logs/queueThree-head.txt) |
+| 4a at 300 px/s, flag 1,500 back | the goal line never shown | shown at x5260, the shrine at x5800 |
+| 4b/4c at 240 px/s | the collar teach at x3168, up 267 ms before the must line | at x2856, up 1,567 ms |
+
+**Plants**, each RED (logs/plant-*.txt: the diff, then the run):
+- shrine-near: the old 340 px pick. 4a red.
+- shrine-breather: the 6 s breather holds it. 4a red.
+- shrine-gap: not `soon`, so Tips' gap holds it. 4a red.
+- shrine-cutin: no cut-in. 4a red.
+- repeat-off: the repeat keeps its minimum time. 4b and 4c red.
+
+**The queue tests whole.** 21 files: chimeOnce, dotGuide, dotGuideDown, dotGuidePlace, dotGuideRoom, dotLines, dotOnTime,
+dotOnTimeEngine, dotTips, helpLineWait, helpRung, helpRungFlight, lessons, lessonResume, climbDownLesson, queueBeats, queueThree,
+storyNoTwice, storySeen, w5Order, goalLine.
+- Head: **241 tests / 240 pass / 1 fail** (logs/queue-tests-head-ba1e4c7a2.txt).
+- Base: **238 / 237 / 1** (logs/queue-tests-base-217e7ea6a.txt).
+- The one fail, on both, is storyNoTwice #3, "the panels are the act card lines...", inherited.
+
+**tsc** EXIT 0 (logs/tsc-ba1e4c7a2.txt). **generality** PASS (logs/generality-ba1e4c7a2.txt).
+
+**Touched.** logs/touched-ba1e4c7a2.txt.
+- First line: `# touched ba1e4c7a2... base 217e7ea6a...`, then 78 `# file` lines.
+- **550 tests / 549 pass / 1 fail.** The fail is mistLook "2 shown, 390x844...", inherited.
+- That file alone on base is 9 / 8 / 1 with the same test red (logs/mistLook-base-217e7ea6a.txt).
+
+**Lock.** lockall --layouts 16.
+- Recorded on 217e7ea6a: logs/lock-base-217e7ea6a.txt and its .json, "wrote 3264 builds of 102 stages", EXIT 0.
+- Checked on ba1e4c7a2: **lock: 102/102 stages unchanged**, EXIT 0 (logs/lock-head-ba1e4c7a2.txt).
+
+### 1-1, fresh: a RealPlay play of its last stretch (the bots cannot play its opening)
+
+The tool is tools/lastStretch.ts.
+- It runs the real engine with its own lessonTick and camera, through the page's queue path, on Tips with a fresh save.
+- He walks the floor under him; a step to another floor counts as a jump.
+- Base and head, untapped and tapped. Logs are in logs/real/.
+
+| From, speed | base 217e7ea6a (untapped / tapped) | head ba1e4c7a2 (untapped / tapped) |
+|---|---|---|
+| x26000, 250 px/s | never / x34133, **49 px PAST** the shrine | x33550, 534 px (2.1 s) before / the same |
+| x29000, 250 px/s | never / never | x33550, 534 px (2.1 s) before / the same |
+| x31000, 320 px/s | never / never | x33752, 332 px (**1.0 s**) before / the same |
+| x31000, 250 px/s | never / never | **never** / never |
+
+- The shrine is at x34084. Base shows the goal line before the shrine 0 of 8 times; head 6 of 8.
+- Only 4 of 8 head runs have it up its full minimum time (1.5 s) before the shrine.
+- x31000 at 320 px/s: it is picked at x33752, so the shrine is on screen only ~330 px ahead there. The run's view is 960 px wide, and the
+  totem stands high (y590).
+- x31000 at 250 px/s, NOT met on head:
+  - The gap's first lesson ("Flick up to hop up or over.", a hazard's first line) came up 13 px past its gap and holds the card for its
+    5 s reading time.
+  - The goal line does not cut over a hazard's first lesson (ENG-QUEUE ruling 1), so he is at the shrine first.
+  - Part of this is the walk: he steps, he never jumps after the tip.
+  - Named plainly: a hazard tip for a thing already behind him can still hold the card at the shrine.
+
+### Real page plays, lessons ON, adult Normal sideways, fresh save, base 217e7ea6a vs head ba1e4c7a2
+
+Tools: tools/plays4.sh.
+- UNTAPPED uses ENG-QUEUE3's spy bot; only the "I'll wait" card is tapped.
+- TAPPED uses DIRECT-48's bot (tools/pagebot-tapped.mjs, a copy); every card is tapped once read.
+- Each log ends with ENG-QUEUE3's laid-line check. Logs: page/<stage>-adult-normal-sideways-lon-<untapped|tapped>-<base|head>.txt.
+- tools/compare.py page prints each card's first showing, base vs head.
+- Every play reached the shrine with 0 rescues, 0 lives lost and 0 hits.
+
+| Stage, cards | Laid lines (base → head) | The goal line (base → head) | Other differences | Worse? |
+|---|---|---|---|---|
+| 4-2 untapped | "I've got you." +336 → +235; "Hear the chimes?..." (x5500) NOT SHOWN on both; warm air +528 → +510 | x15125 → x14869 (the shrine x15400) | the flag lesson at x10651 → x11963; the climb-down at x11232 → x6494 (78 s). At 37 s the base bot stood on that trunk's top (y2123) and the head bot did not (y2197): the bot's path. Only one shrine on 4-2, so the new pick cannot fire mid-stage | no |
+| 4-2 tapped | +569 → +483; NOT SHOWN on both; +464 → +464 | x15118 → x14810 | the trunk grab at x11568 → x14206 and the flag on the way back: the bot's path | no |
+| 4-3 untapped | fern +39 → +31; mist +524 → +505 | **never (still waiting at the end) → x20043**, 657 px before the shrine (x20700) | none: every other line in the same order within 130 px | no, better |
+| 4-3 tapped | fern +215 → +39; mist +524 → +496 | **never → x20172**, 528 px before | the climb-down and the gap tip in the other order (x1439/x3840 → x3840/x1559): the bot's path | no, better |
+| 4-4 untapped | ropes +61 → +116; chimes +34 → +26; horn +80 → +120; **"Somebody's..." +68 → +200** | x20730 → **x20267** (the shrine x20970: 240 → 703 px before) | the same lines in the same order. The whole run sits ~0.5 s later from the horn on (horn 45.9 → 46.4 s, "Somebody's" 54.0 → 54.6 s, flag 60.1 → 60.7 s): play-to-play timing, as ENG-QUEUE3 saw on 4-3. My queue change only starts a level's line SOONER (over a repeat) | one laid line 132 px later, from timing; named, not hidden |
+| 4-4 tapped | +144 → +134; +34 → +18; +32 → +52; +60 → +16 | x20756 → x20353 (214 → 617 px before) | the same lines in the same order | no |
+
+- All 12 plays reached the shrine with 0 rescues, 0 lost and 0 hits.
+- On 4-3 the goal line is seen on head and never on base.
+- On 4-2 and 4-4 it comes earlier on head: 300-460 px before the base's place.
+
+## 4-8 kid Easy sideways fresh (the collar teach before x3260): NOT played on the page
+
+See LEFT at the top. What stands in for it, CHECKED: queueThree 4b and 4c, 4-8's opening as queue lines with DIRECT-48's page timings.
+- At 240 px/s the base starts the collar teach at x3168, up 267 ms before the keeper's must line cuts it. That is the page's
+  pattern: x3832 after the must.
+- The head starts it at x2856, up 1,567 ms, before the must at x3224.
+- The scratch trees and their parents, never pushed:
+  - wt-48b: 217e7ea6a + d12899647;
+  - wt-48: ba1e4c7a2 + d12899647;
+  - each with -X theirs, plus one commit dropping a duplicate `chimed` line.
+  - They do not type-check, so they were not used.
+
+## Found, not mine
+
+- **4-2's gust row (item 3).** The kit's "Chimes! Wind's coming." that wins the thing is queued at x5121-x5379 and waits behind the
+  wind's first line and "I've got you." until x6676-x6991, past the first chime (x5950). If the lead keeps the kit line as the
+  chimes' teach, its own wait is the next queue question (ruling 1).
+- **A hazard's first lesson shown past its thing can hold the card at the shrine** (1-1 RealPlay from x31000, 250 px/s).
+  - ENG-QUEUE ruling 1 keeps the goal line from cutting over it.
+  - ENG-DQ's "behind" rule lets it go only after its whole reading time (5 s).
+- **The page bots' route is not repeatable run to run** (4-2's trunk and flag lessons, 4-3's two opening tips). Compare plays by the
+  laid-line check and the line order, not by every lesson's x.
+- The plays job hit the session's 30-minute background limit during 4-4's head plays, and 4-4 was re-run on its own.
+
+## Learned
+
+- A card's clock restarts when Dot lands (dotGuide.ts onScreen). A card cut "unseen" in her flight comes back as the same words:
+  read any "said twice" on the page with that in mind.
+- A level branch on an older engine line cannot be proven against a queue fix by a scratch merge. Ask for the merge first, or prove it on
+  queue lines with the page's timings.
+
+## Hours and cost
+
+- 6:03 PM to about 7:10 PM ET (date): 1 h 07 min, inside the 1 h 15 budget.
+- Cost: get_session reports no figure for this session; not known here.

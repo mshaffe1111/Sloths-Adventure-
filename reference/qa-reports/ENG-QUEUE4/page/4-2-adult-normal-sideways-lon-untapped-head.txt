@@ -1,0 +1,65 @@
+# 4-2-adult-normal-sideways-lon-untapped-head on ba1e4c7a2 clean 18:42
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"sideways","wall":166,"end":"shrine","g":144.7,"x":15367,"exitX":15400,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! TIME 2:24 SCORE 4,650 BEST New! PETALS 35/36 FOES 0 HITS 0 Meeca's trail: A Long Feather"}
+  SAID 0.5s x1150: WAITING []
+  SAID 1.5s x1343: WAITING ["Flick up, keep your thumb on the glass.","Flick up, keep your thumb on the glass."]
+  SAID 2.5s x1628: WAITING ["Flick up, keep your thumb on the glass."]
+  SAID 2.5s x1628: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3s x1766: WAITING ["Flick up, keep your thumb on the glass.","A flag! Fall, and you start again here.","A flag! Fall, and you start again here.","The leaf is bigger than he is. He stepped off anyway."]
+  SAID 3.6s x1914: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here.","The leaf is bigger than he is. He stepped off anyway."]
+  SAID 3.6s x1914: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 4.1s x2052: WAITING ["A flag! Fall, and you start again here.","The leaf is bigger than he is. He stepped off anyway."]
+  SAID 4.1s x2052: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 5.1s x2337: WAITING ["A flag! Fall, and you start again here."]
+  SAID 5.1s x2337: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 9.2s x3461: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 9.2s x3461: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 10.2s x3746: WAITING ["A flag! Fall, and you start again here.","I've got you.","Flick up to hop up or over.","I've got you.","Flick up to hop up or over."]
+  SAID 10.7s x3885: WAITING ["A flag! Fall, and you start again here.","I've got you.","Flick up to hop up or over.","Flick up to hop up or over."]
+  SAID 10.7s x3885: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 11.2s x4023: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 11.7s x4170: WAITING ["I've got you.","Flick up to hop up or over."]
+  SAID 12.7s x4436: WAITING ["I've got you.","Gusts blow on a beat. Watch the leaves.","Flick up to hop up or over.","Gusts blow on a beat. Watch the leaves."]
+  SAID 13s x4495: WAITING ["I've got you.","Gusts blow on a beat. Watch the leaves.","Gusts blow on a beat. Watch the leaves."]
+  SAID 13s x4495: WAITING ["I've got you.","Gusts blow on a beat. Watch the leaves."]
+  SAID 14.2s x4808: WAITING ["I've got you."]
+  SAID 14.2s x4808: DotGusts blow on a beat. Watch the leaves.
+  SAID 16.2s x5379: WAITING ["I've got you.","Chimes! Wind's coming."]
+  SAID 16.2s x5379: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 16.8s x5526: WAITING ["I've got you.","A flag! Fall, and you start again here.","Hear the chimes? A gust is coming. Ride it!","Chimes! Wind's coming.","A flag! Fall, and you start again here."]
+  SAID 16.8s x5526: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 17.3s x5673: WAITING ["I've got you.","A flag! Fall, and you start again here.","Chimes! Wind's coming.","Chimes! Wind's coming.","A flag! Fall, and you start again here."]
+  SAID 18.8s x6104: WAITING ["I've got you.","A flag! Fall, and you start again here.","Chimes! Wind's coming.","Chimes! Wind's coming."]
+  SAID 18.8s x6104: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 20.8s x6676: WAITING ["I've got you.","A flag! Fall, and you start again here.","Chimes! Wind's coming."]
+  SAID 20.8s x6676: DotChimes! Wind's coming.
+  SAID 23.9s x7523: WAITING ["I've got you.","A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 23.9s x7523: Dot+1Chimes! Wind's coming.
+  SAID 24.9s x7809: WAITING ["I've got you.","A flag! Fall, and you start again here.","A flag! Fall, and you start again here.","Chimes! Wind's coming."]
+  SAID 24.9s x7809: DotFlick up to hop up or over.
+  SAID 25.4s x7947: WAITING ["I've got you.","A flag! Fall, and you start again here.","Chimes! Wind's coming."]
+  SAID 25.4s x7947: Dot+2Flick up to hop up or over.
+  SAID 25.9s x8085: WAITING ["I've got you.","Chimes! Wind's coming."]
+  SAID 25.9s x8085: Dot+1Flick up to hop up or over.
+  SAID 27.5s x8522: WAITING ["I've got you."]
+  SAID 27.5s x8522: DotChimes! Wind's coming.
+  SAID 38.8s x11825: WAITING ["I've got you.","A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 39.3s x11963: WAITING ["I've got you.","A flag! Fall, and you start again here."]
+  SAID 39.3s x11963: DotA flag! Fall, and you start again here.
+  SAID 47s x14158: DotFlick up into the trunk to grab it.
+  SAID 47.5s x14206: WAITING ["I've got you."]
+  SAID 48.5s x14206: WAITING ["I've got you.","Slide your thumb up to climb."]
+  SAID 49.5s x14022: WAITING ["I've got you."]
+  SAID 49.5s x14022: DotSlide your thumb up to climb.
+  SAID 55.6s x12522: WAITING []
+  SAID 70s x8760: DotWarm air off the spray! Glide into it and up you go.
+  SAID 72s x8198: WAITING ["Slide your thumb down to climb down."]
+  SAID 72s x8198: Dot+1Warm air off the spray! Glide into it and up you go.
+  SAID 78.2s x6494: WAITING []
+  SAID 78.2s x6494: DotSlide your thumb down to climb down.
+  SAID 142.6s x14869: DotReach the shrine to finish the stage.
+EXIT 0
+# LAID x1250 "Your leaf! Flick up, then keep your thumb on the glass as yo": SHOWN: NO
+# LAID x3650 "I've got you.": SHOWN at 10.7 s x3885 (+235 px from its spot)
+# LAID x5500 "Hear the chimes? A gust is coming. Ride it!": SHOWN: NO
+# LAID x8250 "Warm air off the spray! Glide into it and up you go.": SHOWN at 70 s x8760 (+510 px from its spot)
+# WAITING at the end: []
