@@ -1,0 +1,322 @@
+[
+ {
+  "at": 15644,
+  "ev": "push",
+  "text": "Flick up, keep your thumb on the glass.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 1251
+ },
+ {
+  "at": 15659,
+  "ev": "push",
+  "text": "Flick up, keep your thumb on the glass.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 1251
+ },
+ {
+  "at": 16412,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 1453
+ },
+ {
+  "at": 16426,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 1462
+ },
+ {
+  "at": 16493,
+  "ev": "push",
+  "text": "The leaf is bigger than he is. He stepped off anyway.",
+  "src": "story",
+  "kind": "story",
+  "x": 1481
+ },
+ {
+  "at": 22610,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 3166
+ },
+ {
+  "at": 22624,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 3175
+ },
+ {
+  "at": 23810,
+  "ev": "push",
+  "text": "Flick up to hop up or over.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 3498
+ },
+ {
+  "at": 23824,
+  "ev": "push",
+  "text": "Flick up to hop up or over.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 3507
+ },
+ {
+  "at": 24344,
+  "ev": "push",
+  "text": "I've got you.",
+  "src": "engine",
+  "kind": "story",
+  "x": 3654
+ },
+ {
+  "at": 24371,
+  "ev": "push",
+  "text": "I've got you.",
+  "src": "story",
+  "kind": "story",
+  "x": 3654
+ },
+ {
+  "at": 30677,
+  "ev": "push",
+  "text": "Gusts blow on a beat. Watch the leaves.",
+  "src": "engine",
+  "kind": "info",
+  "x": 4354
+ },
+ {
+  "at": 30696,
+  "ev": "push",
+  "text": "Gusts blow on a beat. Watch the leaves.",
+  "src": "engine",
+  "kind": "info",
+  "x": 4363
+ },
+ {
+  "at": 43743,
+  "ev": "push",
+  "text": "Chimes! Wind's coming.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 5020
+ },
+ {
+  "at": 43842,
+  "ev": "push",
+  "text": "Chimes! Wind's coming.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 5047
+ },
+ {
+  "at": 44909,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 5342
+ },
+ {
+  "at": 44924,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 5351
+ },
+ {
+  "at": 45476,
+  "ev": "push",
+  "text": "Hear the chimes? A gust is coming. Ride it!",
+  "src": "engine",
+  "kind": "teach",
+  "x": 5508
+ },
+ {
+  "at": 45491,
+  "ev": "push",
+  "text": "Hear the chimes? A gust is coming. Ride it!",
+  "src": "engine",
+  "kind": "teach",
+  "x": 5508
+ },
+ {
+  "at": 52508,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 7452
+ },
+ {
+  "at": 52524,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 7462
+ },
+ {
+  "at": 53508,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 7728
+ },
+ {
+  "at": 53523,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 7738
+ },
+ {
+  "at": 62708,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 10415
+ },
+ {
+  "at": 62722,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 10424
+ },
+ {
+  "at": 73707,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 13543
+ },
+ {
+  "at": 73721,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 13553
+ },
+ {
+  "at": 75507,
+  "ev": "push",
+  "text": "Flick up into the trunk to grab it.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 14041
+ },
+ {
+  "at": 75520,
+  "ev": "push",
+  "text": "Flick up into the trunk to grab it.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 14050
+ },
+ {
+  "at": 76974,
+  "ev": "push",
+  "text": "Flick up into the trunk to grab it.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 14206
+ },
+ {
+  "at": 77657,
+  "ev": "push",
+  "text": "Slide your thumb up to climb.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 14206
+ },
+ {
+  "at": 78474,
+  "ev": "push",
+  "text": "Slide your thumb up to climb.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 14012
+ },
+ {
+  "at": 86507,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 11976
+ },
+ {
+  "at": 86522,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 11967
+ },
+ {
+  "at": 98540,
+  "ev": "push",
+  "text": "Warm air off the spray! Glide into it and up you go.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 8797
+ },
+ {
+  "at": 98554,
+  "ev": "push",
+  "text": "Warm air off the spray! Glide into it and up you go.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 8797
+ },
+ {
+  "at": 99106,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 8649
+ },
+ {
+  "at": 99120,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 8640
+ },
+ {
+  "at": 170703,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 14703
+ },
+ {
+  "at": 170715,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 14712
+ }
+]

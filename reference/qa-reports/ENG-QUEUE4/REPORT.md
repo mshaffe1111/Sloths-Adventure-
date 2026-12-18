@@ -2,7 +2,7 @@
 
 **LEFT at the stop (7:48 PM):**
 - 4-4 not re-run on fa3eec972.
-- The wind line missing on 4-2's tapped head plays is not traced (see the page2 table).
+- The line that drops 4-2's wind line behind a long card (base and head alike) is not pinned (see the page2 notes).
 - Whether a goal line up ~1.0 s before the shrine stays on the clear screen is not checked.
 - 4-8's page play is NOT mine (the lead's ruling, 6:26 PM): the queueThree 4b/4c replay stands in, and the merge lane plays 4-8.
 
@@ -168,10 +168,16 @@ The tool is tools/lastStretch.ts.
 - "I've got you." was missing in the first tapped head play and shown at +124 in the second. None of the new code touches it: item 3
   acts only on lines that NAME a thing, and goal-next only on the shrine's line. I read it as a bot-run difference (the gap tip, a move
   tip, held the card from x3793).
-- **Found, not traced:** the wind's first line ("Gusts blow on a beat. Watch the leaves.") is not shown in either tapped head play. It
-  was shown on base tapped (x4936), on ba1e4c7a2 tapped (x4835) and on fa3eec972 untapped (x4844). In both tapped head plays the kit
-  chime came first (15.7-16.0 s). My guess is DotSay.keep's Tips rule, which drops a waiting line about the same new thing. I have NOT
-  checked it.
+- **The wind's first line missing on 4-2's tapped head plays: NOT my change; base drops it the same way under the same timing.**
+  - Shown with a spy bot that taps EVERY card after 4 s and logs the queue (tools/pagebot-queue-tapall.mjs).
+  - The same play on base 217e7ea6a and on head fa3eec972 (page4/):
+    - On both, "I've got you." (with the tap hint) holds the card 12.2-18.1 s / 12.3-18.3 s.
+    - "Gusts blow on a beat." waits from 13.2 s / 13.4 s.
+    - The next card goes up at 18.1 s (base: the kit chime) / 18.3 s (head: the row, by item 3).
+    - The wind line leaves the queue 1.5 s later (19.6 s / 19.8 s), at that card's minimum time. It is NEVER shown, on base or head.
+  - What drops it is NOT pinned to a file:line. It is not DotSay.keep's same-mech drop: the wind line's mech is 'gusts', the row's and the
+    kit's 'chimes'. Its timing is the next card's minimum.
+  - The earlier base and ba1e4c7a2 tapped plays showed it because that bot cleared "I've got you." sooner.
 - 4-4 was not re-run on fa3eec972. The new code changes 4-4 only at its shrine, where the goal line goes next.
 
 ### Real page plays, lessons ON, adult Normal sideways, fresh save, base 217e7ea6a vs head ba1e4c7a2 (before the rulings)
