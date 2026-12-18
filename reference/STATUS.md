@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:51 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -197,6 +197,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   7:46 PM: WOKEN for ENG-48D (brief eng-48d.txt, 7b8a10997): 4-8's keeper waits in stageQuality/rollGuard (typical 122 < 125, quick 118 < 120;
   castBots fastest 145.9 s). Base t-eng-48f 8ac91bc22, scratch merge with t-direct-48; branch t-eng-48d; budget 1 h, hard stop 1 h 30.
   ENG-48D STARTED 7:46 PM on 8ac91bc22 (t-eng-48d; scratch merges with t-direct-48 f19609dd2); hard stop 9:16.
+  ENG-48D CHECKPOINT 7:51 (its '7:55' stamp typed; told): scratch merge dbaa62f7d: 4-8 typical 121.6, quick 118.3. Cause CHECKED (kid N
+  probe): horn 32.2 s of waits (7 veil stops) the models never count. New hornTime.ts (one source: capuchin.ts look/away/offset + veils):
+  quick ~128 s (BEST), typical 148.7 (MEAN) / 145.2 (BEST). This base has no R5/R6/46E terms (the release line's). 7:51 PM: RULED MEAN for
+  typical; the lead CORRECTED its own bar: quick <= castBots' fastest 145.9; typical <= kid N median 166.9. Fruit/gust waits stay out
+  (~0.8 s). Report the readings expected once R5/R6/46E join.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
