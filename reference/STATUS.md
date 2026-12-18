@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:24 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:26 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -709,3 +709,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 9:56 PM Lane look: freeze 4 CI running; the lead's upright 4-3 play on freeze 4 LOOKED: fern and mist fixed; DIRECT-48 suite/lock running.
 - 9:57 PM The lead's 4-3 play on freeze 4 DONE both shapes: the fern and the mist fixed (LOOKED, every frame).
 - 10:12 PM MATT: close up for tonight once current work is done. Told REL-44 (finish the freeze-4 list, report, stop) and DIRECT-48 (finish the suite, REPORT, stop). CI 22/31 green, 9 running.
+- 10:26 PM Lane look (closing up): freeze 4 CI 28/31 green, 3 test shards running (CHECKED); REL-44 finishing its list; DIRECT-48's suite lands ~11:40; test page pre-built from e6d5e1dad, not published.
