@@ -71,7 +71,7 @@ HEAD_TIME. Brief: reference/handoffs/briefs-1215/eng-43fix.txt (ccr-30301e37-pzu
 | tsc | 0 errors | - |
 | generality | `103 engine files ... 26 literals, 26 known` PASS | - |
 | touched (accept form) | TOUCHED_LINE | logs/touched.txt |
-| lock 579a85d8c recorded, af71fdcc4 checked (--intended 4-6,4-9) | `lock: 100/102 stages unchanged`; `4-6 (intended): proto.hints`, `4-9 (intended): proto.hints`, EXIT 0. No layout moves; only 4-6's and 4-9's hint text, your new words. The first check without --intended named the same two parts | logs/lock.txt, logs/lock-base-record-and-first-check.txt |
+| lock 579a85d8c recorded, e0c617cdc checked (--intended 4-6,4-9) | `lock: 100/102 stages unchanged`; `4-6 (intended): proto.hints`, `4-9 (intended): proto.hints`, EXIT 0. No layout moves; only 4-6's and 4-9's hint text, your new words. The first check (af71fdcc4) without --intended named the same two parts | logs/lock.txt, logs/lock-base-record-and-first-check.txt |
 
 ## Stills (stills/, the real game, 390x844 and 844x390 at 2x, base 579a85d8c | head af71fdcc4; I looked at every pair)
 - `side-by-side-fern-{0start,1quarter,2half,3threeq}-{upright,sideways}`: the first frond (bridge 1100..1800) crossed with him pinned at
