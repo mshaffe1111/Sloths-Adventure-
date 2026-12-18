@@ -78,6 +78,15 @@ viewRow tests pass, tsc 0.
   collar LATE at x5228 (was x3051 on fcffab75c) behind "Ouch! Lift your thumb before the shadow" x5 and the rocks line again x3 after
   three rock hits on floor I. Both: Dot's queue putting kit and lesson lines ahead of a level line (the HELD family; the lead's call on
   the spire one). The say and the exit are not moved.
+- HELD (engine, after ENG-QUEUE3/4; the lead's ruling 9:54 PM): BOTH lines, one family, Dot's queue putting a kit or lesson line ahead of
+  a level's line. (a) the collar teach say.4-8.collar "That collar. That's his." laid at x 2850: on kid E sideways shown at x3943 (fresh)
+  and x5228 (lessons-off). (b) the story line say.4-8.spire "Her spire. That's where we're going, isn't it?" laid at x 18200: on kid E
+  sideways fresh, lesson.shrine "Reach the shrine to finish the stage." takes Dot's slot at g 158.8 s, x 18140, page frame 4941 (sampled
+  4923-4941; trace/logs-76da216d5/4-8-kid-easy-sideways-fresh/log.json) and holds it to the shrine (x 18285, g 160.1 s, frame 4975).
+  **The story is not lost meanwhile: the end card carries the spire words on EVERY page play, 8 of 8** (fcffab75c and 76da216d5, both
+  shapes, fresh and lessons-off: "×3 Dot [+n] Her spire. That's where we're going, isn't it?"). 4-8 ships in no release until both are
+  green. The say and the exit are not moved.
+- The views `at` stays the default (the exit) (the lead's ruling 9:54 PM).
 - The views row: x 19070, y 1140, scale 0.62, ENG-48G's default stand (`at`, the exit); viewFaults passes.
 - **The child N seed 26 reading (bot fault or real-player fault?).** Where: stuck at x 15548-15582, in the open 68-102 px short of veil 2
   (15650), on the FIRST taught walk (veil 1 ends 15320: 330 px) (logs/cast-76da216d5-child-n-s26.json, 321 s). The window: the horn
