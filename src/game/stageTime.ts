@@ -25,6 +25,7 @@ import type { LaneFork, LaneRoute, ObjectiveType } from './types.ts';
 import { PHYS } from './physics.ts';
 import { ropeSpeed } from './rope.ts';
 import { gaitFloor } from './gaitTime.ts';
+import { hornSeconds } from './hornTime.ts';
 import { stretchLen } from './gait.ts';
 
 export interface ModelParams {
@@ -221,6 +222,9 @@ export function modelStage(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL
 
   // (a bead room's ledges and cradles: TIME.beadPiece each, the typical player's, scaled by speed as climbs are)
   special += beadRoomSeconds(stage, P);
+  // (a horn lookout's stretch, World 4's keep: each open leg veil to veil inside one of its turn-aways, his wait behind the water the rest
+  //  of it, hornTime.ts; the typical player meets its clock anywhere in it: the mean over arrivals, less the walk counted above; ENG-48D)
+  special += hornSeconds(stage as never, (a, b) => (b - a) / v, 'mean');
 
   let collect = 0;
   for (const c of stage.collectibles) {

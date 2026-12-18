@@ -15,6 +15,8 @@ import { withGoals } from '../../src/game/goals.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { surfaceOf } from '../../src/game/stageMetrics.ts';
 import { gaitFloor } from '../../src/game/gaitTime.ts';
+import { hornSeconds } from '../../src/game/hornTime.ts';
+import { walkSpeed } from '../../src/game/stageTime.ts';
 import { beadRoomSeconds, MODEL_FAST } from '../../src/game/stageTime.ts';
 import { railFloor, type RailHead } from '../../src/game/railTime.ts';
 import { wantFloor, type WantTimeStage } from '../../src/game/wantTime.ts';
@@ -202,8 +204,15 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   //  the QUICK player, stageTime.ts beadRoomSeconds, the same count the time model reads; ENG-QUICK, 3-8)
   // (and at each wall a want opens, the least its own test holds him there, wantTime.ts: the route walks through a shut wall that lifts
   //  only once its want is calmed; ENG-CAM39 job 11, 3-9)
+  // (and at a horn lookout's stretch, World 4's keep, hornTime.ts: each open leg veil to veil inside one of its turn-aways, at this
+  //  route's own clock, the quick player arriving just as it turns away (`best`: a floor), less the route's own walk across; in place of
+  //  the 1 s the beats give any lookout watching (beats.ts 'capuchin lookouts'), so a horn lookout is counted once; ENG-48D)
+  const hornWatch = (st as unknown as { proto?: { w4?: { monkeys?: Array<{ x: number; x0?: number; x1?: number; horn?: unknown }> } } }).proto?.w4?.monkeys ?? [];
+  const hornBeats = br.beats.filter((b) => b.fam === 'beat:capuchin lookouts' && hornWatch.some((m) => m.horn && b.x >= (m.x0 ?? m.x - 300) && b.x <= (m.x1 ?? m.x + 300)))
+    .reduce((sum, b) => sum + b.dur, 0);
+  const leg = (a: number, b: number) => { const t = ownX(a, b); return Number.isFinite(t) ? t : (b - a) / walkSpeed(MODEL_FAST); };
   const time = br.total + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX) + beadRoomSeconds(st as never, MODEL_FAST)
-    + wantFloor(st as unknown as WantTimeStage, ownX);
+    + wantFloor(st as unknown as WantTimeStage, ownX) - hornBeats + hornSeconds(st as never, leg, 'best');
   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 
