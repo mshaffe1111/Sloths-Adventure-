@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -259,6 +259,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   1100); stageQuality 122 < 125; two old-4-8 pins (w4Puzzles, w4Stage48); w4RealReach 4-8 (the bot lacks fruit/hide skills).
   RULED 7:16 PM: flag, petals, stageStart (smallest rock-row move), retire the old-4-8 pins (naming what checks each idea now) = YES;
   stageQuality -> ENG-48D; RealReach skills -> a NEW engine job (to brief). 4-8 merges to no release until both are green.
+  7:19 PM: stageStart RULED B (keep every x; rock A phased to fall once in view at ~2 s, again ~6 s), on condition it shows no player speed
+  (dash included) reaches x 1100 during the first fall. Its '7:26 PM' stamp was typed (clock 7:19): told.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
