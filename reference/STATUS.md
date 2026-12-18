@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -92,6 +92,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   (each reaches the shrine with 1-4 rescues, 336-435 s; seed-4 trace: a ~90 px/s stop-start thumb is ~36 px short of the first veil when
   the turn-away ends). Kid hide OFF 0/12 both settings vs hide ON 12/12: the wall holds. RULED (A) 6:49 PM: accept as a KNOWN item
   (tierBots.ts:8: a rescue is a calibration miss only for middle/expert; Easy is for that player). No 4-8 data change for it.
+  REPORTED 7:06: code head fb959fcc9; hornLookRow 9/9 (red on base), plants red, lock 102/102, tsc clean; keepBots.test.ts TEST 1
+  RED (horn toy, child Normal, one rescue) = a NEW red from the send-back (report :19). 7:07 PM: the lead WITHDREW ruling (A) for it
+  (a failing check is fixed, never loosened): fix in the piece (turn-away/bristle sized to ~90 px/s over the 390 px widest cover gap),
+  keepBots 3/3, wall still holds on Normal, child N re-run. Easy hide-OFF 2/12 (Easy's mercy): RULED keep the shipped hold. Stop 8:10.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
