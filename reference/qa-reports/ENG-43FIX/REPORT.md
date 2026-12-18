@@ -1,5 +1,16 @@
 # ENG-43FIX: 4-3's fern bridge and mist (Matt held 0.10.14, 12-17 8:05 PM)
 
+**ACCEPTED BY RULING (the lead, 12-17 9:47 PM ET) at code head e0c617cdc; it goes to REL-44 as FREEZE 4.**
+- The lead's reasons:
+  - The full touched set passed on af71fdcc4 (1490/1490).
+  - The delta to e0c617cdc is the arch only, and its touched set is 146/146.
+  - The cut full run stood at 454/0.
+  - Freeze 4's CI runs everything on the exact head.
+- The 40-min rerun was not wanted. I stopped the one I had started (9:50 PM), so it left no log.
+- Carried: the deck's lower outline may look beaded at device scale (the 3-px strips?). The lead checks it on freeze 4. If it shows, it
+  comes back here as a small job: wider strips where the deck is flat, narrower at its ends.
+
+
 Branch `t-eng-43fix`, base **579a85d8c** (release-0.10.14 freeze 3), code head **e0c617cdc** (the mist and the frond's cull since af71fdcc4; the arch since e0c617cdc). Started 8:14 PM ET (date); this report
 9:47 PM. Brief: reference/handoffs/briefs-1215/eng-43fix.txt (ccr-30301e37-pzupmq 06e9d7ee3).
 
