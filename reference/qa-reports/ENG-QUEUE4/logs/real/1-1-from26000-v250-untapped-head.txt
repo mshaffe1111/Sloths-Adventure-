@@ -1,4 +1,4 @@
-# on ba1e4c7a2 18:19
+# on fa3eec972 19:09
 # 1-1 last stretch from x26000 at 250 px/s, untapped, Tips, fresh save; shrine at x34084; camera view 960 px wide; flags at x3999 x6544 x10524 x14389 x18004 x18908 x22751 x25504 x27445 x29425 x31405 x33385
   LESSON gap sent at x26650 t 2.6s (its thing x26737)
   LESSON checkpoint sent at x29400 t 13.6s (its thing x29425)

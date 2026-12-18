@@ -1,0 +1,98 @@
+# plant goal-next on fa3eec972
+diff --git a/src/game/lessons.ts b/src/game/lessons.ts
+index 86081aa6e..43ce650c5 100644
+--- a/src/game/lessons.ts
++++ b/src/game/lessons.ts
+@@ -612,7 +612,7 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
+     // (a hazard's first line: it shows before the hazard, coming in over a card up, dotGuide.ts cutsIn; ENG-QUEUE ruling 1)
+     ...(i === 0 && HAZARD_LESSONS.has(lesson) ? { hazard: true as const } : {}),
+     // (the goal's: it goes NEXT, over whatever is up once that has had its minimum time: dotGuide.ts GuideLine.goalNext, ENG-QUEUE4)
+-    ...(i === 0 && GOAL_LESSONS.has(lesson) ? { goalNext: true as const } : {}),
++    ...(i === 0 && GOAL_LESSONS.has(lesson) ? {} : {}),
+     waitMs: d.waitMs ?? 9000,
+     next: mode === 'screen' && i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined,
+   };
+TAP version 13
+# Subtest: 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+ok 1 - 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+  ---
+  duration_ms: 82.777935
+  type: 'test'
+  ...
+# Subtest: 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+ok 2 - 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+  ---
+  duration_ms: 22.933745
+  type: 'test'
+  ...
+# Subtest: 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)
+not ok 3 - 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)
+  ---
+  duration_ms: 53.900959
+  type: 'test'
+  location: '/tmp/claude-0/s/184423460657/scratchpad/wt-plant/src/game/queueThree.test.ts:153:1'
+  failureType: 'testCodeFailure'
+  error: 'flag 1500 back, speed 300: the goal line came at x 5800; up its minimum time before the shrine (5800) needs x <= 5350: 13.8s x4300 A flag! Fall, and you start again here. | 20s x5800 Reach the shrine to finish the stage.'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/184423460657/scratchpad/wt-plant/src/game/queueThree.test.ts:161:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
+ok 4 - 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
+  ---
+  duration_ms: 5.343804
+  type: 'test'
+  ...
+# Subtest: 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
+ok 5 - 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
+  ---
+  duration_ms: 4.26059
+  type: 'test'
+  ...
+# Subtest: 4d. item 3: the level's laid line for a thing whose kit line is still WAITING takes its place; once the kit line is shown, the laid line is a repeat
+ok 6 - 4d. item 3: the level's laid line for a thing whose kit line is still WAITING takes its place; once the kit line is shown, the laid line is a repeat
+  ---
+  duration_ms: 6.716323
+  type: 'test'
+  ...
+# Subtest: 4e. the goal line goes NEXT once the shrine is on screen: a hazard's first tip up keeps only its minimum time, and a tip that comes meanwhile does not go ahead
+not ok 7 - 4e. the goal line goes NEXT once the shrine is on screen: a hazard's first tip up keeps only its minimum time, and a tip that comes meanwhile does not go ahead
+  ---
+  duration_ms: 2.78959
+  type: 'test'
+  location: '/tmp/claude-0/s/184423460657/scratchpad/wt-plant/src/game/queueThree.test.ts:256:1'
+  failureType: 'testCodeFailure'
+  error: 'both said: [{"text":"Flick up to hop up or over.","t":3033}]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/184423460657/scratchpad/wt-plant/src/game/queueThree.test.ts:274:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 5
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1256.081087
+EXIT 1

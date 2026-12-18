@@ -1,9 +1,10 @@
-# on ba1e4c7a2 18:19
+# on fa3eec972 19:09
 # 1-1 last stretch from x31000 at 250 px/s, tapped once read, Tips, fresh save; shrine at x34084; camera view 960 px wide; flags at x3999 x6544 x10524 x14389 x18004 x18908 x22751 x25504 x27445 x29425 x31405 x33385
   LESSON fruit sent at x31650 t 2.6s (its thing x-)
   LESSON gap sent at x32600 t 6.4s (its thing x32904)
   LESSON shrine sent at x33750 t 11.0s (its thing x34084)
   SAID 2.5s x31625 [4533 ms] Up the bank! Step to step
-  SAID 7.7s x32917 [up at the end] Flick up to hop up or over.
-# GOAL LINE: NEVER SHOWN
+  SAID 7.7s x32917 [3300 ms] Flick up to hop up or over.
+  SAID 11s x33750 [up at the end] Reach the shrine to finish the stage.
+# GOAL LINE: shown at x33750, 334 px before the shrine; up to the end
 EXIT 0

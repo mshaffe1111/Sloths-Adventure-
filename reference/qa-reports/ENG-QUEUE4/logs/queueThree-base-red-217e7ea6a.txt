@@ -2,19 +2,19 @@ TAP version 13
 # Subtest: 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
 ok 1 - 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
   ---
-  duration_ms: 122.319838
+  duration_ms: 79.719792
   type: 'test'
   ...
 # Subtest: 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
 ok 2 - 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
   ---
-  duration_ms: 32.458668
+  duration_ms: 22.195625
   type: 'test'
   ...
 # Subtest: 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)
 not ok 3 - 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)
   ---
-  duration_ms: 52.860848
+  duration_ms: 30.095082
   type: 'test'
   location: '/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:153:1'
   failureType: 'testCodeFailure'
@@ -35,7 +35,7 @@ not ok 3 - 4a. the goal line: a flag before the shrine does not keep "Reach the 
 # Subtest: 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
 not ok 4 - 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
   ---
-  duration_ms: 8.820653
+  duration_ms: 5.213227
   type: 'test'
   location: '/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:202:1'
   failureType: 'testCodeFailure'
@@ -57,7 +57,7 @@ not ok 4 - 4b. a teach line for a thing still ahead is SEEN before he reaches it
 # Subtest: 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
 not ok 5 - 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
   ---
-  duration_ms: 7.263746
+  duration_ms: 4.329275
   type: 'test'
   location: '/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:213:1'
   failureType: 'testCodeFailure'
@@ -76,13 +76,56 @@ not ok 5 - 4c. a repeat yields: the fern clue said again gives way at once to th
     Test.run (node:internal/test_runner/test:1101:12)
     async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
   ...
-1..5
-# tests 5
+# Subtest: 4d. item 3: the level's laid line for a thing whose kit line is still WAITING takes its place; once the kit line is shown, the laid line is a repeat
+not ok 6 - 4d. item 3: the level's laid line for a thing whose kit line is still WAITING takes its place; once the kit line is shown, the laid line is a repeat
+  ---
+  duration_ms: 3.31221
+  type: 'test'
+  location: '/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:248:1'
+  failureType: 'testCodeFailure'
+  error: "the laid row is said: Wait here a moment, please. | Chimes! Wind's coming."
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:250:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 4e. the goal line goes NEXT once the shrine is on screen: a hazard's first tip up keeps only its minimum time, and a tip that comes meanwhile does not go ahead
+not ok 7 - 4e. the goal line goes NEXT once the shrine is on screen: a hazard's first tip up keeps only its minimum time, and a tip that comes meanwhile does not go ahead
+  ---
+  duration_ms: 3.489658
+  type: 'test'
+  location: '/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:256:1'
+  failureType: 'testCodeFailure'
+  error: 'both said: [{"text":"Flick up to hop up or over.","t":3033}]'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/184423460657/scratchpad/wt-base/src/game/queueThree.test.ts:274:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..7
+# tests 7
 # suites 0
 # pass 2
-# fail 3
+# fail 5
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1563.809035
+# duration_ms 1418.73828
 EXIT 1

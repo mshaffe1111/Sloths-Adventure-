@@ -1,2 +1,0 @@
-# tsc on ba1e4c7a2
-EXIT 0
