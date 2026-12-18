@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:00 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:05 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -120,6 +120,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   tip / hazard's first line held the card to the shrine). 4-2's laid row still NOT SHOWN on head: the lead's 6:16 item-3 ruling not built
   (REPORT.md:40 says STOPPED). 6:59 PM: told to build it, and RULED the goal line goes NEXT once the shrine is on screen (what is up keeps
   only its minimum; nothing else goes ahead). Hard stop 7:48.
+  REPORTED 7:05 'DONE' (1f3dd0c70; code ba1e4c7a2): crossed the lead's 6:59; item 3 still 'stopped', goal line 6/8. 7:05 PM: told NOT
+  DONE: build item 3 (6:16 ruling) and the goal-line-next rule, re-run 1-1 x8, 4-2 play; 4-8 page play dropped (6:26 ruling). Stop 7:48.
 - ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine, high): CREATED 5:43 PM. Brief eng-chime2.txt (9bc72b45d). A chime rings for its LANE
   (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
