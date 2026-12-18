@@ -69,6 +69,16 @@ viewRow tests pass, tsc 0.
   lead's ruling 9:32 PM; tierBots.ts:8, a child-tier rescue is not a calibration miss).
 - Hide-OFF plant, kid N seeds 1-3 (logs/skills48-hide-76da216d5.txt): FAILS on all three, 8-9 rescues, 291-309 s (vs 166.9 s with
   hide). ENG-48F's send-back makes the horn a wall.
+- Lock (logs/lock-76da216d5.txt) against a base recorded on the three engine heads merged alone (8afa381a1, 16 layouts,
+  logs/lock-base-engheads-8afa381a1.json.gz): `lock: 101/102 stages unchanged`; moved: 4-8 only.
+- Page plays, both shapes (trace/logs-76da216d5/): all four `"end":"shrine"`, 0 rescues, 0 lives, 0 page and console errors, 160-196 s.
+  Lines: adult N upright fresh and lessons-off BAR PASS. Kid E sideways fresh BAR FAIL (2): the collar LATE (x3943; the HELD item) and the
+  spire line not shown before the end: it shows at the shrine (the end text "×3 Dot +1 Her spire...") because Dot's lesson.shrine "Reach
+  the shrine to finish the stage." takes the slot at x18140 and the stage ends at 18285. Kid E sideways lessons-off BAR FAIL (1): the
+  collar LATE at x5228 (was x3051 on fcffab75c) behind "Ouch! Lift your thumb before the shadow" x5 and the rocks line again x3 after
+  three rock hits on floor I. Both: Dot's queue putting kit and lesson lines ahead of a level line (the HELD family; the lead's call on
+  the spire one). The say and the exit are not moved.
+- The views row: x 19070, y 1140, scale 0.62, ENG-48G's default stand (`at`, the exit); viewFaults passes.
 - **The child N seed 26 reading (bot fault or real-player fault?).** Where: stuck at x 15548-15582, in the open 68-102 px short of veil 2
   (15650), on the FIRST taught walk (veil 1 ends 15320: 330 px) (logs/cast-76da216d5-child-n-s26.json, 321 s). The window: the horn
   turns away for HORN.away = 4 s (both settings: cliffKeep.ts "the turn-away as laid"); when it turns back with him in the open it
