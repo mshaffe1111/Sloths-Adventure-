@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:26 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -129,6 +129,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   only its minimum; nothing else goes ahead). Hard stop 7:48.
   REPORTED 7:05 'DONE' (1f3dd0c70; code ba1e4c7a2): crossed the lead's 6:59; item 3 still 'stopped', goal line 6/8. 7:05 PM: told NOT
   DONE: build item 3 (6:16 ruling) and the goal-line-next rule, re-run 1-1 x8, 4-2 play; 4-8 page play dropped (6:26 ruling). Stop 7:48.
+  REPORTED 7:27: pushed f6083f92f (code fa3eec972), both rulings BUILT: queueThree base 2/5 fail, head 7/7, six plants red; queue
+  243/242/1, touched 552/551/1 (inherited); lock 102/102; 1-1 RealPlay goal line 8/8 (4 short runs = shrine on screen 1.04-1.34 s before:
+  by rule, accepted); 4-2 untapped: the laid row ON THE CARD x5554, the waiting kit chime dropped. REGRESSION named: the wind's first line
+  NOT shown on 4-2 tapped head (shown on base). 7:27 PM: told to trace/fix it by 7:48; accept held until then.
 - ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine, high): CREATED 5:43 PM. Brief eng-chime2.txt (9bc72b45d). A chime rings for its LANE
   (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
@@ -267,6 +271,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   stageQuality -> ENG-48D; RealReach skills -> a NEW engine job (to brief). 4-8 merges to no release until both are green.
   7:19 PM: stageStart RULED B (keep every x; rock A phased to fall once in view at ~2 s, again ~6 s), on condition it shows no player speed
   (dash included) reaches x 1100 during the first fall. Its '7:26 PM' stamp was typed (clock 7:19): told.
+  REPORTED 7:25-7:26: pushed 4ed65170a/f19609dd2: flag (flags end 17810), petals (pickupCheck [] both), rock A phased (first fall 2.17-
+  2.91 s, closest 149 px at top run 285 px/s, no heart in 6 s; stageStart green both shapes), old pins retired with what checks each.
+  castBots 4-8 s1-40 both: 360/360 shrine, 359 PASS (kid E s20 rescue, named), min 145.9 s. Idle until ENG-48E/F/G.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
