@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:38 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -109,6 +109,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   pieceHook+view+gorge 99/99; end-frame cost PASS. The lead LOOKED 6:52 PM (4-8 end18200 both shapes, 4-66 lip both shapes): spire with nest
   and both eaglets across the gap, door and card whole, no hard mist edge, foot fades. Pokey small upright at 1.65: fine for a story beat.
   Touched + lock still running. DIRECT-48's merge must add the TOP beat's views line (x 19070, y 1140, scale 0.62).
+  ENG-48G ACCEPTED BY RULING 7:38 PM c29299910 (tip 5ae834a30): accept.ts FAIL only on the touched log's base f5787fc93 (an ancestor of
+  5da01ddcd); the lead's touched list from 5da01ddcd = 81 files, ALL inside the log's 242 (CHECKED), 1866/1865/0/todo 1; lock 102/102.
+  The lead LOOKED at end18200 both shapes + end18270 upright: Dot's tail touches the T of 'Touch the door!' (CARRIED to 4-8's release
+  look); toy 4-66's spire edge over its own lip (toy only). Lane IDLE. DIRECT-48 adds the views line on merge.
 - ENG-QUEUE4 session_01FhBbYMQabfxvLBhTeh9pdD (engine, high): CREATED 6:03 PM. Brief eng-queue4.txt (7bf7e3be8). Base 217e7ea6a (ENG-QUEUE3's
   accepted head), branch t-eng-queue4. (1) 4-8's collar teach pushed past its lookout by the fern clue shown twice; (2) the goal line
   picked when the shrine comes on screen, seen on 1-1, then learned at the first clear; (3) why 4-2's laid chime row is never shown.
@@ -225,6 +229,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   7:26 PM: the lead's touched run on 8fa56b976 STOPPED at the 30-min background cap after ~256 of 472 files (1756 ok, only TODO
   R-165.312). Re-running files 250-472 one log per file (scratchpad/t48e-status.txt). Expected inherited on 48E alone: w4Runtime 'a guard
   (4-8)' and 'the flags (World 4)' (null w4 after the old 4-8's retirement; green on the scratch merge with t-direct-48, ENG-48F REPORTED).
+  LEAD'S SLIP 7:38 PM: a container restart killed the re-run (13 files done); resumed; then the lead switched wt-tl (the run's worktree)
+  to c29299910 for ~1 min mid-run. 4 files in flight then: run STOPPED, wt-tl back on 8fa56b976, those 4 re-run; the 13 earlier ones
+  ran before. Countermeasure: a check never borrows a worktree that a run is using (own worktree per run).
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
