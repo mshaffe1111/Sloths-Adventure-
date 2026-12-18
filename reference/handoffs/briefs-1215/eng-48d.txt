@@ -1,0 +1,18 @@
+ENG-48D (engine, Opus 5.5 high, tag engine). Owner: ENG-45B's session (it did ENG-R5, ENG-46E and ENG-R6), woken. Brief by the
+lead, 12-17 evening (times from date). Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+THE REDS (DIRECT-48's whole suite on the new 4-8, t-direct-48 REPORT.md "New reds", 7:15 PM): stageQuality "typical 122 s < 125" and
+rollGuard "quick 118 s < 120" (an earlier read had the route model at 63 s: no keep waits). castBots 4-8 seeds 1-40, both settings, on
+t-direct-48 4ed65170a: 360/360, none under 2:00, fastest 145.9 s. So the models miss time the real engine spends: 4-8's keepers.
+THE JOB: the time models (stageQuality's typical estimate and eraRoll's quick model, the same ones you fixed for patience and dives)
+count the waits 4-8's keepers force, from the pieces' own numbers (capuchin.ts, the HORN and keeper rows; ENG-48F's bristleGrace only
+where it adds time), one source of the numbers, never twice, by piece and never by stage id: waiting behind falling water for a horn
+lookout to turn away, the collared lookout's fruit (knock it down, slip by while it eats), a guard's gust. Never touch 4-8's data.
+Never lower a floor. Say each wait you added, its number and where it comes from.
+BASE: origin/t-eng-48f code head 8ac91bc22 (the lead's accept is pending: if that head moves the lead tells you). Every 4-8 reading on a
+SCRATCH merge with origin/t-direct-48 (never pushed; say its parents). Branch t-eng-48d. Push there only.
+BAR: stageQuality and rollGuard green for 4-8 on the scratch merge, red on the base merge; a plant (the keeper waits off) red; the
+models' 4-8 readings within ~10% under castBots' fastest (145.9 s), never over it; every other stage's reading unchanged or named with
+its number (stageQuality and rollGuard whole). tsc; touched.ts <base> log (WHOLE output, FIRST LINE '# touched <head> base <base>');
+lockall --layouts 16 record/check (102/102). Logs under reference/qa-reports/ENG-48D/, REPORT.md last.
+CLOCK: budget 1 h, hard stop 1 h 30 from your start; times from date.

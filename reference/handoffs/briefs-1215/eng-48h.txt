@@ -1,0 +1,22 @@
+ENG-48H (engine, Opus 5.5 high, tag engine). Owner: a fresh engine session. Brief by the lead, 12-17 evening (times from date).
+Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+WHY: DIRECT-48's whole suite on the new 4-8 (t-direct-48, REPORT.md "New reds", 7:15 PM): w4RealReach 4-8 never reaches the shrine. The
+RealReach bot (src/game/realReach.ts) stops at floor I's lookouts and never picks the flowers from x 3710 on. It plays World 4's pieces
+the way the stage teaches them (its header, point 2), but it has no move for 4-8's keepers: knocking the collared lookout's fruit down
+so it eats while he slips by, and waiting behind falling water until a horn lookout turns away. castBots has both (ENG-48B's A1:
+tools/inspect/firsttimer.ts KEEP_SKILL, fruit and hide); RealReach has neither. 4-8 merges to no release until this is green.
+THE JOB: RealReach works each keeper the way 4-8 teaches it, by the piece's own state and numbers (capuchin.ts, the HORN and keeper
+rows), never by stage id or x: a collared lookout is passed only after its fruit is knocked down and while it eats; a horn stretch is
+crossed from cover to cover only while the lookout is turned away (and any ENG-48F grace counts as the engine gives it); a guard is
+passed the way the engine lets a player pass it. Only the engine saying he got there counts, as now. Reuse castBots' skill logic or
+its numbers where they fit (one source); say what you reused and what you could not.
+BASE: origin/t-eng-48f code head 8ac91bc22 (ENG-48F's send-back and bristleGrace, on ENG-48E's 8fa56b976; the lead's accept is pending:
+if that head moves the lead tells you). It only makes sense merged with t-direct-48: do every 4-8 check on a SCRATCH merge with
+origin/t-direct-48 (never pushed; say its parents). Branch t-eng-48h. Push there only.
+BAR: w4RealReach 4-8 green on the scratch merge and red without your change (the same merge on the base); one plant per skill (fruit
+off, wait-for-turn-away off), each red. Every other stage's RealReach result unchanged: w4RealReach, w5RealReach, stage11, edgeFooting
+whole, and say any count that moved. tsc; generality; touched.ts <base> log (its WHOLE output, FIRST LINE '# touched <head> base
+<base>'); lockall --layouts 16 record on the base and check on your head (102/102: no layout moves). Logs under
+reference/qa-reports/ENG-48H/, REPORT.md last, with each counts line and its log.
+CLOCK: budget 1 h 15, hard stop 1 h 45 from your start; times from date. Checkpoint to the lead when 4-8 first reaches the shrine.
