@@ -16,6 +16,8 @@ import { W4Play } from './w4Play.ts';
 import { RealPlay } from './realPlay.ts';
 import { mistReveal, type PatienceSpot, type PatienceState } from './patience.ts';
 import type { Platform } from './types.ts';
+import { setW4ArtForTest } from './w4Art.ts';
+import OPAQUE from './frondBridgeOpaque.json' with { type: 'json' };
 
 /** a context that draws nothing and counts every call */
 function counting() {
@@ -82,3 +84,58 @@ test('2 4-3, played: the mist settles while he stands, and stays settled while h
   assert.equal(st.level, 1, `on the second ledge the mist rose again (${st.level.toFixed(2)}): he is guessing where to step`);
   assert.equal(mistReveal(st), 1, 'the hidden ledges no longer show');
 });
+
+/** a context that records each drawImage of the atlas with where it lands in the world (translate, scale, save and restore tracked) */
+function recording() {
+  type M = [number, number, number, number]; // x scale, y scale, x offset, y offset (no rotation: the bridge is never turned)
+  let m: M = [1, 1, 0, 0];
+  const stack: M[] = [];
+  const draws: Array<{ sx: number; sy: number; sw: number; sh: number; x0: number; x1: number; y0: number; y1: number; flip: boolean }> = [];
+  const api: Record<string, unknown> = {
+    save: () => stack.push([...m] as M), restore: () => { m = stack.pop() ?? [1, 1, 0, 0]; },
+    translate: (x: number, y: number) => { m = [m[0], m[1], m[2] + m[0] * x, m[3] + m[1] * y]; },
+    scale: (a: number, b: number) => { m = [m[0] * a, m[1] * b, m[2], m[3]]; },
+    getTransform: () => ({ a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 }),
+    drawImage: (_img: unknown, sx: number, sy: number, sw: number, sh: number, dx: number, dy: number, dw: number, dh: number) => {
+      const xa = m[2] + m[0] * dx, xb = m[2] + m[0] * (dx + dw);
+      draws.push({ sx, sy, sw, sh, x0: Math.min(xa, xb), x1: Math.max(xa, xb), y0: m[3] + m[1] * dy, y1: m[3] + m[1] * (dy + dh), flip: m[0] < 0 });
+    },
+  };
+  const ctx = new Proxy(api, { get: (t, k) => (k in t ? t[k as string] : () => undefined), set: () => true }) as unknown as CanvasRenderingContext2D;
+  return { ctx, draws };
+}
+
+for (const dir of [1, -1] as const) {
+  test(`1c ${dir > 0 ? 'rightward' : 'leftward'}: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him`, () => {
+    const y = 1000, GAP = 700, F = OPAQUE.frame;
+    const spot = (dir > 0
+      ? { kind: 'frond', x0: 980, x1: 1100, y, fill: 3, platformId: 7, dir: 1 }
+      : { kind: 'frond', x0: 1800, x1: 1920, y, fill: 3, platformId: 7, dir: -1 }) as PatienceSpot;
+    const bridge = dir > 0 ? plat(7, 1100, y, GAP) : plat(7, 1800 - GAP, y, GAP);
+    const w = new W4Play({ patience: [spot] } as never, [bridge], []);
+    (w as unknown as { patience: PatienceState[] }).patience[0] = { level: 1, stillFor: 0, done: true, lift: 0 };
+    setW4ArtForTest({ width: 2048, height: 1433 } as unknown as HTMLImageElement);
+    try {
+      const r = recording();
+      w.drawBack(r.ctx, 1, { x0: bridge.x - 200, x1: bridge.x + bridge.width + 200, y0: y - 600, y1: y + 350 }, [], [bridge]);
+      const mine = r.draws.filter((q) => q.sx >= F.x && q.sx < F.x + F.w && q.sy >= F.y - 1 && q.sy <= F.y + 1);
+      assert.ok(mine.length > 0, 'the bridge painting was not drawn');
+      // (at 30 points along the bridge, the frame column under his feet, and whether any painted row lies within 8 px of them)
+      const off: string[] = [];
+      for (let i = 0; i <= 30; i++) {
+        const x = bridge.x + 10 + ((bridge.width - 20) * i) / 30;
+        const q = mine.find((d) => x >= d.x0 && x < d.x1);
+        if (!q) { off.push(`${Math.round(x)}: no painting`); continue; }
+        const u = (x - q.x0) / (q.x1 - q.x0);
+        const col = Math.floor(q.sx - F.x + (q.flip ? 1 - u : u) * q.sw);
+        const k = (q.y1 - q.y0) / q.sh;
+        const row = (y - q.y0) / k, tol = 8 / k;
+        const near = (OPAQUE.cols[Math.max(0, Math.min(F.w - 1, col))] as number[][]).some(([a, b]) => b >= row - tol && a <= row + tol);
+        if (!near) off.push(`${Math.round(x)} (frame col ${col}, his feet at frame row ${row.toFixed(0)})`);
+      }
+      assert.deepEqual(off, [], 'his feet are off the painting here: he walks on air or under its arch');
+    } finally {
+      setW4ArtForTest(null);
+    }
+  });
+}
