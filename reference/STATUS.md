@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:12 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -664,3 +664,5 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   freeze 3). DIRECT-48 idle. The lead's ENG-48E touched run: 1756 ok, the one 'not ok' = TODO R-165.312 (w1Arc19.test.ts:191). Re-armed 7:38.
 - 7:56 PM: 0.10.14 (4-3 + 4-4) FULL SET GREEN (CI 31/31 CHECKED). Matt sent the test link; waiting for "push".
 - 8:12 PM: MATT HELD 0.10.14: 4-3's fern bridge vanishes halfway; the mist never clears on the ledges. ENG-43FIX on it; freeze 4 after.
+- 8:13 PM: LANE LOOK. ENG-48H/ENG-48D/ENG-43FIX nothing pushed yet (48H's scratch-merge checkpoint in). REL-44 idle, stop moved to midnight
+  for freeze 4. The lead's runs: ENG-48E 18/223 files, 0 fail (heavy w3 files); ENG-48F 56/84, only w4Runtime's 2 inherited. Re-armed 8:43.
