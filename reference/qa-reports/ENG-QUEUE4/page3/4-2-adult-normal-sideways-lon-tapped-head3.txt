@@ -1,0 +1,30 @@
+# 4-2-adult-normal-sideways-lon-tapped-head3 on fa3eec972 19:22 (a second tapped play)
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"sideways","wall":166,"end":"shrine","g":145,"x":15367,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! TIME 2:24 SCORE 4,650 BEST New! PETALS 35/36 FOES 0 HITS 0 Meeca's trail: A Long Feather"}
+  SAID 2.6s x1646: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.2s x1803: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 4.2s x2088: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 5.2s x2365: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 10.3s x3774: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 10.9s x3931: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 15.7s x5241: DotChimes! Wind's coming.
+  SAID 16.3s x5407: Dot+1Chimes! Wind's coming.
+  SAID 16.8s x5544: Dot+2Chimes! Wind's coming.
+  SAID 18.9s x6136: DotChimes! Wind's coming.
+  SAID 25s x7836: DotFlick up to hop up or over.
+  SAID 46.7s x14076: DotFlick up into the trunk to grab it.
+  SAID 49.8s x13938: DotSlide your thumb up to climb.
+  SAID 70.3s x8668: DotWarm air off the spray! Glide into it and up you go.
+  SAID 70.9s x8511: Dot+1Warm air off the spray! Glide into it and up you go.
+  SAID 71.9s x8226: Dot+2Warm air off the spray! Glide into it and up you go.
+  SAID 78.2s x6503: DotSlide your thumb down to climb down.
+  SAID 78.7s x6347: Dot+1Slide your thumb down to climb down.
+  SAID 79.8s x6061: DotSlide your thumb down to climb down.
+  SAID 80.3s x5923: Dot+1Slide your thumb down to climb down.
+  SAID 84.4s x4719: DotA flag! Fall, and you start again here.
+  SAID 142.3s x14777: DotReach the shrine to finish the stage.
+EXIT 0
+# LAID x1250 "Your leaf! Flick up, then keep your thumb on the glass as yo": SHOWN: NO
+# LAID x3650 "I've got you.": SHOWN at 10.3 s x3774 (+124 px from its spot)
+# LAID x5500 "Hear the chimes? A gust is coming. Ride it!": SHOWN: NO
+# LAID x8250 "Warm air off the spray! Glide into it and up you go.": SHOWN at 70.3 s x8668 (+418 px from its spot)
+# WAITING at the end: []

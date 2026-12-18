@@ -1,8 +1,10 @@
 # ENG-QUEUE4: the goal line seen on 1-1, and a repeat never pushes a teach line past its thing (Dot's queue)
 
-**LEFT at the stop (filled in at the push, see the end):** the head page plays for 4-2 and 4-3, touched, the queue tests and the lock
-on fa3eec972, if any has not finished. 4-8's page play is NOT mine (the lead's ruling, 6:26 PM): the queueThree 4b/4c replay stands in,
-and the merge lane plays 4-8 once its release has the queue line.
+**LEFT at the stop (7:48 PM):**
+- 4-4 not re-run on fa3eec972.
+- The wind line missing on 4-2's tapped head plays is not traced (see the page2 table).
+- Whether a goal line up ~1.0 s before the shrine stays on the clear screen is not checked.
+- 4-8's page play is NOT mine (the lead's ruling, 6:26 PM): the queueThree 4b/4c replay stands in, and the merge lane plays 4-8.
 
 Engine lane, a fresh session. Brief: reference/handoffs/briefs-1215/eng-queue4.txt (the lead, 12-17 evening).
 - Start **6:03 PM ET** (date). Budget 1 h 15; hard stop 7:48 PM.
@@ -46,6 +48,13 @@ Engine lane, a fresh session. Brief: reference/handoffs/briefs-1215/eng-queue4.t
 - Under the new rule the repeat steps aside the moment the collar teach is waiting.
 
 ## Item 3: 4-2's "Hear the chimes? A gust is coming. Ride it!" (x5500), found, then BUILT by the lead's ruling (6:16 PM)
+
+**On the page (head fa3eec972, 4-2 untapped, page2/4-2-adult-normal-sideways-lon-untapped-head2.txt): the row is ON THE CARD at
+x5554, +54 px from its spot.**
+- The kit's "Chimes! Wind's coming." was waiting from x5268. The row took its place at x5554, and the kit line was dropped there.
+- The engine sends the kit tip again each frame of the chime's warning. Those sends come while the row is up, so they are repeats and
+  are refused.
+- The kit line never reached the card. The row's second "Dot" entry at 19.2 s is the same card after its "+2" badge cleared.
 
 **Built:**
 - The level's own line for a thing whose kit line is only WAITING (never up, never said) takes that line's place.
@@ -104,20 +113,21 @@ play of 1-1's last stretch stands in (below).
 **The queue tests whole.** 21 files: chimeOnce, dotGuide, dotGuideDown, dotGuidePlace, dotGuideRoom, dotLines, dotOnTime,
 dotOnTimeEngine, dotTips, helpLineWait, helpRung, helpRungFlight, lessons, lessonResume, climbDownLesson, queueBeats, queueThree,
 storyNoTwice, storySeen, w5Order, goalLine.
-- Head: **241 tests / 240 pass / 1 fail** (logs/queue-tests-head-ba1e4c7a2.txt).
+- Head fa3eec972: **243 tests / 242 pass / 1 fail** (logs/queue-tests-head-fa3eec972.txt).
 - Base: **238 / 237 / 1** (logs/queue-tests-base-217e7ea6a.txt).
 - The one fail, on both, is storyNoTwice #3, "the panels are the act card lines...", inherited.
 
 **tsc** EXIT 0 (logs/tsc-fa3eec972.txt). **generality** PASS (logs/generality-fa3eec972.txt).
 
-**Touched.** logs/touched-ba1e4c7a2.txt.
-- First line: `# touched ba1e4c7a2... base 217e7ea6a...`, then 78 `# file` lines.
-- **550 tests / 549 pass / 1 fail.** The fail is mistLook "2 shown, 390x844...", inherited.
+**Touched.** logs/touched-fa3eec972.txt.
+- First line: `# touched fa3eec972... base 217e7ea6a...`, then 78 `# file` lines.
+- **552 tests / 551 pass / 1 fail.** The fail is mistLook "2 shown, 390x844...", inherited.
 - That file alone on base is 9 / 8 / 1 with the same test red (logs/mistLook-base-217e7ea6a.txt).
 
 **Lock.** lockall --layouts 16.
 - Recorded on 217e7ea6a: logs/lock-base-217e7ea6a.txt and its .json, "wrote 3264 builds of 102 stages", EXIT 0.
 - Checked on ba1e4c7a2: **lock: 102/102 stages unchanged**, EXIT 0 (logs/lock-head-ba1e4c7a2.txt).
+- Checked on fa3eec972: **lock: 102/102 stages unchanged**, EXIT 0 (logs/lock-head-fa3eec972.txt).
 
 ### 1-1, fresh: a RealPlay play of its last stretch (the bots cannot play its opening)
 
@@ -143,7 +153,28 @@ The tool is tools/lastStretch.ts.
   past the shrine.
 - The ba1e4c7a2 runs (6 of 8, before the goal-next ruling) are replaced; their logs were overwritten by these.
 
-### Real page plays, lessons ON, adult Normal sideways, fresh save, base 217e7ea6a vs head ba1e4c7a2
+### Real page plays on head fa3eec972 (after the 6:16 and 6:59 PM rulings): page2/, page3/
+
+| Play | Laid lines | The goal line | Kit chime / the row | 0 rescues, 0 hits? |
+|---|---|---|---|---|
+| 4-2 untapped | "I've got you." +216; **the row +54 (x5554)**; warm air +473 | x14794 | the kit line waited from x5268, was dropped as the row came, and was never shown | yes |
+| 4-2 tapped | "I've got you." NOT SHOWN; the row NOT SHOWN; warm air +482 | x14842 | the kit line was SHOWN first at x5278 (before x5500), so the row is a repeat (the ruling) | yes |
+| 4-2 tapped, a second play (page3/) | "I've got you." **+124**; the row NOT SHOWN; warm air +418 | x14777 | the kit line was shown first at x5241, so the row is a repeat | yes |
+| 4-3 untapped | fern +39; mist +524 | x20098, 602 px before the shrine. The Heartbloom card came in over it at 2.0 s (past its minimum) | — | yes |
+| 4-3 tapped | fern +104; mist +441 | x20117, 583 px before the shrine; then the Heartbloom card | — | yes |
+
+- On tapped plays the kit line reaches the card BEFORE the row's spot (the cards ahead of it clear faster), and the ruling makes the row
+  a repeat. On the untapped play the row wins.
+- "I've got you." was missing in the first tapped head play and shown at +124 in the second. None of the new code touches it: item 3
+  acts only on lines that NAME a thing, and goal-next only on the shrine's line. I read it as a bot-run difference (the gap tip, a move
+  tip, held the card from x3793).
+- **Found, not traced:** the wind's first line ("Gusts blow on a beat. Watch the leaves.") is not shown in either tapped head play. It
+  was shown on base tapped (x4936), on ba1e4c7a2 tapped (x4835) and on fa3eec972 untapped (x4844). In both tapped head plays the kit
+  chime came first (15.7-16.0 s). My guess is DotSay.keep's Tips rule, which drops a waiting line about the same new thing. I have NOT
+  checked it.
+- 4-4 was not re-run on fa3eec972. The new code changes 4-4 only at its shrine, where the goal line goes next.
+
+### Real page plays, lessons ON, adult Normal sideways, fresh save, base 217e7ea6a vs head ba1e4c7a2 (before the rulings)
 
 Tools: tools/plays4.sh.
 - UNTAPPED uses ENG-QUEUE3's spy bot; only the "I'll wait" card is tapped.
@@ -200,5 +231,6 @@ What stands in for it, CHECKED: queueThree 4b and 4c, 4-8's opening as queue lin
 
 ## Hours and cost
 
-- 6:03 PM to about 7:10 PM ET (date): 1 h 07 min, inside the 1 h 15 budget.
+- 6:03 PM to 7:28 PM ET (date): 1 h 25 min. Over the 1 h 15 budget, inside the 1 h 45 stop. The overrun is the lead's two later
+  rulings, read at 7:05.
 - Cost: get_session reports no figure for this session; not known here.

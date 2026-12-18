@@ -1,0 +1,226 @@
+[
+ {
+  "at": 9696,
+  "ev": "push",
+  "text": "A curled fern! Ferns open for a sloth who waits.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 623
+ },
+ {
+  "at": 9710,
+  "ev": "push",
+  "text": "A curled fern! Ferns open for a sloth who waits.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 623
+ },
+ {
+  "at": 10263,
+  "ev": "push",
+  "text": "Flick up to hop up or over.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 770
+ },
+ {
+  "at": 10277,
+  "ev": "push",
+  "text": "Flick up to hop up or over.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 779
+ },
+ {
+  "at": 16461,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 1245
+ },
+ {
+  "at": 16479,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 1254
+ },
+ {
+  "at": 17928,
+  "ev": "push",
+  "text": "Flick up to hop up or over.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 1660
+ },
+ {
+  "at": 25660,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 3574
+ },
+ {
+  "at": 25675,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 3583
+ },
+ {
+  "at": 26660,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 3840
+ },
+ {
+  "at": 26679,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 3840
+ },
+ {
+  "at": 27193,
+  "ev": "push",
+  "text": "Slide your thumb down to climb down.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 3840
+ },
+ {
+  "at": 42059,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 5633
+ },
+ {
+  "at": 42074,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 5642
+ },
+ {
+  "at": 60459,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 7224
+ },
+ {
+  "at": 60474,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 7233
+ },
+ {
+  "at": 61093,
+  "ev": "push",
+  "text": "Thick mist! Maybe it settles for sloths who wait.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 7408
+ },
+ {
+  "at": 61112,
+  "ev": "push",
+  "text": "Thick mist! Maybe it settles for sloths who wait.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 7408
+ },
+ {
+  "at": 69559,
+  "ev": "push",
+  "text": "The mist is coming back!",
+  "src": "engine",
+  "kind": "info",
+  "x": 8644
+ },
+ {
+  "at": 81692,
+  "ev": "push",
+  "text": "Pokey, the soldiers keep asking how to open the flower. It's a plant, ",
+  "src": "engine",
+  "kind": "info",
+  "x": 10915
+ },
+ {
+  "at": 81707,
+  "ev": "push",
+  "text": "Pokey, the soldiers keep asking how to open the flower. It's a plant, ",
+  "src": "story",
+  "kind": "story",
+  "x": 10915
+ },
+ {
+  "at": 113523,
+  "ev": "push",
+  "text": "Shaky branches drop. Don't stop on them!",
+  "src": "lesson",
+  "kind": "info",
+  "x": 14472
+ },
+ {
+  "at": 113538,
+  "ev": "push",
+  "text": "Shaky branches drop. Don't stop on them!",
+  "src": "lesson",
+  "kind": "info",
+  "x": 14481
+ },
+ {
+  "at": 125639,
+  "ev": "push",
+  "text": "Don't look at my tail. Molting season. A real season.",
+  "src": "story",
+  "kind": "story",
+  "x": 15538
+ },
+ {
+  "at": 150322,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 20006
+ },
+ {
+  "at": 150335,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 20015
+ },
+ {
+  "at": 152356,
+  "ev": "push",
+  "text": "A Heartbloom! And it's sitting right on the shrine door.",
+  "src": "engine",
+  "kind": "must",
+  "x": 20577
+ },
+ {
+  "at": 152370,
+  "ev": "push",
+  "text": "A Heartbloom! And it's sitting right on the shrine door.",
+  "src": "engine",
+  "kind": "must",
+  "x": 20577
+ }
+]

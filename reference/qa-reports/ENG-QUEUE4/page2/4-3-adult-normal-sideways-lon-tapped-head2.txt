@@ -1,0 +1,24 @@
+# 4-3-adult-normal-sideways-lon-tapped-head2 on fa3eec972 clean 19:18
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"sideways","wall":157,"end":"shrine","g":144.5,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! TIME 2:24 SCORE 5,550 BEST New! PETALS 32/33 FOES 0 HITS 0 Meeca's trail: Behind the "}
+  SAID 3s x724: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.6s x890: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 9.8s x1347: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.8s x1641: DotFlick up to hop up or over.Skip tips
+  SAID 19.7s x3840: DotSlide your thumb down to climb down.
+  SAID 20.3s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 24.9s x4069: DotSlide your thumb down to climb down.
+  SAID 53.5s x7260: DotA flag! Fall, and you start again here.
+  SAID 54.1s x7417: Dot+1A flag! Fall, and you start again here.
+  SAID 55.6s x7841: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 74.9s x10960: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 100.9s x14610: DotShaky branches drop. Don't stop on them!
+  SAID 112.8s x15610: DotDon't look at my tail. Molting season. A real season.
+  SAID 137.6s x20117: DotReach the shrine to finish the stage.
+  SAID 139.7s x20622: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 140.3s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0
+# LAID x620 "A curled fern! Ferns open for a sloth who waits.": SHOWN at 3 s x724 (+104 px from its spot)
+# LAID x7400 "Thick mist! Maybe it settles for sloths who wait.": SHOWN at 55.6 s x7841 (+441 px from its spot)
+# WAITING at the end: []
