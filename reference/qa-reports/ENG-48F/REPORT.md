@@ -68,11 +68,12 @@ hit him on the send-back, because he is scooted away from it and it never lands 
 | test files (capuchin, w4Play and dotLines importers, 4-8) | 282 tests, pass 280, fail 2 (keepBots 1 and 3; test 3 was fixed by fb959fcc9's change, see the row above). Run on c8e05fc01 | logs/tests-c8e05fc01.txt |
 | tsc | `npx tsc --noEmit -p .`: clean | |
 | touched.ts | see the log's last lines (84 files, run on 238a13a06) | logs/touched-238a13a06-base-8fa56b976.txt |
-| lockall 16 | record: "lock: wrote 3264 builds of 102 stages"; check: see the log's last line | logs/lockall-record-8fa56b976.txt, logs/lockall-check-fb959fcc9-vs-8fa56b976.txt |
+| lockall 16 | record on 8fa56b976: "lock: wrote 3264 builds of 102 stages"; check on fb959fcc9: **"lock: 102/102 stages unchanged"**, EXIT 0 (its "gen2 gained verdicts and drops (not hashed)" line is the tool's own note) | logs/lockall-record-8fa56b976.txt, logs/lockall-check-fb959fcc9-vs-8fa56b976.txt |
 | frame cost | headless step median: send-back frame 0.034 ms, scoot frames 0.019 ms, plain 0.019 ms. No drawing added (the send-back only moves him), so drawcheck was not run | logs/scootcost.txt |
 
 ## Pictures
 `stills/`: the send-back mid-move on the toy 4-64 and on 4-8's floor V, upright and sideways (logs/stills-4-64.txt, logs/stills-4-8.txt).
+On the toy (logs/stills-4-64.txt: x 1703 / 1676 of 1860 -> 1560, vx -787, facing -1) he faces back toward the water, mid-stride.
 At the held frame on 4-8 (logs/stills-4-8.txt: x 16772 of 17060 -> 16610, vx -787, facing -1) he faces back toward the water, mid-stride.
 My first 4-8 shots (held at 0.4 and 0.65 of the way, facing not logged) showed him standing and facing forward while he moved. I could
 not find out why and dropped them; the re-shoot with his facing logged is right. If the lead sees the forward-facing pose on a phone, it
