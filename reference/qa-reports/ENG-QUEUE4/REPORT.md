@@ -1,7 +1,7 @@
 # ENG-QUEUE4: the goal line seen on 1-1, and a repeat never pushes a teach line past its thing (Dot's queue)
 
 **LEFT at the stop (7:48 PM):**
-- 4-4 not re-run on fa3eec972.
+- 4-4 tapped not re-run on fa3eec972 (the untapped play was, page5/).
 - The line that drops 4-2's wind line behind a long card (base and head alike) is not pinned (see the page2 notes).
 - Whether a goal line up ~1.0 s before the shrine stays on the clear screen is not checked.
 - 4-8's page play is NOT mine (the lead's ruling, 6:26 PM): the queueThree 4b/4c replay stands in, and the merge lane plays 4-8.
@@ -178,7 +178,10 @@ The tool is tools/lastStretch.ts.
   - What drops it is NOT pinned to a file:line. It is not DotSay.keep's same-mech drop: the wind line's mech is 'gusts', the row's and the
     kit's 'chimes'. Its timing is the next card's minimum.
   - The earlier base and ba1e4c7a2 tapped plays showed it because that bot cleared "I've got you." sooner.
-- 4-4 was not re-run on fa3eec972. The new code changes 4-4 only at its shrine, where the goal line goes next.
+- 4-4 untapped on fa3eec972 (page5/), all four laid lines shown:
+  - ropes +116; chimes +30; horn +124; "Somebody's..." **+76** (base +68).
+  - The goal line at x20305, 665 px before the shrine (base: 240).
+  - 0 rescues, 0 hits. The same lines in the same order as base.
 
 ### Real page plays, lessons ON, adult Normal sideways, fresh save, base 217e7ea6a vs head ba1e4c7a2 (before the rulings)
 
@@ -237,6 +240,6 @@ What stands in for it, CHECKED: queueThree 4b and 4c, 4-8's opening as queue lin
 
 ## Hours and cost
 
-- 6:03 PM to 7:27 PM ET (date): 1 h 24 min. Over the 1 h 15 budget, inside the 1 h 45 stop. The overrun is the lead's two later
+- 6:03 PM to 7:39 PM ET (date): 1 h 36 min. Over the 1 h 15 budget, inside the 1 h 45 stop. The overrun is the lead's two later
   rulings, read at 7:05.
 - Cost: get_session reports no figure for this session; not known here.

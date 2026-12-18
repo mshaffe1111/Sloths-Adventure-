@@ -1,0 +1,47 @@
+# 4-4-adult-normal-sideways-lon-untapped-head2 on fa3eec972 19:35
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"sideways","wall":161,"end":"shrine","g":154.3,"x":20931,"exitX":20970,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! TIME 2:34 SCORE 2,700 BEST New! PETALS 24/25 FOES 0 HITS 0 Meeca's trail: The Wind Lane T"}
+  SAID 0.5s x140: WAITING []
+  SAID 3.6s x738: WAITING ["Flick up by the post to grab on."]
+  SAID 3.6s x738: DotFlick up by the post to grab on.Skip tips
+  SAID 4.1s x876: WAITING ["Flick up by the post to grab on.","Flick up by the post to grab on."]
+  SAID 4.1s x876: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 4.6s x1014: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 6.2s x1438: WAITING ["Flick up by the post to grab on."]
+  SAID 6.2s x1438: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 8.2s x1691: WAITING ["Flick up by the post to grab on.","Flick up as you swing forward to leap."]
+  SAID 8.2s x1691: DotFlick up as you swing forward to leap.
+  SAID 10.8s x1878: WAITING ["Flick up as you swing forward to leap."]
+  SAID 12.9s x2516: WAITING ["Flick up as you swing forward to leap.","Slide your thumb to creep along."]
+  SAID 13.4s x2576: WAITING ["Slide your thumb to creep along."]
+  SAID 16.9s x3006: DotFlick up to hop up or over.
+  SAID 18.9s x3250: WAITING []
+  SAID 28.6s x4420: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 29.1s x4480: WAITING ["A flag! Fall, and you start again here.","Chimes! Wind's coming.","A flag! Fall, and you start again here."]
+  SAID 29.1s x4480: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 33.7s x5042: WAITING ["A flag! Fall, and you start again here.","Chimes! Wind's coming."]
+  SAID 33.7s x5042: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 35.7s x5286: WAITING ["A flag! Fall, and you start again here."]
+  SAID 38.3s x5530: WAITING []
+  SAID 45.4s x6474: WAITING ["Hear a horn? Hang still till the rope settles."]
+  SAID 45.9s x6534: WAITING ["A flag! Fall, and you start again here.","Hear a horn? Hang still till the rope settles.","A flag! Fall, and you start again here."]
+  SAID 46.4s x6594: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 46.4s x6594: DotHear a horn? Hang still till the rope settles.
+  SAID 47s x6658: Dot+1Hear a horn? Hang still till the rope settles.
+  SAID 50.5s x7082: WAITING ["A flag! Fall, and you start again here."]
+  SAID 50.5s x7082: DotHear a horn? Hang still till the rope settles.
+  SAID 53.5s x7446: WAITING ["A flag! Fall, and you start again here.","Somebody's on the other end of that.","Somebody's on the other end of that."]
+  SAID 54s x7506: WAITING ["A flag! Fall, and you start again here.","Somebody's on the other end of that."]
+  SAID 54s x7506: DotSomebody's on the other end of that.
+  SAID 54.7s x7664: WAITING ["Somebody's on the other end of that."]
+  SAID 59.3s x8228: WAITING ["Somebody's on the other end of that.","A flag! Fall, and you start again here."]
+  SAID 59.3s x8228: Dot+1Somebody's on the other end of that.
+  SAID 60.8s x8412: WAITING ["Somebody's on the other end of that."]
+  SAID 60.8s x8412: DotA flag! Fall, and you start again here.
+  SAID 73s x10090: WAITING []
+  SAID 151.8s x20305: DotReach the shrine to finish the stage.
+EXIT 0
+# LAID x760 "Soldiers' ropes! Grab on. Tap once to let go.": SHOWN at 4.1 s x876 (+116 px from its spot)
+# LAID x4390 "When the chimes ring, a gust is coming. Hold tight!": SHOWN at 28.6 s x4420 (+30 px from its spot)
+# LAID x6470 "Hear a horn? Hang still till the rope settles.": SHOWN at 46.4 s x6594 (+124 px from its spot)
+# LAID x7430 "Somebody's on the other end of that.": SHOWN at 54 s x7506 (+76 px from its spot)
+# WAITING at the end: []

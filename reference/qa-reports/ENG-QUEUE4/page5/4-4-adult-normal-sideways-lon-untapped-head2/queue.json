@@ -1,0 +1,194 @@
+[
+ {
+  "at": 16848,
+  "ev": "push",
+  "text": "Flick up by the post to grab on.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 664
+ },
+ {
+  "at": 16860,
+  "ev": "push",
+  "text": "Flick up by the post to grab on.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 673
+ },
+ {
+  "at": 17181,
+  "ev": "push",
+  "text": "Soldiers' ropes! Grab on. Tap once to let go.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 765
+ },
+ {
+  "at": 17193,
+  "ev": "push",
+  "text": "Soldiers' ropes! Grab on. Tap once to let go.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 765
+ },
+ {
+  "at": 21647,
+  "ev": "push",
+  "text": "Flick up as you swing forward to leap.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 1683
+ },
+ {
+  "at": 21659,
+  "ev": "push",
+  "text": "Flick up as you swing forward to leap.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 1687
+ },
+ {
+  "at": 26147,
+  "ev": "push",
+  "text": "Slide your thumb to creep along.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 2496
+ },
+ {
+  "at": 30246,
+  "ev": "push",
+  "text": "Flick up to hop up or over.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 2990
+ },
+ {
+  "at": 30257,
+  "ev": "push",
+  "text": "Flick up to hop up or over.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 2994
+ },
+ {
+  "at": 41847,
+  "ev": "push",
+  "text": "When the chimes ring, a gust is coming. Hold tight!",
+  "src": "engine",
+  "kind": "teach",
+  "x": 4392
+ },
+ {
+  "at": 41866,
+  "ev": "push",
+  "text": "When the chimes ring, a gust is coming. Hold tight!",
+  "src": "engine",
+  "kind": "teach",
+  "x": 4392
+ },
+ {
+  "at": 42246,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 4436
+ },
+ {
+  "at": 42257,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 4440
+ },
+ {
+  "at": 42446,
+  "ev": "push",
+  "text": "Chimes! Wind's coming.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 4460
+ },
+ {
+  "at": 58846,
+  "ev": "push",
+  "text": "Hear a horn? Hang still till the rope settles.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 6470
+ },
+ {
+  "at": 58856,
+  "ev": "push",
+  "text": "Hear a horn? Hang still till the rope settles.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 6470
+ },
+ {
+  "at": 59045,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 6490
+ },
+ {
+  "at": 59055,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 6494
+ },
+ {
+  "at": 66845,
+  "ev": "push",
+  "text": "Somebody's on the other end of that.",
+  "src": "engine",
+  "kind": "story",
+  "x": 7430
+ },
+ {
+  "at": 66856,
+  "ev": "push",
+  "text": "Somebody's on the other end of that.",
+  "src": "story",
+  "kind": "story",
+  "x": 7430
+ },
+ {
+  "at": 72645,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 8216
+ },
+ {
+  "at": 72656,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 8220
+ },
+ {
+  "at": 164841,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 20267
+ },
+ {
+  "at": 164859,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 20267
+ }
+]
