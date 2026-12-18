@@ -12,7 +12,7 @@
  */
 import { drawDotFrame, flyFrame } from './dotSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
-import { drawW4, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
+import { drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
@@ -422,8 +422,6 @@ export class W4Play {
           if (s.find) h.keep?.(s.find);
         }
       }
-      // the mist rising again after it has shown him the way: Dot says to remember it (once)
-      if (s.kind === 'mist' && was.level >= 0.99 && now.level < was.level) h.tip('w4:mist', 'The mist is coming back! Remember where the ledges were', 3.2);
     });
 
     // the eaglets: moving near the nest while they look about blows him back a few steps, again and again while he keeps moving there
@@ -676,7 +674,9 @@ export class W4Play {
     for (const u of w4.updrafts ?? []) if (near((u.x0 + u.x1) / 2)) drawUpdraft(ctx, u, t);
     for (const r of w4.rocks ?? []) if (near(r.x)) drawRockFx(ctx, r, t);
     (w4.patience ?? []).forEach((s, i) => {
-      if (s.kind === 'frond' && near(s.x1)) drawFrond(ctx, s, this.patience[i], platforms);
+      // (a frond by its whole drawn span, root to the bridge's far end: by its root alone it was culled once he was past halfway across,
+      //  and he walked on air over a solid bridge, Matt's play of 0.10.14, ENG-43FIX)
+      if (s.kind === 'frond') { const [a, b] = frondSpan(s, platforms); if (b > view.x0 - 300 && a < view.x1 + 300) drawFrond(ctx, s, this.patience[i], platforms); }
       // (a great bud at the shrine is drawn over the shrine's door instead: drawOverShrine)
       if (s.kind === 'bud' && !s.exit && near((s.x0 + s.x1) / 2)) drawBud(ctx, s, this.patience[i], this.shaded(i), t);
     });
@@ -1089,7 +1089,7 @@ export class W4Play {
 
 /**
  * a mist spot's glow (4-6, 4-9): a soft pale light along the ledge where standing still settles the mist, breathing slowly, with a few
- * motes rising; it fades as the mist settles (he has found it), and comes back as the mist rises again
+ * motes rising; it fades as the mist settles (he has found it); a settled mist stays settled, so it never comes back
  */
 function drawSettleGlow(ctx: CanvasRenderingContext2D, s: PatienceSpot, reveal: number, t: number) {
   const a = (1 - reveal) * (0.55 + 0.2 * Math.sin(t * 2.2 + s.x0 * 0.01));
@@ -1494,13 +1494,35 @@ function drawUpdraft(ctx: CanvasRenderingContext2D, u: Updraft, t: number) {
   }
 }
 
+/** the fern bridge painting's deck (the walk along its stem): its top in the frame's own px at column `col`, a curve fitted to the
+ *  painting (tools/art/frond/opaque.py measures it; frame 408 x 130, w4PropsData.ts frondBridge) */
+const FROND_DECK = { frameW: 408, top: (col: number) => 135.1 - 0.4456 * col + 0.0010804 * col * col } as const;
+
+/** a frond's drawn span across [left, right] (world px): its root at the spot's edge, the curl that stands there, and the bridge it
+ *  unrolls into with the painting's 20 px past each end (drawFrond) */
+export function frondSpan(s: PatienceSpot, platforms: readonly Platform[]): [number, number] {
+  const d = s.dir ?? 1;
+  const edge = d === 1 ? s.x1 + 20 : s.x0 - 20;
+  const bridge = s.platformId !== undefined ? platforms.find((q) => q.id === s.platformId) : undefined;
+  const curl = 64 + 30; // (the curl's widest painting)
+  let a = Math.min(s.x0, edge - curl), b = Math.max(s.x1, edge + curl);
+  if (bridge) { a = Math.min(a, bridge.x - 20); b = Math.max(b, bridge.x + bridge.width + 20); }
+  return [a, b];
+}
+
 function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, platforms: Platform[]) {
   const u = st.done ? 1 : st.level;
   // the four paintings, curled to bridge; the bridge lies across the gap past the spot, the others stand on the spot's edge
   const d = s.dir ?? 1;
   const edge = d === 1 ? s.x1 + 20 : s.x0 - 20;
   const bridge = s.platformId !== undefined ? platforms.find((q) => q.id === s.platformId) : undefined;
-  if (u >= 1 && bridge ? drawW4(ctx, 'frondBridge', bridge.x + bridge.width / 2, s.y + 14, bridge.width + 40, { flip: d < 0 }) : drawW4(ctx, u < 0.34 ? 'frondCurl' : u < 0.67 ? 'frondUncurl' : 'frondHalf', edge, s.y + 4, 64 + 30 * u, { rot: d * u * 0.6, flip: d < 0 })) return;
+  // (the bridge: its painting is arched, its deck (the stem's walk) rising some 43 px mid-span, so drawn whole he walked UNDER the leaves.
+  //  It is drawn in strips, each lowered so the deck lies flat on the bridge he walks on, his feet on it end to end: FROND_DECK, Matt's
+  //  look at 0.10.14 and the lead's bar 12-17, ENG-43FIX)
+  if (u >= 1 && bridge) {
+    const w = bridge.width + 40, k = w / FROND_DECK.frameW;
+    if (drawW4Bent(ctx, 'frondBridge', bridge.x - 20, w, (col) => bridge.y - k * FROND_DECK.top(col), 3, d < 0)) return;
+  } else if (drawW4(ctx, u < 0.34 ? 'frondCurl' : u < 0.67 ? 'frondUncurl' : 'frondHalf', edge, s.y + 4, 64 + 30 * u, { rot: d * u * 0.6, flip: d < 0 })) return;
   if (d < 0) return; // (the plain-shape stand-in only draws the rightward frond; the atlas is there long before anyone reaches one)
   const x0 = s.x1;
   const len = 160 * u;
