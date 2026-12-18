@@ -1,0 +1,6 @@
+# on 8ac91bc22
+# tests 42
+# pass 42
+# fail 0
+# todo 0
+EXIT 0

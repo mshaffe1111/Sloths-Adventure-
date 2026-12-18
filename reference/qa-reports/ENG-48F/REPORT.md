@@ -1,31 +1,34 @@
 # ENG-48F: caught in the open, the horn sends him back behind the falling water
 
-Brief: `reference/handoffs/briefs-1215/eng-48f.txt`. Base 8fa56b976 (t-eng-48e). Branch t-eng-48f, head fb959fcc9 (+ this report).
-Scratch merge for every 4-8 check: 8fa56b976 + t-direct-48 a75a47bb2. One conflict, in w4Runtime.test.ts, was resolved on 48E's side
-(48E retired the nest test). Then this branch's commits were cherry-picked onto it: c8e05fc01, then eeb173d02, then fb959fcc9's rule
-applied on top ("eeb173d02+r3" in the log names).
-Clock (from `date`): start 6:25 PM, report final 7:24 PM by date (inside the 1 h 15 budget). get_session shows no cost figure.
+Brief: `reference/handoffs/briefs-1215/eng-48f.txt`. Base 8fa56b976 (t-eng-48e). Branch t-eng-48f, code head 8ac91bc22.
+Scratch merge for every 4-8 check: 8fa56b976 + t-direct-48 a75a47bb2, with one conflict in w4Runtime.test.ts resolved on 48E's side
+(48E retired the nest test). This branch's code was applied on top at each step. The log names say which step: c8e05fc01, eeb173d02,
+"eeb173d02+r3" (fb959fcc9), "grace" (45b493926) and "grace50" (8ac91bc22).
+Clock (from `date`): start 6:25 PM. First report 7:24 PM. The lead's 7:07 PM ruling reached me at 7:25 PM; the fix and its checks ran to 7:39 PM.
+The 1 h 15 budget ran out at 7:40 PM; the hard stop is 8:10 PM. get_session shows no cost figure.
 
-## Open for the lead (two calls I did not make)
-1. **Child tier on 4-8 Normal: 0/12, every seed rescued 1-4 times** (logs/cast48-eeb173d02+r3-s1-12.txt). Every seed still reaches the
-   shrine, and there are 0 strands. This is MINE: DIRECT-48's cast-s1-2 had child Normal at 2/2, ~157 s, and the toy 4-64 with the child
-   on base passes 48/48 (logs/bots48-horn-child-on-base-8fa56b976.txt).
-   Cause, CHECKED by a trace on seed 4: the child's thumb is stop-start, about 90 px/s on average. It sets off as the lookout turns away,
-   but from the stretch's start (14810) to the first veil (15200) it is still ~36 px short when the 4 s turn-away and the 0.9 s bristle
-   run out. It is sent back, and the same thing happens again 8.1 s later. No change to the bot fixes this: at its own pace the gap does
-   not fit one turn-away.
-   Options: (A) accept it (Easy is for that player; the child on Easy is 11/12); (B) level data on t-direct-48 (not mine), either a longer
-   turn-away on Normal for 4-8's horn row or a first veil nearer the stretch's start. I recommend (A).
-   keepBots.test.ts test 1 is red for the same reason (horn toy, child, Normal, sideways, seed 1: one rescue).
-2. **Kid tier, hide OFF, on Easy: 10/12 fail, but 2/12 pass faster than with hide ON** (seed 7 at 128.4 s and seed 8 at 146.8 s, against
-   the hide-ON median of 174 s).
-   Seed 7, traced: it is never blown. It is seen late in a watch, so the 3 s watch ends before Easy's 1.8 s bristle does, and it walks on
-   through the 4 s turn-away.
-   Closing this needs "a bristling lookout never turns away". I built that, and it gave Easy hide OFF 0/12
-   (logs/skills48-kid-hideoff-c8e05fc01-s1-12.txt). But it also blows the middle bot on the horn toy the first time it meets the lookout,
-   before Dot has told it to hide. That turns keepBots test 3 ("with the skill, never seen") red. I did not change that test.
-   What ships instead: the hold applies only once the lookout has seen him dash through its water during the bristle.
-   Your ruling: keep this, or take the full hold and rule on keepBots test 3.
+## The lead's rulings (7:07 and 7:24 PM) and what I did
+1. **The child red (keepBots test 1) is fixed in the piece, not accepted.**
+   The first try was sizing the clock; every variant failed one of the two bot tests (logs/away5-*, away6-*, away7-*, stare2-*, l4a6-*,
+   l5a6-*):
+   - turn-away 5 s: child Normal on 4-8 7/12;
+   - turn-away 6 s: child 11/12 and test 1 green, but keepBots test 3's planted half went red: with hide OFF the middle bot crosses the
+     toy's 1,160 px stretch inside one 6 s turn-away, never blown;
+   - turn-away 7 s: child 11/12;
+   - bristle 2 s: child 6/12, test 3 red;
+   - watch 4 or 5 s with a 6 s turn-away: the middle bot WITH its skill was blown on its first meeting (test 3 red).
+   The trouble: any window wide enough for the child is wide enough for a fast walker who never hides.
+   **What ships instead (capuchin.ts `bristleGrace`, HORN.slow 50 px/s, HORN.grace at most 4 s):** when the lookout starts to bristle at
+   him in the open, the bristle gets the extra time the slowest player needs to reach the nearest water, or the end of the stretch. The
+   extra ends the moment he is in the water, so only stopping there saves him; a dash through it does not.
+   The widest cover-to-cover gap the rows lay is 480 px on 4-8 (17150->17750 and 16550->17150, edge to edge), not 390. The child's real
+   pace on it is about 74-80 px/s, stop-start.
+   70 px/s with a 3 s cap gave child Normal 9/12; 50 px/s with a 4 s cap gives 12/12 (logs/grace-cast48-childN-s1-12.txt,
+   logs/grace50-childN-keepBots.txt). I picked 50/4 because it is the first setting that clears every seed with no rescue.
+2. **Kept as shipped:** the bristle holds the watch only after he has dashed through its water. Easy's 2/12 hide-OFF passes (seeds 7 and
+   8) are Easy's mercy (the lead, 7:07 PM).
+3. **The 918 - 914 - 3 gap** in the touched run is `tools/inspect/chaseBots.test.ts:110`, a `{ todo }` test: "chase bots (OPEN, todo):
+   the CHILD bot on Normal reaches the fork on 2 or more of 3 seeds". It is not this change's.
 
 ## What changed
 - `src/game/capuchin.ts:110` **SCOOT** { speed 900 px/s, most 1.2 s, outside 40 px }.
@@ -34,6 +37,9 @@ Clock (from `date`): start 6:25 PM, report final 7:24 PM by date (inside the 1 h
     through the water does not.
   - `:286-288`: once it has seen him dash through the water, it keeps watching until the bristle settles.
   - `:169-171`: the state fields `lookFrom` and `hid`.
+- `src/game/capuchin.ts` **bristleGrace** (HORN.slow 50, HORN.grace 4, the state field `grace`): the bristle's extra time to the
+  nearest cover, cleared when he is in the water. `src/game/w4Play.ts` sets it when the lookout starts to bristle, giving it the lookout's
+  veils and the two ends of its stretch as cover.
 - `src/game/w4Play.ts`
   - `:567`: `noteCover` records the last calm cover on the lookout's floor: a veil's middle, or 40 px past the end of its stretch.
     A veil he dashed through while it bristled does not count (`:945-960`).
@@ -45,7 +51,8 @@ Clock (from `date`): start 6:25 PM, report final 7:24 PM by date (inside the 1 h
 - `src/game/dotLinesData.ts:384`: **w4.hornHit = "It spotted you! Back behind the falling water."** (your words), said at the send-back.
 - `tools/inspect/firsttimer.ts:3835-3841`: the hide skill reads the restarted clock, and after a send-back it forgets the cover it had
   set off for.
-- `src/game/hornLookRow.test.ts`: the old "stood on, it hits" test was replaced by two send-back tests.
+- `src/game/hornLookRow.test.ts`: the old "stood on, it hits" test was replaced by two send-back tests. In test 3 the bristle it
+  measures (still to 0.1 s) is now the stare plus the grace from 1760 to the stretch's end, 100 px: the rule changed, the check stays exact.
 - New tools: `tools/inspect/scootcost.ts` (frame cost) and `tools/engine/scootshoot.mjs` (the stills).
 
 **The rock beat stays.** 4-4 has no horn lookout to teach from (see "Found, not mine"), so I judged it from 4-8 and the toy. The horn
@@ -56,21 +63,20 @@ hit him on the send-back, because he is scooted away from it and it never lands 
 ## Proof
 | Bar item | Counts line | Log |
 |---|---|---|
-| red/green test | after: `# tests 9 # pass 9 # fail 0` | logs/hornLookRow-after.txt |
+| red/green test | on 8ac91bc22: `# tests 9 # pass 9 # fail 0` | logs/hornLookRow-after.txt |
 | | on base 8fa56b976 (SCOOT and watchLeft shimmed): `# pass 7 # fail 2` ("no send-back"; "sent back to 820, not out past the stretch's start") | logs/hornLookRow-on-base-8fa56b976.txt |
-| plant 1: send-back removed | `# pass 7 # fail 2` | logs/plant1-no-sendback.txt |
-| plant 2: calm hold removed | `# pass 8 # fail 1` ("easy: walked on in its sight to 1881") | logs/plant2-no-calm.txt |
+| plant 1: send-back removed | on 8ac91bc22: `# pass 7 # fail 2` | logs/plant1-no-sendback.txt |
+| plant 2: calm hold removed | on 8ac91bc22: `# pass 8 # fail 1` ("easy: walked on in its sight to 1881") | logs/plant2-no-calm.txt |
 | hidden: untouched | test 6 green, "hidden in a veil while it watches, it never bristles and no rock comes" | same |
-| castBots 4-8 s1-12 | 0 strands; under 2:00: 0 in every row. kid N 12/12 (median 167 s), kid E 12/12 (174), adult N 12/12 (188), adult E 12/12 (181), middle N 12/12 (224), middle E 12/12 (161.5), expert N 12/12 (203), child E 11/12 (seed 12 rescued x1), **child N 0/12** (rescued x1-x4, see Open 1) | logs/cast48-eeb173d02+r3-s1-12.txt |
-| kid hide OFF vs ON | Normal: OFF 0/12, 7-10 rescues, 248-330 s, vs ON 12/12, median 167 s. Easy: OFF 2/12 pass (128.4 and 146.8 s), 10 fail, vs ON 12/12, median 174 s (see Open 2) | logs/skills48-kid-hideoff-eeb173d02+r3-s1-12.txt |
-| bots48 fake 1-12, horn toy | 208/216. All 8 failures are child Normal (16/24); every other bot and setting 24/24. Run on c8e05fc01 | logs/bots48-horn-fake-c8e05fc01-s1-12.txt |
-| keepBots.test.ts | pass 2, fail 1 (child Normal on the horn toy, Open 1) | logs/keepBots-eeb173d02+r3.txt |
-| test files (capuchin, w4Play and dotLines importers, 4-8) | 282 tests, pass 280, fail 2 (keepBots 1 and 3; test 3 was fixed by fb959fcc9's change, see the row above). Run on c8e05fc01 | logs/tests-c8e05fc01.txt |
-| capuchin and w4Play test files on the code head | on fb959fcc9: capuchin, w4Play, hornLookRow, lookoutRow, momentCamera and keepArt tests: 39 tests, 39 pass, 0 fail | logs/tests-capuchin-w4Play-fb959fcc9.txt |
-| tsc | `npx tsc --noEmit -p .`: clean | |
-| touched.ts | first line `# touched 238a13a06 base 8fa56b976`; 84 files: `# tests 918 # pass 914 # fail 3`. The 3 reds: keepBots test 1 (the child, MINE, Open 1). w4Runtime's "a guard (4-8)" and "the flags (World 4)" are INHERITED: on 8fa56b976 alone they give `# pass 0 # fail 2`, "Cannot read properties of null (reading 'w4')" (48E retired the old 4-8; both pass on the scratch merge, logs/tests-c8e05fc01.txt). (918 - 914 - 3 = 1: my log filter kept no `# todo` line, so that one is unaccounted for, not hidden) | logs/touched-238a13a06-base-8fa56b976.txt, logs/inherited-w4Runtime-on-base-8fa56b976.txt |
-| lockall 16 | record on 8fa56b976: "lock: wrote 3264 builds of 102 stages"; check on fb959fcc9: **"lock: 102/102 stages unchanged"**, EXIT 0 (its "gen2 gained verdicts and drops (not hashed)" line is the tool's own note) | logs/lockall-record-8fa56b976.txt, logs/lockall-check-fb959fcc9-vs-8fa56b976.txt |
-| frame cost | headless step median: send-back frame 0.034 ms, scoot frames 0.019 ms, plain 0.019 ms. No drawing added (the send-back only moves him), so drawcheck was not run | logs/scootcost.txt |
+| keepBots.test.ts | on 8ac91bc22, with the other capuchin/w4Play files: `# tests 42 # pass 42 # fail 0` (keepBots 3/3) | logs/tests-capuchin-w4Play-8ac91bc22.txt |
+| castBots 4-8 s1-12 (grace50) | **every row 12/12**, 0 strands, 0 under 2:00: kid N 167 s median / E 174, adult N 188 / E 181, child N 346.8 / E 237.6, middle N 223.9 / E 161.5, expert N 202.6 | logs/cast48-grace50-s1-12.txt |
+| kid hide OFF vs ON, Normal (grace50) | OFF **0/12** pass, 7-9 rescues, 249-322 s; ON 12/12, median 167 s: the wall holds | logs/grace50-kid-hideoffN-s1-12.txt |
+| kid hide OFF, Easy (eeb173d02+r3, before the grace) | OFF 2/12 pass (128.4 and 146.8 s), 10 fail; ON 12/12, median 174 s (the lead: Easy's mercy). Not re-run with the grace | logs/skills48-kid-hideoff-eeb173d02+r3-s1-12.txt |
+| bots48 fake 1-12, horn toy (grace50) | `bots48 seeds 1-12 input fake: 216/216 PASS` | logs/bots48-horn-fake-grace50-s1-12.txt |
+| tsc | `npx tsc --noEmit -p .`: clean on 8ac91bc22 | |
+| touched.ts | ran on 238a13a06 (before the grace and the hold rule), first line `# touched 238a13a06 base 8fa56b976`; 84 files: `# tests 918 # pass 914 # fail 3`, 1 todo (above). The reds: keepBots 1 (fixed since, row above) and w4Runtime's "a guard (4-8)" and "the flags (World 4)", INHERITED (`# pass 0 # fail 2` on 8fa56b976 alone: "Cannot read properties of null (reading 'w4')"; both pass on the scratch merge). NOT re-run whole on 8ac91bc22 (about 40 minutes); its capuchin and w4Play files were (row above) | logs/touched-238a13a06-base-8fa56b976.txt, logs/inherited-w4Runtime-on-base-8fa56b976.txt |
+| lockall 16 | record on 8fa56b976: "lock: wrote 3264 builds of 102 stages". Check on fb959fcc9: "lock: 102/102 stages unchanged". Check on 45b493926: LOCKCHECK45. 8ac91bc22 differs from 45b493926 only in HORN.slow and HORN.grace, which only bristleGrace reads, at run time (grep) | logs/lockall-record-8fa56b976.txt, logs/lockall-check-*.txt |
+| frame cost | headless step median: send-back frame 0.034 ms, scoot frames 0.019 ms, plain 0.019 ms (on 0956abfea). No drawing added, so drawcheck was not run | logs/scootcost.txt |
 
 ## Pictures
 `stills/`: the send-back mid-move on the toy 4-64 and on 4-8's floor V, upright and sideways (logs/stills-4-64.txt, logs/stills-4-8.txt).
@@ -91,5 +97,5 @@ Dot's card in the stills is the bristle line ("It's looking! Hide behind the fal
 ## Learned
 - A horn lookout's bristle used to reset on any moment out of sight, so on Easy's 1.8 s bristle a walker darting veil to veil was never
   blown. Test "dash through the water" separately from "stop in the water".
-- castBots' child tier walks stop-start at about 90 px/s. Any "back to cover" rule must fit that pace into one turn-away, or the child
-  loops.
+- castBots' child tier walks stop-start at about 75 px/s. A wider window for it is a wider window for a fast walker who never hides;
+  time that ends when he reaches cover tells the two apart.

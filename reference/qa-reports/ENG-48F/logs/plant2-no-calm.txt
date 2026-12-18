@@ -1,27 +1,27 @@
-# PLANT 2: the bristle's hold in the water (HORN.calm) removed (capuchin.ts)
+# PLANT 2 on 8ac91bc22: the bristle's hold in the water (HORN.calm) removed (capuchin.ts)
 TAP version 13
 # Subtest: the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer, never under World 4's other rocks' warning
 ok 1 - the row lays the horn lookout with its look clock and horn, and the veils as falls; Easy bristles twice as long and its rock warns longer, never under World 4's other rocks' warning
   ---
-  duration_ms: 98.686665
+  duration_ms: 87.32432
   type: 'test'
   ...
 # Subtest: turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
 ok 2 - turned away, it sees nothing: he crosses the open floor between veils unseen (both settings)
   ---
-  duration_ms: 22.238366
+  duration_ms: 35.072076
   type: 'test'
   ...
 # Subtest: watching, it sees him standing in the open: it bristles for its stare, then blows: one rock called down, shadow first, and he scoots back behind the last veil he left (no heart, no life, readable: never a cut), and its watch starts again from there (both settings)
 ok 3 - watching, it sees him standing in the open: it bristles for its stare, then blows: one rock called down, shadow first, and he scoots back behind the last veil he left (no heart, no life, readable: never a cut), and its watch starts again from there (both settings)
   ---
-  duration_ms: 11.329296
+  duration_ms: 13.78088
   type: 'test'
   ...
 # Subtest: caught before he has reached any veil, he is sent back out past the end of its stretch he came in by; walking on in its sight never gets him past the water he left (both settings)
 not ok 4 - caught before he has reached any veil, he is sent back out past the end of its stretch he came in by; walking on in its sight never gets him past the water he left (both settings)
   ---
-  duration_ms: 30.899938
+  duration_ms: 25.901972
   type: 'test'
   location: '/home/user/Sloths-Adventure-/src/game/hornLookRow.test.ts:138:1'
   failureType: 'testCodeFailure'
@@ -46,31 +46,31 @@ not ok 4 - caught before he has reached any veil, he is sent back out past the e
 # Subtest: the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
 ok 5 - the rock is aimed where he is heading (his speed over its shadow and fall, at most HORN.lead ahead), inside the stretch, and never inside a veil
   ---
-  duration_ms: 0.214724
+  duration_ms: 0.30403
   type: 'test'
   ...
 # Subtest: hidden in a veil while it watches, it never bristles and no rock comes (both settings)
 ok 6 - hidden in a veil while it watches, it never bristles and no rock comes (both settings)
   ---
-  duration_ms: 6.856576
+  duration_ms: 7.653072
   type: 'test'
   ...
 # Subtest: reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
 ok 7 - reaching the top, it fumbles the horn: the horn falls over the lip into the mist and is gone, and it never blows again
   ---
-  duration_ms: 14.640711
+  duration_ms: 16.393556
   type: 'test'
   ...
 # Subtest: the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, a narrow veil, or a fumble too far from it to frame both upright
 ok 8 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, a narrow veil, or a fumble too far from it to frame both upright
   ---
-  duration_ms: 1.626816
+  duration_ms: 1.637363
   type: 'test'
   ...
 # Subtest: watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen, or once it has fumbled
 ok 9 - watching his floor from off the screen, its edge glows: faint while it watches, pulsing while it bristles; nothing while it looks away, when it is on the screen, or once it has fumbled
   ---
-  duration_ms: 5.210631
+  duration_ms: 8.84241
   type: 'test'
   ...
 1..9
@@ -81,5 +81,5 @@ ok 9 - watching his floor from off the screen, its edge glows: faint while it wa
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 1170.616187
+# duration_ms 1374.060004
 EXIT 1
