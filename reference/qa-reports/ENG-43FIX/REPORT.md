@@ -1,6 +1,6 @@
 # ENG-43FIX: 4-3's fern bridge and mist (Matt held 0.10.14, 12-17 8:05 PM)
 
-Branch `t-eng-43fix`, base **579a85d8c** (release-0.10.14 freeze 3), code head **af71fdcc4**. Started 8:14 PM ET (date); this report
+Branch `t-eng-43fix`, base **579a85d8c** (release-0.10.14 freeze 3), code head **e0c617cdc** (the mist and the frond's cull since af71fdcc4; the arch since e0c617cdc). Started 8:14 PM ET (date); this report
 HEAD_TIME. Brief: reference/handoffs/briefs-1215/eng-43fix.txt (ccr-30301e37-pzupmq 06e9d7ee3).
 
 ## The causes (sent to the lead 8:14-8:15 PM, before any change)
@@ -9,6 +9,24 @@ HEAD_TIME. Brief: reference/handoffs/briefs-1215/eng-43fix.txt (ccr-30301e37-pzu
    (past halfway) the whole painting was skipped, while the bridge platform stayed solid. That matches Matt's two shots.
 2. **The mist never clears on the ledges.** `patience.ts:139` (base): a mist he is not standing still on ebbs back at a quarter fill a
    second. `patience.ts:141`: a mist was never `done`, so a full one could rise again.
+
+## Round 2: the arch (the lead, 8:40 PM: "if he walks under the leaves, it is still cosmetically broken")
+- **Cause:** the painting's walk, its brown deck along the bottom, is itself arched in the art: its top is about frame row 89 mid-span
+  and 120-135 at the ends (frame 408 x 130). Drawn whole at the bridge's scale (1.81) with its foot at the bridge top + 14, the deck rode
+  20-62 px above his feet, so he walked under the leaves. Matt's fern-before shot shows it.
+- **Fix, placement and shape only, the art unchanged:**
+  - `drawW4Bent` (w4Art.ts) draws a piece in 3-px upright strips, each at its own height, with its joins on whole device pixels.
+  - drawFrond draws the bridge so, each strip lowered by `FROND_DECK`, a quadratic fitted to the deck's measured top, so the deck lies
+    flat on the bridge he walks on.
+- **Test, fix43 1c, both directions:**
+  - It records the real draw calls with the atlas set in (setW4ArtForTest).
+  - With the art's measured opaque pixels (tools/art/frond/opaque.py -> src/game/frondBridgeOpaque.json), at 31 points along the bridge,
+    painting must exist within 8 px of his feet.
+  - RED on 579a85d8c: from x 1269 on, his feet are at frame row 122, under the arched deck. Green on the head.
+- **Stills:** side-by-side-fern-{0start,1quarter,2half,3threeq,4farend}-{upright,sideways}. His feet are on the deck at every point,
+  the leaves rising beside him, both shapes.
+- **4-1:** on this release 4-1 is a direct level (level41.ts) and lays NO frond. protoStage.ts's frond is the old generated 4-1, which
+  is no longer live. 4-3 is the only live stage with a frond; the toy rows' frond tests run in touched.
 
 ## What changed
 - `w4Play.ts`: a frond is culled by its whole drawn span, `frondSpan` (its root, the curl standing there, and its bridge with the
@@ -64,10 +82,11 @@ HEAD_TIME. Brief: reference/handoffs/briefs-1215/eng-43fix.txt (ccr-30301e37-pzu
   for 3.5 s. Base: white mist all round him, the ledges gone (level 0). Head: the ledges and the room plain (level 1), both shapes.
 
 ## Found, not mine
-- The painted bridge arches ABOVE his walk line: on it he reads as walking under the frond's leaves, not on them. Matt's own
-  fern-before shot shows this too. It is the art's placement (drawW4 'frondBridge' at y + 14), not this fix; for the lead.
 - castBots: the child's rescues at the mist stands ("set down here 8 times") are real misses on the hops, as ENG-43A traced. The ledges
   now stay shown, but the child still misses the hop.
 
 ## Learned
 - Cull a drawn piece by the box it draws, never by a point on it: any piece longer than the cull pad has this fault.
+- A painting a player walks on is placed by the line he walks on, measured from the art, never by its bottom edge.
+- Process: never end a `git checkout && ...` chain with `&`. The checkout goes to the background with it and races the next command.
+  It bit me twice here; both runs were caught by the log's first line, stopped and redone.
