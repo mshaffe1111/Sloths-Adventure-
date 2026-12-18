@@ -35,3 +35,35 @@ reference:
 - b14a9ba5f: .github/workflows/gates.yml gates job timeout-minutes 30 -> 45 (the lead's ruling 6:28 PM).
 - M1c 38d5265117e4f897a3704a40c06a65812a6f2cad: 4-3's chime teach row (DIRECT-43 787248b5a + d66dd41df).
 On the tree before this commit: tsc 0; w4Runtime + directLevel43 + storyNoTwice + chimeOnce (a fresh process) 32/32; timecheck PASS.
+
+# FREEZE 4: the re-run list, written 8:15 PM ET by `date` BEFORE the head lands (the lead 8:13 PM: Matt held 0.10.14 on the test link at 8:10 PM)
+Matt's two holds, both 4-3's pieces: the fern bridge's painting vanishes halfway across (he walks on air); the mist never clears once he
+is on the ledges. ENG-43FIX fixes them on t-eng-43fix from 579a85d8c. FREEZE 4 = freeze 3 + that head, ONCE; then this list, in order.
+Owned first: freeze 2's mist-stand stills (`stills/mist-stands-4-3-*-261a94d68.jpg`, frames m-066/m-067 and m-130) show him on the ledges
+under a heavy haze and I wrote "the mist settles"; my plays took a frame every 15 s, so no still ever crossed a fern bridge. Countermeasure
+in this list: steps 7 and 8 film every frond and every mist ledge run at 0.3 s and I judge each frame, not the sheet.
+0. Before: `git fetch origin t-eng-43fix`; `git merge-base --is-ancestor 579a85d8c FETCH_HEAD`; `git diff --stat 579a85d8c FETCH_HEAD`
+   names only 4-3's pieces (else stop, tell the lead); read ENG-43FIX's REPORT for what "the mist clears on the ledges" means and its stills.
+1. Merge (squash, as M3): `S=$(git commit-tree FETCH_HEAD^{tree} -p 579a85d8c -m synthetic); git cherry-pick -n $S` on release-0.10.14,
+   one commit M-43FIX; `npx tsc --noEmit -p .` 0; `node tools/timecheck.mjs` PASS; `git diff 579a85d8c HEAD --stat -- . ':!reference'` = the fix only.
+2. Push FREEZE 4 (FREEZE.md section, NO [skip ci]) only after `gh api "repos/mshaffe1111/sloths-adventure-/actions/runs?branch=release-0.10.14&status=in_progress"`
+   shows 0 runs (candidate.yml: concurrency cancel-in-progress true; every later push on this branch is [skip ci] until the run ends).
+3. CI candidate run on the freeze 4 head, every job, read by name (`tools/namediff.py`) against freeze 3's 5,904; every new or lost name located.
+4. The 4-3 set, a fresh process: the 24 files of freeze 3 (`git grep -lE "'4-3'|\"4-3\"|W4_IDS|for \(const id of \['4-|worldIndex === 4|w4With" -- '*.test.ts'`
+   + w4RealReach, petals, zones, levels, storyNoTwice, chimeOnce, w4Stages, stormRow) + mistLook.test.ts + every test that imports a file the
+   fix changes (`git grep -l <module basename> -- '*.test.ts'` per changed src file). Freeze 3: 239/239.
+5. lock vs main 8939dee94's own record: `npx tsx tools/engine/lockall.ts --layouts 16 --check <scratch>/lock-8939dee94.json --intended 4-2,4-3,4-4
+   --out <scratch>/lock-f4.json`: 99/102, EXIT 0; then lock-f4 against lock-f3 for 4-3 by field: only what the fix says it moves.
+6. castBots 4-3 s1-40 both settings, every tier, in wt43 at the head (cast44.sh's line: `npx tsx tools/inspect/castBots.ts --stage 4-3 --seeds 1-40
+   --setting both --par 4 --rows <scratch>/castBots-4-3-s1-40-<h>-rows.jsonl`, read with `tools/rows44.py`): freeze 3's 360/360 SHRINE, 0 strands, 0 under 2:00, 16 rescues; a change
+   in the mist's state moves the bots at the mist stands, so it runs whatever the diff touches. The mist speed against 4-2 (runpin) again
+   if the fix touches the mist's drawing (freeze 2: 1.19x upright).
+7. 4-3 page plays, adult normal upright and sideways, fresh saves (`SHAPES="adult normal upright 0|adult normal sideways 0" tools/plays44.sh <head> 4-3`)
+   with `PB_SHOT_MS=300` and `PB_SHOT_X` from `tools/spots43.ts` on the head (at 579a85d8c: fronds r1, r2, r2b, A, r8f, mists r4, r8m:
+   920-1860, 3720-4660, 4640-5580, 8520-10320, 13080-14020, 16520-17720, 17920-18860): SHRINE, 0 lost/hits/rescues/errors, every laid line.
+8. Judge every frame of step 7 by eye (Law 2): each frond's painting under his feet from the spot to the far end (no air under him, no
+   half-drawn leaf); after each mist stand, the ledges and the way ahead seen as ENG-43FIX's report says, upright and sideways. Stills to
+   `stills/` (fronds and mist sheets per shape), the verdict per frond and per mist in REPORT.md.
+9. Test page: `python3 tools/testlink/build.py "0.10.14 candidate: 4-3 + 4-4"` on the freeze 4 checkout + its smoke (430 files at freeze 3).
+   NOT published (the lead publishes Matt's link).
+10. REPORT.md and PR-BODY.md on freeze 4 (CI rows by name), [skip ci]; one message to the lead with the full set.

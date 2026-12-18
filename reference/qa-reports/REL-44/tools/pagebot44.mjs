@@ -174,10 +174,11 @@ while (Date.now() - t0 < 600 * 1000) {
     } else storyText = ''; }
   log.push(st);
   if (Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
-  // (REL-44, recording only: PB_SHOT_X="x0-x1,x0-x1" also saves a still each second while his x is in one of those spans, m-<s>-x<x>.png)
-  if (process.env.PB_SHOT_X && st.x != null && Date.now() - (globalThis.__mLast ?? 0) > 1000 && process.env.PB_SHOT_X.split(',').some((r) => { const [a, b] = r.split('-').map(Number); return st.x >= a && st.x <= b; })) {
+  // (REL-44, recording only: PB_SHOT_X="x0-x1,x0-x1" also saves a still every PB_SHOT_MS ms (default 1000) while his x is in one of those
+  //  spans, m-<tenths of a second>-x<x>.png; freeze 4: every frond crossed and every mist stand's ledges, 4-3's two pieces Matt held)
+  if (process.env.PB_SHOT_X && st.x != null && Date.now() - (globalThis.__mLast ?? 0) > Number(process.env.PB_SHOT_MS || 1000) && process.env.PB_SHOT_X.split(',').some((r) => { const [a, b] = r.split('-').map(Number); return st.x >= a && st.x <= b; })) {
     globalThis.__mLast = Date.now();
-    await page.screenshot({ path: `${out}/m-${String(Math.round((Date.now() - t0) / 1000)).padStart(3, '0')}-x${st.x}.png` }).catch(() => {});
+    await page.screenshot({ path: `${out}/m-${String(Math.round((Date.now() - t0) / 100)).padStart(4, '0')}-x${st.x}-y${st.y ?? ''}.png` }).catch(() => {});
   }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
   if (st.done) { await sleep(4000); break; }
