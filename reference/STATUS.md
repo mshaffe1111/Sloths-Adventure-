@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:41 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -335,7 +335,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ITS MERGE ORDER (when 48E/48F/48G/48H/48D are accepted): merge each by hash; add the TOP beat's views line (x 19070, y 1140, scale
   0.62); put '4-8' back in w4RealReach.test.ts's STAGES; groundwork.test.ts:96 'goals' (red on 48E: '2 stages checked', the old
   hand-built 4-8 retired): floor 3 -> 2 with its comment naming where the new 4-8's Normal goal is judged, and that judgement added to
-  directLevel48.test.ts (Matt's band, plants), as 3-9's was; then the whole suite, castBots 4-8 s1-40, page plays, lock.
+  directLevel48.test.ts (Matt's band, plants), as 3-9's was; then the whole suite, castBots 4-8 s1-40, page plays, lock. 8:44 PM LANE LOOK: the lead's ENG-48E run (143/223) found a second red that belongs to this merge: stageSheets.test.ts 'W4_FALL_STAGES: the stages with falls' lists '4-8' but 8fa56b976 builds no 4-8 with falls (48E retired the old hand-built 4-8; stageSheets.ts unchanged by 48E). At the merge: if the new 4-8 lays falls the test goes green; if not, drop '4-8' from W4_FALL_STAGES (stageSheets.ts:175), ruled by the lead as part of the retirement, and stills prove no falls sheet is asked for.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
@@ -690,3 +690,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 8:28 PM REL-44 BEFORE 4-6/4-9 done (48a09d525); lead ruled 4-9's page look PLACED at the mist stand, labelled, both freezes.
 - 8:35 PM REL-44 4-9 placed look on freeze 3 (d26a4077c): the mist comes back once he walks on; idle until ENG-43FIX.
 - 8:41 PM ENG-43FIX af71fdcc4 reported green; lead read the diff and ruled the frond's arch fixed this round (placement only).
+- 8:44 PM Lane look: ENG-43FIX stills not pushed yet (asked 8:40); REL-44 idle; 48E run 143/223 (stageSheets 4-8 falls red -> DIRECT-48's merge); 48F run 78/84.
