@@ -52,7 +52,9 @@ retired the nests and the old 4-8 tests); w4Puzzles.test.ts took t-direct-48's r
    that line, so the merged file runs 4-1..4-7 only and the whole suite would not run 4-8. Whoever merges 4-8 must put '4-8' back (on
    8ac91bc22 alone 4-8 is not the direct level, so it cannot be added on this branch). The runs above used `REAL_REACH_STAGES=4-8`.
 2. **Easy's horn stretch can be walked through.** With hide OFF on Easy, RealReach is seen and sent back 23 times and still reaches the
-   shrine (Normal: never). ENG-48F's aim was "a wall nobody walks through". Sent to the lead 8:10 PM.
+   shrine (Normal: never). ENG-48F's aim was "a wall nobody walks through". Sent to the lead 8:10 PM. The lead's ruling (8:10 PM,
+   from ENG-48F's 7:07 PM): Easy's mercy is allowed; the wall's job is that hiding always pays (23 send-backs is far slower). No change;
+   the Easy hide-OFF plant stands as red by its blow count.
 
 ## Learned
 - A RealReach skill belongs in the stretch walk: the walk is where a piece that stands in the way is met, and a stretch it opens is then
