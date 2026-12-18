@@ -231,6 +231,6 @@ What stands in for it, CHECKED: queueThree 4b and 4c, 4-8's opening as queue lin
 
 ## Hours and cost
 
-- 6:03 PM to 7:28 PM ET (date): 1 h 25 min. Over the 1 h 15 budget, inside the 1 h 45 stop. The overrun is the lead's two later
+- 6:03 PM to 7:27 PM ET (date): 1 h 24 min. Over the 1 h 15 budget, inside the 1 h 45 stop. The overrun is the lead's two later
   rulings, read at 7:05.
 - Cost: get_session reports no figure for this session; not known here.
