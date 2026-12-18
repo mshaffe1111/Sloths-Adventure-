@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -125,7 +125,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   7:44 pushed 82831872b: lock on 45b493926 102/102 (not the code head). 7:47 PM: the lead CHECKED 45b493926..8ac91bc22 = HORN.slow/grace only,
   read only by bristleGrace (capuchin.ts:130) at run time: lock holds BY RULING. The lead runs the whole touched set on 8ac91bc22 in
   scratchpad/wt-48f. Lane IDLE.
-  7:54: lock ON THE CODE HEAD 8ac91bc22 vs 8fa56b976: 102/102, EXIT 0 (first line names it; 7556924ab). STOPPED.
+  7:54: lock ON THE CODE HEAD 8ac91bc22 vs 8fa56b976: 102/102, EXIT 0 (first line names it; 7556924ab). STOPPED. 8:50 PM: ACCEPTED BY RULING at code 8ac91bc22 (CHECKED by the lead): its 84 touched files from base 8fa56b976, each in a fresh process, 915 pass / 2 fail / 1 todo (reference/qa-reports/LEAD/touched-eng48f-8ac91bc22.txt); the 2 reds are w4Runtime 'a guard (4-8)' and 'the flags (World 4)', "Cannot read properties of null (reading 'w4')", IDENTICAL on its base 8fa56b976 (the lead's 48E run), so inherited from 48E's retirement of the old 4-8 and settled at DIRECT-48's merge; todo R-165.312. Its lock 8ac91bc22 102/102. Goes to DIRECT-48's merge.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
@@ -691,3 +691,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 8:35 PM REL-44 4-9 placed look on freeze 3 (d26a4077c): the mist comes back once he walks on; idle until ENG-43FIX.
 - 8:41 PM ENG-43FIX af71fdcc4 reported green; lead read the diff and ruled the frond's arch fixed this round (placement only).
 - 8:44 PM Lane look: ENG-43FIX stills not pushed yet (asked 8:40); REL-44 idle; 48E run 143/223 (stageSheets 4-8 falls red -> DIRECT-48's merge); 48F run 78/84.
+- 8:50 PM ENG-48F ACCEPTED BY RULING 8ac91bc22 (lead's touched run 915/2 inherited/1 todo). Left for DIRECT-48: 48E only.
