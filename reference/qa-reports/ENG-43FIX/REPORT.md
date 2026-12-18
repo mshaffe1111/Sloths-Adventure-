@@ -1,7 +1,7 @@
 # ENG-43FIX: 4-3's fern bridge and mist (Matt held 0.10.14, 12-17 8:05 PM)
 
 Branch `t-eng-43fix`, base **579a85d8c** (release-0.10.14 freeze 3), code head **e0c617cdc** (the mist and the frond's cull since af71fdcc4; the arch since e0c617cdc). Started 8:14 PM ET (date); this report
-HEAD_TIME. Brief: reference/handoffs/briefs-1215/eng-43fix.txt (ccr-30301e37-pzupmq 06e9d7ee3).
+9:47 PM. Brief: reference/handoffs/briefs-1215/eng-43fix.txt (ccr-30301e37-pzupmq 06e9d7ee3).
 
 ## The causes (sent to the lead 8:14-8:15 PM, before any change)
 1. **The fern bridge vanishes halfway.** `w4Play.ts:679` (base) drew a frond only `near(s.x1)`: its ROOT edge within 300 px of the view.
@@ -70,7 +70,8 @@ HEAD_TIME. Brief: reference/handoffs/briefs-1215/eng-43fix.txt (ccr-30301e37-pzu
 | rollGuard, rollGuardPatience, stageQuality | `# tests 63 / # pass 63 / # fail 0`; played 4-3 178.7 s (>= 120), 4-6 224.3, 4-9 294.8 | logs/rollguard-stagequality.txt |
 | tsc | 0 errors | - |
 | generality | `103 engine files ... 26 literals, 26 known` PASS | - |
-| touched (accept form) | TOUCHED_LINE | logs/touched.txt |
+| touched, full 579a85d8c set (175 files), on af71fdcc4 (the mist, the frond's cull, the words) | `# touched af71fdcc4 base 579a85d8c`, `# tests 1490 / # pass 1490 / # fail 0`, EXIT 0 | logs/touched-af71fdcc4-full.txt |
+| touched on e0c617cdc (the arch since) | **The full set was CUT by the 30-min background limit at 454 passed, 0 failed** (darkBots.test, about 30 min alone, had not finished; logs/touched-e0c617cdc-cut.txt). Run whole instead: the arch's own touched set, `touched.ts af71fdcc4` on e0c617cdc, 15 files: `# tests 146 / # pass 146 / # fail 0`, EXIT 0. The full set needs one more run on e0c617cdc (about 40 min) before accept.ts can PASS on it | logs/touched-e0c617cdc-delta.txt (= logs/touched.txt) |
 | lock 579a85d8c recorded, e0c617cdc checked (--intended 4-6,4-9) | `lock: 100/102 stages unchanged`; `4-6 (intended): proto.hints`, `4-9 (intended): proto.hints`, EXIT 0. No layout moves; only 4-6's and 4-9's hint text, your new words. The first check (af71fdcc4) without --intended named the same two parts | logs/lock.txt, logs/lock-base-record-and-first-check.txt |
 
 ## Stills (stills/, the real game, 390x844 and 844x390 at 2x, base 579a85d8c | head af71fdcc4; I looked at every pair)
