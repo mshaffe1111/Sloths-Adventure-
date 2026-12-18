@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:35 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:41 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -87,7 +87,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
   64 -> 7.6 ms upright ledge; render within 1.25x of 4-2 everywhere; render+flush stand upright 1.47x (CARRIED: wider 1.65 view; checked on the
-  release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
+  release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head. 8:41 PM: ENG-43FIX code af71fdcc4 (REPORTED): RED 4 on 579a85d8c, fix43 3/3, 24 patience/mist files 160/160, plants 3/3, castBots 4-3 s1-40 all shrine (0 under 2:00; 15 mist-stand rescues vs 16), rollGuard/stageQuality 63/63 (4-3 178.7 s). The lead READ the diff (frondSpan draw cull; the mist ebb removed; mist done at level 1; w4.mist retired; the words in). Its find: the bridge painting arches ABOVE his walk line (Matt's fern-before shows it; LOOKED). LEAD RULED: fix the arch this round (placement/shape in drawFrond only, no new art; his feet on the painted stem within ~8 px, both shapes; stills start/quarter/half/three-quarters/end base vs head; 4-1's exit frond stills too); push the stills. Touched (175 files) and the lock still running. Stop 9:59.
 - ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
 - ENG-48H session_01FhBbYMUksJRpciMmrDniE2 (engine, high): CREATED 7:46 PM. Brief eng-48h.txt (7b8a10997): RealReach works 4-8's keepers (fruit
@@ -689,3 +689,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   for freeze 4. The lead's runs: ENG-48E 18/223 files, 0 fail (heavy w3 files); ENG-48F 56/84, only w4Runtime's 2 inherited. Re-armed 8:43.
 - 8:28 PM REL-44 BEFORE 4-6/4-9 done (48a09d525); lead ruled 4-9's page look PLACED at the mist stand, labelled, both freezes.
 - 8:35 PM REL-44 4-9 placed look on freeze 3 (d26a4077c): the mist comes back once he walks on; idle until ENG-43FIX.
+- 8:41 PM ENG-43FIX af71fdcc4 reported green; lead read the diff and ruled the frond's arch fixed this round (placement only).
