@@ -95,9 +95,9 @@ export const CAP = {
 /** HORN: the horn lookout's numbers: its look clock's defaults (s), how high over the floor the soldiers' rock lets go (px), its shadow's
  *  warning (s, Easy longer: laid; never shorter than World 4's other falling rocks' 1.4 s, the lead's ruling 12-15, hornLookRow.test.ts), how far ahead of him it is aimed (his speed times the rock's warning and fall, at most `lead` px), and the
  *  fumble beat's length (s) */
-export const HORN = { look: 3, away: 4, top: 560, warn: 1.4, lead: 640, fumble: 2.2, calm: 0.5, slow: 70, grace: 3 } as const;
+export const HORN = { look: 3, away: 4, top: 560, warn: 1.4, lead: 640, fumble: 2.2, calm: 0.5, slow: 50, grace: 4 } as const;
 /* (`slow`, `grace`, ENG-48F, the lead's ruling 7:07 PM 12-17: when it starts to bristle at him out in the open, its bristle is long
- *  enough for the slowest player (the child tier's stop-start thumb, about 70 px/s, logs/ENG-48F trace seed 4) to reach the nearest
+ *  enough for the slowest player (the child tier's stop-start thumb: 70 px/s left 3 of 12 child runs on 4-8 rescued, 50 none, logs/ENG-48F grace*) to reach the nearest
  *  water or the stretch's end, at most `grace` s more; the extra ends the moment he is in the water, so stopping there saves him and a
  *  dash through it does not) */
 /* (`calm`, ENG-48F: once it bristles at him, only `calm` s still in the water settles it; a dash through a veil does not. Its bristle
