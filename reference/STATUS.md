@@ -701,3 +701,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 9:43 PM DIRECT-48: child N s26 is a bot fault (a real child makes it, 0.29 s spare); page plays green so far.
 - 9:46 PM ENG-43FIX ACCEPTED BY RULING e0c617cdc; sent to REL-44 for FREEZE 4 (freeze 3 + e0c617cdc).
 - 9:50 PM FREEZE 4 e6d5e1dad pushed; CI 50212390097 running (CHECKED).
+- 9:51 PM The lead's own 4-3 play on FREEZE 4 started (wt-rel at e6d5e1dad, vite 5241; adult Normal upright then sideways; stills every 0.3 s at 2x across every frond and mist span from spots43.ts).
