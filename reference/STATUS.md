@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 9:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -282,7 +282,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   to c29299910 for ~1 min mid-run. 4 files in flight then: run STOPPED, wt-tl back on 8fa56b976, those 4 re-run; the 13 earlier ones
   ran before. Countermeasure: a check never borrows a worktree that a run is using (own worktree per run).
   8:23 PM: the lead's re-run 52/223 files: one red, groundwork.test.ts:96 goals '2 stages checked' = the old hand-built 4-8 retired (as
-  2-9/3-3/3-9 before): goes to DIRECT-48's merge (floor 3 -> 2 + the new 4-8's goal judged in directLevel48), not a 48E fault.
+  2-9/3-3/3-9 before): goes to DIRECT-48's merge (floor 3 -> 2 + the new 4-8's goal judged in directLevel48), not a 48E fault. 9:17 PM: ACCEPTED BY RULING at code 8fa56b976 (CHECKED by the lead): all 472 touched files from base f5787fc93 (part 1: 1788 ok + TODO R-165.312; part 2, a fresh process per file: 1786/8/1). Reds: groundwork goals, stageSheets W4_FALL_STAGES '4-8', w4Runtime guard+flags = its own retirement of the old 4-8, settled at DIRECT-48's merge (in its merge order); validate.test.ts 4 reds = KNOWN DEBT (not in CI, ciTests.known.json), identical on f5787fc93 and on freeze 3 579a85d8c (the lead ran both). Log reference/qa-reports/LEAD/touched-eng48e-8fa56b976.txt. Disk filled during the checks; the lead removed five idle worktrees of his own (wt-w4m, wt-46r, wt-q4, wt-48f, wt-tl; 33 GB free).
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
@@ -692,3 +692,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 8:41 PM ENG-43FIX af71fdcc4 reported green; lead read the diff and ruled the frond's arch fixed this round (placement only).
 - 8:44 PM Lane look: ENG-43FIX stills not pushed yet (asked 8:40); REL-44 idle; 48E run 143/223 (stageSheets 4-8 falls red -> DIRECT-48's merge); 48F run 78/84.
 - 8:50 PM ENG-48F ACCEPTED BY RULING 8ac91bc22 (lead's touched run 915/2 inherited/1 todo). Left for DIRECT-48: 48E only.
+- 9:17 PM ENG-48E ACCEPTED BY RULING 8fa56b976. All five 4-8 engine jobs accepted (48E, 48F, 48G, 48H, 48D): DIRECT-48's merge starts.
