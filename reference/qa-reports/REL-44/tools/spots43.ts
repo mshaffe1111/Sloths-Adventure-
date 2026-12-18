@@ -1,11 +1,13 @@
 // REL-44 (12-17, for freeze 4): 4-3's fern fronds and mist stands, read off the generated stage at the checked-out head (recording only), as the
 // x spans pagebot44.mjs films (PB_SHOT_X): each frond from its spot to the far end of the bridge it unrolls into; each mist stand from its spot
-// to the far end of the last ledge it hides. Run from the checkout under test: npx tsx reference/qa-reports/REL-44/tools/spots43.ts [setting]
+// to the far end of the last ledge it hides. Run from the checkout under test: npx tsx reference/qa-reports/REL-44/tools/spots43.ts [setting] [stage]
+// (stage: 4-3 by default; 4-6 and 4-9 for their mist stands, the lead 8:16 PM: the fix reaches every mist)
 import '../../../../src/game/headlessDom.ts';
 import { generateAllLevels } from '../../../../src/game/worldsData.ts';
 import { generateStage } from '../../../../src/game/stageGenerator.ts';
 const setting = (process.argv[2] ?? 'normal') as 'normal';
-const c = generateAllLevels().find((l) => l.id === '4-3')!;
+const stage = process.argv[3] ?? '4-3';
+const c = generateAllLevels().find((l) => l.id === stage)!;
 const st: any = generateStage({ ...c, unlocked: true }, setting);
 const plat = (id: number) => st.platforms.find((p: any) => p.id === id);
 const spans: string[] = [];

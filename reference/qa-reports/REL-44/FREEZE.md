@@ -67,3 +67,15 @@ in this list: steps 7 and 8 film every frond and every mist ledge run at 0.3 s a
 9. Test page: `python3 tools/testlink/build.py "0.10.14 candidate: 4-3 + 4-4"` on the freeze 4 checkout + its smoke (430 files at freeze 3).
    NOT published (the lead publishes Matt's link).
 10. REPORT.md and PR-BODY.md on freeze 4 (CI rows by name), [skip ci]; one message to the lead with the full set.
+The list as the lead's 8:16 PM ruling widens it (written 8:17 PM ET by `date`): ENG-43FIX's head also (a) changes the WORDS of hint.4-6.mist,
+hint.4-6.mist2 and hint.4-9.mist (dotLinesData.ts) and RETIRES the w4.mist row ("The mist is coming back!...", dotLinesData.ts:367) with
+whatever sends it and its tests; (b) the mist stays settled on every mist, so the live old 4-6 and 4-9 change behaviour.
+- Step 0 expects dotLinesData.ts, patience.ts, w4Play.ts, lay.ts / level43.ts comments, dotTips.ts if it maps the rows, and tests; any
+  other file, or any word beyond those three rows and the retired row, stops me (I tell the lead). `git grep -n "w4.mist\b"` after the merge: 0.
+- Step 4 adds every test that imports dotLinesData.ts, patience.ts or w4Play.ts, and every test naming 4-6 or 4-9.
+- Step 5: 4-6 and 4-9 may show hint-only moves; named by field, they pass only if the moved hints are exactly those three rows' text.
+- Step 6 adds castBots 4-6 and 4-9 s1-12 both settings, every tier, on freeze 4 beside the same on freeze 3 579a85d8c (the "before").
+- Step 7 adds one upright page play each of 4-6 (9 mist stands, a climb: PB_SHOT_X from spots43.ts `normal 4-6`, PB_SHOT_MS=1000) and
+  4-9 (one mist stand at x24932: span 24872-25402, PB_SHOT_MS=300), if the page bot reaches them; otherwise "not run", said plainly. Step 8
+  judges their mist the same way and reads the new words on the card.
+- Step 3: freeze 3's candidate run took 71 min; the set is planned around it (about 75 min after the head lands).
