@@ -1,8 +1,8 @@
 # Release 0.10.14: World 4's third and fourth levels, Not in a Hurry (4-3) and Both Hands (4-4)
 
-**Candidate:** `release-0.10.14`, frozen at **FREEZE 2 `261a94d6860a2c94fba8751357ba8c04e4dfdcff`**. Commits after it are report-only
-(`[skip ci]`). Its full candidate run: **50175520613** [CI RESULT]. An earlier freeze, `c609c46d2` (run 50161519137: 29 of 31 jobs
-green), found the four reds fixed below.
+**Candidate:** `release-0.10.14`, frozen at **FREEZE 3 `579a85d8cee90d9444b5e79784d6762b6e532139`**. Commits after it are report-only
+(`[skip ci]`). Its full candidate run: **50185521514** [CI RESULT]. Freeze 1 `c609c46d2` (run 50161519137) and freeze 2 `261a94d68`
+(run 50175520613) found the reds fixed below.
 
 ## What's new for a player, in plain words
 - **4-3, Not in a Hurry** (The Falls). The one where nothing happens for a sloth in a hurry: he stands still and a curled fern unrolls
@@ -41,7 +41,8 @@ main `8939dee94` (PR #90, 0.10.13) ->
   matchMedia). **F2** `087d4bc56`: directLevel42.test pins the note's hint in the lead's confirmed words. `402084d31`: 4-2's chimes row.
 - `cb888af29`: VERSION 0.10.14 and What's New. **M1b** `6ce526f55`: 4-3's final head `26e76a9aa` (two chimed wind lanes; storyNoTwice
   holds both levels' panels). **M-R6** `995e568a5`: ENG-R6 `7fd5ea20a` (eraRoll's quick model counts the patience wait).
-  **M-MISTREST** `9abc4f766`: ENG-MISTREST `f3205c007` (the mist look leaves no trace once over). **FREEZE 2** `261a94d68`.
+  **M-MISTREST** `9abc4f766`: ENG-MISTREST `f3205c007` (the mist look leaves no trace once over). FREEZE 2 `261a94d68`. `b14a9ba5f`:
+  the gates job's 45-minute cap. **M1c** `38d526511`: 4-3's chime teach row (DIRECT-43 `787248b5a` + `d66dd41df`). **FREEZE 3** `579a85d8c`.
 - Report pictures and files over 1 MiB of every squash are left out, each named in its folder's `STILLS-OFF-MAIN.md`.
 
 ## Fixed on the candidate, at its root (the lead's rulings)
@@ -50,23 +51,26 @@ main `8939dee94` (PR #90, 0.10.13) ->
 | fallsToy.test "pouring water": 4-3's copy of the old test held Jump with no press; main's jumpHold drops that hold | the trial union (green on 4-3's own head) | F1: the flick the lead ruled for w4Runtime's copy (7275bc1c8) |
 | directLevel42.test pinned the note's hint to the old 4-3's words | the merge (red on the union) | F2: the pin kept verbatim, in the lead's confirmed words |
 | zones.test (4-3 declared no wind), storyNoTwice (4-3's panel), rollGuard 4-3 118 s (needs 120) | CI 50161519137 test (2), (5); DIRECT-43 | 4-3's final head (two chimed wind lanes; the panel list), M1b; ENG-R6 (M-R6) |
+| w4Runtime "Dot explains each World 4 piece before he first meets it": '4-3: nothing Tips shows says "chime|wind" before the first of chimes at (2440, 1500)' (4-3's two wind lanes came with its final head; no line taught the chimes on Tips) | the lead's clean-worktree run on freeze 2; CI 50175520613 test (2) | M1c: 4-3's chime teach row, the kit's own chime line laid at x 1990 (`thing: 'chimes'`); w4Runtime 16/16 in a fresh process |
 | mistLook.test 390x844 "still standing at 14 s, the view is 440 wide, not back to its usual 469": main's at-rest look (ENG-CAM39 job 17, REST_LAND) met ENG-MIST's framing test | CI 50161519137 test (2) #655; red at M1 (main + 4-3), green on 4-3's own head, green with the at-rest look off | ENG-MISTREST on the engine line (the lead: the at-rest look stays; the mist look leaves no trace), M-MISTREST: mistLook 9/9 |
 
 ## The checks
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate 50175520613 (freeze 2) | [CI RESULT] | [..] |
+| CI candidate 50185521514 (freeze 3) | [CI RESULT] | [..] |
+| CI candidate 50175520613 (freeze 2 `261a94d68`) | 27 success; test (2) the 4-3 chime teach (fixed by M1c); gates cut at its 30-min cap (raised to 45); rolled 1 and 5 cancelled by the freeze 3 push | the red fixed in freeze 3 |
 | CI candidate 50161519137 (freeze 1 `c609c46d2`) | 29 of 31 jobs success: every gate (art, build + chunkcheck, knowncheck, generality 26/26, coveragecheck, roadmap, timecheck, clipcheck "PASS (83 known)", kbdcheck), drawcheck "48 of 48" PASS, paintcheck 0-2 PASS, slotcheck 0 slots, rolled 1-10 0 fail, seedlists 1-7 every listed stage PASS; red: test (2) rollGuard 4-3, zones, mistLook 390x844; test (5) storyNoTwice | the 4 reds fixed in freeze 2 |
-| lock vs 0.10.13's own record (`8939dee94`), 16 layouts x both settings, freeze 2 | "99/102 stages unchanged": 4-2 hints (the chimes row), 4-3, 4-4 | EXIT 0 |
+| lock vs 0.10.13's own record (`8939dee94`), 16 layouts x both settings, freeze 3 | "99/102 stages unchanged": 4-2 hints (the chimes row), 4-3, 4-4 | EXIT 0 |
 | registrycheck | PASS (12 hand-made levels' sheets, 3-2 ... 3-9, 4-1 ... 4-4) | EXIT 0 |
-| every camera test + the files touched since freeze 1 (88 files) | "# tests 833 # pass 833 # fail 0" | EXIT 0 |
+| every camera test + the files touched since freeze 1 (88 files; freeze 2) | "# tests 833 # pass 833 # fail 0" | EXIT 0 |
+| every test naming 4-3 or walking World 4 (24 files), a fresh process (freeze 3) | "# tests 239 # pass 239 # fail 0" | EXIT 0 |
 | castBots 4-3 s1-40 both settings, every tier | 360/360 to the shrine, 0 under 2:00, 0 strands, 0 hits; 16 bot rescues (carried, below) | 360/360 |
 | castBots 4-4 s1-40 both settings, every tier | 360/360 to the shrine, 0 rescues, 0 strands, 0 under 2:00 (quickest 144.8 s); 37 water lives (named) | EXIT 0 |
 | castBots 4-1, 4-2 s1-12 both, beside main | identical (0 of 108 rows differ, each) | match |
 | drawcheck alone (the gate's 24 scenarios; 4-3 alone) | "played 48 of 48", "PASS (1035 s)"; "played 2 of 2", "PASS (58 s)" | EXIT 0 |
 | clipcheck; vite build + chunkcheck; build:store | "PASS (83 known)"; "chunkcheck: PASS" (largest cast 1,811,164 B, 2,183,140 spare); "Store build check passed" | EXIT 0 |
-| page plays (fresh saves, lessons ON, every Dot card tapped after its read time): 4-3 adult N upright / sideways, kid E upright, middle E sideways (+ adult N upright and sideways on freeze 2, + the mist stands each second); 4-4 the same four | all 12 to the SHRINE (126-177 s), 0 lives lost, 0 hits, 0 rescues, 0 page / 0 console errors; every laid line on Dot's card at its spot (none late); 4-4's chime card once, no kit or zone chime line | SHRINE x12 |
-| test page build + smoke (freeze 2) | "test link: 430 files (limit 480, 50 free)"; "smoke: OK" | EXIT 0 x2; NOT published (the lead publishes) |
+| page plays (fresh saves, lessons ON, every Dot card tapped after its read time): 4-3 adult N upright / sideways, kid E upright, middle E sideways (+ adult N upright and sideways on freeze 2, + the mist stands each second); 4-4 the same four; 4-3 adult N upright and sideways again on freeze 3 | all 14 to the SHRINE (126-177 s), 0 lives lost, 0 hits, 0 rescues, 0 page / 0 console errors; every laid line on Dot's card at its spot (none late); 4-4's chime card once, no kit or zone chime line | SHRINE x12 |
+| test page build + smoke (freeze 3) | "test link: 430 files (limit 480, 50 free)"; "smoke: OK" | EXIT 0 x2; NOT published (the lead publishes) |
 | seedlist 4-2, 4-3, 4-4 | no seed list (hand-made levels) | CANNOT RUN, not a pass; the lock and registrycheck stand in |
 
 ## Carried, named (the lead's rulings)
