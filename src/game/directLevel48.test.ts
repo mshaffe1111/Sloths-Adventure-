@@ -19,6 +19,8 @@ import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Setting } from './direct/lay.ts';
 import { BUD, END, FIVE, LEVEL_48, LINE_IDS_48, LINES_48, ONE, OUTCROP, PANEL_48, RISE, STAIR, TOP, Y } from './direct/level48.ts';
 import { validateStage } from './levelCheck.ts';
+import { goalCounts, withGoals } from './goals.ts';
+import { easyStage } from './easyMode.ts';
 import { CAP } from './capuchin.ts';
 import { KEEP } from './direct/cliffKeep.ts';
 import { PORTRAIT_VIEW_W } from './cameraFollow.ts';
@@ -49,6 +51,32 @@ test('the registry: 4-8 is its hand-made file on both settings, the same stage o
   }
   assert.deepEqual([stageSpec(4, 8)?.type, stageSpec(4, 8)?.name, stageSpec(4, 8)?.desc], [...WORDS.row]);
   assert.equal(directStage({ ...cfg(), secret: true } as never, 'normal'), undefined);
+});
+
+/** what is wrong with 4-8's goal on a built stage (groundwork.test.ts "goals: ... Matt's band" judges only a stage with a count: a sprint
+ *  has none, so its goal is judged here): a sprint whose exit waits on the shrine alone (a goal of 1, the shrine), nobody to free and no
+ *  animal to see off, Easy asking no more than Normal */
+const goalFaults = (st: ReturnType<typeof generateStage>): string[] => {
+  const out: string[] = [];
+  const n = goalCounts(st as never);
+  if (st.config.objectiveType !== 'sprint') out.push(`the goal is ${st.config.objectiveType}, not a sprint`);
+  if (st.config.targetCount !== 1) out.push(`the exit waits on a goal of ${st.config.targetCount}: it must be just the shrine`);
+  if (n.rescuable || n.animals) out.push(`something to count: ${n.rescuable} to free, ${n.animals} animals`);
+  if ((st.easyGoal ?? 0) > st.config.targetCount) out.push(`Easy asks ${st.easyGoal}, more than Normal`);
+  return out;
+};
+
+test("the goal (Matt's band has nothing to count on a sprint, groundwork.test.ts): the shrine alone on both settings; plants: a count, the old rescue row and Easy asking more are each caught", () => {
+  for (const s of SETTINGS) {
+    let st = withGoals(generateStage(cfg(), s));
+    if (s === 'easy') st = easyStage(st);
+    assert.deepEqual(goalFaults(st), [], s);
+  }
+  const st = withGoals(generateStage(cfg(), 'normal'));
+  // (plants: each would pass a stage that is not the new 4-8's sprint)
+  assert.ok(goalFaults({ ...st, config: { ...st.config, targetCount: 3 } }).length, 'a count planted');
+  assert.ok(goalFaults({ ...st, config: { ...st.config, objectiveType: 'rescue' } }).length, 'the old row planted');
+  assert.ok(goalFaults({ ...st, easyGoal: 2 } as never).length, 'Easy asking more planted');
 });
 
 test("the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)", () => {

@@ -94,7 +94,8 @@ test('goals: every hand-built stage of Worlds 1-4 with a count lands in Matt\'s 
   //  DIRECT-39: 3-9 is the direct level direct/level39.ts, its plan row 'sprint' ("Everyone Who Hurried") with no count, so the same; its
   //  goal (every want calmed, the door) is judged in directLevel39.test.ts. 2, not 3, since DIRECT-48: 4-8 is the direct level
   //  direct/level48.ts, its plan row 'sprint' ("Her Cliff, Floor by Floor": nobody to free, the shrine at the top), so its old hand build
-  //  (the nests) has nothing to judge here. The hand path's counts: 2-8 and 4-9)
+  //  (the nests) has nothing to judge here; its goal (the shrine alone, nothing to count) is judged in directLevel48.test.ts "the goal",
+  //  with plants. The hand path's counts: 2-8 and 4-9)
   assert.ok(checked >= 2, `${checked} stages checked`);
 });
 

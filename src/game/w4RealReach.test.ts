@@ -17,7 +17,7 @@ import { validateStage } from './levelCheck.ts';
 
 const N = Number(process.env.REAL_REACH_SEEDS ?? 1);
 const SEEDS = Array.from({ length: Math.max(1, Math.min(16, N)) }, (_, i) => 1 + i * 37);
-const STAGES = (process.env.REAL_REACH_STAGES ?? '4-1,4-2,4-3,4-4,4-5,4-6,4-7').split(',');
+const STAGES = (process.env.REAL_REACH_STAGES ?? '4-1,4-2,4-3,4-4,4-5,4-6,4-7,4-8').split(',');
 /** what is known to be wrong and is being fixed elsewhere (the stage still plays, but these checks would fail) */
 // (4-3 was here: stranded under its last two surges, which are never quiet together; realReach.ts now waits only for the surges a move
 //  goes through, ENG-43A)
