@@ -1,0 +1,15 @@
+# python3 tools/testlink/build.py "0.10.14 candidate: 4-3 + 4-4" on FREEZE 3 579a85d8c (the main checkout: src = the freeze, report commits only after it); Thu Dec 17 18:58:49 EST 2026
+test link: HEAD 16589c1a0; main's last release 8939dee94 (Merge pull request #90 from mshaffe1111/release-0.10.13); merge-base 8939dee94
+[33m[INEFFECTIVE_DYNAMIC_IMPORT] [0msrc/game/playRecorder.ts is dynamically imported by src/game/testlink1_1.ts but also statically imported by src/App.tsx, src/components/ControlTestGate.tsx, src/components/ErrorBoundary.tsx, src/components/TouchController.tsx, src/components/blinkWatch.ts, ..., dynamic import will not move module into another chunk.
+test link: 430 files (limit 480, 50 free; largest file 7.8 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+429 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+EXIT 0
+# node tools/testlink/smoke.mjs
+title: load 528 ms, 34 requests, 50.6 MB by load, 55.0 MB in all, 11 <img> decoded, 0 problems
+1-1: load 557 ms, 80 requests, 50.6 MB by load, 85.4 MB in all, 7 <img> decoded, 0 problems
+2-5: load 684 ms, 61 requests, 61.0 MB by load, 77.9 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /home/user/Sloths-Adventure-/tools/testlink/smoke-out)
+EXIT 0
+Thu Dec 17 18:59:38 EST 2026
