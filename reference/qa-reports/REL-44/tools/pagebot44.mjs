@@ -23,7 +23,8 @@ const [stage, bot, setting, orient = 'upright', out, port = '5199', layout = '1'
 fs.mkdirSync(out, { recursive: true });
 const vp = orient === 'upright' ? { width: 390, height: 844 } : { width: 844, height: 390 };
 const b = await chromium.launch();
-const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+// (REL-44, recording only, freeze 4: PB_DPR sets the page's device pixel ratio, for the fern deck's edge at a phone's density; the lead 9:47 PM. Unset: 1, as before)
+const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: Number(process.env.PB_DPR || 1), isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
 await ctx.addInitScript((pl) => { window.__PLACE = pl; }, process.env.PB_PLACE ? (([x, y, hold, look]) => ({ x, y, hold, look }))(process.env.PB_PLACE.split(',').map(Number)) : null);
 await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
@@ -158,7 +159,7 @@ while (Date.now() - t0 < 600 * 1000) {
     if (!e) return { none: true, hooked: PB?.hooked, bub, story };
     return { x: Math.round(e.player.x), y: Math.round(e.player.y), g: +(e.gameTime ?? 0).toFixed(1), hp: e.player.hp, livesLeft: e.lives, started: PB.started,
       frames: PB.frames, done: PB.done, err: PB.err, lost: PB.lives.length, hits: PB.hits.length, rescues: PB.rescues, why: PB.rescueWhy, livesAt: PB.lives, plats: PB.plats, bub,
-      exitX: e.currentStage?.exitTotemX, story };
+      exitX: e.currentStage?.exitTotemX, story, cw: e.canvas?.width };
   }).catch((err) => ({ err: String(err).slice(0, 120) }));
   if (st.bub && st.bub !== lastBub) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`); lastBub = st.bub; }
   { const words = (st.bub || '').replace(/^Dot/, '').replace(/^\+\d+/, '').replace(/Skip tips$/, '').replace(/Tap here when you've read it\. I'll wait!$/, '').trim();
