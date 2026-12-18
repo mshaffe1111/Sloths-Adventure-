@@ -79,7 +79,11 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
             pending = true; pendT = P.gameTime;
           };
           const cb = P.callbacks, og = cb.onGuide, ol = cb.onLesson, op = cb.onProgressUpdate;
-          cb.onGuide = (...a) => { const v = og?.(...a); try { r.dot.engine(a[0], a[1], a[2], a[3]); } catch {} return v; };
+          // (REL-44, recording only, freeze 4 step 8: every line the ENGINE hands Dot (onGuide), with his x and y, so a hint that never reached
+          //  the card can be told apart: never said by the engine (a stage hint passed in the same frame as a later one, engine.ts proto.hints)
+          //  or said and held by Dot's guide)
+          PB.guides = [];
+          cb.onGuide = (...a) => { try { PB.guides.push({ t: +P.gameTime.toFixed(1), x: Math.round(P.player.x), y: Math.round(P.player.y), text: String(a[0] ?? '').slice(0, 120), s: a[1], clear: !!a[2] }); } catch {} const v = og?.(...a); try { r.dot.engine(a[0], a[1], a[2], a[3]); } catch {} return v; };
           cb.onLesson = (...a) => { const v = ol?.(...a); try { r.dot.lesson(a[0], !!(P.player.climbing || P.player.isVineSwinging || P.player.hanging)); } catch {} return v; };
           cb.onProgressUpdate = (...a) => { const v = op?.(...a); r.goal = { got: a[0], need: a[1] }; return v; };
           const resc = r.rescue.bind(r);
@@ -192,7 +196,7 @@ while (Date.now() - t0 < 600 * 1000) {
   if (st.done) { await sleep(4000); break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
-const det = await page.evaluate(() => ({ placed: window.__PB.placed ?? null, chimes: window.__PB.chimes, chimeHookErr: window.__PB.chimeHookErr, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
+const det = await page.evaluate(() => ({ guides: window.__PB.guides ?? [], placed: window.__PB.placed ?? null, chimes: window.__PB.chimes, chimeHookErr: window.__PB.chimeHookErr, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
 const lastSt = log[log.length - 1];
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));
 console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, taps, cardTaps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160) }));
