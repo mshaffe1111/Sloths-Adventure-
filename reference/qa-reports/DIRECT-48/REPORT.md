@@ -1,8 +1,35 @@
 # DIRECT-48 REPORT: 4-8 "Her Cliff, Floor by Floor", laid as data
 
-**NEXT STEP (if I stop):** when ENG-48F (the horn's shoo back behind the last veil) lands, merge it, re-run castBots 4-8 seeds 1-40 both
-settings and the hide-OFF plant (`npx tsx tools/inspect/skills48.ts hide kid normal 1`): the kid with hide OFF must be slower than with it,
-or fail. The lead's ruling, 5:07 PM.
+## WHERE IT STANDS (end of 12-17; the lead's 10:12 PM: Matt closing up, no fixes tonight)
+Branch t-direct-48 at 76da216d5 + report-only commits: my 4-8 on the merged engine (ENG-48H 3ee31a583 over 48E 8fa56b976 / 48F
+8ac91bc22, ENG-48D 61ac4e3a6, ENG-48G c29299910, merged by hash, the lead's GO 9:18 PM).
+
+| Check on 76da216d5 | Result | Log |
+|---|---|---|
+| castBots 4-8 seeds 1-40 both settings | 360/360 shrine, 358 PASS, 0 under 2:00 (min 145.9), 0 strands, 1 life lost (child N); 2 rescues, both named (below) | logs/cast-76da216d5-s1-40.txt |
+| hide-OFF plant, kid N seeds 1-3 | FAILS all three: 8-9 rescues, 291-309 s (vs 166.9 s with hide): the horn is a wall | logs/skills48-hide-76da216d5.txt |
+| page plays, both shapes (adult N upright, kid E sideways; fresh, lessons-off) | 4/4 shrine, 0 rescues, 0 lives, 0 page/console errors, 160-196 s; lines BAR PASS 2/4 (the kid's two: the HELD lines) | trace/logs-76da216d5/ |
+| lock, 16 layouts, vs the three engine heads merged alone (8afa381a1) | 101/102 unchanged; moved: 4-8 only | logs/lock-76da216d5.txt |
+| w4RealReach 4-8 (back in STAGES) | ok, pass 1 fail 0 | (commit 76da216d5) |
+| directLevel48.test (with "the goal" + plants) | 8/8 | |
+| stageSheets (W4_FALL_STAGES keeps 4-8: its veils are w4 falls) | pass 9 fail 0 | |
+| tsc | 0 | |
+| WHOLE UNIT SUITE | SUITE_LINE | logs/suite-merged-76da216d5.txt |
+
+HELD and CARRIED, each with its owner:
+- HELD, engine (after ENG-QUEUE3/4), blocks release: Dot's queue puts a kit or lesson line ahead of a level's line: the collar teach
+  (say.4-8.collar, laid 2850; kid E sideways shown x3943 fresh, x5228 lessons-off) and the spire story line (say.4-8.spire, laid 18200;
+  lesson.shrine takes the slot at x18140, frame 4941). The end card carries the spire words on 8/8 page plays.
+- CARRIED (bots; the lead 5:12 PM and 9:32 PM): kid E seed 20 and child N seed 26 rescues, the hide-dash family. Child N s26: a real
+  child walking from the horn's turn makes the 330 px walk with 0.29 s spare at 70 px/s; the bot set off late.
+- ENGINE-LINE TOOL: castBots' `--input touch` never sets taps (tools/inspect/touch48.ts is 4-8's touch record).
+- ENG-48G (landed, c29299910): the upright nest cut, the mist band's straight end, the spire's flat foot sideways. NOT re-checked in
+  stills by me tonight (the lead: start nothing new); the next check of 4-8 looks at them.
+- Known debt, not mine: tools/validate/validate.test.ts, 4 reds on main's line (not in CI; ciTests.known.json).
+- The kit's words on 4-8 (ENG-48C): the veil tip "...while she goes by"; the "Gusts blow on a beat. Watch the leaves." card.
+- 4-8 merges to no release until the HELD lines are green (and ENG-48D's estimator rows, if the suite shows them red).
+
+Cost: $38.15 (get_session, 10:28 PM, before the final suite ends).
 
 Started 3:57 PM ET (Thu 12/17). Plan sent 4:02 PM, GO 4:05 PM. Base 24cd71195 (t-eng-48a), ENG-48B f5787fc93 merged at 9b47407f3.
 Branch t-direct-48. Every row below was CHECKED by me (DIRECT-48), each with its log, unless it says REPORTED.
