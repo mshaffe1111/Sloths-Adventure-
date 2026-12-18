@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 6:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:00 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -329,6 +329,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   0 lost/hits/rescues/errors; laid lines fern x620, chimes x1990, mist x7400 each on the card before its thing; one chime card. The lead
   LOOKED at its still chimecard-4-3-upright-579a85d8c.jpg: the card reads as he reaches the pole, clear of him. Commits after the freeze
   are reports only (diff 579a85d8c..16589c1a0 = reference/qa-reports/ only; CHECKED). Next: lock vs main, test page + smoke, CI by name.
+  REPORTED 7:00: lock vs main 8939dee94 --intended 4-2,4-3,4-4: 99/102 unchanged (4-2 proto.hints only, 4-3, 4-4), EXIT 0; test page
+  430 files, smoke OK. EVERY LOCAL CHECK ON FREEZE 3 GREEN (REPORTED). REPORT.md + PR-BODY.md on f2680f3a2 but for the CI rows. Left:
+  CI 50185521514 (14 jobs started, the rest queued on GitHub's runners), read by name.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
