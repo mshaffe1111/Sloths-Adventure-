@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:16 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -217,6 +217,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   quick ~128 s (BEST), typical 148.7 (MEAN) / 145.2 (BEST). This base has no R5/R6/46E terms (the release line's). 7:51 PM: RULED MEAN for
   typical; the lead CORRECTED its own bar: quick <= castBots' fastest 145.9; typical <= kid N median 166.9. Fruit/gust waits stay out
   (~0.8 s). Report the readings expected once R5/R6/46E join.
+  ENG-48D ACCEPTED BY RULING 8:21 PM 61ac4e3a6 (tip a81a58a47): new hornTime.ts (one source); typical MEAN, quick BEST. 4-8 typical 121.6 ->
+  148.7 s (kid median 166.9), rollGuard quick 118.3 -> 126.5 (fastest 145.9); only 4-8 moved of 270 time builds / 360 rolls; plant red.
+  accept.ts misparsed ('misses 25 of 25'); the lead's touched list = 25 files ALL in its log, 279/0 (CHECKED); lock 102/102. EXPECTED
+  once R5/R6 join (the merge lane must see): typical ~163.8, quick ~136.5. Lane IDLE.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
