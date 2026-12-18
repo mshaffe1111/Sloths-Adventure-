@@ -1,0 +1,42 @@
+# 4-8 RealReach probe (rr48probe.ts, scratchpad) on scratch merge c8473c3ca Thu Dec 17 20:09:14 EST 2026
+# 4-8 normal plant=none: exitReached true missed 0 traps 0 dieOnly 0 trials 445 frames 33071 hornBlows 0 sendBacks 0
+keeper 0: its fruit knocked down from x 3095
+keeper 1: its fruit knocked down from x 4125
+keeper 5: its fruit knocked down from x 12925
+keeper 7: its fruit knocked down from x 14255
+explore: 183 moves, 17564 frames
+deep: 183 moves, 17564 frames
+collect: 183 moves, 17604 frames
+# 4-8 normal plant=fruit: exitReached false missed 23 traps 1 dieOnly 0 trials 466 frames 29737 hornBlows 0 sendBacks 0
+explore: 18 moves, 1692 frames
+deep: 130 moves, 8706 frames
+collect: 466 moves, 29737 frames
+# 4-8 normal plant=hide: exitReached false missed 4 traps 30 dieOnly 0 trials 1147 frames 84260 hornBlows 98 sendBacks 98
+keeper 0: its fruit knocked down from x 3095
+keeper 1: its fruit knocked down from x 4125
+keeper 5: its fruit knocked down from x 12925
+keeper 7: its fruit knocked down from x 14255
+explore: 181 moves, 18418 frames
+deep: 181 moves, 18418 frames
+collect: 182 moves, 20988 frames
+# 4-8 easy plant=none: exitReached true missed 0 traps 0 dieOnly 0 trials 146 frames 14981 hornBlows 0 sendBacks 0
+keeper 0: its fruit knocked down from x 3095
+keeper 1: its fruit knocked down from x 4125
+keeper 4: its fruit knocked down from x 12925
+keeper 5: its fruit knocked down from x 14255
+explore: 143 moves, 14788 frames
+deep: 143 moves, 14788 frames
+collect: 143 moves, 14828 frames
+# 4-8 easy plant=fruit: exitReached false missed 31 traps 1 dieOnly 0 trials 466 frames 30809 hornBlows 0 sendBacks 0
+explore: 18 moves, 1704 frames
+deep: 130 moves, 8982 frames
+collect: 466 moves, 30809 frames
+# 4-8 easy plant=hide: exitReached true missed 0 traps 0 dieOnly 0 trials 147 frames 16994 hornBlows 23 sendBacks 23
+keeper 0: its fruit knocked down from x 3095
+keeper 1: its fruit knocked down from x 4125
+keeper 4: its fruit knocked down from x 12925
+keeper 5: its fruit knocked down from x 14255
+explore: 144 moves, 16805 frames
+deep: 144 moves, 16805 frames
+collect: 144 moves, 16845 frames
+EXIT 0

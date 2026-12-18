@@ -1,0 +1,14 @@
+import { RealReach, REACH_KEEP } from './src/game/realReach.ts';
+const plant = process.argv[2] ?? '';
+if (plant === 'fruit') REACH_KEEP.fruit = false;
+if (plant === 'hide') REACH_KEEP.hide = false;
+const id = process.argv[3] ?? '4-8';
+import { setDifficulty } from './src/game/difficulty.ts';
+if (process.argv[4] === 'easy') setDifficulty('easy');
+const rr = new RealReach(id, 1, {});
+const r = rr.search();
+const w4 = rr.sim.w4 as unknown as { hornBlows: number; sendBacks: number };
+console.log(`# ${id} ${process.argv[4] ?? "normal"} plant=${plant || 'none'}: exitReached ${r.exitReached} missed ${r.missed.length} traps ${r.traps.length} dieOnly ${r.dieOnly.length} trials ${r.trials} frames ${r.frames} hornBlows ${w4?.hornBlows} sendBacks ${w4?.sendBacks}`);
+console.log(r.notes.join('\n'));
+console.log('missed:', r.missed.map((c) => `${c.type}#${c.id}@${Math.round(c.x)}`).join(' '));
+console.log('traps:', r.traps.map((a) => a.key + (a.kind === 'p' ? `[${Math.round(a.a!)}..${Math.round(a.b!)} y${a.y}]` : '')).join(' '));

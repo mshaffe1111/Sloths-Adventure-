@@ -1,0 +1,193 @@
+# touched 3ee31a583 base 8ac91bc22
+# Thu Dec 17 20:19:04 EST 2026
+# touched.ts 8ac91bc22..HEAD: 1 changed source files (realReach)
+src/game/stage11.test.ts
+src/game/w4KeepReach.test.ts
+src/game/w4RealReach.test.ts
+src/game/w5RealReach.test.ts
+# 4 test files
+TAP version 13
+# Subtest: 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+ok 1 - 1-1: every roll keeps the plan (the spec's nodes in order), one exit, a secret seed above a mushroom, two minutes for a quick player
+  ---
+  duration_ms: 6301.726102
+  type: 'test'
+  ...
+# Subtest: 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+ok 2 - 1-1: every gap is within a jump, the whole stage by the level check; before the double is taught, a plain jump
+  ---
+  duration_ms: 6100.070721
+  type: 'test'
+  ...
+# Subtest: 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+ok 3 - 1-1: the stepping stones are laid out for one plain jump: each stone at most 90 up from the one before, in the rolled order where it fits
+  ---
+  duration_ms: 0.56165
+  type: 'test'
+  ...
+# Subtest: the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+ok 4 - the double-gap finder: sees a gap with a safe floor ruled into it, and finds none where a plain jump crosses every gap
+  ---
+  duration_ms: 0.496129
+  type: 'test'
+  ...
+# Subtest: in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+ok 5 - in the air against a wall too tall to catch, his drawing stands off the face (it is not a grab); his body does not move
+  ---
+  duration_ms: 233.748611
+  type: 'test'
+  ...
+# Subtest: RealReach on the lookout toy (normal): the shrine reached, nowhere stranded
+ok 6 - RealReach on the lookout toy (normal): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 115.641744
+  type: 'test'
+  ...
+# Subtest: RealReach on the lookout toy (easy): the shrine reached, nowhere stranded
+ok 7 - RealReach on the lookout toy (easy): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 53.044717
+  type: 'test'
+  ...
+# Subtest: RealReach on the horn lookout toy (normal): the shrine reached, nowhere stranded, never seen
+ok 8 - RealReach on the horn lookout toy (normal): the shrine reached, nowhere stranded, never seen
+  ---
+  duration_ms: 57.441521
+  type: 'test'
+  ...
+# Subtest: RealReach on the horn lookout toy (easy): the shrine reached, nowhere stranded, never seen
+ok 9 - RealReach on the horn lookout toy (easy): the shrine reached, nowhere stranded, never seen
+  ---
+  duration_ms: 45.721053
+  type: 'test'
+  ...
+# Subtest: RealReach on the guard wind right toy (normal): the shrine reached, nowhere stranded
+ok 10 - RealReach on the guard wind right toy (normal): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 62.459562
+  type: 'test'
+  ...
+# Subtest: RealReach on the guard wind right toy (easy): the shrine reached, nowhere stranded
+ok 11 - RealReach on the guard wind right toy (easy): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 34.631948
+  type: 'test'
+  ...
+# Subtest: RealReach on the guard wind left toy (normal): the shrine reached, nowhere stranded
+ok 12 - RealReach on the guard wind left toy (normal): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 35.949313
+  type: 'test'
+  ...
+# Subtest: RealReach on the guard wind left toy (easy): the shrine reached, nowhere stranded
+ok 13 - RealReach on the guard wind left toy (easy): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 30.704602
+  type: 'test'
+  ...
+# Subtest: RealReach on the two on one ledge toy (normal): the shrine reached, nowhere stranded
+ok 14 - RealReach on the two on one ledge toy (normal): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 28.725335
+  type: 'test'
+  ...
+# Subtest: RealReach on the two on one ledge toy (easy): the shrine reached, nowhere stranded
+ok 15 - RealReach on the two on one ledge toy (easy): the shrine reached, nowhere stranded
+  ---
+  duration_ms: 25.753495
+  type: 'test'
+  ...
+# Subtest: REACH_KEEP.fruit planted off: the collared lookout never lets him by (RED)
+ok 16 - REACH_KEEP.fruit planted off: the collared lookout never lets him by (RED)
+  ---
+  duration_ms: 255.608757
+  type: 'test'
+  ...
+# Subtest: REACH_KEEP.hide planted off: walking on in the horn lookout's sight, it blows (RED)
+ok 17 - REACH_KEEP.hide planted off: walking on in the horn lookout's sight, it blows (RED)
+  ---
+  duration_ms: 236.870129
+  type: 'test'
+  ...
+# Subtest: 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 18 - 4-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 2071.317761
+  type: 'test'
+  ...
+# Subtest: 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 19 - 4-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 29383.129159
+  type: 'test'
+  ...
+# Subtest: 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 20 - 4-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 8514.551687
+  type: 'test'
+  ...
+# Subtest: 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 21 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 26339.920958
+  type: 'test'
+  ...
+# Subtest: 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 22 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 13788.371298
+  type: 'test'
+  ...
+# Subtest: 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 23 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 5144.350005
+  type: 'test'
+  ...
+# Subtest: 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 24 - 4-7 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4225.150207
+  type: 'test'
+  ...
+# Subtest: 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 25 - 5-1 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 8456.036999
+  type: 'test'
+  ...
+# Subtest: 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 26 - 5-2 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4658.216795
+  type: 'test'
+  ...
+# Subtest: 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 27 - 5-3 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 6098.827113
+  type: 'test'
+  ...
+# Subtest: 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 28 - 5-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 19634.527139
+  type: 'test'
+  ...
+# Subtest: 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 29 - 5-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 3781.940087
+  type: 'test'
+  ...
+1..29
+# tests 29
+# suites 0
+# pass 29
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 91762.598227
+EXIT 0
