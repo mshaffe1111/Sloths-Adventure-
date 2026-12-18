@@ -207,7 +207,7 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
   for (const c of stage.collectibles) {
     if (c.type === 'cage') {
       const i = firstIn(samples, { x0: c.x - 120, x1: c.x + 120, y0: c.y - 120, y1: c.y + 350 });
-      if (i < 0) off('cages'); else addAs('cages', i, 'P', c.critter === 'eaglet' ? 'free a chick from its nest' : 'free a caged animal', TIME.cageSec + Math.abs(samples[i].y - c.y - 40) / 300);
+      if (i < 0) off('cages'); else addAs('cages', i, 'P', 'free a caged animal', TIME.cageSec + Math.abs(samples[i].y - c.y - 40) / 300);
     } else if (c.type === 'relic') {
       const i = firstIn(samples, { x0: c.x - 120, x1: c.x + 120, y0: c.y - 120, y1: c.y + 350 });
       if (i < 0) off('relics'); else addAs('relics', i, 'P', 'search a fern for a keepsake', TIME.relicSec + Math.abs(samples[i].y - c.y - 40) / 300);

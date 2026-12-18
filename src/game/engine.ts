@@ -179,7 +179,6 @@ import { roomBox, tipText } from './puzzleKit.ts';
 import { isStoryRow } from './dotLines.ts';
 import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
-import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
 import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
@@ -4985,7 +4984,7 @@ export class GameEngine {
     this.floodClock?.freed(c.id, this.gameTime);
     this.player.crittersRescued++;
     // (2-3: the little one drops out and follows him; the goal counts it once it is home, rescueCount)
-    if (this.follow && c.critter && c.critter !== 'eaglet') this.follow.free(c.critter, { x: c.x, y: c.y }, this.landUnder(c.x, c.y + 26));
+    if (this.follow && c.critter) this.follow.free(c.critter, { x: c.x, y: c.y }, this.landUnder(c.x, c.y + 26));
     this.runScore += 400;
     sound.playCritterRescued();
     this.addFloatingText('+400', c.x, c.y - 30, '#c084fc');
@@ -8927,8 +8926,6 @@ export class GameEngine {
       }
       // World 2's painted reed cages, and the little one hopping home once it is free
       if (item.type === 'cage' && item.critter && drawW2Cage(ctx, item, this.gameTime, false, !!this.follow)) return;
-      // 4-8's eaglets in their nests, the netting over them, and their parents (w4Nests.ts)
-      if (item.type === 'cage' && item.critter === 'eaglet') return drawNest(ctx, item, this.gameTime);
       // (the post's letters and replies, post.ts: their art, else the plain petal)
       if ((item.mark === 'letter' || item.mark === 'reply') && !item.collected && this.currentStage.post && drawPostItem(ctx, item, this.gameTime, this.currentStage.post.art)) return;
       drawCollectible(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex);
@@ -10788,8 +10785,6 @@ export class GameEngine {
     this.dragSpeed *= out.speed;
     // thrown back by pouring water: his steering comes back a moment later, so the knock reads as a knock
     if (out.knocked) this.inputGrace = Math.max(this.inputGrace, FALLS.stagger);
-    // a freed eaglet's parent beating its wings over the nest (4-8): a tailwind on top of the gust lanes
-    this.windV += out.wind;
   }
 
   /** the puzzle kit's view of the engine this frame (one object, its fields kept up to date) */

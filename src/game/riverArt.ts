@@ -893,7 +893,7 @@ export function drawW2Cage(
     y: number;
     cageHp?: number;
     collected: boolean;
-    critter?: 'capy' | 'duck' | 'otter' | 'eaglet';
+    critter?: 'capy' | 'duck' | 'otter';
     freedAt?: number;
   },
   t: number,
@@ -902,7 +902,7 @@ export function drawW2Cage(
   /** its little one follows him once it is free (proto.follow, followArt.ts draws it): no hop home from the cage */
   followed = false,
 ): boolean {
-  if (!riverArtReady() || !c.critter || c.critter === 'eaglet') return false;
+  if (!riverArtReady() || !c.critter) return false;
   const floor = c.y + 26;
   const pics = CRITTER[c.critter];
   const since = c.freedAt !== undefined ? t - c.freedAt : -1;

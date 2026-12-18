@@ -1,0 +1,93 @@
+# w4RealReach 4-8 on scratch merge df2975714 = 8ac91bc22 + origin/t-direct-48 f19609dd2 (base, no change) Thu Dec 17 19:52:21 EST 2026
+TAP version 13
+# Subtest: 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 1 - 4-8 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 1026.833275
+  type: 'test'
+  location: '/tmp/claude-0/s/059558261343/scratchpad/mergebase/src/game/w4RealReach.test.ts:27:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: the shrine is never reached',
+    +   'seed 1: flower #7 at (3710, 1966) is never picked up',
+    +   'seed 1: flower #8 at (3800, 1966) is never picked up',
+    +   'seed 1: flower #9 at (3890, 1966) is never picked up',
+    +   'seed 1: flower #10 at (4620, 1686) is never picked up',
+    +   'seed 1: flower #11 at (5760, 1686) is never picked up',
+    +   'seed 1: flower #12 at (6990, 1686) is never picked up',
+    +   'seed 1: flower #13 at (8150, 1406) is never picked up',
+    +   'seed 1: flower #14 at (9180, 1406) is never picked up',
+    +   'seed 1: flower #15 at (9270, 1406) is never picked up',
+    +   'seed 1: flower #16 at (10330, 1406) is never picked up',
+    +   'seed 1: flower #17 at (10420, 1406) is never picked up',
+    +   'seed 1: flower #18 at (10510, 1406) is never picked up',
+    +   'seed 1: heart #19 at (11710, 1114) is never picked up',
+    +   'seed 1: find #20 at (12010, 1134) is never picked up',
+    +   'seed 1: flower #21 at (12160, 1126) is never picked up',
+    +   'seed 1: flower #22 at (13510, 1126) is never picked up',
+    +   'seed 1: flower #23 at (14740, 846) is never picked up',
+    +   'seed 1: flower #24 at (15260, 846) is never picked up',
+    +   'seed 1: flower #25 at (15710, 846) is never picked up',
+    +   'seed 1: flower #26 at (16160, 846) is never picked up',
+    +   'seed 1: flower #27 at (16610, 846) is never picked up',
+    +   'seed 1: flower #28 at (17210, 846) is never picked up',
+    +   'seed 1: flower #29 at (17810, 846) is never picked up',
+    +   'seed 1: stranded at p1.0 (x 20..3233, y 2000)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: the shrine is never reached'
+    1: 'seed 1: flower #7 at (3710, 1966) is never picked up'
+    2: 'seed 1: flower #8 at (3800, 1966) is never picked up'
+    3: 'seed 1: flower #9 at (3890, 1966) is never picked up'
+    4: 'seed 1: flower #10 at (4620, 1686) is never picked up'
+    5: 'seed 1: flower #11 at (5760, 1686) is never picked up'
+    6: 'seed 1: flower #12 at (6990, 1686) is never picked up'
+    7: 'seed 1: flower #13 at (8150, 1406) is never picked up'
+    8: 'seed 1: flower #14 at (9180, 1406) is never picked up'
+    9: 'seed 1: flower #15 at (9270, 1406) is never picked up'
+    10: 'seed 1: flower #16 at (10330, 1406) is never picked up'
+    11: 'seed 1: flower #17 at (10420, 1406) is never picked up'
+    12: 'seed 1: flower #18 at (10510, 1406) is never picked up'
+    13: 'seed 1: heart #19 at (11710, 1114) is never picked up'
+    14: 'seed 1: find #20 at (12010, 1134) is never picked up'
+    15: 'seed 1: flower #21 at (12160, 1126) is never picked up'
+    16: 'seed 1: flower #22 at (13510, 1126) is never picked up'
+    17: 'seed 1: flower #23 at (14740, 846) is never picked up'
+    18: 'seed 1: flower #24 at (15260, 846) is never picked up'
+    19: 'seed 1: flower #25 at (15710, 846) is never picked up'
+    20: 'seed 1: flower #26 at (16160, 846) is never picked up'
+    21: 'seed 1: flower #27 at (16610, 846) is never picked up'
+    22: 'seed 1: flower #28 at (17210, 846) is never picked up'
+    23: 'seed 1: flower #29 at (17810, 846) is never picked up'
+    24: 'seed 1: stranded at p1.0 (x 20..3233, y 2000)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/059558261343/scratchpad/mergebase/src/game/w4RealReach.test.ts:47:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4733.813615
+
+real	0m5.023s
+user	0m3.520s
+sys	0m0.504s
+EXIT 1

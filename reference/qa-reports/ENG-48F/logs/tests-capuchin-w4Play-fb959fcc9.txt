@@ -1,0 +1,5 @@
+# on fb959fcc9 (this branch's code head)
+# tests 39
+# pass 39
+# fail 0
+EXIT 0

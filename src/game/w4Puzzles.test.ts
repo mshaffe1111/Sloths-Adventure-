@@ -1,8 +1,8 @@
 /**
  * World 4's puzzle rooms (2026-10-28), built from the puzzle kit (puzzleKit.ts): Dot's knot pulley on the cliff (4-1: a stone from the
  * broken ledge in the basket winds the lift up), the wind shutter and the pinwheel lift (4-6, twice: pull the lever, the shutter opens,
- * the gusts spin the pinwheel and its winch winds the lift up with him on it), and the capuchin's trade (4-8: it took the pulley's
- * stone; a mango gets it back, and the pulley takes him up to a nest). Each room is proven by the validator on every roll and fails
+ * the gusts spin the pinwheel and its winch winds the lift up with him on it). (The capuchin's trade went with the old 4-8's nests,
+ * ENG-48E; the kit room keeps its trade, kitStage.ts.) Each room is proven by the validator on every roll and fails
  * without what it needs, cannot be passed by, fits an upright phone, has no animal and no falling rock in it, says what it is as he
  * comes in, and is played through in the real engine.
  */
@@ -25,7 +25,6 @@ const SEEDS = Array.from({ length: 16 }, (_, i) => 1 + i * 37);
 const STAGES: Array<{ id: StagePlan; type: LevelConfig['objectiveType']; rooms: RegExp[] }> = [
   { id: '4-1', type: 'ascent', rooms: [/^knot-pulley-/] },
   { id: '4-6', type: 'ascent', rooms: [/^pinwheel-lift-/, /^pinwheel-lift-/] },
-  { id: '4-8', type: 'rescue', rooms: [/^capuchin-trade-/] },
 ];
 
 test('World 4\'s rooms: the validator solves each on every roll, each fails without its stone, mango or lever, and none can be passed by', () => {
@@ -128,8 +127,3 @@ test('4-6 in the real engine: shut, the pinwheel stands still; the lever opens t
   }
 });
 
-// (RETIRED with the old 4-8, DIRECT-48, the lead's ruling 12-17 7:16 PM: '4-8 in the real engine: a mango for the capuchin, its stone
-//  back, the stone in the basket, up to the nest, and the chick freed'. The new 4-8 (src/game/direct/level48.ts) has no capuchin room,
-//  basket or nest: the idea is gone with the stage (ENG-48C retires w4Nests). Its lookouts' fruit (the mango for a monkey) is checked by
-//  directLevel48.test.ts (the design's order: a keeper's fruit before each lookout) and in play by the bots' fruit skill (castBots 4-8 and
-//  the fruit-OFF plant, tools/inspect/skills48.ts, which fails at both floor-I lookouts).)

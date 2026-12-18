@@ -2342,6 +2342,8 @@ export class FirstTimerRun {
   private keeperAim: { i: number; tree: number; at: number; until: number; placed?: boolean } | null = null;
   /** KEEP_SKILL hide: the cover he set off for while the horn lookout looked away (x): he keeps going to it, as a player who has set off does */
   private hideGo: number | null = null;
+  /** KEEP_SKILL hide: the horn lookouts' send-backs he has seen (one more: he was sent back, and his cover ahead is forgotten) */
+  private hideSent = 0;
   /** STILL_SKILL: the patience spot he is going to or standing on, and when he gives it up (it never filled); the spots he is done with */
   private stillAim: { i: number; until: number } | null = null;
   private stillDone = new Set<number>();
@@ -3829,8 +3831,13 @@ export class FirstTimerRun {
     if (!c) return null;
     const k = c.ms.findIndex((m, j) => !!m.horn && !c.ss[j].fumbled && Math.abs(m.horn.ground - p.y) < 30 && p.x > (m.x0 ?? 0) - KEEP_BOT.before && p.x < (m.x1 ?? 0));
     if (k < 0) return null;
-    const m = c.ms[k];
-    const w4 = this.sim.w4 as unknown as { w4: { falls?: Waterfall[] } };
+    const m = c.ms[k], st = c.ss[k];
+    const w4 = this.sim.w4 as unknown as { w4: { falls?: Waterfall[] }; sendBacks: number; scoot: unknown };
+    // (sent back behind the water (w4Play.ts sendBack): the cover he had set off for is behind him now; he waits there, as a player does)
+    if (w4.scoot || w4.sendBacks !== this.hideSent) {
+      this.hideSent = w4.sendBacks;
+      this.hideGo = null;
+    }
     const veils = (w4.w4.falls ?? []).filter((w) => w.veil && w.x + w.width > (m.x0 ?? 0) && w.x < (m.x1 ?? 0));
     const inCover = veils.some((w) => inFall(w, p.x, p.y, 64)) || p.x < (m.x0 ?? 0) - 10;
     // (the next cover the way on: the next veil's near edge, or past the stretch's end)
@@ -3843,7 +3850,7 @@ export class FirstTimerRun {
       if ((this.hideGo - p.x) * fdir > 0) return null;
       this.hideGo = null;
     }
-    if (awayLeft(m, t) >= need) {
+    if (awayLeft(m, t, st) >= need) {
       this.hideGo = nextAt;
       return null;
     }
@@ -3851,7 +3858,7 @@ export class FirstTimerRun {
     // (out in the open with no time: the nearest cover, either way)
     const near = veils.map((w) => w.x + w.width / 2).sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x))[0];
     if (near === undefined) return null;
-    if (looking(m, t) || Math.abs(near - p.x) / KEEP_BOT.walk < need) return side(near > p.x ? 1 : -1);
+    if (looking(m, t, st) || Math.abs(near - p.x) / KEEP_BOT.walk < need) return side(near > p.x ? 1 : -1);
     return null;
   }
 

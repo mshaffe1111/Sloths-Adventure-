@@ -1,0 +1,4 @@
+castBots 4-8, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+child  normal PASS 11/12; under the floor 0; time median 343.2 s (min 267.7); hits 21 lives 0 (rock 21); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x2  (seeds 9)
+EXIT 0

@@ -38,7 +38,7 @@ test('ENGINE PIECE (designed cage socket): a rolled 2-3 lays every designed cage
       assert.equal(laid.collectibles.filter((c) => c.type === 'cage').length, 5, `${seed} ${setting}: the roll lays every designed cage`);
       const { e, cages } = roll(setting, seed);
       assert.equal(cages.length, 5, `${seed} ${setting}: ${cages.length} designed cages laid`);
-      assert.ok(cages.every((c) => c.critter && c.critter !== 'eaglet'), `${seed} ${setting}: every cage holds its little one`);
+      assert.ok(cages.every((c) => !!c.critter), `${seed} ${setting}: every cage holds its little one`);
       const st = e.currentStage;
       assert.equal(setting === 'easy' ? st.easyGoal ?? st.config.targetCount : st.normalGoal ?? st.config.targetCount, goal, `${seed} ${setting}: the goal`);
       // (a designed cage's little one joins the line when it bursts: the line was empty, now it holds that one)
