@@ -1,0 +1,3 @@
+# hintswap on freeze 4 against freeze 3's lock record lock-f3.json; Thu Dec 17 22:01:21 EST 2026
+hintswap: 64 builds equal to the record once the three new texts read as the old (288 texts swapped), 0 differ; 0 equal before the swap
+EXIT 0
