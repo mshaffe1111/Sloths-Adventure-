@@ -4,7 +4,7 @@ Brief: `reference/handoffs/briefs-1215/eng-48f.txt`. Base 8fa56b976 (t-eng-48e).
 Scratch merge for every 4-8 check: 8fa56b976 + t-direct-48 a75a47bb2. One conflict, in w4Runtime.test.ts, was resolved on 48E's side
 (48E retired the nest test). Then this branch's commits were cherry-picked onto it: c8e05fc01, then eeb173d02, then fb959fcc9's rule
 applied on top ("eeb173d02+r3" in the log names).
-Clock (from `date`): start 6:25 PM. The report was written at 7:02 PM. get_session shows no cost figure.
+Clock (from `date`): start 6:25 PM, done 7:26 PM (1 h 01, inside the 1 h 15 budget). get_session shows no cost figure.
 
 ## Open for the lead (two calls I did not make)
 1. **Child tier on 4-8 Normal: 0/12, every seed rescued 1-4 times** (logs/cast48-eeb173d02+r3-s1-12.txt). Every seed still reaches the
@@ -66,8 +66,9 @@ hit him on the send-back, because he is scooted away from it and it never lands 
 | bots48 fake 1-12, horn toy | 208/216. All 8 failures are child Normal (16/24); every other bot and setting 24/24. Run on c8e05fc01 | logs/bots48-horn-fake-c8e05fc01-s1-12.txt |
 | keepBots.test.ts | pass 2, fail 1 (child Normal on the horn toy, Open 1) | logs/keepBots-eeb173d02+r3.txt |
 | test files (capuchin, w4Play and dotLines importers, 4-8) | 282 tests, pass 280, fail 2 (keepBots 1 and 3; test 3 was fixed by fb959fcc9's change, see the row above). Run on c8e05fc01 | logs/tests-c8e05fc01.txt |
+| capuchin and w4Play test files on the code head | on fb959fcc9: capuchin, w4Play, hornLookRow, lookoutRow, momentCamera and keepArt tests: 39 tests, 39 pass, 0 fail | logs/tests-capuchin-w4Play-fb959fcc9.txt |
 | tsc | `npx tsc --noEmit -p .`: clean | |
-| touched.ts | see the log's last lines (84 files, run on 238a13a06) | logs/touched-238a13a06-base-8fa56b976.txt |
+| touched.ts | first line `# touched 238a13a06 base 8fa56b976`; 84 files: `# tests 918 # pass 914 # fail 3`. The 3 reds: keepBots test 1 (the child, MINE, Open 1). w4Runtime's "a guard (4-8)" and "the flags (World 4)" are INHERITED: on 8fa56b976 alone they give `# pass 0 # fail 2`, "Cannot read properties of null (reading 'w4')" (48E retired the old 4-8; both pass on the scratch merge, logs/tests-c8e05fc01.txt). (918 - 914 - 3 = 1: my log filter kept no `# todo` line, so that one is unaccounted for, not hidden) | logs/touched-238a13a06-base-8fa56b976.txt, logs/inherited-w4Runtime-on-base-8fa56b976.txt |
 | lockall 16 | record on 8fa56b976: "lock: wrote 3264 builds of 102 stages"; check on fb959fcc9: **"lock: 102/102 stages unchanged"**, EXIT 0 (its "gen2 gained verdicts and drops (not hashed)" line is the tool's own note) | logs/lockall-record-8fa56b976.txt, logs/lockall-check-fb959fcc9-vs-8fa56b976.txt |
 | frame cost | headless step median: send-back frame 0.034 ms, scoot frames 0.019 ms, plain 0.019 ms. No drawing added (the send-back only moves him), so drawcheck was not run | logs/scootcost.txt |
 

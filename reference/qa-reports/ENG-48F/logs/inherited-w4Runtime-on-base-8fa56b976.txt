@@ -1,0 +1,9 @@
+# on base 8fa56b976: src/game/w4Runtime.test.ts, src/game/w4Runtime.test.ts (the two touched reds not mine?)
+not ok 1 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+  error: "Cannot read properties of null (reading 'w4')"
+not ok 2 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  error: "Cannot read properties of null (reading 'w4')"
+# tests 2
+# pass 0
+# fail 2
+EXIT 1
