@@ -62,15 +62,15 @@ viewRow tests pass, tsc 0.
 | LINES TRACE (trace.py: each line on Dot's card within 600 px of its spot) | BAR PASS in 3 of 4; kid E sideways FRESH: the collar line LATE (laid 2850, shown x3832): the fern clue (wayside fernLine) shown at x482 and again x2627-2941, then the kit's keeper must-tip x3217-3593. Engine queue, held with the trace (the brief); in lessons-off it showed at x3051 | trace/logs-fcffab75c/trace-*.txt |
 | (the first page play, before taps) | 12 rescues at the lookouts' trees: the page bot dropped every punch; lines BAR PASS | trace/logs-fcffab75c-notaps/ |
 
-## New reds from the whole suite (7:15 PM; the lead's word pending)
-| Red | Proposed |
+## New reds from the whole suite (7:15 PM) and what was done (the lead's rulings 7:16 and 7:19 PM; commit 4ed65170a)
+| Red | Done |
 |---|---|
-| levels.test: last flag 2000+ from the exit | data: a flag on floor V near STAIR.V |
-| petals.test: one solid row; 2370 px bare on floor II | data: split the row; petals on II |
-| stageStart (both shapes): a heart lost at x 1077, 3.4 s | layout: floor I's rock rows later (needs the lead's word: no layout change at 6:08) |
-| stageQuality typical 122 < 125; rollGuard quick 118 < 120 | the route model (ENG-48D); bots min 145.9 |
-| w4Puzzles 4-8 capuchin; w4Stage48 LV-12 | retire the old 4-8's tests |
-| w4RealReach 4-8: shrine never reached | the RealReach bot lacks fruit/hide (engine tool) |
+| levels.test: last flag 2000+ from the exit | FIXED (data): a flag inside V's last veil (flags end 17810; exit 18320) |
+| petals.test: a solid row of four at 420; 2370 px bare on floor II | FIXED (data): the row is three + one petal under the first ledge; one petal at 5760 between the wind lane and the first guard's gust. pickupCheck [] both settings; longest bare stretch 1650 px |
+| stageStart (both shapes): a heart lost at x 1077, 3.4 s | FIXED (ruling B, every x kept): rock A phased (ROCK_A.fall 2.16 s). First fall 2.17-2.91 s on both settings, next 6.17 s N / 7.17 s E. Real engine at top run (285 px/s): never nearer than 149 px during that fall; first in its hit at 3.33 s, after the shatter (logs/rockA-proof.txt). stageStart green both shapes, rocks line at 2.5 s (logs/stageStart-rockA.txt) |
+| w4Puzzles 4-8 capuchin; w4Stage48 LV-12 | RETIRED (the old 4-8's live pins), each with what checks its idea now or why it is gone, in the commit and in the file |
+| stageQuality typical 122 < 125; rollGuard quick 118 < 120 | ENGINE: the route model, ENG-48D (bots min 145.9 s; no length added). 4-8 does not merge to a release until green |
+| w4RealReach 4-8: shrine never reached | ENGINE: the RealReach bot lacks the fruit/hide skills; the lead queues it as its own engine job. 4-8 does not merge to a release until green |
 
 ## Rough spots, plainly
 - HELD (engine; the lead's ruling 5:39 PM, queued after ENG-QUEUE3): on kid Easy with a fresh save the collar teach is held to x3832, past the first lookout (3260), behind the fern clue's second showing (x2627-2941) and the kit's keeper must-tip (x3217-3593). Its red: trace/logs-fcffab75c/trace-4-8-kid-easy-sideways-fresh.txt and trace/logs-fcffab75c/4-8-kid-easy-sideways-fresh/log.json. The line and the lookout are not moved.
@@ -85,6 +85,11 @@ viewRow tests pass, tsc 0.
 - About 40% of an upright screen under Pokey is plain cliff rock on every floor (the camera's framing).
 
 ## Learned
+- Run the WHOLE suite as soon as a stage's row changes kind: 4-8 as 'ascent' was skipped by the flag, petal, start and quality gates; as
+  'sprint' they all judged it, and nine reds came only at the end.
+- A first hazard can meet "nothing hurts in the first 5 s" by its phase, not only its place: fall once in view before the fastest Pokey can
+  be there, then again after a plain walk has passed (prove it with his top run against the fall's window, both settings).
+- Every time stamp comes from `date`, never from a guess (the lead caught a guessed "7:26 PM" at 7:19).
 - Measure what a quick player CAN skip before counting seconds: a hazard a player can walk through (rocks, wind, the horn today) buys no
   time; only waits nobody skips (a lookout's meal, a guard's gust, a gate's clock, a bud) do. A skill-off plant on the level itself shows it in
   one run (tools/inspect/skills48.ts).
