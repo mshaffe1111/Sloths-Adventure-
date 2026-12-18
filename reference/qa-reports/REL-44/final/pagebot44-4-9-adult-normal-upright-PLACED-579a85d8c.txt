@@ -1,23 +1,41 @@
 # pagebot44-4-9-adult-normal-upright-PLACED on 579a85d8cee90d9444b5e79784d6762b6e532139 (the freeze; vite dev in wt43; REL-44/tools/pagebot44.mjs = REL-42's pagebot42.mjs: every card tapped after its read time, the page's own matchMedia; a fresh save)
-Thu Dec 17 20:29:46 EST 2026
-{"stage":"4-9","bot":"adult","setting":"normal","orient":"upright","wall":53,"end":"placed look over","g":45,"x":25967,"exitX":50683,"lost":[{"t":6.8,"x":25032,"y":4796,"reason":"pit"}],"hits":0,"rescues":1,"rescueWhy":[{"t":35.3,"x":385,"y":4458,"stuck":"{\"x\":393,\"y\":4462,\"t\":17.9,\"dur\":17.4,\"what\":\"the way on is 262 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":1}],"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[197,197],"endText":"×2"}
+Thu Dec 17 20:32:08 EST 2026
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"upright","wall":47,"end":"stranded","g":40.1,"x":43158,"exitX":50683,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":17,"x":32034,"y":1791,"stuck":"{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":40,"x":43161,"y":970,"stuck":"{\"x\":43167,\"y\":970,\"t\":20,\"dur\":20,\"what\":\"a thing to push\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0}],"taps":3,"cardTaps":3,"pageErrors":0,"consoleErrors":0,"err":"","plats":[197,197],"endText":"×3"}
   SAID 4.6s x140: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
-  SAID CARD SHOWN 1 x25032: {"op":1,"vis":"visible","x":16,"y":229,"w":303,"h":76,"vw":390,"vh":844} Run through petals to pick them up.
-  SAID 18.3s x504: DotFlick up to hop up or over.Skip tips
-  SAID CARD SHOWN 2 x516: {"op":1,"vis":"visible","x":105,"y":152,"w":229,"h":90,"vw":390,"vh":844} Flick up to hop up or over.
-  SAID 36.7s x25962: DotThe water pushes you back.
-  SAID CARD SHOWN 3 x25977: {"op":1,"vis":"visible","x":16,"y":136,"w":240,"h":52,"vw":390,"vh":844} The water pushes you back.
+  SAID 5.4s x31833: Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 1 x31861: {"op":1,"vis":"visible","x":49,"y":266,"w":303,"h":76,"vw":390,"vh":844} Run through petals to pick them up.
+  SAID 10s x31939: Dot+2Run through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 11.1s x32034: DotChimes! Wind's coming.Skip tips
+  SAID 11.7s x32034: Dot+1Chimes! Wind's coming.Skip tips
+  SAID CARD SHOWN 2 x32034: {"op":1,"vis":"visible","x":88,"y":500,"w":211,"h":90,"vw":390,"vh":844} Chimes! Wind's coming.
+  SAID 14.1s x32034: DotChimes! Wind's coming.Skip tips
+  SAID 20s x43161: DotFlick up into the trunk to grab it.
+  SAID 20.6s x43158: Dot+1Flick up into the trunk to grab it.
+  SAID CARD SHOWN 3 x43167: {"op":1,"vis":"visible","x":16,"y":520,"w":277,"h":52,"vw":390,"vh":844} Flick up into the trunk to grab it.
+  SAID 25.7s x43158: DotFlick up to hop up or over.
+  SAID 26.3s x43158: Dot+1Flick up to hop up or over.
+  SAID CARD SHOWN 4 x43158: {"op":1,"vis":"visible","x":16,"y":150,"w":229,"h":52,"vw":390,"vh":844} Flick up to hop up or over.
+  SAID 29.4s x43158: DotFlick up to hop up or over.
 EXIT 0
-Thu Dec 17 20:30:49 EST 2026
+Thu Dec 17 20:32:59 EST 2026
 # said (the lines on the card, as read off the page):
    4.6s x140: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
-   CARD SHOWN 1 x25032: {"op":1,"vis":"visible","x":16,"y":229,"w":303,"h":76,"vw":390,"vh":844} Run through petals to pick them up.
-   18.3s x504: DotFlick up to hop up or over.Skip tips
-   CARD SHOWN 2 x516: {"op":1,"vis":"visible","x":105,"y":152,"w":229,"h":90,"vw":390,"vh":844} Flick up to hop up or over.
-   36.7s x25962: DotThe water pushes you back.
-   CARD SHOWN 3 x25977: {"op":1,"vis":"visible","x":16,"y":136,"w":240,"h":52,"vw":390,"vh":844} The water pushes you back.
+   5.4s x31833: Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!
+   CARD SHOWN 1 x31861: {"op":1,"vis":"visible","x":49,"y":266,"w":303,"h":76,"vw":390,"vh":844} Run through petals to pick them up.
+   10s x31939: Dot+2Run through petals to pick them up.Tap here when you've read it. I'll wait!
+   11.1s x32034: DotChimes! Wind's coming.Skip tips
+   11.7s x32034: Dot+1Chimes! Wind's coming.Skip tips
+   CARD SHOWN 2 x32034: {"op":1,"vis":"visible","x":88,"y":500,"w":211,"h":90,"vw":390,"vh":844} Chimes! Wind's coming.
+   14.1s x32034: DotChimes! Wind's coming.Skip tips
+   20s x43161: DotFlick up into the trunk to grab it.
+   20.6s x43158: Dot+1Flick up into the trunk to grab it.
+   CARD SHOWN 3 x43167: {"op":1,"vis":"visible","x":16,"y":520,"w":277,"h":52,"vw":390,"vh":844} Flick up into the trunk to grab it.
+   25.7s x43158: DotFlick up to hop up or over.
+   26.3s x43158: Dot+1Flick up to hop up or over.
+   CARD SHOWN 4 x43158: {"op":1,"vis":"visible","x":16,"y":150,"w":229,"h":52,"vw":390,"vh":844} Flick up to hop up or over.
+   29.4s x43158: DotFlick up to hop up or over.
 # page errors 0 []
 # console errors 0 []
-# lives [{'t': 6.8, 'x': 25032, 'y': 4796, 'reason': 'pit'}] hits 0 respawns 1 rescueWhy [{'t': 35.3, 'x': 385, 'y': 4458, 'stuck': '{"x":393,"y":4462,"t":17.9,"dur":17.4,"what":"the way on is 262 px up","step":null,"dip":null,"puzzle":false,"rescued":false}', 'lives': 1}]
-# chime rings recorded: 0 hook error: None
-# other chime lines on the card (the kit / zone): 0 []
+# lives [] hits 0 respawns 0 rescueWhy [{'t': 17, 'x': 32034, 'y': 1791, 'stuck': '{"x":32034,"y":1791,"t":4.7,"dur":12.3,"what":"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down","step":432,"dip":null,"puzzle":true,"rescued":false}', 'lives': 0}, {'t': 40, 'x': 43161, 'y': 970, 'stuck': '{"x":43167,"y":970,"t":20,"dur":20,"what":"a thing to push","step":null,"dip":null,"puzzle":true,"rescued":false}', 'lives': 0}]
+# chime rings recorded: 9 hook error: None
+# other chime lines on the card (the kit / zone): 4 ["11.1s x32034: DotChimes! Wind's coming.Skip tips", "11.7s x32034: Dot+1Chimes! Wind's coming.Skip tips", 'CARD SHOWN 2 x32034: {"op":1,"vis":"visible","x":88,"y":500,"w":211,"h":90,"vw":390,"vh":8']
