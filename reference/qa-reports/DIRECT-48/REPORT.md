@@ -63,6 +63,23 @@ viewRow tests pass, tsc 0.
 | LINES TRACE (trace.py: each line on Dot's card within 600 px of its spot) | BAR PASS in 3 of 4; kid E sideways FRESH: the collar line LATE (laid 2850, shown x3832): the fern clue (wayside fernLine) shown at x482 and again x2627-2941, then the kit's keeper must-tip x3217-3593. Engine queue, held with the trace (the brief); in lessons-off it showed at x3051 | trace/logs-fcffab75c/trace-*.txt |
 | (the first page play, before taps) | 12 rescues at the lookouts' trees: the page bot dropped every punch; lines BAR PASS | trace/logs-fcffab75c-notaps/ |
 
+## On the merged engine (ENG-48H 3ee31a583, ENG-48D 61ac4e3a6, ENG-48G c29299910; t-direct-48 76da216d5; the lead's GO 9:18 PM)
+- castBots 4-8 seeds 1-40 both settings (logs/cast-76da216d5-s1-40.txt): 360/360 shrine, 358 PASS, 0 under 2:00 (min 145.9), 0 strands,
+  1 life lost (child N). Rescues: kid E seed 20 (the named one) and child N seed 26, NEW, NAMED (CARRIED, the hide-dash family; the
+  lead's ruling 9:32 PM; tierBots.ts:8, a child-tier rescue is not a calibration miss).
+- Hide-OFF plant, kid N seeds 1-3 (logs/skills48-hide-76da216d5.txt): FAILS on all three, 8-9 rescues, 291-309 s (vs 166.9 s with
+  hide). ENG-48F's send-back makes the horn a wall.
+- **The child N seed 26 reading (bot fault or real-player fault?).** Where: stuck at x 15548-15582, in the open 68-102 px short of veil 2
+  (15650), on the FIRST taught walk (veil 1 ends 15320: 330 px) (logs/cast-76da216d5-child-n-s26.json, 321 s). The window: the horn
+  turns away for HORN.away = 4 s (both settings: cliffKeep.ts "the turn-away as laid"); when it turns back with him in the open it
+  stares CAP.stare 0.9 s and ENG-48F's bristleGrace adds time for the slowest player (HORN.slow 50 px/s) to reach the NEAREST cover,
+  at most 4 s more: from d px short of cover he has max(0.9, d/50) s. A child's walk: ENG-48F measured the child tier's stop-start
+  thumb at 70 px/s (capuchin.ts HORN.slow note); a thumb held down walks at 285 px/s (physics.ts maxRun).
+  At 70 px/s from the moment it turns: 4 s covers 280 px, 50 px short; bristle from 50 px is 1.0 s and he needs 50/70 = 0.71 s, so
+  in with **0.29 s (about 20 px) to spare**. Held down: 330 px in about 1.3 s, 2.7 s to spare. **A real child walking from the turn
+  makes it; the bot was 68-102 px short, i.e. about 1-1.5 s of its walk missing: the bot set off late (or stood mid-walk).** A bot
+  fault. Honest note: at the slowest measured child pace the spare is thin (0.29 s).
+
 ## New reds from the whole suite (7:15 PM) and what was done (the lead's rulings 7:16 and 7:19 PM; commit 4ed65170a)
 | Red | Done |
 |---|---|
