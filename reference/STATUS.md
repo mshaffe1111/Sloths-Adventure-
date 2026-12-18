@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:50 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -720,3 +720,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 10:26 PM Lane look (closing up): freeze 4 CI 28/31 green, 3 test shards running (CHECKED); REL-44 finishing its list; DIRECT-48's suite lands ~11:40; test page pre-built from e6d5e1dad, not published.
 - 10:49 PM FREEZE 4 GREEN: CI 50212390097 success 31/31 (CHECKED); REL-44's list green (REPORT/PR-BODY final 5ffe8e2b0). Matt's link EnK5 UPDATED to freeze 4 (version 1797565676-e41a; smoke OK, CHECKED). REL-44 idle.
 - 10:50 PM REL-44 DONE and STOPPED (docs 5573297cc). Only DIRECT-48's suite still runs (~11:40).
+- 10:56 PM Close-up look: all lanes stopped but DIRECT-48 (suite ~11:40, firm stop 11:50); the check re-armed for 11:53 as the last.
