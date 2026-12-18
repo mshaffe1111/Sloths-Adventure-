@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:38 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -99,6 +99,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   REPORTED 7:24 'DONE' (e209d58f3): touched 918/914/3 (keepBots 1 = its own; w4Runtime guard + flags inherited from 48E's retirement,
   green on the scratch merge; 1 unaccounted = a todo). Crossed the lead's 6:48 and 7:07 (unread). 7:25 PM: re-sent: NOT DONE, fix keepBots
   test 1 in the piece; keep the shipped Easy hold. Stop 8:10.
+  REPORTED 7:39: (1) FIXED IN THE PIECE 8ac91bc22 (tip 4c421bec8): capuchin.ts bristleGrace (HORN.slow 50 px/s, grace <= 4 s: a
+  bristle at him in the open lasts what a 50 px/s player needs to reach the nearest water or the stretch's end; ends once he is in the
+  water). keepBots 3/3, hornLookRow 9/9 (test 3's number changed with the rule), plants red, kid hide OFF N 0/12 vs ON 12/12, castBots
+  4-8 s1-12 every row 12/12 incl. child N, 0 under 2:00; widest cover gap is 480 px. 7:43 PM: design accepted; it pushes lock on the code
+  head by 8:10 and stops; the lead runs touched on 8ac91bc22 (own worktree) before the accept.
 - ENG-48G session_01FhBbYN3KwVpKU5DEwQXGXj (engine, high): CREATED 6:09 PM. Brief eng-48g.txt (a0c373347). Base 5da01ddcd (t-eng-48c),
   branch t-eng-48g. 4-8's end, LOOKED at by the lead 6:07 (DIRECT-48's dx550 stills): (1) upright the spire's nest is cut at the right
   edge, the spire off screen (one x cannot serve both shapes at parallax 0.3); (2) the gorge mist band's straight end in open air (4-1's
@@ -137,6 +142,11 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   243/242/1, touched 552/551/1 (inherited); lock 102/102; 1-1 RealPlay goal line 8/8 (4 short runs = shrine on screen 1.04-1.34 s before:
   by rule, accepted); 4-2 untapped: the laid row ON THE CARD x5554, the waiting kit chime dropped. REGRESSION named: the wind's first line
   NOT shown on 4-2 tapped head (shown on base). 7:27 PM: told to trace/fix it by 7:48; accept held until then.
+  FINAL 7:38 (ddb31ea70; code fa3eec972): the 4-2 tapped wind-line drop is the SAME ON BASE (spy bot tapping every card, base vs head:
+  'I've got you.' holds 12.2-18.1 s, the wind line leaves the queue unshown on both; dropper not pinned) -> CARRIED queue item. 4-4
+  untapped head: 4 laid lines shown, goal line 665 px before (base 240). 7:43 PM: accept.ts FAIL: touched 552/551/1 (mistLook #7, inherited)
+  and logs/lock-head-fa3eec972.txt's first line names 217e7ea6a (the base checked against its own record): head lock UNPROVEN. The lead
+  runs lock on fa3eec972 in its own worktree (scratchpad/wt-q4), then accepts by ruling. Lane IDLE.
 - ENG-CHIME2 session_01FhBbYP7w3sedRAfipSmfzT (engine, high): CREATED 5:43 PM. Brief eng-chime2.txt (9bc72b45d). A chime rings for its LANE
   (near its lane's box as well as its pole, same 700 px), wherever the pole hangs; no level data moves. Base 6ce526f55, branch
   t-eng-chime2; lands in REL-45. Bar: a new test over every built stage's chimes (rings in warn before the lane's near edge), red on base,
