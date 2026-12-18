@@ -26,6 +26,15 @@ const b = await chromium.launch();
 // (REL-44, recording only, freeze 4: PB_DPR sets the page's device pixel ratio, for the fern deck's edge at a phone's density; the lead 9:47 PM. Unset: 1, as before)
 const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: Number(process.env.PB_DPR || 1), isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
+// (REL-44, recording only, freeze 4: PB_COUNT=1 counts drawImage calls on the game's canvas per animation frame, with his x then: the
+//  fern bridge is drawn in 3 px strips now (drawW4Bent), and drawcheck's fixed spots never stand on a bridge; PERFORMANCE-RULES limit 400)
+if (process.env.PB_COUNT) await ctx.addInitScript(() => {
+  const D = CanvasRenderingContext2D.prototype.drawImage; let n = 0;
+  CanvasRenderingContext2D.prototype.drawImage = function (...a) { try { if (window.__E && this.canvas === window.__E.canvas) n++; } catch {} return D.apply(this, a); };
+  const C = (window.__DC = { frames: 0, max: 0, maxX: null, top: [], hist: {} });
+  const tick = () => { if (n) { C.frames++; const x = Math.round(window.__E?.player?.x ?? -1); if (n > C.max) { C.max = n; C.maxX = x; } const b = Math.floor(n / 50) * 50; C.hist[b] = (C.hist[b] ?? 0) + 1; if (n >= 250) { C.top.push({ n, x }); if (C.top.length > 400) C.top.shift(); } } n = 0; requestAnimationFrame(tick); };
+  requestAnimationFrame(tick);
+});
 await ctx.addInitScript((pl) => { window.__PLACE = pl; }, process.env.PB_PLACE ? (([x, y, hold, look]) => ({ x, y, hold, look }))(process.env.PB_PLACE.split(',').map(Number)) : null);
 await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
   try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); } catch {}
@@ -197,7 +206,7 @@ while (Date.now() - t0 < 600 * 1000) {
   if (st.done) { await sleep(4000); break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
-const det = await page.evaluate(() => ({ guides: window.__PB.guides ?? [], placed: window.__PB.placed ?? null, chimes: window.__PB.chimes, chimeHookErr: window.__PB.chimeHookErr, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
+const det = await page.evaluate(() => ({ drawCount: window.__DC ?? null, guides: window.__PB.guides ?? [], placed: window.__PB.placed ?? null, chimes: window.__PB.chimes, chimeHookErr: window.__PB.chimeHookErr, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
 const lastSt = log[log.length - 1];
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));
 console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, taps, cardTaps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160) }));
