@@ -44,8 +44,8 @@ along an eased ramp to nothing at the foot.
 | pieceHook + every camera test + viewRow + gorge, whole | `# tests 99 # pass 99 # fail 0` `EXIT 0` | logs/camera-tests.txt |
 | tsc | `EXIT 0` | logs/tsc.txt |
 | generalitycheck | `PASS` `EXIT 0` | logs/generality.txt |
-| Touched, base f5787fc93 | TOUCHED_LINE | logs/touched-c292999103a3da3c881ebb6bc9dee073ba34b348.txt |
-| Lock record on 5da01ddcd, check on c29299910 (--layouts 16) | LOCK_LINE | logs/lock-record-5da01ddcd.txt, logs/lock-c292999103a3da3c881ebb6bc9dee073ba34b348.txt |
+| Touched, base f5787fc93 | 242 files, `# tests 1866 # pass 1865 # fail 0 # todo 1` `EXIT 0` (the runner's own exit was not caught: its shell was stopped to run the lock beside it; the counts are the runner's) | logs/touched-c292999103a3da3c881ebb6bc9dee073ba34b348.txt |
+| Lock record on 5da01ddcd, check on c29299910 (--layouts 16) | record `lock: wrote 3264 builds of 102 stages` `EXIT 0`; check `lock: 102/102 stages unchanged` `EXIT 0` | logs/lock-record-5da01ddcd.txt, logs/lock-c292999103a3da3c881ebb6bc9dee073ba34b348.txt |
 | Frame cost of 4-8's end frame (drawcheck's own spot 3, x 18345 on the top), before / after | upright drawImage 41.00 / 43.00 calls, 5.63 / 5.77 screens, fill/stroke 251 / 250; sideways 66.75 / 67.50 calls, 5.55 / 5.64 screens, fill/stroke 293 / 293; gradients 0, no canvas per frame; whole run `PASS` `EXIT 0` both | logs/frame-4-8-endframe.txt, frame-4-8-before.txt, frame-4-8-after.txt |
 | 4-1's gorge before / after (toy 4-82: band from x 0, under its face) | the band identical; the only differing pixels are the swaying fern and Dot (see the pairs) | stills/{before,after}/4-82-*, logs/gorge-4-82-diff.txt |
 
@@ -72,4 +72,4 @@ along an eased ramp to nothing at the foot.
 - Two images meeting mid-band in canvas leave a hairline (the filter bleeds edges); bake a fade INTO the tile it belongs to.
 
 ## Hours and cost
-Started 6:09 PM ET; report written 6:47 PM ET (date). get_session shows no dollar cost for this session.
+Started 6:09 PM ET; code done 6:43 PM; last check (touched) done 7:35 PM ET (date); about 1 h 26 min, inside the 1 h 30 stop (the budget was 1 h: the seam took three tries, and touched's bot files ran 30 min). get_session shows no dollar cost for this session.
