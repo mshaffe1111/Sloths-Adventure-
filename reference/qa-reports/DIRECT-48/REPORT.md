@@ -45,6 +45,7 @@ viewRow tests pass, tsc 0.
 ## The bar (on the final layout fcffab75c; report-only commits since)
 | Item | Counts line | Log |
 |---|---|---|
+| castBots 4-8 seeds 1-40 both settings, AGAIN on 4ed65170a (rock A phased, petals, the last flag) | 360/360 shrine, 359 PASS, 0 under 2:00 (min 145.9), the same 1 rescue (kid E seed 20), 0 strands, 1 life lost (child N); kid N rock hits 47 -> 7 (rock A no longer meets a quick walk); medians kid 166.9/160.1, adult 188/181, expert 202.6, middle 223.4/204.2, child 312.7/234.5 | logs/cast-4ed65170a-s1-40.txt |
 | castBots 4-8 seeds 1-40 both settings | 360/360 shrine, 359 PASS, 0 under 2:00 (min 145.9), 1 rescue, 0 strands, 1 life lost (child N); kid median 166.9 N / 160.1 E, adult 188.0/181.0, expert 195.8, middle 223.8/204.2, child 323.1/237.4 | logs/cast-fcffab75c-s1-40.txt |
 | the rescue, named | kid Easy seed 20, once, x 17153: at veil 5's near edge before the turned 480 walk; the bots' hide dash (170 px/s + 0.4 s) needs 3.98 s of the 4 s turn-away from there. A BOT rescue under the carried hide-dash mismatch (the lead, 5:12 PM: keep the 480 walks) | same |
 | KEEP skills on 4-8 (fake) | fruit OFF: middle N fails at both floor-I lookouts (rescued x4); hide OFF: passes (kid N 135.8 s vs 166.9 with it; the horn's penalty is ENG-48F's) | logs/skills48-plants*.txt, skills48-r7.txt |
