@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:22 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:23 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -281,6 +281,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   LEAD'S SLIP 7:38 PM: a container restart killed the re-run (13 files done); resumed; then the lead switched wt-tl (the run's worktree)
   to c29299910 for ~1 min mid-run. 4 files in flight then: run STOPPED, wt-tl back on 8fa56b976, those 4 re-run; the 13 earlier ones
   ran before. Countermeasure: a check never borrows a worktree that a run is using (own worktree per run).
+  8:23 PM: the lead's re-run 52/223 files: one red, groundwork.test.ts:96 goals '2 stages checked' = the old hand-built 4-8 retired (as
+  2-9/3-3/3-9 before): goes to DIRECT-48's merge (floor 3 -> 2 + the new 4-8's goal judged in directLevel48), not a 48E fault.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level, high; started 3:57 PM): 4-8 "Her Cliff, Floor by Floor" from 24cd71195, brief
   direct48.txt (7f98a9b71; the lead's words: panel 'cliff.rest' P "Five floors of his lookouts. And we're only on three." D "Then
   we're over halfway. I'm counting that as winning."; first collar "That collar. That's his."; the horn line only if the kit has
@@ -331,7 +333,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   2.91 s, closest 149 px at top run 285 px/s, no heart in 6 s; stageStart green both shapes), old pins retired with what checks each.
   castBots 4-8 s1-40 both: 360/360 shrine, 359 PASS (kid E s20 rescue, named), min 145.9 s. Idle until ENG-48E/F/G.
   ITS MERGE ORDER (when 48E/48F/48G/48H/48D are accepted): merge each by hash; add the TOP beat's views line (x 19070, y 1140, scale
-  0.62); put '4-8' back in w4RealReach.test.ts's STAGES; then the whole suite, castBots 4-8 s1-40, page plays, lock.
+  0.62); put '4-8' back in w4RealReach.test.ts's STAGES; groundwork.test.ts:96 'goals' (red on 48E: '2 stages checked', the old
+  hand-built 4-8 retired): floor 3 -> 2 with its comment naming where the new 4-8's Normal goal is judged, and that judgement added to
+  directLevel48.test.ts (Matt's band, plants), as 3-9's was; then the whole suite, castBots 4-8 s1-40, page plays, lock.
 - ENG-46A session_01FhBbYMFD3hygbArDJdeJxy (engine, high): IDLE. 4-6's pieces ACCEPTED 4609d2d7a. The fault job ACCEPTED BY
   RULING (a) 879bc6b6f (ruled ~2:55, recorded 3:53 PM): A1 taughtBefore (bots know what earlier stages of the world taught; 5-9's recorded
   Easy runs re-recorded with a dated reason), A2 wakeSteer, the journal eaglet -> 4-8, diveTime.ts, F/F2 (realReach and playedRoute ride
