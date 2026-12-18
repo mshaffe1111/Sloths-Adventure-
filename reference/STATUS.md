@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:23 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:28 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -431,7 +431,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   8:15: FREEZE 4 list written (FREEZE.md on 9e55f96ad): squash M-43FIX, freeze, CI whole, the 4-3 grep set, lock, castBots 4-3 s1-40,
   page plays both shapes with stills every 0.3 s across all 5 fronds and 2 mist runs, each frame judged, test page. OWNED: its freeze-2
   stills showed Pokey under haze on the mist ledges and it wrote 'the mist settles'; no still ever crossed a fern. 8:16 PM: told the fix
-  also changes words (hint.4-6.mist/mist2, hint.4-9.mist; w4.mist retired) and the live old 4-6/4-9's mist; CI takes ~71 min.
+  also changes words (hint.4-6.mist/mist2, hint.4-9.mist; w4.mist retired) and the live old 4-6/4-9's mist; CI takes ~71 min. 8:28 PM: BEFORE for 4-6/4-9 on freeze 3 DONE (final/BEFORE-4-6-4-9.md, 48a09d525; REPORTED). castBots s1-12: 4-6 15/108 pass, 4-9 0/108 (all stuck at Dot's knot x7400, pre-existing, CARRIED); read the after at the mist spots only (tools/mistrescues.py): 4-6 71/108 runs at a mist spot, 4-9 32/108. Page: 4-6 upright SHRINE, mist reachable, no mist hint showed on the card. LEAD RULED: 4-9 page look PLACED at the stand (labelled 'PLACED, not played'), before on freeze 3 and after on freeze 4; report what makes a hint row show.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -687,3 +687,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 8:12 PM: MATT HELD 0.10.14: 4-3's fern bridge vanishes halfway; the mist never clears on the ledges. ENG-43FIX on it; freeze 4 after.
 - 8:13 PM: LANE LOOK. ENG-48H/ENG-48D/ENG-43FIX nothing pushed yet (48H's scratch-merge checkpoint in). REL-44 idle, stop moved to midnight
   for freeze 4. The lead's runs: ENG-48E 18/223 files, 0 fail (heavy w3 files); ENG-48F 56/84, only w4Runtime's 2 inherited. Re-armed 8:43.
+- 8:28 PM REL-44 BEFORE 4-6/4-9 done (48a09d525); lead ruled 4-9's page look PLACED at the mist stand, labelled, both freezes.
