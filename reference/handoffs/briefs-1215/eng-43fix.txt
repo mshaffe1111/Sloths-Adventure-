@@ -1,0 +1,26 @@
+ENG-43FIX (engine, Opus 5.5 high, tag engine). Owner: ENG-MIST's session (it built 4-3's mist bank), woken. Brief by the lead, 12-17
+evening (times from date). Read reference/RULES.md, reference/cards/engine.md, this page. Nothing else unless named here.
+
+WHY: Matt played the 0.10.14 candidate on his phone (test link = freeze 3 579a85d8c), 8:05 PM, and held the release. Two things in 4-3:
+1. THE FERN BRIDGE VANISHES HALFWAY. Walking across an unrolled frond, its painting disappears partway over and he walks on air (the
+   floor is still there: "You can get across, but it just cosmetically is broken"). His two phone shots, upright, early in the stage
+   (the first frond): reference/qa-reports/LEAD/matt-1217/fern-before.png (fern drawn, he is under its arch) and fern-after.png (fern
+   gone, he stands over the gap). Find why (file:line): a draw or cull box that does not cover the frond's whole drawn span, the
+   frond's sprite chosen by an anchor that leaves the view, or another cause. Fix it in the engine so a frond is drawn whole wherever
+   any of it is on screen.
+2. THE MIST NEVER CLEARS ON THE LEDGES. "Once you're on the ledge, the clouds never clear up. So at this point, you're just guessing
+   where you're stepping." By design today (patience.ts:8): the mist settles while he stands on its spot and rises again when he moves,
+   "so the way must be remembered". Matt rules that out. THE LEAD'S RULING (design), by piece, never by stage id: a mist works like
+   the frond, "what it has done stays": once it has fully settled, it stays settled and the hidden ledges stay shown for the rest of
+   the visit (a lost life or a respawn puts the stage back as the engine does for the other patience pieces; say which). A partly
+   settled mist stops where it is when he moves (the patience rule), it does not rise. Its spot's teach line may need new words: if
+   so, name the line and stop; the words are the lead's. 4-6 uses the mist too: say what changes there.
+BASE: origin/release-0.10.14 FREEZE 3 579a85d8c (the release candidate; report-only commits after it). Branch t-eng-43fix. Push there only.
+BAR: per item a test red on 579a85d8c and green on your head, and a plant (each fix taken out) red. Stills of the first frond crossed at
+four points (start, a quarter, half, three quarters) in BOTH shapes, base vs head, and of the mist room after he has stood and walked
+on to the second hidden ledge, both shapes, base vs head. castBots 4-3 seeds 1-40 both settings: 0 strands, none under 2:00, rescues
+named (the mist stands had 16 on freeze 3: say the new count). rollGuard and stageQuality 4-3 still green (4-3 >= 120 s quick);
+4-6's readings named. Every patience/mist test file whole; tsc; generality; touched.ts <base> log (WHOLE output, FIRST LINE
+'# touched <head> base <base>'); lockall --layouts 16 record on the base and check on the head (102/102: no layout moves). Logs and
+stills under reference/qa-reports/ENG-43FIX/, REPORT.md last.
+CLOCK: budget 1 h 15, hard stop 1 h 45 from your start; times from date. Checkpoint to the lead with each cause (file:line) as found.

@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:59 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -75,7 +75,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-QUEUE3 ACCEPTED BY RULING 6:03 PM at 217e7ea6a (logs 70efb567e): the wind line only; (2) held as notes. accept.ts FAIL only on
   '# fail 1' = mistLook test 2 upright, red on c609c46d2 too (fixed by ENG-MISTREST on the release line); my touched list = its 69 files;
   lock 102/102; queueThree test 1 red on base, green; plants red. Lands in REL-45. Lane idle.
-- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): 4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
+- ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): WOKEN 8:12 PM for ENG-43FIX (brief eng-43fix.txt; base release-0.10.14 579a85d8c;
+  branch t-eng-43fix): 4-3's frond vanishes halfway across (Matt's phone shots reference/qa-reports/LEAD/matt-1217/); the mist stays settled.
+  4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
   64 -> 7.6 ms upright ledge; render within 1.25x of 4-2 everywhere; render+flush stand upright 1.47x (CARRIED: wider 1.65 view; checked on the
@@ -405,6 +407,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   shards 5,904 '# fail 0' each, 1 todo (R-165.312); gates 16.7 min. REPORT.md + PR-BODY.md FINAL on 3ea9b4eef (report-only after the
   freeze, CHECKED). 7:56 PM: Matt told with the test link; PR on his "push" (the lead opens it, release-0.10.14 -> main, not a draft).
   REL-44 idle.
+  MATT 8:12 PM (on the test link): "So 4.3 is good to go. 4.4 needs some work. Once you're on the ledge, the clouds never clear up... you're
+  just guessing where you're stepping. Also... the curling out leaf. It disappears halfway through, and then you just float." Both are
+  4-3's pieces (the frond, the mist; CHECKED in level43.ts/patience.ts; 4-4 lays neither): RELEASE HELD. ENG-43FIX (brief eng-43fix.txt):
+  the frond drawn whole; the mist STAYS settled once full (the lead's ruling). Then FREEZE 4 + the full set again.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -657,3 +663,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   running (18a4521d9). ENG-QUEUE4 (1f3dd0c70) and ENG-48F (eee588fab) sent back (item 3 + goal line; keepBots test 1). DIRECT-43 idle (in
   freeze 3). DIRECT-48 idle. The lead's ENG-48E touched run: 1756 ok, the one 'not ok' = TODO R-165.312 (w1Arc19.test.ts:191). Re-armed 7:38.
 - 7:56 PM: 0.10.14 (4-3 + 4-4) FULL SET GREEN (CI 31/31 CHECKED). Matt sent the test link; waiting for "push".
+- 8:12 PM: MATT HELD 0.10.14: 4-3's fern bridge vanishes halfway; the mist never clears on the ledges. ENG-43FIX on it; freeze 4 after.
