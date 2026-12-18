@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:55 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -26,7 +26,7 @@ Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal"
   d91b46b99 "Publish 8939dee" (run 49702613585 success; CHECKED via the API; the live host is blocked from here).
 - World 3: 9 of 9 live. World 4: 2 of 9 live (4-1 in 0.10.12, 4-2 in 0.10.13).
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 3 579a85d8c (version 1797551176-ef44, 430 files,
-  smoke OK; CHECKED by the lead). Not yet sent to Matt: it goes to him once the full set on freeze 3 is green.
+  smoke OK; CHECKED by the lead). SENT TO MATT 7:56 PM with the full set green; waiting for his "push".
 - The next release merge adds `thing: 'chimes'` to 4-2's row (level42.ts:355).
 
 ## Today, Thu 12-17: what reaches Matt, and by when
@@ -393,6 +393,10 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   REPORTED 7:00: lock vs main 8939dee94 --intended 4-2,4-3,4-4: 99/102 unchanged (4-2 proto.hints only, 4-3, 4-4), EXIT 0; test page
   430 files, smoke OK. EVERY LOCAL CHECK ON FREEZE 3 GREEN (REPORTED). REPORT.md + PR-BODY.md on f2680f3a2 but for the CI rows. Left:
   CI 50185521514 (14 jobs started, the rest queued on GitHub's runners), read by name.
+  THE FULL SET GREEN 7:56: CI 50185521514 on 579a85d8c 'completed success', 31 of 31 jobs (CHECKED by the lead via the runs API);
+  shards 5,904 '# fail 0' each, 1 todo (R-165.312); gates 16.7 min. REPORT.md + PR-BODY.md FINAL on 3ea9b4eef (report-only after the
+  freeze, CHECKED). 7:56 PM: Matt told with the test link; PR on his "push" (the lead opens it, release-0.10.14 -> main, not a draft).
+  REL-44 idle.
 - DIRECT-43 session_01FhBbYLFtCBaAmkEnzyGw44 (level, high): 4-3 DONE AS A LEVEL 4:51 PM at code head 26e76a9aa (tip d9c6cb205, logs
   only after). Zones ruling (a) took TWO chimed wind lanes (World 4's recipe for 4-3, zones.ts windRecipes(3)): room 2 x 2500-3200 with
   him (chime 2440), last floor x 19500-20100 against him at 110 px/s (chime 20160; clear of the frond's water at 18800); data only. REPORTED:
@@ -644,3 +648,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 7:09 PM: LANE LOOK. REL-44: freeze 3 local set green; CI 50185521514 1 done, 7 running, 6 queued. ENG-48G: stills LOOKED good, touched+lock
   running (18a4521d9). ENG-QUEUE4 (1f3dd0c70) and ENG-48F (eee588fab) sent back (item 3 + goal line; keepBots test 1). DIRECT-43 idle (in
   freeze 3). DIRECT-48 idle. The lead's ENG-48E touched run: 1756 ok, the one 'not ok' = TODO R-165.312 (w1Arc19.test.ts:191). Re-armed 7:38.
+- 7:56 PM: 0.10.14 (4-3 + 4-4) FULL SET GREEN (CI 31/31 CHECKED). Matt sent the test link; waiting for "push".
