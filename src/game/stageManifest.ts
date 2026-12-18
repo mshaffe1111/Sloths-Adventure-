@@ -19,6 +19,7 @@
  *   crumble-tile  the painted crumbling tiles, when it has any
  *   crumble       World 7's set (stageSheets.ts), every World 7 stage but the lair
  *   w4-43         4-3's painted buds, the great bud and Meeca's leaf, when the stage holds a bud (budArt.ts)
+ *   w4-views      a laid far view's painting (pieces/viewPiece.ts: 4-8's spire), when the stage lays one
  *   w4-48         4-8's painted capuchin poses, collar, horn and winch-gate, when the stage holds a collared capuchin or a winch-gate (keepArt.ts)
  * plus what every stage shows (ALWAYS): the HUD sheet and Dot's perch, Pokey's moving clips and the keepsake pickups.
  *
@@ -47,6 +48,8 @@ export interface BuiltStage extends StageDraws {
   proto?: (NonNullable<StageDraws['proto']> & { reveal?: { strips: RevealStrips }; w4?: { patience?: ReadonlyArray<{ kind: string }>; monkeys?: ReadonlyArray<{ collar?: true }> } }) | null;
   /** 4-8's winch-gates (pieces/gatePiece.ts) */
   winchGates?: readonly unknown[];
+  /** laid far views (pieces/viewPiece.ts) */
+  views?: readonly unknown[];
   daisyX?: number;
   kit?: unknown;
   rivers?: readonly unknown[];
@@ -108,6 +111,8 @@ export function builtStageKeys(st: BuiltStage): string[] {
   if (st.proto?.w4?.patience?.some((q) => q.kind === 'bud')) out.add('w4-43');
   // (a collared capuchin or a winch-gate: 4-8's paintings, keepArt.ts; they stand on screen from the first frame)
   if (st.proto?.w4?.monkeys?.some((m) => m.collar) || st.winchGates?.length) out.add('w4-48');
+  // (a far view: its painting, pieces/viewPiece.ts; it stands on screen from the first frame at the top of 4-8)
+  if (st.views?.length) out.add('w4-views');
   // (a laid pacer or post draws World 2's next sheet: the mail boat, the open door, the letters: w2NextArt.ts)
   if (st.pacer || st.post) out.add('w2-next');
   // (a laid column dress draws its piece off its own sheet: 2-7's weir on World 2's next sheet)

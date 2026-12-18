@@ -1,0 +1,127 @@
+/**
+ * pieces/viewPiece — A FAR VIEW (ENG-48C; 4-8's end, World 4's mix: "Her spire. That's where we're going, isn't it?"): a painted piece of far
+ * scenery a direct level lays as data (direct/lay.ts Beat.views: `{ art, x, y, scale }`), drawn BEHIND the whole playfield, with the far
+ * backdrop: on its own layer ('far', engine.ts render: after the painted scenery strips, before the deep-fall mist and the world), so it
+ * is never solid and never in front of Pokey, Dot, a card or the HUD. It moves with its own parallax (VIEW.par: far, slower than the
+ * world) and is softened as World 4's far layers are: a copy hazed once, at load, with World 4's haze (one drawImage a frame after that,
+ * no canvas made per frame). Its foot may sit in a mist band: the band (the gorge's mist, in the world) is drawn over it.
+ *   art    a catalog id in VIEW_ART (w4-48#spire-far: the lead's painting of her spire, reference/art/hf48v/cut, 6c11032f5)
+ *   x, y   where its foot's middle is seen when the camera's middle is there (world px): it is in its place, at its size, when he looks
+ *          straight at it, and drifts less than the world as the camera moves
+ *   scale  its drawn size over its world size (default 1)
+ * viewFaults (direct/lay.ts): refuses a view whose art is not in the catalog, or that no camera on the stage can show.
+ */
+import type { PieceKind, PieceHost, PieceLayer, StagePiece } from '../stagePiece.types.ts';
+import type { GeneratedStage } from '../stageGenerator.ts';
+import { trackAtlas } from '../atlasLoader.ts';
+import { PORTRAIT_VIEW_W, WORLD_VIEW_H } from '../cameraFollow.ts';
+
+export interface View { art: string; x: number; y: number; scale?: number }
+
+/** the far views' parallax (x and y: how far a view moves on screen per px the camera moves), and the haze laid over each copy (World 4's
+ *  far haze, scenery.ts LOOKS 'cliffs' haze #dff0ee, at the strength its far cliffs carry) */
+export const VIEW = { par: 0.3, haze: 'rgba(223, 240, 238, 0.34)' } as const;
+
+/** each view's painting by catalog id: its file (src/assets/w4-48) and its world size (the file is 2x) */
+export const VIEW_ART: Readonly<Record<string, { file: string; w: number; h: number }>> = {
+  'w4-48#spire-far': { file: 'spire-far.webp', w: 250, h: 570 },
+};
+const url = (f: string) => new URL(`../../assets/w4-48/${f}`, import.meta.url).href;
+/** every file, for the preload (stagePreload.ts 'w4-views') */
+export const VIEW_URLS: readonly string[] = Object.values(VIEW_ART).map((a) => url(a.file));
+
+/** where a view is drawn on the screen (view px) for a camera whose view is at (cx, cy) and (vw x vh) big */
+export function viewRect(v: View, cam: { x: number; y: number; w: number; h: number }): { x: number; y: number; w: number; h: number } {
+  const a = VIEW_ART[v.art];
+  const s = v.scale ?? 1, w = (a?.w ?? 0) * s, h = (a?.h ?? 0) * s;
+  const sx = cam.w / 2 + (v.x - (cam.x + cam.w / 2)) * VIEW.par, foot = cam.h / 2 + (v.y - (cam.y + cam.h / 2)) * VIEW.par;
+  return { x: sx - w / 2, y: foot - h, w, h };
+}
+
+/** the two views the game is played in (view px): sideways (WORLD_VIEW_H tall, a 19.5:9 phone) and upright (PORTRAIT_VIEW_W wide) */
+const SHAPES = [{ w: Math.round((WORLD_VIEW_H * 844) / 390), h: WORLD_VIEW_H }, { w: PORTRAIT_VIEW_W, h: Math.round((PORTRAIT_VIEW_W * 844) / 390) }];
+
+/** can a camera on a stage `world` big show any of view v, in either shape? (its middle anywhere the stage holds it) */
+export function viewSeen(v: View, world: { width: number; height: number }): boolean {
+  return SHAPES.some(({ w, h }) => {
+    const span = (lo: number, hi: number) => (hi > lo ? [lo, hi] : [(lo + hi) / 2, (lo + hi) / 2]);
+    const [x0, x1] = span(0, world.width - w), [y0, y1] = span(0, world.height - h);
+    let sx = false, sy = false;
+    for (let k = 0; k <= 20; k++) {
+      const r = viewRect(v, { x: x0 + ((x1 - x0) * k) / 20, y: y0 + ((y1 - y0) * k) / 20, w, h });
+      if (r.x < w && r.x + r.w > 0) sx = true;
+      if (r.y < h && r.y + r.h > 0) sy = true;
+    }
+    return sx && sy;
+  });
+}
+
+/** a direct level's views refused (lay.ts throws on any): art not in the catalog, or where no camera can show it */
+export function viewFaults(views: readonly View[], world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  for (const v of views) {
+    const at = `view ${v.art} at x ${v.x}, y ${v.y}`;
+    if (!VIEW_ART[v.art]) { out.push(`${at}: its art is not in the catalog (pieces/viewPiece.ts VIEW_ART: ${Object.keys(VIEW_ART).join(', ')})`); continue; }
+    if (!(v.scale === undefined || (v.scale > 0 && v.scale <= 2))) out.push(`${at}: its scale ${v.scale} is not in (0, 2]`);
+    if (!viewSeen(v, world)) out.push(`${at}: no camera on this ${world.width} x ${world.height} stage can show it (its far parallax ${VIEW.par})`);
+  }
+  return out;
+}
+
+/** each painting hazed once at load (the far softening), by file; nothing until it has loaded */
+const hazed: Record<string, CanvasImageSource> = {};
+let started = false;
+export function viewArtLoad(): void {
+  if (started || typeof Image === 'undefined') return;
+  started = true;
+  for (const a of Object.values(VIEW_ART)) {
+    const im = new Image();
+    trackAtlas(im, url(a.file), () => { hazed[a.file] = haze(im); }, () => { started = false; }, () => { delete hazed[a.file]; started = false; });
+  }
+}
+/** the painting with the far haze laid over it, inside its own shape (made once: a canvas where there is one, else the painting itself) */
+function haze(im: HTMLImageElement): CanvasImageSource {
+  if (typeof document === 'undefined') return im;
+  const c = document.createElement('canvas');
+  c.width = im.naturalWidth || im.width;
+  c.height = im.naturalHeight || im.height;
+  const g = c.getContext('2d');
+  if (!g) return im;
+  g.drawImage(im, 0, 0);
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = VIEW.haze;
+  g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+/** the tests set a painting straight in (a stand-in), or clear them */
+export function setViewArtForTest(file: string | null, im: CanvasImageSource | null): void {
+  if (!file) { for (const k of Object.keys(hazed)) delete hazed[k]; return; }
+  if (im) hazed[file] = im;
+  else delete hazed[file];
+}
+
+class ViewPiece implements StagePiece {
+  readonly kind = 'view';
+  readonly layers: readonly PieceLayer[] = ['far'];
+  constructor(private readonly views: readonly View[]) {
+    viewArtLoad();
+  }
+  step(): void {}
+  draw(ctx: CanvasRenderingContext2D, _layer: PieceLayer, host: PieceHost): void {
+    const cam = host.view;
+    for (const v of this.views) {
+      const a = VIEW_ART[v.art], pic = a && hazed[a.file];
+      if (!pic) continue;
+      const r = viewRect(v, cam);
+      if (r.x > cam.w || r.x + r.w < 0 || r.y > cam.h || r.y + r.h < 0) continue;
+      ctx.drawImage(pic, r.x, r.y, r.w, r.h);
+    }
+  }
+}
+
+export const VIEW_PIECE: PieceKind = {
+  id: 'view',
+  start(stage: GeneratedStage): StagePiece | null {
+    return stage.views?.length ? new ViewPiece(stage.views) : null;
+  },
+};

@@ -47,7 +47,7 @@ export const PANEL_48 = 'cliff.rest' as const;
 
 /** the floors' tops, I to V and the top (y grows down): each stair rises RISE (the toys' 280), the world's height under them */
 export const RISE = 280;
-export const Y = { I: 2000, II: 1720, III: 1440, IV: 1160, V: 880, top: 600, mist: 1000, water: 2300, height: 2400 } as const;
+export const Y = { I: 2000, II: 1720, III: 1440, IV: 1160, V: 880, top: 600, mist: 680, water: 2300, height: 2400 } as const;
 
 /**
  * THE STAIRS: each stair's climb x (its floor's end is `in` past it, where the next floor starts; the toys' 30), and its notch carved
@@ -64,6 +64,10 @@ export const STAIR = {
 } as const;
 /** the top's lip (its far end over the gap, `lip` past stair V) and the world's width past it (the gap, her spire across it, the mist) */
 export const TOP = { lip: STAIR.V + 380, gap: 900 } as const;
+/** HER SPIRE across the gap (ENG-48C's far view, viewPiece.ts 'w4-48#spire-far'; the lead's ruling 5, 12-17): its foot's middle `dx` past
+ *  the lip and `dy` under the top, at `scale`, the foot inside the mist band (the painting ends in a straight cut). The view toy's
+ *  numbers from its ledge (viewHarness.ts 4-66: x lip + 250, y ledge + 610, scale 0.62, the mist 80 under the ledge) */
+export const SPIRE = { dx: 550, dy: 540, scale: 0.62 } as const;
 
 /**
  * EVERY FLOOR MEETS ITS GATEKEEPER TWICE (the lead's ruling, 12-17 4:55 PM: one KIND of gatekeeper a floor; first taught and safe, then
@@ -292,6 +296,7 @@ function layout(setting: Setting): DirectLayout {
       monkeys: [horn],
       says: [{ x: S.V + END.say, text: LINES_48.spire, story: 'Dot' }],
       mist: { x0: TOP.lip, x1: width, top: Y.mist },
+      views: [{ art: 'w4-48#spire-far', x: TOP.lip + SPIRE.dx, y: Y.top + SPIRE.dy, scale: SPIRE.scale }],
     },
   ];
   return {

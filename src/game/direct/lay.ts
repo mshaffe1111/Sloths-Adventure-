@@ -44,6 +44,7 @@ import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
 import { gateFaults, layGate, layMonkeys, layVeils, notchFaults, veilFaults, type FruitRow, type GateRow, type MonkeyRow, type VeilRow } from './cliffKeep.ts';
 import type { Gate } from '../pieces/gatePiece.ts';
 import type { Notch } from '../pieces/notchPiece.ts';
+import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
@@ -416,6 +417,10 @@ export interface Beat {
   /** THE FLOOR NOTCHES (pieces/notchPiece.ts; ENG-48A, 4-8): a numeral I..V (`n`) carved in the rock beside the stair whose foot is at
    *  `x` on `floor`. Checked (cliffKeep.ts notchFaults): 1..5, each beside a climb from its floor, each higher than the one before */
   notches?: Notch[];
+  /** FAR VIEWS (pieces/viewPiece.ts; ENG-48C, 4-8's end: her spire across the gap): a catalog painting (`art`) drawn behind the whole
+   *  playfield with its own far parallax, its foot's middle at (x, y) when the camera looks straight at it, `scale` its size. Checked
+   *  (viewPiece.ts viewFaults): its art in the catalog, and some camera on the stage can show it */
+  views?: View[];
   /** FALLING VEILS (World 4's curtain of water over the path with a hollow behind it: waterfalls.ts Waterfall.veil; ENG-48A, 4-8 floor V):
    *  standing in one he is hidden from a lookout. Checked (cliffKeep.ts veilFaults) */
   veils?: VeilRow[];
@@ -591,7 +596,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const lamp: Array<{ x0: number; x1: number }> = [];
   const panels: PanelSpot[] = [];
   const rocks: RockDrop[] = [];
-  const monkeyRows: Array<MonkeyRow & { beat: string }> = [], fruitRows: Array<FruitRow & { beat: string }> = [], notches: Notch[] = [], veilRows: VeilRow[] = [], gateRows: GateRow[] = [];
+  const monkeyRows: Array<MonkeyRow & { beat: string }> = [], fruitRows: Array<FruitRow & { beat: string }> = [], notches: Notch[] = [], views: View[] = [], veilRows: VeilRow[] = [], gateRows: GateRow[] = [];
   const patienceRows: Array<PatienceRow & { beat: string }> = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
@@ -776,6 +781,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const m of b.monkeys ?? []) monkeyRows.push({ ...m, beat: b.name });
     for (const f of b.fruit ?? []) fruitRows.push({ ...f, beat: b.name });
     for (const q of b.notches ?? []) notches.push({ ...q });
+    for (const v of b.views ?? []) views.push({ ...v });
     for (const v of b.veils ?? []) veilRows.push({ ...v });
     for (const g of b.winchGates ?? []) gateRows.push({ ...g });
     for (const q of b.rocks ?? []) {
@@ -947,6 +953,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     platforms.push(laid.platform as Platform);
     winchGates.push(laid.gate);
   }
+  const badViews = viewFaults(views, { width: L.width, height: L.height });
+  if (badViews.length) throw new Error(`direct level ${config.id}: ${badViews.join('; ')}`);
   const badNotches = notchFaults(notches, vines);
   if (badNotches.length) throw new Error(`direct level ${config.id}: ${badNotches.join('; ')}`);
   const badRocks = rockRowFaults(rocks, platforms);
@@ -1022,7 +1030,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),

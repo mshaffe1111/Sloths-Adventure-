@@ -52,6 +52,7 @@ import { GUARD_TOY, guardToyLayout } from './direct/guardHarness.ts';
 import { LOOKOUT_TOY, lookoutToyLayout } from './direct/lookoutHarness.ts';
 import { TWO_TOY, twoToyLayout } from './direct/twoHarness.ts';
 import { NOTCH_TOY, notchToyLayout } from './direct/notchHarness.ts';
+import { VIEW_TOY, viewToyLayout } from './direct/viewHarness.ts';
 import { HORN_LOOK_TOY, hornLookToyLayout } from './direct/hornLookHarness.ts';
 import { GATE_TOY, gateToyLayout } from './direct/gateHarness.ts';
 import { LIFT_TOY, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
@@ -309,6 +310,7 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   guard: { id: GUARD_TOY, layout: (s) => guardToyLayout(s), from: '4-1', cfg: { asides: false } },
   two: { id: TWO_TOY, layout: twoToyLayout, from: '4-1', cfg: { asides: false } },
   notches: { id: NOTCH_TOY, layout: notchToyLayout, from: '4-1', cfg: { asides: false } },
+  view: { id: VIEW_TOY, layout: viewToyLayout, from: '4-1', cfg: { asides: false } },
   hornlook: { id: HORN_LOOK_TOY, layout: hornLookToyLayout, from: '4-1', cfg: { asides: false } },
   winchgate: { id: GATE_TOY, layout: gateToyLayout, from: '4-1', cfg: { asides: false } },
   // (the old 4-1 builder's knot pulley lift room, held on a toy for the first-timer bot's rule, ENG-W4 1d)
