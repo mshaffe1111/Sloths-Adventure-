@@ -2,10 +2,12 @@
  * patience — World 4's quiet rule: some things only happen for someone who is not in a hurry. Grandma said the Heartbloom only opens for
  * people who aren't in a hurry, and "slow is not stopped" about a fern frond that unrolled an inch while nobody watched (World 4's memory).
  *
- * A patience spot has a place to stand. While Pokey stands still there, it fills; when he moves, it stops (a fern frond) or slowly ebbs
- * (the mist rises again). Full, it does its work:
+ * A patience spot has a place to stand. While Pokey stands still there, it fills; when he moves, it stops where it is. Full, it does its
+ * work, and what it has done stays (the lead's ruling 12-17, Matt's play of 0.10.14: "once you're on the ledge, the clouds never clear
+ * up... you're just guessing"):
  *   frond  a curled fern frond unrolls into a little leafy bridge (4-1's exit): once unrolled it stays, so nothing is ever undone
- *   mist   the mist settles and the hidden ledges show while it is full (4-6): move and it rises, so the way must be remembered
+ *   mist   the mist settles and the hidden ledges show (4-6, 4-3): once fully settled it stays settled for the rest of the visit, a lost
+ *          life included (the stage's pieces are laid afresh only at its start: engine.ts startStage, new W4Play)
  *   bud    a closed bud opens while he waits on it (4-3), and, open, its pad lifts him one storey (`rise`) while he keeps still: the same
  *          rule, so moving stops it where it is and it never sinks under him. Left EMPTY, its pad settles back to its floor, its bloom
  *          still open, so a second wait lifts him again (a pad that stayed up stranded one who walked back off its near end, the lead
@@ -69,8 +71,6 @@ export const PATIENCE = {
   reach: 40,
   /** slower than this (px/s), on the ground, is standing still */
   still: 18,
-  /** mist: how fast it rises again while he moves, in fills per second (a quarter of a fill a second: a few steps keep most of it) */
-  ebb: 0.25,
   /** how long he must hold still before it starts (s): a sloth that merely pauses mid-run does not set a frond going */
   settle: 0.35,
   /** bud: how fast an open bud's pad lifts him while he keeps still (px/s) */
@@ -136,9 +136,10 @@ export function stepPatience(s: PatienceSpot, st: PatienceState, here: boolean, 
     const spare = level + dt / s.fill - open;
     level = open;
     if (s.kind === 'bud' && level >= 1 && rise > 0) lift = Math.min(rise, lift + (spare > 0 ? spare * s.fill : dt) * PATIENCE.lift);
-  } else if (s.kind === 'mist' && !waiting) level = Math.max(0, level - dt * PATIENCE.ebb);
-  // (a frond or a bud that has started and is left with him on it just stops where it is: slow is not stopped. An empty pad settles, above)
-  const done = (s.kind === 'frond' && level >= 1) || (s.kind === 'bud' && level >= 1 && lift >= rise);
+  }
+  // (a frond, a mist or a bud that has started and is left just stops where it is: slow is not stopped, and a mist never rises again. A
+  //  frond unrolled or a mist settled is done for good; an empty pad settles, above)
+  const done = ((s.kind === 'frond' || s.kind === 'mist') && level >= 1) || (s.kind === 'bud' && level >= 1 && lift >= rise);
   return { level, stillFor, done, lift, ...(empty ? { empty } : {}) };
 }
 

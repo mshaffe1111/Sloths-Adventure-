@@ -422,8 +422,6 @@ export class W4Play {
           if (s.find) h.keep?.(s.find);
         }
       }
-      // the mist rising again after it has shown him the way: Dot says to remember it (once)
-      if (s.kind === 'mist' && was.level >= 0.99 && now.level < was.level) h.tip('w4:mist', 'The mist is coming back! Remember where the ledges were', 3.2);
     });
 
     // the eaglets: moving near the nest while they look about blows him back a few steps, again and again while he keeps moving there
@@ -676,7 +674,9 @@ export class W4Play {
     for (const u of w4.updrafts ?? []) if (near((u.x0 + u.x1) / 2)) drawUpdraft(ctx, u, t);
     for (const r of w4.rocks ?? []) if (near(r.x)) drawRockFx(ctx, r, t);
     (w4.patience ?? []).forEach((s, i) => {
-      if (s.kind === 'frond' && near(s.x1)) drawFrond(ctx, s, this.patience[i], platforms);
+      // (a frond by its whole drawn span, root to the bridge's far end: by its root alone it was culled once he was past halfway across,
+      //  and he walked on air over a solid bridge, Matt's play of 0.10.14, ENG-43FIX)
+      if (s.kind === 'frond') { const [a, b] = frondSpan(s, platforms); if (b > view.x0 - 300 && a < view.x1 + 300) drawFrond(ctx, s, this.patience[i], platforms); }
       // (a great bud at the shrine is drawn over the shrine's door instead: drawOverShrine)
       if (s.kind === 'bud' && !s.exit && near((s.x0 + s.x1) / 2)) drawBud(ctx, s, this.patience[i], this.shaded(i), t);
     });
@@ -1089,7 +1089,7 @@ export class W4Play {
 
 /**
  * a mist spot's glow (4-6, 4-9): a soft pale light along the ledge where standing still settles the mist, breathing slowly, with a few
- * motes rising; it fades as the mist settles (he has found it), and comes back as the mist rises again
+ * motes rising; it fades as the mist settles (he has found it); a settled mist stays settled, so it never comes back
  */
 function drawSettleGlow(ctx: CanvasRenderingContext2D, s: PatienceSpot, reveal: number, t: number) {
   const a = (1 - reveal) * (0.55 + 0.2 * Math.sin(t * 2.2 + s.x0 * 0.01));
@@ -1492,6 +1492,18 @@ function drawUpdraft(ctx: CanvasRenderingContext2D, u: Updraft, t: number) {
     if (a <= 0) continue;
     drawSoftColumn(ctx, x - 9, y - 40, 18, 80 + (k % 3) * 14, a);
   }
+}
+
+/** a frond's drawn span across [left, right] (world px): its root at the spot's edge, the curl that stands there, and the bridge it
+ *  unrolls into with the painting's 20 px past each end (drawFrond) */
+export function frondSpan(s: PatienceSpot, platforms: readonly Platform[]): [number, number] {
+  const d = s.dir ?? 1;
+  const edge = d === 1 ? s.x1 + 20 : s.x0 - 20;
+  const bridge = s.platformId !== undefined ? platforms.find((q) => q.id === s.platformId) : undefined;
+  const curl = 64 + 30; // (the curl's widest painting)
+  let a = Math.min(s.x0, edge - curl), b = Math.max(s.x1, edge + curl);
+  if (bridge) { a = Math.min(a, bridge.x - 20); b = Math.max(b, bridge.x + bridge.width + 20); }
+  return [a, b];
 }
 
 function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceState, platforms: Platform[]) {
