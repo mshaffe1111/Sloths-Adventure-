@@ -84,3 +84,12 @@ spans are `npx tsx tools/spots43.ts normal 4-6` on the head (layout 1). 4-9 is a
 `SHAPES="adult normal upright 0" PB_PLACE=31803,1791,5,40 PB_SHOT_MS=300 PB_SHOT_X=31400-32700 tools/plays44.sh <head> 4-9` (the stand
 x31703-31903 on floor y1791, re-read off the head first). Step 8 reports whether hint.4-6.mist, hint.4-6.mist2 and hint.4-9.mist show,
 and if not, what makes a hint row show; the retired w4.mist line must not show at all. The 4-9 knot stall near x7400: CARRIED.
+
+# FREEZE 4 (the release head): committed 9:49 PM ET by `date`, on the lead's word (9:47 PM: ENG-43FIX accepted at e0c617cdc, "GO FREEZE 4")
+Matt held freeze 3 579a85d8c on the test link (8:10 PM): 4-3's fern bridge painting vanished halfway across; the mist did not stay
+clear once he was on the ledges. Since freeze 3, outside reference:
+- M-43FIX e57aeb80d8bf46cda55fccc67b85f9ed34a8ab39: ENG-43FIX e0c617cdc by squash from 579a85d8c (frondSpan; drawW4Bent in 3 px strips on FROND_DECK; a settled mist stays
+  settled, a part-settled one stops where it is; the lead's words in hint.4-6.mist, hint.4-6.mist2, hint.4-9.mist; w4.mist retired with
+  its tip in w4Play.ts, its dotTips entry and its test). 30 report pictures left out (ENG-43FIX/STILLS-OFF-MAIN.md).
+On the tree before this commit: tsc 0; timecheck PASS (78 commits, 83 stamps); `git grep "w4\.mist\b|w4:mist|mist is coming back"` 0 hits;
+the diff against e0c617cdc outside reference/ empty; 0 candidate runs in progress or queued on the branch before this push.
