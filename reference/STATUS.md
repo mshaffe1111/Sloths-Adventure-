@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 10:12 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -6,6 +6,9 @@ Wed 12-16: NOTHING RAN. The weekly limit stopped every lane (and the lead) at 9:
 Thu 10:38 AM: "Go ahead and continue... Let get back to the same pace as normal". Lanes' containers were reclaimed: only pushed work survived.
 
 ## Matt's rulings (standing)
+- CLOSING UP 12-17 (Matt 10:11 PM: "Can we start shutting down? Once everybody's done with what they're working on, let's close it up
+  for tonight."): the running work finishes (REL-44's freeze-4 list + CI 50212390097; DIRECT-48's suite), nothing new starts, no fixes
+  tonight; each lane reports once and stops; the lead updates Matt's test link only if freeze 4 is green, then closes.
 - NORMAL PACE (Matt 12-17 10:38 AM): the all-out "use the week" burn (12-15) is over. The lead runs about five working lanes at a time,
   resumes a lane only when it is needed, and lets waiting lanes sit idle (an idle lane costs nothing; a resumed one re-reads its whole context).
 - LANES ARE THE LEAD'S (Matt 12-15 11:37 AM): the lead sets the count (RULES rule 8); every lane looked at every 30 minutes.
@@ -705,3 +708,4 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - 9:54 PM DIRECT-48 page plays 4/4 shrine; the spire line joins the HELD Dot-queue item (engine, before 4-8 ships).
 - 9:56 PM Lane look: freeze 4 CI running; the lead's upright 4-3 play on freeze 4 LOOKED: fern and mist fixed; DIRECT-48 suite/lock running.
 - 9:57 PM The lead's 4-3 play on freeze 4 DONE both shapes: the fern and the mist fixed (LOOKED, every frame).
+- 10:12 PM MATT: close up for tonight once current work is done. Told REL-44 (finish the freeze-4 list, report, stop) and DIRECT-48 (finish the suite, REPORT, stop). CI 22/31 green, 9 running.
