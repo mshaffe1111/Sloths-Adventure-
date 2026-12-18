@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:47 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -85,6 +85,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
 - ENG-48H session_01FhBbYMUksJRpciMmrDniE2 (engine, high): CREATED 7:46 PM. Brief eng-48h.txt (7b8a10997): RealReach works 4-8's keepers (fruit
   knocked down, cover-to-cover only while the horn lookout is turned away), by the pieces' own state; w4RealReach 4-8 green on a scratch merge
   with t-direct-48, plants red, every other RealReach unchanged. Base t-eng-48f 8ac91bc22; branch t-eng-48h; budget 1 h 15, stop 1 h 45.
+  STARTED 7:46 PM (its date) on 8ac91bc22, t-eng-48h; scratch merges with t-direct-48 f19609dd2. Hard stop 9:31.
 - ENG-48F session_01FhBbYMXXpCtgF8fPmT3gcm (engine, high): CREATED 6:25 PM. Brief eng-48f.txt (8b16fcaf6): caught in the open when a horn
   blows sends him back behind the last veil (no life lost); every horn stretch. Base 8fa56b976 (t-eng-48e), branch t-eng-48f; 4-8 checks on
   a scratch merge with t-direct-48. Budget 1 h 15, hard stop 1 h 45 from its start.
