@@ -218,3 +218,61 @@ test('4c. a repeat yields: the fern clue said again gives way at once to the lev
     assert.ok(r.teachAt !== undefined && r.teachAt <= 2850 + 40, `speed ${speed}: the teach line started at x ${r.teachAt}, laid at 2850: ${trace(r.said)}`);
   }
 });
+
+/** item 3 (the lead's ruling 12-17 6:16 PM): the level's laid line for a thing whose kit line is only WAITING takes its place */
+function chimeRun(kitShownFirst: boolean): { said: string[]; rowTaken: boolean } {
+  const q = new GuideQueue(true, TIPS_GAP);
+  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+  const dot = new DotSay(q, 'reminders', new Set(), new Set());
+  // (a must card up in front: nothing comes in over it before its time, so the kit line queued behind it is still WAITING)
+  const WIND: GuideLine = { key: 'engine:toy.must', text: 'Wait here a moment, please.', kind: 'must', who: 'Dot', source: 'engine' };
+  const KIT: GuideLine = { key: 'engine:toy.kitchime', text: "Chimes! Wind's coming.", kind: 'teach', who: 'Dot', source: 'engine', mech: 'chimes', named: true };
+  const ROW: GuideLine = { key: 'engine:toy.gustrow', text: 'Hear the chimes? A gust is coming. Ride it!', kind: 'teach', who: 'Dot', source: 'engine', stageTeach: true, named: true, mech: 'chimes' };
+  const said: string[] = [];
+  let clock = 0, rowTaken = false;
+  for (let i = 0; i < 30 * 80; i++) {
+    clock += 1000 / 30;
+    if (i === 90) { dot.say(kitShownFirst ? KIT : WIND, clock); if (!kitShownFirst) dot.say(KIT, clock); }
+    // (the row comes 3 s later: behind the wind's card the kit line is still waiting; or the kit line is already on the card)
+    if (i === 180) rowTaken = dot.say(ROW, clock);
+    q.tick(clock, { danger: false, moveCount: () => 0 } as never);
+    q.onScreen(clock);
+    dot.keep(clock);
+    // (each card tapped once read, as a reader does)
+    if (q.cur && clock - q.cur.startedAt >= readMs(q.cur.line.text)) q.tap(clock);
+    for (const ev of q.drain()) if (ev.type === 'start') said.push(ev.show.line.text);
+  }
+  return { said, rowTaken };
+}
+
+test('4d. item 3: the level\'s laid line for a thing whose kit line is still WAITING takes its place; once the kit line is shown, the laid line is a repeat', () => {
+  const a = chimeRun(false);
+  assert.ok(a.rowTaken && a.said.includes('Hear the chimes? A gust is coming. Ride it!'), `the laid row is said: ${a.said.join(' | ')}`);
+  assert.ok(!a.said.includes("Chimes! Wind's coming."), `the waiting kit line is dropped: ${a.said.join(' | ')}`);
+  const b = chimeRun(true);
+  assert.ok(b.said.includes("Chimes! Wind's coming.") && !b.said.includes('Hear the chimes? A gust is coming. Ride it!'), `kit line shown first: the laid row is a repeat: ${b.said.join(' | ')}`);
+});
+
+test('4e. the goal line goes NEXT once the shrine is on screen: a hazard\'s first tip up keeps only its minimum time, and a tip that comes meanwhile does not go ahead', () => {
+  const q = new GuideQueue(true, TIPS_GAP);
+  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+  const dot = new DotSay(q, 'reminders', new Set(), new Set());
+  const gap = lessonDotLine('gap', 'screen', false)!, goal = lessonDotLine('shrine', 'screen', false)!, crumble = lessonDotLine('crumble', 'screen', false)!;
+  const starts: { text: string; t: number }[] = [];
+  let clock = 0;
+  for (let i = 0; i < 30 * 12; i++) {
+    clock += 1000 / 30;
+    if (i === 90) dot.say(gap, clock);
+    if (i === 105) dot.say(goal, clock);
+    if (i === 110) dot.say(crumble, clock);
+    q.tick(clock, { danger: false, moveCount: () => 0 } as never);
+    q.onScreen(clock);
+    dot.keep(clock);
+    for (const ev of q.drain()) if (ev.type === 'start') starts.push({ text: ev.show.line.text, t: Math.round(clock) });
+  }
+  const g = starts.find((s) => s.text === goal.text), tip = starts.find((s) => s.text === gap.text);
+  assert.ok(tip && g, `both said: ${JSON.stringify(starts)}`);
+  assert.ok(g!.t - tip!.t <= GUIDE.minShowMs + 100, `the goal line came ${g!.t - tip!.t} ms after the hazard tip started (its minimum ${GUIDE.minShowMs}): ${JSON.stringify(starts)}`);
+  const c = starts.find((s) => s.text === crumble.text);
+  assert.ok(!c || c.t > g!.t, `the crumble tip did not go ahead of the goal line: ${JSON.stringify(starts)}`);
+});

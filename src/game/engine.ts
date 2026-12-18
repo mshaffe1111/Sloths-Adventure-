@@ -8133,9 +8133,10 @@ export class GameEngine {
     // a swinging vine within reach is taught now, ahead of a card still waiting and after only a short breather from the last lesson:
     // grabbing, pumping and letting go are all needed the moment he jumps for it (QA, 1-6, 2026-10-26: a gap card just before the vine
     // left the swing's lesson waiting until after his first let-go)
-    const id = picked === 'swing' ? picked : this.lessonWaiting?.id ?? picked;
+    // (and the goal's: it goes next once the shrine is on screen, ahead of a lesson waiting; ENG-QUEUE4)
+    const id = picked === 'swing' || (picked && GOAL_LESSONS.has(picked)) ? picked : this.lessonWaiting?.id ?? picked;
     // (where the thing it is about stands: the picked one's, or the waiting one's as it was picked; lessons.ts lessonPickedAt)
-    const thingX = id === picked && !(picked !== 'swing' && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
+    const thingX = id === picked && !(picked !== 'swing' && !(picked && GOAL_LESSONS.has(picked)) && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
     // (nor is a danger's lesson held back by the breather after a harmless one: the petals' lesson at 2.6 s held the gap's back for six
     // seconds, past the first gap of 1-8 and 2-2's first river, QA 2026-10-28)
     // (nor the goal's, the stage's last chance to be seen: GOAL_LESSONS. 1-1: the last flag's lesson's breather ran out at the shrine)
@@ -8143,7 +8144,8 @@ export class GameEngine {
     // only when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling on him (lessons.ts cardSafe).
     // The swing's lesson may also come on the vine: a liana keeps swinging with no thumb, and a lesson that waited for him to land came
     // only after his first let-go, when grabbing, pumping and letting go had all been needed already (QA, 1-6, 2026-10-26)
-    if (!this.safeToStop(id === 'swing')) {
+    // (the goal's line is a line, not a pause: it does not wait for a safe stop, ENG-QUEUE4)
+    if (!GOAL_LESSONS.has(id) && !this.safeToStop(id === 'swing')) {
       this.lessonWaiting ??= { id, at: this.gameTime, ...(thingX !== undefined ? { x: thingX } : {}) };
       return;
     }

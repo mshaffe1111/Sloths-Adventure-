@@ -610,8 +610,9 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
     // (the way on from where he stands: pickLesson asks it only there, dotGuide.ts GuideLine.wayOn)
     ...(i === 0 && WAY_ON_LESSONS.has(lesson) ? { wayOn: true as const } : {}),
     // (a hazard's first line: it shows before the hazard, coming in over a card up, dotGuide.ts cutsIn; ENG-QUEUE ruling 1)
-    // (and the goal's: it is seen before the shrine or never, so it comes in over a card up the same way: GOAL_LESSONS, ENG-QUEUE4)
-    ...(i === 0 && (HAZARD_LESSONS.has(lesson) || GOAL_LESSONS.has(lesson)) ? { hazard: true as const } : {}),
+    ...(i === 0 && HAZARD_LESSONS.has(lesson) ? { hazard: true as const } : {}),
+    // (the goal's: it goes NEXT, over whatever is up once that has had its minimum time: dotGuide.ts GuideLine.goalNext, ENG-QUEUE4)
+    ...(i === 0 && GOAL_LESSONS.has(lesson) ? { goalNext: true as const } : {}),
     waitMs: d.waitMs ?? 9000,
     next: mode === 'screen' && i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined,
   };
