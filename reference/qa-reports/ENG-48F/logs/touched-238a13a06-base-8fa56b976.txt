@@ -1,0 +1,152 @@
+# touched 238a13a06 base 8fa56b976
+ok 1 - P7 normal: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 2 - P7 easy: for every throw the bots make on the bead hall, the landed bead, the ledge it lit and Pokey are in view, upright and sideways
+ok 3 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 4 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 5 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+ok 6 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+ok 7 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 8 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+ok 9 - a thief grabs the petal when he comes close, runs to a post and teases there
+ok 10 - catching up while it teases makes it drop the petal; a punch does too
+ok 11 - a thief nobody catches ends up in its den, still holding the petal
+ok 12 - at a post it waits for him to come in sight before it teases and runs on, so it always stops where he can catch it
+ok 13 - it runs faster than he walks, so he catches it at a post, not on the way
+ok 14 - a lookout stares before it screeches, and ducking back under cover in time stops it
+ok 15 - hidden, or outside its stretch, it sees nothing
+ok 16 - a fruit nearby draws it off to eat, and while it eats it never screeches
+ok 17 - a guard paces its ledge and blocks the way
+ok 18 - a strong gust knocks a guard down; it stops blocking and climbs back later
+ok 19 - every pose a collared lookout, horn lookout or guard is drawn in wears the collar: painted on, or drawn at a neck anchor in its frame
+ok 20 - a level's capuchins are laid in the General's collar
+ok 21 - the registry: 3-3 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 22 - Matt's words, verbatim (the lead's ruling 6:56 PM 12-06: all six of the board's lines; the rule in Matt's words, his pick 12:56 PM 12-07, in place of the threads line, ENG-33Q), each laid once where the file puts it, as its kind; the rule is said again on his put-backs by every giant (GaitDef.remind); the miss line is not laid
+ok 23 - played: each of 3-3's lines is said once, where the file put it, on both settings
+ok 24 - the beats in order, end to end with no hole, both settings the same stretches; the exit past the wall
+ok 25 - Easy is never harder in any number (the giant: checkGait, which the lay runs; beyond it: every stop no shorter on Normal than its grace allows, hearts on Easy by every flag)
+ok 26 - the giant's numbers are the toy's flown sets (gaitHarness.ts; the closing at the toy's Easy pace on both); beats 7 and 8 walk the toy's own scripts, so only beats 2-5's stops are this level's to fly
+ok 27 - one creature: four stretches on one beat in three bodies (one per way), each next stretch of body 1 written with no x of its own; body 1 lies down at the breather only, then walks off into the dark; bodies 2 and 3 come out of the dark and go back into it; the closing is nose to nose
+ok 28 - its stretch ends behind its hindmost foot (he is never asked to pass under one marking time), and the closing's last footfall lands at the wall (the toy's rule, section 2)
+ok 29 - the game's own checks on the stage as built: the level check finds no fault, and every petal and heart keeps the pickup rules (both settings)
+ok 30 - played: every bot steps when it steps through all four stretches, upright and sideways, Easy and Normal: no miss, no stamp, no foot on him, no rescue, no harm; the closing's stamp breaks the wall and he walks out; never under 2 minutes
+ok 31 - played: one giant at a time: at every frame of every tier, upright and sideways, never two of its bodies drawn at all (ENG-33J: a dark body comes only once the one before is gone)
+ok 32 - can 3-3 be finished without its idea? NO: with the listening skill taken out (the plant), every tier is stamped back on the follow and under the belly, and no tier reaches the shrine on its own feet: only the harness's rescue carries it on (both settings)
+ok 33 - without its idea, from body 2 on (the bodies before it gone, as when he has come through them): one who runs on under its belly is stamped back; and one who runs on past where the closing's old mark was, to the wall, and stands there knowing nothing, is NOT at a dead end (ENG-33R; on the base he stood there for good): it comes to him at the wall, stands its head over him, and its stamp breaks the wall with no foot on him; he walks out; both settings, both shapes
+ok 34 - played: one who FOLLOWS it all the way (he walks only while the giant ahead walks, 200 px behind its hindmost foot, as the level teaches): body 1, walking on into the dark, is gone before he passes body 2's stretch; body 2 comes and walks its stretch; no body walks past the closing's unbroken wall; both settings, both shapes (red before ENG-33L: it stayed in his view and walked on; green on t-eng-33i cb9795b77)
+ok 35 - flown: beats 2-5's every stop, both settings: lifted up to grace - 3 frames in, never heard, one frame later heard; down again in its last `shut` s, never heard
+ok 36 - flown: the closing nose to nose, both settings: he waits at the mark; it comes out of the dark from behind him and stands, its head over him; still for the hold and it sniffs, walks on over him, and its last footfall breaks the wall; a twitch a second before the hold ends is a miss, spared (a rumble, nothing taken), and the whole hold starts again
+ok 37 - the registry: 3-4 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 38 - Matt's words, verbatim (his answer "A", 3:33 PM 12-09): the stage's name and goal, the lines, the find, the journal; each line laid once where the file puts it, as its kind; the old sinkhole texts gone
+ok 39 - played: each of 3-4's lines is said once, where the file put it, on both settings
+ok 40 - the ten beats in order, end to end with no hole, both settings the same stretches
+ok 41 - the phrases: six listening ledges, each a checkpoint, in the order the tune is played; every note on its beat at full pace (phraseCheck, both settings); every first appearance after its teach line
+ok 42 - one liana chain over water in the stage, the other over a moss floor; every water stretch on the grotto floor (the lead's ruling B: no pool on a higher floor, where the one water line reads as a black pit); height follows the tune: three climbs up, one fall home
+ok 43 - Easy is never harder in any number: the bar no quicker, the creep roots no higher, no drip costs a heart, no more drips, as many caps and lianas, a heart by every flag
+ok 44 - played: every bot reaches the shrine on its own feet, both settings, never under 2:10, no hit
+ok 45 - the lip-drip proof (the lead, 3:38 PM 12-09): a player keeping the phrase's beat (KEEP THE BEAT, with his drip read) is never under a drip when it lands, every bot, seeds 1-8, both settings; the PLANT: with the drip read off, drips find him
+ok 46 - the registry: 3-5 is its hand-made file on both settings, the same stage on every build; its exit is just the shrine
+ok 47 - Matt's words, verbatim (his answer "A", 4:08 PM 12-09), each laid once where the file puts it, as its kind; the name, goal, journal and approved rows kept
+ok 48 - played: each of 3-5's lines is said once, where the file put it, on both settings
+ok 49 - the ten beats in order, end to end with no hole, both settings the same stretches; one floor, water only under the gap
+ok 50 - the hunted ground: the border before every head; a lantern between every two heads, their sleeping loops more than a view apart; every curtain hangs from a root right over it; every chase has its next lantern within 600 px of its leaves
+ok 51 - Easy is never harder in any number: the same heads, lanterns, leaves and hearts; as many curtains or more
+ok 52 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 53 - played: every bot reaches the shrine on its own feet, both settings, no rescue
+ok 54 - the registry: 3-6 is its hand-made file on both settings, the same stage on every build; the exit waits on the two door things only
+ok 55 - Matt's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the name, goal, journal and approved rows kept
+ok 56 - Grandma's things: thimble, spectacles and button tin on the path, brooch and locket hidden; the yarn and the hairpin not in 3-6; names from fernPiece's THINGS
+ok 57 - Dot's light from just past the doorway to the end; the dark starts at the doorway; nothing hurts before it
+ok 58 - the ten beats in order, end to end with no hole, both settings the same stretches
+ok 59 - flags every 1,500-1,900 px, no exception (the lead, 2:21 PM); one just before the climax
+ok 60 - the ditches: each 80 px wide and 40 deep, solid ground both sides, clear of every fern, flag, petal and heart by 60 px
+ok 61 - Dot's light: every rim the bots cross is shown by her light, or lit by an awake glowworm over its landing (darkRims), both settings
+ok 62 - Easy is never harder in any number: the same ferns, things, hollows, flags and lines; a heart by every flag; the pit has a floor; the root lower
+ok 63 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 64 - played: each of 3-6's says lines is said once, where the file put it, on both settings
+ok 65 - played: the crouch lines: at the first wrong fern and the first rude fern a crouch says hers, once, and costs nothing (both settings)
+ok 66 - played: every bot reaches the shrine on its own feet, both settings, no rescue, and finds the two door things
+ok 67 - the registry: 3-7 is its hand-made file on both settings, the same stage on every build, a loop
+ok 68 - the words, verbatim: each ONE row in dotLinesData.ts; the name, clue and wayside rows replaced; the old relic-hunt rows say nothing laid
+ok 69 - the lines: laid by speaker, height band and beforeX where the plan put them; none said at the start but the start line
+ok 70 - the loop: the flags in the order he meets them; each let-down's knot 8 px past its roll, caught before it; roof roots end well over their ledges
+ok 71 - the hum: at the door, heard from the spawn (a murmur), louder over the hub roof and loudest at the mouth; the places in loop order
+ok 72 - the hidden door: the mouth on the far ledge, the tunnel within one stop of the lip, its line on the wall specks, the river past it
+ok 73 - a missed roof catch is cheap (the lead, 1:40 PM): with the let-down roots DOWN, the level check walks the Hall up to the middle ledge, the hub up to the roof, and a Hall spawn to the exit; without the roots the Hall is a dead end
+ok 74 - played: a missed R2 catch, the real engine: in the Hall at the second root's foot (down) he climbs it, steps onto the middle ledge and reaches its flag (both settings)
+ok 75 - Easy is never harder in any number: the same floors, threads, flags and lines; a heart by every flag; the crawl roots no higher
+ok 76 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 77 - played: the floor lines (start, dead end, first thread, river, Pokey's) each said once, where the file put it, on both settings
+ok 78 - played: the bots reach the exit, both settings, every run over 2:00; a rescue only for the named R2 miss (the bots do not climb a let-down root: the recovery tests above prove a player does)
+ok 79 - the registry: 3-8 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-8
+ok 80 - the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the wayside line replaced
+ok 81 - the one bead room: one drip, every light-only ledge, three cradles and their gates, the last gate the way on; its box holds every floor and flag
+ok 82 - the twist: the cradle on an island in pit C, past any jump; a throw from the near lip comes down in its mouth; nothing else reaches it
+ok 83 - the shaft: eight ledges, the 3-82 toy's numbers (each a double jump up, a toss lands on the next), the shelf over the last
+ok 84 - the eye pairs: the first far back and staying; the others leave in the bead's light (lit), none with a hit box
+ok 85 - the nine beats in order, end to end with no hole, both settings the same stretches
+ok 86 - flags every 1,500-1,900 px of path (a climb counts), one just before the shaft
+ok 87 - Easy is never harder in any number: the same floors, ledges, cradles, eyes, flags and lines; a heart by every flag
+ok 88 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 89 - played: each of 3-8's says lines is said once, where the file put it, on both settings
+ok 90 - played: every bot reaches the shrine on its own feet, both settings, no rescue, the bead thrown and tossed
+ok 91 - the registry: 3-9 is its hand-made file on both settings, the same stage on every build; the name and goal text are the new 3-9
+ok 92 - the lead's words, verbatim: each ONE row in dotLinesData.ts, laid once where the file puts it, by its speaker; the wayside line replaced
+ok 93 - every creature wants something: five wants, each a different act; every wall between the spawn and the chimney's foot
+ok 94 - the friends' chimney: the step on the mum's want, the root on the bat's, the light on the salamander's; the parades; the door inside the hall mouth
+ok 95 - the ten beats in order, end to end with no hole, both settings the same stretches
+ok 96 - flags under 2,300 px apart from the start, one before the cub and one at the chimney's foot
+ok 97 - Easy is never harder in any number: the same floors, wants, leads, rollers, chimney, flags and lines; a heart by every flag
+ok 98 - the game's own checks on the stage as built: the level check finds no fault, and every pickup keeps the pickup rules (both settings)
+ok 99 - played: each of 3-9's says lines is said once, where the file put it, on both settings
+ok 100 - played: every bot reaches the door on its own feet, both settings, no rescue, every want calmed, no run under 2 minutes
+ok 101 - its pass starts from the end of its stretch farther from him: its eye crosses toward him, from either side
+ok 102 - the glance: seeded (every run of a post the same), uneven, every turn told for its whole tell, a share of fake-outs
+ok 103 - Easy glances slower, tells longer, never fakes (Easy is never harder)
+ok 104 - in its look: moving in its view starts its dive's tell; still, out of reach, or in its head-cock, nothing
+ok 105 - the fairness check holds a glance to its dials; one act, one heart
+ok 106 - 1-7 on the real engine: walking forward through every stretch past the lesson costs hearts (Normal)
+ok 107 - 1-7 on the real engine: out of cover the moment its look ends, he is caught by its glance, told first (seeds 1-8)
+ok 108 - the re-check: after a look that saw nobody, and after a pass, its head comes round quickly, always a real look; then a full away
+ok 109 - the tier bots freeze on the glance's tell: without the freeze the same bot loses more to the eagle (the toy), and a dive is counted as the eagle's
+ok 110 - open / half / shut: a pair rests in its pose, and a blink passes through every pose on frames a player sees (30 a second)
+ok 111 - it appears as he comes, narrows and slides away when he is near, and is gone: each phase counted frame by frame
+ok 112 - on the engine: the toy lays two pairs, drawn far back (under the ground), with no hit box, and a respawn puts them back
+ok 113 - NO HIT BOX, measured: a bot's run over the toy with the pairs laid is the same run, frame for frame, as with none
+ok 114 - in the dark a pair GLOWS and lights nothing: no light is added to any dark zone, and its two amber eyes are drawn on 'glow', over the veil, shut by its lids
+ok 115 - sized from the catalog against Pokey, and FAR BACK: a third of the catalog's near size, on a layer that scrolls slower than his ground
+ok 116 - on the engine the pair is drawn where its layer puts it (not on his ground): never further from the middle of the screen than its own place
+ok 117 - the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+ok 118 - 4-85: the expert on normal plays it through with no rescue
+ok 119 - 4-85: the kid on easy plays it through with no rescue
+ok 120 - 4-85: the middle on normal plays it through with no rescue
+ok 121 - 4-86: the kid on normal plays it through with no rescue
+ok 122 - 4-86: the middle on easy plays it through with no rescue
+ok 123 - 4-89: the adult on normal plays it through with no rescue
+ok 124 - 4-89: the child on easy plays it through with no rescue
+ok 125 - the falls toy lays: its three falls (the pouring one first) and its pool, and the level check passes it, both settings
+ok 126 - a plugged fall (the falls toy): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 127 - pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 128 - a surging fall (the falls toy) pours and goes quiet on its own beat, in the running game
+ok 129 - the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 130 - the bots find the path fern by its glint, search it and go through its door: kid and middle, both settings
+ok 131 - the careful player searches the glinting fern and walks through its door, never stuck, both settings
+ok 132 - planted: the fern skill off, the kid is held at the shut fern door
+ok 133 - the adult (Normal): on flat ground he walks, never hops, and never "stops dead"
+ok 134 - the adult (Normal): at a ledge's end he takes off within edgeAim of it, once, and gets across
+ok 135 - the adult (Normal): he stops dead only where something really blocks him, and that is where he jumps
+ok 136 - the kid (Easy): on flat ground he walks, never hops, and never "stops dead"
+ok 137 - the kid (Easy): at a ledge's end he takes off within edgeAim of it, once, and gets across
+ok 138 - the kid (Easy): he stops dead only where something really blocks him, and that is where he jumps
+ok 139 - a climb he keeps falling back down: after the third fall from the same spot he is put past it, not left looping to the cap
+ok 140 - put past a puzzle room he goes on from there, not back into it: 6-3's seesaw reaches the shrine (the kid, every roll)
+ok 141 - a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)
+ok 142 - a rescue from no further on than the last one puts him further on, never back on the spot he just failed
+ok 143 - 5-9's Easy goal rests on the kid's runs: re-measured, they are still the ones recorded (gen2/game.ts KID_RUNS_59)
+ok 144 - 5-9's Easy goal is Matt's 5 of 18 and only has to be in the kid's reach; no re-record of the kid's runs moves it (R-165.496)
+ok 145 - the scripted walker keeps all eight fields of the beat true: a landing a footfall on its next print, `next` counting down to it, not walking in a stop, a stamp of weight 2
+ok 146 - ONE writer a beat: the lay refuses two walkers on one beat name, and a second writer is refused at the start (the plant: two on one name)
+ok 147 - a frog: its place is its slot behind the walker; a hop is higher the longer it is, within bounds; a line that cannot work is refused in words
+ok 148 - sized against Pokey from the catalog: the sitting frog (frog-atlas\#idle) is drawn a quarter of his height
+ok 149 - ONE hop a footfall, each frog, the frame it lands; ZERO hops in a stop, every frog frozen on its print: counted frame by frame, both settings
+ok 150 - a STAMP bounces every frog straight up and back down on its own print, unhurt; it is no hop; before a footfall each frog crouches
+ok 151 - the SCATTER: as the walker's landing r
