@@ -79,3 +79,8 @@ whatever sends it and its tests; (b) the mist stays settled on every mist, so th
   4-9 (one mist stand at x24932: span 24872-25402, PB_SHOT_MS=300), if the page bot reaches them; otherwise "not run", said plainly. Step 8
   judges their mist the same way and reads the new words on the card.
 - Step 3: freeze 3's candidate run took 71 min; the set is planned around it (about 75 min after the head lands).
+Amended 8:34 PM ET by `date` (the lead 8:28 PM; my layout error): spots43.ts builds the page's layout (`?layout=1` = variant 2); step 7's 4-6
+spans are `npx tsx tools/spots43.ts normal 4-6` on the head (layout 1). 4-9 is a LOOK, PLACED NOT PLAYED, as on freeze 3:
+`SHAPES="adult normal upright 0" PB_PLACE=31803,1791,5,40 PB_SHOT_MS=300 PB_SHOT_X=31400-32700 tools/plays44.sh <head> 4-9` (the stand
+x31703-31903 on floor y1791, re-read off the head first). Step 8 reports whether hint.4-6.mist, hint.4-6.mist2 and hint.4-9.mist show,
+and if not, what makes a hint row show; the retired w4.mist line must not show at all. The 4-9 knot stall near x7400: CARRIED.

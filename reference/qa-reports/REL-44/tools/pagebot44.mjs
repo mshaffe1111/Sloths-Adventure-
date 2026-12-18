@@ -25,6 +25,7 @@ const vp = orient === 'upright' ? { width: 390, height: 844 } : { width: 844, he
 const b = await chromium.launch();
 const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
 await ctx.route(/script\.google\.com/, (r) => r.abort());
+await ctx.addInitScript((pl) => { window.__PLACE = pl; }, process.env.PB_PLACE ? (([x, y, hold, look]) => ({ x, y, hold, look }))(process.env.PB_PLACE.split(',').map(Number)) : null);
 await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
   try { localStorage.setItem('sloth_difficulty', d); localStorage.setItem('sloth_story_w3', '1'); } catch {}
   // (the page's own matchMedia, kept before any bot import: tools/inspect/firsttimer.ts:360-363 replaces it so only pointer:coarse answers
@@ -93,7 +94,13 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
             if ((lastXY && Math.abs(p.x - lastXY.x) + Math.abs(p.y - lastXY.y) > 120) || P.gameTime - pendT > 6) { pending = false; PB.respawns++; r.respawned(); }
           }
           r.pressWant = undefined;
-          const pad = r.pad();
+          // (REL-44, the lead 8:28 PM, 4-9's mist only: PB_PLACE="x,feetY,hold,look": a LOOK AT THE PIECE, PLACED, NOT PLAYED. On the bot's first
+          //  frame he is stood at (x, feetY) (realPlay's own stand()), held still `hold` s (no input), then the bot plays on; the look ends
+          //  `look` s after he was placed. No other teleport. Unset: nothing changes)
+          const PL = window.__PLACE;
+          if (PL && !PB.placed) { sim.stand(PL.x, PL.y); PB.placed = { t: +P.gameTime.toFixed(2), x: PL.x, y: PL.y }; }
+          const held = PL && P.gameTime - PB.placed.t < PL.hold;
+          const pad = held ? {} : r.pad();
           sim.frame(pad);
           r.watchRims();
           if (r.hopOpen) {
@@ -108,7 +115,8 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           r.after();
           lastXY = { x: P.player.x, y: P.player.y };
           PB.frames++;
-          if (P.exitTotemReached) PB.done = 'shrine';
+          if (PL && P.gameTime - PB.placed.t >= PL.look) PB.done = 'placed look over';
+          else if (P.exitTotemReached) PB.done = 'shrine';
           else if (r.sealedT > 3) PB.done = 'sealed door';
           else if (r.end === 'stranded') PB.done = 'stranded';
         };
@@ -184,7 +192,7 @@ while (Date.now() - t0 < 600 * 1000) {
   if (st.done) { await sleep(4000); break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
-const det = await page.evaluate(() => ({ chimes: window.__PB.chimes, chimeHookErr: window.__PB.chimeHookErr, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
+const det = await page.evaluate(() => ({ placed: window.__PB.placed ?? null, chimes: window.__PB.chimes, chimeHookErr: window.__PB.chimeHookErr, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
 const lastSt = log[log.length - 1];
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));
 console.log(JSON.stringify({ stage, bot, setting, orient, wall: Math.round((Date.now() - t0) / 1000), end: lastSt?.done, g: lastSt?.g, x: lastSt?.x, exitX: lastSt?.exitX, lost: det.lives, hits: det.hits?.length, rescues: lastSt?.rescues, rescueWhy: det.rescueWhy, taps, cardTaps, pageErrors: errs.length, consoleErrors: cerrs.length, err: lastSt?.err, plats: lastSt?.plats, endText: (det.text || '').replace(/\s+/g, ' ').slice(0, 160) }));

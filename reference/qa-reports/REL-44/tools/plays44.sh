@@ -15,7 +15,7 @@ npx vite --port=$P --strictPort --host=127.0.0.1 > $T/vite-$h.txt 2>&1 &
 VP=$!
 for i in $(seq 1 120); do sed 's/\x1b\[[0-9;]*m//g' $T/vite-$h.txt | grep -q "Local:\|ready in" && break; sleep 1; done
 for st in $STAGES; do SHAPES=${SHAPES:-"adult normal upright 0|adult normal sideways 0|kid easy upright 1|middle easy sideways 0"}; IFS="|" read -ra SH <<< "$SHAPES"; for shape in "${SH[@]}"; do
-  set -- $st $shape; n=pagebot44-$1-$2-$3-$4; grep -q '^EXIT' $F/$n-$h.txt 2>/dev/null && continue; D=$T/$n-$h-$(date +%s); mkdir -p $D
+  set -- $st $shape; n=pagebot44-$1-$2-$3-$4${PB_PLACE:+-PLACED}; grep -q '^EXIT' $F/$n-$h.txt 2>/dev/null && continue; D=$T/$n-$h-$(date +%s); mkdir -p $D
   { echo "# $n on $H (the freeze; vite dev in wt43; REL-44/tools/pagebot44.mjs = REL-42's pagebot42.mjs: every card tapped after its read time, the page's own matchMedia$([ $5 = 1 ] && echo ', PB_NOTAP_STORY=1: the story card left untapped'); a fresh save)"; TZ=America/New_York date
     PB_NOTAP_STORY=$5 node $Q/tools/pagebot44.mjs $1 $2 $3 $4 $D $P; echo "EXIT $?"; TZ=America/New_York date; } > $T/$n-$h.txt 2>&1
   python3 - "$D" "$Q/stills" "$n" "$h" "$1" "$Q/tools/laid-$1.json" "$3" "$Q/tools/chimes-$1.json" >> $T/$n-$h.txt 2>&1 <<'PY'
@@ -55,4 +55,4 @@ PY
   python3 -c "from PIL import Image; Image.open('$D/end.png').convert('RGB').save('$Q/stills/$n-end-$h.jpg', quality=85)" 2>/dev/null
   cp $T/$n-$h.txt $F/; keep "$n on the freeze $h: $(grep -oE '"end":"?[a-z]*' $F/$n-$h.txt | head -1)" $F/$n-$h.txt $F/$n-log-$h.json $(ls $Q/stills/$n-*-$h.* 2>/dev/null)
 done; done
-kill $VP 2>/dev/null; echo "PLAYS DONE $(TZ=America/New_York date)"
+kill $VP 2>/dev/null; pkill -f "vite --port=$P --strictPort" 2>/dev/null; echo "PLAYS DONE $(TZ=America/New_York date)"
