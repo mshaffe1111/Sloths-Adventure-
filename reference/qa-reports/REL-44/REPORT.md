@@ -1,6 +1,7 @@
 # REL-44: the 0.10.14 candidate (4-3 "Not in a Hurry" + 4-4 "Both Hands", World 4's third and fourth levels)
 
-**NEXT STEP (the lead):** [CI ROW AT THE END OF RUN 50185521514] every local check is run and green on FREEZE 3 `579a85d8c`. The lead
+**NEXT STEP (the lead), as of 7:53 PM ET:** every check is run and green on FREEZE 3 `579a85d8c`: candidate run 50185521514 "completed
+success", 31 of 31 jobs; every local check (the table). The lead
 publishes the test page built from it (built and smoke-tested here, NOT published), plays it, and on Matt's word "push" opens the PR
 `release-0.10.14` -> `main` with `PR-BODY.md` (not a draft). Carried past it (the lead's rulings): the kit's chime ring by its pole
 (queued), 4-3's 16 bot rescues (a tools item), a phone check of 4-3's mist rooms.
@@ -29,7 +30,7 @@ commit's message, FREEZE.md. Report pictures and files over 1 MiB of each squash
 ## The check table (freeze 3 unless named; every log's first line names its head)
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate 50185521514 (freeze 3) | [AT THE END OF THE RUN: every job; the six shards' counts; the suite by name vs 0.10.13's 5,734 (REL-42's run 49666795489), every added/removed name located] | [..] |
+| CI candidate 50185521514 (freeze 3) | "completed success", **31 of 31 jobs** (head_sha 579a85d8c, CHECKED via the runs API), 6:42 PM-7:53 PM ET: test shards 866 / 1014 / 1074 / 1102 / 975 / 873 = **5,904**, "# fail 0" each, 1 todo (R-165.312, as 0.10.13); by name vs 0.10.13's 5,734 (REL-42's run 49666795489): **+181 / -11, every name located in a test file this release changed** (`logs/namediff-located-579a85d8c.txt`; the 11 removed are renames: w4Runtime 5, dotOnTime 2, storySeen 2, helpLineWait 1, helpRung 1). Gates (16.7 min, cap 45): tsc; "art check: 1118 images"; "chunkcheck: PASS"; knowncheck PASS; "generality check: ... 26 literals, 26 known"; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck "58 commits, ... 76 stamps" PASS; clipcheck "PASS (83 known) (621 s)"; kbdcheck "PASS (123 s)". drawcheck "played 48 of 48", "PASS (1392 s)"; paintcheck 0/1/2 "PASS"; slotcheck "3264 builds ... 0 slots found"; rolled 1-10 "# fail 0" each; seedlists 1-7 every listed stage PASS (1-1 ... 2-9, 3-1 in 4 parts: 18 lists). Every job log in `ci-50185521514/` | **success** |
 | CI candidate 50175520613 (freeze 2 `261a94d68`) | "completed cancelled": 27 success; test (2) "# tests 1014 # fail 1" = w4Runtime's 4-3 chime teach (fixed by M1c); gates cut at its 30-min cap (timecheck had failed on my hand-typed REPORT stamp, gone since; the cap raised to 45 in freeze 3); rolled (1) and (5) cancelled by my freeze 3 push (owned). Shards 866 / 1014 / 1074 / 1102 / 975 / 873 = 5,904 | the 1 red fixed in freeze 3 |
 | CI candidate 50161519137 (freeze 1 `c609c46d2`) | "completed failure", 29 of 31 jobs success; test (2) "# tests 989 # pass 985 # fail 3 # todo 1" (rollGuard 4-3, zones, mistLook 390x844), test (5) "# tests 923 # pass 922 # fail 1" (storyNoTwice); shards 1/3/4/6: 890 / 1137 / 1087 / 877, fail 0; gates (art 1118 images, chunkcheck, generality 26/26, coveragecheck, roadmap 508/62, timecheck, clipcheck "PASS (83 known)", kbdcheck "PASS (122 s)", knowncheck), drawcheck "48 of 48" "PASS (1407 s)", paintcheck 0-2 PASS, slotcheck "0 slots found", rolled 1-10 0 fail, seedlists 1-7 every listed stage PASS (18 lists) | 29/31; the 4 reds fixed by freeze 2 |
 | tsc after each merge (M1, M2, F1, M-44E, M-R5, M3, F2, the chimes row, M1b, M-R6, M-MISTREST) | EXIT 0 each | EXIT 0 |

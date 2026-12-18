@@ -1,7 +1,7 @@
 # Release 0.10.14: World 4's third and fourth levels, Not in a Hurry (4-3) and Both Hands (4-4)
 
 **Candidate:** `release-0.10.14`, frozen at **FREEZE 3 `579a85d8cee90d9444b5e79784d6762b6e532139`**. Commits after it are report-only
-(`[skip ci]`). Its full candidate run: **50185521514** [CI RESULT]. Freeze 1 `c609c46d2` (run 50161519137) and freeze 2 `261a94d68`
+(`[skip ci]`). Its full candidate run: **50185521514, "completed success", 31 of 31 jobs** (head_sha 579a85d8c). Freeze 1 `c609c46d2` (run 50161519137) and freeze 2 `261a94d68`
 (run 50175520613) found the reds fixed below.
 
 ## What's new for a player, in plain words
@@ -57,7 +57,7 @@ main `8939dee94` (PR #90, 0.10.13) ->
 ## The checks
 | Check | Counts line | Result |
 |---|---|---|
-| CI candidate 50185521514 (freeze 3) | [CI RESULT] | [..] |
+| CI candidate 50185521514 (freeze 3) | "completed success", **31 of 31 jobs** (head_sha 579a85d8c, CHECKED via the runs API), 6:42 PM-7:53 PM ET: test shards 866 / 1014 / 1074 / 1102 / 975 / 873 = **5,904**, "# fail 0" each, 1 todo (R-165.312, as 0.10.13); by name vs 0.10.13's 5,734 (REL-42's run 49666795489): **+181 / -11, every name located in a test file this release changed** (`logs/namediff-located-579a85d8c.txt`; the 11 removed are renames: w4Runtime 5, dotOnTime 2, storySeen 2, helpLineWait 1, helpRung 1). Gates (16.7 min, cap 45): tsc; "art check: 1118 images"; "chunkcheck: PASS"; knowncheck PASS; "generality check: ... 26 literals, 26 known"; "coveragecheck: PASS"; "roadmap: 508 open, 62 done"; timecheck "58 commits, ... 76 stamps" PASS; clipcheck "PASS (83 known) (621 s)"; kbdcheck "PASS (123 s)". drawcheck "played 48 of 48", "PASS (1392 s)"; paintcheck 0/1/2 "PASS"; slotcheck "3264 builds ... 0 slots found"; rolled 1-10 "# fail 0" each; seedlists 1-7 every listed stage PASS (1-1 ... 2-9, 3-1 in 4 parts: 18 lists). Every job log in `ci-50185521514/` | **success** |
 | CI candidate 50175520613 (freeze 2 `261a94d68`) | 27 success; test (2) the 4-3 chime teach (fixed by M1c); gates cut at its 30-min cap (raised to 45); rolled 1 and 5 cancelled by the freeze 3 push | the red fixed in freeze 3 |
 | CI candidate 50161519137 (freeze 1 `c609c46d2`) | 29 of 31 jobs success: every gate (art, build + chunkcheck, knowncheck, generality 26/26, coveragecheck, roadmap, timecheck, clipcheck "PASS (83 known)", kbdcheck), drawcheck "48 of 48" PASS, paintcheck 0-2 PASS, slotcheck 0 slots, rolled 1-10 0 fail, seedlists 1-7 every listed stage PASS; red: test (2) rollGuard 4-3, zones, mistLook 390x844; test (5) storyNoTwice | the 4 reds fixed in freeze 2 |
 | lock vs 0.10.13's own record (`8939dee94`), 16 layouts x both settings, freeze 3 | "99/102 stages unchanged": 4-2 hints (the chimes row), 4-3, 4-4 | EXIT 0 |
