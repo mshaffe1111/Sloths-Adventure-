@@ -14,7 +14,7 @@ Branch t-direct-48 at 76da216d5 + report-only commits: my 4-8 on the merged engi
 | directLevel48.test (with "the goal" + plants) | 8/8 | |
 | stageSheets (W4_FALL_STAGES keeps 4-8: its veils are w4 falls) | pass 9 fail 0 | |
 | tsc | 0 | |
-| WHOLE UNIT SUITE | SUITE_LINE | logs/suite-merged-76da216d5.txt |
+| WHOLE UNIT SUITE (the CLAUDE.md command, 101 min) | `# tests 5738 # pass 5737 # fail 0`, 1 TODO (R-165.312, the flag placer, not 4-8). All the earlier named reds green: fonts, rollGuard, stageQuality (ENG-48D), w4Runtime, levels, petals, stageStart, stageSheets | logs/suite-merged-76da216d5.txt |
 
 HELD and CARRIED, each with its owner:
 - HELD, engine (after ENG-QUEUE3/4), blocks release: Dot's queue puts a kit or lesson line ahead of a level's line: the collar teach
@@ -27,7 +27,7 @@ HELD and CARRIED, each with its owner:
   stills by me tonight (the lead: start nothing new); the next check of 4-8 looks at them.
 - Known debt, not mine: tools/validate/validate.test.ts, 4 reds on main's line (not in CI; ciTests.known.json).
 - The kit's words on 4-8 (ENG-48C): the veil tip "...while she goes by"; the "Gusts blow on a beat. Watch the leaves." card.
-- 4-8 merges to no release until the HELD lines are green (and ENG-48D's estimator rows, if the suite shows them red).
+- 4-8 merges to no release until the HELD lines are green (ENG-48D's estimator rows are green on the merge).
 
 Cost: $38.15 (get_session, 10:28 PM, before the final suite ends).
 
