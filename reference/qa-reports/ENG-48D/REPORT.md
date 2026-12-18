@@ -7,7 +7,7 @@ marked. Every 4-8 reading is on a SCRATCH merge with origin/t-direct-48 f19609dd
   each is taken from t-direct-48 in both merges. No source file conflicts.
 
 ## The cause (CHECKED)
-- A probe on merge A (castRun kid Normal 4-8 seed 4, the castBots fastest seed, RealPlay.frame wrapped; 167.0 s on this merge's engine,
+- A probe on merge A (castRun kid Normal 4-8 seed 4, the castBots fastest seed, RealPlay.frame wrapped, probe-kid-N-s4-mergeA.txt; 167.0 s on this merge's engine,
   not 145.9): he stands still 79.3 s: **the horn lookout 32.2 s** (seven stops of ~5 s, one behind each veil, x 14723..17790), **the two
   buds 45.2 s** (patience), the other lookouts 0.8 s, the guards and the fruit 0.
 - Neither model knew the horn: `stageTime.ts` modelStage walked the stretch as open floor, and eraRoll's variantRoute gave its lookout the
@@ -43,7 +43,7 @@ marked. Every 4-8 reading is on a SCRATCH merge with origin/t-direct-48 f19609dd
 | tsc | `# tsc on head 61ac4e3a6...` `EXIT 0` | tsc-61ac4e3a6.txt |
 | generality | `PASS` | generality-61ac4e3a6.txt |
 | touched | first line `# touched 61ac4e3a68858a8f30f16e24297d40da75b5c64b base 8ac91bc22`; 3 changed source files (hornTime, stageTime, eraRoll); `# 25 test files`; `# tests 279` `# pass 279` `# fail 0` | touched-61ac4e3a6.txt |
-| lock | LOCK_LINE | lock-record-8ac91bc22.txt, lock-check-61ac4e3a6.txt |
+| lock | record on 8ac91bc22 `lock: wrote 3264 builds of 102 stages`; check on 61ac4e3a6 `lock: 102/102 stages unchanged` | lock-record-8ac91bc22.txt, lock-check-61ac4e3a6.txt |
 
 ## What the merge lane should see once R5/R6's patience terms join this line (the lead's ask)
 4-8's two buds each cost PATIENCE.settle 0.35 + fill 2.5 + rise 280 / lift 60 = 7.52 s (both on his way: he must ride them up).
@@ -62,4 +62,4 @@ does not, so the walk part may differ there; the horn and bud terms add as above
   veil is walked during the watch (the function was right, the expectation was not).
 
 ## Time
-Brief read 7:46 PM ET; report TIME_END. Budget 1 h, hard stop 9:16 PM.
+Brief read 7:46 PM ET; report 8:20 PM ET. Budget 1 h, hard stop 9:16 PM.

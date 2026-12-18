@@ -1,0 +1,20 @@
+# merge A dbaa62f7d (8ac91bc22 + f19609dd2): castRun kid normal 4-8 seed 4, RealPlay.frame wrapped; still stretches (>= 0.4 s) by the nearest piece
+row kid normal 4 167 shrine true {}
+still 79.3 total 178.9 {"bud":45.2,"-":1.2,"lookout":0.8,"horn":32.2}
+t31.4 x6570 3.0s bud@6500 
+ t35.4 x6569 10.9s bud@6500 
+ t61.6 x9897 13.6s bud@9840 
+ t75.3 x9921 5.9s bud@9840 
+ t81.4 x9944 5.9s bud@9840 
+ t87.4 x9967 5.9s bud@9840 
+ t99.1 x11046 0.5s - 
+ t100.1 x11046 0.7s - 
+ t108.3 x12901 0.4s lookout@13090 
+ t116.7 x14236 0.4s lookout@14420 
+ t120.3 x14723 1.7s horn@14850-18120 
+ t124.0 x15244 5.0s horn@14850-18120 
+ t130.8 x15710 5.2s horn@14850-18120 
+ t137.7 x16150 5.3s horn@14850-18120 
+ t144.8 x16598 5.3s horn@14850-18120 
+ t152.3 x17185 4.8s horn@14850-18120 
+ t159.3 x17790 4.7s horn@14850-18120
