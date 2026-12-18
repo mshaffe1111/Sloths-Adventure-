@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 7:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -82,6 +82,9 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   release play). Lane IDLE. DIRECT-43 merges 2fa86d215 with ENG-QUEUE's final head.
 - ENG-45A (ARCHIVED 12:38 PM, whole session $41.56 REPORTED by the platform): DONE, ACCEPTED e989a850b (the lead's accept.ts PASS: touched
   176 files 1515/0, lock 102/102 vs 0b5a3d8a2, only reference/ after the head; CHECKED). Stopped at 77% context before job (6).
+- ENG-48H session_01FhBbYMUksJRpciMmrDniE2 (engine, high): CREATED 7:46 PM. Brief eng-48h.txt (7b8a10997): RealReach works 4-8's keepers (fruit
+  knocked down, cover-to-cover only while the horn lookout is turned away), by the pieces' own state; w4RealReach 4-8 green on a scratch merge
+  with t-direct-48, plants red, every other RealReach unchanged. Base t-eng-48f 8ac91bc22; branch t-eng-48h; budget 1 h 15, stop 1 h 45.
 - ENG-48F session_01FhBbYMXXpCtgF8fPmT3gcm (engine, high): CREATED 6:25 PM. Brief eng-48f.txt (8b16fcaf6): caught in the open when a horn
   blows sends him back behind the last veil (no life lost); every horn stretch. Base 8fa56b976 (t-eng-48e), branch t-eng-48f; 4-8 checks on
   a scratch merge with t-direct-48. Budget 1 h 15, hard stop 1 h 45 from its start.
@@ -185,6 +188,8 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   ENG-MISTREST ACCEPTED 5:41 PM at f3205c007 (report 5afa377dc): a mist look whose hold + ease back are over is NO look, so the at-rest
   look comes back on that stand; the ease back now runs in both shapes. CHECKED: the diff; my touched list = its 38 files (173/173); both
   14 s stills of 4-3's first mist stand read. Red on base 0/2, green 9/9, plants red. Lock 102/102 (REPORTED 5:51, tip 5c3535583). DONE 5:51 PM; lane idle.
+  7:46 PM: WOKEN for ENG-48D (brief eng-48d.txt, 7b8a10997): 4-8's keeper waits in stageQuality/rollGuard (typical 122 < 125, quick 118 < 120;
+  castBots fastest 145.9 s). Base t-eng-48f 8ac91bc22, scratch merge with t-direct-48; branch t-eng-48d; budget 1 h, hard stop 1 h 30.
 - DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu (level, high): 4-5 "Together" from 0b5a3d8a2, brief ebd44010b. Merged ENG-45A e989a850b;
   head fdcffbb45 (the tangle knot's tip fixed). REPORTED on 88378b73f: castBots 358/360 (2 = the carried top-corner vault), lock 101/102
   (only 4-5), lines trace 4 plays to the shrine, 0 rescues, BAR PASS; one knot card; way.4-5 once but late (45.6 s, held behind the knot card;
