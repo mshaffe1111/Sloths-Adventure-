@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:13 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Thu 12-17, updated 8:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Tue 12-15 in full (4-1 and 4-2 shipped, World 4's pieces lanes, every ruling and look): `reference/archive/status/2026-12-15.md`.
@@ -77,6 +77,7 @@ Accept form: the touched log is touched.ts's WHOLE output; the lock log's first 
   lock 102/102; queueThree test 1 red on base, green; plants red. Lands in REL-45. Lane idle.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine, high): WOKEN 8:12 PM for ENG-43FIX (brief eng-43fix.txt; base release-0.10.14 579a85d8c;
   branch t-eng-43fix): 4-3's frond vanishes halfway across (Matt's phone shots reference/qa-reports/LEAD/matt-1217/); the mist stays settled.
+  ENG-43FIX STARTED 8:14 PM on 579a85d8c; hard stop 9:59.
   4-3's mist room. Edge ACCEPTED dde67c4c8; JOB 2 ACCEPTED 2fa86d215 (the lead's
   accept.ts PASS: touched 47 files 278/278, lock 102/102 vs 5008aae64; the lead LOOKED at side-by-side-2 both shapes + near edge: lumpy
   clouds, no beads, one soft bank; CHECKED). Cause: the per-puff layer (w4Play.ts:867-888); fix: one baked field. REPORTED: bank raster
