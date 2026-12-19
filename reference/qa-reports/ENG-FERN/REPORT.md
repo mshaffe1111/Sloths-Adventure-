@@ -10,7 +10,7 @@ Started 11:19 AM ET, head with numbers 12:00 PM ET.
   - the scratch canvas is released, and no pixel is read back (PERFORMANCE §9).
 
   Each bridge is then drawn with ONE `drawImage` of that canvas, scaled and mirrored for a leftward frond. In the painting's own pixels the bend is the same for every bridge, whatever its width or the device scale, so all bridges share one bake. `bakeW4Bent` is the new export that bakes ahead of time.
-- `src/game/w4Play.ts:281-282`: W4Play bakes the bridge as the stage starts, when the stage has a frond with a bridge. Measured on the page, the bake costs 16-107 ms the first time and 0 after, so it must not run on the frame the bridge first shows. `drawFrond` (:1523) passes the deck line and its y. `FROND_DECK.frameW` is gone (no longer used).
+- `src/game/w4Play.ts:281-282`: W4Play bakes the bridge as the stage starts, when the stage has a frond with a bridge. Measured on the page, the bake costs 16-107 ms the first time and 0 after, so it must not run on the frame the bridge first shows. `drawFrond` (:1525) passes the deck line and its y. `FROND_DECK.frameW` is gone (no longer used).
 - `src/game/fix43.test.ts`:
   - **1c** now follows each world point back through every canvas it was drawn through (the screen, the bake, its scratch canvas) to the atlas pixel. The bar is the same: the painting within 8 px of his feet at 31 points, both ways.
   - **1d is new:** one unrolled bridge = 1 drawImage a frame, three frames running; the bake is made as the stage starts (2 canvases); there is no re-bake.
@@ -74,4 +74,4 @@ Best single crops: `stills/edge-3x-r2b-upright-dsf2.png` and `stills/edge-3x-r2-
 - A bend that only lives in the painting's own pixels (a uniform scale) bakes ONCE for every placement. Check that before baking per instance.
 - A vite dev server whose worktree is moved with `git checkout` serves timestamped (`?t=`) copies of the changed modules. A page hook that does `import('/src/game/engine.ts')` then patches a different copy, and never fires. Restart the dev server after a checkout. This cost about 15 min.
 
-Hours: about 0.75 (11:19 AM to 12:05 PM ET). Cost: get_session shows no dollar figure.
+Hours: about 0.75 (11:19 AM to 12:00 PM ET, the report push). Cost: get_session shows no dollar figure.
