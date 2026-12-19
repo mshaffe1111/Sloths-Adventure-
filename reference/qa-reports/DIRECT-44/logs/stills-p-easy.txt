@@ -1,0 +1,6 @@
+BUILT upright {"stage":"4-4","easy":true,"roots":31,"animals":0,"width":21250}
+shot reference/qa-reports/DIRECT-44/stills-p/easy/4-4-easy-petal-after-swing2-upright.jpg {"x":12450,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-p/easy/4-4-easy-petal-after-swing3-upright.jpg {"x":19050,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-4","easy":true,"roots":31,"animals":0,"width":21250}
+shot reference/qa-reports/DIRECT-44/stills-p/easy/4-4-easy-petal-after-swing2-sideways.jpg {"x":12450,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-p/easy/4-4-easy-petal-after-swing3-sideways.jpg {"x":19050,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 

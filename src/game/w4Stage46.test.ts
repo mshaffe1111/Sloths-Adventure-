@@ -142,7 +142,7 @@ function run(w: W4Play, h: W4Host, seconds: number, each?: () => void) {
   }
 }
 
-test('the mist: thick until he stands still on the spot, clear once it settles, and back again a couple of seconds after he moves', () => {
+test('the mist: thick until he stands still on the spot, clear once it settles, and clear it stays after he moves on (what it has done stays: the lead 12-17, ENG-43FIX)', () => {
   for (const s of SEEDS.slice(0, 4)) {
     const st = build(s);
     const m = st.proto.w4!.patience![0];
@@ -159,13 +159,12 @@ test('the mist: thick until he stands still on the spot, clear once it settles, 
     // the view drifts up over the column while he stands there
     const look = w.look(player.x, player.y);
     assert.ok(look && look.u === 1 && look.y < m.y, `seed ${s}`);
-    // moving, it rises again slowly: still clear-ish for a moment, gone in about two seconds
+    // moving on, it stays settled: the ledges keep showing (it used to rise again within two seconds, and Dot said to remember the way)
     player.vx = 200;
     run(w, h, 0.5);
-    assert.ok(w.mistAt(step.y) < 0.5, `seed ${s}: the mist came back at once`);
-    run(w, h, 2);
-    assert.ok(w.mistAt(step.y) > 0.9, `seed ${s}: the mist never came back`);
-    assert.ok(tips.includes('w4:mist'), `seed ${s}: Dot does not say to remember the way`);
+    assert.ok(w.mistAt(step.y) < 0.05, `seed ${s}: the mist came back as he moved`);
+    run(w, h, 10);
+    assert.ok(w.mistAt(step.y) < 0.05, `seed ${s}: the mist came back`);
     // the hidden ledges stay solid the whole time (the engine never takes them away)
     for (const id of m.hides!) assert.ok(!plats.find((p) => p.id === id)!.broken);
   }

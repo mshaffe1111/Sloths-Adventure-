@@ -518,3 +518,197 @@ test('a waiting lesson whose thing is done meanwhile is dropped unsaid: the peta
   q.push(lessonDotLine('heart', 'screen')!, 3000);
   assert.ok(run(q, 3000, 6000, e).includes('lesson:heart:0'));
 });
+
+/**
+ * ENG-MUST (12-15): a must line (the locked exit's, a stage warning) is never held back (CALM's rule): due while a card is up and
+ * untapped on the phone (readDone, fadeK 3: an untapped card stays 3x its reading time), it is the card up within its urgent time,
+ * GUIDE.minShowMs, whatever that card is: a wayside story card (4-3: Dot's molting card at the great bud's door), a teach card, or another
+ * must card (a stage warning, a second locked-exit line: before, the exit's line waited out that card's 3x, 11.5 s on 4-3's words). The
+ * card it cut comes back after it, once, to be read in full; two must lines do not take turns cutting each other. On Tips, Help, Quiet.
+ */
+test('a must line due while any card is up untapped on the phone comes within its urgent time, and the card cut comes back once', async () => {
+  const { DotSay, gapFor } = await import('./dotSay.ts');
+  const { engineGuideLine } = await import('./dotLines.ts');
+  const shut = "A Heartbloom! And it's sitting right on the shrine door.";
+  const up: Array<[string, () => GuideLine | null]> = [
+    ['wayside story card', () => ({ key: 'story:L', text: "Don't look at my tail. It's molting season. That's a real season. I looked it up.", kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 })],
+    ['teach card', () => line('teach', 'teach', 'Thick mist! Maybe it settles if you wait.', { stageTeach: true })],
+    ['stage warning (a must)', () => engineGuideLine("This river's deep. Watch your step.", '4-3', { dot: true, ms: 3000, warn: true })],
+    ['another locked-exit line (a must)', () => engineGuideLine('Sealed: collect 3 more petals first.', '4-3', { dot: true, ms: 3000, lock: true })],
+  ];
+  // (due 2 s into the card, and 0.5 s into it: the second waits for the card's minimum time, from tick)
+  for (const due of [7000, 5500]) for (const help of ['reminders', 'teach', 'quiet'] as const) for (const [name0, mk] of up) {
+    const name = `${name0}, due ${due - 5000} ms in`;
+    const q = new GuideQueue(true, gapFor(help));
+    q.readDone = true;
+    q.fadeK = 3;
+    const say = new DotSay(q, help, new Set(), new Set());
+    const first = mk()!;
+    const starts: Array<[string, number]> = [];
+    const tickTo = (t0: number, t1: number) => {
+      for (let t = t0; t <= t1; t += 1000 / 30) {
+        q.tick(t, env());
+        for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, t]);
+      }
+    };
+    say.say(first, 5000);
+    tickTo(5000, due);
+    // (Quiet keeps only the must-know and the story: a teach card is not said there, so there is nothing up to hold the must line)
+    if (!starts.some(([k]) => k === first.key)) { assert.ok(help === 'quiet' && first.kind === 'teach', `${help}/${name}: the card came up`); continue; }
+    const must = engineGuideLine(shut, '4-3', { dot: true, ms: 3000, lock: true })!;
+    assert.equal(must.kind, 'must');
+    say.say(must, due);
+    for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, due]);
+    tickTo(due, due + 60000);
+    const at = starts.find(([k]) => k === must.key)?.[1] ?? Infinity;
+    assert.ok(at - due <= GUIDE.minShowMs, `${help}/${name}: the locked exit's line came ${Math.round(at - due)} ms after it was due (at most ${GUIDE.minShowMs})`);
+    const back = starts.filter(([k]) => k === first.key);
+    assert.equal(back.length, 2, `${help}/${name}: the card it cut came back once to be read in full (${back.length} starts)`);
+    assert.ok(back[1][1] > at, `${help}/${name}: after the must line`);
+    assert.equal(starts.filter(([k]) => k === must.key).length, 1, `${help}/${name}: the must line once (no taking turns)`);
+  }
+});
+
+/**
+ * The lead's guard (12-15, DIRECT-42 could not see it on the page: the story card left by itself first): a STAGE TEACH line (the level's
+ * own teach row, `teach: true`: 4-2's warm-air form) due while an untapped wayside story card is up comes in over it (ownLine, ownCutIn:
+ * once the card has had its minimum time), on Tips, on the phone; the story card comes back once after it.
+ */
+test("a stage teach line due while an untapped wayside story card is up comes in over it on Tips, and the story card comes back once", async () => {
+  const { DotSay, gapFor } = await import('./dotSay.ts');
+  const { engineGuideLine } = await import('./dotLines.ts');
+  const teachRows: Array<[string, string]> = [['4-2', 'Warm air off the spray! Glide into it and up you go.'], ['4-7', 'Warm air rising out of the mist! Glide into it and it lifts you']];
+  for (const [stage, text] of teachRows) for (const dueIn of [500, 3000]) {
+    const name = `${stage} '${text.slice(0, 20)}...', due ${dueIn} ms into the card`;
+    const q = new GuideQueue(true, gapFor('reminders'));
+    q.readDone = true;
+    q.fadeK = 3;
+    q.seesScreen = true;
+    const say = new DotSay(q, 'reminders', new Set(), new Set());
+    const story: GuideLine = { key: `story:${stage}`, text: 'The leaf is bigger than he is. He holds it over his head and steps off the edge before he can think about it.', kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 };
+    const starts: Array<[string, number]> = [];
+    const tickTo = (t0: number, t1: number) => {
+      for (let t = t0; t <= t1; t += 1000 / 30) {
+        q.tick(t, env());
+        for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, t]);
+        // (her card lands at once: the view reports it on screen)
+        if (q.cur && !q.cur.onScreen) q.onScreen(t);
+      }
+    };
+    tickTo(0, 5000);
+    say.say(story, 5000);
+    tickTo(5000, 5000 + dueIn);
+    assert.equal(starts.find(([k]) => k === story.key)?.[1] !== undefined, true, `${name}: the story card came up`);
+    const due = 5000 + dueIn;
+    const l = engineGuideLine(text, stage, { dot: true, ms: 4000, teach: true });
+    assert.ok(l && l.kind === 'teach' && l.stageTeach, `${name}: a stage teach line (${l?.kind})`);
+    assert.ok(say.allows(l!), `${name}: Tips says it`);
+    say.say(l!, due);
+    for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, due]);
+    tickTo(due, due + 90000);
+    const story0 = starts.find(([k]) => k === story.key)![1];
+    const at = starts.find(([k]) => k === l!.key)?.[1] ?? Infinity;
+    const by = Math.max(due, story0 + GUIDE.minShowMs) + 100;
+    assert.ok(at <= by, `${name}: the teach line came at ${Math.round(at - due)} ms after it was due (by ${Math.round(by - due)} ms)`);
+    const back = starts.filter(([k]) => k === story.key);
+    assert.equal(back.length, 2, `${name}: the story card came back once after (${back.length} starts)`);
+    assert.ok(back[1][1] > at, `${name}: after the teach line`);
+  }
+});
+
+test('(3) a story card cut short comes back once, in full; cut short again, it does not come back a second time (by the level\'s line, by a must)', async () => {
+  const { engineGuideLine } = await import('./dotLines.ts');
+  for (const second of ['teach', 'must'] as const) {
+    const q = new GuideQueue(true, 30000);
+    q.readDone = true;
+    q.fadeK = 3;
+    q.seesScreen = true;
+    const story: GuideLine = { key: 'story:L', text: 'The leaf is bigger than he is. He holds it over his head and steps off the edge before he can think about it.', kind: 'story', who: 'Dot', source: 'story', waitMs: 60000 };
+    const starts: Array<[string, number]> = [];
+    const tickTo = (t0: number, t1: number) => {
+      for (let t = t0; t <= t1; t += 1000 / 30) {
+        q.tick(t, env());
+        for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, t]);
+        if (q.cur && !q.cur.onScreen) q.onScreen(t);
+      }
+    };
+    tickTo(0, 5000);
+    q.push(story, 5000);
+    tickTo(5000, 8000);
+    q.push(engineGuideLine('Warm air off the spray! Glide into it and up you go.', '4-2', { dot: true, ms: 4000, teach: true })!, 8000);
+    // (to its second showing, then 2 s into it)
+    let t = 8000;
+    while (starts.filter(([k]) => k === 'story:L').length < 2 && t < 60000) { tickTo(t, t + 100); t += 100 + 1000 / 30; }
+    const back = starts.filter(([k]) => k === 'story:L');
+    assert.equal(back.length, 2, `${second}: it came back once (${back.length})`);
+    const t2 = back[1][1] + 2000;
+    tickTo(t, t2);
+    const cutter = second === 'teach' ? engineGuideLine('Thick mist! Maybe it settles for sloths who wait.', '4-3', { dot: true, ms: 4000, teach: true })! : engineGuideLine("A Heartbloom! And it's sitting right on the shrine door.", '4-3', { dot: true, ms: 3000, lock: true })!;
+    assert.ok(q.cur?.line.key === 'story:L', `${second}: the story card is up again when the second line comes`);
+    q.push(cutter, t2);
+    tickTo(t2, t2 + 120000);
+    assert.equal(starts.filter(([k]) => k === 'story:L').length, 2, `${second}: not a third time`);
+    assert.ok(starts.some(([k]) => k === cutter.key), `${second}: the second line was said`);
+  }
+});
+
+/**
+ * ENG-MUST (B), the lead's ruling 12-15 6:43 PM: on the phone a card that has had its whole reading time gives way to a line waiting (that
+ * may start), and does not come back; it stays its untapped 3x (R-165.175, the slow reader) only while nothing waits. 4-3: Meeca's note
+ * (27.5 s to read) held the panel's line and Dot's molting line 82.5 s, to the shrine (DIRECT-43's trace).
+ */
+test('(B) a card read in full gives way to a line waiting; alone, it keeps its 3x', async () => {
+  const { DotSay, gapFor } = await import('./dotSay.ts');
+  const { engineGuideLine } = await import('./dotLines.ts');
+  const { FADE_K } = await import('./dotGuide.ts');
+  const note = "Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.\n\nGrandma said the Heartbloom only opens for people who aren't in a hurry. I always thought she was being poetic. I'm starting to think she was giving instructions.\n\nLove, M.";
+  const behind: Array<[string, GuideLine]> = [
+    ['a general line (the shrine opening)', { key: 'goal:done', text: 'The shrine is open! On you go.', kind: 'goal', who: 'Dot', source: 'engine', waitMs: 120000 }],
+    ['a wayside story line', { key: 'story:L', text: "Don't look at my tail. It's molting season. That's a real season. I looked it up.", kind: 'story', who: 'Dot', source: 'story', waitMs: 120000 }],
+  ];
+  for (const help of ['reminders', 'teach'] as const) for (const [name, w] of [...behind, ['nothing', null] as const]) {
+    const q = new GuideQueue(true, gapFor(help));
+    q.readDone = true;
+    q.fadeK = FADE_K;
+    q.seesScreen = true;
+    const say = new DotSay(q, help, new Set(), new Set());
+    const ends: Array<[string, number, string]> = [];
+    const starts: Array<[string, number]> = [];
+    const tickTo = (t0: number, t1: number) => {
+      for (let t = t0; t <= t1; t += 1000 / 30) {
+        q.tick(t, env());
+        for (const ev of q.drain()) if (ev.type === 'start') starts.push([ev.show.line.key, t]); else ends.push([ev.show.line.key, t, ev.why]);
+        if (q.cur && !q.cur.onScreen) q.onScreen(t);
+      }
+    };
+    tickTo(0, 5000);
+    const n = engineGuideLine(note, '4-3', { dot: true, ms: Math.max(4, note.length / 14) * 1000, who: 'Dot', laid: true })!;
+    say.say(n, 5000);
+    tickTo(5000, 6000);
+    const at0 = starts.find(([k]) => k === n.key)![1];
+    if (w) assert.ok(say.say(w as GuideLine, 8000), `${help}/${name}: the setting lets it through`);
+    tickTo(6000, 5000 + 4 * readMs(note));
+    const end = ends.find(([k]) => k === n.key)!;
+    const tag = `${help}/${name}`;
+    if (!w) {
+      assert.ok(end[1] - at0 >= FADE_K * readMs(note) - 100, `${tag}: alone, the note stays its ${FADE_K}x (${Math.round(end[1] - at0)} ms)`);
+      continue;
+    }
+    // (ENG-QUEUE ruling 2, the lead 12-15 8:15 PM: a wayside aside waiting behind the note, 27.5 s to read, is past its moment (LATE.ms) long
+    //  before the note is read: dropped unsaid, never in another beat; the note, with nothing waiting then, keeps its 3x. Was: the aside
+    //  came a story gap after the note gave way at its reading time)
+    if ((w as GuideLine).key.startsWith('story:')) {
+      assert.ok(!starts.some(([k]) => k === (w as GuideLine).key), `${tag}: the aside is dropped, not said ${Math.round(readMs(note) / 1000)} s late`);
+      assert.ok(end[1] - at0 >= FADE_K * readMs(note) - 100, `${tag}: nothing waits then: the note stays its ${FADE_K}x`);
+      continue;
+    }
+    // (ENG-QUEUE ruling 3: it goes once read, and the line waiting comes a breath after, whatever the gaps between lines. Was: or once the
+    //  line waiting may start by the gaps, Tips' 30 s, Help's 15 s from the note's start)
+    const may = readMs(note);
+    assert.equal(end[2], 'read', `${tag}: the note ended read`);
+    assert.ok(end[1] - at0 >= readMs(note) - 50 && end[1] - at0 <= may + 100, `${tag}: the note gave way at ${Math.round(end[1] - at0)} ms (read ${readMs(note)}, may start ${may}), not its ${FADE_K}x ${FADE_K * readMs(note)}`);
+    const next = starts.find(([k]) => k === (w as GuideLine).key)?.[1] ?? Infinity;
+    assert.ok(next - end[1] <= GUIDE.storyGapMs + 100, `${tag}: ${name} came ${Math.round(next - end[1])} ms after the note went`);
+    assert.equal(starts.filter(([k]) => k === n.key).length, 1, `${tag}: the note does not come back`);
+  }
+});

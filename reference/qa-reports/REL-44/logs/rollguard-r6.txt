@@ -1,0 +1,7 @@
+# rollGuard.test.ts + rollGuardPatience.test.ts on 995e568a590d719ee96e142805d40ea13f4329cc (M-R6); Thu Dec 17 17:22:55 EST 2026
+# tests 37
+# pass 37
+# fail 0
+# todo 0
+EXIT 0
+Thu Dec 17 17:25:11 EST 2026

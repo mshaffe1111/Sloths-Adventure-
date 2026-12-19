@@ -118,6 +118,12 @@ export interface StageHint {
    */
   teach?: true;
   /**
+   * the THING this line teaches (a dotTips.ts FIRST_OF thing: 'chimes'): the level's data names it, so the line is that thing's teach.
+   * Tips says a thing once per save, by whichever line comes first (this one, a kit's tip about it, a zone's fallback); Help once a
+   * stage. A line that names no thing is as before (ENG-CHIME: 4-2's gust row and the kit's chime tip were both said)
+   */
+  thing?: string;
+  /**
    * a stage's own STORY beat (2-7's hand-over and race challenge, a line said once after a moment): said by this speaker as a story
    * line, on the story switch on every help setting (engine.ts GuideOpts `who`; dotLines.ts engineGuideLine). Without it a plain line
    * is chatter to Tips, Normal's default, and is dropped there (dotGuideHelp.ts helpAllows; ENG-JETTY's scan). The data says so
@@ -4575,7 +4581,7 @@ export const KNOT_PULLEY_TIPS: RoomTips = { enter: 'I knotted us a pulley!', hol
  *
  * `mist` (4-6 Above the Mist): the same climb up the cliff, then up through a bank of mist toward the eagle nests. In the mist the way
  * up is a column of small hidden ledges: stand still on the wide ledge at its foot and the mist settles and shows them (patience.ts,
- * kind 'mist'); move and it slowly rises again, so the way must be remembered. The ledges are solid all along, and the wide ledge at
+ * kind 'mist'); once settled it stays settled (what it has done stays: the lead, 12-17). The ledges are solid all along, and the wide ledge at
  * the foot of each column catches every miss, so a slip costs a look, never a life. The first column is two ledges, then four, then
  * five. Above the mist the nests: eaglets asleep on wide ledges (eaglet.ts); move near one while they look about and their wings blow
  * him back a few steps, so go while they sleep and stand still while they look. The first nest is alone on its ledge, then a ledge
@@ -4956,8 +4962,8 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
     sizes.forEach((n, k) => {
       const foot = cur;
       const cx = Math.round(foot.x + foot.width / 2);
-      if (k === 0) hint('Thick mist! Stand still here and it settles to show the ledges. Then remember the way', 'Thick mist! Stand still here and it settles to show the ledges. Then remember the way', 'Thick mist! Stand still here and it settles to show the ledges. Then remember the way', foot.y + 10);
-      if (k === 1) hint('Further up this time. Stand still, look hard, and remember', 'Further up this time. Stand still, look hard, and remember', 'Further up this time. Stand still, look hard, and remember', foot.y + 10);
+      if (k === 0) hint('Thick mist! Stand still here and it settles to show the ledges.', 'Thick mist! Stand still here and it settles to show the ledges.', 'Thick mist! Stand still here and it settles to show the ledges.', foot.y + 10);
+      if (k === 1) hint('More mist further up. Stand still and it settles again.', 'More mist further up. Stand still and it settles again.', 'More mist further up. Stand still and it settles again.', foot.y + 10);
       // the column: one small ledge to a step, in one of three lanes (left, middle, right of the foot), never the same lane twice
       // running unless the dice say so; each a plain hop up from the last
       const rise = R.i(66, 72);

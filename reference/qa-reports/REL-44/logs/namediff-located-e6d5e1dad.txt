@@ -1,0 +1,21 @@
+old 5904 tests, new 5909 tests; new fails 0
++7 / -2
+  + 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+  + 1b a frond's drawn span runs from its root to the far end of its bridge, either way it unrolls (frondSpan)
+  + 1c leftward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+  + 1c rightward: wherever he stands on the bridge, the painting is under his feet (within 8 px), not arched over him
+  + 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+  + the mist shows the ledges once settled, and what it has done stays: moving on, it never rises again (the lead 12-17, ENG-43FIX)
+  + the mist: thick until he stands still on the spot, clear once it settles, and clear it stays after he moves on (what it has done stays: the lead 12-17, ENG-43FI
+  - the mist shows the ledges once settled, and rises again when he moves
+  - the mist: thick until he stands still on the spot, clear once it settles, and back again a couple of seconds after he moves
+# located (git grep -F on freeze 4 e6d5e1dad for '+', on freeze 3 579a85d8c for '-'):
+  + src/game/fix43.test.ts  : a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on s
+  + src/game/fix43.test.ts  :  a frond's drawn span runs from its root to the far end of its bridge, either wa
+  + src/game/fix43.test.ts:109 (a template name: `1c ${dir ...}`) : 1c leftward: wherever he stands on the bridge, the painting is under his feet (wit
+  + src/game/fix43.test.ts:109 (a template name: `1c ${dir ...}`) : 1c rightward: wherever he stands on the bridge, the painting is under his feet (wi
+  + src/game/fix43.test.ts  : 4-3, played: the mist settles while he stands, and stays settled while he walks 
+  + src/game/patience.test.ts  : e mist shows the ledges once settled, and what it has done stays: moving on, it 
+  + src/game/w4Stage46.test.ts  : e mist: thick until he stands still on the spot, clear once it settles, and clea
+  - src/game/patience.test.ts  : e mist shows the ledges once settled, and rises again when he moves
+  - src/game/w4Stage46.test.ts  : e mist: thick until he stands still on the spot, clear once it settles, and back

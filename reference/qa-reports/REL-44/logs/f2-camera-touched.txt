@@ -1,0 +1,7 @@
+# freeze 2 261a94d6860a2c94fba8751357ba8c04e4dfdcff: every camera test (67 files reading the camera) + the touched since c609c46d2 (eraRoll's 17 readers, storyNoTwice, directLevel43, zones, mistLook, ciTests): 88 files; nice 19; Thu Dec 17 17:42:37 EST 2026
+# tests 833
+# pass 833
+# fail 0
+# todo 0
+EXIT 0
+Thu Dec 17 17:47:59 EST 2026

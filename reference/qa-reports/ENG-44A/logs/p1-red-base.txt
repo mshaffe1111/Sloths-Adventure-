@@ -1,0 +1,5 @@
+# P1 RED on the base ae51d398c: linesRow.test.ts and linesHarness.ts copied from 25fe9036c onto the base, nothing else
+not ok 1 - src/game/linesRow.test.ts
+  error: 'test failed'
+# pass 0
+# fail 1

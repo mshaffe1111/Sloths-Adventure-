@@ -29,6 +29,7 @@
  */
 import { FRIENDS } from '../../src/game/friends.ts';
 import { DT, RealPlay, jumpHold, levelConfig, type Pad } from '../../src/game/realPlay.ts';
+import { phonePointer } from '../../src/game/phonePointer.ts';
 import { glanceView, glancing, hurt, reachBox, sparedPass, tellOf, touches } from '../../src/game/predators/core.ts';
 import type { PredatorDef, PredatorState } from '../../src/game/predators/types.ts';
 import { LEAD, leashOf, type Led, type LeadRow } from '../../src/game/lead.ts';
@@ -66,6 +67,7 @@ import { padShows } from '../../src/game/pieces/padPiece.ts';
 import { PAD_FAIR } from '../../src/game/gen2/rideLay.ts';
 import { beatAt, beatOf, type Beat } from '../../src/game/clock.ts';
 import { POD, fallSeconds } from '../../src/game/podfall.ts';
+import { PATIENCE, spotY, type PatienceSpot, type PatienceState } from '../../src/game/patience.ts';
 import { airStep, ASSIST, blockBeside, canGrabSwing, lipHasRoom, WALL_H, DOUBLE_RISE, FORGIVE, secondJumpV, JUMP_RISE, PHYS, SWING, reachJump, reachJumpHeld, TIMED, pressLaunches, groundStep, takeOffStep, vineAmp, vinePeriod, LAND_HALF } from '../../src/game/physics.ts';
 import { GLIDE, glideBrake } from '../../src/game/glide.ts';
 import { CRADLE, KIT, flyAll, flyStep, throwStart, type FlightWorld, type ThrowKind } from '../../src/game/puzzleKit.ts';
@@ -112,7 +114,10 @@ import { flownKey } from '../../src/game/gen2/wheelLay.ts';
 import { flowerLeft, flowerOpen, moonFlowers, type Flower } from '../../src/game/moon.ts';
 import { DARK_AHEAD, darkRims, litAhead, RimWatch, rimAir, runOffRims, type DarkRim, type RimCrossing } from '../../src/game/gen2/dark.ts';
 import { clockLitAt, clockLitLeft, drowsyJump, litRing, type Zone } from '../../src/game/zones.ts';
-import { HAND_REACH, ropeSpeed } from '../../src/game/rope.ts';
+import { HAND_REACH, ROPE_RISE, ropeSpeed } from '../../src/game/rope.ts';
+import { winchPhase, type Winch } from '../../src/game/pieces/winchPiece.ts';
+import { LINE_HOP } from '../../src/game/lineReach.ts';
+import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 
@@ -326,6 +331,10 @@ const HUM_CLIMB_NEAR = 240;
  *  does not wait it out (padRead).
  *  Off: the plants (tools/inspect/barBots.test.ts) */
 export const BAR_SKILL = { dripWait: true, inStep: true };
+/** the soldiers' lines (linePlan, ENG-44A): a hop from one line to the next takes about this long (s), and a broken end's let-go flies
+ *  about this long on the gust (s: lineReach.ts's held hop with the leaf, 360 px at the gust's push); a hanging line this near a line's
+ *  end (px, its anchor) is the next hold */
+export const SOLDIER = { hop: 0.7, flight: 1.0, swingReach: 420, margin: 3 } as const;
 export const LINE_SKILL = { waitTail: true, fetch: true, leadLine: true, keepRoad: true, hopBack: true, fetchClock: true, noLineGo: true };
 /** the edge-press jumps KEEP-THE-ROAD changed (a ledge of the other road in reach, not taken): the proof it touches no shipped stage */
 export const ROAD_TRIPS = { n: 0 };
@@ -347,6 +356,16 @@ export const CAGE_SKILL = { punch: true, climb: true };
  */
 export const FERN_SKILL = { search: true };
 /**
+ * The patience skill (ENG-43A; src/game/patience.ts; stillRow.test.ts plants it off -> RED): a patience spot ahead of him at his height
+ * (where its ground is now: a bud's pad as high as it has lifted) that has not done its work (a frond to unroll, a bud to open and lift
+ * him, the mist to settle) and is not in the shade of one grown: he walks onto its middle and takes his thumb off, standing still until
+ * it is full (a bud: open and at its top), then goes on. The great bud before a shut shrine the same. Any stage's spots, by their data.
+ */
+export const STILL_SKILL = { wait: true };
+/** how far ahead a spot is gone to (px, from his middle to its middle), and how far behind him it still counts (he stopped a little past it) */
+const STILL_AHEAD = 220;
+const STILL_BEHIND = 70;
+/**
  * A cage `dx` px across from him on a climbing vine (the way he faces) is in his blow's reach: the engine's airKick box (fight.ts MOVES,
  * p.x + 4 to p.x + 78 the way he faces) against the cage's 48 px box (engine.ts strike), 8 px inside it either side. A cage on a post's
  * shelf beside the rope (2-3's mooring post, BUILD-23c: 45 px right of it) is reached as one hung on the rope itself.
@@ -356,11 +375,9 @@ export function vineReaches(dx: number): boolean {
   return dx > k.x - 24 + 8 && dx < k.x + k.w + 24 - 8;
 }
 
-// a phone: the lessons and tips say "slide" and "flick", not keys (lessons.ts lessonInputMode reads pointer: coarse)
-{
-  const w = (globalThis as Record<string, any>).window;
-  if (w) w.matchMedia = (q: string) => ({ matches: /coarse/.test(q), addEventListener() {}, removeEventListener() {} });
-}
+// a phone: the lessons and tips say "slide" and "flick", not keys (lessons.ts lessonInputMode reads pointer: coarse); every other query says
+// no in Node and keeps a real page's own answer when a page player imports this bot into the game (phonePointer.ts, ENG-CARD)
+phonePointer(false);
 
 // ───────────────────────────── who plays ─────────────────────────────
 
@@ -541,6 +558,14 @@ export interface FirstTimer {
    *  toy only): his middle past his wood's end and the engine still standing him on it, the steer drops, he is turned back and walks to
    *  and fro at the lip */
   noLipEnd?: boolean;
+  /** PLANT (ENG-WIND job 8): off the way (on wood the route never crosses, over it, after a ride or a fall), no way down off his wood's
+   *  end toward the way: he paces under the way's x, as before (the shade toy 4-31's petal shelf) */
+  noOffWayDown?: boolean;
+  /** PLANT (ENG-WIND job 8): off the way and under it (a fall onto wood the route never crosses), no heading for his wood's way up (a
+   *  bud): he walks back into the face under the way's point, as before (the crumble toy 4-38) */
+  noOffWayUp?: boolean;
+  /** PLANT (ENG-WIND job 8): a still spot's aim is kept when a fall takes him off its height: he stands under it until its time runs out */
+  noAimLetDown?: boolean;
   /** with the way on straight under his run and never coming out past it, no end of the run picked (darkBots.test's roll 15 toy only):
    *  he stands over it turning, by a side wall, until stranded */
   noOpenEnd?: boolean;
@@ -758,12 +783,27 @@ export interface Pt { x: number; y: number; /** a point along a shimmy rope (rou
 const PIN_AT = 50;
 /** off the way: further than this from his place along it (Progress.off), he has fallen off it (the fall-back rewind; relocate's pin floor) */
 const OFF_WAY = 260;
+/** px: off the way for the bots' re-plan on a let-down (FirstTimerRun.offWayUp, downEnd off a tower; ENG-WIND job 8): further than this
+ *  from the point he is at along the way. A route that rises through a bud's lift or a step is drawn as a slant over the floor he walks,
+ *  so its points ahead are over his head while he is ON the way (the still toy 4-32's bud: 32 px off); a ride or a fall sets him a storey
+ *  off it (the shade toy's shelf 168+, the crumble toy's lower floor 182+). Read by the route's points alone, the slant was a let-down:
+ *  on every stage with one, the re-plan sent him at the bud early, ENG-WIND job 8 step 4 (109 of 594 rows worse) */
+export const OFF_REANCHOR = 120;
+/** s: off the way OVER it is read only on the wood a bud's ride set him on, for this long after it filled (downEnd; ENG-WIND job 8 step 4:
+ *  read anywhere, a perch up a trunk over the way (4-2's glide climbs) was 'off the way' and he walked off it, 0 -> 4 rescues, middle N 1) */
+export const RIDE_REANCHOR_S = 30;
 /** px: how far along x a fallen bot's `level` point may be (Progress.relocate); past it, the plain nearest point (ENG-285) */
 export const LEVEL_REACH = 600;
 /** px: more than a double's reach under the point he is at along the way: he fell off it (Progress.under, BUILD-26f) */
 export const UNDER_REACH = 175;
 /** a rewind's reach across from a climbing vine at his feet (Progress.relocate's `climb`): a field's vines stand 80 px apart, one step */
 export const CLIMB_ACROSS = 90;
+/** a soldiers' line's route points over him (Progress.overLine): rope points lie at the ledges' height under their line (route.ts); a hung
+ *  deck stands 20 px under that (4-4: the deck's top 720, the ledges 700). Within this across and up or down, a point is over him */
+export const LINE_OVER = { x: 60, y: 40 } as const;
+/** he is within a jump of a soldiers' line over him: its rope this far over his feet at most (px; ROPE_RISE 146 from a ledge, 166 from
+ *  4-4's hung deck: a plain jump catches it from there, hungRow.test.ts) */
+export const LINE_JUMP = 190;
 export class Progress {
   cur = 0;
   hi = 0;
@@ -779,6 +819,11 @@ export class Progress {
    *  ground's outbound points lie beside its return points, and the nearer one pulled him back out to the stone: a middle bot hopped
    *  stone to pad and back for 20 s, 2-2 Easy seed 12, FIX-22). Kept through a respawn */
   private pinFloor = 0;
+  /** a way on set for this frame by the run, over the route's (the run's re-anchor off the way: FirstTimerRun.offWayUp, ENG-WIND job 8) */
+  via: Pt | null = null;
+  /** he stands under a soldiers' line, within a jump of it (the bot's lineOverhead, set each frame and before a relocate): the line's own
+   *  rope points are his way on from where he stands, a hung deck's (4-4, ENG-44B) */
+  overLine = false;
   constructor(readonly pts: Pt[]) {}
   /** the furthest point he may be followed to: up to the next pin he has not stood at */
   private cap(i: number): number {
@@ -861,6 +906,18 @@ export class Progress {
     //  those, the points under him. Ranked by distance alone, a leg 320 px UNDER the floor he stood on (y weighs 0.7) beat the way along
     //  that floor 325 px off: a pod's knock off 1-4's vine field left him standing over a leg he could not drop to, each rewind a 'fall',
     //  to a rescue (child N 8 and 14, BUILD-26k))
+    // (under a soldiers' line, within a jump of it (overLine): the line's points straight over him are his place, LINE_OVER. A hung deck
+    //  over the white has no point of its own; with rope points never his place, a respawn on 4-4's deck under L11 put him at the works'
+    //  ledge 8,800 px back, and he went back along the line and off its start into the gust gap, five lives: ENG-44B, expert Normal 8)
+    const over = (i: number) => this.overLine && !!this.pts[i].rope && Math.abs(this.pts[i].x - p.x) <= LINE_OVER.x && Math.abs(this.pts[i].y - p.y) <= LINE_OVER.y;
+    if (this.overLine && this.pts.some((_, i) => this.cap(i) === i && i >= this.pinFloor && over(i))) {
+      let oi = -1, od = Infinity;
+      for (let i = 0; i < this.pts.length; i++) if (this.cap(i) === i && i >= this.pinFloor && over(i) && this.d(i, p) < od) { od = this.d(i, p); oi = i; }
+      this.cur = oi;
+      this.hi = oi;
+      this.floor = 0;
+      return;
+    }
     const ok = (i: number) => this.cap(i) === i && i >= this.pinFloor && !this.pts[i].rope
       && (!level || (this.pts[i].y >= p.y - 80 && this.pts[i].y <= p.y + band && Math.abs(this.pts[i].x - p.x) <= LEVEL_REACH));
     // (`band`: a rewind by `under` takes only the points about his own height: with the plain 'his height or below' it took a point
@@ -902,6 +959,7 @@ export class Progress {
   }
   /** the point he heads for: the first one ahead that is more than `far` px from him */
   target(p: Pt & { hanging?: boolean }, far = 90): Pt | null {
+    if (this.via) return this.via;
     if (!this.pts.length) return null;
     for (let i = this.cur; i < this.pts.length; i++) {
       const q = this.pts[i];
@@ -909,7 +967,8 @@ export class Progress {
       if (this.pin < this.pins.length && i >= this.pins[this.pin]) return this.pts[this.pins[this.pin]];
       // (a rope's line is in the air: off it, he heads for where it starts, its ledge's end, until he stands there; from a step under it
       // the line's far points pulled him off the step away from the ledge: FIX-22, 2-2's dip)
-      if (q.rope && !p.hanging) {
+      // (under a soldiers' line, overLine: its points over him are the way on, up to it, never back along it to its start: ENG-44B)
+      if (q.rope && !p.hanging && !this.overLine) {
         let k = i;
         while (k > 0 && this.pts[k - 1].rope) k--;
         const at = this.pts[k];
@@ -969,7 +1028,7 @@ class DotShadow {
     if (this.sayer) this.sayer.say(l, this.clock);
     else this.queue.push(l, this.clock);
   }
-  engine(text: string, seconds: number, passed: boolean | undefined, o?: { teach?: true; lock?: true; warn?: true }) {
+  engine(text: string, seconds: number, passed: boolean | undefined, o?: { teach?: true; lock?: true; warn?: true; thing?: string }) {
     if (passed) {
       const l = engineGuideLine(text, this.stageId, { dot: true });
       if (l) this.queue.clear((q) => q.key === l.key, this.clock);
@@ -981,7 +1040,8 @@ class DotShadow {
     }
     // (the locked exit's line as the phone takes it: a must, whatever its words, DotGuide.tsx engineLine; R-165.241)
     // (a stage's warning, a must on every setting: engine.ts GuideOpts `warn`, as the phone takes it)
-    this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn }));
+    // (the thing a line names, engine.ts GuideOpts `thing`: that thing's teach, said once per save on Tips, as the phone takes it, ENG-CHIME)
+    this.say(engineGuideLine(text, this.stageId, { dot: true, ms: seconds * 1000, teach: !!o?.teach, lock: !!o?.lock, warn: !!o?.warn, thing: o?.thing }));
   }
   lesson(id: LessonId, holding: boolean) {
     this.say(lessonDotLine(id, 'screen', holding));
@@ -1020,7 +1080,7 @@ class DotShadow {
     }
     this.prevLives = v.lives;
     const danger = !v.flight && (inDanger(v) || v.boss || v.chase);
-    this.queue.tick(this.clock, { danger, hold: t < 1, moveCount: (m) => this.moves.count(m), swinging: v.swinging, gone: (l) => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, v) });
+    this.queue.tick(this.clock, { danger, hold: t < 1, moveCount: (m) => this.moves.count(m), swinging: v.swinging, gone: (l) => !!l.topic && GONE_TOPICS.has(l.topic) && !findTarget(l.topic, v), px: v.px });
     for (const ev of this.queue.drain()) {
       const l = ev.show.line;
       if (ev.type === 'start') {
@@ -1347,6 +1407,8 @@ export interface FTRun {
   adopted?: number;
   /** where each rescue picked him up and where each soft fall set him back (x): a gate that limits a move reads these inside a node */
   rescueXs: number[];
+  /** why each rescue fired, in rescueXs' order: the stuck note's own words, or the loop that ended it (ENG-43A-BOTS) */
+  rescueWhat: string[];
   softFallXs: number[];
   dot: DotReport;
   flags: Flag[];
@@ -2268,6 +2330,9 @@ export class FirstTimerRun {
   private cageAim: { id: number; at: number; vineX: number | null; down: boolean } | null = null;
   /** the glinting fern he is searching (its index on the stage) and when his hesitation is over */
   private fernAim: { i: number; at: number } | null = null;
+  /** STILL_SKILL: the patience spot he is going to or standing on, and when he gives it up (it never filled); the spots he is done with */
+  private stillAim: { i: number; until: number } | null = null;
+  private stillDone = new Set<number>();
   /** LINE_SKILL.fetch: how long (s) he has stood stopped dead on his way back for a spooked little one */
   private fetchStill = 0;
   /** LINE_SKILL.fetch: on his way back for a spooked little one this frame; how many fetches since he last got further (FETCH-CLOCK) */
@@ -2308,8 +2373,17 @@ export class FirstTimerRun {
   private visited = new Set<number>();
   private puzzleWait: { until: number; room: number } | null = null;
   private stillSpot: { until: number } | null = null;
+  /** off the way and under it, the way to his wood's way up he last chose standing (offWayUp), kept through a hop */
+  private upHold: { x: number; y: number; t: number } | null = null;
+  /** the last bud he filled, when, and the height its lift sets him at (a ride: downEnd's off-the-way end reads only that wood) */
+  private rode: { t: number; top: number } | null = null;
+  /** this frame's way off his wood is downEnd's off-the-way end (a step off it, never a jump) */
+  private offWayDown = false;
+  /** when he last stood at a still spot: only a line put up after it teaches 'still' again (takeIn re-reads the last lines each frame) */
+  private stillUsedAt = -Infinity;
   rescues = 0;
   readonly rescueXs: number[] = [];
+  readonly rescueWhat: string[] = [];
   /** times he turned round to climb back out of a pit the way on could not be reached from (pitWayBack; pitClimb.test.ts) */
   climbBacks = 0;
   /** climbing back out of such a pit: the ledges from the pit's floor up to the route, in order, and the way he heads now */
@@ -2472,7 +2546,7 @@ export class FirstTimerRun {
       if (deaths >= this.tries3 && this.prog.best <= best) {
         // (the same death three times: it is noted as a loop, and he is put past it, so the rest of the stage is played)
         this.prog.hi = Math.max(this.prog.hi, this.progAt(p.x, p.y));
-        if (!this.rescue()) this.end = 'stranded';
+        if (!this.rescue(`the same death ${deaths} times`)) this.end = 'stranded';
       }
     };
     if (typeof proto.softFall === 'function') {
@@ -2489,7 +2563,7 @@ export class FirstTimerRun {
         this.respawned();
         if (deaths >= this.tries3 && this.prog.best <= best) {
           this.prog.hi = Math.max(this.prog.hi, this.progAt(p.x, p.y));
-          if (!this.rescue()) this.end = 'stranded';
+          if (!this.rescue(`the same death ${deaths} times`)) this.end = 'stranded';
         }
         return true;
       };
@@ -2538,7 +2612,7 @@ export class FirstTimerRun {
       }
       this.prog.pins.sort((a, b) => a - b);
     }
-    this.prog.relocate(this.sim.p);
+    (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(this.sim.p);
     this.lastX = this.sim.p.x;
     this.lastY = this.sim.p.y;
   }
@@ -2560,7 +2634,7 @@ export class FirstTimerRun {
     this.airFrom = null;
     this.blockedT = 0;
     this.hideFrom = -1;
-    this.prog.relocate(this.sim.p);
+    (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(this.sim.p);
     this.closeStuck(false);
   }
 
@@ -2947,10 +3021,34 @@ export class FirstTimerRun {
     return null;
   }
 
+  /** OFF THE WAY, UNDER IT (ENG-WIND job 8, the lead 12-15: castBots re-plans on a let-down, for every level): a fall (or a ride) has set
+   *  him on wood the way never crosses, the way on above him. Read only by the route's point, the way on was back up the face he fell
+   *  from ('the way on is 260 px up') and he walked into it until rescued, every tier (4-3's room 7: off the crumbling shelf, 330 px short
+   *  of bud r7b; the crumble toy). His way up is on his own wood: a bud (patience 'bud', which lifts the floor he stands on), the
+   *  nearest: its x (null on the way, or with no bud on his wood). Standing at it, the bud's own wait (stillPlan) takes it from there.
+   *  (Buds only: a climbing vine read the same way sent him up trunks off the way on 4-3's x 7,200-7,900, new rescues, step 3) */
+  private offWayUp(p: { x: number; y: number }): number | null {
+    if (this.who.noOffWayUp) return null;
+    const feet = this.sim.platforms.filter((q) => !q.broken && q.type !== 'bouncy' && Math.abs(q.y - p.y) <= 4);
+    const under = feet.filter((q) => p.x >= q.x - 24 && p.x <= q.x + q.width + 24);
+    if (!under.length) return null;
+    let lo = Math.min(...under.map((q) => q.x)), hi = Math.max(...under.map((q) => q.x + q.width));
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const q of feet) if (q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) { lo = Math.min(lo, q.x); hi = Math.max(hi, q.x + q.width); grew = true; }
+    }
+    const pts = this.prog.pts;
+    if (this.prog.off(p) <= OFF_REANCHOR || pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8)) return null;
+    const ups: number[] = [];
+    for (const s of (this.e.proto?.w4?.patience ?? []) as PatienceSpot[]) if (s.kind === 'bud' && Math.abs(s.y - p.y) < 26 && s.x1 >= lo && s.x0 <= hi) ups.push((s.x0 + s.x1) / 2);
+    if (!ups.length) return null;
+    return ups.reduce((m, x) => (Math.abs(x - p.x) < Math.abs(m - p.x) ? x : m));
+  }
+
   /** a way DOWN (gen2.tower.flow 'down', ENG-W3a): which way to step off, -1 or 1: toward the first point of the way on that lies under
    *  him (the route drops off a ledge's end there, towerRoute.ts dropTo). 0 on any other stage, or when it is straight under him */
   private downEnd(p: { x: number; y: number }): -1 | 0 | 1 {
-    if ((this.sim.stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow !== 'down') return 0;
+    const tower = (this.sim.stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down';
     const pts = this.prog.pts;
     // (the run of wood he stands on: the way on under it is no way off it. On wood that lies over the way on (a catch run on over the
     //  storey under it) the first point under him was straight under, and he stood there turning until rescued: he walks off the end
@@ -2964,6 +3062,15 @@ export class FirstTimerRun {
       grew = false;
       for (const q of feet) if (q.x <= hi + 2 && q.x + q.width >= lo - 2 && (q.x < lo || q.x + q.width > hi)) { lo = Math.min(lo, q.x); hi = Math.max(hi, q.x + q.width); grew = true; }
     }
+    // (OFF THE WAY, any stage (ENG-WIND job 8, the lead 12-15: 4-3's room 6, castBots re-plans on a let-down): a bud's ride has set him
+    //  on wood the way never crosses, over it (a bud's lift to a petal shelf the route goes under; RIDE_REANCHOR_S, its height). The way on lies below, and its x lay
+    //  under his wood, so he paced to and fro under that x and never walked off an end: rescued, every tier (the shade toy 4-31). Off
+    //  the way, his wood's end toward the way is his way down, as on a down tower. Wood the way runs along is left as it was)
+    this.offWayDown = false;
+    if (!tower && (this.who.noOffWayDown || !this.rode || this.t - this.rode.t > RIDE_REANCHOR_S || Math.abs(p.y - this.rode.top) > 40 || !under.length || this.prog.off(p) <= OFF_REANCHOR || pts.slice(this.prog.cur, this.prog.cur + 160).some((q) => !q.rope && Math.abs(q.y - p.y) <= 30 && q.x >= lo - 8 && q.x <= hi + 8))) return 0;
+    // (and at that end he steps off, as down a tower (the edge's `drops`): a jump off a petal shelf 260 px up carried him past the floor
+    //  under it into the gap beyond, 4-3 child Easy 2's room 6, a rescue)
+    if (!tower) this.offWayDown = true;
     // (a climb vine down from his wood's height is a way off it too: read as under his wood, he went for the far end of wall-to-wall
     //  wood and stood turning over the bottom storey, 'the way on is 93 px down')
     const downVines = this.sim.vines.filter((v) => v.vineType === 'tree_climb' && !v.off && Math.abs(v.topY - p.y) <= 20 && v.bottomY > p.y + 40);
@@ -3125,8 +3232,9 @@ export class FirstTimerRun {
     this.pitFalls.set(from!, n);
     if (n >= this.tries3) {
       this.pitFalls.delete(from!);
-      this.stuck.push({ x: Math.round(p.x), y: Math.round(p.y), t: +this.t.toFixed(1), dur: 0, what: `fell into this pit ${n} times (its far wall ${Math.round(p.y - tgt.y)} px up)`, step: null, dip: null, puzzle: false, rescued: true });
-      if (!this.rescue()) this.end = 'stranded';
+      const note = { x: Math.round(p.x), y: Math.round(p.y), t: +this.t.toFixed(1), dur: 0, what: `fell into this pit ${n} times (its far wall ${Math.round(p.y - tgt.y)} px up)`, step: null, dip: null, puzzle: false, rescued: true };
+      this.stuck.push(note);
+      if (!this.rescue(note)) this.end = 'stranded';
       return 0;
     }
     this.climbBacks++;
@@ -3147,7 +3255,12 @@ export class FirstTimerRun {
     const own = this.sim.vines.find((q) => q.id === p.swingVineId);
     if (!own) return this.prog.target(p);
     const reach = (own.bottomY - own.topY) * Math.sin(Math.max(vineAmp(own), 0.1)) + 40;
-    const on = (q: Pt) => Math.abs(q.x - own.x) <= reach && q.y <= own.bottomY + 60 && q.y >= own.topY - 40;
+    // (a soldiers' hanging line (Vine.line, 4-4): the route's points along it lie at the ledges' height, ROPE_RISE under the lines and so
+    //  110 px under its foot, never within 60: none read as on it, so it takes this rule only reaching that far. ENG-44A gave it a
+    //  shortcut instead, the first route point 90 px from his place, and his place stays at the last line's end while he swings: on the
+    //  forward swing that point was BEHIND him, he steered back and let go back onto the line he came from, then went west to a rescue
+    //  (4-4 kid Normal 3, x 17,482, ENG-44C). The liana rule's own fault, ENG-16F's, all over again)
+    const on = (q: Pt) => Math.abs(q.x - own.x) <= reach && q.y <= own.bottomY + (own.line ? ROPE_RISE : 60) && q.y >= own.topY - 40;
     const pts = this.prog.pts;
     // (where the route crosses this liana, from his place on the route on: a liana the route does not cross steers as before)
     let i = this.prog.cur;
@@ -3538,10 +3651,11 @@ export class FirstTimerRun {
   /** a puzzle room or a piece Dot teaches near x */
   nearPuzzle(x: number, within: number): string | null {
     const e = this.e;
-    for (const room of e.kit?.rooms ?? []) if (x > room.box.x0 - within && x < room.box.x1 + within) return `the puzzle "${room.spec.id.replace(/-\d+$/, '')}"`;
+    const y = this.sim.p.y;
+    for (const room of e.kit?.rooms ?? []) if (x > room.box.x0 - within && x < room.box.x1 + within && y > room.box.y0 - 40 && y < room.box.y1 + 40) return `the puzzle "${room.spec.id.replace(/-\d+$/, '')}"`;
     const w4 = e.proto?.w4;
-    for (const k of w4?.knots ?? []) if (x > k.x0 - within && x < k.x1 + within) return "Dot's knot";
-    for (const s of w4?.patience ?? []) if (x > s.x0 - within && x < s.x1 + within) return `a still spot (${s.kind})`;
+    for (const k of w4?.knots ?? []) if (x > k.x0 - within && x < k.x1 + within && Math.abs(k.ground - y) < 60) return "Dot's knot";
+    for (const s of w4?.patience ?? []) if (x > s.x0 - within && x < s.x1 + within && Math.abs(s.y - y) < 60) return `a still spot (${s.kind})`;
     for (const q of this.sim.platforms as Array<Platform & { pushSaved?: unknown }>) if ((q.push || q.pushSaved) && x > q.x - within && x < q.x + q.width + within) return 'a thing to push';
     for (const m of w4?.monkeys ?? []) if (m.job === 'trade' && Math.abs(m.x - x) < within) return "the capuchin's trade";
     return null;
@@ -3550,7 +3664,17 @@ export class FirstTimerRun {
   private sealed(): boolean {
     const st = this.sim.stage as any;
     const exit = (this.sim.collectibles as any[]).find((c) => c.type === 'exit_totem');
+    // (shut only by a great bud (patience.ts; no goal short): a bud to wait with, not a sealed door, for a sloth who knows to stand still
+    //  with it, STILL_SKILL; one in shade will never open, and that is a sealed door)
+    if (exit?.isLocked && STILL_SKILL.wait && !(exit.missing > 0) && this.budHolds()) return false;
     return !!exit?.isLocked && Math.abs(this.sim.p.x - st.exitTotemX) < 90;
+  }
+
+  /** a great bud holds the shrine shut, and it can still open (not in shade) */
+  private budHolds(): boolean {
+    const w4 = this.sim.w4 as unknown as { exitShut(): string | null; shaded(i: number): boolean } | null;
+    const spots: PatienceSpot[] = this.e.proto?.w4?.patience ?? [];
+    return !!w4 && w4.exitShut() !== null && spots.some((s, i) => s.kind === 'bud' && s.exit && !w4.shaded(i));
   }
 
   /** how far the nearest thing a topic is about is from him (null: no such things to measure) */
@@ -3725,6 +3849,46 @@ export class FirstTimerRun {
     return { down: true };
   }
 
+  /** STILL_SKILL: a patience spot ahead at his height, not full and not in shade: onto its middle, then no thumb till it is full */
+  private stillPlan(p: PlayerState, t: number, fdir: -1 | 1, side: (d: -1 | 0 | 1) => Pad): Pad | null {
+    if (!STILL_SKILL.wait) return null;
+    const spots: PatienceSpot[] | undefined = this.e.proto?.w4?.patience;
+    const w4 = this.sim.w4 as unknown as { spot(i: number): PatienceState; spotFull(i: number): boolean; shaded(i: number): boolean } | null;
+    if (!spots?.length || !w4) return null;
+    let a = this.stillAim;
+    // (a let-down (ENG-WIND job 8): the spot he aimed at is no longer at his height (he fell off its shelf as it crumbled: 4-3's room 7,
+    //  the frond on the crumbling shelf), so its wait is over; a bud's own lift keeps him at its height (spotY), so a ride is not one.
+    //  Kept, he stood on the floor under it until its time ran out, 11 s, the child on the crumble toy)
+    if (a && !this.who.noAimLetDown && p.grounded && Math.abs(spotY(spots[a.i], w4.spot(a.i)) - p.y) > 26) {
+      this.stillAim = null;
+      a = null;
+    }
+    if (a && (w4.spotFull(a.i) || w4.shaded(a.i) || t > a.until)) {
+      // (a bud he filled lifts him its rise: a RIDE, which may set him on wood the way never crosses (downEnd's off-the-way end))
+      if (spots[a.i].kind === 'bud' && w4.spotFull(a.i)) this.rode = { t, top: spots[a.i].y - (spots[a.i].rise ?? 0) };
+      this.stillDone.add(a.i);
+      this.stillAim = null;
+      return null;
+    }
+    if (!a) {
+      if (!p.grounded) return null;
+      const i = spots.findIndex((s, k) => {
+        if (this.stillDone.has(k) || w4.spotFull(k) || w4.shaded(k)) return false;
+        const ahead = ((s.x0 + s.x1) / 2 - p.x) * fdir;
+        return Math.abs(spotY(s, w4.spot(k)) - p.y) < 26 && ahead > -STILL_BEHIND && ahead < STILL_AHEAD;
+      });
+      if (i < 0) return null;
+      const s = spots[i];
+      // (given up past what filling it takes, a walk on and some: a spot that never fills is not one to stand on all day)
+      a = this.stillAim = { i, until: t + PATIENCE.settle + s.fill + (s.kind === 'bud' ? (s.rise ?? 0) / PATIENCE.lift : 0) + 10 };
+    }
+    const s = spots[a.i];
+    const dx = (s.x0 + s.x1) / 2 - p.x;
+    // (onto its middle, a little either side is on it: he lets go of the thumb in time to stop there)
+    if (Math.abs(dx) > Math.max(6, Math.min(26, (s.x1 - s.x0) / 2 - 18))) return p.grounded ? side(dx > 0 ? 1 : -1) : {};
+    return {};
+  }
+
   /**
    * The little ones (followPlay.ts), LINE_SKILL: a spooked one hiding where it ran to, he goes back for; in the reeds on a watched
    * stretch he waits for the tail and goes right after a look. Null: nothing to do with them this frame (the route goes on).
@@ -3823,7 +3987,7 @@ export class FirstTimerRun {
       if (/\bjump twice\b/.test(t)) this.learned.add('double');
       // (1-6's "Hang low, fly far!": a lower grip on a liana throws him further, so he climbs down it before he lets go, swingLow)
       if (/\b(hang|hold on|grip|climb down)\b/.test(t) && /\blow(er)?\b/.test(t)) this.learned.add('low');
-      if (/\b(stand still|stay still|keep still|wait (here|for|under|on)|stand (on|under|here))\b/.test(t)) this.learned.add('still');
+      if (/\b(stand still|stay still|keep still|wait (here|for|under|on)|stand (on|under|here))\b/.test(t) && s.t0 > this.stillUsedAt) this.learned.add('still');
       // (the freeze in a hunter's rear, 1-9's beat 2: told to freeze or not to move. Never 'hold / keep / stand still': 1-7's hide line
       // and the still spots say those, and a still spot's 'still' is used up at the spot (stillSpot), so the freeze has its own words)
       if (/\b(freeze|frozen|don'?t (move|budge|twitch))\b/.test(t)) this.learned.add('freeze');
@@ -3850,6 +4014,21 @@ export class FirstTimerRun {
     this.floodRoad(p);
     // (the friends' chimney: what has come, and what he has used of it, FTRun.friends)
     this.friendsSeen();
+    // (RE-ANCHORED off the way, under it (ENG-WIND job 8, the lead 12-15: castBots re-plans on a let-down, every level): a fall set him on
+    //  wood the way never crosses, the way on a storey over him. Every reader of the way on (the steer, each jump, the stall's words)
+    //  took the route's point overhead: back up the face he fell from, 'the way on is 260 px up', until rescued (4-3's room 7; the
+    //  crumble toy). Until a lift takes him off that wood, the way on is his wood's way up (offWayUp: a bud), kept
+    //  through a hop (1.5 s), as the way on was before)
+    this.prog.via = null;
+    this.offWayDown = false;
+    if (!p.isVineSwinging) {
+      if (p.grounded) {
+        const raw = this.prog.target(p);
+        const lift = raw && raw.y < p.y - 40 ? this.offWayUp(p) : null;
+        this.upHold = lift !== null ? { x: lift, y: p.y, t } : null;
+      } else if (this.upHold && t - this.upHold.t >= 1.5) this.upHold = null;
+      if (this.upHold) this.prog.via = { x: this.upHold.x, y: this.upHold.y };
+    }
     const tgt = p.isVineSwinging ? this.pastLiana(p) : this.prog.target(p);
     if (p.isVineSwinging && p.swingVineId != null) this.swungOn = p.swingVineId;
     if (this.dropOff && ((p.grounded && e.standingOnId !== this.dropOff.id) || t - this.dropOff.t > 6)) this.dropOff = null;
@@ -3902,7 +4081,9 @@ export class FirstTimerRun {
       if (end) dir = end;
     }
     // (fallen into a pit the way on cannot be reached from: back up its stair the way he came, pitWayBack)
-    const back = this.pitWayBack(tgt);
+    // (not off the way with a way up on his own wood (offWayUp): the lower storey he fell to read as a pit, and its way back sent him
+    //  back to the face he fell from, to and fro under the way, the child on the crumble toy)
+    const back = this.prog.via ? 0 : this.pitWayBack(tgt);
     if (back !== 0) dir = back;
     // (turned back for an animal he passed: its way, not the route's)
     const prey = this.hunt ? (e.enemies as Array<{ id: number; x: number }>).find((m) => m.id === this.hunt!.id) : undefined;
@@ -4006,6 +4187,9 @@ export class FirstTimerRun {
     // a glinting fern ahead (FERN_SKILL): beside it, crouch till its thing is found
     const fn = this.jump ? null : this.fernPlan(p, t, fdir, side);
     if (fn) return fn;
+    // a patience spot ahead (STILL_SKILL): onto it, and still till it is full
+    const sp = this.jump ? null : this.stillPlan(p, t, fdir, side);
+    if (sp) return sp;
     // (under a chime stone's ground, a step up ahead: he holds still, any press kept for after, while its animal would see him there)
     if (!this.jump && this.punchAt === null && this.ringStepHold(fdir)) return {};
     // a press he has decided on comes when his thumb gets there (the reaction noise)
@@ -4092,6 +4276,7 @@ export class FirstTimerRun {
     } else if (this.learned.has('still') && p.grounded && this.nearPuzzle(p.x, 0)?.startsWith('a still spot')) {
       this.stillSpot = { until: t + 6 };
       this.learned.delete('still');
+      this.stillUsedAt = this.t;
       return {};
     }
 
@@ -4229,7 +4414,9 @@ export class FirstTimerRun {
       // (on a court that keeps a drum (the stage's tempo, tempo.ts): the liana and the river are one clock, so a forward end whose let-go
       //  misses the logs misses on every bar, and he hung there to a rescue (the tempo toy, middle Easy, ENG-29d). After a whole swing
       //  he presses on the drum's ONE, as its beat teaches (2-9.md "let go on ONE"), his thumb's lag ahead of it, when that press lands)
-      const one = !!own && !!(this.sim.stage as { tempo?: unknown }).tempo && this.swingT > vinePeriod(own) && this.onOne(own);
+      // (never on a soldiers' hanging line, 4-4: its stage keeps a tempo only because every liana swings the bar; the ONE came at the back of
+      //  its swing and he let go back the way he came, ENG-44A's lines toy)
+      const one = !!own && !own.line && !!(this.sim.stage as { tempo?: unknown }).tempo && this.swingT > vinePeriod(own) && this.onOne(own);
       if (!this.pending && !wait && ((this.swingT > 1 && a * fdir > LET_GO_AT && om * fdir > 0) || one || (late && !(SKILLS.dropOnLog && own && this.overLogs(own))) || this.swingT > 14)) {
         this.swingT = 0;
         this.letGoAt = t;
@@ -4263,6 +4450,10 @@ export class FirstTimerRun {
       // (caught a rope his way does not take yet (a hop down the steps under 2-2's rope, before the spur's stone): he drops off it (down,
       // the engine's let-go), as a person drops off a rope he grabbed by mistake; hanging on, he shimmied to and fro under the way out
       // until rescued, and a jump off it caught it again: FIX-22)
+      // (on a soldiers' line, 4-4: a horn ahead or a broken end has him hold still, or go, linePlan)
+      const ln = this.linePlan(fdir);
+      if (ln === 'hold') { this.ropeStill = 0; return {}; }
+      if (ln === 'go') { this.ropeStill = 0; return this.decide(fdir, 'single', true, side(fdir)); }
       const along = this.prog.pts.slice(this.prog.cur, this.prog.cur + 6).some((q) => q.rope);
       if (!along) return { down: true };
       this.ropeStill = Math.abs(this.moveX) < 0.5 ? this.ropeStill + DT : 0;
@@ -4291,6 +4482,8 @@ export class FirstTimerRun {
     // on the ground
     // (the first moments of a stage: he holds the way on and takes nothing in yet)
     if (t < who.look) return side(dir || 1);
+    // (under a soldiers' line on a hung deck, the line his way on: he jumps up to it, lineUp)
+    { const up = this.lineUp(); if (up) return up; }
     // (a vine from a log, SKILLS.vineFromLog: riding a log under a liana ahead, he jumps for it when the jump catches it)
     if (SKILLS.vineFromLog && dir !== 0 && !this.jump && !this.pending) {
       const go = this.vineFromLog(p, dir, t);
@@ -4734,7 +4927,7 @@ export class FirstTimerRun {
         //  gap (a catch is there for a miss; jumped onto, it left him a storey off the way, dithering, ENG-W3a's drafted 3-1). A run keeps
         //  the jump, as above)
         const wayDown = (this.sim.stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down';
-        const drops = on && on.y > p.y + 50 && (!across || wayDown) && !pit;
+        const drops = on && on.y > p.y + 50 && (!across || wayDown || this.offWayDown) && (!pit || this.offWayDown);
         // (KEEP-THE-ROAD's STEP-OFF: dropping where the other road's ledge is in reach, he goes at a stand, never at a run: Pokey is 44 px
         //  wide, so at a run a 60 px level gap is 16 px of air and he came down on the porch, ENG-28e. Slowed under 30 px/s, he steps off)
         if (drops && this.otherRoad && Math.abs(p.vx) > 30 && this.sim.platforms.some((q) => ledge(q) && kept(q))) return {};
@@ -5957,6 +6150,103 @@ export class FirstTimerRun {
    * behind), he takes his thumb off in the dark (still on a rope wakes nothing) until no such animal watches it; then, his reaction later
    * (stopReact), he creeps on. Already in the light he creeps on (stopping there is the worst place). Its data only: no stage, kind or x.
    */
+  /**
+   * ON A SOLDIERS' LINE (Rope.look 'line', 4-4 "Both Hands"; ENG-44A P6): his two line skills, read only while he hangs from a line, so no
+   * other stage can move. Its data only: no stage, kind or x.
+   *   - THE HORN: the next line his way is on a winch (pieces/winchPiece.ts): he creeps to his own line's end (it never jerks) and holds
+   *     still there (hanging is his rest) while the next one warns or jerks, going only when its calm will outlast his reaction, the hop
+   *     and that line's whole length ('hold' until then);
+   *   - THE SWING: at his line's end, a hanging line (a swing liana) next his way: he holds still until a hop pressed now (his thumb's
+   *     lag, pressIn) meets it where the engine catches it (canGrabSwing on the vines' clock; the hop off a line flown as the engine's:
+   *     lineReach.ts LINE_HOP, airStep), then goes;
+   *   - THE CHIMES: at his line's BROKEN end his way (Rope.broken), he holds still until the gust behind him (a wind lane over that end,
+   *     blowing his way) is at full strength with SOLDIER.flight s still to blow after his reaction, then lets go ('go': the jump, held,
+   *     the leaf carrying him); short of the end he creeps on (null).
+   * null: neither (the rope's own way, below).
+   */
+  /** a soldiers' line straight over him, within a jump (LINE_JUMP), while he is on or just over a soldiers' HUNG DECK (Platform.art 'deck',
+   *  direct/lay.ts HungRow): the deck is ground with no route point of its own, the line its only way on. Not on a ledge under a line
+   *  (4-4's works' ledge under L1): there the route's own ledge points lead him to its end, as before (on every ledge, lineUp sent the
+   *  kid up early off the works and the whole run's timing moved: +10 s a run, castBots kid Easy). Null hanging, swinging, climbing */
+  private lineOverhead(): Rope | null {
+    const p = this.sim.p;
+    if (p.hanging || p.isVineSwinging || p.climbing) return null;
+    // (on it, or in the air over it up to the line: his jump up from it. Off it mid-jump, the route's point turned him back along the line)
+    const onDeck = this.sim.platforms.some((q) => q.art === 'deck' && p.x >= q.x && p.x <= q.x + q.width && p.y <= q.y + 4 && q.y - p.y <= LINE_JUMP);
+    if (!onDeck) return null;
+    const ropes = (this.e as unknown as { ropes?: Rope[] }).ropes ?? [];
+    return ropes.find((r) => r.look === 'line' && p.x >= r.x0 && p.x <= r.x1 && p.y - r.y > 0 && p.y - r.y <= LINE_JUMP) ?? null;
+  }
+  /** on ground under a soldiers' line whose points are his way on (Progress.overLine: put on a hung deck by a respawn, or come down onto
+   *  it): he jumps STRAIGHT up to the line, as a person under it does (the jump up overhead, climbJump, steered to his own x), never
+   *  walks off the deck's end to reach it (ENG-44B: 4-4's deck under L11). Straight up, the way he was going stays the way on: a jump
+   *  toward the route's point drifted past the line and down onto the deck again, and the next one, back, left him going back along
+   *  the line (hanging, the way on 50 px under him reads as 'below, close across': keep going the way he was) */
+  private lineUp(): Pad | null {
+    if (!this.prog.overLine || this.jump || this.pending || !this.sim.p.grounded) return null;
+    const ahead = this.prog.pts.slice(this.prog.cur, this.prog.cur + 6);
+    if (!ahead.some((q) => q.rope)) return null;
+    const p = this.sim.p;
+    this.climbJump = true;
+    this.climbToX = p.x;
+    return this.decide(0, this.mem.plan(p.x, p.y), false, {});
+  }
+
+  private linePlan(fdir: -1 | 1): 'hold' | 'go' | null {
+    const e = this.e as unknown as { ropes: Rope[]; ropeId: number; currentStage: { winches?: Winch[]; zones?: Zone[] }; gameTime: number };
+    const p = this.sim.p;
+    const rope = p.hanging ? e.ropes.find((r) => r.id === e.ropeId) : undefined;
+    if (!rope || rope.look !== 'line') return null;
+    const t = e.gameTime, react = this.who.stopReact;
+    const end = fdir > 0 ? rope.x1 : rope.x0, left = Math.max(0, (end - p.x) * fdir);
+    const next = e.ropes.filter((r) => r !== rope && r.look === 'line' && (fdir > 0 ? r.x0 >= end - 40 : r.x1 <= end + 40) && Math.abs(r.y - rope.y) < 120)
+      .sort((a, b) => (fdir > 0 ? a.x0 - b.x0 : b.x1 - a.x1))[0];
+    const w = next && (e.currentStage.winches ?? []).find((q) => q.rope === next.id);
+    if (w) {
+      // (his own line never jerks: he creeps to its end, then goes only when the next line's calm will outlast his reaction, the hop and
+      //  that line's whole length at its creep)
+      if (left > 12) return null;
+      const need = react + SOLDIER.hop + (next.x1 - next.x0) / ropeSpeed(next);
+      const { phase, since } = winchPhase(w, t);
+      const calmLeft = phase === 'calm' ? w.period - w.warn - w.jerk - since : 0;
+      return calmLeft < need ? 'hold' : 'go';
+    }
+    // (the next hold his way: a hanging line nearer than the next taut line is the one he hops for)
+    const v = this.sim.vines.filter((q) => q.isSwingingVine && (q.x - end) * fdir > 0 && Math.abs(q.x - end) < SOLDIER.swingReach)
+      .sort((a, b) => Math.abs(a.x - end) - Math.abs(b.x - end))[0];
+    const swingFirst = !!v && (!next || Math.abs(v.x - end) < Math.abs((fdir > 0 ? next.x0 : next.x1) - end));
+    if (left <= 12 && swingFirst && v) {
+      {
+        // (the press in the middle of the swing's window, as a person times it: a hop pressed SOLDIER.margin frames earlier or later
+        //  catches it too. Pressed on the window's first frame the adult's thumb came late and fell past it, ENG-44A's lines toy)
+        const t0 = (this.e as unknown as { vineClock: number }).vineClock + pressIn(this.who.thumb[0]);
+        const meets = (dt: number) => {
+          const b = { x: p.x, y: p.y, vx: fdir * LINE_HOP.vx, vy: -PHYS.jumpV * LINE_HOP.up };
+          for (let i = 1; i < 45; i++) {
+            airStep(b, DT, fdir, true);
+            if (canGrabSwing(b.x, b.y, v, t0 + dt + i * DT)) return true;
+            if (b.y > p.y + 200) return false;
+          }
+          return false;
+        };
+        return [-SOLDIER.margin, 0, SOLDIER.margin].every((k) => meets(k * DT)) ? 'go' : 'hold';
+      }
+    }
+    if (rope.broken === (fdir > 0 ? 'right' : 'left')) {
+      if (left > 12) return null;
+      const lane = (e.currentStage.zones ?? []).find((z) => z.kind === 'wind' && z.dir === fdir && end >= z.x0 && end <= z.x1 && rope.y >= z.top && rope.y <= z.bottom);
+      if (!lane) return null;
+      const st = zoneState(lane, t + react);
+      const go = st.phase === 'active' && st.strength > 0.99 && zoneState(lane, t + react + SOLDIER.flight).phase === 'active';
+      // (the long let-go is flown with the leaf, as lay.ts brokenFaults flies it: a broken line is laid only where everyone who reaches the
+      //  stage has learned it, skills.ts skillHeldAt. A first-timer there has had it since its own stage, whether or not Dot named it
+      //  on this run)
+      if (go && skillHeldAt('glide', missionOf(this.sim.stage.config.id))) this.learned.add('glide');
+      return go ? 'go' : 'hold';
+    }
+    return null;
+  }
+
   private rootPlan(fdir: -1 | 1): Pad | null {
     const c = this.e.cast as { members: Array<{ def: PredatorDef; s: RootWatcher }> } | null;
     const p = this.sim.p, t = this.t;
@@ -8308,7 +8598,7 @@ export class FirstTimerRun {
     this.jump = null;
     this.airFrom = null;
     this.blockedT = 0;
-    this.prog.relocate(sim.p);
+    (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(sim.p);
     this.placed = true;
     // (a put-somewhere ends a puzzle room's wait still pending: a rescue 0.2 s after he dropped into a room's box set him at the shrine's
     //  ledge, and the stale wait put him back past the room 3 s later, 3,700 px down, then stranded him: 4-1 expert Normal seed 10,
@@ -8331,8 +8621,10 @@ export class FirstTimerRun {
     return bi;
   }
 
-  /** stuck too long: on to the next place to stand along the route, a little further on */
-  private rescue(): boolean {
+  /** stuck too long: on to the next place to stand along the route, a little further on. `why`: what ended in it, the note it pushed
+   *  (a loop's: a pit, a fall back, a set-down) or words (the same death three times); none: the no-progress clock's open note
+   *  (ENG-43A-BOTS: each rescue says why, so its note is never taken for one beside it) */
+  private rescue(why?: { what: string; rescued: boolean } | string): boolean {
     const pts = this.prog.pts;
     const p = this.sim.p;
     // (not back to where the last rescue put him when he is no further on than that: he failed the same way from there, and was put
@@ -8345,8 +8637,10 @@ export class FirstTimerRun {
       if (!f || f.type === 'fragile') continue;
       this.rescues++;
       this.rescueXs.push(Math.round(p.x));
+      const note = typeof why === 'object' ? why : typeof why === 'string' ? null : this.stuckOpen;
+      if (note) note.rescued = true;
+      this.rescueWhat.push(typeof why === 'string' ? why : note?.what ?? 'no note open');
       this.lastRescue = i;
-      if (this.stuckOpen) this.stuckOpen.rescued = true;
       this.closeStuck(true);
       this.placeAt(q.x, f.y);
       return true;
@@ -8386,7 +8680,9 @@ export class FirstTimerRun {
   /** after a frame: landings, progress, stuck spots, game over */
   private after() {
     const sim = this.sim, p = sim.p, e = this.e, t = this.t;
-    let more = this.prog.step(p);
+    // (on a soldiers' hanging line he still holds a line: the route's rope points along the chain are his to follow, 4-4, ENG-44A)
+    const onLine = p.isVineSwinging && !!sim.vines.find((q) => q.id === p.swingVineId)?.line;
+    let more = this.prog.step(onLine ? { x: p.x, y: p.y, hanging: true } : p);
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
     // landings: did the jump get him on?
     const held = p.climbing || p.isVineSwinging || p.hanging;
@@ -8447,11 +8743,12 @@ export class FirstTimerRun {
     //  car's bottom, 2-6 adult N 3 at x 1023 y 1076 on the great wheel, then three far-off falls and a rescue. BUILD-26f)
     const rides = this.sim.platforms.find((q) => q.id === this.e.standingOnId);
     const under = !(p.grounded && rides && (rides.type === 'moving' || rides.type === 'drift' || (rides as { wheel?: unknown }).wheel)) && this.prog.under(p);
-    if ((far || under) && !held && !onRun) {
+    // (nor while he stands on a patience spot waiting for it, STILL_SKILL: a bud's pad lifts him onto the way, from under it)
+    if ((far || under) && !held && !onRun && !this.stillAim) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;
-        this.prog.relocate(p, true, far ? Infinity : 80, far ? this.climbUpVine(p) : undefined);
+        (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(p, true, far ? Infinity : 80, far ? this.climbUpVine(p) : undefined);
         this.offRoute = 0;
         // (a rewind by `under` alone is never counted as a fall-back: a hop's top pulls his place back up onto the leg over him
         //  (Progress.step), and counted, three hops were 'fell back down from here 3 times' and a rescue (2-6 adult N 33 -> 23); counted
@@ -8469,9 +8766,10 @@ export class FirstTimerRun {
         if (this.fallBacks >= this.tries3 && this.prog.best <= top) {
           this.fallBacks = 0;
           const at = this.prog.pts[top];
-          this.stuck.push({ x: Math.round(at.x), y: Math.round(at.y), t: +t.toFixed(1), dur: 0, what: `fell back down from here ${this.tries3} times${typeof process !== 'undefined' && process.env.FT_BROKEN ? ' broken:' + this.sim.platforms.filter((q) => q.broken).map((q) => `${Math.round(q.x)},${Math.round(q.y)}`).join(' ') : ''}`, step: null, dip: null, puzzle: false, rescued: true });
+          const note = { x: Math.round(at.x), y: Math.round(at.y), t: +t.toFixed(1), dur: 0, what: `fell back down from here ${this.tries3} times${typeof process !== 'undefined' && process.env.FT_BROKEN ? ' broken:' + this.sim.platforms.filter((q) => q.broken).map((q) => `${Math.round(q.x)},${Math.round(q.y)}`).join(' ') : ''}`, step: null, dip: null, puzzle: false, rescued: true };
+          this.stuck.push(note);
           this.prog.hi = Math.max(this.prog.hi, top);
-          if (!this.rescue()) this.end = 'stranded';
+          if (!this.rescue(note)) this.end = 'stranded';
         }
       }
     } else this.offRoute = 0;
@@ -8597,7 +8895,7 @@ export class FirstTimerRun {
     //  wherever the run was made, and a harness that stands him after (pitClimb's shallow pit) has already found his place)
     if (step >= 100 && !this.placed && this.frames > 1) {
       const top = this.prog.best;
-      this.prog.relocate(p);
+      (this.prog.overLine = !!this.lineOverhead(), this.prog).relocate(p);
       this.climbBack = null;
       // (a put-back by the game spends the edge he drew for the lip he left and the late press armed for it: edgePlan's 'kept until he
       //  jumps or is put back'. A teaching river's splash-back (engine.ts river.safe, safeWater) moves him with no loseLife or softFall,
@@ -8620,9 +8918,10 @@ export class FirstTimerRun {
       if (this.setDowns!.n >= this.tries3) {
         this.setDowns = null;
         const at = this.prog.pts[top] ?? p;
-        this.stuck.push({ x: Math.round(at.x), y: Math.round(at.y), t: +this.t.toFixed(1), dur: 0, what: `set down here ${this.tries3} times`, step: null, dip: null, puzzle: false, rescued: false });
+        const note = { x: Math.round(at.x), y: Math.round(at.y), t: +this.t.toFixed(1), dur: 0, what: `set down here ${this.tries3} times`, step: null, dip: null, puzzle: false, rescued: false };
+        this.stuck.push(note);
         this.prog.hi = Math.max(this.prog.hi, top);
-        if (!this.rescue()) this.end = 'stranded';
+        if (!this.rescue(note)) this.end = 'stranded';
       }
     }
     this.placed = false;
@@ -8651,6 +8950,7 @@ export class FirstTimerRun {
     const e = this.e;
     while (this.t < cap) {
       this.pressWant = undefined;
+      this.prog.overLine = !!this.lineOverhead();
       const pad = this.pad();
       this.sim.frame(pad);
       this.watchRims();
@@ -8835,6 +9135,7 @@ export function firstTimer(id: string, seed: number, who: FirstTimer, opts: RunO
     bonkHops: run.bonkHops,
     adopted: run.adopted,
     rescueXs: run.rescueXs,
+    rescueWhat: run.rescueWhat,
     softFallXs: run.softFalls.map((f) => Math.round(f.x)),
     dot,
     flags: [],

@@ -1,0 +1,40 @@
+# mist speed: zzrunpin.scratch.mjs (run.mjs + PERF_PINS) on c609c46d2 (wt43), 4-3 pinned x 8640 (the stand), 9190 (a hidden ledge), 16640 (the second mist stand), 4-2's own spots, port + land; Thu Dec 17 16:31:50 EST 2026
+[cand 21:31:50] vite up on 5197
+[cand 21:33:03] 4-3 port 41s 3 spots, 26 counted frames, 73 sites 
+[cand 21:33:43] 4-3 land 40s 3 spots, 24 counted frames, 85 sites 
+[cand 21:34:44] 4-2 port 61s 8 spots, 64 counted frames, 124 sites 
+[cand 21:35:47] 4-2 land 63s 8 spots, 64 counted frames, 130 sites 
+[cand 21:35:47] wrote /tmp/claude-0/s/474728116739/scratchpad/perf/cand.json
+EXIT 0
+Thu Dec 17 16:35:48 EST 2026
+# per spot (frames of the time pass): render median ms, render+flush median ms, max; read from cand.json
+4-3 port spot0 x8640: frames 20 | render med 18.30 ms, render+flush med 34.45 ms max 49.90
+4-3 port spot1 x9190: frames 20 | render med 19.60 ms, render+flush med 27.50 ms max 38.40
+4-3 port spot2 x16640: frames 20 | render med 19.35 ms, render+flush med 40.75 ms max 80.70
+4-3 land spot0 x8640: frames 20 | render med 37.15 ms, render+flush med 42.40 ms max 54.80
+4-3 land spot1 x9190: frames 20 | render med 1.20 ms, render+flush med 33.75 ms max 47.40
+4-3 land spot2 x16640: frames 20 | render med 27.50 ms, render+flush med 33.15 ms max 36.40
+4-2 port spot0 x200: frames 20 | render med 23.50 ms, render+flush med 31.45 ms max 36.90
+4-2 port spot1 x3270: frames 20 | render med 12.45 ms, render+flush med 16.50 ms max 25.60
+4-2 port spot2 x4683: frames 20 | render med 24.30 ms, render+flush med 28.50 ms max 32.10
+4-2 port spot3 x6740: frames 20 | render med 11.90 ms, render+flush med 15.90 ms max 21.80
+4-2 port spot4 x8040: frames 20 | render med 30.70 ms, render+flush med 36.10 ms max 60.20
+4-2 port spot5 x10130: frames 20 | render med 21.35 ms, render+flush med 26.70 ms max 98.20
+4-2 port spot6 x12805: frames 20 | render med 16.30 ms, render+flush med 23.25 ms max 32.90
+4-2 port spot7 x15035: frames 19 | render med 18.70 ms, render+flush med 25.10 ms max 38.10
+4-2 land spot0 x200: frames 21 | render med 20.50 ms, render+flush med 24.80 ms max 37.80
+4-2 land spot1 x3270: frames 21 | render med 0.80 ms, render+flush med 21.00 ms max 30.80
+4-2 land spot2 x4683: frames 21 | render med 20.30 ms, render+flush med 28.60 ms max 40.60
+4-2 land spot3 x6740: frames 19 | render med 13.10 ms, render+flush med 18.60 ms max 23.20
+4-2 land spot4 x8040: frames 20 | render med 22.80 ms, render+flush med 28.85 ms max 41.60
+4-2 land spot5 x10130: frames 20 | render med 27.95 ms, render+flush med 35.55 ms max 38.50
+4-2 land spot6 x12805: frames 20 | render med 29.00 ms, render+flush med 42.15 ms max 46.10
+4-2 land spot7 x15035: frames 20 | render med 21.45 ms, render+flush med 26.10 ms max 32.20
+4-2 port: median of its 8 spots' render+flush medians 25.90 ms
+  4-3 port spot0: 34.45 ms = 1.33x 4-2
+  4-3 port spot1: 27.50 ms = 1.06x 4-2
+  4-3 port spot2: 40.75 ms = 1.57x 4-2
+4-2 land: median of its 8 spots' render+flush medians 27.35 ms
+  4-3 land spot0: 42.40 ms = 1.55x 4-2
+  4-3 land spot1: 33.75 ms = 1.23x 4-2
+  4-3 land spot2: 33.15 ms = 1.21x 4-2

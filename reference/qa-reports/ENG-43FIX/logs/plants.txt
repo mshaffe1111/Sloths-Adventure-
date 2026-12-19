@@ -1,0 +1,15 @@
+== PLANT P1-frond-culled-by-its-root
+not ok 1 - 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+# pass 23
+# fail 1
+== PLANT P2-the-mist-rises-again
+not ok 3 - 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+not ok 7 - the mist shows the ledges once settled, and what it has done stays: moving on, it never rises again (the lead 12-17, ENG-43FIX)
+not ok 15 - the mist: thick until he stands still on the spot, clear once it settles, and clear it stays after he moves on (what it has done stays: the lead 12-17, ENG-43FIX)
+# pass 21
+# fail 3
+== PLANT P3-a-settled-mist-not-done
+not ok 7 - the mist shows the ledges once settled, and what it has done stays: moving on, it never rises again (the lead 12-17, ENG-43FIX)
+# pass 23
+# fail 1
+EXIT 0

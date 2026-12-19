@@ -1,0 +1,12 @@
+# lineLinks + P5 GREEN on a462d8e13, clean worktree
+ok 1 - normal: the flight model's hop off a line is the real engine's, gap by gap, tapped and held
+ok 2 - easy: the flight model's hop off a line is the real engine's, gap by gap, tapped and held
+ok 3 - brokenFaults: the toy lays; a calm-made gap, a gap past the gust, no lane, a wrong-way lane and Easy with no catch line do not
+ok 4 - normal: at the broken end a held let-go in the calm falls short; at a full gust's start it reaches line B
+ok 5 - easy: at the broken end a held let-go in the calm falls short; at a full gust's start it reaches line B
+ok 6 - normal: every 4-4 toy row passes the level check
+ok 7 - normal: a line taken out of the way, or the broken line's gust, leaves the far side out of reach
+ok 8 - easy: every 4-4 toy row passes the level check
+ok 9 - easy: a line taken out of the way, or the broken line's gust, leaves the far side out of reach
+# pass 9
+# fail 0

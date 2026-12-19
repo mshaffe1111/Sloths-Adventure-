@@ -1,0 +1,246 @@
+# freeze 3 579a85d8c's suite (CI 50185521514) vs 0.10.13's (REL-42's CI 49666795489), by name: old 5734 tests, new 5904 tests; new fails 0; +181 / -11
+# every added/removed name located in a test file this release changed (git diff --name-only 8939dee94 579a85d8c -- '*.test.ts': 49 files)
+src/game/stillRow.test.ts: +15 -0
+src/game/stormRow.test.ts: +14 -0
+src/game/directLevel44.test.ts: +12 -0
+src/game/mistLook.test.ts: +9 -0
+src/game/fallsToy.test.ts: +8 -0
+src/game/exitSpotLine.test.ts: +8 -0
+src/game/linesRow.test.ts: +7 -0
+src/game/winchRow.test.ts: +7 -0
+src/game/directLevel43.test.ts: +6 -0
+src/game/budArt.test.ts: +6 -0
+src/game/shadeRow.test.ts: +6 -0
+src/game/w4Runtime.test.ts: +1 -5
+src/game/queueBeats.test.ts: +5 -0
+src/game/phonePointer.test.ts: +5 -0
+src/game/stillSpot.test.ts: +5 -0
+src/game/lineArt.test.ts: +5 -0
+src/game/brokenRow.test.ts: +5 -0
+src/game/offWay.test.ts: +5 -0
+src/game/dotGuide.test.ts: +4 -0
+src/game/dotOnTime.test.ts: +2 -2
+src/game/budRow.test.ts: +4 -0
+src/game/storySeen.test.ts: +2 -2
+src/game/levelLines.test.ts: +4 -0
+src/game/budSettle.test.ts: +4 -0
+src/game/patienceFind.test.ts: +4 -0
+src/game/stageTimePatience.test.ts: +3 -0
+src/game/hungRow.test.ts: +3 -0
+src/game/helpLineWait.test.ts: +1 -1
+src/game/patienceMoment.test.ts: +2 -0
+src/game/noteRow.test.ts: +2 -0
+src/game/mistRow.test.ts: +2 -0
+src/game/helpRung.test.ts: +1 -1
+src/game/rollGuardPatience.test.ts: +1 -0
+src/game/chimeOnce.test.ts: +1 -0
+src/game/lipShelf.test.ts: +1 -0
+src/game/finds.test.ts: +1 -0
+src/game/mistWrap.test.ts: +1 -0
+NOT LOCATED: 9
+   + Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+   + Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+   + Help: the kit's chime tip said first, the level's row after it in the same stage says nothing (once a stage on Help)
+   + Help: with the level's chime row said, no second chime line inside the first gust's warning (nor after it in this stage)
+   + Tips: a level's gust row that names the chimes teaches them; the kit's chime tip after it says nothing (4-2's double line)
+   + Tips: the kit's chime tip comes first when the level's row is laid after the first chime; the row then says nothing
+   + on every toy a post's painted mist foot sinks into the mist band: the band's top is no lower than the post foot + 4 px over it
+   + the builder's check: a great bud with no words, one that lifts, or one far from the shrine does not lay; nor a bud on no floor
+   + the builder's check: a leaf with no note, or one that lifts, does not lay
+# each name and its file:
++ src/game/dotGuide.test.ts | (3) a story card cut short comes back once, in full; cut short again, it does not come back a second time (by the level's line, by a must)
++ src/game/dotGuide.test.ts | (B) a card read in full gives way to a line waiting; alone, it keeps its 3x
++ src/game/queueBeats.test.ts | (c) the gap lesson brought forward does not spend a busy slot: the headwind teach after it is said (Tips, the phone)
++ src/game/mistLook.test.ts | 1 hidden: every call the mist draw makes is one the software canvas draws
++ src/game/helpLineWait.test.ts | 1-1's ladder line sent while an unread lesson card is up comes on her card once that card has had its reading time (never dropped)
++ src/game/dotOnTime.test.ts | 1. on the phone the second of two general lines comes once the first has been read in full (a breath after), not after the calm gap
++ src/game/queueBeats.test.ts | 1. the crumble tip is on the card BEFORE he reaches a wide crumbling shelf, though the level's long card is up (the shelf's near end, a hazard comes i
++ src/game/dotOnTime.test.ts | 1. the reverse, for a general line: it never cuts the level's card short; a first-time HAZARD lesson comes in at the card's minimum time, and the card
++ src/game/mistLook.test.ts | 1a hidden: the rock he stands on and the near cliff under it are plainly visible
++ src/game/mistLook.test.ts | 1b hidden: every hidden ledge stays unreadable
++ src/game/mistLook.test.ts | 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
++ src/game/mistLook.test.ts | 1d hidden: no straight mist edge: the band's near end is soft and uneven
++ src/game/mistLook.test.ts | 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
++ src/game/mistLook.test.ts | 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
++ src/game/mistLook.test.ts | 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
++ src/game/mistLook.test.ts | 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
++ src/game/queueBeats.test.ts | 2. a laid aside starts within 8 s and 600 px of its moment, or never: here a long teach card is up, so it is dropped, not said in another beat
++ src/game/queueBeats.test.ts | 2b. a laid aside with nothing in its way starts at its moment
++ src/game/queueBeats.test.ts | 3. a card read in full gives way to the line waiting behind it (Tips' 30 s gap or not): it is not held ~3x its reading time
++ src/game/rollGuardPatience.test.ts | 4-3's first roll: the quick model reads one frond spot fewer (its bridge left) exactly that frond's settle + fill less
++ src/game/stageTimePatience.test.ts | 4-3, timed by its route: the same stage with one frond spot fewer (its bridge left) reads exactly that frond's settle + fill less
++ src/game/stageTimePatience.test.ts | 4-34 (one frond; no route through the check's graph, so the chain model): it reads its settle + fill more than without it
++ NOT LOCATED | Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
++ NOT LOCATED | Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
++ src/game/phonePointer.test.ts | Dot's pace bot (tools/inspect/dotPace.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
++ src/game/directLevel43.test.ts | Easy is never harder: no fill longer, no spot more, no flag or heart fewer; the crumble room keeps the second spot
++ src/game/directLevel44.test.ts | Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or hea
++ NOT LOCATED | Help: the kit's chime tip said first, the level's row after it in the same stage says nothing (once a stage on Help)
++ NOT LOCATED | Help: with the level's chime row said, no second chime line inside the first gust's warning (nor after it in this stage)
++ NOT LOCATED | Tips: a level's gust row that names the chimes teaches them; the kit's chime tip after it says nothing (4-2's double line)
++ NOT LOCATED | Tips: the kit's chime tip comes first when the level's row is laid after the first chime; the row then says nothing
++ src/game/chimeOnce.test.ts | Tips: with no chime row and two cards started in the 30 s before the first chime, the kit's tip still reaches the card, once
++ src/game/budArt.test.ts | World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
++ src/game/lipShelf.test.ts | a World 4 thin shelf is drawn from the World 4 ground sheet (lip, bank end, soil), one drawImage a frame; a World 1 one is not
++ src/game/budRow.test.ts | a bud opens while he waits, then lifts him; moving on it stops it; left empty it settles back to its floor, open, and lifts him again
++ src/game/stormRow.test.ts | a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
++ src/game/stormRow.test.ts | a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
++ src/game/stormRow.test.ts | a chime over the white stands on line A's end post, at the line's height, and listens to the lane
++ src/game/stormRow.test.ts | a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
++ src/game/hungRow.test.ts | a hung platform is a thin deck under its line; hungFaults refuses no line, no room under it, a deep deck
++ src/game/stillSpot.test.ts | a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands (the still-spot toy)
++ src/game/dotGuide.test.ts | a must line due while any card is up untapped on the phone comes within its urgent time, and the card cut comes back once
++ src/game/storySeen.test.ts | a must-know card (the locked exit) and a warning do not give way to it: it waits for them; said after a warning, dropped past its moment behind a must
++ src/game/fallsToy.test.ts | a plugged fall (the falls toy): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
++ src/game/fallsToy.test.ts | a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
++ src/game/lineArt.test.ts | a post standing on ground shows no painted mist puff above the grass line; a post over the white keeps its foot
++ src/game/exitSpotLine.test.ts | a quota door's sealed line comes down once the goal is met (1-2, a harvest)
++ src/game/lineArt.test.ts | a soldiers' line lays its own painted rope and posts, a broken end its frayed end: no stand-in
++ src/game/shadeRow.test.ts | a spot in the shade of a grown one does not fill; one already done stays done
++ src/game/stageTimePatience.test.ts | a spot is on his way only when the route stands on what it makes; a lifting bud adds its rise at the lift speed; a great bud always
++ src/game/dotGuide.test.ts | a stage teach line due while an untapped wayside story card is up comes in over it on Tips, and the story card comes back once
++ src/game/budArt.test.ts | a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
++ src/game/finds.test.ts | a stage's finds come from every source the engine lays one: a find to touch, and a patience spot that gives one (stageFinds)
++ src/game/stormRow.test.ts | a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
++ src/game/stormRow.test.ts | a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
++ src/game/stormRow.test.ts | a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
++ src/game/stormRow.test.ts | a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
++ src/game/stillSpot.test.ts | a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge; the still-spot toy), does not stop him; on its own ledge
++ src/game/stillSpot.test.ts | a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does (the still-
++ src/game/stillSpot.test.ts | a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
++ src/game/stillSpot.test.ts | a stop on a ledge 3000 px under a knot is not "at Dot's knot" (the still-spot toy)
++ src/game/fallsToy.test.ts | a surging fall (the falls toy) pours and goes quiet on its own beat, in the running game
++ src/game/fallsToy.test.ts | a surging fall pours and goes quiet on its own beat, in the running game
++ src/game/linesRow.test.ts | a taut line is a required rope with the line look, a hanging line a swing liana with line; a short line is refused
++ src/game/winchRow.test.ts | a winch is laid on its line, on the bar; Easy warns twice as long; winchFaults refuses what is wrong
++ src/game/stillRow.test.ts | adult easy: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/stillRow.test.ts | adult normal: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/exitSpotLine.test.ts | an exit spot already open, or a spot that is not an exit, says nothing on entering its box
++ src/game/brokenRow.test.ts | brokenFaults: the toy lays; a calm-made gap, a gap past the gust, a gust too short to fly on, no lane, a wrong-way lane and Easy with no catch line do
++ src/game/stillRow.test.ts | child easy: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/stillRow.test.ts | child normal: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/budArt.test.ts | drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
++ src/game/directLevel44.test.ts | each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
++ src/game/hungRow.test.ts | easy: Down from line A drops him onto the deck; its flag is his checkpoint; a jump from it catches A again
++ src/game/winchRow.test.ts | easy: a hop from A to B is caught in the calm, and not during the jerk
++ src/game/levelLines.test.ts | easy: a line taken out of the way, or the broken line's gust, leaves the far side out of reach
++ src/game/linesRow.test.ts | easy: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
++ src/game/brokenRow.test.ts | easy: at the broken end a held let-go in the calm falls short; at a full gust's start it reaches line B
++ src/game/levelLines.test.ts | easy: every 4-4 toy row passes the level check
++ src/game/linesRow.test.ts | easy: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
++ src/game/stormRow.test.ts | easy: hanging on a line through a whole gust, his x never moves
++ src/game/winchRow.test.ts | easy: hanging still on line A through three horns he never lets go; each horn sounds, Dot looks up
++ src/game/budSettle.test.ts | easy: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
++ src/game/budRow.test.ts | easy: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
++ src/game/shadeRow.test.ts | easy: in the real engine, B then A: the petals, then the bridge; A first: the bud stays shut, and the low road still goes on
++ src/game/patienceMoment.test.ts | easy: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
++ src/game/patienceFind.test.ts | easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
++ src/game/noteRow.test.ts | easy: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
++ src/game/winchRow.test.ts | easy: on line B when its jerk comes he is shaken off
++ src/game/stormRow.test.ts | easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
++ src/game/exitSpotLine.test.ts | easy: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
++ src/game/brokenRow.test.ts | easy: the flight model's hop off a line is the real engine's, gap by gap, tapped and held
++ src/game/exitSpotLine.test.ts | easy: the great bud's line comes down the frame the bud opens
++ src/game/linesRow.test.ts | easy: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
++ src/game/exitSpotLine.test.ts | easy: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
++ src/game/directLevel44.test.ts | every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet s
++ src/game/directLevel43.test.ts | every frond's gap is too wide for any crossing and every storey too tall for any jump, so each spot is needed
++ src/game/budArt.test.ts | every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
++ src/game/lineArt.test.ts | every painting is an inventory row, its file in the build, sized against Pokey as it is drawn
++ src/game/budArt.test.ts | every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
++ src/game/stillRow.test.ts | expert normal: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/phonePointer.test.ts | in Node (no real page), each tool keeps the answers it always had: the pointer yes, everything else its own `rest`
++ src/game/phonePointer.test.ts | in a real page it can be asked twice and still answers as the page does
++ src/game/lineArt.test.ts | in the real engine a hanging line is in neither of the engine's liana lists (its piece draws it)
++ src/game/stillRow.test.ts | kid easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/stillRow.test.ts | kid easy: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/stillRow.test.ts | kid normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/stillRow.test.ts | kid normal: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/mistRow.test.ts | laid, the mist spot carries its band and view: ONE bank over the ledges, no puff over each (the 4-32 toy)
++ src/game/stillRow.test.ts | middle easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/stillRow.test.ts | middle easy: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/stillRow.test.ts | middle normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/stillRow.test.ts | middle normal: onto each spot, still till it is full, and on to the shrine, unrescued
++ src/game/directLevel44.test.ts | no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
++ src/game/phonePointer.test.ts | no tool or game file replaces window.matchMedia by hand: only phonePointer.ts and the two no-screen stubs set it
++ src/game/hungRow.test.ts | normal: Down from line A drops him onto the deck; its flag is his checkpoint; a jump from it catches A again
++ src/game/winchRow.test.ts | normal: a hop from A to B is caught in the calm, and not during the jerk
++ src/game/levelLines.test.ts | normal: a line taken out of the way, or the broken line's gust, leaves the far side out of reach
++ src/game/linesRow.test.ts | normal: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
++ src/game/brokenRow.test.ts | normal: at the broken end a held let-go in the calm falls short; at a full gust's start it reaches line B
++ src/game/levelLines.test.ts | normal: every 4-4 toy row passes the level check
++ src/game/linesRow.test.ts | normal: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
++ src/game/stormRow.test.ts | normal: hanging on a line through a whole gust, his x never moves
++ src/game/winchRow.test.ts | normal: hanging still on line A through three horns he never lets go; each horn sounds, Dot looks up
++ src/game/budSettle.test.ts | normal: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
++ src/game/budRow.test.ts | normal: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
++ src/game/shadeRow.test.ts | normal: in the real engine, B then A: the petals, then the bridge; A first: the bud stays shut, and the low road still goes on
++ src/game/patienceMoment.test.ts | normal: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
++ src/game/patienceFind.test.ts | normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
++ src/game/noteRow.test.ts | normal: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
++ src/game/winchRow.test.ts | normal: on line B when its jerk comes he is shaken off
++ src/game/stormRow.test.ts | normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
++ src/game/exitSpotLine.test.ts | normal: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
++ src/game/brokenRow.test.ts | normal: the flight model's hop off a line is the real engine's, gap by gap, tapped and held
++ src/game/exitSpotLine.test.ts | normal: the great bud's line comes down the frame the bud opens
++ src/game/linesRow.test.ts | normal: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
++ src/game/exitSpotLine.test.ts | normal: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
++ src/game/offWay.test.ts | off the way over it reads only a ride: on the petal shelf with no ride no end is taken; after the bud, the end toward the way
++ src/game/offWay.test.ts | off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
++ src/game/offWay.test.ts | off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescu
++ NOT LOCATED | on every toy a post's painted mist foot sinks into the mist band: the band's top is no lower than the post foot + 4 px over it
++ src/game/offWay.test.ts | on the way under a rise's slant (the still toy 4-32's bud floor): no re-anchor
++ src/game/directLevel44.test.ts | petals hang under every line he shimmies along, never two screens apart; no small deck in reach past a swing
++ src/game/budRow.test.ts | planted: a pad without its `rises` field (lift.ts pickFloor) rises without him: he is left on the ground it grew from
++ src/game/stillRow.test.ts | planted: the patience skill off, the kid is held at the frond's gap
++ src/game/fallsToy.test.ts | pouring water (the falls toy): it pushes him down in the air and folds the leaf; out of it, the leaf opens
++ src/game/fallsToy.test.ts | pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
++ src/game/offWay.test.ts | the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end
++ src/game/mistRow.test.ts | the builder's check: a band only on a mist spot, top over bottom, in the world, its stretch whole, every hidden ledge in it
++ src/game/patienceFind.test.ts | the builder's check: a find is a note of this world, given by a bud with its words, laid once
++ NOT LOCATED | the builder's check: a great bud with no words, one that lifts, or one far from the shrine does not lay; nor a bud on no floor
++ NOT LOCATED | the builder's check: a leaf with no note, or one that lifts, does not lay
++ src/game/directLevel44.test.ts | the chimes' teach: laid CHIME_SAY before the first chime, naming 'chimes'
++ src/game/directLevel44.test.ts | the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each t
++ src/game/fallsToy.test.ts | the falls toy lays: its three falls (the pouring one first) and its pool, and the level check passes it, both settings
++ src/game/directLevel44.test.ts | the first chimes show ONE chime card, the soldiers' line, before the first chime (Help, easy)
++ src/game/directLevel44.test.ts | the first chimes show ONE chime card, the soldiers' line, before the first chime (Tips, normal)
++ src/game/phonePointer.test.ts | the first-timer bot (tools/inspect/firsttimer.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
++ src/game/directLevel43.test.ts | the game's own checks: the level check (the soft-lock search included) passes on both settings; the great bud before the shrine
++ src/game/directLevel44.test.ts | the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
++ src/game/budArt.test.ts | the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
++ src/game/lineArt.test.ts | the hanging line, the hung deck and the storm draw their paintings; the engine draws no liana or platform look for them
++ src/game/stillRow.test.ts | the level check passes the still toy, both settings
++ src/game/budSettle.test.ts | the level check settles every pad he leaves: a two-storey bud up to the exit, grown, then a bud back before it, is no soft lock (DIRECT-43's finale)
++ src/game/budSettle.test.ts | the level check walks back off a risen pad: pads that never settle are a dead end on both bud toys, named; the settle clears it
++ src/game/shadeRow.test.ts | the level check: a soft lock planted is RED (A first shades B, and B was the only way to the shrine)
++ src/game/shadeRow.test.ts | the level check: the shade toy has no soft lock (the low road is always there), both settings
++ src/game/directLevel43.test.ts | the order: frond A shades bud B; B before A, and A first loses only the shelf (the way on is over A either way)
++ src/game/mistWrap.test.ts | the puff field is drawn in pieces that end, run end to end, and cover the whole bank, at any time and x
++ src/game/directLevel43.test.ts | the registry: 4-3 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
++ src/game/directLevel44.test.ts | the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
++ src/game/helpRung.test.ts | the rung's line comes once an unread lesson card ahead of it has had its reading time, as 1-1's does (helpLineWait.test.ts)
++ src/game/storySeen.test.ts | the same three behind a card with NO laid line among them: the card up gives way once read, and the plain information is next
++ src/game/shadeRow.test.ts | the soft-lock search on its own: a bud whose pad, lifted, leaves the stone the way across needed is RED; one with a way on from its top is not
++ src/game/patienceFind.test.ts | the stage generator never places a find a spot gives (addFinds): one, never two
++ src/game/stormRow.test.ts | the storm says ONE chime card, the soldiers' chimed line (Help, easy)
++ src/game/stormRow.test.ts | the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
++ src/game/fallsToy.test.ts | the thief (the falls toy): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
++ src/game/w4Runtime.test.ts | the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
++ src/game/directLevel44.test.ts | the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; noth
++ src/game/directLevel43.test.ts | the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern and mist lines and the kit's chime line the thr
+- src/game/helpLineWait.test.ts | 1-1's ladder line sent while an unread lesson card is up comes on her card when the card fades (it waited past 15 s)
+- src/game/dotOnTime.test.ts | 1. the reverse: a general line, even a hazard's lesson, never cuts the level's card short before its reading time; read, it gives way (not its 3x)
+- src/game/dotOnTime.test.ts | 1. the spacing stays for everything else: two general lines still keep the calm gap between them (Help 10 s, Tips 30 s)
+- src/game/w4Runtime.test.ts | Dot's knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not
+- src/game/storySeen.test.ts | a must-know card (the locked exit) and a warning do not give way to it: it waits for them, and is said after
+- src/game/w4Runtime.test.ts | a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+- src/game/w4Runtime.test.ts | a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+- src/game/w4Runtime.test.ts | pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+- src/game/helpRung.test.ts | the rung's line waits out an unread lesson card ahead of it, as 1-1's does (the lead's ruling B; helpLineWait.test.ts)
+- src/game/storySeen.test.ts | the same three behind a card with NO laid line among them: nothing changed, the card up stays its 3x and the plain information is next
+- src/game/w4Runtime.test.ts | the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+# the 9 above located by a phrase without its apostrophe (the source writes \'): w4Runtime ("Dot's knot", renamed from "Dot's knot (4-4)"),
+# stormRow (the gust lane's line), chimeOnce x4 (the Tips/Help chime rules), lineArt (the mist foot), budRow (the great bud), noteRow (the leaf)
+# => all 181 added and 11 removed names are in test files this release changed; the 11 removed are renames (w4Runtime 5, dotOnTime 2,
+#    storySeen 2, helpLineWait 1, helpRung 1), each file gaining the new names

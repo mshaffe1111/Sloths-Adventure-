@@ -1,0 +1,28 @@
+{"stage":"4-3","bot":"adult","setting":"easy","orient":"sideways","wall":139,"end":"shrine","g":126.1,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Easy NEW MEDALS Not a scratch! TIME 2:06 SCORE 5,950 BEST New! PETALS 32/33 FOES 0 HITS TAKEN 0 Meeca's trail: Behind "}
+  SAID 3s x724: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x862: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4s x1001: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 6.6s x1034: Dot+1Flick up to hop up or over.Skip tips
+  SAID 8.1s x1319: DotFlick up to hop up or over.Skip tips
+  SAID 10.7s x2019: Dot+1Flick up to hop up or over.Skip tips
+  SAID 12.2s x2443: DotA flag! Fall, and you start again here.
+  SAID 17.9s x3795: DotSlide your thumb down to climb down.
+  SAID 48.4s x7518: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 55.1s x8677: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 64.3s x10915: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 66.3s x11108: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo
+  SAID 88.8s x14610: Dot+1Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbl
+  SAID 91.8s x15448: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo
+  SAID 109.2s x17696: Dot+1Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbl
+  SAID 122s x20402: Dot+2Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbl

@@ -55,7 +55,7 @@ import { PILLAR } from './sovereignFight.ts';
 import { SECRET_GATE_LEVEL } from './secret.ts';
 import { addJumpTrails } from './jumpTrails.ts';
 import { fixPickups } from './flowerReach.ts';
-import { findForStage } from './finds.ts';
+import { findForStage, stageFinds } from './finds.ts';
 import { pieceWidth, zoneRecipes, crumbleTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP, type Zone, type ZonePiece } from './zones.ts';
 import { balanceStyles, styleFor, type PlatformKind } from './platformStyles.ts';
 import { buildYard, type YardVariant } from './stageYards.ts';
@@ -136,6 +136,12 @@ export interface GeneratedStage {
   claw?: import('./clawHold.ts').ClawRow;
   /** THE HORN FAR ABOVE at these x (pieces/hornPiece.ts; laid from beat rows, direct/lay.ts Beat.horns): heard once a visit as he passes */
   horns?: number[];
+  /** WINCHES on soldiers' lines (pieces/winchPiece.ts; laid from beat rows, direct/lay.ts Beat.winches): the horn, then the line jerks */
+  winches?: import('./pieces/winchPiece.ts').Winch[];
+  /** HUNG PLATFORMS under soldiers' lines (pieces/hungPiece.ts draws the hangers; laid from beat rows, direct/lay.ts Beat.hung) */
+  hung?: Array<{ x0: number; x1: number; y: number; line: number }>;
+  /** the STORM SKY with its far lightning behind the stage (direct/lay.ts DirectLayout.sky; pieces/linePiece.ts) */
+  sky?: 'storm';
   /** 4-1's PAINTED GORGE (gorgeArt.ts, pieces/gorgePiece.ts; laid from beat rows, direct/lay.ts Beat.face, Beat.lips, Beat.mist) */
   gorge?: import('./pieces/gorgePiece.ts').GorgeRow;
   /** World 4's painted falls, art only, and its spray columns (pieces/fallsPiece.ts; direct/lay.ts Beat.cascades, Beat.sprays): a spray is
@@ -3182,6 +3188,8 @@ export function addFinds(stage: GeneratedStage, reachableIds?: number[]) {
   if (cfg.secret || cfg.objectiveType === 'boss_lair') return;
   const find = findForStage(cfg.worldIndex, cfg.miniIndex);
   if (!find) return;
+  // (a find a patience spot gives as it opens is placed by it, kept silently as Dot reads it: never a second one to touch, lay.ts find)
+  if (stageFinds(stage).some((f) => f.spot !== undefined && f.findId === find.id)) return;
   // (the snail is out in the open, like a note: he is just touched)
   const hidden = find.kind !== 'note' && find.kind !== 'snail';
   const cids = stage.collectibles.map((c) => c.id);

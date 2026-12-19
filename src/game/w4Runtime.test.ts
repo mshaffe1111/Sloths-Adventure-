@@ -8,6 +8,7 @@ import { RealPlay, DT, withFixtureConfig } from './realPlay.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
+import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rockAt } from './rockfall.ts';
@@ -23,6 +24,36 @@ import type { ProtoExtras } from './protoStage.ts';
 
 type W4 = Record<string, any>;
 const w4Of = (sim: RealPlay): W4 => sim.w4!.w4;
+/**
+ * the first World 4 stage (4-1 .. 4-9, seed 1) whose running game has what a test is about, found by the property, never by its id (the
+ * old 4-3's falls, boulder and thief were pinned by id; 4-3 became the direct level 'Not in a Hurry', DIRECT-43, the lead's ruling 12-15).
+ * Throws when no stage has it, so a test never passes on nothing
+ */
+const W4_IDS = ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8', '4-9'];
+function w4With(what: string, has: (sim: RealPlay, w4: W4) => boolean): RealPlay {
+  for (const id of W4_IDS) {
+    const sim = new RealPlay(id, 1);
+    const w4 = sim.w4?.w4;
+    if (w4 && has(sim, w4)) return sim;
+  }
+  throw new Error(`no World 4 stage has ${what}`);
+}
+/**
+ * THE FALLS TOY (4-35, direct/fallsHarness.ts, ENG-43A-toys 5008aae64): the old 4-3's plugged fall with its pool, its plain pouring fall,
+ * its surge and its thief, which no World 4 stage lays any more (the lead's ruling 12-15: the engine line's toy rows prove them). Built as
+ * the game builds it (the registry with its own falls pieces) inside the fixture config, as fallsToy.test.ts does; `fallsToy` checks the
+ * piece is there, so a test never passes on nothing
+ */
+const onFallsToy = (f: () => void) => {
+  DIRECT_LEVELS[FALLS_TOY] = { id: FALLS_TOY, layouts: [{ normal: fallsToyLayout('normal'), easy: fallsToyLayout('easy') }], w4: fallsToyW4 };
+  try { withFixtureConfig(threadFixtureLevel(FALLS_TOY), f); } finally { delete DIRECT_LEVELS[FALLS_TOY]; }
+};
+function fallsToy(what: string, has: (w4: W4) => boolean): RealPlay {
+  const sim = new RealPlay(FALLS_TOY, 1);
+  assert.ok(sim.w4?.w4 && has(sim.w4.w4), `the falls toy ${FALLS_TOY} has ${what}`);
+  return sim;
+}
+type Fall = { id: number; veil?: boolean; surge?: unknown; plug?: { platformId: number; atX: number } };
 /** the platform whose top is at y under x */
 const floorAt = (sim: RealPlay, x: number, y: number, reach = 8): Platform | undefined =>
   sim.platforms.find((q) => !q.broken && x >= q.x - 8 && x <= q.x + q.width + 8 && Math.abs(q.y - y) <= reach);
@@ -83,10 +114,11 @@ function frondOnItsSpot(sim: RealPlay) {
   assert.equal(sim.standingOn, bridge.id);
 }
 
-test('a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks', () => {
-  const sim = new RealPlay('4-3', 1);
+test('a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks', () => onFallsToy(() => {
+  const fedByPlug = (w4: W4) => (w4.pools ?? []).find((p: { fedBy: number }) => (w4.falls ?? []).some((f: Fall) => f.id === p.fedBy && f.plug));
+  const sim = fallsToy('a pool fed by a plugged fall', (w4) => !!fedByPlug(w4));
   const w4 = w4Of(sim);
-  const pool = w4.pools[0];
+  const pool = fedByPlug(w4);
   const fi = w4.falls.findIndex((w: { id: number }) => w.id === pool.fedBy);
   const fall = w4.falls[fi];
   const boulder = sim.platforms.find((q) => q.id === fall.plug.platformId)!;
@@ -101,10 +133,10 @@ test('a plugged fall (4-3): sliding the boulder into its channel dries the fall,
   assert.ok(sim.w4!.flow[fi] <= FALLS.trickle, `the fall dried (${sim.w4!.flow[fi]})`);
   sim.wait(FALLS.drain + 0.2);
   assert.ok(Math.abs(log.y - pool.emptyY) < 1, `the log sank (${log.y})`);
-});
+}));
 
-test('pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens', () => {
-  const sim = new RealPlay('4-3', 1);
+test('pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens', () => onFallsToy(() => {
+  const sim = fallsToy('a plain pouring fall', (w4) => (w4.falls ?? []).some((w: Fall) => !w.veil && !w.surge));
   const w4 = w4Of(sim);
   const fi = w4.falls.findIndex((w: { veil?: boolean; surge?: unknown }) => !w.veil && !w.surge);
   const w = w4.falls[fi];
@@ -130,10 +162,10 @@ test('pouring water (4-3): it pushes him down in the air and folds the leaf; out
   const outside = fallFor(w.x - 160);
   assert.ok(inside.vy > outside.vy + FALLS.push * DT * 0.9, `pushed down: ${Math.round(inside.vy)} against ${Math.round(outside.vy)}`);
   assert.ok(!inside.leaf && outside.leaf, 'the leaf folds in the water and opens out of it');
-});
+}));
 
-test('a surging fall (4-3) pours and goes quiet on its own beat, in the running game', () => {
-  const sim = new RealPlay('4-3', 1);
+test('a surging fall pours and goes quiet on its own beat, in the running game', () => onFallsToy(() => {
+  const sim = fallsToy('a surging fall with no plug', (w4) => (w4.falls ?? []).some((w: Fall) => w.surge && !w.plug));
   const w4 = w4Of(sim);
   const fi = w4.falls.findIndex((w: { surge?: unknown; plug?: unknown }) => w.surge && !w.plug);
   const w = w4.falls[fi];
@@ -145,10 +177,11 @@ test('a surging fall (4-3) pours and goes quiet on its own beat, in the running 
     else pour++;
   }
   assert.ok(quiet > 30 && pour > 30, `both: quiet ${quiet}, pouring ${pour} frames`);
-});
+}));
 
-test('Dot\'s knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
-  const sim = new RealPlay('4-4', 1);
+// (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15)
+test('Dot\'s knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
+  const sim = w4With('a knot of Dot\'s', (_, w4) => (w4.knots ?? []).length > 0);
   const k = w4Of(sim).knots[0];
   const v = sim.vines.find((q) => q.id === k.releases.id)!;
   const tied = v.bottomY;
@@ -165,8 +198,8 @@ test('Dot\'s knot (4-4): standing still under it, she flies up and picks it, and
   assert.ok(sim.said.some((s) => /tied up|knot/i.test(s.text)), 'Dot says so');
 });
 
-test('the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his', () => {
-  const sim = new RealPlay('4-3', 1);
+test('the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his', () => onFallsToy(() => {
+  const sim = fallsToy('a thief', (w4) => (w4.monkeys ?? []).some((m: { job: string }) => m.job === 'thief'));
   const w4 = w4Of(sim);
   const i = w4.monkeys.findIndex((m: { job: string }) => m.job === 'thief');
   const m = w4.monkeys[i];
@@ -188,7 +221,7 @@ test('the thief (4-3): it takes the petal when he comes near, drops it when he c
   // (it drops the petal right at him, so he has it at once)
   assert.ok(!s().carrying && s().mode === 'dropped', 'caught: it dropped the petal');
   assert.ok(petal.collected && sim.p.fruitsCollected === before + 1, 'and the petal is his');
-});
+}));
 
 test('a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing', () => {
   const look = (hide: boolean) => {
@@ -401,7 +434,7 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
         while (k < due.length && along(due[k].first) <= w.s + 40) {
           const f = due[k++];
           walker.wait(7);
-          heard.set(f.piece.what, walker.said.some((l) => f.piece.words.test(l.text)));
+          heard.set(f.piece.what, walker.said.some((l) => f.piece.words.test(l.text) && (!st.direct || walker.shows(l, 'reminders'))));
         }
         const fl = floorAt(w);
         if (!fl) continue;
@@ -418,11 +451,10 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
     // (a hint with a height band (StageHint.band, engine.ts: his feet inside it; a direct level's banded line, 4-1's teach line) fires only there)
     const inBand = (h: (typeof hints)[number], y: number) => h.band === undefined || (y >= h.band[0] && y <= h.band[1]);
     const fires = (h: (typeof hints)[number], q: { x: number; y: number }) => q.x >= h.x && (h.aboveY === undefined || q.y <= h.aboveY) && (h.belowY === undefined || q.y >= h.belowY) && inBand(h, q.y);
-    for (const { piece, first } of firsts) {
-      const ok = route ? !!heard.get(piece.what) : hints.some((h) => piece.words.test(h.text) && fires(h, before(first)));
-      assert.ok(ok, `${id}: nothing says "${piece.words.source}" before the first of ${piece.what} at (${Math.round(first.x)}, ${Math.round(first.y)})${route ? ` (met ${Math.round(along(first))} px along his way)` : ''}`);
-    }
-    // each hint shows when he stands where it is meant to show (on a ledge in its trigger area), once
+    // each hint shows when he stands where it is meant to show (on a ledge in its trigger area), once; and which of them TIPS (Normal's
+    // default, 'reminders') lets up on the card: a laid line Tips drops as chatter teaches nobody on Normal (REL-42: 4-2's warm-air line
+    // was said and never shown; a teach line carries its stage's teach flag, dotGuideHelp.ts helpAllows stageTeach)
+    const onTips = new Set<(typeof hints)[number]>();
     for (const h of hints) {
       // (where the engine says it, engine.ts:3703: past its x, and short of its beforeX and with his feet inside its band when it has them:
       //  a loop's way-back line, 4-2's warm air, is said going west on the way back's shelf, not on the low road under it)
@@ -438,7 +470,15 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
       sim.stand(Math.max(h.x + 2, spot.x + 12), spot.y);
       sim.frame();
       // (it may have shown already, standing for an earlier one: each shows once)
-      assert.ok(sim.said.some((s) => s.text === h.text || s.text === h.pad || s.text === h.keys), `${id}: "${h.text}" did not show`);
+      const heard = sim.said.filter((s) => s.text === h.text || s.text === h.pad || s.text === h.keys);
+      assert.ok(heard.length, `${id}: "${h.text}" did not show`);
+      if (heard.some((s) => sim.shows(s, 'reminders'))) onTips.add(h);
+    }
+    for (const { piece, first } of firsts) {
+      // (judged on Tips for a DIRECT level's laid lines, its own words; a generated stage's hints are the engine's, judged as said: their
+      //  Tips gap is the engine line's, DIRECT-43 4:58 PM to the lead. On a loop, what his walk was told on the way, Tips too: `heard`)
+      const ok = route ? !!heard.get(piece.what) : hints.some((h) => piece.words.test(h.text) && fires(h, before(first)) && (!st.direct || onTips.has(h)));
+      assert.ok(ok, `${id}: nothing Tips shows says "${piece.words.source}" before the first of ${piece.what} at (${Math.round(first.x)}, ${Math.round(first.y)})${route ? ` (met ${Math.round(along(first))} px along his way)` : ''}`);
     }
   }
 });
@@ -474,9 +514,11 @@ test('the flags (World 4): a flag further on replaces the last one, an earlier o
   }
 });
 
-test('walking along the floor under a boulder never moves it, and it is no wall down there', { todo: 'the engine\'s wall check has no bottom: every block 50+ tall is a wall all the way down, so walking under a boulder on a ledge above pushes it (4-3, 4-8) — for the boulder fixer' }, () => {
-  const sim = new RealPlay('4-3', 1);
-  const b = sim.platforms.find((q) => q.push && sim.platforms.some((f) => f !== q && f.y > q.y + q.height + 48 && f.x < q.x && f.x + f.width > q.x + q.width))!;
+// (the wall check's bottom: physics.ts blockBeside, engine.ts's side pass; planted out, the boulder moves 2478 -> 2656: ENG-43A)
+test('walking along the floor under a boulder never moves it, and it is no wall down there', () => {
+  const over = (sim: RealPlay) => sim.platforms.find((q) => q.push && sim.platforms.some((f) => f !== q && f.y > q.y + q.height + 48 && f.x < q.x && f.x + f.width > q.x + q.width));
+  const sim = w4With('a boulder over a floor', (sim) => !!over(sim));
+  const b = over(sim)!;
   const floor = sim.platforms.filter((f) => f !== b && f.y > b.y + b.height + 48 && f.x < b.x && f.x + f.width > b.x + b.width).sort((p, q) => p.y - q.y)[0];
   const x0 = b.x;
   sim.stand(b.x - 120, floor.y);

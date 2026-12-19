@@ -23,7 +23,8 @@ jobs:
     runs-on: ubuntu-latest
     # 30, not 25 (REL-31, 12-05): record run 47565268323 took 19.0 min (clipcheck alone 754 s), 76% of 25; deploy.yml's publish needs this job.
     # A time cap, not what the checks prove: every step still runs, and a cut is never a pass
-    timeout-minutes: 30
+    # 45, not 30 (REL-44, 12-17): run 50175520613 was cut at 30.2 min: actions/checkout (fetch-depth 0) took 13.2 min against 2.2, clipcheck 847 s against 611; its checks unchanged.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:

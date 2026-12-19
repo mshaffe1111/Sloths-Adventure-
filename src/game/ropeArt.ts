@@ -1,4 +1,5 @@
 import type { Rope } from './types.ts';
+import { drawTautLine } from './lineArt.ts';
 import { ropeYAt } from './rope.ts';
 import { trackAtlas } from './atlasLoader.ts';
 import { ROPE_KIT } from './ropeKitData.ts';
@@ -55,7 +56,9 @@ export function ropeDip(r: Pick<Rope, 'x0' | 'x1'>, x: number, at: number, amt: 
 
 /** where the rope is drawn at x: its sag (rope.ts) and the give under him */
 export function ropeDrawY(r: Rope, x: number, dip?: RopeLoad): number {
-  return ropeYAt(r, x) + (dip && dip.id === r.id ? ropeDip(r, x, dip.x, dip.amt) : 0);
+  // (a line a winch is jerking sags along its length, most at the middle: Rope.jerk, pieces/winchPiece.ts)
+  const jerk = r.jerk ? r.jerk * 4 * ((x - r.x0) / Math.max(1, r.x1 - r.x0)) * (1 - (x - r.x0) / Math.max(1, r.x1 - r.x0)) : 0;
+  return ropeYAt(r, x) + jerk + (dip && dip.id === r.id ? ropeDip(r, x, dip.x, dip.amt) : 0);
 }
 
 /** Pokey's weight on a rope: which rope, where his hands are, how much of his weight it has taken (eases in as he grabs, out as he lets go) */
@@ -182,6 +185,8 @@ export function drawRopes(
       const i = pts.findIndex(([x]) => x > ld.x);
       if (i > 0) pts.splice(i, 0, [ld.x, ropeDrawY(r, ld.x, ld)]);
     }
+    // (a soldiers' line, 4-4: its own painted rope, posts and frayed end, lineArt.ts; World 2's rope only while those load)
+    if (r.look === 'line' && drawTautLine(ctx, r, pts, layRope)) continue;
     const v = vine || root ? vineTile() : null;
     if (v && root) layRope(ctx, v.src, pts, ROPE_THICK, v.tile);
     else if (v) {
@@ -201,8 +206,9 @@ export function drawRopes(
       layRope(ctx, im, pts);
       // (a post off to the side of the screen is skipped)
       const postOn = (x: number) => !flat || (m.a * (x + POST_W * 3) + m.e >= 0 && m.a * (x - POST_W * 3) + m.e <= W);
-      if (postOn(r.x0)) paintedPost(ctx, im, r.x0, r.g0, r.y);
-      if (postOn(r.x1)) paintedPost(ctx, im, r.x1, r.g1, r.y);
+      // (a broken soldiers' line has no post at its broken end: it just stops, Rope.broken)
+      if (postOn(r.x0) && r.broken !== 'left') paintedPost(ctx, im, r.x0, r.g0, r.y);
+      if (postOn(r.x1) && r.broken !== 'right') paintedPost(ctx, im, r.x1, r.g1, r.y);
     } else {
       // (the painted pieces are still on their way: a plain rope (or vine) for a moment, so it never vanishes)
       ctx.strokeStyle = vine || root ? '#7d8a36' : '#9a7656';

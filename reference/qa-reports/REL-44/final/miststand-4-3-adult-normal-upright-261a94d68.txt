@@ -1,0 +1,34 @@
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":157,"end":"shrine","g":144,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":8,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:24 SCORE 5,550 BEST New! PETALS 32/33"}
+  SAID 2.7s x659: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.2s x807: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 1 x1034: {"op":1,"vis":"visible","x":16,"y":144,"w":340,"h":97,"vw":390,"vh":844} A curled fern! Ferns open for a sloth who waits.
+  SAID 10.4s x1559: DotFlick up to hop up or over.Skip tips
+  SAID 12s x2001: Dot+1Flick up to hop up or over.Skip tips
+  SAID CARD SHOWN 2 x2001: {"op":1,"vis":"visible","x":16,"y":150,"w":229,"h":90,"vw":390,"vh":844} Flick up to hop up or over.
+  SAID 12.6s x2167: Dot+2Flick up to hop up or over.Skip tips
+  SAID 14.2s x2599: Dot+1Flick up to hop up or over.Skip tips
+  SAID 16.3s x3170: DotChimes! Wind's coming.
+  SAID 16.8s x3283: Dot+1Chimes! Wind's coming.
+  SAID CARD SHOWN 3 x3444: {"op":1,"vis":"visible","x":89,"y":540,"w":211,"h":52,"vw":390,"vh":844} Chimes! Wind's coming.
+  SAID 18.9s x3694: Dot+2Chimes! Wind's coming.
+  SAID 19.9s x3840: Dot+3Chimes! Wind's coming.
+  SAID 21.5s x3840: DotSlide your thumb down to climb down.
+  SAID 22s x3840: Dot+1Slide your thumb down to climb down.
+  SAID CARD SHOWN 4 x3840: {"op":1,"vis":"visible","x":16,"y":568,"w":319,"h":52,"vw":390,"vh":844} Slide your thumb down to climb down.
+  SAID 25.2s x4180: DotSlide your thumb down to climb down.
+  SAID 53.3s x7233: DotA flag! Fall, and you start again here.
+  SAID 54.4s x7528: Dot+1A flag! Fall, and you start again here.
+  SAID CARD SHOWN 5 x7675: {"op":1,"vis":"visible","x":16,"y":150,"w":311,"h":52,"vw":390,"vh":844} A flag! Fall, and you start again here.
+  SAID 55.5s x7832: DotThick mist! Maybe it settles for sloths who wait.
+  SAID CARD SHOWN 6 x8283: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Thick mist! Maybe it settles for sloths who wait.
+  SAID 74.6s x10918: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID CARD SHOWN 7 x11347: {"op":1,"vis":"visible","x":16,"y":512,"w":340,"h":134,"vw":390,"vh":844} Pokey, the soldiers keep asking how to open the flower. It's
+  SAID 100.4s x14509: DotShaky branches drop. Don't stop on them!
+  SAID CARD SHOWN 8 x14942: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Shaky branches drop. Don't stop on them!
+  SAID 112.8s x15638: DotDon't look at my tail. Molting season. A real season.
+  SAID CARD SHOWN 9 x16071: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Don't look at my tail. Molting season. A real season.
+  SAID 139.2s x20596: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 139.8s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+  SAID CARD SHOWN 10 x20622: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} A Heartbloom! And it's sitting right on the shrine door.

@@ -1,0 +1,40 @@
+Plants on the head f57c53649b521fd3ee44dbddc31f2d2ccb22744f, 3:12 PM ET, one at a time in a clean worktree: plant, run budArt.test.ts, put it back (git checkout)
+
+== plant 1: the code ellipse back in place of the painted pad (w4Play.ts drawBud)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+not ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 5
+# fail 1
+
+== plant 2: the pad drawn with its top on his feet (budArt.ts drawBudPad: walkY - PAD_WALK -> walkY): he would stand in its rim
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+not ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 5
+# fail 1
+
+== plant 3: the inventory's pad row with no walk line (walk_y 24 -> null in src/game/art/inventory/w4.json)
+was 24
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - every painted piece is in the inventory, its file in the build at 2x its world size, sized against Pokey
+ok 2 - every spot cross-fades its closed painting to its open one as it opens, never see-through on the way; no stand-in is left
+ok 3 - World 4's keepsake is the knotted half ribbon: its pickup and its card in the build and the inventory; World 9's thread keeps the first
+ok 4 - drawBud draws every state from its pictures, closed, cross-fading and open, the pad he rides too, and no code shape at all
+ok 5 - a stage that holds a bud asks for the paintings before its first frame; a stage without one never loads them
+ok 6 - the great bud holding the shrine shut stands over its door, under Pokey, never behind it; open, it gives way to the shrine's light
+# tests 6
+# pass 5
+# fail 1
+
+put back: 0 files changed; ended 3:12 PM ET

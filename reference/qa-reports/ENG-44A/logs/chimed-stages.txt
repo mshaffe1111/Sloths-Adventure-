@@ -1,0 +1,13 @@
+# which World 4 stages' gust lanes have chimes, and the line Dot says there (zoneLine, no teach played), code cc98fce66 working tree, layouts 1-2, both settings, Tue Dec 15 16:01:50 EST 2026 (tool: /tmp scratch chimed.ts: generateStage as lockall, zoneLine(z, hints, () => true, chimed))
+4-2 normal | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-2 easy | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-4 normal | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-4 easy | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-5 normal | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-5 easy | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-6 normal | no chimes: Gusts blow on a beat. Watch the leaves.
+4-6 easy | no chimes: Gusts blow on a beat. Watch the leaves.
+4-8 normal | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-8 easy | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-9 normal | CHIMED: When the chimes ring, a gust is coming. Hold tight!
+4-9 easy | CHIMED: When the chimes ring, a gust is coming. Hold tight!

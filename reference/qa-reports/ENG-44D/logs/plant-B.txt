@@ -1,0 +1,59 @@
+head c8175569c884369c0f507d2104014ad90b49f95d
+TAP version 13
+# Subtest: 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 1 - 4-4 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 4299.442649
+  type: 'test'
+  location: '/tmp/claude-0/s/920056889638/scratchpad/d44/src/game/w4RealReach.test.ts:26:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: stranded at p2.1 (x 3071..3327, y 720)',
+    +   'seed 1: stranded at p3.2 (x 4431..4687, y 720)',
+    +   'seed 1: stranded at p4.3 (x 6501..6757, y 720)',
+    +   'seed 1: stranded at p5.4 (x 8211..8467, y 720)',
+    +   'seed 1: stranded at p6.5 (x 10154..10410, y 720)',
+    +   'seed 1: stranded at p8.7 (x 13717..13963, y 720)',
+    +   'seed 1: stranded at p9.8 (x 14571..14827, y 720)',
+    +   'seed 1: stranded at p10.9 (x 16774..17030, y 720)',
+    +   'seed 1: stranded at p11.10 (x 18791..19047, y 720)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: stranded at p2.1 (x 3071..3327, y 720)'
+    1: 'seed 1: stranded at p3.2 (x 4431..4687, y 720)'
+    2: 'seed 1: stranded at p4.3 (x 6501..6757, y 720)'
+    3: 'seed 1: stranded at p5.4 (x 8211..8467, y 720)'
+    4: 'seed 1: stranded at p6.5 (x 10154..10410, y 720)'
+    5: 'seed 1: stranded at p8.7 (x 13717..13963, y 720)'
+    6: 'seed 1: stranded at p9.8 (x 14571..14827, y 720)'
+    7: 'seed 1: stranded at p10.9 (x 16774..17030, y 720)'
+    8: 'seed 1: stranded at p11.10 (x 18791..19047, y 720)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/920056889638/scratchpad/d44/src/game/w4RealReach.test.ts:46:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5273.76513
+EXIT 1
+-    (sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached = false;
++    // PLANT (sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached = false;

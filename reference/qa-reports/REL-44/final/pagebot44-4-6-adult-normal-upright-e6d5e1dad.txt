@@ -1,0 +1,91 @@
+# pagebot44-4-6-adult-normal-upright on e6d5e1dad94625e960e0a88a37ac20282dbb16b3 (the freeze; vite dev in wt43; REL-44/tools/pagebot44.mjs = REL-42's pagebot42.mjs: every card tapped after its read time, the page's own matchMedia; a fresh save)
+Thu Dec 17 22:16:20 EST 2026
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":535,"end":"shrine","g":527,"x":1493,"exitX":1532,"lost":[{"t":359.4,"x":1617,"y":4679,"reason":"hurt"}],"hits":5,"rescues":15,"rescueWhy":[{"t":16,"x":361,"y":10428,"stuck":"{\"x\":349,\"y\":10454,\"t\":6.1,\"dur\":9.8,\"what\":\"the way on is 261 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":42.3,"x":346,"y":10428,"stuck":"{\"x\":344,\"y\":10454,\"t\":32.6,\"dur\":9.7,\"what\":\"the way on is 261 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":71,"x":3180,"y":10454,"stuck":"{\"x\":2675,\"y\":9070,\"t\":71,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":90.5,"x":3180,"y":10454,"stuck":"{\"x\":1959,\"y\":8564,\"t\":90.5,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":112.6,"x":109,"y":10454,"stuck":"{\"x\":410,\"y\":8081,\"t\":112.6,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":122,"x":2255,"y":7428,"stuck":"{\"x\":2255,\"y\":7437,\"t\":113,\"dur\":9,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":140.4,"x":1724,"y":4988,"stuck":"{\"x\":1939,\"y\":4687,\"t\":140.4,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":371.9,"x":1032,"y":4679,"stuck":"{\"x\":850,\"y\":4381,\"t\":371.9,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":1},{"t":393.1,"x":103,"y":10454,"stuck":"{\"x\":469,\"y\":4381,\"t\":393.1,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":1},{"t":407.1,"x":121,"y":10454,"stuck":"{\"x\":1083,\"y\":3723,\"t\":407.1,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":1},{"t":439.8,"x":102,"y":10454,"stuck":"{\"x\":407,\"y\":1910,\"t\":439.8,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":1},{"t":461.7,"x":1235,"y":2366,"stuck":"{\"x\":1235,\"y\":2366,\"t\":441.7,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":1},{"t":488.2,"x":861,"y":1312,"stuck":"{\"x\":837,\"y\":1312,\"t\":468.2,\"dur\":20,\"what\":\"a still spot (mist), in a dip 136 px deep, the way on is 129 px up\",\"step\":null,\"dip\":136,\"puzzle\":true,\"rescued\":false}","lives":1},{"t":512.1,"x":837,"y":1312,"stuck":"{\"x\":854,\"y\":1312,\"t\":492.1,\"dur\":20,\"what\":\"a still spot (mist), in a dip 136 px deep, the way on is 129 px up\",\"step\":null,\"dip\":136,\"puzzle\":true,\"rescued\":false}","lives":1},{"t":526,"x":3098,"y":10454,"stuck":"{\"x\":1273,\"y\":604,\"t\":526,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":1}],"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[135,135],"endText":"STAGE CLEARED! Stage 4-6 · Above the Mist Normal NEW MEDAL Back on your feet! You fell, you climbed back up, you finished. That is the whole game. TIME 8:47 SCO"}
+  SAID 2.9s x204: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 4s x296: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID CARD SHOWN 2 x197: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Pokey+1Dot's flying low. I pretend I haven't noticed. She pr
+  SAID 11.3s x341: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 3 x240: {"op":1,"vis":"visible","x":71,"y":150,"w":303,"h":76,"vw":390,"vh":844} Run through petals to pick them up.
+  SAID 16.1s x640: DotSlide your thumb down to climb down.Skip tips
+  SAID 16.7s x640: Dot+1Slide your thumb down to climb down.Skip tips
+  SAID CARD SHOWN 4 x755: {"op":1,"vis":"visible","x":44,"y":555,"w":319,"h":90,"vw":390,"vh":844} Slide your thumb down to climb down.
+  SAID 18.3s x902: Dot+2Slide your thumb down to climb down.Skip tips
+  SAID 23.1s x943: DotGusts blow on a beat. Watch the leaves.
+  SAID 23.7s x1058: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID CARD SHOWN 5 x768: {"op":1,"vis":"visible","x":16,"y":150,"w":331,"h":52,"vw":390,"vh":844} Gusts blow on a beat. Watch the leaves.
+  SAID 27.6s x338: DotFlick up into the trunk to grab it.
+  SAID 28.1s x485: Dot+2Flick up into the trunk to grab it.
+  SAID CARD SHOWN 6 x640: {"op":1,"vis":"visible","x":97,"y":150,"w":277,"h":52,"vw":390,"vh":844} Flick up into the trunk to grab it.
+  SAID 30.3s x699: DotSlide your thumb up to climb.
+  SAID 30.9s x608: Dot+2Slide your thumb up to climb.
+  SAID 32s x865: Dot+1Slide your thumb up to climb.
+  SAID CARD SHOWN 7 x865: {"op":1,"vis":"visible","x":103,"y":584,"w":255,"h":52,"vw":390,"vh":844} Slide your thumb up to climb.
+  SAID 35.8s x445: DotGusts blow on a beat. Watch the leaves.
+  SAID CARD SHOWN 8 x430: {"op":1,"vis":"visible","x":16,"y":150,"w":331,"h":52,"vw":390,"vh":844} Gusts blow on a beat. Watch the leaves.
+  SAID 71s x2136: DotSlide down beside the fern to search it.
+  SAID CARD SHOWN 9 x2162: {"op":1,"vis":"visible","x":16,"y":523,"w":328,"h":52,"vw":390,"vh":844} Slide down beside the fern to search it.
+  SAID 73.9s x1952: Dot+1Slide down beside the fern to search it.
+  SAID 76.4s x2581: Dot+2Slide down beside the fern to search it.
+  SAID 78.1s x2666: DotFlick up by the post to grab on.
+  SAID 78.6s x2651: Dot+1Flick up by the post to grab on.
+  SAID 79.7s x2655: DotA flag! Fall, and you start again here.
+  SAID CARD SHOWN 11 x2848: {"op":1,"vis":"visible","x":43,"y":416,"w":311,"h":52,"vw":390,"vh":844} A flag! Fall, and you start again here.
+  SAID 90.9s x566: DotFlick up to hop up or over.
+  SAID CARD SHOWN 12 x124: {"op":1,"vis":"visible","x":16,"y":136,"w":229,"h":52,"vw":390,"vh":844} Flick up to hop up or over.
+  SAID 132.4s x2289: DotShh! One's waking. Lift your thumb and freeze.
+  SAID CARD SHOWN 13 x2298: {"op":1,"vis":"visible","x":22,"y":260,"w":340,"h":73,"vw":390,"vh":844} Shh! One's waking. Lift your thumb and freeze.
+  SAID 173.3s x1150: DotCheck the ledge, check the ledge, I'll say it every ledge, forever.
+  SAID CARD SHOWN 14 x1592: {"op":1,"vis":"visible","x":16,"y":568,"w":340,"h":73,"vw":390,"vh":844} Check the ledge, check the ledge, I'll say it every ledge, f
+  SAID 204.5s x1454: DotHurt? Grab a heart to heal.
+  SAID CARD SHOWN 15 x1509: {"op":1,"vis":"visible","x":16,"y":587,"w":235,"h":52,"vw":390,"vh":844} Hurt? Grab a heart to heal.
+  SAID 443.8s x1235: DotSlide your thumb to creep along.
+  SAID CARD SHOWN 16 x1235: {"op":1,"vis":"visible","x":16,"y":150,"w":277,"h":52,"vw":390,"vh":844} Slide your thumb to creep along.
+  SAID 526.5s x1364: DotReach the shrine to finish the stage.
+EXIT 0
+Thu Dec 17 22:25:25 EST 2026
+# said (the lines on the card, as read off the page):
+   2.9s x204: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+   4s x296: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+   CARD SHOWN 2 x197: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Pokey+1Dot's flying low. I pretend I haven't noticed. She pr
+   11.3s x341: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+   CARD SHOWN 3 x240: {"op":1,"vis":"visible","x":71,"y":150,"w":303,"h":76,"vw":390,"vh":844} Run through petals to pick them up.
+   16.1s x640: DotSlide your thumb down to climb down.Skip tips
+   16.7s x640: Dot+1Slide your thumb down to climb down.Skip tips
+   CARD SHOWN 4 x755: {"op":1,"vis":"visible","x":44,"y":555,"w":319,"h":90,"vw":390,"vh":844} Slide your thumb down to climb down.
+   18.3s x902: Dot+2Slide your thumb down to climb down.Skip tips
+   23.1s x943: DotGusts blow on a beat. Watch the leaves.
+   23.7s x1058: Dot+1Gusts blow on a beat. Watch the leaves.
+   CARD SHOWN 5 x768: {"op":1,"vis":"visible","x":16,"y":150,"w":331,"h":52,"vw":390,"vh":844} Gusts blow on a beat. Watch the leaves.
+   27.6s x338: DotFlick up into the trunk to grab it.
+   28.1s x485: Dot+2Flick up into the trunk to grab it.
+   CARD SHOWN 6 x640: {"op":1,"vis":"visible","x":97,"y":150,"w":277,"h":52,"vw":390,"vh":844} Flick up into the trunk to grab it.
+   30.3s x699: DotSlide your thumb up to climb.
+   30.9s x608: Dot+2Slide your thumb up to climb.
+   32s x865: Dot+1Slide your thumb up to climb.
+   CARD SHOWN 7 x865: {"op":1,"vis":"visible","x":103,"y":584,"w":255,"h":52,"vw":390,"vh":844} Slide your thumb up to climb.
+   35.8s x445: DotGusts blow on a beat. Watch the leaves.
+   CARD SHOWN 8 x430: {"op":1,"vis":"visible","x":16,"y":150,"w":331,"h":52,"vw":390,"vh":844} Gusts blow on a beat. Watch the leaves.
+   71s x2136: DotSlide down beside the fern to search it.
+   CARD SHOWN 9 x2162: {"op":1,"vis":"visible","x":16,"y":523,"w":328,"h":52,"vw":390,"vh":844} Slide down beside the fern to search it.
+   73.9s x1952: Dot+1Slide down beside the fern to search it.
+   76.4s x2581: Dot+2Slide down beside the fern to search it.
+   78.1s x2666: DotFlick up by the post to grab on.
+   78.6s x2651: Dot+1Flick up by the post to grab on.
+   79.7s x2655: DotA flag! Fall, and you start again here.
+   CARD SHOWN 11 x2848: {"op":1,"vis":"visible","x":43,"y":416,"w":311,"h":52,"vw":390,"vh":844} A flag! Fall, and you start again here.
+   90.9s x566: DotFlick up to hop up or over.
+   CARD SHOWN 12 x124: {"op":1,"vis":"visible","x":16,"y":136,"w":229,"h":52,"vw":390,"vh":844} Flick up to hop up or over.
+   132.4s x2289: DotShh! One's waking. Lift your thumb and freeze.
+   CARD SHOWN 13 x2298: {"op":1,"vis":"visible","x":22,"y":260,"w":340,"h":73,"vw":390,"vh":844} Shh! One's waking. Lift your thumb and freeze.
+   173.3s x1150: DotCheck the ledge, check the ledge, I'll say it every ledge, forever.
+   CARD SHOWN 14 x1592: {"op":1,"vis":"visible","x":16,"y":568,"w":340,"h":73,"vw":390,"vh":844} Check the ledge, check the ledge, I'll say it every ledge, f
+   204.5s x1454: DotHurt? Grab a heart to heal.
+   CARD SHOWN 15 x1509: {"op":1,"vis":"visible","x":16,"y":587,"w":235,"h":52,"vw":390,"vh":844} Hurt? Grab a heart to heal.
+   443.8s x1235: DotSlide your thumb to creep along.
+   CARD SHOWN 16 x1235: {"op":1,"vis":"visible","x":16,"y":150,"w":277,"h":52,"vw":390,"vh":844} Slide your thumb to creep along.
+   526.5s x1364: DotReach the shrine to finish the stage.
+# page errors 0 []
+# console errors 0 []
+# lives [{'t': 359.4, 'x': 1617, 'y': 4679, 'reason': 'hurt'}] hits 5 respawns 1 rescueWhy [{'t': 16, 'x': 361, 'y': 10428, 'stuck': '{"x":349,"y":10454,"t":6.1,"dur":9.8,"what":"the way on is 261 px up","step":null,"dip":null,"puzzle":false,"rescued":false}', 'lives': 0}, {'t': 42.3, 'x': 346, 'y': 10428, 'stuck': '{"x":344,"y":10454,"t":32.6,"dur":9.7,"what":"the way on is 261 px up","step":null,"dip":null,"puzzle":false,"rescued":false}', 'lives': 0}, {'t': 71, 'x': 3180, 'y': 10454, 'stuck': '{"x":2675,"y":9070,"t":71,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 0}, {'t': 90.5, 'x': 3180, 'y': 10454, 'stuck': '{"x":1959,"y":8564,"t":90.5,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 0}, {'t': 112.6, 'x': 109, 'y': 10454, 'stuck': '{"x":410,"y":8081,"t":112.6,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 0}, {'t': 122, 'x': 2255, 'y': 7428, 'stuck': '{"x":2255,"y":7437,"t":113,"dur":9,"what":"nothing in the way the bot can see","step":null,"dip":null,"puzzle":false,"rescued":false}', 'lives': 0}, {'t': 140.4, 'x': 1724, 'y': 4988, 'stuck': '{"x":1939,"y":4687,"t":140.4,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 0}, {'t': 371.9, 'x': 1032, 'y': 4679, 'stuck': '{"x":850,"y":4381,"t":371.9,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 1}, {'t': 393.1, 'x': 103, 'y': 10454, 'stuck': '{"x":469,"y":4381,"t":393.1,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 1}, {'t': 407.1, 'x': 121, 'y': 10454, 'stuck': '{"x":1083,"y":3723,"t":407.1,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 1}, {'t': 439.8, 'x': 102, 'y': 10454, 'stuck': '{"x":407,"y":1910,"t":439.8,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 1}, {'t': 461.7, 'x': 1235, 'y': 2366, 'stuck': '{"x":1235,"y":2366,"t":441.7,"dur":20,"what":"nothing in the way the bot can see","step":null,"dip":null,"puzzle":false,"rescued":false}', 'lives': 1}, {'t': 488.2, 'x': 861, 'y': 1312, 'stuck': '{"x":837,"y":1312,"t":468.2,"dur":20,"what":"a still spot (mist), in a dip 136 px deep, the way on is 129 px up","step":null,"dip":136,"puzzle":true,"rescued":false}', 'lives': 1}, {'t': 512.1, 'x': 837, 'y': 1312, 'stuck': '{"x":854,"y":1312,"t":492.1,"dur":20,"what":"a still spot (mist), in a dip 136 px deep, the way on is 129 px up","step":null,"dip":136,"puzzle":true,"rescued":false}', 'lives': 1}, {'t': 526, 'x': 3098, 'y': 10454, 'stuck': '{"x":1273,"y":604,"t":526,"dur":0,"what":"fell back down from here 3 times","step":null,"dip":null,"puzzle":false,"rescued":true}', 'lives': 1}]
+# chime rings recorded: 0 hook error: None
+# other chime lines on the card (the kit / zone): 0 []

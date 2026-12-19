@@ -33,14 +33,22 @@ test('a pause shorter than the settle time does not start a frond (a run that me
   assert.equal(st.level, 0);
 });
 
-test('the mist shows the ledges once settled, and rises again when he moves', () => {
+test('the mist shows the ledges once settled, and what it has done stays: moving on, it never rises again (the lead 12-17, ENG-43FIX)', () => {
   let st = run(mist, newPatience(), PATIENCE.settle + mist.fill, true, true);
   assert.equal(mistReveal(st), 1);
-  st = run(mist, st, 1, true, false);
-  assert.ok(mistReveal(st) < 1, 'moving left the mist down');
-  st = run(mist, st, 1 / PATIENCE.ebb + 0.1, false, false);
-  assert.equal(st.level, 0);
-  assert.equal(mistReveal(st), 0);
+  assert.equal(st.done, true, 'a settled mist is done, as an unrolled frond is');
+  // (he walks on off the spot, a long while)
+  st = run(mist, st, 60, false, false);
+  assert.equal(st.level, 1, 'moving on, the mist rose again');
+  assert.equal(mistReveal(st), 1);
+  // (and a part-settled mist stops where it is when he moves, as a frond does)
+  let part = run(mist, newPatience(), PATIENCE.settle + mist.fill / 2, true, true);
+  const half = part.level;
+  assert.ok(half > 0.3 && half < 0.7);
+  part = run(mist, part, 30, true, false);
+  assert.equal(part.level, half, 'moving, a part-settled mist rose');
+  part = run(mist, part, 30, false, false);
+  assert.equal(part.level, half, 'off the spot, a part-settled mist rose');
 });
 
 test('standing still off the spot does nothing', () => {

@@ -1,0 +1,354 @@
+TAP version 13
+# Subtest: the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 356.929867
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+ok 2 - the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+  ---
+  duration_ms: 85.102937
+  type: 'test'
+  ...
+# Subtest: no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
+ok 3 - no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
+  ---
+  duration_ms: 0.569775
+  type: 'test'
+  ...
+# Subtest: the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last
+ok 4 - the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last
+  ---
+  duration_ms: 0.323253
+  type: 'test'
+  ...
+# Subtest: every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet spell
+ok 5 - every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet spell
+  ---
+  duration_ms: 6.133734
+  type: 'test'
+  ...
+# Subtest: each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
+ok 6 - each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
+  ---
+  duration_ms: 0.429584
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or heart fewer
+ok 7 - Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or heart fewer
+  ---
+  duration_ms: 97.025334
+  type: 'test'
+  ...
+# Subtest: the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
+ok 8 - the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
+  ---
+  duration_ms: 446.417126
+  type: 'test'
+  ...
+# Subtest: petals hang under every line he shimmies along, never two screens apart; no small deck in reach past a swing
+ok 9 - petals hang under every line he shimmies along, never two screens apart; no small deck in reach past a swing
+  ---
+  duration_ms: 108.788239
+  type: 'test'
+  ...
+# Subtest: the chimes' teach: laid CHIME_SAY before the first chime, naming 'chimes'
+ok 10 - the chimes' teach: laid CHIME_SAY before the first chime, naming 'chimes'
+  ---
+  duration_ms: 0.490284
+  type: 'test'
+  ...
+# Subtest: the first chimes show ONE chime card, the soldiers' line, before the first chime (Tips, normal)
+ok 11 - the first chimes show ONE chime card, the soldiers' line, before the first chime (Tips, normal)
+  ---
+  duration_ms: 187.26584
+  type: 'test'
+  ...
+# Subtest: the first chimes show ONE chime card, the soldiers' line, before the first chime (Help, easy)
+ok 12 - the first chimes show ONE chime card, the soldiers' line, before the first chime (Help, easy)
+  ---
+  duration_ms: 87.369928
+  type: 'test'
+  ...
+# Subtest: easy: every generated stage is still a good stage on Easy
+ok 13 - easy: every generated stage is still a good stage on Easy
+  ---
+  duration_ms: 57763.142796
+  type: 'test'
+  ...
+# Subtest: easy: every hand-built stage is still a good stage on Easy
+ok 14 - easy: every hand-built stage is still a good stage on Easy
+  ---
+  duration_ms: 15395.388894
+  type: 'test'
+  ...
+# Subtest: easy: no stage needs a full-hold jump on Easy, on rolls 1-3 (Gemini G8, a ~70% hold climbs and crosses all of it)
+ok 15 - easy: no stage needs a full-hold jump on Easy, on rolls 1-3 (Gemini G8, a ~70% hold climbs and crosses all of it)
+  ---
+  duration_ms: 46341.00488
+  type: 'test'
+  ...
+# Subtest: easy: fewer animals, a goal that still can be met, and a heart at every flag
+ok 16 - easy: fewer animals, a goal that still can be met, and a heart at every flag
+  ---
+  duration_ms: 58410.039892
+  type: 'test'
+  ...
+# Subtest: H1 both ways, planted: a listed stage with nothing that costs on Easy has no flag hearts; give the same build one real cost and every flag gets its heart
+ok 17 - H1 both ways, planted: a listed stage with nothing that costs on Easy has no flag hearts; give the same build one real cost and every flag gets its heart
+  ---
+  duration_ms: 675.514794
+  type: 'test'
+  ...
+# Subtest: easy: a far jump over a drop gets a stone each side of it can reach with a single jump
+ok 18 - easy: a far jump over a drop gets a stone each side of it can reach with a single jump
+  ---
+  duration_ms: 27101.432688
+  type: 'test'
+  ...
+# Subtest: every shipped level passes the reachability validator
+ok 19 - every shipped level passes the reachability validator
+  ---
+  duration_ms: 39262.260287
+  type: 'test'
+  ...
+# Subtest: the seed table is complete and not stale
+ok 20 - the seed table is complete and not stale
+  ---
+  duration_ms: 0.333278
+  type: 'test'
+  ...
+# Subtest: generation is deterministic
+ok 21 - generation is deterministic
+  ---
+  duration_ms: 210.438419
+  type: 'test'
+  ...
+# Subtest: stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+ok 22 - stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+  ---
+  duration_ms: 0.55129
+  type: 'test'
+  ...
+# Subtest: ascent stages get taller by world
+ok 23 - ascent stages get taller by world
+  ---
+  duration_ms: 4.290716
+  type: 'test'
+  ...
+# Subtest: flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+ok 24 - flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+  ---
+  duration_ms: 0.835028
+  type: 'test'
+  ...
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+ok 25 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  ---
+  duration_ms: 26243.567237
+  type: 'test'
+  ...
+# Subtest: validator rejects a pit that is too wide to jump
+ok 26 - validator rejects a pit that is too wide to jump
+  ---
+  duration_ms: 20.884758
+  type: 'test'
+  ...
+# Subtest: validator rejects a cliff whose climbing vine is removed
+ok 27 - validator rejects a cliff whose climbing vine is removed
+  ---
+  duration_ms: 37.870812
+  type: 'test'
+  ...
+# Subtest: validator rejects a wide swing gap with no liana
+ok 28 - validator rejects a wide swing gap with no liana
+  ---
+  duration_ms: 304.472518
+  type: 'test'
+  ...
+# Subtest: validator rejects an exit hanging in mid air
+ok 29 - validator rejects an exit hanging in mid air
+  ---
+  duration_ms: 13.052951
+  type: 'test'
+  ...
+# Subtest: random layout variants are always beatable, and the same variant gives the same layout
+ok 30 - random layout variants are always beatable, and the same variant gives the same layout
+  ---
+  duration_ms: 65948.006279
+  type: 'test'
+  ...
+# Subtest: different variants give different layouts, but boss lairs stay as designed
+ok 31 - different variants give different layouts, but boss lairs stay as designed
+  ---
+  duration_ms: 53.554911
+  type: 'test'
+  ...
+# Subtest: random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+ok 32 - random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+  ---
+  duration_ms: 3253.04029
+  type: 'test'
+  ...
+# Subtest: every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+ok 33 - every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+  ---
+  duration_ms: 122986.535299
+  type: 'test'
+  ...
+# Subtest: the rules themselves: a crowded screen, a row and a petal below a jump are caught
+ok 34 - the rules themselves: a crowded screen, a row and a petal below a jump are caught
+  ---
+  duration_ms: 0.516601
+  type: 'test'
+  ...
+# Subtest: spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+ok 35 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+  ---
+  duration_ms: 20140.726884
+  type: 'test'
+  ...
+# normal: let-go at frame 30: calm x 1767, wind behind +76 px, into it -67 px (20 frames)
+# easy: let-go at frame 43: calm x 1751, wind behind +72 px, into it -51 px (20 frames)
+# Subtest: a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+ok 36 - a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+  ---
+  duration_ms: 6.2689
+  type: 'test'
+  ...
+# Subtest: a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 37 - a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+  ---
+  duration_ms: 2.508485
+  type: 'test'
+  ...
+# Subtest: a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 38 - a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+  ---
+  duration_ms: 2.194581
+  type: 'test'
+  ...
+# Subtest: Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+ok 39 - Dot's line for a gust lane: its chimes' line where the lane has chimes over the soldiers' lines, the leaves' line elsewhere
+  ---
+  duration_ms: 51.309845
+  type: 'test'
+  ...
+# Subtest: a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+ok 40 - a gust lane with chimes but no soldiers' lines (4-2's first gust, its toy) keeps the leaves' line, byte for byte
+  ---
+  duration_ms: 10.55904
+  type: 'test'
+  ...
+# Subtest: normal: hanging on a line through a whole gust, his x never moves
+ok 41 - normal: hanging on a line through a whole gust, his x never moves
+  ---
+  duration_ms: 8.695938
+  type: 'test'
+  ...
+# Subtest: normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 42 - normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+  ---
+  duration_ms: 45.904038
+  type: 'test'
+  ...
+# Subtest: easy: hanging on a line through a whole gust, his x never moves
+ok 43 - easy: hanging on a line through a whole gust, his x never moves
+  ---
+  duration_ms: 5.857908
+  type: 'test'
+  ...
+# Subtest: easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 44 - easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+  ---
+  duration_ms: 31.366027
+  type: 'test'
+  ...
+# Subtest: the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
+ok 45 - the storm says ONE chime card, the soldiers' chimed line (Tips, normal)
+  ---
+  duration_ms: 34.916754
+  type: 'test'
+  ...
+# Subtest: the storm says ONE chime card, the soldiers' chimed line (Help, easy)
+ok 46 - the storm says ONE chime card, the soldiers' chimed line (Help, easy)
+  ---
+  duration_ms: 31.557463
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
+ok 47 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons on)
+  ---
+  duration_ms: 61.173679
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
+ok 48 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Tips, normal, lessons off)
+  ---
+  duration_ms: 28.688647
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
+ok 49 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons on)
+  ---
+  duration_ms: 35.605855
+  type: 'test'
+  ...
+# Subtest: a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
+ok 50 - a stage's own chime row on the storm: ONE chime card, that row, before the chime (Help, easy, lessons off)
+  ---
+  duration_ms: 22.132415
+  type: 'test'
+  ...
+# Subtest: self-swing: under any frame timing and any thumb, the vine swings exactly its own swing for 20 s (never wider, never faster)
+ok 51 - self-swing: under any frame timing and any thumb, the vine swings exactly its own swing for 20 s (never wider, never faster)
+  ---
+  duration_ms: 7124.828806
+  type: 'test'
+  ...
+# Subtest: self-swing: at a steady 30 fps, left and right change nothing (pumping, flicking and hands off give the same swing, frame for frame)
+ok 52 - self-swing: at a steady 30 fps, left and right change nothing (pumping, flicking and hands off give the same swing, frame for frame)
+  ---
+  duration_ms: 769.65801
+  type: 'test'
+  ...
+# Subtest: self-swing: up and down climb along the vine and the swing goes on as it was
+ok 53 - self-swing: up and down climb along the vine and the swing goes on as it was
+  ---
+  duration_ms: 2723.647898
+  type: 'test'
+  ...
+# Subtest: self-swing: an empty liana swings on its own, a climbing vine hangs still, and a catch never jolts the vine
+ok 54 - self-swing: an empty liana swings on its own, a climbing vine hangs still, and a catch never jolts the vine
+  ---
+  duration_ms: 2721.972979
+  type: 'test'
+  ...
+# Subtest: self-swing: neighbouring vines never swing into each other, nor into Pokey hanging on either, at any moment
+ok 55 - self-swing: neighbouring vines never swing into each other, nor into Pokey hanging on either, at any moment
+  ---
+  duration_ms: 60522.03782
+  type: 'test'
+  ...
+# Subtest: self-swing (Normal): every jump off a liana, to the next liana or to a ledge, has a window on every swing of at least 167 ms, at the phases the stage gives the vines
+ok 56 - self-swing (Normal): every jump off a liana, to the next liana or to a ledge, has a window on every swing of at least 167 ms, at the phases the stage gives the vines
+  ---
+  duration_ms: 62546.239638
+  type: 'test'
+  ...
+# Subtest: self-swing (Easy): every jump off a liana, to the next liana or to a ledge, has a window on every swing of at least 300 ms, at the phases the stage gives the vines
+ok 57 - self-swing (Easy): every jump off a liana, to the next liana or to a ledge, has a window on every swing of at least 300 ms, at the phases the stage gives the vines
+  ---
+  duration_ms: 63115.975088
+  type: 'test'
+  ...
+1..57
+# tests 57
+# suites 0
+# pass 57
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 337657.850304

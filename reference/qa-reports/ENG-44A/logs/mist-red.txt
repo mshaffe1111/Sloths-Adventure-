@@ -1,0 +1,5 @@
+# mist assertion RED on 09cf78e13 (+ the assertion only, lineArt.test.ts; lay.ts unchanged): the toys' band tops 820 vs post feet 716
+not ok 1 - on every toy a post's painted mist foot sinks into the mist band: the band's top is no lower than the post foot + 4 px over it
+  error: "4-70 normal: the band's top 820 is under the post at x 300 (its foot 716)"
+# pass 0
+# fail 1

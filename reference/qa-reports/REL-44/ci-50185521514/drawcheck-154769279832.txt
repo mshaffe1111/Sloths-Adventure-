@@ -1,0 +1,842 @@
+﻿2026-12-18T00:14:42.4232397Z Current runner version: '2.338.2'
+2026-12-18T00:14:42.4259260Z ##[group]Runner Image Provisioner
+2026-12-18T00:14:42.4260686Z Hosted Compute Agent
+2026-12-18T00:14:42.4261383Z Version: 20261111.635
+2026-12-18T00:14:42.4262122Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-18T00:14:42.4262875Z Build Date: 2026-11-11T01:49:01Z
+2026-12-18T00:14:42.4263630Z Worker ID: {95bad3e3-86c8-4929-b178-a1fbf3637ba0}
+2026-12-18T00:14:42.4264406Z Region: eastus
+2026-12-18T00:14:42.4265018Z Cloud: Azure
+2026-12-18T00:14:42.4265583Z ##[endgroup]
+2026-12-18T00:14:42.4267202Z ##[group]Operating System
+2026-12-18T00:14:42.4267908Z Ubuntu
+2026-12-18T00:14:42.4268536Z 26.04.1
+2026-12-18T00:14:42.4269114Z LTS
+2026-12-18T00:14:42.4269619Z ##[endgroup]
+2026-12-18T00:14:42.4270601Z ##[group]Runner Image
+2026-12-18T00:14:42.4271314Z Image: ubuntu-26.04
+2026-12-18T00:14:42.4271966Z Version: 20261129.15.1
+2026-12-18T00:14:42.4273315Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T00:14:42.4274910Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-18T00:14:42.4275907Z ##[endgroup]
+2026-12-18T00:14:42.4277658Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T00:14:42.4280211Z Contents: read
+2026-12-18T00:14:42.4280943Z Metadata: read
+2026-12-18T00:14:42.4281538Z ##[endgroup]
+2026-12-18T00:14:42.4284125Z Secret source: Actions
+2026-12-18T00:14:42.4285150Z Cache mode: write
+2026-12-18T00:14:42.4285951Z Prepare workflow directory
+2026-12-18T00:14:42.5416217Z Prepare all required actions
+2026-12-18T00:14:42.5469773Z Getting action download info
+2026-12-18T00:14:42.8208617Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-18T00:14:42.9170517Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-18T00:14:43.1668060Z Uses: mshaffe1111/Sloths-Adventure-/.github/workflows/gates.yml@refs/heads/release-0.10.14 (579a85d8cee90d9444b5e79784d6762b6e532139)
+2026-12-18T00:14:43.1675273Z Complete job name: gates / drawcheck
+2026-12-18T00:14:43.4456295Z ##[group]Run actions/checkout@v4
+2026-12-18T00:14:43.4457356Z with:
+2026-12-18T00:14:43.4457902Z   repository: mshaffe1111/Sloths-Adventure-
+2026-12-18T00:14:43.4462711Z   token: ***
+2026-12-18T00:14:43.4463212Z   ssh-strict: true
+2026-12-18T00:14:43.4463698Z   ssh-user: git
+2026-12-18T00:14:43.4464198Z   persist-credentials: true
+2026-12-18T00:14:43.4464743Z   clean: true
+2026-12-18T00:14:43.4465269Z   sparse-checkout-cone-mode: true
+2026-12-18T00:14:43.4465875Z   fetch-depth: 1
+2026-12-18T00:14:43.4466366Z   fetch-tags: false
+2026-12-18T00:14:43.4466870Z   show-progress: true
+2026-12-18T00:14:43.4467373Z   lfs: false
+2026-12-18T00:14:43.4467833Z   submodules: false
+2026-12-18T00:14:43.4468329Z   set-safe-directory: true
+2026-12-18T00:14:43.4468897Z   allow-unsafe-pr-checkout: false
+2026-12-18T00:14:43.4469840Z ##[endgroup]
+2026-12-18T00:14:43.7667774Z Syncing repository: mshaffe1111/Sloths-Adventure-
+2026-12-18T00:14:43.7670396Z ##[group]Getting Git version info
+2026-12-18T00:14:43.7672161Z Working directory is '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-18T00:14:43.7674512Z [command]/usr/bin/git version
+2026-12-18T00:14:43.7687953Z git version 2.56.1
+2026-12-18T00:14:43.7714140Z ##[endgroup]
+2026-12-18T00:14:43.7733136Z Temporarily overriding HOME='/home/runner/work/_temp/c2026771-f2c5-492c-8e6b-e1187c0c9c94' before making global git config changes
+2026-12-18T00:14:43.7736261Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T00:14:43.7739797Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-18T00:14:43.7814550Z Deleting the contents of '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-18T00:14:43.7819238Z ##[group]Initializing the repository
+2026-12-18T00:14:43.7825483Z [command]/usr/bin/git init /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-18T00:14:43.7952180Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T00:14:43.7953573Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T00:14:43.7955093Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T00:14:43.7956090Z hint: call:
+2026-12-18T00:14:43.7956599Z hint:
+2026-12-18T00:14:43.7957455Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T00:14:43.7958260Z hint:
+2026-12-18T00:14:43.7958993Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T00:14:43.7960661Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T00:14:43.7962263Z hint:
+2026-12-18T00:14:43.7963151Z hint: 	git branch -m <name>
+2026-12-18T00:14:43.7964167Z hint:
+2026-12-18T00:14:43.7965416Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T00:14:43.7967367Z Initialized empty Git repository in /home/runner/work/Sloths-Adventure-/Sloths-Adventure-/.git/
+2026-12-18T00:14:43.7980618Z [command]/usr/bin/git remote add origin https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-18T00:14:43.8052237Z ##[endgroup]
+2026-12-18T00:14:43.8053962Z ##[group]Disabling automatic garbage collection
+2026-12-18T00:14:43.8055856Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T00:14:43.8099139Z ##[endgroup]
+2026-12-18T00:14:43.8101094Z ##[group]Setting up auth
+2026-12-18T00:14:43.8107195Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T00:14:43.8148264Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T00:14:43.8690506Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T00:14:43.8728778Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T00:14:43.9013373Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T00:14:43.9049185Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T00:14:43.9332869Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T00:14:43.9376504Z ##[endgroup]
+2026-12-18T00:14:43.9377965Z ##[group]Fetching the repository
+2026-12-18T00:14:43.9386045Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +579a85d8cee90d9444b5e79784d6762b6e532139:refs/remotes/origin/release-0.10.14
+2026-12-18T00:15:28.7627636Z From https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-18T00:15:28.7630529Z  * [new ref]           579a85d8cee90d9444b5e79784d6762b6e532139 -> origin/release-0.10.14
+2026-12-18T00:15:28.7635156Z ##[endgroup]
+2026-12-18T00:15:28.7637113Z ##[group]Determining the checkout info
+2026-12-18T00:15:28.7638973Z ##[endgroup]
+2026-12-18T00:15:28.7642799Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T00:15:28.7696077Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T00:15:28.7732237Z ##[group]Checking out the ref
+2026-12-18T00:15:28.7738821Z [command]/usr/bin/git checkout --progress --force -B release-0.10.14 refs/remotes/origin/release-0.10.14
+2026-12-18T00:15:30.0325318Z Updating files:   6% (2129/34773)
+2026-12-18T00:15:30.1943623Z Updating files:   7% (2435/34773)
+2026-12-18T00:15:30.3986139Z Updating files:   8% (2782/34773)
+2026-12-18T00:15:30.5211900Z Updating files:   9% (3130/34773)
+2026-12-18T00:15:30.7001602Z Updating files:  10% (3478/34773)
+2026-12-18T00:15:30.8092812Z Updating files:  11% (3826/34773)
+2026-12-18T00:15:30.8906308Z Updating files:  11% (4050/34773)
+2026-12-18T00:15:31.0825326Z Updating files:  12% (4173/34773)
+2026-12-18T00:15:31.3068533Z Updating files:  13% (4521/34773)
+2026-12-18T00:15:31.6530014Z Updating files:  14% (4869/34773)
+2026-12-18T00:15:31.8093479Z Updating files:  15% (5216/34773)
+2026-12-18T00:15:31.9538360Z Updating files:  15% (5407/34773)
+2026-12-18T00:15:32.1016082Z Updating files:  16% (5564/34773)
+2026-12-18T00:15:32.2248791Z Updating files:  17% (5912/34773)
+2026-12-18T00:15:32.3390804Z Updating files:  18% (6260/34773)
+2026-12-18T00:15:32.4311236Z Updating files:  19% (6607/34773)
+2026-12-18T00:15:32.6034067Z Updating files:  20% (6955/34773)
+2026-12-18T00:15:32.6612485Z Updating files:  21% (7303/34773)
+2026-12-18T00:15:32.7970013Z Updating files:  22% (7651/34773)
+2026-12-18T00:15:32.8091574Z Updating files:  23% (7998/34773)
+2026-12-18T00:15:32.8900283Z Updating files:  23% (8083/34773)
+2026-12-18T00:15:32.9913853Z Updating files:  24% (8346/34773)
+2026-12-18T00:15:33.1918310Z Updating files:  25% (8694/34773)
+2026-12-18T00:15:33.5860873Z Updating files:  26% (9041/34773)
+2026-12-18T00:15:33.7181460Z Updating files:  27% (9389/34773)
+2026-12-18T00:15:33.8090599Z Updating files:  28% (9737/34773)
+2026-12-18T00:15:33.8492656Z Updating files:  28% (9985/34773)
+2026-12-18T00:15:33.9810941Z Updating files:  29% (10085/34773)
+2026-12-18T00:15:34.1045861Z Updating files:  30% (10432/34773)
+2026-12-18T00:15:34.2844430Z Updating files:  31% (10780/34773)
+2026-12-18T00:15:34.3627003Z Updating files:  32% (11128/34773)
+2026-12-18T00:15:34.5163392Z Updating files:  33% (11476/34773)
+2026-12-18T00:15:34.7158128Z Updating files:  34% (11823/34773)
+2026-12-18T00:15:34.8094564Z Updating files:  35% (12171/34773)
+2026-12-18T00:15:34.8272023Z Updating files:  35% (12412/34773)
+2026-12-18T00:15:34.8939225Z Updating files:  36% (12519/34773)
+2026-12-18T00:15:34.9176482Z Updating files:  37% (12867/34773)
+2026-12-18T00:15:35.0114617Z Updating files:  38% (13214/34773)
+2026-12-18T00:15:35.0532281Z Updating files:  39% (13562/34773)
+2026-12-18T00:15:35.1711857Z Updating files:  40% (13910/34773)
+2026-12-18T00:15:35.2835268Z Updating files:  41% (14257/34773)
+2026-12-18T00:15:35.4331123Z Updating files:  42% (14605/34773)
+2026-12-18T00:15:35.6144325Z Updating files:  43% (14953/34773)
+2026-12-18T00:15:35.7696050Z Updating files:  44% (15301/34773)
+2026-12-18T00:15:35.8104678Z Updating files:  45% (15648/34773)
+2026-12-18T00:15:35.8738764Z Updating files:  45% (15795/34773)
+2026-12-18T00:15:35.9631212Z Updating files:  46% (15996/34773)
+2026-12-18T00:15:36.0822273Z Updating files:  47% (16344/34773)
+2026-12-18T00:15:36.1313195Z Updating files:  48% (16692/34773)
+2026-12-18T00:15:36.1691527Z Updating files:  49% (17039/34773)
+2026-12-18T00:15:36.2771598Z Updating files:  50% (17387/34773)
+2026-12-18T00:15:36.3358703Z Updating files:  51% (17735/34773)
+2026-12-18T00:15:36.3547084Z Updating files:  52% (18082/34773)
+2026-12-18T00:15:36.4727422Z Updating files:  53% (18430/34773)
+2026-12-18T00:15:36.5123553Z Updating files:  54% (18778/34773)
+2026-12-18T00:15:36.5335445Z Updating files:  55% (19126/34773)
+2026-12-18T00:15:36.6171748Z Updating files:  56% (19473/34773)
+2026-12-18T00:15:36.7123311Z Updating files:  57% (19821/34773)
+2026-12-18T00:15:36.7582856Z Updating files:  58% (20169/34773)
+2026-12-18T00:15:36.8088732Z Updating files:  59% (20517/34773)
+2026-12-18T00:15:36.8254813Z Updating files:  59% (20772/34773)
+2026-12-18T00:15:36.9212037Z Updating files:  60% (20864/34773)
+2026-12-18T00:15:37.0833372Z Updating files:  61% (21212/34773)
+2026-12-18T00:15:37.1892049Z Updating files:  62% (21560/34773)
+2026-12-18T00:15:37.2953184Z Updating files:  63% (21907/34773)
+2026-12-18T00:15:37.4832062Z Updating files:  64% (22255/34773)
+2026-12-18T00:15:37.5361031Z Updating files:  65% (22603/34773)
+2026-12-18T00:15:37.5766374Z Updating files:  66% (22951/34773)
+2026-12-18T00:15:37.6055946Z Updating files:  67% (23298/34773)
+2026-12-18T00:15:37.7270910Z Updating files:  68% (23646/34773)
+2026-12-18T00:15:37.8090676Z Updating files:  69% (23994/34773)
+2026-12-18T00:15:37.8339270Z Updating files:  69% (24217/34773)
+2026-12-18T00:15:37.9009429Z Updating files:  70% (24342/34773)
+2026-12-18T00:15:37.9791678Z Updating files:  71% (24689/34773)
+2026-12-18T00:15:38.0331817Z Updating files:  72% (25037/34773)
+2026-12-18T00:15:38.1267476Z Updating files:  73% (25385/34773)
+2026-12-18T00:15:38.2264441Z Updating files:  74% (25733/34773)
+2026-12-18T00:15:38.3094605Z Updating files:  75% (26080/34773)
+2026-12-18T00:15:38.3762873Z Updating files:  76% (26428/34773)
+2026-12-18T00:15:38.4763200Z Updating files:  77% (26776/34773)
+2026-12-18T00:15:38.5574840Z Updating files:  78% (27123/34773)
+2026-12-18T00:15:38.6427377Z Updating files:  79% (27471/34773)
+2026-12-18T00:15:38.7898327Z Updating files:  80% (27819/34773)
+2026-12-18T00:15:38.8089355Z Updating files:  81% (28167/34773)
+2026-12-18T00:15:39.0231397Z Updating files:  81% (28176/34773)
+2026-12-18T00:15:39.1446863Z Updating files:  82% (28514/34773)
+2026-12-18T00:15:39.2852642Z Updating files:  83% (28862/34773)
+2026-12-18T00:15:39.5432304Z Updating files:  84% (29210/34773)
+2026-12-18T00:15:39.6191340Z Updating files:  85% (29558/34773)
+2026-12-18T00:15:39.8092138Z Updating files:  86% (29905/34773)
+2026-12-18T00:15:39.8478729Z Updating files:  86% (30093/34773)
+2026-12-18T00:15:39.9329129Z Updating files:  87% (30253/34773)
+2026-12-18T00:15:39.9645369Z Updating files:  88% (30601/34773)
+2026-12-18T00:15:39.9980815Z Updating files:  89% (30948/34773)
+2026-12-18T00:15:40.0331442Z Updating files:  90% (31296/34773)
+2026-12-18T00:15:40.0607657Z Updating files:  91% (31644/34773)
+2026-12-18T00:15:40.0943964Z Updating files:  92% (31992/34773)
+2026-12-18T00:15:40.1357013Z Updating files:  93% (32339/34773)
+2026-12-18T00:15:40.1747657Z Updating files:  94% (32687/34773)
+2026-12-18T00:15:40.3691171Z Updating files:  95% (33035/34773)
+2026-12-18T00:15:40.4024595Z Updating files:  96% (33383/34773)
+2026-12-18T00:15:40.4230923Z Updating files:  97% (33730/34773)
+2026-12-18T00:15:40.4589835Z Updating files:  98% (34078/34773)
+2026-12-18T00:15:40.4902532Z Updating files:  99% (34426/34773)
+2026-12-18T00:15:40.4904127Z Updating files: 100% (34773/34773)
+2026-12-18T00:15:40.4904878Z Updating files: 100% (34773/34773), done.
+2026-12-18T00:15:40.5812697Z Switched to a new branch 'release-0.10.14'
+2026-12-18T00:15:40.5814593Z branch 'release-0.10.14' set up to track 'origin/release-0.10.14'.
+2026-12-18T00:15:40.6550790Z ##[endgroup]
+2026-12-18T00:15:40.6606876Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T00:15:40.6637852Z 579a85d8cee90d9444b5e79784d6762b6e532139
+2026-12-18T00:15:40.8927091Z ##[group]Run actions/setup-node@v4
+2026-12-18T00:15:40.8927401Z with:
+2026-12-18T00:15:40.8927608Z   node-version: 22
+2026-12-18T00:15:40.8927831Z   always-auth: false
+2026-12-18T00:15:40.8928051Z   check-latest: false
+2026-12-18T00:15:40.8930768Z   token: ***
+2026-12-18T00:15:40.8930990Z ##[endgroup]
+2026-12-18T00:15:41.1855660Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-18T00:15:41.1860436Z (node:2362) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T00:15:41.1862115Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T00:15:41.1865397Z ##[group]Environment details
+2026-12-18T00:15:41.7621468Z node: v22.23.5
+2026-12-18T00:15:41.7621895Z npm: 10.9.9
+2026-12-18T00:15:41.7622292Z yarn: 1.22.22
+2026-12-18T00:15:41.7623387Z ##[endgroup]
+2026-12-18T00:15:41.7832791Z ##[group]Run npm install --no-audit --no-fund --legacy-peer-deps
+2026-12-18T00:15:41.7833378Z [36;1mnpm install --no-audit --no-fund --legacy-peer-deps[0m
+2026-12-18T00:15:41.7878569Z shell: /usr/bin/bash -e {0}
+2026-12-18T00:15:41.7878855Z ##[endgroup]
+2026-12-18T00:15:46.2321819Z npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-18T00:15:48.2472624Z 
+2026-12-18T00:15:48.2473323Z added 459 packages in 6s
+2026-12-18T00:15:48.3175420Z ##[group]Run npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium
+2026-12-18T00:15:48.3176462Z [36;1mnpm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium[0m
+2026-12-18T00:15:48.3214513Z shell: /usr/bin/bash -e {0}
+2026-12-18T00:15:48.3214894Z ##[endgroup]
+2026-12-18T00:15:49.8952901Z 
+2026-12-18T00:15:49.8953651Z added 2 packages in 2s
+2026-12-18T00:15:50.6721884Z Installing dependencies...
+2026-12-18T00:15:50.6785266Z Switching to root user to install dependencies...
+2026-12-18T00:15:50.7886559Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-18T00:15:50.8157478Z Get:6 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-18T00:15:50.8278420Z Hit:2 http://azure.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-18T00:15:50.8312467Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-18T00:15:50.8348172Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-18T00:15:50.8371798Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-18T00:15:50.8497466Z Get:7 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [213 kB]
+2026-12-18T00:15:50.8718340Z Get:8 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [228 kB]
+2026-12-18T00:15:50.8745327Z Get:9 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main armhf Packages [1186 B]
+2026-12-18T00:15:50.8851994Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1021 kB]
+2026-12-18T00:15:50.8922405Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+2026-12-18T00:15:50.8961921Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [822 kB]
+2026-12-18T00:15:50.8996549Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+2026-12-18T00:15:50.9001597Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted amd64v3 Packages [708 kB]
+2026-12-18T00:15:50.9050860Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+2026-12-18T00:15:50.9073436Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+2026-12-18T00:15:50.9092467Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+2026-12-18T00:15:50.9095301Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-backports/universe amd64v3 Packages [3144 B]
+2026-12-18T00:15:50.9260734Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
+2026-12-18T00:15:50.9725947Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [188 kB]
+2026-12-18T00:15:50.9734755Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+2026-12-18T00:15:50.9763776Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+2026-12-18T00:15:50.9785750Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted amd64v3 Packages [684 kB]
+2026-12-18T00:15:50.9816438Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-security/restricted Translation-en [142 kB]
+2026-12-18T00:15:50.9827565Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+2026-12-18T00:15:50.9833850Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+2026-12-18T00:15:54.6519885Z Fetched 6701 kB in 1s (12.6 MB/s)
+2026-12-18T00:15:55.4187932Z Reading package lists...
+2026-12-18T00:15:55.4466188Z Reading package lists...
+2026-12-18T00:15:55.6264214Z Building dependency tree...
+2026-12-18T00:15:55.6272443Z Reading state information...
+2026-12-18T00:15:55.6607070Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-18T00:15:55.6607914Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-18T00:15:55.6608662Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-18T00:15:55.6609324Z libatk1.0-0t64 set to manually installed.
+2026-12-18T00:15:55.6610042Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-18T00:15:55.6611057Z libatspi2.0-0t64 set to manually installed.
+2026-12-18T00:15:55.6611689Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-18T00:15:55.6612266Z libcairo2 set to manually installed.
+2026-12-18T00:15:55.6612942Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-18T00:15:55.6613647Z libglib2.0-0t64 set to manually installed.
+2026-12-18T00:15:55.6614334Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-18T00:15:55.6614950Z libnspr4 set to manually installed.
+2026-12-18T00:15:55.6615599Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-18T00:15:55.6616210Z libnss3 set to manually installed.
+2026-12-18T00:15:55.6616858Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-18T00:15:55.6617481Z libx11-6 set to manually installed.
+2026-12-18T00:15:55.6618081Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-18T00:15:55.6618806Z libxcb1 set to manually installed.
+2026-12-18T00:15:55.6619475Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-18T00:15:55.6620306Z libxcomposite1 set to manually installed.
+2026-12-18T00:15:55.6620945Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-18T00:15:55.6621598Z libxdamage1 set to manually installed.
+2026-12-18T00:15:55.6622243Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-18T00:15:55.6622842Z libxext6 set to manually installed.
+2026-12-18T00:15:55.6623549Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-18T00:15:55.6624297Z libxfixes3 set to manually installed.
+2026-12-18T00:15:55.6624917Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-18T00:15:55.6625532Z libxkbcommon0 set to manually installed.
+2026-12-18T00:15:55.6626180Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-18T00:15:55.6626813Z libxrandr2 set to manually installed.
+2026-12-18T00:15:55.6627446Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-18T00:15:55.6628251Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-18T00:15:55.6629113Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-18T00:15:55.6629783Z libfontconfig1 set to manually installed.
+2026-12-18T00:15:55.6630750Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-18T00:15:55.6631464Z libfreetype6 set to manually installed.
+2026-12-18T00:15:55.6632159Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-18T00:15:55.6632868Z fonts-liberation set to manually installed.
+2026-12-18T00:15:55.7236051Z Solving dependencies...
+2026-12-18T00:15:55.8111080Z The following additional packages will be installed:
+2026-12-18T00:15:55.8112058Z   dbus dbus-bin dbus-broker dbus-daemon dbus-session-bus-common
+2026-12-18T00:15:55.8113115Z   dbus-system-bus-common libasound2-data libdrm-amdgpu1 libdrm-common
+2026-12-18T00:15:55.8114172Z   libdrm-intel1 libgl1-mesa-dri libglx-mesa0 libpangocairo-1.0-0
+2026-12-18T00:15:55.8120307Z   libpangoft2-1.0-0 mesa-libgallium xfonts-encodings xfonts-utils
+2026-12-18T00:15:55.8126957Z Recommended packages:
+2026-12-18T00:15:55.8127475Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-18T00:15:55.8476606Z The following NEW packages will be installed:
+2026-12-18T00:15:55.8477506Z   dbus-broker fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf
+2026-12-18T00:15:55.8484035Z   fonts-unifont fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings
+2026-12-18T00:15:55.8484868Z   xfonts-scalable xfonts-utils
+2026-12-18T00:15:55.8487873Z The following packages will be upgraded:
+2026-12-18T00:15:55.8489172Z   dbus dbus-bin dbus-daemon dbus-session-bus-common dbus-system-bus-common
+2026-12-18T00:15:55.8490345Z   libasound2-data libasound2t64 libcups2t64 libdbus-1-3 libdrm-amdgpu1
+2026-12-18T00:15:55.8491418Z   libdrm-common libdrm-intel1 libdrm2 libgbm1 libgl1-mesa-dri libglx-mesa0
+2026-12-18T00:15:55.8495637Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0 mesa-libgallium
+2026-12-18T00:15:55.8702832Z 20 upgraded, 10 newly installed, 0 to remove and 219 not upgraded.
+2026-12-18T00:15:55.8703452Z Need to get 36.3 MB of archives.
+2026-12-18T00:15:55.8703930Z After this operation, 84.9 MB of additional disk space will be used.
+2026-12-18T00:15:55.8704469Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [144 B]
+2026-12-18T00:15:55.8909350Z Get:2 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-18T00:15:55.9172287Z Get:3 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-session-bus-common all 1.16.2-2ubuntu4.1 [49.7 kB]
+2026-12-18T00:15:55.9182512Z Get:4 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-daemon amd64 1.16.2-2ubuntu4.1 [120 kB]
+2026-12-18T00:15:55.9196724Z Get:5 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-bin amd64 1.16.2-2ubuntu4.1 [40.1 kB]
+2026-12-18T00:15:55.9206808Z Get:6 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus-system-bus-common all 1.16.2-2ubuntu4.1 [51.1 kB]
+2026-12-18T00:15:55.9217220Z Get:7 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 dbus amd64 1.16.2-2ubuntu4.1 [24.2 kB]
+2026-12-18T00:15:55.9226799Z Get:8 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdbus-1-3 amd64 1.16.2-2ubuntu4.1 [181 kB]
+2026-12-18T00:15:55.9244955Z Get:9 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-common all 2.4.134-3~ubuntu0.26.04.1 [8438 B]
+2026-12-18T00:15:55.9253627Z Get:10 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm2 amd64 2.4.134-3~ubuntu0.26.04.1 [41.1 kB]
+2026-12-18T00:15:55.9264519Z Get:11 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 dbus-broker amd64 37-5 [155 kB]
+2026-12-18T00:15:55.9296767Z Get:12 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-18T00:15:55.9601043Z Get:13 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-18T00:15:55.9616448Z Get:14 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-18T00:15:55.9794414Z Get:15 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-18T00:15:56.0231822Z Get:16 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2t64 amd64 1.2.15.3-1ubuntu1.3 [418 kB]
+2026-12-18T00:15:56.0263479Z Get:17 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libasound2-data all 1.2.15.3-1ubuntu1.3 [19.9 kB]
+2026-12-18T00:15:56.0274174Z Get:18 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libcups2t64 amd64 2.4.16-1ubuntu1.6 [272 kB]
+2026-12-18T00:15:56.0326064Z Get:19 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-amdgpu1 amd64 2.4.134-3~ubuntu0.26.04.1 [23.6 kB]
+2026-12-18T00:15:56.0753461Z Get:20 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libdrm-intel1 amd64 2.4.134-3~ubuntu0.26.04.1 [67.5 kB]
+2026-12-18T00:15:56.0766854Z Get:21 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgl1-mesa-dri amd64 26.2.4-1ubuntu1~26.04.1 [31.5 kB]
+2026-12-18T00:15:56.0778015Z Get:22 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libglx-mesa0 amd64 26.2.4-1ubuntu1~26.04.1 [127 kB]
+2026-12-18T00:15:56.0794442Z Get:23 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libgbm1 amd64 26.2.4-1ubuntu1~26.04.1 [50.4 kB]
+2026-12-18T00:15:56.0807933Z Get:24 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 mesa-libgallium amd64 26.2.4-1ubuntu1~26.04.1 [12.4 MB]
+2026-12-18T00:15:56.2954935Z Get:25 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+2026-12-18T00:15:56.2964211Z Get:26 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+2026-12-18T00:15:56.2979166Z Get:27 http://azure.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+2026-12-18T00:15:56.2997928Z Get:28 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-18T00:15:56.3037189Z Get:29 http://azure.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-18T00:15:56.3052318Z Get:30 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-18T00:15:56.3081271Z Get:31 http://azure.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-18T00:15:56.6569571Z Fetched 36.3 MB in 0s (80.2 MB/s)
+2026-12-18T00:15:56.6881105Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-18T00:15:56.7188136Z (Reading database ... 
+2026-12-18T00:15:56.7188849Z (Reading database ... 5%
+2026-12-18T00:15:56.7189683Z (Reading database ... 10%
+2026-12-18T00:15:56.7190356Z (Reading database ... 15%
+2026-12-18T00:15:56.7190800Z (Reading database ... 20%
+2026-12-18T00:15:56.7191122Z (Reading database ... 25%
+2026-12-18T00:15:56.7191425Z (Reading database ... 30%
+2026-12-18T00:15:56.7191822Z (Reading database ... 35%
+2026-12-18T00:15:56.7192240Z (Reading database ... 40%
+2026-12-18T00:15:56.7192543Z (Reading database ... 45%
+2026-12-18T00:15:56.7192845Z (Reading database ... 50%
+2026-12-18T00:15:56.7493482Z (Reading database ... 55%
+2026-12-18T00:15:56.7974499Z (Reading database ... 60%
+2026-12-18T00:15:56.8321905Z (Reading database ... 65%
+2026-12-18T00:15:56.8683388Z (Reading database ... 70%
+2026-12-18T00:15:56.9192614Z (Reading database ... 75%
+2026-12-18T00:15:57.0296767Z (Reading database ... 80%
+2026-12-18T00:15:57.2376690Z (Reading database ... 85%
+2026-12-18T00:15:57.3756800Z (Reading database ... 90%
+2026-12-18T00:15:57.5481602Z (Reading database ... 95%
+2026-12-18T00:15:57.5482096Z (Reading database ... 100%
+2026-12-18T00:15:57.5482777Z (Reading database ... 214387 files and directories currently installed.)
+2026-12-18T00:15:57.5524663Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-18T00:15:57.5624356Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-18T00:15:57.6451222Z Preparing to unpack .../01-dbus-session-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+2026-12-18T00:15:57.6575617Z Unpacking dbus-session-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-18T00:15:57.6987176Z Preparing to unpack .../02-dbus-daemon_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-18T00:15:57.7005811Z Unpacking dbus-daemon (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-18T00:15:57.7468719Z Preparing to unpack .../03-dbus-bin_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-18T00:15:57.7487112Z Unpacking dbus-bin (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-18T00:15:57.7922161Z Preparing to unpack .../04-dbus-system-bus-common_1.16.2-2ubuntu4.1_all.deb ...
+2026-12-18T00:15:57.7941631Z Unpacking dbus-system-bus-common (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-18T00:15:57.8372251Z Preparing to unpack .../05-dbus_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-18T00:15:57.8456403Z Unpacking dbus (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-18T00:15:57.8897448Z Preparing to unpack .../06-libdbus-1-3_1.16.2-2ubuntu4.1_amd64v3.deb ...
+2026-12-18T00:15:57.8930794Z Unpacking libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) over (1.16.2-2ubuntu4) ...
+2026-12-18T00:15:57.9349999Z Preparing to unpack .../07-libdrm-common_2.4.134-3~ubuntu0.26.04.1_all.deb ...
+2026-12-18T00:15:57.9369098Z Unpacking libdrm-common (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-18T00:15:57.9758103Z Preparing to unpack .../08-libdrm2_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-18T00:15:57.9781290Z Unpacking libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-18T00:15:58.0024913Z Selecting previously unselected package dbus-broker.
+2026-12-18T00:15:58.0165874Z Preparing to unpack .../09-dbus-broker_37-5_amd64v3.deb ...
+2026-12-18T00:15:58.0174787Z Unpacking dbus-broker (37-5) ...
+2026-12-18T00:15:58.0450493Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-18T00:15:58.0590268Z Preparing to unpack .../10-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-18T00:15:58.0597821Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-18T00:15:58.1427075Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-18T00:15:58.1565825Z Preparing to unpack .../11-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-18T00:15:58.1573125Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-18T00:15:58.1805519Z Selecting previously unselected package fonts-unifont.
+2026-12-18T00:15:58.1944735Z Preparing to unpack .../12-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-18T00:15:58.1952270Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-18T00:15:58.3110979Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-18T00:15:58.3249307Z Preparing to unpack .../13-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-18T00:15:58.3390920Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-18T00:15:58.4453455Z Preparing to unpack .../14-libasound2t64_1.2.15.3-1ubuntu1.3_amd64v3.deb ...
+2026-12-18T00:15:58.4492433Z Unpacking libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-18T00:15:58.4950534Z Preparing to unpack .../15-libasound2-data_1.2.15.3-1ubuntu1.3_all.deb ...
+2026-12-18T00:15:58.4970447Z Unpacking libasound2-data (1.2.15.3-1ubuntu1.3) over (1.2.15.3-1ubuntu1.2) ...
+2026-12-18T00:15:58.6075849Z Preparing to unpack .../16-libcups2t64_2.4.16-1ubuntu1.6_amd64v3.deb ...
+2026-12-18T00:15:58.6098296Z Unpacking libcups2t64:amd64 (2.4.16-1ubuntu1.6) over (2.4.16-1ubuntu1.3) ...
+2026-12-18T00:15:58.6520411Z Preparing to unpack .../17-libdrm-amdgpu1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-18T00:15:58.6541303Z Unpacking libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-18T00:15:58.6941788Z Preparing to unpack .../18-libdrm-intel1_2.4.134-3~ubuntu0.26.04.1_amd64v3.deb ...
+2026-12-18T00:15:58.6965574Z Unpacking libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) over (2.4.131-1) ...
+2026-12-18T00:15:58.7382663Z Preparing to unpack .../19-libgl1-mesa-dri_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-18T00:15:58.7585329Z Unpacking libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-18T00:15:58.8246340Z Preparing to unpack .../20-libglx-mesa0_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-18T00:15:58.8270463Z Unpacking libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-18T00:15:58.8703840Z Preparing to unpack .../21-libgbm1_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-18T00:15:58.8777021Z Unpacking libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-18T00:15:58.9197464Z Preparing to unpack .../22-mesa-libgallium_26.2.4-1ubuntu1~26.04.1_amd64v3.deb ...
+2026-12-18T00:15:58.9220477Z Unpacking mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) over (26.0.8-1ubuntu0.3) ...
+2026-12-18T00:15:59.1365839Z Preparing to unpack .../23-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-18T00:15:59.1388887Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-18T00:15:59.1786970Z Preparing to unpack .../24-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-18T00:15:59.1809651Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-18T00:15:59.2202602Z Preparing to unpack .../25-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-18T00:15:59.2224914Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-18T00:15:59.2501374Z Selecting previously unselected package xfonts-encodings.
+2026-12-18T00:15:59.2640983Z Preparing to unpack .../26-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-18T00:15:59.2648009Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-18T00:15:59.2947901Z Selecting previously unselected package xfonts-utils.
+2026-12-18T00:15:59.3088524Z Preparing to unpack .../27-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-18T00:15:59.3096582Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-18T00:15:59.3427426Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-18T00:15:59.3566289Z Preparing to unpack .../28-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-18T00:15:59.3574229Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-18T00:15:59.3926090Z Selecting previously unselected package xfonts-scalable.
+2026-12-18T00:15:59.4071061Z Preparing to unpack .../29-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-18T00:15:59.4078817Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-18T00:15:59.4634287Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-18T00:15:59.4659578Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-18T00:15:59.4815314Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-18T00:15:59.4832406Z Setting up libasound2-data (1.2.15.3-1ubuntu1.3) ...
+2026-12-18T00:15:59.4849057Z Setting up libasound2t64:amd64 (1.2.15.3-1ubuntu1.3) ...
+2026-12-18T00:15:59.4866965Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-18T00:15:59.4884463Z Setting up libdbus-1-3:amd64 (1.16.2-2ubuntu4.1) ...
+2026-12-18T00:15:59.4903246Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-18T00:15:59.4919645Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-18T00:15:59.4984455Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-18T00:15:59.4999904Z Setting up dbus-session-bus-common (1.16.2-2ubuntu4.1) ...
+2026-12-18T00:15:59.5017632Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-18T00:15:59.5034986Z Setting up dbus-system-bus-common (1.16.2-2ubuntu4.1) ...
+2026-12-18T00:15:59.5103475Z Setting up libdrm-common (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-18T00:15:59.5120846Z Setting up libcups2t64:amd64 (2.4.16-1ubuntu1.6) ...
+2026-12-18T00:15:59.5138419Z Setting up dbus-bin (1.16.2-2ubuntu4.1) ...
+2026-12-18T00:15:59.5155772Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-18T00:15:59.5172501Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-18T00:15:59.5189849Z Setting up dbus-daemon (1.16.2-2ubuntu4.1) ...
+2026-12-18T00:15:59.5285834Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-18T00:15:59.5339968Z Setting up dbus (1.16.2-2ubuntu4.1) ...
+2026-12-18T00:15:59.5463843Z A reboot is required to replace the running dbus-daemon.
+2026-12-18T00:15:59.5464650Z Please reboot the system when convenient.
+2026-12-18T00:15:59.8964053Z Setting up libdrm2:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-18T00:15:59.8992257Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-18T00:15:59.9767883Z Setting up dbus-broker (37-5) ...
+2026-12-18T00:15:59.9844134Z Replacing the running dbus-daemon with dbus-broker requires a reboot:
+2026-12-18T00:15:59.9845699Z please reboot the system when convenient.
+2026-12-18T00:16:00.1049514Z Created symlink '/etc/systemd/user/dbus.service' → '/usr/lib/systemd/user/dbus-broker.service'.
+2026-12-18T00:16:00.1050276Z 
+2026-12-18T00:16:00.2129020Z Created symlink '/etc/systemd/system/dbus.service' → '/usr/lib/systemd/system/dbus-broker.service'.
+2026-12-18T00:16:00.2129499Z 
+2026-12-18T00:16:00.2164141Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-18T00:16:00.2585513Z Setting up libdrm-amdgpu1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-18T00:16:00.2602612Z Setting up libdrm-intel1:amd64 (2.4.134-3~ubuntu0.26.04.1) ...
+2026-12-18T00:16:00.2622340Z Setting up mesa-libgallium:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-18T00:16:00.2644399Z Setting up libgbm1:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-18T00:16:00.2663791Z Setting up libgl1-mesa-dri:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-18T00:16:00.2758914Z Setting up libglx-mesa0:amd64 (26.2.4-1ubuntu1~26.04.1) ...
+2026-12-18T00:16:00.2785834Z Processing triggers for systemd (259.9-0ubuntu0.1) ...
+2026-12-18T00:16:00.2994229Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-18T00:16:00.3019477Z Not building database; man-db/auto-update is not 'true'.
+2026-12-18T00:16:00.3033213Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-18T00:16:00.3902892Z Processing triggers for libc-bin (2.43-2ubuntu2.7) ...
+2026-12-18T00:16:01.0154611Z 
+2026-12-18T00:16:01.0155323Z Running kernel seems to be up-to-date.
+2026-12-18T00:16:01.0155764Z 
+2026-12-18T00:16:01.0155915Z Restarting services...
+2026-12-18T00:16:01.0411071Z 
+2026-12-18T00:16:01.0411758Z Service restarts being deferred:
+2026-12-18T00:16:01.0414781Z  /etc/needrestart/restart.d/dbus.service
+2026-12-18T00:16:01.0415398Z  systemctl restart hosted-compute-agent.service
+2026-12-18T00:16:01.0415960Z  systemctl restart networkd-dispatcher.service
+2026-12-18T00:16:01.0416394Z 
+2026-12-18T00:16:01.0416581Z No containers need to be restarted.
+2026-12-18T00:16:01.0416797Z 
+2026-12-18T00:16:01.0417003Z No user sessions are running outdated binaries.
+2026-12-18T00:16:01.0417254Z 
+2026-12-18T00:16:01.0417600Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-18T00:16:02.0926601Z Downloading Chrome for Testing 153.0.8010.12 (playwright chromium v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/linux64/chrome-linux64.zip
+2026-12-18T00:16:02.5100349Z |                                                                                |   0% of 186.8 MiB
+2026-12-18T00:16:13.2219478Z |■■■■■■■■                                                                        |  10% of 186.8 MiB
+2026-12-18T00:16:15.0632902Z |■■■■■■■■■■■■■■■■                                                                |  20% of 186.8 MiB
+2026-12-18T00:16:17.4371434Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 186.8 MiB
+2026-12-18T00:16:17.9984028Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 186.8 MiB
+2026-12-18T00:16:18.2321078Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 186.8 MiB
+2026-12-18T00:16:18.3332767Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 186.8 MiB
+2026-12-18T00:16:18.4263226Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 186.8 MiB
+2026-12-18T00:16:18.5230420Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 186.8 MiB
+2026-12-18T00:16:18.6584532Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 186.8 MiB
+2026-12-18T00:16:18.8070535Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 186.8 MiB
+2026-12-18T00:16:21.6448061Z Chrome for Testing 153.0.8010.12 (playwright chromium v1243) downloaded to /home/runner/.cache/ms-playwright/chromium-1243
+2026-12-18T00:16:21.6452387Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-18T00:16:22.0390356Z |                                                                                |   0% of 2.3 MiB
+2026-12-18T00:16:22.0711795Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-18T00:16:22.0839544Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-18T00:16:22.0936023Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-18T00:16:22.0977591Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-18T00:16:22.1006946Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-18T00:16:22.1070507Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-18T00:16:22.1094425Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-18T00:16:22.1118056Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-18T00:16:22.1131106Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-18T00:16:22.1151753Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-18T00:16:22.1747379Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-18T00:16:22.1752080Z Downloading Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/linux64/chrome-headless-shell-linux64.zip
+2026-12-18T00:16:22.5921176Z |                                                                                |   0% of 114.3 MiB
+2026-12-18T00:16:33.1718109Z |■■■■■■■■                                                                        |  10% of 114.3 MiB
+2026-12-18T00:16:33.4527416Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.3 MiB
+2026-12-18T00:16:33.5545806Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.3 MiB
+2026-12-18T00:16:33.6013427Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.3 MiB
+2026-12-18T00:16:33.6638805Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.3 MiB
+2026-12-18T00:16:33.7232806Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.3 MiB
+2026-12-18T00:16:33.7864133Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.3 MiB
+2026-12-18T00:16:33.8503837Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.3 MiB
+2026-12-18T00:16:33.9207694Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.3 MiB
+2026-12-18T00:16:33.9816982Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.3 MiB
+2026-12-18T00:16:35.9776427Z Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1243
+2026-12-18T00:16:36.0133190Z ##[group]Run node tools/perf/drawcheck.mjs
+2026-12-18T00:16:36.0133777Z [36;1mnode tools/perf/drawcheck.mjs[0m
+2026-12-18T00:16:36.0166287Z shell: /usr/bin/bash -e {0}
+2026-12-18T00:16:36.0166554Z ##[endgroup]
+2026-12-18T00:16:36.0520588Z draw check: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-2, 1-3, 1-1, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-7, 2-9, 3-1, 3-1-sky at q0, upright and sideways, 4 spots each
+2026-12-18T00:17:59.6446236Z [land 00:17:59] ctest-mix14 land 55s 4 spots, 32 counted frames, 107 sites 
+2026-12-18T00:18:04.4118086Z [port 00:18:04] ctest-mix14 port 57s 4 spots, 32 counted frames, 101 sites 
+2026-12-18T00:18:48.2267229Z [land 00:18:48] 1-1 land 49s 4 spots, 34 counted frames, 109 sites 
+2026-12-18T00:18:57.4372088Z [port 00:18:57] 1-1 port 53s 4 spots, 32 counted frames, 82 sites 
+2026-12-18T00:19:39.5201476Z [land 00:19:39] 1-3 land 51s 4 spots, 32 counted frames, 116 sites 
+2026-12-18T00:19:48.1881966Z [port 00:19:48] 1-3 port 51s 4 spots, 34 counted frames, 103 sites 
+2026-12-18T00:20:30.6142519Z [land 00:20:30] 2-1 land 51s 4 spots, 33 counted frames, 121 sites 
+2026-12-18T00:20:40.8697780Z [port 00:20:40] 2-1 port 53s 4 spots, 33 counted frames, 86 sites 
+2026-12-18T00:21:24.0211799Z [land 00:21:24] 4-1 land 53s 4 spots, 34 counted frames, 97 sites 
+2026-12-18T00:21:36.2132032Z [port 00:21:36] 4-1 port 55s 4 spots, 34 counted frames, 81 sites 
+2026-12-18T00:22:15.0946908Z [land 00:22:15] 1-4 land 51s 4 spots, 33 counted frames, 121 sites 
+2026-12-18T00:22:28.5491927Z [port 00:22:28] 1-4 port 52s 4 spots, 34 counted frames, 113 sites 
+2026-12-18T00:23:08.4098619Z [land 00:23:08] 2-6 land 53s 4 spots, 32 counted frames, 127 sites 
+2026-12-18T00:23:24.6562378Z [port 00:23:24] 2-6 port 56s 4 spots, 32 counted frames, 127 sites 
+2026-12-18T00:24:00.0842175Z [land 00:24:00] 3-3 land 52s 4 spots, 34 counted frames, 155 sites 
+2026-12-18T00:24:18.2571034Z [port 00:24:18] 3-3 port 54s 4 spots, 33 counted frames, 135 sites 
+2026-12-18T00:24:53.8891964Z [land 00:24:53] 7-3 land 54s 4 spots, 34 counted frames, 94 sites 
+2026-12-18T00:25:12.4726055Z [port 00:25:12] 7-3 port 54s 4 spots, 32 counted frames, 85 sites 
+2026-12-18T00:25:48.0464267Z [land 00:25:48] 8-4 land 54s 4 spots, 32 counted frames, 134 sites 
+2026-12-18T00:26:07.9952631Z [port 00:26:07] 8-4 port 56s 4 spots, 34 counted frames, 112 sites 
+2026-12-18T00:26:36.7441964Z [land 00:26:36] 1-2 land 49s 4 spots, 32 counted frames, 107 sites 
+2026-12-18T00:26:58.5385305Z [port 00:26:58] 1-2 port 51s 4 spots, 32 counted frames, 101 sites 
+2026-12-18T00:27:26.8072414Z [land 00:27:26] 1-5 land 50s 4 spots, 33 counted frames, 130 sites 
+2026-12-18T00:27:49.2946013Z [port 00:27:49] 1-5 port 51s 4 spots, 32 counted frames, 112 sites 
+2026-12-18T00:28:19.1082265Z [land 00:28:19] 1-6 land 52s 4 spots, 32 counted frames, 93 sites 
+2026-12-18T00:28:41.6553104Z [port 00:28:41] 1-6 port 52s 4 spots, 32 counted frames, 97 sites 
+2026-12-18T00:29:10.7064952Z [land 00:29:10] 1-7 land 52s 4 spots, 34 counted frames, 95 sites 
+2026-12-18T00:29:32.0449482Z [port 00:29:32] 1-7 port 50s 4 spots, 32 counted frames, 90 sites 
+2026-12-18T00:29:58.4623590Z [land 00:29:58] 1-8 land 48s 4 spots, 32 counted frames, 78 sites 
+2026-12-18T00:30:20.2191718Z [port 00:30:20] 1-8 port 48s 4 spots, 32 counted frames, 71 sites 
+2026-12-18T00:30:48.1211600Z [land 00:30:48] 1-9 land 50s 4 spots, 32 counted frames, 89 sites 
+2026-12-18T00:31:09.0115186Z [port 00:31:09] 1-9 port 49s 4 spots, 32 counted frames, 85 sites 
+2026-12-18T00:31:37.5601580Z [land 00:31:37] 2-2 land 49s 4 spots, 32 counted frames, 146 sites 
+2026-12-18T00:31:58.8461388Z [port 00:31:58] 2-2 port 50s 4 spots, 32 counted frames, 129 sites 
+2026-12-18T00:32:26.3649220Z [land 00:32:26] 2-3 land 49s 4 spots, 32 counted frames, 89 sites 
+2026-12-18T00:32:48.5514043Z [port 00:32:48] 2-3 port 50s 4 spots, 32 counted frames, 84 sites 
+2026-12-18T00:33:15.3511860Z [land 00:33:15] 2-4 land 49s 4 spots, 34 counted frames, 142 sites 
+2026-12-18T00:33:36.2512585Z [port 00:33:36] 2-4 port 48s 4 spots, 32 counted frames, 87 sites 
+2026-12-18T00:34:02.9450041Z [land 00:34:02] 2-5 land 48s 4 spots, 33 counted frames, 113 sites 
+2026-12-18T00:34:25.6477016Z [port 00:34:25] 2-5 port 49s 4 spots, 33 counted frames, 91 sites 
+2026-12-18T00:34:49.2132622Z [land 00:34:49] 2-7 land 46s 4 spots, 33 counted frames, 113 sites 
+2026-12-18T00:35:16.3064366Z [port 00:35:16] 2-7 port 51s 4 spots, 34 counted frames, 102 sites 
+2026-12-18T00:35:35.5594213Z [land 00:35:35] 2-9 land 46s 4 spots, 32 counted frames, 124 sites 
+2026-12-18T00:36:06.7193856Z [port 00:36:06] 2-9 port 50s 4 spots, 34 counted frames, 96 sites 
+2026-12-18T00:37:35.1277671Z [land 00:37:35] 3-1 land 120s 4 spots, 32 counted frames, 141 sites 
+2026-12-18T00:38:01.7962856Z [port 00:38:01] 3-1 port 115s 4 spots, 34 counted frames, 122 sites 
+2026-12-18T00:39:13.4363193Z [land 00:39:13] 3-1-sky land 98s 4 spots, 32 counted frames, 142 sites 
+2026-12-18T00:39:47.7765945Z [port 00:39:47] 3-1-sky port 106s 4 spots, 32 counted frames, 160 sites 
+2026-12-18T00:39:48.5179727Z 
+2026-12-18T00:39:48.5180676Z ✓ ctest-mix14 port
+2026-12-18T00:39:48.5181377Z   note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5182553Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5184052Z       src/game/w1Pits.ts:958 (drawW1Pits) 0.25/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+2026-12-18T00:39:48.5185253Z ✓ 1-1 port
+2026-12-18T00:39:48.5185828Z   note shrunkOver2_5x 2.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5186623Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5191798Z       src/game/w1NewArt.ts:87 (blit) 0.25/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+2026-12-18T00:39:48.5192402Z ✓ 1-3 port
+2026-12-18T00:39:48.5192633Z ✓ 2-1 port
+2026-12-18T00:39:48.5193012Z   note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5193739Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.97/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5194290Z ✓ 4-1 port
+2026-12-18T00:39:48.5194506Z ✓ 1-4 port
+2026-12-18T00:39:48.5194839Z   note shrunkOver2_5x 4.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5195785Z       src/game/protoArt.ts:983 (drawBranchArt) 2.29/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5197644Z       src/game/vineFieldArt.ts:411 (drawGateLock) 0.50/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+2026-12-18T00:39:48.5199271Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.26/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5200406Z ✓ 2-6 port
+2026-12-18T00:39:48.5201017Z   note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5202251Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5204352Z       src/game/protoArt.ts:983 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5206012Z       src/game/storyCels.ts:252 (drawCel) 0.25/frame  | ctx.drawImage(img, c.x, c.y, c.w, c.h, -dw / 2, oy, dw, dh);
+2026-12-18T00:39:48.5206945Z ✓ 3-3 port
+2026-12-18T00:39:48.5207311Z ✓ 7-3 port
+2026-12-18T00:39:48.5207680Z ✓ 8-4 port
+2026-12-18T00:39:48.5208279Z   note shrunkOver2_5x 3.00 at spot 3 (x 34963) (reported; fails over 32)
+2026-12-18T00:39:48.5209580Z       src/game/w810FaceArt.ts:75 (drawW8Stones) 1.29/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+2026-12-18T00:39:48.5210744Z ✓ 1-2 port
+2026-12-18T00:39:48.5211342Z   note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5212845Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5214461Z       src/game/w1Pits.ts:958 (drawW1Pits) 0.25/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+2026-12-18T00:39:48.5215488Z ✓ 1-5 port
+2026-12-18T00:39:48.5216123Z   note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5217295Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5218229Z ✓ 1-6 port
+2026-12-18T00:39:48.5218782Z   note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5219975Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5221089Z ✓ 1-7 port
+2026-12-18T00:39:48.5221667Z   note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5222865Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5223803Z ✓ 1-8 port
+2026-12-18T00:39:48.5224165Z ✓ 1-9 port
+2026-12-18T00:39:48.5224518Z ✓ 2-2 port
+2026-12-18T00:39:48.5225089Z   note shrunkOver2_5x 1.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5226344Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5227287Z ✓ 2-3 port
+2026-12-18T00:39:48.5227638Z ✓ 2-4 port
+2026-12-18T00:39:48.5228210Z   note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5229339Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5230350Z ✓ 2-5 port
+2026-12-18T00:39:48.5230895Z   note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5232067Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.73/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5233029Z ✓ 2-7 port
+2026-12-18T00:39:48.5233605Z   note shrunkOver2_5x 1.00 at spot 1 (x 7004) (reported; fails over 32)
+2026-12-18T00:39:48.5234795Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5235618Z ✓ 2-9 port
+2026-12-18T00:39:48.5236124Z   note shrunkOver2_5x 3.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5237188Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.97/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5238064Z ✓ 3-1 port
+2026-12-18T00:39:48.5238551Z   note shrunkOver2_5x 2.00 at spot 0 (x 640) (reported; fails over 32)
+2026-12-18T00:39:48.5239904Z       src/game/protoArt.ts:983 (drawBranchArt) 1.50/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5241195Z ✓ 3-1-sky port
+2026-12-18T00:39:48.5242004Z   note shrunkOver2_5x 6.00 at spot 1 (x 337) (reported; fails over 32)
+2026-12-18T00:39:48.5243434Z       src/game/protoArt.ts:983 (drawBranchArt) 2.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5245050Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5246341Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5246919Z ✓ ctest-mix14 land
+2026-12-18T00:39:48.5247325Z   note shrunkOver2_5x 12.00 at spot 2 (x 20393) (reported; fails over 32)
+2026-12-18T00:39:48.5248078Z       src/game/sheetBake.ts:124 (drawSheet) 2.00/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5249230Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5251430Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5252391Z       src/game/w1Pits.ts:963 (drawW1Pits) 1.00/frame  | ctx.drawImage(hl, 0, 0, hw, hh);
+2026-12-18T00:39:48.5253156Z       src/game/w1Pits.ts:958 (drawW1Pits) 0.75/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+2026-12-18T00:39:48.5253761Z ✓ 1-1 land
+2026-12-18T00:39:48.5254120Z   note shrunkOver2_5x 9.22 at spot 2 (x 21502) (reported; fails over 32)
+2026-12-18T00:39:48.5254825Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.59/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5255633Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.97/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5256512Z       src/game/sheetBake.ts:124 (drawSheet) 1.35/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5257365Z       src/game/sheetBake.ts:125 (drawSheet) 1.18/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5258085Z       src/game/w1NewArt.ts:87 (blit) 0.26/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+2026-12-18T00:39:48.5259101Z ✓ 1-3 land
+2026-12-18T00:39:48.5259512Z   note shrunkOver2_5x 8.13 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5260683Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5262068Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5262979Z       src/game/sheetBake.ts:124 (drawSheet) 1.41/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5264743Z       src/game/sheetBake.ts:125 (drawSheet) 0.75/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5265978Z       src/game/sheetBake.ts:125 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5266549Z ✓ 2-1 land
+2026-12-18T00:39:48.5266900Z   note shrunkOver2_5x 9.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5267559Z       src/game/sheetBake.ts:125 (drawSheet) 3.39/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5268329Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 2.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5269125Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.09/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5269659Z ✓ 4-1 land
+2026-12-18T00:39:48.5269999Z   note shrunkOver2_5x 3.00 at spot 2 (x 13506) (reported; fails over 32)
+2026-12-18T00:39:48.5271054Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.47/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5272065Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5272585Z ✓ 1-4 land
+2026-12-18T00:39:48.5272924Z   note shrunkOver2_5x 9.13 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5273703Z       src/game/protoArt.ts:983 (drawBranchArt) 2.18/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5274679Z       src/game/sheetBake.ts:124 (drawSheet) 1.61/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5275540Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.97/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5276327Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.52/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5277298Z       src/game/vineFieldArt.ts:411 (drawGateLock) 0.48/frame  | ctx.drawImage(im, tie.x - kx + jx, knotY - ky * stretch, tw, th * stretch);
+2026-12-18T00:39:48.5277901Z ✓ 2-6 land
+2026-12-18T00:39:48.5278234Z   note shrunkOver2_5x 8.25 at spot 3 (x 610) (reported; fails over 32)
+2026-12-18T00:39:48.5278871Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5279601Z       src/game/riverArt.ts:156 (blit) 1.25/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+2026-12-18T00:39:48.5280859Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 1.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5282000Z       src/game/sheetBake.ts:125 (drawSheet) 0.81/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5282901Z       src/game/protoArt.ts:983 (drawBranchArt) 0.75/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5283549Z ✓ 3-3 land
+2026-12-18T00:39:48.5283898Z   note shrunkOver2_5x 9.00 at spot 1 (x 3000) (reported; fails over 32)
+2026-12-18T00:39:48.5284578Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 1.56/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5285359Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.29/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5286247Z       src/game/protoArt.ts:983 (drawBranchArt) 0.26/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5287260Z       src/game/frogLineArt.ts:96 (drawFrogs) 0.26/frame  | ctx.drawImage(pale, fr.x, fr.y, fr.w, fr.h, -fr.ax * FROG_K, -fr.ay * FROG_K, fr.w * FROG_
+2026-12-18T00:39:48.5288208Z       src/game/stageArt.ts:96 (blitAt) 0.24/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+2026-12-18T00:39:48.5288769Z ✓ 7-3 land
+2026-12-18T00:39:48.5289114Z   note shrunkOver2_5x 6.00 at spot 2 (x 22359) (reported; fails over 32)
+2026-12-18T00:39:48.5289861Z       src/game/sheetBake.ts:124 (drawSheet) 2.50/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5290945Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.94/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5291730Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.76/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5292264Z ✓ 8-4 land
+2026-12-18T00:39:48.5292616Z   note shrunkOver2_5x 6.88 at spot 2 (x 23450) (reported; fails over 32)
+2026-12-18T00:39:48.5293333Z       src/game/w810FaceArt.ts:75 (drawW8Stones) 3.50/frame  | ctx.drawImage(img!, f.x, f.y, f.w, f.h, -width / 2, -h, width, h);
+2026-12-18T00:39:48.5294147Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5294948Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5295962Z       src/game/stageArt.ts:96 (blitAt) 0.22/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+2026-12-18T00:39:48.5296610Z ✓ 1-2 land
+2026-12-18T00:39:48.5296961Z   note shrunkOver2_5x 12.88 at spot 2 (x 20393) (reported; fails over 32)
+2026-12-18T00:39:48.5297790Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.00/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5298673Z       src/game/sheetBake.ts:124 (drawSheet) 1.47/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5299500Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5300486Z       src/game/w1Pits.ts:963 (drawW1Pits) 1.00/frame  | ctx.drawImage(hl, 0, 0, hw, hh);
+2026-12-18T00:39:48.5302399Z       src/game/w1Pits.ts:958 (drawW1Pits) 0.75/frame  | if (g.lipL) ctx.drawImage(hl, g.x0 - hw * out, yl - 12 * (hw / lw), hw, hh);
+2026-12-18T00:39:48.5303550Z ✓ 1-5 land
+2026-12-18T00:39:48.5304197Z   note shrunkOver2_5x 10.75 at spot 2 (x 21488) (reported; fails over 32)
+2026-12-18T00:39:48.5305556Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.48/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5306764Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 2.48/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5307636Z       src/game/sheetBake.ts:124 (drawSheet) 1.61/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5308472Z       src/game/sheetBake.ts:125 (drawSheet) 0.82/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5309405Z       src/game/protoArt.ts:983 (drawBranchArt) 0.73/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5310317Z ✓ 1-6 land
+2026-12-18T00:39:48.5310702Z   note shrunkOver2_5x 8.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5311392Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5312189Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5313043Z       src/game/sheetBake.ts:124 (drawSheet) 1.25/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5313633Z ✓ 1-7 land
+2026-12-18T00:39:48.5313972Z   note shrunkOver2_5x 7.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5314643Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.03/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5315433Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.71/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5316285Z       src/game/sheetBake.ts:124 (drawSheet) 1.56/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5317195Z       src/game/stageArt.ts:96 (blitAt) 0.26/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+2026-12-18T00:39:48.5318091Z       src/game/creatureAnim.ts:170 (draw) 0.24/frame  | ctx.drawImage(baked, f.x * r + e, f.y * r + e, f.w * r - 2 * e, f.h * r - 2 * e, -f.ax * s
+2026-12-18T00:39:48.5318660Z ✓ 1-8 land
+2026-12-18T00:39:48.5319001Z   note shrunkOver2_5x 2.00 at spot 1 (x 12531) (reported; fails over 32)
+2026-12-18T00:39:48.5319744Z       src/game/sheetBake.ts:124 (drawSheet) 1.59/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5320921Z       src/game/pieces/rollingPiece.ts:315 (draw) 0.03/frame  | ctx.drawImage(sh, h.x - w / 2, h.ground - w * 0.125, w, w * 0.25);
+2026-12-18T00:39:48.5321487Z ✓ 1-9 land
+2026-12-18T00:39:48.5322021Z   note shrunkOver2_5x 7.00 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5322715Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 1.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5323505Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5324359Z       src/game/sheetBake.ts:124 (drawSheet) 1.47/frame  | ctx.drawImage(b.cv, sx * r + ex, sy * r + ey, bw - 2 * ex, bh - 2 * ey, dx + ex * kx, dy +
+2026-12-18T00:39:48.5324936Z ✓ 2-2 land
+2026-12-18T00:39:48.5325277Z   note shrunkOver2_5x 11.13 at spot 3 (x 31719) (reported; fails over 32)
+2026-12-18T00:39:48.5325936Z       src/game/sheetBake.ts:125 (drawSheet) 3.13/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5326840Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5327639Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5328398Z       src/game/sheetBake.ts:125 (drawSheet) 1.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5329079Z       src/game/riverArt.ts:499 (blitPond) 0.25/frame  | ctx.drawImage(im, 0, 0, b.w, b.h);
+2026-12-18T00:39:48.5329522Z ✓ 2-3 land
+2026-12-18T00:39:48.5329856Z   note shrunkOver2_5x 9.63 at spot 0 (x 320) (reported; fails over 32)
+2026-12-18T00:39:48.5330733Z       src/game/sheetBake.ts:125 (drawSheet) 3.13/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5331533Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5332309Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 2.00/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5333050Z       src/game/riverArt.ts:156 (blit) 0.25/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+2026-12-18T00:39:48.5333556Z ✓ 2-4 land
+2026-12-18T00:39:48.5333902Z   note shrunkOver2_5x 9.67 at spot 3 (x 30451) (reported; fails over 32)
+2026-12-18T00:39:48.5334557Z       src/game/sheetBake.ts:125 (drawSheet) 3.59/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5335344Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 3.03/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5336156Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.26/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5336978Z       src/game/stageArt.ts:96 (blitAt) 0.21/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+2026-12-18T00:39:48.5337571Z ✓ 2-5 land
+2026-12-18T00:39:48.5337911Z   note shrunkOver2_5x 9.50 at spot 3 (x 28437) (reported; fails over 32)
+2026-12-18T00:39:48.5338559Z       src/game/sheetBake.ts:125 (drawSheet) 3.45/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5339363Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.94/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5340431Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 2.03/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5341303Z       src/game/stageArt.ts:96 (blitAt) 0.18/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+2026-12-18T00:39:48.5341877Z ✓ 2-7 land
+2026-12-18T00:39:48.5342219Z   note shrunkOver2_5x 11.00 at spot 0 (x 280) (reported; fails over 32)
+2026-12-18T00:39:48.5342869Z       src/game/sheetBake.ts:125 (drawSheet) 3.45/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5343668Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 1.94/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5344459Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 1.70/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5345373Z       src/game/sheetBake.ts:125 (drawSheet) 1.45/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5345878Z ✓ 2-9 land
+2026-12-18T00:39:48.5346224Z   note shrunkOver2_5x 13.50 at spot 3 (x 29032) (reported; fails over 32)
+2026-12-18T00:39:48.5346863Z       src/game/sheetBake.ts:125 (drawSheet) 3.41/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+2026-12-18T00:39:48.5347646Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 2.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5348420Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 2.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5349153Z       src/game/riverArt.ts:163 (blit) 0.75/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+2026-12-18T00:39:48.5349956Z       src/game/riverArt.ts:156 (blit) 0.75/frame  | else ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+2026-12-18T00:39:48.5350714Z ✓ 3-1 land
+2026-12-18T00:39:48.5351066Z   note shrunkOver2_5x 10.00 at spot 1 (x 830) (reported; fails over 32)
+2026-12-18T00:39:48.5351872Z       src/game/protoArt.ts:983 (drawBranchArt) 6.00/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5352803Z       src/game/paintedScenery.ts:104 (drawGroundFlora) 0.50/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+2026-12-18T00:39:48.5353590Z       src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+2026-12-18T00:39:48.5354100Z ✓ 3-1-sky land
+2026-12-18T00:39:48.5354450Z   note shrunkOver2_5x 6.00 at spot 3 (x 640) (reported; fails over 32)
+2026-12-18T00:39:48.5355258Z       src/game/protoArt.ts:983 (drawBranchArt) 4.50/frame  | for (const c of branchSlices(p, measure(name), fr.w, fr.h, h)) ctx.drawImage(img, fr.x + c
+2026-12-18T00:39:48.5356226Z       src/game/stageArt.ts:96 (blitAt) 0.16/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+2026-12-18T00:39:48.5356684Z 
+2026-12-18T00:39:48.5356885Z played 48 of 48 asked (scenario x orientation)
+2026-12-18T00:39:48.5357115Z 
+2026-12-18T00:39:48.5357317Z PASS (1392 s; raw results in /tmp/drawcheck-gXw2xG)
+2026-12-18T00:39:48.5716296Z Post job cleanup.
+2026-12-18T00:39:48.6971570Z (node:4696) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T00:39:48.6973023Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T00:39:48.7670758Z Post job cleanup.
+2026-12-18T00:39:48.8593328Z [command]/usr/bin/git version
+2026-12-18T00:39:48.8638480Z git version 2.56.1
+2026-12-18T00:39:48.8683603Z Temporarily overriding HOME='/home/runner/work/_temp/f1dea0db-d0aa-4f06-a2d9-56bfb2362dfe' before making global git config changes
+2026-12-18T00:39:48.8685323Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T00:39:48.8693322Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-18T00:39:48.8755411Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T00:39:48.8795106Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T00:39:48.9260191Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T00:39:48.9293674Z http.https://github.com/.extraheader
+2026-12-18T00:39:48.9304123Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-18T00:39:48.9354223Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T00:39:48.9734376Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T00:39:48.9769943Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T00:39:49.0248975Z Cleaning up orphan processes
+2026-12-18T00:39:49.0785616Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

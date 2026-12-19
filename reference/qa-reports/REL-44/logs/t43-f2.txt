@@ -1,0 +1,9 @@
+# the 4-3 set (every test naming 4-3 or walking World 4, + w4RealReach, petals, zones, levels, storyNoTwice, chimeOnce, w4Stages, stormRow) on 261a94d6860a2c94fba8751357ba8c04e4dfdcff (FREEZE 2's tree), a fresh process; Thu Dec 17 18:21:43 EST 2026
+not ok 176 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-3: nothing Tips shows says "chime|wind" before the first of chimes at (2440, 1500)'
+# tests 239
+# pass 238
+# fail 1
+# todo 0
+EXIT 1
+Thu Dec 17 18:26:59 EST 2026

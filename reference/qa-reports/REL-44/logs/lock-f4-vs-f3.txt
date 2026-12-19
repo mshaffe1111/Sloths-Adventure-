@@ -1,0 +1,4 @@
+# lock-f4 (freeze 4 e6d5e1dad) against lock-f3 (freeze 3 579a85d8c), both --layouts 16, both settings: 3264 / 3264 builds
+stages that moved between the freezes: 2
+  4-6: proto.hints
+  4-9: proto.hints

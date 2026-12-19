@@ -242,8 +242,9 @@ test('the spray doors and the grown-up\'s route: each spray stands on its basin,
   assert.equal(findStage(4, 'keepsake'), 2, "World 4's keepsake is on 4-2");
   assert.equal(findStage(4, 'note'), 3, "World 4's note moved to 4-3 (the lead's ruling 12-14)");
   assert.equal(SKILL_BY_ID.glide.requiredFromStage, '4-2', 'the leaf is required from 4-2, the stage that teaches it');
-  // (the lead's words for the two finds, verbatim)
-  assert.equal(DOT_HINTS.w4_note, 'Waterfall Steps. Look up while you climb. Pink bells!');
+  // (the lead's words for the two finds, verbatim; the note's on 4-3 as DIRECT-43 wrote it for the hand-made 4-3, the lead's word
+  //  12-17 at REL-44's union: the old hint named the old 4-3)
+  assert.equal(DOT_HINTS.w4_note, 'Not in a Hurry. Wait by the rolled leaf. Pink bells!');
   assert.equal(DOT_HINTS.w4_keepsake, 'First Glide. Ride the spray up, leaf open. Way up!');
   // (the keepsake's card hint as finds.ts writes it; at load a find with a tip shows the tip as its hint, finds.ts DOT_HINTS)
   assert.ok(readFileSync(new URL('./finds.ts', import.meta.url), 'utf8').includes("hint: 'World 4, hidden. Up where the spray goes.',"));

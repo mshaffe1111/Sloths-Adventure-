@@ -1,0 +1,18 @@
+# after cherry-picking job 6 (6fae6bce3 db2960184) and job 8 (9ae9d8889 dc8402434 db01706c3 2b8e9f964), head bc24020c1; tsc 0
+== src/game/offWay.test.ts: # pass 5 # fail 0 
+== src/game/stillSpot.test.ts: # pass 5 # fail 0 
+== src/game/artDress.test.ts: # pass 7 # fail 0 
+== src/game/badges.test.ts: # pass 27 # fail 0 
+== src/game/directLevel43.test.ts: # pass 6 # fail 0 
+== src/game/dotLines.test.ts: # pass 11 # fail 0 
+== src/game/dotTips.test.ts: # pass 14 # fail 0 
+== src/game/realPlay.test.ts: # pass 8 # fail 0 
+== src/game/stageSheets.test.ts: # pass 9 # fail 0 
+== src/game/w4Catch.test.ts: # pass 2 # fail 0 
+== src/game/w4Runtime.test.ts: # pass 16 # fail 0 
+== src/game/w4Stage43.test.ts: # pass 17 # fail 0 
+== src/game/w4Water.test.ts: # pass 11 # fail 0 
+== src/game/fallsToy.test.ts: # pass 5 # fail 0 
+== src/game/stillRow.test.ts: # pass 15 # fail 0 
+== src/game/shadeRow.test.ts: # pass 6 # fail 0 
+== src/game/budRow.test.ts: # pass 5 # fail 0 

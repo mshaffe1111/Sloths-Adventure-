@@ -1,0 +1,119 @@
+  12.90 single from 1857,640 hold 0.42 up 0.00 d2 0.63 2nd false -> 2029,574 ok
+  15.23 single from 2229,540 hold 0.13 up 0.00 d2 0.40 2nd false -> 2346,647 ok
+  19.80 single from 2760,640 hold 0.33 up 0.00 d2 0.44 2nd false -> 2893,642 ok
+  31.40 single from 4150,640 hold 0.14 up 0.00 d2 0.51 2nd false -> 4283,643 ok
+  37.23 single from 4840,640 hold 0.39 up 0.00 d2 0.63 2nd false -> 5055,648 ok
+  42.30 single from 5530,640 hold 0.17 up 0.00 d2 0.39 2nd false -> 5663,643 ok
+  48.83 single from 6320,640 hold 0.32 up 0.00 d2 0.54 2nd false -> 6453,642 ok
+  63.07 single from 7501,640 hold 0.27 up 0.00 d2 0.42 2nd false -> 7638,644 ok
+  67.60 double from 8050,640 hold 0.61 up 0.00 d2 0.44 2nd true -> 8183,642 ok
+  74.97 single from 8940,640 hold 0.16 up 0.00 d2 0.39 2nd false -> 9073,646 ok
+  81.83 single from 9333,641 hold 0.17 up 0.00 d2 0.45 2nd false -> 9633,640 ok
+  89.77 single from 10450,640 hold 0.16 up 0.00 d2 0.47 2nd false -> 10638,648 ok
+  97.53 single from 11038,640 hold 0.30 up 0.00 d2 0.43 2nd false -> 11238,649 ok
+  101.27 single from 11578,640 hold 0.28 up 0.00 d2 0.47 2nd false -> 11742,573 ok
+  105.07 single from 11933,547 hold 0.16 up 0.00 d2 0.50 2nd false -> 12547,647 ok
+    f 108.53 13233,647 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.57 13245,651 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.60 13257,655 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.63 13268,659 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.67 13278,663 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.70 13289,667 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.73 13299,672 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.77 13309,676 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.80 13318,680 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.83 13327,684 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.87 13336,688 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.90 13346,692 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.93 13354,697 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 108.97 13364,701 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.00 13373,705 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.03 13382,712 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.07 13391,722 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.10 13401,734 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.13 13410,749 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.17 13419,767 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.20 13428,788 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.23 13438,812 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.27 13447,838 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.30 13456,867 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.33 13465,899 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.37 13474,931 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.40 13483,962 g0 vx268 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.43 13493,994 g0 vx285 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+  109.47 double from 12680,640 hold 0.63 d2 0.46 2nd true run false -> LIFE LOST
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 13502,1026 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.47 10210,720 g0 vx0 pad {"right":true,"jump":true} meant {"right":true,"jump":true} on -1
+    f 109.50 10210,720 g1 vx0 pad {} meant {"left":true} on 6
+    f 109.53 10210,720 g1 vx0 pad {} meant {} on 6
+    f 109.57 10210,720 g1 vx0 pad {} meant {} on 6
+    f 109.60 10210,720 g1 vx0 pad {} meant {} on 6
+    f 109.63 10210,720 g1 vx0 pad {} meant {} on 6
+    f 109.67 10210,720 g1 vx0 pad {} meant {} on 6
+    f 109.70 10207,720 g1 vx-87 pad {"left":true} meant {} on 6
+    f 109.73 10207,720 g1 vx0 pad {} meant {} on 6
+    f 109.77 10207,720 g1 vx0 pad {} meant {} on 6
+    f 109.80 10204,701 g0 vx-87 pad {"left":true,"press":true,"jump":true} meant {"left":true,"press":true,"jump":true} on -1
+    f 109.83 10199,684 g0 vx-143 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 109.87 10193,669 g0 vx-200 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 109.90 10184,656 g0 vx-257 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 109.93 10180,651 g0 vx-120 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+  109.93 single from 10207,720 hold 0.15 up 0.00 d2 0.53 2nd false -> 10180,651 ok
+    f 109.97 10176,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.00 10172,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.03 10168,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.07 10164,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.10 10160,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.13 10156,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.17 10152,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.20 10148,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.23 10144,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.27 10140,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.30 10136,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.33 10132,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.37 10128,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.40 10124,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.43 10120,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.47 10116,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.50 10112,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.53 10108,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.57 10104,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.60 10100,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.63 10096,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.67 10092,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.70 10088,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.73 10084,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.77 10080,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.80 10076,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.83 10072,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.87 10068,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.90 10064,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.93 10060,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 110.97 10056,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 111.00 10052,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+  117.10 single from 9650,640 hold 0.40 d2 0.50 2nd false run false -> LIFE LOST
+  118.60 double from 10165,720 hold 0.12 up 0.00 d2 0.51 2nd false -> 10124,652 ok
+  124.70 double from 9650,640 hold 0.72 up 0.00 d2 0.44 2nd true -> 9213,652 ok
+  127.50 single from 9030,640 hold 0.15 up 0.00 d2 0.51 2nd false -> 8842,645 ok

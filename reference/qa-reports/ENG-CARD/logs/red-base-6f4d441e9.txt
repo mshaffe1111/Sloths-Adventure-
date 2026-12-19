@@ -1,0 +1,33 @@
+# phonePointer.test.ts RED on the base 6f4d441e9: the test + helper only, the four tools as on the base
+Tue Dec 15 17:03:22 EST 2026
+not ok 1 - the first-timer bot (tools/inspect/firsttimer.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+    + actual - expected
+    +     false
+    -     true
+    +     false
+    -     true
+  name: 'AssertionError'
+not ok 2 - Dot's pace bot (tools/inspect/dotPace.ts), imported into a real page, leaves the page's own answers alone and only says "a phone's pointer"
+    + actual - expected
+    +     true
+    -     false
+    +     true
+    -     false
+  name: 'AssertionError'
+ok 3 - in Node (no real page), each tool keeps the answers it always had: the pointer yes, everything else its own `rest`
+ok 4 - in a real page it can be asked twice and still answers as the page does
+not ok 5 - no tool or game file replaces window.matchMedia by hand: only phonePointer.ts and the two no-screen stubs set it
+    these set window.matchMedia themselves: use phonePointer() (src/game/phonePointer.ts)
+    + actual - expected
+    + [
+    +   'tools/engine/storyShown.ts',
+    +   'tools/engine/teachFirstScan.ts',
+    +   'tools/inspect/dotPace.ts',
+    +   'tools/inspect/firsttimer.ts'
+    + ]
+    - []
+  name: 'AssertionError'
+# tests 5
+# pass 2
+# fail 3
+EXIT 1

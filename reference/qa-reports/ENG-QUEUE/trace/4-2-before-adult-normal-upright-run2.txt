@@ -1,0 +1,26 @@
+# 4-2 before again (scratch e868c18e9), adult normal upright, PB_NOTAP=1, Thu Dec 17 11:25:20 EST 2026
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":152,"end":"shrine","g":144.9,"x":32193,"exitX":32232.328459745273,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":83.5,"x":17017,"y":710,"stuck":"{\"x\":17017,\"y\":710,\"t\":75,\"dur\":8.5,\"what\":\"a 194 px wall ahead, in a dip 40 px deep\",\"step\":194,\"dip\":40,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[275,275],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 9,150 BEST New! PETALS 46/110 H"}
+  SAID 3s x731: The leaf is bigger than he is. He steps off anyway.
+  SAID 4.1s x1047: +1The leaf is bigger than he is. He steps off anyway.
+  SAID 4.6s x1185: DotFlick up into the trunk to grab it.Skip tips
+  SAID 5.7s x1461: Dot+2Flick up into the trunk to grab it.Skip tips
+  SAID 25.7s x5661: DotChimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 26.2s x5761: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 27.3s x6046: Dot+1Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 30.9s x7256: Dot+2Chimes! Wind's coming.Tap here when you've read it. I'll wait!
+  SAID 39.2s x9031: DotChimes swinging at you? That's a headwind.
+  SAID 39.7s x9131: Dot+1Chimes swinging at you? That's a headwind.
+  SAID 40.8s x9364: Dot+2Chimes swinging at you? That's a headwind.
+  SAID 41.3s x9503: DotFlick up to hop up or over.
+  SAID 42.3s x9799: Dot+2Flick up to hop up or over.
+  SAID 48s x10859: DotChimes swinging at you? That's a headwind.
+  SAID 48.6s x11011: Dot+1Chimes swinging at you? That's a headwind.
+  SAID 51.7s x11381: Dot+2Chimes swinging at you? That's a headwind.
+  SAID 55.3s x12337: Dot+3Chimes swinging at you? That's a headwind.
+  SAID 57.4s x12906: Dot+2Chimes swinging at you? That's a headwind.
+  SAID 68.6s x15758: The leaf is bigger than he is. He steps off anyway.
+  SAID 69.7s x16036: +1The leaf is bigger than he is. He steps off anyway.
+  SAID 73.3s x16528: The leaf is bigger than he is. He steps off anyway.
+  SAID 101.3s x21153: DotA flag! Fall, and you start again here.
+  SAID 127.4s x27588: DotSlide down beside the fern to search it.
+EXIT 0

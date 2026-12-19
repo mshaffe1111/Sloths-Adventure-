@@ -1,0 +1,6 @@
+{"stage":"4-4","bot":"kid","setting":"easy","orient":"sideways","wall":185,"end":"shrine","g":176.9,"x":20914,"exitX":20950,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Easy NEW MEDALS Not a scratch! TIME 2:57 SCORE 2,600 BEST New! PETALS 24/25 FOES 0 HITS 0 Meeca's trail: The Wind Lane The"}
+  SAID 4.1s x876: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 30.8s x4401: DotWhen the chimes ring, a gust is coming. Hold tight!Skip tips
+  SAID 48.2s x6511: DotHear a horn? Hang still till the rope settles.
+  SAID 55.9s x7435: DotSomebody's on the other end of that.
+EXIT 0

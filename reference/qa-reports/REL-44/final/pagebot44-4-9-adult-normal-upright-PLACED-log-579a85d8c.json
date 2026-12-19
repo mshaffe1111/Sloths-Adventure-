@@ -1,0 +1,2148 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": "",
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 0.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 1.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 1.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 2.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 2.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 3.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 3.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 4.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 140,
+   "y": 4462,
+   "g": 4.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31833,
+   "y": 1791,
+   "g": 5.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 21,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31861,
+   "y": 1791,
+   "g": 5.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 38,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31875,
+   "y": 1791,
+   "g": 6.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 57,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31875,
+   "y": 1791,
+   "g": 7.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 74,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31875,
+   "y": 1791,
+   "g": 7.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 91,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31875,
+   "y": 1791,
+   "g": 8.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 108,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31875,
+   "y": 1791,
+   "g": 8.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 125,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31875,
+   "y": 1791,
+   "g": 9.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 142,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 31939,
+   "y": 1791,
+   "g": 10,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 159,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+2Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1791,
+   "g": 10.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 176,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1718,
+   "g": 11.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 193,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotChimes! Wind's coming.Skip tips",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1772,
+   "g": 11.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 212,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Chimes! Wind's coming.Skip tips",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1629,
+   "g": 12.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 229,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Chimes! Wind's coming.Skip tips",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1791,
+   "g": 12.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 248,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Chimes! Wind's coming.Skip tips",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1664,
+   "g": 13.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 267,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Chimes! Wind's coming.Skip tips",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1790,
+   "g": 14.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 284,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotChimes! Wind's coming.Skip tips",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1727,
+   "g": 14.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 301,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotChimes! Wind's coming.Skip tips",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1645,
+   "g": 15.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 318,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotChimes! Wind's coming.Skip tips",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1791,
+   "g": 15.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 335,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 32034,
+   "y": 1652,
+   "g": 16.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 352,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 42771,
+   "y": 970,
+   "g": 17,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 369,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 42771,
+   "y": 934,
+   "g": 17.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 384,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 42771,
+   "y": 966,
+   "g": 18,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 400,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 42771,
+   "y": 919,
+   "g": 18.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 415,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 42891,
+   "y": 808,
+   "g": 19,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 430,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43030,
+   "y": 970,
+   "g": 19.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 445,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 20,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 461,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotFlick up into the trunk to grab it.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 20.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 478,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 21.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 493,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43167,
+   "y": 970,
+   "g": 21.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 508,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 22.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 525,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up into the trunk to grab it.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43167,
+   "y": 970,
+   "g": 22.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 540,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 23.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 555,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 23.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 571,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 24.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 586,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 24.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 601,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 25.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 616,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 25.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 632,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 26.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 649,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 26.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 664,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 27.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 679,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 27.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 698,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 28.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 713,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 28.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 728,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "Dot+1Flick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 29.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 743,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 29.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 758,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 30.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 774,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 31,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 789,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "DotFlick up to hop up or over.",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43167,
+   "y": 970,
+   "g": 31.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 804,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43167,
+   "y": 970,
+   "g": 32,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 820,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 32.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 835,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 33,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 850,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 33.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 865,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 34,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 881,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 34.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 896,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 35,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 911,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 35.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 926,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 36.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 942,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 36.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 957,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43167,
+   "y": 970,
+   "g": 37.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 972,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43161,
+   "y": 970,
+   "g": 37.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 987,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 38.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1002,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 38.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1018,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 39.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1033,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 39.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1048,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 1,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  },
+  {
+   "x": 43158,
+   "y": 970,
+   "g": 40.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1059,
+   "done": "stranded",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 2,
+   "why": [
+    {
+     "t": 17,
+     "x": 32034,
+     "y": 1791,
+     "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    },
+    {
+     "t": 40,
+     "x": 43161,
+     "y": 970,
+     "stuck": "{\"x\":43167,\"y\":970,\"t\":20,\"dur\":20,\"what\":\"a thing to push\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+     "lives": 0
+    }
+   ],
+   "livesAt": [],
+   "plats": [
+    197,
+    197
+   ],
+   "bub": "",
+   "exitX": 50683,
+   "story": false
+  }
+ ],
+ "said": [
+  "4.6s x140: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!",
+  "5.4s x31833: Dot+1Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+  "CARD SHOWN 1 x31861: {\"op\":1,\"vis\":\"visible\",\"x\":49,\"y\":266,\"w\":303,\"h\":76,\"vw\":390,\"vh\":844} Run through petals to pick them up.",
+  "10s x31939: Dot+2Run through petals to pick them up.Tap here when you've read it. I'll wait!",
+  "11.1s x32034: DotChimes! Wind's coming.Skip tips",
+  "11.7s x32034: Dot+1Chimes! Wind's coming.Skip tips",
+  "CARD SHOWN 2 x32034: {\"op\":1,\"vis\":\"visible\",\"x\":88,\"y\":500,\"w\":211,\"h\":90,\"vw\":390,\"vh\":844} Chimes! Wind's coming.",
+  "14.1s x32034: DotChimes! Wind's coming.Skip tips",
+  "20s x43161: DotFlick up into the trunk to grab it.",
+  "20.6s x43158: Dot+1Flick up into the trunk to grab it.",
+  "CARD SHOWN 3 x43167: {\"op\":1,\"vis\":\"visible\",\"x\":16,\"y\":520,\"w\":277,\"h\":52,\"vw\":390,\"vh\":844} Flick up into the trunk to grab it.",
+  "25.7s x43158: DotFlick up to hop up or over.",
+  "26.3s x43158: Dot+1Flick up to hop up or over.",
+  "CARD SHOWN 4 x43158: {\"op\":1,\"vis\":\"visible\",\"x\":16,\"y\":150,\"w\":229,\"h\":52,\"vw\":390,\"vh\":844} Flick up to hop up or over.",
+  "29.4s x43158: DotFlick up to hop up or over."
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {
+  "placed": {
+   "t": 4.67,
+   "x": 31803,
+   "y": 1791
+  },
+  "chimes": [
+   {
+    "t": 4.8,
+    "px": 31805,
+    "cx": 31510,
+    "vw": 440
+   },
+   {
+    "t": 5.43,
+    "px": 31835,
+    "cx": 31653,
+    "vw": 440
+   },
+   {
+    "t": 6.07,
+    "px": 31866,
+    "cx": 31553,
+    "vw": 494
+   },
+   {
+    "t": 9.93,
+    "px": 31920,
+    "cx": 31543,
+    "vw": 552
+   },
+   {
+    "t": 10.57,
+    "px": 32034,
+    "cx": 31799,
+    "vw": 485
+   },
+   {
+    "t": 11.2,
+    "px": 32034,
+    "cx": 31903,
+    "vw": 458
+   },
+   {
+    "t": 11.83,
+    "px": 32034,
+    "cx": 31904,
+    "vw": 447
+   },
+   {
+    "t": 12.47,
+    "px": 32034,
+    "cx": 31903,
+    "vw": 443
+   },
+   {
+    "t": 16.63,
+    "px": 32034,
+    "cx": 31902,
+    "vw": 440
+   }
+  ],
+  "lives": [],
+  "hits": [],
+  "rescueWhy": [
+   {
+    "t": 17,
+    "x": 32034,
+    "y": 1791,
+    "stuck": "{\"x\":32034,\"y\":1791,\"t\":4.7,\"dur\":12.3,\"what\":\"a still spot (mist), a 432 px wall ahead, an open drop ahead, the way on is 143 px down\",\"step\":432,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+    "lives": 0
+   },
+   {
+    "t": 40,
+    "x": 43161,
+    "y": 970,
+    "stuck": "{\"x\":43167,\"y\":970,\"t\":20,\"dur\":20,\"what\":\"a thing to push\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}",
+    "lives": 0
+   }
+  ],
+  "respawns": 0,
+  "t0": 4.66666666666666,
+  "text": "×3"
+ }
+}

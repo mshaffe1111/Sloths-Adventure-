@@ -6,6 +6,7 @@ import {
 } from './badges.ts';
 import { parseBadgeStore } from './badgeStore.ts';
 import { FINDS } from './finds.ts';
+import { ROAD_STAGES } from './journalMet.ts';
 import { WORLDS_DATA } from './worldsData.ts';
 import { EMBLEM_FRAMES, MEDALLION_FRAMES, MEDAL_ATLAS_SIZE } from './medalAtlasData.ts';
 
@@ -169,7 +170,10 @@ test('naturalist needs all 19 journal creatures: the 11 predators and the 8 met 
   assert.ok(!has({ store: s, ...base }, 'naturalist'), 'the eleven predators alone are not enough any more');
   assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 11, need: 19 });
   // the road cards are stage actors: a won stage that holds them puts them in the store (one stage at a time)
-  for (const id of ['2-9', '3-1', '4-3', '4-6', '5-2', '5-4']) s = recordStage(s, stage({ id }));
+  // (the capuchin's road card by the stage that holds it, never by id: the old 4-3 was pinned here, DIRECT-43)
+  const capuchin = ROAD_STAGES.capuchin[0];
+  assert.ok(capuchin, 'a stage meets the capuchin');
+  for (const id of ['2-9', '3-1', capuchin, '4-6', '5-2', '5-4']) s = recordStage(s, stage({ id }));
   assert.deepEqual(nat.progress!({ store: s, ...base }), { have: 17, need: 19 });
   assert.ok(!has({ store: s, ...base }, 'naturalist'), 'Pell and the soldiers are still to meet');
   assert.ok(!recordStage(s, stage({ id: '5-M', win: false })).seen.includes('pell'), 'a lost stage meets nobody');

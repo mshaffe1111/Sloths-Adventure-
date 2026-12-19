@@ -14,13 +14,16 @@ import type { Difficulty } from './difficulty.ts';
 import { builtOnArcs, linkArcs } from './gen2/reach.ts';
 import type { Platform, Vine } from './types.ts';
 import { isFalseLiana } from './vineSnake.ts';
-import { HANG_DROP, ROPE_OVERLAP, ropeYAt } from './rope.ts';
+import { HAND_REACH, HANG_DROP, ROPE_GRAB, ROPE_OVERLAP, ropeYAt } from './rope.ts';
+import { lineHop } from './lineReach.ts';
+import type { Rope } from './types.ts';
+import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
 import { flagFurther } from './gen2/tower.ts';
 import { isKitSweeper } from './gen2/stillLay.ts';
-import { checkRooms, kitSolved, type KitWall } from './puzzleCheck.ts';
+import { checkRooms, kitSolved, patienceLocks, patienceSolved, type KitWall } from './puzzleCheck.ts';
 import { friendsSolved } from './friends.ts';
 import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
@@ -318,6 +321,65 @@ interface LandingPack {
  * is at most 0.93 * the rope's length to the side of the vine and a leap covers at most 120 steps * 520 px/s, and it never rises
  * more than 152 px above a release point that hangs below the vine's top.
  */
+/**
+ * THE SOLDIERS' LINES' LINKS (World 4, 4-4 "Both Hands"; ENG-44A, the lead's ruling 12-15: the lines-over-the-white reach as the level
+ * check's OWN function): a line over the white joins no two ledges (step 3b's rope), so each soldiers' line (Rope look 'line') is a node
+ * of its own, `r<id>`, linked by flights:
+ *   - a ledge -> a line: a standing jump from the ledge, under the line (or ROPE_GRAB past its end), puts his hands in the engine's catch
+ *     band (12 px over the rope to 30 under) on the way up (flown by airStep, Jump held);
+ *   - a line -> a ledge under it: Down lets go over it;
+ *   - a line -> a line or a ledge: a hop off either end, either way (lineReach.ts lineHop: the engine's steps, tapped and held, the leaf
+ *     where everyone has it), in the calm and, where a gust lane over that end blows that way, with its full push;
+ *   - a line -> a hanging line (a swing liana) and back: the liana check's own flights (lianaCaught, heldLandings) with the line as a
+ *     ledge at his feet's height while he hangs (HANG_DROP under it). NAMED APPROXIMATION: lianaCaught flies a RUNNING jump off that
+ *     ledge's lip, not the hop off a line (230 px/s, 0.82 of a jump); the toys' real-engine tests (linesRow.test.ts) fly the true hop
+ */
+export function lineLinks(ropes: readonly Rope[], plats: readonly Platform[], lianas: readonly Vine[], zones: readonly Zone[], waterY: number, leaf: boolean, dbl: boolean): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  const lines = ropes.filter((r) => r.look === 'line');
+  if (!lines.length) return out;
+  const ledges = plats.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
+  const winds = zones.filter((z) => z.kind === 'wind');
+  const rid = (r: Rope) => `r${r.id}`;
+  // (his jump's top from a standing start, Jump held: how far over his feet his hands rise)
+  const jump = { x: 0, y: 0, vx: 0, vy: -PHYS.jumpV };
+  let top = 0;
+  for (let i = 0; i < 60 && jump.vy < 0; i++) { airStep(jump, SIM_DTS[0], 0, true); top = Math.min(top, jump.y); }
+  const handRise = -top + HAND_REACH;
+  for (const r of lines) {
+    for (const p of ledges) {
+      const lo = Math.max(p.x, r.x0 - ROPE_GRAB), hi = Math.min(p.x + p.width, r.x1 + ROPE_GRAB);
+      if (lo > hi) continue;
+      const ry = ropeYAt(r, Math.max(r.x0, Math.min(r.x1, (lo + hi) / 2)));
+      if (p.y - HAND_REACH > ry - 12 && p.y - handRise < ry + 30) out.push([`p${p.id}`, rid(r)]);
+      if (p.y > ry + HANG_DROP - 4 && Math.max(p.x, r.x0) < Math.min(p.x + p.width, r.x1)) out.push([rid(r), `p${p.id}`]);
+    }
+    for (const dir of [1, -1] as const) {
+      const x = dir > 0 ? r.x1 : r.x0;
+      const pushes = [0, ...winds.filter((z) => z.dir === dir && x >= z.x0 && x <= z.x1 && r.y >= z.top && r.y <= z.bottom).map((z) => dir * z.force)];
+      for (const wind of pushes) for (const hold of [0, 0.2, 0.4, 0.6, 3]) {
+        const hit = lineHop(r, x, dir, { hold, leaf, wind }, { ropes: lines, ledges });
+        if (hit) out.push([rid(r), 'rope' in hit ? rid(hit.rope) : `p${(hit.ledge as Platform).id}`]);
+      }
+    }
+  }
+  // (the hanging lines: a line is a ledge at his feet's height while he hangs from it, for the liana check's flights)
+  const asLedge = (r: Rope): Platform => ({ id: -r.id, x: r.x0, y: r.y + HANG_DROP, width: r.x1 - r.x0, height: 10, type: 'solid' } as Platform);
+  const pseudo = lines.map(asLedge);
+  for (const v of lianas) {
+    if (v.vineType !== 'swing_liana') continue;
+    for (const r of lines) {
+      const a = asLedge(r);
+      if (a.x + a.width <= v.x + 40 && v.x - (a.x + a.width) < 520 && lianaCaught(a, v, 1, waterY)) out.push([rid(r), `v${v.id}`]);
+      if (a.x >= v.x - 40 && a.x - v.x < 520 && lianaCaught(a, v, -1, waterY)) out.push([rid(r), `v${v.id}`]);
+    }
+    for (const dir of [1, -1] as const) {
+      for (const [id, n] of heldCached(v, dir, landingPack(v, [...plats, ...pseudo]), waterY, dbl)) if (n >= 6) out.push([`v${v.id}`, id < 0 ? `r${-id}` : `p${id}`]);
+    }
+  }
+  return out;
+}
+
 function landingPack(v: Vine, platforms: Platform[]): LandingPack {
   const dt = SIM_DTS[0];
   const reachX = 0.93 * Math.max(SWING.minLen, v.bottomY - v.topY) + 120 * dt * SWING.leapMax + LAND_HALF + 8;
@@ -549,8 +611,28 @@ export function validateAsJudged(stage: GeneratedStage, opts: CheckOptions = {})
 export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): CheckResult {
   // (a friends' chimney is walked with every friend come: its steps whole, its roots hung; friends.ts friendsFaults makes that so first)
   stage = friendsSolved(stage);
+  // (World 4's patience spots: walked with every bud able to lift, its pad a lift; and, once, on the top call, no order of growing them
+  // strands him: puzzleCheck.ts patienceLocks, ENG-43A)
+  const laid = stage;
+  stage = patienceSolved(stage);
   const d = (stage as { gen2?: { budget?: { difficulty?: Difficulty } } }).gen2?.budget?.difficulty;
   const res = d ? withSetting(d, () => validateStageOn(stage, opts)) : validateStageOn(stage, opts);
+  if (!opts.walls && opts.rooms !== false) {
+    // (the walk of one growing state: the laid stage with its rooms solved and its spots left out, so this never runs again inside it)
+    let plain: GeneratedStage | null = null;
+    const graphFor = (platforms: GeneratedStage['platforms']) => {
+      plain ??= { ...kitSolved(laid), proto: { ...(laid as { proto?: object }).proto, w4: { ...(laid as { proto?: { w4?: object } }).proto?.w4, patience: undefined } } } as GeneratedStage;
+      let g: CheckGraph | null = null;
+      const run = () => validateStage({ ...plain!, platforms }, { walls: [], slots: false, inspect: (x) => { g = x; } });
+      if (d) withSetting(d, run); else run();
+      return g!;
+    };
+    const locks = patienceLocks(laid, graphFor);
+    if (locks.length) {
+      res.errors.push(...locks);
+      res.ok = false;
+    }
+  }
   // (the walk-under slots, once, on the stage as laid: the top call only, never a room's own walk inside it, which passes `walls`)
   if (!opts.walls && opts.slots !== false) {
     const slots = walkUnderSlots(stage);
@@ -992,6 +1074,8 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (const r of stage.ropes ?? []) {
       if (firstWalk && r.required && !ropesCount) errors.push(`rope #${r.id} is needed here, but the player may not have learned the skill yet`);
       if (!ropesCount) continue;
+      // (a soldiers' line over the white is linked by its own flights, lineLinks, below)
+      if (r.look === 'line') continue;
       // (a rope hung over walkable floor its whole length, 3-2's roof root (gen2 place 'root'), crosses no gap: the floor under it already
       //  joins its ends, so it adds no edge and is no fault. Read from the floor, never the rope's look)
       if (floorUnder(plats, r.g0, r.x0, r.x1)) continue;
@@ -1010,6 +1094,15 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       for (const a of left) for (const b of right) {
         link(pid(a), pid(b));
         link(pid(b), pid(a));
+      }
+    }
+
+    // 3b'. the soldiers' lines over the white (4-4; lineLinks, ENG-44A): each line a node, linked by the hops and swings that reach it
+    if (ropesCount) {
+      const swingers = sized.filter((v) => v.vineType === 'swing_liana');
+      for (const [a, b] of lineLinks(stage.ropes ?? [], plats, swingers, stage.zones ?? [], waterY, allowGlide, allowDouble)) {
+        link(a, b);
+        if (a.startsWith('v') || b.startsWith('v')) { usedSwing.add(Number((a.startsWith('v') ? a : b).slice(1))); swingEdges++; }
       }
     }
 

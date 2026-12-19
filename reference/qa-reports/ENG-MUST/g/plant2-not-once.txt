@@ -1,0 +1,40 @@
+# plant 2: the once check off
+TAP version 13
+# Subtest: a stage teach line due while an untapped wayside story card is up comes in over it on Tips, and the story card comes back once
+ok 1 - a stage teach line due while an untapped wayside story card is up comes in over it on Tips, and the story card comes back once
+  ---
+  duration_ms: 38.391709
+  type: 'test'
+  ...
+# Subtest: (3) a story card cut short comes back once, in full; cut short again, it does not come back a second time (by the level's line, by a must)
+not ok 2 - (3) a story card cut short comes back once, in full; cut short again, it does not come back a second time (by the level's line, by a must)
+  ---
+  duration_ms: 11.114113
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotGuide.test.ts:619:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    teach: not a third time
+    
+    3 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 3
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/dotGuide.test.ts:650:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 248.334991
+EXIT 1

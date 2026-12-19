@@ -8,7 +8,8 @@
  * Times are for a brisk player who holds run: Pokey's top run speed (PHYS.maxRun), climbs at the engine's 220 px/s, swings at about
  * 430 px/s, shimmies at ROPE_SPEED, with stageTime.ts's overheads scaled to its quick player.
  */
-import { validateAsJudged, jumpOK, lianaCaught, type CheckGraph } from '../../src/game/levelCheck.ts';
+import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
+import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
 import { PHYS, JUMP_RISE, reachJump, reachGlide, reachMin, reachBounce, reachBounceGlide } from '../../src/game/physics.ts';
 import { ROPE_SPEED, ropeSpeed } from '../../src/game/rope.ts';
@@ -390,6 +391,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     const jetty = w.lay && plats.find((p) => p.id === w.lay!.jetty), street = w.lay && plats.find((p) => p.id === w.lay!.streetId);
     if (jetty && street) { addEdge(keyOf(jetty), keyOf(street), 'wheel'); added++; }
   }
+  // soldiers' lines over the white (4-4, ENG-44A): two ledges joined by a chain of lines and hanging lines (lineChains) are a rope's
+  for (const [a, b] of lineChains(stage, walkable)) { addEdge(keyOf(a), keyOf(b), 'rope'); added++; }
   // shimmy ropes: the two ledges they join (generously: the check asks for an exact fit, and only once every player has the skill)
   for (const r of stage.ropes ?? []) {
     const left = walkable.filter((p) => Math.abs(p.y - r.g0) < 40 && dxTo(ext(p)[0], ext(p)[1], r.x0) < 90);
@@ -876,4 +879,35 @@ function dijkstra(nodes: Map<string, Node>, edges: Map<string, Edge[]>, s: strin
   const x = en.plat ? clamp(endX, ...ext(en.plat)) : end.x;
   segs.push(...walkAlong(stage, en.plat, end.x, x, end.y));
   return { segs, end: { x, y: end.y } };
+}
+
+/**
+ * The SOLDIERS' LINES' chains (4-4 "Both Hands", ENG-44A; the lead's ruling): the ledges a chain of soldiers' lines (Rope look 'line') and
+ * hanging lines joins, ledge to ledge, by the level check's own flights (levelCheck.ts lineLinks: each line a node). A rope's link for
+ * each pair: the route walks him to the first line and follows him hanging; the bot's line skills (firsttimer.ts linePlan) do the rest.
+ * Only a stage with a line has any: no other stage's route can move.
+ */
+function lineChains(stage: Stage, walkable: readonly Platform[]): Array<[Platform, Platform]> {
+  const ropes = stage.ropes ?? [];
+  if (!ropes.some((r) => r.look === 'line')) return [];
+  const leaf = skillHeldAt('glide', missionOf(stage.config.id));
+  const links = lineLinks(ropes, stage.platforms, stage.vines.filter(isLiana), stage.zones ?? [], stage.waterY ?? stage.config.levelHeight + 100, leaf, false);
+  const adj = new Map<string, string[]>();
+  for (const [a, b] of links) adj.set(a, [...(adj.get(a) ?? []), b]);
+  const byKey = new Map(walkable.map((p) => [`p${p.id}`, p]));
+  const out: Array<[Platform, Platform]> = [];
+  for (const [k, a] of byKey) {
+    // (from the ledge onto a line, along the lines and hanging lines only, to every ledge they let him down on)
+    const seen = new Set<string>(), q = (adj.get(k) ?? []).filter((n) => n[0] === 'r');
+    while (q.length) {
+      const n = q.shift()!;
+      if (seen.has(n)) continue;
+      seen.add(n);
+      for (const m of adj.get(n) ?? []) {
+        if (m[0] === 'p') { const b = byKey.get(m); if (b && b !== a && !out.some(([x, y]) => x === a && y === b)) out.push([a, b]); }
+        else q.push(m);
+      }
+    }
+  }
+  return out;
 }

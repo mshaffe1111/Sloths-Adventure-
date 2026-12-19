@@ -1,0 +1,13 @@
+# Play Store 6 diff scan of the freeze 3 -> freeze 4 change: git diff 579a85d8c e6d5e1dad -- src (added lines only); Thu Dec 17 22:29:47 EST 2026
+ 13 files changed, 238 insertions(+), 37 deletions(-)
+fetch\(: 0
+XMLHttpRequest: 0
+sendBeacon: 0
+WebSocket: 0
+https?://: 0
+wakeLock: 0
+visibilitychange: 0
+history\.: 0
+indexedDB: 0
+AudioContext: 0
+navigator\.: 0
