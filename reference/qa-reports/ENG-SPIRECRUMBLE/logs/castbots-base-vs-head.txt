@@ -1,0 +1,9 @@
+castBots 4-1..4-8, seeds 1-12, both settings, all bots, --par 2: base 3a999da3b vs head c2a5e9315 (job 1+2's engine; job 3 is kit-only, job 4 render-only: RealPlay never renders)
+4-1: rows base 108 head 108; every row identical (sorted): YES; summary text: same
+4-2: rows base 108 head 108; every row identical (sorted): YES; summary text: same
+4-3: rows base 108 head 108; every row identical (sorted): YES; summary text: same
+4-4: rows base 108 head 108; every row identical (sorted): YES; summary text: same
+4-5: rows base 108 head 108; every row identical (sorted): YES; summary text: same
+4-6: rows base 108 head 108; every row identical (sorted): YES; summary text: same
+4-7: rows base 108 head 108; every row identical (sorted): YES; summary text: same rows, listed in another order (par 2 workers finish in either order)
+4-8: rows base 108 head 108; every row identical (sorted): YES; summary text: same

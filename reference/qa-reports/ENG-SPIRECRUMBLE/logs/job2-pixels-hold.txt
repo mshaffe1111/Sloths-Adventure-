@@ -1,0 +1,9 @@
+job 2 pixel proof (head d5326a69e, dev page, DPR 2, the game held still, the clock frozen, the game canvas only): stills A (no hold), B (Platform.hold 1.6 on every fragile platform), C (hold taken off again).
+B vs C is the hold's own effect; A vs C (both with no hold) is the page's own motion (Dot's flutter, a fade), whose box is masked out of B vs C.
+PIXHOLD 4-9 412x915: 8 fragile platforms, him at the first (x 5490, y 1860); B vs C differ in 23413 px, of them OUTSIDE the page's own motion box (183, 781, 370, 967): 309 (of 1507920)
+PIXHOLD 4-9 915x412: 8 fragile platforms, him at the first (x 5490, y 1860); B vs C differ in 19063 px, of them OUTSIDE the page's own motion box (693, 385, 867, 551): 206 (of 1507920)
+PIXHOLD 4-1 412x915: 1 fragile platforms, him at the first (x 15476, y 2560); B vs C differ in 0 px, of them OUTSIDE the page's own motion box None: 0 (of 1507920)
+PIXHOLD 4-1 915x412: 1 fragile platforms, him at the first (x 15476, y 2560); B vs C differ in 0 px, of them OUTSIDE the page's own motion box (1, 317, 1624, 543): 0 (of 1507920)
+4-9: the B vs C pixels outside the A vs C box lie at x 212..299, y 774..780 (412x915; the same in 915x412 beside its box), the 7 rows
+over that box: the top of Dot's wings (the hummingbird left of him; she flutters on her own clock). The crumbling ledges are right of
+him, nowhere near: so every differing pixel is Dot's flutter, none the hold's. 4-1: B vs C 0 px in both shapes.

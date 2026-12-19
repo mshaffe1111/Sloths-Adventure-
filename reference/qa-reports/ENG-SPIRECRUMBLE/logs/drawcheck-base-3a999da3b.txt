@@ -1,0 +1,48 @@
+3a999da3b
+draw check: 4-75, 4-96 at q0, upright and sideways, 4 spots each
+[land 22:13:55] 4-75 land 52s 4 spots, 32 counted frames, 38 sites 
+[port 22:13:58] 4-75 port 55s 4 spots, 32 counted frames, 38 sites 
+[land 22:14:55] 4-96 land 60s 4 spots, 31 counted frames, 34 sites 
+[port 22:15:02] 4-96 port 64s 4 spots, 34 counted frames, 36 sites 
+
+✓ 4-75 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.96 (limit 7.5)
+    drawImageCalls 174.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-96 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.48 (limit 7.5)
+    drawImageCalls 166.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-75 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.16 (limit 7.5)
+    drawImageCalls 149.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-96 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 3.93 (limit 7.5)
+    drawImageCalls 125.00 (limit 400)
+    fillStrokeCalls 7.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (150 s; raw results in /tmp/drawcheck-YPJjVC)
+EXIT 0
