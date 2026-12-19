@@ -215,14 +215,6 @@ export interface SpireView { centre: number; camY: number; axis: number; vw: num
 const rx = (s: SpireSpec, v: SpireView, a: number): number => (v.axis + s.r * Math.sin(a)) * v.k;
 const ry = (s: SpireSpec, v: SpireView, top: number, a: number): number => top - rise(s.r, a) * v.k;
 
-/** one slice: the picture's columns u..u+uw (rows v..v+vh) stamped square from x0 to x1 (device px, either order), its top at y, h tall */
-function stamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, v: number, uw: number, vh: number, x0: number, x1: number, y: number, h: number): void {
-  // (its sides on whole device px, so the slices meet with no seam; its top and foot where they fall, so the smoothing blends each slice's
-  //  edge and the curve reads round, not stair-stepped: the lead's send-back 12-19, ENG-49B)
-  const X0 = Math.round(Math.min(x0, x1)), X1 = Math.max(X0 + 1, Math.round(Math.max(x0, x1)));
-  ctx.drawImage(img, u, v, uw, vh, X0, y, X1 - X0, h);
-}
-
 /** one ledge slice sheared to its two top corners (device px): its left side at x0 from yA, its right at x1 from yB, h tall; the sides on
  *  whole device px so the slices meet. The transform is put back to the device's (the caller draws in device px) */
 function shearStamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, uw: number, vh: number, x0: number, x1: number, yA: number, yB: number, h: number, v = 0): void {
@@ -273,7 +265,6 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
       c0 = c1;
       if (Math.abs(mid) > Math.PI / 2 !== back) continue;
       const x0 = (v.axis + R * Math.sin(start)) * k, x1 = (v.axis + R * Math.sin(c1)) * k;
-      const y = (pl.y - v.camY - rise(R, mid)) * k - 2 + shakeY;
       // (the slice's two top corners at the curve's own height: it is sheared to them, so every line on the ledge, its top, its moss band
       //  and its joints, runs on smooth round the spire instead of stepping slice to slice: the lead's send-back 12-19)
       const yA = (pl.y - v.camY - rise(R, start)) * k - 2 + shakeY, yB = (pl.y - v.camY - rise(R, c1)) * k - 2 + shakeY;
@@ -282,7 +273,6 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
       const uw = Math.min(da * s.r * TS, texW);
       if (u + uw > texW) u = texW - uw;
       shearStamp(ctx, b.ledges[shade], u, uw, texH, x0, x1, yA, yB, h);
-      void y;
       // (the edge's points: the slice's two top corners, the curve's own height at each)
       if (!back && n < RIM.max - 1) {
         if (n === 0) { rimX[n] = x0; rimY[n] = (pl.y - v.camY - rise(R, start)) * k - 2 + shakeY; n++; }
@@ -334,7 +324,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     const W = b.rock.width;
     const H = (yB - yA) * k, top = (yA - v.camY) * k;
     for (let a0 = -Math.PI / 2; a0 < Math.PI / 2 - 1e-6; ) {
-      const a1 = Math.min(Math.PI / 2, a0 + sliceWidth(a0 < 0 ? a0 : a0 + 0.05, s.r, TILT_SIN, k)), mid = (a0 + a1) / 2;
+      const a1 = Math.min(Math.PI / 2, a0 + sliceWidth(a0 < 0 ? a0 : a0 + 0.05, s.r, TILT_SIN, k));
       // (each slice sheared to the curve's height at its two sides: the courses and joints run on round, never stair-stepped; the lead's
       //  send-back 12-19. ENG-49A's first proof stamped them square for the cost: spireprof measures the shear against it)
       const u0 = stripU(s, v.centre + a0 * s.r) * TS, uw = (a1 - a0) * s.r * TS, yA = ry(s, v, top, a0), yB = ry(s, v, top, a1);
@@ -345,7 +335,6 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
         if (w1 > 0.01) shearStamp(ctx, b.rock, u0, w1, vh, rx(s, v, a0), rx(s, v, am), yA, ym, H, v0);
         if (uw - w1 > 0.01) shearStamp(ctx, b.rock, 0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), ym, yB, H, v0);
       }
-      void mid;
       a0 = a1;
     }
     const L = Math.round((v.axis - s.r) * k), Rr = Math.round((v.axis + s.r) * k);
