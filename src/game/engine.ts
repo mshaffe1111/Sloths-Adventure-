@@ -9167,9 +9167,10 @@ export class GameEngine {
     if (!ownScene && !walled && !ownSky) {
       // (the backdrop stops where the painted ground's opaque soil spans the whole view: under it nothing of the backdrop can show, about
       //  0.7 of a screen of its feet and mist drawn and covered at 4-42's fall and 4-5's fall foot, ENG-47DRAW. In the view's units, the
-      //  shake and the snap given as slack: the world moves against the view by the shake and by under a device pixel)
-      const slack = Math.abs(shakeX) + 2;
-      setBackdropStop(this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - slack, this.camera.x + vw + slack) - this.camera.y + shakeY + 1 : Infinity);
+      //  snap given as slack (the world moves against the view by under a device pixel). Not while the view shakes: the ground's squares
+      //  are drawn for the view unshaken (drawGroundChunks), so a shaken frame shows the backdrop in a strip at its edge, 4-5 x 11210)
+      const still = shakeX === 0 && shakeY === 0;
+      setBackdropStop(still && this.paintKit && protoArtReady() ? groundCoverTop(this.platforms, this.camera.x - 2, this.camera.x + vw + 2) - this.camera.y + 1 : Infinity);
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       setBackdropStop(Infinity);
       // the falling petals or leaves drift behind the stage, so the ground and its soil hide them (scenery.ts renderDrift; BUILD-24c)
