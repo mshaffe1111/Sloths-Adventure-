@@ -1,0 +1,13 @@
+base 0e2c370d95d4f885b86e885534566fcbcefd2b4d
+4-1 trials 375 frames 31790 reached 83 collected 45 traps 0 exit true
+4-2 trials 778 frames 57999 reached 63 collected 39 traps 0 exit true
+4-3 trials 964 frames 59960 reached 47 collected 35 traps 0 exit true
+4-4 trials 645 frames 29424 reached 41 collected 26 traps 0 exit true
+4-6 trials 394 frames 31728 reached 40 collected 26 traps 0 exit true
+4-7 trials 1698 frames 100628 reached 62 collected 258 traps 0 exit true
+4-8 trials 2066 frames 148917 reached 156 collected 172 traps 0 exit true
+5-1 trials 1212 frames 88062 reached 104 collected 198 traps 0 exit true
+5-2 trials 580 frames 51244 reached 77 collected 178 traps 0 exit true
+5-3 trials 905 frames 68240 reached 136 collected 103 traps 0 exit true
+5-4 trials 3125 frames 198505 reached 186 collected 160 traps 0 exit true
+5-5 trials 568 frames 49375 reached 64 collected 157 traps 0 exit true
