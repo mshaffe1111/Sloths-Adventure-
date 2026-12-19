@@ -59,6 +59,34 @@ s = len - 0.01, every frame, for ever. Each re-catch kept only v cos a of his sp
 
 Nothing draws differently, so there are no pictures: only his position in the last 2 px of a run, and the frame he leaves it, changed.
 
+## Job 2: flowerReach knows the moss (the lead's ask, 3:11 PM; its own commit 98ee90018)
+DIRECT-47's 4-7 petals laid along the moss slopes failed flowerReach.test, though validateStage passed them. flowerReach (badPickups,
+reachable) judged a pickup by platforms, vines, ropes, water and glide only.
+- `src/game/mossSlide.ts:74-81`: `MOSS_PICK` { over 130, under 5 } and `mossPickup(m, x, y)`. This is the level check's rule, moved out
+  of levelCheck.ts with the same numbers and formula. `src/game/levelCheck.ts:1274` reads it, and its private MOSS_PICK_OVER is gone.
+- `src/game/flowerReach.ts:34` `ReachWorld.moss` (the stage's runs). `:39` the runs laid out once a list. `:48` `runOnRoute`: with
+  `onRoute`, a run counts only if a floor on the route meets its span at or over the moss (a ground end's floor, or a ledge he walks or
+  jumps off onto it); without it every run counts, as every platform does. `:98` in `reachable`: a pickup over a counted run, inside
+  MOSS_PICK, is his. The slide carries him under it, and the moss is under him after.
+- Callers given the stage's moss: flowerReach.test's every-stage test (`:80`), `petalPass.ts:107`, `mixer/post.ts:57`. Stages with no
+  moss see no change (the lock).
+- `src/game/flowerReach.test.ts:48` (new), on 4-95's run. A petal 40 px over the rest pool counts, and without the moss nothing reaches
+  it. A petal 60 px over the first slope counts. 300 px over, MOSS_PICK.over + 2 over, and 40 px under do not count. With a route, the
+  run counts when the top floor is on the route, not when only the far landing is.
+- Not checked here: DIRECT-47's own petals. 4-7 is not on my base; its head's flowerReach.test is the proof when it takes this.
+
+| Bar item | Counts line | Log |
+|---|---|---|
+| flowerReach.test RED on the base (9c87bc678 + the new test + the MOSS_PICK export only) | `# tests 5 # pass 4 # fail 1` ("a petal on the run counts") | logs2/flowerReach-base2.txt (logs2/flowerReach-base.txt: without the export it cannot load, `does not provide an export named 'MOSS_PICK'`) |
+| GREEN at the head 98ee90018 | `# tests 5 # pass 5 # fail 0` | logs2/t-flowerReach.txt |
+| Plant: the moss line in reachable() taken out | `# tests 5 # pass 4 # fail 1` ("a petal on the run counts") | logs2/flowerReach-p1.txt |
+| Every moss file again at 98ee90018, each its own process | mossEnd 10/10, mossSlide 24/24, mossCam 4/4, mossEdge 6/6, mossPipe 4/4, mossRoads 7/7, mossRocks 7/7, mossSpray 4/4, slideBots.test 11/11, mossArt 7/7 | logs2/t-*.txt |
+| The importers of flowerReach and petalPass | stage19 3/3; directLevel33 16/16, 35 8/8, 36 13/13, 37 12/12, 38 12/12, 39 10/10, 41 11/11, 42 18/18, 44 12/12 | logs2/t-*.txt |
+| … inherited (same count and the same failure on 99e3ca85d, run alone) | directLevel32 `# tests 22 # pass 21 # fail 1` ("no World 4 climb is left on the old builder to sample"); petals `# tests 3 # pass 2 # fail 1` (the 2-screen spread list, identical) | logs2/t-directLevel32.txt, logs2/base-directLevel32.txt, logs2/t-petals.txt, logs2/base-petals.txt |
+| Lock at 98ee90018 against the base record | `lock: 102/102 stages unchanged` (and the same "gen2 gained verdicts and drops (not hashed)" note) | logs2/lock-head.txt |
+| tsc, generality | exit 0; `26 literals, 26 known` PASS | inline |
+| Not run | the other ~100 test files that import levelCheck.ts. Its change is the same rule moved (130 over, 5 under, the same surface height), and the lock builds every stage through it | |
+
 ## Found, not mine
 - None in the code. In my own commits: commit c0e956396's `Claude-Session` trailer names the lead's session, not mine
   (session_01FhBbYL6UAMWNHvkTUtQNwv). It was pushed, so it stays. Later commits carry mine.
@@ -69,4 +97,4 @@ Nothing draws differently, so there are no pictures: only his position in the la
 - When one rule hands him off and another catches him, guard the hand-off frame. Do not trust a float to land exactly on the floor's top.
 
 ## Hours and cost
-Started 2:46 PM ET; checkpoint 1 at 2:50 PM; fix green and pushed (c0e956396) before 2:56 PM; bar done at 3:14 PM (the lock's two runs, about 14 min each, were most of it). Cost: get_session gives no dollar figure for this session; REPORTED, not checked.
+Started 2:46 PM ET; checkpoint 1 at 2:50 PM; fix green and pushed (c0e956396) before 2:56 PM; bar done at 3:14 PM (the lock's two runs, about 14 min each, were most of it). Job 2 (flowerReach) started 3:14 PM, done at 3:26 PM. Cost: get_session gives no dollar figure for this session; REPORTED, not checked.
