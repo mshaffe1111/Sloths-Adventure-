@@ -23,7 +23,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOSS_ROW as T, MOSS_TOY, mossToyLayout, mossToyRun } from './direct/mossHarness.ts';
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFaults, mossJump, mossPath, mossStep, mossTop, mossValley, type MossRide } from './mossSlide.ts';
 import { PHYS } from './physics.ts';
-import { MOSS_PIECE } from './pieces/mossPiece.ts';
+import { MOSS_PIECE, mossJoins } from './pieces/mossPiece.ts';
 import { validateStage } from './levelCheck.ts';
 import { RealReach } from './realReach.ts';
 
@@ -74,7 +74,10 @@ test('the toy lays one moss run, as written, and the moss piece draws it behind 
     assert.equal(st.moss?.length, 1);
     assert.deepEqual(st.moss![0].pts, mossToyRun().pts);
     const p = MOSS_PIECE.start(st, {} as never)!;
-    assert.deepEqual([...p.layers], ['back']);
+    // (the run on 'back', behind the platforms; and on 'world', after them, the moss's rock feathered over the end of the floor that
+    //  meets the run's ground end (4-95's start floor: pieces/mossPiece.ts mossJoins, the lead's send-back 2, ENG-47B); no rocks here)
+    assert.deepEqual([...p.layers], ['back', 'world']);
+    assert.equal(mossJoins(st.moss!.map(mossPath), st.platforms).length, 1, 'one floor meets the run: its start floor');
   }
 });
 
