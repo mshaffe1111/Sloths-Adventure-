@@ -1,0 +1,31 @@
+  3.30 single from 756,1000 hold 0.44 up 0.00 d2 0.54 2nd false -> 926,1027 ok
+  9.43 single from 2656,1200 hold 0.22 up 0.00 d2 0.51 2nd false -> 2826,1243 ok
+  19.43 double from 7482,2320 hold 1.10 up 0.00 d2 0.51 2nd true -> 7806,2362 ok
+  24.17 single from 9585,2560 hold 0.72 up 0.08 d2 0.49 2nd false -> 9789,2649 FELL BACK
+  29.23 double from 11808,2910 hold 0.25 up 0.00 d2 0.50 2nd false -> 12010,2994 FELL BACK
+  33.50 single from 13308,3250 hold 0.22 up 0.00 d2 0.56 2nd false -> 13488,3319 FELL BACK
+  47.07 single from 17503,4080 hold 0.16 up 0.08 d2 0.63 2nd false -> 17658,4080 ok
+  51.30 single from 18347,4080 hold 0.39 up 0.08 d2 0.51 2nd false -> 18542,4126 ok
+  83.77 single from 21218,4910 hold 0.24 up 0.00 d2 0.40 2nd false -> 21412,4981 FELL BACK
+  96.07 double from 25237,5820 hold 0.23 up 0.00 d2 0.55 2nd false -> 25440,5904 FELL BACK
+  103.10 single from 27987,6080 hold 0.27 up 0.00 d2 0.59 2nd false -> 28180,6137 ok
+  125.73 single from 31728,6330 hold 0.88 up 0.00 d2 0.42 2nd false -> 31931,6415 FELL BACK
+  132.63 single from 34166,6570 hold 0.23 up 0.00 d2 0.66 2nd false -> 34359,6632 FELL BACK
+  146.50 double from 40501,8100 hold 0.31 up 0.13 d2 0.50 2nd false -> 40703,8189 FELL BACK
+  157.77 no jump, ground 43099,8980 -> LIFE LOST
+  160.30 double from 40452,8100 hold 0.55 up 0.00 d2 0.58 2nd false -> 40632,8158 ok
+  171.90 no jump, ground 43100,8980 -> LIFE LOST
+  175.30 double from 40463,8100 hold 0.50 up 0.00 d2 0.53 2nd false -> 40652,8167 FELL BACK
+  186.83 no jump, ground 43086,8982 -> LIFE LOST
+  189.40 double from 40456,8100 hold 0.21 up 0.00 d2 0.65 2nd false -> 40635,8160 ok
+  200.97 no jump, ground 43088,8982 -> LIFE LOST
+  202.73 single from 40391,8100 hold 0.28 up 0.00 d2 0.41 2nd false -> 40574,8133 ok
+  214.23 no jump, ground 43098,8980 -> LIFE LOST
+  218.03 double from 40450,8100 hold 0.24 up 0.00 d2 0.44 2nd false -> 40630,8157 ok
+  229.43 no jump, ground 43099,8980 -> LIFE LOST
+  231.77 double from 40477,8100 hold 0.62 up 0.09 d2 0.65 2nd false -> 40680,8179 FELL BACK
+  243.07 no jump, ground 43094,8981 -> LIFE LOST
+  245.33 single from 40392,8100 hold 0.87 up 0.00 d2 0.51 2nd false -> 40586,8138 ok
+  257.00 no jump, ground 43090,8982 -> LIFE LOST
+  259.83 single from 43664,9380 hold 0.22 up 0.00 d2 0.50 2nd false -> 43776,9282 ok
+  266.10 single from 44185,8480 hold 0.25 up 0.00 d2 0.51 2nd false -> 44378,8547 FELL BACK
