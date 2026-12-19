@@ -1,22 +1,32 @@
 # DIRECT-49 report: 4-9 "Nothing Climbs My Cliffs", the whole level as data
 
-## FIRST: where it stands, and the exact next step
-The level is laid and playable to her door in the real page on both settings and both shapes (4 page plays, all "shrine", 0 lives
-lost, 0 page errors). Every proof that can run on this head has run (below). What is left waits on three engine heads the lead names:
-- ENG-SPIRE2: RealReach through a spire door; ring catch at walled ends (the 30 "drop inside an abutting wall" faults); the kit rule that a
-  vine's top is never on a fragile floor.
-- ENG-BOTS1: the bots' turn-back to a walled zone's vine.
-- ENG-47DRAW: the falls draw cut. The upright frame preview is 1.25-1.28x 4-3's, over the 1.2 bar, at the falls.
+## FIRST: where it stands, and the exact next step (DIRECT-49B)
+STOPPED by the lead's ruling (6:50 PM): finish this REPORT and the unit suite on 9634fd62a, merge nothing more. The engine heads land
+between 7:44 and 8:40 PM, too close to the 8:38 PM hard stop to finish them properly.
+The level is laid and playable to her door on the real page, both settings and both shapes: 4 page plays, all "shrine", 0 lives lost,
+0 page errors. Accepted by the lead: the lock (101/102 vs release-0.10.16, only 4-9 moved), the page plays, run C (fair: a thumb crosses).
 
-NEXT STEP: merge each head the lead names, one merge commit each, every conflict read from both sides. Then, in this order:
-- add 4-9 to w4RealReach's default STAGES once ENG-SPIRE2 is accepted, and run it;
-- `npx tsx tools/inspect/castBots.ts --stage 4-9 --seeds 1-40 --setting both --rows ...`, then name every miss with
-  `npx tsx reference/qa-reports/DIRECT-49/tools/misses49.mts <rows>`;
-- `DRAWCHECK_SCENARIOS=4-9 node tools/perf/drawcheck.mjs`;
-- the frame pass: `SPIREPROF_Q=0 node tools/perf/spireprof.mjs <dev url> 4-9 412x915 1 30 <dir>`, then 915x412, then the same for 4-3;
-- the page plays (`reference/qa-reports/DIRECT-49/trace/traces49.sh <dir> <port>`);
-- the stills (`tools/stills49.mjs`, the beats from `tools/stillbeats49.mts`);
-- the lock vs the release head (`tools/engine/lockall.ts --layouts 4`).
+DIRECT-49B's steps, in this order:
+1. Merges, each the head the lead names, one merge commit each, every conflict read from both sides:
+   - ENG-BOTS1 final, with its job 6 (the bots on run C, matched first to runC-thumb.txt);
+   - ENG-SPIRE2 jobs 2, 4, 1, 5 and 3. Among them: realReach through a spire door; the ring catch's drop inside an abutting wall; the
+     vine-on-fragile kit rule; the look-down panel's art made before play (the 130.5 ms spike at x 35200). Its line carries d5326a69e,
+     which fails the frame bar until its job 1 lands;
+   - ENG-47DRAW's general heads;
+   - the falls-frame lane.
+2. Add 4-9 to w4RealReach's default STAGES and run it (`REAL_REACH_STAGES=4-9 npx tsx --test src/game/w4RealReach.test.ts` first).
+3. castBots 4-9 seeds 1-40, both settings: `npx tsx tools/inspect/castBots.ts --stage 4-9 --seeds 1-40 --setting both --rows <rows>`,
+   every miss named with `npx tsx reference/qa-reports/DIRECT-49/tools/misses49.mts <rows>`. Bar: every tier to the exit, no run under
+   2:20, quick median >= 2:40.
+4. drawcheck: `DRAWCHECK_SCENARIOS=4-9 node tools/perf/drawcheck.mjs`, both shapes.
+5. The frame pass: `SPIREPROF_Q=0 node tools/perf/spireprof.mjs <dev url> 4-9 412x915 1 30 <dir>`, then 915x412, then the same for 4-3,
+   in the same minutes. NOTE: the 30 s whole-stage walk stops at the foot's end (hero x 1721), so it mostly reads THE FOOT. Read it with
+   the spots too (`SPIREPROF_AT=<x>:<y>`): x 1100:2400 the foot, 7500:1860 and 27500:1050 the far face, 15000:1590 the near face,
+   35200:780 the look down, 35800:510 her ledge.
+6. Page plays both shapes: `reference/qa-reports/DIRECT-49/trace/traces49.sh <dir> <port>` (adult N and kid E, upright and sideways,
+   lessons off, the lines trace, the beat stills). Then the stills: `node reference/qa-reports/DIRECT-49/tools/stills49.mjs <beats>
+   <dir> <port> 390x844` and 844x390, the beats from `tools/stillbeats49.mts`.
+7. The lock vs the release head (`npx tsx tools/engine/lockall.ts --layouts 4 --out` on the release, then `--check` on the head).
 
 Start 4:31 PM ET (clock, pasted). GO 4:38 PM. This report 6:50 PM (date); the session is still open for the merges above. Base 2c15f3031
 (t-eng-49b). Branch t-direct-49, head at this report 9634fd62a (+ this report). Cost so far $24.96 (get_session usage.cost_usd, 6:50 PM).
@@ -87,7 +97,7 @@ A climb round the turning spire: the foot, six rings, her ledge.
 | paintcheck --stages 4-9 | `PASS, no new painted style falls through to code terrain` (32 builds, both settings) | logs/paintcheck-1d7b770a5.txt |
 | The lock vs release-0.10.16 f58aa94ad (--layouts 4) | `lock: 101/102 stages unchanged`, only 4-9 moved | logs/lock-check-vs-rel.txt |
 | drawcheck 4-9 alone (PREVIEW, before ENG-47DRAW) | PASS: upright 185 drawImage calls (400), 6.20 screens (7.5), 2 clips; sideways 143, 4.44, 3 | logs/drawcheck-49-*.txt |
-| Frame pass (PREVIEW), work p95 4-9 vs 4-3, same machine and minutes | upright 32.0 / 32.2 / 32.1 vs 25.1 / 25.6 / 25.8 = 1.25-1.28x, OVER 1.2; frames over 50 ms 4 / 3 / 2 vs 4 / 9 / 6. Sideways 23.7 vs 27.0, inside. By spot (upright p95): the foot x 1100 35.6, ring 2 far face x 7500 33.3, ring 5 far face x 27500 27.6, ring 3 near face x 15000 21.9, her ledge 18.2: the falls draw (ENG-47DRAW). The look-down spot (x 35200): one start-up spike of 130.5 ms as the panel opens | logs/prof/ |
+| Frame pass (PREVIEW), work p95 4-9 vs 4-3, same machine and minutes. The 30 s walk stops at the foot's end (hero x 1721), so these mostly read the foot: see the spots | upright 32.0 / 32.2 / 32.1 vs 25.1 / 25.6 / 25.8 = 1.25-1.28x, OVER 1.2; frames over 50 ms 4 / 3 / 2 vs 4 / 9 / 6. Sideways 23.7 vs 27.0, inside. By spot (upright p95): the foot x 1100 35.6, ring 2 far face x 7500 33.3, ring 5 far face x 27500 27.6, ring 3 near face x 15000 21.9, her ledge 18.2: the falls draw (ENG-47DRAW). The look-down spot (x 35200): one start-up spike of 130.5 ms as the panel opens | logs/prof/ |
 | Lines trace + real-page plays (lessons off) | adult N upright 211.5 s and sideways 211.2 s: BAR PASS; kid E upright 295.7 s and sideways 287.4 s: the door line LATE (lag 935), because the bot's rescue put it past the spot after a pillar turn-back. Each teach line SHOWS on Dot's card (card-*.png) | trace/logs-1d7b770a5/ |
 | Named tests (first run after laying) | thread 18/18; rollGuard 36/36 (after the length); storyNoTwice 5/5; groundwork 5/5; w4Runtime 14/16 (the 2 reds: Dot's vine knot and a boulder over a floor: no stage lays them now, toy rows the engine line's, the lead's 5:18 PM); knowncheck PASS; registrycheck "a hand-made level, its sheets registered"; coveragecheck FAIL "move:door: in the code, no entry" (INHERITED: red on 2c15f3031 too, with "beat:eaglet nests") | logs/ |
 | Spire piece tests on the release merge, each its own process | spire 4/4, spireCatch 6/6, spireDoors 17/17, spireGlide 3/3, spireMoves 16/16, spireTop 17/17 | logs/merge-summary.txt |
