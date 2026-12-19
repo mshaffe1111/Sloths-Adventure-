@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:43 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:46 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -288,3 +288,9 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   placeAt ends it). REPORTED 4-7 after: exit true, missed 0, traps none, both settings. Asked: (c) reaches 3-8, 3-9, 4-4 (each lays edgeExit), so
   realReach base vs head on those three, both settings, each changed line named; directLevel38/39/44; slideBots; moss files; the lock. CI 50535780640:
   16 of 31 done, all success.
+- 3:46 PM REL-45 on fdf87b203 (REPORTED, logs to come): castBots 4-5 and 4-6 s1-40 both 360/360 each, every tier 40/40, 0 rescues/strands; live 4-1..4-4
+  s1-12 both 108/108 each beside main's (4-1 identical; 4-2/4-3 time only, main's 3 known 4-3 bot rescues 0 here; 4-4 adult/kid N 171.7 -> 154.1 s),
+  bisected to the bot tool (firsttimer.ts, BOTLEAF) not the game: ACCEPTED; page plays 4-5/4-6 both shapes all at the shrine, 0 errors; test page
+  build + smoke OK; build:store PASS; Play Store scan 0 hits. RULED: 4-6's "Slide your thumb down to climb down." is the climbdown lesson pinned to the
+  vine on the stump at x~1950, a real way down, and reads right standing on the ledge (my still); shown while he rides her wind it is mistimed: an
+  ENGINE item (lessons.ts: no move tip while he is carried), queued for the next engine lane, not a release red. CI: 18 of 31 green, 0 red.
