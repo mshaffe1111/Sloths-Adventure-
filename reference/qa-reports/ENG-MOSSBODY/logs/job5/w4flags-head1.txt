@@ -1,0 +1,16 @@
+TAP version 13
+# Subtest: the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet (riding, on a moss run)
+ok 1 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet (riding, on a moss run)
+  ---
+  duration_ms: 934.82411
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2205.114401

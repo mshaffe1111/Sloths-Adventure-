@@ -110,6 +110,27 @@ The look: the iris opens on him at his flag, the post upright on the slope, its 
 left") as on any respawn; then the speed camera frames ahead of him as on any slide (upright, the flag leaves the frame on the left as he
 goes). Not checked: a flag laid in 4-7's own data (DIRECT-47 lays them; the stills lay one at run time on the real page).
 
+## Job (5): World 4's flag test learns the moss flag (the lead, 6:02 PM; code head 2c3cff7a4)
+On DIRECT-47's head 7e9a68e0e (4-7's flags laid on the runs), w4Runtime "the flags (World 4) ... each puts him back on his feet"
+failed: job 4 puts him back RIDING at a flag on a run, by design. `src/game/w4Runtime.test.ts` `backAtFlag`: a floor flag keeps every
+assertion it had (on his feet there, and stays, no life lost); a flag on a moss run (no floor there, a run the ride reaches:
+`mossFlagOf`, the engine's own rule) puts him back riding at mossFlagRide's speed (run, s and v exact), held at the flag while the iris
+opens (at least 10 frames), then on as the ride goes: down the run, or to a stop on a rest pool's level moss (never a valley), no life
+lost. A toy moss flag (MOSS_TOY: the run of mossFlag.test, the flag near the slope's foot) in the same test, so it bites whatever the
+stages lay.
+
+| Bar item (job 5) | Counts line | Log |
+|---|---|---|
+| RED: the old test on a scratch merge of 7e9a68e0e into b8dcf2f3e (not committed; 4-7 there has 30 flags, 10 on moss runs) | `# tests 1 # pass 0 # fail 1`: "4-7: the flag at (4450, 1558) does not hold him (at 4880, 1608)" | logs/job5/w4flags-merge-old.txt |
+| GREEN: the new test on the same scratch merge | `# tests 1 # pass 1 # fail 0` | logs/job5/w4flags-merge-new.txt |
+| GREEN: the new test at head (the stages' flags all on floors there, the toy's on moss) | `# tests 1 # pass 1 # fail 0` | logs/job5/w4flags-head1.txt |
+| PLANT: every flag judged as a floor flag | `# pass 0 # fail 1`: "4-95: the flag at (1600, 1061.5) does not hold him (at 2000, 1040)" | logs/job5/w4flags-plant.txt |
+| w4Runtime.test.ts whole, its own process, head 2c3cff7a4 | `# tests 15 # pass 13 # fail 2`: "warm air (4-7)" ("a fall into the mist") and "Dot explains each World 4 piece" ("4-7: nothing Tips shows says \"warm air\" ... (26490, 6330)") | logs/job5/w4Runtime-head.txt |
+| ... the two reds, INHERITED: the same two tests on the base bca8adf8a | `# tests 2 # pass 0 # fail 2`, the same two errors word for word (4-7's data, DIRECT-47's) | logs/job5/w4Runtime-base-2.txt |
+| tsc | exit 0 at 2c3cff7a4 | inline |
+Found on the way: the first try asserted "rides on 40 px" after the iris; 4-7's flag at x 2050 stands on the first rest pool, reached
+slowly, and he comes to a stop there (right): the test now takes a stop on walkable level moss. Report written 6:07 PM.
+
 ## The look (stills: `stills/`, the real page, 390x844 and 844x390 at 2x)
 - base: `base-4-7-normal-lipE-set-*` he stands on lip E's catch ledge at x 43125; `base-4-7-normal-lipE-catch-*` after Left held 0.9 s:
   `{"x":42815,"y":10165,"grounded":false}`, inside the rock (the frame is all rock; he is not in it).
