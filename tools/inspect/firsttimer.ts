@@ -1696,9 +1696,11 @@ export const LEAF_HOLD = { vy: 150, age: 0.4 } as const;
  *  the rule alone let go, folded it, and opened it again, frame after frame: 4-85's kid fluttered down short into the moss, ENG-42A P8) */
 /** a far side at most this far under his ledge (px) is read for a double by a bot that knows the leaf (jumpFor) */
 const LEAF_LOW = 200;
-/** backing out of a soft pit (backOutStep): the way on at least `deep` px over him, a climb within `reach` px behind him whose top is a
- *  ledge's (within `ledge` px of its end), reached within `at` px; given up after `give` s */
-const BACK_OUT = { deep: 200, reach: 500, ledge: 40, at: 8, give: 12 } as const;
+/** backing out of a soft pit (backOutStep): the way on at least `deep` px over him, a climb in the stretch he is shut in on his floor
+ *  (backStretch: to its drop or to a wall over a double's rise, either way) whose top is a ledge's (within `ledge` px of its end), reached
+ *  within `at` px; given up after `give` s. (`reach` was a flat 500 px: 4-9's walled ring zones keep their vine 741-1,451 px from where a
+ *  miss sets him down, so he hopped at the pillar ahead until rescued, ENG-BOTS1 job 1) */
+const BACK_OUT = { deep: 200, ledge: 40, at: 8, give: 12 } as const;
 /** a drop under him this deep or more (px) is one a bot that knows the leaf keeps Jump held over (overDeep) */
 const LEAF_DEEP = 180;
 /** a walk-off's floor carries his way on when a route point within this far of him (px, along x) lies on its top (fallsOntoWay) */
@@ -2560,6 +2562,8 @@ export class FirstTimerRun {
   private dropOff: { id: number; dir: -1 | 1; t: number } | null = null;
   /** climbing back out of a soft pit by the climb behind him (backOutStep): the climb, the ledge's side at its top, the phase, its start */
   private backOut: { x: number; top: number; bottom: number; ledge: -1 | 1; phase: 'walk' | 'climb' | 'off'; t0: number } | null = null;
+  /** how many times he set off to back out by each climb (by its x), backOutStep's loop */
+  private backOutAt = new Map<number, number>();
   /** how many times he climbed back out of a soft pit (FTRun.backOuts) */
   backOuts = 0;
   /** the jump coming is for a way on over his head: read as a climb, steered to this x */
@@ -8484,7 +8488,7 @@ export class FirstTimerRun {
   /**
    * BACK OUT OF A SOFT PIT (ENG-42A P8; 4-2's moss hollows: "a miss lands soft on the moss, and a vine on the near wall climbs him back
    * up"): told of the leaf, down on a floor with the way on (the route's next point) BACK_OUT.deep or more over him, and a climb from his
-   * floor up to a ledge within BACK_OUT.reach of him (behind him, at the pit's near wall), he walks back to it, climbs it, steps off onto that ledge
+   * floor up to a ledge in the stretch he is shut in (backStretch; behind him, at the pit's near wall), he walks back to it, climbs it, steps off onto that ledge
    * and goes on from there (he tries the gap again). He stood at the pit's far wall till the rescue. Read only by a bot that knows the
    * leaf, so no stage before the leaf moves
    */
@@ -8493,8 +8497,13 @@ export class FirstTimerRun {
     const b = this.backOut;
     if (b) {
       if (this.t - b.t0 > BACK_OUT.give) { this.backOut = null; return null; }
+      // (walking back along his floor to the climb takes him off the way overhead (far, Progress.under), and each half second of it was
+      //  a fall back to the off-route rewind: 4-9's ring zone, its vine 741 px behind, rescued him mid-walk, ENG-BOTS1 job 1. It is a
+      //  person's retry, as pitWayBack's is; its own loop guard (backOutAt) ends one that never gets him further)
+      this.offRoute = 0;
       if (b.phase === 'walk') {
-        if (p.climbing) b.phase = 'climb';
+        // (the give runs again from his hands on the climb: the walk back across a long stretch is not the climb's time)
+        if (p.climbing) { b.phase = 'climb'; b.t0 = this.t; }
         else if (Math.abs(p.x - b.x) > BACK_OUT.at) return side(b.x > p.x ? 1 : -1);
         else return { up: true };
       }
@@ -8510,18 +8519,48 @@ export class FirstTimerRun {
     if (!this.leafKnown() || !p.grounded || p.climbing) return null;
     const tgt = this.prog.target(p);
     if (!tgt || p.y - tgt.y < BACK_OUT.deep) return null;
+    // (either side: his route's next point can sit just behind him at the pit's far wall, 4-85 middle Normal 2 x 2341 under 2338. Any
+    //  climb he can walk to on his own floor, the nearest first: the stretch he is shut in, never past a wall he cannot jump, which a
+    //  person sees as the zone's end. A flat 500 px left 4-9's ring zones' vines out of his reach, ENG-BOTS1 job 1)
+    const [lo, hi] = this.backStretch(p);
+    let best: { v: Vine; q: Platform } | null = null;
     for (const v of this.sim.vines) {
       if (v.vineType !== 'tree_climb' || (v as { off?: boolean }).off || Math.abs(v.bottomY - p.y) > 14 || p.y - v.topY < BACK_OUT.deep) continue;
-      const dx = v.x - p.x;
-      // (either side: his route's next point can sit just behind him at the pit's far wall, 4-85 middle Normal 2 x 2341 under 2338)
-      if (Math.abs(dx) > BACK_OUT.reach) continue;
+      if (v.x < lo || v.x > hi || (best && Math.abs(v.x - p.x) >= Math.abs(best.v.x - p.x))) continue;
       // (the ledge at its top, beside it)
       const q = this.sim.platforms.find((o) => !o.broken && Math.abs(o.y - v.topY) < 3 && v.x >= o.x - BACK_OUT.ledge && v.x <= o.x + o.width + BACK_OUT.ledge);
-      if (!q) continue;
-      this.backOut = { x: v.x, top: v.topY, bottom: v.bottomY, ledge: q.x + q.width / 2 > v.x ? 1 : -1, phase: 'walk', t0: this.t };
-      return side(dx > 0 ? 1 : -1);
+      if (q) best = { v, q };
     }
-    return null;
+    if (!best) return null;
+    const { v, q } = best;
+    // (the same climb back `tries3` times, no further on: a loop, as the same pit three times is (pitWayBack); he is put past it. The
+    //  clock holds while he backs out (a person's retry), so without this a jump he always misses was tried to the cap)
+    const n = (this.backOutAt.get(v.x) ?? 0) + 1;
+    this.backOutAt.set(v.x, n);
+    if (n >= this.tries3) {
+      this.backOutAt.delete(v.x);
+      const note = { x: Math.round(p.x), y: Math.round(p.y), t: +this.t.toFixed(1), dur: 0, what: `backed out by the climb at x ${Math.round(v.x)} ${n} times`, step: null, dip: null, puzzle: false, rescued: true };
+      this.stuck.push(note);
+      if (!this.rescue(note)) this.end = 'stranded';
+      return null;
+    }
+    this.backOut = { x: v.x, top: v.topY, bottom: v.bottomY, ledge: q.x + q.width / 2 > v.x ? 1 : -1, phase: 'walk', t0: this.t };
+    return side(v.x > p.x ? 1 : -1);
+  }
+
+  /** the stretch of floor he is shut in where he stands (backOutStep): each way, to the end of the floor he walks on (over every seam,
+   *  ledgeEnds) or to the first wall rising from it over a double's rise (DOUBLE_RISE: a face he cannot jump), whichever comes first */
+  private backStretch(p: { x: number; y: number }): [number, number] {
+    const end = (d: -1 | 1): number => {
+      let x = this.ledgeEnds(p, d)?.run ?? p.x;
+      for (const o of this.sim.platforms) {
+        if (o.broken || o.y > p.y - (DOUBLE_RISE + 10) || o.y + o.height < p.y - 10) continue;
+        const face = d > 0 ? o.x : o.x + o.width;
+        if ((face - p.x) * d >= 0 && (face - x) * d < 0) x = face;
+      }
+      return x;
+    };
+    return [end(-1), end(1)];
   }
 
   /** he has been told of the leaf and has it (LEAF_HOLD, LEAF_LOW) */
@@ -9216,7 +9255,7 @@ export class FirstTimerRun {
     if (more) this.fetchLoops = 0;
     const wantMore = this.wantMore;
     this.wantMore = false;
-    if (more || fetched || this.huntMore || this.puzzleWait || this.stillSpot || figsWork || this.climbBack || wantMore) {
+    if (more || fetched || this.huntMore || this.puzzleWait || this.stillSpot || figsWork || this.climbBack || this.backOut || wantMore) {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
