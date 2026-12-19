@@ -68,8 +68,8 @@ export class SpireCtx {
 
   // ---- the projection -------------------------------------------------------------------------------------------------------------
   /** set the real transform to the projection at the local point (x, y); false if that point is behind the rock (`clamp`: held at the
-   *  edge instead, for a path's point) */
-  private at(x: number, y: number, clamp = false): boolean {
+   *  edge instead, for a path's point; `level`: without the look down's slope, for words) */
+  private at(x: number, y: number, clamp = false, level = false): boolean {
     const c = this.ctx;
     const m = this.m, s = this.s, v = this.v, k = v.k;
     const wx = m[0] * x + m[2] * y + m[4];
@@ -84,7 +84,8 @@ export class SpireCtx {
     // (and the look down's slope there: a step along the round lifts by sin(a) * TILT_SIN of it on the screen, as the ledges' tops climb
     //  toward the rock's edge, so a thing's foot follows the ledge's drawn top across its width at every turn, not only at the front. Flat,
     //  the exit's gate stood 10-13 px over the ledge on its near side half way round and at the rim: the lead's send-back 12-19)
-    const lift = sin * TILT_SIN;
+    // (words stay level: placed at their turned point, drawn without the slope; the gate's "Touch the door!" leaned ~15 degrees at the rim)
+    const lift = level ? 0 : sin * TILT_SIN;
     c.setTransform(k * cos * m[0], k * (m[1] - lift * m[0]), k * cos * m[2], k * (m[3] - lift * m[2]), k * (cos * m[4] + e), k * (m[5] + dy - lift * (m[4] - wx)));
     return true;
   }
@@ -146,8 +147,8 @@ export class SpireCtx {
   fillRect(x: number, y: number, w: number, h: number): void { if (this.at(x + w / 2, y + h / 2)) this.ctx.fillRect(x, y, w, h); }
   strokeRect(x: number, y: number, w: number, h: number): void { if (this.at(x + w / 2, y + h / 2)) this.ctx.strokeRect(x, y, w, h); }
   clearRect(x: number, y: number, w: number, h: number): void { if (this.at(x + w / 2, y + h / 2)) this.ctx.clearRect(x, y, w, h); }
-  fillText(t: string, x: number, y: number, mw?: number): void { if (this.at(x, y)) this.ctx.fillText(t, x, y, mw); }
-  strokeText(t: string, x: number, y: number, mw?: number): void { if (this.at(x, y)) this.ctx.strokeText(t, x, y, mw); }
+  fillText(t: string, x: number, y: number, mw?: number): void { if (this.at(x, y, false, true)) this.ctx.fillText(t, x, y, mw); }
+  strokeText(t: string, x: number, y: number, mw?: number): void { if (this.at(x, y, false, true)) this.ctx.strokeText(t, x, y, mw); }
   moveTo(x: number, y: number): void { this.at(x, y, true); this.ctx.moveTo(x, y); }
   lineTo(x: number, y: number): void { this.at(x, y, true); this.ctx.lineTo(x, y); }
   quadraticCurveTo(cx: number, cy: number, x: number, y: number): void { this.at(x, y, true); this.ctx.quadraticCurveTo(cx, cy, x, y); }

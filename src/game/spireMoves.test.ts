@@ -37,6 +37,7 @@ function recorder() {
   const ctx = {
     save() {}, restore() {}, setTransform(a: number, b: number, c: number, d: number, e: number, f: number) { t = [a, b, c, d, e, f]; },
     drawImage() { calls.push({ op: 'drawImage', t }); }, fillRect() { calls.push({ op: 'fillRect', t }); },
+    fillText() { calls.push({ op: 'fillText', t }); }, strokeText() { calls.push({ op: 'strokeText', t }); },
     moveTo(x: number, y: number) { calls.push({ op: `moveTo ${x},${y}`, t }); }, lineTo(x: number, y: number) { calls.push({ op: `lineTo ${x},${y}`, t }); },
   } as unknown as CanvasRenderingContext2D;
   return { ctx, calls };
@@ -96,6 +97,29 @@ test('what stands on a ledge has its foot on the ledge\'s drawn top at its own p
     assert.ok(gaps.length >= 2, `${where}: judged at ${gaps.length} points`);
     // (never over the top; into its top band (LEDGE_FACE.top, 9 world px) at most: the round's own bow under a wide foot)
     for (const g of gaps) assert.ok(g >= -1 && g <= 9 * k, `${where}: the foot ${g.toFixed(1)} px from the ledge's top (${gaps.map((q) => q.toFixed(1)).join(', ')})`);
+  }
+});
+
+test('words stay level round the spire: "Touch the door!" is placed at its turned point but drawn with no slope, where a picture beside it slopes', () => {
+  const k = 2, axis = 206, camY = 0, centre = 5000;
+  for (const a of [Math.PI / 4, 1.25]) {
+    const { ctx, calls } = recorder();
+    const sc = new SpireCtx();
+    const w = sc.begin(ctx, SP, { centre, camX: centre - axis, camY, axis, k, out: SP.depth });
+    const x = centre + a * SP.r;
+    w.drawImage({ width: 120, height: 100 } as unknown as CanvasImageSource, x - 60, 300, 120, 100);
+    w.strokeText('Touch the door!', x, 250);
+    w.fillText('Touch the door!', x, 250);
+    sc.end();
+    const [img, st, ft] = calls;
+    assert.ok(Math.abs(img.t[1]) > 0.1, `a = ${a.toFixed(2)}: the picture slopes (${img.t[1].toFixed(3)})`);
+    for (const c of [st, ft]) {
+      assert.equal(c.t[1], 0, `a = ${a.toFixed(2)}: ${c.op} drawn with no slope (b ${c.t[1].toFixed(3)}: ${(Math.atan2(c.t[1], c.t[0]) * 180 / Math.PI).toFixed(1)} degrees)`);
+      assert.equal(c.t[3], k, `${c.op}: its height unchanged`);
+      // (placed at its turned point: the same place as the picture's middle column, at its own height)
+      const [sx] = place(c.t, x, 250), [ix] = place(img.t, x, 250);
+      assert.ok(Math.abs(sx - ix) < 1e-6, `${c.op}: at the turned point (${sx.toFixed(2)} vs ${ix.toFixed(2)})`);
+    }
   }
 });
 
