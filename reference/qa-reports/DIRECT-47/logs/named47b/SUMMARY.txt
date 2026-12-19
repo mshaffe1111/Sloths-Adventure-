@@ -1,0 +1,8 @@
+src/game/stepToy.test.ts # pass 16 # fail 0 
+src/game/stormRow.test.ts # pass 15 # fail 0 
+src/game/w4LongDrop.test.ts # pass 15 # fail 1 
+src/game/w4RealReach.test.ts # pass 8 # fail 0 
+src/game/w4Runtime.test.ts # pass 12 # fail 3 
+src/game/w4Stages.test.ts # pass 8 # fail 0 
+src/game/winchRow.test.ts # pass 7 # fail 0 
+tools/inspect/hopJudged.test.ts # pass 37 # fail 0 

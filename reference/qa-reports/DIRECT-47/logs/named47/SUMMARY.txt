@@ -35,3 +35,5 @@ src/game/w4Runtime.test.ts # pass 0 # fail 1
 src/game/w4Stages.test.ts # pass 0 # fail 1 
 src/game/winchRow.test.ts # pass 0 # fail 1 
 tools/inspect/hopJudged.test.ts # pass 0 # fail 1 
+src/game/gen2/darkBots.test.ts 
+ALLDONE
