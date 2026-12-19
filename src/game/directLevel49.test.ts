@@ -209,12 +209,23 @@ test('the first use of each move that bridges a gap is strict: wider than a doub
   }
 });
 
+test('every zone of the ring below has its top exactly on the ring grid (ENG-SPIRECRUMBLE: a landing re-forms the crumbles above only there)', () => {
+  for (const s of SETTINGS) {
+    const sp = L(s).spire!;
+    for (let k = 1; k <= 6; k++) for (const z of zonesOf(s, k)) {
+      const r = (sp.ringY - z.y) / sp.ringH;
+      assert.ok(Number.isInteger(r) && r === k - 1, `${s}: ring ${k}'s zone ${z.x0}..${z.x1} at y ${z.y} is off the ring grid`);
+    }
+  }
+});
+
 test('Easy is never harder: the same rows; wider crumbling ledges with shorter hops, the fronds faster, the band lower, the gusts gentler, a heart by every flag', () => {
   const n = L('normal'), e = L('easy');
   const count = (l: DirectLayout) => l.beats.map((b) => Object.entries(b).filter(([, v]) => Array.isArray(v)).map(([k, v]) => `${k}:${(v as unknown[]).length}`).filter((q) => !q.startsWith('hearts')).join(','));
   assert.deepEqual(count(e), count(n), 'the same rows on both');
   const cr = (l: DirectLayout) => l.beats.flatMap((b) => b.floors ?? []).filter((f) => f.crumble);
   assert.ok(cr(e).every((f, i) => f.x1 - f.x0 >= cr(n)[i].x1 - cr(n)[i].x0), 'a crumbling ledge narrower on Easy');
+  assert.ok(cr(e).every((f, i) => (f.crumbleAfter ?? 1.1) >= (cr(n)[i].crumbleAfter ?? 1.1)) && cr(e).every((f) => (f.crumbleAfter ?? 1.1) > 1.1), 'Easy\'s crumbling ledges hold no longer than Normal\'s');
   const runs = (l: DirectLayout) => cr(l).slice(1).map((f, i) => f.x0 - cr(l)[i].x1);
   assert.ok(runs(e).every((h, i) => h <= runs(n)[i]), 'a hop longer on Easy');
   const pe = e.beats.flatMap((b) => b.patience ?? []), pn = n.beats.flatMap((b) => b.patience ?? []);

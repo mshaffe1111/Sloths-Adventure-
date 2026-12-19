@@ -1,30 +1,40 @@
-// the lead's ask (4:38 PM): a miss on the crumble ring lands on ring 1; he climbs back; are the ledges he broke whole again?
+// the lead's condition 2 (12-19 5:35 / 5:47 PM): on the walled zones, a miss from a crumbling ledge lands in its zone; he climbs back by the
+// zone's back-up vine; is the ledge he broke whole? Every run, both settings, the ledge in the middle of each run
 import '../../src/game/headlessDom.ts';
 import { RealPlay } from '../../src/game/realPlay.ts';
-import { ringY, START, MOVES } from '../../src/game/direct/level49.ts';
-const r = new RealPlay('4-9', 1);
-const y2 = ringY(2), y1 = ringY(1);
-const run = { x0: START[2] + MOVES.crumble.at[1].at };
-const frag = () => r.platforms.filter((p) => p.type === 'fragile' && p.y === y2 && p.x >= run.x0 && p.x < run.x0 + 1200).sort((a, b) => a.x - b.x);
-const L = frag();
-console.log('run B ledges', L.map((p) => `${p.x}..${p.x + p.width}`).join(' '));
-// stand on the third ledge and wait: it breaks under him, he falls
-r.stand(L[2].x + L[2].width / 2, y2);
-let t = 0;
-while (t < 4 && !(r.p.grounded && Math.abs(r.p.y - y1) < 2)) { r.frame({}); t += 1 / 30; }
-console.log(`fell: feet y ${Math.round(r.p.y)} (ring 1 ${y1}) at ${t.toFixed(2)} s; died ${r.died}; broken ${frag().map((p) => (p.broken ? 'X' : 'o')).join('')}`);
-// walk back left to the back-up vine and climb it (Up held), as a player would
-const vine = r.vines.filter((v) => v.x < run.x0 && v.x > run.x0 - 400).sort((a, b) => b.x - a.x)[0];
-console.log('back-up vine at', vine?.x);
-let walked = 0;
-while (r.p.x > vine.x + 4 && walked < 10) { r.frame({ left: true }); walked += 1 / 30; }
-let up = 0;
-while (!(r.p.grounded && Math.abs(r.p.y - y2) < 2) && up < 10) { r.frame({ up: true }); up += 1 / 30; }
-console.log(`walked ${walked.toFixed(1)} s, climbed ${up.toFixed(1)} s: feet y ${Math.round(r.p.y)} (ring 2 ${y2}), grounded ${r.p.grounded}`);
-// he walks right to the run's near edge: are the ledges whole?
-let w2 = 0;
-while (r.p.x < run.x0 - 20 && w2 < 10) { r.frame({ right: true }); w2 += 1 / 30; }
-console.log(`back at the run's edge x ${Math.round(r.p.x)} after ${(t + walked + up + w2).toFixed(1)} s in all: ledges ${frag().map((p) => (p.broken ? 'X(broken)' : 'o(whole)')).join(' ')}`);
-// and if he waits there, in view of them, 40 s more?
-for (let i = 0; i < 40 * 30; i++) r.frame({});
-console.log(`after 40 s more standing at the edge: ${frag().map((p) => (p.broken ? 'X' : 'o')).join('')}`);
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { ringY, START, LEVEL_49 } from '../../src/game/direct/level49.ts';
+let bad = 0;
+for (const s of ['normal', 'easy'] as const) {
+  setDifficulty(s);
+  const y2 = ringY(2), y1 = ringY(1);
+  const L = LEVEL_49.layouts[0][s];
+  const climbs = L.beats.flatMap((b) => b.climbs ?? []).filter((v) => v.top === y2 && v.x > START[2]);
+  const runs: number[][] = [];
+  const cr = L.beats.flatMap((b) => b.floors ?? []).filter((f) => f.crumble).sort((a, b) => a.x0 - b.x0);
+  for (const f of cr) { const last = runs[runs.length - 1]; if (last && f.x0 - cr[cr.indexOf(f) - 1].x1 < 200) last.push(f.x0); else runs.push([f.x0]); }
+  runs.forEach((run, ri) => {
+    const r = new RealPlay('4-9', 1);
+    const frag = () => r.platforms.filter((p) => p.type === 'fragile' && p.y === y2 && p.x >= run[0] - 1 && p.x <= run[run.length - 1] + 1).sort((a, b) => a.x - b.x);
+    const L0 = frag(), mid = L0[Math.floor(L0.length / 2)];
+    // (he walks onto the first ledge from the ring and on to the middle one, then stands: it breaks under him and he falls)
+    r.stand(mid.x + mid.width / 2, y2);
+    let t = 0;
+    while (t < 5 && !(r.p.grounded && Math.abs(r.p.y - y1) < 2)) { r.frame({}); t += 1 / 30; }
+    const fell = `fell: feet y ${Math.round(r.p.y)} (the zone, ring 1 ${y1}) at ${t.toFixed(2)} s, died ${r.died}`;
+    const broken = frag().map((p) => (p.broken ? 'X' : 'o')).join('');
+    const vine = r.vines.find((v) => Math.abs(v.x - (climbs.filter((c) => c.x < run[0]).sort((a, b) => b.x - a.x)[0]?.x ?? -1)) < 2)!;
+    let w = 0;
+    while (r.p.x > vine.x + 4 && w < 12) { r.frame({ left: true }); w += 1 / 30; }
+    let u = 0;
+    while (!(r.p.grounded && Math.abs(r.p.y - y2) < 2) && u < 6) { r.frame({ up: true }); u += 1 / 30; }
+    let g = 0;
+    while (r.p.x < run[0] - 160 && g < 6) { r.frame({ right: true }); g += 1 / 30; }
+    for (let i = 0; i < 6; i++) r.frame({});
+    const after = frag().map((p) => (p.broken ? 'X' : 'o')).join('');
+    const ok = !after.includes('X') && Math.abs(r.p.y - y2) < 2;
+    if (!ok) bad++;
+    console.log(`${s} run ${ri + 1} (${L0.length} ledges from x ${run[0]}): stood on ledge ${L0.indexOf(mid) + 1}; ${fell}; right after the landing ${broken}; walked back ${w.toFixed(1)} s to the zone's vine at ${vine.x}, climbed ${u.toFixed(1)} s (feet y ${Math.round(r.p.y)}), on to the run's lip at ${Math.round(r.p.x)}: ${after} ${ok ? 'WHOLE' : 'NOT WHOLE'}`);
+  });
+}
+console.log(bad ? `CRUMBLE PROOF: ${bad} NOT WHOLE` : 'CRUMBLE PROOF: every ledge whole, both settings');

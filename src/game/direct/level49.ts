@@ -29,8 +29,8 @@
  * Every door's mouth stands at one angle round the spire (DOOR_U), so every far mouth comes out on the one far face (SpireSpec.far).
  *
  * Easy (never harder in any number): a heart by every flag, the fronds fill faster, the crumbling ledges wider with shorter hops, the vine band hung lower, the
- * gusts gentler; every row the same, nothing removed. (Crumbles slower on Easy waits for the engine line's Floor.crumbleAfter: the lead's
- * ruling A, 12-19 4:38 PM; both settings use the engine's 1.1 s until it lands.) The glide gap is 380 on both (spireMovesHarness.ts
+ * gusts gentler; every row the same, nothing removed. Easy's crumbling ledges hold 1.6 s once he lands (Floor.crumbleAfter,
+ * ENG-SPIRECRUMBLE), Normal's the engine's 1.1 s. The glide gap is 380 on both (spireMovesHarness.ts
  * MOVES_ROW.glide: Easy's landing help carries a jump further; at 360 a late double jump crossed).
  *
  * The words: Dot's three teach lines (the turn, the fern, the first door) are ONE row each in dotLinesData.ts (LINE_IDS_49); the panel by id (storyStage.ts STAGE_PANELS
@@ -90,7 +90,7 @@ export const MOVES = {
   frond: { stand: 120, fill: { normal: 3, easy: 2 }, at: [{ edge: 700, gap: STRICT }, { edge: 2200, gap: 520 }, { edge: 3800, gap: 480, stone: true }] as const },
   /** ring 2, the crumbling ledges: each run from `at`, its ledges `n`, each this wide with this hop between (Easy: wider, shorter hops).
    *  Three, five, then the turn: four with longer hops, a running jump from a ledge that is going */
-  crumble: { w: { normal: 110, easy: 130 }, hop: { normal: 90, easy: 70 }, at: [{ at: 600, n: 3, hop: { normal: 100, easy: 80 } }, { at: 1800, n: 5 }, { at: 3400, n: 4, hop: { normal: 150, easy: 120 } }] as const },
+  crumble: { hold: { easy: 1.6 } as const, w: { normal: 110, easy: 130 }, hop: { normal: 90, easy: 70 }, at: [{ at: 600, n: 3, hop: { normal: 100, easy: 80 } }, { at: 1800, n: 5 }, { at: 3400, n: 4, hop: { normal: 150, easy: 120 } }] as const },
   /** ring 2's first door: the turn its mouth is on; Dot's line this far before the mouth */
   door1: { turn: 12, say: 600 },
   /** ring 3, the vine band (4-4; spireMovesHarness.ts's): the gap from `at`, this wide; the vine this far past each lip and this far up.
@@ -125,9 +125,10 @@ export const MOVES = {
 /** THE TURN of a move from a STONE (ring 1's, 3's and 5's third): before the move's gap a hop (HOP wide) onto a stone (STONE_W wide)
  *  standing out over the drop. A miss in either gap lands on the ring below */
 export const HOP = 120;
-/** the stone's width: 240 (160 first, from its toy shape: the kid and adult bots overshot it into the move's gap, castBots seeds 1-3, 12-19);
- *  Easy's wider */
-export const STONE_W = { normal: 240, easy: 280 } as const;
+/** the stone's width: 160, in line with the game's small landings for a 44 px Pokey (World 2's river stones and 4-1's ledges 110-120 px;
+ *  a full single jump from a run carries about 240 px, so a 120 px hop lands 120 px onto it). Easy's wider (the design's "wider landings").
+ *  The kid and adult bots overshot it (castBots seeds 1-3, 12-19): a bot item, the lead's 5:50 PM */
+export const STONE_W = { normal: 160, easy: 200 } as const;
 
 /** where Dot teaches the turn: on the foot, where he first walks (x) */
 export const TURN_SAY = 700;
@@ -250,7 +251,7 @@ function layout(setting: Setting): DirectLayout {
     name: '2 crumbling ledges, the first door', x0: S2, x1: START[3],
     floors: [
       ...R2.floors,
-      ...runs.flatMap((r) => r.ledges.map((x) => shelf(x, x + w, ringY(2), true))),
+      ...runs.flatMap((r) => r.ledges.map((x): Floor => ({ ...shelf(x, x + w, ringY(2), true), ...(easy ? { crumbleAfter: M.crumble.hold.easy } : {}) }))),
       ...D1.blocks,
     ],
     says: [{ x: d[DOOR.first].x - M.door1.say, text: LINES_49.door, teach: true, band: [ringY(2) - 50, ringY(2) + 50] }],
