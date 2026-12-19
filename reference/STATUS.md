@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:09 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:20 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -181,3 +181,12 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   stop 2:15. ENG-BOTLEAF 35b20f5bd: wait-at-the-lip in (4-6 middle s3 177.2 s and child s7 274.6 s, no rescue), sweeps running.
   ENG-49B 3b10b19e0: pieces 3, 5, 6 built before it read the 12:52/12:58 notes (owned); its queue now 1 edges, 2 gust still, 3 stone
   line, 4 ring drops on BOTLEAF's head, 5 route proof, then 6 the far face's light + falls, 7 her-ledge sliced.
+- 1:19 PM LANE LOOK (branches opened). release-0.10.15 6d671c677: READ J's diff 42ca474b4 (the as-played growth assertion and its
+  planted twin retired with comments naming Matt's 1:08 ruling; every other line kept): ACCEPTED. L 0656a811f, E 6d671c677 (NETREACH squash,
+  0 conflicts). ENG-BOTLEAF 35b20f5bd: READ its report + 4-5 head log (every row 12/12, 0 rescues) + diff (bot files only): ACCEPTED, REL-45
+  takes H; it must confirm offWay test 5 and hopJudged test 36 (named inherited on 352618675) on the release head before the freeze.
+  ENG-49B b0cb4efb5: LOOKED at rims before/after (smooth), gust on the stone, far face + falls, her ledge painted: ACCEPTED; SENT BACK the
+  exit shrine drawn flat off the spire's edge (draw it round, standing on its ledge). Ring drops pass on BOTLEAF's head (9/9, no rescue).
+  ENG-DOTQ ec1c74a37: window = Dot's flight + floor from the constants; 5k red on 33324f1b9, green on head; 74/74; head plays restarted
+  1:13 on the head that ships (ETA ~1:55). ENG-47B: READ its live work (alive: profiling 4-95's slide, render 6.0 vs 3.3 ms a frame, under
+  the 12 ms budget) but NOT PUSHED since 12:22: told to push now and after every commit, stop profiling, send the four send-back stills.
