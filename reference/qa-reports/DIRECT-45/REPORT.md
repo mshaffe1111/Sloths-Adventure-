@@ -25,7 +25,7 @@ Brief read from 10:51 AM ET.
 | named reds on the merged head | `# tests 132` `# pass 129` `# fail 2`: climbTime and w4Runtime 'Dot explains' (ENG-45B job 6) | named-merged.txt |
 | wayside / storyNoTwice / directLevel45 after moving way.4-5 | `# pass 31` `# fail 0` | wayside-move.txt |
 | the suite once on 88378b73f (all but the tangle's mesh flag) | running; at 1,863 results one red: 778 climbTime (ENG-45B) | suite-final.txt |
-| the first suite (on 1c8c770c7, mixed heads) | stopped at 12:11 PM when superseded; its reds read and named below | suite-first.txt |
+| the first suite (on 1c8c770c7, mixed heads) | stopped at 12-17 12:11 PM when superseded; its reds read and named below | suite-first.txt |
 
 Final stills: `stills-final/4-5-normal-{upright,sideways}-NN-*.jpg` on fdcffbb45, looked at. One Dot at the scout and the slit now (ENG-45A's
 B). Rough, plainly: sideways at the last net's knots (30-32) Pokey sits at the bottom-left corner, partly cut (the knot view's tilt, ENG-45A
@@ -131,5 +131,5 @@ bundles unrolling. ROUGH, plainly:
 - I stamped two early messages with guessed times; every time now from `date`.
 
 ## Hours and cost
-Session created 10:48 AM ET; brief read 10:51; plan 10:57 (GO 10:57); data head c694be25d at ~11:41; this page 12:08 PM ET: about 1 h 11 m
-from GO (budget 2 h). get_session at 11:44 AM ET: cost_usd 2.20.
+Session created 10:48 AM ET; brief read 10:51; plan 10:57 (GO 10:57); data head c694be25d at ~11:41; this page 12-17 12:08 PM ET: about 1 h 11 m
+from GO (budget 2 h). get_session at 12-17 11:44 AM ET: cost_usd 2.20.
