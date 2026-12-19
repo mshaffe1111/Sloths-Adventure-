@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:20 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:27 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -84,7 +84,7 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 2. RUNNING on REL-45's union: ENG-DOTQ, ENG-47B, ENG-49B. Then DIRECT-47 (4-7's level) and 4-8's release union.
 3. The Dot-queue engine item (a kit/lesson line ahead of a level's story line: 4-8's collar line late, the spire line losing its slot
    to lesson.shrine), then 4-8's release from t-direct-48 389ce333e.
-4. Next HF run (this afternoon, while ENG-49B builds): re-cut 4-9's crown-band and spire-wall with the seam in plain wall.
+4. DONE 1:27 PM without an HF run: 4-9's crown-band and spire-wall re-cut (33b8f0a04); ENG-49B plugs them in.
 CARRIED: child N s26 bot late start (a real child makes it, 0.29 s spare); castBots `--input touch` taps; 4-2 updraft-top HUD overlap;
 netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due in a frame is said;
 old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 archive's item 4 list.
@@ -190,3 +190,8 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   ENG-DOTQ ec1c74a37: window = Dot's flight + floor from the constants; 5k red on 33324f1b9, green on head; 74/74; head plays restarted
   1:13 on the head that ships (ETA ~1:55). ENG-47B: READ its live work (alive: profiling 4-95's slide, render 6.0 vs 3.3 ms a frame, under
   the 12 ms budget) but NOT PUSHED since 12:22: told to push now and after every commit, stop profiling, send the four send-back stills.
+- 1:27 PM: ART (the lead, $0, no HF job): 4-9's spire-wall and crown-band re-cut from the 12-17 paintings (hf48v/cut49.py, 33b8f0a04):
+  each join a minimum-difference path through mortar (no cross-fade), the wall in two bands turned half round, toned to the crown's
+  stone; the crown's foot cut on a mortar line (a fade was tried: ghost stones, refused). LOOKED at every join and at 3 x 3 repeats.
+  Sent to ENG-49B to replace the code-drawn rock, with the crown on top and the painted ledge lips.
+  (Slip, owned: the lead's message to ENG-49B was stamped "1:41 PM" by hand; the clock read about 1:27. Corrected to it at once.)
