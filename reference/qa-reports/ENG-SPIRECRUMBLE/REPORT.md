@@ -4,6 +4,11 @@ Base: t-direct-49 at 3a999da3b. Started 4:54 PM ET 12-19; GO at 4:56 PM (the lea
 hash from git. CHECKED means by me, on the log named (logs/ in this folder); REPORTED means someone else said it.
 
 ## FIRST: where it stands, and the exact next step
+**The lead's ruling, 5:47 PM: (a).** Jobs 1-3 ACCEPTED at 8d75784ef, named to DIRECT-49. Job 4 (d5326a69e) waits: the
+effects-sheet warm fix is its own engine job (ENG-WARMFX), with its own lock and frame proof. Answered from the code before closing:
+job 1 fires on a landing on a pit floor and on a walled zone's ring below, as long as that floor's top is at the ring height
+(ringFall.ts:21 the grid, :36 the lower ring, :41 the ledges; engine.ts:3372-3373).
+
 Jobs 1-3 are done and meet their bar: code head **8d75784ef**. Job 4 (the particles on the spire, **d5326a69e**, its own commit on
 top) is built and draws, but it does **NOT meet the lead's frame bar**: on toy 4-96 upright, one frame of 61.5 ms of work in 3 runs
 (base: none over 50), and work p50 +2.4 to +5.2 ms upright (the particles cost what they cost on a flat stage; the spire drew none).
