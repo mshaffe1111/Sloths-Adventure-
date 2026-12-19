@@ -49,6 +49,12 @@ const FILES: Record<MossPic, string> = {
  * own rock melts into it: cut straight, each ended in a hard ruler line over the rock and read as a box pasted on (ENG-47B's first stills,
  * 4-95 rest and rise). Baked once as the picture loads (never per frame)
  */
+/**
+ * The crust baked this much darker (a share of black laid over its own pixels, its alpha kept): the painting's lime outshone World 4's
+ * greens; the lead picked 15% darker over the painting as cut (stills/sendbacks/crust-pick-*.jpg, 12-19 1:47 PM), the hue kept so the
+ * slide still reads from far
+ */
+export const CRUST_DARKEN = 0.15;
 export const MOSS_SOFT: Partial<Record<MossPic, { foot: number; left?: number; right?: number }>> = {
   crust: { foot: 0.55 },
   top: { foot: 0.4, left: 0.3 },
@@ -74,6 +80,12 @@ function soften(img: HTMLImageElement, k: MossPic): MossSrc {
   const g = c.getContext('2d');
   if (!g) return { img, w, h };
   g.drawImage(img, 0, 0);
+  if (k === 'crust') {
+    g.globalCompositeOperation = 'source-atop';
+    g.fillStyle = `rgba(0,0,0,${CRUST_DARKEN})`;
+    g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = 'source-over';
+  }
   if (!soft) return { img: c, w, h };
   g.globalCompositeOperation = 'destination-in';
   const fade = (x0: number, y0: number, x1: number, y1: number, a0: number, a1: number) => {

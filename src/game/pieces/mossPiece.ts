@@ -270,8 +270,8 @@ export function mossDecor(m: MossPath): MossDecor[] {
 
 /** the rock under a run, down to `foot`: World 4's cliff rock tiled, clipped to the run's body (rows j0..j1) */
 function drawBody(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: number, top: number, foot: number) {
-  const pic = gorgePic('face');
-  if (!pic) return;
+  const takes = loadedTakes();
+  if (!takes[0]) return;
   ctx.save();
   ctx.beginPath();
   const last = m.x.length - 1, d = MOSS_ART.crust.h / 2;
@@ -294,7 +294,7 @@ function drawBody(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: nu
     let hi = m.y[q];
     for (let k = q; k <= j1; k++) { hi = Math.min(hi, m.y[k]); if (m.x[k] >= cx + C) break; }
     const a = Math.max(cx, m.x[j0]), b = Math.min(cx + C, m.x[j1]);
-    rockRect(ctx, pic, o, a, b, Math.max(top, hi + d), foot);
+    rockRect(ctx, takes, o, a, b, Math.max(top, hi + d), foot);
   }
   ctx.restore();
 }
@@ -309,11 +309,27 @@ function rockOrigin(run: MossRun): { x: number; y: number } {
   return { x: p.x - (((p.x * 0.618 + p.y) % T.w) + T.w) % T.w, y: p.y - (((p.y * 0.382 + p.x) % T.h) + T.h) % T.h };
 }
 
-/** the rock in one column [a, b) (inside one tile across) from y0 down to y1, tiled from the origin `o` (rockOrigin) */
-function rockRect(ctx: CanvasRenderingContext2D, pic: HTMLImageElement, o: { x: number; y: number }, a: number, b: number, y0: number, y1: number) {
+/**
+ * The painted takes of the rock under the moss, alternated tile by tile across a run (take i % n): today one, 4-1's gorge face. A second
+ * take (the lead's next Hugging Face run, 12-19) goes in this list, at the gorge face's tile size, and breaks the 512 px repeat
+ */
+const ROCK_TAKES: ReadonlyArray<() => HTMLImageElement | null> = [() => gorgePic('face')];
+const rockTakes: Array<HTMLImageElement | null> = [];
+/** the rock takes loaded now (the first must be: drawBody draws nothing without it) */
+function loadedTakes(): Array<HTMLImageElement | null> {
+  rockTakes.length = 0;
+  for (const t of ROCK_TAKES) rockTakes.push(t());
+  return rockTakes;
+}
+
+/** the rock in one column [a, b) (inside one tile across) from y0 down to y1, tiled from the origin `o` (rockOrigin), each tile across
+ *  in its take (ROCK_TAKES, in turn; a take not loaded yet falls back to the first) */
+function rockRect(ctx: CanvasRenderingContext2D, takes: ReadonlyArray<HTMLImageElement | null>, o: { x: number; y: number }, a: number, b: number, y0: number, y1: number) {
   if (!(b > a) || !(y1 > y0)) return;
+  const i = Math.floor((a - o.x) / GORGE_ART.face.w), pic = takes[((i % takes.length) + takes.length) % takes.length] ?? takes[0];
+  if (!pic) return;
   const T = GORGE_ART.face, sx = pic.naturalWidth / T.w, sy = pic.naturalHeight / T.h;
-  const tx = o.x + Math.floor((a - o.x) / T.w) * T.w;
+  const tx = o.x + i * T.w;
   for (let ty = o.y + Math.floor((y0 - o.y) / T.h) * T.h; ty < y1; ty += T.h) {
     const ya = Math.max(y0, ty), yb = Math.min(y1, ty + T.h);
     ctx.drawImage(pic, (a - tx) * sx, (ya - ty) * sy, (b - a) * sx, (yb - ya) * sy, a, ya, b - a, yb - ya);
@@ -336,15 +352,15 @@ export function mossJoins(paths: readonly MossPath[], platforms: ReadonlyArray<{
 
 /** the moss's rock laid over the floor's end at a join, fading out across MOSS_LAY.join.w onto the floor, under its top band */
 function drawJoin(ctx: CanvasRenderingContext2D, j: MossJoin, top: number, foot: number) {
-  const pic = gorgePic('face');
-  if (!pic) return;
+  const takes = loadedTakes();
+  if (!takes[0]) return;
   const J = MOSS_LAY.join, o = rockOrigin(j.run), y0 = Math.max(top, j.y + J.under), n = Math.ceil(J.w / J.step);
   const was = ctx.globalAlpha;
   for (let k = 0; k < n; k++) {
     // (k = 0 at the run's end, fully the moss's rock; fading to nothing a join's width onto the floor)
     const a = j.side < 0 ? j.x - (k + 1) * J.step : j.x + k * J.step;
     ctx.globalAlpha = was * (1 - (k + 0.5) / n);
-    rockRect(ctx, pic, o, a, a + J.step, y0, foot);
+    rockRect(ctx, takes, o, a, a + J.step, y0, foot);
   }
   ctx.globalAlpha = was;
 }
