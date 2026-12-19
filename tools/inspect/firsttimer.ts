@@ -3997,6 +3997,16 @@ export class FirstTimerRun {
       this.hideGo = nextAt;
       return null;
     }
+    // (in a veil, he waits at its FAR side, the start of his next dash, as a person does: stopped at its near edge, 4-8's floor V had a
+    //  dash of 609 px to the next veil (17153 -> 17762), need 3.98 s against the lookout's 4.0 s turn-away read a frame in (3.97 s): the
+    //  kid on Easy 39 stood there 37 s to a rescue, the page's own player went through (ENG-BOTS1 job 5). The far side is still in its
+    //  cover (w4Play.ts noteCover, inFall: strictly inside the veil) by his run-on after he lets go (runOut), never short of its middle:
+    //  12 px in, the child's late lift-off ran him 47 px out of the veil's far side into the open, 4-8 child Easy 22 at x 17,305)
+    const mine = veils.find((w) => inFall(w, p.x, p.y, 64));
+    if (mine) {
+      const far = fdir > 0 ? Math.max(mine.x + mine.width / 2, mine.x + mine.width - 12 - this.runOut()) : Math.min(mine.x + mine.width / 2, mine.x + 12 + this.runOut());
+      if ((far - p.x) * fdir > 6) return side(fdir);
+    }
     if (inCover) return {};
     // (out in the open with no time: the nearest cover, either way)
     const near = veils.map((w) => w.x + w.width / 2).sort((a, b) => Math.abs(a - p.x) - Math.abs(b - p.x))[0];
@@ -8328,6 +8338,10 @@ export class FirstTimerRun {
     if (!p.grounded || this.jump || this.pending || this.standing || this.lateArmed || want.press || !(want.left || want.right)) return want;
     // (KEEP-HOPPING: on a sinking pad his thumb never lets go between steers: padRead)
     if (PAD_SKILL.keepHopping && this.floorAt(p.x, p.y, 6)?.pad) return want;
+    // (nor on a dash to the next cover while a horn lookout is turned away (hidePlan's hideGo): told to wait behind the water and go, a
+    //  child holds the stick across. With the open ground's let-go he made about 50 px/s, 500 px to the first veil in a 4 s turn-away
+    //  was out of reach, and he was blown back three times to a rescue: 4-8 child Normal 22 at x 14,810, ENG-BOTS1 job 5)
+    if (this.hideGo !== null) return want;
     if (t < this.gapUntil) {
       const out = { ...want };
       delete out.left;

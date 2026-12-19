@@ -7,9 +7,17 @@
  *   2-3. a long vine caught in the AIR (4-7's 1,800 px catch vines): his place on the way follows him up it, and at its top he steps on
  *      to the way, never jumping back off it toward the lip he was thrown from (followVine).
  *   4. a crumble: he never stands a beat on one (the pad pause, padPause), as on 4-9's crumbling ledge at a vine's top.
+ *   5. a horn lookout's veils (4-8's floor V): in a veil he waits at its far side, and he holds the stick across a dash (hidePlan, rhythm).
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import './headlessDom.ts';
+import { castRun } from '../../tools/inspect/castBots.ts';
+import { withFixtureConfig } from './realPlay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { HORN_LOOK_TOY, hornLookToyLayout } from './direct/hornLookHarness.ts';
+import type { Setting } from './direct/lay.ts';
 import { FirstTimerRun, FT_ADULT, FT_KID, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
 import type { Platform, Vine } from './types.ts';
 
@@ -137,3 +145,38 @@ for (const [name, who] of WHO) {
     }
   });
 }
+
+/**
+ * 4-8's floor V, on the horn lookout's toy row (direct/hornLookHarness.ts, 4-64) with its veils laid as floor V's are spread: 520 px of
+ * open floor veil to veil, the lookout turned away 4 s. From a veil's NEAR edge the dash needs 4.2 s at the bot's 170 px/s (hidePlan's
+ * KEEP_BOT.walk), so he never went (floor V: 17,153 -> 17,762, 3.98 s, kid Easy 39, 37 s to a rescue); from inside its far side, 3.9 s.
+ * A person waits behind the water at the side he goes on from, and holds the stick across. Every bot crosses with no rescue
+ */
+function veilRow(setting: Setting) {
+  const L = hornLookToyLayout(setting) as unknown as { width: number; exit: { x: number; floor: number }; beats: Array<Record<string, unknown>> };
+  const b = L.beats[0], veils = [1000, 1640, 2280], end = 2680, ledge0 = end + 40, top = 420, floor = 700;
+  L.width = ledge0 + 1100;
+  L.exit = { x: ledge0 + 350, floor: top };
+  Object.assign(b, {
+    x1: L.width,
+    floors: [{ x0: 0, x1: ledge0, y: floor, style: 'moss_stone' }, { x0: ledge0, x1: ledge0 + 700, y: top, style: 'moss_stone' }],
+    climbs: [{ x: ledge0 - 20, top, bottom: floor }],
+    veils: veils.map((x) => ({ x, width: 120, top: 200, floor })),
+    monkeys: [{ job: 'horn', x: ledge0 + 550, floor: top, x0: 700, x1: end, ground: floor, fumble: ledge0 + 250 }],
+    notches: [{ x: ledge0 + 60, floor, n: 5 }],
+  });
+  return L as unknown as ReturnType<typeof hornLookToyLayout>;
+}
+
+test('a horn lookout\'s veils spread as 4-8\'s floor V: every bot waits at a veil\'s far side and crosses, no rescue', () => {
+  const id = HORN_LOOK_TOY;
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: veilRow('normal'), easy: veilRow('easy') }] };
+  try {
+    for (const [bot, setting] of [['kid', 'easy'], ['kid', 'normal'], ['child', 'normal'], ['child', 'easy'], ['adult', 'normal']] as const) for (const seed of [1, 2]) {
+      const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed));
+      assert.ok(r.pass && r.rescues === 0, `${bot} ${setting} seed ${seed}: ${r.end}, ${r.rescues} rescues, stuck ${JSON.stringify(r.stuck)}`);
+    }
+  } finally {
+    delete DIRECT_LEVELS[id];
+  }
+});
