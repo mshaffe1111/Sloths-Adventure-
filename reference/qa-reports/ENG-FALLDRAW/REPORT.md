@@ -1,5 +1,18 @@
 # ENG-FALLDRAW report: a see-through fall over the screen drew too much (4-42 upright over 7.5)
 
+**FINAL, 5:08 PM ET (the lead's 5:02 PM word).**
+- **The falls cut ALONE** (branch t-eng-falldraw-falls, ab7a4f958 = 50a044d00 + w4FallsArt.ts fadedCols + fallsCrop.test, nothing else):
+  drawcheck 4-42 upright `✗ drawImageScreens 7.69 at spot 2 (x 2350) > limit 7.5`, **over by 0.19**; sideways 7.10;
+  `FAIL: 1 breach(es)` (logs/falls-only-ab7a4f958-4-42.txt). Stopped there as told: no A/B, no lock on it.
+- **The ground ink box (inkBox.ts, protoArt.ts paintTile/squarePart/drawGroundChunks) is PARKED** as it stands on t-eng-falldraw
+  (code 9cbb77fd2); it does not ship. Its open items: the in-page A/B over the bar at 5-1 sideways x 37999 and 2-3 sideways x 9019
+  (10/255); nine spots not judged (their control changed: re-shoot with daff9cc5e's settle); the bake misses the bar in pass 2 on 4-42
+  (+0.3 ms) and 2-6 (+0.4 ms); that A/B run's 5-1/9-1 breaches not checked on the base.
+- **Next step** (the lead's call): 4-42 upright needs 0.19 more than the falls cut gives. Either finish the ground ink box's open items
+  above, or find another 0.19 at x 2350 (byspot.mjs on logs: the backdrop 1.58 + its foot 0.70, vignette 1.00, ground squares 1.00, glow
+  0.70, mistDrift 0.69, the falls' splash/mist/plumes 0.80, lanePool 0.28 are what remain).
+
+
 **The lead's rulings after my 4:05 PM stop: (a) at 4:1x PM: the pixel bar is "at most 1/255 where drawn 1:1, at most 8/255 where drawn
 shrunk", by the in-page A/B (cut vs the base's draws, one frame, control 0); then: make the tracker cheap and measure the bake (bar: head
 median per square within +10% of base, or 0.2 ms where 10% is smaller), the A/B over the scenario set (one per world, every falls spot),
