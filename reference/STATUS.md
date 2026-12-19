@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:31 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:36 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -276,3 +276,8 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   4-5's page start both shapes 0 sheets pending / 0 errors, drawcheck 4-5 alone PASS (70 s), tsc 0, knowncheck PASS, timecheck PASS. Test link BUILT by
   me from fdf87b203 in wt-rel (433 files, 23 changed / 19 removed), NOT published: waits for CI and my own plays (4-5 adult Normal sideways, 4-6
   middle Easy upright, real page, every card tapped) now running.
+- 3:36 PM THE LEAD'S OWN PLAYS on FREEZE 2 fdf87b203 (CHECKED: vite in wt-rel, pagebot-lead-f4 copy, fresh save, lessons ON, every card tapped): 4-5 adult
+  Normal sideways SHRINE 2:47, 0 lost / hits / rescues / page or console errors, petals 22/23, 11 cards tapped; 4-6 middle Easy upright SHRINE 2:51,
+  0 lost / hits / rescues / errors, 'Flawless!', petals 27/27, 9 cards. Every still LOOKED at (title cards, nets, knots, the falls, the dives, the
+  shrine, the cleared cards). 4-5's card offers 'Next stage 4-D': Dot's flight sits after 4-5 by design (extraStages.ts, Matt 10-25), not a fault.
+  CI 50535780640 at 3:36 PM: 10 done all success, 20 running, 1 queued, 0 failed (CHECKED via the API).
