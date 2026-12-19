@@ -1,0 +1,35 @@
+# 4-8-kid-easy-sideways-fresh-union on f58aa94ad clean 4:53 PM
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":146,"end":"shrine","g":132.1,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":9,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 3s x767: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 3.5s x905: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 5s x1329: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 10.2s x2756: DotA flag! Fall, and you start again here.Skip tips
+  SAID 10.7s x2904: Dot+1A flag! Fall, and you start again here.Skip tips
+  SAID 11.2s x3042: DotThat collar. That's his.
+  SAID 11.8s x3190: DotIt's watching its stair. Knock some fruit down!
+  SAID 12.8s x3232: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 13.8s x3132: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 18.5s x3823: DotThat collar. That's his.
+  SAID 19s x3970: Dot+2That collar. That's his.
+  SAID 20.6s x4188: Dot+1That collar. That's his.
+  SAID 21.1s x4330: Dot+2That collar. That's his.
+  SAID 23.6s x4733: DotIt gave you away! Tap some fruit down to distract it.
+  SAID 24.2s x4881: Dot+2It gave you away! Tap some fruit down to distract it.
+  SAID 29.3s x6338: DotFlick up to hop up or over.
+  SAID 29.8s x6485: Dot+2Flick up to hop up or over.
+  SAID 31.9s x6576: DotChimes! Wind's coming.
+  SAID 32.9s x6576: Dot+1Chimes! Wind's coming.
+  SAID 37s x6585: DotIt gave you away! Tap some fruit down to distract it.
+  SAID 42.1s x7575: DotIt won't let you pass. Wait for the wind.
+  SAID 42.7s x7551: Dot+1It won't let you pass. Wait for the wind.
+  SAID 43.7s x7759: Dot+2It won't let you pass. Wait for the wind.
+  SAID 47.3s x8466: Dot+1It won't let you pass. Wait for the wind.
+  SAID 49.4s x9028: DotIt gave you away! Tap some fruit down to distract it.
+  SAID 64.7s x11402: DotFlick up into the trunk to grab it.
+  SAID 67.5s x11850: DotSlide your thumb up to climb.
+  SAID 67.6s x11893: Dot+1Slide your thumb up to climb.
+  SAID 70.2s x12607: DotSlide your thumb up to climb.
+  SAID 89.2s x15244: DotBehind falling water, nobody can see you. Wait here.
+  SAID 123.9s x17699: DotReach the shrine to finish the stage.
+  SAID 132.1s x18285: DotHer spire. That's where we're going, isn't it?
+EXIT 0
