@@ -276,6 +276,9 @@ interface Waiting {
   back?: boolean;
   /** a first-time lesson a level's line came in over (ENG-DQ): it comes once more, right after, unless its move is done or it is stale */
   again?: boolean;
+  /** ENG-CARDLIFE (3): a card a must or a warning cut short, coming back to be read in full: dropped once he is LATE.px past where it
+   *  first went up (GuideQueue.firstAt) */
+  cutBack?: boolean;
   /** (ruling 2) when it was queued; how long its window clock has stood still since (the goal card, or a camera moment hushing it); and
    *  his x at its first tick: its moment */
   t0?: number;
@@ -419,6 +422,8 @@ export class GuideQueue {
   private heard = new Map<string, { n: number; base: number }>();
   /** (calm) when each line was last started, by key (for SAME_TIP) */
   private saidAt = new Map<string, number>();
+  /** ENG-CARDLIFE (3): his x where each card first went up this stage (begin; the last tick's env.px) */
+  private firstAt = new Map<string, number>();
   /** (calm) since when the showing move tip's thing has been out of view (-1: in view) */
   private goneSince = -1;
   /** (calm) a line is a first-time lesson's, or the next step of one: it is never held back by the gap */
@@ -702,7 +707,7 @@ export class GuideQueue {
       const floor = this.readFloor(cur);
       const heard = (cur.line.scene && up >= readMs(cur.line.text) * GUIDE.sceneHeard) || (lessonCut && up >= floor) || (this.calm && up >= floor && !cur.line.move);
       // (on the phone it waits longer: the cards ahead of it stay till tapped, up to 3x their reading time, and it is being finished)
-      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}) });
+      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}), cutBack: true });
       this.cur = null;
       this.begin(line, now, 0);
       if (forward) this.starts.pop();
@@ -812,6 +817,7 @@ export class GuideQueue {
     const k = norm(line.text);
     this.heard.set(k, { n: (this.heard.get(k)?.n ?? 0) + 1, base });
     this.saidAt.set(line.key, now);
+    if (!this.firstAt.has(line.key) && this.lastEnv?.px !== undefined) this.firstAt.set(line.key, this.lastEnv.px);
     this.history = [line, ...this.history.filter((h) => h.key !== line.key)].slice(0, GUIDE.historyN);
     this.events.push({ type: 'start', show: this.cur });
   }
@@ -836,6 +842,13 @@ export class GuideQueue {
         if (env.hold || env.hush?.(w.line)) w.paused = (w.paused ?? 0) + dt;
         if (w.at === undefined && env.px !== undefined) w.at = env.px;
         if (now - w.t0 - (w.paused ?? 0) > LATE.ms || (w.at !== undefined && env.px !== undefined && Math.abs(env.px - w.at) > LATE.px)) return false;
+      }
+      // (ENG-CARDLIFE (3), the lead's GO 12-19 5:59 PM: a card a must or a warning cut short comes back to be read in full only while he is
+      //  near where it first went up: LATE.px past it, its moment has gone, and it is dropped. 4-8 on the page: the rocks teach, landed x 730,
+      //  cut by the rock-hit must at 1,842, came back at 3,300 and held the collar say. A must is never dropped; on a climb x stands still)
+      if (w.cutBack && !isUrgent(w.line) && env.px !== undefined) {
+        const at = this.firstAt.get(w.line.key);
+        if (at !== undefined && Math.abs(env.px - at) > LATE.px) return false;
       }
       // (a tip whose thing he has done already is not said, nor anything after it)
       if (!isUrgent(w.line) && !w.back && env.stale?.(w.line)) return false;
