@@ -28,7 +28,7 @@ back to the ledge (middle Normal seed 1: press at 75.07 s, back on plat 11 at 75
 | Bar item | Counts line | Log |
 |---|---|---|
 | Step test red on base code | "ADULT/normal: down both steps ... (at 932,600, stuck [{"x":1006,... "the way on is 143 px down"...}])" fail 1 | run in base worktree, base 352618675 + test file |
-| Step test green on head, plant red | firsttimer.test.ts at 35b20f5: "# pass 27 # fail 0" (plant asserted inside the test) | scratch t3-firsttimer |
+| Step test green on head, plant red | firsttimer.test.ts at 35b20f5: "# pass 27 # fail 0" (plant asserted inside the test) | touched-dive-35b20f5.txt |
 | Dive test | green on head ("# pass 2" for both new tests); on base code `diveStep` returns {} at 256 px back (the RED assert's behaviour) | same |
 | 4-5 seeds 1-12 both, every tier | base: "adult normal PASS 0/12 ... middle normal PASS 0/12 ... expert normal PASS 0/12"; head 35b20f5: every row "PASS 12/12", 0 rescues | cast-base-4-5.txt, cast-head-4-5.txt |
 | 4-6 seeds 1-12 both, every tier | base every row 12/12; head every row 12/12, 0 rescues; "under the floor 0" (floor 100 s) | cast-*-4-6.txt |
@@ -39,8 +39,8 @@ back to the ledge (middle Normal seed 1: press at 75.07 s, back on plat 11 at 75
 | 4-3 | base "kid easy 4/12, adult 0/12 both, child 0/12 both, middle 0/12 both, expert 0/12" -> head every row 12/12 (the same fault) | cast-*-4-3 |
 | 4-7, 4-8, 4-9, 4-10, 4-D | 0/12 every row on base and head alike | cast-* |
 | 8-6..8-10 (taught the leaf on 8-6) | 8-6, 8-9, 8-10 identical; 8-7 two rows +1 (child easy 0->1, middle normal 4->5); 8-8 four rows up (kid easy 0->1, adult easy 6->8, middle easy 3->4). None worse | cast-*-8-* |
-| Touched set (57 direct importers, each file its own process) | at af57e092e 51 of 57 files run when written, plus 29 at 0b807fe15 and the four dive-related ones at 35b20f5 (firsttimer 27/0, eagleGlance 9/0, stillSpot 4/1, chaseBots 20/0). Reds, all INHERITED (same on base 352618675): offWay test 5 (base also fails test 1, green on head), stillSpot test 3, hopJudged test 36 | scratch tests*.txt |
-| lockall --layouts 16 --check | at 0b807fe15: "lock: 102/102 stages unchanged" EXIT 0; at 35b20f5: see the lead message (running when written) | lock-check logs |
+| Touched set (the 56 test files that import firsttimer.ts directly, each in its own process) | at af57e092e all 56: 53 green (tierBots "# pass 9 # fail 0", castBots 30/0, firsttimer 26/0), 3 red, all INHERITED (same on base 352618675): offWay test 5 (base also fails test 1, green on head), stillSpot test 3, hopJudged test 36. Re-run at 0b807fe15 (29 files, same 2 of those reds) and the four dive-related files at 35b20f5: firsttimer "# pass 27 # fail 0", eagleGlance 9/0, stillSpot 4/1 (inherited), chaseBots 20/0 | touched-set-af57e092e.txt, touched-set-0b807fe15.txt, touched-dive-35b20f5.txt |
+| lockall --layouts 16 --check (record on base 352618675) | at 35b20f5 (first line names it): "lock: 102/102 stages unchanged" EXIT 0; also at 0b807fe15 the same | lock-check-35b20f5.txt, lock-check-0b807fe15.txt |
 | tsc | EXIT 0; generalitycheck PASS (26 literals, 26 known) | tsc.txt |
 
 Notes: the 4-3..4-10/4-D/8-x head runs are at af57e092e (leafStepOff only); the later commits only change diveStep, which runs only on a
@@ -57,4 +57,4 @@ stage with a dive piece (of these, only 4-6 has one: pieces listed per stage), s
 - A fix that changes timing on a dive stage moves every wait: check the dive pass's waits, not just the fault you came for.
 
 ## Hours and cost
-12:17 PM to about 1:17 PM ET, about 1 h. Cost: get_session gives none for this session.
+12:17 PM to 1:22 PM ET (clock), 1 h 5 min. Cost: get_session gives none for this session.

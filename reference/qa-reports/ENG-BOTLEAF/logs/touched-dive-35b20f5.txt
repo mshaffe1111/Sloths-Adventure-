@@ -1,0 +1,5 @@
+tools/inspect/firsttimer.test.ts rc=0 # pass 27 # fail 0 
+src/game/eagleGlance.test.ts rc=0 # pass 9 # fail 0 
+src/game/stillSpot.test.ts rc=1 # pass 4 # fail 1 
+tools/inspect/chaseBots.test.ts rc=0 # pass 20 # fail 0 
+EXIT done
