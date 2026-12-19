@@ -106,7 +106,7 @@ import { drawCaimanSprite } from './caimanSprite.ts';
 import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
-import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease } from './spire/spireArt.ts';
+import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, warmSpireArt } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawFallBodies } from './w4FallsArt.ts';
 import { doorAt, doorFrame, type DoorRun } from './spire/spireDoor.ts';
@@ -1473,6 +1473,7 @@ export class GameEngine {
     // (a crumbling ledge on the spire is stone: its look names its own tip, spireArt.ts LEDGE_LOOK; every other stage, the lesson's own)
     setLessonLookTip('crumble', this.spire ? LEDGE_LOOK.crumbleTip : null);
     if (!this.spire) spireArtRelease();
+    else warmSpireArt();
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
     // (a chase section is drawn only by its chase drawer: a laid chase's piece, pieces/chasePiece.ts)

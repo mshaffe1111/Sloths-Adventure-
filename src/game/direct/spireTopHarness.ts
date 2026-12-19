@@ -11,13 +11,14 @@
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { circ, type SpireSpec } from '../spire/spire.ts';
-import { LEDGE_FACE } from '../spire/spireArt.ts';
+import { COURSE, LEDGE_FACE } from '../spire/spireArt.ts';
 
 export const SPIRE_TOP_TOY = '4-76';
 /** the toy's numbers (world px): the spire; the look spot on ring 3 (from turn 1's start) and how far below the foot the look goes; the
  *  climb to her ledge and her ledge (from turn 2's start); her door; the feather's let-go, its start over the ledge and its landing */
 export const TOP_ROW = { r: 160, ringH: 270, foot: 1500, x0: 200, turns: 4, depth: 35, height: 1900, rings: 3,
-  look: { x0: 300, x1: 420, below: 200 }, climb: 100, ledge: { x0: 120, x1: 620 }, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 },
+  look: { x0: 300, x1: 420, below: 200 }, climb: 100,
+  /** the rock's top this many stone courses over her ledge (spireArt.ts COURSE: on a mortar line), its crown just over her door */ crown: 3, ledge: { x0: 120, x1: 620 }, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 },
   /** the act card's own line (storyStage.ts COST: Dot's), the toy's data */
   say: 'Look at the up!' } as const;
 
@@ -25,7 +26,7 @@ const ringY = (k: number): number => TOP_ROW.foot - k * TOP_ROW.ringH;
 
 export function spireTopSpec(): SpireSpec {
   const T = TOP_ROW, c = 2 * Math.PI * T.r, s2 = T.x0 + 2 * c;
-  return { r: T.r, ringH: T.ringH, ringY: T.foot, x0: T.x0, turns: T.turns, depth: T.depth, top: -4000, foot: T.foot + LEDGE_FACE.h,
+  return { r: T.r, ringH: T.ringH, ringY: T.foot, x0: T.x0, turns: T.turns, depth: T.depth, top: ringY(T.rings + 1) - T.crown * COURSE, foot: T.foot + LEDGE_FACE.h,
     exitDoor: { x: Math.round(s2 + T.door), y: ringY(T.rings + 1) },
     herLedge: { x0: Math.round(s2 + T.ledge.x0), x1: Math.round(s2 + T.ledge.x1), y: ringY(T.rings + 1) } };
 }

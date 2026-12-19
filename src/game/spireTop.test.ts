@@ -18,6 +18,10 @@ import { LOOK, stepLook, type LookRow, type LookState } from './pieces/lookDownP
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { SPIRE_TOP_TOY, spireTopLayout, spireTopSpec, TOP_ROW } from './direct/spireTopHarness.ts';
 import { firstTimer } from '../../tools/inspect/firsttimer.ts';
+import { loadInventory } from './art/inventory.ts';
+import { COURSE, WALL_H, wallTiles } from './spire/spireArt.ts';
+import { circ } from './spire/spire.ts';
+import { DOOR } from './spire/spireDoor.ts';
 import { CAST_BOTS } from '../../tools/inspect/castBots.ts';
 
 type S = 'normal' | 'easy';
@@ -117,3 +121,17 @@ for (const [name, by] of Object.entries(CAST_BOTS)) for (const [setting, who] of
     });
   });
 }
+
+test('the painted rock: the wall goes round C in whole tiles near its painted width, and the crown sits on a whole course (the rock\'s top on a mortar line)', async () => {
+  const s = spireTopSpec();
+  const inv = await loadInventory(4);
+  const wall = inv.rows.find((r) => r.file === 'src/assets/w4-49/spire-wall.webp');
+  assert.ok(wall && wall.w && wall.h, 'the wall has its catalog row');
+  // (eight courses a tile, at TS 2)
+  assert.equal(wall.h / 2, WALL_H);
+  const W = Math.round(circ(s) * 2), n = wallTiles(W, wall.w);
+  assert.ok(Math.abs(W / n / wall.w - 1) < 0.1, `${n} tiles of ${(W / n).toFixed(1)} px round C: within 10% of the painted ${wall.w}`);
+  // (the wall starts on a mortar line at the ring line; a whole number of courses from it is one)
+  assert.equal(((s.ringY - s.top) % COURSE + COURSE) % COURSE, 0, `the rock's top ${s.top} is ${(s.ringY - s.top) % COURSE} px off a mortar line`);
+  assert.ok(s.top < s.herLedge!.y - DOOR.h, 'the crown stands over her door, not across it');
+});
