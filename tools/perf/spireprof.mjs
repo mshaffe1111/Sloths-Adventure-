@@ -4,7 +4,7 @@
 // A scripted walk (Right held, a jump every 1.1 s) for <seconds> after 1 s settling; every frame the engine's own update and render are
 // timed (performance.now round GameEngine.prototype.update/render, as the page bot patches update), the rAF gaps and the picture's
 // quality (0 = q0); SPIREPROF_Q=<0|1|2> pins the picture at that quality (the frame governor is overruled each frame, as run.mjs's
-// PERF_Q does), for a like-for-like A/B. Prints one summary line and writes <outdir>/<tag>.json; with `shot`, a still at the end (<outdir>/<tag>.png).
+// PERF_Q does), for a like-for-like A/B. SPIREPROF_AT=<x>:<y> times one spot instead of the walk: he stands there, still (ENG-49B). Prints one summary line and writes <outdir>/<tag>.json; with `shot`, a still at the end (<outdir>/<tag>.png).
 // HEADLESS NUMBERS ARE CPU AND CALL-COUNT NUMBERS: this container has no phone GPU (Chromium draws in software here).
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
@@ -15,7 +15,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 const [base, which, size = '412x915', thr = '1', secs = '20', outdir = '/tmp', shot] = process.argv.slice(2);
 const [W, H] = size.split('x').map(Number);
 const toy = !/^\d+-\d+$/.test(which);
-const tag = `${which}-${size}-x${thr}${process.env.SPIREPROF_Q ? `-q${process.env.SPIREPROF_Q}` : ''}`;
+const tag = `${which}-${size}-x${thr}${process.env.SPIREPROF_Q ? `-q${process.env.SPIREPROF_Q}` : ''}${process.env.SPIREPROF_AT ? `-at${process.env.SPIREPROF_AT.replace(':', '_')}` : ''}`;
 fs.mkdirSync(outdir, { recursive: true });
 
 const b = await chromium.launch();
@@ -52,17 +52,28 @@ await pg.evaluate(async () => {
 if (process.env.SPIREPROF_Q) await pg.evaluate((q) => { window.__pinQ = q; }, Number(process.env.SPIREPROF_Q));
 const cdp = await ctx.newCDPSession(pg);
 await cdp.send('Emulation.setCPUThrottlingRate', { rate: Number(thr) });
+// (SPIREPROF_AT=<x>:<y>: he is stood there (his feet), still, no key held, and the view settles first: one spot's frame, e.g. 4-76's
+//  crown over her ledge, ENG-49B. Unset: the scripted walk)
+const at = process.env.SPIREPROF_AT ? process.env.SPIREPROF_AT.split(':').map(Number) : null;
+if (at) {
+  await pg.waitForFunction(() => !!window.__st.eng, null, { timeout: 30000 });
+  await pg.evaluate(([x, y]) => { const p = window.__st.eng.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.facing = 1; }, at);
+  await pg.waitForTimeout(2500);
+}
 await pg.waitForTimeout(1000);
 await pg.evaluate(() => { window.__st.on = true; });
-await pg.keyboard.down('ArrowRight');
 const t0 = Date.now();
-while (Date.now() - t0 < Number(secs) * 1000) {
-  await pg.keyboard.down('Space');
-  await pg.waitForTimeout(260);
-  await pg.keyboard.up('Space');
-  await pg.waitForTimeout(840);
+if (at) await pg.waitForTimeout(Number(secs) * 1000);
+else {
+  await pg.keyboard.down('ArrowRight');
+  while (Date.now() - t0 < Number(secs) * 1000) {
+    await pg.keyboard.down('Space');
+    await pg.waitForTimeout(260);
+    await pg.keyboard.up('Space');
+    await pg.waitForTimeout(840);
+  }
+  await pg.keyboard.up('ArrowRight');
 }
-await pg.keyboard.up('ArrowRight');
 const rows = await pg.evaluate(() => { window.__st.on = false; return window.__st.rows; });
 if (!rows.length) console.log('NO FRAMES: the timing hook never ran (the page loaded another copy of engine.ts?)');
 const hero = await pg.evaluate(() => { const e = window.__st.eng; return e ? { x: Math.round(e.player.x), y: Math.round(e.player.y), zoom: e.zoom } : null; });
