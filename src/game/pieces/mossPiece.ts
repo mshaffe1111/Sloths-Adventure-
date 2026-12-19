@@ -22,6 +22,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PlayerState } from '../types.ts';
 import { MOSS, mossAt, mossCamBox, mossPath, mossS, MOSS_CAM, type MossPath, type MossRide, type MossRun } from '../mossSlide.ts';
 import { PHYS } from '../physics.ts';
+import { MOSS_FACE } from '../mossBody.ts';
 import { drawSlidePokey, MOSS_ART, MOSS_ART_FIT, mossPic, mossRockB, warmMossArt, type SlideCell } from '../mossArt.ts';
 import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
 
@@ -39,7 +40,7 @@ import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
  */
 export const MOSS_LAY = {
   bend: 0.05, slice: 128, turn: 0.25, pool: 200, lipCut: 100,
-  face: { step: 46, jag: [0, 16, 6, 24, 10, 30, 14, 4], slant: 5, max: 90 },
+  face: MOSS_FACE,
   col: 128,
   join: { w: 72, step: 12, under: 34, near: 8 },
 } as const;
