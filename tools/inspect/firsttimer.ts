@@ -1250,7 +1250,7 @@ const ROLL_STOP_AT = 0.9;
  * ROLL_JUMP_HOLD s: head-on the way he is going; a ball from behind stops him (ROLL_STOP_AT) and he jumps straight up; it rolls under him. Any stage by its data. With it off he walks on into the ball
  * (helpBots.ts --off jumpRoll: the planted run, hit).
  */
-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, jumpRoll: true, lead: true, deliver: true, friends: true, leafStepOff: true, diveStand: true };
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, jumpRoll: true, lead: true, deliver: true, friends: true, leafStepOff: true, diveStand: true, ropeAlong: true };
 /**
  * (ENG-BOTLEAF) `leafStepOff`, a known leaf over a plain step down: walked off a ledge (no jump of his own in flight), with the floor a
  * fall lands him on carrying his way on (fallsOntoWay: the route's next points lie on its top), he lets himself fall onto it, as a player
@@ -1260,6 +1260,8 @@ export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream
  * every tier but the kid rescued at both, REL-45 12-19). A gap crossing keeps the leaf: the floor under it (a pit's) is not on his route.
  * (ENG-BOTLEAF) `diveStand`, the dive pass's wait for her wake (diveStep): while it is not blowing long enough to carry him, he waits AT
  * the lip (DIVE_SKILL.edge), not up to DIVE_SKILL.stop back. With it off he stands where he stopped, and a blow is spent on his walk.
+ * (ENG-BOTLEAF2) `ropeAlong`, on a rope the way along it is the route's own x: 'the way on is below, close across' (keep the way he was
+ * going) is not read while he hangs, where the rope's points lie under his hands. With it off a stale way sends him back along the line.
  */
 /**
  * (ENG-39C) `friends`, the friends' chimney (friends.ts; pieces/friendsPiece.ts; direct/lay.ts Beat.friends): read off what a person
@@ -4131,7 +4133,12 @@ export class FirstTimerRun {
       // (the way on is below, close across: he keeps going the way he was until he finds the edge, never turns back for it)
       // (a tier bot heads the way the route goes on from there, not back the way a bounce threw him, which on w1-twin-mushroom-fork put
       // him on the mushroom again and again)
-      if (dy > 40 && Math.abs(dx) < 120 && this.way !== 0 && !p.isVineSwinging) {
+      // (not hanging on a rope (SKILLS.ropeAlong): the route's rope points lie under his hands by the line's own drop (58 px on 4-4's
+      //  soldiers' lines), so on a line the way on read as 'below, close across' every frame and a stale way steered him: respawned on
+      //  L11's hung deck, the kid's hop up to the line flicked the way back once, and on the line he went back along it to its start,
+      //  2,000 px, a rescue (hopJudged 'hung deck', long line A, kid seed 2, once 4-2's leaf was known: ENG-BOTLEAF2). On a rope the way
+      //  along it is the route's own x)
+      if (dy > 40 && Math.abs(dx) < 120 && this.way !== 0 && !p.isVineSwinging && !(SKILLS.ropeAlong && p.hanging)) {
         const far = who.holdQ ? this.prog.target(p, 240) : null;
         dir = far && Math.abs(far.x - p.x) > 40 ? (far.x > p.x ? 1 : -1) : this.way;
         // (and not over a bounce mushroom on his own ledge: off the other end. v16 middle Easy: up on a ledge over the route, he
