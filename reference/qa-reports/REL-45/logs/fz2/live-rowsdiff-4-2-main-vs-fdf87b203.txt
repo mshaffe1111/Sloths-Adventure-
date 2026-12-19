@@ -1,0 +1,11 @@
+runs main 108 head 108; same 98; differ 10
+  DIFF ('4-2', 'child', 'easy', 2): time 259.7 -> 271.1
+  DIFF ('4-2', 'child', 'easy', 5): time 315 -> 267.2
+  DIFF ('4-2', 'child', 'easy', 6): time 265.7 -> 265.2
+  DIFF ('4-2', 'child', 'easy', 7): time 250.4 -> 257.2
+  DIFF ('4-2', 'child', 'easy', 8): time 280.1 -> 267.8
+  DIFF ('4-2', 'child', 'normal', 1): time 361.1 -> 357.4
+  DIFF ('4-2', 'child', 'normal', 5): time 382 -> 390.2
+  DIFF ('4-2', 'child', 'normal', 7): time 366 -> 367.4
+  DIFF ('4-2', 'child', 'normal', 10): time 860.8 -> 591.2
+  DIFF ('4-2', 'kid', 'easy', 10): time 148.2 -> 148.6
