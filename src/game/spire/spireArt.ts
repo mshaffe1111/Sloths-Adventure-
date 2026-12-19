@@ -57,7 +57,9 @@ export const SPIRE_PAINT = {
 export const COURSE = 45, WALL_H = 8 * COURSE;
 /** the crown: its foot this far down over the wall's top (world px; README-49: 22 px at 2x), and how many of it go round C (2: its stones
  *  0.7x as wide as painted; one would stretch them 1.4x, the nearer to the wall's 0.93x) */
-export const CROWN = { foot: 11, tiles: 2 } as const;
+export const CROWN = { foot: 11, tiles: 2, /** drawn to this angle each side, not to the rock's edge: past it the turn squeezes a broken stone
+  *  standing up out of the band to a dark sliver a few px wide, a line up the rock's edge into the sky (the lead's send-back 12-19);
+  *  here (cos 0.2) the crown's edge is 2.3% of r from the rock's, under the edge's shading */ limb: Math.acos(0.2) } as const;
 /** the wall's tiles round C: as many as keep its width nearest as painted */
 export const wallTiles = (cPx: number, tileW: number): number => Math.max(1, Math.round(cPx / tileW));
 
@@ -288,10 +290,10 @@ export function clipOutsideRock(ctx: CanvasRenderingContext2D, s: SpireSpec, axi
  * v0..v0+vh (px) are drawn from `top` (device px, at the front) `H` device px tall. `dark` stamps it at the round shading's darkness, slice by
  * slice (the crown's shadow). Its columns are the strip's (stripU), the picture C round.
  */
-function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, dark: boolean): void {
+function stampRound(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, img: Pic, top: number, H: number, v0: number, vh: number, dark: boolean, lim = Math.PI / 2): void {
   const W = img.width, k = v.k;
-  for (let a0 = -Math.PI / 2; a0 < Math.PI / 2 - 1e-6; ) {
-    const a1 = Math.min(Math.PI / 2, a0 + Math.min(sliceWidth(a0, s.r, TILT_SIN, k), dark ? SHADOW_STEP : Math.PI));
+  for (let a0 = -lim; a0 < lim - 1e-6; ) {
+    const a1 = Math.min(lim, a0 + Math.min(sliceWidth(a0, s.r, TILT_SIN, k), dark ? SHADOW_STEP : Math.PI));
     if (dark) ctx.globalAlpha = darkAt(Math.sin((a0 + a1) / 2));
     const u0 = (stripU(s, v.centre + a0 * s.r) / circ(s)) * W, uw = ((a1 - a0) * s.r * W) / circ(s), yA = ry(s, v, top, a0), yB = ry(s, v, top, a1);
     if (u0 + uw <= W) shearStamp(ctx, img, u0, uw, vh, rx(s, v, a0), rx(s, v, a1), yA, yB, H, v0);
@@ -345,8 +347,8 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
   if (b?.crown) {
     const ch = b.crown[0].height / TS, cTop = s.top + CROWN.foot - ch;
     if (cTop < v.camY + v.vh && cTop + ch + s.r * TILT_SIN > v.camY) {
-      stampRound(ctx, s, v, b.crown[0], (cTop - v.camY) * k, ch * k, 0, b.crown[0].height, false);
-      stampRound(ctx, s, v, b.crown[1], (cTop - v.camY) * k, ch * k, 0, b.crown[1].height, true);
+      stampRound(ctx, s, v, b.crown[0], (cTop - v.camY) * k, ch * k, 0, b.crown[0].height, false, CROWN.limb);
+      stampRound(ctx, s, v, b.crown[1], (cTop - v.camY) * k, ch * k, 0, b.crown[1].height, true, CROWN.limb);
     }
   }
   if (b?.ledges) drawLedges(ctx, s, v, b.ledges, ledges, false);

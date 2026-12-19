@@ -3,7 +3,8 @@
  * code, with no adapter per kind. The engine hands a draw function this wrapper in place of the canvas: the function draws in flat world
  * px as it always does, and before each call that places something (an image, a rect, a path's point, an arc, a line of text) the wrapper
  * sets the real canvas's transform to the spire's projection LINEARISED AT THAT CALL'S OWN WORLD POINT (spire.ts: a flat x sits at the
- * angle (x - centre) / R; on the screen it is at the axis + R sin(angle), its width shrunk by cos(angle), lifted by the look down). So
+ * angle (x - centre) / R; on the screen it is at the axis + R sin(angle), its width shrunk by cos(angle), lifted by the look down and
+ * sloped as the look down slopes there). So
  * each path point lands exactly where the round spire puts it, and each picture or rect is placed and narrowed at its middle (exact for a
  * thing narrow next to the spire; a wide one bows less than the rock: a level lays wide pieces in parts). Nothing is drawn twice, so no
  * draw call is added (drawcheck's counts are the flat pass's); the wrapper only sets the transform, the cheap call.
@@ -77,10 +78,14 @@ export class SpireCtx {
       if (!clamp) { this.behind++; return false; }
       a = a > 0 ? this.lim : -this.lim;
     }
-    const cos = Math.cos(a), sx = v.axis + this.rad * Math.sin(a), dy = -v.camY - this.rad * (1 - cos) * TILT_SIN;
+    const cos = Math.cos(a), sin = Math.sin(a), sx = v.axis + this.rad * sin, dy = -v.camY - this.rad * (1 - cos) * TILT_SIN;
     // (the point's own world x lands on sx: on the face where it is, or held at the edge where it is behind it)
     const e = sx - cos * wx;
-    c.setTransform(k * cos * m[0], k * m[1], k * cos * m[2], k * m[3], k * (cos * m[4] + e), k * (m[5] + dy));
+    // (and the look down's slope there: a step along the round lifts by sin(a) * TILT_SIN of it on the screen, as the ledges' tops climb
+    //  toward the rock's edge, so a thing's foot follows the ledge's drawn top across its width at every turn, not only at the front. Flat,
+    //  the exit's gate stood 10-13 px over the ledge on its near side half way round and at the rim: the lead's send-back 12-19)
+    const lift = sin * TILT_SIN;
+    c.setTransform(k * cos * m[0], k * (m[1] - lift * m[0]), k * cos * m[2], k * (m[3] - lift * m[2]), k * (cos * m[4] + e), k * (m[5] + dy - lift * (m[4] - wx)));
     return true;
   }
 

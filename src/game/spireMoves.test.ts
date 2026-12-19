@@ -16,7 +16,7 @@ import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStag
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
-import { LEDGE_LOOK } from './spire/spireArt.ts';
+import { LEDGE_LOOK, SPIRE_TILT } from './spire/spireArt.ts';
 import { lessonDotLine } from './lessons.ts';
 import { dotText } from './dotLines.ts';
 import { spireKindFaults } from './spire/spireKinds.ts';
@@ -68,6 +68,35 @@ test('the projecting context: each call drawn at its own point round the spire; 
     sc.end();
   }
   // (one turn on, the camera one turn on: the same transforms; asserted above by placing in both)
+});
+
+/** how far a foot drawn through the ledge pass is from the ledge's drawn top under it (device px; + = into the ledge's top band, - = over
+ *  it, floating), at each of its two corners and its middle: a picture `w` px wide standing at x (its foot at `floor`) */
+function footGaps(sc: SpireCtx, x: number, w: number, floor: number, k: number, axis: number, centre: number, camY: number): number[] {
+  const { ctx, calls } = recorder();
+  const p = sc.begin(ctx, SP, { centre, camX: centre - axis, camY, axis, k, out: SP.depth });
+  p.drawImage({ width: w, height: 100 } as unknown as CanvasImageSource, x - w / 2, floor - 100, w, 100);
+  sc.end();
+  const R = SP.r + SP.depth, T = Math.sin(SPIRE_TILT), out: number[] = [];
+  for (const dx of [-w / 2, 0, w / 2]) {
+    const [X, Y] = place(calls[0].t, x + dx, floor);
+    const u = (X / k - axis) / R;
+    // (a corner past the rock's edge stands on nothing drawn: not judged)
+    if (Math.abs(u) >= 1) continue;
+    const a = Math.asin(u);
+    out.push(Y - k * (floor - camY - R * (1 - Math.cos(a)) * T));
+  }
+  return out;
+}
+
+test('what stands on a ledge has its foot on the ledge\'s drawn top at its own point of the round: at the front, half way and at the rim (the exit\'s gate, 120 px wide)', () => {
+  const k = 2, axis = 206, camY = 0, centre = 5000, floor = 400, sc = new SpireCtx();
+  for (const [where, a] of [['the front', 0], ['half way', Math.PI / 4], ['the rim', 1.25]] as const) {
+    const gaps = footGaps(sc, centre + a * SP.r, 120, floor, k, axis, centre, camY);
+    assert.ok(gaps.length >= 2, `${where}: judged at ${gaps.length} points`);
+    // (never over the top; into its top band (LEDGE_FACE.top, 9 world px) at most: the round's own bow under a wide foot)
+    for (const g of gaps) assert.ok(g >= -1 && g <= 9 * k, `${where}: the foot ${g.toFixed(1)} px from the ledge's top (${gaps.map((q) => q.toFixed(1)).join(', ')})`);
+  }
 });
 
 for (const s of ['normal', 'easy'] as const) {
