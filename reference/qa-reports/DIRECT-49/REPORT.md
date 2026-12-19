@@ -18,7 +18,7 @@ NEXT STEP: merge each head the lead names, one merge commit each, every conflict
 - the stills (`tools/stills49.mjs`, the beats from `tools/stillbeats49.mts`);
 - the lock vs the release head (`tools/engine/lockall.ts --layouts 4`).
 
-Start 4:31 PM ET (clock, pasted). GO 4:38 PM. This report 6:52 PM; the session is still open for the merges above. Base 2c15f3031
+Start 4:31 PM ET (clock, pasted). GO 4:38 PM. This report 6:50 PM (date); the session is still open for the merges above. Base 2c15f3031
 (t-eng-49b). Branch t-direct-49, head at this report 9634fd62a (+ this report). Cost so far $24.96 (get_session usage.cost_usd, 6:50 PM).
 Everything below is CHECKED by me (my run, the log named) unless it says REPORTED.
 
