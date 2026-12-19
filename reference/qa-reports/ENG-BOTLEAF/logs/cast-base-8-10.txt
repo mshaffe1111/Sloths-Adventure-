@@ -1,0 +1,11 @@
+castBots 8-10, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 12/12; under the floor 12; time median 7.1 s (min 7.1); hits 19 lives 0 (hazard:thing 12, other 7); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 12/12; under the floor 12; time median 7.1 s (min 7.1); hits 17 lives 0 (hazard:thing 11, other 6); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 12/12; under the floor 12; time median 7.1 s (min 7.1); hits 17 lives 0 (hazard:thing 14, other 3); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 12/12; under the floor 12; time median 7.1 s (min 7.1); hits 16 lives 0 (hazard:thing 14, other 2); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 12/12; under the floor 12; time median 20.3 s (min 16.1); hits 61 lives 4 (hazard:thing 46, other 19); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 12/12; under the floor 12; time median 14.1 s (min 9.5); hits 29 lives 0 (hazard:thing 19, other 10); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 12/12; under the floor 12; time median 9.7 s (min 8.2); hits 18 lives 0 (hazard:thing 8, other 10); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 12; time median 8.4 s (min 7.1); hits 18 lives 0 (hazard:thing 9, other 9); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 12/12; under the floor 12; time median 8 s (min 7.1); hits 20 lives 0 (hazard:thing 10, other 10); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+EXIT 0

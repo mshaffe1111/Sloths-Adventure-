@@ -1,0 +1,3 @@
+castBots 4-6, seeds 13-40; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+child  normal PASS 28/28; under the floor 0; time median 285.9 s (min 257); hits 6 lives 0 (other 6); cleared none; told of traps 0/28; first trap sprung 0/28; traps sprung 0/0; turned back 0; left 0
+EXIT 0
