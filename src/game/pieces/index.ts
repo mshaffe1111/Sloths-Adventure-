@@ -135,6 +135,12 @@ export function carryPieces(pieces: readonly StagePiece[], host: PieceHost): boo
   return any;
 }
 
+/** a piece draws him this frame in its own pose (StagePiece.drawHero): true when one did */
+export function piecesDrawHero(pieces: readonly StagePiece[], ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+  for (const piece of pieces) if (piece.drawHero?.(ctx, host)) return true;
+  return false;
+}
+
 /** some piece's exit moment is still playing (StagePiece.exitHolds): the clear card waits */
 export function piecesHold(pieces: readonly StagePiece[]): boolean {
   for (const piece of pieces) if (piece.exitHolds?.()) return true;

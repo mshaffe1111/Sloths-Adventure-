@@ -151,7 +151,7 @@ import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
-import { carryPieces, drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { carryPieces, piecesDrawHero, drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
@@ -3403,6 +3403,8 @@ export class GameEngine {
       else p.sliding = undefined;
       this.mossThrown = false;
       if (p.grounded) { this.mossCarry = false; this.mossThrowVy = 0; }
+      // (flung off the moss until he is down, holds on, opens the leaf or jumps again in the air)
+      if (p.flung && (p.grounded || p.climbing || p.hanging || p.isVineSwinging || this.glide.on || p.isDoubleJumping)) p.flung = undefined;
 
       // calm water (swim.ts): in deep enough, he swims; it never costs a life
       this.swimCheck(dt);
@@ -8917,6 +8919,7 @@ export class GameEngine {
       this.mossCarry = true;
       this.mossThrowVy = Math.min(0, o.vy);
       this.mossThrown = true;
+      p.flung = true;
     } else p.vy = 0;
   }
 
@@ -8925,6 +8928,7 @@ export class GameEngine {
     this.mossRide = null;
     this.mossStuck = 0;
     this.player.sliding = undefined;
+    this.player.flung = undefined;
     this.lanternSetBack(this.checkpoint.x, this.checkpoint.y);
     if (!this.mossSetBackSaid) {
       this.mossSetBackSaid = true;
@@ -8951,6 +8955,7 @@ export class GameEngine {
 
   private groundJump() {
     const p = this.player;
+    p.flung = undefined;
     // (the fog decides at the take-off, as the run code does for a press on the ground: a buffered jump leaves on the landing frame,
     // before that code sees him grounded, so without this it kept the awake flag of the flight that brought him down)
     if (p.grounded) this.flightClear = this.drowsy <= 0;
@@ -9583,7 +9588,9 @@ export class GameEngine {
     // carrying, throwing or setting down: Matt's carry poses (puzzlePlay.ts drawPokey)
     // (Meeca's stage: her own sheet draws her carrying, in the chair and on the silk: meecaArt.ts meecaPose)
     // (7-4's crumble: the floor's painted break and Matt's falling poses, w7SlideRun.ts)
-    const kitPose = !!this.mc || (!!this.slideRun && this.slideRun.drawHero(ctx, this.player)) || (!!this.kit && this.kit.drawPokey(ctx, this.player));
+    // (a piece's own pose: 4-7's painted slide frames on the moss, pieces/mossPiece.ts drawHero)
+    const kitPose = !!this.mc || (!!this.slideRun && this.slideRun.drawHero(ctx, this.player)) || (!!this.kit && this.kit.drawPokey(ctx, this.player))
+      || (this.pieces.length > 0 && piecesDrawHero(this.pieces, ctx, this.pieceHost));
     // still in cover with the cast watching (1-7): the moss comes over him as the calm comes in, laid over only his own drawing (hurtFlash.ts
     // withWash); never outside cover (castPlay.ts calmNow), so it never says 'hidden' where the eagle sees him
     const moss = this.cast && !kitPose ? this.cast.calmNow(this.easy) : 0;

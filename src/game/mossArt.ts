@@ -1,0 +1,82 @@
+/**
+ * mossArt — 4-7's painted moss slide (ENG-47B; the lead's Hugging Face cut, reference/art/hf789/cut/47, sizes.json there; catalog rows
+ * w4-47#*). Every file is at 2x world (Pokey 89 world tall standing):
+ *   - 'crust'     THE WET-MOSS CRUST: a band 512 x 48 world that tiles left-right; its top edge is the surface he slides on (the moss's
+ *                 ragged top lies MOSS_ART_FIT.crustTop under the picture's top on average), rock with moss drips at its foot. Drawn
+ *                 SHEARED along the run (verticals stay vertical): pieces/mossPiece.ts
+ *   - 'top'       THE MOSS TOP: a mossy slab 160 x 96 world whose right end tips over; at a run's ground end where a floor tips into it
+ *   - 'dip'       THE MOSS DIP: a mossy slab 256 x 80 world with standing water in it; at a valley's foot and on a rest pool
+ *   - 'lip'       THE MOSS LIP: an up-ramp 192 x 112 world ending in a cut rock face with water dripping off; at a lip, its corner on the
+ *                 run's end (mirrored for a left end)
+ *   - 'slide'     POKEY SLIDING: 4 cells of 100 x 100 world (slide, slide-b the wobble, lean, flung), his contact point at (50, 95) in each
+ *   - 'surprised' the slide cell with a surprised face, same cell and contact point (his first slide)
+ * Each is drawn from its own picture at its world size, never a shape. A piece that fails to load stays undrawn (the moss piece then
+ * draws nothing for it: the stage stays playable, the surface is in the data).
+ */
+const U = (n: string) => new URL(`../assets/w4-47/${n}`, import.meta.url).href;
+
+export type MossPic = 'crust' | 'top' | 'dip' | 'lip' | 'slide' | 'surprised';
+/** each picture's drawn size (world px: its file at 2x) */
+export const MOSS_ART: Record<MossPic, { w: number; h: number }> = {
+  crust: { w: 512, h: 48 }, top: { w: 160, h: 96 }, dip: { w: 256, h: 80 }, lip: { w: 192, h: 112 }, slide: { w: 400, h: 100 },
+  surprised: { w: 100, h: 100 },
+};
+/**
+ * Where each picture meets the surface (world px, read from the pictures' own alpha, ENG-47B):
+ *   crustTop  the crust's moss top lies this far under the picture's top, on average along a repeat (its ragged top runs 0-12)
+ *   topY      the moss top's walking line under its picture's top (18-22 along its flat; its right end tips down from x 140)
+ *   dipY      the dip's mossy top under its picture's top at its middle (31; its ends fall away to 57 at the left)
+ *   lipY      the lip's flat top under its picture's top (25, x 108-168), its corner (the top's right end over the face) at x 172
+ *   cell      Pokey's cell and his contact point in it (feet on the surface)
+ */
+export const MOSS_ART_FIT = {
+  crustTop: 6,
+  topY: 19, topEdge: 140,
+  dipY: 31,
+  lipY: 25, lipCorner: 172, lipFlat0: 108,
+  cell: { w: 100, h: 100, cx: 50, cy: 95 },
+} as const;
+/** the slide sheet's cells, left to right */
+export const SLIDE_CELLS = ['slide', 'slide-b', 'lean', 'flung'] as const;
+export type SlideCell = (typeof SLIDE_CELLS)[number] | 'surprised';
+
+const FILES: Record<MossPic, string> = {
+  crust: 'crust.webp', top: 'moss-top.webp', dip: 'moss-dip.webp', lip: 'moss-lip.webp', slide: 'pk-slide.webp', surprised: 'pk-surprised.webp',
+};
+const pics: Partial<Record<MossPic, HTMLImageElement>> = {};
+let started = false;
+
+/** start loading the moss pictures (once) */
+export function warmMossArt(): void {
+  if (started || typeof Image === 'undefined') return;
+  started = true;
+  for (const [k, f] of Object.entries(FILES) as Array<[MossPic, string]>) {
+    const img = new Image();
+    img.onload = () => { pics[k] = img; };
+    img.src = U(f);
+  }
+}
+
+/** a picture once it has loaded, else null */
+export function mossPic(k: MossPic): HTMLImageElement | null {
+  return pics[k] ?? null;
+}
+
+/**
+ * Pokey on the moss, from the slide sheet: the cell `cell` with his contact point at (x, y), turned by `a` (radians, the slope under him,
+ * y down) and facing `facing`. False when the sheet has not loaded (the caller draws the standard hero instead).
+ */
+export function drawSlidePokey(ctx: CanvasRenderingContext2D, cell: SlideCell, x: number, y: number, a: number, facing: number): boolean {
+  const pic = mossPic(cell === 'surprised' ? 'surprised' : 'slide');
+  if (!pic) return false;
+  const C = MOSS_ART_FIT.cell;
+  const i = cell === 'surprised' ? 0 : SLIDE_CELLS.indexOf(cell);
+  const fw = pic.naturalWidth / (cell === 'surprised' ? 1 : SLIDE_CELLS.length);
+  ctx.save();
+  ctx.translate(x, y);
+  if (a) ctx.rotate(a);
+  if (facing < 0) ctx.scale(-1, 1);
+  ctx.drawImage(pic, i * fw, 0, fw, pic.naturalHeight, -C.cx, -C.cy, C.w, C.h);
+  ctx.restore();
+  return true;
+}

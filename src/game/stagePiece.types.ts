@@ -178,6 +178,12 @@ export interface StagePiece {
    * it does. While any piece carries him no life is lost and no fall sets him back (the engine, carryPieces)
    */
   carry?(host: PieceHost): boolean;
+  /**
+   * draws HIM this frame in a pose of this piece's own (4-7's moss: his painted slide frames turned to the slope, pieces/mossPiece.ts), in
+   * place of the standard hero: true when it drew him. Asked where the engine draws him, after a kit's own poses; the first piece that
+   * draws him wins
+   */
+  drawHero?(ctx: CanvasRenderingContext2D, host: PieceHost): boolean;
   /** what this piece adds to the stage's report as it ends (badges.ts StageStats), or nothing */
   stats?(): Partial<StageStats> | undefined;
 }

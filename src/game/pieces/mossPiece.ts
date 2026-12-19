@@ -6,8 +6,12 @@
  * A SLOPE (piece 4, slideRocks.ts): set off by him, their shadow on the moss, the fall, the rock lying across the slope ('world', behind
  * him; 4-1's painted rock and its burst), a touch a heart (hurts: the engine's one damagePlayer, no knock-back on the moss).
  *
- * STAND-IN DRAWING (the lead's ruling, 12-15: "draw with plain stand-ins, nothing final in code" until the stills show the real shapes):
- * a flat rock fill and a two-tone crust band. The painted crust strip, top, dip and lip replace it.
+ * THE PAINTING (ENG-47B; the lead's Hugging Face cut, mossArt.ts): each run's rock body is World 4's cliff rock (4-1's gorge face,
+ * gorgeArt.ts), tiled under the surface down to the view's foot; the wet-moss crust is laid along the surface in slices, each SHEARED to
+ * the run's slope there (verticals stay vertical, so the crust's drips hang straight); the painted dip lies on each rest pool and in each
+ * valley, the painted top over each crest where the run tips into a steeper fall, and the painted lip at each lip end, its corner on the
+ * end. And HIM on the moss (drawHero): his painted slide frames turned to the slope under him; surprised on his first slide, the wobble
+ * at speed, leaning back on a rise, flung off a lip. Until a picture loads, that part stays undrawn (the standard hero draws him).
  * No stage id, world number, seed or x of its own: all of it from the stage's data.
  */
 import type { PieceHurt, PieceKind, PieceLayer, PieceHost, StagePiece } from '../stagePiece.types.ts';
@@ -17,9 +21,28 @@ import { drawW4, w4ArtReady, w4Height } from '../w4Art.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import { MOSS, mossAt, mossCamBox, mossPath, mossS, MOSS_CAM, type MossPath, type MossRide } from '../mossSlide.ts';
 import { PHYS } from '../physics.ts';
+import { drawSlidePokey, MOSS_ART, MOSS_ART_FIT, mossPic, warmMossArt, type SlideCell } from '../mossArt.ts';
+import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
 
-/** the stand-in's look: the crust's depth (px) and its colours */
-export const MOSS_LOOK = { crust: 16, sheen: 4, rock: '#3b4a3f', crustFill: '#4f7d3a', sheenFill: '#9fd07a', every: 8 } as const;
+/**
+ * How the painting is laid along a run:
+ *   bend    a crust slice runs on until the slope under it turns by this much (radians): straight stretches are one slice a repeat
+ *   slice   … and is never wider than this (px)
+ *   turn    a joint whose slope turns by this much or more (radians) is a VALLEY (turning up: the dip) or a CREST (turning down: the top)
+ *   pool    a level stretch at least this long (px) is a rest pool: the dip lies on its middle
+ *   lipCut  the lip picture is drawn from this x of it (world px): its flat top and face; the ramp left of it lies under the crust
+ */
+export const MOSS_LAY = { bend: 0.05, slice: 128, turn: 0.25, pool: 200, lipCut: 100 } as const;
+/**
+ * His slide frames (drawHero):
+ *   surprise  his first slide on a visit: the surprised face this long (s)
+ *   wobble    at speed (over `fast` of the top speed) the wobble frame for `on` s in every `every` s
+ *   rise      on a rise (climbing the slope against its fall by more than this sine) he leans back
+ */
+export const SLIDE_POSE = { surprise: 1.1, wobble: { fast: 0.6, every: 1.3, on: 0.3 }, rise: 0.08 } as const;
+
+/** a painted joint piece laid on a run: where its anchor sits, the slope it is sheared to, mirrored or not */
+interface MossDecor { pic: 'top' | 'dip' | 'lip'; x: number; y: number; k: number; flip: boolean }
 
 class MossPiece implements StagePiece {
   readonly kind = 'moss';
@@ -30,8 +53,16 @@ class MossPiece implements StagePiece {
   /** when each burst (for its painted burst), NaN: not burst */
   private readonly burst: number[];
 
+  /** the painted joint pieces, in the order drawn (dips, then tops, then lips) */
+  private readonly decor: MossDecor[];
+  /** when his first slide on this visit began (game time, s); NaN: not yet */
+  private firstRide = NaN;
+
   constructor(stage: GeneratedStage) {
     this.paths = (stage.moss ?? []).map(mossPath);
+    this.decor = this.paths.flatMap(mossDecor).sort((a, b) => ORDER[a.pic] - ORDER[b.pic]);
+    warmMossArt();
+    warmGorgeArt();
     this.rocks = stage.slideRocks ?? [];
     this.states = this.rocks.map(newSlideRock);
     this.burst = this.rocks.map(() => NaN);
@@ -111,39 +142,40 @@ class MossPiece implements StagePiece {
       this.drawRocks(ctx, host, vx0, vx1);
       return;
     }
-    const step = Math.max(1, Math.round(MOSS_LOOK.every / MOSS.ds));
     for (const m of this.paths) {
       if (m.x1 < vx0 || m.x0 > vx1) continue;
-      // (the rows in view, every MOSS_LOOK.every px along)
+      // (the rows in view)
       let j0 = 0, j1 = m.x.length - 1;
       while (j0 < j1 && m.x[j0] < vx0) j0++;
       while (j1 > j0 && m.x[j1] > vx1) j1--;
       j0 = Math.max(0, j0 - 1);
       j1 = Math.min(m.x.length - 1, j1 + 1);
-      // the rock body, down to the view's foot
-      ctx.fillStyle = MOSS_LOOK.rock;
-      ctx.beginPath();
-      ctx.moveTo(m.x[j0], foot);
-      for (let j = j0; j <= j1; j += step) ctx.lineTo(m.x[j], m.y[j]);
-      ctx.lineTo(m.x[j1], m.y[j1]);
-      ctx.lineTo(m.x[j1], foot);
-      ctx.closePath();
-      ctx.fill();
-      // the crust and its wet sheen, as bands along the surface
-      for (const [w, fill] of [[MOSS_LOOK.crust, MOSS_LOOK.crustFill], [MOSS_LOOK.sheen, MOSS_LOOK.sheenFill]] as const) {
-        ctx.strokeStyle = fill;
-        ctx.lineWidth = w;
-        ctx.lineJoin = 'round';
-        ctx.beginPath();
-        // (offset down by half the band, so its top is the surface he slides on)
-        for (let j = j0; j <= j1; j += step) {
-          const nx = -Math.sin(m.a[j]), ny = Math.cos(m.a[j]);
-          const x = m.x[j] + (nx * w) / 2, y = m.y[j] + (ny * w) / 2;
-          if (j === j0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-        ctx.stroke();
-      }
+      drawBody(ctx, m, j0, j1, v.y - 40, foot);
+      drawCrust(ctx, m, j0, j1);
     }
+    for (const d of this.decor) drawDecor(ctx, d, vx0, vx1);
+  }
+
+  /** him on the moss in his painted slide frames (StagePiece.drawHero): on a run, or flung off one; false otherwise */
+  drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
+    const p = host.player;
+    if (p.sliding === undefined && !p.flung) return false;
+    if (p.sliding !== undefined && Number.isNaN(this.firstRide)) this.firstRide = host.t;
+    let cell: SlideCell;
+    let a = 0;
+    if (p.sliding === undefined) cell = 'flung';
+    else {
+      a = p.sliding;
+      const v = Math.hypot(p.vx, p.vy), top = host.easy ? MOSS.top.easy : MOSS.top.normal;
+      // (climbing the slope: moving against its fall)
+      const rising = v > 1 && Math.sign(p.vx) * Math.sin(a) < -SLIDE_POSE.rise;
+      const W = SLIDE_POSE.wobble;
+      if (host.t - this.firstRide < SLIDE_POSE.surprise) cell = 'surprised';
+      else if (rising) cell = 'lean';
+      else if (v > W.fast * top && (host.t % W.every) < W.on) cell = 'slide-b';
+      else cell = 'slide';
+    }
+    return drawSlidePokey(ctx, cell, p.x, p.y, a, p.facing);
   }
 
   /** the rocks: the shadow growing on the moss through the warning and the fall, the rock falling and lying (4-1's painted rock), the burst */
@@ -169,6 +201,105 @@ class MossPiece implements StagePiece {
       } else if (a.phase === 'lie') drawW4(ctx, n, r.x, r.land + 4, w);
     }
   }
+}
+
+const ORDER = { dip: 0, top: 1, lip: 2 } as const;
+
+/** the painted joint pieces a run lays (MossDecor): a dip in each valley and on each rest pool, a top over each crest that tips into a
+ *  steeper fall, a lip at each lip end (its corner on the end; mirrored at a left end) */
+export function mossDecor(m: MossPath): MossDecor[] {
+  const out: MossDecor[] = [];
+  const P = m.run.pts;
+  const ang = (i: number) => Math.atan2(P[i + 1].y - P[i].y, P[i + 1].x - P[i].x);
+  const level = (t: number) => Math.abs(Math.sin(t)) < MOSS.flat;
+  const yAt = (x: number) => mossAt(m, mossS(m, x)).y;
+  for (let i = 0; i + 1 < P.length; i++) {
+    // (a rest pool: a level stretch long enough to stop on)
+    if (level(ang(i)) && P[i + 1].x - P[i].x >= MOSS_LAY.pool) {
+      const x = (P[i].x + P[i + 1].x) / 2;
+      out.push({ pic: 'dip', x, y: yAt(x), k: 0, flip: false });
+    }
+  }
+  for (let i = 1; i + 1 < P.length; i++) {
+    const t0 = ang(i - 1), t1 = ang(i), turn = t1 - t0;
+    if (turn <= -MOSS_LAY.turn && !level(t0) && !level(t1)) {
+      // (a valley: the dip at its lowest point, along the arc)
+      let jb = 0;
+      for (let j = 0; j < m.x.length; j++) if (Math.abs(m.x[j] - P[i].x) < MOSS.r * 1.5 && (jb === 0 || m.y[j] > m.y[jb])) jb = j;
+      out.push({ pic: 'dip', x: m.x[jb], y: m.y[jb], k: 0, flip: false });
+    } else if (turn >= MOSS_LAY.turn) {
+      // (a crest: the top's flat on the slope coming in, its tip at the joint; mirrored when the fall is to the left)
+      // (it tips to the right when the stretch after it falls right more steeply than the one before it rises; else to the left)
+      const left = !(t1 > -t0);
+      out.push(left
+        ? { pic: 'top', x: P[i].x, y: P[i].y, k: Math.tan(t1), flip: true }
+        : { pic: 'top', x: P[i].x, y: P[i].y, k: Math.tan(t0), flip: false });
+    }
+  }
+  // (each lip end: the lip's corner on the end, its flat sheared to the run's last stretch)
+  if (m.run.ends[1] === 'lip') { const n = P.length - 1; out.push({ pic: 'lip', x: P[n].x, y: P[n].y, k: Math.tan(ang(n - 1)), flip: false }); }
+  if (m.run.ends[0] === 'lip') out.push({ pic: 'lip', x: P[0].x, y: P[0].y, k: Math.tan(ang(0)), flip: true });
+  return out;
+}
+
+/** the rock under a run, down to `foot`: World 4's cliff rock tiled, clipped to the run's body (rows j0..j1) */
+function drawBody(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: number, top: number, foot: number) {
+  const pic = gorgePic('face');
+  if (!pic) return;
+  const T = GORGE_ART.face;
+  let ymin = Infinity;
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(m.x[j0], foot);
+  for (let j = j0; j <= j1; j += 4) { ctx.lineTo(m.x[j], m.y[j] + MOSS_ART.crust.h / 2); ymin = Math.min(ymin, m.y[j]); }
+  ctx.lineTo(m.x[j1], m.y[j1] + MOSS_ART.crust.h / 2);
+  ctx.lineTo(m.x[j1], foot);
+  ctx.closePath();
+  ctx.clip();
+  const x0 = m.x[j0], x1 = m.x[j1], y0 = Math.max(top, ymin);
+  for (let tx = Math.floor(x0 / T.w) * T.w; tx < x1; tx += T.w)
+    for (let ty = Math.floor(y0 / T.h) * T.h; ty < foot; ty += T.h) ctx.drawImage(pic, tx, ty, T.w, T.h);
+  ctx.restore();
+}
+
+/** the crust along a run (rows j0..j1): slices, each sheared to the slope across it, the picture's repeat read from the run's own x */
+function drawCrust(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: number) {
+  const pic = mossPic('crust');
+  if (!pic) return;
+  const C = MOSS_ART.crust, sx = pic.naturalWidth / C.w, lift = MOSS_ART_FIT.crustTop;
+  let i = j0;
+  while (i < j1) {
+    // (run on while the slope holds, within the slice's width and the picture's repeat)
+    const u0 = (((m.x[i] - m.x0) % C.w) + C.w) % C.w;
+    let e = i + 1;
+    while (e < j1 && Math.abs(m.a[e + 1] - m.a[i]) < MOSS_LAY.bend && m.x[e + 1] - m.x[i] <= MOSS_LAY.slice && u0 + (m.x[e + 1] - m.x[i]) <= C.w) e++;
+    const w = m.x[e] - m.x[i];
+    if (w > 0.01) {
+      const k = (m.y[e] - m.y[i]) / w;
+      ctx.save();
+      ctx.transform(1, k, 0, 1, m.x[i], m.y[i]);
+      // (half a px over each side: the slices meet with no hairline)
+      const uw = Math.min(w + 0.5, C.w - u0);
+      ctx.drawImage(pic, u0 * sx, 0, uw * sx, pic.naturalHeight, -0.25, -lift, uw + 0.25, C.h);
+      ctx.restore();
+    }
+    i = e;
+  }
+}
+
+/** a painted joint piece in view: sheared to its slope about its anchor */
+function drawDecor(ctx: CanvasRenderingContext2D, d: MossDecor, vx0: number, vx1: number) {
+  const pic = mossPic(d.pic);
+  if (!pic) return;
+  const A = MOSS_ART[d.pic], F = MOSS_ART_FIT, sx = pic.naturalWidth / A.w;
+  // (the picture's own x of the anchor, and the part of it drawn)
+  const [ax, ay, from] = d.pic === 'dip' ? [A.w / 2, F.dipY, 0] : d.pic === 'top' ? [F.topEdge, F.topY, 0] : [F.lipCorner, F.lipY, MOSS_LAY.lipCut];
+  if (d.x + A.w < vx0 || d.x - A.w > vx1) return;
+  ctx.save();
+  ctx.transform(1, d.k, 0, 1, d.x, d.y);
+  if (d.flip) ctx.scale(-1, 1);
+  ctx.drawImage(pic, from * sx, 0, (A.w - from) * sx, pic.naturalHeight, from - ax, -ay, A.w - from, A.h);
+  ctx.restore();
 }
 
 export const MOSS_PIECE: PieceKind = {
