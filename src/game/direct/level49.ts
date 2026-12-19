@@ -22,7 +22,7 @@
  * short walk back and a climb, and never skips the gap (the double jump rises 185 px, a ring is 270).
  * Every door's mouth stands at one angle round the spire (DOOR_U), so every far mouth comes out on the one far face (SpireSpec.far).
  *
- * Easy (never harder in any number): the fronds fill faster, the crumbling ledges wider with shorter hops, the vine band hung lower, the
+ * Easy (never harder in any number): a heart by every flag, the fronds fill faster, the crumbling ledges wider with shorter hops, the vine band hung lower, the
  * gusts gentler; every row the same, nothing removed. (Crumbles slower on Easy waits for the engine line's Floor.crumbleAfter: the lead's
  * ruling A, 12-19 4:38 PM; both settings use the engine's 1.1 s until it lands.) The glide gap is 380 on both (spireMovesHarness.ts
  * MOVES_ROW.glide: Easy's landing help carries a jump further; at 360 a late double jump crossed).
@@ -168,6 +168,8 @@ function layout(setting: Setting): DirectLayout {
   /** a back-up vine from ring k - 1 to ring k before a gap's near edge on ring k */
   const back = (k: number, edge: number) => ({ x: Math.round(edge - BACK), top: ringY(k), bottom: ringY(k - 1) });
   const flag = (k: number) => ({ x: Math.round(START[k] + 120), floor: ringY(k) });
+  /** Easy: a heart by every flag (easyMode.test.ts: a heart at every flag where anything costs) */
+  const hearts = (k: number) => (easy ? [{ x: Math.round(START[k] + 180), floor: ringY(k) }] : []);
   const petal = (x: number, k: number, n = 2) => ({ x: Math.round(x), floor: ringY(k), n, apart: 120 });
   const d = s.doors!;
   /** a door's two buttresses (blocks from the bed to `over` above its ring), and its ring's gap between them */
@@ -204,7 +206,7 @@ function layout(setting: Setting): DirectLayout {
     floors: ring(1, fronds.flatMap((f) => [[f.edge, f.edge + f.gap] as const, ...(f.stone ? [hopOf(f.edge)] : [])])),
     patience: fronds.map((f, i) => ({ id: `frond${i + 1}`, kind: 'frond' as const, x0: f.edge - M.frond.stand, x1: f.edge, floor: ringY(1), fill: M.frond.fill[setting], span: f.gap, dir: 1 as const })),
     climbs: [...fronds.map((f) => (f.stone ? onStone(1, f.edge) : back(1, f.edge - M.frond.stand))), up(2)],
-    flags: [flag(1)],
+    flags: [flag(1)], hearts: hearts(1),
     petals: [petal(S1 + 400, 1), petal(fronds[0].edge + fronds[0].gap + 250, 1), petal(fronds[1].edge + fronds[1].gap + 300, 1), petal(fronds[2].edge + fronds[2].gap + 250, 1)],
   });
 
@@ -225,7 +227,7 @@ function layout(setting: Setting): DirectLayout {
     ],
     says: [{ x: d[DOOR.first].x - M.door1.say, text: LINES_49.door, teach: true, band: [ringY(2) - 50, ringY(2) + 50] }],
     climbs: [...runs.map((r) => back(2, r.x0)), up(3)],
-    flags: [flag(2)],
+    flags: [flag(2)], hearts: hearts(2),
     petals: [petal(S2 + 350, 2), petal(runs[0].x1 + 300, 2), petal(runs[1].x1 + 250, 2), petal(runs[2].x1 + 100, 2, 1), petal(d[DOOR.first].to! + 250, 2)],
   });
 
@@ -236,7 +238,7 @@ function layout(setting: Setting): DirectLayout {
     floors: [...ring(3, [...bands.flatMap((b) => [[b.x0, b.x1] as const, ...(b.stone ? [hopOf(b.x0)] : [])]), DA.gap]), ...DA.blocks],
     roots: bands.map((b) => ({ x0: b.x0 - M.vine.over, x1: b.x1 + M.vine.over, floor: ringY(3), up: M.vine.up[setting], required: true, bare: true as const })),
     climbs: [...bands.map((b) => (b.stone ? onStone(3, b.x0) : back(3, b.x0))), up(4)],
-    flags: [flag(3)],
+    flags: [flag(3)], hearts: hearts(3),
     petals: [petal(S3 + 200, 3), petal(bands[0].x1 + 300, 3), petal(bands[1].x1 + 300, 3), petal(bands[2].x1 + 100, 3, 1), petal(d[DOOR.r3].to! + 250, 3)],
   });
 
@@ -248,7 +250,7 @@ function layout(setting: Setting): DirectLayout {
     floors: [...ring(4, [...gGaps, D2.gap]), ...D2.blocks],
     gusts: G.lanes.map((l) => ({ x0: S4 + l.x0, x1: S4 + l.x1, floor: ringY(4), dir: l.dir, chimes: [S4 + l.chime], up: G.up, force: G.force[setting] })),
     climbs: [...gGaps.map((g) => back(4, g[0])), up(5)],
-    flags: [flag(4)],
+    flags: [flag(4)], hearts: hearts(4),
     petals: [petal(S4 + 900, 4), petal(gGaps[0][1] + 300, 4, 1), petal(gGaps[2][1] + 350, 4), petal(d[DOOR.r4].to! + 250, 4)],
   });
 
@@ -259,7 +261,7 @@ function layout(setting: Setting): DirectLayout {
     name: '5 the glide ledge, a door', x0: S5, x1: START[6],
     floors: [...ring(5, [...glides.flatMap((q) => [q.g, ...(q.stone ? [hopOf(q.g[0])] : [])]), DB.gap]), ...DB.blocks],
     climbs: [...glides.map((q) => (q.stone ? onStone(5, q.g[0]) : back(5, q.g[0]))), up(6)],
-    flags: [flag(5)],
+    flags: [flag(5)], hearts: hearts(5),
     petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5), petal(glides[1].g[1] + 300, 5), petal(glides[2].g[1] + 150, 5, 1), petal(d[DOOR.r5].to! + 250, 5)],
   });
 
@@ -271,7 +273,7 @@ function layout(setting: Setting): DirectLayout {
     looks: [{ x0: Math.round(lookX), x1: Math.round(lookX + M.look.w), floor: ringY(6), down: SPIRE.foot + M.look.below }],
     panels: [{ id: PANEL_49, x: Math.round(lookX + M.look.w / 2), floor: ringY(6) }],
     climbs: [up(7)],
-    flags: [flag(6)],
+    flags: [flag(6)], hearts: hearts(6),
     petals: [petal(S6 + 250, 6), petal(d[DOOR.last].to! + 300, 6)],
   });
 
