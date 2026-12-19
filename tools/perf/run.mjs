@@ -210,6 +210,15 @@ async function playOne(browser, scen, orient) {
       sites: [...window.__perf.sites.values()].map((s) => [s.area.drawImage || 0, s.n.drawImage || 0]),
       srcs: window.__srclog ? Object.fromEntries(Object.entries(window.__srclog.dump()).map(([k, v]) => [k, v.n])) : undefined,
     })) : undefined;
+    // PERF_SHOT_SPOTS=1: the canvas as it stands at the end of this spot, outDir/spots/<scenario>-<orient>-<spot>.png. The clock is the
+    // harness's own, so two builds shot this way draw the same frame at the same spot: tools/perf/spotdiff.mjs compares them pixel for
+    // pixel (a cut that leaves out only what is never seen must change none: ENG-FALLDRAW)
+    if (process.env.PERF_SHOT_SPOTS) {
+      const url = await page.evaluate(() => window.__perf.engine().canvas.toDataURL('image/png'));
+      const f = path.join(outDir, 'spots', `${scen.id}-${orient.id}-${si}.png`);
+      fs.mkdirSync(path.dirname(f), { recursive: true });
+      fs.writeFileSync(f, Buffer.from(url.split(',')[1], 'base64'));
+    }
     spotsOut.push({ ...spot, ...state, by });
   }
   const dump = await page.evaluate(() => {
