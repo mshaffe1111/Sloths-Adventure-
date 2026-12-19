@@ -1,0 +1,30 @@
+ENG-FERN: 4-3'S FERN BRIDGE, POLISHED. Engine work, Opus 5.5 high. One small job; it lands in REL-45 (0.10.15).
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'` and every hash
+from git's output; never type either by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. Then on
+main: src/game/w4Art.ts drawW4Bent (:62-90), src/game/w4Play.ts FROND_DECK and drawFrond (:1499-1530), src/game/fix43.test.ts, and
+reference/qa-reports/REL-44/REPORT.md (its freeze-4 frond notes).
+BASE main a2f042a6d (0.10.14 live). Branch t-eng-fern. `git fetch --unshallow origin` if shallow.
+
+THE FAULT (CHECKED by the lead on freeze 4 e6d5e1dad, now live):
+1. The bridge painting is drawn in 3 px strips (drawW4Bent, strip = 3), each lowered by FROND_DECK so the deck lies flat on the bridge.
+   At a phone's density (device scale 2) the deck's lower edge shows a faint DOTTED line where the strips meet:
+   reference/qa-reports/REL-44/stills/f4-deck-edge-2x-upright-e6d5e1dad.png (on main) and the lead's crop
+   reference/qa-reports/LEAD/freeze4/up-deck-edge-2x-x18330.png (on the lead's branch).
+2. The strips cost: sideways, with the bridges on screen, the frame reaches 384 drawImage calls (the limit is 400).
+THE AIM: the same look Matt approved (his feet on the painted deck end to end, the frond drawn whole at every point across), with no
+seam or dotted line at device scale 2 and 3, and far fewer draw calls. Your design; two ways to weigh, say which and why:
+(a) strips only where the deck bends (wide where FROND_DECK is flat), or (b) bake each bent frond once into its own small canvas
+when its shape stops changing (fully unfurled), and draw that one image; strips only while it unfurls. Mind memory on small phones
+(reference/PERFORMANCE-RULES.md) and that no new art is needed.
+
+BAR:
+- A test red on base, green on the head (e.g. the deck's draw calls per bridge, or a seam check), plants red.
+- fix43.test.ts and every test of w4Art/w4Play green; tsc; lockall --layouts 16 --check 102/102 (the first line of the log names the head).
+- Stills, base vs head, BOTH shapes, at device scale 2 (pagebot44.mjs with PB_SHOT_X spans; the lead's copy with PB_DSF is
+  reference/qa-reports/LEAD/tools/pagebot-lead-f4.mjs if you need device scale): every 4-3 frond at start, quarter, half, three-quarters and
+  far end, plus a crop of the deck's lower edge. His feet on the deck within ~8 px at every point.
+- drawImage calls per frame sideways at the worst bridge, base vs head (drawcheck's counter or the page's), and the render time.
+- Push the stills; send the lead their paths. The lead LOOKS at them before accepting.
+CHECKPOINTS: the design choice (in 20 min); the head with its numbers. BUDGET 1 h 15; hard stop 1 h 45 from start. Each check run gets
+its own worktree; stop only programs you started. NOT YOURS: 4-3's layout or words; any other piece.
