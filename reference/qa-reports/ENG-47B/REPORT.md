@@ -2,7 +2,8 @@
 
 Lane ENG-47B, branch t-eng-47b (taken over from ENG-47A's t-eng-47a a2dae1286). Brief: reference/handoffs/briefs-1219/eng-47b.txt on
 ccr-30301e37-pzupmq. Started 11:46 AM ET (from `TZ=America/New_York date`). Every count below is CHECKED by me unless it says REPORTED,
-copied from the log named beside it (logs/ beside this file). Code head: b61858ba7 (the second rock take; 5ed3261ad before it). The 4-7 stills set (stills/compare, stills/head) is at 668e6d207; 5ed3261ad after it touches only a shelf under a
+copied from the log named beside it (logs/ beside this file). Final head: 99e3ca85d (code b61858ba7, the second rock take, + mossSlide.test's layer line; FROZEN there for DIRECT-47 on the lead's
+word). The 4-7 stills set (stills/compare, stills/head) is at 668e6d207; 5ed3261ad after it touches only a shelf under a
 piece that paints its own floor (none on the 4-7 toys).
 
 ## Step 1: the base (t-eng-47a + release-0.10.15 60e9d8e5a, one merge commit eeb928d7c)
@@ -76,6 +77,9 @@ Logs: logs/ (step 1: logs/ and logs/a39ec3e28/; step 2: logs/step2/, logs/gaps/,
 | … drawcheck on the toys | `played 10 of 10 asked`, 9 pass; 4-42 upright 8.29 = base (inherited); every number the same as 5ed3261ad's | logs/step2/drawcheck-toys-b61858ba7.txt |
 | … lock, 16 layouts, every stage | `lock: 102/102 stages unchanged` | logs/step2/lock-check-b61858ba7.txt |
 | … stills: one long run (4-41) before 5ed3261ad / after, both shapes | stills/rock-b2/rockb2-sideways.jpg, -upright.jpg, full-size pair; no straight seam at the 512 px joins that I can find; the blotch repeat gone | stills/rock-b2/ |
+| **FINAL, on 99e3ca85d, nothing else running, each file its own process** | mossSlide `# tests 24 # pass 24 # fail 0`; mossCam 4/4; mossEdge 6/6; mossPipe 4/4; mossRoads 7/7; mossRocks 7/7; mossSpray 4/4; slideBots.test 11/11; mossArt 7/7; `tsc EXIT 0`; drawcheck on the toys `played 10 of 10 asked`, 9 pass, the 1 breach 4-42 upright 8.28 (base 8.29, inherited); 4-42 sideways 7.49 this run (7.46 the runs before, base 7.46): under its 7.5 by a hair, the toy's own falls scenery | logs/final-99e3ca85d/ |
+| … the red it caught: mossSlide at b61858ba7 | `# tests 24 # pass 23 # fail 1`: its layers test pinned ['back']; the floor join (60eacaf48) adds 'world'. **My miss: I did not re-run mossSlide after 60eacaf48.** Fixed in the test as the rule now is (['back', 'world'] and one join on 4-95), 99e3ca85d | logs/final-99e3ca85d/mossSlide-RED-b61858ba7.txt |
+| Every test file that names the later changes (nook, lipShelf, pieces' start, 4-6, gorgeArt, moss): 29 files at 99e3ca85d | `# tests 215 # pass 210 # fail 5`, all 5 inherited, the same tests red on 60e9d8e5a: climbTime 1, realPlay 2 ('nothing past the shrine'), stillSpot 1, w4Runtime 1 (Dot's knot); each file the same counts on both heads | logs/final-99e3ca85d/touched.txt, R2-*.txt, H-*.txt |
 | CPU profile, 4-95 Normal upright, one slide (1.0-8.5 s, mossShoot's frameprof) | render total: head b4c9b156d 1358 ms vs base a2dae1286 745 ms (base's profile taken with the other stills lane running beside it). With the rock body off (a throwaway build): 752 ms. With the crust off: 1358. Clip off: 1334. Rock from a decoded canvas: 1470. **The extra ~2.7 ms a rendered frame is the rock body's own paint** (half the screen of painted rock where the stand-in was one flat fill), headless desktop software drawing: not a phone's milliseconds | logs/prof/*.txt |
 
 ## Polish check (stills: stills/head/ vs stills/base/, 390x844 and 844x390 at 2x, Normal and Easy, every toy)
@@ -114,7 +118,8 @@ Normal stills in stills/head/ (668e6d207) and stills/base/; the send-backs' pick
   captures (STILLS=0) 0 hearts on both: a capture's pause lands in its 0.22-0.3 s tap window. A tool limit, not the game.
 - 4-40's pale flower shelf came from lipShelf.ts (ENG-SHELF, in release-0.10.15): the step-1 head a4d8f6838 showed it before any art
   (stills/sendbacks/4-40-flower-floor-base-step1-head.jpg). Fixed here on the lead's word (own commits 3b931d6ee, 5ed3261ad).
-- Mine, caught and fixed: db0d2bd26 appended a note with a comma to a catalog row unquoted, splitting it; --emit failed on it; fixed in
+- Mine, caught and fixed: mossSlide.test's layers line went red with my floor join (60eacaf48) and I did not re-run that file until
+  the lead's final set (fixed 99e3ca85d). And db0d2bd26 appended a note with a comma to a catalog row unquoted, splitting it; --emit failed on it; fixed in
   83f5978e6 (the inventory never changed: notes are not emitted). And two message times I typed by hand (the lead caught one 10 min
   ahead): every time since is pasted from `date`.
 - tools/art/catalog_master.py has no "add rows" mode: a csv rewrite re-quotes 16 other rows; I inserted the 6 rows as text instead.
@@ -123,6 +128,8 @@ Normal stills in stills/head/ (668e6d207) and stills/base/; the send-backs' pick
 - A tiled fill under a clip costs the screen the whole tile: drawcheck's drawImageScreens counts what drawImage fills, not what the clip
   shows. Draw only the strip the clip keeps (here: columns from the surface down).
 - A painted piece cut straight over another painted rock reads as a box pasted on; bake a soft foot into it once at load.
+- After any change to a piece, re-run every test file that names that piece, not only the new one: a layer added for one send-back
+  broke an old assertion I had not re-run.
 
 ## Hours and cost
 Started 11:46 AM ET; DONE sent 2:14 PM ET (2 h 28 m; budget 3 h). Step 1 (merge, the bot fix, its proof) to 11:55 AM; step 2 and the
