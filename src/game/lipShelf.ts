@@ -2,8 +2,9 @@
  * lipShelf — a thin shelf cut from its world's own painted ground (ENG-SHELF, the lead 12-15: World 4's shelves were the kit's flat
  * blue-grey plank, a placeholder beside its painted banks). For a world in LIP_SHELF_WORLDS, every thin shelf the painted kit draws
  * (protoArt.ts drawBranchArt) is drawn from that world's ground sheet (groundAtlasData.ts), the same rock as its banks:
- *   - a body of the banks' own soil under it, cut to the bank end's face at each end and faded out at its foot (an opaque rock, not
- *     the lip's see-through roots over the backdrop);
+ *   - a body of the banks' own soil under it, cut to the bank end's face at each end, OPAQUE to its foot (BODY_EDGE: only its last few
+ *     px soften, against aliasing) and darkening toward it (FOOT_SHADE: its underside in shadow). Faded out over its lower half, as it
+ *     first was, it read see-through over the mist: a floor must read solid (the lead, 12-19, ENG-47B's still of 4-40's flower shelf);
  *   - the lip strips along its length, laid as drawLip lays a bank's (repeats from the world's origin, picked in turn by x, so no two
  *     shelves repeat in step), the lip's `surf` line on the collision top (where his feet are drawn);
  *   - each end the bank end's top corner (the lip turning down), its corner `cx` on the piece's end, mirrored for the left end, kept to
@@ -24,8 +25,14 @@ export const LIP_SHELF_WORLDS: ReadonlySet<number> = new Set([4]);
 
 /** how far under the walk line each end's corner is kept, and the depth it fades out over (world units) */
 export const CORNER_CUT = 70, CORNER_FADE = 34;
-/** the soil body under the lip: its depth under the walk line, and the depth it fades out over (the lip itself runs about as far) */
-export const BODY_DEPTH = 62, BODY_FADE = 30;
+/** the soil body under the lip: its depth under the walk line (the lip itself runs about as far); the last px of it that soften (an
+ *  edge, never a see-through fade); and its underside's shade: black laid over it from `from` px under the walk line to `max` at its foot */
+export const BODY_DEPTH = 62, BODY_EDGE = 4;
+export const FOOT_SHADE = { from: 30, max: 0.45 } as const;
+/** the body's alpha at `y` px under the walk line: whole down to BODY_EDGE above its foot, then to 0 at the foot */
+export function bodyAlpha(y: number): number {
+  return y <= BODY_DEPTH - BODY_EDGE ? 1 : Math.max(0, (BODY_DEPTH - y) / BODY_EDGE);
+}
 /** how far in from each end the lip strip stops (inside the corners' solid moss band, so its cut end never shows) */
 const LIP_IN = 24;
 
@@ -108,12 +115,19 @@ function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: Groun
     c.drawImage(img, sx, sy, sw, sh, cell.x - X0, cell.y - Y0, SOIL_TILE, SOIL_TILE);
   }
   c.restore();
-  // (faded out at its foot: only the body is in the sprite yet, so the fade touches nothing else)
+  // (its underside darkened toward its foot, then only its last BODY_EDGE px softened: only the body is in the sprite yet, so neither
+  //  touches anything else; baked once a piece)
   c.save();
+  c.globalCompositeOperation = 'source-atop';
+  const sh = c.createLinearGradient(0, FOOT_SHADE.from, 0, BODY_DEPTH);
+  sh.addColorStop(0, 'rgba(0,0,0,0)');
+  sh.addColorStop(1, `rgba(0,0,0,${FOOT_SHADE.max})`);
+  c.fillStyle = sh;
+  c.fillRect(-200, FOOT_SHADE.from, width + 400, BODY_DEPTH - FOOT_SHADE.from + 200);
   c.globalCompositeOperation = 'destination-in';
-  const gr = c.createLinearGradient(0, BODY_DEPTH - BODY_FADE, 0, BODY_DEPTH);
-  gr.addColorStop(0, 'rgba(0,0,0,1)');
-  gr.addColorStop(1, 'rgba(0,0,0,0)');
+  const gr = c.createLinearGradient(0, BODY_DEPTH - BODY_EDGE, 0, BODY_DEPTH);
+  gr.addColorStop(0, `rgba(0,0,0,${bodyAlpha(BODY_DEPTH - BODY_EDGE)})`);
+  gr.addColorStop(1, `rgba(0,0,0,${bodyAlpha(BODY_DEPTH)})`);
   c.fillStyle = gr;
   c.fillRect(-200, -200, width + 400, BODY_DEPTH + 400);
   c.restore();
