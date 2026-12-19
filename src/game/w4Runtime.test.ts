@@ -24,6 +24,9 @@ import { PATIENCE } from './patience.ts';
 import { zoneState } from './zones.ts';
 import type { Platform } from './types.ts';
 import type { ProtoExtras } from './protoStage.ts';
+import { mossAt, mossFlagRide, mossS, type MossPath, type MossRide } from './mossSlide.ts';
+import { MOSS_TOY } from './direct/mossHarness.ts';
+import type { DirectLayout } from './direct/lay.ts';
 
 type W4 = Record<string, any>;
 const w4Of = (sim: RealPlay): W4 => sim.w4!.w4;
@@ -531,7 +534,52 @@ test('Dot explains each World 4 piece before he first meets it, and every one of
   }
 });
 
-test('the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet', () => {
+/** the ride a flag puts him back on, if it stands on a moss run with no floor there (engine.ts mossPutBack, mossSlide.ts mossFlagRide) */
+function mossFlagOf(sim: RealPlay, cp: { x: number; y: number }): { run: number; s: number; v: number } | null {
+  if (sim.platforms.some((q) => !q.broken && cp.x >= q.x && cp.x <= q.x + q.width && Math.abs(q.y - cp.y) < 6)) return null;
+  const paths = (sim.e as unknown as { mossPaths: MossPath[] }).mossPaths;
+  for (let i = 0; i < paths.length; i++) {
+    const m = paths[i];
+    if (cp.x < m.x0 || cp.x > m.x1 || Math.abs(mossAt(m, mossS(m, cp.x)).y - cp.y) > 6) continue;
+    const f = mossFlagRide(m, cp.x, !!(sim.e as unknown as { easy?: boolean }).easy);
+    if (f) return { run: i, ...f };
+  }
+  return null;
+}
+
+/**
+ * Back at a flag after a fall. A flag on the ground: he lands on his feet there, and stays. A flag on a MOSS RUN (ENG-MOSSBODY job 4,
+ * the lead's ruling 12-19): he comes back riding it at the speed a ride from the run's top has there (mossFlagRide), held at the flag
+ * while the iris opens, then rides on down the run; never a life lost.
+ */
+function backAtFlag(sim: RealPlay, id: string, cp: { x: number; y: number }) {
+  sim.stand(cp.x, cp.y);
+  sim.e.checkpoint = { x: cp.x, y: cp.y };
+  const moss = mossFlagOf(sim, cp);
+  sim.e.respawnAtCheckpoint('pit');
+  sim.died = false;
+  const where = `${id}: the flag at (${Math.round(cp.x)}, ${cp.y})`;
+  if (!moss) {
+    sim.wait(1.2);
+    assert.ok(sim.p.grounded && !sim.died && Math.abs(sim.p.x - cp.x) < 40 && Math.abs(sim.p.y - cp.y) < 4, `${where} does not hold him (at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)})`);
+    return;
+  }
+  const e = sim.e as unknown as { mossRide: MossRide | null; irisOpen: number };
+  assert.ok(e.mossRide && e.mossRide.run === moss.run && Math.abs(e.mossRide.s - moss.s) < 1e-6 && Math.abs(e.mossRide.v - moss.v) < 1e-6,
+    `${where}, on a moss run: not put back riding it at the ride's speed ${moss.v.toFixed(0)} px/s (ride ${JSON.stringify(e.mossRide)})`);
+  let held = 0;
+  while (e.irisOpen > 0 && held < 30) {
+    sim.frame();
+    held++;
+    if (e.irisOpen <= 0) break;
+    assert.ok(e.mossRide && Math.abs(sim.p.x - cp.x) < 1 && Math.abs(sim.p.y - cp.y) < 1 && !sim.died, `${where}, on a moss run: not held at the flag while the iris opens (at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}, frame ${held})`);
+  }
+  assert.ok(held >= 10, `${where}, on a moss run: held ${held} frames, the iris is 0.45 s`);
+  sim.wait(0.5);
+  assert.ok(!sim.died && (sim.p.x - cp.x) * Math.sign(moss.v) > 40, `${where}, on a moss run: did not ride on from it (at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)})`);
+}
+
+test('the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet (riding, on a moss run)', () => {
   for (const id of ['4-1', '4-2', '4-3', '4-4', '4-5', '4-6', '4-7', '4-8']) {
     const sim = new RealPlay(id, 1);
     const st = sim.stage;
@@ -550,16 +598,27 @@ test('the flags (World 4): a flag further on replaces the last one, an earlier o
     touch(order[0]);
     const kept = sim.e.checkpoint as { x: number; y: number };
     assert.ok(Math.abs(kept.x - order[order.length - 1].x) < 1 && Math.abs(kept.y - order[order.length - 1].y) < 1, `${id}: an earlier flag replaced a later one`);
-    // back at each flag after a fall: he lands on his feet there, and stays
-    for (const cp of cps) {
-      sim.stand(cp.x, cp.y);
-      sim.e.checkpoint = { x: cp.x, y: cp.y };
-      sim.e.respawnAtCheckpoint('pit');
-      sim.died = false;
-      sim.wait(1.2);
-      assert.ok(sim.p.grounded && !sim.died && Math.abs(sim.p.x - cp.x) < 40 && Math.abs(sim.p.y - cp.y) < 4, `${id}: the flag at (${Math.round(cp.x)}, ${cp.y}) does not hold him (at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)})`);
-    }
+    // back at each flag after a fall: on a floor, on his feet there; on a moss run, riding it (backAtFlag)
+    for (const cp of cps) backAtFlag(sim, id, cp);
   }
+  // (a flag on a moss run, on a toy row whatever the stages lay: a run down to a lip over a catch floor, the flag on its slope)
+  const run = { pts: [{ x: 400, y: 600 }, { x: 1700, y: 1100 }, { x: 2000, y: 1040 }], r: 90, ends: ['ground', 'lip'] as ['ground', 'lip'] };
+  // (its slope at x 1600 lies at y 1061.5: 600 + 500 x 1200 / 1300; the flag there, near the slope's foot)
+  const L: DirectLayout = {
+    width: 4200, height: 2000, spawn: { x: 200, floor: 600 }, exit: { x: 4000, floor: 1300 },
+    beats: [
+      { name: 'A floor', x0: 0, x1: 400, floors: [{ x0: 0, x1: 400, y: 600, style: 'moss_stone' }] },
+      { name: 'B the run', x0: 400, x1: 2000, moss: [run], flags: [{ x: 1600, floor: 1061.5 }] },
+      { name: 'C floor', x0: 2050, x1: 4200, floors: [{ x0: 2050, x1: 4200, y: 1300, style: 'moss_stone' }] },
+    ],
+  };
+  DIRECT_LEVELS[MOSS_TOY] = { id: MOSS_TOY, layouts: [{ normal: L, easy: L }] };
+  withFixtureConfig(threadFixtureLevel(MOSS_TOY), () => {
+    const sim = new RealPlay(MOSS_TOY, 1);
+    const cp = sim.stage.checkpoints![0];
+    assert.ok(mossFlagOf(sim, cp), `${MOSS_TOY}: the toy's flag is on its moss run (${JSON.stringify(cp)})`);
+    backAtFlag(sim, MOSS_TOY, cp);
+  });
 });
 
 // (the wall check's bottom: physics.ts blockBeside, engine.ts's side pass; planted out, the boulder moves 2478 -> 2656: ENG-43A)
