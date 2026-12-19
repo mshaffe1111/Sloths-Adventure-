@@ -124,7 +124,10 @@ export const MOVES = {
 
 /** THE TURN of a move from a STONE (ring 1's, 3's and 5's third): before the move's gap a hop (HOP wide) onto a stone (STONE_W wide)
  *  standing out over the drop. A miss in either gap lands on the ring below */
-export const HOP = 120, STONE_W = 160;
+export const HOP = 120;
+/** the stone's width: 240 (160 first, from its toy shape: the kid and adult bots overshot it into the move's gap, castBots seeds 1-3, 12-19);
+ *  Easy's wider */
+export const STONE_W = { normal: 240, easy: 280 } as const;
 
 /** where Dot teaches the turn: on the foot, where he first walks (x) */
 export const TURN_SAY = 700;
@@ -222,7 +225,7 @@ function layout(setting: Setting): DirectLayout {
 
   // 1 the frond: two, small then wide
   /** a move's gap at x0 from a stone: the hop's gap before the stone */
-  const hopOf = (x0: number) => [x0 - STONE_W - HOP, x0 - STONE_W] as const;
+  const hopOf = (x0: number) => [x0 - STONE_W[setting] - HOP, x0 - STONE_W[setting]] as const;
   const S1 = START[1], fronds = M.frond.at.map((f) => ({ edge: S1 + f.edge, gap: f.gap, stone: 'stone' in f }));
   const R1 = ring(1, fronds.map((f) => [...(f.stone ? [hopOf(f.edge)] : []), [f.edge, f.edge + f.gap] as const]));
   beats.push({
