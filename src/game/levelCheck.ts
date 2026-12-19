@@ -31,7 +31,7 @@ import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
 import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
 import { isEasy } from './difficulty.ts';
-import { mossAt, mossPath, mossS, type MossPath, type MossRide } from './mossSlide.ts';
+import { mossAt, mossPath, mossPickup, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFlight, mossOutcomes, type ReachFloor } from './mossReach.ts';
 import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsClear, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP, ZONE_BODY_UP } from './zones.ts';
 import {
@@ -109,8 +109,6 @@ const STAND_MIN = 24;
 const LIFT_HOVER = 36;
 const LIFT_INSIDE = 30;
 const LIFT_SLACK = 30;
-/** a pickup this far over a moss run he came onto is in reach (a jump off the slope's face rises JUMP_RISE, about 108 px) */
-const MOSS_PICK_OVER = 130;
 /** two pickups closer than this overlap on the screen */
 export const PICKUP_APART = 36;
 /** the clear approach kept around the start, every flag and the exit: no animal's patch comes closer than this */
@@ -1275,8 +1273,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     for (let i = 0; i < mossPaths.length; i++) {
       const m = mossPaths[i];
       if (x < m.x0 || x > m.x1 || ![...mossFrom[i]].some((k) => seen.has(k))) continue;
-      const sy = mossAt(m, mossS(m, x)).y;
-      if (y <= sy + 5 && y >= sy - MOSS_PICK_OVER) return true;
+      if (mossPickup(m, x, y)) return true;
     }
     for (const n of heldNets) if (netTouches(n, x, y)) return true;
     // up the warm air he rode

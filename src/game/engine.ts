@@ -957,7 +957,7 @@ export class GameEngine {
   private mossCarry = false;
   /** … and the slide's own upward speed at the throw (<= 0): a tap's short hop is cut to this plus the hop, never under the throw */
   private mossThrowVy = 0;
-  /** thrown off the moss this frame: not caught back on it before the air has moved him (mossFrame, the floors) */
+  /** off the moss this frame (thrown, or handed to a ground end's floor): not caught back on it before he has moved (mossFrame, the floors) */
   private mossThrown = false;
   /** a piece's played ending carries him (carryPieces): no life lost, no fall's set-back */
   private heroCarried = false;
@@ -8912,13 +8912,15 @@ export class GameEngine {
     p.x = o.x;
     p.y = o.y;
     p.vx = o.vx;
+    // (left the moss this frame, thrown or handed to the floor at a ground end: the moss is not to catch him back on the spot. A ground
+    //  end's floor may lie a hair off the end's height (mossFaults allows 1 px); caught back there, he froze at the end, ENG-MOSSEND)
+    this.mossThrown = true;
     if (o.kind === 'air') {
       // (thrown: a lip's arc; a jump a moment after is still a jump off the ground, coyote time, and the slide's speed carries)
       p.vy = o.vy;
       p.grounded = false;
       this.mossCarry = true;
       this.mossThrowVy = Math.min(0, o.vy);
-      this.mossThrown = true;
       p.flung = true;
     } else p.vy = 0;
   }
