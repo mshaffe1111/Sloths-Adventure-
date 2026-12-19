@@ -43,8 +43,46 @@ export type SlideCell = (typeof SLIDE_CELLS)[number] | 'surprised';
 const FILES: Record<MossPic, string> = {
   crust: 'crust.webp', top: 'moss-top.webp', dip: 'moss-dip.webp', lip: 'moss-lip.webp', slide: 'pk-slide.webp', surprised: 'pk-surprised.webp',
 };
-const pics: Partial<Record<MossPic, HTMLImageElement>> = {};
+/**
+ * Each ground piece's SOFT EDGES, as shares of its picture (0..1): `foot` the alpha falls from 1 at this height to 0 at its bottom, and
+ * `left` / `right` it rises from 0 at that side to 1 this far in. They lie over the rock body (the gorge rock drawn first), so the piece's
+ * own rock melts into it: cut straight, each ended in a hard ruler line over the rock and read as a box pasted on (ENG-47B's first stills,
+ * 4-95 rest and rise). Baked once as the picture loads (never per frame)
+ */
+export const MOSS_SOFT: Partial<Record<MossPic, { foot: number; left?: number; right?: number }>> = {
+  crust: { foot: 0.55 },
+  top: { foot: 0.4, left: 0.3 },
+  dip: { foot: 0.45, left: 0.12, right: 0.12 },
+  lip: { foot: 0.75, left: 0.68 },
+};
+/** a loaded picture, softened where MOSS_SOFT says: what is drawn, and its size in px */
+export interface MossSrc { img: CanvasImageSource; w: number; h: number }
+const pics: Partial<Record<MossPic, MossSrc>> = {};
 let started = false;
+
+/** the picture with its soft edges baked in (a canvas the picture's size); the picture as it is where no canvas can be made */
+function soften(img: HTMLImageElement, k: MossPic): MossSrc {
+  const w = img.naturalWidth, h = img.naturalHeight, soft = MOSS_SOFT[k];
+  if (!soft || typeof document === 'undefined') return { img, w, h };
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  const g = c.getContext('2d');
+  if (!g) return { img, w, h };
+  g.drawImage(img, 0, 0);
+  g.globalCompositeOperation = 'destination-in';
+  const fade = (x0: number, y0: number, x1: number, y1: number, a0: number, a1: number) => {
+    const gr = g.createLinearGradient(x0, y0, x1, y1);
+    gr.addColorStop(0, `rgba(0,0,0,${a0})`);
+    gr.addColorStop(1, `rgba(0,0,0,${a1})`);
+    g.fillStyle = gr;
+    g.fillRect(0, 0, w, h);
+  };
+  fade(0, soft.foot * h, 0, h, 1, 0);
+  if (soft.left) fade(0, 0, soft.left * w, 0, 0, 1);
+  if (soft.right) fade(w - soft.right * w, 0, w, 0, 1, 0);
+  return { img: c, w, h };
+}
 
 /** start loading the moss pictures (once) */
 export function warmMossArt(): void {
@@ -52,13 +90,13 @@ export function warmMossArt(): void {
   started = true;
   for (const [k, f] of Object.entries(FILES) as Array<[MossPic, string]>) {
     const img = new Image();
-    img.onload = () => { pics[k] = img; };
+    img.onload = () => { pics[k] = soften(img, k); };
     img.src = U(f);
   }
 }
 
-/** a picture once it has loaded, else null */
-export function mossPic(k: MossPic): HTMLImageElement | null {
+/** a picture once it has loaded (softened), else null */
+export function mossPic(k: MossPic): MossSrc | null {
   return pics[k] ?? null;
 }
 
@@ -71,12 +109,12 @@ export function drawSlidePokey(ctx: CanvasRenderingContext2D, cell: SlideCell, x
   if (!pic) return false;
   const C = MOSS_ART_FIT.cell;
   const i = cell === 'surprised' ? 0 : SLIDE_CELLS.indexOf(cell);
-  const fw = pic.naturalWidth / (cell === 'surprised' ? 1 : SLIDE_CELLS.length);
+  const fw = pic.w / (cell === 'surprised' ? 1 : SLIDE_CELLS.length);
   ctx.save();
   ctx.translate(x, y);
   if (a) ctx.rotate(a);
   if (facing < 0) ctx.scale(-1, 1);
-  ctx.drawImage(pic, i * fw, 0, fw, pic.naturalHeight, -C.cx, -C.cy, C.w, C.h);
+  ctx.drawImage(pic.img, i * fw, 0, fw, pic.h, -C.cx, -C.cy, C.w, C.h);
   ctx.restore();
   return true;
 }

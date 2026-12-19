@@ -38,11 +38,12 @@ export const MOSS_LAY = { bend: 0.05, slice: 128, turn: 0.25, pool: 200, lipCut:
  *   surprise  his first slide on a visit: the surprised face this long (s)
  *   wobble    at speed (over `fast` of the top speed) the wobble frame for `on` s in every `every` s
  *   rise      on a rise (climbing the slope against its fall by more than this sine) he leans back
+ *   walk      on level moss no faster than this (px/s: stopped, or walking on at walking pace) he is on his feet: the standard hero
  */
-export const SLIDE_POSE = { surprise: 1.1, wobble: { fast: 0.6, every: 1.3, on: 0.3 }, rise: 0.08 } as const;
+export const SLIDE_POSE = { surprise: 1.1, wobble: { fast: 0.6, every: 1.3, on: 0.3 }, rise: 0.08, walk: PHYS.maxRun * 0.6 } as const;
 
 /** a painted joint piece laid on a run: where its anchor sits, the slope it is sheared to, mirrored or not */
-interface MossDecor { pic: 'top' | 'dip' | 'lip'; x: number; y: number; k: number; flip: boolean }
+interface MossDecor { pic: 'top' | 'dip' | 'lip'; x: number; y: number; k: number; flip: boolean; /** a valley's dip: its right half's slope (its left half's is `k`) */ k2?: number }
 
 class MossPiece implements StagePiece {
   readonly kind = 'moss';
@@ -160,6 +161,8 @@ class MossPiece implements StagePiece {
   drawHero(ctx: CanvasRenderingContext2D, host: PieceHost): boolean {
     const p = host.player;
     if (p.sliding === undefined && !p.flung) return false;
+    // (stopped or walking on level moss he is on his feet: the standard hero stands and walks him)
+    if (p.sliding !== undefined && Math.abs(Math.sin(p.sliding)) < MOSS.flat && Math.hypot(p.vx, p.vy) <= SLIDE_POSE.walk) return false;
     if (p.sliding !== undefined && Number.isNaN(this.firstRide)) this.firstRide = host.t;
     let cell: SlideCell;
     let a = 0;
@@ -226,7 +229,7 @@ export function mossDecor(m: MossPath): MossDecor[] {
       // (a valley: the dip at its lowest point, along the arc)
       let jb = 0;
       for (let j = 0; j < m.x.length; j++) if (Math.abs(m.x[j] - P[i].x) < MOSS.r * 1.5 && (jb === 0 || m.y[j] > m.y[jb])) jb = j;
-      out.push({ pic: 'dip', x: m.x[jb], y: m.y[jb], k: 0, flip: false });
+      out.push({ pic: 'dip', x: m.x[jb], y: m.y[jb], k: Math.tan(t0), flip: false, k2: Math.tan(t1) });
     } else if (turn >= MOSS_LAY.turn) {
       // (a crest: the top's flat on the slope coming in, its tip at the joint; mirrored when the fall is to the left)
       // (it tips to the right when the stretch after it falls right more steeply than the one before it rises; else to the left)
@@ -266,7 +269,7 @@ function drawBody(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: nu
 function drawCrust(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: number) {
   const pic = mossPic('crust');
   if (!pic) return;
-  const C = MOSS_ART.crust, sx = pic.naturalWidth / C.w, lift = MOSS_ART_FIT.crustTop;
+  const C = MOSS_ART.crust, sx = pic.w / C.w, lift = MOSS_ART_FIT.crustTop;
   let i = j0;
   while (i < j1) {
     // (run on while the slope holds, within the slice's width and the picture's repeat)
@@ -280,7 +283,7 @@ function drawCrust(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: n
       ctx.transform(1, k, 0, 1, m.x[i], m.y[i]);
       // (half a px over each side: the slices meet with no hairline)
       const uw = Math.min(w + 0.5, C.w - u0);
-      ctx.drawImage(pic, u0 * sx, 0, uw * sx, pic.naturalHeight, -0.25, -lift, uw + 0.25, C.h);
+      ctx.drawImage(pic.img, u0 * sx, 0, uw * sx, pic.h, -0.25, -lift, uw + 0.25, C.h);
       ctx.restore();
     }
     i = e;
@@ -291,15 +294,23 @@ function drawCrust(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: n
 function drawDecor(ctx: CanvasRenderingContext2D, d: MossDecor, vx0: number, vx1: number) {
   const pic = mossPic(d.pic);
   if (!pic) return;
-  const A = MOSS_ART[d.pic], F = MOSS_ART_FIT, sx = pic.naturalWidth / A.w;
-  // (the picture's own x of the anchor, and the part of it drawn)
-  const [ax, ay, from] = d.pic === 'dip' ? [A.w / 2, F.dipY, 0] : d.pic === 'top' ? [F.topEdge, F.topY, 0] : [F.lipCorner, F.lipY, MOSS_LAY.lipCut];
+  const A = MOSS_ART[d.pic], F = MOSS_ART_FIT, sx = pic.w / A.w;
   if (d.x + A.w < vx0 || d.x - A.w > vx1) return;
-  ctx.save();
-  ctx.transform(1, d.k, 0, 1, d.x, d.y);
-  if (d.flip) ctx.scale(-1, 1);
-  ctx.drawImage(pic, from * sx, 0, (A.w - from) * sx, pic.naturalHeight, from - ax, -ay, A.w - from, A.h);
-  ctx.restore();
+  // (the picture's own x of the anchor, and the part of it drawn: [from, to) of its width)
+  const part = (from: number, to: number, ax: number, ay: number, k: number) => {
+    ctx.save();
+    ctx.transform(1, k, 0, 1, d.x, d.y);
+    if (d.flip) ctx.scale(-1, 1);
+    ctx.drawImage(pic.img, from * sx, 0, (to - from) * sx, pic.h, from - ax, -ay, to - from, A.h);
+    ctx.restore();
+  };
+  if (d.pic === 'dip' && d.k2 !== undefined) {
+    // (a valley: each half of the dip sheared to its own side, meeting at the bottom)
+    part(0, A.w / 2, A.w / 2, F.dipY, d.k);
+    part(A.w / 2, A.w, A.w / 2, F.dipY, d.k2);
+  } else if (d.pic === 'dip') part(0, A.w, A.w / 2, F.dipY, d.k);
+  else if (d.pic === 'top') part(0, A.w, F.topEdge, F.topY, d.k);
+  else part(MOSS_LAY.lipCut, A.w, F.lipCorner, F.lipY, d.k);
 }
 
 export const MOSS_PIECE: PieceKind = {

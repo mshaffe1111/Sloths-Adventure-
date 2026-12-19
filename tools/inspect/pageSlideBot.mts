@@ -4,7 +4,7 @@
  * on ground and on a level stop, nothing on a slope; a tap held a moment as a rock across the slope comes within 0.22-0.3 s of him; at a
  * lip over a drop, Jump pressed as it throws him and held to the ground. Stills at the moments named for the toy (`--moments`), and the
  * run's end: the hearts lost, the shrine reached, and the frame gaps over the whole run (rAF to rAF, as frameprof.cjs keeps them).
- *   npx tsx tools/inspect/pageSlideBot.mts <stage> <out dir> <normal|easy> [rocks|edge]
+ *   npx tsx tools/inspect/pageSlideBot.mts <stage> <out dir> <normal|easy> [rocks|edge|roads|spray]
  *   STILLS=0 …: no stills (the frame gaps with no capture in them; the moments are not asked for), and every gap over 50 ms listed with
  *   where he was (x, on the moss or not, seconds into the run).
  * Prints one line a still, the run's line, then EXIT n (1: the shrine not reached, a heart or life lost, or a moment not reached).
@@ -19,7 +19,7 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const [stage, outDir, setting, kind = 'rocks'] = process.argv.slice(2);
-if (!stage || !outDir || !['normal', 'easy'].includes(setting)) { console.error('usage: npx tsx tools/inspect/pageSlideBot.mts <stage> <out dir> <normal|easy> [rocks|edge]'); process.exit(2); }
+if (!stage || !outDir || !['normal', 'easy'].includes(setting)) { console.error('usage: npx tsx tools/inspect/pageSlideBot.mts <stage> <out dir> <normal|easy> [rocks|edge|roads|spray]'); process.exit(2); }
 const port = Number(process.env.PORT || 5201);
 const stills = process.env.STILLS !== '0';
 fs.mkdirSync(outDir, { recursive: true });
@@ -30,13 +30,23 @@ vite.stdout.on('data', (d) => (vout += d));
 for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
 
 type Rk = { x: number; land: number; phase: string; hit: boolean };
-type S = { x: number; y: number; vx: number; grounded: boolean; ride: { run: number; s: number; v: number } | null; rocks: Rk[]; reached: boolean; carried: boolean; over: boolean; hp: number; lives: number; cx: number; cy: number; vw: number; vh: number; floorUnder: number };
+type S = { lip: number; x: number; y: number; vx: number; grounded: boolean; ride: { run: number; s: number; v: number } | null; rocks: Rk[]; reached: boolean; carried: boolean; over: boolean; hp: number; lives: number; cx: number; cy: number; vw: number; vh: number; floorUnder: number };
 /** the stills to take: a name and its test on the page's state */
 const MOMENTS: Record<string, Array<{ name: string; test: (s: S) => boolean }>> = {
   rocks: [
     { name: 'shadow', test: (s) => s.rocks.some((k) => k.phase === 'warn' && k.x > s.cx && k.x < s.cx + s.vw) },
     { name: 'rock-lies', test: (s) => s.rocks.some((k) => k.phase === 'lie' && (k.x - s.x) / (s.vx || 1) < 0.5 && k.x > s.x) },
     { name: 'over-rock', test: (s) => !s.grounded && s.rocks.some((k) => Math.abs(k.x - s.x) < 30) },
+  ],
+  // (the two roads: riding up to the run's first lip, and past it on whichever road he took)
+  roads: [
+    { name: 'at-lip', test: (s) => !!s.ride && s.x > s.lip - 160 && s.x < s.lip - 20 },
+    { name: 'past-lip', test: (s) => s.x > s.lip + 160 },
+  ],
+  // (the side fall's spray: riding up to the lip, and out over the spray off it)
+  spray: [
+    { name: 'at-lip', test: (s) => !!s.ride && s.x > s.lip - 160 && s.x < s.lip - 20 },
+    { name: 'in-spray', test: (s) => !s.ride && !s.grounded && s.x > s.lip + 120 },
   ],
   edge: [
     { name: 'at-shrine', test: (s) => s.reached && s.grounded },
@@ -71,6 +81,8 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   await sleep(1500);
   const runs: MossRun[] = await page.evaluate(() => (window as any).__engine().currentStage.moss);
   const paths = runs.map(mossPath);
+  // (the first lip of the first run: an inner lip (two roads) or its lip end; the stills' lip moments read it)
+  const r0 = runs[0], lipX = r0.lips?.length ? r0.pts[r0.lips[0]].x : r0.ends[1] === 'lip' ? r0.pts[r0.pts.length - 1].x : Infinity;
   const easy = setting === 'easy';
   // (the frame gaps, as frameprof.cjs keeps them)
   await page.evaluate(() => { const w = window as any; w.__g = []; w.__gl = []; let last = -1, t0 = -1; const f = (t: number) => { if (t0 < 0) t0 = t; if (last >= 0) { w.__g.push(t - last); if (t - last > 50) { const e = w.__engine(); w.__gl.push({ ms: Math.round(t - last), at: +((t - t0) / 1000).toFixed(2), x: Math.round(e.player.x), moss: !!e.mossRide, rocks: (e.pieces.find((k: { kind: string }) => k.kind === 'moss')?.rocksNow?.(e.gameTime, e.easy) ?? []).map((k: { phase: string }) => k.phase).join('/') }); } } last = t; requestAnimationFrame(f); }; requestAnimationFrame(f); const e = w.__engine(); if (e.lives < 5) e.lives = 9; });
@@ -78,9 +90,10 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     const e = (window as any).__engine(), p = e.player, c = e.camera;
     const pc = e.pieces.find((k: { kind: string }) => k.kind === 'moss');
     const under = e.platforms.filter((q: { x: number; width: number; y: number; broken?: boolean }) => !q.broken && p.x >= q.x - 40 && p.x <= q.x + q.width + 40 && q.y >= p.y - 2).sort((a: { y: number }, b: { y: number }) => a.y - b.y)[0];
-    return { x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ride: e.mossRide ? { ...e.mossRide } : null, rocks: pc?.rocksNow?.(e.gameTime, e.easy) ?? [], reached: e.exitTotemReached, carried: e.heroCarried, over: e.isGameOver, hp: p.hp, lives: e.lives, cx: c.x, cy: c.y, vw: c.viewportWidth, vh: c.viewportHeight, floorUnder: e.currentStage.edgeExit?.floor ?? under?.y ?? p.y };
+    return { lip: 0, x: p.x, y: p.y, vx: p.vx, grounded: p.grounded, ride: e.mossRide ? { ...e.mossRide } : null, rocks: pc?.rocksNow?.(e.gameTime, e.easy) ?? [], reached: e.exitTotemReached, carried: e.heroCarried, over: e.isGameOver, hp: p.hp, lives: e.lives, cx: c.x, cy: c.y, vw: c.viewportWidth, vh: c.viewportHeight, floorUnder: e.currentStage.edgeExit?.floor ?? under?.y ?? p.y };
   });
-  const s0 = await read();
+  const readLip = async (): Promise<S> => ({ ...(await read()), lip: lipX });
+  const s0 = await readLip();
   const moments = stills ? [...(MOMENTS[kind] ?? [])] : [];
   let right = false, space = false, holdTill = 0, leaf = false;
   const key = async (k: 'ArrowRight' | 'Space', down: boolean) => {
@@ -90,7 +103,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   const t0 = Date.now();
   let s = s0;
   while (Date.now() - t0 < 60000 && !s.over) {
-    s = await read();
+    s = await readLip();
     // (the hands: Right on ground and on a level stop; nothing on a slope)
     await key('ArrowRight', !s.reached && (!s.ride ? s.grounded : s.ride.v === 0));
     // (a rock coming: a tap held a moment)

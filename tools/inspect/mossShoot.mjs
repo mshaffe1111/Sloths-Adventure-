@@ -7,7 +7,8 @@
  * own shape ({ profile, live, g }), so `cp` it to /tmp/frameprof.json and tools/perf/frameprof.py ranks the functions:
  *   node tools/inspect/mossShoot.mjs <stage> <out dir> <normal|easy>
  * The moments come from the stage's own run (GeneratedStage.moss), not from this file: mid-slide (the first slope, half way down),
- * the rise (climbing out of the first dip), at rest (stopped on the moss), off the lip (in the air past the run's end).
+ * the rise (climbing out of the first dip), at rest (stopped on the moss), at the lip (riding up its last 140 px), off the lip (in the air
+ * past the run's end).
  * Prints one line a still and the frame gaps (count, median, p95, max; gaps over 50 ms), then EXIT n.
  * WALK=1: the baseline on any stage (no moss needed): Right held for 9 s from the spawn, the same frame times, no stills.
  * ONLY=upright|sideways: one way up.
@@ -91,6 +92,7 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
     { name: 'mid-slide', test: 'onMoss && x > (P[0].x + P[1].x) / 2 && x < P[1].x' },
     { name: 'rise', test: 'onMoss && x > P[1].x + 120 && vy < -10' },
     { name: 'rest', test: 'onMoss && ride && ride.v === 0' },
+    { name: 'at-lip', test: 'onMoss && x > P[P.length - 1].x - 140' },
     { name: 'off-lip', test: '!onMoss && !p.grounded && x > P[P.length - 1].x + 40' },
   ];
   // (Right held until he steps off the top onto the moss)
