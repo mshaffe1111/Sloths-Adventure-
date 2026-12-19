@@ -814,6 +814,8 @@ export class GameEngine {
   private vineLashed = false;
   /** the height the camera keeps level with, and its eased look-ahead (cameraFollow.ts) */
   private camAnchorY = NaN;
+  /** he has ridden rising air with the leaf open since he was last down or holding on (1) or not (0): the camera keeps his own height */
+  private airRide = 0;
   /** the eased subject the camera aims at: a re-picked anchor or a snapped body eases in, never in one frame (cameraFollow.ts repick) */
   private camRepick = newRepick();
   /** the view was lifted for a bounce (updateCamera's `lift`): its way back down is held to CAM_RISE_STEP a frame too */
@@ -3134,6 +3136,9 @@ export class GameEngine {
         // (pouring water folds the leaf: World 4's falls cannot be glided through, w4Play.ts inPour)
         const glideCap = glideStep(this.glide, { has: this.skills.has('glide') && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
         p.vy = glideBrake(p.vy, glideCap, dt);
+        // (riding it: the camera keeps his own height from then until he is down or holds on, updateCamera's `riding`: the hop rule's
+        //  return after a ride, the view sinking faster than his leaf, put his head over the clear view)
+        if (lift && this.glide.on) this.airRide = 1;
         if (lift && this.glide.on) {
           p.vy = glideLift(p.vy, dt);
           if (!this.zoneHinted.lift) {
@@ -7013,6 +7018,7 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.airRide = 0;
     this.bar!.putBack(p.x, p.y, this.gameTime);
     if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
   }
@@ -7061,6 +7067,7 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.airRide = 0;
     if (this.help) this.helpPutBack(fellX);
     else this.rungPutBack(fellX);
     if (ledge) {
@@ -7248,6 +7255,7 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.airRide = 0;
     this.camRunK = 0;
     this.camRunSlow = 0;
     // a put-back is a cut under the shut iris: nothing the last life left on the screen is there when it opens (FIX-284b: the world
@@ -7918,8 +7926,13 @@ export class GameEngine {
     // (the height he will top out at, from his climb now: the view starts toward it on the bounce's first frame, so at no more than
     // CAM_RISE_STEP a frame it is there by the top, INT-1-1 delta 2: read from where he is, it started too late to ease)
     const topY = !p.grounded && p.vy < 0 ? p.y - (p.vy * p.vy) / (2 * PHYS.gravUp) : p.y;
-    const lift = !p.grounded && Number.isFinite(this.camAnchorY) && topY + JUMP_RISE < this.camAnchorY;
-    const refY = p.grounded || !Number.isFinite(this.camAnchorY) ? p.y : Math.min(this.camAnchorY, Math.max(topY, 3 * topY + 3 * JUMP_RISE - 2 * this.camAnchorY));
+    // (riding rising air with the leaf open (warm air, a vent, a piece's wake: airRide) is no hop: the height kept is his own, so the view
+    //  climbs with him and his head never goes under the HUD at the top of the ride. Sideways at 4-6's twist and toy 4-92 he hovered 113 px
+    //  over the height he left, under a jump's rise, and the hop rule held the view: his head 74 px into the HUD band for seconds, ENG-46F)
+    if (p.grounded || p.climbing || p.hanging || p.isVineSwinging || p.swim) this.airRide = 0;
+    const riding = this.airRide > 0;
+    const lift = riding || (!p.grounded && Number.isFinite(this.camAnchorY) && topY + JUMP_RISE < this.camAnchorY);
+    const refY = p.grounded || !Number.isFinite(this.camAnchorY) || riding ? Math.min(p.y, topY) : Math.min(this.camAnchorY, Math.max(topY, 3 * topY + 3 * JUMP_RISE - 2 * this.camAnchorY));
     this.camera.targetY = Math.min(this.camera.targetY, underHud(refY, band));
     // a piece's focus (PieceHost.focus: a vine snake on his liana, its tell and its trip down to his hands): the box between the HUD band
     // and the view's foot where it fits, him whole and as much of the threat's side as fits where not (cameraFollow.ts focusY)

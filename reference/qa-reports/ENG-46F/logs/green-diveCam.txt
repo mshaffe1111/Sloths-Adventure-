@@ -1,0 +1,39 @@
+TAP version 13
+# Subtest: normal upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+ok 1 - normal upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+  ---
+  duration_ms: 63.289813
+  type: 'test'
+  ...
+# {"tellFrames":48,"seen":48,"heroOut":0,"maxStep":11,"worst":"","fit":48,"fitSeen":48}
+# Subtest: normal sideways: where he is in the clear view and her told line can fit with him, the line is in it
+ok 2 - normal sideways: where he is in the clear view and her told line can fit with him, the line is in it
+  ---
+  duration_ms: 22.032603
+  type: 'test'
+  ...
+# {"tellFrames":48,"seen":37,"heroOut":0,"maxStep":4.636261988304057,"worst":"t 6.03: line at 1450,640, feet 1194, clear view 691..1224","fit":27,"fitSeen":27}
+# Subtest: easy upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+ok 3 - easy upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+  ---
+  duration_ms: 26.092035
+  type: 'test'
+  ...
+# {"tellFrames":59,"seen":59,"heroOut":0,"maxStep":11,"worst":"","fit":57,"fitSeen":57}
+# Subtest: easy sideways: where he is in the clear view and her told line can fit with him, the line is in it
+ok 4 - easy sideways: where he is in the clear view and her told line can fit with him, the line is in it
+  ---
+  duration_ms: 20.357889
+  type: 'test'
+  ...
+# {"tellFrames":59,"seen":44,"heroOut":0,"maxStep":4.636261988304057,"worst":"t 6.47: line at 1450,640, feet 1281, clear view 767..1308","fit":39,"fitSeen":39}
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1214.980505
+EXIT 0

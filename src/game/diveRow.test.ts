@@ -437,7 +437,7 @@ test('her great dive\'s spray stamps no picture over the view (one soft veil the
     const st = layDirect(threadFixtureLevel(DIVE_GREAT_TOY), layOf(DIVE_GREAT_TOY)('normal'), 'normal');
     const piece = DIVE_PIECE.start(st as never, undefined as never) as unknown as DivePiece & { step(dt: number, h: unknown): void; draw(c: unknown, l: string, h: unknown): void };
     const d = st.dives![0];
-    const host = { t: 0, easy: false, player: { x: T.at + 20, y: T.low, height: 60, grounded: true }, platforms: [], say() {},
+    const host = { t: 0, easy: false, player: { x: T.at + 20, y: T.low, height: 60, grounded: true }, platforms: [], say() {}, focus() {}, frame() {},
       view: { x: d.to.x - 422, y: d.wake.bottom - 300, w: 844, h: 390, zoom: 1 } };
     piece.step(1 / 30, host);
     assert.ok(Number.isFinite(piece.armed[0]), 'armed at its mark');

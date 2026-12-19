@@ -26,6 +26,7 @@ import { cachedLinearGradient } from '../gradCache.ts';
 import { featherPic, warmFeatherArt, FEATHER_ART } from '../featherArt.ts';
 import { DIVE_ART, divePic, warmDiveArt, type DivePic } from '../diveArt.ts';
 import { DIVE, bodyMeets, diveBody, divePhase, underLip, wakeAt, wakeGust, wakeShift, type DivePhase, type DiveRow } from '../dive.ts';
+import { FOCUS_CAM, focusHero, type Box } from '../cameraFollow.ts';
 
 export type { DiveRow, WakeBox } from '../dive.ts';
 
@@ -77,6 +78,33 @@ export class DivePiece implements StagePiece {
       if (!this.done[i] && ph.phase === 'gone' && ph.since >= DIVE.again) this.armed[i] = NaN;
       if (Number.isNaN(this.armed[i]) && p.x >= d.once.at) this.armed[i] = host.t;
     });
+    // her told line in the view: while a line is told (and FOCUS_CAM.lead s before, so it is in view from its first frame) and it passes
+    // within LINE_FOCUS.reach of him, the view keeps him and the part of the line nearest him in the clear view under the HUD band
+    // (PieceHost.focus, cameraFollow.ts focusY). A rider rising under a line told over him had it in or over the HUD band upright (4-6's
+    // twist, toy 4-92: the camera trails a rise). Where her line already comes down to him (a lip) the box is about him alone, and the
+    // view does not move (focusY moves it only when the box is not already in the clear view; frameWide opens it only when it does not fit). ENG-46F
+    // (sideways the clear view is ~331 px tall, under her line's 350-555 px over a rider: there the view is ASKED TO OPEN until the box fits
+    //  (PieceHost.frame: eased out, capped at GIANT_FRAME.max, and back as the giant's is); upright it fits, and is only kept in view)
+    const upright = host.view ? host.view.h > host.view.w : true;
+    const want = this.lineFocus(p.x, p.y, upright);
+    if (want) { if (upright) host.focus(want); else host.frame(want); }
+  }
+
+  /** the box the view should keep while a line is told near him (him and the part of her line nearest him), or null */
+  lineFocus(px: number, py: number, upright = true): Box | null {
+    const show = upright ? LINE_FOCUS.show : LINE_FOCUS.showSide;
+    let box: Box | null = null;
+    this.rows.forEach((d, i) => {
+      if (!lineDue(d, this.t, this.armed[i])) return;
+      const c = nearestOnLine(d, px, py - LINE_FOCUS.headAt);
+      if (Math.hypot(c.x - px, c.y - (py - LINE_FOCUS.headAt)) > LINE_FOCUS.reach) return;
+      const half = d.width / 2;
+      const b = { x0: c.x - half, x1: c.x + half, y0: c.y - show, y1: c.y + show };
+      const me = focusHero(px, py);
+      const u = { x0: Math.min(me.x0, b.x0), x1: Math.max(me.x1, b.x1), y0: Math.min(me.y0, b.y0), y1: Math.max(me.y1, b.y1) };
+      box = box ? { x0: Math.min(box.x0, u.x0), x1: Math.max(box.x1, u.x1), y0: Math.min(box.y0, u.y0), y1: Math.max(box.y1, u.y1) } : u;
+    });
+    return box;
   }
 
   respawn(): void {
@@ -365,8 +393,9 @@ const WAKE_STREAKS = Array.from({ length: 7 }, (_, k) => {
 /** her lane's strength at its strongest, how far its two ends fade (world px along her line), and the slices they fade in */
 const LANE_ALPHA = 0.7, LANE_ENDS = 120, LANE_SLICE = 24;
 
-/** how far (world px) the wake's foot and top fade, and the slices they fade in */
-const WAKE_ENDS = 80, WAKE_SLICE = 16;
+/** how far (world px) the wake's foot and top fade, and the slices they fade in (4 px: 0.05 of alpha a step; in 16 px slices each
+ *  0.2 step showed as a faint line across the column just over his head, ENG-46F) */
+const WAKE_ENDS = 80, WAKE_SLICE = 4;
 
 /** how fast the wake's painting rises (world px/s): a little slower than the lift's top speed (GLIDE.liftMax), so he rises past it */
 const WAKE_RISE = 180;
@@ -493,6 +522,26 @@ const SPRAY_RISE = Array.from({ length: 7 }, (_, k) => {
   const x = ((k + 0.5) / 7) * 2 - 1 + (f(12.9898) - 0.5) * 0.18;
   return { x, size: 110 + f(39.42) * 90, tall: (1 - Math.abs(x)) * 1.2 + f(7.7) * 0.5, flip: f(9.7) > 0.5, sway: 0.6 + f(2.71), speed: 0.25 + f(5.31) * 0.2, phase: f(3.3), alpha: 0.45 + f(6.47) * 0.25 };
 });
+
+/** how near (world px, from his head) her told line must pass for the view to keep it; how much of it either side of its nearest point
+ *  the view keeps (along y), upright and sideways (sideways the clear view is ~331 px tall: a longer stretch with him did not fit, and the
+ *  view then kept his feet at its foot, losing the point itself on the frames it could show); how high over his feet his head is taken */
+export const LINE_FOCUS = { reach: 900, show: 160, showSide: 70, headAt: 80 } as const;
+
+/** is dive d's line told now, or due within FOCUS_CAM.lead s (game time t; t0 its arming, a great dive) */
+export function lineDue(d: DiveRow, t: number, t0: number): boolean {
+  if (divePhase(d, t, t0).phase === 'tell') return true;
+  if (d.once || !(d.period > 0)) return false;
+  const until = t < d.offset ? d.offset - t : d.period - ((t - d.offset) % d.period);
+  return until <= FOCUS_CAM.lead;
+}
+
+/** the point of dive d's line (from -> to) nearest (x, y) */
+export function nearestOnLine(d: DiveRow, x: number, y: number): { x: number; y: number } {
+  const dx = d.to.x - d.from.x, dy = d.to.y - d.from.y, l2 = dx * dx + dy * dy;
+  const s = l2 > 0 ? Math.max(0, Math.min(1, ((x - d.from.x) * dx + (y - d.from.y) * dy) / l2)) : 0;
+  return { x: d.from.x + s * dx, y: d.from.y + s * dy };
+}
 
 /** the stage's dive piece, if it lays any dives */
 export const DIVE_PIECE: PieceKind = {

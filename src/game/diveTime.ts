@@ -51,6 +51,47 @@ export function diveSeconds(dives: readonly DiveRow[], walk: number): number {
   return t;
 }
 
+/** how far ahead the expected wait is reckoned (s): many of any cycle, so where the horizon cuts a gap off is lost in the mean */
+const WAIT_HORIZON = 3600;
+
+/**
+ * HIS WAIT FOR HER TO COME ROUND (ENG-46E: 4-6 read typical 119 s against a kid's 135.7 s; the kid stood 37.6 s at the seven cycling
+ * rides' lips, 3.3-7.4 s each, the time model none). At a ride on her cycle he arrives at no particular point of it, so he waits, on
+ * average, for its next USABLE blow: a wake that still has its rise to blow (`wake.time - rideRise` of it left: patience.ts-style, her
+ * clock not his thumb, the same for every player). The mean over arrivals spread evenly over her cycle: each gap between usable windows
+ * g waited g/2 on average, so the sum of g^2 / 2 over a long horizon, divided by it. One per column (two dives over one column, the twist,
+ * are one ride: either one's blow will do). A great dive (`once`) is diveSeconds' (its forced tell and dive), never here; a wake that
+ * cannot carry him its rise at all holds him nothing here (the level check refuses such a ride). Not the quick floor (diveFloor): a player
+ * can arrive just as it blows. Pure
+ */
+export function diveWaitSeconds(dives: readonly DiveRow[]): number {
+  const cols = new Map<string, DiveRow[]>();
+  for (const d of dives) {
+    if (!isRide(d) || d.once || !(d.period > 0)) continue;
+    const k = `${d.wake.x0},${d.wake.x1},${d.wake.top},${d.wake.bottom}`;
+    cols.set(k, [...(cols.get(k) ?? []), d]);
+  }
+  let t = 0;
+  for (const ds of cols.values()) {
+    // (every usable window [start, start + wake.time - rise] of every dive over the column, in [0, WAIT_HORIZON))
+    const wins: Array<[number, number]> = [];
+    for (const d of ds) {
+      const use = d.wake.time - rideRise(d);
+      if (use < 0) continue;
+      for (let s = d.offset + d.tell + d.dive; s < WAIT_HORIZON; s += d.period) wins.push([s, s + use]);
+    }
+    if (!wins.length) continue;
+    wins.sort((a, b) => a[0] - b[0]);
+    let sq = 0, at = 0;
+    for (const [a, b] of wins) {
+      if (a > at) sq += (a - at) ** 2;
+      at = Math.max(at, b);
+    }
+    t += sq / 2 / WAIT_HORIZON;
+  }
+  return t;
+}
+
 /** the first time at or after `t` that great dive d (armed at `armedAt`) blows with at least `need` s left (Infinity: blown too far) */
 function nextBlow(d: DiveRow, t: number, need: number, armedAt: number): number {
   const ph = divePhase(d, t, armedAt);
