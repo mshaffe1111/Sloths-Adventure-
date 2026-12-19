@@ -103,6 +103,12 @@ function bentBake(n: W4Piece, deckTop: (col: number) => number): BentBake | null
   return bake;
 }
 
+/** bake a bent piece now (a stage that will show it, as it starts: the bake takes some milliseconds, so not on the frame it first shows);
+ *  false before the atlas has loaded (drawW4Bent then bakes it when first drawn) */
+export function bakeW4Bent(n: W4Piece, deckTop: (col: number) => number): boolean {
+  return w4ArtReady() && !!bentBake(n, deckTop);
+}
+
 /**
  * Draw a piece `w` wide from `left`, bent so a line in it (4-3's fern bridge: its deck, `deckTop(col)` in the piece's own frame px at
  * column `col`) lies flat at `deckY`: the art unchanged, its columns moved. Baked once per piece and curve (bentBake) and drawn as ONE

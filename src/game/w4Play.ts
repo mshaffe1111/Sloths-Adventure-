@@ -12,7 +12,7 @@
  */
 import { drawDotFrame, flyFrame } from './dotSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
-import { drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
+import { bakeW4Bent, drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
@@ -278,6 +278,8 @@ export class W4Play {
     // (and 4-3's painted buds and leaf, when the stage has a bud: budArt.ts)
     if ((w4.patience ?? []).some((q) => q.kind === 'bud')) budArtLoad();
     this.patience = (w4.patience ?? []).map(() => newPatience());
+    // (a fern that unrolls into a bridge: its bent painting baked now, as the stage starts, not on the frame the bridge first shows)
+    if ((w4.patience ?? []).some((q) => q.kind === 'frond' && q.platformId !== undefined)) bakeW4Bent('frondBridge', FROND_DECK.top);
     this.flow = (w4.falls ?? []).map(() => 1);
     this.fallSide = (w4.falls ?? []).map(() => -1);
     this.pool = (w4.pools ?? []).map(() => 1);

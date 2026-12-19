@@ -177,12 +177,13 @@ for (const dir of [1, -1] as const) {
     }
   });
 
-  test(`1d ${dir > 0 ? 'rightward' : 'leftward'}: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once, not every frame`, () => {
+  test(`1d ${dir > 0 ? 'rightward' : 'leftward'}: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once as the stage starts, not every frame`, () => {
     const y = 1000, GAP = 700;
-    const { w, bridge } = unrolled(dir, y, GAP);
     setW4ArtForTest({ width: 2048, height: 1433 } as unknown as HTMLImageElement);
     try {
       withCanvases((canvases) => {
+        const { w, bridge } = unrolled(dir, y, GAP);
+        assert.equal(canvases.size, 2, 'the bend is not baked as the stage starts (it would be baked on the frame the bridge first shows)');
         const view = { x0: bridge.x - 200, x1: bridge.x + bridge.width + 200, y0: y - 600, y1: y + 350 };
         const per: number[] = [];
         for (let frame = 0; frame < 3; frame++) {
