@@ -75,9 +75,13 @@ frame is full-bleed in the sheet: no clear margin); the updraft glow (its faded 
   - 2 to 8, control 0 (sideways spots mostly; whether each such draw was shrunk is not checked draw by draw): ctest-mix14 / 1-2 sideways
     x 29777 (8), 1-1 sideways x 34064 (6), 2-1 sideways x 21428 (7) and upright x 32865 (6), 6-1 (3, 7, 4), 1-4 (2, 7), 2-6 (3, 5), 7-3
     (6, 4), 8-4 (2), 1-6 upright x 17828 (3), 1-7 (7, 6), 1-8 (3), 1-9 (6), 2-2 (5), 2-3 (2, 4), 2-4 sideways x 9494 (6), 2-5 sideways x 10297 (3), 2-9 sideways x 19181 (8), 9-1 sideways x 26140 (6).
-  - Every other spot played: at most 1. Played by the hard stop (5:15 PM): ctest-mix14, worlds 1-9 (1-1..1-9, 2-1..2-9 but 2-8, 3-1, 3-3,
-    4-1, 5-1, 6-1, 7-3, 8-4, 9-1). NOT played: 10-1, 3-1-sky, 4-42 and the 4-2 falls spots in this run (4-42 x 2350 and the 4-2 falls were
-    A/B'd on bc8654da2/179cb226d above: largest 1-6 and 1-8).
+  - Every other spot: at most 1. All of it played (ctest-mix14, worlds 1-10, 3-1-sky, 4-42): `played 58 of 58 asked`. Also: 10-1 upright
+    x 27472 (7), 4-42 x 2350 upright (5, 5) and sideways (1, 1), 4-42 sideways x 450 (4), 3-1-sky sideways x 124 (4); 3-1-sky upright
+    x 208 NOT JUDGED (control 24478). The 4-2 falls (logs/ab-42falls-9cbb77fd2.txt): x 560 (1, 1), x 4550 upright 1, sideways 8.
+  - That A/B run's own judge: `FAIL: 3 breach(es)` on stages outside the gate's list: 5-1 upright `gradients 4.13 at spot 1 (x 19732)`,
+    5-1 sideways `gradients 3.00 at spot 3 (x 37999)`, 9-1 sideways `fillStrokeCalls 1820.00 at spot 1 (x 10323)`. NOT checked on the
+    base (no time). The cuts add no gradient or fill, so likely inherited, unproven. Gradients over 2 mean ground drawn live (squares
+    still baking), the same two 5-1 spots as an unjudged and an over-the-bar A/B reading above.
 
 ## The look
 stills/: each is ONE frame drawn three ways in one page (run.mjs PERF_SHOT_SPOTS): with the base's draws put back | as the head draws it

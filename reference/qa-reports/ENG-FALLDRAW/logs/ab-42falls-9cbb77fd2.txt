@@ -1,0 +1,17 @@
+draw check: 4-2 at q0, upright and sideways, 4 spots each
+[land 22:05:17] uncut spots: 4-2 land spot 0 (x 560): cut vs uncut 39 channel values differ (largest 1), 22 draws put back; control 0
+[port 22:05:19] uncut spots: 4-2 port spot 0 (x 560): cut vs uncut 17 channel values differ (largest 1), 21 draws put back; control 0
+[land 22:05:22] uncut spots: 4-2 land spot 1 (x 4550): cut vs uncut 2947 channel values differ (largest 8), 19 draws put back; control 0
+[land 22:05:22] 4-2 land 37s 2 spots, 15 counted frames, 110 sites 
+[port 22:05:23] uncut spots: 4-2 port spot 1 (x 4550): cut vs uncut 175 channel values differ (largest 1), 14 draws put back; control 0
+[port 22:05:23] 4-2 port 38s 2 spots, 16 counted frames, 98 sites 
+
+✓ 4-2 port
+  note shrunkOver2_5x 1.00 at spot 1 (x 4550) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.44/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-2 land
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (61 s; raw results in /tmp/drawcheck-sSZ7eq)
+EXIT 0
