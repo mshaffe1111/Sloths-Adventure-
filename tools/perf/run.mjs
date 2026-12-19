@@ -216,7 +216,16 @@ async function playOne(browser, scen, orient) {
     // harness's own, so two builds shot this way draw the same frame at the same spot: tools/perf/spotdiff.mjs compares them pixel for
     // pixel (a cut that leaves out only what is never seen must change none: ENG-FALLDRAW)
     if (process.env.PERF_SHOT_SPOTS) {
-      const url = await page.evaluate(() => window.__perf.engine().canvas.toDataURL('image/png'));
+      // (drawn once more at a set time: the water, the mist and the sway all move with the stage's clock, which stands at a different
+      //  time in each run; a still drawn at the same time in both shows only what the builds draw differently)
+      const url = await page.evaluate((si) => {
+        const e = window.__perf.engine(), was = e.gameTime;
+        e.gameTime = 40 + si;
+        e.render();
+        const u = e.canvas.toDataURL('image/png');
+        e.gameTime = was;
+        return u;
+      }, si);
       const f = path.join(outDir, 'spots', `${scen.id}-${orient.id}-${si}.png`);
       fs.mkdirSync(path.dirname(f), { recursive: true });
       fs.writeFileSync(f, Buffer.from(url.split(',')[1], 'base64'));
