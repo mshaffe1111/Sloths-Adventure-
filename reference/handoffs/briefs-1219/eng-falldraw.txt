@@ -1,0 +1,26 @@
+ENG-FALLDRAW: A SEE-THROUGH FALL OVER THE SCREEN DRAWS TOO MUCH. Engine work, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'` and every hash from git's output; never type either.
+READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/PERFORMANCE-RULES.md §1 and §2. Then on origin/t-eng-47b at 50a044d00: reference/qa-reports/ENG-47B/REPORT.md (its top: the
+4-42 cause and the next step) and only the code the fix needs.
+BASE: origin/t-eng-47b at 50a044d00 (4-7's pieces + ENG-47B's falls crop 0a555ae47). BRANCH t-eng-falldraw (new). Every push [skip ci].
+
+THE FAULT: drawcheck on 4-7's toys fails one spot: 4-42 (the side fall's spray under a moss lip) upright, drawImageScreens 7.99 >
+7.5 at x 2350, the basin under a see-through fall (8.29 before ENG-47B cropped the fall's body tiles to their box). Sideways 7.22.
+ENG-47B's averaged split (all 4 spots): backdrop drawFitted 1.58 + its foot 0.69, vignette 1.00, ground chunks 0.91, mistDrift 0.69,
+fall bodies 0.61, the updraft glow (w4Grit drawSoftColumn) 0.35, lanePool 0.28, the falls' lips and foot ~0.4; the 2 spots at x 2350
+carry about twice. 4-7's level will lay a side fall with its spray and a tall fall behind its longest run: its drawcheck will fail the
+same way. The falls art is shared: 4-2 and 4-3 draw through it.
+
+THE JOB: (1) measure per site AT that spot (drawcheck keeps only per-spot totals: add what you need to read it per site, kept as a
+tool); (2) stop drawing what is never seen or is drawn larger than it shows: e.g. the updraft glow's sprite rectangle (mostly faded
+margin), backdrop rows behind a fall's opaque middle (only if it is opaque), the falls' foot and lip pieces cropped to their box as
+the bodies now are; (3) the look unchanged: before/after stills at x 2350 both shapes, and at one fall spot on 4-2 and on 4-3.
+Never loosen a limit, never skip a layer that shows, never shape a toy or a level around it.
+BAR: 4-42 under 7.5 in both shapes; drawcheck on the 5 toys (4-95, 4-40..4-43) all pass; drawcheck on 4-2 and 4-3 alone, both shapes,
+each number the same or lower than on the base; a test per cut (red on the base, green on the head) and a plant; the falls and moss
+test files (fallsCrop, w4FallsSeam, fallsToy, waterfalls, and the 9 moss files) each its own process; lock 102/102; tsc.
+Push, then send the lead the head and every counts line. DIRECT-47 merges your head when the lead names it.
+CHECKPOINTS: the per-site split at x 2350 upright; the fix with the bar. BUDGET 1 h, hard stop 1 h 45 from start.
+Each check run gets its own worktree; stop only programs you started. NOT YOURS: 4-7's level (DIRECT-47), the moss end (ENG-MOSSEND).
