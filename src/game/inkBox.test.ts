@@ -54,13 +54,13 @@ test('a bake that draws nothing has no ink, and the context is given back as it 
 test('a draw is held whole, under the transform it is drawn in, and the box stays near it', () => {
   const b = bake((g) => g.drawImage({} as CanvasImageSource, 0, 0, 10, 10, 30, 20, 40, 30));
   assert.ok(holds(b, { x0: 30, y0: 20, x1: 70, y1: 50 }), JSON.stringify(b));
-  assert.ok(inside(b, { x0: 26, y0: 16, x1: 74, y1: 54 }), JSON.stringify(b));
+  assert.ok(inside(b, { x0: 24, y0: 14, x1: 76, y1: 56 }), JSON.stringify(b));
   const s = bake((g) => { g.setTransform(2, 0, 0, 2, -40, -10); g.fillRect(30, 10, 20, 15); });
   assert.ok(holds(s, { x0: 20, y0: 10, x1: 60, y1: 40 }), JSON.stringify(s));
-  assert.ok(inside(s, { x0: 16, y0: 6, x1: 64, y1: 44 }), JSON.stringify(s));
+  assert.ok(inside(s, { x0: 14, y0: 4, x1: 66, y1: 46 }), JSON.stringify(s));
   // (a transform changed between draws, and given back by restore: each draw under its own)
   const m = bake((g) => { g.fillRect(0, 0, 10, 10); g.save(); g.translate(100, 50); g.fillRect(0, 0, 10, 10); g.restore(); g.fillRect(20, 0, 10, 10); });
-  assert.ok(holds(m, { x0: 0, y0: 0, x1: 110, y1: 60 }) && inside(m, { x0: -4, y0: -4, x1: 114, y1: 64 }), JSON.stringify(m));
+  assert.ok(holds(m, { x0: 0, y0: 0, x1: 110, y1: 60 }) && inside(m, { x0: -6, y0: -6, x1: 116, y1: 66 }), JSON.stringify(m));
   const n = bake((g) => { g.save(); g.translate(100, 50); g.fillRect(0, 0, 10, 10); g.restore(); g.fillRect(20, 0, 10, 10); });
   assert.ok(holds(n, { x0: 20, y0: 0, x1: 110, y1: 60 }), `the restore's transform: ${JSON.stringify(n)}`);
   // (a path: its points as they were drawn, a curve by its control points; a stroke by its width)
@@ -72,7 +72,7 @@ test('a draw is held whole, under the transform it is drawn in, and the box stay
 
 test('a clip cuts the box, and is let go on restore', () => {
   const c = bake((g) => { g.save(); g.beginPath(); g.rect(0, 0, 50, 40); g.clip(); g.fillRect(0, 0, 200, 100); g.restore(); });
-  assert.ok(holds(c, { x0: 0, y0: 0, x1: 50, y1: 40 }) && inside(c, { x0: 0, y0: 0, x1: 54, y1: 44 }), JSON.stringify(c));
+  assert.ok(holds(c, { x0: 0, y0: 0, x1: 50, y1: 40 }) && inside(c, { x0: 0, y0: 0, x1: 56, y1: 46 }), JSON.stringify(c));
   const r = bake((g) => { g.save(); g.beginPath(); g.rect(0, 0, 50, 40); g.clip(); g.restore(); g.fillRect(100, 60, 20, 20); });
   assert.ok(holds(r, { x0: 100, y0: 60, x1: 120, y1: 80 }), `the clip outlives its restore: ${JSON.stringify(r)}`);
 });

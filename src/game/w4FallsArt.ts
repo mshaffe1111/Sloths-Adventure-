@@ -118,11 +118,12 @@ export function fallFade(sides: 1 | 2): { e0: number; mid: number; e1: number } 
 }
 /**
  * the columns of a faded body picture `w` px wide that it paints (c0..c1): an inner side's columns over its spray edge are clear (the
- * fade is 0 from the side to e0: a column is clear when its middle is), and are left out but for one clear column at the cut
+ * fade is 0 from the side to e0: a column is clear when its middle is), and are left out but for two clear columns at the cut (the
+ * smoothing reads up to two either side)
  */
 export function fadedCols(w: number, left: boolean, right: boolean): { c0: number; c1: number } {
   const e0 = fallFade(left && right ? 2 : 1).e0 * w;
-  return { c0: left ? Math.max(0, Math.floor(e0 - 0.5)) : 0, c1: right ? Math.min(w, Math.ceil(w - e0 + 0.5)) : w };
+  return { c0: left ? Math.max(0, Math.floor(e0 - 0.5) - 1) : 0, c1: right ? Math.min(w, Math.ceil(w - e0 + 0.5) + 1) : w };
 }
 /** each body picture with its inner side(s) faded (FALL_EDGE..FALL_FADE), baked once: by piece, flip and which sides are inner */
 const faded = new Map<string, HTMLCanvasElement | null>();
@@ -219,7 +220,7 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: 
     const inL = b.k > 0, inR = b.k < all.length - 1;
     const pic = inL || inR ? fadedBody(b.n, b.flip, inL, inR) : null;
     // (a faded picture is CLEAR over each inner side's spray edge (fallFade e0): those columns change no pixel, so they are not drawn,
-    //  one clear column kept at each cut so the smoothing at the edge reads the same clear. 4-42's fall: ENG-FALLDRAW)
+    //  two clear columns kept at each cut so the smoothing at the edge reads the same clear. 4-42's fall: ENG-FALLDRAW)
     const c = pic ? fadedCols(pic.width, inL, inR) : null;
     const dx0 = c ? r.x0 + ((r.x1 - r.x0) * c.c0) / pic!.width : r.x0;
     const dw = c ? ((r.x1 - r.x0) * (c.c1 - c.c0)) / pic!.width : r.x1 - r.x0;

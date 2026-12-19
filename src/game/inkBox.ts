@@ -12,8 +12,9 @@
 
 export interface InkBox { x0: number; y0: number; x1: number; y1: number }
 
-/** device px added round every box: smoothing spreads an edge into the next pixel or two */
-const PAD = 2;
+/** device px added round every box: a draw's soft edge spreads a pixel past it, and the square drawn scaled is smoothed from up to 2 px
+ *  either side of each pixel (a margin of 2 left the 4-42 floor's lip 6 of 255 off sideways: ENG-FALLDRAW's uncut stills) */
+const PAD = 4;
 /** the methods watched; anything else passes straight through */
 type Ctx = CanvasRenderingContext2D & Record<string, unknown>;
 

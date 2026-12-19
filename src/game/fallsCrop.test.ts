@@ -59,7 +59,7 @@ test("a fall's bodies are drawn only between its box's top and foot (no tile par
  * A fall's INNER body sides are not drawn where their picture is clear (ENG-FALLDRAW, the lead 12-19: 4-42 upright 7.99 > 7.5 at x 2350):
  * where two bodies meet, each is drawn wider by INNER_SPREAD with its picture faded to clear over its spray edge (fallFade e0), and those
  * clear columns were drawn (drawcheck counts their area; they change no pixel). Every faded body's drawImage now starts past its inner
- * side's clear columns (one clear column kept at the cut). Read on a recording context, falls of several widths, at several times. RED
+ * side's clear columns (two clear columns kept at the cut). Read on a recording context, falls of several widths, at several times. RED
  * with the whole pictures (50a044d00: every inner side from column 0).
  */
 test("a fall's bodies leave out their inner sides' clear columns", async () => {
@@ -102,8 +102,8 @@ test("a fall's bodies leave out their inner sides' clear columns", async () => {
             faded++;
             const inL = hit.b.k > 0, inR = hit.b.k < all.length - 1;
             const e0 = fallFade(inL && inR ? 2 : 1).e0 * W;
-            if (inL && sx < e0 - 1.5) misses.push(`fall at ${box.x} body ${hit.b.k} t ${t}: drawn from column ${sx} of ${W}, its first ${e0.toFixed(1)} clear`);
-            if (inR && sx + sw > W - e0 + 1.5) misses.push(`fall at ${box.x} body ${hit.b.k} t ${t}: drawn to column ${sx + sw} of ${W}, its last ${e0.toFixed(1)} clear`);
+            if (inL && sx < e0 - 2.5) misses.push(`fall at ${box.x} body ${hit.b.k} t ${t}: drawn from column ${sx} of ${W}, its first ${e0.toFixed(1)} clear`);
+            if (inR && sx + sw > W - e0 + 2.5) misses.push(`fall at ${box.x} body ${hit.b.k} t ${t}: drawn to column ${sx + sw} of ${W}, its last ${e0.toFixed(1)} clear`);
           } : () => {},
           set: () => true,
         });
