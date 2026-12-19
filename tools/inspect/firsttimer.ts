@@ -1250,7 +1250,17 @@ const ROLL_STOP_AT = 0.9;
  * ROLL_JUMP_HOLD s: head-on the way he is going; a ball from behind stops him (ROLL_STOP_AT) and he jumps straight up; it rolls under him. Any stage by its data. With it off he walks on into the ball
  * (helpBots.ts --off jumpRoll: the planted run, hit).
  */
-export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, jumpRoll: true, lead: true, deliver: true, friends: true };
+export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream: true, bankUp: true, handed: true, dropOnLog: true, vineFromLog: true, vineOverTail: true, bonkAfterSnap: true, rideWheel: true, boardWatch: true, waitOutSleeper: true, railReact: true, stepOff: true, bonkBrake: true, letItSnap: true, race: true, rideOnly: false, fromTakeoff: true, boardLog: true, boardHop: true, floatSure: true, reAim: true, runUp: true, ringToCall: true, baitAndClimb: true, waitForLight: true, bead: true, want: true, jumpRoll: true, lead: true, deliver: true, friends: true, leafStepOff: true, diveStand: true };
+/**
+ * (ENG-BOTLEAF) `leafStepOff`, a known leaf over a plain step down: walked off a ledge (no jump of his own in flight), with the floor a
+ * fall lands him on carrying his way on (fallsOntoWay: the route's next points lie on its top), he lets himself fall onto it, as a player
+ * walks off a step; the leaf is not wanted there (inside a lift it still is). With it off, overDeep's hold fires the frame he leaves the
+ * lip: the leaf's press comes inside the engine's coyote time and is a full jump UP, he glides out past the route's line down the wall,
+ * steers back for it, the leaf carries him back to the wall and he grabs the ledge he left (4-5's two walk-off steps, 380 and 400 px:
+ * every tier but the kid rescued at both, REL-45 12-19). A gap crossing keeps the leaf: the floor under it (a pit's) is not on his route.
+ * (ENG-BOTLEAF) `diveStand`, the dive pass's wait for her wake (diveStep): while it is not blowing long enough to carry him, he waits AT
+ * the lip (DIVE_SKILL.edge), not up to DIVE_SKILL.stop back. With it off he stands where he stopped, and a blow is spent on his walk.
+ */
 /**
  * (ENG-39C) `friends`, the friends' chimney (friends.ts; pieces/friendsPiece.ts; direct/lay.ts Beat.friends): read off what a person
  * sees, the friends coming. Grounded in a chimney he has reached the foot of, with the next piece over him (a step's top, the root, the
@@ -1674,6 +1684,8 @@ const LEAF_LOW = 200;
 const BACK_OUT = { deep: 200, reach: 500, ledge: 40, at: 8, give: 12 } as const;
 /** a drop under him this deep or more (px) is one a bot that knows the leaf keeps Jump held over (overDeep) */
 const LEAF_DEEP = 180;
+/** a walk-off's floor carries his way on when a route point within this far of him (px, along x) lies on its top (fallsOntoWay) */
+const LEAF_STEP = 400;
 /** riding a lift, a rise faster than this (px/s) is still rising: he keeps off a ledge still over him (liftHold) */
 const LIFT_STEADY = 30;
 /**
@@ -4543,7 +4555,9 @@ export class FirstTimerRun {
       const out = this.overSmall(fdir) ? {} : side(fdir);
       if (e.nearTreeVine && up) out.up = true;
       // (a late press still to come, lateArmed: his thumb is off the glass until it, or the press is no press and the jump is lost)
-      if (this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = this.leafWant = true;
+      // (a plain step down, the floor his fall lands on carrying the way on: no leaf, he falls onto it (SKILLS.leafStepOff, fallsOntoWay))
+      const stepDown = SKILLS.leafStepOff && !this.lateArmed && !this.inLift() && this.fallsOntoWay();
+      if (!stepDown && this.learned.has('glide') && e.skills?.has('glide') && (p.vy > LEAF_HOLD.vy || this.leafOpen() || (this.overDeep() && !this.lateArmed))) out.jump = this.leafWant = true;
       return out;
     }
 
@@ -8392,6 +8406,22 @@ export class FirstTimerRun {
     return below >= LEAF_DEEP;
   }
 
+  /** a plain fall from here lands him on his way on (SKILLS.leafStepOff): the nearest floor under him, and the route's next points (within
+   *  LEAF_STEP px of him along x) lie on its top. A pit's floor under a gap is not on the route: the way on is across it */
+  private fallsOntoWay(): boolean {
+    const p = this.sim.p;
+    let under: Platform | null = null;
+    for (const q of this.sim.platforms) if (!q.broken && q.x <= p.x && q.x + q.width >= p.x && q.y >= p.y - 1 && (!under || q.y < under.y)) under = q;
+    if (!under) return false;
+    const pts = this.prog.pts;
+    for (let i = this.prog.cur; i < pts.length; i++) {
+      const r = pts[i];
+      if (Math.abs(r.x - p.x) > LEAF_STEP) break;
+      if (Math.abs(r.y - under.y) <= 4 && r.x >= under.x && r.x <= under.x + under.width) return true;
+    }
+    return false;
+  }
+
   /** his leaf is open now (engine.ts glide: held Jump on a fall): he keeps it held to the ground (LEAF_HOLD) */
   private leafOpen(): boolean {
     return !!(this.e as unknown as { glide?: { on?: boolean } }).glide?.on;
@@ -8492,6 +8522,16 @@ export class FirstTimerRun {
         // (he jumps in: in the air he steers for her column until it holds him (wakeSteer, rideJump))
         this.rideJump = { row: i, t: this.t };
         return { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
+      }
+      // (WAIT AT THE LIP: while it is not blowing long enough to carry him, he walks on to the lip (DIVE_SKILL.edge; his look ahead is
+      //  clear of her line, read above) and waits there, as a player stands at the lip while her wake is quiet: when it blows he jumps in
+      //  at once, with no walk to pay out of the blow. Standing up to DIVE_SKILL.stop back, a blow begun was spent on the walk: 970 px of
+      //  rise from 256 px back needed 5.37 s of a 5.4 s blow, first seen at 5.367 s, and he stood to the rescue (4-6 middle Normal seed 3,
+      //  x 16444); a child whose first steps came late lost each blow 35 px at a time (4-6 child Normal seed 7, x 18052). ENG-BOTLEAF)
+      if (SKILLS.diveStand && !atFoot && end > DIVE_SKILL.edge) {
+        if (!wait) waitRow = i;
+        wait ??= side(dir || 1);
+        continue;
       }
       // (at its foot, out of her lane, he stands under it: a step toward its middle, never into her line)
       if (!wait) waitRow = i;
