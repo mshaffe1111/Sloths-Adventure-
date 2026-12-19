@@ -59,7 +59,7 @@ No stage id in engine code: `generalitycheck` "26 literals, 26 known" PASS.
 | Lock, 16 layouts | base record "lock: wrote 3264 builds of 102 stages" EXIT 0. Head vs that record: **"lock: 102/102 stages unchanged"** EXIT 0 (first line names head 9cbe558bb) | `lock-record-base-0e2c370d9.txt`, `lock-check-head.txt` |
 | tsc | `npx tsc --noEmit -p .` exit 0 | |
 | pickupCheck on 4-5 (base and head, both settings) | `[]`, no reach errors. Today's 4-5 holds no pickup in a net's box on Normal and 2 on Easy, both already in reach | in the session |
-| DIRECT-45P's petals on a scratch merge | NOT DONE: `t-direct-45p` is not on origin (`git ls-remote`: no such ref) | |
+| DIRECT-45P's petals on a scratch merge (`427f21d05` + `t-direct-45p` `1ac4865a9` = `1d47e07b9`, clean, tsc 0) | pickupCheck `[]` and no reach errors, Normal and Easy (27 and 35 pickups; 3 and 5 of them inside a net's box). w4RealReach 4-5 "ok 1" "# pass 1 # fail 0", Normal and Easy: every pickup taken by the engine, shrine reached, no trap. Control (base + the same petals, no ENG-NETREACH): pickupCheck also `[]`. The petals sit on the nets' top corners beside ledges, so the ledge rule already counts them, and the net rule is proved by its own test and plant above, not by these petals. | `scratch-merge-45p.txt`, `scratch-control-base-45p.txt` |
 
 ## Found, not mine
 - **stageQuality.test.ts 2 and 3 are red on the release base** 0e2c370d9: "World 4 is shorter than World 3", the stages as played. They are the same on the head.

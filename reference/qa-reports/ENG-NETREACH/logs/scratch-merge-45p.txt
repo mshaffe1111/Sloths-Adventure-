@@ -1,0 +1,9 @@
+scratch merge 1d47e07b9da9f4bbd6ebdd56be8a1f0cfa89f694 = ENG-NETREACH 427f21d05 + t-direct-45p 1ac4865a9
+normal pickupCheck [] reach errors [] pickups inside a net box 3 of 27
+easy pickupCheck [] reach errors [] pickups inside a net box 5 of 35
+# Subtest: 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+ok 1 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+# tests 1
+# pass 1
+# fail 0
+EXIT 0
