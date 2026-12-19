@@ -74,10 +74,35 @@ export function trackInk(g: CanvasRenderingContext2D): { stop(): InkBox | null }
     return base.apply(g, a);
   });
   const stroke = () => (g.lineWidth * Math.max(1, g.lineJoin === 'miter' ? g.miterLimit : 1)) / 2 * scale();
-  wrap('save', () => { clips.push(clip); });
-  wrap('restore', () => { clip = clips.pop() ?? whole; tOk = false; });
-  wrap('reset', () => { clip = whole; clips.length = 0; clearPath(); tOk = false; });
-  for (const t of ['translate', 'scale', 'rotate', 'transform', 'setTransform', 'resetTransform']) wrap(t, () => { tOk = false; });
+  // (the transform kept in step by arithmetic, saved and restored with the clip: read back from the context only when a call this does
+  //  not follow (setTransform by a matrix, rotate, transform, reset) left it unknown)
+  const tStack: number[] = [];
+  hook('save', (base) => function () {
+    clips.push(clip);
+    tStack.push(tOk ? 1 : 0, ma, mb, mc, md, me, mf);
+    return base.call(g);
+  });
+  hook('restore', (base) => function () {
+    clip = clips.pop() ?? whole;
+    if (tStack.length) { mf = tStack.pop()!; me = tStack.pop()!; md = tStack.pop()!; mc = tStack.pop()!; mb = tStack.pop()!; ma = tStack.pop()!; tOk = tStack.pop() === 1; } else tOk = false;
+    return base.call(g);
+  });
+  hook('translate', (base) => function (x: number, y: number) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) tOk = false;
+    else if (tOk) { me += ma * x + mc * y; mf += mb * x + md * y; }
+    return base.call(g, x, y);
+  });
+  hook('scale', (base) => function (x: number, y: number) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) tOk = false;
+    else if (tOk) { ma *= x; mb *= x; mc *= y; md *= y; }
+    return base.call(g, x, y);
+  });
+  hook('setTransform', (base) => function (...a: unknown[]) {
+    if (a.length >= 6) { [ma, mb, mc, md, me, mf] = a as number[]; tOk = [ma, mb, mc, md, me, mf].every(Number.isFinite); } else tOk = false;
+    return base.apply(g, a);
+  });
+  wrap('reset', () => { clip = whole; clips.length = 0; tStack.length = 0; clearPath(); tOk = false; });
+  for (const t of ['rotate', 'transform', 'resetTransform']) wrap(t, () => { tOk = false; });
   wrap('beginPath', clearPath);
   hook('moveTo', (base) => function (x: number, y: number) { add(x, y); return base.call(g, x, y); });
   hook('lineTo', (base) => function (x: number, y: number) { add(x, y); return base.call(g, x, y); });
@@ -92,7 +117,7 @@ export function trackInk(g: CanvasRenderingContext2D): { stop(): InkBox | null }
   wrap('clip', (p?: unknown) => { if (typeof p !== 'object' || p === null) { const b = path(); clip = b ? meet(clip, grow(b, PAD)) : { x0: 0, y0: 0, x1: 0, y1: 0 }; } });
   wrap('fill', (p?: unknown) => paint(typeof p === 'object' && p !== null ? null : path()));
   wrap('stroke', (p?: unknown) => { const b = typeof p === 'object' && p !== null ? null : path(); paint(b && grow(b, stroke())); });
-  wrap('fillRect', (x: number, y: number, w: number, h: number) => paint(quad(x, y, w, h)));
+  hook('fillRect', (base) => function (x: number, y: number, w: number, h: number) { paint(quad(x, y, w, h)); return base.call(g, x, y, w, h); });
   wrap('strokeRect', (x: number, y: number, w: number, h: number) => paint(grow(quad(x, y, w, h), stroke())));
   wrap('fillText', () => paint(null));
   wrap('strokeText', () => paint(null));

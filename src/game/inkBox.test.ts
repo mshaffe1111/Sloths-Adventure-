@@ -63,6 +63,8 @@ test('a draw is held whole, under the transform it is drawn in, and the box stay
   assert.ok(holds(m, { x0: 0, y0: 0, x1: 110, y1: 60 }) && inside(m, { x0: -6, y0: -6, x1: 116, y1: 66 }), JSON.stringify(m));
   const n = bake((g) => { g.save(); g.translate(100, 50); g.fillRect(0, 0, 10, 10); g.restore(); g.fillRect(20, 0, 10, 10); });
   assert.ok(holds(n, { x0: 20, y0: 0, x1: 110, y1: 60 }), `the restore's transform: ${JSON.stringify(n)}`);
+  const sc = bake((g) => { g.fillRect(0, 0, 10, 10); g.save(); g.translate(20, 10); g.scale(3, 2); g.fillRect(0, 0, 10, 10); g.restore(); g.fillRect(0, 80, 5, 5); });
+  assert.ok(holds(sc, { x0: 0, y0: 0, x1: 50, y1: 85 }) && inside(sc, { x0: -6, y0: -6, x1: 56, y1: 91 }), `a scale after a draw: ${JSON.stringify(sc)}`);
   // (a path: its points as they were drawn, a curve by its control points; a stroke by its width)
   const p = bake((g) => { g.beginPath(); g.moveTo(10, 10); g.bezierCurveTo(10, 80, 60, 80, 60, 10); g.fill(); });
   assert.ok(holds(p, { x0: 10, y0: 10, x1: 60, y1: 80 }), JSON.stringify(p));
