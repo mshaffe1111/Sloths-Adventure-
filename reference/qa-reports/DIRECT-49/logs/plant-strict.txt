@@ -1,2 +1,4 @@
 not ok 6 - the first use of each move that bridges a gap is strict: wider than a double jump with the leaf (615 px from the lip), by a clear margin
   error: 'STRICT 600'
+not ok 6 - the first use of each move that bridges a gap is strict: wider than a double jump with the leaf (615 px from the lip), by a clear margin
+  error: "normal: the first frond's gap 600"
