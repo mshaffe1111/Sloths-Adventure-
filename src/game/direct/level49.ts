@@ -1,6 +1,6 @@
 /**
- * 4-9 "Nothing Climbs My Cliffs" (World 4's ninth stage; the lead's mix, reference/design/v2/w4-mix.md "4-9 Nothing Climbs My Cliffs: Tower
- * Toppler"): the whole level, hand-made. One idea: "the eagle's spire turns as you climb round it". The stage is ENG-49A/B's turning spire
+ * 4-9 "Nothing Climbs My Cliffs" (World 4's ninth stage; the lead's mix, reference/design/v2/w4-mix.md "4-9 Nothing Climbs My Cliffs"): the
+ * whole level, hand-made. One idea: "the eagle's spire turns as you climb round it". The stage is ENG-49A/B's turning spire
  * (spire/spire.ts: the game stays flat, only the draw is round), climbed left to right, ring over ring. In the design's order:
  *
  *   0 THE FOOT          out of the mist: a wide ring, nothing can hurt; Dot teaches the turn where he first walks; the snail (w4_snail)
