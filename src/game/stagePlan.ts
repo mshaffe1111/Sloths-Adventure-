@@ -122,7 +122,10 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('ascent', 'Mid-Dive', 'Her falls, the tallest. Ride the wind she leaves.'),
     { ...S('sprint', 'The Long Drop', 'Glide down the long drops to the shrine.'), travel: 'down' },
     S('rescue', 'Nests on the Cliff', 'Free the little ones caught on the cliff.'),
-    S('gauntlet', 'The Aerie', "Fight through the Sovereign's aerie and reach the shrine."),
+    // (4-9 is a direct level (direct/level49.ts): her spire turns as he climbs round it. Its goal is her door at the top, as 4-7's and 4-8's
+    //  direct rows: no count (the old gauntlet's guards went with the old stage), and its time is in the spire's turns, which the climb
+    //  model (climbTime.ts, every World 3-4 'ascent') does not read)
+    S('sprint', 'Nothing Climbs My Cliffs', 'Her spire turns as you climb. Round and round, up to her door.'),
   ],
   5: [
     S('sprint', 'The Loveliest Place', 'Run through the loveliest place on the road. Do not stop.'),
@@ -289,8 +292,6 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
     const w = ({ 1: ['mark', 'marks'], 3: ['keepsake', 'keepsakes'], 5: ['message', 'messages'], 9: ['thread', 'threads'] } as Record<number, string[]>)[world] ?? ['relic', 'relics'];
     return { verb: 'Find', one: w[0], many: w[1] };
   }
-  // (4-9 The Aerie counts the capuchin guards, and its counter says "guards": the goal says the same)
-  if (type === 'gauntlet' && world === 4) return { verb: 'Defeat', one: 'guard', many: 'guards' };
   // (World 2's purge, 2-5: nobody is hurt in World 2, the snappers are only chased off (the story keeper's conflict 1, KEEPER-25))
   const own = PURGE_WORDS[world];
   // (and its gauntlet, 2-9's court: the snappers are chased off there too, the story keeper's lines-2-9.md)
@@ -304,8 +305,6 @@ function GOAL_WORDS(world: number, type: string): { verb: string; one: string; m
 export function countWord(world: number, type: string): string {
   if (type === 'harvest') return world === 1 ? 'petals' : world === 8 ? 'night blooms' : 'flowers';
   if (type === 'relic_hunt') return ({ 1: 'marks', 3: 'keepsakes', 5: 'messages', 9: 'threads' } as Record<number, string>)[world] ?? 'relics';
-  // (4-9 The Aerie: the capuchin guards the wind blows off their ledges)
-  if (type === 'gauntlet' && world === 4) return 'guards';
   // (World 2's gauntlet, 2-9, counts its snappers: the story keeper's countWord, lines-2-9.md)
   if ((type === 'purge' || type === 'gauntlet') && PURGE_WORDS[world]) return PURGE_WORDS[world][1];
   if (type === 'purge' || type === 'gauntlet') return 'predators';
