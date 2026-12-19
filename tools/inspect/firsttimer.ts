@@ -8498,6 +8498,9 @@ export class FirstTimerRun {
       const lx = next.x + Math.sign(next.vx) * 60;
       let below = Infinity;
       for (const q of this.sim.platforms) if (!q.broken && q.x <= lx && q.x + q.width >= lx && q.y >= next.y - 1) below = Math.min(below, q.y - next.y);
+      // (a moss run under the throw is ground he comes down on, as a floor is: a fork's inner lip, the run carrying on below it, is no lip
+      //  over a drop. Read as one, the leaf was pressed and held there and carried him over the low road, ENG-MOSSBODY; overDeep's rule)
+      for (const m of paths) if (lx >= m.x0 && lx <= m.x1) { const y = mossAt(m, mossS(m, lx)).y; if (y >= next.y - 1) below = Math.min(below, y - next.y); }
       if (below >= LEAF_DEEP) {
         this.mossLeaf = true;
         this.lastPress = this.t;
@@ -8525,9 +8528,26 @@ export class FirstTimerRun {
       return paths.some((m) => past >= m.x0 && past <= m.x1 && mossAt(m, mossS(m, past)).y > q.y + 20);
     });
     if (!ends.length) return null;
+    // (the end his route LEADS to: the way it goes on from its point under him, past the ledge's length. The end nearest the route's point
+    //  under the ledge was the wrong one where the route runs on under it: 4-7's high shelf over the fork's low road, the point under its
+    //  left end; he walked off the left end, came down by the slope's foot under the shelf, and was flung back up onto it, 20 s a loop
+    //  till rescued, every bot (DIRECT-47, ENG-MOSSBODY))
+    const lead = this.routeLeads(q.width);
     const near = (d: 1 | -1) => Math.abs((d > 0 ? q.x + q.width : q.x) - tgt.x);
-    const d = ends.reduce((a, b) => (near(b) < near(a) ? b : a));
+    const d = lead !== 0 && ends.includes(lead) ? lead : ends.reduce((a, b) => (near(b) < near(a) ? b : a));
+    // (and once off that end he goes on down to the moss: no jump back up to the ledge in the air, mossAirRock)
+    this.mossDrop = { dir: d, end: d > 0 ? q.x + q.width : q.x };
     return d > 0 ? { right: true } : { left: true };
+  }
+  /** walked off a ledge's end down onto the moss (dropToMoss): the way he went and the end's x; cleared on the ground */
+  private mossDrop: { dir: 1 | -1; end: number } | null = null;
+
+  /** which way his route goes on from its point now: the first point after it more than `past` px away across (0: none that far) */
+  private routeLeads(past: number): -1 | 0 | 1 {
+    const pts = this.prog.pts, at = pts[this.prog.cur];
+    if (!at) return 0;
+    for (let i = this.prog.cur + 1; i < pts.length; i++) if (Math.abs(pts[i].x - at.x) > past) return pts[i].x > at.x ? 1 : -1;
+    return 0;
   }
 
   /**
@@ -8540,6 +8560,16 @@ export class FirstTimerRun {
     const e = this.e as unknown as { mossPaths?: MossPath[]; easy?: boolean };
     const p = this.sim.p;
     if (!e.mossPaths?.length) return null;
+    // (off a ledge's end down to the moss, dropToMoss: on down, the way he walked off until he is clear of the end, then nothing pressed;
+    //  never the second jump back up onto the ledge toward the route's point under it: 4-7's high shelves, ENG-MOSSBODY)
+    if (this.mossDrop) {
+      const on = !!(this.e as unknown as { mossRide?: unknown }).mossRide;
+      if (p.grounded || p.climbing || p.hanging || on) this.mossDrop = null;
+      else {
+        const clear = (p.x - this.mossDrop.end) * this.mossDrop.dir > 30;
+        return clear ? {} : this.mossDrop.dir > 0 ? { right: true } : { left: true };
+      }
+    }
     // (a rock's jump, held a moment from its press, in the air too)
     if (this.t < this.mossHoldTill && !p.grounded && !p.climbing && !p.hanging) return { jump: true };
     if (!p.grounded && !p.climbing && !p.hanging && p.jumpsLeft > 0) {
@@ -9179,7 +9209,11 @@ export class FirstTimerRun {
     const rides = this.sim.platforms.find((q) => q.id === this.e.standingOnId);
     const under = !(p.grounded && rides && (rides.type === 'moving' || rides.type === 'drift' || (rides as { wheel?: unknown }).wheel)) && this.prog.under(p);
     // (nor while he stands on a patience spot waiting for it, STILL_SKILL: a bud's pad lifts him onto the way, from under it)
-    if ((far || under) && !held && !onRun && !this.stillAim) {
+    // (nor on a ledge over the route he is walking off down onto the moss, dropToMoss: a high road's shelf over the low road is off the
+    //  way by its height, and each half second up there was counted a fall back; the slow child dawdling to its end was rescued at the
+    //  eighth, 4-7's second shelf, child Normal seed 8, ENG-MOSSBODY)
+    const leaving = p.grounded && !!this.mossDrop;
+    if ((far || under) && !held && !onRun && !this.stillAim && !leaving) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;
