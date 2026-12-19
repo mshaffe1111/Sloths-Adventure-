@@ -1,5 +1,5 @@
 /**
- * World 4's falls and boulders, across the stages that have them (4-3 Waterfall Steps, 4-6 Above the Mist, 4-8 Nests on the Cliff):
+ * World 4's falls and boulders, across the stages that have them (4-3 Waterfall Steps, 4-6 Above the Mist):
  *   - a pouring fall is a wall of water, in the game (waterfalls.ts fallWall, run by w4Play.ts) and in the level check (levelCheck.ts),
  *     so no stage can be finished, nor a puzzle skipped, through pouring water;
  *   - no boulder, wherever the push lets it be rolled, can cut him off from the shrine or from anything the stage asks for;
@@ -25,7 +25,6 @@ const cfg = (mini: number, objectiveType: LevelConfig['objectiveType']) =>
 const STAGES = [
   { id: '4-3', config: cfg(3, 'ascent') },
   { id: '4-6', config: cfg(6, 'ascent') },
-  { id: '4-8', config: cfg(8, 'rescue') },
 ] as const;
 const build = (id: string, config: LevelConfig, seed: number) => buildProtoStage(config, seed, id as Parameters<typeof buildProtoStage>[2]);
 const fallsOf = (st: GeneratedStage): Waterfall[] => (st as { proto?: { w4?: { falls?: Waterfall[] } } }).proto?.w4?.falls ?? [];

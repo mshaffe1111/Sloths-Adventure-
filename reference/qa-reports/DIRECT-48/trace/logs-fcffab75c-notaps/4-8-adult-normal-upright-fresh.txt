@@ -1,0 +1,22 @@
+{"stage":"4-8","bot":"adult","setting":"normal","orient":"upright","wall":457,"end":"shrine","g":440.5,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":12,"rescueWhy":[{"t":31.8,"x":3132,"y":2000,"stuck":"{\"x\":3122,\"y\":2000,\"t\":11.8,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":65.4,"x":4122,"y":2000,"stuck":"{\"x\":4111,\"y\":2000,\"t\":45.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":85.4,"x":4165,"y":2000,"stuck":"{\"x\":4165,\"y\":2000,\"t\":65.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":105.4,"x":4173,"y":2000,"stuck":"{\"x\":4157,\"y\":2000,\"t\":85.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":125.4,"x":4165,"y":2000,"stuck":"{\"x\":4162,\"y\":2000,\"t\":105.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":145.4,"x":4164,"y":2000,"stuck":"{\"x\":4162,\"y\":2000,\"t\":125.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":165.4,"x":4174,"y":2000,"stuck":"{\"x\":4162,\"y\":2000,\"t\":145.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":185.4,"x":4188,"y":2000,"stuck":"{\"x\":4174,\"y\":2000,\"t\":165.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":205.4,"x":4165,"y":2000,"stuck":"{\"x\":4162,\"y\":2000,\"t\":185.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":225.4,"x":4174,"y":2000,"stuck":"{\"x\":4176,\"y\":2000,\"t\":205.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":336.7,"x":12913,"y":1160,"stuck":"{\"x\":12903,\"y\":1160,\"t\":316.7,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":382.4,"x":14261,"y":1160,"stuck":"{\"x\":14250,\"y\":1160,\"t\":362.4,\"dur\":20,\"what\":\"nothing in the way the bot can see\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 3s x767: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 9.3s x2508: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 10.4s x2821: DotA flag! Fall, and you start again here.Skip tips
+  SAID 11s x2987: Dot+1A flag! Fall, and you start again here.Skip tips
+  SAID 11.6s x3143: Dot+2A flag! Fall, and you start again here.Skip tips
+  SAID 12.1s x3233: DotIt's watching its stair. Knock some fruit down!
+  SAID 12.6s x3220: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 18.8s x3122: DotThat collar. That's his.
+  SAID 19.4s x3122: Dot+1That collar. That's his.
+  SAID 24.1s x3122: DotFlick up to hop up or over.
+  SAID 27.2s x3132: Dot+1Flick up to hop up or over.
+  SAID 30.3s x3132: DotFlick up into the trunk to grab it.
+  SAID 37s x3287: DotSlide your thumb up to climb.
+  SAID 43.3s x3528: DotSlide your thumb down to climb down.
+  SAID 66.9s x4162: DotGusts blow on a beat. Watch the leaves.
+  SAID 231.6s x6408: DotIt won't let you pass. Wait for the wind.
+  SAID 314s x12149: DotSlide down beside the fern to search it.
+  SAID 438.8s x18140: DotReach the shrine to finish the stage.
+  SAID 439.9s x18230: DotHer spire. That's where we're going, isn't it?
+  SAID 440.5s x18285: Dot+1Her spire. That's where we're going, isn't it?
+EXIT 0

@@ -1,0 +1,29 @@
+# P2 plants on the P2 work tree (base B da6d54f1d), 7:41 PM
+## PLANT A: the old fly-off draw (w4Play monkeyDrawn)
+ok 1 - the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+not ok 2 - knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+ok 3 - on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+ok 4 - the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+# pass 3
+# fail 1
+## PLANT B: back to its post on getting up (capuchin stepGuard)
+ok 1 - the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+not ok 2 - knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+ok 3 - on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+ok 4 - the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+# pass 3
+# fail 1
+## PLANT C: no over-a-drop check (cliffKeep guardFaults)
+ok 1 - the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+ok 2 - knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+ok 3 - on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+not ok 4 - the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+# pass 3
+# fail 1
+## PLANT D: no gust-lane check (cliffKeep guardFaults)
+ok 1 - the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+ok 2 - knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+ok 3 - on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+not ok 4 - the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+# pass 3
+# fail 1

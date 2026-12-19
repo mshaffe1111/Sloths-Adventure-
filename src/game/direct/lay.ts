@@ -42,6 +42,10 @@ import { lampFaults } from '../lampCheck.ts';
 import { panelFaults, type PanelSpot } from '../stagePanel.ts';
 import { STAGE_PANELS } from '../storyStage.ts';
 import { ROCK, rockFits, type RockDrop } from '../rockfall.ts';
+import { gateFaults, layGate, layMonkeys, layVeils, notchFaults, veilFaults, type FruitRow, type GateRow, type MonkeyRow, type VeilRow } from './cliffKeep.ts';
+import type { Gate } from '../pieces/gatePiece.ts';
+import type { Notch } from '../pieces/notchPiece.ts';
+import { viewFaults, type View } from '../pieces/viewPiece.ts';
 import { clawFaults, type ClawRow } from '../clawHold.ts';
 import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
@@ -415,6 +419,28 @@ export interface Beat {
    *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
   tug?: { x: number; toward: number };
   rocks?: Array<{ x: number; floor: number; top?: number; every: number; warn: number; offset?: number; air?: true; say?: string }>;
+  /** THE GENERAL'S CAPUCHINS (direct/cliffKeep.ts, capuchin.ts, run by w4Play.ts; ENG-48A, 4-8), each in his collar: a `guard` paces
+   *  its beat (x0..x1 on `floor`) and will not let him by; a gust knocks it over and it tumbles aside along its own ledge, then gets up.
+   *  A `lookout` keeps the foot of its `stair` (a climb's x), watching x0..x1: unfed it will not let him up; seen in the open it bristles
+   *  (twice as long on Easy), then screeches and shoos him back a step; a fruit knocked down near it draws it off to eat. Checked
+   *  (cliffKeep.ts guardFaults, lookoutFaults) */
+  monkeys?: MonkeyRow[];
+  /** THE FLOOR NOTCHES (pieces/notchPiece.ts; ENG-48A, 4-8): a numeral I..V (`n`) carved in the rock beside the stair whose foot is at
+   *  `x` on `floor`. Checked (cliffKeep.ts notchFaults): 1..5, each beside a climb from its floor, each higher than the one before */
+  notches?: Notch[];
+  /** FAR VIEWS (pieces/viewPiece.ts; ENG-48C, 4-8's end: her spire across the gap): a catalog painting (`art`) drawn behind the whole
+   *  playfield with its own far parallax, its foot's middle at (x, y) when the camera looks straight at it, `scale` its size. Checked
+   *  (viewPiece.ts viewFaults): its art in the catalog, some camera on the stage can show it, and whole in both shapes from its stand
+   *  (`at`, default the exit) */
+  views?: View[];
+  /** FALLING VEILS (World 4's curtain of water over the path with a hollow behind it: waterfalls.ts Waterfall.veil; ENG-48A, 4-8 floor V):
+   *  standing in one he is hidden from a lookout. Checked (cliffKeep.ts veilFaults) */
+  veils?: VeilRow[];
+  /** WINCH-GATES (pieces/gatePiece.ts; ENG-48A, 4-8 floor III, on 4-4's horn clock): a gate across the floor that lifts after the horn and
+   *  never comes down on him. Checked (cliffKeep.ts gateFaults) on its setting */
+  winchGates?: GateRow[];
+  /** FRUIT TREES (w4Play.ts FruitTree; ENG-48A): a punch knocks the fruit down and a lookout in reach goes to eat it (cliffKeep.ts) */
+  fruit?: FruitRow[];
   /**
    * PATIENCE SPOTS (patience.ts, ENG-43A; 4-3 Not in a Hurry): places he waits on, standing still. Each has an `id` (the level's own
    * name for it: what `shades` names), its stand x0..x1 on the floor at `floor`, and `fill`, the seconds of stillness it takes (Easy's
@@ -540,7 +566,7 @@ export interface DirectLevel {
    *  its rows lay (the falls toy's, direct/fallsHarness.ts). Never a level's: a level lays only rows */
   w4?: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4;
   /** a TOY's own World 4 extras where no row lays them (a lookout capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' and
-   *  its `w4` pieces' (the veiled lookout's toy, direct/lookoutHarness.ts, ENG-45A job 4). Never a level's: a level lays only rows */
+   *  its `w4` pieces' (the veiled lookout's toy, direct/veiledLookoutHarness.ts, ENG-45A job 4). Never a level's: a level lays only rows */
   w4Extras?: () => Partial<import('../w4Play.ts').W4Extras>;
 }
 /** what a toy's patience hook lays: the platforms its spots make (their ids from `firstId` on) and the spots */
@@ -628,6 +654,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const lamp: Array<{ x0: number; x1: number }> = [];
   const panels: PanelSpot[] = [];
   const rocks: RockDrop[] = [];
+  const monkeyRows: Array<MonkeyRow & { beat: string }> = [], fruitRows: Array<FruitRow & { beat: string }> = [], notches: Notch[] = [], views: View[] = [], veilRows: VeilRow[] = [], gateRows: GateRow[] = [];
   const patienceRows: Array<PatienceRow & { beat: string }> = [];
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
@@ -814,6 +841,12 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     for (const q of b.lips ?? []) gorge.lips.push({ x: q.x, y: q.y, ...(q.w !== undefined ? { w: q.w } : {}), ...(q.flip ? { flip: true } : {}) });
     if (b.mist) gorge.mists.push({ x0: b.mist.x0, x1: b.mist.x1, top: b.mist.top, bottom: L.height });
     for (const q of b.patience ?? []) patienceRows.push({ ...q, beat: b.name });
+    for (const m of b.monkeys ?? []) monkeyRows.push({ ...m, beat: b.name });
+    for (const f of b.fruit ?? []) fruitRows.push({ ...f, beat: b.name });
+    for (const q of b.notches ?? []) notches.push({ ...q });
+    for (const v of b.views ?? []) views.push({ ...v, at: { ...(v.at ?? L.exit) } });
+    for (const v of b.veils ?? []) veilRows.push({ ...v });
+    for (const g of b.winchGates ?? []) gateRows.push({ ...g });
     for (const q of b.rocks ?? []) {
       rocks.push({ x: q.x, top: q.top ?? q.floor - ROCK_ROW.top, land: q.floor, every: q.every, warn: q.warn, offset: q.offset ?? 0, ...(q.air ? { air: true } : {}) });
       rockTip ??= q.say;
@@ -968,6 +1001,28 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms, posts).map((f) => `gust in beat '${g.beat}': ${f}`));
   if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);
   // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
+  // (the General's capuchins and their fruit: a guard's beat over floor and under a gust lane; a lookout at its stair with fruit that draws
+  // it off, cliffKeep.ts)
+  const badVeils = veilRows.flatMap((v) => veilFaults(v, platforms));
+  if (badVeils.length) throw new Error(`direct level ${config.id}: ${badVeils.join('; ')}`);
+  const laidMonkeys = layMonkeys(monkeyRows, fruitRows, { platforms, zones, climbs: vines, easy, veils: veilRows });
+  if (laidMonkeys.faults.length) throw new Error(`direct level ${config.id}: ${laidMonkeys.faults.join('; ')}`);
+  const { monkeys, fruit } = laidMonkeys;
+  // (the veils: World 4's falls, ids clear of any a toy's own hook lays)
+  const veils = layVeils(veilRows, VEIL_ID0);
+  // (the winch-gates: each a solid across its floor, on its setting's horn clock, cliffKeep.ts)
+  const badGates = gateRows.flatMap((g) => gateFaults(g, platforms, easy));
+  if (badGates.length) throw new Error(`direct level ${config.id}: ${badGates.join('; ')}`);
+  const winchGates: Gate[] = [];
+  for (const g of gateRows) {
+    const laid = layGate(g, pid++, easy);
+    platforms.push(laid.platform as Platform);
+    winchGates.push(laid.gate);
+  }
+  const badViews = viewFaults(views, { width: L.width, height: L.height }, L.exit);
+  if (badViews.length) throw new Error(`direct level ${config.id}: ${badViews.join('; ')}`);
+  const badNotches = notchFaults(notches, vines);
+  if (badNotches.length) throw new Error(`direct level ${config.id}: ${badNotches.join('; ')}`);
   const badRocks = rockRowFaults(rocks, platforms);
   if (badRocks.length) throw new Error(`direct level ${config.id}: ${badRocks.join('; ')}`);
   // (Dot on his claw: each tug at the first loose rock, toward an overhang, clawFaults)
@@ -1035,7 +1090,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     ...(leads.length ? { leads: leads.map(({ beat: _b, ...r }) => r) } : {}),
     hints: hints.sort((a, b) => a.x - b.x), covers: [], beats: L.beats.map((b) => [b.x0, b.x1, b.name] as [number, number, string]),
     ...(wantRows.length ? { wants: wantRows.map(({ beat: _b, ...w }) => w) } : {}),
-    ...(rocks.length || sprays.length || chimes.length || patience.length ? { w4: { ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}), ...(patience.length ? { patience } : {}) } } : {}),
+    ...(rocks.length || sprays.length || chimes.length || patience.length || monkeys.length || fruit.length || veils.length ? { w4: { ...(monkeys.length ? { monkeys } : {}), ...(fruit.length ? { fruit } : {}), ...(veils.length ? { falls: veils } : {}), ...(rocks.length ? { rocks } : {}), ...(rockTip ? { rockTip } : {}), ...(sprays.length ? { updrafts } : {}), ...(chimes.length ? { chimes } : {}), ...(patience.length ? { patience } : {}) } } : {}),
     ...(kinds.size || lures.length ? { cast: { kinds: [...kinds], traps: [], ...(lures.length ? { lures } : {}), ...(tangle.size ? { tangle: [...tangle] } : {}) } } : {}), ...(bushes.length ? { bushes } : {}), ownPetals: true,
   };
   return {
@@ -1043,7 +1098,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(looks.length ? { looks } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(notches.length ? { notches } : {}), ...(views.length ? { views } : {}), ...(winchGates.length ? { winchGates } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}), ...(looks.length ? { looks } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
@@ -1245,6 +1300,8 @@ function fernRooms(
   return { rooms, hollows };
 }
 
+/** a level's veils are World 4's falls numbered from here (a toy's own falls hook numbers from 1) */
+const VEIL_ID0 = 900;
 /** a falling rock row's defaults (direct/lay.ts Beat.rocks): it lets go this far over its floor (px) when no `top` is given */
 export const ROCK_ROW = { top: 460 } as const;
 

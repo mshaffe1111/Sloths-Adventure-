@@ -49,8 +49,9 @@ test('a laid climb is timed along its route, not as a second: every played climb
   const ids = asPlayed(() => generateAllLevels().filter((l) => l.objectiveType === 'ascent' && l.worldIndex >= 3 && l.worldIndex <= 4).map((l) => l.id));
   const laid = ids.map((id) => asPlayed(() => build(id))).filter(isLaidClimb);
   // (the exact set, never a count: 4-3 left it when it became the direct level 'Not in a Hurry', a 'sprint' (the lead's ruling 12-15,
-  //  DIRECT-43: its shrine 420 px over its start across 15,700, not a climb); a stage that joins or leaves the list is named here)
-  assert.deepEqual(laid.map((st) => st.config.id).sort(), ['4-1', '4-6'], 'the played laid climbs in Worlds 3-4');
+  //  DIRECT-43: its shrine 420 px over its start across 15,700, not a climb); a stage that joins or leaves the list is named here.
+  //  4-5 joined as the direct climb 'Together', the soldiers' nets, DIRECT-45; REL-45)
+  assert.deepEqual(laid.map((st) => st.config.id).sort(), ['4-1', '4-5', '4-6'], 'the played laid climbs in Worlds 3-4');
   for (const st of laid) {
     const t = modelPlayed(st, MODEL_TYPICAL);
     assert.ok(Number.isFinite(t) && t > 100, `${st.config.id} as played: ${t.toFixed(1)} s`);

@@ -1,0 +1,120 @@
+# ENG-48A 4-8 tests on 412102171, 8:18 PM
+TAP version 13
+# Subtest: every pose a collared lookout or guard is drawn in has a neck anchor inside its frame
+ok 1 - every pose a collared lookout or guard is drawn in has a neck anchor inside its frame
+  ---
+  duration_ms: 1.219906
+  type: 'test'
+  ...
+# Subtest: a level's capuchins are laid in the General's collar
+ok 2 - a level's capuchins are laid in the General's collar
+  ---
+  duration_ms: 0.303593
+  type: 'test'
+  ...
+# Subtest: the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+ok 3 - the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+  ---
+  duration_ms: 92.944792
+  type: 'test'
+  ...
+# Subtest: knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+ok 4 - knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+  ---
+  duration_ms: 120.16474
+  type: 'test'
+  ...
+# Subtest: on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+ok 5 - on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+  ---
+  duration_ms: 126.463716
+  type: 'test'
+  ...
+# Subtest: the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+ok 6 - the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+  ---
+  duration_ms: 5.712229
+  type: 'test'
+  ...
+# Subtest: every bot passes each of 4-8's capuchin toys on its own feet, no rescue: both settings, sideways and upright (seed 1)
+ok 7 - every bot passes each of 4-8's capuchin toys on its own feet, no rescue: both settings, sideways and upright (seed 1)
+  ---
+  duration_ms: 5869.751679
+  type: 'test'
+  ...
+# Subtest: KEEP_SKILL.fruit planted off: the bots never get past the collared lookout (RED)
+ok 8 - KEEP_SKILL.fruit planted off: the bots never get past the collared lookout (RED)
+  ---
+  duration_ms: 167.17348
+  type: 'test'
+  ...
+# Subtest: the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 9 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+  ---
+  duration_ms: 181.642149
+  type: 'test'
+  ...
+# Subtest: unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+ok 10 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+  ---
+  duration_ms: 62.513726
+  type: 'test'
+  ...
+# Subtest: seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 11 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+  ---
+  duration_ms: 16.350714
+  type: 'test'
+  ...
+# Subtest: he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 12 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+  ---
+  duration_ms: 61.606526
+  type: 'test'
+  ...
+# Subtest: the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+ok 13 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, or fruit that keeps it on its stair
+  ---
+  duration_ms: 1.894176
+  type: 'test'
+  ...
+# Subtest: the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+ok 14 - the toy lays five notches I..V, each beside its stair, each floor higher; the level check passes it (both settings)
+  ---
+  duration_ms: 161.534219
+  type: 'test'
+  ...
+# Subtest: the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+ok 15 - the notch piece carves each numeral in the world, NOTCH.up over its floor, and draws nothing far from him
+  ---
+  duration_ms: 1.744244
+  type: 'test'
+  ...
+# Subtest: the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+ok 16 - the lay refuses a notch numbered out of 1..5, carved twice, beside no stair, or lower than the one before
+  ---
+  duration_ms: 14.278645
+  type: 'test'
+  ...
+# Subtest: Normal lays a guard and a gatekeeper on one floor, the tree between them; Easy lays the gatekeeper only; the level check passes both
+ok 17 - Normal lays a guard and a gatekeeper on one floor, the tree between them; Easy lays the gatekeeper only; the level check passes both
+  ---
+  duration_ms: 102.010876
+  type: 'test'
+  ...
+# Subtest: played in the floor's order: the gust knocks the guard, he passes it, knocks the fruit down outside the lookout's watch, and slips up the stair while it eats (both settings)
+ok 18 - played in the floor's order: the gust knocks the guard, he passes it, knocks the fruit down outside the lookout's watch, and slips up the stair while it eats (both settings)
+  ---
+  duration_ms: 157.415822
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 9491.248016
+EXIT 0

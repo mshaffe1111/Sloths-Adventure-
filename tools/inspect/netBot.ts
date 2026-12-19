@@ -28,6 +28,12 @@ const NEAR = { x: 6, y: 4 } as const;
 /** after he leaves a net in the air (the vault onto a ledge, a leap), he keeps steering toward the exit until he lands (s) */
 const OFF_AIR = 1.2;
 const leftNet = new WeakMap<RealPlay, { t: number; dir: -1 | 1 }>();
+/** (ENG-BOTLEAF2) `climbFirst`: at a net's top with less climb behind him than the engine's vault asks (engine.ts: netTravel over 4 px,
+ *  so a grab at the top from the ledge beside it never bounces him straight back), he climbs down a step first, then up and over. With
+ *  it off he presses on at the top and hangs there */
+export const NET_SKILL = { climbFirst: true };
+/** the climb the engine's vault off a net's top asks for (px, engine.ts netTravel) */
+const VAULT_TRAVEL = 4;
 
 export function netBotStep(ft: NetBotHost): NetBotPad | null {
   const sim = ft.sim;
@@ -81,6 +87,9 @@ export function netBotStep(ft: NetBotHost): NetBotPad | null {
   if (onNet) {
     const n = nets.find((q) => q.id === p.netId)!;
     const up = exit.y < p.y - 2 || exit.y <= n.top + NET.hands + 100;
+    // (grabbed at its very top (walked onto it off the ledge beside it), the vault waits for a climb: down a step first. Pressing on at
+    //  the top he hung there to a rescue, 4-5 child Normal 28 and middle Normal 30 at the top corner, x 16788, 'on a trunk')
+    if (NET_SKILL.climbFirst && up && p.y <= n.top + NET.hands + 0.5 && (p.netTravel ?? 0) <= VAULT_TRAVEL) return { pad: { down: true }, wait: false };
     const pad: Pad = { up: up && p.y > n.top + NET.hands + 0.5, down: !up && p.y < n.bottom - 0.5, ...(dir > 0 ? { right: true } : { left: true }) };
     // (at the top corner pressing toward the exit: the engine vaults him onto the ledge there; up held too keeps the vault's own rule)
     if (!pad.up && !pad.down) pad.up = up;

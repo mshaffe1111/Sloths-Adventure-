@@ -1,0 +1,10 @@
+head b39930aa72dbdb5ee21215bce1eb9120c3e94a2b (M-45P)
+4-5 normal petals 23 pickupCheck []
+4-5 easy petals 23 pickupCheck []
+4-6 normal petals 27 pickupCheck []
+4-6 easy petals 27 pickupCheck []
+ok 1 - every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+ok 2 - the rules themselves: a crowded screen, a row and a petal below a jump are caught
+ok 3 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+# pass 3
+# fail 0

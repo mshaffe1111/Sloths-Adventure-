@@ -1,0 +1,28 @@
+# 4-3-adult-normal-upright-fresh-base on 60e9d8e5a clean 12:14 PM
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":215,"end":"shrine","g":192,"x":20669,"exitX":20700,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":101.3,"x":12987,"y":544,"stuck":"{\"x\":12470,\"y\":574,\"t\":81.3,\"dur\":20,\"what\":\"a 14 px waist-high step ahead, the way on is 246 px down\",\"step\":14,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":134.4,"x":13415,"y":1120,"stuck":"{\"x\":13867,\"y\":820,\"t\":134.4,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0}],"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal Not a scratch! Pokey got through without a single bump. TIME 0:00 SCORE 0 BEST – PETALS 0/33 HITS TAKEN 0 FOES "}
+  SAID 3.9s x752: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4.5s x927: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 12s x1743: DotFlick up to hop up or over.Skip tips
+  SAID 13.1s x2056: Dot+2Flick up to hop up or over.Skip tips
+  SAID 13.7s x2212: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 14.3s x2378: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 14.9s x2544: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 19.5s x3611: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 20.1s x3777: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 20.7s x3840: DotSlide your thumb down to climb down.
+  SAID 21.3s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 25.8s x4115: DotSlide your thumb down to climb down.
+  SAID 54.6s x7323: DotA flag! Fall, and you start again here.
+  SAID 55.1s x7471: Dot+1A flag! Fall, and you start again here.
+  SAID 56.9s x7968: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 75.7s x10953: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 128.2s x13293: DotFlick up into the trunk to grab it.
+  SAID 131.5s x13646: DotSlide your thumb up to climb.
+  SAID 148.1s x14521: DotShaky branches drop. Don't stop on them!
+  SAID 160.5s x15642: DotDon't look at my tail. Molting season. A real season.
+  SAID 186.9s x20507: DotReach the shrine to finish the stage.
+  SAID 187.5s x20615: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 188.1s x20615: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

@@ -1,0 +1,5 @@
+  - plugin vite:css transform (10 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+build:store EXIT 0

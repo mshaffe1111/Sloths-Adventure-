@@ -4,7 +4,7 @@
 release (REL-46) unions it with 4-5 (which brings zones.test #14 green, ENG-45A e89490b44). Open with others, by the lead's rulings:
 ENG-46E (stageQuality 1 and 8, the time model), ENG-46B (the four touch-input rows below), the twist camera and the falls join (to route).
 
-Branch t-direct-46. Base 4609d2d7a (t-eng-46a). Brief 12:22 PM ET, plan sent 12:28 PM, GO 12:29 PM; this report 4:14 PM (pasted from
+Branch t-direct-46. Base 4609d2d7a (t-eng-46a). Brief 12-17 12:22 PM ET, plan sent 12:28 PM, GO 12-17 12:29 PM; this report 4:14 PM (pasted from
 date). 3 h 45 min from GO (budget 2 h; three re-briefs: the bot fault, two lengthenings, two engine merges). Cost $26.17 (get_session).
 Merged: t-eng-46a 287a22ed3 + 879bc6b6f (ENG-46A), t-eng-46r ae671ac5d (the eaglets' nests retired), t-eng-46b 5ba0b91c7 (ENG-46B), t-eng-46c
 a22375c48 (ENG-46C). All merges clean.

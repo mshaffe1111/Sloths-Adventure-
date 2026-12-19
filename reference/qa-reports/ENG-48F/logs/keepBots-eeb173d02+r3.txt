@@ -1,0 +1,7 @@
+not ok 1 - every bot passes each of 4-8's capuchin toys on its own feet, no rescue: both settings, sideways and upright (seed 1)
+  error: 'horn lookout child normal sideways: shrine, 1 rescues, stuck [{"x":1293,"what":"nothing in the way the bot can see"}]'
+ok 2 - KEEP_SKILL.fruit planted off: the bots never get past the collared lookout (RED)
+ok 3 - KEEP_SKILL.hide: the middle bot crosses the horn lookout's floor never seen (its horn never blows); planted off, it is seen and the horn blows (RED)
+# pass 2
+# fail 1
+EXIT 0

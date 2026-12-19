@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 16.93693
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)
+ok 2 - the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)
+  ---
+  duration_ms: 1.993576
+  type: 'test'
+  ...
+# Subtest: five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; each outcrop a climb up and back down to its own floor; the top past stair V
+ok 3 - five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; each outcrop a climb up and back down to its own floor; the top past stair V
+  ---
+  duration_ms: 0.60056
+  type: 'test'
+  ...
+# Subtest: the design's order: I the collared lookout (after the rocks), II the guard (its lane met first), III the gate (after the headwind), the rest, IV two on one ledge (Normal), V the horn lookout and its three veils
+ok 4 - the design's order: I the collared lookout (after the rocks), II the guard (its lane met first), III the gate (after the headwind), the rest, IV two on one ledge (Normal), V the horn lookout and its three veils
+  ---
+  duration_ms: 0.317807
+  type: 'test'
+  ...
+# Subtest: every lookout's watch and each veil he stands in, and the stair he goes up, in one upright screen; the horn lookout's fumble framed with him
+ok 5 - every lookout's watch and each veil he stands in, and the stair he goes up, in one upright screen; the horn lookout's fumble framed with him
+  ---
+  duration_ms: 0.222385
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same floors, flags and stairs; floor IV one gatekeeper; the rocks slower and longer warned; a heart at every flag
+ok 6 - Easy is never harder: the same floors, flags and stairs; floor IV one gatekeeper; the rocks slower and longer warned; a heart at every flag
+  ---
+  duration_ms: 0.261573
+  type: 'test'
+  ...
+# Subtest: the game's own checks pass on both settings (levelCheck), and every piece's lay check (cliffKeep's, rocks, gusts) holds, or the build throws
+ok 7 - the game's own checks pass on both settings (levelCheck), and every piece's lay check (cliffKeep's, rocks, gusts) holds, or the build throws
+  ---
+  duration_ms: 68.386207
+  type: 'test'
+  ...
+# upright 1-1 {"hurt":null,"first":{"t":2.566666666666667,"text":"Flick up to hop up or over."}}
+# upright 1-2 {"hurt":null,"first":{"t":2.766666666666668,"text":"Flick up to hop up or over."}}
+# upright 1-3 {"hurt":null,"first":null}
+# upright 1-4 {"hurt":null,"first":{"t":3.1666666666666696,"text":"Flick up into the trunk to grab it."}}
+# upright 1-5 {"hurt":null,"first":{"t":2.566666666666667,"text":"Run through petals to pick them up."}}
+# upright 1-6 {"hurt":null,"first":{"t":2.566666666666667,"text":"Run through petals to pick them up."}}
+# upright 1-7 {"hurt":null,"first":{"t":2.5,"text":"That's MY bush, dent and all! And that far-off screech is an eagle."}}
+# upright 1-8 {"hurt":null,"first":null}
+# upright 1-9 {"hurt":null,"first":{"t":2.566666666666667,"text":"Flick up to hop up or over."}}
+# upright 2-1 {"hurt":null,"first":{"t":2.5,"text":"The trees just stop! The river's our road now."}}
+# upright 2-2 {"hurt":null,"first":{"t":3.1666666666666696,"text":"Flick up to hop up or over."}}
+# upright 2-3 {"hurt":null,"first":{"t":2.566666666666667,"text":"Flick up to hop up or over."}}
+# upright 2-4 {"hurt":null,"first":{"t":3.1666666666666696,"text":"Flick up to hop up or over."}}
+# upright 2-5 {"hurt":null,"first":{"t":2.566666666666667,"text":"Flick up to hop up or over."}}
+# upright 2-6 {"hurt":null,"first":{"t":2.5,"text":"Ride a bucket up! Step off at the top."}}
+# upright 2-7 {"hurt":null,"first":{"t":3.3666666666666707,"text":"Flick up to hop up or over."}}
+# upright 2-8 {"hurt":null,"first":{"t":1.5333333333333325,"text":"The water's rising!"}}
+# upright 2-9 {"hurt":null,"first":{"t":2.5,"text":"Hop to the drum's beat, and keep running!"}}
+# upright 3-1 {"hurt":null,"first":{"t":2.5,"text":"Stand still. Glowworms wake for still sloths!"}}
+# upright 3-2 {"hurt":null,"first":{"t":2.5,"text":"Jump up, grab a root, and creep along!"}}
+# upright 3-3 {"hurt":null,"first":{"t":2.5,"text":"Too dark? Stand still. The glowworms will wake."}}
+# upright 3-4 {"hurt":null,"first":{"t":2.5,"text":"So dark. Follow the fireflies."}}
+# upright 3-5 {"hurt":null,"first":{"t":2.5,"text":"Too dark? Stand still. The glowworms will wake."}}
+# upright 3-6 {"hurt":null,"first":{"t":2.566666666666667,"text":"A flag! Fall, and you start again here."}}
+# upright 3-7 {"hurt":null,"first":{"t":2.5,"text":"Do you hear humming? I don't like humming I can't see."}}
+# upright 3-8 {"hurt":null,"first":{"t":2.5,"text":"Who turned the threads off? Not me. I want that on record."}}
+# upright 3-9 {"hurt":null,"first":{"t":2.5,"text":"Everybody's going the other way."}}
+# upright 4-1 {"hurt":null,"first":{"t":3.7666666666666724,"text":"Run through petals to pick them up."}}
+# upright 4-2 {"hurt":null,"first":null}
+# upright 4-3 {"hurt":null,"first":null}
+# upright 4-4 {"hurt":null,"first":{"t":2.5,"text":"Wind crosses the gorges here. Listen for the chimes."}}
+# upright 4-5 {"hurt":null,"first":{"t":2.5,"text":"The Sky Sovereign is hunting."}}
+# upright 4-6 {"hurt":null,"first":{"t":2.566666666666667,"text":"Run through petals to pick them up."}}
+# upright 4-7 {"hurt":{"t":6.033333333333322,"what":"a life (pit)"},"first":{"t":2.5,"text":"Flick up, keep your thumb on the glass."}}
+# upright 4-8 {"hurt":null,"first":{"t":2.5,"text":"Rocks again! Wait under the ledge till they fall."}}
+# upright 4-9 {"hurt":null,"first":{"t":2.5,"text":"There, Pokey. That heap of sticks up top. Her aerie."}}
+# sideways 1-1 {"hurt":null,"first":{"t":2.566666666666667,"text":"Flick up to hop up or over."}}
+# sideways 1-2 {"hurt":null,"first":{"t":2.766666666666668,"text":"Flick up to hop up or over."}}
+# sideways 1-3 {"hurt":null,"first":null}
+# sideways 1-4 {"hurt":null,"first":{"t":3.1666666666666696,"text":"Flick up into the trunk to grab it."}}
+# sideways 1-5 {"hurt":null,"first":{"t":2.566666666666667,"text":"Run through petals to pick them up."}}
+# sideways 1-6 {"hurt":null,"first":{"t":2.566666666666667,"text":"Run through petals to pick them up."}}
+# sideways 1-7 {"hurt":null,"first":{"t":2.5,"text":"That's MY bush, dent and all! And that far-off screech is an eagle."}}
+# sideways 1-8 {"hurt":null,"first":null}
+# sideways 1-9 {"hurt":null,"first":{"t":2.566666666666667,"text":"Flick up to hop up or over."}}
+# sideways 2-1 {"hurt":null,"first":{"t":2.5,"text":"The trees just stop! The river's our road now."}}
+# sideways 2-2 {"hurt":null,"first":{"t":3.1666666666666696,"text":"Flick up to hop up or over."}}
+# sideways 2-3 {"hurt":null,"first":{"t":2.566666666666667,"text":"Flick up to hop up or over."}}
+# sideways 2-4 {"hurt":null,"first":{"t":3.1666666666666696,"text":"Flick up to hop up or over."}}
+# sideways 2-5 {"hurt":null,"first":{"t":2.566666666666667,"text":"Flick up to hop up or over."}}
+# sideways 2-6 {"hurt":null,"first":{"t":2.5,"text":"Ride a bucket up! Step off at the top."}}
+# sideways 2-7 {"hurt":null,"first":{"t":3.3666666666666707,"text":"Flick up to hop up or over."}}
+# sideways 2-8 {"hurt":null,"first":{"t":1.5333333333333325,"text":"The water's rising!"}}
+# sideways 2-9 {"hurt":null,"first":{"t":2.5,"text":"Hop to the drum's beat, and keep running!"}}
+# sideways 3-1 {"hurt":null,"first":{"t":2.5,"text":"Stand still. Glowworms wake for still sloths!"}}
+# sideways 3-2 {"hurt":null,"first":{"t":2.5,"text":"Jump up, grab a root, and creep along!"}}
+# sideways 3-3 {"hurt":null,"first":{"t":2.5,"text":"Too dark? Stand still. The glowworms will wake."}}
+# sideways 3-4 {"hurt":null,"first":{"t":2.5,"text":"So dark. Follow the fireflies."}}
+# sideways 3-5 {"hurt":null,"first":{"t":2.5,"text":"Too dark? Stand still. The glowworms will wake."}}
+# sideways 3-6 {"hurt":null,"first":{"t":2.566666666666667,"text":"A flag! Fall, and you start again here."}}
+# sideways 3-7 {"hurt":null,"first":{"t":2.5,"text":"Do you hear humming? I don't like humming I can't see."}}
+# sideways 3-8 {"hurt":null,"first":{"t":2.5,"text":"Who turned the threads off? Not me. I want that on record."}}
+# sideways 3-9 {"hurt":null,"first":{"t":2.5,"text":"Everybody's going the other way."}}
+# sideways 4-1 {"hurt":null,"first":{"t":3.7666666666666724,"text":"Run through petals to pick them up."}}
+# sideways 4-2 {"hurt":null,"first":null}
+# sideways 4-3 {"hurt":null,"first":null}
+# sideways 4-4 {"hurt":null,"first":{"t":2.5,"text":"Wind crosses the gorges here. Listen for the chimes."}}
+# sideways 4-5 {"hurt":null,"first":{"t":2.5,"text":"The Sky Sovereign is hunting."}}
+# sideways 4-6 {"hurt":null,"first":{"t":2.566666666666667,"text":"Run through petals to pick them up."}}
+# sideways 4-7 {"hurt":{"t":6.033333333333322,"what":"a life (pit)"},"first":{"t":2.5,"text":"Flick up, keep your thumb on the glass."}}
+# sideways 4-8 {"hurt":null,"first":{"t":2.5,"text":"Rocks again! Wait under the ledge till they fall."}}
+# sideways 4-9 {"hurt":null,"first":{"t":2.5,"text":"There, Pokey. That heap of sticks up top. Her aerie."}}
+# Subtest: World 1-4 stage starts (upright): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+ok 8 - World 1-4 stage starts (upright): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+  ---
+  duration_ms: 11721.638428
+  type: 'test'
+  ...
+# Subtest: World 1-4 stage starts (sideways): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+ok 9 - World 1-4 stage starts (sideways): nothing hurts a plain walk right in the first 5 s, and Dot speaks before the first thing that does
+  ---
+  duration_ms: 9391.102703
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 21968.541019

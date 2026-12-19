@@ -1,0 +1,7 @@
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+test link: 433 files (limit 480, 47 free; largest file 7.3 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+432 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+build EXIT 0

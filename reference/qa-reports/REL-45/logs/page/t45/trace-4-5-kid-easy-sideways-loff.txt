@@ -1,0 +1,8 @@
+# 4-5-kid-easy-sideways-loff on 0e2c370d9 (vite dev, the lead's pagebot.mjs, lessons off, fresh save)
+{"stage":"4-5","bot":"kid","setting":"easy","orient":"sideways","wall":173,"end":"shrine","g":157.6,"x":17236,"exitX":17270,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Easy NEW MEDALS Not a scratch! TIME 2:38 SCORE 0 BEST 0 FOES 0 HITS 0 Meeca's trail: Two Kinds of Knot One knot is a soldier"}
+EXIT 0
+ok          760 -> x816    lag    56 @   3.3s  teach  A net! Climb it any way: up, down or acr
+ok         5900 -> x6054   lag   154 @  45.4s  teach  I'll sit on the next hold. Follow me up!
+ok         7400 -> x7633   lag   233 @  56.8s  teach  Too tight for me! Hang still by the tear
+ok         9960 -> x9819   lag  -141 @  77.9s  teach  Rocks! Wait till they stop, then hang st
+BAR PASS

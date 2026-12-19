@@ -1,0 +1,5 @@
+
+== 1. the row (at 0 s)
+  MISSING row: 4-8 has no row in src/game/gen2/worlds/stageTable.ts
+
+addlevel 4-8: stopped at the row. Give it a row in src/game/gen2/worlds/stageTable.ts (its kit by name, listed.ts KITS) and its arc in its world's kit (level.md step 2), then run this again.

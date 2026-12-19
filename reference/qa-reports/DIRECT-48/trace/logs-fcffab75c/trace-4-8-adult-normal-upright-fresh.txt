@@ -1,0 +1,7 @@
+# 4-8-adult-normal-upright-fresh on db8b4587b (vite dev, pagebot48.mjs, fresh)
+{"stage":"4-8","bot":"adult","setting":"normal","orient":"upright","wall":204,"end":"shrine","g":188.2,"x":18285,"exitX":18320,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +2 Her spire. That's where we're going, isn't it?"}
+EXIT 0
+ok          560 -> x619    lag    59 @   3.2s  teach  Rocks again! Wait under the ledge till t
+ok         2850 -> x2904   lag    54 @  11.5s  teach  That collar. That's his.  again x4049
+ok        18200 -> x18285  lag    85 @ 188.2s  story  Her spire. That's where we're going, isn
+BAR PASS

@@ -1,0 +1,29 @@
+# the monkey at its moment framed whole (the lead's ruling 9:19 PM), 9:33 PM
+## GREEN
+ok 1 - the gatekeeper eating while he slips past to its stair: the eating monkey is whole on screen, upright and sideways
+ok 2 - the horn lookout fumbling its horn as he reaches the top: the lookout is whole on screen, upright and sideways
+# pass 2
+# fail 0
+## PLANT A: no framing at the moment (w4Play look)
+not ok 1 - the gatekeeper eating while he slips past to its stair: the eating monkey is whole on screen, upright and sideways
+not ok 2 - the horn lookout fumbling its horn as he reaches the top: the lookout is whole on screen, upright and sideways
+# pass 0
+# fail 2
+## PLANT B: the plain midpoint (not framed to the monkey)
+# pass 2
+# fail 0
+## PLANT C: no fumble-distance check
+not ok 7 - the lay refuses a horn lookout's stretch with no veil, a walk between covers over its turn-away, a shelf over it, a narrow veil, or a fumble too far from it to frame both upright
+# pass 7
+# fail 1
+## RED on B da6d54f1d (the test only)
+# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-0/s/918875183829/scratchpad/wtD/src/game/direct/lookoutHarness.ts' imported from /tmp/claude-0/s/918875183829/scratchpad/wtD/src/game/momentCamera.test.ts
+not ok 1 - src/game/momentCamera.test.ts
+# pass 0
+## PLANT B2: no monkey-first clamp (frameMoment returns the midpoint when both cannot fit), with the direct check added
+not ok 3 - frameMoment: both whole when the view holds both; when it cannot, the monkey whole first (it is the point of the moment)
+# pass 2
+# fail 1
+## GREEN after
+# pass 3
+# fail 0

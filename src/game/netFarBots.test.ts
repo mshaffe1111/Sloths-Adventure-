@@ -26,3 +26,38 @@ for (const [bot, setting] of RUNS) {
     }
   });
 }
+
+// GRABBED AT A NET'S TOP FROM THE LEDGE BESIDE IT (ENG-BOTLEAF2; 4-5 child Normal 28 and middle Normal 30, rescued at the top corner,
+// x 16788, 'on a trunk'): the engine vaults him off a net's top only after a climb on it (engine.ts: netTravel over 4 px, so a grab there
+// never bounces him straight back), and the net bot pressed on at the top, where he had climbed nothing, to the rescue. The toy: a net
+// whose top meets a ledge, the exit along the ledge; he takes the net at its top from the ledge's end (a grab, travel 0), then plays on.
+// With climbFirst he climbs down a step, up and over onto the ledge, and on; plant: NET_SKILL.climbFirst off, he stays at the top
+test('grabbed at a net\'s top from the ledge beside it, he climbs a step first and vaults onto the ledge (NET_SKILL.climbFirst; RED with it off)', async () => {
+  const { FirstTimerRun, FT_CHILD } = await import('../../tools/inspect/firsttimer.ts');
+  const { NET_SKILL } = await import('../../tools/inspect/netBot.ts');
+  const play = (on: boolean) => {
+    const was = NET_SKILL.climbFirst;
+    NET_SKILL.climbFirst = on;
+    try {
+      const run = new FirstTimerRun('4-5', 1, FT_CHILD, { route: Array.from({ length: 80 }, (_, i) => ({ x: 1000 + i * 24, y: 600 })), cap: 8, rescueAfter: 1000 });
+      const plat = (id: number, x: number, y: number, width: number, height: number) => ({ id, x, y, width, height, type: 'solid' as const });
+      run.sim.bare([plat(1, 1000, 600, 2000, 900), plat(2, 0, 1300, 1000, 200)]);
+      const e = run.sim.e as unknown as { nets: unknown[]; currentStage: object };
+      e.nets = [{ id: 901, x0: 800, x1: 1000, top: 530, bottom: 1300 }];
+      Object.assign(e.currentStage, { exitTotemX: 2900, exitTotemY: 600 });
+      run.sim.stand(1004, 600);
+      for (let f = 0; f < 60 && !run.sim.p.climbing; f++) run.sim.frame({ up: true });
+      const p = run.sim.p as { climbing?: boolean; netTravel?: number; x: number; y: number; grounded: boolean };
+      assert.ok(p.climbing && (p.netTravel ?? 0) === 0, `the toy: he holds the net at its top with no climb behind him (${JSON.stringify({ c: p.climbing, t: p.netTravel })})`);
+      run.prog.relocate(run.sim.p);
+      const r = run.play();
+      return { x: Math.round(r.sim.p.x), y: Math.round(r.sim.p.y), climbing: !!r.sim.p.climbing };
+    } finally {
+      NET_SKILL.climbFirst = was;
+    }
+  };
+  const a = play(true);
+  assert.ok(!a.climbing && a.y === 600 && a.x > 1400, `off the net onto the ledge and on toward the exit (${JSON.stringify(a)})`);
+  const b = play(false);
+  assert.ok(b.climbing && b.x <= 1000, `RED: with NET_SKILL.climbFirst off he stays at the net's top (${JSON.stringify(b)})`);
+});

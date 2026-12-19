@@ -1,0 +1,8 @@
+head 327913b8c+the toy (GREEN)
+ok 1 - a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge; the still-spot toy), does not stop him; on its own ledge it does
+ok 2 - a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does (the still-spot toy)
+ok 3 - a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+ok 4 - a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands (the still-spot toy)
+ok 5 - a stop on a ledge 3000 px under a knot is not "at Dot's knot" (the still-spot toy)
+# pass 5
+# fail 0

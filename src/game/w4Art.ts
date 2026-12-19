@@ -58,34 +58,73 @@ export function drawW4(ctx: CanvasRenderingContext2D, n: W4Piece, x: number, bot
   return true;
 }
 
+/** how many bake px per frame px a bent piece is baked at (BENT_SCALE x the painting: room for a device scale of 2-3 on a piece drawn near
+ *  its own size, and the deck's sub-pixel bend resolved on a grid twice as fine as the painting's own) */
+export const BENT_SCALE = 2;
+
+/** a bent piece, baked once: the painting with every column moved so the line `deckTop` names lies flat on row `deckRow` (bake px) */
+type BentBake = { cv: HTMLCanvasElement; deckRow: number; of: HTMLImageElement; piece: W4Piece };
+const bentBakes = new WeakMap<(col: number) => number, BentBake>();
+
 /**
- * Draw a piece `w` wide from `left`, in thin upright strips, each strip's top at `topOf(col)` (col: the strip's middle, in the piece's
- * own frame px): a painting bent so a line in it (4-3's fern bridge: its deck) lies where the stage needs it, the art unchanged. Each
- * strip's edges sit on whole device pixels, so no seam shows between them. `flip` mirrors it about its middle. False before the atlas has
+ * Bake a bent piece once: the frame drawn BENT_SCALE x into a scratch canvas, then copied a 1-px column at a time into the bake, each
+ * column lowered by its own (sub-pixel) amount so the line `deckTop(col)` (frame px, col the column's middle) lands on one row. One
+ * piece per curve: the bend lives in the painting's own pixels, so every bridge, any width or device scale, draws the same bake.
+ * No pixel is read back (PERFORMANCE-RULES §9); the scratch canvas is released.
+ */
+function bentBake(n: W4Piece, deckTop: (col: number) => number): BentBake | null {
+  const had = bentBakes.get(deckTop);
+  if (had && had.of === img && had.piece === n) return had;
+  if (typeof document === 'undefined') return null;
+  const f = W4_FRAMES[n], S = BENT_SCALE, W = f.w * S;
+  let lo = Infinity, hi = -Infinity;
+  const tops: number[] = [];
+  for (let X = 0; X < W; X++) {
+    const t = deckTop((X + 0.5) / S);
+    tops.push(t);
+    lo = Math.min(lo, t);
+    hi = Math.max(hi, t);
+  }
+  const src = document.createElement('canvas');
+  src.width = W;
+  src.height = f.h * S;
+  const sc = src.getContext('2d');
+  const cv = document.createElement('canvas');
+  cv.width = W;
+  cv.height = Math.ceil((hi - lo + f.h) * S) + 2;
+  const c = cv.getContext('2d');
+  if (!sc || !c) return null;
+  sc.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, W, f.h * S);
+  // (column X's frame row 0 sits at bake row (hi - top) * S, so its deck row `top` lands on row hi * S, the same for every column)
+  for (let X = 0; X < W; X++) c.drawImage(src, X, 0, 1, f.h * S, X, (hi - tops[X]) * S, 1, f.h * S);
+  src.width = src.height = 0;
+  const bake: BentBake = { cv, deckRow: hi * S, of: img!, piece: n };
+  bentBakes.set(deckTop, bake);
+  return bake;
+}
+
+/** bake a bent piece now (a stage that will show it, as it starts: the bake takes some milliseconds, so not on the frame it first shows);
+ *  false before the atlas has loaded (drawW4Bent then bakes it when first drawn) */
+export function bakeW4Bent(n: W4Piece, deckTop: (col: number) => number): boolean {
+  return w4ArtReady() && !!bentBake(n, deckTop);
+}
+
+/**
+ * Draw a piece `w` wide from `left`, bent so a line in it (4-3's fern bridge: its deck, `deckTop(col)` in the piece's own frame px at
+ * column `col`) lies flat at `deckY`: the art unchanged, its columns moved. Baked once per piece and curve (bentBake) and drawn as ONE
+ * image, so no join can show between parts of it at any device scale. `flip` mirrors it about its middle. False before the atlas has
  * loaded.
  */
-export function drawW4Bent(ctx: CanvasRenderingContext2D, n: W4Piece, left: number, w: number, topOf: (col: number) => number, strip = 3, flip = false): boolean {
+export function drawW4Bent(ctx: CanvasRenderingContext2D, n: W4Piece, left: number, w: number, deckY: number, deckTop: (col: number) => number, flip = false): boolean {
   if (!w4ArtReady()) return false;
-  const f = W4_FRAMES[n], k = w / f.w, h = f.h * k;
-  const m = ctx.getTransform();
-  const ok = typeof m?.a === 'number' && m.a !== 0;
-  const sx = (x: number) => (ok ? (Math.round(m.a * x + m.e) - m.e) / m.a : x);
-  for (let c = 0; c < f.w; c += strip) {
-    const cw = Math.min(strip, f.w - c), mid = c + cw / 2;
-    // (mirrored: the frame's column c is drawn from the right end)
-    const a = flip ? left + w - (c + cw) * k : left + c * k, b = flip ? left + w - c * k : left + (c + cw) * k;
-    const X0 = sx(a), X1 = sx(b);
-    if (X1 <= X0) continue;
-    const top = topOf(mid);
-    if (!flip) ctx.drawImage(img!, f.x + c, f.y, cw, f.h, X0, top, X1 - X0, h);
-    else {
-      ctx.save();
-      ctx.translate(X1, top);
-      ctx.scale(-1, 1);
-      ctx.drawImage(img!, f.x + c, f.y, cw, f.h, 0, 0, X1 - X0, h);
-      ctx.restore();
-    }
-  }
+  const bake = bentBake(n, deckTop);
+  if (!bake) return false;
+  const k = w / W4_FRAMES[n].w / BENT_SCALE;
+  ctx.save();
+  ctx.translate(flip ? left + w : left, deckY - bake.deckRow * k);
+  if (flip) ctx.scale(-1, 1);
+  ctx.drawImage(bake.cv, 0, 0, bake.cv.width, bake.cv.height, 0, 0, w, bake.cv.height * k);
+  ctx.restore();
   return true;
 }
 

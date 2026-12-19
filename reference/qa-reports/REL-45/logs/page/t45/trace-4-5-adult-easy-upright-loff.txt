@@ -1,0 +1,8 @@
+# 4-5-adult-easy-upright-loff on 0e2c370d9 (vite dev, the lead's pagebot.mjs, lessons off, fresh save)
+{"stage":"4-5","bot":"adult","setting":"easy","orient":"upright","wall":215,"end":"shrine","g":199.6,"x":17235,"exitX":17270,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":93.8,"x":9609,"y":2291,"stuck":"{\"x\":9506,\"y\":2320,\"t\":73.8,\"dur\":20,\"what\":\"the way on is 143 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":120.8,"x":9901,"y":2676,"stuck":"{\"x\":9806,\"y\":2700,\"t\":100.8,\"dur\":20,\"what\":\"the way on is 141 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:19 SCORE 0 YOUR BEST 0 HITS TAKEN 0 FOES 0 Me"}
+EXIT 0
+ok          760 -> x807    lag    47 @   3.2s  teach  A net! Climb it any way: up, down or acr
+ok         5900 -> x5980   lag    80 @  45.1s  teach  I'll sit on the next hold. Follow me up!
+ok         7400 -> x7698   lag   298 @  56.9s  teach  Too tight for me! Hang still by the tear
+ok         9960 -> x9904   lag   -56 @  96.0s  teach  Rocks! Wait till they stop, then hang st
+BAR PASS

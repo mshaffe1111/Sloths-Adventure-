@@ -1,0 +1,6 @@
+# plant on t-eng-48b (base 24cd71195 + A1): taughtBefore off (opts.knows ?? []), 3:58 PM
+not ok 1 - a move an earlier stage of his world taught is his from the start; the stage that teaches it learns it from its own line
+  error: 'ADULT/normal: on 4-6 he holds the leaf 4-2 taught from the start'
+# tests 1
+# pass 0
+# fail 1

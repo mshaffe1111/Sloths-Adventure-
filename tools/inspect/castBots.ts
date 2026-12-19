@@ -94,11 +94,13 @@ export interface CastRun {
 export type CastInput = 'fake' | 'touch' | 'pad';
 export const realInputOf = (input: CastInput): true | number | undefined => (input === 'touch' ? true : input === 'pad' ? PAD_HOP_MS : undefined);
 
-export function castRun(bot: string, setting: Setting, stage: string, seed: number, input: CastInput = 'fake'): CastRun {
+/** `portrait`: the phone held upright (firsttimer.ts RunOptions.portrait: the view he sees ahead is an upright phone's); `taps`: on the touch
+ *  layer his punches reach the engine as taps (RunOptions.taps) */
+export function castRun(bot: string, setting: Setting, stage: string, seed: number, input: CastInput = 'fake', portrait = false, taps = false): CastRun {
   const who = CAST_BOTS[bot][setting]!;
   // (Dot as the phone's default setting lets her speak: Tips on Normal, Help on Easy)
   const real = realInputOf(input);
-  const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, ...(real !== undefined ? { realInput: real } : {}) });
+  const r = firstTimer(stage, seed, who, { cap: 1200, dotSetting: true, ...(real !== undefined ? { realInput: real, ...(taps ? { taps } : {}) } : {}), ...(portrait ? { portrait } : {}) });
   const hitBy: Record<string, number> = {};
   for (const h of r.harms) hitBy[h.cause] = (hitBy[h.cause] ?? 0) + 1;
   const goalFull = !r.goal || r.goal.got >= r.goal.need;
