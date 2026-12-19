@@ -49,12 +49,12 @@ export const STAGE_CLUES: Record<string, StageClue> = {
   // ── World 4 · Mist Cascades
   '4-1': C('A Clean Break', 'The ledge was cut, not cracked. Somebody wanted it to fall.'),
   '4-2': C('A Long Feather', 'A feather as long as your arm, drifting down out of the mist.'),
-  '4-3': C('Behind the Falls', 'Behind the water the rock is dry and quiet. You could sleep here. You don\'t.'),
+  '4-3': C('Stopped at Every Fern', 'Boot scuffs hurry straight past the ferns. Her small prints stop beside each one.'),
   '4-4': C('The Wind Lane', 'The wind always blows the same way up here. North, mostly.'),
-  '4-5': C('A Shadow Overhead', 'A great shadow passes over, and then, a moment later, the sound of it.'),
+  '4-5': C('Two Kinds of Knot', 'One knot is a soldier\'s, tight and square. The other is loose, lazy, and somehow still holding.'),
   // Dot's netting flight: no clue of Meeca's on the way, just the note delivered
   '4-D': C('Still Here', 'Meeca\'s note came out through the gap as wide as a folded letter. A white feather stayed behind on the thorns.'),
-  '4-6': C('Old Orders', 'The nests are woven from old orders. You can still read SEAL THE PASS.'),
+  '4-6': C('A Silver Scale', 'A fish scale as big as your hand, stuck to the rock where she pulled out of her dive.'),
   '4-7': C('Soft Landing', 'Moss at the bottom of the long drop, thick as a bed, and just as welcome.'),
   '4-8': C('Eaglets', 'The eaglets you freed are already arguing about who flies first.'),
   '4-9': C('Talon Gouges', 'Fresh talon marks on the rock. The Sovereign lands here.'),
