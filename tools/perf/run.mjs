@@ -251,6 +251,67 @@ async function playOne(browser, scen, orient) {
       state.uncut = shot.uncut;
       log(`uncut spots: ${scen.id} ${orient.id} spot ${si} (x ${spot.x}): cut vs uncut ${shot.uncut.differs} channel values differ (largest ${shot.uncut.differsMax}), ${shot.uncut.putBack} draws put back; control ${shot.uncut.control}`);
     }
+    // PERF_COVER=1: what this spot's frame draws and then covers (ENG-47DRAW). The frame is settled and drawn once (A); then drawn again
+    // once per drawImage onto the game's canvas with that ONE draw left out, and compared with A pixel for pixel: a draw whose pixels are
+    // all covered by what is drawn later changes none. Each row: the draw's site, its area on screen (device px, cut to the canvas) and
+    // how many pixels it changes, with the box they lie in. Printed by tools/perf/covered.mjs
+    if (process.env.PERF_COVER) {
+      state.cover = await page.evaluate((si) => {
+        const e = window.__perf.engine(), was = e.gameTime;
+        const g = e.canvas.getContext('2d'), W = e.canvas.width, H = e.canvas.height;
+        const P = CanvasRenderingContext2D.prototype, orig = P.drawImage;
+        let n = 0, skip = -1, skipSet = null;
+        const rows = [];
+        const where = () => {
+          const old = Error.prepareStackTrace; Error.prepareStackTrace = (_e, cs) => cs; const cs = new Error().stack; Error.prepareStackTrace = old;
+          for (const c of cs) { const f = c.getFileName() || ''; if (f.includes('/src/')) return { site: `${f.replace(/^https?:\/\/[^/]+/, '').replace(/\?.*$/, '')}:${c.getLineNumber()}:${c.getColumnNumber()}`, fn: c.getFunctionName() || '' }; }
+          return { site: '?', fn: '' };
+        };
+        const box = (ctx, a) => {
+          const [dx, dy, dw, dh] = a.length >= 8 ? a.slice(4, 8) : a.length >= 4 ? a.slice(0, 4) : [a[0], a[1], NaN, NaN];
+          const m = ctx.getTransform();
+          const xs = [], ys = [];
+          for (const [x, y] of [[dx, dy], [dx + dw, dy], [dx, dy + dh], [dx + dw, dy + dh]]) { xs.push(m.a * x + m.c * y + m.e); ys.push(m.b * x + m.d * y + m.f); }
+          const x0 = Math.max(0, Math.min(...xs)), x1 = Math.min(W, Math.max(...xs)), y0 = Math.max(0, Math.min(...ys)), y1 = Math.min(H, Math.max(...ys));
+          return x1 > x0 && y1 > y0 ? Math.round((x1 - x0) * (y1 - y0)) : 0;
+        };
+        let record = false;
+        P.drawImage = function (img, ...a) {
+          if (this.canvas === e.canvas) {
+            const k = n++;
+            if (record) rows.push({ ...where(), area: Number.isFinite(a[2]) || a.length === 2 ? box(this, a.length === 2 ? [a[0], a[1], img.width, img.height] : a) : 0, w: img.width, h: img.height });
+            if (k === skip || (skipSet && skipSet.has(k))) return;
+          }
+          return orig.call(this, img, ...a);
+        };
+        const draw = () => { n = 0; e.gameTime = 40 + si; e.render(); return g.getImageData(0, 0, W, H).data; };
+        for (let k = 0; k < 6; k++) draw();
+        record = true; const A = draw(); record = false;
+        const A2 = draw();
+        let control = 0; for (let i = 0; i < A.length; i++) if (A[i] !== A2[i]) control++;
+        for (let k = 0; k < rows.length; k++) {
+          skip = k; const B = draw(); skip = -1;
+          let c = 0, bx0 = W, by0 = H, bx1 = -1, by1 = -1;
+          for (let i = 0; i < A.length; i += 4) if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2]) { c++; const p = i >> 2, x = p % W, y = (p / W) | 0; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+          rows[k].changed = c; rows[k].bbox = c ? [bx0, by0, bx1 + 1, by1 + 1] : null;
+        }
+        // (and each call site's draws left out together: two draws that cover each other (a strip's foot under the next strip's) each
+        //  change nothing alone; left out together they show what the site adds to the frame)
+        const sites = {};
+        rows.forEach((w, k) => { (sites[w.site] = sites[w.site] || []).push(k); });
+        const groups = [];
+        for (const [site, ks] of Object.entries(sites)) {
+          skipSet = new Set(ks); const B = draw(); skipSet = null;
+          let c = 0, bx0 = W, by0 = H, bx1 = -1, by1 = -1;
+          for (let i = 0; i < A.length; i += 4) if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2]) { c++; const p = i >> 2, x = p % W, y = (p / W) | 0; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
+          groups.push({ site, changed: c, bbox: c ? [bx0, by0, bx1 + 1, by1 + 1] : null });
+        }
+        P.drawImage = orig;
+        e.gameTime = was;
+        return { W, H, control, rows, groups };
+      }, si);
+      log(`cover: ${scen.id} ${orient.id} spot ${si} (x ${spot.x}): ${state.cover.rows.length} draws, control ${state.cover.control}`);
+    }
     spotsOut.push({ ...spot, ...state, by });
   }
   const dump = await page.evaluate(() => {
@@ -268,6 +329,7 @@ async function playOne(browser, scen, orient) {
 async function mapSites(results) {
   const files = new Set();
   for (const r of results) for (const s of r.sites || []) for (const k of ['site', 'caller', 'layer']) if (s[k] && s[k].startsWith('/src/')) files.add(s[k].replace(/:\d+:\d+$/, ''));
+  for (const r of results) for (const sp of r.spots || []) for (const c of (sp.cover && sp.cover.rows) || []) if (c.site.startsWith('/src/')) files.add(c.site.replace(/:\d+:\d+$/, ''));
   const maps = {};
   for (const f of files) {
     try {
@@ -294,6 +356,7 @@ async function mapSites(results) {
     cache.set(s, out);
     return out;
   };
+  for (const r of results) for (const sp of r.spots || []) for (const c of [...((sp.cover && sp.cover.rows) || []), ...((sp.cover && sp.cover.groups) || [])]) c.site = map(c.site);
   for (const r of results) for (const s of r.sites || []) {
     s.site = map(s.site); s.caller = map(s.caller); s.layer = map(s.layer);
     const m = s.site.match(/^(.*):(\d+)$/);
