@@ -41,6 +41,9 @@ for (const id of (scenArg || '').split(',')) if (/^\d+-\d+$/.test(id) && !SCENAR
 // woken and the camera stands at its widest look (upright pulled out, sideways looking up: the frame where the art is drawn smallest);
 // the rest are the footings on the way down under the woken roof (any stage whose dark names a sky; none: the scenario fails)
 for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-sky$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id.replace(/-sky$/, ''), q: '', spots: 8, sky: true });
+// '<stage>-falls' (ENG-47DRAW): the same stage played at each of its painted falls' feet (st.cascades: the middle of the fall, his feet on
+// the floor nearest the fall's foot under it), where the fall, its spray and the basin are all in view; a stage with no falls fails
+for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-falls$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id.replace(/-falls$/, ''), q: '', spots: 8, falls: true });
 const RUN = SCENARIOS.filter((s) => !scenArg || scenArg.split(',').includes(s.id));
 // PERF_Q=2 measures the lightest picture (q2, canvas at 1x CSS) instead of q0
 const QUALITY = Number(process.env.PERF_Q || 0);
@@ -115,7 +118,7 @@ async function playOne(browser, scen, orient) {
   }
 
   // the harness's render(): pin Pokey, then time, count or just draw
-  const info = await page.evaluate(({ n, sky }) => {
+  const info = await page.evaluate(({ n, sky, falls }) => {
     const e = window.__perf.engine();
     if (!e) return { error: 'no engine' };
     const S = window.__perf;
@@ -145,6 +148,17 @@ async function playOne(browser, scen, orient) {
     // the governor never changes the picture during a measurement (the quality is set by the harness at every spot)
     if (e.gov) { e.gov.takeUp = () => false; e.gov.feed = () => false; }
     const st = e.currentStage;
+    if (falls) {
+      const cs = st.cascades || [];
+      if (!cs.length) return { error: 'no painted falls on this stage' };
+      const spots = cs.map((c) => {
+        const x = Math.round((c.x0 + c.x1) / 2);
+        const under = (e.platforms || []).filter((q) => q.type === 'solid' && !q.broken && q.x <= x && q.x + q.width >= x);
+        const p = under.sort((a, b) => Math.abs(a.y - c.bottom) - Math.abs(b.y - c.bottom))[0];
+        return { x, y: Math.round(p ? p.y : c.bottom) };
+      });
+      return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, falls: cs, spots };
+    }
     if (sky) {
       // the sky's lip, then the footings under its roof, top to bottom (one per 100 px band), as the player meets them on the way down
       const z = (st.zones || []).find((q) => q.kind === 'dark' && q.sky);
@@ -174,7 +188,7 @@ async function playOne(browser, scen, orient) {
       spawn: [st.spawnX, st.spawnY], exit: [st.exitTotemX, st.exitTotemY], spots,
       dotRun: !!e.dotRun, slideRun: !!e.slideRun, proto: !!e.proto,
     };
-  }, { n: SPOTS || scen.spots, sky: !!scen.sky });
+  }, { n: SPOTS || scen.spots, sky: !!scen.sky, falls: !!scen.falls });
   if (info.error) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: info.error, errors }; }
   // PERF_SPOT_AT=x:y[,x:y..]: these standing spots (his feet at y) in place of the stage's own, to read or shoot one place (a fall's basin)
   if (process.env.PERF_SPOT_AT) info.spots = process.env.PERF_SPOT_AT.split(',').map((s) => { const [x, y] = s.split(':').map(Number); return { x, y }; });

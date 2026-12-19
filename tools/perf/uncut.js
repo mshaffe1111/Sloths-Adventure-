@@ -7,6 +7,8 @@
  *     not drawn at all and cannot be put back: such a square holds no paint by the box's own rule.)
  *   - a fall's faded body picture (w4FallsArt.ts fadedCols: a canvas the size of a body frame, 168, 233 or 355 x 598) drawn without its
  *     clear columns: drawn whole across, on the same mapping.
+ *   - ENG-47DRAW's backdrop stop (scenery.ts setBackdropStop): a strip's foot, a mist puff or the lane's pool cut at the stop row, drawn
+ *     whole; a fitted strip cut there, carried on down to the canvas's bottom.
  * window.__uncutCount counts the draws put back.
  */
 (() => {
@@ -23,6 +25,19 @@
         if (sx !== 2 * s || sy !== 2 * s || sw !== 256 * s || sh !== 256 * s) {
           window.__uncutCount++;
           return orig.call(this, img, 2 * s, 2 * s, 256 * s, 256 * s, cx * 256, cy * 256, 256, 256);
+        }
+      } else if (window.__uncutStop !== false && ((W === 48 && H === 48) || (W === H && (W === 128 || W === 160))) && sx === 0 && sy === 0 && sw === W && sh < H) {
+        // ENG-47DRAW's backdrop stop: a strip's foot (48 x 48), a mist puff (128) or the lane's pool (160) cut at the stop row, its rows
+        // [0, sh): drawn whole, on the same mapping
+        window.__uncutCount++;
+        return orig.call(this, img, 0, 0, W, H, dx, dy, dw, (dh * H) / sh);
+      } else if (window.__uncutStop !== false && img instanceof HTMLCanvasElement && W >= 1000 && sy + sh < H) {
+        // ENG-47DRAW's backdrop stop: a fitted strip (scenery.ts drawFitted) cut short of the view's foot: its rows carried on down to the
+        // canvas's bottom as drawFitted drew them (whole rows of the fit, at the same rate)
+        const k = this.getTransform().d, per = dh / sh, want = Math.min(H - sy, Math.ceil((this.canvas.height / k - dy) / per - 1e-9));
+        if (want > sh) {
+          window.__uncutCount++;
+          return orig.call(this, img, sx, sy, sw, want, dx, dy, dw, want * per);
         }
       } else if (H === 598 && BODY_W.has(W) && (sx > 0 || sx + sw < W)) {
         const k = dw / sw;

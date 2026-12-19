@@ -1493,7 +1493,10 @@ function mistDrift(ctx: CanvasRenderingContext2D, look: Look, vw: number, vh: nu
     const rx = vw * 0.42;
     const ry = vh * 0.13;
     ctx.globalAlpha = 0.22;
-    ctx.drawImage(pic, x - rx, vh * (0.55 + i * 0.07) - ry, rx * 2, ry * 2);
+    // (cut at the backdrop's stop row: under it the ground covers it, ENG-47DRAW)
+    const y = vh * (0.55 + i * 0.07) - ry, rows = rowsToStop(y, ry * 2, pic.height);
+    if (rows === pic.height) ctx.drawImage(pic, x - rx, y, rx * 2, ry * 2);
+    else if (rows > 0) ctx.drawImage(pic, 0, 0, pic.width, rows, x - rx, y, rx * 2, (ry * 2 * rows) / pic.height);
   }
   ctx.restore();
 }
@@ -1507,7 +1510,9 @@ function lanePool(ctx: CanvasRenderingContext2D, look: Look, world: number, vw: 
   // (one soft gradient: plain smoothing looks the same and skips the high-quality filter's pass: PF-1)
   const q = ctx.imageSmoothingQuality;
   ctx.imageSmoothingQuality = 'low';
-  ctx.drawImage(poolSprite(col, a), hs.x - rx, hs.y - 36 - ry, rx * 2, ry * 2);
+  const pic = poolSprite(col, a), y = hs.y - 36 - ry, rows = rowsToStop(y, ry * 2, pic.height);
+  if (rows === pic.height) ctx.drawImage(pic, hs.x - rx, y, rx * 2, ry * 2);
+  else if (rows > 0) ctx.drawImage(pic, 0, 0, pic.width, rows, hs.x - rx, y, rx * 2, (ry * 2 * rows) / pic.height);
   ctx.imageSmoothingQuality = q;
 }
 
@@ -2071,7 +2076,8 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
   const skyTop = top + dh * SKY_OVERLAP - sh;
   const gap = vh - (top + dh);
   const W = Math.ceil(vw * k);
-  const Hd = Math.ceil(vh * k);
+  // (no row under the backdrop's stop: STOP_KEEP of the fit's rows past it, ENG-47DRAW)
+  const Hd = Math.ceil(Math.min(vh * k, backdropStop * k + STOP_KEEP * Math.max(1, r)));
   let x0 = -((camX * par) % pitch);
   if (x0 > 0) x0 -= pitch;
   for (let x = x0; x < vw; x += pitch) {
@@ -2086,7 +2092,11 @@ function drawFitted(ctx: CanvasRenderingContext2D, img: HTMLImageElement, part: 
     // (a screen taller than any phone: the sky's top row carries on up to the edge)
     if (sky && skyTop > 0) ctx.drawImage(cv, 0, f.sky0, bw, 1, px, 0, (bw * r) / k, skyTop + 1 / k);
     // the strip's last rows carry on down to the bottom of the view (up a climb the camera is in the air: drawStrip)
-    if (gap > 0 && f.foot) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, top + dh - 1 / k, (bw * r) / k, gap + 2);
+    if (gap > 0 && f.foot) {
+      const fy = top + dh - 1 / k, rows = rowsToStop(fy, gap + 2, FOOT_H);
+      if (rows === FOOT_H) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, fy, (bw * r) / k, gap + 2);
+      else if (rows > 0) ctx.drawImage(f.foot, 0, 0, FOOT_W, rows, px, fy, (bw * r) / k, ((gap + 2) * rows) / FOOT_H);
+    }
   }
   ctx.imageSmoothingQuality = q;
 }
@@ -2197,6 +2207,25 @@ export function renderSky(ctx: CanvasRenderingContext2D, world: number, vw: numb
 }
 
 /** Everything behind the playfield. */
+/**
+ * THE BACKDROP'S STOP ROW (ENG-47DRAW), in the view's own units: below it the stage's opaque ground covers the whole width (engine.ts,
+ * protoArt.ts groundCoverTop), so the backdrop band drawn before the world (the strips, their feet, the mist, the lane's pool) is not drawn
+ * there. Each draw is cut a little below the row (STOP_KEEP source rows past it), so the smoothing at the cut lies under the ground and
+ * every pixel above the row is the one drawn before. Infinity: no stop (set every frame by the engine; a vista or a menu never sets it).
+ */
+let backdropStop = Infinity;
+export function setBackdropStop(y: number): void {
+  backdropStop = y;
+}
+/** source rows kept past the stop row in a cut draw */
+const STOP_KEEP = 2;
+/** a picture's rows [0, rows) drawn from dest y, rows `sh` of it standing `dh` tall: the rows to draw so it reaches past the stop (all of it
+ *  when it does not reach the stop; 0 when it starts under it) */
+function rowsToStop(y: number, dh: number, sh: number): number {
+  if (!(y + dh > backdropStop)) return sh;
+  if (y >= backdropStop) return 0;
+  return Math.min(sh, Math.ceil(((backdropStop - y) / dh) * sh) + STOP_KEEP);
+}
 let canopyK = 0;
 /** how far up in the trees the view is, 0 (the forest floor) to 1 (the canopy): the painted middle and near strips fade over */
 export function setCanopy(k: number): void {
