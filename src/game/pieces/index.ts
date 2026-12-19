@@ -62,6 +62,8 @@ export function startPieces(stage: GeneratedStage, host: PieceHost): StagePiece[
   for (const k of PIECE_KINDS) {
     const piece = k.start(stage, host);
     if (piece) out.push(piece);
+    // (a kind that paints the floor under a shelf itself: that shelf's painter draws its lip only, PieceKind.paintsUnder)
+    for (const p of k.paintsUnder?.(stage) ?? []) p.lipOnly = true;
   }
   return out;
 }

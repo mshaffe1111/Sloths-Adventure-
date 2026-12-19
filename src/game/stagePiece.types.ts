@@ -192,4 +192,7 @@ export interface StagePiece {
 export interface PieceKind {
   readonly id: string;
   start(stage: GeneratedStage, host: PieceHost): StagePiece | null;
+  /** the stage's platforms whose rock under them this kind paints itself, its own floor (the rest nook under its roof): each is marked
+   *  `lipOnly` as the pieces start, so a shelf painter draws only its lip over the piece's painting, never a slab pasted on it */
+  paintsUnder?(stage: GeneratedStage): readonly Platform[];
 }

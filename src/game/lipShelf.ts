@@ -84,7 +84,7 @@ export function shelfPad(g: GroundSheet, height: number): { x: number; top: numb
 }
 
 /** paint the shelf into box space (its collision box's top-left at 0,0; `X0`, `Y0`: where that sits in the world, for the lip's phase) */
-function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: GroundSheet, w: number, width: number, X0: number, Y0: number) {
+function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: GroundSheet, w: number, width: number, X0: number, Y0: number, lipOnly = false) {
   const es = g.ends ?? [g.end];
   const endAt = (x: number) => es[Math.floor(lookHash(Math.round(x), 71) * es.length) % es.length];
   const mid = width / 2;
@@ -102,35 +102,38 @@ function paintShelf(c: CanvasRenderingContext2D, img: HTMLImageElement, g: Groun
     return pts;
   };
   const R = face(eR, true), L = face(eL, false);
-  c.save();
-  c.beginPath();
-  c.moveTo(Math.min(mid, L[0][0]), 0);
-  c.lineTo(Math.max(mid, R[0][0]), 0);
-  for (const [x, y] of R) if (y > 0) c.lineTo(Math.max(mid, x), y);
-  for (let i = L.length - 1; i >= 0; i--) if (L[i][1] > 0) c.lineTo(Math.min(mid, L[i][0]), L[i][1]);
-  c.closePath();
-  c.clip();
-  for (const cell of soilCells(X0 - 40, X0 + width + 40, Y0, Y0 + BODY_DEPTH, SOIL_TILE, g.fills.length)) {
-    const [sx, sy, sw, sh] = fillSrc(g.fills[cell.v]);
-    c.drawImage(img, sx, sy, sw, sh, cell.x - X0, cell.y - Y0, SOIL_TILE, SOIL_TILE);
+  // (a piece paints the rock under this shelf itself (Platform.lipOnly: the rest nook under its roof): no body, the lip and corners only)
+  if (!lipOnly) {
+    c.save();
+    c.beginPath();
+    c.moveTo(Math.min(mid, L[0][0]), 0);
+    c.lineTo(Math.max(mid, R[0][0]), 0);
+    for (const [x, y] of R) if (y > 0) c.lineTo(Math.max(mid, x), y);
+    for (let i = L.length - 1; i >= 0; i--) if (L[i][1] > 0) c.lineTo(Math.min(mid, L[i][0]), L[i][1]);
+    c.closePath();
+    c.clip();
+    for (const cell of soilCells(X0 - 40, X0 + width + 40, Y0, Y0 + BODY_DEPTH, SOIL_TILE, g.fills.length)) {
+      const [sx, sy, sw, sh] = fillSrc(g.fills[cell.v]);
+      c.drawImage(img, sx, sy, sw, sh, cell.x - X0, cell.y - Y0, SOIL_TILE, SOIL_TILE);
+    }
+    c.restore();
+    // (its underside darkened toward its foot, then only its last BODY_EDGE px softened: only the body is in the sprite yet, so neither
+    //  touches anything else; baked once a piece)
+    c.save();
+    c.globalCompositeOperation = 'source-atop';
+    const sh = c.createLinearGradient(0, FOOT_SHADE.from, 0, BODY_DEPTH);
+    sh.addColorStop(0, 'rgba(0,0,0,0)');
+    sh.addColorStop(1, `rgba(0,0,0,${FOOT_SHADE.max})`);
+    c.fillStyle = sh;
+    c.fillRect(-200, FOOT_SHADE.from, width + 400, BODY_DEPTH - FOOT_SHADE.from + 200);
+    c.globalCompositeOperation = 'destination-in';
+    const gr = c.createLinearGradient(0, BODY_DEPTH - BODY_EDGE, 0, BODY_DEPTH);
+    gr.addColorStop(0, `rgba(0,0,0,${bodyAlpha(BODY_DEPTH - BODY_EDGE)})`);
+    gr.addColorStop(1, `rgba(0,0,0,${bodyAlpha(BODY_DEPTH)})`);
+    c.fillStyle = gr;
+    c.fillRect(-200, -200, width + 400, BODY_DEPTH + 400);
+    c.restore();
   }
-  c.restore();
-  // (its underside darkened toward its foot, then only its last BODY_EDGE px softened: only the body is in the sprite yet, so neither
-  //  touches anything else; baked once a piece)
-  c.save();
-  c.globalCompositeOperation = 'source-atop';
-  const sh = c.createLinearGradient(0, FOOT_SHADE.from, 0, BODY_DEPTH);
-  sh.addColorStop(0, 'rgba(0,0,0,0)');
-  sh.addColorStop(1, `rgba(0,0,0,${FOOT_SHADE.max})`);
-  c.fillStyle = sh;
-  c.fillRect(-200, FOOT_SHADE.from, width + 400, BODY_DEPTH - FOOT_SHADE.from + 200);
-  c.globalCompositeOperation = 'destination-in';
-  const gr = c.createLinearGradient(0, BODY_DEPTH - BODY_EDGE, 0, BODY_DEPTH);
-  gr.addColorStop(0, `rgba(0,0,0,${bodyAlpha(BODY_DEPTH - BODY_EDGE)})`);
-  gr.addColorStop(1, `rgba(0,0,0,${bodyAlpha(BODY_DEPTH)})`);
-  c.fillStyle = gr;
-  c.fillRect(-200, -200, width + 400, BODY_DEPTH + 400);
-  c.restore();
   // 2. the lip strips along it, laid from the world's origin as a bank's are (groundPaint.ts drawLip)
   const ls = g.lips ?? [g.lip];
   const lipH = (LIP_W * g.lip.h) / g.lip.w;
@@ -181,7 +184,7 @@ export function drawLipShelf(ctx: CanvasRenderingContext2D, world: number, p: Pl
   // (the lip's phase from where the piece is laid, not where it is this frame: a moving piece keeps one picture)
   const X0 = Math.round(p.baseX ?? p.x), Y0 = Math.round(p.y);
   const pad = shelfPad(g, p.height);
-  const sp = bakeSprite(`lipShelf:${world}:${p.id}:${width}:${Math.round(p.height)}:${X0}`, width, p.height, pad, (c) => paintShelf(c, img, g, world, width, X0, Y0));
+  const sp = bakeSprite(`lipShelf:${world}:${p.id}:${width}:${Math.round(p.height)}:${X0}${p.lipOnly ? ':lip' : ''}`, width, p.height, pad, (c) => paintShelf(c, img, g, world, width, X0, Y0, !!p.lipOnly));
   const cut = p.bare || p.drawX0 !== undefined || p.drawX1 !== undefined;
   if (cut) {
     const cx0 = p.drawX0 ?? p.x - pad.x, cx1 = p.drawX1 ?? p.x + p.width + pad.x;

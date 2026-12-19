@@ -350,6 +350,9 @@ export interface Platform {
   moonflower?: true;
   /** drawn as bare bark: the branch picture without its bromeliad and moss (draw only) */
   bare?: boolean;
+  /** a painted piece draws the rock under this shelf itself (its own floor: the rest nook under its roof): the shelf painter draws its
+   *  lip only, no body of soil (lipShelf.ts; set as the pieces start, from PieceKind.paintsUnder; draw only) */
+  lipOnly?: true;
   /** the branch picture drawn this much thicker or thinner (0.8-1.3; draw only, the walkable top is unchanged) */
   thick?: number;
   /** draw only: the painted bough cut at these world x (a neighbour's end a hop away: their painted ends overlapped) */
