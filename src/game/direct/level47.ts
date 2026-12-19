@@ -57,7 +57,7 @@ const at = (c: Cur, dx: number, dy: number): Pt => pt(c.x + dx, c.y + dy);
 /** a slope run's joints are rounded this wide (px): a crest this round keeps him on the moss at the top speed */
 const ROUND = 400;
 /** the top: its height and its end; the gorge's face and white run under it to `GORGE` */
-const TOP = { y: 1000, end: 1200, spawn: 200 } as const;
+const TOP = { y: 1000, end: 800, spawn: 200 } as const;
 const GORGE_WHITE = 280;
 /** the calm flat after the first rocks run, where the bar's halfway (the wayside line, at 'half') falls (px) */
 const REST = 1200;
@@ -69,7 +69,7 @@ const LEAF_GAP = { normal: 720, easy: 620 } as const;
 /** what the tests and the stills read: every place, by name (x, and the floor's y where one stands) */
 export interface Marks {
   spawn: Pt; mossSay: Pt; lipA: Pt; ledgeA: [number, number, number]; lipB: Pt; land: [number, number, number]; catchB: [number, number, number]; lipC: Pt; landC: [number, number, number];
-  roadsSay: Pt; fork: Pt; half: Pt; high: [number, number, number]; pool: [number, number, number]; panel: Pt; rockSay: Pt; rocks: number[];
+  roadsSay: Pt; fork: Pt; half: Pt; fork2: Pt; high2: [number, number, number]; lipE: Pt; catchE: [number, number, number]; climbTop2: [number, number, number]; high: [number, number, number]; pool: [number, number, number]; panel: Pt; rockSay: Pt; rocks: number[];
   rocks2: number[]; lipD: Pt; ledgeD: [number, number, number]; climbTop: [number, number, number];
   chainLip: Pt; chainBasin: [number, number, number]; chainSpray: [number, number]; chainLedge: [number, number, number];
   sprayLip: Pt; basin: [number, number, number]; highLedge: [number, number, number]; longLip: Pt; pipeStep: [number, number, number]; rocks3: number[]; pipeLip: Pt; pipeFlat: [number, number, number];
@@ -109,7 +109,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
   beats.push({
     name: '1 the top', x0: 0, x1: c.x,
     floors: [ground(0, c.x, TOP.y)],
-    petals: [{ x: 700, floor: TOP.y, n: 2 }],
+    petals: [{ x: 420, floor: TOP.y, n: 2 }],
   });
 
   // 2 THE FIRST SLIDE: 12° onto level moss; he comes to rest on it (~350 px), Dot's line there; a floor after it
@@ -203,18 +203,36 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
   {
     m.pool = [c.x, c.x + 2800, c.y];
     m.panel = pt(c.x + 1900, c.y);
-    m.rockSay = pt(c.x + 2500, c.y);
     const fl = f(c.x + 200, c.y);
     beats.push({
       name: '6 the rest pool', x0: c.x, x1: m.pool[1],
       floors: [ground(m.pool[0], m.pool[1], c.y)],
       cascades: [{ x0: c.x + 1100, x1: c.x + 1700, top: 0, floor: c.y }],
       panels: [{ id: PANEL_47, x: m.panel.x, floor: c.y }],
-      says: [{ x: m.rockSay.x, text: LINES_47.rock, teach: true, band: [c.y - 100, c.y + 100] }],
       petals: [{ x: c.x + 600, floor: c.y, n: 2 }],
       flags: [fl], hearts: hearts([fl], true),
     });
     c = pt(m.pool[1], c.y);
+  }
+
+  // 6b THE HIGH ROAD NEEDS THE LEAF (a turn of beat 5: the fork again, its high shelf too far for a jump alone: Jump at the lip and hold it);
+  //    no jump rides the low road on, always safe. It runs out onto the calm flat at the head of the rocks run: Dot's rock line there
+  {
+    const r = add('high road by leaf', run(c, [[0, 0], [700, 350], [900, 370], [1500, 730], [2000, 830], [2300, 830]], ['ground', 'ground'], { lips: [2] }));
+    m.fork2 = r.pts[2];
+    m.high2 = [c.x + (easy ? 1240 : 1300), c.x + 1900, c.y + 360];
+    const e = last(r);
+    m.rockSay = pt(e.x + 150, e.y);
+    const fl = f(e.x + 300, e.y);
+    beats.push({
+      name: '6b the high road by leaf', x0: c.x, x1: e.x + 500,
+      moss: [r],
+      floors: [shelf(m.high2[0], m.high2[1], m.high2[2]), ground(e.x, e.x + 500, e.y)],
+      says: [{ x: m.rockSay.x, text: LINES_47.rock, teach: true, band: [e.y - 100, e.y + 100] }],
+      petals: [{ x: m.high2[0] + 80, floor: m.high2[2], n: 5, apart: 90 }],
+      flags: [fl], hearts: hearts([fl]),
+    });
+    c = pt(e.x + 500, e.y);
   }
 
   // 7 ROCKS AND SPRAY: 4-41's run, moved; then 4-42's lip beside the side fall, its basin, the spray, the high ledge
@@ -250,7 +268,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     m.rocks2 = [c.x + 1350];
     const L = (m.lipD = last(r));
     m.ledgeD = [L.x + 50, L.x + 800, L.y + 400];
-    m.climbTop = [L.x + 800, L.x + 1300, L.y - 300];
+    m.climbTop = [L.x + 800, L.x + 1300, L.y - 600];
     const fl = f(L.x + 500, m.ledgeD[2]), flT = f(m.climbTop[0] + 250, m.climbTop[2]);
     beats.push({
       name: '7b rocks into a lip, and the climb', x0: c.x, x1: m.climbTop[1],
@@ -307,25 +325,30 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     c = pt(m.pipeFlat[1], m.pipeFlat[2]);
   }
 
-  // 8b THREE ROCKS (a turn of beat 7: 4-41's run with its rocks closer together, three of them)
+  // 8b THREE ROCKS, AND THE LAST CLIMB (turns of beats 7 and 7b: 4-41's run with its rocks closer together, three of them; it ends on a
+  //    lip that throws him down onto a catch ledge, and a vine straight up its far wall to the last run's top)
   {
-    const r = add('three rocks', run(c, [[0, 0], [1500, 660], [2400, 910], [2800, 910]], ['ground', 'ground']));
+    const r = add('three rocks', run(c, [[0, 0], [1500, 660], [2400, 910], [2600, 880]], ['ground', 'lip']));
     m.rocks3 = [c.x + 1350, c.x + 1750, c.x + 2150];
-    const e = last(r), fl = f(e.x + 200, e.y);
+    const L = (m.lipE = last(r));
+    m.catchE = [L.x + 50, L.x + 700, L.y + 400];
+    m.climbTop2 = [L.x + 700, L.x + 1100, L.y - 500];
+    const fl = f(L.x + 400, m.catchE[2]), flT = f(m.climbTop2[0] + 200, m.climbTop2[2]);
     beats.push({
-      name: '8b three rocks', x0: c.x, x1: e.x + 400,
+      name: '8b three rocks, and the last climb', x0: c.x, x1: m.climbTop2[1],
       moss: [r],
       slideRocks: m.rocks3.map((x) => ({ x })),
-      floors: [ground(e.x, e.x + 400, e.y)],
+      floors: [ground(m.catchE[0], m.catchE[1], m.catchE[2]), ground(m.climbTop2[0], m.climbTop2[1], m.climbTop2[2])],
+      climbs: [{ x: m.climbTop2[0] - 24, top: m.climbTop2[2], bottom: m.catchE[2] }],
       petals: [...along(r, c.x + 400, c.x + 900, 2)],
-      flags: [fl], hearts: hearts([fl]),
+      flags: [fl, flT], hearts: hearts([fl, flT]),
     });
-    c = pt(e.x + 400, e.y);
+    c = pt(m.climbTop2[1], m.climbTop2[2]);
   }
 
   // 9 THE LAST LIP: a run out onto the last floor (the one stop); the shrine at its sheer edge; the white under the sail down (4-43's)
   {
-    const r = add('the last run', run(c, [[0, 0], [1100, 430], [1500, 430]], ['ground', 'ground'], { r: ROUND }));
+    const r = add('the last run', run(c, [[0, 0], [800, 300], [1100, 250], [1900, 560], [2200, 500], [2900, 760], [3300, 760]], ['ground', 'ground'], { r: ROUND }));
     const e = last(r);
     m.last = [e.x, e.x + 800, e.y];
     m.edge = m.last[1];
