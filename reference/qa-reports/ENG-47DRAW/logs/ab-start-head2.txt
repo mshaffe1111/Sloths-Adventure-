@@ -1,0 +1,9 @@
+draw check: 4-1, 4-5, 4-7, 1-1, 2-2, 3-3 at q0, upright and sideways, 4 spots each
+[land 23:40:24] uncut spots: 1-1 land spot 0 (x 140): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:40:24] 1-1 land 32s 1 spots, 8 counted frames, 68 sites 
+[port 23:40:26] uncut spots: 1-1 port spot 0 (x 140): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 23:40:26] 1-1 port 34s 1 spots, 9 counted frames, 58 sites 
+[land 23:41:00] uncut spots: 4-1 land spot 0 (x 360): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 23:41:00] 4-1 land 37s 1 spots, 8 counted frames, 59 sites 
+[port 23:41:02] uncut spots: 4-1 port spot 0 (x 360): cut vs uncut 0 channel values differ (largest 0), 6 draws put back; control 0
+[port 23:41:03] 4-1 port 37s 1 spots, 8 counted frames, 64 sites 
