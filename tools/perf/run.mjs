@@ -191,6 +191,8 @@ async function playOne(browser, scen, orient) {
   }, { n: SPOTS || scen.spots, sky: !!scen.sky, falls: !!scen.falls });
   if (info.error) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: info.error, errors }; }
   // PERF_SPOT_AT=x:y[,x:y..]: these standing spots (his feet at y) in place of the stage's own, to read or shoot one place (a fall's basin)
+  // PERF_SPOT_SPAWN=1: the stage's start (his spawn) in place of the stage's own spots (ENG-47DRAW's A/B at a stage start)
+  if (process.env.PERF_SPOT_SPAWN && info.spawn) info.spots = [{ x: Math.round(info.spawn[0]), y: Math.round(info.spawn[1]) }];
   if (process.env.PERF_SPOT_AT) info.spots = process.env.PERF_SPOT_AT.split(',').map((s) => { const [x, y] = s.split(':').map(Number); return { x, y }; });
 
   const spotsOut = [];
@@ -236,14 +238,16 @@ async function playOne(browser, scen, orient) {
       //  time in each run; a still drawn at the same time in both shows only what the builds draw differently)
       // (and in this page, from this state, the frame drawn three times: as this build draws it (A), again (A2: the control, nothing
       //  changed), and with every draw ENG-FALLDRAW cut put back as the base drew it (B, uncut.js). A = B: the cuts change no pixel)
-      const shot = await page.evaluate((si) => {
+      const shot = await page.evaluate(([si, shakeT]) => {
         const e = window.__perf.engine(), was = e.gameTime;
         const g = e.canvas.getContext('2d');
-        const grab = () => { e.gameTime = 40 + si; e.render(); return g.getImageData(0, 0, e.canvas.width, e.canvas.height).data; };
+        // (PERF_SHAKE=t: the camera's trauma held at t for every draw, the frame shaken as after a fall or a hit: ENG-47DRAW)
+        const shake = () => { if (shakeT) e.camera.trauma = shakeT; };
+        const grab = () => { e.gameTime = 40 + si; shake(); e.render(); return g.getImageData(0, 0, e.canvas.width, e.canvas.height).data; };
         window.__uncutCanvas = e.canvas;
         // (settled first: a frame still making its ground squares or backdrop fits within its per-frame budget changes from one draw to
         //  the next with nothing cut, and the control then reads it: 1-1 and 2-1 upright, ENG-FALLDRAW)
-        for (let k = 0; k < 6; k++) { e.gameTime = 40 + si; e.render(); }
+        for (let k = 0; k < 6; k++) { e.gameTime = 40 + si; shake(); e.render(); }
         const A = grab();
         const u = e.canvas.toDataURL('image/png');
         const A2 = grab();
@@ -257,7 +261,7 @@ async function playOne(browser, scen, orient) {
         const diff = (x, y) => { let n = 0, m = 0; for (let i = 0; i < x.length; i++) { const d = Math.abs(x[i] - y[i]); if (d) { n++; if (d > m) m = d; } } return [n, m]; };
         const [nc, mc] = diff(A, A2), [nb, mb] = diff(A, B);
         return { u, ub, uncut: { control: nc, controlMax: mc, differs: nb, differsMax: mb, putBack: back } };
-      }, si);
+      }, [si, Number(process.env.PERF_SHAKE || 0)]);
       const f = path.join(outDir, 'spots', `${scen.id}-${orient.id}-${si}.png`);
       fs.mkdirSync(path.dirname(f), { recursive: true });
       fs.writeFileSync(f, Buffer.from(shot.u.split(',')[1], 'base64'));
