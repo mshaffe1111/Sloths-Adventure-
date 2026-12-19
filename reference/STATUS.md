@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:17 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:19 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -141,3 +141,12 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   updraft TOP still puts his head in the HUD band (main too; 4-2's height, CARRIED), so What's New line 3 became "Riding warm air, the
   view now rises with me instead of falling behind." Chimes at once on 4-2: most 3, main and union. ENG-DOTQ: three tests pinning
   ENG-DQ's 1.5 s floor rewritten to the new rule (GO 12:14, each with a plant). DIRECT-45P: N (15480) kept; 4-6 rows 7600/8260/9060 GO.
+- 12:19 PM: ENG-DOTQ F1 blink (an aside on screen 0.03 s): RULED A, a 0.5 s floor for a LANDED card. F2 4-2's laid chime row missing on
+  head (the kit chime line up first): RULED (c): a kit line about a thing a laid line ahead names (within 600 px) waits behind it and is
+  dropped as taught; a kit line already SHOWN before he nears it keeps the 12-17 ruling. ENG-49B piece 2 (d5bc2188e: a miss lands on the
+  ring below; spireCatch 13/13, plant red, bots 9/9 to the exit): APPROVED DirectLayout.spire (laid as data) and route.ts's spire fall
+  links (guarded by stage.spire; proof no shipped stage moves asked).
+- 12:19 PM LANE LOOK (branches opened): release-0.10.15 5c4043ae2 (VERSION 0.10.15 + What's New). t-eng-dotq 832091ead: READ dotGuide.ts's
+  diff (ownFirst; goalNext waits behind the level's new line; the early cut-in only for ownFirst; the cut first showing comes back) and
+  the three rewritten tests; queueLaid.test +289. t-eng-49b d5bc2188e. t-eng-netreach 9cbe558bb (a net pickup test). t-eng-47b a4d8f6838
+  (step 1 logs; the art not pushed yet, 25 min). t-direct-45p NOT ON ORIGIN though it named heads: told to push (12:21). ENG-BOTLEAF just started.
