@@ -1,6 +1,6 @@
 # REL-48: the 0.10.16 candidate (4-8 "Her Cliff, Floor by Floor" + ENG-DOTQ, Dot's queue)
 
-**DRAFT, 5:19 PM ET 12-19 (from `date`).** Phase 1 done, phase 2 running; rulings pending with the lead (listed at the end).
+**DRAFT, this line 5:43 PM ET 12-19 (from `date`; its first stamp, "5:19 PM", was typed by hand, owned).** Phase 1 done, phase 2 done; the lead's rulings applied (commits K, N, E, VERSION, W1); the freeze waits on his word.
 
 Brief: `reference/handoffs/briefs-1219/rel-48.txt` (ccr-30301e37-pzupmq). Start 4:15 PM ET (date). Base: release-0.10.15 `15964ab45`
 (0.10.15 freeze 2 `fdf87b203` + report-only commits). Matt had not merged 0.10.15 when this started (main `a2f042a6d`).
