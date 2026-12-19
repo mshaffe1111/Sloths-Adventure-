@@ -20,7 +20,7 @@ HELD and CARRIED, each with its owner:
 - HELD, engine (after ENG-QUEUE3/4), blocks release: Dot's queue puts a kit or lesson line ahead of a level's line: the collar teach
   (say.4-8.collar, laid 2850; kid E sideways shown x3943 fresh, x5228 lessons-off) and the spire story line (say.4-8.spire, laid 18200;
   lesson.shrine takes the slot at x18140, frame 4941). The end card carries the spire words on 8/8 page plays.
-- CARRIED (bots; the lead 5:12 PM and 9:32 PM): kid E seed 20 and child N seed 26 rescues, the hide-dash family. Child N s26: a real
+- CARRIED (bots; the lead 12-17 5:12 PM and 9:32 PM): kid E seed 20 and child N seed 26 rescues, the hide-dash family. Child N s26: a real
   child walking from the horn's turn makes the 330 px walk with 0.29 s spare at 70 px/s; the bot set off late.
 - ENGINE-LINE TOOL: castBots' `--input touch` never sets taps (tools/inspect/touch48.ts is 4-8's touch record).
 - ENG-48G (landed, c29299910): the upright nest cut, the mist band's straight end, the spire's flat foot sideways. NOT re-checked in
@@ -36,7 +36,7 @@ Branch t-direct-48. Every row below was CHECKED by me (DIRECT-48), each with its
 
 ## The level (src/game/direct/level48.ts)
 Five floors climbing left to right (the lead's ruling 1, 4:05 PM), each ending in a stair RISE 280 with its notch I-V. Each floor meets its
-gatekeeper twice, taught then turned over that floor's own reprise (the lead's ruling, 4:55 PM: one KIND of gatekeeper a floor). The taught
+gatekeeper twice, taught then turned over that floor's own reprise (the lead's ruling, 12-17 4:55 PM: one KIND of gatekeeper a floor). The taught
 one guards an OUTCROP mid-floor (up RISE, 300 across, down again to the same floor), so the five numbered stairs stay the stairs.
 
 | Floor | y | Beats |
@@ -61,7 +61,7 @@ viewRow tests pass, tsc 0.
 - w4Runtime.test.ts "a freed chick": found BY PROPERTY (the World 4 stage laying a cliff nest); it THROWS: no stage lays one now (ENG-48C
   retires w4Nests, the lead's ruling 3).
 
-## Reds left named (the lead's rulings, 4:46 PM)
+## Reds left named (the lead's rulings, 12-17 4:46 PM)
 | Red | Owner |
 |---|---|
 | rollGuard 4-8: the route model reads 63 s (no keep waits) | ENG-48D |
@@ -74,7 +74,7 @@ viewRow tests pass, tsc 0.
 |---|---|---|
 | castBots 4-8 seeds 1-40 both settings, AGAIN on 4ed65170a (rock A phased, petals, the last flag) | 360/360 shrine, 359 PASS, 0 under 2:00 (min 145.9), the same 1 rescue (kid E seed 20), 0 strands, 1 life lost (child N); kid N rock hits 47 -> 7 (rock A no longer meets a quick walk); medians kid 166.9/160.1, adult 188/181, expert 202.6, middle 223.4/204.2, child 312.7/234.5 | logs/cast-4ed65170a-s1-40.txt |
 | castBots 4-8 seeds 1-40 both settings | 360/360 shrine, 359 PASS, 0 under 2:00 (min 145.9), 1 rescue, 0 strands, 1 life lost (child N); kid median 166.9 N / 160.1 E, adult 188.0/181.0, expert 195.8, middle 223.8/204.2, child 323.1/237.4 | logs/cast-fcffab75c-s1-40.txt |
-| the rescue, named | kid Easy seed 20, once, x 17153: at veil 5's near edge before the turned 480 walk; the bots' hide dash (170 px/s + 0.4 s) needs 3.98 s of the 4 s turn-away from there. A BOT rescue under the carried hide-dash mismatch (the lead, 5:12 PM: keep the 480 walks) | same |
+| the rescue, named | kid Easy seed 20, once, x 17153: at veil 5's near edge before the turned 480 walk; the bots' hide dash (170 px/s + 0.4 s) needs 3.98 s of the 4 s turn-away from there. A BOT rescue under the carried hide-dash mismatch (the lead, 12-17 5:12 PM: keep the 480 walks) | same |
 | KEEP skills on 4-8 (fake) | fruit OFF: middle N fails at both floor-I lookouts (rescued x4); hide OFF: passes (kid N 135.8 s vs 166.9 with it; the horn's penalty is ENG-48F's) | logs/skills48-plants*.txt, skills48-r7.txt |
 | directLevel48.test.ts | `# pass 7 # fail 0` | (run with every change) |
 | levelCheck both settings | ok, no errors | (directLevel48 test 7) |
