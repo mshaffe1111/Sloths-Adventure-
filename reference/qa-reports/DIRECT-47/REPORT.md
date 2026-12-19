@@ -23,6 +23,12 @@ t-eng-mossend + ENG-MOSSBODY jobs 1-3 merged; catch vines 1,800, the lead's ruli
 to the last floor (a third catch-and-vine, ~+7 s, ~+300 px); (b) a third fork whose high road needs the leaf in the long one's second half
 (~+4 s, width from its last dip pair, -900 px); (c) the first rocks' flat widened to a flagged rest (~+3 s, +400 px). Net width ~-200.
 
+Lane DIRECT-47, branch t-direct-47 from 6fce0a655, fast-forwarded to 99e3ca85d (the lead's (g)). Times Eastern, from `date`.
+Started 2:33 PM; plan 2:37 PM; GO 2:41 PM; release FREEZE 2 merged 3:57 PM (af9f5d0d5); t-eng-mossend merged 4:07 PM (bca8adf8a); the
+lead's split plan and ruling A laid 4:45 PM (90d2510df); ENG-MOSSBODY 1-3 merged 5:16 PM (a86b45133); the vines back to 1,800 5:47 PM
+(372e8acb3); this report 5:48 PM: **3 h 07 m from GO, over the 2 h budget, under the 4 h hard stop (6:41 PM)**. Cost: get_session showed
+$2.96 at 4:55 PM (REPORTED; it lags).
+
 ## Head and what is laid
 Head 372e8acb3 (+ this report). src/game/direct/level47.ts is a chain: each beat starts where the one before it ends (Marks: every place
 by name, read by the tests, the stills and the probes). Width 49,950 (the lead's cap 50,000), height 8,640, 31 flags (20 on floors, 11 on
