@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:05 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:18 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -25,22 +25,29 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 ## Live
 - 0.10.13 LIVE (4-2 First Glide): PR #90 merged Tue 12-15 (main 8939dee94). APK v0.10.13-58 on Releases (CHECKED):
   https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.13-58/app-debug.apk. Site gh-pages d91b46b99 (CHECKED).
-- World 3: 9 of 9 live. World 4: 2 of 9 live (4-1 in 0.10.12, 4-2 in 0.10.13).
-- 0.10.14 (4-3 Not in a Hurry + 4-4 Both Hands): Matt 11:02 AM Sat: "Lets start... Lets merge first" = his "push". PR #91 OPENED
-  11:04 AM, release-0.10.14 5573297cc -> main, not a draft, body = REL-44's PR-BODY.md (footer the lead's session); mergeable_state
-  clean (CHECKED 11:05). https://github.com/mshaffe1111/Sloths-Adventure-/pull/91. Matt merges; then the lead checks the three runs
-  (Publish game to the gh-pages branch, pages build and deployment, Build Sloths Adventure Android APK), gh-pages and the APK.
+- World 3: 9 of 9 live. World 4: 4 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14).
+- 0.10.14 LIVE (4-3 Not in a Hurry + 4-4 Both Hands): PR #91 merged by Matt 11:08 AM (main a2f042a6d, a merge commit). APK v0.10.14-59
+  on Releases, target a2f042a6d, 193.5 MB, uploaded (run 50509104032 success; CHECKED):
+  https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.14-59/app-debug.apk. Site: publish run 50509104041 runs the
+  full gates first (in progress 11:18); gh-pages and the pages run checked when it ends (a background watch).
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 4 e6d5e1dad (version 1797565676-e41a; smoke OK;
-  CHECKED), the same code as PR #91 (outside reference/).
-- The next release merge adds `thing: 'chimes'` to 4-2's row (level42.ts:355).
+  CHECKED), the same code as main now (outside reference/).
 
 ## Today, Sat 12-19: what reaches Matt, and by when
-1. 0.10.14's merge link: now (PR #91). After his merge: the deploy, gh-pages and the APK link, ~15-25 min after the merge.
-2. Then the day's work starts (Matt: "Lets start"), in the order under Next. Times for each are set when its lane starts.
+1. 0.10.14: merged 11:08 AM; APK link sent; site check when the publish run ends (~11:35).
+2. 0.10.15 (4-5 Together + 4-6 Mid-Dive, + the fern bridge's polish): REL-45 started 11:17 AM; union ~12:20, freeze ~2:45, full set
+   ~4:15; Matt's test link after the lead's own play, ~5 PM. NOT promised until the full set is green.
+3. After the union (~12:20): ENG-DOTQ (4-8's Dot lines) and the 4-7 and 4-9 piece lanes resume on it.
 
 ## Lanes (about five working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/. accept.ts on t-eng-accept (b70dfd33d); worktree scratchpad/wt-accept. Inherited reds by
 ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17's close (each one's full entry: the 12-17 archive).
+- REL-45 session_01FhBbYKGQQxLDtxPPtyqPnQ (release, xhigh): CREATED 11:17 AM. Brief briefs-1219/rel-45.txt (5e438aa79): 0.10.15 =
+  4-5 + 4-6 + ENG-46E/46F + ENG-QUEUE3/4 + ENG-CHIME2 + ENG-FERN, on main a2f042a6d, branch release-0.10.15; the union pushed first
+  (~1 h; the next lanes base on it); 4-3's clue words in the brief; 4-5's/4-6's clues to the lead. Hard stop 5 h 30 from start.
+- ENG-FERN session_01FhBbYNbbfednBEJVpSoFPV (engine, high): CREATED 11:17 AM. Brief briefs-1219/eng-fern.txt: the fern bridge's
+  dotted lower edge at device scale 2 and its 384/400 draw calls sideways; base main a2f042a6d, branch t-eng-fern; stills base vs head
+  both shapes for the lead to LOOK at. Budget 1 h 15, hard stop 1 h 45 from start. Lands in REL-45.
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release): 0.10.14 DONE: freeze 4 e6d5e1dad, full set green, docs final 5573297cc.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level): 4-8 merge 76da216d5, REPORT final t-direct-48 389ce333e; HELD for the Dot-queue item.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine): ENG-43FIX ACCEPTED e0c617cdc (in freeze 4). Knows the fern bridge: the polish job.
@@ -50,20 +57,15 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 - ENG-46F session_01FhBbYKnwxPDR8grg6tzqV4 (engine): head 8a1d89684. ENG-46B session_01FhBbYNT2y9X5vor7u3eDMY: job 2 for REL-45.
 - ENG-45A (archived): e89490b44 (zones #14). DIRECT-45 session_01FhBbYNwtYvPbydP9PD99vu, DIRECT-46 session_01FhBbYJYUHWeTcZkZePpFYm:
   4-5 and 4-6 laid; ENG-46E 9961c5989. ENG-48E/F/G/H: accepted, merged in DIRECT-48.
-- No lane-look trigger is armed (deleted 12-17); re-armed when the first lane starts.
+- Lane looks: scheduled tasks trig_01BVHiv7CZMQjHNHbwmLk189 (:19) and trig_017GmQVTzpiJ4GZst2wQUeqg (:49) (the minimum is hourly).
 
 ## Next, in order
-1. 0.10.14: Matt merges PR #91; the lead checks deploy, gh-pages, APK and sends the APK link.
-2. The fern-bridge polish engine job (on main after the merge): wider strips where the deck is flat, so the deck's lower edge shows no
-   dotted line at a phone's density and the bridges stay well under 400 drawImage calls sideways (384 now); a phone-density check of the
-   bridges beside the mist rooms'. Goes out with REL-45.
-3. REL-45 (4-5 + 4-6) on main after 0.10.14: ENG-QUEUE3 217e7ea6a, ENG-QUEUE4 fa3eec972, ENG-46F 8a1d89684, ENG-46E 9961c5989,
-   ENG-45A e89490b44, ENG-CHIME2 8b9ee920e, ENG-46B job 2; 4-3's own Stage Cleared clue (the lead's words); the chimes-at-once count on
-   4-2; `thing: 'chimes'` on 4-2's row; its bar names the lessons-ON trace on 4-6 on the union.
+1. 0.10.14's site check (gh-pages + the pages run).
+2. REL-45 (RUNNING) and ENG-FERN (RUNNING). ENG-46B's queued tool job (touch-input castBots 4-6: 4 bot rescues) stays CARRIED.
+3. On REL-45's union: ENG-DOTQ (brief to write), ENG-47A and ENG-49A resume (merge the union first; their art is in reference/art/hf789/cut).
 4. The Dot-queue engine item (a kit/lesson line ahead of a level's story line: 4-8's collar line late, the spire line losing its slot
    to lesson.shrine), then 4-8's release from t-direct-48 389ce333e.
-5. 4-7 (ENG-47A with its art) and 4-9 (ENG-49A) engine lanes resume.
-6. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall.
+5. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall.
 CARRIED: child N s26 bot late start (a real child makes it, 0.29 s spare); castBots `--input touch` taps; 4-2 updraft-top HUD overlap;
 netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due in a frame is said;
 old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 archive's item 4 list.
@@ -77,3 +79,5 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
 - 11:02 AM Matt: "Lets start... Lets merge first".
 - 11:04 AM: drill done (no notifications; main 8939dee94 an ancestor of release-0.10.14 5573297cc; no open PRs; package 0.10.14).
   PR #91 opened (not a draft); 11:05 mergeable_state clean (CHECKED). 12-17's page saved to archive/status/2026-12-17.md.
+- 11:12 AM Matt: "I just merged". PR #91 merged 11:08 AM (a2f042a6d). APK v0.10.14-59 on Releases (CHECKED). Publish run queued on its gates.
+- 11:17 AM: REL-45 and ENG-FERN created (briefs-1219, 5e438aa79). Lane looks re-armed (:19, :49). 4-2's chimes row already on main.
