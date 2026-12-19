@@ -73,6 +73,17 @@ function flagRide(s: Setting): { top: Ride; back: Ride; put: MossRide | null; wa
       // (a life lost: back at the flag, as the engine puts him back)
       e.respawnAtCheckpoint('pit');
       const put = e.mossRide ? { ...e.mossRide } : null;
+      // (held at his flag while the iris opens, his speed kept: seen at the flag before he goes)
+      const iris = () => (r.e as unknown as { irisOpen: number }).irisOpen;
+      let held = 0;
+      while (put && iris() > 0 && held < 30) {
+        r.frame({});
+        held++;
+        // (the frame the iris comes fully open in, he goes)
+        if (iris() <= 0) break;
+        assert.ok(Math.abs(r.p.x - cp.x) < 1 && e.mossRide && Math.abs(e.mossRide.v - put.v) < 1e-9, `${s}: moved off his flag while the iris opened (x ${r.p.x.toFixed(1)}, frame ${held})`);
+      }
+      assert.ok(!put || held >= 10, `${s}: held ${held} frames at the flag, the iris is 0.45 s`);
       const back = rideOn(r, e, 20);
       const want = mossFlagRide(e.mossPaths[0], FLAG_X, s === 'easy');
       return { top, back, put, want };
@@ -82,7 +93,7 @@ function flagRide(s: Setting): { top: Ride; back: Ride; put: MossRide | null; wa
   }
 }
 
-test('put back at a flag on a run, he comes back riding it at the speed the ride from the top has there; the lip throws him as on the way down (both settings)', () => {
+test('put back at a flag on a run, he comes back riding it at the speed the ride from the top has there, held at the flag while the iris opens; the lip throws him as on the way down (both settings)', () => {
   for (const s of SETTINGS) {
     const { top, back, put, want } = flagRide(s);
     assert.ok(want, `${s}: the ride from the top reaches the flag (mossFlagRide)`);

@@ -970,6 +970,8 @@ export class GameEngine {
   private mossFaceList: MossFace[] = [];
   private mossFillList: MossFill[] = [];
   private mossGrace: { face: number; ov: number } | null = null;
+  /** put back on a run at a flag and held there while the iris opens (mossPutBack, mossFrame) */
+  private mossHeld = false;
   /** seconds a pod's knock keeps every climb out of his hands (he falls to the catch bough; landing ends it) */
   private knocked = 0;
   /** what the vine field asks of the engine (fieldPlay.ts FieldHost): made once, it reads the engine live */
@@ -8912,11 +8914,12 @@ export class GameEngine {
   /**
    * PUT BACK ON A RUN (a flag on the moss, mossSlide.ts mossFlagRide; ENG-MOSSBODY job 4): every put-back ends the slide he was on; put
    * back where a run's surface is (a flag laid on a run, with no floor there), he comes back RIDING it at the speed a ride from the run's
-   * top has at that point, so a crest or a lip after it throws him as it does on the way down. Nowhere the ride never reaches on the moss
-   * (the level check refuses a flag there): he is left to land on it as before.
+   * top has at that point, so a crest or a lip after it throws him as it does on the way down; held at the flag while the iris opens
+   * (mossFrame). Nowhere the ride never reaches on the moss (the level check refuses a flag there): he is left to land on it as before.
    */
   private mossPutBack() {
     const p = this.player;
+    this.mossHeld = false;
     this.mossRide = null;
     this.mossGrace = null;
     this.mossStuck = 0;
@@ -8940,6 +8943,7 @@ export class GameEngine {
       p.sliding = at.a;
       if (Math.abs(f.v) > 20) p.facing = f.v > 0 ? 1 : -1;
       this.standingOnId = -1;
+      this.mossHeld = true;
       return;
     }
   }
@@ -8957,6 +8961,20 @@ export class GameEngine {
     const p = this.player, r = this.mossRide!;
     p.ducking = false;
     this.edgeTarget = 0;
+    // (put back at a flag on the run: held there, his speed kept, while the iris opens, so he is seen at his flag before he goes; at
+    //  the ride's speed he was 270 px down the slope before the screen had opened, mossPutBack)
+    if (this.mossHeld) {
+      if (this.irisOpen > 0) {
+        const at = mossAt(this.mossPaths[r.run], r.s);
+        p.x = at.x;
+        p.y = at.y;
+        p.vx = 0;
+        p.vy = 0;
+        this.jumpBufferTimer = 0;
+        return;
+      }
+      this.mossHeld = false;
+    }
     if (this.jumpBufferTimer > 0) this.jumpBufferTimer -= dt;
     if (this.input.state.jumpPressed || this.jumpBufferTimer > 0) {
       const j = mossJump(this.mossPaths, r, PHYS.jumpV * drowsyJump(this.drowsy) * this.dragJump);

@@ -3,6 +3,8 @@
  * 2x. He is set standing on the floor under the point named, at that x, facing the way named, Left (or Right) held for a moment so he
  * walks into what is there, and the still is taken: against the rock face he stands; with no rock there he walks off and falls.
  *   node tools/inspect/mossBodyShoot.mjs <stage> <out dir> <normal|easy> <x> <y of the floor's top> <left|right> <name>
+ * FLAG=1 (ENG-MOSSBODY job 4): instead, a flag is laid at <x> on the run there (its foot on the surface), taken as his flag, and he
+ * is put back at it as after a lost life (the engine's respawnAtCheckpoint); stills about 0.1 s (the iris opening), 0.6 s (the iris open, at the flag or just off it) and 1.5 s (riding on) after.
  * Prints one line a still (his x, y and grounded as taken), then EXIT n. No stage, x or seed of its own: all from the command line.
  */
 import { spawn } from 'node:child_process';
@@ -51,6 +53,36 @@ for (const o of [{ id: 'upright', viewport: { width: 390, height: 844 } }, { id:
   const skip = page.getByText('Skip tips');
   if (await skip.count().catch(() => 0)) await skip.first().click({ timeout: 3000 }).catch(() => {});
   await sleep(1000);
+  if (process.env.FLAG) {
+    const at = await page.evaluate((x) => {
+      const e = window.__engine();
+      if (e.lives < 5) e.lives = 9;
+      e.clearGuide?.();
+      const m = e.mossPaths.find((q) => x >= q.x0 && x <= q.x1);
+      if (!m) return null;
+      // (the run's surface at x: the table row nearest it)
+      let j = 0;
+      for (let k = 0; k < m.x.length; k++) if (Math.abs(m.x[k] - x) < Math.abs(m.x[j] - x)) j = k;
+      const cp = { x: m.x[j], y: m.y[j], reached: true };
+      e.currentStage.checkpoints.push(cp);
+      e.checkpoint = { x: cp.x, y: cp.y };
+      e.respawnAtCheckpoint('pit');
+      return cp;
+    }, Number(xs));
+    if (!at) { console.log(stage, o.id, 'no run at x', xs); bad++; await ctx.close(); continue; }
+    for (const [ms, tag] of [[120, '0'], [500, 'a'], [900, 'b']]) {
+      await sleep(ms);
+      // (the world held still for the capture, the engine's own pause, no menu: at speed he moved ~270 px while the picture was taken)
+      const s = await page.evaluate(() => { const e = window.__engine(), p = e.player; e.pause(); return { x: Math.round(p.x), y: Math.round(p.y), grounded: p.grounded, riding: !!e.mossRide, v: e.mossRide ? Math.round(e.mossRide.v) : null }; });
+      await sleep(150);
+      const f = path.join(outDir, `${stage}-${setting}-${name}-${tag}-${o.id}.jpg`);
+      await page.screenshot({ path: f, type: 'jpeg', quality: 80 });
+      await page.evaluate(() => window.__engine().resume());
+      console.log('shot', f, JSON.stringify({ flag: { x: Math.round(at.x), y: Math.round(at.y) }, ...s }));
+    }
+    await ctx.close();
+    continue;
+  }
   await page.evaluate(([x, y, f]) => {
     const e = window.__engine(), p = e.player;
     if (e.lives < 5) e.lives = 9;
