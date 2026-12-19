@@ -120,11 +120,17 @@ Polish named:
 - straightOn is not set on 4-9's config (the level line's, the lead's ruling).
 - The level check's model cannot see a block between two floors (the door toy's buttresses): it cannot show a walk round barred; the bot
   plant does.
+- roadmapcheck and timecheck were not run: this clone is shallow, and both need the full history. CI runs them.
+- clipcheck and paintcheck were not run, for time. Nothing here changes a menu, a pop-up or a block style.
+- The commit after the full list's head (5a5f7acc7, the words level) is proven by its own test files, drawcheck and tierBots, not by a
+  second full list.
 
 ## Found, not mine
 - 3 reds inherited from 60e9d8e5a (above).
 - firsttimer.ts overDeep (LEAF_DEEP 180): a leaf bot's Jump on stepping off a deep drop is a coyote jump back (ENG-BOTLEAF's fix covers it).
 - This container: frameprof's first 5.6 s shows 67-154 ms gaps on ENG-49A's own head too (the lead: the 60 ms item is judged on a phone).
+- The exit gate art (stageArt.ts drawGateArt) stands 3-8 device px over the walk line on the spire at every turn, front included: its
+  frame's anchor sits a little under its painted foot. Measured on the spire only, not checked on a flat stage.
 
 ## Learned
 - A spire's round draw is a CONTEXT, not adapters: hand the game's own draw code a wrapper that sets the transform at each call's point,
