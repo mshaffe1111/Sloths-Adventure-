@@ -110,6 +110,7 @@ import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease, war
 import { SpireCtx } from './spire/spireCtx.ts';
 import { drawFallBodies } from './w4FallsArt.ts';
 import { doorAt, doorFrame, type DoorRun } from './spire/spireDoor.ts';
+import { ringAt, ringFallWhole } from './spire/ringFall.ts';
 import { drawDoorMouth } from './spire/spireDoorArt.ts';
 import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
@@ -134,7 +135,7 @@ import { FloodClock, floodDeep } from './flood.ts';
 import { driftCycle, driftProgress, driftX, floodLevel, lianasOver, logClock, logKnocks, LOG_DROP, DRIFT_CATCH, onRiver, riverAt, type DriftInfo } from './river.ts';
 import { GLOW_SHOWN, letGoLands, letGoTable, type LetGoTable } from './letGoCue.ts';
 import { heard, NOISE } from './noise.ts';
-import { mayRegrow, regrowDelay } from './regrow.ts';
+import { CRUMBLE_HOLD, mayRegrow, regrowDelay } from './regrow.ts';
 import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFootings, skyLetGo, type SkyState } from './glowSky.ts';
 import { drawGlowSky } from './glowSkyArt.ts';
 import { glowView } from './glow.ts';
@@ -1006,6 +1007,8 @@ export class GameEngine {
   private spire: SpireSpec | null = null;
   /** a spire door's transit under way (spire/spireDoor.ts) */
   private doorRun: DoorRun | null = null;
+  /** on a spire, the floor (y) of the last ring he stood on: a landing on a lower ring makes that ring's crumbling ledges whole (spire/ringFall.ts) */
+  private ringStoodY: number | null = null;
   /** the spire's projecting context, reused every frame (spire/spireCtx.ts) */
   private readonly spireCtx = new SpireCtx();
   /** Meeca's thought cloud: her box and the way ahead of her it keeps off (the law, D10), reused every frame; and where it was drawn last (for the tests) */
@@ -1480,6 +1483,7 @@ export class GameEngine {
     if (this.currentStage.dot) this.startDot(this.currentStage.dot);
     this.spire = this.currentStage.spire ?? null;
     this.doorRun = null;
+    this.ringStoodY = null;
     // (a crumbling ledge on the spire is stone: its look names its own tip, spireArt.ts LEDGE_LOOK; every other stage, the lesson's own)
     setLessonLookTip('crumble', this.spire ? LEDGE_LOOK.crumbleTip : null);
     if (!this.spire) spireArtRelease();
@@ -3362,6 +3366,12 @@ export class GameEngine {
         this.standingOnId = plat.id;
         this.landedOn.id = plat.id;
         this.landedOn.t = this.gameTime;
+        // (on a spire, a fall caught by a lower ring makes the crumbling ledges of the ring he fell from whole as he lands, each one that was
+        //  broken with the regrow's spark: a miss there costs no life, so no set-back runs crumbledWhole; spire/ringFall.ts)
+        if (this.spire) {
+          for (const q of ringFallWhole(this.spire, this.ringStoodY, plat.y, this.platforms, p)) this.spawnSparkBurst(q.x + q.width * 0.5, q.y - 6, '#86efac');
+          if (ringAt(this.spire, plat.y) !== null) this.ringStoodY = plat.y;
+        }
         p.jumpsLeft = 2; // Restore double jump capability on landing
         p.isDoubleJumping = false;
         p.somersaultAngle = 0;
@@ -3370,8 +3380,9 @@ export class GameEngine {
         // crumbling platform landed on that way never started to crumble)
         if (plat.type === 'fragile') {
           if (plat.fragileTimer === undefined) {
-            // generous 1.1s before breaking (ruin tiles set their own; a creaky limb holds its world's `creak` s, gen2/creak.ts)
-            plat.fragileTimer = plat.crumbleAfter ?? plat.creak ?? 1.1;
+            // generous 1.1s before breaking (ruin tiles set their own; a creaky limb holds its world's `creak` s, gen2/creak.ts; a direct floor its
+            // Floor.crumbleAfter, laid as Platform.hold, direct/lay.ts)
+            plat.fragileTimer = plat.crumbleAfter ?? plat.creak ?? plat.hold ?? CRUMBLE_HOLD;
             // a boss's cracking ledge: Dot says so the first time he stands on one
             if (plat.crackFrom !== undefined && this.bossDef?.crackTip) this.bossCtx?.guide?.('crack', this.bossDef.crackTip);
             if (plat.crumbleAfter !== undefined && !this.zoneHinted.crumble) {
