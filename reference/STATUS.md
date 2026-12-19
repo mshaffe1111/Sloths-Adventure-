@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:52 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:04 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -28,13 +28,14 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - World 3: 9 of 9 live. World 4: 4 of 9 live (4-1 0.10.12, 4-2 0.10.13, 4-3 + 4-4 0.10.14).
 - 0.10.14 LIVE (4-3 Not in a Hurry + 4-4 Both Hands): PR #91 merged by Matt 11:08 AM (main a2f042a6d, a merge commit). APK v0.10.14-59
   on Releases, target a2f042a6d, 193.5 MB, uploaded (run 50509104032 success; CHECKED):
-  https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.14-59/app-debug.apk. Site: publish run 50509104041 runs the
-  full gates first (2 test shards left at 11:44; the last deploy took 45 min); gh-pages and the pages run checked when it ends.
+  https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.14-59/app-debug.apk. Site: publish run 50509104041
+  success; gh-pages 84899d7a4 "Publish a2f042a"; pages run 50514636975 success 12:03 PM (its twin 50514636640 cancelled, as on 12-15)
+  (CHECKED via the API; the live host is blocked from here).
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 4 e6d5e1dad (version 1797565676-e41a; smoke OK;
   CHECKED), the same code as main now (outside reference/).
 
 ## Today, Sat 12-19: what reaches Matt, and by when
-1. 0.10.14: merged 11:08 AM; APK link sent; site check when the publish run ends (~11:35).
+1. 0.10.14: merged 11:08 AM; APK link sent 11:18; the site deployed 12:03 PM (CHECKED). DONE.
 2. 0.10.15 (4-5 Together + 4-6 Mid-Dive, + the fern bridge's polish): REL-45 started 11:17 AM; union ~12:20, freeze ~2:45, full set
    ~4:15; Matt's test link after the lead's own play, ~5 PM. NOT promised until the full set is green.
 3. The union came at 11:41 AM (60e9d8e5a); ENG-DOTQ (4-8's Dot lines), ENG-47B (4-7's pieces with their art) and ENG-49B (4-9's
@@ -46,7 +47,8 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 - REL-45 session_01FhBbYKGQQxLDtxPPtyqPnQ (release, xhigh): CREATED 11:17 AM. Brief briefs-1219/rel-45.txt (5e438aa79): 0.10.15 =
   4-5 + 4-6 + ENG-46E/46F + ENG-QUEUE3/4 + ENG-CHIME2 + ENG-FERN, on main a2f042a6d, branch release-0.10.15; the union pushed first
   (~1 h; the next lanes base on it); 4-3's clue words in the brief; 4-5's/4-6's clues to the lead. Hard stop 5 h 30 from start.
-- ENG-FERN session_01FhBbYNbbfednBEJVpSoFPV (engine, high): CREATED 11:17 AM. Brief briefs-1219/eng-fern.txt: the fern bridge's
+- ENG-FERN / ENG-NETREACH session_01FhBbYNbbfednBEJVpSoFPV (engine, high): ENG-FERN ACCEPTED 12:04 PM at 6ac769c46. NOW ENG-NETREACH
+  (briefs-1219/eng-netreach.txt; t-eng-netreach from the union; hard stop 1 h 45). ENG-FERN: CREATED 11:17 AM. Brief briefs-1219/eng-fern.txt: the fern bridge's
   dotted lower edge at device scale 2 and its 384/400 draw calls sideways; base main a2f042a6d, branch t-eng-fern; stills base vs head
   both shapes for the lead to LOOK at. Budget 1 h 15, hard stop 1 h 45 from start. Lands in REL-45.
 - ENG-DOTQ session_01FhBbYP6E7E5nXa3YMK7sAE (engine, xhigh): CREATED 11:43 AM. Brief briefs-1219/eng-dotq.txt (9ee472b93): a level's
@@ -73,12 +75,11 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 - Lane looks: scheduled tasks trig_01BVHiv7CZMQjHNHbwmLk189 (:19) and trig_017GmQVTzpiJ4GZst2wQUeqg (:49) (the minimum is hourly).
 
 ## Next, in order
-1. 0.10.14's site check (gh-pages + the pages run).
-2. REL-45 (RUNNING) and ENG-FERN (RUNNING). ENG-46B's queued tool job (touch-input castBots 4-6: 4 bot rescues) stays CARRIED.
-3. RUNNING on REL-45's union: ENG-DOTQ, ENG-47B, ENG-49B. Then DIRECT-47 (4-7's level) and 4-8's release union.
-4. The Dot-queue engine item (a kit/lesson line ahead of a level's story line: 4-8's collar line late, the spire line losing its slot
+1. REL-45 (RUNNING; ENG-FERN accepted, ENG-NETREACH and DIRECT-45P feed its freeze). ENG-46B's queued tool job (touch-input castBots 4-6: 4 bot rescues) stays CARRIED.
+2. RUNNING on REL-45's union: ENG-DOTQ, ENG-47B, ENG-49B. Then DIRECT-47 (4-7's level) and 4-8's release union.
+3. The Dot-queue engine item (a kit/lesson line ahead of a level's story line: 4-8's collar line late, the spire line losing its slot
    to lesson.shrine), then 4-8's release from t-direct-48 389ce333e.
-5. Next HF run (this afternoon, while ENG-49B builds): re-cut 4-9's crown-band and spire-wall with the seam in plain wall.
+4. Next HF run (this afternoon, while ENG-49B builds): re-cut 4-9's crown-band and spire-wall with the seam in plain wall.
 CARRIED: child N s26 bot late start (a real child makes it, 0.29 s spare); castBots `--input touch` taps; 4-2 updraft-top HUD overlap;
 netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due in a frame is said;
 old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 archive's item 4 list.
@@ -116,3 +117,9 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
 - 11:52 AM LANE LOOK (branches opened): release-0.10.15 60e9d8e5a = M1..M3 one commit each, as told (CHECKED). ENG-47B eeb928d7c merge
   (parents a2dae1286 + 60e9d8e5a; 34 conflicts named); its src diff vs the union = 27 files of its own pieces (CHECKED). ENG-FERN
   6ac769c46: the bake made as the stage starts, w4Art/w4Play + tests (4 files). DOTQ, 49B, 45P: nothing pushed yet (started 11:44-11:51).
+- 12:02 PM: DIRECT-45P's 4-5 petals laid (23, gap 1,860; two moved off Easy's hearts); it found 4-6's gap too (3,600 px from 6300,
+  red on the union): its job 2. 12:04 PM: ENG-FERN ACCEPTED at code 6ac769c46 (the lead LOOKED at edge-3x r2b upright dsf2, r2 sideways
+  dsf3, sheets r2 sideways + r8f upright: the dotted edge gone, the same look, feet on the deck; fix43 2 red on base, 220/220, plants red,
+  lock 102/102; drawImage sideways 389 -> 119): REL-45 merges it. ENG-FERN's job 2 = ENG-NETREACH (realReach + levelCheck pickups climb
+  nets; brief ef340eee2), unblocks the freeze.
+- 12:04 PM: 0.10.14's site deployed: publish success, gh-pages 84899d7a4, pages run success 12:03 PM (CHECKED).
