@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:27 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -195,3 +195,8 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   stone; the crown's foot cut on a mortar line (a fade was tried: ghost stones, refused). LOOKED at every join and at 3 x 3 repeats.
   Sent to ENG-49B to replace the code-drawn rock, with the crown on top and the painted ledge lips.
   (Slip, owned: the lead's message to ENG-49B was stamped "1:41 PM" by hand; the clock read about 1:27. Corrected to it at once.)
+- 1:29 PM: ENG-BOTLEAF DONE (report 3392eb659; lock at 35b20f5 102/102; 56 importer files: 53 green, 3 inherited). ENG-49B (1:19
+  checkpoint, b0cb4efb5): route proof done (findRoute on every World 4 stage both settings IDENTICAL base vs head). ENG-DOTQ (1:29): on
+  ec1c74a37 lock 102/102, 10 plants red, 10 of 15 head plays in, every laid line on the card; flicker head 1 (4-3: the goal line landed
+  and was cut the same frame by the shrine's must, 0 ms on screen; base the same pair): ACCEPTED as named. CARRIED: 4-3's goal line
+  still waits at the shrine itself; drop a goal line not yet shown once the shrine is in view.
