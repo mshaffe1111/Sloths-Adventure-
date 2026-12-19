@@ -1,1 +1,13 @@
 head 9cbe558bb15f5422807e74d35a2f8008db13eb7c, the touched set: 117 test files that import levelCheck.ts, net.ts or realReach.ts (each file its own process)
+not ok 825 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 826 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+# tests 1210
+# pass 1208
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+EXIT 1
+(RESTORED, ENG-NETREACH 12:53 PM ET: these lines are the run's own output as read in the session at 12:52 PM. A stray whole-suite run of
+mine (an earlier attempt whose file list path was wrong, so `tsx --test` ran its default glob) was stopped by PID and its last write
+landed in this file over them. The two reds are judged alone, base vs head: stageQuality-base.txt, stageQuality-head.txt)

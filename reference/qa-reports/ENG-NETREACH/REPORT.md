@@ -1,7 +1,7 @@
 # ENG-NETREACH: the checkers climb nets
 
 Base `origin/release-0.10.15` = `0e2c370d9`. Branch `t-eng-netreach`; code head is named in the proof table's logs (first line of each).
-Opus 5.5, high. Started 12:02 PM ET.
+Opus 5.5, high. Started 12:02 PM ET; head with the bar 12:58 PM ET.
 
 ## The cause (CHECKED in code)
 1. **realReach.ts knew no net.**
@@ -55,14 +55,21 @@ No stage id in engine code: `generalitycheck` "26 literals, 26 known" PASS.
 | Plant: nearReachable without nets | "not ok 8", "flower #9901 at (14120, 1490) is out of reach" | `plant-nearreachable-no-nets.txt` |
 | Every other RealReach stage the same | all 58 other tests "ok" on base and head (same files). The search counts per stage are **byte-identical** base vs head for 4-1..4-4, 4-6..4-8 and 5-1..5-5 (trials, frames, places, pickups, traps; e.g. "4-8 trials 2066 frames 148917 reached 156 collected 172 traps 0 exit true"): not just green, the same search | `rrcount-base.txt`, `rrcount-head.txt` |
 | netCheck (levelCheck nets) | "# pass 8 # fail 0" | in the touched set |
-| The touched set (117 test files that import levelCheck.ts, net.ts or realReach.ts), fresh processes | see below | `touched-head.txt` |
+| The touched set (117 test files that import levelCheck.ts, net.ts or realReach.ts), each file its own process | "# tests 1210 # pass 1208 # fail 2". The 2 reds are stageQuality.test.ts 2 and 3 ("World 4 is shorter than World 3"): **INHERITED**. Alone on base 0e2c370d9: "# tests 26 # pass 24 # fail 2", the same two. The full output base vs head is identical but for the machine-speed line and file paths. (The log was RESTORED from the session's own read: a stray run of mine wrote into it; the file says so) | `touched-head.txt`, `stageQuality-base.txt`, `stageQuality-head.txt` |
 | Lock, 16 layouts | base record "lock: wrote 3264 builds of 102 stages" EXIT 0. Head vs that record: **"lock: 102/102 stages unchanged"** EXIT 0 (first line names head 9cbe558bb) | `lock-record-base-0e2c370d9.txt`, `lock-check-head.txt` |
 | tsc | `npx tsc --noEmit -p .` exit 0 | |
 | pickupCheck on 4-5 (base and head, both settings) | `[]`, no reach errors. Today's 4-5 holds no pickup in a net's box on Normal and 2 on Easy, both already in reach | in the session |
 | DIRECT-45P's petals on a scratch merge | NOT DONE: `t-direct-45p` is not on origin (`git ls-remote`: no such ref) | |
 
 ## Found, not mine
-- None yet.
+- **stageQuality.test.ts 2 and 3 are red on the release base** 0e2c370d9: "World 4 is shorter than World 3", the stages as played. They are the same on the head.
+- **`node tools/timecheck.mjs` FAILs (6) over a2f042a6d..HEAD** on other teams' reports already on the release base:
+  - DIRECT-45/REPORT.md:28, :134, :135 (commit debb02c1);
+  - DIRECT-46/REPORT.md:7, twice (commit 8cee1e4b);
+  - ENG-46A/REPORT.md:3 (commit 8cee1e4b).
+
+  Each has a stamp later than its commit. None is in my commits.
+- My own slip: my first touched-set run had a wrong path for its file list. `tsx --test` then ran its default glob (the whole suite) in the background for about 40 min, slowing the box, until I stopped it by PID. Its last write landed in `touched-head.txt`, which I restored from the run's own output as read and marked RESTORED.
 
 ## Learned
 - A climbable SURFACE (a net) is a place per connected part of its mesh, not per piece. Map the parts with the piece's own `holdable()`, so a tear that cuts it is respected, and the search can then teleport within a part honestly, as it does along a trunk.

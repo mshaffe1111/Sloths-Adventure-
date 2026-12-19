@@ -1,0 +1,8 @@
+head 9cbe558bb15f5422807e74d35a2f8008db13eb7c
+not ok 2 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+not ok 3 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+# tests 26
+# pass 24
+# fail 2
+EXIT 1
+stageQuality full output base vs head: identical but for the machine-speed line and file paths (both: 'World 4 is shorter than World 3'); INHERITED
