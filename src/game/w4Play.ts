@@ -24,7 +24,7 @@ import { rockAt, rockHits, type RockDrop } from './rockfall.ts';
 import { drawGritBit, drawRockFx, drawSoftColumn, drawSoftShadow, rockShake } from './w4Grit.ts';
 import { glowPic } from './glow.ts';
 import { FALLS, fallPush, fallWall, inColumn, inFall, plugged, poolLogY, stepFlow, stepPool, type Pool, type Waterfall } from './waterfalls.ts';
-import { chimeLean, dotAtKnot, DOT_HELP, KNOT_TEACH, knotMark, knotSpotX, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState } from './w4Kit.ts';
+import { chimeHeard, chimeLean, chimeSeen, dotAtKnot, DOT_HELP, KNOT_TEACH, knotMark, knotSpotX, newKnot, stepKnot, underKnot, type Chime, type DotKnot, type KnotState } from './w4Kit.ts';
 import { zoneState, type Zone } from './zones.ts';
 import { nestWind, type CliffNest } from './w4Nests.ts';
 import { TIMED } from './physics.ts';
@@ -507,15 +507,16 @@ export class W4Play {
       if (log) log.y = poolLogY(pool, this.pool[i]);
     });
 
-    // the chimes: ring when a gust is coming (on screen)
+    // the chimes: ring when a gust is coming, heard while he is near their lane or their pole (chimeHeard: wherever the pole hangs, he
+    // hears it before he walks into the wind). Dot's first-time line names them swinging, so she says it only with the pole in his view
     (w4.chimes ?? []).forEach((c, i) => {
       const z = h.zones[c.zone];
-      if (!z || Math.abs(c.x - p.x) > 700) return;
+      if (!z || !chimeHeard(c, z, p.x)) return;
       const lean = chimeLean(z, h.t);
       if (lean.ringing && h.t - this.chimeRang[i] > 0.6) {
         this.chimeRang[i] = h.t;
         h.sfx('chime');
-        if (zoneState(z, h.t).phase === 'warn') h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, 'chimes', c.x);
+        if (zoneState(z, h.t).phase === 'warn' && chimeSeen(c, p.x)) h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4, 'chimes', c.x);
       }
     });
 

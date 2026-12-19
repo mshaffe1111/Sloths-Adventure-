@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: every chime on every built stage rings in a warning before he walks into its lane
+not ok 1 - every chime on every built stage rings in a warning before he walks into its lane
+  ---
+  duration_ms: 3660.033601
+  type: 'test'
+  location: '/tmp/claude-0/s/388673327273/scratchpad/plant/src/game/chimeLane.test.ts:17:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    chimes not heard before their lane
+    + actual - expected
+    
+    + [
+    +   '4-2 normal chime 0 (pole 5950, lane 5990..7280, rang 40 px before, needs 399)',
+    +   '4-2 normal chime 1 (pole 8950, lane 8990..10270, rang 40 px before, needs 399)',
+    +   '4-2 normal chime 2 (pole 12050, lane 12090..13380, rang 40 px before, needs 399)',
+    +   '4-2 normal chime 3 (pole 11730, lane 10870..11690, rang never before, needs 399)',
+    +   '4-2 normal chime 4 (pole 5630, lane 4770..5590, rang never before, needs 399)',
+    +   '4-2 normal chime 5 (pole 5440, lane 5480..6300, rang 40 px before, needs 399)',
+    +   '4-2 normal chime 6 (pole 11320, lane 11360..12180, rang 40 px before, needs 399)',
+    +   '4-2 normal chime 7 (pole 13440, lane 13480..14980, rang 40 px before, needs 399)',
+    +   '4-3 normal chime 0 (pole 2440, lane 2500..3200, rang 60 px before, needs 399)',
+    +   '4-3 normal chime 1 (pole 20160, lane 19500..20100, rang never before, needs 399)',
+    +   '4-4 normal chime 0 (pole 4840, lane 4740..5680, rang never before, needs 399)',
+    +   '4-4 normal chime 1 (pole 9650, lane 9240..9750, rang never before, needs 399)',
+    +   '4-4 normal chime 2 (pole 12770, lane 13150..13660, rang 380 px before, needs 399)',
+    +   '4-4 normal chime 3 (pole 19440, lane 19340..19680, rang never before, needs 399)',
+    +   '4-2 easy chime 0 (pole 5950, lane 5990..7280, rang 40 px before, needs 399)',
+    +   '4-2 easy chime 1 (pole 8950, lane 8990..10270, rang 40 px before, needs 399)',
+    +   '4-2 easy chime 2 (pole 12050, lane 12090..13380, rang 40 px before, needs 399)',
+    +   '4-2 easy chime 3 (pole 11730, lane 10910..11690, rang never before, needs 399)',
+    +   '4-2 easy chime 4 (pole 5630, lane 4810..5590, rang never before, needs 399)',
+    +   '4-2 easy chime 5 (pole 5440, lane 5480..6260, rang 40 px before, needs 399)',
+    +   '4-2 easy chime 6 (pole 11320, lane 11360..12140, rang 40 px before, needs 399)',
+    +   '4-2 easy chime 7 (pole 13440, lane 13480..14980, rang 40 px before, needs 399)',
+    +   '4-3 easy chime 0 (pole 2440, lane 2500..3200, rang 60 px before, needs 399)',
+    +   '4-3 easy chime 1 (pole 20160, lane 19500..20100, rang never before, needs 399)',
+    +   '4-4 easy chime 0 (pole 4840, lane 4740..5680, rang never before, needs 399)',
+    +   '4-4 easy chime 1 (pole 9640, lane 9240..9740, rang never before, needs 399)',
+    +   '4-4 easy chime 2 (pole 12760, lane 13140..13640, rang 380 px before, needs 399)',
+    +   '4-4 easy chime 3 (pole 19420, lane 19320..19660, rang never before, needs 399)'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: '4-2 normal chime 0 (pole 5950, lane 5990..7280, rang 40 px before, needs 399)'
+    1: '4-2 normal chime 1 (pole 8950, lane 8990..10270, rang 40 px before, needs 399)'
+    2: '4-2 normal chime 2 (pole 12050, lane 12090..13380, rang 40 px before, needs 399)'
+    3: '4-2 normal chime 3 (pole 11730, lane 10870..11690, rang never before, needs 399)'
+    4: '4-2 normal chime 4 (pole 5630, lane 4770..5590, rang never before, needs 399)'
+    5: '4-2 normal chime 5 (pole 5440, lane 5480..6300, rang 40 px before, needs 399)'
+    6: '4-2 normal chime 6 (pole 11320, lane 11360..12180, rang 40 px before, needs 399)'
+    7: '4-2 normal chime 7 (pole 13440, lane 13480..14980, rang 40 px before, needs 399)'
+    8: '4-3 normal chime 0 (pole 2440, lane 2500..3200, rang 60 px before, needs 399)'
+    9: '4-3 normal chime 1 (pole 20160, lane 19500..20100, rang never before, needs 399)'
+    10: '4-4 normal chime 0 (pole 4840, lane 4740..5680, rang never before, needs 399)'
+    11: '4-4 normal chime 1 (pole 9650, lane 9240..9750, rang never before, needs 399)'
+    12: '4-4 normal chime 2 (pole 12770, lane 13150..13660, rang 380 px before, needs 399)'
+    13: '4-4 normal chime 3 (pole 19440, lane 19340..19680, rang never before, needs 399)'
+    14: '4-2 easy chime 0 (pole 5950, lane 5990..7280, rang 40 px before, needs 399)'
+    15: '4-2 easy chime 1 (pole 8950, lane 8990..10270, rang 40 px before, needs 399)'
+    16: '4-2 easy chime 2 (pole 12050, lane 12090..13380, rang 40 px before, needs 399)'
+    17: '4-2 easy chime 3 (pole 11730, lane 10910..11690, rang never before, needs 399)'
+    18: '4-2 easy chime 4 (pole 5630, lane 4810..5590, rang never before, needs 399)'
+    19: '4-2 easy chime 5 (pole 5440, lane 5480..6260, rang 40 px before, needs 399)'
+    20: '4-2 easy chime 6 (pole 11320, lane 11360..12140, rang 40 px before, needs 399)'
+    21: '4-2 easy chime 7 (pole 13440, lane 13480..14980, rang 40 px before, needs 399)'
+    22: '4-3 easy chime 0 (pole 2440, lane 2500..3200, rang 60 px before, needs 399)'
+    23: '4-3 easy chime 1 (pole 20160, lane 19500..20100, rang never before, needs 399)'
+    24: '4-4 easy chime 0 (pole 4840, lane 4740..5680, rang never before, needs 399)'
+    25: '4-4 easy chime 1 (pole 9640, lane 9240..9740, rang never before, needs 399)'
+    26: '4-4 easy chime 2 (pole 12760, lane 13140..13640, rang 380 px before, needs 399)'
+    27: '4-4 easy chime 3 (pole 19420, lane 19320..19660, rang never before, needs 399)'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/388673327273/scratchpad/plant/src/game/chimeLane.test.ts:25:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4519.769225
+EXIT 1

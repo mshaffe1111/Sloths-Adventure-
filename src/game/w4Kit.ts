@@ -24,6 +24,24 @@ export interface Chime {
   post?: 1 | -1;
 }
 
+/** how near (world px) he hears a chime ring, and sees it: 700, about a sideways phone's view */
+export const CHIME_HEAR = 700;
+
+/**
+ * Does he hear this chime ring, standing at `x`? It rings for its LANE, wherever its pole hangs (the lead's ruling, ENG-CHIME2): while
+ * he is within CHIME_HEAR of the lane's box (its zone's x0..x1) or of the pole itself. A pole-only test let a pole hung inside its lane, or
+ * past its far end, first ring with him already in the wind (REL-44 on 0.10.14: 4-3's second lane, 4-4's second lane). A warning heard
+ * only inside the wind is no warning.
+ */
+export function chimeHeard(c: Pick<Chime, 'x'>, z: Pick<Zone, 'x0' | 'x1'>, x: number): boolean {
+  return chimeSeen(c, x) || Math.max(z.x0 - x, x - z.x1) <= CHIME_HEAR;
+}
+
+/** is the chime's pole itself near enough to be in his view? (Dot's first-time line names the chimes swinging: she says it only here) */
+export function chimeSeen(c: Pick<Chime, 'x'>, x: number): boolean {
+  return Math.abs(c.x - x) <= CHIME_HEAR;
+}
+
 /** the chimes' lean (radians, + toward the right) at time t: still, then swinging and ringing toward the gust, then leaning with it */
 export function chimeLean(z: Zone, t: number): { angle: number; ringing: boolean } {
   const s = zoneState(z, t);
