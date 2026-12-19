@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:49 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -219,3 +219,7 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   speed); touched set pending. t-eng-49b 8a8dfcf7d: LOOKED at exit-spireTop near: the shrine stands on her ledge, ACCEPTED; SENT BACK the
   HUD band covering its top at the spire's top (camera). t-eng-47b 83f5978e6: rock B + ROCK_TAKES plug-in, crust darker; its order
   reversed (its own report first, lipShelf only if whole before 3:31; stamp typed 10 min ahead, told).
+- 1:52 PM: ENG-DOTQ DONE: ACCEPTED at code head ec1c74a37 (report 669b005c3; 116 of 117 files 873/875, the 2 = netCaughtRow, inherited,
+  fixed on the release by REL-45 B; darkBots still running, NOT counted as passed). It goes into 4-8's release union, not 0.10.15.
+  ENG-49B d6a6a00ae: LOOKED at the painted rock, crown and ledge lips (gust upright, top and door sideways, crown crop): ACCEPTED; the
+  spire-top camera (HUD band) still owed.
