@@ -161,6 +161,8 @@ export const GUIDE = {
   /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a card that has landed keeps the screen at least this long before the level's new line
    *  comes in over it: it does not blink (4-2 on the page: the opening aside landed and was cut 0.03 s later). One not yet landed is cut at once */
   blinkMs: 500,
+  /** Dot's flight with a card before it lands (DotGuide.tsx flies her this long; onScreen comes as she lands) */
+  flyMs: 600,
   /** default queue waits by kind (ms): a tip for a spot he has run past is old news, a story line can wait a while */
   waitMs: { must: 12000, danger: 2500, teach: 12000, goal: 30000, struggle: 15000, info: 9000, story: 60000, journal: 120000 } as Record<GuideKind, number>,
   /** the pause menu shows this many of her last lines */
@@ -328,8 +330,8 @@ export interface TickEnv {
   /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a line the level lays naming this line's thing stands just ahead of him (dotTips.ts
    *  laidAhead): this general line does not start; it waits behind the level's line, and once that has shown the thing is taught */
   laidAhead?(l: GuideLine): boolean;
-  /** ENG-DOTQ (the lead's ruling 12-19 12:52 PM): a line the level lays, not said yet, is due within GUIDE.blinkMs of his walk ahead
-   *  (dotTips.ts laidSoon): a REPEAT does not start now (it would yield to that line at once, and blink) */
+  /** ENG-DOTQ (the lead's rulings 12-19 12:52 and 1:09 PM): a line the level lays, not said yet, is due within repeatHoldPx of his walk
+   *  ahead (Dot's flight + the blink floor; dotTips.ts laidSoon): a REPEAT does not start now (it would yield to that line at once, and blink) */
   laidSoon?(): boolean;
 }
 
@@ -340,6 +342,12 @@ export interface TickEnv {
  * Must, warn and teach lines are outside it, and a card cut short mid-read and coming back to be finished (Waiting.back) is too.
  */
 export const LATE = { ms: 8000, px: 600 } as const;
+/**
+ * ENG-DOTQ (the lead's ruling 12-19 1:09 PM): how far ahead (world px, at `speed` px/s) a line the level lays holds a REPEAT from starting:
+ * the whole time from a card's start to its full floor, Dot's flight and the blink floor. A repeat started nearer would land and be cut
+ * by that line inside its floor: a blink. Derived from the two, so it moves with either.
+ */
+export const repeatHoldPx = (speed: number): number => (Math.abs(speed) * (GUIDE.flyMs + GUIDE.blinkMs)) / 1000;
 /** (ENG-QUEUE2) how much longer than its wait a first-time line about a thing still ahead of him may wait (tick): its place is known
  *  (GuideLine.pastX) and it goes the moment the thing is behind him; this bounds it where the stage does not travel sideways */
 export const THING_AHEAD_MS = 60000;

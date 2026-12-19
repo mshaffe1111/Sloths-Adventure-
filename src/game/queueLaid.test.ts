@@ -25,6 +25,9 @@ import { forgetSent } from './tipMemory.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from './lessons.ts';
 import { thingBehind } from './dotBehind.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
+// (read through the modules, so this file also loads on a base that has neither: there the hold is 0 and 5k is red)
+import * as guideMod from './dotGuide.ts';
+import * as tipsMod from './dotTips.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { NOTE_TOY } from './direct/noteHarness.ts';
 import type { DirectLayout, Say } from './direct/lay.ts';
@@ -398,4 +401,41 @@ test('5j. (the lead 12:52 PM) a REPEAT does not start while the level\'s line is
   const fern2 = starts.filter((s) => s.key === FERN.key)[1], collar = starts.find((s) => s.key === COLLAR.key);
   assert.ok(collar, `the collar said: ${JSON.stringify(starts)}`);
   assert.ok(!fern2 || fern2.t > collar!.t, `the repeat did not start before the collar (fern ${fern2 ? fern2.t - T : '-'} ms, collar ${collar!.t - T} ms after the tap)`);
+});
+
+test('5k. (the lead 1:09 PM) the repeat\'s hold reaches Dot\'s flight + the blink floor: a repeat that would start 0.8 s of walk before the collar, and be cut 0.2 s after landing, waits; no card blinks', () => {
+  const hold = (guideMod as unknown as { repeatHoldPx?: (v: number) => number }).repeatHoldPx;
+  const soon = (tipsMod as unknown as { laidSoon?: (h: ReadonlyArray<{ x: number; text: string; teach: true }>, x: number, d: 1, dist: number) => boolean }).laidSoon;
+  const SPEED = 280, X = 3000, BREATH = 600;
+  const q = new GuideQueue(true, TIPS_GAP);
+  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+  const dot = new DotSay(q, 'teach', new Set(), new Set());
+  const rows: Array<{ ev: string; key: string; t: number; x: number }> = [];
+  // (he walks at 280 px/s. The fern clue goes up and the rocks teach cuts it before Dot lands (QUEUE4's 4-8 reading: it comes back as a
+  //  repeat); the rocks card is read in full and gives way (ENG-MUST (B)), so the fern's repeat would START a breath later, 0.8 s of his
+  //  walk before the collar's place: it would land 0.2 s before the collar and be cut at once)
+  const startAt = 20000 + ((X - 0.8 * SPEED - 1000) / SPEED) * 1000;
+  const rocksAt = startAt - BREATH - 600 - readMs(ROCKS.text);
+  let collarSaid = false;
+  for (let clock = 10000; clock < startAt + 6000; clock += 1000 / 30) {
+    const x = 1000 + ((clock - 20000) * SPEED) / 1000;
+    if (clock >= rocksAt - 500 && clock < rocksAt - 500 + 1000 / 30) dot.say(FERN, clock);
+    if (clock >= rocksAt && clock < rocksAt + 1000 / 30) dot.say(ROCKS, clock);
+    if (!collarSaid && x >= X) { collarSaid = true; dot.say(COLLAR, clock); }
+    q.tick(clock, { danger: false, moveCount: () => 0, laidSoon: () => !!hold && !!soon && !collarSaid && soon([{ x: X, text: COLLAR.text, teach: true }], x, 1, hold(SPEED)) } as never);
+    if (q.cur && clock - q.cur.startedAt >= 600) q.onScreen(clock);
+    dot.keep(clock);
+    for (const ev of q.drain()) rows.push({ ev: ev.type === 'start' ? 'start' : `end ${ev.why}`, key: ev.show.line.key, t: Math.round(clock), x: Math.round(x) });
+  }
+  // (a card on screen under the blink floor, then cut: it started more than her flight before it was cut, and was cut within 0.5 s of landing)
+  const blinks: string[] = [];
+  for (let i = 0; i < rows.length; i++) {
+    if (rows[i].ev !== 'start') continue;
+    const end = rows.slice(i + 1).find((r) => r.key === rows[i].key && r.ev.startsWith('end'));
+    const onScreen = end ? end.t - rows[i].t - 600 : Infinity;
+    if (end?.ev === 'end cut' && onScreen > 0 && onScreen < 500) blinks.push(`${rows[i].key} on screen ${onScreen} ms, cut at x${end.x}`);
+  }
+  const collar = rows.find((r) => r.key === COLLAR.key && r.ev === 'start');
+  assert.deepEqual(blinks, [], `no card blinks: ${JSON.stringify(rows)}`);
+  assert.ok(collar && collar.x <= X + allowance(SPEED), `the collar at its place: ${JSON.stringify(rows)}`);
 });
