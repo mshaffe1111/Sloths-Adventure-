@@ -38,7 +38,7 @@ import type { MossRun } from '../mossSlide.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-19: a change is a text edit in that one row) */
-export const LINE_IDS_47 = { moss: 'say.4-7.moss', roads: 'say.4-7.roads', rock: 'say.4-7.rock' } as const;
+export const LINE_IDS_47 = { moss: 'say.4-7.moss', roads: 'say.4-7.roads', rock: 'say.4-7.rock', warm: 'say.4-7.warm' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-7: no line '${id}' in dotLinesData.ts`);
@@ -80,7 +80,7 @@ const LEAF_GAP = { normal: 680, easy: 490 } as const;
 /** what the tests and the stills read: every place, by name (x, and the floor's y where one stands) */
 export interface Marks {
   spawn: Pt; mossSay: Pt; lipA: Pt; ledgeA: [number, number, number]; lipB: Pt; land: [number, number, number]; catchB: [number, number, number]; lipC: Pt; landC: [number, number, number];
-  roadsSay: Pt; fork: Pt; half: Pt; rocksFlat: [number, number, number]; rocks3Flat: [number, number, number]; fork2: Pt; high2: [number, number, number]; lipE: Pt; catchE: [number, number, number]; climbTop2: [number, number, number]; high: [number, number, number]; pool: [number, number, number]; panel: Pt; rockSay: Pt; rocks: number[];
+  roadsSay: Pt; warmSay: Pt; fork: Pt; half: Pt; rocksFlat: [number, number, number]; rocks3Flat: [number, number, number]; fork2: Pt; high2: [number, number, number]; lipE: Pt; catchE: [number, number, number]; climbTop2: [number, number, number]; high: [number, number, number]; pool: [number, number, number]; panel: Pt; rockSay: Pt; rocks: number[];
   rocks2: number[]; lipD: Pt; ledgeD: [number, number, number]; climbTop: [number, number, number];
   chainLip: Pt; chainBasin: [number, number, number]; chainSpray: [number, number]; chainLedge: [number, number, number]; upLedge: [number, number, number]; upTop: [number, number, number]; flags: Pt[];
   sprayLip: Pt; basin: [number, number, number]; highLedge: [number, number, number]; longLip: Pt; pipeStep: [number, number, number]; rocks3: number[]; pipeLip: Pt; pipeFlat: [number, number, number];
@@ -254,6 +254,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     const ra = add('rocks', run(c, [[0, 0], [1500, 660], [1700, 660]], ['ground', 'ground']));
     const ea = last(ra);
     m.rocksFlat = [ea.x, ea.x + 300, ea.y];
+    // (Dot's warm-air line on this flat, the calm one before the spray run where no other card shows: the lead, 12-19)
+    m.warmSay = pt(ea.x + 60, ea.y);
     const flA = f(ea.x + 150, ea.y);
     const r = add('rocks 2', run(pt(m.rocksFlat[1], ea.y), [[0, 0], [1400, 390], [1800, 390]], ['ground', 'ground']));
     m.rocks = [c.x + 1350, m.rocksFlat[1] + 1250];
@@ -271,6 +273,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       moss: [ra, r, rs],
       slideRocks: m.rocks.map((x) => ({ x })),
       // (every ledge or basin under a lip starts at the lip's own x: no slot between his rock and the floor to fall into)
+      // (no height band: nothing else stands at this x, and World 4's check reads a banded line as firing only inside its band, w4Runtime)
+      says: [{ x: m.warmSay.x, text: LINES_47.warm, teach: true }],
       floors: [ground(m.rocksFlat[0], m.rocksFlat[1], m.rocksFlat[2]), ground(e.x, c2.x, e.y), ground(m.basin[0], m.basin[1], m.basin[2]), ground(m.highLedge[0], m.highLedge[1], m.highLedge[2])],
       cascades: [{ x0: c2.x + 1180, x1: m.basin[1], top: 0, floor: m.basin[2] }],
       sprays: [{ x0: c2.x + 1240, x1: m.basin[1], top: m.highLedge[2] - 140, floor: m.basin[2] }],

@@ -7,7 +7,7 @@ w4Runtime; `npx tsx reference/qa-reports/DIRECT-47/reach47.ts`; then `npx tsx to
 both --par 3 --rows …` (fake, then `--input touch`); the falls draw fix when named, then drawcheck 4-7 alone both ways; the page passes
 (trace/: pagebot47.mjs for the lines trace, PB_GAPS=1 frame gaps over the whole width, PB_HEAP=1 heap vs 4-6; a FRESH vite each run, stills
 written outside the repo, then copied in); the beat stills retaken (pipe, rock shadow, sideways gorge); the lock vs the fdf87b203 record;
-the unit suite on that head. Rulings still open with the lead: the warm-air teach line (w4Runtime), and the two tests of the dead old 4-7.
+the unit suite on that head. The two tests of the dead old 4-7 builder stay red: the old builder's retirement, the engine line's (the lead, 4:54 PM).
 
 Lane DIRECT-47, branch t-direct-47 from 6fce0a655, fast-forwarded to 99e3ca85d (the lead's (g)). Times Eastern, from `date`.
 Started 2:33 PM; plan 2:37 PM; GO 2:41 PM; release FREEZE 2 merged 3:57 PM (af9f5d0d5); t-eng-mossend merged 4:07 PM (bca8adf8a); the
@@ -37,7 +37,7 @@ the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on 
 | 9 | the last lip | the closing slide onto the last floor (the one stop); the shrine at the sheer edge; the sail into the white; no words |
 
 ## The words (directLevel47.test holds each verbatim)
-- dotLinesData.ts say.4-7.moss / .roads / .rock, one row each, teach (no kit line existed for any: checked slideRocks.ts, mossPiece.ts,
+- dotLinesData.ts say.4-7.moss / .roads / .rock / .warm, one row each, teach (warm: the lead's words 4:54 PM, "Warm air off the falls! Open your leaf and ride it up.", on the flat between the first two rocks, no height band) (no kit line existed for any: checked slideRocks.ts, mossPiece.ts,
   mossReach.ts, edgeExitPiece.ts; W4Host.tip serves only 4-1's clock rocks). The kit's own warn line MOSS_SETBACK_LINE exists, not laid.
 - storyStage.ts 'slide.rest' (Dot, then Pokey) on plate 'w4-day'; stagePlan.ts row 7 S('sprint', 'Off the Edge', …), travel 'down' dropped;
   pokeyJournal.ts '4-7' replaced. Kept: stageClue 'Soft Landing'; way.4-7 (Petal, 'half'): fires on the calm flat after the first rocks.
@@ -59,7 +59,7 @@ the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on 
 | registrycheck, knowncheck | registrycheck 4-7: a hand-made level, its sheets registered; knowncheck PASS | registrycheck.txt, knowncheck.txt |
 | coveragecheck | FAIL (1) "beat:eaglet nests": the SAME on base 99e3ca85d (inherited) | coveragecheck*.txt |
 | castBots 4-7 1-40 both, fake (bca8adf8a, before the plan) | **2/360**: the fork-shelf loop (bot) on ~every run; the fall through a run's rock at lips D/E (engine). Re-run waits on ENG-MOSSBODY | castbots/ |
-| 4-7-naming test files (38) | 33 green; towerBots, stageModes and stageQuality ('the lane check': the first old-generator stage with a fork, any world; 25/25, it passes on fdf87b203 and failed on mine) re-found by property; reds: levels.test + w4Runtime flags (the moss-flag piece), w4Runtime warm-air teach (a ruling), w4Runtime/w4LongDrop old-4-7 real-engine tests (dead builder: a ruling) | named47/, named47b/ |
+| 4-7-naming test files (38) | 33 green; towerBots, stageModes and stageQuality ('the lane check': the first old-generator stage with a fork, any world; 25/25, it passes on fdf87b203 and failed on mine) re-found by property; reds: levels.test + w4Runtime flags (the moss-flag piece), w4Runtime warm-air teach (green once the lead's line was laid), w4Runtime 'warm air (4-7) … lost in the mist' and w4LongDrop.test's real-engine test: the old builder's retirement, the engine line's (the lead, 4:54 PM) | named47/, named47b/ |
 | unit suite, first run (ea0330058, the first layout) | reds read: artUse nestEmpty, climbTime 4-5, directLevel32 (all the same on base 99e3ca85d: base-*.txt), flowerReach 12 moss rows (fixed by mossend: 5/5 at bca8adf8a), towerBots 4-7 (re-found) | suite run in scratch |
 | NOT RUN YET | castBots on the shipping head, slideBots on 4-7, drawcheck 4-7, frame gaps, heap vs 4-6, the lines trace, seedlist, the suite on the final head | — |
 

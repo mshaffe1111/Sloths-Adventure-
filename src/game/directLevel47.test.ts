@@ -35,6 +35,7 @@ const WORDS = {
   moss: 'On wet moss you slide. You can still jump!',
   roads: 'Jump at the edge for the high road!',
   rock: 'A shadow means a rock. Jump it!',
+  warm: 'Warm air off the falls! Open your leaf and ride it up.',
   panel: [['Dot', "Pokey, you're going FAST."], ['Pokey', "I'm not. The mountain is."]],
   row: ['sprint', 'Off the Edge', 'Wet moss all the way down. The mountain does the running.'],
   journal: "Slid down the whole mountain on wet moss. The quickest I've ever been anywhere was down.",
@@ -54,7 +55,7 @@ test('the registry: 4-7 is its hand-made file on both settings, the same stage o
 });
 
 test("the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the wayside; nothing else is laid", () => {
-  for (const k of ['moss', 'roads', 'rock'] as const) {
+  for (const k of ['moss', 'roads', 'rock', 'warm'] as const) {
     const rows = DOT_LINES.filter((r) => r[0] === LINE_IDS_47[k]);
     assert.equal(rows.length, 1, `the ${k} line is one row`);
     assert.deepEqual([rows[0][1], rows[0][5]], ['4-7', WORDS[k]]);
@@ -68,9 +69,9 @@ test("the words, verbatim: Dot's three teach lines (one row each), the panel, th
   const way = stageLine(4, 7);
   assert.deepEqual([way?.who, way?.at, way?.text], [...WORDS.way], 'the wayside line, kept, at halfway');
   for (const s of SETTINGS) {
-    assert.deepEqual(all(s, 'says').map((q) => [q.text, q.teach, q.story]), [[WORDS.moss, true, undefined], [WORDS.roads, true, undefined], [WORDS.rock, true, undefined]], `${s}: the lines`);
+    assert.deepEqual(all(s, 'says').map((q) => [q.text, q.teach, q.story]), [[WORDS.moss, true, undefined], [WORDS.roads, true, undefined], [WORDS.rock, true, undefined], [WORDS.warm, true, undefined]], `${s}: the lines`);
     // (the game lays only these: none of the old 4-7's hints, the leaf-down-the-cliff stage's)
-    assert.deepEqual((built(s).proto?.hints ?? []).map((h) => [h.text, h.teach]), [[WORDS.moss, true], [WORDS.roads, true], [WORDS.rock, true]], `${s}: the stage's hints`);
+    assert.deepEqual((built(s).proto?.hints ?? []).map((h) => [h.text, h.teach]), [[WORDS.moss, true], [WORDS.roads, true], [WORDS.rock, true], [WORDS.warm, true]], `${s}: the stage's hints`);
     assert.deepEqual(all(s, 'panels').map((p) => p.id), [PANEL_47], `${s}: the one panel`);
   }
 });
@@ -97,6 +98,8 @@ test("the design's order: the top over the gorge, the first slide onto a flat, t
     assert.ok(M.high2[0] - M.fork2.x > M.high[0] - M.fork.x && M.rockSay.x > M.high2[1] && M.rockSay.x < M.rocks[0], `${s}: the leaf fork, then the rock line`);
     // (7: rocks across the slope ahead of the first rock line; then the spray under the high ledge)
     assert.ok(M.rocks.length === 2 && M.rocks[0] - M.rockSay.x >= 1000, `${s}: the first rock well past its line`);
+    // (Dot's warm-air line before the first spray, on the flat between the rocks: not the wayside's flat (the lead, 12-19))
+    assert.ok(M.warmSay.x >= M.rocksFlat[0] && M.warmSay.x <= M.rocksFlat[1] && M.warmSay.x < M.sprayLip.x && Math.abs(M.warmSay.x - M.half.x) > 1000, `${s}: the warm-air line's place`);
     assert.ok((by('7 rocks and spray').sprays ?? []).length === 1 && M.highLedge[2] < M.sprayLip.y, `${s}: the spray lifts him above the lip`);
     // (8: the pipe: a U whose far wall ends in a lip, the flat past it; 9: the last lip: no words, the edge, the white under it)
     assert.ok(M.pipeFlat[0] > M.pipeLip.x && M.pipeFlat[2] > M.pipeLip.y, `${s}: the pipe's flat past its lip`);
@@ -189,7 +192,7 @@ test('played: the moss line is said on the level moss after the first slide, the
       const moss = r.said.filter((q) => q.text === WORDS.moss);
       assert.equal(moss.length, 1, `${s}: the moss line said ${moss.length} times`);
       assert.ok(moss[0].x >= M.mossSay.x && Math.abs(moss[0].y - M.mossSay.y) < 2, `${s}: the moss line at (${Math.round(moss[0].x)}, ${Math.round(moss[0].y)})`);
-      for (const [w, at] of [[WORDS.roads, M.roadsSay], [WORDS.rock, M.rockSay]] as const) {
+      for (const [w, at] of [[WORDS.roads, M.roadsSay], [WORDS.rock, M.rockSay], [WORDS.warm, M.warmSay]] as const) {
         const q = new RealPlay('4-7', 1, cfg());
         q.stand(at.x - 120, at.y);
         for (let i = 0; i < 30 * 2; i++) q.frame({ right: true });
