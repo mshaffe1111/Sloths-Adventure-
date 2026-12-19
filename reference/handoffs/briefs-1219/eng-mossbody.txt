@@ -1,0 +1,40 @@
+ENG-MOSSBODY: ON 4-7, HE FALLS THROUGH A MOSS RUN'S DRAWN ROCK, AND THE BOTS LOOP ON THE LEAF FORK'S HIGH SHELF. Engine work, Opus 5.5 high.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'` and every hash
+from git's output; never type either. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. Then on
+origin/t-direct-47: reference/qa-reports/DIRECT-47/logs/castbots/ (castbots-fake-af9f5d0d5.txt, the four traces), reference/qa-reports/
+ENG-47A/REPORT.md (the moss pieces) and only the code the fixes need.
+BASE: origin/t-direct-47 at bca8adf8a (4-7's level data + release-0.10.15 FREEZE 2 + t-eng-mossend). BRANCH t-eng-mossbody (new).
+Every push [skip ci]. You change engine, piece and bot-tool files and their tests and toys ONLY: never src/game/direct/level47.ts or any
+level's data. DIRECT-47 merges your head when the lead names it.
+
+FOUND BY DIRECT-47's castBots 4-7 (seeds 1-40, both settings, fake) on af9f5d0d5: 2/360 PASS. Three causes:
+1. ENGINE: a moss run's rock body is DRAWN but NOT SOLID. Under lips D and E a catch ledge starts at the lip's own x; walking LEFT off it
+   (under the run) he falls inside the painted rock to the world's bottom: expert Normal s6 dies 8 times at lip E (x 43073 y 9239 ->
+   42722 y 10411, vx -285); adult Easy s3 put back 3x at lip D and 3x at lip E; the same deaths at x 27900 and x 40350. The same hole
+   wherever a floor meets a lip's undercut from below (lip B's catch, the basins, the pipe step). A player can walk into it too.
+2. BOT TOOL: the leaf fork's high shelf (beat 6b, x 19,750-20,350, y 4440). firsttimer's rideMoss reads the fork's inner lip as a lip
+   over a drop and presses + holds the leaf, so every bot lands on the high shelf; then its route says "the way on is 1xx px down": it
+   walks off the shelf's LEFT end, double-jumps right, lands on the shelf again, a 20 s loop, rescued (trace-kid-normal-s3-frames48-72).
+   The engine walks off either end. 4-40 (the toy) does not loop: its shelf is 300 over the lip line; 4-7's is 360.
+3. NOT TRACED: "fell back down from here 8 times" at the 1,000 px vine (x ~31,3xx, middle/child Easy): cause 1, the bot, or else.
+
+THE JOB, in this order:
+(1) Cause 1, in the engine: what a run draws as rock is rock to him: he cannot walk, fall or jump into the body under a run's surface
+    from the side or from below; a floor that meets the undercut stops at the rock's face as at a wall. Reproduce it first on a toy row
+    (a catch ledge starting at a lip's x, walked off to the left on the InputEngine), RED on the base; the fix; a PLANT (the fix out) red.
+    Then every place on 4-7 where a floor meets a run's body (lips B, D, E, the basins, the pipe step) proven by the same test's shape.
+    The look: a still at lip E's catch, both shapes, phone size, DPR 2: he stands against the rock face; nothing drawn changes.
+(2) Cause 2, in the bot tool (tools/inspect/firsttimer.ts): a fork's inner lip (a run that carries on below it) is not a lip over a
+    drop: the bot rides on unless its route takes the high road; on the high shelf the bot leaves by the end its route leads to.
+    RED: castBots 4-7 kid Normal seed 3 on the base (the loop); green on the head. Never shape a level around a bot (RULES).
+(3) Cause 3: trace it with frames; fix it in its owner's file (engine or bot tool) if it is either; one line in the REPORT either way.
+BAR: each new test red base / green head / plant red; every moss test file (mossSlide, mossCam, mossEdge, mossPipe, mossRoads, mossRocks,
+mossSpray, mossEnd, realReachMoss, slideBots.test, mossArt) each its own process; slideBots seeds 1-12 both settings 540/540 as the base;
+castBots 4-7 seeds 1-12 both settings, every bot, base bca8adf8a vs head (the rescues at the fork, x 27900, 40350, 42722 and the vine gone,
+every one left named); and because a bot change reaches every stage: castBots 4-1..4-6 seeds 1-12 both settings, base = head (a changed
+row named with why); realReach on 4-7 both settings; `npx tsx tools/engine/lockall.ts --layouts 16 --check` (no shipped stage moves);
+tsc. Push, then send the lead the head and every counts line.
+CHECKPOINTS: (1) red with its cause (file:line); (1) fixed with its bar; (2) red and fixed; (3) traced. BUDGET 1 h 30, hard stop 2 h 15
+from start. Each check run gets its own worktree (about 5 GB: remove each when its check ends); stop only programs you started.
+NOT YOURS: 4-7's level and its time (DIRECT-47); the falls' draw (ENG-FALLDRAW); the release (REL-45).
