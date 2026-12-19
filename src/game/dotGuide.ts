@@ -293,6 +293,8 @@ export interface Showing {
   onScreen?: boolean;
   /** ENG-DOTQ: when it landed (onScreen): a card just landed keeps the screen GUIDE.blinkMs (ownCutIn), so it never blinks */
   landedAt?: number;
+  /** ENG-CARDLIFE: his x when it landed (onScreen; the last tick's env.px): a card read in full leaves once he has moved LATE.px past it */
+  landedX?: number;
   /** the tap's lesson rides on this card (TAP_HINT): its words are read too */
   hint?: string;
   /** ENG-QUEUE4: this card has been on the card before (the same key started earlier, or the same words heard this stage): a repeat. It
@@ -385,6 +387,8 @@ const firstTime = (l: GuideLine): boolean => l.source === 'lesson' || l.source =
 /** a waiting line's place in the order: its kind's; the level's own lines ahead of every general line (its teach line first, then the
  *  story lines its data lays) */
 const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
+/** ENG-CARDLIFE: he has moved on from the card up: more than LATE.px (the line's moment) from his x where it landed */
+const movedOn = (s: Showing, env: TickEnv): boolean => s.landedX !== undefined && env.px !== undefined && Math.abs(env.px - s.landedX) > LATE.px;
 const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
 
 export type GuideEvent =
@@ -953,6 +957,11 @@ export class GuideQueue {
           else if (ownLine(l) && ownOf(b)) why = 'read';
         }
       } else if (age >= this.holdFor(cur)) why = 'read';
+      // (ENG-CARDLIFE, the lead's GO 12-19 5:58 PM: a CARD'S LIFE. On the phone a card left unread stays its 3x (holdFor) for a slow reader
+      //  standing still; once it has had its whole reading time AND he has moved on, LATE.px (a line's moment) from where it landed, it has
+      //  been read and leaves, so the next line waiting shows where it was laid. A must waits for its tap; nothing ends before its reading
+      //  time. 4-7 on the page: the warm-air card, held its 21 s in the air (handOff waits out danger), lost the wayside behind it)
+      else if (this.fadeK > 1 && !isUrgent(l) && age >= Math.max(GUIDE.minShowMs, readMs(cur.hint ? `${l.text} ${cur.hint}` : l.text)) && movedOn(cur, env)) why = 'read';
       // (a card that has had its whole reading time and stays only because it was not tapped gives way to a story line the stage's
       //  data lays: it has been read, and that line is this moment's. It does not come back)
       // (ENG-DQ: and to the level's own teach line too: on the page 3-4's "Ooh. They hum..." card, unread, held its 3x and the next teach line
@@ -1066,6 +1075,7 @@ export class GuideQueue {
     if (!c || c.onScreen) return;
     c.onScreen = true;
     c.landedAt = now;
+    if (this.lastEnv?.px !== undefined) c.landedX = this.lastEnv.px;
     // (on the phone, R-165.175: from the moment it is on screen, however long her flight; 1-2 measured 3.7 s on screen of a 5 s line)
     if (now > c.startedAt) c.startedAt = this.readDone ? now : Math.min(now, c.startedAt + 1500);
   }
