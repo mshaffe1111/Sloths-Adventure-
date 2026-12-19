@@ -22,16 +22,16 @@ main `a2f042a6d` (PR #91, 0.10.14) ->
 - L `0656a811f`: the props sheet's nestEmpty frame retired (catalog row out, inventory re-emitted).
 - M-NETREACH `6d671c677`: ENG-NETREACH `9cbe558bb` (7878fdf2a + 9cbe558bb), base `0e2c370d9`, 0 conflicts.
 - M-BOTLEAF `aa00697df`: ENG-BOTLEAF `35b20f5bd` (af57e092e + 0b807fe15 + 35b20f5bd), base `352618675`, 0 conflicts.
-
-## Carried, by the lead's word (named here, not fixed in this release)
-- 4-5's top-corner vault: castBots child N seed 28 and middle N seed 30, one rescue each at x 16788 'on a trunk' (358/360), the same
-  seeds DIRECT-45 had (the lead, 1:34 PM: carried for this release; BOTLEAF tries it if time is left).
-- 4-2's first updraft: hovering at its very top (y 175, 160 px under the level's top edge) his head is in the HUD band, up to 87 px,
-  on main and on the candidate alike (the view is clamped at the level's top): 4-2's level height (the lead, 12:18 PM).
-- The props sheet still holds nestEmpty's pixels until the art lane re-packs it (tools/art/w4/names.json names it).
 - M-BOTLEAF2 `e3361b478`: ENG-BOTLEAF2 `119c71fb3` (6da3e25ff + 76c7009e4 + 119c71fb3), base `aa00697df`, 0 conflicts.
   `git diff aa00697df e3361b478 -- . ':!tools/inspect' ':!reference' ':!*.test.ts'` is EMPTY; the two test files that differ:
   src/game/offWay.test.ts, src/game/netFarBots.test.ts. So the game-only checks on aa00697df carry (drawcheck, lock).
+
+## Carried, by the lead's word (named here, not fixed in this release)
+- (was carried 1:34 PM, now FIXED by BOTLEAF2's climbFirst: 4-5's top-corner vault, child N 28 and middle N 30, PASS on e3361b478)
+- 8-2 kid Easy fails 7/12 on the base and on the head (the lead 2:43 PM: not this release's).
+- 4-2's first updraft: hovering at its very top (y 175, 160 px under the level's top edge) his head is in the HUD band, up to 87 px,
+  on main and on the candidate alike (the view is clamped at the level's top): 4-2's level height (the lead, 12:18 PM).
+- The props sheet still holds nestEmpty's pixels until the art lane re-packs it (tools/art/w4/names.json names it).
 
 # FREEZE (the release head): committed 3:11 PM ET 12-19 by `date`, on the lead's word "FREEZE word given" (2:17 PM) and his
 # push word after step 2 (2:43 PM: "PUSH once step 2's 66 test files finish with 0 red")
@@ -46,3 +46,15 @@ Before this commit, on e3361b478 (the code head; this commit adds reference/ onl
 On aa00697df (game-identical): lock vs main a2f042a6d's own record "100/102 stages unchanged" (4-5, 4-6 intended), EXIT 0; the World-4
 set "# pass 593 # fail 0"; drawcheck ALONE "played 48 of 48 asked", "PASS (1160 s)"; castBots 4-5 s1-40 both 358/360 (the pair since
 fixed), 4-6 s1-40 both 360/360; registrycheck PASS (14 hand-made sheets, on 0e2c370d9); ENG-NETREACH's touched set 1276/1276.
+
+# FREEZE 2 (the release head): committed 3:26 PM ET 12-19 by `date`, on the lead's word (3:15 PM: "YES to N, O and FREEZE 2")
+Freeze 1 `b4b872e1e` (pushed 3:11:40 PM) started NO candidate run: its commit message held the bracketed skip marker in its body
+(my slip, owned; GitHub reads it anywhere in the message). Its code head e3361b478 has the same tree outside reference/ as BOTLEAF2's
+119c71fb3, whose own candidate run 50525475943 showed two reds (29/31 jobs): fixed here at their root, each its own commit:
+- N `1c3e396ed`: tools/engine/paintcheck.known.json drops the old 4-6's two fixed ids. paintcheck --part 0/3 locally: "PASS, no new
+  painted style falls through to code terrain (157 known ids seen ...)", EXIT 0.
+- O `97818136e`: stageSheets.ts: '4-5' off W4_FALL_STAGES and 4-5's 'props2' row gone (the new 4-5 draws neither). stageSheets.test
+  "# pass 9 # fail 0" (was 8/9). The lead's extra check: 4-5's page start upright and sideways (vite dev, fresh save): once running,
+  0 sheets pending, 0 sheets loaded after the start, 0 page / 0 console errors (logs/fz/sheetstart-4-5-97818136e.txt, stills
+  start-4-5-*.jpg); drawcheck 4-5 alone "played 2 of 2", "PASS (70 s)".
+On the tree before this commit: tsc 0; knowncheck PASS; timecheck PASS. This commit adds reference/ only.
