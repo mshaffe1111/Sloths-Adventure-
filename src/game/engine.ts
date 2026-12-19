@@ -68,7 +68,7 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
+import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, setLessonLookTip, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
@@ -106,7 +106,7 @@ import { drawCaimanSprite } from './caimanSprite.ts';
 import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { spireCamX, type SpireSpec } from './spire/spire.ts';
-import { clipOutsideRock, drawSpire, spireArtRelease } from './spire/spireArt.ts';
+import { clipOutsideRock, drawSpire, LEDGE_LOOK, spireArtRelease } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
 import { doorAt, doorFrame, type DoorRun } from './spire/spireDoor.ts';
 import { drawDoorMouth } from './spire/spireDoorArt.ts';
@@ -183,7 +183,7 @@ import { MeecaPlay, MEECA_REACH, type MeecaControls } from './meecaPlay.ts';
 import { meecaFaceShift } from './meecaFaceDraw.ts';
 import { drawMeecaBack, drawMeecaFront, drawMeecaHero, meecaReachNow, drawNightGrade, drawSay, drawSceneBox, drawThought, drawTitleCard, meecaArtReady, warmMeecaArt, wordsBox } from './meecaArt.ts';
 import { roomBox, tipText } from './puzzleKit.ts';
-import { isStoryRow } from './dotLines.ts';
+import { dotText, isStoryRow } from './dotLines.ts';
 import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
@@ -1469,6 +1469,8 @@ export class GameEngine {
     if (this.currentStage.dot) this.startDot(this.currentStage.dot);
     this.spire = this.currentStage.spire ?? null;
     this.doorRun = null;
+    // (a crumbling ledge on the spire is stone: its look names its own tip, spireArt.ts LEDGE_LOOK; every other stage, the lesson's own)
+    setLessonLookTip('crumble', this.spire ? LEDGE_LOOK.crumbleTip : null);
     if (!this.spire) spireArtRelease();
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
@@ -6801,7 +6803,8 @@ export class GameEngine {
     if (!piece) return;
     const act = rung.putBack(piece);
     if (!act.say) return;
-    const text = rungLine(piece.move, lessonInputMode());
+    // (a crumbling ledge drawn in the spire's stone look: its own words, spireArt.ts LEDGE_LOOK)
+    const text = piece.move === 'cross' && this.spire ? dotText(LEDGE_LOOK.crumbleTip) : rungLine(piece.move, lessonInputMode());
     // (the recorder, help.md §5: the line given (or none taught), its piece's key, the put-backs there, the setting, the move)
     recorder.event('help', `${text ? 'move' : 'untaught'} ${piece.k} ${act.count} ${this.easy ? 'E' : 'N'} ${piece.move}`);
     if (!text) return;
@@ -9825,6 +9828,8 @@ export class GameEngine {
     const wf = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k });
     if (this.pieces.length) drawPieces(this.pieces, wf, 'front', this.pieceHost);
     this.w4?.drawFront(wf, this.platforms, t);
+    // (the zones' own effects over him: a gust's streaks down its lane, zoneArt.ts drawZoneEffects; the lead's send-back 12-19)
+    drawZoneEffects(wf, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     this.spireCtx.end();
     if (this.pieces.length) { drawPieces(this.pieces, ctx, 'screen', this.pieceHost); drawPieces(this.pieces, ctx, 'glow', this.pieceHost); }
     this.drawIris(ctx);

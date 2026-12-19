@@ -16,6 +16,9 @@ import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStag
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
+import { LEDGE_LOOK } from './spire/spireArt.ts';
+import { lessonDotLine } from './lessons.ts';
+import { dotText } from './dotLines.ts';
 import { spireKindFaults } from './spire/spireKinds.ts';
 import { circ } from './spire/spire.ts';
 import { glideGap, MOVES_ROW, ringStart, ringY, SPIRE_MOVES_TOY, spireMovesLayout, spireMovesSpec } from './direct/spireMovesHarness.ts';
@@ -123,4 +126,28 @@ for (const [name, by] of Object.entries(CAST_BOTS)) for (const [setting, who] of
       setDifficulty('normal');
     }
   });
+}
+
+// THE WORDS (the lead's, 12-19): a crumbling ledge in the spire's stone look says its look's own tip; a stage drawn in any other look keeps
+// the crumble lesson's own words (the branch's)
+test('the crumble tip follows the look: on the spire\'s stone, "Cracked ledges fall. Keep moving!"; on a branch stage, the lesson\'s own', () => {
+  inMoves('normal', (make) => {
+    make();
+    assert.equal(lessonDotLine('crumble', 'screen')?.text, 'Cracked ledges fall. Keep moving!');
+    assert.equal(dotText(LEDGE_LOOK.crumbleTip), 'Cracked ledges fall. Keep moving!');
+  });
+  // (a stage of the game with crumbling branches, no spire: the engine puts the lesson's own words back as it starts)
+  new RealPlay('1-5', 1);
+  assert.equal(lessonDotLine('crumble', 'screen')?.text, "Shaky branches drop. Don't stop on them!");
+});
+
+function inMoves<R>(s: S, fn: (make: () => RealPlay) => R): R {
+  setDifficulty(s);
+  DIRECT_LEVELS[SPIRE_MOVES_TOY] = { id: SPIRE_MOVES_TOY, layouts: [{ normal: spireMovesLayout('normal'), easy: spireMovesLayout('easy') }] };
+  try {
+    return withFixtureConfig(threadFixtureLevel(SPIRE_MOVES_TOY), () => fn(() => new RealPlay(SPIRE_MOVES_TOY, 1)));
+  } finally {
+    delete DIRECT_LEVELS[SPIRE_MOVES_TOY];
+    setDifficulty('normal');
+  }
 }

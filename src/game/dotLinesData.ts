@@ -48,6 +48,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["lesson.checkpoint", "", "lesson card", "info", "You just passed a flag, and the game remembers. If you lose a life, you start again from here, not the beginning. Run past a flag: Saves your place", "A flag! Fall, and you start again here.", null, null, "flag"],
   ["lesson.climb.intro", "", "lesson card", "info", "Pokey can scale a trunk with a vine on it. Grab on, climb to the top, and he vaults onto the branch.", null, null, null, null],
   ["lesson.crumble", "", "lesson card", "info", "It breaks about a second after you land on it. Keep moving and do not stop on it. Keep moving: Cross quickly", "Shaky branches drop. Don't stop on them!", null, null, "crumbling branch"],
+  ["lesson.crumble.stone", "", "lesson card", "info", "Cracked ledges fall. Keep moving!", "Cracked ledges fall. Keep moving!", null, null, "crumbling ledge"],
   ["lesson.eagle.intro", "", "lesson card", "info", "It circles, then dives at you. Dodge the dive, then hit it when it comes in low.", null, null, null, null],
   ["lesson.foe.intro", "", "lesson card", "info", "Touching it costs a heart. Hit it first, or land on its head.", null, null, null, null],
   ["lesson.fruit", "", "lesson card", "info", "Touch them to score points. Some stages ask you to gather a number of them before the exit opens. Just touch them: Score points", "Run through petals to pick them up.", null, null, "flower"],

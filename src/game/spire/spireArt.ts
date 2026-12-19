@@ -12,12 +12,15 @@ import { circ, lipLimit, sliceWidth, stripU, type SpireSpec } from './spire.ts';
 
 /** the baked pictures' scale (px of picture per world px): q0 draws at 2x */
 const TS = 2;
+/** the spire's ledge look: stone, and the crumble tip it names (Dot's line for a crumbling ledge drawn so; the lead's words 12-19:
+ *  "Shaky branches drop" was said over stone slabs). The engine sets it for a spire stage (lessons.ts setLessonLookTip, helpRung's words) */
+export const LEDGE_LOOK = { name: 'stone', crumbleTip: 'lesson.crumble.stone' } as const;
 /** a ledge's drawn face (world px): its top band and its full height under its floor line */
 export const LEDGE_FACE = { top: 9, h: 46 } as const;
 /** the ledge picture's length (world px): it repeats along a longer ledge */
 const LEDGE_LEN = 800;
 /** how many shades of the ledge picture (lit at the front, dimmer to the edges) */
-const LEDGE_SHADES = 5;
+const LEDGE_SHADES = 10;
 /** the camera looks down on the spire this much (radians): a ring's sides stand higher on the screen than its front, so the stone
  *  courses and the ledges bow round it (the round read). At the front, where he stands, it moves nothing */
 export const SPIRE_TILT = 0.16;
@@ -172,7 +175,7 @@ function bakeLedges(): HTMLCanvasElement[] {
   for (let s = 1; s < LEDGE_SHADES; s++) {
     const cv = canvas(base.width, base.height), c2 = cv.getContext('2d')!;
     c2.drawImage(base, 0, 0);
-    c2.fillStyle = `rgba(6, 10, 14, ${(0.14 * s).toFixed(2)})`;
+    c2.fillStyle = `rgba(6, 10, 14, ${(0.065 * s).toFixed(3)})`;
     c2.fillRect(0, 0, cv.width, cv.height);
     out.push(cv);
   }
@@ -211,8 +214,34 @@ const ry = (s: SpireSpec, v: SpireView, top: number, a: number): number => top -
 
 /** one slice: the picture's columns u..u+uw (rows v..v+vh) stamped square from x0 to x1 (device px, either order), its top at y, h tall */
 function stamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, v: number, uw: number, vh: number, x0: number, x1: number, y: number, h: number): void {
+  // (its sides on whole device px, so the slices meet with no seam; its top and foot where they fall, so the smoothing blends each slice's
+  //  edge and the curve reads round, not stair-stepped: the lead's send-back 12-19, ENG-49B)
   const X0 = Math.round(Math.min(x0, x1)), X1 = Math.max(X0 + 1, Math.round(Math.max(x0, x1)));
-  ctx.drawImage(img, u, v, uw, vh, X0, Math.round(y), X1 - X0, Math.round(h));
+  ctx.drawImage(img, u, v, uw, vh, X0, y, X1 - X0, h);
+}
+
+/** one ledge slice sheared to its two top corners (device px): its left side at x0 from yA, its right at x1 from yB, h tall; the sides on
+ *  whole device px so the slices meet. The transform is put back to the device's (the caller draws in device px) */
+function shearStamp(ctx: CanvasRenderingContext2D, img: CanvasImageSource, u: number, uw: number, vh: number, x0: number, x1: number, yA: number, yB: number, h: number, v = 0): void {
+  const L = Math.round(Math.min(x0, x1)), Rr = Math.max(L + 1, Math.round(Math.max(x0, x1)));
+  const left = x0 <= x1 ? yA : yB, right = x0 <= x1 ? yB : yA;
+  ctx.setTransform(1, (right - left) / (Rr - L), 0, 1, L, left);
+  ctx.drawImage(img, u, v, uw, vh, 0, 0, Rr - L, h);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+}
+
+/** a ledge's edge lines, one path each a ledge (the slices' tops and feet, kept from frame to frame: no allocation in the frame) */
+const RIM = { top: '#8fae5f', foot: 'rgba(6, 10, 8, 0.85)', w: 1.6, max: 256 } as const;
+const rimX = new Float32Array(RIM.max), rimY = new Float32Array(RIM.max);
+/** one smooth line through the n points (device px), drawn over the slices' stepped edge */
+function rimLine(ctx: CanvasRenderingContext2D, n: number, dy: number, colour: string, w: number): void {
+  if (n < 2) return;
+  ctx.beginPath();
+  ctx.moveTo(rimX[0], rimY[0] + dy);
+  for (let i = 1; i < n; i++) ctx.lineTo(rimX[i], rimY[i] + dy);
+  ctx.strokeStyle = colour;
+  ctx.lineWidth = w;
+  ctx.stroke();
 }
 
 /** one pass of the ledges: 'back' draws the slices past the rock's edge (before the rock), 'front' the rest (after it) */
@@ -230,6 +259,7 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
     if (a1 < -lim || a0 > lim) continue;
     if (a0 < -lim) a0 = -lim;
     if (a1 > lim) a1 = lim;
+    let n = 0;
     for (let c0 = a0; c0 < a1 - 1e-6; ) {
       // (left to right: past the front the climb grows along the slice, so it is judged a little ahead, as the rock's)
       const da = Math.min(a1 - c0, sliceWidth(c0 < 0 ? c0 : c0 + 0.05, R, TILT_SIN, k));
@@ -238,11 +268,25 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
       if (Math.abs(mid) > Math.PI / 2 !== back) continue;
       const x0 = (v.axis + R * Math.sin(start)) * k, x1 = (v.axis + R * Math.sin(c1)) * k;
       const y = (pl.y - v.camY - rise(R, mid)) * k - 2 + shakeY;
+      // (the slice's two top corners at the curve's own height: it is sheared to them, so every line on the ledge, its top, its moss band
+      //  and its joints, runs on smooth round the spire instead of stepping slice to slice: the lead's send-back 12-19)
+      const yA = (pl.y - v.camY - rise(R, start)) * k - 2 + shakeY, yB = (pl.y - v.camY - rise(R, c1)) * k - 2 + shakeY;
       const shade = Math.min(LEDGE_SHADES - 1, Math.floor(Math.abs(mid) / (Math.PI / 2 / LEDGE_SHADES) + (back ? 1 : 0) + (go > 0 ? 1 : 0)));
       let u = (((v.centre + start * s.r - pl.x) * TS) % texW + texW) % texW;
       const uw = Math.min(da * s.r * TS, texW);
       if (u + uw > texW) u = texW - uw;
-      stamp(ctx, b.ledges[shade], u, 0, uw, texH, x0, x1, y, h);
+      shearStamp(ctx, b.ledges[shade], u, uw, texH, x0, x1, yA, yB, h);
+      void y;
+      // (the edge's points: the slice's two top corners, the curve's own height at each)
+      if (!back && n < RIM.max - 1) {
+        if (n === 0) { rimX[n] = x0; rimY[n] = (pl.y - v.camY - rise(R, start)) * k - 2 + shakeY; n++; }
+        rimX[n] = x1; rimY[n] = (pl.y - v.camY - rise(R, c1)) * k - 2 + shakeY; n++;
+      }
+    }
+    // (front: a smooth line along the top and along the foot, over the slices' stepped edges)
+    if (!back) {
+      rimLine(ctx, n, RIM.w * 0.5, RIM.top, RIM.w);
+      rimLine(ctx, n, h - RIM.w * 0.5, RIM.foot, RIM.w);
     }
   }
 }
@@ -285,14 +329,17 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     const H = (yB - yA) * k, top = (yA - v.camY) * k;
     for (let a0 = -Math.PI / 2; a0 < Math.PI / 2 - 1e-6; ) {
       const a1 = Math.min(Math.PI / 2, a0 + sliceWidth(a0 < 0 ? a0 : a0 + 0.05, s.r, TILT_SIN, k)), mid = (a0 + a1) / 2;
-      const u0 = stripU(s, v.centre + a0 * s.r) * TS, uw = (a1 - a0) * s.r * TS, y = ry(s, v, top, mid);
-      if (u0 + uw <= W) stamp(ctx, b.rock, u0, v0, uw, vh, rx(s, v, a0), rx(s, v, a1), y, H);
+      // (each slice sheared to the curve's height at its two sides: the courses and joints run on round, never stair-stepped; the lead's
+      //  send-back 12-19. ENG-49A's first proof stamped them square for the cost: spireprof measures the shear against it)
+      const u0 = stripU(s, v.centre + a0 * s.r) * TS, uw = (a1 - a0) * s.r * TS, yA = ry(s, v, top, a0), yB = ry(s, v, top, a1);
+      if (u0 + uw <= W) shearStamp(ctx, b.rock, u0, uw, vh, rx(s, v, a0), rx(s, v, a1), yA, yB, H, v0);
       else {
         // (the strip's own seam: the slice is cut in two at it, each part to its share of the angle)
-        const w1 = W - u0, am = a0 + ((a1 - a0) * w1) / uw;
-        if (w1 > 0.01) stamp(ctx, b.rock, u0, v0, w1, vh, rx(s, v, a0), rx(s, v, am), y, H);
-        if (uw - w1 > 0.01) stamp(ctx, b.rock, 0, v0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), y, H);
+        const w1 = W - u0, am = a0 + ((a1 - a0) * w1) / uw, ym = ry(s, v, top, am);
+        if (w1 > 0.01) shearStamp(ctx, b.rock, u0, w1, vh, rx(s, v, a0), rx(s, v, am), yA, ym, H, v0);
+        if (uw - w1 > 0.01) shearStamp(ctx, b.rock, 0, uw - w1, vh, rx(s, v, am), rx(s, v, a1), ym, yB, H, v0);
       }
+      void mid;
       a0 = a1;
     }
     const L = Math.round((v.axis - s.r) * k), Rr = Math.round((v.axis + s.r) * k);
