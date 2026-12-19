@@ -300,28 +300,24 @@ function drawBody(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: nu
 }
 
 /**
- * Where a run's rock tiles start (world px): from the run's own first point, so two runs never repeat in step. Columns are laid from it
- * and every other tile across is drawn MIRRORED (its edges meet its neighbour's edges, so no seam): the moss blotches of 4-1's face no
- * longer repeat every 512 px down a long slope (the lead's send-back 1, 12-19)
+ * Where a run's rock tiles start (world px): from the run's own first point, so two runs never repeat in step (the lead's send-back 1,
+ * 12-19). Mirroring every other tile was tried (60eacaf48): it put mirror axes down the rock, carved-looking arches, worse than the
+ * repeat (stills/sendbacks/rock-pick.jpg); one tile still repeats every 512 px across a run: a second painted take breaks that
  */
 function rockOrigin(run: MossRun): { x: number; y: number } {
   const T = GORGE_ART.face, p = run.pts[0];
   return { x: p.x - (((p.x * 0.618 + p.y) % T.w) + T.w) % T.w, y: p.y - (((p.y * 0.382 + p.x) % T.h) + T.h) % T.h };
 }
 
-/** the rock in one column [a, b) from y0 down to y1, tiled from the origin `o`, every other tile across mirrored (rockOrigin) */
+/** the rock in one column [a, b) (inside one tile across) from y0 down to y1, tiled from the origin `o` (rockOrigin) */
 function rockRect(ctx: CanvasRenderingContext2D, pic: HTMLImageElement, o: { x: number; y: number }, a: number, b: number, y0: number, y1: number) {
   if (!(b > a) || !(y1 > y0)) return;
   const T = GORGE_ART.face, sx = pic.naturalWidth / T.w, sy = pic.naturalHeight / T.h;
-  const i = Math.floor((a - o.x) / T.w), tx = o.x + i * T.w, flip = (i & 1) === 1;
-  // (in a mirrored tile the column reads the picture from its far side)
-  const u = flip ? T.w - (b - tx) : a - tx;
-  if (flip) { ctx.save(); ctx.translate(a + b, 0); ctx.scale(-1, 1); }
+  const tx = o.x + Math.floor((a - o.x) / T.w) * T.w;
   for (let ty = o.y + Math.floor((y0 - o.y) / T.h) * T.h; ty < y1; ty += T.h) {
     const ya = Math.max(y0, ty), yb = Math.min(y1, ty + T.h);
-    ctx.drawImage(pic, u * sx, (ya - ty) * sy, (b - a) * sx, (yb - ya) * sy, a, ya, b - a, yb - ya);
+    ctx.drawImage(pic, (a - tx) * sx, (ya - ty) * sy, (b - a) * sx, (yb - ya) * sy, a, ya, b - a, yb - ya);
   }
-  if (flip) ctx.restore();
 }
 
 /** a floor meeting a run's ground end: the end's x, the floor's top, and the side the floor is on (-1 left of the run, 1 right) */
