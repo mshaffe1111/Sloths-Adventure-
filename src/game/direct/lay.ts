@@ -589,7 +589,14 @@ export function withRooms(st: GeneratedStage, make: (platforms: readonly Platfor
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
   const st = withNets(layRows(config, L, setting), L.beats);
-  return L.spire ? { ...st, spire: L.spire } : st;
+  if (!L.spire) return st;
+  // (a spire door is a way on the level check walks: the floor under its mouth to the floor under its far mouth, spire/spireDoor.ts)
+  const under = (x: number, y: number) => st.platforms.find((p) => p.y === y && p.x <= x && p.x + p.width >= x);
+  const links = (L.spire.doors ?? []).flatMap((d) => {
+    const a = d.to === null ? undefined : under(d.x, d.y), b = d.to === null ? undefined : under(d.to, d.y);
+    return a && b && a !== b ? [{ from: a.id, to: b.id }] : [];
+  });
+  return { ...st, spire: L.spire, ...(links.length ? { links: [...(st.links ?? []), ...links] } : {}) };
 }
 
 function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {

@@ -35,7 +35,7 @@ export const SWING_PACE = 430;
 /** stageTime's overheads are for its typical player; the quick player does them this much faster */
 export const K = MODEL_TYPICAL.alpha / MODEL_FAST.alpha;
 
-export type MoveKind = 'walk' | 'drop' | 'hop' | 'jump' | 'bounce' | 'timedHop' | 'glide' | 'climb' | 'swing' | 'rope' | 'lift' | 'draft' | 'presumed'
+export type MoveKind = 'walk' | 'drop' | 'hop' | 'jump' | 'bounce' | 'timedHop' | 'glide' | 'climb' | 'swing' | 'rope' | 'lift' | 'draft' | 'presumed' | 'door'
   // (a let-go from a liana onto a log of the river under it, and a jump off a riding log up to a liana: METER-3, R-165.287)
   | 'lianaDrop' | 'logCatch'
   // (a water wheel ridden from its jetty to its street: board a bucket, ride it up, step off: ENG-26b, score.ts wheelChallenges)
@@ -658,6 +658,14 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
   let penalty = 0;
   if (a.kind === 'plat' && b.kind === 'plat') {
     const A = a.plat!, B = b.plat!;
+    // (a spire door from A to B, spire/spireDoor.ts: he walks to its mouth and goes through, out of the far mouth on B)
+    const door = ((stage as { spire?: { doors?: Array<{ x: number; y: number; to: number | null }> } }).spire?.doors ?? [])
+      .find((d) => d.to !== null && d.y === A.y && d.y === B.y && d.x >= ext(A)[0] && d.x <= ext(A)[1] && d.to >= ext(B)[0] && d.to <= ext(B)[1]);
+    if (door && kind === 'graph') {
+      walkTo(door.x, A.y);
+      segs.push({ kind: 'door', x0: door.x, y0: A.y, x1: door.to!, y1: B.y, dt: 1.1, plat: B, from: A });
+      return { segs, at: { x: door.to!, y: B.y }, cost: sum(segs) };
+    }
     const [ax0, ax1] = ext(A), [bx0, bx1] = ext(B);
     let tx: number, lx: number;
     if (bx0 >= ax1) { tx = ax1; lx = bx0; }

@@ -8,6 +8,7 @@
  * and the quota items are all reachable.
  */
 import { spireKindFaults } from './spire/spireKinds.ts';
+import { spireDoorFaults } from './spire/spireDoor.ts';
 import { netJoins } from './net.ts';
 import { goalCountsPetals } from './goals.ts';
 import { withSetting } from './settingDials.ts';
@@ -645,7 +646,7 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
   }
   // (a turning spire draws round only the kinds it knows: anything else laid on one is in play but not drawn, spire/spireKinds.ts)
   if (!opts.walls && laid.spire) {
-    const kinds = spireKindFaults(laid);
+    const kinds = [...spireKindFaults(laid), ...spireDoorFaults(laid.spire, laid.platforms)];
     if (kinds.length) {
       res.errors.push(...kinds.map((k) => `on the turning spire: ${k}`));
       res.ok = false;

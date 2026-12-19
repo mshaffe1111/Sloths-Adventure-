@@ -108,6 +108,8 @@ import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { spireCamX, type SpireSpec } from './spire/spire.ts';
 import { clipOutsideRock, drawSpire, spireArtRelease } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
+import { doorAt, doorFrame, type DoorRun } from './spire/spireDoor.ts';
+import { drawDoorMouth } from './spire/spireDoorArt.ts';
 import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
@@ -991,6 +993,8 @@ export class GameEngine {
   private slideRun: SlideRun | null = null;
   /** 4-9's turning spire (spire/spire.ts): the stage plays flat and is drawn round, the camera's middle on him (renderSpire) */
   private spire: SpireSpec | null = null;
+  /** a spire door's transit under way (spire/spireDoor.ts) */
+  private doorRun: DoorRun | null = null;
   /** the spire's projecting context, reused every frame (spire/spireCtx.ts) */
   private readonly spireCtx = new SpireCtx();
   /** Meeca's thought cloud: her box and the way ahead of her it keeps off (the law, D10), reused every frame; and where it was drawn last (for the tests) */
@@ -1464,6 +1468,7 @@ export class GameEngine {
     this.field = st.pods?.length || st.gates?.length || this.clusters.length ? new FieldPlay(st.pods ?? [], st.gates ?? [], this.platforms, this.vines, this.clusters) : null;
     if (this.currentStage.dot) this.startDot(this.currentStage.dot);
     this.spire = this.currentStage.spire ?? null;
+    this.doorRun = null;
     if (!this.spire) spireArtRelease();
     if (this.proto?.meeca) this.startMeeca(this.proto.meeca);
     this.slideRun = null;
@@ -2171,6 +2176,8 @@ export class GameEngine {
     if (this.dotRun) return this.stepDot(dt);
     if (this.slideRun?.sliding) return this.stepSlide(dt);
     if (this.slideRun) this.slideRun.side(dt, this.player, this.input.state);
+    // 4-9's spire doors (spire/spireDoor.ts): in at a mouth with Up; while he is inside, the stage is held and the spire turns
+    if (this.spire?.doors?.length && this.stepSpireDoor(dt)) return;
     // Meeca's stage: she cannot fight, and while the card, a catch or the ending is on, the controls are not hers
     if (this.mc) this.mc.filter(this.input.state as MeecaControls);
     {
@@ -2205,6 +2212,12 @@ export class GameEngine {
       this.input.onSwing = !!p.isVineSwinging;
       this.input.onRope = !!p.hanging;
       this.input.onNet = p.netId !== undefined;
+    }
+    // (in a spire door's mouth Up goes in, never jumps: the vine rule, spire/spireDoor.ts; read by the touch layer, the keys and the stick)
+    if (this.spire?.doors?.length) {
+      const inMouth = p.grounded && !!doorAt(this.spire.doors, p.x, p.y);
+      if (inMouth) this.input.onVine = true;
+      else if (!this.refined) this.input.onVine = false;
     }
     // (Meeca never kicks: a sideways flick is a run, unless her hands are full: then it throws)
     if (this.mc) this.input.kickNear = !!this.kit?.holding;
@@ -8018,7 +8031,7 @@ export class GameEngine {
     const [camLo, camHi] = camXRange(this.currentStage.config.levelWidth, vw, towerWalls);
     this.camera.x = Math.max(camLo, Math.min(camHi, this.camera.x));
     // (on a turning spire the view's middle is always him: walking turns the spire, spire.ts spireCamX)
-    if (this.spire) this.camera.x = spireCamX(p.x, vw);
+    if (this.spire) this.camera.x = spireCamX(this.doorRun ? doorFrame(this.doorRun).centre : p.x, vw);
     const maxY = this.currentStage.config.levelHeight - vh;
     // a normal stage never shows past its top; a boss arena in a tall window may (the sky simply continues), and so may a puzzle room
     // pulled back further than the level is tall (upright): its foot stays the level's foot, the extra is sky over the top
@@ -9687,6 +9700,39 @@ export class GameEngine {
     profEnd(this.player.x, (what, detail) => recorder.event(what, detail));
   }
 
+  /**
+   * 4-9's spire doors (spire/spireDoor.ts). Standing in a mouth, the input's vine rule is on (Up there is no jump: the touch layer's slide
+   * up, the keys' Up and the stick's up all read as Up) and Up takes him in. While a transit runs the stage is held (no physics, no harm):
+   * he is put at the frame's x on the door's floor, the camera's middle follows the frame (the spire turns half round), and at its end he
+   * stands in the far mouth (or back out of a dead end), facing on. Returns true while a transit holds the frame.
+   */
+  private stepSpireDoor(dt: number): boolean {
+    const p = this.player, doors = this.spire!.doors!;
+    if (!this.doorRun) {
+      if (!p.grounded || p.climbing || p.hanging || this.isGameOver) return false;
+      const d = doorAt(doors, p.x, p.y);
+      if (!d || !this.input.state.up || this.input.state.jumpPressed) return false;
+      // (a dead end says nothing: its mouth's rock fall shows it, and Dot is quiet on this climb, World 4's mix 4-9)
+      this.doorRun = { door: d, t: 0 };
+    }
+    const run = this.doorRun!;
+    run.t += dt;
+    const f = doorFrame(run);
+    Object.assign(p, { x: f.x, y: run.door.y, vx: 0, vy: 0, grounded: true });
+    p.invincibleTimer = Math.max(p.invincibleTimer, 0.3);
+    this.input.state.up = false;
+    this.input.state.jumpPressed = false;
+    if (f.done) {
+      this.doorRun = null;
+      p.facing = run.door.to === null ? (p.facing === 1 ? -1 : 1) as 1 | -1 : p.facing;
+      this.input.onVine = false;
+      return false;
+    }
+    this.gameTime += dt;
+    this.updateCamera(dt);
+    return true;
+  }
+
   /** the stage's pickups, the exit totem among them (render's world pass; on a turning spire, renderSpire draws them through the
    *  projecting context, spire/spireCtx.ts) */
   private drawCollectibles(ctx: CanvasRenderingContext2D) {
@@ -9749,6 +9795,7 @@ export class GameEngine {
     this.w4?.drawBack(w, t, view, this.currentStage.zones ?? [], this.platforms);
     drawZoneBases(w, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     if (this.ropes.length) drawRopes(w, this.ropes, t, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
+    for (const d of s.doors ?? []) { drawDoorMouth(w, d.x, d.y, d.to !== null); if (d.to !== null) drawDoorMouth(w, d.to, d.y, true); }
     this.drawWaterAndFlags(w, world);
     this.drawCollectibles(w);
     this.w4?.drawOverShrine(w, t);
@@ -9763,9 +9810,15 @@ export class GameEngine {
       const fade = this.glide.left < 0.3 ? 0.4 + this.glide.left * 2 : 1;
       if (!drawGlideSprite(ctx, p.x, p.y, this.glideOpen, this.gameTime, lean, fade)) drawGlideLeaf(ctx, p.x, p.y, this.glideOpen, this.gameTime, lean, fade);
     }
-    heroClipsLive(true);
-    drawHeroSloth(ctx, p, this.gameTime);
-    heroClipsLive(false);
+    // (going through a door he fades into the mouth and out of the far one: spire/spireDoor.ts doorFrame)
+    const show = this.doorRun ? doorFrame(this.doorRun).show : 1;
+    if (show > 0.02) {
+      ctx.globalAlpha = show;
+      heroClipsLive(true);
+      drawHeroSloth(ctx, p, this.gameTime);
+      heroClipsLive(false);
+      ctx.globalAlpha = 1;
+    }
     ctx.restore();
     profMark(ctx, 'hero');
     const wf = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k });

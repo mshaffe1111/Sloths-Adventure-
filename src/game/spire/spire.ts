@@ -29,6 +29,8 @@ export interface SpireSpec {
   /** the rock's top and foot (y): above and below it, the backdrop */
   top: number;
   foot: number;
+  /** its doors through to the far face, and its dead ends (spireDoor.ts) */
+  doors?: import('./spireDoor.ts').SpireDoor[];
 }
 
 /** a ledge written once in turn space: its two ends (px round from turn 0's angle 0, 0..C, a1 > a0; a ledge may run past C) and its floor */
