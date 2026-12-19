@@ -1,0 +1,11 @@
+castBots 3-2, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 12/12; under the floor 0; time median 145.8 s (min 134.9); hits 17 lives 0 (foe:ocelot 17); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 96
+kid    easy   PASS 12/12; under the floor 0; time median 143.3 s (min 143.2); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 60
+adult  normal PASS 12/12; under the floor 0; time median 134.8 s (min 134.7); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 96
+adult  easy   PASS 12/12; under the floor 0; time median 130.4 s (min 130.3); hits 0 lives 0 (none); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 60
+child  normal PASS 12/12; under the floor 0; time median 223.9 s (min 203.5); hits 15 lives 0 (foe:ocelot 15); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 96
+child  easy   PASS 12/12; under the floor 0; time median 184.8 s (min 170.6); hits 4 lives 0 (foe:ocelot 4); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 60
+middle normal PASS 12/12; under the floor 0; time median 157.5 s (min 147.5); hits 3 lives 0 (foe:ocelot 3); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 96
+middle easy   PASS 12/12; under the floor 0; time median 144.4 s (min 143.4); hits 3 lives 0 (foe:ocelot 3); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 60
+expert normal PASS 12/12; under the floor 0; time median 146.3 s (min 145.7); hits 4 lives 0 (foe:ocelot 4); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 96
+EXIT 0

@@ -1,0 +1,3 @@
+src/game/netFarBots.test.ts rc=0 # pass 7 # fail 0 
+src/game/w4Runtime.test.ts rc=0 # pass 15 # fail 0 
+tools/inspect/firsttimer.test.ts rc=0 # pass 27 # fail 0 
