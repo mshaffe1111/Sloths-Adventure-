@@ -65,7 +65,7 @@ const REST = 1200;
 const GAP = { normal: 550, easy: 450 } as const;
 /** the catches under lips D and E: this far under the lip; each vine climbs CLIMB from its catch to the next run's top (the lead's plan,
  *  12-19: the slowest animal climbs slowly, then the mountain carries him down) */
-const CATCH = 600, CLIMB = 1300;
+const CATCH = 600, CLIMB = 1800;
 /** the spray's high ledge and the leaf chain's ledge, under the spray run's start and over the chain's lip (y offsets; 4-42's own: the
  *  lead's plan item 4, 500 px higher each, was tried 12-19 and refused by the level check: thrown off the lip at speed he meets the
  *  ledge's wall before the lift (about 240 px/s, measured) has raised him that far, and a basin is no way into the lift) */

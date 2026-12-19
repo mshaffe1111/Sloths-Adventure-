@@ -128,14 +128,14 @@ test('no slot under a lip: every ledge, catch and basin under a lip starts at th
   }
 });
 
-test("the climbs (the lead's plan, 12-19): lips D and E each throw him onto a catch 600 under, a vine 1,300 up to the next top (1,800 stranded the bots 220 px under the top, castBots a86b45133; 1,300 is 7d's, which strands none); back up the mountain is two vines of 1,300 with a ledge between", () => {
+test("the climbs (the lead's plan, 12-19): lips D and E each throw him onto a catch 600 under, a vine 1,800 up to the next top (a player holding Up climbs it to the floor in 8.3 s, both settings: the bots' stall there is the bot's, the engine line's); back up the mountain is two vines of 1,300 with a ledge between", () => {
   for (const s of SETTINGS) {
     const M = MARKS_47[s], climbs = all(s, 'climbs');
     for (const [name, lip, low, top] of [['lip D', M.lipD, M.ledgeD, M.climbTop], ['lip E', M.lipE, M.catchE, M.climbTop2]] as const) {
       assert.equal(low[2] - lip.y, 600, `${s}: ${name}'s catch`);
-      assert.ok(climbs.some((c) => c.x === top[0] - 24 && c.top === top[2] && c.bottom === low[2] && c.bottom - c.top === 1300), `${s}: ${name}'s vine`);
+      assert.ok(climbs.some((c) => c.x === top[0] - 24 && c.top === top[2] && c.bottom === low[2] && c.bottom - c.top === 1800), `${s}: ${name}'s vine`);
     }
-    assert.ok(climbs.some((c) => c.top === M.upLedge[2] && c.bottom - c.top === 1300) && climbs.some((c) => c.top === M.upTop[2] && c.bottom === M.upLedge[2] && c.bottom - c.top === 1300), `${s}: back up the mountain`);
+    assert.ok(climbs.some((c) => c.top === M.upLedge[2] && c.bottom - c.top === 1800) && climbs.some((c) => c.top === M.upTop[2] && c.bottom === M.upLedge[2] && c.bottom - c.top === 1300), `${s}: back up the mountain`);
   }
 });
 

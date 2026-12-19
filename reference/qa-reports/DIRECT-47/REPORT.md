@@ -29,11 +29,11 @@ the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on 
 | 6 | the rest pool | a flag, a heart, a fall behind, the panel 'slide.rest' |
 | 6b | the high road by leaf (turn) | the fork again: its shelf only with Jump held from just before the lip (proved in the engine); its run-out is the calm flat with Dot's rock line |
 | 7 | rocks and spray | 4-41's two rocks, a flagged flat between them; the calm flat where the bar's half (the wayside line) falls; 4-42's lip beside the side fall, the spray lifts the leaf to the high ledge |
-| 7b | rocks into a lip, the climb (turn) | a rock, lip D throws him onto a catch 600 down, a vine 1,800 up |
+| 7b | rocks into a lip, the climb (turn) | a rock, lip D throws him onto a catch 600 down, a vine 1,300 up (1,800 stranded the bots 220 px under its top) |
 | 7c | the leaf chain (turn) | a lip over a wide drop, a spray in it lifts the leaf, the ledge past it |
 | 7d | back up the mountain (turn) | two vines of 1,300 with a ledge between (the lead's split) |
 | 8 | the long one + the pipe (turn) | the longest slide past a tall fall; its lip throws him onto a run that dips into mossPipe's U; the U's lip throws him out |
-| 8b | three rocks, the last climb (turn) | a rock, a flagged flat, two rocks 300 apart into lip E; a catch 600 down, a vine 1,800 up |
+| 8b | three rocks, the last climb (turn) | a rock, a flagged flat, two rocks 300 apart into lip E; a catch 600 down, a vine 1,300 up |
 | 9 | the last lip | the closing slide onto the last floor (the one stop); the shrine at the sheer edge; the sail into the white; no words |
 
 ## The words (directLevel47.test holds each verbatim)
@@ -59,9 +59,13 @@ the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on 
 | registrycheck, knowncheck | registrycheck 4-7: a hand-made level, its sheets registered; knowncheck PASS | registrycheck.txt, knowncheck.txt |
 | coveragecheck | FAIL (1) "beat:eaglet nests": the SAME on base 99e3ca85d (inherited) | coveragecheck*.txt |
 | castBots 4-7 1-40 both, fake (bca8adf8a, before the plan) | **2/360**: the fork-shelf loop (bot) on ~every run; the fall through a run's rock at lips D/E (engine). Re-run waits on ENG-MOSSBODY | castbots/ |
+| castBots 4-7 1-40 both, fake, 78969cc65 (release + mossend + mossbody 1-3, the vines 1,300) | **359/360, none under 2:00**; kid N median 137.7 s (min 137.0), E 155.0; adult N 159.7 / E 166.2; middle 180.7 / 186.1; expert N 170.3; child E 40/40, N 39/40 (s17: caught lip E's vine from the air, jumped left off it near its top, 8 fall-backs: the bot's) | castbots/castbots-fake-78969cc65.txt, trace-child-normal-s17-*.txt |
+| … on a86b45133 (vines 1,800) | 260/360: every miss on the 1,800 vines ('no way on' 220 px under the top) -> the vines 1,300 | castbots/castbots-fake-a86b45133.txt |
+| slideBots on 4-7 (its own tool runs only toys47.ts; its pass read off the castBots rows: no rescue, no heart, no life) | 347/360 (13 runs one 'other' hit each, middle Easy 9) | castbots/rows-fake-78969cc65.jsonl |
+| realReach 4-7, a86b45133, both | exit true, missed 0, traps none, dieOnly 0; pickupCheck [] | reach47-a86b45133.txt |
 | 4-7-naming test files (38) | 33 green; towerBots, stageModes and stageQuality ('the lane check': the first old-generator stage with a fork, any world; 25/25, it passes on fdf87b203 and failed on mine) re-found by property; reds: levels.test + w4Runtime flags (the moss-flag piece), w4Runtime warm-air teach (green once the lead's line was laid), w4Runtime 'warm air (4-7) … lost in the mist' and w4LongDrop.test's real-engine test: the old builder's retirement, the engine line's (the lead, 4:54 PM) | named47/, named47b/ |
 | unit suite, first run (ea0330058, the first layout) | reds read: artUse nestEmpty, climbTime 4-5, directLevel32 (all the same on base 99e3ca85d: base-*.txt), flowerReach 12 moss rows (fixed by mossend: 5/5 at bca8adf8a), towerBots 4-7 (re-found) | suite run in scratch |
-| NOT RUN YET | castBots on the shipping head, slideBots on 4-7, drawcheck 4-7, frame gaps, heap vs 4-6, the lines trace, seedlist, the suite on the final head | — |
+| NOT RUN YET | castBots --input touch, the moss-flag respawn (job 4), drawcheck 4-7, frame gaps, heap vs 4-6, the lines trace, seedlist, the suite on the final head | — |
 
 ## Stills (stills-bca8adf8a/, 390x844 and 844x390 at 2x, the adult page bot, sheets included)
 Looked at every one. Reads: the spur over the gorge, the surprised slide, Dot's cards, lip B over its catch and vine, both forks, the panel,
