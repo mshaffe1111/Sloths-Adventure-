@@ -66,6 +66,7 @@ import { drawDrapedPair } from './pairArt.ts';
 import { drawFieldVine } from './vineFieldArt.ts';
 import { cachedLinearGradient } from './gradCache.ts';
 import { DRESS_FOOT, cachedBake, footCut, type DressFoot } from './columnDress.ts';
+import { trackInk, type InkBox } from './inkBox.ts';
 export { fitTrunks };
 type DecoLeaves = { x: number; y: number; w: number; flip?: boolean; kind?: 'bushWide' | 'fernClump' | 'bushTall' };
 let decoTrunks: ReadonlyArray<DecoTrunk> = [];
@@ -1511,7 +1512,9 @@ function drawWallChunks(
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      // (only where its paint can be: the rest of the square is clear and changes no pixel, inkBox.ts)
+      const q = squarePart(cv, tileInk.get(cv), s, cx, cy);
+      if (q) ctx.drawImage(cv, q.sx, q.sy, q.sw, q.sh, q.dx, q.dy, q.dw, q.dh);
     }
   // the darkening with depth, by the view (drawSoil's, with the set-back shade folded into its colour)
   const [sr, sg, sb, sa] = WALL_SET_BACK;
@@ -2426,7 +2429,9 @@ function drawGroundChunks(ctx: CanvasRenderingContext2D, platforms: Platform[], 
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
+      // (only where its paint can be: the rest of the square is clear and changes no pixel, inkBox.ts)
+      const q = squarePart(cv, tileInk.get(cv), s, cx, cy);
+      if (q) ctx.drawImage(cv, q.sx, q.sy, q.sw, q.sh, q.dx, q.dy, q.dw, q.dh);
     }
   return true;
 }
@@ -2447,16 +2452,39 @@ function paintTile(platforms: Platform[], banks: Platform[], cx: number, cy: num
   g.imageSmoothingEnabled = true;
   g.imageSmoothingQuality = 'high';
   g.setTransform(scale, 0, 0, scale, -(x - CHUNK_PAD) * scale, -(y - CHUNK_PAD) * scale);
+  // (where its paint can reach, from the draws themselves: drawGroundChunks draws the square over that box alone, inkBox.ts)
+  const ink = trackInk(g);
   // (the soil's darkening follows the ground line only here, painted once into the square: drawn live, a frame whose squares are not
   // all painted yet keeps one gradient a bank, PERFORMANCE-RULES §8's per-frame limit)
   if (groundLook === 'bough') {
     drawBoughGround(g, banks, boughJoins, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300 }, true);
-    return cv;
+  } else {
+    groundDepth = groundLine(banks, groundCeilings(platforms, banks));
+    drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
+    groundDepth = null;
   }
-  groundDepth = groundLine(banks, groundCeilings(platforms, banks));
-  drawGround(g, platforms, banks, { x0: x - CHUNK_PAD - 300, x1: x + CHUNK + CHUNK_PAD + 300, y0: y - CHUNK_PAD, y1: y + CHUNK + CHUNK_PAD + 4 });
-  groundDepth = null;
+  tileInk.set(cv, ink.stop());
   return cv;
+}
+
+/**
+ * where a painted square's paint can be (inkBox.ts; null: none at all), in its canvas's pixels. A square near a bank was drawn whole, a
+ * full screen of it a frame over 4-42's basin, where the bank's paint reaches a corner of it or none of it (ENG-FALLDRAW)
+ */
+const tileInk = new WeakMap<HTMLCanvasElement, InkBox | null>();
+/**
+ * The part of a ground square (its canvas `cv`, painted at `s`) to draw, as drawImage's source and world rect: the square's own
+ * CHUNK x CHUNK less what its ink box leaves out (the whole square when the box is not known); null: nothing in it is painted
+ */
+export function squarePart(cv: { width: number; height: number }, ink: InkBox | null | undefined, s: number, cx: number, cy: number): { sx: number; sy: number; sw: number; sh: number; dx: number; dy: number; dw: number; dh: number } | null {
+  const sx = CHUNK_PAD * s, sy = CHUNK_PAD * s, sw = CHUNK * s, sh = CHUNK * s;
+  const whole = { sx, sy, sw, sh, dx: cx * CHUNK, dy: cy * CHUNK, dw: CHUNK, dh: CHUNK };
+  if (ink === undefined) return whole;
+  if (ink === null) return null;
+  const x0 = Math.max(sx, ink.x0), y0 = Math.max(sy, ink.y0), x1 = Math.min(sx + sw, ink.x1), y1 = Math.min(sy + sh, ink.y1);
+  if (!(x1 > x0 && y1 > y0)) return null;
+  if (x0 === sx && y0 === sy && x1 === sx + sw && y1 === sy + sh) return whole;
+  return { sx: x0, sy: y0, sw: x1 - x0, sh: y1 - y0, dx: cx * CHUNK + (x0 - sx) / s, dy: cy * CHUNK + (y0 - sy) / s, dw: (x1 - x0) / s, dh: (y1 - y0) / s };
 }
 
 /** a platform the branch loop may draw as a PERCH (drawPerchArt) over a climb's top: its own filter (R-165.687) */
