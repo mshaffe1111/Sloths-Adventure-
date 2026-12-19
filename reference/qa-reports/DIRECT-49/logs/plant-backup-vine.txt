@@ -1,0 +1,4 @@
+not ok 5 - every vine up lands him before a gap, never past one; no ring's gap is in a jump's reach from the ring below
+  error: 'normal: the back-up vine at 2980 on ring 1 is not before a gap'
+# pass 6
+# fail 1

@@ -287,6 +287,7 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-8.collar", "4-8", "stage hint", "info", "That collar. That's his.", "That collar. That's his.", null, null, "the General's collar"],
   ["say.4-8.spire", "4-8", "stage hint", "story", "Her spire. That's where we're going, isn't it?", "Her spire. That's where we're going, isn't it?", null, null, null],
   ["say.4-9.turn", "4-9", "stage hint", "info", "Walk on. Her spire turns as you go!", "Walk on. Her spire turns as you go!", null, null, "the spire"],
+  ["say.4-9.fern", "4-9", "stage hint", "info", "A fern! Stand still beside it, and it grows.", "A fern! Stand still beside it, and it grows.", null, null, "the curled fern"],
   ["say.4-9.door", "4-9", "stage hint", "info", "A door! Slide your thumb up to go through.", "A door! Slide your thumb up to go through.", null, null, "the door"],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],

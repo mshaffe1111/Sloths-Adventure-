@@ -27,7 +27,7 @@
  * ruling A, 12-19 4:38 PM; both settings use the engine's 1.1 s until it lands.) The glide gap is 380 on both (spireMovesHarness.ts
  * MOVES_ROW.glide: Easy's landing help carries a jump further; at 360 a late double jump crossed).
  *
- * The words: Dot's two teach lines are ONE row each in dotLinesData.ts (LINE_IDS_49); the panel by id (storyStage.ts STAGE_PANELS
+ * The words: Dot's three teach lines (the turn, the fern, the first door) are ONE row each in dotLinesData.ts (LINE_IDS_49); the panel by id (storyStage.ts STAGE_PANELS
  * 'spire.look'); the crumble line is the kit's own (spireArt.ts LEDGE_LOOK, 'lesson.crumble.stone'), and so is the chimes line (w4Play.ts,
  * 'w4.chime'): nothing is laid for them. directLevel49.test.ts holds them verbatim.
  *
@@ -41,7 +41,7 @@ import type { SpireDoor } from '../spire/spireDoor.ts';
 import { DOT_LINES } from '../dotLinesData.ts';
 
 /** the level's lines by their dotLinesData id (the lead's words, 12-19: a change is a text edit in that one row) */
-export const LINE_IDS_49 = { turn: 'say.4-9.turn', door: 'say.4-9.door' } as const;
+export const LINE_IDS_49 = { turn: 'say.4-9.turn', fern: 'say.4-9.fern', door: 'say.4-9.door' } as const;
 const line = (id: string): string => {
   const r = DOT_LINES.find((q) => q[0] === id);
   if (!r?.[5]) throw new Error(`4-9: no line '${id}' in dotLinesData.ts`);
@@ -118,6 +118,8 @@ export const HOP = 120, STONE_W = 160, STONE_UP = 40;
 
 /** where Dot teaches the turn: on the foot, where he first walks (x) */
 export const TURN_SAY = 700;
+/** where Dot teaches the frond (the lead's line, 12-19 5:18 PM): on ring 1's calm ground, this far in, before the first frond's stand */
+export const FERN_SAY = 200;
 /** the spawn, on the foot */
 export const SPAWN = 500;
 /** the snail on the foot (x) */
@@ -205,6 +207,7 @@ function layout(setting: Setting): DirectLayout {
   beats.push({
     name: '1 the frond', x0: S1, x1: START[2],
     floors: ring(1, fronds.flatMap((f) => [[f.edge, f.edge + f.gap] as const, ...(f.stone ? [hopOf(f.edge)] : [])])),
+    says: [{ x: S1 + FERN_SAY, text: LINES_49.fern, teach: true, band: [ringY(1) - 50, ringY(1) + 50] }],
     patience: fronds.map((f, i) => ({ id: `frond${i + 1}`, kind: 'frond' as const, x0: f.edge - M.frond.stand, x1: f.edge, floor: ringY(1), fill: M.frond.fill[setting], span: f.gap, dir: 1 as const })),
     climbs: [...fronds.map((f) => (f.stone ? onStone(1, f.edge) : back(1, f.edge - M.frond.stand))), up(2)],
     flags: [flag(1)], hearts: hearts(1),
