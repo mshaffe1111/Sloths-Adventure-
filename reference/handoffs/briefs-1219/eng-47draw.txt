@@ -1,4 +1,4 @@
-ENG-47DRAW: 4-7'S LAST DRAWING ITEMS AND THE OLD 4-7'S RETIREMENT, THREE JOBS. Role engine, Opus 5.5 high. The lead:
+ENG-47DRAW: 4-7'S LAST DRAWING ITEMS, THE OLD 4-7'S RETIREMENT, AND TWO TOY ROWS, FOUR JOBS. Role engine, Opus 5.5 high. The lead:
 session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, pasted.
 Every hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Every push
 carries [skip ci].
@@ -33,7 +33,12 @@ with what only it uses, and its tests (w4LongDrop.test.ts; w4Runtime's "warm air
 mist", which plays it through the id '4-7'), each named; a piece the old builder used that a live stage also uses stays. Bar: the lock
 unchanged (102/102: nothing a shipped stage builds moves), knowncheck, coveragecheck, registrycheck, artcheck (art only the old builder
 used: name it; its pixels stay for the re-pack), every test file that imported what you removed.
-THE BAR (all three, one final head): tsc; every test you touched or that imports what you changed, each in its own process; every
+JOB (4), TWO PIECES NO STAGE LAYS ONCE 4-9 IS REBUILT: Dot's knot that frees a vine, and a boulder over a floor. The old 4-9 was the
+last stage laying either; the new 4-9 (a spire, DIRECT-49) lays neither. Pieces are kept: give each a toy row in threadFixtureStage
+(as the falls toy is played), and point the tests that find "a World 4 stage with a knot of Dot's / a boulder over a floor"
+(w4Runtime's two, dotOutKnot.test) at the toy when no shipped stage has one, every assertion kept, throwing only if neither exists.
+Prove each test green with the old 4-9 in place AND with 4-9's builder removed from the plan (a scratch run).
+THE BAR (all four, one final head): tsc; every test you touched or that imports what you changed, each in its own process; every
 moss test file each in its own process; drawcheck full gate; the lock; castBots 4-1..4-6 seeds 1-12 both settings base = head.
 CHECKPOINTS: (a) 20 min: the merge (conflicts named), job (1)'s finding (what is drawn and covered at x 2350, with numbers) and the
 plan for (2), and WAIT FOR GO; (b) (1) and (2) with their proofs; (c) final.
