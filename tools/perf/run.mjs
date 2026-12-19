@@ -331,7 +331,9 @@ async function playOne(browser, scen, orient) {
         let cost = null;
         if (wantCost) {
           const reps = 15, med = (a) => a.sort((x, y) => x - y)[a.length >> 1];
-          const timed = () => { const t = []; for (let r = 0; r < reps; r++) { const t0 = performance.now(); n = 0; e.gameTime = 40 + si; e.render(); g.getImageData(0, 0, 1, 1); t.push(performance.now() - t0); } return med(t); };
+          // (the page's clock is the harness's fake one: the real one is __perf.realNow)
+          const now = window.__perf.realNow;
+          const timed = () => { const t = []; for (let r = 0; r < reps; r++) { const t0 = now(); n = 0; e.gameTime = 40 + si; e.render(); g.getImageData(0, 0, 1, 1); t.push(now() - t0); } return med(t); };
           const base0 = timed();
           cost = { base: base0, sites: [] };
           for (const [site, ks] of Object.entries(sites)) { skipSet = new Set(ks); cost.sites.push({ site, ms: base0 - timed() }); skipSet = null; }
