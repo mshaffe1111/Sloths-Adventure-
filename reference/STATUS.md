@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:50 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:52 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -109,3 +109,10 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   ascent list), D realPlay re-find by property, F w4Runtime knot re-find (a knot that releases a vine): fix at root. B netCaughtRow: the
   composed rule, minimum not pinned. C 4-5's petals: DIRECT-45P. E realReach climbs no nets (tool gap): an engine lane next. The freeze
   waits for C, E, ENG-FERN and the clue ruling.
+- 11:52 AM: CLUES RULED (stageClue.ts): 4-3 'Stopped at Every Fern' / "Boot scuffs hurry straight past the ferns. Her small prints stop
+  beside each one."; 4-5 'Two Kinds of Knot' / "One knot is a soldier's, tight and square. The other is loose, lazy, and somehow still
+  holding."; 4-6 'A Silver Scale' / "A fish scale as big as your hand, stuck to the rock where she pulled out of her dive." (4-6's old
+  clue named nests 4-6 no longer has; 4-5's had nothing to do with nets.)
+- 11:52 AM LANE LOOK (branches opened): release-0.10.15 60e9d8e5a = M1..M3 one commit each, as told (CHECKED). ENG-47B eeb928d7c merge
+  (parents a2dae1286 + 60e9d8e5a; 34 conflicts named); its src diff vs the union = 27 files of its own pieces (CHECKED). ENG-FERN
+  6ac769c46: the bake made as the stage starts, w4Art/w4Play + tests (4 files). DOTQ, 49B, 45P: nothing pushed yet (started 11:44-11:51).
