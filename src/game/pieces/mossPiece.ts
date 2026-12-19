@@ -22,7 +22,7 @@ import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PlayerState } from '../types.ts';
 import { MOSS, mossAt, mossCamBox, mossPath, mossS, MOSS_CAM, type MossPath, type MossRide, type MossRun } from '../mossSlide.ts';
 import { PHYS } from '../physics.ts';
-import { drawSlidePokey, MOSS_ART, MOSS_ART_FIT, mossPic, warmMossArt, type SlideCell } from '../mossArt.ts';
+import { drawSlidePokey, MOSS_ART, MOSS_ART_FIT, mossPic, mossRockB, warmMossArt, type SlideCell } from '../mossArt.ts';
 import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
 
 /**
@@ -310,10 +310,15 @@ function rockOrigin(run: MossRun): { x: number; y: number } {
 }
 
 /**
- * The painted takes of the rock under the moss, alternated tile by tile across a run (take i % n): today one, 4-1's gorge face. A second
- * take (the lead's next Hugging Face run, 12-19) goes in this list, at the gorge face's tile size, and breaks the 512 px repeat
+ * The painted takes of the rock under the moss, alternated tile by tile across a run (rockTake): 4-1's gorge face, then the lead's second
+ * take re-cut to meet it at both edges (mossArt.ts mossRockB): first, second, first... across, so the second never sits beside itself;
+ * each tile column keeps its take down (each wraps top to bottom with itself). Every take is the gorge face's tile size
  */
-const ROCK_TAKES: ReadonlyArray<() => HTMLImageElement | null> = [() => gorgePic('face')];
+const ROCK_TAKES: ReadonlyArray<() => HTMLImageElement | null> = [() => gorgePic('face'), mossRockB];
+/** which take the `i`th tile across a run is drawn from (of `n`): in turn from the run's origin */
+export function rockTake(i: number, n: number): number {
+  return ((i % n) + n) % n;
+}
 const rockTakes: Array<HTMLImageElement | null> = [];
 /** the rock takes loaded now (the first must be: drawBody draws nothing without it) */
 function loadedTakes(): Array<HTMLImageElement | null> {
@@ -326,7 +331,7 @@ function loadedTakes(): Array<HTMLImageElement | null> {
  *  in its take (ROCK_TAKES, in turn; a take not loaded yet falls back to the first) */
 function rockRect(ctx: CanvasRenderingContext2D, takes: ReadonlyArray<HTMLImageElement | null>, o: { x: number; y: number }, a: number, b: number, y0: number, y1: number) {
   if (!(b > a) || !(y1 > y0)) return;
-  const i = Math.floor((a - o.x) / GORGE_ART.face.w), pic = takes[((i % takes.length) + takes.length) % takes.length] ?? takes[0];
+  const i = Math.floor((a - o.x) / GORGE_ART.face.w), pic = takes[rockTake(i, takes.length)] ?? takes[0];
   if (!pic) return;
   const T = GORGE_ART.face, sx = pic.naturalWidth / T.w, sy = pic.naturalHeight / T.h;
   const tx = o.x + i * T.w;

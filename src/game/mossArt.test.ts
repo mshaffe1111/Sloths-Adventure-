@@ -8,6 +8,8 @@
  *   - in the REAL engine (4-42, both settings): a lip's throw marks him flung until he is down, and his own jump never does;
  *   - each floor that meets a run's ground end is found (its rock feathered over the floor's end): 4-95 one (its start floor), the toys
  *     that run out onto a floor two, and none where no floor meets the end;
+ *   - the rock under a run takes its tiles in turn from its two takes (the gorge face, the lead's second take re-cut to meet it): never
+ *     the second beside itself across; the second take's file is the face's size and in the inventory;
  *   - the pictures' sizes are the cut's (sizes.json, at 2x world), each file in the inventory (w4-47#*).
  */
 import test from 'node:test';
@@ -15,7 +17,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import './headlessDom.ts';
 import { mossPath, MOSS, type MossRun } from './mossSlide.ts';
-import { mossDecor, mossJoins, slideCell, SLIDE_POSE } from './pieces/mossPiece.ts';
+import { mossDecor, mossJoins, rockTake, slideCell, SLIDE_POSE } from './pieces/mossPiece.ts';
 import { MOSS_ART } from './mossArt.ts';
 import { TOYS_47 } from '../../tools/inspect/toys47.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -144,4 +146,21 @@ test('the floor joins: every toy floor that meets a ground end at its height, an
   // (a floor 40 px under the end, or 40 px short of it, is no join)
   const m = mossPath({ pts: [{ x: 400, y: 500 }, { x: 900, y: 700 }], ends: ['ground', 'ground'] });
   assert.deepEqual(mossJoins([m], [{ x: 0, y: 540, width: 400 }, { x: 940, y: 700, width: 300 }]), []);
+});
+
+test('the rock takes alternate across a run (never the second beside itself), and the second take is the face\'s size, in the inventory', () => {
+  for (let i = -6; i < 6; i++) {
+    assert.notEqual(rockTake(i, 2), rockTake(i + 1, 2), `tiles ${i} and ${i + 1} across share a take`);
+    assert.equal(rockTake(i, 1), 0);
+  }
+  const size = (f: string) => {
+    const buf = fs.readFileSync(new URL(`../assets/w4-41/${f}.webp`, import.meta.url));
+    const kind = buf.toString('ascii', 12, 16);
+    return kind === 'VP8X' ? [1 + buf.readUIntLE(24, 3), 1 + buf.readUIntLE(27, 3)]
+      : kind === 'VP8L' ? [1 + (buf.readUInt32LE(21) & 0x3fff), 1 + ((buf.readUInt32LE(21) >> 14) & 0x3fff)]
+      : [buf.readUInt16LE(26) & 0x3fff, buf.readUInt16LE(28) & 0x3fff];
+  };
+  assert.deepEqual(size('gorge-face-b2'), size('gorge-face'), 'the second take is the gorge face\'s size');
+  const cast = fs.readFileSync(new URL('./art/inventory/cast.json', import.meta.url), 'utf8');
+  assert.ok(cast.includes('"w4-41#gorge-face-b2"') && cast.includes('src/assets/w4-41/gorge-face-b2.webp'), 'its inventory row');
 });

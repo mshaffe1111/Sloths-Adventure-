@@ -103,6 +103,12 @@ function soften(img: HTMLImageElement, k: MossPic): MossSrc {
 
 /** start loading the moss pictures (once) */
 export function warmMossArt(): void {
+  if (typeof Image !== 'undefined' && !rockBStarted) {
+    rockBStarted = true;
+    const img = new Image();
+    img.onload = () => { rockB = img; };
+    img.src = ROCK_B_URL;
+  }
   if (started || typeof Image === 'undefined') return;
   started = true;
   for (const [k, f] of Object.entries(FILES) as Array<[MossPic, string]>) {
@@ -110,6 +116,20 @@ export function warmMossArt(): void {
     img.onload = () => { pics[k] = soften(img, k); };
     img.src = U(f);
   }
+}
+
+/**
+ * The moss rock's SECOND take (the lead's re-cut, reference/art/hf41/cut/gorge-face-b2.webp at 3cf890c2a; sizes.json "gorge-face-b2"):
+ * the same size as 4-1's gorge face (512 x 1024 world), its own left and right edges the face's, so it sits between two face tiles on
+ * both sides (never beside itself across) and wraps top to bottom with itself. Loaded as the face is (a plain picture, no copy), only
+ * where a moss run is (warmMossArt), so 4-1 never loads it
+ */
+const ROCK_B_URL = new URL('../assets/w4-41/gorge-face-b2.webp', import.meta.url).href;
+let rockB: HTMLImageElement | null = null;
+let rockBStarted = false;
+/** the second rock take once it has loaded, else null (the first take stands in) */
+export function mossRockB(): HTMLImageElement | null {
+  return rockB;
 }
 
 /** a picture once it has loaded (softened), else null */
