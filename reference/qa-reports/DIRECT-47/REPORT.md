@@ -27,8 +27,8 @@ to the last floor (a third catch-and-vine, ~+7 s, ~+300 px); (b) a third fork wh
 Lane DIRECT-47, branch t-direct-47 from 6fce0a655, fast-forwarded to 99e3ca85d (the lead's (g)). Times Eastern, from `date`.
 Started 2:33 PM; plan 2:37 PM; GO 2:41 PM; release FREEZE 2 merged 3:57 PM (af9f5d0d5); t-eng-mossend merged 4:07 PM (bca8adf8a); the
 lead's split plan and ruling A laid 4:45 PM (90d2510df); ENG-MOSSBODY 1-3 merged 5:16 PM (a86b45133); the vines back to 1,800 5:47 PM
-(372e8acb3); ENG-MOSSBODY job 4 merged 5:56 PM (58369f72f); the flags fitted to it 6:00 PM (30e6c7027); this report 6:03 PM:
-**3 h 22 m from GO, over the 2 h budget, under the 4 h hard stop (6:41 PM)**. Cost: get_session showed
+(372e8acb3); ENG-MOSSBODY job 4 merged 5:56 PM (58369f72f); the flags fitted to it 6:00 PM (30e6c7027); this report 6:02 PM:
+**3 h 21 m from GO, over the 2 h budget, under the 4 h hard stop (6:41 PM)**. Cost: get_session showed
 $2.96 at 4:55 PM (REPORTED; it lags).
 
 ## Head and what is laid
