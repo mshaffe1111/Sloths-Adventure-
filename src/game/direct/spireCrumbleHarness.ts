@@ -2,7 +2,7 @@
  * A MISS OFF A CRUMBLING RUN ON A SPIRE, AND THE CLIMB BACK (ENG-SPIRECRUMBLE; spire/ringFall.ts): the ring-catch toy's spire (4-97,
  * spireCatchHarness.ts) with ring 2 laid as 4-9 lays a crumbling run: a ledge, a run of crumbling ledges with hops between them, a ledge
  * on; ring 1 under it all the way round (a miss lands there) with a back-up vine up to ring 2 before the run's near edge. Laid under the
- * ring-catch toy's id by its test (spireCrumble.test.ts), and with `flat` the same rows with no spire (a stage with no spire: nothing runs).
+ * ring-catch toy's id by its tests (spireCrumble.test.ts, crumbleHold.test.ts), and with `flat` the same rows with no spire (a stage with no spire: nothing runs).
  * A toy HARNESS (generalitycheck.ts exempts *Harness.ts).
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
@@ -21,10 +21,11 @@ export function crumbleRun(): { x0: number; x1: number; ledges: Array<[number, n
   return { x0, x1: x0 + R.hop + R.n * (R.w + R.hop), ledges };
 }
 
-export function spireCrumbleLayout(_setting: Setting, flat = false): DirectLayout {
+/** `hold`: the run's ledges laid with Floor.crumbleAfter (ENG-SPIRECRUMBLE job 2's test) */
+export function spireCrumbleLayout(_setting: Setting, flat = false, hold?: number): DirectLayout {
   const T = CATCH_ROW, s = spireCatchSpec(), c = circ(s), y1 = T.foot - T.ringH, y2 = T.foot - 2 * T.ringH;
   const width = Math.ceil(T.x0 * 2 + T.turns * c), run = crumbleRun();
-  const shelf = (x0: number, x1: number, y: number, crumble = false): Floor => ({ x0: Math.round(x0), x1: Math.round(x1), y, style: 'moss_stone', thin: LEDGE_FACE.h, ...(crumble ? { crumble: true as const } : {}) });
+  const shelf = (x0: number, x1: number, y: number, crumble = false): Floor => ({ x0: Math.round(x0), x1: Math.round(x1), y, style: 'moss_stone', thin: LEDGE_FACE.h, ...(crumble ? { crumble: true as const, ...(hold !== undefined ? { crumbleAfter: hold } : {}) } : {}) });
   const floors: Floor[] = [
     shelf(0, width, T.foot), shelf(0, width, y1),
     shelf(run.x0 - 2 * c / 3, run.x0, y2), ...run.ledges.map(([a, b]) => shelf(a, b, y2, true)), shelf(run.x1, run.x1 + 2 * c / 3, y2),

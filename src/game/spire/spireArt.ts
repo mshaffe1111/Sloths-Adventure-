@@ -7,6 +7,7 @@
  * The rock, its crown and its ledges' lips are the lead's paintings (SPIRE_PAINT, 12-19; ENG-49A's first proof stood code-baked stand-ins in
  * at the same size for the frame cost; this replaced them).
  */
+import { CRUMBLE_HOLD } from '../regrow.ts';
 import { circ, lipLimit, sliceWidth, stripU, type SpireSpec } from './spire.ts';
 
 /** the baked pictures' scale (px of picture per world px): q0 draws at 2x */
@@ -30,10 +31,10 @@ const rise = (r: number, a: number): number => r * (1 - Math.cos(a)) * TILT_SIN;
 
 /** a ledge as the drawing reads it (an engine platform is one): a crumbling one (type 'fragile') shakes and darkens while its timer runs
  *  (fragileTimer, of crumbleAfter or the engine's 1.1 s) and is not drawn while broken (it grows back: regrow.ts) */
-export interface SpireLedge { x: number; y: number; width: number; type?: string; fragileTimer?: number; crumbleAfter?: number; broken?: boolean; /** drawn by its own
+export interface SpireLedge { x: number; y: number; width: number; type?: string; fragileTimer?: number; crumbleAfter?: number; hold?: number; broken?: boolean; /** drawn by its own
    *  painted piece (a frond's bridge, a bud's pad: w4Play.ts), never as a stone ledge */ art?: string }
 /** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
-const CRUMBLE = { shake: 1.6, hold: 1.1 } as const;
+const CRUMBLE = { shake: 1.6, hold: CRUMBLE_HOLD } as const;
 
 /** a baked picture as the frame draws it: an ImageBitmap (§2.12), or the canvas where a browser has no OffscreenCanvas */
 type Pic = ImageBitmap | HTMLCanvasElement;
@@ -238,7 +239,7 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, l
     if (hl && pl.y === hl.y && pl.x >= hl.x0 - 1 && pl.x + pl.width <= hl.x1 + 1) continue;
     if (pl.y + LEDGE_FACE.h < v.camY || pl.y - LIP.top > v.camY + v.vh) continue;
     // (a crumbling ledge going: how far gone, 0..1; it shakes and is drawn a shade darker)
-    const go = pl.fragileTimer === undefined ? 0 : Math.max(0, Math.min(1, 1 - pl.fragileTimer / (pl.crumbleAfter ?? CRUMBLE.hold)));
+    const go = pl.fragileTimer === undefined ? 0 : Math.max(0, Math.min(1, 1 - pl.fragileTimer / (pl.crumbleAfter ?? pl.hold ?? CRUMBLE.hold)));
     const shakeY = go > 0 ? Math.sin((v.t ?? 0) * 83) * CRUMBLE.shake * go * k : 0;
     let a0 = (pl.x - v.centre) / s.r, a1 = (pl.x + pl.width - v.centre) / s.r;
     if (a1 < -lim || a0 > lim) continue;
