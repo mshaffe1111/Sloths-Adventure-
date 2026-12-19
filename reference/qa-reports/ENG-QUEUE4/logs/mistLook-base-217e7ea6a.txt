@@ -1,0 +1,14 @@
+# mistLook.test.ts alone on base 217e7ea6a
+ok 1 - 1 hidden: every call the mist draw makes is one the software canvas draws
+ok 2 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+ok 3 - 1b hidden: every hidden ledge stays unreadable
+ok 4 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+ok 5 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
+ok 6 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+not ok 7 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 8 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 9 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+# tests 9
+# pass 8
+# fail 1
+EXIT 0

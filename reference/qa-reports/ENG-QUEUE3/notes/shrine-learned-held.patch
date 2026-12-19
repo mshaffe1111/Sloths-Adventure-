@@ -1,0 +1,101 @@
+diff --git a/src/game/engine.ts b/src/game/engine.ts
+index 06aac90b8..555b02c9d 100644
+--- a/src/game/engine.ts
++++ b/src/game/engine.ts
+@@ -2416,7 +2416,9 @@ export class GameEngine {
+         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
+         if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
+           markTipHeard(zid, `zone:${zl.kind}`);
+-          this.guide(zl.text, 3.6);
++          // (where its thing is: the zone's far end, so a first time about it waits while the zone is ahead and goes once it is behind him,
++          //  never dropped by time with the zone still to come; ENG-QUEUE2, dotGuide.ts THING_AHEAD_MS)
++          this.guide(zl.text, 3.6, { pastX: z.x1 });
+         }
+       }
+     } else {
+@@ -4079,6 +4081,8 @@ export class GameEngine {
+           this.exitTotemReached = true;
+           // (he is in the door: its "Touch the door!" is done, sanctuaryDoor.ts doorCallShown; ENG-34L)
+           if (this.exitItemRef) this.exitItemRef.touched = true;
++          // (and the shrine's lesson is learned, by doing: the stage may end before the next lesson tick, ENG-QUEUE3)
++          this.lessonsLearned();
+           // (a short chime here; the full victory sting plays when the Stage Cleared card lands, StatusModals.tsx, SN-5)
+           sound.playExitChime();
+           buzz('clear');
+@@ -8066,6 +8070,27 @@ export class GameEngine {
+   }
+ 
+   /** look for the first of something new ahead of the hero a few times a second; when one is there, stop and let the app explain it */
++  /** the lessons whose thing he has done (lessons.ts lessonDone: a petal picked, a foe beaten, the shrine touched) are learned, kept on
++   *  the save; the state they were judged on */
++  private lessonsLearned() {
++    const p = this.player;
++    const state = { enemies: this.enemies, collectibles: this.collectibles, hp: p.hp, maxHp: p.maxHp, hanging: !!p.hanging };
++    if (!lessonsOn()) return state;
++    const seen = (this.lessonSeen ??= lessonsSeen());
++    // (by `learned`, not the run's seen set: a lesson sent this run is in that set though Dot has not shown it, and it is learned by doing
++    //  all the same: 4-6's goal card was sent, waited at the shrine, and the shrine he touched was never kept, ENG-QUEUE3)
++    for (const d of DONE_LESSONS) {
++      if (!this.learned.has(d) && lessonDone(d, state)) {
++        this.learned.add(d);
++        seen.add(d);
++        markLessonSeen(d);
++      }
++    }
++    return state;
++  }
++  /** the lessons learned by doing this run (lessonsLearned), kept on the save once each */
++  private learned = new Set<LessonId>();
++
+   private lessonTick() {
+     // (Meeca's stage has no Dot and no lesson cards: her own thoughts teach it, meecaPlay.ts)
+     if (this.isGameOver || this.mc) return;
+@@ -8097,13 +8122,7 @@ export class GameEngine {
+     // (a rope the stage hung since (a friend's root, PieceHost.addRope): the list again)
+     if (this.ropesTaught && this.ropesTaughtOf !== this.ropes.length) this.ropesTaught = null;
+     this.ropesTaughtOf = this.ropes.length;
+-    const state = { enemies: this.enemies, collectibles: this.collectibles, hp: p.hp, maxHp: p.maxHp, hanging: !!p.hanging };
+-    for (const d of DONE_LESSONS) {
+-      if (!seen.has(d) && lessonDone(d, state)) {
+-        seen.add(d);
+-        markLessonSeen(d);
+-      }
+-    }
++    const state = this.lessonsLearned();
+     if (this.lessonWaiting && (seen.has(this.lessonWaiting.id) || lessonStale(this.lessonWaiting.id, state) || this.gameTime - this.lessonWaiting.at > 8)) this.lessonWaiting = null;
+     const cam = this.camera;
+     const picked = pickLesson(
+diff --git a/src/game/lessons.ts b/src/game/lessons.ts
+index f437fc7b8..79a66b316 100644
+--- a/src/game/lessons.ts
++++ b/src/game/lessons.ts
+@@ -346,7 +346,8 @@ export interface LessonScene {
+ /** what a lesson's done-check reads: the stage's things (their collected and defeated flags) and his hearts */
+ export interface LessonState extends Pick<LessonScene, 'hp' | 'maxHp' | 'hanging'> {
+   enemies: readonly { type: string; defeated: boolean }[];
+-  collectibles: readonly { type: string; collected: boolean }[];
++  /** `touched`: the exit shrine's, once he is in it (types.ts Collectible.touched): the shrine's lesson is learned by doing (ENG-QUEUE3) */
++  collectibles: readonly { type: string; collected: boolean; touched?: boolean }[];
+ }
+ 
+ const FRUIT = ['fruit', 'flower', 'leaf'];
+@@ -377,6 +378,10 @@ export function lessonDone(id: LessonId, s: LessonState): boolean {
+     case 'eagle': return beat((t) => t === 'eagle');
+     case 'nostomp': return beat((t) => NO_STOMP.has(t));
+     case 'tough': return beat((t) => TOUGH.has(t));
++    // (the shrine's is learned by touching it, the first stage clear: never asked again on that save, and a card about it still waiting is
++    //  dropped there, never shown after it. ENG-QUEUE3, the lead's ruling 12-17 4:57 PM: 4-6's goal card waited at the shrine behind the
++    //  level's story card)
++    case 'shrine': return s.collectibles.some((c) => c.type === 'exit_totem' && !!c.touched);
+     default: return false;
+   }
+ }
+@@ -396,7 +401,7 @@ export function lessonOfLine(l: Pick<GuideLine, 'key' | 'source'>): LessonId | n
+ }
+ 
+ /** the lessons a done-check can close (the rest close on their move, or are about a place) */
+-export const DONE_LESSONS: readonly LessonId[] = ['fruit', 'heart', 'cage', 'idol', 'power', 'foe', 'eagle', 'nostomp', 'tough'];
++export const DONE_LESSONS: readonly LessonId[] = ['fruit', 'heart', 'cage', 'idol', 'power', 'foe', 'eagle', 'nostomp', 'tough', 'shrine'];
+ 
+ /** how far ahead of the hero something has to be before it is "here", and how far above or below */
+ export const NEAR = { foe: 400, thing: 340, climb: 170, dy: 230 } as const;

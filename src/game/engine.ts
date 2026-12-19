@@ -68,7 +68,7 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
+import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
@@ -2416,7 +2416,9 @@ export class GameEngine {
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
         if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
           markTipHeard(zid, `zone:${zl.kind}`);
-          this.guide(zl.text, 3.6);
+          // (where its thing is: the zone's far end, so a first time about it waits while the zone is ahead and goes once it is behind him,
+          //  never dropped by time with the zone still to come; ENG-QUEUE3, dotGuide.ts THING_AHEAD_MS)
+          this.guide(zl.text, 3.6, { pastX: z.x1 });
         }
       }
     } else {
@@ -8136,16 +8138,19 @@ export class GameEngine {
     // a swinging vine within reach is taught now, ahead of a card still waiting and after only a short breather from the last lesson:
     // grabbing, pumping and letting go are all needed the moment he jumps for it (QA, 1-6, 2026-10-26: a gap card just before the vine
     // left the swing's lesson waiting until after his first let-go)
-    const id = picked === 'swing' ? picked : this.lessonWaiting?.id ?? picked;
+    // (and the goal's: it goes next once the shrine is on screen, ahead of a lesson waiting; ENG-QUEUE4)
+    const id = picked === 'swing' || (picked && GOAL_LESSONS.has(picked)) ? picked : this.lessonWaiting?.id ?? picked;
     // (where the thing it is about stands: the picked one's, or the waiting one's as it was picked; lessons.ts lessonPickedAt)
-    const thingX = id === picked && !(picked !== 'swing' && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
+    const thingX = id === picked && !(picked !== 'swing' && !(picked && GOAL_LESSONS.has(picked)) && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
     // (nor is a danger's lesson held back by the breather after a harmless one: the petals' lesson at 2.6 s held the gap's back for six
     // seconds, past the first gap of 1-8 and 2-2's first river, QA 2026-10-28)
-    if (!id || (quiet && id !== 'swing' && !(this.lessonLast && HARMLESS_LESSONS.has(this.lessonLast) && !HARMLESS_LESSONS.has(id)))) return;
+    // (nor the goal's, the stage's last chance to be seen: GOAL_LESSONS. 1-1: the last flag's lesson's breather ran out at the shrine)
+    if (!id || (quiet && id !== 'swing' && !GOAL_LESSONS.has(id) && !(this.lessonLast && HARMLESS_LESSONS.has(this.lessonLast) && !HARMLESS_LESSONS.has(id)))) return;
     // only when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling on him (lessons.ts cardSafe).
     // The swing's lesson may also come on the vine: a liana keeps swinging with no thumb, and a lesson that waited for him to land came
     // only after his first let-go, when grabbing, pumping and letting go had all been needed already (QA, 1-6, 2026-10-26)
-    if (!this.safeToStop(id === 'swing')) {
+    // (the goal's line is a line, not a pause: it does not wait for a safe stop, ENG-QUEUE4)
+    if (!GOAL_LESSONS.has(id) && !this.safeToStop(id === 'swing')) {
       this.lessonWaiting ??= { id, at: this.gameTime, ...(thingX !== undefined ? { x: thingX } : {}) };
       return;
     }
