@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 2:06 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 2:13 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -232,4 +232,5 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
 - 2:05 PM: ART: 4-7's second rock take made at $0: the parked 4-1 take gorge-face-b re-cut (hf41/cutb2.py) into gorge-face-b2.webp, meeting gorge-face at both edges along the dark cracks. LOOKED at the run of four, two high: no straight seam, the 512 px repeat broken. Next item 5's HF run is not needed for the rock; it stays open only for a 4-9 piece ENG-49B names as still code-drawn. Sent to ENG-47B to plug into ROCK_TAKES.
 - 2:06 PM: ENG-DOTQ DONE at code ec1c74a37 (report 7148a2036). CHECKED logs/qset-head-ec1c74a37.txt: 917 tests, 915 pass, the 2 fails are netCaughtRow normal/easy (#527, #528, inherited, fixed on the release); darkBots #363-#404 all 42 ok. Rides 4-8's release union. Lane idle.
 - 2:06 PM: ENG-BOTLEAF2's REPORT.md is written (read in its session, not yet pushed): its touched set is finishing. Its own gap: 10 rope stages not run after ropeAlong (3-4, 3-5, 3-6, 3-7, 3-9, 8-2, 9-1, 9-5, 9-8, 10-1). The release's bot re-run on the freeze must cover them base vs freeze.
+- 2:13 PM: ENG-49B 04ff29904 LOOKED (edgefoot stills, both shapes, top and near, and the walk-line zoom): both 1:59 send-backs ACCEPTED (the line was the crown's own squeezed edge, now drawn to acos 0.2; the gate's foot follows the ledge's top at every turn, test + plant). Its drawcheck before/after paint PASS and lock 102/102 on 31edb38e1 are its report (logs pushed, not opened by me). One polish item sent: "Touch the door!" shears with the gate at the rim; words stay level. Then quiet A/B, drawcheck + lock on head, full list, REPORT by its 4:46 PM hard stop.
 
