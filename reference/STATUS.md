@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:44 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:49 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -211,3 +211,11 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   feathered: ACCEPTED. 3 4-40's pale see-through shelf is lipShelf.ts (on main since 4-3): 47B takes it as its own commit, every shipped
   World 4 thin shelf over open air shown before/after. 4 crust: the 15% darker one. drawcheck 9/10 (the 1 = base's same 4-42 8.29),
   gaps clean, slideBots 540/540, lock 102/102.
+- 1:49 PM LANE LOOK (branches opened). release-0.10.15 aa00697df (lock, castBots 4-6, World-4 set running). t-eng-botleaf2 119c71fb3:
+  READ the offWay diff (knows: [] set in the test with a comment saying the stall is its means; assertion unchanged): ACCEPTED as not a
+  loosening; ropeAlong (hopJudged's hung-deck walk-back, a real bot fault) and NET climbFirst (4-5's x16788 rescue: the net bot pressed
+  up at a net's top with 0 travel); castBots 4-4 identical; sweeps running. t-eng-dotq a211c3d95: READ the report (rule, file:line,
+  proof table; queueLaid base 1/10 -> head 10/10; 10 plants red; lock 102/102; the 4-8 collar on the card before the lookout at every
+  speed); touched set pending. t-eng-49b 8a8dfcf7d: LOOKED at exit-spireTop near: the shrine stands on her ledge, ACCEPTED; SENT BACK the
+  HUD band covering its top at the spire's top (camera). t-eng-47b 83f5978e6: rock B + ROCK_TAKES plug-in, crust darker; its order
+  reversed (its own report first, lipShelf only if whole before 3:31; stamp typed 10 min ahead, told).
