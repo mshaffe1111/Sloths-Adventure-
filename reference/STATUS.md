@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:05 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:17 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -63,6 +63,9 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 - DIRECT-45P session_01FhBbYJspNB2BrdKujbHzYB (level, high): CREATED 11:53 AM. Brief briefs-1219/direct-45p.txt (02762cab8): 4-5 lays
   NO petals (petals.test 'spread out' 17070 px; red on 4-5's own head too): lay them on t-direct-45p from the union; list first.
   Hard stop 1 h 30 from start. (DIRECT-45 itself closed: 594k context.)
+- ENG-BOTLEAF session_01FhBbYLJWSryEDcs1iZCgZS (engine, high): CREATED 12:17 PM. Brief briefs-1219/eng-botleaf.txt (4ff8fd5ac): bots
+  that know the leaf (ENG-46A's taughtBefore, from 4-6's line) stall at 4-5's walk-off steps (x9611, x9891); fix in the bot by rule.
+  Branch t-eng-botleaf from the union. Hard stop 1 h 45 from start. Unblocks REL-45's freeze.
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release): 0.10.14 DONE: freeze 4 e6d5e1dad, full set green, docs final 5573297cc.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level): 4-8 merge 76da216d5, REPORT final t-direct-48 389ce333e; HELD for the Dot-queue item.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine): ENG-43FIX ACCEPTED e0c617cdc (in freeze 4). Knows the fern bridge: the polish job.
@@ -131,3 +134,10 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   lessons-OFF upright out), ETA ~1:30, its hard stop 2:15 for the plays. ENG-NETREACH plan a-e APPROVED. ENG-49B merge 7e7e2d3b8 (33
   conflicts, release side each, spire files byte-identical; tsc clean, spire.test 4/4, drawcheck 4-96 PASS); RULED: the frame-time
   control is the bare spire toy on dbe46e167 vs the head (4-1 now opens on its story panel).
+- 12:08-12:18 PM: DIRECT-45P found castBots 4-5 failing on the union at the walk-off steps (x9400-9900; kid 12/12, others 0-2/12);
+  REL-45 BISECTED it (CHECKED): M4 passes 160.5 s, M5 (+4-6's line) fails; cause ENG-46A's taughtBefore giving the bots 'glide' on 4-5:
+  a bot fault -> ENG-BOTLEAF. ENG-FERN merged into the union (352618675; fix43 + 17 importers 152/152). 4-6's petal gap red on its own
+  head too (REL-45's misread, owned). airRide ACCEPTED (never worse; 4-2 sideways head under HUD 10 -> 0 frames); the hover at 4-2's
+  updraft TOP still puts his head in the HUD band (main too; 4-2's height, CARRIED), so What's New line 3 became "Riding warm air, the
+  view now rises with me instead of falling behind." Chimes at once on 4-2: most 3, main and union. ENG-DOTQ: three tests pinning
+  ENG-DQ's 1.5 s floor rewritten to the new rule (GO 12:14, each with a plant). DIRECT-45P: N (15480) kept; 4-6 rows 7600/8260/9060 GO.
