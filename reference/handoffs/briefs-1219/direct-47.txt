@@ -3,12 +3,14 @@ session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from
 Every hash is pasted from git's own output, never typed. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
 Other lanes run beside you (the 0.10.15 release, 4-9's spire pieces). Touch only 4-7's files and rows. Every push carries [skip ci].
 
-BASE: ENG-47B's final head on t-eng-47b (the lead names it in your first message; code frozen at b61858ba7). Every 4-7 piece and its
+BASE: ENG-47B's head 6fce0a655 on t-eng-47b (code b61858ba7). Every 4-7 piece and its
 painted art is wired there: the moss slide (dips, rises, lips), two roads at a lip, the speed camera, rocks across a slope, the side
 fall's spray, the half-pipe, the last lip, the rest nook, slideBots and realReach. BRANCH t-direct-47 (checked free 12-19).
 The bots on this base lack the release's bot fixes (ENG-BOTLEAF leafStepOff/diveStand, ENG-BOTLEAF2 ropeAlong/climbFirst,
-ENG-NETREACH). LAY AND PLAN NOW; run castBots only after you merge release-0.10.15 at the FREEZE head the lead names (ONE merge commit,
-every conflict read from both sides, both sides' tests kept). A conflict you cannot read, or a red that is not your data: STOP, tell
+ENG-NETREACH). ONE more piece fix is coming: ENG-47B is bringing toy 4-42's drawImageScreens (8.29 upright, limit 7.5: the side fall's spray
+over the moss rock) under the limit; merge it when the lead names its head, before your drawcheck. LAY AND PLAN NOW; run castBots
+only after you merge release-0.10.15 at the FREEZE head the lead names (ONE merge commit, every conflict read from both sides, both
+sides' tests kept). A conflict you cannot read, or a red that is not your data: STOP, tell
 the lead. The release unions 4-7 later.
 
 READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
