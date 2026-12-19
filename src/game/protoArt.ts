@@ -2075,12 +2075,12 @@ export function groundCeilings(platforms: readonly Platform[], banks: readonly P
  * THE GROUND'S COVER (ENG-47DRAW): the highest world y below which the painted ground's opaque soil spans the whole of [x0, x1], or
  * Infinity where it does not (a gap, a pit, water, a hung bank, a stage drawing its ground some other way). A bank's soil runs on down
  * out of sight (paintTile), so under a bank, from COVER.top under its top, nothing drawn before the ground can show: the backdrop band
- * (scenery.ts renderScenery: the strips, their feet, the mist and the lane's pool) stops there. Each bank counts from COVER.end in from an
- * end no other counted bank meets (its end face wobbles and curves: groundPaint.ts endFace). Left out: a stage with stacked legs (a
+ * (scenery.ts renderScenery: the strips, their feet, the mist and the lane's pool) stops there. At an end no other counted bank meets, a
+ * bank counts only inside its end's face (groundPaint.ts endFace: it wobbles and curves), COVER.edge in from it. Left out: a stage with stacked legs (a
  * ceiling hangs banks over air), a bough stage, World 1's hurt pits and dip pockets, a bank drawGround does not paint itself, a broken one.
  * The banks are read once per platform list (no allocation per frame; only `broken` is read each frame).
  */
-export const COVER = { top: 40, end: 160 } as const;
+export const COVER = { top: 40, deep: 4000, edge: 8 } as const;
 let coverFor: readonly Platform[] | null = null;
 let coverLen = -1;
 let coverBanks: Platform[] = [];
@@ -2095,10 +2095,19 @@ function coverBuild(platforms: readonly Platform[]) {
   const sig = bankSig(banks);
   const ok = banks.filter((p) => p.pit !== 'hurt' && !isPocket(p, banks) && bankOpen(p, banks, sig) !== null);
   const meets = (p: Platform, ex: number) => ok.some((q) => q !== p && q.x - 2 <= ex && q.x + q.width + 2 >= ex && (Math.abs(q.x - ex) < 2 || Math.abs(q.x + q.width - ex) < 2 || (q.x < ex - 2 && q.x + q.width > ex + 2)));
+  // (an open end: the soil reaches only as far out as the end's face (groundPaint.ts endFace, with and without the bank's other side as
+  //  `inner`, its wobble included), at every depth from COVER.top under the top down COVER.deep, and COVER.edge in from it)
+  const faceIn = (p: Platform, right: boolean): number => {
+    const ex = right ? p.x + p.width : p.x, y0 = p.y + COVER.top;
+    let at = right ? Infinity : -Infinity;
+    for (const inner of [undefined, right ? p.x : p.x + p.width])
+      for (const [fx, fy] of endFace(kitWorld, ex, p.y, p.y + COVER.deep, right, inner)) if (fy >= y0 - 24) at = right ? Math.min(at, fx) : Math.max(at, fx);
+    return right ? at - COVER.edge : at + COVER.edge;
+  };
   coverSpan = new Float64Array(ok.length * 3);
   ok.forEach((p, i) => {
-    coverSpan[i * 3] = meets(p, p.x) ? p.x : p.x + COVER.end;
-    coverSpan[i * 3 + 1] = meets(p, p.x + p.width) ? p.x + p.width : p.x + p.width - COVER.end;
+    coverSpan[i * 3] = meets(p, p.x) ? p.x : faceIn(p, false);
+    coverSpan[i * 3 + 1] = meets(p, p.x + p.width) ? p.x + p.width : faceIn(p, true);
     coverSpan[i * 3 + 2] = p.y + COVER.top;
   });
   coverBanks = ok;

@@ -265,6 +265,8 @@ async function playOne(browser, scen, orient) {
       state.uncut = shot.uncut;
       log(`uncut spots: ${scen.id} ${orient.id} spot ${si} (x ${spot.x}): cut vs uncut ${shot.uncut.differs} channel values differ (largest ${shot.uncut.differsMax}), ${shot.uncut.putBack} draws put back; control ${shot.uncut.control}`);
     }
+    // PERF_PROBE='<js body of (e) => ...>': its value at each spot, logged (a look at the engine's state where a spot is judged)
+    if (process.env.PERF_PROBE) log(`probe: ${scen.id} ${orient.id} spot ${si}: ${JSON.stringify(await page.evaluate((src) => new Function('e', src)(window.__perf.engine()), process.env.PERF_PROBE))}`);
     // PERF_COVER=1: what this spot's frame draws and then covers (ENG-47DRAW). The frame is settled and drawn once (A); then drawn again
     // once per drawImage onto the game's canvas with that ONE draw left out, and compared with A pixel for pixel: a draw whose pixels are
     // all covered by what is drawn later changes none. Each row: the draw's site, its area on screen (device px, cut to the canvas) and

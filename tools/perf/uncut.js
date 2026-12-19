@@ -31,9 +31,10 @@
         // [0, sh): drawn whole, on the same mapping
         window.__uncutCount++;
         return orig.call(this, img, 0, 0, W, H, dx, dy, dw, (dh * H) / sh);
-      } else if (window.__uncutStop !== false && img instanceof HTMLCanvasElement && W >= 1000 && sy + sh < H) {
+      } else if (window.__uncutStop !== false && img instanceof HTMLCanvasElement && W >= 1000 && (W & (W - 1)) !== 0 && sy + sh < H) {
         // ENG-47DRAW's backdrop stop: a fitted strip (scenery.ts drawFitted) cut short of the view's foot: its rows carried on down to the
-        // canvas's bottom as drawFitted drew them (whole rows of the fit, at the same rate)
+        // canvas's bottom as drawFitted drew them (whole rows of the fit, at the same rate). A fit is never a power of two wide; the falls'
+        // and other sheets are (2048)
         const k = this.getTransform().d, per = dh / sh, want = Math.min(H - sy, Math.ceil((this.canvas.height / k - dy) / per - 1e-9));
         if (want > sh) {
           window.__uncutCount++;
