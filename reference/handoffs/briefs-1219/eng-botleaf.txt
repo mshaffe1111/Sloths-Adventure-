@@ -1,0 +1,23 @@
+ENG-BOTLEAF: THE BOTS WALK OFF A STEP WHEN THEY KNOW THE LEAF. Engine-line tool work (the bots), Opus 5.5 high. It unblocks REL-45's
+freeze (0.10.15). The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'`
+and every hash from git's output; never type either by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief.
+BASE: origin/release-0.10.15, its current head (352618675 or later; say which). Branch t-eng-botleaf.
+THE FAULT (REL-45, 12:15 PM, bisected and CHECKED by it): on the union every castBots bot but the kid stalls on 4-5 at its two walk-off
+steps down to the trips' floor: adult N seeds 1-4 "PASS 0/4 ... rescued at: x 9611 (the way on is 143 px down) 4; x 9891 (the way on is
+141 px down) 4" (DIRECT-45P's seeds 1-12: adult/child/middle/expert 0-2 of 12). M4 (main + queue + chime + 4-5) passes at 160.5 s; M5
+(+ 4-6's line) fails. Cause found by REL-45: ENG-46A's taughtBefore (tools/inspect/firsttimer.ts: a bot knows the moves the world's
+earlier stages taught) now gives the bots 'glide' (and 'grab') on 4-5; with 'glide' known the bot stalls at those steps; with nothing
+known or grab alone it passes. Every leaf-known read is gated by leafKnown() (LEAF_LOW :2784, backOutStep :8362, LEAF_HOLD :4397/:4546,
+the lift steer :8582). The game is right (a player walks off); the bot is wrong. Related today: ENG-47B fixed overDeep (firsttimer.ts) so a
+moss run's surface under him counts as ground (a bot that knew the leaf flicked it over a moss run-up and spent its jump).
+THE JOB: find which leaf-known branch stalls him at a plain walk-off step down (141-143 px onto a floor he can see) and fix it in the
+bot, by rule (a known leaf never stops a bot from walking off a step onto a floor within its fall range), no stage ids. Never in 4-5's
+layout. Keep taughtBefore (it is the right model).
+BAR: a bot test red on base, green on the head (4-5's step or a toy step), plant red; castBots 4-5 seeds 1-12 both settings, every
+tier: 0 rescues at the steps (name any other rescue and its cause); castBots on every stage the bots' leaf reads touch, seeds 1-12 both
+settings, base vs head, none worse (4-1, 4-2, 4-3, 4-4, 4-6 at least, plus any stage the touched set names); the touched set (direct
+importers of firsttimer.ts) in fresh processes; lockall --layouts 16 --check (first line names the head); tsc.
+CHECKPOINTS: the cause (20 min); the head with the bar. BUDGET 1 h 15; hard stop 1 h 45 from start. Each check run gets its own
+worktree; stop only programs you started. NOT YOURS: any level's layout or words; the game engine (tell the lead if the bot's fault
+is really the game's).
