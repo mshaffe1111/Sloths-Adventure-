@@ -38,6 +38,7 @@ import { CAUGHT, caughtAt, knotSpotX, type DotKnot } from './w4Kit.ts';
 import { awayLeft, CAP, type Capuchin, type CapState } from './capuchin.ts';
 import type { Waterfall } from './waterfalls.ts';
 import type { FruitTree } from './w4Play.ts';
+import { DOOR, type SpireDoor } from './spire/spireDoor.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
 /** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced), a net (the part of
@@ -180,6 +181,8 @@ export class RealReach {
   private stretches = new Map<number, Array<{ a: number; b: number; n: number }>>();
   private stretchN = 0;
   private failed = new Map<string, Set<string>>();
+  /** the spire doors tried from a reached floor stretch (`<stretch>>door<x>`): each is gone through once (workDoors) */
+  private doorsTried = new Set<string>();
   private queue: string[] = [];
   private pending: Array<{ id: number; x: number; fromId: number; fromX: number }> = [];
   private openArea = new Map<number, Array<[number, number]>>();
@@ -1191,6 +1194,60 @@ export class RealReach {
     return undefined;
   }
 
+  /**
+   * 4-9's spire doors (spire/spireDoor.ts), gone through the way the game asks: from every reached floor stretch that holds a door's
+   * mouth he stands in the mouth and holds Up (the slide up on the glass; engine.ts stepSpireDoor reads the input's up there, never a
+   * jump), lets go once the engine has him inside, and the frames run until he stands again: in the far mouth (a door through) or back
+   * out where he went in (a dead end). Where he stands is reached, by that door from that stretch. True when that found somewhere new.
+   */
+  private workDoors(): boolean {
+    const sim = this.sim;
+    const doors: readonly SpireDoor[] = sim.stage.spire?.doors ?? [];
+    if (!doors.length) return false;
+    const eng = sim.e as unknown as { doorRun: unknown; exitTotemReached: boolean };
+    let found = false;
+    for (const a of [...this.reached.values()]) {
+      if (a.kind !== 'p') continue;
+      for (const d of doors) {
+        // (the mouth on this stretch: his middle within its half width, his feet on its floor; engine doorAt)
+        if (Math.abs(a.y! - d.y) >= 2 || d.x < a.a! - DOOR.half || d.x > a.b! + DOOR.half) continue;
+        const key = `${a.key}>door${Math.round(d.x)}`;
+        if (this.doorsTried.has(key)) continue;
+        this.doorsTried.add(key);
+        eng.exitTotemReached = false;
+        sim.stand(Math.max(a.a!, Math.min(a.b!, d.x)), a.y!);
+        let inside = false, landedFor = 0, end: Anchor | null = null;
+        const limit = Math.ceil((DOOR.inT + Math.max(DOOR.turnT, DOOR.alcoveT) + DOOR.outT) / DT) + 30;
+        for (let f = 0; f < limit && !sim.died; f++) {
+          // (Up held until the engine has him inside the mouth, then let go, as a thumb lifts)
+          sim.frame(inside ? {} : { up: true });
+          this.frames++;
+          if (eng.doorRun) inside = true;
+          else if (inside && sim.p.grounded && sim.standingOn >= 0) {
+            if (++landedFor >= 2) {
+              const pl = this.platformById(sim.standingOn);
+              if (pl) end = this.standAnchor(pl, sim.p.x);
+              break;
+            }
+          }
+        }
+        if (!inside) {
+          this.notes.push(`door at x ${Math.round(d.x)}: Up in its mouth from ${a.key} did not take him in`);
+          continue;
+        }
+        if (sim.died) this.deaths.add(a.key);
+        if (!end) continue;
+        const fresh = !this.reached.has(end.key);
+        this.add(end, a.key);
+        if (fresh) {
+          found = true;
+          this.notes.push(`door at x ${Math.round(d.x)}: from ${a.key} to ${end.key}`);
+        }
+      }
+    }
+    return found;
+  }
+
   /** stand still where Dot picks a knot, and on a frond's spot, wherever those spots have been reached */
   private workPieces(): boolean {
     const sim = this.sim;
@@ -1343,7 +1400,9 @@ export class RealReach {
 
   private explore() {
     this.flushPending();
-    while (this.queue.length) {
+    // (and a spire door gone through from each reached mouth, wherever explore is called: what it opens is explored in turn, workDoors)
+    while (this.queue.length || this.workDoors()) {
+      if (!this.queue.length) continue;
       const a = this.reached.get(this.queue.shift()!)!;
       for (const t of this.openTargets()) {
         const g = t.key;
