@@ -2,7 +2,7 @@ ENG-SPIRECRUMBLE: THE SPIRE'S CRUMBLING LEDGES, THREE JOBS. Role engine, Opus 5.
 (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, pasted. Every hash is pasted from git's own
 output. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Every push carries [skip ci].
 
-BASE: t-direct-49 at 8af9b5b90 (ENG-49B's spire pieces + the release union f58aa94ad + 4-9's level data e11592afc). BRANCH t-eng-spirecrumble.
+BASE: t-direct-49 at 3a999da3b (DIRECT-49's merge 8af9b5b90 + its crumble proof: ENG-49B's spire pieces + the release union f58aa94ad + 4-9's level data e11592afc). BRANCH t-eng-spirecrumble.
 You touch ENGINE, PIECE AND KIT FILES ONLY: never src/game/direct/level49.ts or any level's data. DIRECT-49 (session_01FhBbYLcecMFWPogWy8K4da)
 is waiting on you: it merges your head when the lead names it.
 
@@ -17,7 +17,7 @@ whole only after 40 s; castBots 4-9 seed 1 kid Normal rescued at x 6341 "fell ba
 spire, none in a level): a fall caught by a lower ring makes the crumbling ledges of the ring he fell from whole again, by the time he can
 be back on that ring (say which moment you pick and why: on landing, or when he next grips the vine up, and that he can never be standing
 on a ledge as it comes whole). Toy row RED on base (the fall, the climb back, the hole), fix, GREEN, a plant (the rule taken out) RED, and
-the 4-9 proof re-run on your head: whole when he is back.
+the 4-9 proof (crumble49.scratch.ts) re-run on your head: whole when he is back.
 JOB (2), EASY CRUMBLES SLOWER: a direct Floor has no crumbleAfter (lay.ts:652 lays 'fragile' with the engine's 1.1 s). Add Floor.crumbleAfter
 (seconds, optional; the engine's 1.1 s when absent), laid through to the stage's fragile platform, read by the engine's crumble. Test: a
 floor laid with 1.6 crumbles at 1.6 (fake clock), absent stays 1.1; layDirect's check refuses a value under 1.1 on Easy (Easy never harder).
