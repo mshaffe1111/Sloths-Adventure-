@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:33 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -200,3 +200,7 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   ec1c74a37 lock 102/102, 10 plants red, 10 of 15 head plays in, every laid line on the card; flicker head 1 (4-3: the goal line landed
   and was cut the same frame by the shrine's must, 0 ms on screen; base the same pair): ACCEPTED as named. CARRIED: 4-3's goal line
   still waits at the shrine itself; drop a goal line not yet shown once the shrine is in view.
+- 1:33 PM: REL-45 H merged (aa00697df). castBots 4-5 s1-40 358/360 (child N 28, middle N 30: one rescue each at x 16788, the carried
+  top-corner vault, same seeds as DIRECT-45): ACCEPTED as carried, named in FREEZE.md. NEW REDS offWay #5 + hopJudged #41: red from M5
+  (4-6's line's "the save he brings", the bot knows earlier stages' moves), green on main: ENG-BOTLEAF resumed on t-eng-botleaf2 from
+  aa00697df, budget 2:20 PM (hopJudged fixed in the bot; offWay's premise made explicit in the test only if the stall is its means).
