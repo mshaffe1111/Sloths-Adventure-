@@ -347,8 +347,10 @@ test('some forks run the other way round: a quick hollow below, the scenic high 
 });
 
 test('the lane check catches a lane that cannot be crossed', () => {
-  // (World 4's first old-generator stage with a fork: 4-2 left for a direct file, DIRECT-42, and has no lanes)
-  const l = oldGen.find((x) => x.worldIndex === 4 && stage(x, null).lanes?.length)!;
+  // (the first old-generator stage with a fork, found by property: it was World 4's (4-2 left for a direct file, DIRECT-42, then the old
+  //  4-7 for DIRECT-47, 12-19), and no World 4 stage is left on the old generator with lanes)
+  const l = oldGen.find((x) => stage(x, null).lanes?.length);
+  if (!l) throw new Error('no old-generator stage has a fork: the lane check has nothing to catch');
   const s = stage(l, null);
   assert.deepEqual(checkLanes(s), []);
   const f = s.lanes![0];

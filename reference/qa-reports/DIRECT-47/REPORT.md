@@ -59,7 +59,7 @@ the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on 
 | registrycheck, knowncheck | registrycheck 4-7: a hand-made level, its sheets registered; knowncheck PASS | registrycheck.txt, knowncheck.txt |
 | coveragecheck | FAIL (1) "beat:eaglet nests": the SAME on base 99e3ca85d (inherited) | coveragecheck*.txt |
 | castBots 4-7 1-40 both, fake (bca8adf8a, before the plan) | **2/360**: the fork-shelf loop (bot) on ~every run; the fall through a run's rock at lips D/E (engine). Re-run waits on ENG-MOSSBODY | castbots/ |
-| 4-7-naming test files (38) | 33 green; towerBots and stageModes re-found by property (9/9 each); reds: levels.test + w4Runtime flags (the moss-flag piece), w4Runtime warm-air teach (a ruling), w4Runtime/w4LongDrop old-4-7 real-engine tests (dead builder: a ruling), stageQuality rerun pending | named47/, named47b/ |
+| 4-7-naming test files (38) | 33 green; towerBots, stageModes and stageQuality ('the lane check': the first old-generator stage with a fork, any world; 25/25, it passes on fdf87b203 and failed on mine) re-found by property; reds: levels.test + w4Runtime flags (the moss-flag piece), w4Runtime warm-air teach (a ruling), w4Runtime/w4LongDrop old-4-7 real-engine tests (dead builder: a ruling) | named47/, named47b/ |
 | unit suite, first run (ea0330058, the first layout) | reds read: artUse nestEmpty, climbTime 4-5, directLevel32 (all the same on base 99e3ca85d: base-*.txt), flowerReach 12 moss rows (fixed by mossend: 5/5 at bca8adf8a), towerBots 4-7 (re-found) | suite run in scratch |
 | NOT RUN YET | castBots on the shipping head, slideBots on 4-7, drawcheck 4-7, frame gaps, heap vs 4-6, the lines trace, seedlist, the suite on the final head | — |
 
