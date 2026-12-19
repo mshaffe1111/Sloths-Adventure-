@@ -1,0 +1,22 @@
+# rows of castBots 4-1 s1-40 on eb918b9faa7c9d8ae9fb43ead79b2092a3ac85ce (floor 100 s from castBots' own line; tier medians >= 110 s)
+4-1 adult  easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 44 under-100s 0 time min 112.9 median 114.7 unlit-rows 0
+4-1 adult  normal runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 65 under-100s 0 time min 116.5 median 118.5 unlit-rows 0
+4-1 child  easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 44 under-100s 0 time min 171.7 median 194.8 unlit-rows 0
+4-1 child  normal runs 40 shrine 40 pass 40 rescues 0 lives 10 hits 183 under-100s 0 time min 249.1 median 272.1 unlit-rows 0
+4-1 expert normal runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 53 under-100s 0 time min 129.6 median 133.2 unlit-rows 0
+4-1 kid    easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 22 under-100s 0 time min 113.8 median 116.8 unlit-rows 0
+4-1 kid    normal runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 47 under-100s 0 time min 119.8 median 123.3 unlit-rows 0
+4-1 middle easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 16 under-100s 0 time min 133.5 median 140.4 unlit-rows 0
+4-1 middle normal runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 50 under-100s 0 time min 136.7 median 150.0 unlit-rows 0
+# quickest tier's median: adult easy 114.7 s (needs >= 110)
+# rows 360; lives rows 9; RED rows 0
+  LIVES (('4-1', 'child', 'normal'), 19, 1, {'rock': 9}, [])
+  LIVES (('4-1', 'child', 'normal'), 27, 1, {'rock': 7}, [])
+  LIVES (('4-1', 'child', 'normal'), 31, 1, {'rock': 8}, [])
+  LIVES (('4-1', 'child', 'normal'), 12, 1, {'rock': 6}, [])
+  LIVES (('4-1', 'child', 'normal'), 20, 1, {'rock': 8}, [])
+  LIVES (('4-1', 'child', 'normal'), 24, 1, {'rock': 7}, [])
+  LIVES (('4-1', 'child', 'normal'), 36, 1, {'rock': 9}, [])
+  LIVES (('4-1', 'child', 'normal'), 26, 1, {'rock': 10}, [])
+  LIVES (('4-1', 'child', 'normal'), 34, 2, {'rock': 15}, [])
+EXIT 0

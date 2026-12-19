@@ -1,0 +1,4 @@
+# CASE 4-2 'Warm air off the spr...', due 500 ms into the card: teach at +1033 ms (by +1100); story starts 1; starts [["story:4-2",5000],["engine:Warm air of",6533]]
+# CASE 4-2 'Warm air off the spr...', due 3000 ms into the card: teach at +0 ms (by +100); story starts 1; starts [["story:4-2",5000],["engine:Warm air of",8000]]
+# CASE 4-7 'Warm air rising out ...', due 500 ms into the card: teach at +1033 ms (by +1100); story starts 1; starts [["story:4-7",5000],["engine:hint.4-7.wa",6533]]
+# CASE 4-7 'Warm air rising out ...', due 3000 ms into the card: teach at +0 ms (by +100); story starts 1; starts [["story:4-7",5000],["engine:hint.4-7.wa",8000]]

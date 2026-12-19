@@ -38,6 +38,34 @@ const FALLS = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: '
   D('She started it this morning. It\'s a very long way down.', '=', { sting: 'laugh' }),
 ]);
 
+// ── WORLD 4 · not in a hurry (4-3; the lead's words, Matt 12-15 "the story in a box"): straight after Meeca's note on her leaf, where he
+//    is safe. No painted plate: World 4's own day scene, as the falls' ──
+const BLOOM = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'sparkles' } }, [
+  P('Not in a hurry. I can do that.', 'P:happy@.3 D@.64^.35'),
+  D('Pokey, you were BORN for this.', '=', { sting: 'laugh' }),
+]);
+
+// ── WORLD 4 · both hands (4-4; the lead's words, Matt 12-15 "the story in a box"): on the soldiers' hung platform, where he is safe. No
+//    painted plate: World 4's own scene in its storm mood, with rain (the lead, 12-15 5:26 PM) ──
+const HANDS = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'storm', cue: 'tender', i: 0.35, base: { particles: 'rain' } }, [
+  P('Hanging IS resting. Every sloth knows that.', 'P:happy@.3 D@.64^.35'),
+  D('Then rest fast. The storm won\'t wait.', '='),
+]);
+
+// ── WORLD 4 · 4-5 Together: the rest ledge on the soldiers' nets (new lines, the lead's 12-15; Matt 12-15: the story in a box). The World 4
+//    day scene the falls panels use (no plate), Dot close by him ──
+const TOGETHER = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'sparkles' } }, [
+  P('You untie. I hang on. That\'s teamwork.', 'P:happy@.3 D@.4^.35'),
+  D('Mostly I untie. But you hang on beautifully.', 'P:happy@.3 D:perch@.4^.35'),
+]);
+
+// ── WORLD 4 · 4-6 Mid-Dive: the rest, a cave behind a fall, safe while she dives (new lines, the lead's 12-17; Matt 12-15: the story in a
+//    box). On the World 4 day scene, 'w4-day' (no cave plate exists), Dot close by him ──
+const MIDDIVE = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'sparkles' } }, [
+  P('She dives right past us and never even looks.', 'P:idle@.3 D@.4^.35', { p: { plate: 'w4-day' } }),
+  D('Good. Small and quiet. That\'s us today.', 'P:happy@.3 D:perch@.4^.35', { p: { plate: 'w4-day' } }),
+]);
+
 /** every in-stage story panel, by id (the id a stage lays): its lines, each a story panel the story player can draw */
 export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   /** the opening hang, at the vine's knot */
@@ -54,6 +82,14 @@ export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   'falls.feather': FALLS.slice(0, 1),
   /** 4-2: the Sovereign far off down her falls, mid-dive */
   'falls.sovereign': FALLS.slice(1, 4),
+  /** 4-3: straight after Meeca's note on her leaf */
+  'bloom.hurry': BLOOM,
+  /** 4-4: on the soldiers' hung platform, the rest over the white */
+  'hands.rest': HANDS,
+  /** 4-5: the rest ledge on the soldiers' nets, Dot close */
+  'together.rest': TOGETHER.slice(0, 2),
+  /** 4-6: the rest in the cave behind a fall, while she dives */
+  'dive.rest': MIDDIVE.slice(0, 2),
 };
 
 /** every line any stage panel plays (for the no-line-twice test and the panel check) */

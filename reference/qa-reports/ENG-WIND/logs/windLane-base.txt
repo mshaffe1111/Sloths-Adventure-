@@ -1,0 +1,120 @@
+base 0597afad6
+TAP version 13
+# Subtest: toy loop: the westward lanes are tailwinds for him and the high catch is no footing: no wind fault
+not ok 1 - toy loop: the westward lanes are tailwinds for him and the high catch is no footing: no wind fault
+  ---
+  duration_ms: 72.293039
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/windLane.test.ts:58:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    no wind fault on the toy loop
+    + actual - expected
+    
+    + [
+    +   'wind zone at x=2060: a headwind of 120 makes the 140px gap too far even for a double jump',
+    +   'wind zone at x=600: a 250px gap is wider than a plain jump',
+    +   'wind zone at x=600: a headwind of 120 makes the 250px gap too far even for a double jump'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'wind zone at x=2060: a headwind of 120 makes the 140px gap too far even for a double jump'
+    1: 'wind zone at x=600: a 250px gap is wider than a plain jump'
+    2: 'wind zone at x=600: a headwind of 120 makes the 250px gap too far even for a double jump'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/windLane.test.ts:61:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: toy loop: the check reads lane A as crossed westward (the east lip is fewer hops from the spawn), the low lane eastward
+not ok 2 - toy loop: the check reads lane A as crossed westward (the east lip is fewer hops from the spawn), the low lane eastward
+  ---
+  duration_ms: 1.50158
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/windLane.test.ts:65:1'
+  failureType: 'testCodeFailure'
+  error: 'lane A read'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/windLane.test.ts:69:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: toy loop: a real eastward headwind over a gap too wide for it still errors (the low road, dir -1, a gap he crosses going east)
+ok 3 - toy loop: a real eastward headwind over a gap too wide for it still errors (the low road, dir -1, a gap he crosses going east)
+  ---
+  duration_ms: 1.292633
+  type: 'test'
+  ...
+# Subtest: a gust row's own `up` lays its box that tall over its floor
+not ok 4 - a gust row's own `up` lays its box that tall over its floor
+  ---
+  duration_ms: 0.966473
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/windLane.test.ts:82:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    840 !== 1200
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1200
+  actual: 840
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/windLane.test.ts:85:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it
+not ok 5 - the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it
+  ---
+  duration_ms: 2.774073
+  type: 'test'
+  location: '/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/windLane.test.ts:89:1'
+  failureType: 'testCodeFailure'
+  error: 'up 100: the fault'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/369611177418/scratchpad/wbase/src/game/windLane.test.ts:90:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 1
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 420.213859
+EXIT 1

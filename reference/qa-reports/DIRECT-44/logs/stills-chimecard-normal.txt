@@ -1,0 +1,8 @@
+BUILT upright {"stage":"4-4","easy":false,"roots":26,"animals":0,"width":21070}
+shot reference/qa-reports/DIRECT-44/stills-chimecard/4-4-normal-01-chime-card-upright.jpg {"x":4420,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+02-chimes-ring phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-chimecard/4-4-normal-02-chimes-ring-upright.jpg {"x":4830,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-4","easy":false,"roots":26,"animals":0,"width":21070}
+shot reference/qa-reports/DIRECT-44/stills-chimecard/4-4-normal-01-chime-card-sideways.jpg {"x":4420,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+02-chimes-ring phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-chimecard/4-4-normal-02-chimes-ring-sideways.jpg {"x":4830,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 

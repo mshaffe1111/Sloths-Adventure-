@@ -48,8 +48,9 @@ export const SKILLS: SkillDef[] = [
     ],
     // learned at the start of Act II, when the ledge gives way in World 4 (stagePlan.ts: 4-1 The Broken Ledge, then 4-2 First Glide)
     unlockedBy: '4-1',
-    // 4-7 The Long Drop is the first stage with a drop only the leaf can cross (the beatability check simulates the glide, physics.ts)
-    requiredFromStage: '4-7',
+    // 4-2 First Glide teaches it and is the first stage with a gap only the leaf can cross (the beatability check simulates the glide,
+    // physics.ts; the lead's mix, w4-mix.md rule 4). Moving it from '4-7' moved 4-3 and 4-6 (their generators may now lean on the leaf)
+    requiredFromStage: '4-2',
   },
 ];
 
@@ -64,6 +65,15 @@ export function missionOf(stageId: string): number {
 /** the skills a player has, given which stages they have cleared */
 export function skillsFrom(isCleared: (stageId: string) => boolean): Set<SkillId> {
   return new Set(SKILLS.filter((s) => isCleared(s.unlockedBy)).map((s) => s.id));
+}
+
+/**
+ * The last stage (its world and its place in it) before this skill may be required: a check that judges a stage as if the skill were not
+ * needed yet reads it here, never a stage of its own (meecaStage.ts meecaCheckStage: Meeca has no leaf). It moves with requiredFromStage
+ */
+export function lastStageBefore(skill: SkillId): { worldIndex: number; miniIndex: number } {
+  const m = missionOf(SKILL_BY_ID[skill].requiredFromStage) - 1;
+  return { worldIndex: Math.floor((m - 1) / 10) + 1, miniIndex: ((m - 1) % 10) + 1 };
 }
 
 /** the stage (by its place in the game) may need this skill: everyone who gets there has it */

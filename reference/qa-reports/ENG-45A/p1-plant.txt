@@ -1,0 +1,138 @@
+TAP version 13
+# Subtest: normal: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+not ok 1 - normal: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+  ---
+  duration_ms: 29.536627
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netRow.test.ts:29:3'
+  failureType: 'testCodeFailure'
+  error: 'across slowly (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:49:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:20:58)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:20:5)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:30:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# normal: up 110 px/s, across 0 px/s, down 130 px/s; held 2 s, moved 0.0 px
+# Subtest: normal: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+not ok 2 - normal: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+  ---
+  duration_ms: 13.464808
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netRow.test.ts:56:3'
+  failureType: 'testCodeFailure'
+  error: 'on the shelf (900, 400)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:62:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:20:58)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:20:5)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:57:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: normal: a jump leaps off the net; down at its foot over the ground steps off
+ok 3 - normal: a jump leaps off the net; down at its foot over the ground steps off
+  ---
+  duration_ms: 6.983145
+  type: 'test'
+  ...
+# Subtest: easy: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+not ok 4 - easy: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+  ---
+  duration_ms: 9.552413
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netRow.test.ts:29:3'
+  failureType: 'testCodeFailure'
+  error: 'across slowly (0)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:49:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:20:58)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:20:5)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:30:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# easy: up 110 px/s, across 0 px/s, down 130 px/s; held 2 s, moved 0.0 px
+# Subtest: easy: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+not ok 5 - easy: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+  ---
+  duration_ms: 4.35351
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netRow.test.ts:56:3'
+  failureType: 'testCodeFailure'
+  error: 'on the shelf (900, 400)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:62:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:20:58)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:20:5)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netRow.test.ts:57:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: easy: a jump leaps off the net; down at its foot over the ground steps off
+ok 6 - easy: a jump leaps off the net; down at its foot over the ground steps off
+  ---
+  duration_ms: 3.321767
+  type: 'test'
+  ...
+# Subtest: normal: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches it
+ok 7 - normal: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches it
+  ---
+  duration_ms: 2.703627
+  type: 'test'
+  ...
+# normal: caught on net 2 after 20 frames at (1969, 416)
+# Subtest: easy: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches it
+ok 8 - easy: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches it
+  ---
+  duration_ms: 1.791882
+  type: 'test'
+  ...
+# easy: caught on net 2 after 20 frames at (1969, 416)
+1..8
+# tests 8
+# suites 0
+# pass 4
+# fail 4
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1071.900638
+EXIT 1

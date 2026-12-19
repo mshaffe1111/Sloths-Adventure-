@@ -106,6 +106,16 @@ test('every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have 
   for (const l of levels) {
     const s = generateStage(l);
     const want = l.worldIndex >= 3 && !['ascent', 'boss_lair'].includes(l.objectiveType) && !l.secret;
+    // (a DIRECT level, direct/registry.ts, is judged by its own data WHATEVER its row type: its zones are exactly the ones its beats lay,
+    //  one an entry of each zone row (DIRECT_ZONE_ROWS; layout 0, as directStage builds it). A direct ascent that lays a gust lane (4-5)
+    //  keeps it; a zone its data does not lay, or one missing, is a fault. DIRECT-45's fault 3, the lead 12-17: it was judged by its TYPE,
+    //  an ascent must have none. The procedural stages keep the type rule below, unchanged)
+    if (DIRECT_LEVELS[l.id] && !l.secret) {
+      const beats = DIRECT_LEVELS[l.id].layouts[0].normal.beats as unknown as Array<Record<string, unknown[] | undefined>>;
+      const laid = beats.flatMap((b) => Object.entries(DIRECT_ZONE_ROWS).flatMap(([row, kind]) => (b[row] ?? []).map(() => kind))).sort();
+      assert.deepEqual((s.zones ?? []).map((z) => z.kind).sort(), laid, `${l.id}: its zones are exactly the ones its own data lays`);
+      if (!want) continue;
+    }
     // (a gen2 stage carries its world's own pieces, not the old generator's zones: World 5's proto.w5, as the hand-built 5-1..5-5 do;
     // World 6's proto.gen2.w6, with its tide flats and dark roots among the stage's zones; World 7's proto.gen2.w7, its crumbling tiles'
     // zones only)

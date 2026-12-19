@@ -1,0 +1,72 @@
+# shelterCamera.test.ts with job 12b's test, on the code of 497352194 (RED expected for 12b)
+TAP version 13
+# Subtest: 4-82 normal 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 1 - 4-82 normal 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 55.604119
+  type: 'test'
+  ...
+# Subtest: 4-82 normal 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 2 - 4-82 normal 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 26.402961
+  type: 'test'
+  ...
+# Subtest: 4-82 easy 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 3 - 4-82 easy 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 25.669257
+  type: 'test'
+  ...
+# Subtest: 4-82 easy 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+ok 4 - 4-82 easy 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  ---
+  duration_ms: 20.398094
+  type: 'test'
+  ...
+# Subtest: job 12b, 4-82 844x390: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+not ok 5 - job 12b, 4-82 844x390: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+  ---
+  duration_ms: 5.651145
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/shelterCamera.test.ts:81:3'
+  failureType: 'testCodeFailure'
+  error: 'he at x 1100: the roof on screen {"x0":551.4223404069456,"y0":119.62765964142157,"x1":665.837234023967,"y1":146.32446815205986}: kept out of her card (dangerRects)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/shelterCamera.test.ts:106:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: job 12b, 4-82 390x844: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+not ok 6 - job 12b, 4-82 390x844: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+  ---
+  duration_ms: 3.926867
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/shelterCamera.test.ts:81:3'
+  failureType: 'testCodeFailure'
+  error: 'he at x 1100: the roof on screen {"x0":436.08771007389555,"y0":212.90909090909088,"x1":595.6331646193502,"y1":250.1363636363636}: kept out of her card (dangerRects)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/shelterCamera.test.ts:106:18)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 887.012063
+EXIT 1

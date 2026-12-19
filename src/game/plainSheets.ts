@@ -7,8 +7,11 @@
  * Pokey's clips are 17 sheets, 76 MB decoded: loaded as each stage started and decoded on their first draw, in the middle of play (the
  * first kick, the first teeter at a ledge).
  */
+import { NET_ART_URLS, warmNetArt } from './netArt.ts';
 import { HERO_CLIPS } from './heroClipsData.ts';
 import { heroClipsEnabled } from './heroClips.ts';
+import { diveArtUrls } from './diveArt.ts';
+import { nookArtUrls } from './nookArt.ts';
 
 // (no bundler under the test runner: no pickups there)
 let PICKUPS: string[] = [];
@@ -18,13 +21,23 @@ try {
   PICKUPS = [];
 }
 
-/** the addresses of the sheets these keys load as plain pictures ('hero-clips', 'pickups': stageManifest.ts ALWAYS) */
+/** the addresses of the sheets these keys load as plain pictures ('hero-clips', 'pickups': stageManifest.ts ALWAYS; 'dive-art': a stage
+ *  that lays dives) */
 export function plainUrls(keys: readonly string[]): string[] {
   const out: string[] = [];
   if (keys.includes('hero-clips') && heroClipsEnabled() && typeof document !== 'undefined') {
     for (const n of Object.keys(HERO_CLIPS)) out.push(new URL(`../assets/hero/clips/${n}.webp`, import.meta.url).href);
   }
   if (keys.includes('pickups')) out.push(...PICKUPS);
+  // (the painted net set, 4-5's nets: netArt.ts loads the same addresses, the browser shares them)
+  if (keys.includes('nets')) {
+    warmNetArt();
+    out.push(...Object.values(NET_ART_URLS));
+  }
+  // (4-6's dive: her four frames, her lane, the wake and its crown, the tall fall: diveArt.ts, pieces/divePiece.ts)
+  if (keys.includes('dive-art') && typeof document !== 'undefined') out.push(...diveArtUrls());
+  // (the rest nook under a roof over a story panel: nookArt.ts, pieces/nookPiece.ts)
+  if (keys.includes('nook-art') && typeof document !== 'undefined') out.push(...nookArtUrls());
   return out;
 }
 

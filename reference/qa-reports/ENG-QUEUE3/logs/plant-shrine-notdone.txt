@@ -1,0 +1,50 @@
+TAP version 13
+# Subtest: 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+ok 1 - 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+  ---
+  duration_ms: 78.940521
+  type: 'test'
+  ...
+# Subtest: 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+ok 2 - 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+  ---
+  duration_ms: 20.647384
+  type: 'test'
+  ...
+# Subtest: 2. "Reach the shrine" waiting behind the level's card at the shrine is never shown after it, and the shrine is learned for the save
+not ok 3 - 2. "Reach the shrine" waiting behind the level's card at the shrine is never shown after it, and the shrine is learned for the save
+  ---
+  duration_ms: 41.260063
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/queueThree.test.ts:144:1'
+  failureType: 'testCodeFailure'
+  error: 'the shrine lesson is learned at the first clear, kept on the save'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/queueThree.test.ts:151:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: 2b. with nothing in its way, "Reach the shrine" is shown before the shrine (a new player still sees it)
+ok 4 - 2b. with nothing in its way, "Reach the shrine" is shown before the shrine (a new player still sees it)
+  ---
+  duration_ms: 15.751579
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1204.911908

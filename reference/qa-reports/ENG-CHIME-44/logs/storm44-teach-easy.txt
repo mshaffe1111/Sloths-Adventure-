@@ -1,0 +1,7 @@
+# storm toy trace (RealPlay + engineGuideLine/DotSay/GuideQueue, cards tapped at reading time) on 8e7b9a891f12358343830a0a396cec0dda598071, teach easy, Tue Dec 15 20:17:56 EST 2026
+# storm toy 4-72 help=teach easy chimes [{"x":1300,"y":554,"zone":0}] zones wind:1250-2300 ropes 300-620@700 780-1300@700 1700-2460@700
+# walk from 870 on floor 700; chime 1300; line A y 554
+CALL 0.0s x875 QUEUED info/gusts engine:When the chimes ring, a gust is coming. Hold tight!
+CALL 0.8s x995 QUEUED teach/chimes engine:w4.chime
+SAID 2.5s x1245: Chimes! Wind's coming.
+SAID 7.2s x1900: When the chimes ring, a gust is coming. Hold tight!

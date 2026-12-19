@@ -1,0 +1,1039 @@
+head fdb709ba5 touched chunk 05 (wbase): src/game/gen2/padHop.test.ts src/game/gen2/padSection.test.ts src/game/gen2/postedGuard.test.ts src/game/gen2/rideLay.test.ts src/game/gen2/rootBots.test.ts src/game/gen2/snapRow.test.ts src/game/gen2/sporeBots.test.ts src/game/gen2/stage11gen2.test.ts src/game/gen2/stillFork.test.ts src/game/gen2/teachSpoken.test.ts src/game/gen2/towerBots.test.ts src/game/gen2/towerWater.test.ts src/game/gen2/w2Cast.test.ts src/game/gen2/w5Arena.test.ts src/game/gen2/w6Rooms.test.ts src/game/gen2/w6Swim.test.ts src/game/gen2/w7Rooms.test.ts src/game/gen2/w8Heart.test.ts src/game/gen2/w8Rooms.test.ts 
+TAP version 13
+# Subtest: PAD_HOP is the hop each control makes, flown through InputEngine, to the frame
+ok 1 - PAD_HOP is the hop each control makes, flown through InputEngine, to the frame
+  ---
+  duration_ms: 854.791885
+  type: 'test'
+  ...
+# Subtest: on touch there is no short hop: a flick flies a full jump, so a pond never asks a touch player for less
+ok 2 - on touch there is no short hop: a flick flies a full jump, so a pond never asks a touch player for less
+  ---
+  duration_ms: 0.182695
+  type: 'test'
+  ...
+# Subtest: World 2 ground, normal: place 'pads' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 3 - World 2 ground, normal: place 'pads' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+  ---
+  duration_ms: 5.359276
+  type: 'test'
+  ...
+# Subtest: World 2 ground, easy: place 'pads' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 4 - World 2 ground, easy: place 'pads' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+  ---
+  duration_ms: 0.805057
+  type: 'test'
+  ...
+# Subtest: World 6 ground, normal: place 'pads' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 5 - World 6 ground, normal: place 'pads' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+  ---
+  duration_ms: 0.194
+  type: 'test'
+  ...
+# Subtest: World 6 ground, easy: place 'pads' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+ok 6 - World 6 ground, easy: place 'pads' lays the far bank the row's width past 'after', level; the water is a river gap; the crossing is a ride
+  ---
+  duration_ms: 0.13636
+  type: 'test'
+  ...
+# Subtest: place 'pads' fails by name: a row the world lacks, a world with no pad table, a mirrored section
+ok 7 - place 'pads' fails by name: a row the world lacks, a world with no pad table, a mirrored section
+  ---
+  duration_ms: 0.626657
+  type: 'test'
+  ...
+# Subtest: World 2 ground, normal: a spur pond lays its far bank level with the rope's ledge, past a double over the dead-end stone, the stone against its foot; the rope crosses the pond
+ok 8 - World 2 ground, normal: a spur pond lays its far bank level with the rope's ledge, past a double over the dead-end stone, the stone against its foot; the rope crosses the pond
+  ---
+  duration_ms: 0.497205
+  type: 'test'
+  ...
+# Subtest: World 2 ground, easy: a spur pond lays its far bank level with the rope's ledge, past a double over the dead-end stone, the stone against its foot; the rope crosses the pond
+ok 9 - World 2 ground, easy: a spur pond lays its far bank level with the rope's ledge, past a double over the dead-end stone, the stone against its foot; the rope crosses the pond
+  ---
+  duration_ms: 0.190043
+  type: 'test'
+  ...
+# Subtest: World 6 ground, normal: a spur pond lays its far bank level with the rope's ledge, past a double over the dead-end stone, the stone against its foot; the rope crosses the pond
+ok 10 - World 6 ground, normal: a spur pond lays its far bank level with the rope's ledge, past a double over the dead-end stone, the stone against its foot; the rope crosses the pond
+  ---
+  duration_ms: 0.1483
+  type: 'test'
+  ...
+# Subtest: World 6 ground, easy: a spur pond lays its far bank level with the rope's ledge, past a double over the dead-end stone, the stone against its foot; the rope crosses the pond
+ok 11 - World 6 ground, easy: a spur pond lays its far bank level with the rope's ledge, past a double over the dead-end stone, the stone against its foot; the rope crosses the pond
+  ---
+  duration_ms: 0.214165
+  type: 'test'
+  ...
+# Subtest: a spur fails by name: no rope, a rope on a row that is no spur, a ledge reaching over the pond, a far bank inside a double's reach
+ok 12 - a spur fails by name: no rope, a rope on a row that is no spur, a ledge reaching over the pond, a far bank inside a double's reach
+  ---
+  duration_ms: 0.629508
+  type: 'test'
+  ...
+# Subtest: a spur stage: the stone against the far bank's foot is the pond's end, named on its zone; padFaults judges no water past it; the rope is out of reach from every pad and the stone
+ok 13 - a spur stage: the stone against the far bank's foot is the pond's end, named on its zone; padFaults judges no water past it; the rope is out of reach from every pad and the stone
+  ---
+  duration_ms: 182.673099
+  type: 'test'
+  ...
+# Subtest: World 2 ground, normal: each of World 2's pad rows rolls clean, its pads, stones and clocks laid as its data says, fair by padFaults
+ok 14 - World 2 ground, normal: each of World 2's pad rows rolls clean, its pads, stones and clocks laid as its data says, fair by padFaults
+  ---
+  duration_ms: 307.593382
+  type: 'test'
+  ...
+# Subtest: World 2 ground, easy: each of World 2's pad rows rolls clean, its pads, stones and clocks laid as its data says, fair by padFaults
+ok 15 - World 2 ground, easy: each of World 2's pad rows rolls clean, its pads, stones and clocks laid as its data says, fair by padFaults
+  ---
+  duration_ms: 391.23118
+  type: 'test'
+  ...
+# Subtest: World 6 ground, normal: each of World 2's pad rows rolls clean, its pads, stones and clocks laid as its data says, fair by padFaults
+ok 16 - World 6 ground, normal: each of World 2's pad rows rolls clean, its pads, stones and clocks laid as its data says, fair by padFaults
+  ---
+  duration_ms: 217.593964
+  type: 'test'
+  ...
+# Subtest: World 6 ground, easy: each of World 2's pad rows rolls clean, its pads, stones and clocks laid as its data says, fair by padFaults
+ok 17 - World 6 ground, easy: each of World 2's pad rows rolls clean, its pads, stones and clocks laid as its data says, fair by padFaults
+  ---
+  duration_ms: 156.585855
+  type: 'test'
+  ...
+# Subtest: padFaults: each rule, planted on a built pond, is caught and names itself
+ok 18 - padFaults: each rule, planted on a built pond, is caught and names itself
+  ---
+  duration_ms: 65.278528
+  type: 'test'
+  ...
+# Subtest: padFaults: a beat row whose breath is too short to cross a run is caught (the breath row, its up cut to 0.8 s)
+ok 19 - padFaults: a beat row whose breath is too short to cross a run is caught (the breath row, its up cut to 0.8 s)
+  ---
+  duration_ms: 54.021615
+  type: 'test'
+  ...
+# Subtest: in play: a weight pad holds him, shivers, sinks under him, and is whole again once he has gone (the first pad, safe)
+ok 20 - in play: a weight pad holds him, shivers, sinks under him, and is whole again once he has gone (the first pad, safe)
+  ---
+  duration_ms: 251.379147
+  type: 'test'
+  ...
+# Subtest: in play: a beat row breathes in step, weight or not (the breath row, nobody on it)
+ok 21 - in play: a beat row breathes in step, weight or not (the breath row, nobody on it)
+  ---
+  duration_ms: 207.677309
+  type: 'test'
+  ...
+# Subtest: a pad row's 'crown' lays the crown lily: a 300 px floor that is no pad, painted by the pad piece, fair by padFaults
+ok 22 - a pad row's 'crown' lays the crown lily: a 300 px floor that is no pad, painted by the pad piece, fair by padFaults
+  ---
+  duration_ms: 54.074734
+  type: 'test'
+  ...
+# Subtest: in play: the crown lily holds him as long as he stands, and its flower opens once he has stood on it
+ok 23 - in play: the crown lily holds him as long as he stands, and its flower opens once he has stood on it
+  ---
+  duration_ms: 161.480078
+  type: 'test'
+  ...
+# Subtest: the posted guard: laid where its socket stands on both settings, a royal holding his post facing the nearest river, out of the goal count
+ok 24 - the posted guard: laid where its socket stands on both settings, a royal holding his post facing the nearest river, out of the goal count
+  ---
+  duration_ms: 1764.666905
+  type: 'test'
+  ...
+# Subtest: the posted row in a world's list moves no foe: on 2-5 (snappers from the bag), with no socket naming it, every foe is laid as before (a guard: 2-5's sockets all name their rows, so it stays green with castRows' exclusion removed too)
+ok 25 - the posted row in a world's list moves no foe: on 2-5 (snappers from the bag), with no socket naming it, every foe is laid as before (a guard: 2-5's sockets all name their rows, so it stays green with castRows' exclusion removed too)
+  ---
+  duration_ms: 636.198544
+  type: 'test'
+  ...
+# Subtest: the bag never deals the posted row: open enemy sockets (naming no row) over a bag holding the turtle lay the same foes with the posted row in the world's list, and never a royal off his post (RED with castRows' exclusion removed)
+ok 26 - the bag never deals the posted row: open enemy sockets (naming no row) over a bag holding the turtle lay the same foes with the posted row in the world's list, and never a royal off his post (RED with castRows' exclusion removed)
+  ---
+  duration_ms: 4965.122218
+  type: 'test'
+  ...
+# Subtest: postFacing: toward the nearest river; inside or with none, the row's own way
+ok 27 - postFacing: toward the nearest river; inside or with none, the row's own way
+  ---
+  duration_ms: 0.188964
+  type: 'test'
+  ...
+# Subtest: patrolWalk: a posted sentry holds his ground facing his way; the same body unposted walks its patch
+ok 28 - patrolWalk: a posted sentry holds his ground facing his way; the same body unposted walks its patch
+  ---
+  duration_ms: 0.311918
+  type: 'test'
+  ...
+# Subtest: the engine: a foe marked uncounted, beaten, moves no count; the same foe without the field counts one (2-5's sleeper kicked off)
+ok 29 - the engine: a foe marked uncounted, beaten, moves no count; the same foe without the field counts one (2-5's sleeper kicked off)
+  ---
+  duration_ms: 214.865565
+  type: 'test'
+  ...
+# Subtest: a world's ride table gives its props by tag, its beats as stage clocks, and the socket any section lists
+ok 30 - a world's ride table gives its props by tag, its beats as stage clocks, and the socket any section lists
+  ---
+  duration_ms: 1.401146
+  type: 'test'
+  ...
+# Subtest: the path: across to the next bank at its level, a step off each; up beside the ledge above; none where there is no bank, no room, or a stone in the way
+ok 31 - the path: across to the next bank at its level, a step off each; up beside the ledge above; none where there is no bank, no room, or a stone in the way
+  ---
+  duration_ms: 0.310884
+  type: 'test'
+  ...
+# Subtest: a filled socket lays its ride over the gap after its piece: a moving platform on its beat, the beat listed once, its lane rolled from the spot
+ok 32 - a filled socket lays its ride over the gap after its piece: a moving platform on its beat, the beat listed once, its lane rolled from the spot
+  ---
+  duration_ms: 1.560761
+  type: 'test'
+  ...
+# Subtest: the fairness check names each planted fault, and passes the same ride laid fair
+ok 33 - the fairness check names each planted fault, and passes the same ride laid fair
+  ---
+  duration_ms: 1.093291
+  type: 'test'
+  ...
+# Subtest: laid through the real pipeline, the toy world (6 seeds, both settings): the rides stand on their beat between two banks, the stage carries the beat, and every one is fair
+ok 34 - laid through the real pipeline, the toy world (6 seeds, both settings): the rides stand on their beat between two banks, the stage carries the beat, and every one is fair
+  ---
+  duration_ms: 1995.014648
+  type: 'test'
+  ...
+# Subtest: laid through the real pipeline, World 6's kit (6-2) (6 seeds, both settings): the rides stand on their beat between two banks, the stage carries the beat, and every one is fair
+ok 35 - laid through the real pipeline, World 6's kit (6-2) (6 seeds, both settings): the rides stand on their beat between two banks, the stage carries the beat, and every one is fair
+  ---
+  duration_ms: 1178.206427
+  type: 'test'
+  ...
+# Subtest: laid through the real pipeline, World 8's kit (8-2) (6 seeds, both settings): the rides stand on their beat between two banks, the stage carries the beat, and every one is fair
+ok 36 - laid through the real pipeline, World 8's kit (8-2) (6 seeds, both settings): the rides stand on their beat between two banks, the stage carries the beat, and every one is fair
+  ---
+  duration_ms: 2193.158072
+  type: 'test'
+  ...
+# Subtest: in the real engine: the log waits out its warning, carries him across with his feet on it, waits, and brings him back; he never slips and never drops
+ok 37 - in the real engine: the log waits out its warning, carries him across with his feet on it, waits, and brings him back; he never slips and never drops
+  ---
+  duration_ms: 323.980844
+  type: 'test'
+  ...
+# Subtest: in the real engine: the lift carries him up to the ledge and down again, eased, and Easy stretches its beat
+ok 38 - in the real engine: the lift carries him up to the ledge and down again, eased, and Easy stretches its beat
+  ---
+  duration_ms: 270.722677
+  type: 'test'
+  ...
+# Subtest: in the real engine: a ride has no timer of its own; put the clock anywhere and the ride is where its beat says
+ok 39 - in the real engine: a ride has no timer of its own; put the clock anywhere and the ride is where its beat says
+  ---
+  duration_ms: 59.157409
+  type: 'test'
+  ...
+# Subtest: the first-timer creeps the root unseen under its ocelot: on it, across, never seen, never hit, both settings, 16 rolls
+ok 40 - the first-timer creeps the root unseen under its ocelot: on it, across, never seen, never hit, both settings, 16 rolls
+  ---
+  duration_ms: 40378.028077
+  type: 'test'
+  ...
+# Subtest: PLANTS: without the wait he is seen; without the light (Prey.lit false) the same creep is never seen
+ok 41 - PLANTS: without the wait he is seen; without the light (Prey.lit false) the same creep is never seen
+  ---
+  duration_ms: 73294.454553
+  type: 'test'
+  ...
+# Subtest: his creep on the root is the root's 85 px/s; PLANT the rope's own speed away and it is 120
+ok 42 - his creep on the root is the root's 85 px/s; PLANT the rope's own speed away and it is 120
+  ---
+  duration_ms: 4783.024844
+  type: 'test'
+  ...
+# Subtest: the bar: four counts, the bite the fourth, out of a creak at the end of the third; Easy stretches it; the count reads 1-4
+ok 43 - the bar: four counts, the bite the fourth, out of a creak at the end of the third; Easy stretches it; the count reads 1-4
+  ---
+  duration_ms: 1.629519
+  type: 'test'
+  ...
+# Subtest: the lay: a snap row is stones 80 px wide, solid, painted by the pad piece, biting on the row's bar; a wave each a count later
+ok 44 - the lay: a snap row is stones 80 px wide, solid, painted by the pad piece, biting on the row's bar; a wave each a count later
+  ---
+  duration_ms: 0.761395
+  type: 'test'
+  ...
+# Subtest: the window against 2-5.md's flight (out/snapClock-*.txt): within 0.05 s, never over it
+ok 45 - the window against 2-5.md's flight (out/snapClock-*.txt): within 0.05 s, never over it
+  ---
+  duration_ms: 21.545189
+  type: 'test'
+  ...
+# Subtest: snapFaults: the toy rows are fair on a built stage; padFaults leaves snap stones to it (one model per rule)
+ok 46 - snapFaults: the toy rows are fair on a built stage; padFaults leaves snap stones to it (one model per rule)
+  ---
+  duration_ms: 394.164905
+  type: 'test'
+  ...
+# Subtest: snapFaults: each rule, planted on a built pond, is caught and names itself
+ok 47 - snapFaults: each rule, planted on a built pond, is caught and names itself
+  ---
+  duration_ms: 846.280078
+  type: 'test'
+  ...
+# Subtest: snapFaults by setting (BUILD-25): a Normal build skips Easy's comparison (its Easy twin is what Easy plays); an Easy build, and a call with no setting, still judge it
+ok 48 - snapFaults by setting (BUILD-25): a Normal build skips Easy's comparison (its Easy twin is what Easy plays); an Easy build, and a call with no setting, still judge it
+  ---
+  duration_ms: 93.466459
+  type: 'test'
+  ...
+# Subtest: PadRow.clock (BUILD-25, 2-5.md "one count for the whole river"): two rows naming one clock keep ONE bar; two bars under one name throw; unnamed, each row its own
+ok 49 - PadRow.clock (BUILD-25, 2-5.md "one count for the whole river"): two rows naming one clock keep ONE bar; two bars under one name throw; unnamed, each row its own
+  ---
+  duration_ms: 52.207089
+  type: 'test'
+  ...
+# Subtest: level with the banks (ENG-25c): every floor of a snap pond stands with its top level with the banks, as 2-5.md's flight flew it
+ok 50 - level with the banks (ENG-25c): every floor of a snap pond stands with its top level with the banks, as 2-5.md's flight flew it
+  ---
+  duration_ms: 223.250286
+  type: 'test'
+  ...
+# Subtest: in play: a snap stone is a floor always; it bites only on four, out of its creak; the bite HOLDS him (no knock off the stone)
+ok 51 - in play: a snap stone is a floor always; it bites only on four, out of its creak; the bite HOLDS him (no knock off the stone)
+  ---
+  duration_ms: 196.603634
+  type: 'test'
+  ...
+# Subtest: the straddle (ENG-25c, the lead's ruling 11-19): a stone bites him only when his MIDDLE is over it, not one his toes barely touch
+ok 52 - the straddle (ENG-25c, the lead's ruling 11-19): a stone bites him only when his MIDDLE is over it, not one his toes barely touch
+  ---
+  duration_ms: 188.415632
+  type: 'test'
+  ...
+# Subtest: SNAP_FAIR cites 2-5.md's flown tap (13 frames) and its rulings
+ok 53 - SNAP_FAIR cites 2-5.md's flown tap (13 frames) and its rulings
+  ---
+  duration_ms: 0.158211
+  type: 'test'
+  ...
+# Subtest: the jaw's frames read as the bar: counts 1-3 open a notch each; four claps (SNAP) and holds shut (SHUT); five on the sheet
+ok 54 - the jaw's frames read as the bar: counts 1-3 open a notch each; four claps (SNAP) and holds shut (SHUT); five on the sheet
+  ---
+  duration_ms: 0.105468
+  type: 'test'
+  ...
+# Subtest: a teaching row (R-165.337): the bite jolts and holds him as any bite does, and costs no heart; planted: the same row without freeBite costs one
+ok 55 - a teaching row (R-165.337): the bite jolts and holds him as any bite does, and costs no heart; planted: the same row without freeBite costs one
+  ---
+  duration_ms: 143.452653
+  type: 'test'
+  ...
+# Subtest: the wide stone's model (snapBeat) against the flights: BUILD-29-b's Normal 130+60 and ENG-STONE29's Easy 130+90, count for count
+ok 56 - the wide stone's model (snapBeat) against the flights: BUILD-29-b's Normal 130+60 and ENG-STONE29's Easy 130+90, count for count
+  ---
+  duration_ms: 13.753946
+  type: 'test'
+  ...
+# Subtest: the wide stone laid: 130 px wide, its own band, 80 px rows unchanged
+ok 57 - the wide stone laid: 130 px wide, its own band, 80 px rows unchanged
+  ---
+  duration_ms: 0.420487
+  type: 'test'
+  ...
+# Subtest: the wide stone at its measured band passes on a built stage and keeps the counts; the 80 px stone is judged as before
+ok 58 - the wide stone at its measured band passes on a built stage and keeps the counts; the 80 px stone is judged as before
+  ---
+  duration_ms: 745.257402
+  type: 'test'
+  ...
+# Subtest: the wide stone refused, each by name: 30 px of water (off the beat), Normal water on Easy, too wide, a count unflown, 4 in step, a mixed run, a knife-edge count
+ok 59 - the wide stone refused, each by name: 30 px of water (off the beat), Normal water on Easy, too wide, a count unflown, 4 in step, a mixed run, a knife-edge count
+  ---
+  duration_ms: 328.476576
+  type: 'test'
+  ...
+# flown: 53/128 presses land in light (41.4% of the cycle), press to touchdown 0.60 s, worst wait 3.75 s
+# Subtest: the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)
+ok 60 - the puff's light: put at the rim with the puff dark, the bot stands until it has been lit 1 s, drops, and lands in light (GREEN)
+  ---
+  duration_ms: 12687.950165
+  type: 'test'
+  ...
+# Subtest: put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)
+ok 61 - put at the rim as the puff's window is closing (lit 2.8 s, 0.4 s left: less than the way down): he does not drop into it; he waits for the next window and lands in light (GREEN)
+  ---
+  duration_ms: 10137.252226
+  type: 'test'
+  ...
+# Subtest: PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)
+ok 62 - PLANT the puff's light off: the bot waits at the rim forever (RED), and darkGaps names the rim (RED)
+  ---
+  duration_ms: 9922.037332
+  type: 'test'
+  ...
+# Subtest: the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)
+ok 63 - the laid row's verdicts: darkGaps keeps the puff's 3.2 s window; the light off, it names the rim; no warn, levelCheck refuses the puff (RED)
+  ---
+  duration_ms: 14477.056194
+  type: 'test'
+  ...
+# Subtest: the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)
+ok 64 - the bot's wait for a clocked light REMOVED (noGlowWait, rule 21's plant): put at the rim with the puff dark, he drops on the dark (RED)
+  ---
+  duration_ms: 8946.936227
+  type: 'test'
+  ...
+# Subtest: flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle
+ok 65 - flown (3-1.md 'A drop on a puff's light'): from a stand 30 px from the rim, a press that sees the landing lit lands in light 38-42% of the cycle
+  ---
+  duration_ms: 5137.412685
+  type: 'test'
+  ...
+# Subtest: the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm
+ok 66 - the brick lays it: the recipe is zones.ts's data (SPORE, 3-1's beat), and the glowworms' dark the brick lays over a puff shelf hangs the puff's clocked light over that landing, no glowworm
+  ---
+  duration_ms: 4540.399799
+  type: 'test'
+  ...
+# Subtest: gen2 1-1: nothing can cost a life: under every x from the start to the exit there is a piece to land on above the death line
+ok 67 - gen2 1-1: nothing can cost a life: under every x from the start to the exit there is a piece to land on above the death line
+  ---
+  duration_ms: 780.112205
+  type: 'test'
+  ...
+# Subtest: gen2 1-1 in the real engine: running into the first mushroom bounces him up and on along the path
+ok 68 - gen2 1-1 in the real engine: running into the first mushroom bounces him up and on along the path
+  ---
+  duration_ms: 350.60987
+  type: 'test'
+  ...
+# Subtest: gen2 1-1: right after the double is taught, a gap only the second jump crosses (a miss lands him on safe ground under it)
+ok 69 - gen2 1-1: right after the double is taught, a gap only the second jump crosses (a miss lands him on safe ground under it)
+  ---
+  duration_ms: 196.006677
+  type: 'test'
+  ...
+# Subtest: gen2 1-1: every dip is left with single flicks (no double or perfect jump needed)
+ok 70 - gen2 1-1: every dip is left with single flicks (no double or perfect jump needed)
+  ---
+  duration_ms: 324.661552
+  type: 'test'
+  ...
+# Subtest: gen2 1-1, a fresh save: walking in from the left, the bounce lesson comes before he reaches the first mushroom (lesson.bounce; planted: no lesson pick FAILS)
+ok 71 - gen2 1-1, a fresh save: walking in from the left, the bounce lesson comes before he reaches the first mushroom (lesson.bounce; planted: no lesson pick FAILS)
+  ---
+  duration_ms: 280.467395
+  type: 'test'
+  ...
+# Subtest: the double-gap safety reading: a soft zone over the gap is safe; a bare gap with nothing under it and no zone is not (planted)
+ok 72 - the double-gap safety reading: a soft zone over the gap is safe; a bare gap with nothing under it and no zone is not (planted)
+  ---
+  duration_ms: 0.271388
+  type: 'test'
+  ...
+# Subtest: the kit: a sweeper with one pass (Post.passes 1) calls it, then never another, however long he stays in its stretch
+ok 73 - the kit: a sweeper with one pass (Post.passes 1) calls it, then never another, however long he stays in its stretch
+  ---
+  duration_ms: 21.193605
+  type: 'test'
+  ...
+# Subtest: the kit: a sweeper whose one pass is spent never turns its head again (no re-check, no glance); one with no budget keeps glancing
+ok 74 - the kit: a sweeper whose one pass is spent never turns its head again (no re-check, no glance); one with no budget keeps glancing
+  ---
+  duration_ms: 7.756177
+  type: 'test'
+  ...
+# Subtest: the lay: on fork 0 the moss carpet lies on the fork just past where the collapse stops, one perched eagle past it, its one pass toward him
+ok 75 - the lay: on fork 0 the moss carpet lies on the fork just past where the collapse stops, one perched eagle past it, its one pass toward him
+  ---
+  duration_ms: 1.600693
+  type: 'test'
+  ...
+# Subtest: the lay refuses by name, laying nothing: a short fork, ground that breaks, a rock in the cover, the last stretch, a stretch already watched (a flag where its post must stand is MOVED: the next test)
+ok 76 - the lay refuses by name, laying nothing: a short fork, ground that breaks, a rock in the cover, the last stretch, a stretch already watched (a flag where its post must stand is MOVED: the next test)
+  ---
+  duration_ms: 0.670084
+  type: 'test'
+  ...
+# Subtest: real engine, Normal: he arrives at a full run and the screech comes at once; the warn shows 2 s before the eye starts across
+ok 77 - real engine, Normal: he arrives at a full run and the screech comes at once; the warn shows 2 s before the eye starts across
+  ---
+  duration_ms: 470.679771
+  type: 'test'
+  ...
+# Subtest: real engine, Normal: running on through the still fork, the eagle dives on him (a heart); stopping in the moss and holding still, never
+ok 78 - real engine, Normal: running on through the still fork, the eagle dives on him (a heart); stopping in the moss and holding still, never
+  ---
+  duration_ms: 413.820848
+  type: 'test'
+  ...
+# Subtest: real engine, PLANTED: with its eye crossing his way (the kind's passAt far taken away, facing 1) a runner who never stops gets through untouched; toward him he does not
+ok 79 - real engine, PLANTED: with its eye crossing his way (the kind's passAt far taken away, facing 1) a runner who never stops gets through untouched; toward him he does not
+  ---
+  duration_ms: 301.208197
+  type: 'test'
+  ...
+# Subtest: real engine, Easy: the still fork's one pass is harmless even to a runner (Easy's first pass is free, core.ts sparedPass)
+ok 80 - real engine, Easy: the still fork's one pass is harmless even to a runner (Easy's first pass is free, core.ts sparedPass)
+  ---
+  duration_ms: 180.838456
+  type: 'test'
+  ...
+# Subtest: a flag where the post must stand: the lay moves it past the post, on the fork before the next crack; with no room it refuses by name
+ok 81 - a flag where the post must stand: the lay moves it past the post, on the fork before the next crack; with no room it refuses by name
+  ---
+  duration_ms: 0.703189
+  type: 'test'
+  ...
+# Subtest: Dot says a coach line in Matt's words, and not at all when Matt cut it (planted: the old words went up)
+ok 82 - Dot says a coach line in Matt's words, and not at all when Matt cut it (planted: the old words went up)
+  ---
+  duration_ms: 14.152118
+  type: 'test'
+  ...
+# Subtest: gen2 1-1 on the game's road: Dot says the double before the first double gap, and the first-timer has learned it there (layouts 1-3)
+ok 83 - gen2 1-1 on the game's road: Dot says the double before the first double gap, and the first-timer has learned it there (layouts 1-3)
+  ---
+  duration_ms: 3312.908615
+  type: 'test'
+  ...
+# Subtest: 1-1 seed 158 (the real page's failure): the double line is said inside the teach before its first double gap, with no flag lesson in its way
+ok 84 - 1-1 seed 158 (the real page's failure): the double line is said inside the teach before its first double gap, with no flag lesson in its way
+  ---
+  duration_ms: 411.085353
+  type: 'test'
+  ...
+# Subtest: the fixture tower is flown to its shrine in the real engine by plain inputs: every storey in order, no fall, both settings
+ok 85 - the fixture tower is flown to its shrine in the real engine by plain inputs: every storey in order, no fall, both settings
+  ---
+  duration_ms: 11716.869723
+  type: 'test'
+  ...
+# Subtest: planted: with one turn's vine cut in the engine, the flyer is stranded at that storey (it has no other way up)
+ok 86 - planted: with one turn's vine cut in the engine, the flyer is stranded at that storey (it has no other way up)
+  ---
+  duration_ms: 427.089532
+  type: 'test'
+  ...
+# Subtest: the tower with a rolled graph (a designed arc: one brick a beat) is flown to its shrine too, both settings
+ok 87 - the tower with a rolled graph (a designed arc: one brick a beat) is flown to its shrine too, both settings
+  ---
+  duration_ms: 8440.339092
+  type: 'test'
+  ...
+# Subtest: a tower with sealed pieces (gate boughs) is still flown to its shrine: the vine that stands on each gate is the way on
+ok 88 - a tower with sealed pieces (gate boughs) is still flown to its shrine: the vine that stands on each gate is the way on
+  ---
+  duration_ms: 3009.34337
+  type: 'test'
+  ...
+# Subtest: the engine takes a tower's flags along the ROUTE: two on one storey both count, in the order he meets them, and never back
+ok 89 - the engine takes a tower's flags along the ROUTE: two on one storey both count, in the order he meets them, and never back
+  ---
+  duration_ms: 600.70357
+  type: 'test'
+  ...
+# Subtest: on a tower with an animal the hearts stand by every second flag ALONG THE ROUTE (Normal), by every flag on Easy
+ok 90 - on a tower with an animal the hearts stand by every second flag ALONG THE ROUTE (Normal), by every flag on Easy
+  ---
+  duration_ms: 4059.887521
+  type: 'test'
+  ...
+# Subtest: the climb camera in the engine: on a tower his feet rest low in the view standing and climbing, and a set-back cuts straight to it
+ok 91 - the climb camera in the engine: on a tower his feet rest low in the view standing and climbing, and a set-back cuts straight to it
+  ---
+  duration_ms: 342.023008
+  type: 'test'
+  ...
+# Subtest: the climb framing is a tower's alone: a shipped climb of the old generator and the way down keep the framing they had
+ok 92 - the climb framing is a tower's alone: a shipped climb of the old generator and the way down keep the framing they had
+  ---
+  duration_ms: 1889.138239
+  type: 'test'
+  ...
+# Subtest: a fixture config is found by id only while its test runs, and never stands in for a stage of the game
+ok 93 - a fixture config is found by id only while its test runs, and never stands in for a stage of the game
+  ---
+  duration_ms: 0.687951
+  type: 'test'
+  ...
+# Subtest: a storey under water: standing beneath a higher pond or river he is in neither; falling into the higher one splashes as ever
+ok 94 - a storey under water: standing beneath a higher pond or river he is in neither; falling into the higher one splashes as ever
+  ---
+  duration_ms: 191.618978
+  type: 'test'
+  ...
+# Subtest: the listed 2-6 (a tower with five wheels' ponds over its lower storeys): the first frames keep him at the spawn, both settings
+ok 95 - the listed 2-6 (a tower with five wheels' ponds over its lower storeys): the first frames keep him at the spawn, both settings
+  ---
+  duration_ms: 696.07664
+  type: 'test'
+  ...
+# Subtest: laid by gen2: the snapper keeps its stones' bar, the asleep row asleep; the clock is the stage's and fair (planted faults named)
+ok 96 - laid by gen2: the snapper keeps its stones' bar, the asleep row asleep; the clock is the stage's and fair (planted faults named)
+  ---
+  duration_ms: 443.656775
+  type: 'test'
+  ...
+# Subtest: the snapper's ground (ENG-25c): no floor within its bonk's landing over its back, out past where it walks (planted by name)
+ok 97 - the snapper's ground (ENG-25c): no floor within its bonk's landing over its back, out past where it walks (planted by name)
+  ---
+  duration_ms: 381.854741
+  type: 'test'
+  ...
+# Subtest: in play: the sleeper is kicked off: chased off, counted, and he is never hurt
+ok 98 - in play: the sleeper is kicked off: chased off, counted, and he is never hurt
+  ---
+  duration_ms: 200.188402
+  type: 'test'
+  ...
+# Subtest: in play: the awake snapper tells only on the bar's creak and snaps only on four (the stones' count)
+ok 99 - in play: the awake snapper tells only on the bar's creak and snaps only on four (the stones' count)
+  ---
+  duration_ms: 248.312802
+  type: 'test'
+  ...
+# Subtest: planted: with the stage clock withheld from the cast (as before ENG-25), the beat-keeping snapper never tells
+ok 100 - planted: with the stage clock withheld from the cast (as before ENG-25), the beat-keeping snapper never tells
+  ---
+  duration_ms: 222.032965
+  type: 'test'
+  ...
+# Subtest: TURTLE: a head-on kick on a CLOSED snapper (awake, at rest on its count) glances off its shell (the lead's ruling 11-18: kick when open)
+ok 101 - TURTLE: a head-on kick on a CLOSED snapper (awake, at rest on its count) glances off its shell (the lead's ruling 11-18: kick when open)
+  ---
+  duration_ms: 127.274857
+  type: 'test'
+  ...
+# Subtest: TURTLE: right after its snap (recovering) the kick sends it off; after a bonk (dazed) too
+ok 102 - TURTLE: right after its snap (recovering) the kick sends it off; after a bonk (dazed) too
+  ---
+  duration_ms: 229.196095
+  type: 'test'
+  ...
+# Subtest: planted: with TURTLE's kick back to any moment (no `when`), the same head-on kick on a closed snapper clears it
+ok 103 - planted: with TURTLE's kick back to any moment (no `when`), the same head-on kick on a closed snapper clears it
+  ---
+  duration_ms: 103.803139
+  type: 'test'
+  ...
+# Subtest: 5-9 on 20 seeds, Normal and Easy: levelCheck passes, 2:00+ for the quick player, the arena's sections in it, enough spiders, both rooms in some rolls
+ok 104 - 5-9 on 20 seeds, Normal and Easy: levelCheck passes, 2:00+ for the quick player, the arena's sections in it, enough spiders, both rooms in some rolls
+  ---
+  duration_ms: 4055.298851
+  type: 'test'
+  ...
+# Subtest: 5-9: no quiet stretch over 4 s in the arena's own sections on any roll, rests aside (the inspector's dead time)
+ok 105 - 5-9: no quiet stretch over 4 s in the arena's own sections on any roll, rests aside (the inspector's dead time)
+  ---
+  duration_ms: 3472.832495
+  type: 'test'
+  ...
+# Subtest: 5-9: Dot explains the shut shrine once, before the first spider when the garden gate starts the stage (nearly always); the arches stand in the scene; Easy and Normal are the same stage
+ok 106 - 5-9: Dot explains the shut shrine once, before the first spider when the garden gate starts the stage (nearly always); the arches stand in the scene; Easy and Normal are the same stage
+  ---
+  duration_ms: 2557.264929
+  type: 'test'
+  ...
+# Subtest: 5-9's rolls differ (the era tool's measure, as curation reads it): diversity 0.35+ over 20 rolls, every garden gate's theme comes up
+ok 107 - 5-9's rolls differ (the era tool's measure, as curation reads it): diversity 0.35+ over 20 rolls, every garden gate's theme comes up
+  ---
+  duration_ms: 1170.329133
+  type: 'test'
+  ...
+# Subtest: the arena's sections: every beat is ground the route crosses, each ends level with where it began, Dot's lines are short
+ok 108 - the arena's sections: every beat is ground the route crosses, each ends level with where it began, Dot's lines are short
+  ---
+  duration_ms: 1.324579
+  type: 'test'
+  ...
+# Subtest: the rooms: the checker solves each, Normal and Easy; each fails without its key piece
+ok 109 - the rooms: the checker solves each, Normal and Easy; each fails without its key piece
+  ---
+  duration_ms: 29.74312
+  type: 'test'
+  ...
+# Subtest: the rooms: none can be walked past (the gate and the arch stand on the floor, taller than a double jump), each fits an upright phone
+ok 110 - the rooms: none can be walked past (the gate and the arch stand on the floor, taller than a double jump), each fits an upright phone
+  ---
+  duration_ms: 0.408324
+  type: 'test'
+  ...
+# Subtest: the cake room in the real engine (normal, sideways): the dozer shows what a cake does; a cake on the plate, the beetle asleep on it, through the gate
+ok 111 - the cake room in the real engine (normal, sideways): the dozer shows what a cake does; a cake on the plate, the beetle asleep on it, through the gate
+  ---
+  duration_ms: 78.641311
+  type: 'test'
+  ...
+# Subtest: the tea room in the real engine (normal, sideways): manners get nothing; tipped from the floor the lift goes up alone; tipped from the lift, up and over the arch
+ok 112 - the tea room in the real engine (normal, sideways): manners get nothing; tipped from the floor the lift goes up alone; tipped from the lift, up and over the arch
+  ---
+  duration_ms: 38.811365
+  type: 'test'
+  ...
+# Subtest: the cake room in the real engine (normal, upright): the dozer shows what a cake does; a cake on the plate, the beetle asleep on it, through the gate
+ok 113 - the cake room in the real engine (normal, upright): the dozer shows what a cake does; a cake on the plate, the beetle asleep on it, through the gate
+  ---
+  duration_ms: 104.902755
+  type: 'test'
+  ...
+# Subtest: the tea room in the real engine (normal, upright): manners get nothing; tipped from the floor the lift goes up alone; tipped from the lift, up and over the arch
+ok 114 - the tea room in the real engine (normal, upright): manners get nothing; tipped from the floor the lift goes up alone; tipped from the lift, up and over the arch
+  ---
+  duration_ms: 50.693607
+  type: 'test'
+  ...
+# Subtest: the cake room in the real engine (easy, sideways): the dozer shows what a cake does; a cake on the plate, the beetle asleep on it, through the gate
+ok 115 - the cake room in the real engine (easy, sideways): the dozer shows what a cake does; a cake on the plate, the beetle asleep on it, through the gate
+  ---
+  duration_ms: 87.060056
+  type: 'test'
+  ...
+# Subtest: the tea room in the real engine (easy, sideways): manners get nothing; tipped from the floor the lift goes up alone; tipped from the lift, up and over the arch
+ok 116 - the tea room in the real engine (easy, sideways): manners get nothing; tipped from the floor the lift goes up alone; tipped from the lift, up and over the arch
+  ---
+  duration_ms: 73.71879
+  type: 'test'
+  ...
+# Subtest: the cake room in the real engine (easy, upright): the dozer shows what a cake does; a cake on the plate, the beetle asleep on it, through the gate
+ok 117 - the cake room in the real engine (easy, upright): the dozer shows what a cake does; a cake on the plate, the beetle asleep on it, through the gate
+  ---
+  duration_ms: 31.381773
+  type: 'test'
+  ...
+# Subtest: the tea room in the real engine (easy, upright): manners get nothing; tipped from the floor the lift goes up alone; tipped from the lift, up and over the arch
+ok 118 - the tea room in the real engine (easy, upright): manners get nothing; tipped from the floor the lift goes up alone; tipped from the lift, up and over the arch
+  ---
+  duration_ms: 22.756997
+  type: 'test'
+  ...
+# Subtest: the rooms: the checker solves each, Normal and Easy; each fails without its key piece (and the water room without its wheel)
+ok 119 - the rooms: the checker solves each, Normal and Easy; each fails without its key piece (and the water room without its wheel)
+  ---
+  duration_ms: 282.283559
+  type: 'test'
+  ...
+# Subtest: the rooms: none can be walked past, each fits an upright phone, each has a post, none can hurt; Dot's lines are short
+ok 120 - the rooms: none can be walked past, each fits an upright phone, each has a post, none can hurt; Dot's lines are short
+  ---
+  duration_ms: 0.638919
+  type: 'test'
+  ...
+# Subtest: each stage's kit holds its own room and no other (6-3 the seesaw, 6-6 the dark hollow, 6-7 the water room), once
+ok 121 - each stage's kit holds its own room and no other (6-3 the seesaw, 6-6 the dark hollow, 6-7 the water room), once
+  ---
+  duration_ms: 0.441461
+  type: 'test'
+  ...
+# Subtest: the water room in the real engine (normal, sideways): raise the water, the stone to the plate, lower the water, through the root door
+ok 122 - the water room in the real engine (normal, sideways): raise the water, the stone to the plate, lower the water, through the root door
+  ---
+  duration_ms: 251.553471
+  type: 'test'
+  ...
+# Subtest: the dark room in the real engine (normal, sideways): the steps show only in the firefly's light, the hollow is soft, up and the moonflower opens
+ok 123 - the dark room in the real engine (normal, sideways): the steps show only in the firefly's light, the hollow is soft, up and the moonflower opens
+  ---
+  duration_ms: 54.296509
+  type: 'test'
+  ...
+# Subtest: the seesaw room in the real engine (normal, sideways): one stone tips under him, two hold the near end down, up the root and onto the bank
+ok 124 - the seesaw room in the real engine (normal, sideways): one stone tips under him, two hold the near end down, up the root and onto the bank
+  ---
+  duration_ms: 40.300594
+  type: 'test'
+  ...
+# Subtest: the water room in the real engine (normal, upright): raise the water, the stone to the plate, lower the water, through the root door
+ok 125 - the water room in the real engine (normal, upright): raise the water, the stone to the plate, lower the water, through the root door
+  ---
+  duration_ms: 159.976467
+  type: 'test'
+  ...
+# Subtest: the dark room in the real engine (normal, upright): the steps show only in the firefly's light, the hollow is soft, up and the moonflower opens
+ok 126 - the dark room in the real engine (normal, upright): the steps show only in the firefly's light, the hollow is soft, up and the moonflower opens
+  ---
+  duration_ms: 34.45152
+  type: 'test'
+  ...
+# Subtest: the seesaw room in the real engine (normal, upright): one stone tips under him, two hold the near end down, up the root and onto the bank
+ok 127 - the seesaw room in the real engine (normal, upright): one stone tips under him, two hold the near end down, up the root and onto the bank
+  ---
+  duration_ms: 40.770342
+  type: 'test'
+  ...
+# Subtest: the water room in the real engine (easy, sideways): raise the water, the stone to the plate, lower the water, through the root door
+ok 128 - the water room in the real engine (easy, sideways): raise the water, the stone to the plate, lower the water, through the root door
+  ---
+  duration_ms: 99.259105
+  type: 'test'
+  ...
+# Subtest: the dark room in the real engine (easy, sideways): the steps show only in the firefly's light, the hollow is soft, up and the moonflower opens
+ok 129 - the dark room in the real engine (easy, sideways): the steps show only in the firefly's light, the hollow is soft, up and the moonflower opens
+  ---
+  duration_ms: 19.874542
+  type: 'test'
+  ...
+# Subtest: the seesaw room in the real engine (easy, sideways): one stone tips under him, two hold the near end down, up the root and onto the bank
+ok 130 - the seesaw room in the real engine (easy, sideways): one stone tips under him, two hold the near end down, up the root and onto the bank
+  ---
+  duration_ms: 23.812543
+  type: 'test'
+  ...
+# Subtest: the water room in the real engine (easy, upright): raise the water, the stone to the plate, lower the water, through the root door
+ok 131 - the water room in the real engine (easy, upright): raise the water, the stone to the plate, lower the water, through the root door
+  ---
+  duration_ms: 63.154638
+  type: 'test'
+  ...
+# Subtest: the dark room in the real engine (easy, upright): the steps show only in the firefly's light, the hollow is soft, up and the moonflower opens
+ok 132 - the dark room in the real engine (easy, upright): the steps show only in the firefly's light, the hollow is soft, up and the moonflower opens
+  ---
+  duration_ms: 8.202841
+  type: 'test'
+  ...
+# Subtest: the seesaw room in the real engine (easy, upright): one stone tips under him, two hold the near end down, up the root and onto the bank
+ok 133 - the seesaw room in the real engine (easy, upright): one stone tips under him, two hold the near end down, up the root and onto the bank
+  ---
+  duration_ms: 35.864966
+  type: 'test'
+  ...
+# Subtest: swim.ts: he floats a set depth under the top, a dive stops at the floor, shallow water is waded, the lines are short
+ok 134 - swim.ts: he floats a set depth under the top, a dive stops at the floor, shallow water is waded, the lines are short
+  ---
+  duration_ms: 1.085574
+  type: 'test'
+  ...
+# Subtest: 6-7's shipped rolls: the well holds calm water, down a wade and up to its lip, never over the floors; 6-7 loads the swim sheets
+ok 135 - 6-7's shipped rolls: the well holds calm water, down a wade and up to its lip, never over the floors; 6-7 loads the swim sheets
+  ---
+  duration_ms: 2319.85101
+  type: 'test'
+  ...
+# Subtest: the root well in the real engine (sideways): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+ok 136 - the root well in the real engine (sideways): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+  ---
+  duration_ms: 158.901837
+  type: 'test'
+  ...
+# Subtest: the root well in the real engine (upright): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+ok 137 - the root well in the real engine (upright): a wade, then the water up, the first swim, swimming, diving, out by either bank and by a flick
+  ---
+  duration_ms: 76.202609
+  type: 'test'
+  ...
+# Subtest: the deadly water still costs a life, beside calm water that never does
+ok 138 - the deadly water still costs a life, beside calm water that never does
+  ---
+  duration_ms: 8.128589
+  type: 'test'
+  ...
+# Subtest: carrying the root-stone he never swims: it is heavy, he walks the bottom
+ok 139 - carrying the root-stone he never swims: it is heavy, he walks the bottom
+  ---
+  duration_ms: 18.644671
+  type: 'test'
+  ...
+# Subtest: the rooms: the checker solves each, Normal and Easy; each fails without its stones; the seal needs two stones on Normal, the lever door both
+ok 140 - the rooms: the checker solves each, Normal and Easy; each fails without its stones; the seal needs two stones on Normal, the lever door both
+  ---
+  duration_ms: 221.730401
+  type: 'test'
+  ...
+# Subtest: the rooms: none can be walked past, each fits an upright phone, each has a post, none can hurt; Pokey's lines are short
+ok 141 - the rooms: none can be walked past, each fits an upright phone, each has a post, none can hurt; Pokey's lines are short
+  ---
+  duration_ms: 0.439374
+  type: 'test'
+  ...
+# Subtest: each stage's kit holds its own room and no other (7-3 the sealed door, 7-7 the lever door), once
+ok 142 - each stage's kit holds its own room and no other (7-3 the sealed door, 7-7 the lever door), once
+  ---
+  duration_ms: 0.313924
+  type: 'test'
+  ...
+# Subtest: the sealed door in the real engine (normal, sideways): the stones onto the plate, the door opens, through
+ok 143 - the sealed door in the real engine (normal, sideways): the stones onto the plate, the door opens, through
+  ---
+  duration_ms: 57.405133
+  type: 'test'
+  ...
+# Subtest: the lever door in the real engine (normal, sideways): the lever, then a stone on the plate (Easy: the lever), through
+ok 144 - the lever door in the real engine (normal, sideways): the lever, then a stone on the plate (Easy: the lever), through
+  ---
+  duration_ms: 32.301787
+  type: 'test'
+  ...
+# Subtest: the sealed door in the real engine (normal, upright): the stones onto the plate, the door opens, through
+ok 145 - the sealed door in the real engine (normal, upright): the stones onto the plate, the door opens, through
+  ---
+  duration_ms: 44.260944
+  type: 'test'
+  ...
+# Subtest: the lever door in the real engine (normal, upright): the lever, then a stone on the plate (Easy: the lever), through
+ok 146 - the lever door in the real engine (normal, upright): the lever, then a stone on the plate (Easy: the lever), through
+  ---
+  duration_ms: 36.124689
+  type: 'test'
+  ...
+# Subtest: the sealed door in the real engine (easy, sideways): the stones onto the plate, the door opens, through
+ok 147 - the sealed door in the real engine (easy, sideways): the stones onto the plate, the door opens, through
+  ---
+  duration_ms: 47.243348
+  type: 'test'
+  ...
+# Subtest: the lever door in the real engine (easy, sideways): the lever, then a stone on the plate (Easy: the lever), through
+ok 148 - the lever door in the real engine (easy, sideways): the lever, then a stone on the plate (Easy: the lever), through
+  ---
+  duration_ms: 12.026347
+  type: 'test'
+  ...
+# Subtest: the sealed door in the real engine (easy, upright): the stones onto the plate, the door opens, through
+ok 149 - the sealed door in the real engine (easy, upright): the stones onto the plate, the door opens, through
+  ---
+  duration_ms: 29.471919
+  type: 'test'
+  ...
+# Subtest: the lever door in the real engine (easy, upright): the lever, then a stone on the plate (Easy: the lever), through
+ok 150 - the lever door in the real engine (easy, upright): the lever, then a stone on the plate (Easy: the lever), through
+  ---
+  duration_ms: 15.632001
+  type: 'test'
+  ...
+# Subtest: World 8 Normal: every swing's and glide's gap outside the dark is a heart fall with no pit under it; Easy has none
+ok 151 - World 8 Normal: every swing's and glide's gap outside the dark is a heart fall with no pit under it; Easy has none
+  ---
+  duration_ms: 6756.591578
+  type: 'test'
+  ...
+# Subtest: World 8 Normal in the real engine: a fall at a glide costs a heart and sets him back on his ledge; his last heart is a life
+ok 152 - World 8 Normal in the real engine: a fall at a glide costs a heart and sets him back on his ledge; his last heart is a life
+  ---
+  duration_ms: 235.257054
+  type: 'test'
+  ...
+# Subtest: the rooms: the checker solves each, Normal and Easy; each fails without its key pieces (the hammock without its lever, the pads room without the lantern, or with one pinecone on Normal)
+ok 153 - the rooms: the checker solves each, Normal and Easy; each fails without its key pieces (the hammock without its lever, the pads room without the lantern, or with one pinecone on Normal)
+  ---
+  duration_ms: 378.047777
+  type: 'test'
+  ...
+# Subtest: the rooms: none can be walked past, each fits an upright phone, each has a post, none can hurt; the moonflower out of any light on the floor; Dot's lines are short
+ok 154 - the rooms: none can be walked past, each fits an upright phone, each has a post, none can hurt; the moonflower out of any light on the floor; Dot's lines are short
+  ---
+  duration_ms: 1.015664
+  type: 'test'
+  ...
+# Subtest: each stage's kit holds its own room and no other (8-2 the hammock, 8-3 the pads, 8-5 the moonflower), Easy's on Easy; each required on every roll
+ok 155 - each stage's kit holds its own room and no other (8-2 the hammock, 8-3 the pads, 8-5 the moonflower), Easy's on Easy; each required on every roll
+  ---
+  duration_ms: 0.38154
+  type: 'test'
+  ...
+# Subtest: the hammock room in the real engine (normal, sideways): the lever lifts the hammock, the stone to the plate, the hammock down, through the leaf door
+ok 156 - the hammock room in the real engine (normal, sideways): the lever lifts the hammock, the stone to the plate, the hammock down, through the leaf door
+  ---
+  duration_ms: 141.512551
+  type: 'test'
+  ...
+# Subtest: the pads room in the real engine (normal, sideways): up the lantern steps, pinecones down to the glow pads, through the bark door
+ok 157 - the pads room in the real engine (normal, sideways): up the lantern steps, pinecones down to the glow pads, through the bark door
+  ---
+  duration_ms: 73.196768
+  type: 'test'
+  ...
+# Subtest: the moon room in the real engine (normal, sideways): a glowcap to the stump, the moonflower opens, through the bark door
+ok 158 - the moon room in the real engine (normal, sideways): a glowcap to the stump, the moonflower opens, through the bark door
+  ---
+  duration_ms: 109.766719
+  type: 'test'
+  ...
+# Subtest: the hammock room in the real engine (normal, upright): the lever lifts the hammock, the stone to the plate, the hammock down, through the leaf door
+ok 159 - the hammock room in the real engine (normal, upright): the lever lifts the hammock, the stone to the plate, the hammock down, through the leaf door
+  ---
+  duration_ms: 162.830785
+  type: 'test'
+  ...
+# Subtest: the pads room in the real engine (normal, upright): up the lantern steps, pinecones down to the glow pads, through the bark door
+ok 160 - the pads room in the real engine (normal, upright): up the lantern steps, pinecones down to the glow pads, through the bark door
+  ---
+  duration_ms: 32.633894
+  type: 'test'
+  ...
+# Subtest: the moon room in the real engine (normal, upright): a glowcap to the stump, the moonflower opens, through the bark door
+ok 161 - the moon room in the real engine (normal, upright): a glowcap to the stump, the moonflower opens, through the bark door
+  ---
+  duration_ms: 54.956042
+  type: 'test'
+  ...
+# Subtest: the hammock room in the real engine (easy, sideways): the lever lifts the hammock, the stone to the plate, the hammock down, through the leaf door
+ok 162 - the hammock room in the real engine (easy, sideways): the lever lifts the hammock, the stone to the plate, the hammock down, through the leaf door
+  ---
+  duration_ms: 87.822136
+  type: 'test'
+  ...
+# Subtest: the pads room in the real engine (easy, sideways): up the lantern steps, pinecones down to the glow pads, through the bark door
+ok 163 - the pads room in the real engine (easy, sideways): up the lantern steps, pinecones down to the glow pads, through the bark door
+  ---
+  duration_ms: 15.873263
+  type: 'test'
+  ...
+# Subtest: the moon room in the real engine (easy, sideways): a glowcap to the stump, the moonflower opens, through the bark door
+ok 164 - the moon room in the real engine (easy, sideways): a glowcap to the stump, the moonflower opens, through the bark door
+  ---
+  duration_ms: 20.418855
+  type: 'test'
+  ...
+# Subtest: the hammock room in the real engine (easy, upright): the lever lifts the hammock, the stone to the plate, the hammock down, through the leaf door
+ok 165 - the hammock room in the real engine (easy, upright): the lever lifts the hammock, the stone to the plate, the hammock down, through the leaf door
+  ---
+  duration_ms: 67.145544
+  type: 'test'
+  ...
+# Subtest: the pads room in the real engine (easy, upright): up the lantern steps, pinecones down to the glow pads, through the bark door
+ok 166 - the pads room in the real engine (easy, upright): up the lantern steps, pinecones down to the glow pads, through the bark door
+  ---
+  duration_ms: 14.37492
+  type: 'test'
+  ...
+# Subtest: the moon room in the real engine (easy, upright): a glowcap to the stump, the moonflower opens, through the bark door
+ok 167 - the moon room in the real engine (easy, upright): a glowcap to the stump, the moonflower opens, through the bark door
+  ---
+  duration_ms: 44.443644
+  type: 'test'
+  ...
+# Subtest: the roost loft in the real engine (normal, sideways): a pebble at the knot, the ladder down, up it, the lever, through the bark door
+ok 168 - the roost loft in the real engine (normal, sideways): a pebble at the knot, the ladder down, up it, the lever, through the bark door
+  ---
+  duration_ms: 18.685472
+  type: 'test'
+  ...
+# Subtest: the roost loft in the real engine (normal, upright): a pebble at the knot, the ladder down, up it, the lever, through the bark door
+ok 169 - the roost loft in the real engine (normal, upright): a pebble at the knot, the ladder down, up it, the lever, through the bark door
+  ---
+  duration_ms: 13.193252
+  type: 'test'
+  ...
+# Subtest: the roost loft in the real engine (easy, sideways): a pebble at the knot, the ladder down, up it, the lever, through the bark door
+ok 170 - the roost loft in the real engine (easy, sideways): a pebble at the knot, the ladder down, up it, the lever, through the bark door
+  ---
+  duration_ms: 20.076009
+  type: 'test'
+  ...
+# Subtest: the roost loft in the real engine (easy, upright): a pebble at the knot, the ladder down, up it, the lever, through the bark door
+ok 171 - the roost loft in the real engine (easy, upright): a pebble at the knot, the ladder down, up it, the lever, through the bark door
+  ---
+  duration_ms: 33.61343
+  type: 'test'
+  ...
+1..171
+# tests 171
+# suites 0
+# pass 171
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 150227.054665
+EXIT 0

@@ -39,19 +39,24 @@ test('the played list is the game\'s: the extra stages (4-D, 5-M) and the hand-b
   const ids = asPlayed(() => generateAllLevels().map((l) => l.id));
   assert.ok(ids.includes('4-D') && ids.includes('5-M'), 'the extra stages are in their worlds as played');
   assert.ok(!generateAllLevels().some((l) => l.id === '4-D'), 'and not outside it: the generator\'s own tests see what they did');
-  const played = asPlayed(() => build('4-1')) as { proto?: unknown; meta?: { ascentChain?: unknown[] } };
-  assert.ok(played.proto && !played.meta?.ascentChain?.length, '4-1 as played is the hand-built climb (no chain)');
-  assert.ok(build('4-1').meta?.ascentChain?.length, 'outside asPlayed it is the old builder\'s (a chain)');
+  // (4-1 is a direct level now, DIRECT-41: its hand-made file inside asPlayed and outside it alike, never the old builder's chain)
+  const played = asPlayed(() => build('4-1')) as { direct?: boolean; proto?: unknown; meta?: { ascentChain?: unknown[] } };
+  assert.ok(played.direct && played.proto && !played.meta?.ascentChain?.length, '4-1 as played is its hand-made climb (no chain)');
+  assert.equal(JSON.stringify(build('4-1')), JSON.stringify(played), 'outside asPlayed it is the same hand-made file');
 });
 
 test('a laid climb is timed along its route, not as a second: every played climb of Worlds 3 and 4 takes over 100 s', () => {
   const ids = asPlayed(() => generateAllLevels().filter((l) => l.objectiveType === 'ascent' && l.worldIndex >= 3 && l.worldIndex <= 4).map((l) => l.id));
   const laid = ids.map((id) => asPlayed(() => build(id))).filter(isLaidClimb);
-  assert.ok(laid.length >= 3, `played laid climbs in Worlds 3-4: ${laid.length}`);
+  // (the exact set, never a count: 4-3 left it when it became the direct level 'Not in a Hurry', a 'sprint' (the lead's ruling 12-15,
+  //  DIRECT-43: its shrine 420 px over its start across 15,700, not a climb); a stage that joins or leaves the list is named here)
+  assert.deepEqual(laid.map((st) => st.config.id).sort(), ['4-1', '4-6'], 'the played laid climbs in Worlds 3-4');
   for (const st of laid) {
-    assert.ok(modelStage(st, MODEL_TYPICAL).total < 20, `${st.config.id}: the chain model reads it as seconds (why this file exists)`);
     const t = modelPlayed(st, MODEL_TYPICAL);
     assert.ok(Number.isFinite(t) && t > 100, `${st.config.id} as played: ${t.toFixed(1)} s`);
+    // (until ENG-43A job 3 the time model itself read such a climb as seconds, on its empty chain (why this file exists): it now times it
+    //  along the same route, stageTime.ts playedRoute, so the two agree)
+    assert.ok(Math.abs(modelStage(st, MODEL_TYPICAL).total - t) < 1e-6, `${st.config.id}: the time model reads ${modelStage(st, MODEL_TYPICAL).total.toFixed(1)} s, as played ${t.toFixed(1)} s`);
   }
 });
 

@@ -1,0 +1,31 @@
+gates / drawcheck	in_progress	-
+gates / gates	completed	success
+gates / paintcheck (0)	queued	-
+gates / paintcheck (1)	queued	-
+gates / paintcheck (2)	queued	-
+gates / rolled (1)	queued	-
+gates / rolled (10)	queued	-
+gates / rolled (2)	queued	-
+gates / rolled (3)	queued	-
+gates / rolled (4)	queued	-
+gates / rolled (5)	queued	-
+gates / rolled (6)	queued	-
+gates / rolled (7)	queued	-
+gates / rolled (8)	queued	-
+gates / rolled (9)	queued	-
+gates / rolledplan	completed	success
+gates / seedlists (1)	queued	-
+gates / seedlists (2)	queued	-
+gates / seedlists (3)	queued	-
+gates / seedlists (4)	queued	-
+gates / seedlists (5)	queued	-
+gates / seedlists (6)	queued	-
+gates / seedlists (7)	queued	-
+gates / seedplan	completed	success
+gates / slotcheck	completed	success
+test (1)	in_progress	-
+test (2)	in_progress	-
+test (3)	completed	success
+test (4)	in_progress	-
+test (5)	in_progress	-
+test (6)	in_progress	-

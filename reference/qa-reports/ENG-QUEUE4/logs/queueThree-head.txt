@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+ok 1 - 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+  ---
+  duration_ms: 138.236237
+  type: 'test'
+  ...
+# Subtest: 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+ok 2 - 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+  ---
+  duration_ms: 27.748982
+  type: 'test'
+  ...
+# Subtest: 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)
+ok 3 - 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum time) before the shrine (fresh save)
+  ---
+  duration_ms: 91.251209
+  type: 'test'
+  ...
+# Subtest: 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
+ok 4 - 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's must line), and the must line still goes first
+  ---
+  duration_ms: 6.968506
+  type: 'test'
+  ...
+# Subtest: 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
+ok 5 - 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where it is laid)
+  ---
+  duration_ms: 6.32956
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1359.158318
+EXIT 0

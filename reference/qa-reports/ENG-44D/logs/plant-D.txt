@@ -1,0 +1,34 @@
+head c8175569c884369c0f507d2104014ad90b49f95d
+TAP version 13
+# Subtest: a row or an arc of flowers is one species
+not ok 1 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 7937.327552
+  type: 'test'
+  location: '/tmp/claude-0/s/920056889638/scratchpad/d44/src/game/stageQuality.test.ts:468:1'
+  failureType: 'testCodeFailure'
+  error: '142 neighbouring flowers in rows'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/920056889638/scratchpad/d44/src/game/stageQuality.test.ts:502:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 8628.228818
+EXIT 1
+-  for (const l of sample) {
++  for (const l of horizontal.filter((x) => x.miniIndex <= 4)) { // PLANT: the old sample

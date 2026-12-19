@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BONUS_FIND, FINDS, FIND_BY_ID, FIND_STAGE, FIND_STAGE_IN, allFound, findForStage, findStage, parseFinds, withFind, type FindKind } from './finds.ts';
+import { BONUS_FIND, FINDS, FIND_BY_ID, FIND_STAGE, FIND_STAGE_IN, allFound, findForStage, findStage, parseFinds, stageFinds, withFind, type FindKind } from './finds.ts';
+import type { PatienceSpot } from './patience.ts';
 import { generateAllLevels } from './worldsData.ts';
 import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateStage } from './levelCheck.ts';
@@ -37,17 +38,30 @@ test('each find sits in its own stage, on ground the player can reach, clear of 
   for (const l of levels) {
     const expected = findForStage(l.worldIndex, l.miniIndex);
     const stage = generateStage(l);
-    const here = stage.collectibles.filter((c) => c.type === 'find');
+    // (every find the stage lays, from every source: a find to touch, or a patience spot that gives it as it opens, finds.ts stageFinds)
+    const here = stageFinds(stage);
     if (!expected) {
       assert.equal(here.length, 0, `${l.id} should hide nothing`);
       continue;
     }
     assert.equal(here.length, 1, `${l.id} hides exactly one find`);
-    const c = here[0];
-    assert.equal(c.findId, expected.id);
-    assert.equal(c.hidden, expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note or the snail`);
+    const f = here[0];
+    assert.equal(f.findId, expected.id);
     const res = validateStage(stage);
     assert.equal(res.ok, true, `${l.id} still passes the validator: ${res.errors.slice(0, 2).join('; ')}`);
+    if (f.spot !== undefined) {
+      // given by a patience spot (lay.ts PatienceRow.find): a note, given by a bud with its words as Dot reads them (no bell to touch,
+      // so no fern hides it), its pad on ground the player can reach, clear of the start and exit like any find
+      const q = (stage as unknown as { proto: { w4: { patience: PatienceSpot[] } } }).proto.w4.patience[f.spot];
+      assert.equal(expected.kind, 'note', `${l.id}: only a note is given by a spot`);
+      assert.ok(q.kind === 'bud' && q.say, `${l.id}: a bud with its words gives it`);
+      assert.ok(q.platformId !== undefined && res.reachableIds.includes(q.platformId), `${l.id}: the bud's pad is reachable`);
+      const mid = (q.x0 + q.x1) / 2;
+      assert.ok(Math.abs(mid - stage.spawnX) > 320 && Math.abs(mid - stage.exitTotemX) > 320, `${l.id}: away from the start and the exit`);
+      continue;
+    }
+    const c = f.c!;
+    assert.equal(c.hidden, expected.kind !== 'note' && expected.kind !== 'snail', `${l.id}: a fern hides it, unless it is a note or the snail`);
     const plat = stage.platforms.find((p) => p.type === 'solid' && c.x >= p.x && c.x <= p.x + p.width && Math.abs(p.y - (c.y + 26)) < 1);
     assert.ok(plat, `${l.id}: the find stands on a solid platform`);
     assert.ok(res.reachableIds.includes(plat!.id), `${l.id}: the platform is reachable`);
@@ -63,12 +77,19 @@ test('random layouts still place the find almost every time and stay beatable', 
       setLayoutVariant(11);
       const stage = generateStage(l);
       assert.equal(validateStage(stage).ok, true, l.id);
-      if (stage.collectibles.some((c) => c.type === 'find')) placed++;
+      if (stageFinds(stage).length) placed++;
     }
   } finally {
     setLayoutVariant(null);
   }
   assert.ok(placed >= sample.length * 0.9, `placed ${placed} of ${sample.length}`);
+});
+
+test("a stage's finds come from every source the engine lays one: a find to touch, and a patience spot that gives one (stageFinds)", () => {
+  const bell = { type: 'find', findId: 'w1_note' };
+  const st = { collectibles: [{ type: 'seed' }, bell], proto: { w4: { patience: [{ kind: 'bud' }, { kind: 'bud', find: 'w4_note' }] } } };
+  assert.deepEqual(stageFinds(st), [{ findId: 'w1_note', c: bell }, { findId: 'w4_note', spot: 1 }]);
+  assert.deepEqual(stageFinds({ collectibles: [{ type: 'seed' }] }), [], 'none: no find, no World 4 pieces');
 });
 
 test('what has been found is read back safely', () => {

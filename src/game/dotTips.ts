@@ -64,8 +64,6 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'eng.watch.hide.cliffs': 'veil',
   'w4.lookout': 'lookout',
   'hint.4-6.mist': 'mist',
-  'hint.4-6.eaglets': 'eaglets',
-  'w4.nestStir': 'eaglets',
   'hint.4-7.warm': 'warmAir',
   'hint.4-7.cave': 'caveDrop',
   'hint.4-7.grit': 'grit',
@@ -118,6 +116,9 @@ export const FIRST_OF: Readonly<Record<string, string>> = {
   'These tiles crumble!': 'crumbleTiles',
   'Sleepy spores puff out here.': 'spores',
   'Gusts blow on a beat. Watch the leaves.': 'gusts',
+  // (the soldiers' chimed lane line teaches the CHIMES (the lead 12-15 9:31 PM: one chime card on 4-4's storm, this one): the kit's chime tip,
+  //  which names 'chimes' (ENG-CHIME), is not said after it on Tips, nor again in that stage on Help)
+  'When the chimes ring, a gust is coming. Hold tight!': 'chimes',
   'Vents erupt on a beat.': 'vents',
   'Lightning strikes where the rods charge.': 'lightning',
   'Head-on it hides. Flick sideways to kick!': 'snapper',
@@ -170,10 +171,8 @@ export const REMINDS_OF: Readonly<Record<string, string>> = {
   'hint.4-5.shadow': 'sovereign',
   'Hide! Water or a bush!': 'veil',
   'hint.4-5.two': 'lookout',
-  'w4.mist': 'mist',
   'hint.4-6.mist2': 'mist',
   'hint.4-9.mist': 'mist',
-  'hint.4-6.eagletsMist': 'eaglets',
   'hint.4-7.cave2': 'caveDrop',
   'hint.4-7.turn': 'caveDrop',
   'hint.4-7.turn2': 'caveDrop',
@@ -213,6 +212,9 @@ export const ZONE_LINE: Readonly<Record<string, string>> = {
   crumble: 'These tiles crumble!',
   spore: 'Sleepy spores puff out here.',
   wind: 'Gusts blow on a beat. Watch the leaves.',
+  /** a gust lane with chimes that crosses the soldiers' lines (4-4): the lead's words, 12-15 3:46 PM (ENG-44A). "Hold tight!" is advice for a
+   *  LINE (hold still on it through a gust); every other lane, chimes or none (4-2's tailwinds he glides with), keeps `wind` (the lead, 4:12 PM) */
+  windChimes: 'When the chimes ring, a gust is coming. Hold tight!',
   geyser: 'Vents erupt on a beat.',
   bolt: 'Lightning strikes where the rods charge.',
 };
@@ -223,12 +225,12 @@ export const ZONE_LINE: Readonly<Record<string, string>> = {
  * (StageHint.teach) about the same thing (FIRST_OF) already played on this stage (`played`: the engine's tip memory). The story keeper,
  * lines-3-1.md (t-story 3557af5c): 3.dark.fallback, "Never where 3-1.teach.still already played".
  */
-export function zoneLine(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true }[], played: (text: string) => boolean): { kind: string; text: string } | undefined {
-  const kind = zoneKind(z);
+export function zoneLine(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; thing?: string }[], played: (text: string) => boolean, chimed = false): { kind: string; text: string } | undefined {
+  const kind = zoneKind(z, chimed);
   const text = ZONE_LINE[kind];
   if (!text) return undefined;
   const thing = FIRST_OF[text];
-  if (thing && hints.some((h) => h.teach && FIRST_OF[h.text] === thing && played(h.text))) return undefined;
+  if (thing && hints.some((h) => h.teach && hintThing(h) === thing && played(h.text))) return undefined;
   return { kind, text };
 }
 
@@ -246,8 +248,11 @@ export function zoneLineHushed(z: { kind: string; x0?: number; x1?: number; ligh
   return (k === 'dark' || k === 'darkStill') && !!beadRooms?.some((b) => b.x0 < z.x1! && b.x1 > z.x0!);
 }
 
-/** the zone's line kind: a dark zone whose lights sleep is `darkStill`, every other zone its own kind */
-const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }): string => (z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind);
+/** the thing a stage's line teaches: the one its data names (StageHint.thing, ENG-CHIME), else its words' (FIRST_OF) */
+const hintThing = (h: { text: string; thing?: string }): string | undefined => h.thing ?? FIRST_OF[h.text];
+
+/** the zone's line kind: a dark zone whose lights sleep is `darkStill`, a gust lane with chimes over the soldiers' lines (`chimed`) `windChimes`, every other zone its own kind */
+const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }, chimed = false): string => (z.kind === 'dark' && z.lights?.some((l) => l.sleep) ? 'darkStill' : z.kind === 'wind' && chimed ? 'windChimes' : z.kind);
 
 /**
  * One line for one lesson (ENG-DARKW box 2, the lead's ruling): true while a zone's fallback WAITS for the stage's own teach of the same
@@ -255,11 +260,24 @@ const zoneKind = (z: { kind: string; lights?: readonly { sleep?: unknown }[] }):
  * `x`). The engine's zone loop asks this BEFORE it marks the kind hinted, so the zone is tried again on the next frame; once the teach has
  * played, zoneLine says nothing. (3-1's first dark box is close on his first frame, before the kit's arrival teach: both were said.)
  */
-export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; shown?: boolean; beforeX?: number }[], x: number): boolean {
-  const text = ZONE_LINE[zoneKind(z)];
+export function zoneLineWaits(z: { kind: string; lights?: readonly { sleep?: unknown }[] }, hints: readonly { text: string; teach?: true; thing?: string; shown?: boolean; beforeX?: number }[], x: number, chimed = false): boolean {
+  // (the same kind zoneLine says, `chimed` included: asked of the leaves' line, 4-4's chimed lane never waited for its own chime row,
+  //  and its fallback, in the row's very words, was said first and the row dropped as the same line. DIRECT-44's page trace, 12-17)
+  const text = ZONE_LINE[zoneKind(z, chimed)];
   const thing = text ? FIRST_OF[text] : undefined;
   if (!thing) return false;
-  return hints.some((h) => h.teach && FIRST_OF[h.text] === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX));
+  return teachDue(thing, hints, x);
+}
+
+/**
+ * A stage's own teach of this thing (StageHint.teach, its thing by hintThing) is still to come: not shown yet, its window not closed (past
+ * its beforeX at `x`). A fallback for the thing (a zone's line, a kit's tip) waits for it: one line for one lesson (ENG-DARKW; the kit's
+ * chime tip on 4-4, DIRECT-44's page trace 12-17)
+ */
+export function teachDue(thing: string, hints: readonly { x?: number; text: string; teach?: true; thing?: string; shown?: boolean; beforeX?: number }[], x: number, upTo?: number): boolean {
+  // (`upTo`: only a teach laid at or before this x, the thing the fallback is about: a row laid past the chime that rings now does not
+  //  teach that chime, and the kit's tip says it, chimeOnce.test)
+  return hints.some((h) => h.teach && hintThing(h) === thing && !h.shown && !(h.beforeX !== undefined && x > h.beforeX) && !(upTo !== undefined && h.x !== undefined && h.x > upTo));
 }
 
 /**

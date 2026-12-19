@@ -5,7 +5,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import './headlessDom.ts';
-import { FADE_K, GuideQueue, type GuideLine } from './dotGuide.ts';
+import { FADE_K, GuideQueue, readMs, type GuideLine } from './dotGuide.ts';
 import { HelpLadder, helpGuideLine, pushHelpLine, MOVE_LINES } from './helpLadder.ts';
 
 const env = { danger: false, moveCount: () => 0, stale: () => false };
@@ -28,20 +28,25 @@ export function flight(help: string, after: number, tapAt?: number): Array<{ t: 
   return shown;
 }
 
-test("1-1's ladder line sent while an unread lesson card is up comes on her card when the card fades (it waited past 15 s)", () => {
+// (ENG-MUST (B), the lead's ruling 12-15 6:43 PM: a card read in full gives way to a line waiting; it stays its 3x only while nothing
+//  waits. This test pinned the 3x WITH the help line waiting (it came past 15 s); rewritten to (B): it comes once the card has had its
+//  reading time, not dropped, not sooner)
+test("1-1's ladder line sent while an unread lesson card is up comes on her card once that card has had its reading time (never dropped)", () => {
   const line = MOVE_LINES.single.touch;
   const shown = flight(line, 3000);
   const card = shown.find((s) => s.text === CARD.text), help = shown.find((s) => s.text === line);
   assert.ok(card && card.t < 3000, 'the lesson card is up first');
   assert.ok(help, `the help line came on her card: ${JSON.stringify(shown)}`);
-  assert.ok(help!.t - 3000 > 15000, `after more than 15 s waiting (${help!.t - 3000} ms): the old wait dropped it`);
+  const read = card!.t + readMs(CARD.text);
+  assert.ok(help!.t >= read && help!.t <= read + 1000, `at the card's reading time (${help!.t} ms; read at ${read}), not its ${FADE_K}x`);
 });
 
+// ((B): the tap is now made before the card's reading time, 6 s in; at 20 s the help line was already up by (B))
 test("1-1's ladder line comes as soon as he taps the card ahead", () => {
   const line = MOVE_LINES.double.touch;
-  const shown = flight(line, 3000, 20000);
+  const shown = flight(line, 3000, 6000);
   const help = shown.find((s) => s.text === line);
-  assert.ok(help && help.t >= 20000 && help.t < 22000, `on her card just after the tap at 20 s: ${JSON.stringify(shown)}`);
+  assert.ok(help && help.t >= 6000 && help.t < 8000, `on her card just after the tap at 6 s: ${JSON.stringify(shown)}`);
 });
 
 test("1-1's ladder: a move line dropped unseen is not said; the next put-back at the piece says it again, then never once seen", () => {

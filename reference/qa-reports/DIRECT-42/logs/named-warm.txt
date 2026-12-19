@@ -1,0 +1,9 @@
+# named checks on 69bd86ee5 (the warm-air line), started 12:06 PM
+# tests 82
+# pass 82
+# fail 0
+✓ src/game/artUse.allow.json: 208 entries, 2 fewer than the base
+PASS
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+# EXIT 12:09 PM

@@ -1,0 +1,25 @@
+=== plant (a): +      if (false && z.kind === 'wind' && z.dir === -travel && gap + z.force * 0.7 > SAFE.gap2) errors.push(`${at}: a headwind of ${z.force} makes the ${Math.round(gap)}px
+not ok 3 - toy loop: a real eastward headwind over a gap too wide for it still errors (the low road, dir -1, a gap he crosses going east)
+not ok 6 - 4-4's own headwind (its taught lane, dir -1, crossed going east): cut a plain jump's gap into its footing and the headwind fault stands
+# pass 4
+# fail 2
+=== plant (b): +      .filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0 && p.y > z.top && p.y < z.bottom + 20)
+not ok 1 - toy loop: the westward lanes are tailwinds for him and the high catch is no footing: no wind fault
+not ok 2 - toy loop: the check reads lane A as crossed westward (the east lip is fewer hops from the spawn), and lane B's footing is its floor alone
+not ok 5 - the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it
+# pass 3
+# fail 3
+=== plant (c): +      const travel: 1 | -1 = 1;
+not ok 1 - toy loop: the westward lanes are tailwinds for him and the high catch is no footing: no wind fault
+not ok 2 - toy loop: the check reads lane A as crossed westward (the east lip is fewer hops from the spawn), and lane B's footing is its floor alone
+not ok 5 - the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it
+# pass 3
+# fail 3
+=== plant (d): +        if (false) errors.push(`${at}: its box stops ${Math.round(z.top - peak)}px under the top of his jump from the footing at y=${Math.round(y)}, the gust would let g
+not ok 5 - the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it
+# pass 5
+# fail 1
+=== reverted: 0 lines of diff in levelCheck.ts
+# pass 6
+# fail 0
+EXIT 0

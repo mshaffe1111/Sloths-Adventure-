@@ -1,0 +1,17 @@
+# 4-1 after (scratch 7346e7535 = t-direct-43 b7ed322ba + ca97bb9a2 + the molting line), adult normal upright, PB_NOTAP=1, Thu Dec 17 11:17:31 EST 2026
+{"stage":"4-1","bot":"adult","setting":"normal","orient":"upright","wall":172,"end":"stranded","g":147.8,"x":1617,"exitX":2212,"lost":[],"hits":1,"rescues":9,"rescueWhy":[{"t":16.3,"x":2163,"y":7451,"stuck":"{\"x\":2133,\"y\":6565,\"t\":16.3,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":25,"x":1684,"y":7451,"stuck":"{\"x\":2441,\"y\":5866,\"t\":25,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":46.7,"x":1954,"y":5432,"stuck":"{\"x\":1974,\"y\":5432,\"t\":26.7,\"dur\":20,\"what\":\"in a dip 285 px deep, the way on is 119 px up\",\"step\":null,\"dip\":285,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":70.2,"x":2785,"y":4887,"stuck":"{\"x\":2799,\"y\":4887,\"t\":50.2,\"dur\":20,\"what\":\"the puzzle \\\"knot-pulley\\\", in a dip 56 px deep, the way on is 129 px up\",\"step\":null,\"dip\":56,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":80,"x":1519,"y":3347,"stuck":"{\"x\":1519,\"y\":3351,\"t\":71.5,\"dur\":8.6,\"what\":\"a drop of 150 px ahead, the way on is 139 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":88.2,"x":2951,"y":7451,"stuck":"{\"x\":2470,\"y\":2905,\"t\":88.2,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":110.6,"x":2087,"y":7451,"stuck":"{\"x\":937,\"y\":2240,\"t\":110.6,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":120.3,"x":475,"y":781,"stuck":"{\"x\":726,\"y\":581,\"t\":120.3,\"dur\":0,\"what\":\"fell back down from here 3 times\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":true}","lives":0},{"t":147.5,"x":1617,"y":400,"stuck":"{\"x\":1617,\"y\":400,\"t\":127.5,\"dur\":20,\"what\":\"a still spot (frond)\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0}],"taps":6,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[66,66],"endText":"×3"}
+  SAID STORY (Next): The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.
+  SAID STORY (Next): She had hold of one of his claws and was pulling with everything she had. The vine didn't notice.
+  SAID STORY (Next): Waterfalls as tall as the sky. The water ran cloudy, which the old sloths say happens when the Heartbloom has stayed closed too long.
+  SAID 4.2s x522: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 5.4s x640: DotSlide your thumb up to climb.Skip tips
+  SAID 13.9s x2206: DotFlick up by the post to grab on.
+  SAID 18.1s x2890: DotSlide your thumb to creep along.
+  SAID 20.3s x2717: Dot+1Slide your thumb to creep along.
+  SAID 24.5s x1813: DotSlide your thumb down to climb down.
+  SAID 54.5s x2796: DotThat basket looks empty.
+  SAID 55.1s x2776: Dot+1That basket looks empty.
+  SAID 58.8s x2777: DotThat basket looks empty.
+  SAID 62.9s x2796: DotA flag! Fall, and you start again here.
+  SAID 89.7s x1226: DotFlick up to hop up or over.
+EXIT 0

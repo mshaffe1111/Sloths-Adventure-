@@ -1,0 +1,47 @@
+# 4-4-adult-normal-sideways-lon-untapped-base on 217e7ea6a clean 18:36
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"sideways","wall":161,"end":"shrine","g":154.5,"x":20933,"exitX":20970,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! TIME 2:34 SCORE 2,700 BEST New! PETALS 24/25 FOES 0 HITS 0 Meeca's trail: The Wind Lane T"}
+  SAID 0.5s x140: WAITING []
+  SAID 3.5s x673: WAITING ["Flick up by the post to grab on."]
+  SAID 3.5s x673: DotFlick up by the post to grab on.Skip tips
+  SAID 4s x821: WAITING ["Flick up by the post to grab on.","Flick up by the post to grab on."]
+  SAID 4s x821: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 4.5s x959: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 6.1s x1383: WAITING ["Flick up by the post to grab on."]
+  SAID 6.1s x1383: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 8.7s x1731: WAITING ["Flick up by the post to grab on.","Flick up as you swing forward to leap."]
+  SAID 8.7s x1731: DotFlick up as you swing forward to leap.
+  SAID 10.7s x1873: WAITING ["Flick up as you swing forward to leap."]
+  SAID 13.3s x2578: WAITING ["Flick up as you swing forward to leap.","Slide your thumb to creep along."]
+  SAID 13.8s x2638: WAITING ["Slide your thumb to creep along."]
+  SAID 16.9s x3010: DotFlick up to hop up or over.
+  SAID 18.9s x3254: WAITING []
+  SAID 28.6s x4424: WAITING ["Chimes! Wind's coming."]
+  SAID 28.6s x4424: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 29.1s x4484: WAITING ["Chimes! Wind's coming.","A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 29.1s x4484: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 33.6s x5046: WAITING ["Chimes! Wind's coming.","A flag! Fall, and you start again here."]
+  SAID 33.6s x5046: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 35.7s x5290: WAITING ["A flag! Fall, and you start again here."]
+  SAID 37.7s x5530: WAITING []
+  SAID 45.4s x6486: WAITING ["Hear a horn? Hang still till the rope settles."]
+  SAID 45.9s x6550: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 45.9s x6550: DotHear a horn? Hang still till the rope settles.
+  SAID 46.9s x6670: Dot+1Hear a horn? Hang still till the rope settles.
+  SAID 50.5s x7098: WAITING ["A flag! Fall, and you start again here."]
+  SAID 50.5s x7098: DotHear a horn? Hang still till the rope settles.
+  SAID 53.5s x7462: WAITING ["A flag! Fall, and you start again here.","Somebody's on the other end of that.","Somebody's on the other end of that."]
+  SAID 54s x7498: WAITING ["A flag! Fall, and you start again here.","Somebody's on the other end of that."]
+  SAID 54s x7498: DotSomebody's on the other end of that.
+  SAID 55s x7701: WAITING ["Somebody's on the other end of that."]
+  SAID 59.6s x8256: WAITING ["Somebody's on the other end of that.","A flag! Fall, and you start again here."]
+  SAID 59.6s x8256: Dot+1Somebody's on the other end of that.
+  SAID 60.1s x8316: WAITING ["Somebody's on the other end of that."]
+  SAID 60.1s x8316: DotA flag! Fall, and you start again here.
+  SAID 72.9s x10074: WAITING []
+  SAID 153.5s x20730: DotReach the shrine to finish the stage.
+EXIT 0
+# LAID x760 "Soldiers' ropes! Grab on. Tap once to let go.": SHOWN at 4 s x821 (+61 px from its spot)
+# LAID x4390 "When the chimes ring, a gust is coming. Hold tight!": SHOWN at 28.6 s x4424 (+34 px from its spot)
+# LAID x6470 "Hear a horn? Hang still till the rope settles.": SHOWN at 45.9 s x6550 (+80 px from its spot)
+# LAID x7430 "Somebody's on the other end of that.": SHOWN at 54 s x7498 (+68 px from its spot)
+# WAITING at the end: []

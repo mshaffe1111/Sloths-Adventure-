@@ -1,0 +1,22 @@
+# 4-3 after (scratch a682f6219 = t-direct-43 b7ed322ba + fbd60250c + the molting line), adult normal upright, PB_NOTAP=1, Tue Dec 15 21:34:17 EST 2026
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":162,"end":"shrine","g":145.5,"x":20668,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":0,"cardTaps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[38,38],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 6,200 BEST New! PETALS 32/33"}
+  SAID 2.9s x696: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.8s x927: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 10.7s x1614: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 12.4s x2065: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 19.9s x3840: DotFlick up to hop up or over.Skip tips
+  SAID 21.1s x3840: Dot+1Flick up to hop up or over.Skip tips
+  SAID 25.4s x4225: DotFlick up to hop up or over.Skip tips
+  SAID 27.6s x4758: DotSlide your thumb down to climb down.
+  SAID 54.4s x7500: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 55.1s x7694: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 55.6s x7832: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 69.6s x10603: DotA flag! Fall, and you start again here.
+  SAID 75s x11006: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 100.4s x14481: DotShaky branches drop. Don't stop on them!
+  SAID 114.1s x15589: DotDon't look at my tail. Molting season. A real season.
+  SAID 140.8s x20606: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 141.4s x20632: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0

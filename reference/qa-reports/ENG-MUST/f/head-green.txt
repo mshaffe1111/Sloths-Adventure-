@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: normal: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+ok 1 - normal: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+  ---
+  duration_ms: 29.318394
+  type: 'test'
+  ...
+# Subtest: normal: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+ok 2 - normal: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+  ---
+  duration_ms: 14.819396
+  type: 'test'
+  ...
+# Subtest: easy: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+ok 3 - easy: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+  ---
+  duration_ms: 6.439043
+  type: 'test'
+  ...
+# Subtest: easy: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+ok 4 - easy: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+  ---
+  duration_ms: 15.148257
+  type: 'test'
+  ...
+# Subtest: an exit spot already open, or a spot that is not an exit, says nothing on entering its box
+ok 5 - an exit spot already open, or a spot that is not an exit, says nothing on entering its box
+  ---
+  duration_ms: 3.544986
+  type: 'test'
+  ...
+# Subtest: normal: the great bud's line comes down the frame the bud opens
+ok 6 - normal: the great bud's line comes down the frame the bud opens
+  ---
+  duration_ms: 5.701963
+  type: 'test'
+  ...
+# Subtest: easy: the great bud's line comes down the frame the bud opens
+ok 7 - easy: the great bud's line comes down the frame the bud opens
+  ---
+  duration_ms: 4.887941
+  type: 'test'
+  ...
+# Subtest: a quota door's sealed line comes down once the goal is met (1-2, a harvest)
+ok 8 - a quota door's sealed line comes down once the goal is met (1-2, a harvest)
+  ---
+  duration_ms: 152.051009
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 925.207878
+EXIT 0

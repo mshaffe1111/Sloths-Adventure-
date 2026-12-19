@@ -1,0 +1,8 @@
+# 4-5-adult-normal-upright-loff on c694be25d (vite dev, the lead's pagebot.mjs, lessons off, fresh save)
+{"stage":"4-5","bot":"adult","setting":"normal","orient":"upright","wall":173,"end":"shrine","g":158.1,"x":17233,"exitX":17270,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:38 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 "}
+EXIT 0
+ok          760 -> x816    lag    56 @   3.1s  teach  A net! Climb it any way: up, down or acr
+ok         5900 -> x6008   lag   108 @  46.0s  teach  I'll sit on the next hold. Follow me up!
+ok         7400 -> x7587   lag   187 @  57.4s  teach  Too tight for me! Hang still by the tear
+ok         9960 -> x10152  lag   192 @  77.4s  teach  Rocks! Wait till they stop, then hang st
+BAR PASS

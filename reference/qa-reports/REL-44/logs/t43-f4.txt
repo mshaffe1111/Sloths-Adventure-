@@ -1,0 +1,9 @@
+# the 4-3 set at freeze 4 e6d5e1dad94625e960e0a88a37ac20282dbb16b3 (the main checkout; src = the freeze): freeze 3's 24 + every test naming 4-6 or 4-9 + mistLook, fix43, patience + every test importing dotLinesData, patience, w4Play, w4Art, dotTips, w4Stage49, level43, frondBridgeOpaque.json: 72 files, a fresh process; Thu Dec 17 21:50:33 EST 2026
+# tests 768
+# pass 768
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+EXIT 0
+Thu Dec 17 22:22:34 EST 2026

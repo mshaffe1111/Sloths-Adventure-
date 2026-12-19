@@ -1,0 +1,6 @@
+# 4-2-kid-easy-sideways-loff on 96a4db8c8 (vite dev, the lead's pagebot.mjs, lessons off, fresh save)
+{"stage":"4-2","bot":"kid","setting":"easy","orient":"sideways","wall":170,"end":"shrine","g":147,"x":15362,"exitX":15400,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Easy NEW MEDALS Not a scratch! TIME 2:27 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: A Long Feather A feather "}
+EXIT 0
+MISSING    1250  teach  Your leaf! Flick up, then keep your thumb on the
+ok         3650 -> x3902   lag   252 @  11.3s  Dot    I've got you.
+BAR FAIL (1)

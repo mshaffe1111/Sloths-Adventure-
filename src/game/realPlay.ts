@@ -52,6 +52,15 @@ export interface Pad {
   carveTry?: number;
 }
 
+/**
+ * Jump is held this frame: the phone's touch layer's rule, one helper for both drivers (FakeInput and the game's InputEngine) so they never
+ * drift apart. On the glass only a flick (touchGestures.ts jumpPress -> InputEngine.triggerTouchUp) holds Jump, so a hold BEGINS only with
+ * a press; a hold kept on from an earlier press carries on; a hold that starts with no press holds nothing (a thumb that lands mid-fall
+ * opens no leaf: "Flick up, keep your thumb on the glass"). `kept`: Jump was held the frame before (ENG-WIND job 2: FakeInput granted that
+ * press-less hold, so castBots credited a leaf no phone opens)
+ */
+export const jumpHold = (kept: boolean, pad: Pick<Pad, 'press' | 'jump'>): boolean => !!pad.press || (kept && !!pad.jump);
+
 /** the pad, with the real input's jump buffer: a press waits 0.16 s to be used (inputEngine.ts) */
 class FakeInput {
   state: InputState = {
@@ -270,7 +279,7 @@ export class RealPlay {
    */
   shows(line: { text: string; s?: number; o?: GuideOpts }, help: DotHelp): boolean {
     const o = line.o ?? {};
-    const l = engineGuideLine(line.text, this.id, { dot: true, ms: (line.s ?? 3) * 1000, teach: o.teach, lock: o.lock, who: o.who, warn: o.warn, laid: o.laid, pastX: o.pastX, lost: o.lost });
+    const l = engineGuideLine(line.text, this.id, { dot: true, ms: (line.s ?? 3) * 1000, teach: o.teach, lock: o.lock, who: o.who, warn: o.warn, laid: o.laid, pastX: o.pastX, lost: o.lost, thing: o.thing });
     return !!l && helpAllows(l, help, new Set(), true);
   }
 
@@ -283,6 +292,11 @@ export class RealPlay {
   fly(x: number, y: number, vx = 0, vy = 0, jumpsLeft = 1) {
     this.settle();
     Object.assign(this.p, { x, y, vx, vy, grounded: false, jumpsLeft });
+    // (a fly that rises is a take-off: the thumb that flicked it is still on the glass, so Jump held from the next frame is that press kept
+    //  (jumpHold); one that falls keeps nothing: a hold then begins only with a press, as on the glass)
+    const up = vy < 0;
+    this.jumpKept = up;
+    if (this.real) { this.real.last.jump = up; this.real.inp.state.jumpHeld = up; }
   }
 
   /** on a climbing trunk or vine, at height y */
@@ -347,6 +361,8 @@ export class RealPlay {
   /** (`taps`: a punch and a kick reach the engine as the touch layer's tap and double tap, triggerTouchPunch / triggerTouchKick; unset,
    *  they are dropped as before, so no run that set none moves: ENG-38A, the glow-bead's tap, toss and throw flown on the InputEngine) */
   private real: { inp: InputEngine; holdMs?: number; taps: boolean; last: { dir: number; climb: number; jump: boolean } } | null = null;
+  /** FakeInput's Jump held the frame before (jumpHold) */
+  private jumpKept = false;
 
   /** one frame with these controls */
   frame(pad: Pad = {}) {
@@ -358,9 +374,10 @@ export class RealPlay {
       if (climb !== last.climb) inp.triggerTouchClimb(climb as -1 | 0 | 1);
       if (taps && pad.punch) inp.triggerTouchPunch();
       if (taps && pad.kick !== undefined) inp.triggerTouchKick(pad.kick);
+      const held = jumpHold(last.jump, pad);
       if (pad.press) inp.triggerTouchUp(0, holdMs);
-      else if (last.jump && !pad.jump) inp.releaseTouchUp();
-      this.real.last = { dir, climb, jump: !!pad.jump || !!pad.press };
+      else if (last.jump && !held) inp.releaseTouchUp();
+      this.real.last = { dir, climb, jump: held };
       if (this.safe) this.p.invincibleTimer = Math.max(this.p.invincibleTimer, 1e9);
       this.placed = false;
       this.e.update(DT);
@@ -376,7 +393,8 @@ export class RealPlay {
     s.right = !!pad.right && !pad.left;
     s.down = !!pad.down;
     s.up = !!pad.up || !!pad.jump || !!pad.press;
-    s.jumpHeld = !!pad.jump || !!pad.press;
+    s.jumpHeld = jumpHold(this.jumpKept, pad);
+    this.jumpKept = s.jumpHeld;
     s.hold = !!pad.hold;
     s.circle = (s.circle ?? 0) + (pad.circle ?? 0);
     s.touchHold = !!pad.touchHold;

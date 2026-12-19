@@ -1,0 +1,12 @@
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":145,"end":"shrine","g":130.4,"x":20069,"exitX":20100,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Easy NEW MEDALS Flawless! TIME 2:10 SCORE 3,800 BEST New! PETALS 24/24 FOES 0 HITS TAKEN 0 Meeca's trail: Old Orders The nes"}
+  SAID 2.8s x512: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 7.4s x1783: DotWhen she dives, jump into her wind and hold on!Skip tips
+  SAID 13.5s x3121: DotSee the line in the mist? Get out of it!
+  SAID 55.1s x10340: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 58.8s x11361: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 65.4s x11544: Pokey+2Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 67.9s x12017: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 74.5s x13066: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 96.9s x16332: DotLet go early to drop out of her next dive.
+  SAID 126.4s x19019: DotShe's gone. Okay. I can breathe again.
+EXIT 0

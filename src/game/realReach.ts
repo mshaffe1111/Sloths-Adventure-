@@ -26,6 +26,8 @@ import { PHYS, reachGlide, reachJump, inSweetSpot, swingStep, TIMED } from './ph
 import { HANG_DROP, ropeYAt } from './rope.ts';
 import type { Collectible, Platform, Vine } from './types.ts';
 import { ORCHID, orchidAt, type Orchid } from './w5Kit.ts';
+import { PATIENCE, spotY, type PatienceSpot } from './patience.ts';
+import { nextWakeStart, type DiveRow } from './dive.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b';
 /** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced) */
@@ -143,6 +145,9 @@ export class RealReach {
   private pending: Array<{ id: number; x: number; fromId: number; fromX: number }> = [];
   private openArea = new Map<number, Array<[number, number]>>();
   private drafts: Updraft[];
+  /** each draft's dive row (dive.ts: her wake is a lift while it blows), or -1 for World 4's warm air */
+  private wakeRow: number[] = [];
+  private diveRows: readonly DiveRow[] = [];
   /** the puzzle kit's lift planks, stood aside (see the constructor) */
   private liftPlanks = new Set<number>();
   trials = 0;
@@ -159,7 +164,15 @@ export class RealReach {
     this.sim = new RealPlay(id, seed);
     this.opts = { traps: true, perTarget: 8, giveUps: 3, deepPlaces: 4, deepMoves: 120, single: false, ...opts, log: opts.log ?? (() => {}) };
     this.hasGlide = this.sim.e.skills.has('glide');
-    this.drafts = this.sim.w4?.w4?.updrafts ?? [];
+    this.drafts = [...(this.sim.w4?.w4?.updrafts ?? [])];
+    this.wakeRow = this.drafts.map(() => -1);
+    // (her wakes are ridden as warm air is, but only while one blows: a ride waits at the lip for her next blow; her great dive (`once`)
+    //  is armed as he walks on past its mark, as a player's is, run; ENG-46A fault job F, 4-6)
+    this.diveRows = (this.sim.stage as { dives?: DiveRow[] }).dives ?? [];
+    this.diveRows.forEach((d, i) => {
+      this.drafts.push({ x0: d.wake.x0, x1: d.wake.x1, top: d.wake.top, bottom: d.wake.bottom });
+      this.wakeRow.push(i);
+    });
     // a heart stays put while he is at full health (engine.ts), so he plays a heart short: every heart can then be picked up
     const frame = this.sim.frame.bind(this.sim);
     this.sim.frame = (pad?: Pad) => {
@@ -267,7 +280,34 @@ export class RealReach {
     const s = this.stretchAt(pl, x);
     // (a log on a pool is as high as the water lifts it: placeAt waits for that before a move from it)
     const pool = (this.sim.w4?.w4?.pools ?? []).find((q: { platformId: number }) => q.platformId === pl.id);
-    return { key: `p${pl.id}.${s.n}`, kind: 'p', id: pl.id, a: s.a, b: s.b, y: pool ? pool.fullY : pl.y };
+    // (and a bud's pad that lifts is as high as it lifts him: placeAt waits for that too)
+    const bud = this.risingBud(pl.id);
+    return { key: `p${pl.id}.${s.n}`, kind: 'p', id: pl.id, a: s.a, b: s.b, y: pool ? pool.fullY : bud ? bud.s.y - bud.s.rise! : pl.y };
+  }
+
+  /** World 4's patience spots (patience.ts), as laid */
+  private patienceSpots(): PatienceSpot[] {
+    return this.sim.w4?.w4?.patience ?? [];
+  }
+
+  /** the bud whose pad this platform is, when the pad lifts (`rise`), and its place in the stage's list */
+  private risingBud(id: number): { s: PatienceSpot; i: number } | undefined {
+    const i = this.patienceSpots().findIndex((q) => q.kind === 'bud' && q.platformId === id && (q.rise ?? 0) > 0);
+    return i < 0 ? undefined : { s: this.patienceSpots()[i], i };
+  }
+
+  /**
+   * the bud pads he stands on as the engine counts it: a pad laid flush on the ground under it (a bud that only opens) is under his feet
+   * wherever he stands on its spot (patience.ts onSpot, the engine's own test), though the engine names the ground as what he stands on
+   */
+  private budPadsStood(): number[] {
+    const out: number[] = [];
+    for (const s of this.patienceSpots()) {
+      if (s.kind !== 'bud' || s.platformId === undefined) continue;
+      const on = [...this.reached.values()].some((a) => a.kind === 'p' && a.b! >= s.x0 && a.a! <= s.x1 && Math.abs(a.y! - spotY(s)) <= PATIENCE.reach);
+      if (on) out.push(s.platformId);
+    }
+    return out;
   }
 
   /** the platforms walked onto while walking out a stretch: found now, joined both ways to the stretch they were walked from */
@@ -304,6 +344,10 @@ export class RealReach {
   /** put him at a place, ready to move */
   private placeAt(a: Anchor, m: MoveSpec) {
     const sim = this.sim;
+    // (every move is played from a place on the way, before the shrine: the engine latches the exit once an earlier move reached it, and
+    // with it latched every frame is the win again (isGameOver), which refuses every rope grab (engine updateRope). The trap search runs
+    // after the shrine is reached, so a jump from a hung deck to the line over it was never caught there, though the engine allows it)
+    (sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached = false;
     const pool = a.kind === 'p' ? (sim.w4?.w4?.pools ?? []).find((q: { platformId: number }) => q.platformId === a.id) : undefined;
     if (pool) {
       // a log on a pool rides the water: he stands on it and waits for it to lift him as high as it goes (4-3's tide pool)
@@ -318,6 +362,22 @@ export class RealReach {
         still = Math.abs(log.y - y0) > 0.01 ? 0 : still + 1;
       }
       sim.stand(Math.max(log.x + 12, Math.min(log.x + log.width - 12, m.start!)), log.y);
+    } else if (a.kind === 'p' && this.risingBud(a.id)) {
+      // a bud's pad that lifts: he stands on its spot and keeps still, and it opens and lifts him as high as it goes (patience.ts: the
+      // engine's own rule, played here frame by frame; a pad left empty settles back, so each move from its top waits for it again)
+      const { s, i } = this.risingBud(a.id)!;
+      const pad = this.platformById(a.id)!;
+      const x = Math.max(Math.max(s.x0, pad.x) + 4, Math.min(Math.min(s.x1, pad.x + pad.width) - 4, m.start!));
+      sim.stand(x, pad.y);
+      const top = s.y - s.rise!;
+      let still = 0;
+      for (let f = 0; f < 30 * 12 && pad.y > top + 0.5 && still < 75; f++) {
+        const y0 = pad.y;
+        sim.frame();
+        this.frames++;
+        still = Math.abs(pad.y - y0) > 0.01 || (sim.w4!.patience[i]?.level ?? 1) < 1 ? 0 : still + 1;
+      }
+      sim.stand(x, pad.y);
     } else if (a.kind === 'p') sim.stand(m.start!, a.y!);
     else if (a.kind === 'v') sim.climb(sim.vines.find((v) => v.id === a.id)!, m.h!);
     else if (a.kind === 'r') {
@@ -338,6 +398,11 @@ export class RealReach {
     this.trials++;
     this.placeAt(from, m);
     if (m.clock !== undefined) sim.vineClock = m.clock * TIMED.period;
+    // (by way of her wake: he waits at the lip for her next blow and goes as it starts)
+    const wake = m.via !== undefined ? this.wakeRow[m.via] : -1;
+    const dive = wake >= 0 ? (sim.e as unknown as { pieces?: Array<{ kind: string; lifts?: (x: number, y: number) => boolean }> }).pieces?.find((q) => q.kind === 'dive') : undefined;
+    // (her great dive needs no clock set: the move walks him on past its mark, and its wake blows within the move, MAX_FRAMES_VIA)
+    if (wake >= 0 && !this.diveRows[wake].once) sim.t = nextWakeStart(this.diveRows[wake], sim.t);
     const p = sim.p;
     const startVine = from.kind === 'v' || from.kind === 'l' ? from.id : -1;
     const startY = p.y;
@@ -418,7 +483,7 @@ export class RealReach {
       if (air < 0 && !p.grounded && !p.climbing && !p.hanging && !p.isVineSwinging) air = 0;
       else if (air >= 0) air++;
       if (u && ride < 2) {
-        const inside = sim.w4!.inUpdraft(p.x, p.y - 32);
+        const inside = wake >= 0 ? !!dive?.lifts?.(p.x, p.y - 32) : sim.w4!.inUpdraft(p.x, p.y - 32);
         if (ride === 0 && inside) ride = 1;
         if (ride === 1) {
           slow = inside && p.vy > -25 ? slow + 1 : 0;
@@ -749,7 +814,7 @@ export class RealReach {
     return false;
   }
 
-  /** the moment to move: a calm spell in any wind nearby, the eaglets asleep (a player can wait for these) */
+  /** the moment to move: a calm spell in any wind nearby (a player can wait for these) */
   private prepareTime(a: Anchor, target?: Target, m?: MoveSpec) {
     const sim = this.sim;
     const x = a.kind === 'p' ? (a.a! + a.b!) / 2 : a.x ?? sim.p.x;
@@ -760,25 +825,19 @@ export class RealReach {
     const span = m && target ? [m.start, m.takeoff ?? undefined, m.aim].filter((v): v is number => typeof v === 'number') : [];
     const crosses = (w: { x: number; width: number }) => (span.length ? w.x < Math.max(...span) + 19 && w.x + w.width > Math.min(...span) - 19 : Math.abs(w.x - x) < 900);
     const zones = (sim.stage.zones ?? []).filter((z) => z.kind === 'wind' && z.x0 < x + 1200 && z.x1 > x - 1200);
-    const nests: Array<{ x: number; every: number; offset: number }> = sim.w4?.w4?.nests?.filter((n: { x: number }) => Math.abs(n.x - x) < 900) ?? [];
     const surges: Array<{ surge: { pour: number; ease: number; quiet: number; offset: number } }> = (sim.w4?.w4?.falls ?? []).filter((w: { surge?: unknown; plug?: unknown; x: number; width: number }) => w.surge && !w.plug && crosses(w));
     // World 5's closing orchids near where the move starts or ends (w5Kit orchidAt: open, then closing, still a ledge)
     const ax0 = a.kind === 'p' ? a.a! : x, ax1 = a.kind === 'p' ? a.b! : x;
     const near = (ox: number) => (ox > ax0 - 420 && ox < ax1 + 420) || (!!target && ox > target.x0 - 300 && ox < target.x1 + 300);
     const orchids: Array<{ x: number; period: number; open: number; offset: number; platformId?: number }> = (sim.e.w5?.w5?.orchids ?? []).filter((o: { x: number }) => near(o.x));
-    if (!zones.length && !nests.length && !surges.length && !orchids.length) return;
-    // how long it stays calm from t: until the next gust blows (its warning is still calm), until the eaglets next stir
+    if (!zones.length && !surges.length && !orchids.length) return;
+    // how long it stays calm from t: until the next gust blows (its warning is still calm)
     const calmFor = (t: number) => {
       let m = 4;
       for (const z of zones) {
         const s = cyclePos(t, z.offset, z.period);
         const quiet = z.period - z.active;
         m = Math.min(m, s < quiet ? quiet - s : 0);
-      }
-      for (const n of nests) {
-        const c = cyclePos(t, n.offset, n.every);
-        const sleep = n.every - 1.2 - 1.6;
-        m = Math.min(m, c < sleep ? sleep - c : 0);
       }
       // a surging fall: its quiet spell, and the last of its easing (waterfalls.ts surgeFlow)
       for (const { surge: q } of surges) {
@@ -1091,7 +1150,7 @@ export class RealReach {
     this.notes.push(`collect: ${this.trials} moves, ${this.frames} frames`);
     const { traps, dieOnly } = this.opts.traps ? this.findTraps() : { traps: [], dieOnly: [] };
     const exitPl = this.exitPlatform();
-    const platforms = new Set([...this.reached.values()].filter((a) => a.kind === 'p' || a.kind === 'b').map((a) => a.id));
+    const platforms = new Set([...[...this.reached.values()].filter((a) => a.kind === 'p' || a.kind === 'b').map((a) => a.id), ...this.budPadsStood()]);
     return {
       reached: this.reached,
       platforms,

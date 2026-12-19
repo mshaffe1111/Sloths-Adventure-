@@ -6,6 +6,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { judge, unionOf, fieldUnionOf, beatFamiliesOf, resolves, vocabulary, TABLE_FILE, KNOWN_FILE, type Table } from './coveragecheck.ts';
 import { scoreStage, unpriced, UnpricedPiece, COVERAGE_KNOWN, piecesUsed, type CoverageKnown } from './score.ts';
+import { RealPlay } from '../../src/game/realPlay.ts';
+import { setDifficulty } from '../../src/game/difficulty.ts';
+import { gatesOpened } from '../../src/game/vineField.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
+import { findRoute } from '../inspect/route.ts';
+import { findBeats, sampleRoute } from '../inspect/beats.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const TABLE: Table = JSON.parse(fs.readFileSync(path.join(ROOT, TABLE_FILE), 'utf8'));
@@ -68,8 +74,55 @@ test('the meter refuses a piece it has no channel for: unpriced throws, a known 
   assert.ok(faults(VOCAB, TABLE, [...COVERAGE_KNOWN], new Map(), ['1-1 normal seed 1: unpriced piece zone:fog']).includes('(c) 1-1 normal seed 1: unpriced piece zone:fog'));
 });
 
-test("on real stages: a stage with an unpriced piece is refused (4-2's wind), never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked", () => {
-  assert.throws(() => scoreStage('4-2', 'normal', 1, new Map()), (e: unknown) => e instanceof UnpricedPiece && e.piece === 'zone:wind');
+// (the meter's refusal on a REAL stage, found BY PROPERTY (REL-42, the lead's ruling 12-15): this test walked '4-2' and pinned 'zone:wind',
+//  the old generated 4-2's wind; the hand-made 4-2 is refused too, on its spray's lift first. So no stage id and no piece name: every stage
+//  of the game in order, the first the meter refuses (Normal, layout 1), and its refusal must name a piece that stage lays, as the meter
+//  itself reads a stage's pieces (score.ts scoreStage's build and route, beats.ts, piecesUsed), with no channel in the table and not on
+//  coverage.known.json)
+const refusalOf = (id: string): UnpricedPiece | null => {
+  try { scoreStage(id, 'normal', 1, new Map()); return null; } catch (e) { if (e instanceof UnpricedPiece) return e; throw e; }
+};
+/** what a stage lays, as the meter reads its pieces: scoreStage's own build, targets and route (score.ts), its beats, piecesUsed; no price */
+function laidPieces(id: string): string[] {
+  setDifficulty('normal');
+  const rp = new RealPlay(id, 1);
+  const st = gatesOpened(rp.stage as any) as any;
+  const targets = st.config.objectiveType === 'purge' || st.config.objectiveType === 'gauntlet'
+    ? st.enemies.filter((m: any) => m.type !== 'eagle').map((m: any) => ({ x: m.x, y: m.y }))
+    : [];
+  const route = findRoute(st, targets, { steps: true });
+  return piecesUsed(st, route, findBeats(st, route, sampleRoute(route)).beats, !!rp.e.follow);
+}
+/** a refusal is right when it names a piece the stage lays that the table gives no channel and the known list does not carry */
+const refusesRightly = (e: UnpricedPiece, laid: readonly string[]) =>
+  laid.includes(e.piece) && TABLE.pieces[e.piece]?.channel === null && !COVERAGE_KNOWN.some((k) => k.id === e.piece && k.missing.includes('channel'));
+/** the first of `ids` the meter refuses, by `refuse` (the real meter unless a plant hands its own) */
+const firstRefused = (ids: readonly string[], refuse: (id: string) => UnpricedPiece | null) => {
+  for (const id of ids) { const e = refuse(id); if (e) return { id, e }; }
+  return null;
+};
+
+test("on real stages: the first stage the meter refuses (found by what it lays) names a piece it lays with no channel, never a flat 2; 1-4's known crumbling branch keeps its 2 bits, marked", () => {
+  const ids = generateAllLevels().map((l) => l.id);
+  const seen = new Map<string, UnpricedPiece | null>();
+  const meter = (id: string) => (seen.has(id) ? seen.get(id)! : (seen.set(id, refusalOf(id)), seen.get(id)!));
+  const found = firstRefused(ids, meter);
+  assert.ok(found, 'no stage of the game is refused by the meter: a piece with no channel would be priced flat (or every piece has a channel now: take this test to the next unpriced piece)');
+  const laid = laidPieces(found.id);
+  assert.ok(refusesRightly(found.e, laid), `${found.id}: refused on ${found.e.piece}, which it ${laid.includes(found.e.piece) ? 'lays' : 'does NOT lay'} (channel ${TABLE.pieces[found.e.piece]?.channel ?? 'none'})`);
+  // (the plants: a refusal naming a PRICED piece the stage lays, a piece it does not lay, or a known one, is never right; a meter that refuses
+  //  nothing picks no stage, and the stages before the one found are each accepted by the real meter, so none of them is ever picked)
+  const priced = laid.find((p) => TABLE.pieces[p]?.channel);
+  assert.ok(priced, `${found.id} lays no priced piece to plant`);
+  assert.equal(refusesRightly(new UnpricedPiece(priced, 'plant'), laid), false, `a priced piece (${priced}) passed`);
+  const notLaid = Object.keys(TABLE.pieces).find((p) => TABLE.pieces[p].channel === null && !laid.includes(p))!;
+  assert.equal(refusesRightly(new UnpricedPiece(notLaid, 'plant'), laid), false, `a piece the stage does not lay (${notLaid}) passed`);
+  const knownCh = COVERAGE_KNOWN.find((k) => k.missing.includes('channel'))!;
+  assert.equal(refusesRightly(new UnpricedPiece(knownCh.id, 'plant'), [...laid, knownCh.id]), false, `a known piece (${knownCh.id}) passed`);
+  assert.equal(firstRefused(ids, () => null), null, 'a meter that refuses nothing still picked a stage');
+  const before = ids.slice(0, ids.indexOf(found.id));
+  assert.ok(before.length > 0 && before.every((id) => meter(id) === null), 'a stage before the one found was refused');
+  assert.equal(firstRefused(before, meter), null, 'a stage the meter accepts was picked');
   const r = scoreStage('1-4', 'normal', 1, new Map());
   const crumble = r.challenges.filter((c) => c.kind === 'hazard' && /crumbling branch/.test(c.note));
   assert.ok(crumble.length > 0, '1-4 has its crumbling branch');

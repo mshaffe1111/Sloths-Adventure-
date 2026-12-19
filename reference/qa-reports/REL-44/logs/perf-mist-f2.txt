@@ -1,0 +1,24 @@
+# mist speed on FREEZE 2 261a94d68 (wt43): REL-44/tools/runpin.scratch.mjs (run.mjs + PERF_PINS), 4-3 pinned x 8640 (the stand), 9190 (a hidden ledge), 16640 (the second stand), 4-2's own spots, port + land; Thu Dec 17 17:59:45 EST 2026
+[f2 22:59:46] vite up on 5197
+[f2 23:00:34] 4-3 port 36s 3 spots, 23 counted frames, 73 sites 
+[f2 23:01:10] 4-3 land 36s 3 spots, 23 counted frames, 85 sites 
+[f2 23:02:10] 4-2 port 60s 8 spots, 64 counted frames, 130 sites 
+[f2 23:03:08] 4-2 land 59s 8 spots, 63 counted frames, 135 sites 
+[f2 23:03:09] wrote /tmp/claude-0/s/474728116739/scratchpad/perf2/f2.json
+EXIT 0
+Thu Dec 17 18:03:09 EST 2026
+# per spot: render median ms, render+flush median ms, max (f2.json)
+4-3 port spot0 x8640: frames 20 | render med 16.40, render+flush med 32.25 max 36.30
+4-3 port spot1 x9190: frames 20 | render med 17.20, render+flush med 23.25 max 25.10
+4-3 port spot2 x16640: frames 20 | render med 16.35, render+flush med 34.50 max 41.00
+4-3 land spot0 x8640: frames 20 | render med 28.35, render+flush med 32.85 max 35.50
+4-3 land spot1 x9190: frames 20 | render med 1.10, render+flush med 30.75 max 39.50
+4-3 land spot2 x16640: frames 20 | render med 26.45, render+flush med 32.10 max 45.80
+4-2 port: median of its 8 spots' render+flush medians 27.18 ms
+  4-3 port spot0: 32.25 ms = 1.19x 4-2
+  4-3 port spot1: 23.25 ms = 0.86x 4-2
+  4-3 port spot2: 34.50 ms = 1.27x 4-2
+4-2 land: median of its 8 spots' render+flush medians 25.47 ms
+  4-3 land spot0: 32.85 ms = 1.29x 4-2
+  4-3 land spot1: 30.75 ms = 1.21x 4-2
+  4-3 land spot2: 32.10 ms = 1.26x 4-2

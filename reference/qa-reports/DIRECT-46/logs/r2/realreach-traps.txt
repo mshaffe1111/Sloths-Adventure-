@@ -1,0 +1,10 @@
+normal exit true traps none dieOnly 0 trials 394
+normal basin anchors reached p22.21(13299..14361,y3720) p27.27(16719..16941,y3340)
+  note explore: 231 moves, 26739 frames
+  note deep: 231 moves, 26739 frames
+  note collect: 231 moves, 26779 frames
+easy exit true traps none dieOnly 0 trials 233
+easy basin anchors reached p22.21(13299..14361,y3720) p27.27(16719..16941,y3340)
+  note explore: 210 moves, 26618 frames
+  note deep: 210 moves, 26618 frames
+  note collect: 210 moves, 26658 frames

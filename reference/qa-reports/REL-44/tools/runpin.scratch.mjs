@@ -1,0 +1,307 @@
+/**
+ * SCRATCH COPY (REL-44, never committed): PERF_PINS='{"4-3":[[x,y],...]}' pins a scenario's spots. Perf harness: plays the same spots in one build of the game and records, for every frame, what the canvas was asked to do.
+ *
+ *   node tools/perf/run.mjs <name> <worktree dir> <port> <out dir> [scenario,scenario...] [port|land]
+ *
+ * Setup (one worktree per build, sharing node_modules):
+ *   git worktree add --detach /home/user/perfwt/v6 192cd165 && ln -s $PWD/node_modules /home/user/perfwt/v6/node_modules
+ * It starts `npx vite --port <port>` in the worktree itself and stops it at the end.
+ *
+ * Each scenario (the control test with ?ctest=1&mix=14 / &mix=8, and stages through window.__play) is opened upright 400x880 at
+ * deviceScaleFactor 3 and sideways 880x400. Pokey is teleported to evenly spaced standing spots along the stage and pinned there;
+ * at each spot, after a settle, three passes:
+ *   time   nothing wrapped: render() CPU ms on the real clock, and render+flush (a 1-pixel read that waits for the raster)
+ *   count  Canvas 2D wrapped (instrument.js): every call counted per call site and per layer of Engine.render
+ * The game runs on Playwright's fake clock (frames only advance when told), so the frame governor never sees a slow frame and the
+ * picture stays at q0; quality is forced to 0 at every spot anyway. Requests to script.google.com are blocked.
+ * Writes <out dir>/<name>.json; call sites are mapped back to the .ts source through Vite's inline source maps.
+ */
+import { spawn } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const require = createRequire(import.meta.url);
+// (playwright is installed globally in the container: require() finds it through NODE_PATH, an ESM import does not)
+const { chromium } = require('playwright');
+const { SourceMapConsumer } = require(path.join(here, '..', '..', 'node_modules', 'source-map-js'));
+
+const [name, dir, portStr, outDir, scenArg, orientArg] = process.argv.slice(2);
+const port = Number(portStr);
+const SCENARIOS = [
+  { id: 'ctest-mix14', stage: '1-2', q: 'ctest=1&mix=14', spots: 14 },
+  { id: 'ctest-mix8', stage: '1-2', q: 'ctest=1&mix=8', spots: 14 },
+  ...['1-1', '1-3', '2-1', '3-2', '4-1', '5-1', '6-1', '7-1'].map((s) => ({ id: s, stage: s, q: '', spots: 8 })),
+];
+// (any other stage id given on the command line is played like the stages above)
+for (const id of (scenArg || '').split(',')) if (/^\d+-\d+$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id, q: '', spots: 8 });
+// '<stage>-sky' (R-165.649): the same stage with its glowworm SKY awake. The first spot is the sky's lip, held there until the sky has
+// woken and the camera stands at its widest look (upright pulled out, sideways looking up: the frame where the art is drawn smallest);
+// the rest are the footings on the way down under the woken roof (any stage whose dark names a sky; none: the scenario fails)
+for (const id of (scenArg || '').split(',')) if (/^\d+-\d+-sky$/.test(id) && !SCENARIOS.some((s) => s.id === id)) SCENARIOS.push({ id, stage: id.replace(/-sky$/, ''), q: '', spots: 8, sky: true });
+const RUN = SCENARIOS.filter((s) => !scenArg || scenArg.split(',').includes(s.id));
+// PERF_Q=2 measures the lightest picture (q2, canvas at 1x CSS) instead of q0
+const QUALITY = Number(process.env.PERF_Q || 0);
+const ORIENTS = [
+  { id: 'port', viewport: { width: 400, height: 880 } },
+  { id: 'land', viewport: { width: 880, height: 400 } },
+].filter((o) => !orientArg || o.id === orientArg);
+const SETTLE_MS = 1500, COUNT_FRAMES = 8;
+// PERF_TIME_FRAMES=0 skips the timing pass (the draw check only counts); PERF_SPOTS=n plays n spots per scenario
+const TIME_FRAMES = Number(process.env.PERF_TIME_FRAMES ?? 20);
+const SPOTS = Number(process.env.PERF_SPOTS || 0);
+// PERF_LAYOUT=n plays a LISTED stage's n-th proven layout (its list's seed number n mod length) instead of the gate's (off by default:
+// unset, the stage is started as window.__play(id) always was, which leaves the layout number unset, and a listed stage then builds its
+// list's seed number 1, gen2/seedList.ts playSeedFor; the ?layout= in the address is not read by __play). The list is fetched first, on
+// the real clock, so the play draws from it and not from the stand-in: `PERF_LAYOUT=5 DRAWCHECK_SCENARIOS=3-1-sky node tools/perf/drawcheck.mjs`
+const LAYOUT = process.env.PERF_LAYOUT === undefined || process.env.PERF_LAYOUT === '' ? null : Math.abs(Number(process.env.PERF_LAYOUT) | 0);
+
+const log = (...a) => console.log(`[${name} ${new Date().toISOString().slice(11, 19)}]`, ...a);
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function startVite() {
+  const p = spawn('npx', ['vite', '--port', String(port), '--host', '127.0.0.1', '--strictPort'], { cwd: dir, stdio: ['ignore', 'pipe', 'pipe'], detached: true });
+  let out = '';
+  p.stdout.on('data', (d) => (out += d));
+  p.stderr.on('data', (d) => (out += d));
+  for (let i = 0; i < 120; i++) {
+    await sleep(500);
+    if (/Local:|ready in/.test(out)) return p;
+  }
+  throw new Error('vite did not start: ' + out);
+}
+
+async function playOne(browser, scen, orient) {
+  const ctx = await browser.newContext({ viewport: orient.viewport, deviceScaleFactor: 3, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  await ctx.addInitScript({ path: path.join(here, 'instrument.js') });
+  // PERF_BOOT=/tools/engine/<boot>.ts [PERF_BOOT_GLOBALS='{"__X_SLOT":"3-3"}']: a toy row's page boot, imported before the game's entry
+  // (the stills' route: tools/engine/rootshoot.mjs), so a piece's toy row is draw-checked under a lent slot before its level exists
+  if (process.env.PERF_BOOT) {
+    if (process.env.PERF_BOOT_GLOBALS) await ctx.addInitScript((gl) => Object.assign(globalThis, gl), JSON.parse(process.env.PERF_BOOT_GLOBALS));
+    await ctx.route(/\/src\/main\.tsx(\?.*)?$/, async (r) => {
+      const resp = await r.fetch();
+      r.fulfill({ response: resp, body: `import "${process.env.PERF_BOOT}";\n${await resp.text()}` });
+    });
+  }
+  // PERF_SRCLOG=1: also name the image behind every draw and its largest drawn size (srclog.js; it changes no judged count)
+  if (process.env.PERF_SRCLOG) await ctx.addInitScript({ path: path.join(here, 'srclog.js') });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
+  const T0 = Date.UTC(2026, 9, 30, 12);
+  await page.clock.install({ time: T0 });
+  await page.clock.pauseAt(T0 + 1000);
+  const url = `http://127.0.0.1:${port}/?layout=1&lessons=off${scen.q ? '&' + scen.q : ''}`;
+  await page.goto(url, { timeout: 180000 });
+  // (the first load of a worktree compiles ~800 modules: allow it minutes of real time)
+  for (let t0 = Date.now(); Date.now() - t0 < 300000; ) {
+    await page.clock.runFor(200);
+    if (await page.evaluate(() => typeof window.__play === 'function')) break;
+    await sleep(1000);
+  }
+  // let the front screens settle first: a menu screen that comes up after __play lets go of the stage (screenFlow.ts releasesStage)
+  for (let i = 0; i < 6; i++) { await page.clock.runFor(500); await sleep(200); }
+  // load: the sheets arrive on the real clock, the game moves on the fake one (and the stage waits for them: stageReady.ts)
+  if (LAYOUT !== null) await page.evaluate(async (id) => (await import('/src/game/gen2/seedList.ts')).loadSeedList(id), scen.stage);
+  for (let tries = 0; tries < 3; tries++) {
+    await page.evaluate(({ id, layout }) => (layout === null ? window.__play(id) : window.__play(id, layout)), { id: scen.stage, layout: LAYOUT });
+    for (let i = 0; i < 12; i++) { await page.clock.runFor(250); await sleep(300); }
+    if (await page.evaluate(() => !!window.__perf.engine())) break;
+  }
+
+  // the harness's render(): pin Pokey, then time, count or just draw
+  const info = await page.evaluate(({ n, sky, pins }) => {
+    const e = window.__perf.engine();
+    if (!e) return { error: 'no engine' };
+    const S = window.__perf;
+    const R = Object.getPrototypeOf(e).render;
+    S.mode = 'plain';
+    S.times = [];
+    e.render = function () {
+      const pin = S.pin;
+      if (pin && this.player) {
+        const p = this.player;
+        p.x = pin.x; p.y = pin.y - (p.height || 40); p.vx = 0; p.vy = 0;
+        try { if (this.lives < 5) this.lives = 9; } catch { /* */ }
+      }
+      if (S.mode === 'time') {
+        const t0 = S.realNow();
+        R.call(this);
+        const t1 = S.realNow();
+        this.ctx.getImageData(0, 0, 1, 1);
+        S.times.push({ spot: S.spot, render: t1 - t0, flush: S.realNow() - t1 });
+      } else if (S.mode === 'count') {
+        S.beginFrame({ spot: S.spot });
+        R.call(this);
+        S.endFrame();
+      } else R.call(this);
+    };
+    S.main = e.canvas;
+    // the governor never changes the picture during a measurement (the quality is set by the harness at every spot)
+    if (e.gov) { e.gov.takeUp = () => false; e.gov.feed = () => false; }
+    const st = e.currentStage;
+    if (sky) {
+      // the sky's lip, then the footings under its roof, top to bottom (one per 100 px band), as the player meets them on the way down
+      const z = (st.zones || []).find((q) => q.kind === 'dark' && q.sky);
+      if (!z) return { error: 'no dark with a sky on this stage' };
+      const k = z.sky, L = k.lip;
+      const lv = [];
+      for (const q of (e.platforms || []).filter((q) => !q.decorative && !q.soil && q.width >= 60 && q.x < k.x1 && q.x + q.width > k.x0 && q.y > L.y + 100 && q.y < k.bottom).sort((a, c) => a.y - c.y))
+        if (!lv.length || q.y - lv[lv.length - 1].y > 100) lv.push(q);
+      // (the lip: his FEET on it, as the sky's own stop reads them (engine.ts skyWake feet: p.y); the pin above sets y = spot.y - height)
+      const spots = [{ x: Math.round((L.x0 + L.x1) / 2), y: L.y + (e.player.height || 40), lip: true }];
+      for (let i = 1; i < n && lv.length; i++) { const q = lv[Math.min(lv.length - 1, Math.round(((i - 1) * (lv.length - 1)) / Math.max(1, n - 2)))]; spots.push({ x: Math.round(q.x + q.width / 2), y: q.y }); }
+      return { stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, vertical: true, sky: { lip: L, x0: k.x0, x1: k.x1, top: k.top, bottom: k.bottom }, spots };
+    }
+    const plats = (st.platforms || []).filter((p) => p.type === 'solid' && p.width >= 60 && !p.broken);
+    const xs = plats.map((p) => p.x), ys = plats.map((p) => p.y);
+    const spanX = Math.max(...xs) - Math.min(...xs), spanY = Math.max(...ys) - Math.min(...ys);
+    const vertical = spanY > spanX * 0.8;
+    // along the stage (left to right, or bottom to top on a climb), evenly spaced by platform order, from the spawn on
+    const sorted = [...plats].sort((a, b) => (vertical ? b.y - a.y : a.x - b.x));
+    const spots = [];
+    if (pins) for (const [x, y] of pins) spots.push({ x, y });
+    else for (let i = 0; i < n; i++) {
+      const p = sorted[Math.min(sorted.length - 1, Math.round((i * (sorted.length - 1)) / Math.max(1, n - 1)))];
+      if (p) spots.push({ x: Math.round(p.x + p.width / 2), y: p.y });
+    }
+    return {
+      stageName: st.config && st.config.name, objective: st.config && st.config.objectiveType, nPlatforms: (st.platforms || []).length, vertical,
+      spawn: [st.spawnX, st.spawnY], exit: [st.exitTotemX, st.exitTotemY], spots,
+      dotRun: !!e.dotRun, slideRun: !!e.slideRun, proto: !!e.proto,
+    };
+  }, { n: SPOTS || scen.spots, sky: !!scen.sky, pins: (JSON.parse(process.env.PERF_PINS || '{}'))[scen.id] || null });
+  if (info.error) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: info.error, errors }; }
+
+  const spotsOut = [];
+  for (let si = 0; si < info.spots.length; si++) {
+    const spot = info.spots[si];
+    await page.evaluate(({ spot, si, q }) => {
+      const S = window.__perf, e = window.__perf.engine();
+      S.pin = spot; S.spot = si; S.mode = 'plain';
+      if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
+    }, { spot, si, q: QUALITY });
+    for (let k = 0; k < 3; k++) { await page.clock.runFor(SETTLE_MS / 3); await sleep(200); }
+    // (the sky's lip: stand still until it wakes and the look is at its widest: the zoom at its floor upright, the look-up full sideways)
+    if (spot.lip) {
+      for (let k = 0; k < 40; k++) {
+        const at = await page.evaluate(() => { const e = window.__perf.engine(); let woke = false; for (const [z, st] of e.skyWoke) if (z.sky && st.at !== undefined) woke = true; return woke && (e.viewCssW > e.viewCssH ? e.skyLookPull >= 0.999 : e.skyZ <= 0.7001); });
+        if (at) break;
+        await page.clock.runFor(250); await sleep(100);
+      }
+    }
+    const state = await page.evaluate((q) => {
+      const e = window.__perf.engine();
+      if (e.quality !== q) { e.quality = q; e.resizeCanvas(); }
+      let skyAwake = null;
+      for (const [z, st] of e.skyWoke || []) if (z.sky) skyAwake = st.at !== undefined;
+      return { skyAwake, skyZ: e.skyZ, skyLook: e.skyLookPull, quality: e.quality, canvas: `${e.canvas.width}x${e.canvas.height}`, cam: [Math.round(e.camera.x), Math.round(e.camera.y)], paused: !!e.isPaused, running: !!e.isRunning, px: Math.round(e.player.x), py: Math.round(e.player.y) };
+    }, QUALITY);
+    await page.evaluate(() => { window.__perf.mode = 'time'; });
+    if (TIME_FRAMES) await page.clock.runFor(TIME_FRAMES * 33.4);
+    await page.evaluate(() => { window.__perf.install(); window.__perf.mode = 'count'; });
+    await page.clock.runFor(COUNT_FRAMES * 33.4);
+    await page.evaluate(() => { window.__perf.mode = 'plain'; window.__perf.uninstall(); });
+    // PERF_BY_SPOT=1: what each call site (and, with PERF_SRCLOG, each image) had drawn by the end of this spot, running totals in the
+    // recorder's own order, so tools/perf/byspot.mjs can name what ONE spot draws (the judged numbers are a spot's; the sites' are the run's)
+    const by = process.env.PERF_BY_SPOT ? await page.evaluate(() => ({
+      sites: [...window.__perf.sites.values()].map((s) => [s.area.drawImage || 0, s.n.drawImage || 0]),
+      srcs: window.__srclog ? Object.fromEntries(Object.entries(window.__srclog.dump()).map(([k, v]) => [k, v.n])) : undefined,
+    })) : undefined;
+    spotsOut.push({ ...spot, ...state, by });
+  }
+  const dump = await page.evaluate(() => {
+    const d = window.__perf.dump();
+    return { ...d, times: window.__perf.times, srclog: window.__srclog ? window.__srclog.dump() : undefined };
+  });
+  const shot = path.join(outDir, 'shots', `${name}-${scen.id}-${orient.id}.png`);
+  fs.mkdirSync(path.dirname(shot), { recursive: true });
+  await page.screenshot({ path: shot, scale: 'css' }).catch(() => {});
+  await ctx.close();
+  return { scenario: scen.id, orient: orient.id, layout: LAYOUT, info, spots: spotsOut, ...dump, errors };
+}
+
+// ---- source maps: generated /src/x.ts:line:col -> x.ts:line (and the line's text) ----------------------------------------------
+async function mapSites(results) {
+  const files = new Set();
+  for (const r of results) for (const s of r.sites || []) for (const k of ['site', 'caller', 'layer']) if (s[k] && s[k].startsWith('/src/')) files.add(s[k].replace(/:\d+:\d+$/, ''));
+  const maps = {};
+  for (const f of files) {
+    try {
+      const code = await (await fetch(`http://127.0.0.1:${port}${f}`)).text();
+      const m = code.match(/sourceMappingURL=data:application\/json;(?:charset=utf-8;)?base64,([A-Za-z0-9+/=]+)/);
+      if (m) maps[f] = new SourceMapConsumer(JSON.parse(Buffer.from(m[1], 'base64').toString('utf8')));
+    } catch { /* unmapped */ }
+  }
+  const srcLines = {};
+  const lineText = (f, line) => {
+    if (!srcLines[f]) { try { srcLines[f] = fs.readFileSync(path.join(dir, f), 'utf8').split('\n'); } catch { srcLines[f] = []; } }
+    return (srcLines[f][line - 1] || '').trim().slice(0, 140);
+  };
+  const cache = new Map();
+  const map = (s) => {
+    if (!s || !s.startsWith('/src/')) return s;
+    if (cache.has(s)) return cache.get(s);
+    const mm = s.match(/^(.*):(\d+):(\d+)$/);
+    let out = s;
+    if (mm && maps[mm[1]]) {
+      const o = maps[mm[1]].originalPositionFor({ line: Number(mm[2]), column: Number(mm[3]) - 1 });
+      if (o && o.line) out = `${mm[1].slice(1)}:${o.line}`;
+    }
+    cache.set(s, out);
+    return out;
+  };
+  for (const r of results) for (const s of r.sites || []) {
+    s.site = map(s.site); s.caller = map(s.caller); s.layer = map(s.layer);
+    const m = s.site.match(/^(.*):(\d+)$/);
+    s.siteText = m ? lineText('/' + m[1], Number(m[2])) : '';
+    const l = s.layer.match(/^(.*):(\d+)$/);
+    s.layerText = l ? lineText('/' + l[1], Number(l[2])) : '';
+  }
+}
+
+const vite = await startVite();
+log('vite up on', port);
+const browser = await chromium.launch({ args: ['--enable-unsafe-swiftshader'] });
+// a first page that only loads the game: a fresh dev server optimizes its dependencies on the first load and then reloads the page,
+// which wiped a scenario's window.__play mid-start (the draw check's first runs, 2026-10-30)
+{
+  const page = await browser.newPage();
+  await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 180000 }).catch(() => {});
+  for (let t0 = Date.now(); Date.now() - t0 < 300000; ) {
+    if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break;
+    await sleep(1000);
+  }
+  await sleep(4000);
+  await page.close();
+}
+const results = [];
+try {
+  for (const scen of RUN) for (const orient of ORIENTS) {
+    const t = Date.now();
+    try {
+      let r = await playOne(browser, scen, orient).catch((e) => ({ scenario: scen.id, orient: orient.id, error: e.message.slice(0, 500) }));
+      // (one retry: a cold dev server can miss the first page)
+      if (r.error) { log(scen.id, orient.id, 'retrying after', r.error.slice(0, 120)); r = await playOne(browser, scen, orient); }
+      results.push(r);
+      fs.mkdirSync(outDir, { recursive: true });
+      fs.writeFileSync(path.join(outDir, `${name}.partial.json`), JSON.stringify({ build: name, quality: QUALITY, results }));
+
+      log(scen.id, orient.id, `${((Date.now() - t) / 1000).toFixed(0)}s`, r.error || `${r.spots.length} spots, ${r.frames.length} counted frames, ${r.sites.length} sites`, r.errors.length ? `errors: ${r.errors.slice(0, 2).join(' / ')}` : '');
+    } catch (e) {
+      log(scen.id, orient.id, 'FAILED', e.message.slice(0, 300));
+      results.push({ scenario: scen.id, orient: orient.id, error: e.message.slice(0, 500) });
+    }
+  }
+  await mapSites(results);
+} finally {
+  await browser.close();
+  try { process.kill(-vite.pid); } catch { /* */ }
+}
+fs.mkdirSync(outDir, { recursive: true });
+const gitRev = (() => { try { return fs.readFileSync(path.join(dir, '.git'), 'utf8').trim(); } catch { return ''; } })();
+fs.writeFileSync(path.join(outDir, `${name}.json`), JSON.stringify({ build: name, quality: QUALITY, dir, gitRev, settleMs: SETTLE_MS, timeFrames: TIME_FRAMES, countFrames: COUNT_FRAMES, results }));
+log('wrote', path.join(outDir, `${name}.json`));

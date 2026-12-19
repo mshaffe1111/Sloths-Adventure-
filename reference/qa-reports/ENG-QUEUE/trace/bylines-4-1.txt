@@ -1,0 +1,9 @@
+same     684 -> 640    (  -44 px)  Slide your thumb up to climb.
+LATER   2042 -> 2206   ( +164 px)  Flick up by the post to grab on.
+same    2890 -> 2890   (   +0 px)  Slide your thumb to creep along.
+EARLY   1974 -> 1813   ( -161 px)  Slide your thumb down to climb down.
+same    2799 -> 2796   (   -3 px)  That basket looks empty.
+EARLY   2180 -> 1226   ( -954 px)  Flick up to hop up or over.
+LATER   2145 -> 2796   ( +651 px)  A flag! Fall, and you start again here.
+NEW          -> 522                  Run through petals to pick them up.
+LOST 0

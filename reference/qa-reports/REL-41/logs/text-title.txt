@@ -1,0 +1,6 @@
+# whatsNew.test + playerText.test on the title change (working tree over 18a85f00a; Tue Dec 15 09:47:37 EST 2026)
+# tests 86
+# pass 86
+# fail 0
+# todo 0
+EXIT 0

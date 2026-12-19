@@ -1,0 +1,14 @@
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":234,"end":"shrine","g":218,"x":14361,"exitX":14400,"lost":[],"hits":0,"rescues":7,"rescueWhy":[{"t":27.2,"x":2150,"y":4900,"stuck":"{\"x\":2105,\"y\":4900,\"t\":7.2,\"dur\":20,\"what\":\"the way on is 100 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":66.7,"x":5045,"y":4400,"stuck":"{\"x\":5053,\"y\":4400,\"t\":46.7,\"dur\":20,\"what\":\"a drop of 100 px ahead, the way on is 115 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":89.7,"x":6035,"y":4100,"stuck":"{\"x\":5822,\"y\":4000,\"t\":69.7,\"dur\":20,\"what\":\"the way on is 115 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":116.3,"x":6727,"y":3700,"stuck":"{\"x\":6593,\"y\":3600,\"t\":96.3,\"dur\":20,\"what\":\"the way on is 115 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":147.2,"x":8919,"y":3200,"stuck":"{\"x\":8982,\"y\":3200,\"t\":127.2,\"dur\":20,\"what\":\"a drop of 100 px ahead, a trunk beside him, the way on is 139 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":183.3,"x":10970,"y":2818,"stuck":"{\"x\":10927,\"y\":2820,\"t\":163.3,\"dur\":20,\"what\":\"the way on is 96 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":212.3,"x":12417,"y":1970,"stuck":"{\"x\":12450,\"y\":1970,\"t\":192.3,\"dur\":20,\"what\":\"a drop of 100 px ahead, the way on is 118 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Easy NEW MEDALS Flawless! TIME 3:38 SCORE 2,750 BEST New! PETALS 17/17 FOES 0 HITS TAKEN 0 Meeca's trail: Old Orders The nes"}
+  SAID 3.1s x825: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 6.4s x1737: DotWhen she dives, jump into her wind and hold on!Skip tips
+  SAID 21.1s x2143: Dot+1When she dives, jump into her wind and hold on!Skip tips
+  SAID 27.4s x2325: DotThis way, Pokey! Try over here.
+  SAID 30.5s x3191: DotSee the line in the mist? Get out of it!
+  SAID 118.6s x7565: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 123.1s x8693: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 125.3s x8774: Pokey+2Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 132s x8982: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 134.6s x8982: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 152s x10635: DotLet go early to drop out of her next dive.
+  SAID 213.8s x13274: DotShe's gone. Okay. I can breathe again.
+EXIT 0

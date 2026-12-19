@@ -1,0 +1,6 @@
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"upright","wall":161,"end":"shrine","g":154,"x":20931,"exitX":20970,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:34 SCORE 2,600 BEST New! PETALS 23/26 HIT"}
+  SAID 4s x793: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 28.6s x4420: DotWhen the chimes ring, a gust is coming. Hold tight!Skip tips
+  SAID 45.6s x6482: DotHear a horn? Hang still till the rope settles.
+  SAID 53.8s x7466: DotSomebody's on the other end of that.
+EXIT 0

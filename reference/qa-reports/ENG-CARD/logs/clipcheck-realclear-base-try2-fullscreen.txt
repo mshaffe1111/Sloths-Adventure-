@@ -1,0 +1,29 @@
+# clipcheck, ONLY the new step 'a real clear' (CLIPCHECK_STEPS: the other steps do not run, so their clipknown entries read stale here; the full run judges those), on the BASE 6f4d441e9 + the new clipcheck.mjs (wt-card-base), all 6 walks, CLIPCHECK_SHOTS=1
+Tue Dec 15 17:12:30 EST 2026
+clip check: every menu screen at 412x915 and 915x412, on a fresh, an old and a finished save
+  waits (old up): 3 settled still, 0 met 300 frames, 48 frames waited
+  waits (done up): 3 settled still, 0 met 300 frames, 48 frames waited
+  waits (old side): 3 settled still, 0 met 300 frames, 48 frames waited
+  waits (fresh side): 3 settled still, 0 met 300 frames, 48 frames waited
+  waits (done side): 3 settled still, 0 met 300 frames, 60 frames waited
+  waits (fresh up): 3 settled still, 0 met 300 frames, 84 frames waited
+
+✓ no breaches
+
+could not open:
+  fresh up: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-fresh-up-a_real_clear.png)
+  fresh side: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-fresh-side-a_real_clear.png)
+  old up: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-old-up-a_real_clear.png)
+  old side: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-old-side-a_real_clear.png)
+  done up: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-done-up-a_real_clear.png)
+  done side: a real clear: page.setViewportSize: Protocol error (Browser.setWindowBounds): To resize minimized/maximized/fullsc  (screen: /tmp/claude-0/s/935705435233/scratchpad/cc-base/shots/miss-done-side-a_real_clear.png)
+
+✗ stale known entries: fixed, so delete them from tools/perf/clipknown.json (the list only shrinks):
+  inset .ui-panel.jr > .jr-head > .nv-x.nv-inline "Close"
+  overflow .st-row > .st-row-t > small "Created and made by Matt"
+  overflow .st-rows > .st-row > .st-row-t "Sloths Rainforest Adventures"
+  overflow .st-rows > .st-row > .st-row-t "This version"
+
+FAIL: 44 stale known entries (97 s; contact sheet and breaches.json in /tmp/claude-0/s/935705435233/scratchpad/cc-base)
+EXIT 1
+Tue Dec 15 17:14:08 EST 2026

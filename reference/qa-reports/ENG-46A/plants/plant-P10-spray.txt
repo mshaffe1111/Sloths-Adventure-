@@ -1,0 +1,33 @@
+# plant P10-spray: a8f2d4d04's spray screen (26 falls-set mist/plume puffs stamped over the view) with the new test; 2026-12-17T15:52:39Z
+TAP version 13
+# Subtest: her great dive's spray stamps no picture over the view (one soft veil there: stamped mist puffs read as rows of ovals); its painted plumes rise only off her water
+not ok 1 - her great dive's spray stamps no picture over the view (one soft veil there: stamped mist puffs read as rows of ovals); its painted plumes rise only off her water
+  ---
+  duration_ms: 29.819551
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/old/src/game/diveRow.test.ts:423:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    dive: nothing stamped over the view
+    
+    26 !== 0
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 0
+  actual: 26
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/old/src/game/diveRow.test.ts:470:14)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1281.702193

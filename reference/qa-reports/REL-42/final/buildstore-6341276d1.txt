@@ -1,0 +1,19 @@
+# buildstore on 6341276d14190c68eb352b2d1ab0b46e0d6e983b (the freeze; wt-main)
+Tue Dec 15 15:24:32 EST 2026
+dist/assets/vendor-FrbPb9NH.js                                            218.74 kB │ gzip:  68.27 kB
+dist/assets/rolls-DeIPvGOw.js                                             219.55 kB │ gzip:  29.18 kB
+dist/assets/w3-BcKpH4c1.js                                                228.79 kB │ gzip:  35.30 kB
+dist/assets/w8-BXR6GdQo.js                                                248.66 kB │ gzip:  36.99 kB
+dist/assets/w6-ytX5NVTP.js                                                264.09 kB │ gzip:  40.81 kB
+dist/assets/story-DG8NurNx.js                                             282.51 kB │ gzip:  97.93 kB
+dist/assets/world-1-parts-BMgH3Yk9.js                                     292.40 kB │ gzip:  90.27 kB
+dist/assets/sheets-BAIuw6VG.js                                            593.68 kB │ gzip: 197.50 kB
+dist/assets/stagekit-CvIJvqPf.js                                          771.45 kB │ gzip: 263.10 kB
+dist/assets/index-DntZAOH0.js                                             906.35 kB │ gzip: 308.52 kB
+dist/assets/oldgen-CnoVw3Ve.js                                          1,066.79 kB │ gzip: 349.59 kB
+dist/assets/cast-kPDKSKFD.js                                            1,809.78 kB │ gzip: 106.32 kB
+
+✓ built in 5.11s
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0
+Tue Dec 15 15:24:38 EST 2026

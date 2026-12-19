@@ -1,0 +1,6 @@
+# pagebot 4-91 (diveWake) adult normal upright on aadbd3c3c
+{"stage":"4-91","bot":"adult","setting":"normal","orient":"upright","wall":21,"end":"shrine","g":13.4,"x":2961,"exitX":3000,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":"STAGE CLEARED! Stage 4-91 · Out of the Gorge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:13 SCORE 0 YOUR BEST 0 FOES 0 HITS"}
+  SAID 2.6s x472: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 6.7s x1547: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 7.7s x1635: DotSlide your thumb down to climb down.Tap here when you've read it. I'll wait!
+EXIT 0

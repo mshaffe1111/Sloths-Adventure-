@@ -8,7 +8,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { FirstTimerRun, FT_MIDDLE, freshPhone, rng, stillCoverNear, type FirstTimer } from './firsttimer.ts';
 import { eagleOver } from '../../src/game/gen2/worlds/w1Cast.ts';
-import { castRun, floorSeconds, runHolds, stageFloor } from './castBots.ts';
+import { castRun, castStuck, floorSeconds, rescuePlaces, runHolds, stageFloor, type CastRun } from './castBots.ts';
 import { SKILLS } from './firsttimer.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
 import type { Enemy, Platform } from '../../src/game/types.ts';
@@ -471,6 +471,32 @@ test('under a raised row on a tower, KID stops (one late lift-off), hops up and 
 
 // (STAGE-RULES.md:77: "at least 2 minutes for a quick player, on every roll ... Climbs count 20 s short". castBots held every stage to a
 //  flat 120 s, so 1-4 (a climb) failed the rule's own 100 s: the floor is read from eraRoll.ts RULES and isClimb, R-165.206, D19)
+test("a run's row says which stuck note a rescue ended, and the summary where each rescue fired (ENG-43A-BOTS: 4-3's 35 rescues read as rooms 6 and 7's)", () => {
+  // (4-3 child Easy 5 on 107558cb9, as firstTimer gave it: a rescue at the catch floor's far wall, then the petal shelf's ride, 10.4 s
+  //  that ended by itself. The row kept {x, what} alone, so the shelf note, on every run, read as the rescue's cause)
+  const stuck = [
+    { x: 8081.4, y: 1380, t: 73.6, dur: 14.3, what: 'a 300 px wall ahead, in a dip 300 px deep, an open drop ahead, the way on is 300 px up', rescued: true },
+    { x: 10250, y: 820, t: 111.3, dur: 10.44, what: 'the way on is 260 px down' },
+  ];
+  const kept = castStuck(stuck as never);
+  assert.deepEqual(kept, [
+    { x: 8081, what: stuck[0].what, dur: 14.3, rescued: true },
+    { x: 10250, what: 'the way on is 260 px down', dur: 10.4 },
+  ]);
+  const row = (s: CastRun['stuck'], rescueXs?: number[], rescueWhat?: string[]) => ({ stuck: s, rescues: rescueXs?.length ?? 0, ...(rescueXs ? { rescueXs } : {}), ...(rescueWhat ? { rescueWhat } : {}) }) as unknown as CastRun;
+  assert.equal(
+    rescuePlaces([row(kept, [8081]), row(kept, [8081]), row([{ x: 10250, what: 'the way on is 260 px down', dur: 9.3 }])]),
+    'x 8081 (a 300 px wall ahead, in a dip 300 px deep, an open drop ahea) 2',
+    'the rescues by their own note: never the shelf note beside them',
+  );
+  // (a rescue with no note open is still named, by its x)
+  assert.equal(rescuePlaces([row([], [7024])]), 'x 7024 (no note open) 1');
+  assert.equal(rescuePlaces([row(kept.slice(1))]), '', 'no rescue, no line');
+  // (a loop's rescue (a set-down, a fall back, a pit, the same death) says its own words, FTRun.rescueWhat: 4-3's new room 4, the
+  //  mist's stand, read 'no note open' five times before)
+  assert.equal(rescuePlaces([row(kept.slice(1), [8640], ['set down here 3 times']), row([], [8640], ['set down here 3 times'])]), 'x 8640 (set down here 3 times) 2');
+});
+
 test('the length floor is the stage rule\'s: a climb at 105 s holds, a run stage at 105 s does not (STAGE-RULES.md:77)', () => {
   assert.equal(floorSeconds(true), 100);
   assert.equal(floorSeconds(false), 120);

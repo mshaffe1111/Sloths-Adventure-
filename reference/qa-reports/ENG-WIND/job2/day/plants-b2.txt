@@ -1,0 +1,16 @@
+=== plant (r1): the flick over any fall (overDeep dropped)
+not ok 14 - the leaf flick, rule 1: falling 60 px over a floor he wants the leaf but makes no flick; 250 px over the hollow he flicks
+# pass 14
+# fail 1
+=== plant (r2): the leaf flick not counted as his second flick (pressed2 not marked)
+not ok 15 - the leaf flick, rule 2: mid-hop with his own second flick still to come, the leaf's flick is that second flick (marked pressed, never pressed again)
+# pass 14
+# fail 1
+=== plant (r2b): b-prime, waiting for the planned second flick
+not ok 15 - the leaf flick, rule 2: mid-hop with his own second flick still to come, the leaf's flick is that second flick (marked pressed, never pressed again)
+# pass 14
+# fail 1
+=== reverted: identical to the main tree
+# pass 15
+# fail 0
+EXIT 0

@@ -1,0 +1,14 @@
+# freeze 3 c696fb361, the 4 page plays re-run (pagebot42 with a frame 1.5 s after each new card): the gust and warm cards ON SCREEN
+== adult-normal-upright: end shrine at 144.7 s; lost []; hits 0; rescues 0; cards tapped 7; page errors 0; console errors 0; story line on a card 3x
+   GUST: said at 16.9s x5554: DotHear the chimes? A gust ...; 1.5 s on at x 5996: opacity 1, visible, box 16,512 340x73 in 390x844 (ON screen); frame stills/pagebot42-4-2-adult-normal-upright-r2-gust-card-shown-x5996-c696fb361.png
+   WARM: said at 70.3s x8741: DotWarm air off the spray! ...; 1.5 s on at x 8299: opacity 1, visible, box 34,150 340x73 in 390x844 (ON screen); frame stills/pagebot42-4-2-adult-normal-upright-r2-warm-card-shown-x8299-c696fb361.png
+== adult-normal-sideways: end shrine at 145.5 s; lost []; hits 0; rescues 0; cards tapped 7; page errors 0; console errors 0; story line on a card 2x
+   GUST: said at 17.3s x5563: DotHear the chimes? A gust ...; 1.5 s on at x 6006: opacity 1, visible, box 256,256 322x47 in 844x390 (ON screen); frame stills/pagebot42-4-2-adult-normal-sideways-r2-gust-card-shown-x6006-c696fb361.png
+   WARM: said at 70.7s x8741: DotWarm air off the spray! ...; 1.5 s on at x 8299: opacity 1, visible, box 256,264 371x65 in 844x390 (ON screen); frame stills/pagebot42-4-2-adult-normal-sideways-r2-warm-card-shown-x8299-c696fb361.png
+== kid-easy-upright: end shrine at 147.4 s; lost []; hits 0; rescues 0; cards tapped 5; page errors 0; console errors 0; story line on a card 3x
+   GUST: said at 17.3s x5581: DotHear the chimes? A gust ...; 1.5 s on at x 6027: opacity 1, visible, box 16,512 340x73 in 390x844 (ON screen); frame stills/pagebot42-4-2-kid-easy-upright-r2-gust-card-shown-x6027-c696fb361.png
+   WARM: said at 71.5s x8669: DotWarm air off the spray! ...; 1.5 s on at x 8226: opacity 1, visible, box 34,150 340x73 in 390x844 (ON screen); frame stills/pagebot42-4-2-kid-easy-upright-r2-warm-card-shown-x8226-c696fb361.png
+== middle-easy-sideways: end shrine at 182.4 s; lost []; hits 0; rescues 0; cards tapped 8; page errors 0; console errors 0; story line on a card 1x
+   GUST: said at 22.5s x5621: DotHear the chimes? A gust ...; 1.5 s on at x 5905: opacity 1, visible, box 256,256 322x47 in 844x390 (ON screen); frame stills/pagebot42-4-2-middle-easy-sideways-r2-gust-card-shown-x5905-c696fb361.png
+   WARM: said at 89.6s x8700: DotWarm air off the spray! ...; 1.5 s on at x 8258: opacity 1, visible, box 256,264 371x65 in 844x390 (ON screen); frame stills/pagebot42-4-2-middle-easy-sideways-r2-warm-card-shown-x8258-c696fb361.png
+EXIT 0

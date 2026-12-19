@@ -1,0 +1,22 @@
+# castBots 3-1: main (left) vs the candidate (right), per tier: runs | to the shrine | passed | out of time | stranded | rescues | lives | time median
+  adult  easy   12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 86 -> 78 | 0 -> 0 | 230.9 -> 219.4
+  adult  normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 50 -> 46 | 12 -> 12 | 186.4 -> 182.1
+  child  easy   12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 55 -> 49 | 0 -> 0 | 283.1 -> 279.9
+  child  normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 34 -> 33 | 25 -> 24 | 400.9 -> 386.6
+  expert normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 43 -> 46 | 27 -> 27 | 238.7 -> 243.9
+  kid    easy   12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 84 -> 81 | 0 -> 0 | 239.6 -> 236.1
+  kid    normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 48 -> 44 | 12 -> 12 | 191.4 -> 185.4
+  middle easy   12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 60 -> 59 | 0 -> 0 | 250.4 -> 248.2
+  middle normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 37 -> 38 | 27 -> 26 | 260.4 -> 261.3
+# seeds worse on the candidate than on main: 10 of 108
+  WORSE ('adult', 'normal', 8) rescues 3 -> 5
+  WORSE ('child', 'normal', 8) rescues 3 -> 4
+  WORSE ('expert', 'normal', 4) rescues 3 -> 4
+  WORSE ('expert', 'normal', 7) rescues 3 -> 4
+  WORSE ('expert', 'normal', 8) rescues 3 -> 4
+  WORSE ('kid', 'easy', 4) rescues 2 -> 4
+  WORSE ('kid', 'easy', 6) rescues 3 -> 4
+  WORSE ('kid', 'easy', 10) rescues 5 -> 6
+  WORSE ('kid', 'normal', 12) rescues 3 -> 4
+  WORSE ('middle', 'normal', 8) rescues 3 -> 4
+# candidate runs not at the shrine: 0

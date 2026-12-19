@@ -1,0 +1,33 @@
+# FREEZE 2: merge ENG-CAM39 job 18 e4909c3c56cd99d1803e123b76e9103de4b7242d --no-ff onto 8f665c2dd57c4ce52354ff8c715646eda4649f8f (Tue Dec 15 10:27:38 EST 2026)
+Merge made by the 'ort' strategy.
+ reference/qa-reports/ENG-CAM39/job18/green.txt   |  9 ++++
+ reference/qa-reports/ENG-CAM39/job18/old-red.txt |  6 +++
+ reference/qa-reports/ENG-CAM39/job18/plant.txt   |  7 +++
+ reference/qa-reports/ENG-CAM39/job18/tsc.txt     |  2 +
+ tools/inspect/rescueWait.test.ts                 | 59 ++++++++++++++++++------
+ 5 files changed, 69 insertions(+), 14 deletions(-)
+ create mode 100644 reference/qa-reports/ENG-CAM39/job18/green.txt
+ create mode 100644 reference/qa-reports/ENG-CAM39/job18/old-red.txt
+ create mode 100644 reference/qa-reports/ENG-CAM39/job18/plant.txt
+ create mode 100644 reference/qa-reports/ENG-CAM39/job18/tsc.txt
+merge EXIT 0
+freeze 2 16c682c73432d762297cdfdae24fbe884f97b0e4; parents: 8f665c2dd57c4ce52354ff8c715646eda4649f8f e4909c3c56cd99d1803e123b76e9103de4b7242d
+skip-ci words in its message: 0
+== the ruled diff proof: git diff --stat eb918b9fa 16c682c73432d762297cdfdae24fbe884f97b0e4 -- . ':!reference'
+ tools/inspect/rescueWait.test.ts | 59 ++++++++++++++++++++++++++++++----------
+ 1 file changed, 45 insertions(+), 14 deletions(-)
+== tsc on 16c682c73432d762297cdfdae24fbe884f97b0e4
+tsc EXIT 0
+== rescueWait.test.ts on 16c682c73432d762297cdfdae24fbe884f97b0e4
+ok 1 - a rescue inside a puzzle room's 3 s wait is not undone by the wait (the first stage that lays a puzzle room with a put-past spot)
+# tests 1
+# pass 1
+# fail 0
+# todo 0
+rescueWait EXIT 0
+== push (no [skip ci]) Tue Dec 15 10:27:55 EST 2026
+To https://github.com/mshaffe1111/Sloths-Adventure-
+   8f665c2dd..16c682c73  release-0.10.12 -> release-0.10.12
+branch 'release-0.10.12' set up to track 'origin/release-0.10.12'.
+pushed: 16c682c73432d762297cdfdae24fbe884f97b0e4	refs/heads/release-0.10.12
+EXIT 0 (Tue Dec 15 10:27:57 EST 2026)

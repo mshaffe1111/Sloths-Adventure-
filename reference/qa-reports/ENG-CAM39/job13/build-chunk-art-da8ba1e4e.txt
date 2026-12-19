@@ -1,0 +1,33 @@
+# build + chunkcheck at da8ba1e4e42089f9d08fdc601663b283ef44bbe1
+build EXIT 0
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+  ok     1,809,786 B    2,184,518 spare  assets/cast-kPDKSKFD.js
+  ok     1,045,880 B    2,948,424 spare  assets/oldgen-DkbhTl3k.js
+  ok       956,058 B    3,038,246 spare  assets/stagekit-ODkiOdjr.js
+  ok       902,093 B    3,092,211 spare  assets/index-BNfmbohl.js
+  ok       405,961 B    3,588,343 spare  assets/sheets-BExY7lYY.js
+  ok       292,440 B    3,701,864 spare  assets/world-1-parts-BKkCMXLS.js
+  ok       282,931 B    3,711,373 spare  assets/story-DW3203xo.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+EXIT 0
+art check: 1095 images in src/assets
+note: 2 clip sheet(s) over 2048 wide:
+  src/assets/enemies/croc-anim.webp 4096x2056
+  src/assets/enemies/prowler-anim.webp 4096x2951
+note: 13 known sheet(s) over 4096 (limits.json art.knownOver4096; to be split):
+  src/assets/enemies/dangler-anim.webp 2048x5094
+  src/assets/enemies/dozer-anim.webp 2048x4870
+  src/assets/enemies/mantis-anim.webp 2048x4868
+  src/assets/enemies/queen-anim.webp 2048x8172
+  src/assets/enemies/seamstress-anim.webp 2048x6664
+  src/assets/enemies/soldier-anim.webp 2048x5721
+  src/assets/w6to10/bosses/drake-anim.webp 2048x6066
+  src/assets/w6to10/bosses/golem-anim.webp 2048x4551
+  src/assets/w6to10/bosses/ironclaw-anim-0.webp 2048x6889
+  src/assets/w6to10/bosses/ironclaw-anim-1.webp 2048x5755
+  src/assets/w6to10/bosses/thornbark-anim-0.webp 2048x6757
+  src/assets/w6to10/bosses/thornbark-anim-1.webp 2048x6899
+  src/assets/w6to10/bosses/thornbark-anim-2.webp 2048x6942
+PASS
+artcheck EXIT 0

@@ -1,0 +1,52 @@
+# plant window60 on 8afab60ee5d5c940691830a0414e05c0d006093c Tue Dec 15 21:09:25 EST 2026
+TAP version 13
+# Subtest: 1. the crumble tip is on the card BEFORE he reaches a wide crumbling shelf, though the level's long card is up (the shelf's near end, a hazard comes in)
+ok 1 - 1. the crumble tip is on the card BEFORE he reaches a wide crumbling shelf, though the level's long card is up (the shelf's near end, a hazard comes in)
+  ---
+  duration_ms: 53.176707
+  type: 'test'
+  ...
+# Subtest: 2. a laid aside starts within 8 s and 600 px of its moment, or never: here a long teach card is up, so it is dropped, not said in another beat
+not ok 2 - 2. a laid aside starts within 8 s and 600 px of its moment, or never: here a long teach card is up, so it is dropped, not said in another beat
+  ---
+  duration_ms: 47.458772
+  type: 'test'
+  location: '/tmp/claude-0/s/291002904553/scratchpad/wq/src/game/queueBeats.test.ts:129:1'
+  failureType: 'testCodeFailure'
+  error: "the aside laid at x 900 came at x 5680: 3s x700 Little one: the soldiers keep asking me  | 30.7s x5680 Don't look at my tail. It's molting seas"
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/291002904553/scratchpad/wq/src/game/queueBeats.test.ts:136:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: 2b. a laid aside with nothing in its way starts at its moment
+ok 3 - 2b. a laid aside with nothing in its way starts at its moment
+  ---
+  duration_ms: 10.551377
+  type: 'test'
+  ...
+# Subtest: 3. a card read in full gives way to the line waiting behind it (Tips' 30 s gap or not): it is not held ~3x its reading time
+ok 4 - 3. a card read in full gives way to the line waiting behind it (Tips' 30 s gap or not): it is not held ~3x its reading time
+  ---
+  duration_ms: 50.877196
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1216.842769
+EXIT 1

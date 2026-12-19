@@ -1,0 +1,15 @@
+# 1-1-middle-normal-sideways-lon-fix-6b0579301 on 6b0579301 clean Thu Dec 17 17:35:42 EST 2026
+{"stage":"1-1","bot":"middle","setting":"normal","orient":"sideways","wall":63,"end":"shrine","g":56.2,"x":31957,"exitX":31973,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":30,"x":503,"y":1557,"stuck":"{\"x\":146,\"y\":1608,\"t\":10,\"dur\":20,\"what\":\"an open drop ahead, the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[140,140],"endText":"WORLD 1 · EMERALD CANOPY SKIP WORLD 1 Emerald Canopy TAP TO CONTINUE"}
+  SAID 0.5s x140: WAITING []
+  SAID 5.6s x230: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 32.2s x26047: DotFlick up onto the mushroom to bounce.
+  SAID 44.5s x28859: WAITING ["A flag! Fall, and you start again here."]
+  SAID 45s x28997: WAITING []
+EXIT 0
+# LAID x2011 "Touch anywhere and slide to run. You do not have to touch Po": SHOWN: NO
+# LAID x2184 "Slide up and across to jump. Keep running and slide your thu": SHOWN: NO
+# LAID x3926 "Jump the little gaps": SHOWN: NO
+# LAID x5558 "Flick up again in the air to jump twice": SHOWN: NO
+# LAID x11842 "Up the bank! Step to step": SHOWN: NO
+# LAID x27377 "No soft moss up here!": SHOWN: NO
+# WAITING at the end: []

@@ -1,0 +1,19 @@
+# buildstore on eb918b9faa7c9d8ae9fb43ead79b2092a3ac85ce
+Tue Dec 15 10:19:44 EST 2026
+dist/assets/story-BpDXbI7T.js                                             282.51 kB │ gzip:  97.93 kB
+dist/assets/world-1-parts-CLIsDwuy.js                                     292.39 kB │ gzip:  90.22 kB
+dist/assets/sheets-7vd47XGP.js                                            592.12 kB │ gzip: 197.06 kB
+dist/assets/stagekit-DFTBsbXT.js                                          771.45 kB │ gzip: 263.10 kB
+dist/assets/index-C9awt5Oy.js                                             904.02 kB │ gzip: 307.80 kB
+dist/assets/oldgen-0bLa5WNY.js                                          1,056.98 kB │ gzip: 346.28 kB
+dist/assets/cast-kPDKSKFD.js                                            1,809.78 kB │ gzip: 106.32 kB
+
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 3.95s
+Store build check passed: dist has no tracking, ads, collector, service worker or outside addresses.
+EXIT 0
+Tue Dec 15 10:19:49 EST 2026

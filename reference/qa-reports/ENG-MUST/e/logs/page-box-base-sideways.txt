@@ -1,0 +1,64 @@
+built true {"exit":15700,"help":"reminders","fadeK":3,"readDone":true}
+tapped-mist {"live":true,"hurt":false,"panel":false,"x":13000,"y":1340,"g":4.6,"clock":4533,"cur":null,"n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":["2533 start engine:say.4-3.mist","4500 end engine:say.4-3.mist tapped"],"sent":["0.6@13000:Thick mist! Maybe it settles f{\"teach\":true}"]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13000,"y":1340,"g":4.6,"clock":4600,"cur":null,"n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13150,"y":1340,"g":5.2,"clock":5200,"cur":null,"n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13200,"y":1340,"g":5.8,"clock":5767,"cur":null,"n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13250,"y":1080,"g":6.4,"clock":6367,"cur":null,"n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13300,"y":1080,"g":7,"clock":6967,"cur":null,"n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13350,"y":1080,"g":7.6,"clock":7600,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13400,"y":1080,"g":8.2,"clock":8200,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13450,"y":1080,"g":8.8,"clock":8767,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13500,"y":1080,"g":9.4,"clock":9400,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13550,"y":1080,"g":10,"clock":9933,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13600,"y":1080,"g":10.6,"clock":10533,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13650,"y":1080,"g":11.2,"clock":11133,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13700,"y":1080,"g":11.7,"clock":11700,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13750,"y":1080,"g":12.3,"clock":12300,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13800,"y":1080,"g":12.9,"clock":12867,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13850,"y":1080,"g":13.5,"clock":13500,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13900,"y":1080,"g":14.2,"clock":14100,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":13950,"y":1080,"g":14.8,"clock":14733,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14000,"y":1080,"g":15.4,"clock":15333,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14050,"y":1080,"g":16,"clock":15933,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14100,"y":1080,"g":16.6,"clock":16533,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14150,"y":1080,"g":17.2,"clock":17167,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14200,"y":1080,"g":17.9,"clock":17867,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14250,"y":1080,"g":18.4,"clock":18367,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14300,"y":1080,"g":19,"clock":18967,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14350,"y":1080,"g":19.6,"clock":19567,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14400,"y":1080,"g":20.2,"clock":20133,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14450,"y":1080,"g":20.8,"clock":20767,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14500,"y":1080,"g":21.4,"clock":21400,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14550,"y":1080,"g":22,"clock":21933,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14600,"y":1080,"g":22.6,"clock":22567,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14650,"y":1080,"g":23.2,"clock":23200,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14700,"y":1080,"g":23.8,"clock":23733,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14750,"y":1080,"g":24.3,"clock":24300,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14800,"y":1080,"g":24.9,"clock":24900,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14850,"y":1080,"g":25.4,"clock":25400,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14900,"y":1080,"g":25.9,"clock":25900,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":14950,"y":1080,"g":26.4,"clock":26433,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15000,"y":1080,"g":27,"clock":26933,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15050,"y":1080,"g":27.5,"clock":27467,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15100,"y":1080,"g":28.1,"clock":28067,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15150,"y":1080,"g":28.6,"clock":28567,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15200,"y":1080,"g":29.2,"clock":29133,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15250,"y":1080,"g":29.7,"clock":29667,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15300,"y":1080,"g":30.3,"clock":30267,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15350,"y":1080,"g":30.8,"clock":30800,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15400,"y":1080,"g":31.3,"clock":31333,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15400,"y":1080,"g":31.9,"clock":31833,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15400,"y":1080,"g":32.4,"clock":32333,"cur":null,"n":1,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+wait-story {"live":true,"hurt":false,"panel":false,"x":15400,"y":1080,"g":33,"clock":32933,"cur":{"k":"story:L","kind":"story","up":400},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":["32533 start story:L"],"sent":[]}
+story-up {"live":true,"hurt":false,"panel":false,"x":15400,"y":1080,"g":34,"clock":34000,"cur":{"k":"story:L","kind":"story","up":833},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+at-bud {"live":true,"hurt":false,"panel":false,"x":15540,"y":1080,"g":34.6,"clock":34567,"cur":{"k":"story:L","kind":"story","up":1400},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+at-bud {"live":true,"hurt":false,"panel":false,"x":15540,"y":1080,"g":35.1,"clock":35100,"cur":{"k":"story:L","kind":"story","up":1933},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+at-bud {"live":true,"hurt":false,"panel":false,"x":15540,"y":1080,"g":35.7,"clock":35600,"cur":{"k":"story:L","kind":"story","up":2433},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+at-bud {"live":true,"hurt":false,"panel":false,"x":15540,"y":1080,"g":36.2,"clock":36100,"cur":{"k":"story:L","kind":"story","up":2933},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+in-box {"live":true,"hurt":false,"panel":false,"x":15600,"y":1080,"g":37.4,"clock":37333,"cur":{"k":"story:L","kind":"story","up":4167},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+in-box {"live":true,"hurt":false,"panel":false,"x":15600,"y":1080,"g":37.9,"clock":37833,"cur":{"k":"story:L","kind":"story","up":4667},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+in-box {"live":true,"hurt":false,"panel":false,"x":15600,"y":1080,"g":38.9,"clock":38833,"cur":{"k":"story:L","kind":"story","up":5667},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+in-box {"live":true,"hurt":false,"panel":false,"x":15600,"y":1080,"g":39.4,"clock":39333,"cur":{"k":"story:L","kind":"story","up":6167},"show":"story:L","n":0,"shut":"A Heartbloom! And it's sitting right on the shrine door.","ev":[],"sent":[]}
+in-box {"live":true,"hurt":false,"panel":false,"x":15600,"y":1080,"g":40.3,"clock":40233,"cur":{"k":"story:L","kind":"story","up":7067},"show":"story:L","n":0,"shut":null,"ev":[],"sent":[]}
+in-box {"live":true,"hurt":false,"panel":false,"x":15600,"y":1080,"g":40.8,"clock":40767,"cur":{"k":"story:L","kind":"story","up":7600},"show":"story:L","n":0,"shut":null,"ev":[],"sent":[]}
+EXIT 0

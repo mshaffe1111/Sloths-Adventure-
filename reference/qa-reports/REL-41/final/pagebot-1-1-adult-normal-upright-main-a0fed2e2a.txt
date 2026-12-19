@@ -1,0 +1,69 @@
+# pagebot 1-1 adult normal upright on MAIN's code a0fed2e2a (0.10.11; worktree at edcbe8724 = a0fed2e2a + a report line) beside the candidate's; REL-41/tools/pagebot41.mjs; fresh save
+Tue Dec 15 11:08:34 EST 2026
+{"stage":"1-1","bot":"adult","setting":"normal","orient":"upright","wall":286,"end":"shrine","g":47.4,"x":31941,"exitX":31973,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":18.2,"x":413,"y":1580,"stuck":"{\"x\":447,\"y\":1608,\"t\":7.9,\"dur\":10.4,\"what\":\"the way on is 298 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":92,"pageErrors":0,"consoleErrors":0,"err":"","plats":[140,140],"endText":"WORLD 1 · EMERALD CANOPY SKIP WORLD 1 Emerald Canopy TAP TO CONTINUE"}
+  SAID STORY (Next): Morning came down through the canopy one branch at a time. Pokey's branch was usually last.
+  SAID STORY (Next): I'm sorry, I'm so sorry I'm late. I have letters. Important letters.
+  SAID STORY (Next): I wanted to have them here this morning, first thing, I promised myself first thing in the morning—
+  SAID STORY (Next): Well. It seems to me that it's still morning.
+  SAID STORY (Next): Yesterday morning. I meant yesterday morning.
+  SAID STORY (Next): Oh. Well, you're really late then.
+  SAID STORY (Next): There was a headwind over the river, I hit it head on, and then there was another one right behind it,
+  SAID STORY (Next): a completely different one, I don't even know where it came from, and you know I hate being late, you KNOW I—
+  SAID STORY (Next): She stopped and looked at him properly.
+  SAID STORY (Next): You look thin. Have you lost weight? Have you been eating?
+  SAID STORY (Next): Dot. If I've told you once, I've told you twice. It's fine. It's just mail. Come here, both of you, come look. LOOK. It's opening!
+  SAID STORY (Next): I'm looking. I'm looking.
+  SAID STORY (Next): It's never opened for me. Not once. Not since Grandma. Everybody sit down. Sit, sit, I'll go get the tea, everybody gets tea, nobody's going anywhere—
+  SAID STORY (Next): The Heartbloom is older than the oldest tree here. While it stays open, the ten realms stay green and the thorns stay asleep.
+  SAID STORY (Next): It opens for one keeper at a time. For fifty years that was Meeca's grandmother. Now it was Meeca.
+  SAID STORY (Next): How long are we gonna sit here and watch it?
+  SAID STORY (Next): All day, if it takes all day.
+  SAID STORY (Next): I'm happy for you. I really am. But sitting here staring at it isn't gonna make it grow any faster.
+  SAID STORY (Next): You once sat and watched a snail win a race.
+  SAID STORY (Next): Of course I did. He trained for it.
+  SAID STORY (Next): Well, you can't watch a flower all day on an empty stomach. I'll go get snacks. Don't let it open without me.
+  SAID STORY (Next): She was already lifting off the branch when the birds went quiet. Every one of them, all at once.
+  SAID STORY (Next): Dot stopped in the air. And way off in the distance, up in the Highlands, thunder.
+  SAID STORY (Next): Did I just hear thunder? You know how I feel about thunder.
+  SAID STORY (Next): His hands were already on the branch. Both of them.
+  SAID STORY (Next): It's only weather. It's only weather.
+  SAID STORY (Next): Meeca looked at his hands. Then, to be kind, she looked at the sky. Dot's wing went to the pouch at her side.
+  SAID STORY (Next): That's not weather. Inside. Both of you, inside, right now. Meeca, leave the flower. Pokey, I need you to let go of the branch.
+  SAID STORY (Next): The Heartbloom closed up, petal over petal, and its light went out.
+  SAID STORY (Next): Soldiers came, in two straight lines. The one in front was bigger than the rest.
+  SAID STORY (Next): The General does not knock.
+  SAID STORY (Next): It's a garden. There's no door.
+  SAID STORY (Next): That one. She's the keeper. Bring her to me.
+  SAID STORY (Next): Excuse me? You're blocking my flower.
+  SAID STORY (Next): Come, little bloom. You're coming with me.
+  SAID STORY (Next): Who told you that?
+  SAID STORY (Next): Grab her. We're leaving.
+  SAID STORY (Next): Excuse me, sir? I think there's been some kind of misunderstanding here.
+  SAID STORY (Next): Are you feeling okay? You seem a little grumpy.
+  SAID STORY (Next): The General has flattened forts for less.
+  SAID STORY (Next): One.
+  SAID STORY (Next): Pokey looked over at Meeca, and he moved faster than he had ever moved in his life.
+  SAID STORY (Next): Two.
+  SAID STORY (Next): He threw his arms out toward her, reaching for her hand.
+  SAID STORY (Next): Three.
+  SAID STORY (Next): Pokey! Pokey, help me! Follow the petals! Follow the petals, Pokey!
+  SAID STORY (Next): Him? Save you? He's too slow. He was always too slow. He'll never make it. Nothing slow has ever reached the General.
+  SAID STORY (Next): Pokey. Pokey, look at me. Look at me. I'm the fast one. I'll follow them. I'll see where.
+  SAID STORY (Next): And I'll come straight back. Straight back, do you hear me? Don't you go anywhere without me.
+  SAID STORY (Next): And she was gone.
+  SAID STORY (Next): Pokey ran.
+  SAID STORY (Next): The soldiers weren't even hurrying, and they pulled away from him anyway.
+  SAID STORY (Next): He tripped over the old root he said good morning to every day, and this time he didn't say anything to it.
+  SAID STORY (Next): When he looked up, they were a line along the ridge. Then they were only rain.
+  SAID STORY (Next): He stood there alone in the rain. And for a second, by the closed-up Heartbloom, he could have sworn he saw someone.
+  SAID STORY (Next): An old sloth in a gardening apron, looking right at him.
+  SAID STORY (Next): Follow the petals, Pokey.
+  SAID STORY (Next): He blinked the rain out of his eyes. There was nobody there.
+  SAID STORY (Next): Was that Meeca's grandma?
+  SAID STORY (Next): On his wrist, the faded petal Meeca had tied there years ago began to warm, and slowly, all by itself, it turned to the north.
+  SAID STORY (Next): Hang on, Meeca. I'm coming. I'm slow, but I'm coming.
+  SAID STORY (Next): Ten realms lay between Pokey and the Highland Fortress. Each one had a guardian, and every guardian answered to the General.
+  SAID 8.6s x343: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 20.9s x26012: DotFlick up onto the mushroom to bounce.
+EXIT 0
+Tue Dec 15 11:13:29 EST 2026

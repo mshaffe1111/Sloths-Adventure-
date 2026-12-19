@@ -1,0 +1,55 @@
+# pagebot-4-2-middle-easy-sideways on 6341276d14190c68eb352b2d1ab0b46e0d6e983b (vite dev at the freeze, REL-41/tools/pagebot41.mjs, a fresh save: only sloth_difficulty and sloth_story_w3 stored; ?autostart=1&level=4-2&layout=1; out /tmp/claude-0/s/062640158831/scratchpad/final/pagebot-4-2-middle-easy-sideways-6341276d1-1797368921)
+Tue Dec 15 16:08:41 EST 2026
+{"stage":"4-2","bot":"middle","setting":"easy","orient":"sideways","wall":206,"end":"shrine","g":188.3,"x":15367,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Easy NEW MEDALS Not a scratch! TIME 3:08 SCORE 4,400 BEST New! PETALS 34/36 FOES 0 HITS TAKEN 0 Meeca's trail: A Long Fea"}
+  SAID 2.7s x1391: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.2s x1530: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 6.3s x2108: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 11.9s x3085: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 14s x3554: Dot+3Flick up, keep your thumb on the glass.Skip tips
+  SAID 14.6s x3701: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 15.1s x3761: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 16.1s x4044: Dot+2I've got you.Tap here when you've read it. I'll wait!
+  SAID 18s x4501: DotGusts blow on a beat. Watch the leaves.
+  SAID 18s x4501: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 22s x5611: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 32.4s x7737: DotFlick up to hop up or over.
+  SAID 32.9s x7866: Dot+2Flick up to hop up or over.
+  SAID 33.4s x8004: Dot+1Flick up to hop up or over.
+  SAID 40.6s x9443: DotSlide your thumb down to climb down.
+  SAID 41.1s x9580: Dot+1Slide your thumb down to climb down.
+  SAID 54s x12281: The leaf is bigger than he is. He stepped off anyway.
+  SAID 59.6s x13582: +1The leaf is bigger than he is. He stepped off anyway.
+  SAID 62.3s x14206: DotFlick up into the trunk to grab it.
+  SAID 64.8s x14035: DotSlide your thumb up to climb.
+  SAID 84.4s x10270: DotA flag! Fall, and you start again here.
+  SAID 92.7s x8726: Dot+1A flag! Fall, and you start again here.
+  SAID 187.3s x15109: DotReach the shrine to finish the stage.
+EXIT 0
+Tue Dec 15 16:12:11 EST 2026
+# said (the lines on the card, as read off the page):
+   2.7s x1391: DotFlick up, keep your thumb on the glass.Skip tips
+   3.2s x1530: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   6.3s x2108: Dot+1Flick up, keep your thumb on the glass.Skip tips
+   11.9s x3085: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   14s x3554: Dot+3Flick up, keep your thumb on the glass.Skip tips
+   14.6s x3701: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   15.1s x3761: DotI've got you.Tap here when you've read it. I'll wait!
+   16.1s x4044: Dot+2I've got you.Tap here when you've read it. I'll wait!
+   18s x4501: DotGusts blow on a beat. Watch the leaves.
+   18s x4501: Dot+1Gusts blow on a beat. Watch the leaves.
+   22s x5611: Dot+2Gusts blow on a beat. Watch the leaves.
+   32.4s x7737: DotFlick up to hop up or over.
+   32.9s x7866: Dot+2Flick up to hop up or over.
+   33.4s x8004: Dot+1Flick up to hop up or over.
+   40.6s x9443: DotSlide your thumb down to climb down.
+   41.1s x9580: Dot+1Slide your thumb down to climb down.
+   54s x12281: The leaf is bigger than he is. He stepped off anyway.
+   59.6s x13582: +1The leaf is bigger than he is. He stepped off anyway.
+   62.3s x14206: DotFlick up into the trunk to grab it.
+   64.8s x14035: DotSlide your thumb up to climb.
+   84.4s x10270: DotA flag! Fall, and you start again here.
+   92.7s x8726: Dot+1A flag! Fall, and you start again here.
+   187.3s x15109: DotReach the shrine to finish the stage.
+# page errors 0 []
+# console errors 0 []
+# lives [] hits 0 respawns 0 rescueWhy None

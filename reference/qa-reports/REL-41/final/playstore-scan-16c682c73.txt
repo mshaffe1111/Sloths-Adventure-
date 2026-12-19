@@ -1,0 +1,21 @@
+# Play Store §6 diff scan: git diff d0d425734efbf3cc346c3a031dcd0acef5b8f7d6 (0.10.11 freeze 3, PR #87) 16c682c73432d762297cdfdae24fbe884f97b0e4 -- src (added lines), Tue Dec 15 10:28:40 EST 2026
+ 101 files changed, 5459 insertions(+), 501 deletions(-)
+files: 101 (assets 4, tests 34)
+fetch\(: 0
+XMLHttpRequest: 0
+sendBeacon: 0
+WebSocket: 0
+https?://: 0
+wakeLock: 0
+visibilitychange: 0
+popstate|history\.(push|replace)State|backButton: 0
+indexedDB: 0
+localStorage: 0
+AudioContext: 0
+navigator\.: 0
+== same over db2b3351a (main, 0.10.10) for the release as a whole:
+fetch\(: 0
+https?://: 0
+localStorage: 0
+AudioContext: 0
+navigator\.: 0

@@ -133,8 +133,8 @@ test('4-8: each puzzle is needed: the nest cannot be reached without what it tea
       assert.ok(z && z.dir === 1, `seed ${s}: no gust lane over the guard`);
       assert.ok(w4.chimes!.some((c) => st.zones![c.zone] === z && c.x < up.x), `seed ${s}: no chimes before the guard`);
     }
-    // the leaf: judged as a stage before the leaf can be counted on (4-6), the glide nests' branches are out of reach
-    const noLeaf = reached({ ...st, config: { ...st.config, miniIndex: 6 } });
+    // the leaf: judged as a stage before the leaf can be counted on (4-1: required from 4-2, DIRECT-42), the glide nests' branches are out of reach
+    const noLeaf = reached({ ...st, config: { ...st.config, miniIndex: 1 } });
     for (const n of nests.filter((q) => has(q, 'glide'))) {
       assert.ok(!noLeaf.has(n.platformId), `seed ${s}: a glide nest is reachable without the leaf`);
       assert.ok(n.y < G - 230, `seed ${s}: a glide nest a double jump reaches from the floor`);

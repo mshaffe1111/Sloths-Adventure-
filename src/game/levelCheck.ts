@@ -7,6 +7,7 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
+import { netJoins } from './net.ts';
 import { goalCountsPetals } from './goals.ts';
 import { withSetting } from './settingDials.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -14,7 +15,10 @@ import type { Difficulty } from './difficulty.ts';
 import { builtOnArcs, linkArcs } from './gen2/reach.ts';
 import type { Platform, Vine } from './types.ts';
 import { isFalseLiana } from './vineSnake.ts';
-import { HANG_DROP, ROPE_OVERLAP, ropeYAt } from './rope.ts';
+import { HAND_REACH, HANG_DROP, ROPE_GRAB, ROPE_OVERLAP, ropeYAt } from './rope.ts';
+import { lineHop } from './lineReach.ts';
+import type { Rope } from './types.ts';
+import type { Zone } from './zones.ts';
 import { maxRise } from './protoCheck.ts';
 import type { Waterfall } from './waterfalls.ts';
 import { PAST_SHRINE } from './rules.ts';
@@ -26,10 +30,11 @@ import { beadLight } from './beadCheck.ts';
 import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
 import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
-import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsClear, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP } from './zones.ts';
+import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsClear, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP, ZONE_BODY_UP } from './zones.ts';
 import {
   PHYS,
   SAFE,
+  JUMP_RISE,
   WALL_H,
   blockBeside,
   SIM_DTS,
@@ -317,6 +322,65 @@ interface LandingPack {
  * is at most 0.93 * the rope's length to the side of the vine and a leap covers at most 120 steps * 520 px/s, and it never rises
  * more than 152 px above a release point that hangs below the vine's top.
  */
+/**
+ * THE SOLDIERS' LINES' LINKS (World 4, 4-4 "Both Hands"; ENG-44A, the lead's ruling 12-15: the lines-over-the-white reach as the level
+ * check's OWN function): a line over the white joins no two ledges (step 3b's rope), so each soldiers' line (Rope look 'line') is a node
+ * of its own, `r<id>`, linked by flights:
+ *   - a ledge -> a line: a standing jump from the ledge, under the line (or ROPE_GRAB past its end), puts his hands in the engine's catch
+ *     band (12 px over the rope to 30 under) on the way up (flown by airStep, Jump held);
+ *   - a line -> a ledge under it: Down lets go over it;
+ *   - a line -> a line or a ledge: a hop off either end, either way (lineReach.ts lineHop: the engine's steps, tapped and held, the leaf
+ *     where everyone has it), in the calm and, where a gust lane over that end blows that way, with its full push;
+ *   - a line -> a hanging line (a swing liana) and back: the liana check's own flights (lianaCaught, heldLandings) with the line as a
+ *     ledge at his feet's height while he hangs (HANG_DROP under it). NAMED APPROXIMATION: lianaCaught flies a RUNNING jump off that
+ *     ledge's lip, not the hop off a line (230 px/s, 0.82 of a jump); the toys' real-engine tests (linesRow.test.ts) fly the true hop
+ */
+export function lineLinks(ropes: readonly Rope[], plats: readonly Platform[], lianas: readonly Vine[], zones: readonly Zone[], waterY: number, leaf: boolean, dbl: boolean): Array<[string, string]> {
+  const out: Array<[string, string]> = [];
+  const lines = ropes.filter((r) => r.look === 'line');
+  if (!lines.length) return out;
+  const ledges = plats.filter((p) => !p.broken && (p.type === 'solid' || p.type === 'fragile'));
+  const winds = zones.filter((z) => z.kind === 'wind');
+  const rid = (r: Rope) => `r${r.id}`;
+  // (his jump's top from a standing start, Jump held: how far over his feet his hands rise)
+  const jump = { x: 0, y: 0, vx: 0, vy: -PHYS.jumpV };
+  let top = 0;
+  for (let i = 0; i < 60 && jump.vy < 0; i++) { airStep(jump, SIM_DTS[0], 0, true); top = Math.min(top, jump.y); }
+  const handRise = -top + HAND_REACH;
+  for (const r of lines) {
+    for (const p of ledges) {
+      const lo = Math.max(p.x, r.x0 - ROPE_GRAB), hi = Math.min(p.x + p.width, r.x1 + ROPE_GRAB);
+      if (lo > hi) continue;
+      const ry = ropeYAt(r, Math.max(r.x0, Math.min(r.x1, (lo + hi) / 2)));
+      if (p.y - HAND_REACH > ry - 12 && p.y - handRise < ry + 30) out.push([`p${p.id}`, rid(r)]);
+      if (p.y > ry + HANG_DROP - 4 && Math.max(p.x, r.x0) < Math.min(p.x + p.width, r.x1)) out.push([rid(r), `p${p.id}`]);
+    }
+    for (const dir of [1, -1] as const) {
+      const x = dir > 0 ? r.x1 : r.x0;
+      const pushes = [0, ...winds.filter((z) => z.dir === dir && x >= z.x0 && x <= z.x1 && r.y >= z.top && r.y <= z.bottom).map((z) => dir * z.force)];
+      for (const wind of pushes) for (const hold of [0, 0.2, 0.4, 0.6, 3]) {
+        const hit = lineHop(r, x, dir, { hold, leaf, wind }, { ropes: lines, ledges });
+        if (hit) out.push([rid(r), 'rope' in hit ? rid(hit.rope) : `p${(hit.ledge as Platform).id}`]);
+      }
+    }
+  }
+  // (the hanging lines: a line is a ledge at his feet's height while he hangs from it, for the liana check's flights)
+  const asLedge = (r: Rope): Platform => ({ id: -r.id, x: r.x0, y: r.y + HANG_DROP, width: r.x1 - r.x0, height: 10, type: 'solid' } as Platform);
+  const pseudo = lines.map(asLedge);
+  for (const v of lianas) {
+    if (v.vineType !== 'swing_liana') continue;
+    for (const r of lines) {
+      const a = asLedge(r);
+      if (a.x + a.width <= v.x + 40 && v.x - (a.x + a.width) < 520 && lianaCaught(a, v, 1, waterY)) out.push([rid(r), `v${v.id}`]);
+      if (a.x >= v.x - 40 && a.x - v.x < 520 && lianaCaught(a, v, -1, waterY)) out.push([rid(r), `v${v.id}`]);
+    }
+    for (const dir of [1, -1] as const) {
+      for (const [id, n] of heldCached(v, dir, landingPack(v, [...plats, ...pseudo]), waterY, dbl)) if (n >= 6) out.push([`v${v.id}`, id < 0 ? `r${-id}` : `p${id}`]);
+    }
+  }
+  return out;
+}
+
 function landingPack(v: Vine, platforms: Platform[]): LandingPack {
   const dt = SIM_DTS[0];
   const reachX = 0.93 * Math.max(SWING.minLen, v.bottomY - v.topY) + 120 * dt * SWING.leapMax + LAND_HALF + 8;
@@ -435,12 +499,21 @@ function flightLandings(a: Platform, v: Vine, dir: 1 | -1, pack: LandingPack, wa
 
 // ---- Graph -----------------------------------------------------------------
 
+/** how the check read one gust lane: the footing he crosses it on (platform ids, west to east) and, for each gap in it, the way he crosses
+ *  it (travel 1 east, -1 west) from the hops each lip lies from the spawn on the check's own graph (a tie or an unreached lip: east) */
+export interface WindLaneRead {
+  x0: number; x1: number; dir: 1 | -1; footing: number[];
+  gaps: Array<{ west: number; east: number; gap: number; hopsWest?: number; hopsEast?: number; travel: 1 | -1; tie: boolean; /** his takeoff lip's height */ lipY: number }>;
+}
+
 /** how the check treats a stage's falls and boulders (World 4) */
 export interface CheckOptions {
   /** boulders to leave where they stand (platform ids): otherwise the check rolls a fall's boulder into its slot once he can get behind it */
   frozen?: ReadonlySet<number>;
   /** handed the graph the check walked last (its pieces of ground, its links, what was reached), for tests that ask more of it */
   inspect?: (g: CheckGraph) => void;
+  /** handed how the check read each gust lane (its footing, and each gap's way across), for tests and reports that ask (ENG-WIND) */
+  windLanes?: (lanes: WindLaneRead[]) => void;
   /**
    * walls that stand where they are (a puzzle room's shut gates, puzzleCheck.ts): like pouring water, no ground under one is somewhere to
    * stand and no jump or climb crosses it. Given, the stage's puzzle rooms are not checked again (this is one of their layouts).
@@ -747,6 +820,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   const ropesCount = skillGuaranteedAt('shimmy', mission);
   const drafts = allowGlide ? stage.updrafts ?? [] : [];
   let seen = new Set<string>();
+  let startKey = '';
   let firstWalk = true;
 
   /**
@@ -996,11 +1070,16 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       }
     }
 
+    // 3c. climbable nets (net.ts netJoins): a net joins every ledge he can take it from to every ledge he can leave it onto
+    for (const [a, b] of netJoins(stage.nets ?? [], plats)) link(pid(a), pid(b));
+
     // 3b. shimmy ropes: a rope joins the two ledges it hangs over, but only counts where EVERY player has the skill (a stage
     // entered before that may have ropes as extras, and must be finishable without them)
     for (const r of stage.ropes ?? []) {
       if (firstWalk && r.required && !ropesCount) errors.push(`rope #${r.id} is needed here, but the player may not have learned the skill yet`);
       if (!ropesCount) continue;
+      // (a soldiers' line over the white is linked by its own flights, lineLinks, below)
+      if (r.look === 'line') continue;
       // (a rope hung over walkable floor its whole length, 3-2's roof root (gen2 place 'root'), crosses no gap: the floor under it already
       //  joins its ends, so it adds no edge and is no fault. Read from the floor, never the rope's look)
       if (floorUnder(plats, r.g0, r.x0, r.x1)) continue;
@@ -1019,6 +1098,15 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       for (const a of left) for (const b of right) {
         link(pid(a), pid(b));
         link(pid(b), pid(a));
+      }
+    }
+
+    // 3b'. the soldiers' lines over the white (4-4; lineLinks, ENG-44A): each line a node, linked by the hops and swings that reach it
+    if (ropesCount) {
+      const swingers = sized.filter((v) => v.vineType === 'swing_liana');
+      for (const [a, b] of lineLinks(stage.ropes ?? [], plats, swingers, stage.zones ?? [], waterY, allowGlide, allowDouble)) {
+        link(a, b);
+        if (a.startsWith('v') || b.startsWith('v')) { usedSwing.add(Number((a.startsWith('v') ? a : b).slice(1))); swingEdges++; }
       }
     }
 
@@ -1057,6 +1145,7 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
     // 4. walk the graph
     const start = plats.find((p) => stage.spawnX >= ext(p)[0] - 4 && stage.spawnX <= ext(p)[1] + 4 && Math.abs(p.y - stage.spawnY) < 6);
     if (!start) return false;
+    startKey = pid(start);
     seen = new Set<string>([pid(start)]);
     const q = [pid(start)];
     while (q.length) {
@@ -1251,6 +1340,17 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   // the stage's bead rooms and where each one's bead can light (beadCheck.ts beadLight), worked out once, only when a dark gap asks
   let beadMemo: BeadRoomLight[] | null = null;
   const beadRooms = () => (beadMemo ??= opts.beads ? opts.beads() : beadRoomsOf(stage));
+  // how many hops each piece lies from the spawn on the graph the walk went over last (a breadth-first pass over the same links: the walk
+  // itself is depth-first and keeps no order), worked out once, only when a gust lane asks which way he crosses one of its gaps
+  let hopsMemo: Map<string, number> | null = null;
+  const hops = () => {
+    if (hopsMemo) return hopsMemo;
+    const h = new Map<string, number>([[startKey, 0]]);
+    const q = [startKey];
+    for (let i = 0; i < q.length; i++) for (const m of adj.get(q[i]) ?? []) if (!h.has(m)) { h.set(m, h.get(q[i])! + 1); q.push(m); }
+    return (hopsMemo = h);
+  };
+  const windRead: WindLaneRead[] = [];
 
   // zones (Worlds 3 and 4): a rhythm that can always be waited out, a hop that is possible in either state, nothing hostile or
   // risky standing inside one
@@ -1318,21 +1418,44 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
       if (c.x > z.x0 && c.x < z.x1 && c.y > z.top && c.y < z.bottom) errors.push(`a checkpoint flag stands inside the ${at}`);
     }
     // every gap the zone covers: a plain jump must cross it, and a headwind must still leave the double jump a way over
+    // (a gust lane's footing is the ground at its floor he crosses it on: a piece more than a double jump's rise (SAFE.rise2) over the
+    // lane's floor is no stepping stone of his there (4-2's way back: the top's catch 510 over the floor inside the lane's box), ENG-WIND)
     const under = plats
-      .filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0 && p.y > z.top && p.y < z.bottom + 20)
+      .filter((p) => p.type === 'solid' && p.x < z.x1 && p.x + p.width > z.x0 && p.y > z.top && p.y < z.bottom + 20 && (z.kind !== 'wind' || p.y >= z.baseY - SAFE.rise2))
       .sort((a, b) => a.x - b.x);
+    const read: WindLaneRead | undefined = z.kind === 'wind' ? { x0: z.x0, x1: z.x1, dir: z.dir, footing: under.map((p) => p.id), gaps: [] } : undefined;
     let reach = under.length ? under[0].x + under[0].width : 0;
     for (let i = 1; i < under.length && z.kind !== 'crumble' && z.kind !== 'dark'; i++) {
       const gap = under[i].x - reach;
       reach = Math.max(reach, under[i].x + under[i].width);
       if (gap <= 24) continue;
+      // (which way he crosses it: from the lip he reaches first, the one fewer hops from the spawn on the check's own graph; a tie or a lip
+      // never reached reads east, as play runs. A lane he crosses going west (a loop's way back) is a tailwind for him at dir -1, ENG-WIND)
+      const a = under[i - 1], b = under[i];
+      const ha = z.kind === 'wind' ? hops().get(pid(a)) : undefined, hb = z.kind === 'wind' ? hops().get(pid(b)) : undefined;
+      const travel: 1 | -1 = ha !== undefined && hb !== undefined && hb < ha ? -1 : 1;
+      const [from, to] = travel === 1 ? [a, b] : [b, a];
+      read?.gaps.push({ west: a.id, east: b.id, gap: Math.round(gap), hopsWest: ha, hopsEast: hb, travel, tie: ha !== undefined && ha === hb, lipY: from.y });
       // (a tailwind over a glide gap, World 8's night gusts: from the stage the glide is guaranteed, the gust can only carry a forward
       // glide further, so the gap is the glide's to cross, not a plain jump's)
-      const glideGap = z.kind === 'wind' && z.dir === 1 && allowGlide && gap <= reachGlide(under[i - 1].y - under[i].y, true);
+      const glideGap = z.kind === 'wind' && z.dir === travel && allowGlide && gap <= reachGlide(from.y - to.y, true);
       if (gap > SAFE.gap1 && !glideGap) errors.push(`${at}: a ${Math.round(gap)}px gap is wider than a plain jump`);
-      if (z.kind === 'wind' && z.dir === -1 && gap + z.force * 0.7 > SAFE.gap2) errors.push(`${at}: a headwind of ${z.force} makes the ${Math.round(gap)}px gap too far even for a double jump`);
+      if (z.kind === 'wind' && z.dir === -travel && gap + z.force * 0.7 > SAFE.gap2) errors.push(`${at}: a headwind of ${z.force} makes the ${Math.round(gap)}px gap too far even for a double jump`);
+    }
+    // the box holds the flight it is for: the gust acts at his body (ZONE_BODY_UP over his feet), so from each gap's takeoff lip (or, with
+    // no gap, the lane's floor) the box must hold that point from the takeoff to the top of a plain jump (JUMP_RISE); a box shorter than
+    // that lets go of him mid-jump and the gust does nothing for the flight it is laid for (a row's own `up`, direct/lay.ts, ENG-WIND)
+    if (read) {
+      const lips = read.gaps.length ? read.gaps.map((g) => g.lipY) : [z.baseY];
+      for (const y of [...new Set(lips)]) {
+        const peak = y - ZONE_BODY_UP - JUMP_RISE;
+        if (z.top > peak + 0.5) errors.push(`${at}: its box stops ${Math.round(z.top - peak)}px under the top of his jump from the footing at y=${Math.round(y)}, the gust would let go of him mid-jump`);
+        if (z.bottom < y - ZONE_BODY_UP) errors.push(`${at}: its box ends over his body as he stands at y=${Math.round(y)}, the gust never reaches him there`);
+      }
+      windRead.push(read);
     }
   }
+  opts.windLanes?.(windRead);
 
   // nothing floats below the water
   for (const p of plats) {

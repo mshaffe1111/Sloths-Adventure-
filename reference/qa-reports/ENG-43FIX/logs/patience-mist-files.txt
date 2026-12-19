@@ -1,0 +1,1000 @@
+# on af71fdcc4
+TAP version 13
+# Subtest: a bud opens while he waits, then lifts him; moving on it stops it; left empty it settles back to its floor, open, and lifts him again
+ok 1 - a bud opens while he waits, then lifts him; moving on it stops it; left empty it settles back to its floor, open, and lifts him again
+  ---
+  duration_ms: 4.342938
+  type: 'test'
+  ...
+# Subtest: the builder's check: a great bud with no words, one that lifts, or one far from the shrine does not lay; nor a bud on no floor
+ok 2 - the builder's check: a great bud with no words, one that lifts, or one far from the shrine does not lay; nor a bud on no floor
+  ---
+  duration_ms: 18.80886
+  type: 'test'
+  ...
+# Subtest: planted: a pad without its `rises` field (lift.ts pickFloor) rises without him: he is left on the ground it grew from
+ok 3 - planted: a pad without its `rises` field (lift.ts pickFloor) rises without him: he is left on the ground it grew from
+  ---
+  duration_ms: 48.861705
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+ok 4 - normal: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+  ---
+  duration_ms: 139.386217
+  type: 'test'
+  ...
+# normal: the shrine shut with Dot's line at 19.03 s; in at 22.90 s
+# Subtest: easy: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+ok 5 - easy: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+  ---
+  duration_ms: 58.873552
+  type: 'test'
+  ...
+# easy: the shrine shut with Dot's line at 18.10 s; in at 20.93 s
+# Subtest: the level check walks back off a risen pad: pads that never settle are a dead end on both bud toys, named; the settle clears it
+ok 6 - the level check walks back off a risen pad: pads that never settle are a dead end on both bud toys, named; the settle clears it
+  ---
+  duration_ms: 77.112063
+  type: 'test'
+  ...
+# Subtest: the level check settles every pad he leaves: a two-storey bud up to the exit, grown, then a bud back before it, is no soft lock (DIRECT-43's finale)
+ok 7 - the level check settles every pad he leaves: a two-storey bud up to the exit, grown, then a bud back before it, is no soft lock (DIRECT-43's finale)
+  ---
+  duration_ms: 2.441243
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+ok 8 - normal: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+  ---
+  duration_ms: 54.105132
+  type: 'test'
+  ...
+# normal: settled back in 4.1 s
+# Subtest: easy: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+ok 9 - easy: in the real engine he rides it up, walks back off its near end; it settles back, open; a second wait lifts him; on to the shrine
+  ---
+  duration_ms: 42.495887
+  type: 'test'
+  ...
+# easy: settled back in 4.1 s
+# bots to the shrine: 10/10; the quickest 115.4 s
+# Subtest: the registry: 4-1 is its hand-made file on both settings, the same stage on every build; the name is the new 4-1, its line kept
+ok 10 - the registry: 4-1 is its hand-made file on both settings, the same stage on every build; the name is the new 4-1, its line kept
+  ---
+  duration_ms: 44.731573
+  type: 'test'
+  ...
+# Subtest: the lead's words, verbatim: the teach line ONE row in dotLinesData.ts, laid once by Dot before the first rock; the five panels by id
+ok 11 - the lead's words, verbatim: the teach line ONE row in dotLinesData.ts, laid once by Dot before the first rock; the five panels by id
+  ---
+  duration_ms: 0.479934
+  type: 'test'
+  ...
+# Subtest: the seven beats in order, end to end with no hole, both settings the same stretches
+ok 12 - the seven beats in order, end to end with no hole, both settings the same stretches
+  ---
+  duration_ms: 0.255209
+  type: 'test'
+  ...
+# Subtest: the first loose rock, taught safe: the line read in full before its warning can reach him at a run; her tug toward the overhang; the overhang out of reach
+ok 13 - the first loose rock, taught safe: the line read in full before its warning can reach him at a run; her tug toward the overhang; the overhang out of reach
+  ---
+  duration_ms: 0.232974
+  type: 'test'
+  ...
+# Subtest: a flag at the start of every pitch, none FLAG_SPAN or more apart; Easy a flag by every panel
+ok 14 - a flag at the start of every pitch, none FLAG_SPAN or more apart; Easy a flag by every panel
+  ---
+  duration_ms: 0.333824
+  type: 'test'
+  ...
+# Subtest: a miss costs a little, never a life: a catch ledge under every gap, the creep catch with a stair back to the near lip
+ok 15 - a miss costs a little, never a life: a catch ledge under every gap, the creep catch with a stair back to the near lip
+  ---
+  duration_ms: 4.413711
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: shallower catches, a lower root, half the rocks with longer warnings, every Normal flag and heart, a heart by every flag
+ok 16 - Easy is never harder in any number: shallower catches, a lower root, half the rocks with longer warnings, every Normal flag and heart, a heart by every flag
+  ---
+  duration_ms: 0.686168
+  type: 'test'
+  ...
+# Subtest: the horn once, far above, half way up the master; the top panels on firm ground past the last climb
+ok 17 - the horn once, far above, half way up the master; the top panels on firm ground past the last climb
+  ---
+  duration_ms: 0.116535
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 18 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 137.186473
+  type: 'test'
+  ...
+# Subtest: played: 4-1's teach line is said once, where the file put it, on both settings
+ok 19 - played: 4-1's teach line is said once, where the file put it, on both settings
+  ---
+  duration_ms: 85.39316
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue
+ok 20 - played: every bot reaches the shrine on its own feet, both settings, no rescue
+  ---
+  duration_ms: 9415.237697
+  type: 'test'
+  ...
+# Subtest: the registry: 4-3 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 21 - the registry: 4-3 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 12.625135
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern and mist lines and the kit's chime line the three laid teach lines
+ok 22 - the words, verbatim: Meeca's note the find's own page, the great bud's line, the one panel; Dot's fern and mist lines and the kit's chime line the three laid teach lines
+  ---
+  duration_ms: 0.66267
+  type: 'test'
+  ...
+# Subtest: every frond's gap is too wide for any crossing and every storey too tall for any jump, so each spot is needed
+ok 23 - every frond's gap is too wide for any crossing and every storey too tall for any jump, so each spot is needed
+  ---
+  duration_ms: 14.698439
+  type: 'test'
+  ...
+# Subtest: the order: frond A shades bud B; B before A, and A first loses only the shelf (the way on is over A either way)
+ok 24 - the order: frond A shades bud B; B before A, and A first loses only the shelf (the way on is over A either way)
+  ---
+  duration_ms: 0.185223
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: no fill longer, no spot more, no flag or heart fewer; the crumble room keeps the second spot
+ok 25 - Easy is never harder: no fill longer, no spot more, no flag or heart fewer; the crumble room keeps the second spot
+  ---
+  duration_ms: 0.173791
+  type: 'test'
+  ...
+# Subtest: the game's own checks: the level check (the soft-lock search included) passes on both settings; the great bud before the shrine
+ok 26 - the game's own checks: the level check (the soft-lock search included) passes on both settings; the great bud before the shrine
+  ---
+  duration_ms: 132.037897
+  type: 'test'
+  ...
+# Subtest: the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 27 - the registry: 4-4 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 320.711268
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+ok 28 - the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+  ---
+  duration_ms: 51.489548
+  type: 'test'
+  ...
+# Subtest: no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
+ok 29 - no ground at all: the works' ledge and the far cliff are the only floors; every rest is a soldiers' deck hung under a line
+  ---
+  duration_ms: 0.595594
+  type: 'test'
+  ...
+# Subtest: the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last
+ok 30 - the design's order: off the edge three lines (a hanging one between), the long line, the storm, the first horn, the rest, the broken line, then each taught piece in a harder pairing, the master last
+  ---
+  duration_ms: 0.331578
+  type: 'test'
+  ...
+# Subtest: every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet spell
+ok 31 - every catch is reached by the engine's own hop (tapped), in one upright screen, the broken one only with the gust; a winch line crossed in one quiet spell
+  ---
+  duration_ms: 4.393059
+  type: 'test'
+  ...
+# Subtest: each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
+ok 32 - each chime stands on a line's post (no ground under it), where he lets go or on the line he must reach; no gust over a hanging line or a deck
+  ---
+  duration_ms: 0.413996
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or heart fewer
+ok 33 - Easy is never harder: the same lines (the broken gap shorter), a catch line under each long gap, the horn warns twice as long (lay.ts), no flag or heart fewer
+  ---
+  duration_ms: 70.235776
+  type: 'test'
+  ...
+# Subtest: the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
+ok 34 - the game's own checks: the level check passes on both settings (the lines flown); the far cliff's exit
+  ---
+  duration_ms: 445.716808
+  type: 'test'
+  ...
+# Subtest: petals hang under every line he shimmies along, never two screens apart; no small deck in reach past a swing
+ok 35 - petals hang under every line he shimmies along, never two screens apart; no small deck in reach past a swing
+  ---
+  duration_ms: 100.640699
+  type: 'test'
+  ...
+# Subtest: the chimes' teach: laid CHIME_SAY before the first chime, naming 'chimes'
+ok 36 - the chimes' teach: laid CHIME_SAY before the first chime, naming 'chimes'
+  ---
+  duration_ms: 0.434742
+  type: 'test'
+  ...
+# Subtest: the first chimes show ONE chime card, the soldiers' line, before the first chime (Tips, normal)
+ok 37 - the first chimes show ONE chime card, the soldiers' line, before the first chime (Tips, normal)
+  ---
+  duration_ms: 239.882234
+  type: 'test'
+  ...
+# Subtest: the first chimes show ONE chime card, the soldiers' line, before the first chime (Help, easy)
+ok 38 - the first chimes show ONE chime card, the soldiers' line, before the first chime (Help, easy)
+  ---
+  duration_ms: 86.324348
+  type: 'test'
+  ...
+# Subtest: 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+ok 39 - 1 a frond unrolled across a 700 px gap is drawn wherever any of its bridge is on screen, and not when none is
+  ---
+  duration_ms: 1.344363
+  type: 'test'
+  ...
+# Subtest: 1b a frond's drawn span runs from its root to the far end of its bridge, either way it unrolls (frondSpan)
+ok 40 - 1b a frond's drawn span runs from its root to the far end of its bridge, either way it unrolls (frondSpan)
+  ---
+  duration_ms: 0.131074
+  type: 'test'
+  ...
+# Subtest: 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+ok 41 - 2 4-3, played: the mist settles while he stands, and stays settled while he walks on to the second hidden ledge and waits there
+  ---
+  duration_ms: 139.456425
+  type: 'test'
+  ...
+# Subtest: past a band end the mist fades with no hard step, along an uneven edge, and is whole at the end itself
+ok 42 - past a band end the mist fades with no hard step, along an uneven edge, and is whole at the end itself
+  ---
+  duration_ms: 27.466279
+  type: 'test'
+  ...
+# Subtest: the band's middle draws as today and its soft ends lie wholly past its ends, over the rock
+ok 43 - the band's middle draws as today and its soft ends lie wholly past its ends, over the rock
+  ---
+  duration_ms: 68.057911
+  type: 'test'
+  ...
+# \# blended 1.27 screens
+# Subtest: 1 hidden: every call the mist draw makes is one the software canvas draws
+ok 44 - 1 hidden: every call the mist draw makes is one the software canvas draws
+  ---
+  duration_ms: 3524.484538
+  type: 'test'
+  ...
+# Subtest: 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+ok 45 - 1a hidden: the rock he stands on and the near cliff under it are plainly visible
+  ---
+  duration_ms: 1.046665
+  type: 'test'
+  ...
+# Subtest: 1b hidden: every hidden ledge stays unreadable
+ok 46 - 1b hidden: every hidden ledge stays unreadable
+  ---
+  duration_ms: 8.282621
+  type: 'test'
+  ...
+# Subtest: 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+ok 47 - 1c hidden: the backdrop's big shapes show faintly through the mist over open air (no flat white screen)
+  ---
+  duration_ms: 4.342026
+  type: 'test'
+  ...
+# Subtest: 1d hidden: no straight mist edge: the band's near end is soft and uneven
+ok 48 - 1d hidden: no straight mist edge: the band's near end is soft and uneven
+  ---
+  duration_ms: 14.866956
+  type: 'test'
+  ...
+# Subtest: 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+ok 49 - 1e hidden: the near edge billows: no straight run over 40 px up the screen, and its fade runs across the gap from his ground
+  ---
+  duration_ms: 13.830478
+  type: 'test'
+  ...
+# Subtest: 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 50 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 156.98018
+  type: 'test'
+  ...
+# Subtest: 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+ok 51 - 2 shown, 844x390: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+  ---
+  duration_ms: 80.808888
+  type: 'test'
+  ...
+# Subtest: 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+ok 52 - 1f the mist's cost: over a view wholly inside the bank (upright, on the second hidden ledge), it blends at most 1.6 screens
+  ---
+  duration_ms: 517.222428
+  type: 'test'
+  ...
+# Subtest: the builder's check: a band only on a mist spot, top over bottom, in the world, its stretch whole, every hidden ledge in it
+ok 53 - the builder's check: a band only on a mist spot, top over bottom, in the world, its stretch whole, every hidden ledge in it
+  ---
+  duration_ms: 28.699421
+  type: 'test'
+  ...
+# Subtest: laid, the mist spot carries its band and view: ONE bank over the ledges, no puff over each (the 4-32 toy)
+ok 54 - laid, the mist spot carries its band and view: ONE bank over the ledges, no puff over each (the 4-32 toy)
+  ---
+  duration_ms: 1.862989
+  type: 'test'
+  ...
+# Subtest: the builder's check: a leaf with no note, or one that lifts, does not lay
+ok 55 - the builder's check: a leaf with no note, or one that lifts, does not lay
+  ---
+  duration_ms: 7.144261
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
+ok 56 - normal: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
+  ---
+  duration_ms: 110.284745
+  type: 'test'
+  ...
+# normal: open 1, read 1 time(s): "Little one: the ferns are not in a hurry. Stand still, and they will meet you. - M."
+# Subtest: easy: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
+ok 57 - easy: in the real engine, walked past it stays rolled; stood before, it opens and Dot reads the note word for word, once
+  ---
+  duration_ms: 19.293232
+  type: 'test'
+  ...
+# easy: open 1, read 1 time(s): "Little one: the ferns are not in a hurry. Stand still, and they will meet you. - M."
+# Subtest: off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+ok 58 - off the way, over it (the shade toy 4-31: bud B lifts him to its petal shelf, the way goes under): every tier steps off the end, no rescue
+  ---
+  duration_ms: 1909.042297
+  type: 'test'
+  ...
+# Subtest: off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+ok 59 - off the way, under it (the crumble toy: off the crumbling shelf to the storey under it): every tier takes bud r7b up, never back to the face, no rescue
+  ---
+  duration_ms: 1411.15439
+  type: 'test'
+  ...
+# Subtest: on the way under a rise's slant (the still toy 4-32's bud floor): no re-anchor
+ok 60 - on the way under a rise's slant (the still toy 4-32's bud floor): no re-anchor
+  ---
+  duration_ms: 41.070097
+  type: 'test'
+  ...
+# Subtest: off the way over it reads only a ride: on the petal shelf with no ride no end is taken; after the bud, the end toward the way
+ok 61 - off the way over it reads only a ride: on the petal shelf with no ride no end is taken; after the bud, the end toward the way
+  ---
+  duration_ms: 26.998606
+  type: 'test'
+  ...
+# Subtest: the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end
+ok 62 - the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end
+  ---
+  duration_ms: 491.19072
+  type: 'test'
+  ...
+# Subtest: a frond unrolls after standing still on its spot for its fill time, and stays unrolled
+ok 63 - a frond unrolls after standing still on its spot for its fill time, and stays unrolled
+  ---
+  duration_ms: 0.670264
+  type: 'test'
+  ...
+# Subtest: a frond left half way just stops: moving never undoes it, and finishing it takes only the rest
+ok 64 - a frond left half way just stops: moving never undoes it, and finishing it takes only the rest
+  ---
+  duration_ms: 0.165691
+  type: 'test'
+  ...
+# Subtest: a pause shorter than the settle time does not start a frond (a run that merely stops for a moment)
+ok 65 - a pause shorter than the settle time does not start a frond (a run that merely stops for a moment)
+  ---
+  duration_ms: 0.065466
+  type: 'test'
+  ...
+# Subtest: the mist shows the ledges once settled, and what it has done stays: moving on, it never rises again (the lead 12-17, ENG-43FIX)
+ok 66 - the mist shows the ledges once settled, and what it has done stays: moving on, it never rises again (the lead 12-17, ENG-43FIX)
+  ---
+  duration_ms: 0.555392
+  type: 'test'
+  ...
+# Subtest: standing still off the spot does nothing
+ok 67 - standing still off the spot does nothing
+  ---
+  duration_ms: 0.137598
+  type: 'test'
+  ...
+# Subtest: on the spot means his middle inside it and his feet near its height; still means slow and on the ground
+ok 68 - on the spot means his middle inside it and his feet near its height; still means slow and on the ground
+  ---
+  duration_ms: 0.109447
+  type: 'test'
+  ...
+# Subtest: the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 69 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+  ---
+  duration_ms: 39.335541
+  type: 'test'
+  ...
+# Subtest: the stage generator never places a find a spot gives (addFinds): one, never two
+ok 70 - the stage generator never places a find a spot gives (addFinds): one, never two
+  ---
+  duration_ms: 166.445311
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 71 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+  ---
+  duration_ms: 133.7553
+  type: 'test'
+  ...
+# normal: open 1, read 1, kept ["w4_note"], cards [], waiting []
+# Subtest: easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 72 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+  ---
+  duration_ms: 32.10073
+  type: 'test'
+  ...
+# easy: open 1, read 1, kept ["w4_note"], cards [], waiting []
+# Subtest: normal: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+ok 73 - normal: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+  ---
+  duration_ms: 39.864845
+  type: 'test'
+  ...
+# normal: moments ["patience:B:done","patience:A:done"]
+# Subtest: easy: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+ok 74 - easy: in the real engine, a patience spot that finishes records its moment, patience:<id>:done, once (B's as its pad lands him, A's as it unrolls)
+  ---
+  duration_ms: 25.805535
+  type: 'test'
+  ...
+# easy: moments ["patience:B:done","patience:A:done"]
+# Subtest: 4-3's first roll: the quick model reads one frond spot fewer (its bridge left) exactly that frond's settle + fill less
+ok 75 - 4-3's first roll: the quick model reads one frond spot fewer (its bridge left) exactly that frond's settle + fill less
+  ---
+  duration_ms: 362.258392
+  type: 'test'
+  ...
+# Subtest: a spot in the shade of a grown one does not fill; one already done stays done
+ok 76 - a spot in the shade of a grown one does not fill; one already done stays done
+  ---
+  duration_ms: 1.082221
+  type: 'test'
+  ...
+# Subtest: the level check: the shade toy has no soft lock (the low road is always there), both settings
+ok 77 - the level check: the shade toy has no soft lock (the low road is always there), both settings
+  ---
+  duration_ms: 140.875608
+  type: 'test'
+  ...
+# Subtest: the level check: a soft lock planted is RED (A first shades B, and B was the only way to the shrine)
+ok 78 - the level check: a soft lock planted is RED (A first shades B, and B was the only way to the shrine)
+  ---
+  duration_ms: 10.721336
+  type: 'test'
+  ...
+# patience: soft lock: growing spot 1 (frond at x 1180..1300) leaves him unable to reach the exit
+# Subtest: the soft-lock search on its own: a bud whose pad, lifted, leaves the stone the way across needed is RED; one with a way on from its top is not
+ok 79 - the soft-lock search on its own: a bud whose pad, lifted, leaves the stone the way across needed is RED; one with a way on from its top is not
+  ---
+  duration_ms: 0.671317
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine, B then A: the petals, then the bridge; A first: the bud stays shut, and the low road still goes on
+ok 80 - normal: in the real engine, B then A: the petals, then the bridge; A first: the bud stays shut, and the low road still goes on
+  ---
+  duration_ms: 121.748734
+  type: 'test'
+  ...
+# normal: A first: the bud's level after 8 s on it in the shade: 0
+# Subtest: easy: in the real engine, B then A: the petals, then the bridge; A first: the bud stays shut, and the low road still goes on
+ok 81 - easy: in the real engine, B then A: the petals, then the bridge; A first: the bud stays shut, and the low road still goes on
+  ---
+  duration_ms: 49.407092
+  type: 'test'
+  ...
+# easy: A first: the bud's level after 8 s on it in the shade: 0
+# Subtest: 4-3, timed by its route: the same stage with one frond spot fewer (its bridge left) reads exactly that frond's settle + fill less
+ok 82 - 4-3, timed by its route: the same stage with one frond spot fewer (its bridge left) reads exactly that frond's settle + fill less
+  ---
+  duration_ms: 80.957977
+  type: 'test'
+  ...
+# Subtest: 4-34 (one frond; no route through the check's graph, so the chain model): it reads its settle + fill more than without it
+ok 83 - 4-34 (one frond; no route through the check's graph, so the chain model): it reads its settle + fill more than without it
+  ---
+  duration_ms: 18.839235
+  type: 'test'
+  ...
+# Subtest: a spot is on his way only when the route stands on what it makes; a lifting bud adds its rise at the lift speed; a great bud always
+ok 84 - a spot is on his way only when the route stands on what it makes; a lifting bud adds its rise at the lift speed; a great bud always
+  ---
+  duration_ms: 0.818155
+  type: 'test'
+  ...
+# Subtest: the level check passes the still toy, both settings
+ok 85 - the level check passes the still toy, both settings
+  ---
+  duration_ms: 109.267108
+  type: 'test'
+  ...
+# Subtest: kid normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 86 - kid normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 504.735851
+  type: 'test'
+  ...
+# kid normal: shrine in 34.1 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: kid easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 87 - kid easy: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 419.028727
+  type: 'test'
+  ...
+# kid easy: shrine in 30.0 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: adult normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 88 - adult normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 317.334821
+  type: 'test'
+  ...
+# adult normal: shrine in 34.1 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: adult easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 89 - adult easy: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 232.948353
+  type: 'test'
+  ...
+# adult easy: shrine in 30.0 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: child normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 90 - child normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 660.78173
+  type: 'test'
+  ...
+# child normal: shrine in 67.9 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: child easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 91 - child easy: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 656.354329
+  type: 'test'
+  ...
+# child easy: shrine in 57.0 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: middle normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 92 - middle normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 321.117899
+  type: 'test'
+  ...
+# middle normal: shrine in 41.9 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: middle easy: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 93 - middle easy: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 255.394124
+  type: 'test'
+  ...
+# middle easy: shrine in 36.5 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: expert normal: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 94 - expert normal: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 313.248073
+  type: 'test'
+  ...
+# expert normal: shrine in 37.9 s, rescues 0, stuck []; spots full (frond, bud, mist, great bud) [true,true,true,true]
+# Subtest: kid normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 95 - kid normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 130.520077
+  type: 'test'
+  ...
+# kid normal touch: shrine in 34.1 s, rescues 0, stuck []
+# Subtest: kid easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 96 - kid easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 98.195611
+  type: 'test'
+  ...
+# kid easy touch: shrine in 30.0 s, rescues 0, stuck []
+# Subtest: middle normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 97 - middle normal, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 149.199607
+  type: 'test'
+  ...
+# middle normal touch: shrine in 39.9 s, rescues 0, stuck []
+# Subtest: middle easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+ok 98 - middle easy, by touch: onto each spot, still till it is full, and on to the shrine, unrescued
+  ---
+  duration_ms: 120.812774
+  type: 'test'
+  ...
+# middle easy touch: shrine in 36.6 s, rescues 0, stuck []
+# Subtest: planted: the patience skill off, the kid is held at the frond's gap
+ok 99 - planted: the patience skill off, the kid is held at the frond's gap
+  ---
+  duration_ms: 85.262478
+  type: 'test'
+  ...
+# Subtest: a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge; the still-spot toy), does not stop him; on its own ledge it does
+ok 100 - a still spot straight above his ledge, 2000 px and more up (4-6's top mist over a nest ledge; the still-spot toy), does not stop him; on its own ledge it does
+  ---
+  duration_ms: 157.170266
+  type: 'test'
+  ...
+# Subtest: a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does (the still-spot toy)
+ok 101 - a still spot's 'still' is used up where he stands for it: the line he stood for does not stop him there again; a line put up after it does (the still-spot toy)
+  ---
+  duration_ms: 32.551558
+  type: 'test'
+  ...
+# Subtest: a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+ok 102 - a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+  ---
+  duration_ms: 1971.481409
+  type: 'test'
+  ...
+# Subtest: a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands (the still-spot toy)
+ok 103 - a knot 3000 px straight above a still spot's ledge does not hide the still spot: told to, he stands (the still-spot toy)
+  ---
+  duration_ms: 19.708479
+  type: 'test'
+  ...
+# Subtest: a stop on a ledge 3000 px under a knot is not "at Dot's knot" (the still-spot toy)
+ok 104 - a stop on a ledge 3000 px under a knot is not "at Dot's knot" (the still-spot toy)
+  ---
+  duration_ms: 25.430904
+  type: 'test'
+  ...
+# Subtest: the frond bridge is not there until he waits beside it, then it stays
+ok 105 - the frond bridge is not there until he waits beside it, then it stays
+  ---
+  duration_ms: 10.014939
+  type: 'test'
+  ...
+# Subtest: a falling rock hurts him once if he stands under it, never if he waits to the side
+ok 106 - a falling rock hurts him once if he stands under it, never if he waits to the side
+  ---
+  duration_ms: 1.278015
+  type: 'test'
+  ...
+# Subtest: the first rock he meets cannot hit him before its warning has shown to him, and Dot names it then (4-3)
+ok 107 - the first rock he meets cannot hit him before its warning has shown to him, and Dot names it then (4-3)
+  ---
+  duration_ms: 0.769772
+  type: 'test'
+  ...
+# Subtest: past the top of a plug fall's stair (a run started from a later flag) its boulder is in its slot, and the water is not a wall behind him
+ok 108 - past the top of a plug fall's stair (a run started from a later flag) its boulder is in its slot, and the water is not a wall behind him
+  ---
+  duration_ms: 0.51138
+  type: 'test'
+  ...
+# Subtest: rolling the boulder into the channel dries the fall, and its pool drains and the log sinks
+ok 109 - rolling the boulder into the channel dries the fall, and its pool drains and the log sinks
+  ---
+  duration_ms: 9.036104
+  type: 'test'
+  ...
+# Subtest: standing still under a knot sends Dot up, and the vine drops down
+ok 110 - standing still under a knot sends Dot up, and the vine drops down
+  ---
+  duration_ms: 0.621865
+  type: 'test'
+  ...
+# Subtest: a thief takes the petal; a punch while it teases gives it back where it fell
+ok 111 - a thief takes the petal; a punch while it teases gives it back where it fell
+  ---
+  duration_ms: 0.669657
+  type: 'test'
+  ...
+# Subtest: a lookout gives him away unless he hides, or a knocked-down fruit keeps it busy
+ok 112 - a lookout gives him away unless he hides, or a knocked-down fruit keeps it busy
+  ---
+  duration_ms: 1.066418
+  type: 'test'
+  ...
+# Subtest: rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 113 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+  ---
+  duration_ms: 115.590572
+  type: 'test'
+  ...
+# Subtest: the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 114 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  ---
+  duration_ms: 6.23395
+  type: 'test'
+  ...
+# Subtest: a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 115 - a plugged fall: sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  ---
+  duration_ms: 8.449302
+  type: 'test'
+  ...
+# Subtest: pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 116 - pouring water: it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  ---
+  duration_ms: 8.603396
+  type: 'test'
+  ...
+# Subtest: a surging fall pours and goes quiet on its own beat, in the running game
+ok 117 - a surging fall pours and goes quiet on its own beat, in the running game
+  ---
+  duration_ms: 23.578077
+  type: 'test'
+  ...
+# Subtest: Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 118 - Dot's knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not
+  ---
+  duration_ms: 2675.861263
+  type: 'test'
+  ...
+# Subtest: the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 119 - the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  ---
+  duration_ms: 7.557598
+  type: 'test'
+  ...
+# Subtest: a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 120 - a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 258.309152
+  type: 'test'
+  ...
+# Subtest: a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 121 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+  ---
+  duration_ms: 680.563038
+  type: 'test'
+  ...
+# Subtest: the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+ok 122 - the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+  ---
+  duration_ms: 750.677396
+  type: 'test'
+  ...
+# Subtest: warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+ok 123 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+  ---
+  duration_ms: 38.517187
+  type: 'test'
+  ...
+# Subtest: a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+ok 124 - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+  ---
+  duration_ms: 566.480206
+  type: 'test'
+  ...
+# Subtest: the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 125 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+  ---
+  duration_ms: 6.951192
+  type: 'test'
+  ...
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+ok 126 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 1006.19638
+  type: 'test'
+  ...
+# Subtest: the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+ok 127 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+  ---
+  duration_ms: 1597.768046
+  type: 'test'
+  ...
+# Subtest: walking along the floor under a boulder never moves it, and it is no wall down there
+ok 128 - walking along the floor under a boulder never moves it, and it is no wall down there
+  ---
+  duration_ms: 876.004683
+  type: 'test'
+  ...
+# Subtest: 4-6 is hand-built, and comes after the leaf is taught (4-2 First Glide is the first stage that needs it, DIRECT-42)
+ok 129 - 4-6 is hand-built, and comes after the leaf is taught (4-2 First Glide is the first stage that needs it, DIRECT-42)
+  ---
+  duration_ms: 0.699414
+  type: 'test'
+  ...
+# Subtest: 4-6: every roll can be finished, has one exit, and takes a quick climber its four minutes
+ok 130 - 4-6: every roll can be finished, has one exit, and takes a quick climber its four minutes
+  ---
+  duration_ms: 9873.6977
+  type: 'test'
+  ...
+# Subtest: 4-6: each mist spot has a ledge to stand still on and hides only real ledges, all inside its band of mist
+ok 131 - 4-6: each mist spot has a ledge to stand still on and hides only real ledges, all inside its band of mist
+  ---
+  duration_ms: 4417.24132
+  type: 'test'
+  ...
+# Subtest: 4-6: the mist starts small and grows, the hidden ledges are the way up, and every miss lands on the wide ledge below
+ok 132 - 4-6: the mist starts small and grows, the hidden ledges are the way up, and every miss lands on the wide ledge below
+  ---
+  duration_ms: 4287.014724
+  type: 'test'
+  ...
+# Subtest: 4-6: the nests are fair: taught alone first, time to cross while they sleep, room to be blown back, clear of the trunks
+ok 133 - 4-6: the nests are fair: taught alone first, time to cross while they sleep, room to be blown back, clear of the trunks
+  ---
+  duration_ms: 2951.43403
+  type: 'test'
+  ...
+# Subtest: the mist: thick until he stands still on the spot, clear once it settles, and clear it stays after he moves on (what it has done stays: the lead 12-17, ENG-43FIX)
+ok 134 - the mist: thick until he stands still on the spot, clear once it settles, and clear it stays after he moves on (what it has done stays: the lead 12-17, ENG-43FIX)
+  ---
+  duration_ms: 709.445236
+  type: 'test'
+  ...
+# Subtest: the nests: moving while they look blows him back a few steps; standing still while they look, nothing happens
+ok 135 - the nests: moving while they look blows him back a few steps; standing still while they look, nothing happens
+  ---
+  duration_ms: 0.879863
+  type: 'test'
+  ...
+# Subtest: 4-6: no hop in the mist needs more than a plain jump across
+ok 136 - 4-6: no hop in the mist needs more than a plain jump across
+  ---
+  duration_ms: 2909.072622
+  type: 'test'
+  ...
+# Subtest: 4-6: the nests and the mist together: the eaglets watch the spot and the first step, stand clear of the mist, and the climb leaves their sight
+ok 137 - 4-6: the nests and the mist together: the eaglets watch the spot and the first step, stand clear of the mist, and the climb leaves their sight
+  ---
+  duration_ms: 2844.777312
+  type: 'test'
+  ...
+# Subtest: 4-6: across the tree: ropes between nest ledges, each rope landing and leaving out of the eaglets' sight
+ok 138 - 4-6: across the tree: ropes between nest ledges, each rope landing and leaving out of the eaglets' sight
+  ---
+  duration_ms: 2900.423175
+  type: 'test'
+  ...
+# Subtest: 4-6: the high mist: two tall columns, each with a ledge halfway that the lower mist shows and that settles the upper mist
+ok 139 - 4-6: the high mist: two tall columns, each with a ledge halfway that the lower mist shows and that settles the upper mist
+  ---
+  duration_ms: 2676.073154
+  type: 'test'
+  ...
+# Subtest: the high mist in play: standing at the foot shows the ledge halfway but not above it; standing on that ledge shows the rest
+ok 140 - the high mist in play: standing at the foot shows the ledge halfway but not above it; standing on that ledge shows the rest
+  ---
+  duration_ms: 590.840631
+  type: 'test'
+  ...
+# Subtest: 4-6: no high branch ends in a long fall: each end over a drop of more than a few hops has a knot of wood (a little wall) at it
+ok 141 - 4-6: no high branch ends in a long fall: each end over a drop of more than a few hops has a knot of wood (a little wall) at it
+  ---
+  duration_ms: 3108.763853
+  type: 'test'
+  ...
+# Subtest: 4-6: back on the forest floor, a trail of petals leads to the one trunk up from it, and Dot points the way
+ok 142 - 4-6: back on the forest floor, a trail of petals leads to the one trunk up from it, and Dot points the way
+  ---
+  duration_ms: 3110.634028
+  type: 'test'
+  ...
+# Subtest: 4-6: the ledge halfway up the high mist settles the mist from anywhere on it
+ok 143 - 4-6: the ledge halfway up the high mist settles the mist from anywhere on it
+  ---
+  duration_ms: 3295.670442
+  type: 'test'
+  ...
+# Subtest: 4-9 is hand-built
+ok 144 - 4-9 is hand-built
+  ---
+  duration_ms: 0.640419
+  type: 'test'
+  ...
+# Subtest: 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+ok 145 - 4-9: every roll can be finished, has one exit and one golden seed, and runs its full five minutes
+  ---
+  duration_ms: 3057.675512
+  type: 'test'
+  ...
+# Subtest: 4-9: a flag at least every 40 seconds, so a miss never costs more
+ok 146 - 4-9: a flag at least every 40 seconds, so a miss never costs more
+  ---
+  duration_ms: 0.360897
+  type: 'test'
+  ...
+# Subtest: 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+ok 147 - 4-9: the goal is guards blown off their ledges, and more of them than it asks stand on the way to the shrine
+  ---
+  duration_ms: 0.239034
+  type: 'test'
+  ...
+# Subtest: 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+ok 148 - 4-9: every idea is reminded where it first comes, the guard on the ledge taught in full
+  ---
+  duration_ms: 1.290241
+  type: 'test'
+  ...
+# Subtest: 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+ok 149 - 4-9: a guard's ledge is the only way on, and nothing near is high enough to jump or glide over the guard
+  ---
+  duration_ms: 6267.801504
+  type: 'test'
+  ...
+# Subtest: 4-9: each puzzle is needed: take it away and the way is shut
+ok 150 - 4-9: each puzzle is needed: take it away and the way is shut
+  ---
+  duration_ms: 14394.503883
+  type: 'test'
+  ...
+# Subtest: 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+ok 151 - 4-9 runtime: a gust knocks a guard clean off its ledge, it is back up BLOW_OFF later, and only then does it block him
+  ---
+  duration_ms: 9.775427
+  type: 'test'
+  ...
+# Subtest: 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+ok 152 - 4-9 runtime: on its feet the guard will not let him walk by, nor jump over it
+  ---
+  duration_ms: 0.816106
+  type: 'test'
+  ...
+# Subtest: 4-1 is hand-built
+ok 153 - 4-1 is hand-built
+  ---
+  duration_ms: 0.586669
+  type: 'test'
+  ...
+# Subtest: 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+ok 154 - 4-1: every roll can be finished, has one exit, and takes a quick climber most of two minutes
+  ---
+  duration_ms: 2230.403083
+  type: 'test'
+  ...
+# Subtest: 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+ok 155 - 4-1: the rocks are fair: a warning first, time to spare, never where he must climb, and one rock to a ledge
+  ---
+  duration_ms: 1027.734992
+  type: 'test'
+  ...
+# Subtest: 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+ok 156 - 4-1: the shrine is across a gap no jump crosses, bridged by the fern frond, and the frond is taught
+  ---
+  duration_ms: 1325.118266
+  type: 'test'
+  ...
+# Subtest: 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+ok 157 - 4-2: every roll can be finished without the leaf (none is needed before 4-7), has one exit, and runs its full length (STAGE_SECONDS)
+  ---
+  duration_ms: 2458.917225
+  type: 'test'
+  ...
+# Subtest: 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+ok 158 - 4-2: every gust lane has its chimes, gusts blow both ways, and the leaf and the chimes are taught
+  ---
+  duration_ms: 896.243616
+  type: 'test'
+  ...
+# Subtest: 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+ok 159 - 4-2: the second twist rides the leaf on a high wind and turns the wind halfway over the stones, each taught as it first comes
+  ---
+  duration_ms: 714.367277
+  type: 'test'
+  ...
+# Subtest: the old generated 4-2 (a fixture) in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+ok 160 - the old generated 4-2 (a fixture) in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+  ---
+  duration_ms: 847.864826
+  type: 'test'
+  ...
+1..160
+# tests 160
+# suites 0
+# pass 160
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 76011.34938
+EXIT 0

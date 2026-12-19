@@ -10,13 +10,13 @@ import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, ty
 import { DotSay } from '../../game/dotSay.ts';
 import { PUZZLE_STEPS } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
-import { countedText, FADE_K, GuideQueue, isUrgent, noteSaid, roomMaySay, readMs, wordCount, type GuideLine, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
+import { countedText, FADE_K, GuideQueue, isUrgent, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
 import { SKIP_ARM_MS, SKIP_DONE, SKIP_DONE_MS, dotHelp, helpAllows, markMoveDone, markSkillSeen, markSkipOffered, markTapLearned, movesDone, offersSkip, seenSkills, skipTapCounts, skipTips, tapLearned, type DotHelp } from '../../game/dotGuideHelp.ts';
 import { recorder } from '../../game/playRecorder.ts';
 import { cardTrail } from '../../game/dotCardHit.ts';
 import { helpGuideLine, helpLadderOn, helpLineOnScreen, isHelpLine, pushHelpLine } from '../../game/helpLadder.ts';
-import { emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
+import { dotAwayFromGuide, emptyGuideView, toScreenX, toScreenY, type GuidePlatform, type GuideView } from '../../game/dotGuideView.ts';
 import { hiddenFindX, thingBehind } from '../../game/dotBehind.ts';
 import {
   aheadRect,
@@ -41,6 +41,7 @@ import {
   placeBubble,
   cardOnHim,
   cardOnWant,
+  wantRects,
   popupRects,
   weakSpotRect,
   cornerBubble,
@@ -103,7 +104,9 @@ export interface GuideFeed {
   about?: readonly string[];
   /** this want (id) is calmed (engine.ts GuideOpts `closes`): its lines are done and this line is said at once, GuideQueue.closeAbout */
   closes?: string;
-  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string }>;
+  /** the thing the line teaches (engine.ts GuideOpts `thing`: StageHint.thing, a kit's tip): Tips says a thing once per save, ENG-CHIME */
+  thing?: string;
+  recent?: ReadonlyArray<{ text: string; ms: number; n: number; passed?: boolean; teach?: true; lock?: true; who?: 'Dot' | 'Pokey'; warn?: true; laid?: true; pastX?: number; lost?: LostLine; about?: readonly string[]; closes?: string; thing?: string }>;
 }
 /** a first-time lesson from the engine (App.tsx onLesson), numbered so each is said once, as the engine's lines are */
 export interface LessonFeed {
@@ -227,6 +230,10 @@ class GuideRun {
   airMs = 0;
   /** the camera was showing something last frame */
   wasReveal = false;
+  /** her card was waiting for a story panel last frame (GuideView.storyPanel, and the breath after it: dotGuide.ts storyWaits) */
+  wasStory = false;
+  /** the game time (s) a story panel was last up, -1 never: the breath after it is counted from here */
+  storyEnd = -1;
   /** he was in a puzzle room last frame */
   wasInRoom = false;
   /** inside a puzzle room, what waits (made once: no new function each frame) */
@@ -285,6 +292,8 @@ class GuideRun {
   soft: Rect[] = [];
   /** the pickups on screen (dotGuidePerch.ts pickupRects): kept clear when another spot is free */
   pick: Rect[] = [];
+  /** what the card is about (dotGuidePerch.ts wantRects: the wants, the shelter's roof): covered last of all the law (job 12c) */
+  must: Rect[] = [];
   touching = 0;
   coachWas: CoachStep = null;
   goalDone = false;
@@ -381,7 +390,7 @@ class GuideRun {
    * A line from the engine, in its old words: what it is comes from those words (a warning, the locked exit, a tip and the move that
    * closes it), and what is said is Matt's approved line for it (dotLines.ts). A cut line is not said.
    */
-  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string): void {
+  engineLine(text: string, ms: number, teach?: boolean, lock?: boolean, who?: 'Dot' | 'Pokey', warn?: boolean, laid?: boolean, pastX?: number, lost?: LostLine, about?: readonly string[], closes?: string, thing?: string): void {
     // (1-1's help ladder, helpLadder.ts: its lines go straight in as struggle help, on Help and Tips, never on Quiet. Her tip rules
     // dropped them as a move already taught, R-165.62)
     const help = helpGuideLine(text, this.help, ms);
@@ -390,7 +399,7 @@ class GuideRun {
       return;
     }
     const v = this.view;
-    const l0 = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX, lost });
+    const l0 = engineGuideLine(text, this.stageId, { boss: v.boss, flight: v.flight, dot: this.dot, ms, teach, lock, who, warn, laid, pastX, lost, thing });
     // (a want calmed: its lines are done, and its calmed line is said at once if her settings say it, GuideQueue.closeAbout)
     if (closes) {
       this.dotSay.storyOn = this.storyOn;
@@ -636,7 +645,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       else if (!g.text && g.closes) run.queue.closeAbout(g.closes, null, run.clock);
       // (in a boss fight every line of hers belongs to an attack: its end takes it down)
       else if (!g.text) run.queue.clear((l) => l.source === 'engine' && (l.kind === 'danger' || run.view.boss), run.clock);
-      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes);
+      else run.engineLine(g.text, g.ms, g.teach, g.lock, g.who, g.warn, g.laid, g.pastX, g.lost, g.about, g.closes, g.thing);
     }
     run.lastGuide = guide.n;
   }, [guide?.n]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -715,6 +724,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
     let flip = 0;
     let wings = false;
     let dotOn = false;
+    let dotCut = false;
     let bubIn = false;
     let bubOut = false;
     let bubSlow = false;
@@ -849,8 +859,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const safe = safeNow();
       const target = l.at ? { x: l.at.x, y: l.at.y, r: 30 } : findTarget(l.topic, v);
       const p: Plan = { mode: 'hover', wx: 0, wy: 0, sx: 0, sy: 0, target, topic: l.topic, bub: null, bubDx: 0, bubDy: 0, placedAt: run.clock };
-      if (v.flight) {
+      if (dotAwayFromGuide(v)) {
         // Dot's own flight: she is the one flying, so her line sits in the band under the top HUD, with no ring
+        // (and Dot out in the stage itself, World 4's nets: she is at the knot, so no second Dot by him: GuideView.dotOut)
         p.mode = 'pokey';
         p.target = null;
         p.sx = v.cssW / 2;
@@ -938,6 +949,8 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       softAhead(v, run.soft, mv);
       run.pick.length = 0;
       pickupRects(v, run.pick);
+      run.must.length = 0;
+      wantRects(v, run.must);
       run.hard.length = 0;
       run.hard.push(pokeyRect(v, POKEY_ROOM));
       safeNow();
@@ -1000,7 +1013,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       const order = p.mode === 'perch' ? (['above', 'left', 'right', 'below'] as const) : hoverOrder(v);
       hardNow(p);
       // (Pokey himself, never under it while anywhere else is free: QA v200 upright)
-      p.bub = placeBubble(spot.x, my, run.bw, run.bh, safe, rects, order, frame ? frame.w / 2 + 6 : 28, run.hard, frame ? frame.h / 2 : 18, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick);
+      p.bub = placeBubble(spot.x, my, run.bw, run.bh, safe, rects, order, frame ? frame.w / 2 + 6 : 28, run.hard, frame ? frame.h / 2 : 18, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
       // (once it is up, it moves and she stays: flying off her perch took it down and put it up again elsewhere, a blink in the reading,
       // 8-2 sideways as he walked up to the rope post)
       if (p.mode === 'perch' && (p.bub.cost ?? 0) > 0 && !moving) {
@@ -1092,11 +1105,16 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         perchPose = '';
       }
 
+      // (a story panel up, or closed under a breath ago: her card waits, hidden, and comes back after the breath with its own fade,
+      //  never a snap; dotGuide.ts storyWaits, STORY_BREATH_MS; ENG-CAM39 job 15b)
+      if (v.storyPanel) run.storyEnd = v.t;
+      const storyWait = storyWaits(!!v.storyPanel, run.storyEnd, v.t);
       // the guide's clock: milliseconds of play (it stands still while paused, and holds while he is hurt)
       const dt = run.lastT < 0 ? 0 : Math.max(0, Math.min(100, (v.t - run.lastT) * 1000));
       run.lastT = v.t;
       if (dt > 0) {
-        if (!v.hurt) run.clock += dt;
+        // (and while a story panel holds play, and a breath after it: a card waiting keeps its time, ENG-CAM39 jobs 15 and 15b)
+        if (!v.hurt && !storyWait) run.clock += dt;
         run.moves.step(v);
         if (!v.flight) perceive(dt);
       }
@@ -1110,7 +1128,14 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
 
       // the queue
       // (no line starts while the stage-start goal card is up: the two share the top-centre lane, QA v189)
-      const cardUp = document.documentElement.dataset.hudCard === '1';
+      // (nor while a story panel holds play: the story's words are never under her card. A card up when the panel comes WAITS: hidden at
+      //  once, in the frame the panel comes (dotGuide.css .dg-root[data-story]: a fade would lie over its words, her layer being over the
+      //  panel's), its clock standing still, and shown again as it was when the panel closes; it is not dropped. ENG-CAM39 job 15, 4-84's
+      //  narrator line cut by "Flick up, keep your thumb on the glass.")
+      const story = storyWait;
+      if (story !== run.wasStory && rootRef.current) rootRef.current.dataset.story = story ? '1' : '';
+      run.wasStory = story;
+      const cardUp = document.documentElement.dataset.hudCard === '1' || story;
       // (and not mid-jump: a line that can wait waits until he is down, or has been in the air under 0.3 s, DOT-17)
       const holding = v.climbing || v.swinging || v.hanging || v.gliding;
       run.airMs = v.grounded || holding ? 0 : run.airMs + dt;
@@ -1130,7 +1155,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, behind: run.behind, away: run.away, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined };
+      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, behind: run.behind, away: run.away, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px };
       run.queue.tick(run.clock, run.lastEnv);
       // (a line up its minimum time is heard: its tip, its lesson and its thing are kept, DOT-1)
       run.dotSay.keep(run.clock);
@@ -1201,6 +1226,12 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         }
         if (run.state !== 'flying' || !cur || v.light!.fly) run.state = 'there';
       }
+      // (Dot out in the stage itself, World 4's knots and nets: the guide draws no Dot of its own, sprite or painting, whatever line is up,
+      //  and a line up with her placed by him is placed again in the top band, as one begun while she is out is (planFor). ENG-45A B: a
+      //  knot's teach begins the frame he reaches the spot, while she is still by him, and stayed placed there: two Dots while she flew up
+      //  and picked it. Her flight stage plans every line in the band from its start: unchanged)
+      const away = !!v.dotOut;
+      if (away && cur && run.plan && run.plan.mode !== 'pokey') startLine(cur);
       const p = run.plan;
       // (she stays on her perch a little longer when another line is waiting: not away and back again, DOT-17)
       if (!lit && !cur && run.state === 'there' && run.clock - run.endedAt > (run.queue.size > 0 ? LINGER_MS : LEAVE_AFTER_MS)) {
@@ -1209,10 +1240,11 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         run.fromX = run.dsx;
         run.fromY = run.dsy - (p?.mode === 'perch' && frame ? frame.h / 2 : 0);
       }
-      const vis = run.state !== 'away';
+      const vis = run.state !== 'away' && !away;
       // perched, with her painted poses loaded: the posed painting stands in for the sprite
-      const perched = run.state === 'there' && p?.mode === 'perch' && perchArtReady();
+      const perched = run.state === 'there' && p?.mode === 'perch' && perchArtReady() && !away;
       // (she holds his claw: the stage draws her at his paw, pieces/clawPiece.ts; here no second Dot)
+      dotCut = toggle(dotRef.current, 'cut', away, dotCut);
       dotOn = toggle(dotRef.current, 'on', vis && !perched && !v.light?.held, dotOn);
       if (run.state === 'flying' && p) {
         const u = Math.min(1, (now - run.flyT0) / FLY_MS);
@@ -1451,7 +1483,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
         const order: Parameters<typeof placeBubble>[6] = held ? ['below', side, 'above'] : ['above', side, 'below'];
         // (held, the bubble hangs from his feet: measured from his head, every spot under him lies on him)
         const ay = held ? pokeyRect(v, 0).y1 - 10 : p.sy;
-        p.bub = placeBubble(p.sx, ay, run.bw, run.bh, safe, rects, order, 26, run.hard, 26, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick);
+        p.bub = placeBubble(p.sx, ay, run.bw, run.bh, safe, rects, order, 26, run.hard, 26, pokeyRect(v, POKEY_ROOM), run.law, run.soft, run.pick, run.must);
         p.bubHeld = held;
         p.bubAt = now;
       }
@@ -1486,7 +1518,7 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
           run.awayAt = now;
           const far = onWant ? safeNow() : awayHalf(v, safeNow(), pr);
           hardNow();
-          const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick);
+          const nb = placeBubble((far.rect.x0 + far.rect.x1) / 2, (far.rect.y0 + far.rect.y1) / 2, run.bw, run.bh, far, [], ['above', 'below', 'left', 'right'], 0, [pr], 0, pr, run.law, run.soft, run.pick, run.must);
           // (its new place: it glides there from the next frame, ENG-36K)
           if (p.mode === 'perch') {
             p.bubDx = nb.x - run.dsx;

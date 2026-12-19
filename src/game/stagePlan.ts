@@ -109,12 +109,17 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
   ],
   // ACT II · THE COST
   4: [
-    S('ascent', 'The Broken Ledge', 'The ledge fell away. Climb back up out of the mist.'),
+    // (4-1 is a direct level (direct/level41.ts): the climb out of the gorge, Dot on his claw, the story on the ledges)
+    S('ascent', 'Out of the Gorge', 'The ledge fell away. Climb back up out of the mist.'),
     S('sprint', 'First Glide', 'Open your leaf and drift across the falls to the shrine.'),
-    S('ascent', 'Waterfall Steps', 'Climb the wet steps beside the waterfall.'),
-    S('vine_runner', 'Crosswind', 'Swing across the gaps while the wind pushes you.'),
-    S('stealth', "The Sovereign's Dive", 'The Sky Sovereign is hunting. Stay under cover.'),
-    S('ascent', 'Above the Mist', 'Climb above the mist to the eagle nests.'),
+    // (4-3 is a direct level (direct/level43.ts): the ferns only unroll into a bridge while you stand still)
+    S('sprint', 'Not in a Hurry', 'Take your time: the ferns grow for anyone who waits.'),
+    // (4-4 is a direct level (direct/level44.ts): no ground, only the soldiers' lines in the storm)
+    S('vine_runner', 'Both Hands', 'No ground below. Just the soldiers\' ropes, and the storm.'),
+    // (4-5 is a direct level (direct/level45.ts): the soldiers' rope nets at the falls, Pokey and Dot taking turns)
+    S('ascent', 'Together', 'Rope nets across the falls. Climb them together.'),
+    // (4-6 is a direct level (direct/level46.ts): the giant eagle dives down her falls for fish, and he rides the wind she leaves up)
+    S('ascent', 'Mid-Dive', 'Her falls, the tallest. Ride the wind she leaves.'),
     { ...S('sprint', 'The Long Drop', 'Glide down the long drops to the shrine.'), travel: 'down' },
     S('rescue', 'Nests on the Cliff', 'Free the little ones caught on the cliff.'),
     S('gauntlet', 'The Aerie', "Fight through the Sovereign's aerie and reach the shrine."),

@@ -1,0 +1,16 @@
+RED: realPlay.ts + firsttimer.ts as at HEAD (964987e89's code), the toy kept; a fresh vite
+{"stage":"4-79","bot":"kid","setting":"easy","orient":"sideways","wall":41,"end":"shrine","g":31.2,"x":2666,"exitX":2700,"lost":[],"hits":0,"rescues":1,"rescueWhy":[{"t":27.6,"x":1558,"y":747,"stuck":"{\"x\":1458,\"y\":650,\"t\":7.6,\"dur\":20,\"what\":\"a drop of 360 px ahead, the way on is 72 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[4,4],"endText":"STAGE CLEARED! Stage 4-79 · First Glide Easy NEW MEDALS Not a scratch! TIME 0:31 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On Meeca'"}
+  SAID 2.9s x472: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 5.7s x1255: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 12.1s x1447: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 14.7s x1530: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 16.2s x1407: DotFlick up into the trunk to grab it.
+  SAID 17.9s x1579: Dot+1Flick up into the trunk to grab it.
+  SAID 20.1s x1530: DotSlide your thumb down to climb down.Tap here when you've read it. I'll wait!
+  SAID 20.6s x1495: Dot+1Slide your thumb down to climb down.Tap here when you've read it. I'll wait!
+  SAID 22.3s x1414: Dot+2Slide your thumb down to climb down.Tap here when you've read it. I'll wait!
+  SAID 23.3s x1673: DotSlide your thumb up to climb.
+  SAID 24.4s x1530: Dot+1Slide your thumb up to climb.
+  SAID 26.7s x1337: DotFlick up to hop up or over.
+  SAID 27.8s x1857: Dot+1Flick up to hop up or over.
+EXIT 0

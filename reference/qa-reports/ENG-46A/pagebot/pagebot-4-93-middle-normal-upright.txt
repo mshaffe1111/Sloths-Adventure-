@@ -1,0 +1,8 @@
+# pagebot 4-93 (diveCross) middle normal upright on aadbd3c3c
+{"stage":"4-93","bot":"middle","setting":"normal","orient":"upright","wall":51,"end":"shrine","g":43.5,"x":2414,"exitX":2450,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":"STAGE CLEARED! Stage 4-93 · Out of the Gorge Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 0:43 SCORE 0 YOUR BEST 0 FOES 0 HITS"}
+  SAID 2.6s x382: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 6.6s x1110: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 9.7s x1264: DotGusts blow on a beat. Watch the leaves.Tap here when you've read it. I'll wait!
+  SAID 36.3s x1526: DotSlide your thumb down to climb down.
+  SAID 42.5s x2350: Dot+1Slide your thumb down to climb down.
+EXIT 0

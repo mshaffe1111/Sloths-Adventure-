@@ -13,6 +13,8 @@ import assert from 'node:assert/strict';
 import { levelConfig } from './realPlay.ts';
 import { buildProtoStage, HAND_STAGES } from './protoStage.ts';
 import { validateStage } from './levelCheck.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { generateStage } from './stageGenerator.ts';
 
 const N = Number(process.env.REAL_REACH_SEEDS ?? 1);
 const SEEDS = Array.from({ length: Math.max(1, Math.min(16, N)) }, (_, i) => 1 + i * 37);
@@ -26,7 +28,9 @@ for (const id of STAGES) {
   test(`${id} in the real engine: everything picked up, the shrine reached, nowhere he is stranded`, { todo: OPEN[id] }, () => {
     const problems: string[] = [];
     for (const seed of SEEDS) {
-      const st = buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]);
+      // (a DIRECT level (direct/registry.ts: 4-1 since DIRECT-41) is its own file, the stage RealPlay plays: the level check judges that
+      //  same stage, never the old builder's, whose ledges the engine never builds)
+      const st = DIRECT_LEVELS[id] ? generateStage({ ...levelConfig(id), unlocked: true }, 'normal') : buildProtoStage(levelConfig(id), seed, HAND_STAGES[id]);
       const v = validateStage(st, { slots: false });
       // (4-4's liana chains are checked by protoCheck.ts, not by the level check: every platform is then something to find)
       const claimed = new Set(v.ok ? v.reachableIds : st.platforms.map((p) => p.id));

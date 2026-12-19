@@ -1,0 +1,55 @@
+# pagebot44-4-9-adult-normal-upright on 579a85d8cee90d9444b5e79784d6762b6e532139 (the freeze; vite dev in wt43; REL-44/tools/pagebot44.mjs = REL-42's pagebot42.mjs: every card tapped after its read time, the page's own matchMedia; a fresh save)
+Thu Dec 17 20:25:16 EST 2026
+{"stage":"4-9","bot":"adult","setting":"normal","orient":"upright","wall":88,"end":"stranded","g":80,"x":43158,"exitX":50683,"lost":[],"hits":0,"rescues":4,"rescueWhy":[{"t":19.8,"x":295,"y":4436,"stuck":"{\"x\":277,\"y\":4462,\"t\":9.7,\"dur\":10,\"what\":\"the way on is 262 px up\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":28.3,"x":25962,"y":2453,"stuck":"{\"x\":25962,\"y\":2453,\"t\":19.8,\"dur\":8.5,\"what\":\"a thing to push\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":57.7,"x":30450,"y":2030,"stuck":"{\"x\":30450,\"y\":2030,\"t\":37.7,\"dur\":20,\"what\":\"a thing to push, the way on is 96 px up\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0},{"t":79.6,"x":43158,"y":970,"stuck":"{\"x\":43167,\"y\":970,\"t\":59.6,\"dur\":20,\"what\":\"a thing to push\",\"step\":null,\"dip\":null,\"puzzle\":true,\"rescued\":false}","lives":0}],"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[197,197],"endText":"×3"}
+  SAID 4.9s x200: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 20.2s x25962: DotThe water pushes you back.Skip tips
+  SAID 20.8s x25962: Dot+1The water pushes you back.Skip tips
+  SAID CARD SHOWN 2 x25962: {"op":1,"vis":"visible","x":16,"y":136,"w":240,"h":90,"vw":390,"vh":844} The water pushes you back.
+  SAID 22.3s x25962: DotFlick up to hop up or over.
+  SAID 22.9s x25962: Dot+1Flick up to hop up or over.
+  SAID CARD SHOWN 3 x25962: {"op":1,"vis":"visible","x":16,"y":136,"w":229,"h":52,"vw":390,"vh":844} Flick up to hop up or over.
+  SAID 28.6s x28692: DotThe water pushes you back.
+  SAID 29.2s x28692: Dot+1The water pushes you back.
+  SAID CARD SHOWN 4 x28904: {"op":1,"vis":"visible","x":16,"y":136,"w":240,"h":52,"vw":390,"vh":844} The water pushes you back.
+  SAID 30.8s x28978: Dot+3The water pushes you back.
+  SAID 33.8s x29291: DotChimes! Wind's coming.
+  SAID 34.4s x29435: Dot+3Chimes! Wind's coming.
+  SAID CARD SHOWN 5 x29720: {"op":1,"vis":"visible","x":16,"y":150,"w":211,"h":52,"vw":390,"vh":844} Chimes! Wind's coming.
+  SAID 36.5s x30015: Dot+2Chimes! Wind's coming.
+  SAID 37s x30153: Dot+3Chimes! Wind's coming.
+  SAID 37.5s x30300: Dot+2Chimes! Wind's coming.
+  SAID 39s x30468: DotIt won't let you pass.
+  SAID 39.6s x30459: Dot+1It won't let you pass.
+  SAID CARD SHOWN 6 x30450: {"op":1,"vis":"visible","x":16,"y":150,"w":190,"h":52,"vw":390,"vh":844} It won't let you pass.
+  SAID 44.2s x30450: DotTied too high for you!
+  SAID CARD SHOWN 7 x30450: {"op":1,"vis":"visible","x":16,"y":150,"w":194,"h":52,"vw":390,"vh":844} Tied too high for you!
+EXIT 0
+Thu Dec 17 20:26:48 EST 2026
+# said (the lines on the card, as read off the page):
+   4.9s x200: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+   20.2s x25962: DotThe water pushes you back.Skip tips
+   20.8s x25962: Dot+1The water pushes you back.Skip tips
+   CARD SHOWN 2 x25962: {"op":1,"vis":"visible","x":16,"y":136,"w":240,"h":90,"vw":390,"vh":844} The water pushes you back.
+   22.3s x25962: DotFlick up to hop up or over.
+   22.9s x25962: Dot+1Flick up to hop up or over.
+   CARD SHOWN 3 x25962: {"op":1,"vis":"visible","x":16,"y":136,"w":229,"h":52,"vw":390,"vh":844} Flick up to hop up or over.
+   28.6s x28692: DotThe water pushes you back.
+   29.2s x28692: Dot+1The water pushes you back.
+   CARD SHOWN 4 x28904: {"op":1,"vis":"visible","x":16,"y":136,"w":240,"h":52,"vw":390,"vh":844} The water pushes you back.
+   30.8s x28978: Dot+3The water pushes you back.
+   33.8s x29291: DotChimes! Wind's coming.
+   34.4s x29435: Dot+3Chimes! Wind's coming.
+   CARD SHOWN 5 x29720: {"op":1,"vis":"visible","x":16,"y":150,"w":211,"h":52,"vw":390,"vh":844} Chimes! Wind's coming.
+   36.5s x30015: Dot+2Chimes! Wind's coming.
+   37s x30153: Dot+3Chimes! Wind's coming.
+   37.5s x30300: Dot+2Chimes! Wind's coming.
+   39s x30468: DotIt won't let you pass.
+   39.6s x30459: Dot+1It won't let you pass.
+   CARD SHOWN 6 x30450: {"op":1,"vis":"visible","x":16,"y":150,"w":190,"h":52,"vw":390,"vh":844} It won't let you pass.
+   44.2s x30450: DotTied too high for you!
+   CARD SHOWN 7 x30450: {"op":1,"vis":"visible","x":16,"y":150,"w":194,"h":52,"vw":390,"vh":844} Tied too high for you!
+# page errors 0 []
+# console errors 0 []
+# lives [] hits 0 respawns 0 rescueWhy [{'t': 19.8, 'x': 295, 'y': 4436, 'stuck': '{"x":277,"y":4462,"t":9.7,"dur":10,"what":"the way on is 262 px up","step":null,"dip":null,"puzzle":false,"rescued":false}', 'lives': 0}, {'t': 28.3, 'x': 25962, 'y': 2453, 'stuck': '{"x":25962,"y":2453,"t":19.8,"dur":8.5,"what":"a thing to push","step":null,"dip":null,"puzzle":true,"rescued":false}', 'lives': 0}, {'t': 57.7, 'x': 30450, 'y': 2030, 'stuck': '{"x":30450,"y":2030,"t":37.7,"dur":20,"what":"a thing to push, the way on is 96 px up","step":null,"dip":null,"puzzle":true,"rescued":false}', 'lives': 0}, {'t': 79.6, 'x': 43158, 'y': 970, 'stuck': '{"x":43167,"y":970,"t":59.6,"dur":20,"what":"a thing to push","step":null,"dip":null,"puzzle":true,"rescued":false}', 'lives': 0}]
+# chime rings recorded: 5 hook error: None
+# other chime lines on the card (the kit / zone): 6 ["33.8s x29291: DotChimes! Wind's coming.", "34.4s x29435: Dot+3Chimes! Wind's coming.", 'CARD SHOWN 5 x29720: {"op":1,"vis":"visible","x":16,"y":150,"w":211,"h":52,"vw":390,"vh":8']

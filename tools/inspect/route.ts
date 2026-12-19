@@ -8,7 +8,9 @@
  * Times are for a brisk player who holds run: Pokey's top run speed (PHYS.maxRun), climbs at the engine's 220 px/s, swings at about
  * 430 px/s, shimmies at ROPE_SPEED, with stageTime.ts's overheads scaled to its quick player.
  */
-import { validateAsJudged, jumpOK, lianaCaught, type CheckGraph } from '../../src/game/levelCheck.ts';
+import { NET, netJoins } from '../../src/game/net.ts';
+import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
+import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
 import { PHYS, JUMP_RISE, reachJump, reachGlide, reachMin, reachBounce, reachBounceGlide } from '../../src/game/physics.ts';
 import { ROPE_SPEED, ropeSpeed } from '../../src/game/rope.ts';
@@ -78,7 +80,7 @@ interface Node {
 }
 interface Edge {
   to: string;
-  kind: 'graph' | 'liana' | 'rope' | 'presumed' | 'wheel';
+  kind: 'graph' | 'liana' | 'rope' | 'presumed' | 'wheel' | 'net';
 }
 
 const ext = (p: Platform): [number, number] =>
@@ -283,6 +285,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
   }
   for (const v of stage.vines) if (!isLiana(v)) nodes.set(`v${v.id}`, { key: `v${v.id}`, kind: 'climb', vine: v });
   (stage.updrafts ?? []).forEach((u, i) => nodes.set(`u${i}`, { key: `u${i}`, kind: 'draft', draft: u }));
+  // (a net's joins first, so the check's same link is walked as the climb it is: net.ts netJoins, ENG-45A)
+  for (const [a, b] of netJoins(stage.nets ?? [], plats)) addEdge(keyOf(a), keyOf(b), 'net');
   if (g) for (const [a, set] of g.adj) for (const b of set) addEdge(a, b, 'graph');
   // A stage laid as a tower that travels DOWN (gen2 tower.ts, flow 'down'). There every way on is a link down, and the check's links
   // down are no map of it: read as moves they took the route through every storey (fallZones). So (1) a link DOWN is a move only where
@@ -390,6 +394,8 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     const jetty = w.lay && plats.find((p) => p.id === w.lay!.jetty), street = w.lay && plats.find((p) => p.id === w.lay!.streetId);
     if (jetty && street) { addEdge(keyOf(jetty), keyOf(street), 'wheel'); added++; }
   }
+  // soldiers' lines over the white (4-4, ENG-44A): two ledges joined by a chain of lines and hanging lines (lineChains) are a rope's
+  for (const [a, b] of lineChains(stage, walkable)) { addEdge(keyOf(a), keyOf(b), 'rope'); added++; }
   // shimmy ropes: the two ledges they join (generously: the check asks for an exact fit, and only once every player has the skill)
   for (const r of stage.ropes ?? []) {
     const left = walkable.filter((p) => Math.abs(p.y - r.g0) < 40 && dxTo(ext(p)[0], ext(p)[1], r.x0) < 90);
@@ -635,6 +641,7 @@ interface Step { segs: Seg[]; at: At; cost: number }
 
 /** the move from one node (standing at `at`) to the next: the walk to the take-off, then the move */
 function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step | null {
+  if (kind === 'net' && a.plat && b.plat) return netMove(stage, a.plat, b.plat, at);
   const segs: Seg[] = [];
   const walkTo = (x: number, y: number) => {
     segs.push(...walkAlong(stage, a.plat, at.x, x, y));
@@ -786,7 +793,10 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
   }
   if (a.kind === 'plat' && b.kind === 'draft') {
     const A = a.plat!, u = b.draft!;
-    const tx = clamp((u.x0 + u.x1) / 2, ...ext(A));
+    // (he goes in from the end of the floor he walks on to it: A and the still floors that join it end to end at its height. From A's own
+    //  end the way rose as a straight line 420 px short of the lip, over the second floor (4-6's second crosswind, a ground laid on from a
+    //  shelf), and the bots walked back under it each time her wake began: 0/40, ENG-46B)
+    const tx = clamp((u.x0 + u.x1) / 2, ...levelRun(stage, A, (u.x0 + u.x1) / 2));
     walkTo(tx, A.y);
     const mid = clamp(tx, u.x0, u.x1);
     segs.push({ kind: 'draft', x0: tx, y0: A.y, x1: mid, y1: u.top + 36, dt: Math.abs(mid - tx) / RUN + Math.abs(A.y - u.top) / 260 + 0.5, from: A });
@@ -803,6 +813,22 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
 }
 
 const sum = (s: Seg[]) => s.reduce((t, x) => t + x.dt, 0);
+
+/** the floor he walks along from `A` toward `x` with no step: A's own extent, and on toward x the still floors that join it end to end at
+ *  its height (one ground laid as two floors). A floor that is not still keeps its own extent */
+export function levelRun(stage: Stage, A: Platform, x: number): [number, number] {
+  let [lo, hi] = ext(A);
+  if (!still(A)) return [lo, hi];
+  const level = stage.platforms.filter((q) => q !== A && still(q) && !q.broken && Math.abs(q.y - A.y) <= 1);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const q of level) {
+      if (x > hi && q.x <= hi + 1 && q.x + q.width > hi) { hi = q.x + q.width; grew = true; }
+      if (x < lo && q.x + q.width >= lo - 1 && q.x < lo) { lo = q.x; grew = true; }
+    }
+  }
+  return [lo, hi];
+}
 
 function dijkstra(nodes: Map<string, Node>, edges: Map<string, Edge[]>, s: string, from: At, e: string, endX: number, stage: Stage, allowPresumed: boolean): { segs: Seg[]; end: At } | null {
   const dist = new Map<string, number>([[s, 0]]);
@@ -876,4 +902,56 @@ function dijkstra(nodes: Map<string, Node>, edges: Map<string, Edge[]>, s: strin
   const x = en.plat ? clamp(endX, ...ext(en.plat)) : end.x;
   segs.push(...walkAlong(stage, en.plat, end.x, x, end.y));
   return { segs, end: { x, y: end.y } };
+}
+
+/**
+ * The SOLDIERS' LINES' chains (4-4 "Both Hands", ENG-44A; the lead's ruling): the ledges a chain of soldiers' lines (Rope look 'line') and
+ * hanging lines joins, ledge to ledge, by the level check's own flights (levelCheck.ts lineLinks: each line a node). A rope's link for
+ * each pair: the route walks him to the first line and follows him hanging; the bot's line skills (firsttimer.ts linePlan) do the rest.
+ * Only a stage with a line has any: no other stage's route can move.
+ */
+function lineChains(stage: Stage, walkable: readonly Platform[]): Array<[Platform, Platform]> {
+  const ropes = stage.ropes ?? [];
+  if (!ropes.some((r) => r.look === 'line')) return [];
+  const leaf = skillHeldAt('glide', missionOf(stage.config.id));
+  const links = lineLinks(ropes, stage.platforms, stage.vines.filter(isLiana), stage.zones ?? [], stage.waterY ?? stage.config.levelHeight + 100, leaf, false);
+  const adj = new Map<string, string[]>();
+  for (const [a, b] of links) adj.set(a, [...(adj.get(a) ?? []), b]);
+  const byKey = new Map(walkable.map((p) => [`p${p.id}`, p]));
+  const out: Array<[Platform, Platform]> = [];
+  for (const [k, a] of byKey) {
+    // (from the ledge onto a line, along the lines and hanging lines only, to every ledge they let him down on)
+    const seen = new Set<string>(), q = (adj.get(k) ?? []).filter((n) => n[0] === 'r');
+    while (q.length) {
+      const n = q.shift()!;
+      if (seen.has(n)) continue;
+      seen.add(n);
+      for (const m of adj.get(n) ?? []) {
+        if (m[0] === 'p') { const b = byKey.get(m); if (b && b !== a && !out.some(([x, y]) => x === a && y === b)) out.push([a, b]); }
+        else q.push(m);
+      }
+    }
+  }
+  return out;
+}
+
+/**
+ * a net's join (net.ts netJoins, ENG-45A): he walks his ledge to where he takes the net, climbs it (across and up or down, at the net's
+ * speeds) to where he leaves it, and steps onto the other ledge there
+ */
+function netMove(stage: Stage, A: Platform, B: Platform, at: At): Step | null {
+  const [ax0, ax1] = ext(A), [bx0, bx1] = ext(B);
+  // (the net over his ledge nearest the other ledge; he walks under it as far toward that ledge as his ledge goes, and climbs there)
+  const toward = (bx0 + bx1) / 2;
+  // (only a net he can take from this ledge: its height inside the net's reach, not just under it; 4-52's far net hangs above his floor)
+  const over = (stage.nets ?? []).filter((q) => ax1 > q.x0 - NET.grabSide && ax0 < q.x1 + NET.grabSide && A.y >= q.top + NET.hands && A.y <= q.bottom + 2);
+  const n = over.sort((p, q) => Math.abs(clamp(toward, p.x0, p.x1) - toward) - Math.abs(clamp(toward, q.x0, q.x1) - toward))[0];
+  if (!n) return null;
+  const gx = clamp(toward, Math.max(ax0, n.x0 - NET.grabSide), Math.min(ax1, n.x1 + NET.grabSide));
+  // (onto the other ledge a step in from its edge: the point AT the edge drew the first-timer back to it and off, 4-52's far ledge)
+  const inset = Math.min(40, (bx1 - bx0) / 2);
+  const bx = clamp(clamp(gx, n.x0, n.x1), bx0 + inset, bx1 - inset);
+  const segs: Seg[] = [...walkAlong(stage, A, at.x, gx, A.y)];
+  segs.push({ kind: 'climb', x0: gx, y0: A.y, x1: bx, y1: B.y, dt: Math.abs(bx - gx) / NET.side + (B.y < A.y ? (A.y - B.y) / NET.up : (B.y - A.y) / NET.down) + TIME.climbOverhead * K, plat: B, from: A, note: 'net' });
+  return { segs, at: { x: bx, y: B.y }, cost: sum(segs) };
 }

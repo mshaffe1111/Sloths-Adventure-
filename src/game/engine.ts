@@ -14,7 +14,7 @@ import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
-import { FERN_HMM, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -68,12 +68,14 @@ import { setHeroCoat, setJarHero } from './heroSprite.ts';
 import { generateStage, GeneratedStage } from './stageGenerator.ts';
 import { coachTaught, coachWanted, firstJumpSpot, TouchCoach, type CoachStep } from './touchCoach.ts';
 import { controlStyle } from './controlPrefs.ts';
-import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
+import { ropesToTeach, lessonPickedAt, cardSafe, DONE_LESSONS, GOAL_LESSONS, HARMLESS_LESSONS, lessonDone, lessonInputMode, lessonsOn, lessonsSeen, lessonStale, markLessonSeen, pickLesson, type LessonId } from './lessons.ts';
 import { rockAt } from './rockfall.ts';
 import { gameSpeed, startingLives } from './assist.ts';
 import { ASSIST, DOUBLE_RISE, JUMP_RISE, EDGE, FORGIVE, LEAN_SPEED, LET_GO, PHYS, airCarry, airTakeOff, blockBeside, lipHasRoom, secondJumpV, canGrabSwing, easeAssist, inSweetSpot, knockDir, newAirDrive, releaseCall, RELEASE, swingGrab, swingLanding, SWING_LAND, swingStep, swingSetup, timedLaunch, vineAmp, vineAngle, WALL_H, type SwingState, STAND_SIDE, SIM_DTS, DOWN_SECS } from './physics.ts';
 import { jumpHelp } from './jumpHelp.ts';
 import { HAND_REACH, HANG_DROP, HANG_PICK, ROPE_FROM, ROPE_GRAB, ROPE_SLIDE, ropeSpeed, ropeYAt } from './rope.ts';
+import { NET, netBeside, netGrab, netVault, stepNetStill, stepOnNet, type Net } from './net.ts';
+import { drawNets } from './netArt.ts';
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
@@ -133,10 +135,10 @@ import { skyWake, skyZoom, skyPull, skyBloom, skyHoles, skyLook, skyShade, skyFo
 import { drawGlowSky } from './glowSkyArt.ts';
 import { glowView } from './glow.ts';
 import { zoneState } from './zones.ts';
-import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing } from './zones.ts';
+import { zoneEffect, windPush, zoneDrag, columnHit, inZone, ventLift, drowsyLevel, drowsySpeed, drowsyJump, glowHoleR, glowHoleA, GLOW_STILL, GLOW_REACH, glowReaches, clockGlow, litRing, ZONE_BODY_UP } from './zones.ts';
 import { drawGlowworm, drawThornVine, drawW3Decor, drawW3Fern, drawW3Piece, GLOWWORM_H, w3FernHeight } from './w3Art.ts';
 import { inReach, VINE, vinePeriod, vinePhase, vineSees } from './thornVine.ts';
-import { drawAbyss, drawLandingShadow, W4Play } from './w4Play.ts';
+import { drawAbyss, drawLandingShadow, MIST_LOOK, W4Play } from './w4Play.ts';
 import { cardScale, W5Play } from './w5Play.ts';
 import { CastPlay, groundUnder, type CastHero } from './castPlay.ts';
 import { WantPlay, landsOn, wantMoments } from './wantPlay.ts';
@@ -150,13 +152,13 @@ import { punchNoise, thrownNoise } from './heroNoise.ts';
 import { DOT_LIGHT, offLight, placeOf, type DotLight, type LitThing } from './dotLight.ts';
 import { HUSH, edgeGlow, lastLantern, leafStep, newLeaves, pastBorder, stepHush } from './hush.ts';
 import { drawBorder, drawCurtain, drawEdgeGlow, drawHush, drawLantern, drawLeaves, drawNoiseRing, drawTangle, warmHushArt } from './hushArt.ts';
-import { drawPieces, exitPieces, piecesHold, piecesHurt, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
+import { drawPieces, exitPieces, piecesGuideWants, piecesHold, piecesHurt, piecesLift, piecesLight, piecesStats, piecesVeil, respawnPieces, skipPieces, startPieces, stepPieces } from './pieces/index.ts';
 import { heroLight, lightAt as veilLightAt, type VeilLight, type VeilShade } from './lightField.ts';
 import { isFalseLiana } from './vineSnake.ts';
 import type { PieceHost, StagePiece } from './stagePiece.types.ts';
 import { scares } from './dropTrap.ts';
 import { drawTraps, warmTrapArt } from './castArt.ts';
-import { KitPlay, type KitHost } from './puzzlePlay.ts';
+import { KitPlay, type KitHost, type WantThing } from './puzzlePlay.ts';
 import { drawKitDecor } from './puzzleArt.ts';
 import { drawDress } from './dressArt.ts';
 import { drawInvDress } from './art/invDress.ts';
@@ -184,7 +186,7 @@ import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
 import { drawCheckpointArt } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
-import { camAnchor, hurtFocus, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
+import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
 import { drawZoneBases, drawZoneEffects, drawDrowsyVeil, drawCrumbleTiles, drawDarkness, VEIL_SHADE_EDGE } from './zoneArt.ts';
 import {
@@ -274,7 +276,8 @@ import { drawFollowers, drawHerons } from './followArt.ts';
 import { ledBox, newLed, setBackLed, stepLed, type Led, type LeadRow } from './lead.ts';
 import { drawCrack, drawSalamander, CRACK } from './salamanderArt.ts';
 import { W2_FRAMES } from './w2PropsData.ts';
-import { drawEdgeMarks, edgeMarks, safeInsets, stillMarks, type EdgeMark, type MarkView } from './edgeMarker.ts';
+import { drawEdgeMarks, drawThingMark, edgeMarks, safeInsets, stillMarks, thingMark, type EdgeMark, type MarkView, type ThingMark } from './edgeMarker.ts';
+import { cardTrail } from './dotCardHit.ts';
 import { lineFaces, type Face } from './followFaces.ts';
 import { aimBreaths, noteArrivals, type BreathWatch } from './breathAim.ts';
 import type { PodCost } from './podfall.ts';
@@ -541,7 +544,7 @@ const WARN_LINE = { warn: true } as const;
 /** what a guiding line is, as the engine knows it (onGuide): the stage's own teach line, or the locked exit's line (`lock`: Dot says it
  *  at once, whatever its words, R-165.241), or a stage's own story moment said by the speaker its data names (`who`: a race's end,
  *  sayRaceEnd; dotLines.ts engineGuideLine makes it a story line, on the story switch like the wayside's beats) */
-export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string }
+export interface GuideOpts { teach?: true; lock?: true; who?: RaceEndWho; /** a stage's warning (StageHint.warn): a must on every setting */ warn?: true; /** `who`'s line is one the stage's data lays at a place (StageHint.story): GuideLine.laid */ laid?: true; /** where the thing the tip is about stands (world x): behind him, it is old news (GuideLine.pastX, ENG-DQ) */ pastX?: number; /** Dot's help when he is lost (lostWatch.ts, ENG-37B): its rung's key and, at rung 2, where she flies to (world px) */ lost?: LostLine; /** the wants (ids) the line is about: done when one is calmed (GuideLine.about) */ about?: readonly string[]; /** this want (id) is calmed: every line about it is done at once, and this line (when it has words) is said at once (GuideQueue.closeAbout) */ closes?: string; /** the thing the line teaches (StageHint.thing, a kit's tip: a dotTips.ts FIRST_OF thing): Tips says a thing once per save, whichever line comes first (dotLines.ts engineGuideLine) */ thing?: string }
 /** a lost rung as the guide gets it (lostWatch.ts LostRung): the queue's key, and where she flies to at rung 2 */
 export interface LostLine { key: string; at?: { x: number; y: number } }
 
@@ -561,6 +564,9 @@ export class GameEngine {
   private platforms: Platform[];
   private vines: Vine[];
   private ropes: Rope[];
+  /** climbable nets (net.ts): held anywhere, climbed any way (updateNet) */
+  private nets: Net[] = [];
+  private netCooldown = 0;
   /** the skills Pokey has (worked out from the stages he has cleared) */
   private skills: Set<SkillId>;
   /** Leaf Glide: the rules' state, and how far the leaf is spread (0 folded .. 1 open) */
@@ -574,6 +580,9 @@ export class GameEngine {
   private ropeId = -1;
   /** where he last stood on the ground (updateRope: a required rope jumped for from its own ledge is caught falling) */
   private ropeFrom: { x: number; y: number } | null = null;
+  /** he last held a soldiers' line (a Rope or Vine with the 'line' look, 4-4) and has not stood or climbed since: a line is caught falling
+   *  (updateRope). Over the white he never stands, so a hop from one line to the next would otherwise need a thumb on Up (ENG-44A P1) */
+  private lineHeld = false;
   /** his weight on a rope, for the drawing: the rope gives under his hands, easing in as he grabs and out as he lets go (ropeArt.ts) */
   private ropeLoad: RopeLoad = { id: -1, x: 0, amt: 0 };
   private enemies: Enemy[];
@@ -807,6 +816,8 @@ export class GameEngine {
   private vineLashed = false;
   /** the height the camera keeps level with, and its eased look-ahead (cameraFollow.ts) */
   private camAnchorY = NaN;
+  /** he has ridden rising air with the leaf open since he was last down or holding on (1) or not (0): the camera keeps his own height */
+  private airRide = 0;
   /** the eased subject the camera aims at: a re-picked anchor or a snapped body eases in, never in one frame (cameraFollow.ts repick) */
   private camRepick = newRepick();
   /** the view was lifted for a bounce (updateCamera's `lift`): its way back down is held to CAM_RISE_STEP a frame too */
@@ -1016,6 +1027,10 @@ export class GameEngine {
   private trailOn = false;
   private trailT = 0;
   private barrierMsgCooldown = 0;
+  /** the great bud's lock line has been said (from its box or at the door): its box does not say it again (ENG-MUST) */
+  private exitSpotSaid = false;
+  /** the locked exit's lines said and not yet taken down (text -> it is a great bud's): engine.ts sayLock */
+  private lockSaid = new Map<string, boolean>();
   /** the goal hints already shown this stage (start, and late if well short) */
   private goalSaid = { start: false, late: false };
   /** the watching eagle (1-7: watcher.ts): its rhythm, the eagle drawn for it, where it was when it saw him, and rustling bushes */
@@ -1322,6 +1337,8 @@ export class GameEngine {
     // each liana's own swing: its size (neighbours' swings never meet) and its place in the swing (physics.ts swingSetup)
     swingSetup(this.vines);
     this.ropes = this.currentStage.ropes ?? [];
+    // (the engine's own copies: a knot unties one in play, net.ts Net.off, and the stage as built keeps them as laid)
+    this.nets = (this.currentStage.nets ?? []).map((n) => ({ ...n, ...(n.holes ? { holes: n.holes.map((h) => ({ ...h })) } : {}) }));
     this.ropesHung.clear();
     this.ropesTaught = null;
     this.ropeLoad = { id: -1, x: 0, amt: 0 };
@@ -1385,6 +1402,9 @@ export class GameEngine {
     this.skyZ = 1;
     this.frameWide = 1;
     this.camFrame = null;
+    this.lookFrame = null;
+    this.mistAim = null;
+    this.mistU = 0;
     this.skyLookPull = 0;
     this.skyLookAt = null;
     this.moonSteps = moonFlowers(this.currentStage, this.easy ? 'easy' : 'normal');
@@ -1422,7 +1442,8 @@ export class GameEngine {
     if (this.kit && this.wants) this.kit.wantOut = (id) => this.wants!.output(id);
     // (a false liana is a snake, drawn by its piece (vineSnakePiece.ts): never drawn as a liana)
     this.plainVines = this.vines.filter((v) => !v.kit && !isFalseLiana(v));
-    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v));
+    // (a soldiers' hanging line is drawn by its piece, pieces/linePiece.ts: never as a liana)
+    this.drawnVines = this.vines.filter((v) => !isFalseLiana(v) && !v.line);
     this.feel = this.currentStage.feelRoom ? new FeelRoom(this.currentStage.feelRoom, this.vines, !!this.currentStage.pods?.length) : null;
     this.clusters = (this.currentStage.clusters ?? []).map((c) => ({ ...c }));
     this.clustersFreed = 0;
@@ -1473,7 +1494,7 @@ export class GameEngine {
     if (this.paintKit) {
       const painted = paintedPlatforms(this.platforms);
       this.paintedPlats = this.platforms.filter((pl) => !painted.has(pl.id) && !pl.chase && !pl.crown && !pl.art);
-      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v));
+      this.swingVines = this.vines.filter((v) => v.vineType !== 'tree_climb' && !isFalseLiana(v) && !v.line);
       this.protoScene = { brokeAt: new Map(), movedAt: new Map(), pillars: !!this.proto?.w4?.pillarTrunks, ...(this.currentStage.gorge?.faces.length ? { faces: this.currentStage.gorge.faces } : {}) };
       protoArtReady(); // start loading the props
     }
@@ -2180,6 +2201,7 @@ export class GameEngine {
       this.input.onVine = p.climbing || !!p.isVineSwinging;
       this.input.onSwing = !!p.isVineSwinging;
       this.input.onRope = !!p.hanging;
+      this.input.onNet = p.netId !== undefined;
     }
     // (Meeca never kicks: a sideways flick is a run, unless her hands are full: then it throws)
     if (this.mc) this.input.kickNear = !!this.kit?.holding;
@@ -2250,6 +2272,25 @@ export class GameEngine {
     if (!this.camFocus && this.player.isVineSwinging) {
       if (this.hurtOf !== this.platforms) { this.hurtOf = this.platforms; this.hurtFloors = this.platforms.filter((pl) => pl.pit === 'hurt'); }
       if (this.hurtFloors.length) this.camFocus = hurtFocus(this.hurtFloors, this.player.x, this.player.y);
+    }
+    // (sideways, a shelter from falling rocks he is under or coming to: its underside and lip framed under the HUD band with him, as a
+    //  piece's frame is (cameraFollow.ts shelterFrame; joined to any frame a piece asked for). Upright the view already holds it.
+    //  His floor is his feet's last grounded y, so a hop under the shelf holds the framing)
+    if (this.player.grounded) this.shelterFeetY = this.player.y;
+    const rockDrops = this.proto?.w4?.rocks;
+    if (rockDrops?.length && this.viewCssW > this.viewCssH) {
+      const sb = shelterFrame(this.platforms, rockDrops, this.player.x, this.shelterFeetY ?? this.player.y, this.camera.viewportWidth);
+      // (a piece's step may have set the frame: PieceHost.frame)
+      const cf = this.camFrame as Box | null;
+      if (sb) this.camFrame = cf ? { x0: Math.min(cf.x0, sb.x0), x1: Math.max(cf.x1, sb.x1), y0: Math.min(cf.y0, sb.y0), y1: Math.max(cf.y1, sb.y1) } : sb;
+    }
+    // (upright, at rest on an edge with a landing across that the narrow view cannot hold beside him: him and the landing's near part
+    //  framed, the view widening for it as a piece's frame does, eased, capped at GIANT_FRAME.max; ENG-CAM39 job 17, cameraFollow.ts
+    //  REST_LAND, restFrame. Sideways the view already holds it)
+    if (this.camLandRest && this.camLand && this.viewCssH > this.viewCssW && this.player.grounded) {
+      const rb = restFrame(this.player.x, this.player.y, this.player.facing, this.camLand);
+      const cf = this.camFrame as Box | null;
+      this.camFrame = cf ? { x0: Math.min(cf.x0, rb.x0), x1: Math.max(cf.x1, rb.x1), y0: Math.min(cf.y0, rb.y0), y1: Math.max(cf.y1, rb.y1) } : rb;
     }
     for (const plat of this.platforms) {
       if (plat.type !== 'moving' || plat.broken || plat.ride || plat.pad || plat.wheel) continue;
@@ -2349,7 +2390,7 @@ export class GameEngine {
     // --- Spore clouds and wind gusts (Worlds 3 and 4, see zones.ts) ---
     const zones = this.currentStage.zones;
     if (zones?.length) {
-      const bodyY = p.y - 30;
+      const bodyY = p.y - ZONE_BODY_UP;
       const level = drowsyLevel(zoneEffect(zones, 'spore', p.x, bodyY, this.gameTime).strength);
       if (level > 0 && this.drowsy <= 0) {
         this.zoneHinted.sleepy = true;
@@ -2374,7 +2415,9 @@ export class GameEngine {
         if (this.zoneHinted[z.kind] || !zoneLineNear(z, p.x, bodyY)) continue;
         // (one line for one lesson: while the stage's own teach of this zone's thing is still to come, its fallback waits and is tried
         // again next frame; once the teach has played, zoneLine says nothing. dotTips zoneLineWaits)
-        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x)) continue;
+        // (asked of the kind zoneLine says: a chimed lane over the soldiers' lines is the chimes' kind)
+        const chimed = !!this.proto?.w4?.chimes?.some((c) => zones[c.zone] === z) && this.ropes.some((r) => r.look === 'line' && r.x1 > z.x0 && r.x0 < z.x1);
+        if (zoneLineWaits(z, this.proto?.hints ?? [], p.x, chimed)) continue;
         // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
         // (nor in a bead room's dark: the glow-bead he carries is its light, ENG-BEADLINE)
         if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) continue;
@@ -2383,11 +2426,15 @@ export class GameEngine {
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
         // (a zone line is the fallback for a lesson the stage did not teach itself: never after the stage's own teach of it, dotTips zoneLine)
         const zid = this.currentStage.config.id;
-        const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`));
+        // (a gust lane with chimes that crosses the soldiers' lines says the chimes' line, "Hold tight!" being advice for a line; every other
+        //  lane the leaves' line: dotTips ZONE_LINE windChimes, the lead 12-15 4:12 PM)
+        const zl = zoneLine(z, this.proto?.hints ?? [], (t) => tipHeard(zid, `tip:${t}`), chimed);
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
         if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
           markTipHeard(zid, `zone:${zl.kind}`);
-          this.guide(zl.text, 3.6);
+          // (where its thing is: the zone's far end, so a first time about it waits while the zone is ahead and goes once it is behind him,
+          //  never dropped by time with the zone still to come; ENG-QUEUE3, dotGuide.ts THING_AHEAD_MS)
+          this.guide(zl.text, 3.6, { pastX: z.x1 });
         }
       }
     } else {
@@ -2597,8 +2644,12 @@ export class GameEngine {
     }
     const onRope = this.updateRope(dt);
     this.updateRopeLoad(dt);
+    // (on a net the vine's climb below is skipped: updateNet has done all the moving, net.ts)
+    const onNet = !onRope && this.updateNet(dt, wantGrab);
     if (onRope) {
       // hanging from a rope: updateRope has done all the moving
+    } else if (onNet) {
+      // holding a net: updateNet has done all the moving
     } else if (p.swim && !(nearTreeVine && wantGrab) && this.swimMove(dt)) {
       // swimming in calm water: swimMove (swim.ts) has done all the moving
     } else if (nearTreeVine && (p.climbing || wantGrab) && (p.climbing || downAtTop || !(p.grounded && p.y <= nearTreeVine.topY + 14))) {
@@ -2821,6 +2872,7 @@ export class GameEngine {
 
       if (p.isVineSwinging && nearSwingVine) {
         this.swingGrace = Math.max(0, this.swingGrace - dt);
+        this.lineHeld = !!nearSwingVine.line;
         {
           const st = this.input.state;
           const dir = st.down ? (st.left ? -1 : st.right ? 1 : 0) : 0;
@@ -3084,11 +3136,15 @@ export class GameEngine {
         if (Math.abs(p.vy) < 90 && this.input.state.jumpHeld) gravity *= 0.72;
         p.vy += gravity * dt;
         if (p.vy > PHYS.maxFall) p.vy = PHYS.maxFall;
-        // Leaf Glide: holding Jump while falling opens the leaf and slows the fall
-        const lift = (this.currentStage.config.worldIndex === 9 && ventLift(this.currentStage.zones, p.x, p.y - 32, this.gameTime)) || !!this.w4?.inUpdraft(p.x, p.y - 32);
+        // Leaf Glide: holding Jump while falling opens the leaf and slows the fall (warm air lifts it: World 9's vents, World 4's updrafts,
+        // and a piece's rising air, 4-6's wake, pieces/divePiece.ts lifts)
+        const lift = (this.currentStage.config.worldIndex === 9 && ventLift(this.currentStage.zones, p.x, p.y - 32, this.gameTime)) || !!this.w4?.inUpdraft(p.x, p.y - 32) || piecesLift(this.pieces, p.x, p.y - 32);
         // (pouring water folds the leaf: World 4's falls cannot be glided through, w4Play.ts inPour)
         const glideCap = glideStep(this.glide, { has: this.skills.has('glide') && !this.w4?.inPour(p.x, p.y) && !this.kit?.holding, airborne: !p.grounded && !p.climbing, held: this.input.state.jumpHeld, vy: p.vy, lift }, dt);
         p.vy = glideBrake(p.vy, glideCap, dt);
+        // (riding it: the camera keeps his own height from then until he is down or holds on, updateCamera's `riding`: the hop rule's
+        //  return after a ride, the view sinking faster than his leaf, put his head over the clear view)
+        if (lift && this.glide.on) this.airRide = 1;
         if (lift && this.glide.on) {
           p.vy = glideLift(p.vy, dt);
           if (!this.zoneHinted.lift) {
@@ -3711,7 +3767,11 @@ export class GameEngine {
         const mode = lessonInputMode();
         const said = mode === 'pad' ? h.pad : mode === 'keys' ? h.keys : h.text;
         if (h.story && !h.warn && !h.teach) this.sayLaid(said, TIP_SAY_S, h.story, h.about ? { about: h.about } : undefined);
-        else this.guide(said, TIP_SAY_S, h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined);
+        else {
+          // (a line whose data names the thing it teaches, StageHint.thing: that thing's teach, said once per save on Tips, ENG-CHIME)
+          const o: GuideOpts | undefined = h.warn ? WARN_LINE : h.teach ? TEACH_LINE : undefined;
+          this.guide(said, TIP_SAY_S, h.thing ? { ...o, thing: h.thing } : o);
+        }
         if (h.passX !== undefined) this.passTips.push({ x: h.passX, text: said });
         // (on a tower, a rolled tip's moment is its section's storeys (StageHint.band): once he stands on the ground past them, below its
         // band going down or above it going up, it goes, up or waiting. R-165.664, 3-1 seed 7: 'Then drop!' held the bubble at the first
@@ -3973,6 +4033,17 @@ export class GameEngine {
     // (World 4: a great bud before the shrine holds it shut until it has opened for him, patience.ts; Dot says why, its own words)
     const budShut = this.w4?.exitShut() ?? null;
     const isExitUnlocked = (!isQuotaType || quotaMet) && budShut === null;
+    // (the locked exit's lines come down once what they say is over: a great bud's when it opens, every one once the exit unlocks (a
+    //  quota door's "Sealed: ..." too). Dot's "...sitting right on the shrine door." stayed up over the open shrine while he cheered,
+    //  ENG-MUST (A), the lead 12-15 6:07 PM)
+    if (this.lockSaid.size && (isExitUnlocked || budShut === null)) {
+      for (const [text, bud] of this.lockSaid) {
+        if (!isExitUnlocked && !bud) continue;
+        this.lockSaid.delete(text);
+        if (this.stageHint?.text === text) this.stageHint = null;
+        this.callbacks.onGuide?.(text, 0, true);
+      }
+    }
 
     // Trigger celebration announcement once quota is fulfilled!
     if (isQuotaType && quotaMet && !this.wasQuotaMet) {
@@ -4013,6 +4084,16 @@ export class GameEngine {
     }
 
     if (this.barrierMsgCooldown > 0) this.barrierMsgCooldown -= dt;
+    // (the great bud that holds the shrine shut: Dot says why the first time he steps into its box, not only at the door. On 4-3 it sits
+    //  ~40 px short of the door, and a player who stopped at it to wait never heard why. Once, as the locked exit's line; the door's own
+    //  line below is as it was. ENG-MUST, the lead 12-15 5:39 PM)
+    if (budShut !== null && !this.exitSpotSaid && (!isQuotaType || quotaMet) && !this.exitTotemReached) {
+      const said = this.w4?.inExitSpot(p.x, p.y) ?? null;
+      if (said) {
+        this.exitSpotSaid = true;
+        if (this.stageHint?.text !== said) this.sayLock(said, true);
+      }
+    }
     // Interactive Exit Totem / Sacred Portal Encounter
     if (!this.exitTotemReached && this.currentStage.exitTotemX > 0) {
       // the door only counts when his body is really at it (rules.atExitDoor): level with it on the screen, past it, or
@@ -4052,7 +4133,8 @@ export class GameEngine {
           // plain lines and waited behind her mark card, BUILD-16b 11-14: 34 s at 1-6's door with no word why. R-165.241, STAGE-RULES:
           // Dot explains any locked exit)
           const said = (budShut !== null && (!isQuotaType || quotaMet) ? budShut : line) || 'Finish the goal to open the sanctuary';
-          if (this.stageHint?.text !== said) this.guide(said, 3, LOCK_LINE);
+          if (said === budShut) this.exitSpotSaid = true;
+          if (this.stageHint?.text !== said) this.sayLock(said, said === budShut);
           }
         }
       }
@@ -6220,11 +6302,127 @@ export class GameEngine {
    * Grab: jump up so his hands reach the rope (or press Up under it). Move: Left/Right at a deliberate creep.
    * Let go: Down drops him, Jump hops off, and walking off either end lets go onto the ledge there.
    */
+  /**
+   * the climbable net (net.ts): a grab (up, or down in the air, as a trunk is grabbed: `wantGrab`) with his hands inside a net takes it;
+   * on it he climbs up, down and across at the net's slow speeds and stops wherever his thumb stops; a jump leaps off as off a trunk, up
+   * at its top vaults onto a ledge there, down at its bottom steps off. Wind does not move him while he holds (it acts only in the air).
+   * `climbing` is true on it (the camera, gravity and every "holding" check read that) and `netId` says it is a net, not a vine.
+   */
+  private updateNet(dt: number, wantGrab: boolean): boolean {
+    const p = this.player;
+    this.netCooldown = Math.max(0, this.netCooldown - dt);
+    // (let go by something else: a hurt, a respawn, the stage's own moves)
+    if (p.netId !== undefined && !p.climbing) p.netId = undefined;
+    let net = p.netId !== undefined ? this.nets.find((n) => n.id === p.netId) : undefined;
+    if (net?.off) net = undefined;
+    if (!net) {
+      if (p.netId !== undefined) {
+        p.netId = undefined;
+        p.climbing = false;
+      }
+      p.netStill = 0;
+      if (!this.nets.length || !wantGrab || this.netCooldown > 0 || p.climbing || p.isVineSwinging || p.hanging || this.kit?.holding || this.knocked > 0 || this.isGameOver) return false;
+      const g = netGrab(this.nets, p.x, p.y);
+      if (!g) return false;
+      net = g.net;
+      p.netId = net.id;
+      p.netTravel = 0;
+      p.x = g.x;
+      p.climbing = true;
+      p.isVineSwinging = false;
+      p.ducking = false;
+      p.jumpsLeft = 2;
+      p.isDoubleJumping = false;
+      p.somersaultAngle = 0;
+      this.hands = null;
+      this.climbGrace = 0.3;
+      this.climbAssist = 0;
+      this.upIntent = 0;
+      this.jumpBufferTimer = 0;
+      this.input.state.jumpPressed = false;
+      sound.playVineGrab();
+    }
+    const inp = this.input.state;
+    this.climbGrace = Math.max(0, this.climbGrace - dt);
+    if (this.climbGrace > 0) inp.jumpPressed = false;
+    p.climbing = true;
+    p.grounded = false;
+    p.vx = 0;
+    p.vy = 0;
+    const dx = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
+    const dy = (inp.down ? 1 : 0) - (inp.up ? 1 : 0);
+    let r = stepOnNet(net, p.x, p.y, dx, dy, dt);
+    // across the side of one net onto another hung beside it: he takes the next one in the leading hand (net.ts netBeside)
+    if (r.atSide !== 0 && r.atSide === dx) {
+      const next = netBeside(this.nets, net, r.x, r.y, dx);
+      if (next) {
+        net = next;
+        p.netId = next.id;
+        r = { ...r, ...stepOnNet(next, r.x, r.y, dx, 0, dt) };
+      }
+    }
+    p.x = r.x;
+    p.y = r.y;
+    p.netTravel = (p.netTravel ?? 0) + r.moved;
+    // (holding still is his thumb off it too: pushing against a net's side, he is not moving but not waiting either)
+    p.netStill = stepNetStill(p.netStill ?? 0, true, dx !== 0 || dy !== 0 ? 1 : r.moved, dt);
+    if (dx !== 0) p.facing = dx as 1 | -1;
+    if (r.moved > 0 && this.treeClimbAudioTimer <= 0) {
+      sound.playTreeClimb();
+      this.treeClimbAudioTimer = rustleGap({ climbSpeed: NET.up }, Math.random());
+    }
+    const off = (cool: number) => {
+      p.climbing = false;
+      p.netId = undefined;
+      p.netStill = 0;
+      this.netCooldown = cool;
+    };
+    if (inp.jumpPressed) {
+      // a jump leaps off, as off a trunk (Natural Exit C of the climb)
+      inp.jumpPressed = false;
+      off(0.42);
+      const jumpDir = this.leapDir(p.facing);
+      p.facing = jumpDir;
+      p.vx = jumpDir * 330;
+      p.vy = -PHYS.treeLeapV;
+      this.launched = true;
+      p.jumpsLeft = 2;
+      p.squashX = 0.8;
+      p.squashY = 1.3;
+      sound.playJump();
+      return true;
+    }
+    // (not on the grab itself, nor before he has climbed: a grab at a net's top from the ledge beside it vaulted him straight back onto it)
+    if (p.y <= net.top + NET.hands + 0.5 && (dy < 0 || dx !== 0) && this.climbGrace <= 0 && (p.netTravel ?? 0) > 4) {
+      // up at the top, or across toward a ledge there: onto it, as off a trunk's top (Natural Exit A)
+      const ledge = netVault(this.platforms, p.x, p.y);
+      const toward = ledge ? (p.x < ledge.x ? 1 : p.x > ledge.x + ledge.width ? -1 : 0) : 0;
+      if (ledge && (dy < 0 || (toward !== 0 && toward === dx))) {
+        off(0.35);
+        const dir = p.x < ledge.x + 8 ? 1 : p.x > ledge.x + ledge.width - 8 ? -1 : dx || p.facing;
+        p.y = Math.min(p.y, ledge.y) - 12;
+        p.vy = -190;
+        p.vx = dir * 160;
+        p.facing = dir as 1 | -1;
+        p.jumpsLeft = 2;
+        sound.playJump();
+        return true;
+      }
+    }
+    if (r.atBottom && dy > 0) {
+      // down at the bottom: he lets go and drops the last bit (as off a trunk's foot, Natural Exit B)
+      off(0.3);
+      return true;
+    }
+    return true;
+  }
+
   private updateRope(dt: number): boolean {
     const p = this.player;
     this.ropeCooldown = Math.max(0, this.ropeCooldown - dt);
     // (where he last stood: a rope jumped for from its own ledge is caught falling, below)
     if (p.grounded) this.ropeFrom = { x: p.x, y: p.y };
+    if (p.grounded || p.climbing) this.lineHeld = false;
     if (!this.ropes.length || !this.skills.has('shimmy')) {
       if (p.hanging) p.hanging = false;
       return false;
@@ -6241,13 +6439,17 @@ export class GameEngine {
         // (from beside a post, over the ledge it stands on, counts: a jump straight up next to the post catches the rope's end, and he
         // is slid onto it. Play-testers jumped up beside the post and missed, by a body's width)
         if (p.x < r.x0 - ROPE_GRAB || p.x > r.x1 + ROPE_GRAB) continue;
+        // (a line a winch is jerking cannot be caught: pieces/winchPiece.ts, Rope.jerk)
+        if (r.jerk) continue;
         const ry = ropeYAt(r, p.x);
         // his hands are on the rope: rising through it, or falling past it with Up held. A rope over a gap (`required`) that he jumped
         // for from its own ledge is caught falling too: a flick a little early tops out short of the rope's end, and on the way down his
         // hands passed back through the rope he was drawn reaching for (8-2's first-timer, w8-rope2: every heart fall at its ropes). Only
         // from its own ledge: a fall from a shelf above, in a climb (1-4, 2-6, 3-4, 4-1), lands on the shelf below as before
         const ownJump = r.required && !!from && (Math.abs(from.y - r.g0) < 12 || Math.abs(from.y - r.g1) < 12) && from.x > r.x0 - ROPE_FROM && from.x < r.x1 + ROPE_FROM;
-        if (handY > ry - 12 && handY < ry + 30 && (p.vy < 40 || inp.up || this.upIntent > 0 || ownJump)) {
+        // (a soldiers' line is caught falling from another line, taut or hanging: the catch is his hands', not his thumb's, 4-4)
+        const fromLine = r.look === 'line' && this.lineHeld;
+        if (handY > ry - 12 && handY < ry + 30 && (p.vy < 40 || inp.up || this.upIntent > 0 || ownJump || fromLine)) {
           rope = r;
           break;
         }
@@ -6277,6 +6479,15 @@ export class GameEngine {
     }
 
     // hanging
+    // (the line he hangs from jerks under a winch: he is shaken off, straight down, pieces/winchPiece.ts)
+    if (rope.jerk) {
+      p.hanging = false;
+      this.ropeCooldown = 0.6;
+      p.vx = 0;
+      p.vy = 60;
+      p.jumpsLeft = 1;
+      return false;
+    }
     this.ropeGrace = Math.max(0, this.ropeGrace - dt);
     if (this.ropeGrace > 0) inp.jumpPressed = false;
     const dir = (inp.right ? 1 : 0) - (inp.left ? 1 : 0);
@@ -6292,6 +6503,7 @@ export class GameEngine {
     const lo = rope.x0, hi = rope.x1, step = ROPE_SLIDE * dt;
     p.x = p.x < lo ? Math.min(lo, p.x + step) : p.x > hi ? Math.max(hi, p.x - step) : p.x;
     p.y = ropeYAt(rope, p.x) + HANG_DROP;
+    this.lineHeld = rope.look === 'line';
 
     // let go
     const off = (vx: number, vy: number, cool: number) => {
@@ -6320,7 +6532,8 @@ export class GameEngine {
       p.jumpsLeft = 1;
       return false;
     }
-    if (atEnd && dir !== 0 && ((dir < 0 && p.x <= rope.x0) || (dir > 0 && p.x >= rope.x1))) {
+    // (a soldiers' line has no ledge under its end: he holds on there, hanging is his rest; only a jump or Down lets go, 4-4)
+    if (atEnd && dir !== 0 && rope.look !== 'line' && ((dir < 0 && p.x <= rope.x0) || (dir > 0 && p.x >= rope.x1))) {
       // walked off the end: he lets go over the ledge and lands on it
       off(dir * 90, 0, 0.3);
       p.jumpsLeft = 2;
@@ -6811,6 +7024,7 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.airRide = 0;
     this.bar!.putBack(p.x, p.y, this.gameTime);
     if (this.pieces.length) respawnPieces(this.pieces, this.pieceHost);
   }
@@ -6859,6 +7073,7 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.airRide = 0;
     if (this.help) this.helpPutBack(fellX);
     else this.rungPutBack(fellX);
     if (ledge) {
@@ -7046,6 +7261,7 @@ export class GameEngine {
     this.camera.targetX = this.camera.x;
     this.camera.targetY = this.camera.y;
     this.camAnchorY = NaN;
+    this.airRide = 0;
     this.camRunK = 0;
     this.camRunSlow = 0;
     // a put-back is a cut under the shut iris: nothing the last life left on the screen is there when it opens (FIX-284b: the world
@@ -7448,14 +7664,23 @@ export class GameEngine {
   /** a piece's frame this step (PieceHost.frame: a giant and him; cleared before the pieces step, so it holds only while a piece asks),
    *  and how much wider than usual the view is open for it now (1 = the usual view; eased: bossCamera.ts frameWide) */
   private camFrame: Box | null = null;
+  /** his feet's last grounded y: the floor a shelter is judged over (shelterFrame) */
+  private shelterFeetY: number | null = null;
   /** each calmed want's calm part its moments were last published for (stepWants: wantMoments, only when its part changes) */
   private readonly wantPartSeen = new WeakMap<object, string>();
   /** the want kit's boxes Dot's card keeps clear of (guideView: GuideView.wants), refilled in place */
   private readonly guideWants: Box[] = [];
+  /** the guide's keep-outs when a shelter joins the wants' (guideView), refilled in place */
+  private readonly guideKeep: Box[] = [];
   private frameWide = 1;
+  /** a mist band's run ahead and him, to frame (w4Play.ts look `ahead`; set by updateCamera's look, read by frameWideStep the next frame) */
+  private lookFrame: Box | null = null;
+  /** a mist's look: where it last aimed the view, and how much it holds it now (eased out as it ends: MIST_LOOK.out) */
+  private mistAim: { x: number; y: number } | null = null;
+  private mistU = 0;
   /** the framed view, eased: wider while a piece asks for a box the usual view cannot hold, back to the usual view when none does */
   private frameWideStep(dt: number) {
-    const fb = this.camFrame, was = this.frameWide;
+    const fb = this.camFrame ?? this.lookFrame, was = this.frameWide;
     if (!fb && was === 1) return;
     const upright = this.viewCssH > this.viewCssW;
     // (the USUAL view's size and band: what it shows at wide 1; the view now is `was` times that)
@@ -7553,12 +7778,50 @@ export class GameEngine {
       : span && mid >= span.x0 && mid <= span.x1 ? mid - chaseBack(vw, span.ahead) : eased.x - vw * FRAME.across + this.camLookX + runX;
     this.camera.targetY = eased.y - vh * feetAt;
     // 4-6's mist (w4Play.ts): standing still on a mist spot, the view drifts over to the way up the settling mist is showing him
-    const look = this.w4?.look(p.x, p.y);
+    // (a mist band's look over one stretch is OVER once its hold and ease back are (MIST_LOOK): from then on it is no look at all, so the
+    //  view is the one the same stand gives with no mist, the at-rest look and the landing included (the lead's ruling 12-17, ENG-MISTREST:
+    //  it stayed a look while he stood on the settled spot, and the landing look, which runs only with no look, never came back))
+    const seen = this.w4?.look(p.x, p.y) ?? null;
+    const over = !!seen?.mist && !!seen.ahead && (seen.since ?? -1) >= MIST_LOOK.hold + MIST_LOOK.back;
+    const look = over ? null : seen;
+    if (!look) this.lookFrame = null;
+    let aim: { x: number; y: number; u: number } | null = null;
     if (look) {
       // (a knot, on a wide view: kept 110 px in from the left edge, clear of Dot's banner across the middle of the screen)
-      const lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;
-      this.camera.targetX += (lx - this.camera.targetX) * look.u;
-      this.camera.targetY += (look.y - vh / 2 - this.camera.targetY) * look.u;
+      let lx = look.leftX !== undefined && vw > vh * 1.3 ? look.leftX - 110 : look.x - vw / 2;
+      let u = look.u;
+      // (a mist band over one stretch, 4-3: the run ahead, its next ledges, is FRAMED, and he is never off the screen (the lead, 12-15: he
+      //  still has control while it is framed). With him where it fits, the view moved just enough to hold both; where it does not, the
+      //  view opens as wide as a readable Pokey allows (frameWide, lookFrame), him at its near edge and as much of the run ahead as fits;
+      //  MIST_LOOK.hold s after the mist is fully shown it eases back to the usual view: w4Play.ts MIST_LOOK, ENG-MIST)
+      if (look.ahead) {
+        const a = look.ahead, pad = GIANT_FRAME.padX;
+        const x0 = Math.min(a.x0, p.x - HERO_KEEP), x1 = Math.max(a.x1, p.x + HERO_KEEP);
+        const withHim = x1 - x0 + 2 * pad <= vw;
+        if (withHim) lx = keepInView(lx, vw, x0, x1, pad);
+        else lx = a.x0 + a.x1 >= 2 * p.x ? p.x - HERO_KEEP - pad : p.x + HERO_KEEP + pad - vw;
+        this.lookFrame = u > 0.5 ? { x0, x1, y0: a.y0, y1: Math.max(a.y1, p.y) } : null;
+        // (held MIST_LOOK.hold s after the mist is fully shown, then eased back over MIST_LOOK.back s, whether the run ahead fit beside him
+        //  (the view leaned just enough) or not (the view opened): either way it then ends, `over` above)
+        const since = look.since ?? -1;
+        const k = since < 0 ? 0 : Math.max(0, Math.min(1, (since - MIST_LOOK.hold) / MIST_LOOK.back));
+        u *= 1 - k * k * (3 - 2 * k);
+        if (k >= 1) this.lookFrame = null;
+      } else this.lookFrame = null;
+      aim = { x: lx, y: look.y - vh / 2, u };
+      if (look.mist) this.mistAim = { x: lx, y: look.y - vh / 2 };
+    }
+    // (a mist's look lets go gently: it ended at once as he stepped off his spot, and the view lurched 70-84 px in a frame. Its blend falls
+    //  over MIST_LOOK.out s, toward where it last looked; a knot's and a tree fall's are as they were)
+    if (look?.mist || (!look && this.mistAim)) {
+      const want = look?.mist ? aim!.u : 0;
+      this.mistU = want >= this.mistU ? want : Math.max(want, this.mistU - dt / MIST_LOOK.out);
+      if (this.mistAim && this.mistU > 0) aim = { ...this.mistAim, u: this.mistU };
+      if (this.mistU <= 0) this.mistAim = null;
+    }
+    if (aim) {
+      this.camera.targetX += (aim.x - this.camera.targetX) * aim.u;
+      this.camera.targetY += (aim.y - this.camera.targetY) * aim.u;
       // (never so far that he leaves the view: his feet stay above the bottom tenth)
       this.camera.targetY = Math.max(this.camera.targetY, p.y - vh * 0.9);
     }
@@ -7601,6 +7864,10 @@ export class GameEngine {
         landX = v.x - this.camera.targetX;
         landY = v.y - this.camera.targetY;
       }
+    } else {
+      // (no landing look here: no at-rest frame either, and the dwell starts again when it is back)
+      this.camLandRest = false;
+      this.camStill = 0;
     }
     // (the shift that shows the landing eases in and out, never all at once: a turn on a stone between two gaps, or a turn on a swing,
     // swapped the landing from one side to the other and the view jumped 130-200 px in a frame, QA 2026-10-28 `camjump`; a landing
@@ -7665,8 +7932,13 @@ export class GameEngine {
     // (the height he will top out at, from his climb now: the view starts toward it on the bounce's first frame, so at no more than
     // CAM_RISE_STEP a frame it is there by the top, INT-1-1 delta 2: read from where he is, it started too late to ease)
     const topY = !p.grounded && p.vy < 0 ? p.y - (p.vy * p.vy) / (2 * PHYS.gravUp) : p.y;
-    const lift = !p.grounded && Number.isFinite(this.camAnchorY) && topY + JUMP_RISE < this.camAnchorY;
-    const refY = p.grounded || !Number.isFinite(this.camAnchorY) ? p.y : Math.min(this.camAnchorY, Math.max(topY, 3 * topY + 3 * JUMP_RISE - 2 * this.camAnchorY));
+    // (riding rising air with the leaf open (warm air, a vent, a piece's wake: airRide) is no hop: the height kept is his own, so the view
+    //  climbs with him and his head never goes under the HUD at the top of the ride. Sideways at 4-6's twist and toy 4-92 he hovered 113 px
+    //  over the height he left, under a jump's rise, and the hop rule held the view: his head 74 px into the HUD band for seconds, ENG-46F)
+    if (p.grounded || p.climbing || p.hanging || p.isVineSwinging || p.swim) this.airRide = 0;
+    const riding = this.airRide > 0;
+    const lift = riding || (!p.grounded && Number.isFinite(this.camAnchorY) && topY + JUMP_RISE < this.camAnchorY);
+    const refY = p.grounded || !Number.isFinite(this.camAnchorY) || riding ? Math.min(p.y, topY) : Math.min(this.camAnchorY, Math.max(topY, 3 * topY + 3 * JUMP_RISE - 2 * this.camAnchorY));
     this.camera.targetY = Math.min(this.camera.targetY, underHud(refY, band));
     // a piece's focus (PieceHost.focus: a vine snake on his liana, its tell and its trip down to his hands): the box between the HUD band
     // and the view's foot where it fits, him whole and as much of the threat's side as fits where not (cameraFollow.ts focusY)
@@ -7758,6 +8030,11 @@ export class GameEngine {
   private abyssLip = NaN;
   private camLedge: Platform | null = null;
   private camLand: Box | null = null;
+  /** the landing shown is the at-rest one (REST_LAND): upright, him and its near part are framed (restFrame) */
+  private camLandRest = false;
+  /** how long he has stood still on `camStillOn` (s): the at-rest look waits REST_LAND.dwell */
+  private camStill = 0;
+  private camStillOn = -1;
   private camLandKeep = 0;
   /**
    * The landing the view should show as well as him. A stage that runs along a set path (4-7 down the cliff: w4.route) shows the next
@@ -7766,6 +8043,8 @@ export class GameEngine {
    */
   private landingToShow(dt: number): Box | null {
     const p = this.player;
+    // (set again below only where the at-rest landing is the one shown)
+    this.camLandRest = false;
     if (p.grounded && this.standingOnId >= 0) {
       if (this.camLedge?.id !== this.standingOnId) this.camLedge = this.platforms.find((q) => q.id === this.standingOnId) ?? null;
     }
@@ -7777,9 +8056,11 @@ export class GameEngine {
       // (upright, the WHOLE perch, so the swing camera widens and leads to show where it ends: cameraFollow.ts SWING_CAM)
       this.camLand = landingAhead(sv.x, this.camFacing, hang, this.platforms, this.vines.filter((v) => v !== sv), this.viewCssH > this.viewCssW);
       this.camLandKeep = 1.2;
+      this.camStill = 0;
       return this.camLand;
     }
     if (p.climbing || p.hanging) {
+      this.camStill = 0;
       this.camLand = null;
       return null;
     }
@@ -7789,6 +8070,7 @@ export class GameEngine {
     const mcRoute = this.mc?.route;
     const route = this.proto?.w4?.route ?? (mcRoute && ledge && mcRoute.indexOf(ledge.id) >= 0 && mcRoute.indexOf(ledge.id) + 1 < mcRoute.length ? mcRoute : undefined);
     if (route && ledge) {
+      this.camStill = 0;
       const i = route.indexOf(ledge.id);
       const next = i >= 0 && i + 1 < route.length ? this.platforms.find((q) => q.id === route[i + 1]) : undefined;
       if (!next) return null;
@@ -7807,9 +8089,19 @@ export class GameEngine {
       return landingBox(x, next.y, Math.sign(next.x + next.width / 2 - p.x) || p.facing);
     }
     if (p.grounded && ledge && Math.abs(p.y - ledge.y) < 4) {
-      this.camLand = landingAhead(p.x, p.facing, ledge, this.platforms, this.vines);
+      // (at rest on the edge, the near part of the landing and the air over it: cameraFollow.ts REST_LAND; not on a tower stage, whose
+      //  view is its climb's, towerLead.
+      //  It waits REST_LAND.dwell of standing still on this ledge, so a short stop at the edge between hops moves nothing)
+      const still = Math.abs(p.vx) < REST_LAND.still;
+      this.camStill = still && this.camStillOn === ledge.id ? this.camStill + dt : still ? dt : 0;
+      this.camStillOn = ledge.id;
+      const rest = this.camStill >= REST_LAND.dwell && !(this.currentStage as { gen2?: { tower?: unknown } }).gen2?.tower;
+      this.camLand = landingAhead(p.x, p.facing, ledge, this.platforms, this.vines, false, rest);
+      this.camLandRest = rest && !!this.camLand;
       this.camLandKeep = 1.2;
     } else if (!p.grounded) {
+      this.camLandRest = false;
+      this.camStill = 0;
       this.camLandKeep -= dt;
       if (this.camLandKeep <= 0) this.camLand = null;
     }
@@ -7995,16 +8287,19 @@ export class GameEngine {
     // a swinging vine within reach is taught now, ahead of a card still waiting and after only a short breather from the last lesson:
     // grabbing, pumping and letting go are all needed the moment he jumps for it (QA, 1-6, 2026-10-26: a gap card just before the vine
     // left the swing's lesson waiting until after his first let-go)
-    const id = picked === 'swing' ? picked : this.lessonWaiting?.id ?? picked;
+    // (and the goal's: it goes next once the shrine is on screen, ahead of a lesson waiting; ENG-QUEUE4)
+    const id = picked === 'swing' || (picked && GOAL_LESSONS.has(picked)) ? picked : this.lessonWaiting?.id ?? picked;
     // (where the thing it is about stands: the picked one's, or the waiting one's as it was picked; lessons.ts lessonPickedAt)
-    const thingX = id === picked && !(picked !== 'swing' && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
+    const thingX = id === picked && !(picked !== 'swing' && !(picked && GOAL_LESSONS.has(picked)) && this.lessonWaiting) ? lessonPickedAt() : this.lessonWaiting?.x;
     // (nor is a danger's lesson held back by the breather after a harmless one: the petals' lesson at 2.6 s held the gap's back for six
     // seconds, past the first gap of 1-8 and 2-2's first river, QA 2026-10-28)
-    if (!id || (quiet && id !== 'swing' && !(this.lessonLast && HARMLESS_LESSONS.has(this.lessonLast) && !HARMLESS_LESSONS.has(id)))) return;
+    // (nor the goal's, the stage's last chance to be seen: GOAL_LESSONS. 1-1: the last flag's lesson's breather ran out at the shrine)
+    if (!id || (quiet && id !== 'swing' && !GOAL_LESSONS.has(id) && !(this.lessonLast && HARMLESS_LESSONS.has(this.lessonLast) && !HARMLESS_LESSONS.has(id)))) return;
     // only when stopping cannot hurt him: standing or holding on, not hurt, no foe at hand, nothing falling on him (lessons.ts cardSafe).
     // The swing's lesson may also come on the vine: a liana keeps swinging with no thumb, and a lesson that waited for him to land came
     // only after his first let-go, when grabbing, pumping and letting go had all been needed already (QA, 1-6, 2026-10-26)
-    if (!this.safeToStop(id === 'swing')) {
+    // (the goal's line is a line, not a pause: it does not wait for a safe stop, ENG-QUEUE4)
+    if (!GOAL_LESSONS.has(id) && !this.safeToStop(id === 'swing')) {
       this.lessonWaiting ??= { id, at: this.gameTime, ...(thingX !== undefined ? { x: thingX } : {}) };
       return;
     }
@@ -8069,6 +8364,48 @@ export class GameEngine {
     drawEdgeMarks(ctx, img, W2_FRAMES, this.marks, n, this.gameTime, stillMarks());
     ctx.restore();
   }
+  /** the want's things the kit lists (puzzlePlay.ts wantThings) and the one marker each, reused (ENG-CAM39 job 16) */
+  private readonly thingBuf: WantThing[] = [];
+  private readonly thingMk: ThingMark = { side: 1, x: 0, y: 0 };
+  /** (Dot's card, read from the boxes it is drawn in: dotCardHit.ts; the marker keeps off it) */
+  private readonly onCard = (x: number, y: number): boolean => cardTrail.hit(x, y, performance.now());
+  /** (the marker's face: the thing's own picture, the kit's; one bound function, nothing made per frame) */
+  private thingVariant: WantThing['variant'] = 'pup';
+  private readonly thingFace = (c: CanvasRenderingContext2D, x: number, y: number, r: number): void => { this.kit?.drawThingIcon(c, this.thingVariant, x, y, r); };
+  /**
+   * the want's thing's edge marker (edgeMarker.ts thingMark): while a want waits for its thing, he is in its room and the thing is off his
+   * screen, an amber marker at the edge on its side carrying its picture. Any stage with a `gives` row (never a stage id)
+   */
+  private drawThingMarks(ctx: CanvasRenderingContext2D, dpr: number): void {
+    const kit = this.kit;
+    if (!kit) return;
+    const n = kit.wantThings(this.thingBuf);
+    if (!n) return;
+    const v = this.fillMarkView();
+    const him = this.player.x + this.player.width / 2;
+    for (let i = 0; i < n; i++) {
+      const th = this.thingBuf[i];
+      if (!thingMark(th, him, v, this.thingMk, this.onCard)) continue;
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this.thingVariant = th.variant;
+      drawThingMark(ctx, this.thingMk, this.gameTime, stillMarks(), this.thingFace);
+      ctx.restore();
+    }
+  }
+  /** the marker view (the camera, the zoom, the screen and its insets) filled for this frame */
+  private fillMarkView(): MarkView {
+    const v = this.markView;
+    v.camX = this.camera.x;
+    v.camY = this.camera.y;
+    v.vw = this.camera.viewportWidth;
+    v.vh = this.camera.viewportHeight;
+    v.zoom = this.zoom;
+    v.w = this.viewCssW || v.vw * v.zoom;
+    v.h = this.viewCssH || v.vh * v.zoom;
+    v.ins = safeInsets(v.w, v.h);
+    return v;
+  }
   /** spookMarks without the returned object (the draw's own call: nothing allocated) */
   private countMarks(): number {
     if (!this.follow) return 0;
@@ -8094,6 +8431,7 @@ export class GameEngine {
     const cfg = this.currentStage.config;
     out.live = !this.isGameOver;
     out.flight = !!this.dotRun;
+    out.dotOut = !!this.w4?.dotOut();
     out.slide = !!this.slideRun?.sliding;
     out.lostWatch = !!this.currentStage.lostPlaces?.length;
     out.stageId = cfg.id;
@@ -8143,7 +8481,22 @@ export class GameEngine {
     out.fernHelp = this.fernHelp;
     out.w5 = this.w5?.guideThings ?? NO_W5_THINGS;
     // (the want kit's boxes her card keeps clear of: each wanting animal and the answer she points at, wantArt.ts wantKeepOuts)
-    out.wants = this.wants ? wantKeepOuts(this.wants, this.gameTime, this.guideWants) : NO_W5_THINGS;
+    const wantsOut = this.wants ? wantKeepOuts(this.wants, this.gameTime, this.guideWants) : NO_W5_THINGS;
+    // (and a shelter from falling rocks he is under or coming to, both shapes: her card is about it ("Under the ledge, quick!"), so it
+    //  never covers the roof: cameraFollow.ts shelterRoof, the roof of the shelter the sideways view frames; ENG-CAM39 job 12b)
+    const rockDrops = this.proto?.w4?.rocks;
+    const shelter = rockDrops?.length ? shelterRoof(this.platforms, rockDrops, this.player.x, this.shelterFeetY ?? this.player.y, this.camera.viewportWidth) : null;
+    // (and what a piece shows that the stage is about right now, 4-2's feather while it drifts: pieces/featherPiece.ts guideWants; job 15)
+    const keep = this.guideKeep;
+    keep.length = 0;
+    if (this.pieces.length) piecesGuideWants(this.pieces, keep);
+    if (shelter || keep.length) {
+      for (const b of wantsOut) keep.push(b);
+      if (shelter) keep.push(shelter);
+      out.wants = keep;
+    } else out.wants = wantsOut;
+    // (a story panel holding play: her tips wait, and a card up steps aside until it closes: DotGuide.tsx; job 15)
+    out.storyPanel = !!this.panelHold;
     out.kit = this.kit?.guideThings ?? NO_W5_THINGS;
     out.moments = this.moments;
     out.popups = this.floatingTexts;
@@ -8629,7 +8982,10 @@ export class GameEngine {
     // ENG-26r: the backdrop, its vignette and the rivers' soil were drawn in full and then covered, 4 to 6 screens of image a frame)
     const wallView = { x0: this.camera.x, x1: this.camera.x + vw, y0: this.camera.y, y1: this.camera.y + vh };
     const walled = !!this.proto?.bankWall && earthWallCovers(this.proto.bankWall, wallView, Math.max(Math.abs(shakeX), Math.abs(shakeY)) + 1);
-    if (!ownScene && !walled) {
+    // (a stage with its own sky, 4-4's storm (pieces/linePiece.ts, lineArt.ts drawStorm: it covers the whole view), draws none of the
+    //  world's strips under it: drawn and then covered, they cost about 3 screens of image a frame, drawcheck 4-71/4-73/4-74 land, ENG-44A)
+    const ownSky = !!this.currentStage.sky;
+    if (!ownScene && !walled && !ownSky) {
       renderScenery(ctx, world.id, this.camera.x - shakeX, this.camera.y - shakeY, vw, vh, this.gameTime, this.quality > 0, stripVh);
       // the falling petals or leaves drift behind the stage, so the ground and its soil hide them (scenery.ts renderDrift; BUILD-24c)
       setWeatherAvoid(this.player.x - this.camera.x, this.player.y - 28 - this.camera.y);
@@ -8874,6 +9230,12 @@ export class GameEngine {
     drawCrumbleTiles(ctx, this.platforms, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
     drawZoneBases(ctx, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
     if (lair && this.currentStage.arena) drawLairWorld(ctx, lair, this.currentStage.arena, lairView, this.gameTime);
+
+    // climbable nets (behind the hero; netArt.ts: a code stand-in until the painted set lands)
+    if (this.nets.length) {
+      drawNets(ctx, this.nets, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+      this.w4?.drawOverNets(ctx, this.gameTime, { x0: this.camera.x, x1: this.camera.x + this.camera.viewportWidth });
+    }
 
     // Shimmy ropes (behind the hero)
     if (this.ropes.length) {
@@ -9310,6 +9672,8 @@ export class GameEngine {
     }
     // (a little one spooked back off the screen: its edge marker, under the iris)
     if (this.follow) this.drawSpookMarks(ctx, dpr);
+    // (a want's thing off his screen while he is in its room: its edge marker, ENG-CAM39 job 16)
+    if (this.kit) this.drawThingMarks(ctx, dpr);
     // (the hunted ground on the screen: the hush's cool and vignette, and the last lantern's warm glow on its edge when it is off the view)
     if (this.currentStage.hush) this.drawHushScreen(ctx);
     this.drawIris(ctx);
@@ -10745,6 +11109,8 @@ export class GameEngine {
       vines: this.vines,
       collectibles: this.collectibles,
       zones: this.currentStage.zones ?? [],
+      nets: this.nets,
+      moment: (m) => { if (!this.moments.includes(m)) this.moments.push(m); },
       punch: p.punching && (p.attackU ?? 1) < 0.6 ? { x: p.x + p.facing * 40, y: p.y - 40 } : null,
       hidden: hidden(this.proto?.bushes ?? [], me) || this.w4!.behindFall(p.x, p.y),
       hurt: (dir) => {
@@ -10752,10 +11118,22 @@ export class GameEngine {
         p.vx = dir * 240;
         this.camera.trauma = Math.min(1, this.camera.trauma + 0.3);
       },
-      tip: (key, text, seconds) => {
+      // (a kit tip that names the thing it teaches (the chimes) is that thing's first-time teach: said once per save on Tips, whichever of it,
+      //  a stage's row naming the same thing or a zone's fallback comes first; it does not wait out Tips' busy cap, ENG-CHIME)
+      tip: (key, text, seconds, o) => {
         if (tipHeard(id, key)) return;
+        // (a kit tip about a thing the stage teaches itself, still to come ahead of him, waits for it, and is not marked sent: one line for one
+        //  lesson. 4-4's kit chime tip fired 240 px before the stage's chime row and, on Help, that row was then the same thing again)
+        // (`at`: where the thing it is about stands, the ringing chime: only a teach laid at or before it is due for it)
+        if (o?.thing && teachDue(o.thing, this.proto?.hints ?? [], p.x, o.at)) return;
         markTipHeard(id, key);
-        this.guide(text, seconds);
+        // (a story moment, o.story: its speaker named and held as a story line the stage lays, GuideOpts `laid`: the 60 s wait)
+        const g = {
+          ...(o?.thing ? { thing: o.thing } : {}),
+          ...(o?.story ? { who: o.who ?? ('Dot' as const), laid: true as const } : o?.who && o.who !== 'Dot' ? { who: o.who } : {}),
+          ...(o?.teach ? { teach: true as const } : {}),
+        };
+        this.guide(text, seconds, Object.keys(g).length ? g : undefined);
       },
       // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
       // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
@@ -11153,6 +11531,13 @@ export class GameEngine {
    */
   private sayLaid(text: string, seconds: number, who: RaceEndWho = 'Dot', o?: { about?: readonly string[]; closes?: string }) {
     this.guide(text, seconds, { who, laid: true, ...(o?.about?.length ? { about: o.about } : {}), ...(o?.closes ? { closes: o.closes } : {}) });
+  }
+
+  /** the locked exit's line (a must on every help setting), remembered so it comes down once the exit unlocks (`bud`: a great bud's
+   *  words, down as soon as the bud opens) */
+  private sayLock(text: string, bud: boolean) {
+    this.lockSaid.set(text, bud);
+    this.guide(text, 3, LOCK_LINE);
   }
 
   /** a guiding line: kept as the stage hint (one at a time), and handed to the app for Dot to say */

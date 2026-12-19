@@ -1,0 +1,80 @@
+# pagebot44-4-3-adult-normal-upright-count on e6d5e1dad94625e960e0a88a37ac20282dbb16b3 (the freeze; vite dev in wt43; REL-44/tools/pagebot44.mjs = REL-42's pagebot42.mjs: every card tapped after its read time, the page's own matchMedia; a fresh save)
+Thu Dec 17 22:35:26 EST 2026
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":157,"end":"shrine","g":144.3,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:24 SCORE 5,550 BEST New! PETALS 32/33"}
+  SAID 3s x687: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.6s x844: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID CARD SHOWN 1 x1034: {"op":1,"vis":"visible","x":16,"y":144,"w":340,"h":97,"vw":390,"vh":844} A curled fern! Ferns open for a sloth who waits.
+  SAID 10.8s x1586: DotFlick up to hop up or over.Skip tips
+  SAID 12.3s x2010: Dot+2Flick up to hop up or over.Skip tips
+  SAID CARD SHOWN 2 x2010: {"op":1,"vis":"visible","x":16,"y":150,"w":229,"h":90,"vw":390,"vh":844} Flick up to hop up or over.
+  SAID 12.9s x2185: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 13.5s x2332: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 14.5s x2609: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID CARD SHOWN 3 x2609: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} When the chimes ring, a gust is coming. Hold tight!
+  SAID 19.1s x3675: Dot+2When the chimes ring, a gust is coming. Hold tight!
+  SAID 20.6s x3840: DotSlide your thumb down to climb down.
+  SAID 21.2s x3840: Dot+2Slide your thumb down to climb down.
+  SAID 21.7s x3840: Dot+1Slide your thumb down to climb down.
+  SAID CARD SHOWN 4 x3840: {"op":1,"vis":"visible","x":16,"y":568,"w":319,"h":52,"vw":390,"vh":844} Slide your thumb down to climb down.
+  SAID 25.3s x4143: DotSlide your thumb down to climb down.
+  SAID 53.7s x7270: DotA flag! Fall, and you start again here.
+  SAID 54.3s x7426: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 54.8s x7583: Dot+1Thick mist! Maybe it settles for sloths who wait.
+  SAID 55.8s x7859: DotThick mist! Maybe it settles for sloths who wait.
+  SAID CARD SHOWN 6 x7859: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Thick mist! Maybe it settles for sloths who wait.
+  SAID 75.2s x11025: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID CARD SHOWN 7 x11458: {"op":1,"vis":"visible","x":16,"y":512,"w":340,"h":134,"vw":390,"vh":844} Pokey, the soldiers keep asking how to open the flower. It's
+  SAID 100.8s x14546: DotShaky branches drop. Don't stop on them!
+  SAID CARD SHOWN 8 x14988: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Shaky branches drop. Don't stop on them!
+  SAID 113.1s x15656: DotDon't look at my tail. Molting season. A real season.
+  SAID CARD SHOWN 9 x16089: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Don't look at my tail. Molting season. A real season.
+  SAID 139.6s x20622: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 140.2s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+  SAID CARD SHOWN 10 x20622: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0
+Thu Dec 17 22:38:07 EST 2026
+# said (the lines on the card, as read off the page):
+   3s x687: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+   3.6s x844: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+   CARD SHOWN 1 x1034: {"op":1,"vis":"visible","x":16,"y":144,"w":340,"h":97,"vw":390,"vh":844} A curled fern! Ferns open for a sloth who waits.
+   10.8s x1586: DotFlick up to hop up or over.Skip tips
+   12.3s x2010: Dot+2Flick up to hop up or over.Skip tips
+   CARD SHOWN 2 x2010: {"op":1,"vis":"visible","x":16,"y":150,"w":229,"h":90,"vw":390,"vh":844} Flick up to hop up or over.
+   12.9s x2185: DotWhen the chimes ring, a gust is coming. Hold tight!
+   13.5s x2332: Dot+2When the chimes ring, a gust is coming. Hold tight!
+   14.5s x2609: Dot+1When the chimes ring, a gust is coming. Hold tight!
+   CARD SHOWN 3 x2609: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} When the chimes ring, a gust is coming. Hold tight!
+   19.1s x3675: Dot+2When the chimes ring, a gust is coming. Hold tight!
+   20.6s x3840: DotSlide your thumb down to climb down.
+   21.2s x3840: Dot+2Slide your thumb down to climb down.
+   21.7s x3840: Dot+1Slide your thumb down to climb down.
+   CARD SHOWN 4 x3840: {"op":1,"vis":"visible","x":16,"y":568,"w":319,"h":52,"vw":390,"vh":844} Slide your thumb down to climb down.
+   25.3s x4143: DotSlide your thumb down to climb down.
+   53.7s x7270: DotA flag! Fall, and you start again here.
+   54.3s x7426: DotThick mist! Maybe it settles for sloths who wait.
+   54.8s x7583: Dot+1Thick mist! Maybe it settles for sloths who wait.
+   55.8s x7859: DotThick mist! Maybe it settles for sloths who wait.
+   CARD SHOWN 6 x7859: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Thick mist! Maybe it settles for sloths who wait.
+   75.2s x11025: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+   CARD SHOWN 7 x11458: {"op":1,"vis":"visible","x":16,"y":512,"w":340,"h":134,"vw":390,"vh":844} Pokey, the soldiers keep asking how to open the flower. It's
+   100.8s x14546: DotShaky branches drop. Don't stop on them!
+   CARD SHOWN 8 x14988: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Shaky branches drop. Don't stop on them!
+   113.1s x15656: DotDon't look at my tail. Molting season. A real season.
+   CARD SHOWN 9 x16089: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} Don't look at my tail. Molting season. A real season.
+   139.6s x20622: DotA Heartbloom! And it's sitting right on the shrine door.
+   140.2s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+   CARD SHOWN 10 x20622: {"op":1,"vis":"visible","x":16,"y":150,"w":340,"h":73,"vw":390,"vh":844} A Heartbloom! And it's sitting right on the shrine door.
+# page errors 0 []
+# console errors 0 []
+# lives [] hits 0 respawns 0 rescueWhy None
+# LAID x620 "A curled fern! Ferns open for a sloth who waits.": ON THE CARD: YES x3, first at 3 s x687 (67 px from its spot); frame none saved
+# LAID x1990 "When the chimes ring, a gust is coming. Hold tight!": ON THE CARD: YES x5, first at 12.9 s x2185 (195 px from its spot); frame none saved
+# LAID x7400 "Thick mist! Maybe it settles for sloths who wait.": ON THE CARD: YES x4, first at 54.3 s x7426 (26 px from its spot); frame none saved
+# chime rings recorded: 16 hook error: None
+# CHIME x2440 for the lane x2500-3200 (dir 1): heard and in view before the lane: NO (0 rings so; 0 rings with it in view in all)
+# CHIME x20160 for the lane x19500-20100 (dir -1): heard and in view before the lane: NO (0 rings so; 2 rings with it in view in all)
+# other chime lines on the card (the kit / zone): 0 []

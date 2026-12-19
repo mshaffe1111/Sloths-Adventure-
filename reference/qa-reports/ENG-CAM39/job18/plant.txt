@@ -1,0 +1,7 @@
+# PLANT: firsttimer.ts placeAt's guard removed (no 'this.puzzleWait = null'), 9:49 AM ET
+not ok 1 - a rescue inside a puzzle room's 3 s wait is not undone by the wait (the first stage that lays a puzzle room with a put-past spot)
+    2-8 room 0: rescued to 1310,560, then put back past the room at [{"x":916,"y":600,"t":3.03}]
+    0:
+# pass 0
+# fail 1
+EXIT 1

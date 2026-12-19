@@ -1,0 +1,163 @@
+# M1 on pre-M1 head d0d425734efbf3cc346c3a031dcd0acef5b8f7d6; M1 hash de0212a0e1457ee7523c12153708578bd419d405; merge-base e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2 (Mon Dec 14 23:21:45 EST 2026)
+Auto-merging src/game/engine.ts
+Automatic merge went well; stopped before committing as requested
+Squash commit -- not updating HEAD
+merge --squash EXIT 0
+M1 commit 2ac88b9aa2db7c6ea3be3a27387e86feea4962eb
+== M1 commit parents: 2 words (2 = one parent)
+== the brief's diff check: git diff --name-only de0212a0e1457ee7523c12153708578bd419d405 HEAD -- . ':!reference' (expect exactly job 16's six files)
+src/game/edgeMarker.ts
+src/game/engine.ts
+src/game/pangolinArt.ts
+src/game/puzzlePlay.ts
+src/game/w39Art.ts
+src/game/wantThing.test.ts
+  (6 files)
+  EXACTLY job 16's six files: YES
+== and those six equal freeze 3's own job-16 change: git diff de0212a0e1457ee7523c12153708578bd419d405 2ac88b9aa2db7c6ea3be3a27387e86feea4962eb -- <six> vs git diff e0b7ba89a 97199bd24 -- <six>
+  DIFFERENT
+== reference/ files that differ between de0212a0e1457ee7523c12153708578bd419d405 and M1 (freeze 3's REL-1213 + ENG-CAM39 job16 reports expected):
+      6 reference/qa-reports/ENG-CAM39/job16
+     14 reference/qa-reports/ENG-CAM39/job16/stills
+      2 reference/qa-reports/REL-1213
+     33 reference/qa-reports/REL-1213/ci-49394878716
+     38 reference/qa-reports/REL-1213/final
+      3 reference/qa-reports/REL-1213/logs
+      8 reference/qa-reports/REL-1213/stills
+      2 reference/qa-reports/REL-1213/tools
+== size scan: files ADDED vs d0d425734efbf3cc346c3a031dcd0acef5b8f7d6, blob over 1 MiB
+  1597131 reference/qa-reports/ENG-39A/pics/FOUND-roof-inset-bat-sideways.png
+  1649968 reference/qa-reports/ENG-39A/pics/FOUND-roof-inset-cub-sideways.png
+  1562770 reference/qa-reports/ENG-39B/pics/3-78-1-waiting-sideways.png
+  1350591 reference/qa-reports/ENG-39B/pics/3-78-1-waiting-upright.png
+  1548773 reference/qa-reports/ENG-39B/pics/3-78-2-following-sideways.png
+  1282757 reference/qa-reports/ENG-39B/pics/3-78-2-following-upright.png
+  1573594 reference/qa-reports/ENG-39B/pics/3-78-3-dozing-in-spores-sideways.png
+  1382286 reference/qa-reports/ENG-39B/pics/3-78-3-dozing-in-spores-upright.png
+  1548966 reference/qa-reports/ENG-39B/pics/3-78-4-turned-back-sideways.png
+  1297689 reference/qa-reports/ENG-39B/pics/3-78-4-turned-back-upright.png
+  1622696 reference/qa-reports/ENG-39B/pics/3-78-5-home-crack-lit-sideways.png
+  1325161 reference/qa-reports/ENG-39B/pics/3-78-5-home-crack-lit-upright.png
+  1527547 reference/qa-reports/ENG-39B/pics/3-79-1-mum-standing-sideways.png
+  1327583 reference/qa-reports/ENG-39B/pics/3-79-1-mum-standing-upright.png
+  1527648 reference/qa-reports/ENG-39B/pics/3-79-2-mum-curling-tell-sideways.png
+  1334555 reference/qa-reports/ENG-39B/pics/3-79-2-mum-curling-tell-upright.png
+  1527072 reference/qa-reports/ENG-39B/pics/3-79-3-free-roll-sideways.png
+  1274780 reference/qa-reports/ENG-39B/pics/3-79-3-free-roll-upright.png
+  1524617 reference/qa-reports/ENG-39B/pics/3-79-4-ball-under-jump-sideways.png
+  1278657 reference/qa-reports/ENG-39B/pics/3-79-4-ball-under-jump-upright.png
+  1518101 reference/qa-reports/ENG-39B/pics/3-79-5-winded-at-lane-end-sideways.png
+  1270667 reference/qa-reports/ENG-39B/pics/3-79-5-winded-at-lane-end-upright.png
+  1571980 reference/qa-reports/ENG-39B/pics/3-79-6-pup-on-bank-sideways.png
+  1335282 reference/qa-reports/ENG-39B/pics/3-79-6-pup-on-bank-upright.png
+  1557824 reference/qa-reports/ENG-39B/pics/3-79-7-pup-carried-sideways.png
+  1284474 reference/qa-reports/ENG-39B/pics/3-79-7-pup-carried-upright.png
+  1566438 reference/qa-reports/ENG-39B/pics/3-79-8-mum-held-sniffing-sideways.png
+  1292210 reference/qa-reports/ENG-39B/pics/3-79-8-mum-held-sniffing-upright.png
+  1561320 reference/qa-reports/ENG-39B/pics/3-79-9-mum-calmed-curled-sideways.png
+  1294735 reference/qa-reports/ENG-39B/pics/3-79-9-mum-calmed-curled-upright.png
+  1798012 reference/qa-reports/ENG-41A/logs/lock-base-db2b3351a.json
+  1798012 reference/qa-reports/ENG-41A/logs/lock-head-4730957dc.json
+  1344126 reference/qa-reports/ENG-41A/pics-claw/1-ground-sideways.png
+  1230594 reference/qa-reports/ENG-41A/pics-claw/1-ground-upright.png
+  1403375 reference/qa-reports/ENG-41A/pics-claw/2-vine-sideways.png
+  1270187 reference/qa-reports/ENG-41A/pics-claw/2-vine-upright.png
+  1514524 reference/qa-reports/ENG-41A/pics-claw/3-tug-at-the-rock-sideways.png
+  1226700 reference/qa-reports/ENG-41A/pics-claw/3-tug-at-the-rock-upright.png
+  1508381 reference/qa-reports/ENG-41A/pics-claw/4-under-the-overhang-sideways.png
+  1374211 reference/qa-reports/ENG-41A/pics-claw/4-under-the-overhang-upright.png
+  1482129 reference/qa-reports/ENG-41A/pics-claw/5-root-creep-sideways.png
+  1285619 reference/qa-reports/ENG-41A/pics-claw/5-root-creep-upright.png
+  1531635 reference/qa-reports/ENG-41A/pics-claw/6-crumble-shelf-sideways.png
+  1286879 reference/qa-reports/ENG-41A/pics-claw/6-crumble-shelf-upright.png
+  1523789 reference/qa-reports/ENG-41A/pics/1-hang-sideways.png
+  1580018 reference/qa-reports/ENG-41A/pics/1-hang-upright.png
+  1519470 reference/qa-reports/ENG-41A/pics/2-ledge-sideways.png
+  1416797 reference/qa-reports/ENG-41A/pics/2-ledge-upright.png
+  1449373 reference/qa-reports/ENG-41A/pics/3-top-sideways.png
+  1429594 reference/qa-reports/ENG-41A/pics/3-top-upright.png
+  1440486 reference/qa-reports/ENG-41A/pics/4-sorry-upright.png
+  1397596 reference/qa-reports/ENG-41A/pics/5-horn-upright.png
+  1396440 reference/qa-reports/ENG-41A/pics/5c-horn-after-tap-upright.png
+  1798012 reference/qa-reports/ENG-42A/logs/lock-base-66498fe03.json
+  1589990 reference/qa-reports/ENG-FALL/logs/1212/touched-5292ced978231581ab7490f471be4749937c6ba1.txt
+  1798410 reference/qa-reports/ENG-W4/logs/lock-base-b0b5e3613.json
+  1798410 reference/qa-reports/ENG-W4/logs/lock-head-764d498af.json
+  (end)
+== same, outside public/:
+  OVER 1597131 reference/qa-reports/ENG-39A/pics/FOUND-roof-inset-bat-sideways.png
+  OVER 1649968 reference/qa-reports/ENG-39A/pics/FOUND-roof-inset-cub-sideways.png
+  OVER 1562770 reference/qa-reports/ENG-39B/pics/3-78-1-waiting-sideways.png
+  OVER 1350591 reference/qa-reports/ENG-39B/pics/3-78-1-waiting-upright.png
+  OVER 1548773 reference/qa-reports/ENG-39B/pics/3-78-2-following-sideways.png
+  OVER 1282757 reference/qa-reports/ENG-39B/pics/3-78-2-following-upright.png
+  OVER 1573594 reference/qa-reports/ENG-39B/pics/3-78-3-dozing-in-spores-sideways.png
+  OVER 1382286 reference/qa-reports/ENG-39B/pics/3-78-3-dozing-in-spores-upright.png
+  OVER 1548966 reference/qa-reports/ENG-39B/pics/3-78-4-turned-back-sideways.png
+  OVER 1297689 reference/qa-reports/ENG-39B/pics/3-78-4-turned-back-upright.png
+  OVER 1622696 reference/qa-reports/ENG-39B/pics/3-78-5-home-crack-lit-sideways.png
+  OVER 1325161 reference/qa-reports/ENG-39B/pics/3-78-5-home-crack-lit-upright.png
+  OVER 1527547 reference/qa-reports/ENG-39B/pics/3-79-1-mum-standing-sideways.png
+  OVER 1327583 reference/qa-reports/ENG-39B/pics/3-79-1-mum-standing-upright.png
+  OVER 1527648 reference/qa-reports/ENG-39B/pics/3-79-2-mum-curling-tell-sideways.png
+  OVER 1334555 reference/qa-reports/ENG-39B/pics/3-79-2-mum-curling-tell-upright.png
+  OVER 1527072 reference/qa-reports/ENG-39B/pics/3-79-3-free-roll-sideways.png
+  OVER 1274780 reference/qa-reports/ENG-39B/pics/3-79-3-free-roll-upright.png
+  OVER 1524617 reference/qa-reports/ENG-39B/pics/3-79-4-ball-under-jump-sideways.png
+  OVER 1278657 reference/qa-reports/ENG-39B/pics/3-79-4-ball-under-jump-upright.png
+  OVER 1518101 reference/qa-reports/ENG-39B/pics/3-79-5-winded-at-lane-end-sideways.png
+  OVER 1270667 reference/qa-reports/ENG-39B/pics/3-79-5-winded-at-lane-end-upright.png
+  OVER 1571980 reference/qa-reports/ENG-39B/pics/3-79-6-pup-on-bank-sideways.png
+  OVER 1335282 reference/qa-reports/ENG-39B/pics/3-79-6-pup-on-bank-upright.png
+  OVER 1557824 reference/qa-reports/ENG-39B/pics/3-79-7-pup-carried-sideways.png
+  OVER 1284474 reference/qa-reports/ENG-39B/pics/3-79-7-pup-carried-upright.png
+  OVER 1566438 reference/qa-reports/ENG-39B/pics/3-79-8-mum-held-sniffing-sideways.png
+  OVER 1292210 reference/qa-reports/ENG-39B/pics/3-79-8-mum-held-sniffing-upright.png
+  OVER 1561320 reference/qa-reports/ENG-39B/pics/3-79-9-mum-calmed-curled-sideways.png
+  OVER 1294735 reference/qa-reports/ENG-39B/pics/3-79-9-mum-calmed-curled-upright.png
+  OVER 1798012 reference/qa-reports/ENG-41A/logs/lock-base-db2b3351a.json
+  OVER 1798012 reference/qa-reports/ENG-41A/logs/lock-head-4730957dc.json
+  OVER 1344126 reference/qa-reports/ENG-41A/pics-claw/1-ground-sideways.png
+  OVER 1230594 reference/qa-reports/ENG-41A/pics-claw/1-ground-upright.png
+  OVER 1403375 reference/qa-reports/ENG-41A/pics-claw/2-vine-sideways.png
+  OVER 1270187 reference/qa-reports/ENG-41A/pics-claw/2-vine-upright.png
+  OVER 1514524 reference/qa-reports/ENG-41A/pics-claw/3-tug-at-the-rock-sideways.png
+  OVER 1226700 reference/qa-reports/ENG-41A/pics-claw/3-tug-at-the-rock-upright.png
+  OVER 1508381 reference/qa-reports/ENG-41A/pics-claw/4-under-the-overhang-sideways.png
+  OVER 1374211 reference/qa-reports/ENG-41A/pics-claw/4-under-the-overhang-upright.png
+  OVER 1482129 reference/qa-reports/ENG-41A/pics-claw/5-root-creep-sideways.png
+  OVER 1285619 reference/qa-reports/ENG-41A/pics-claw/5-root-creep-upright.png
+  OVER 1531635 reference/qa-reports/ENG-41A/pics-claw/6-crumble-shelf-sideways.png
+  OVER 1286879 reference/qa-reports/ENG-41A/pics-claw/6-crumble-shelf-upright.png
+  OVER 1523789 reference/qa-reports/ENG-41A/pics/1-hang-sideways.png
+  OVER 1580018 reference/qa-reports/ENG-41A/pics/1-hang-upright.png
+  OVER 1519470 reference/qa-reports/ENG-41A/pics/2-ledge-sideways.png
+  OVER 1416797 reference/qa-reports/ENG-41A/pics/2-ledge-upright.png
+  OVER 1449373 reference/qa-reports/ENG-41A/pics/3-top-sideways.png
+  OVER 1429594 reference/qa-reports/ENG-41A/pics/3-top-upright.png
+  OVER 1440486 reference/qa-reports/ENG-41A/pics/4-sorry-upright.png
+  OVER 1397596 reference/qa-reports/ENG-41A/pics/5-horn-upright.png
+  OVER 1396440 reference/qa-reports/ENG-41A/pics/5c-horn-after-tap-upright.png
+  OVER 1798012 reference/qa-reports/ENG-42A/logs/lock-base-66498fe03.json
+  OVER 1589990 reference/qa-reports/ENG-FALL/logs/1212/touched-5292ced978231581ab7490f471be4749937c6ba1.txt
+  OVER 1798410 reference/qa-reports/ENG-W4/logs/lock-base-b0b5e3613.json
+  OVER 1798410 reference/qa-reports/ENG-W4/logs/lock-head-764d498af.json
+  (end)
+== files MODIFIED vs d0d425734efbf3cc346c3a031dcd0acef5b8f7d6 over 1 MiB:
+  7481097 reference/art/CATALOG-MASTER.csv (was 7475946)
+  1831832 src/game/art/inventory/cast.json (was 1831310)
+  (end)
+== largest 8 added/changed blobs:
+7481097 reference/art/CATALOG-MASTER.csv
+1831832 src/game/art/inventory/cast.json
+1798410 reference/qa-reports/ENG-W4/logs/lock-head-764d498af.json
+1798410 reference/qa-reports/ENG-W4/logs/lock-base-b0b5e3613.json
+1798012 reference/qa-reports/ENG-42A/logs/lock-base-66498fe03.json
+1798012 reference/qa-reports/ENG-41A/logs/lock-head-4730957dc.json
+1798012 reference/qa-reports/ENG-41A/logs/lock-base-db2b3351a.json
+1649968 reference/qa-reports/ENG-39A/pics/FOUND-roof-inset-cub-sideways.png
+== diff --stat d0d425734efbf3cc346c3a031dcd0acef5b8f7d6..2ac88b9aa2db7c6ea3be3a27387e86feea4962eb (tail)
+ 1102 files changed, 188347 insertions(+), 504 deletions(-)
+== tsc on 2ac88b9aa2db7c6ea3be3a27387e86feea4962eb
+tsc EXIT 0
+EXIT 0 (Mon Dec 14 23:21:59 EST 2026)

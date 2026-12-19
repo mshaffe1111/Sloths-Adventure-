@@ -8,7 +8,6 @@ import { generateStage, setLayoutVariant } from '../../src/game/stageGenerator.t
 import { easyStage } from '../../src/game/easyMode.ts';
 import { withGoals } from '../../src/game/goals.ts';
 import { ROCK } from '../../src/game/rockfall.ts';
-import { NEST } from '../../src/game/eaglet.ts';
 import { ORCHID } from '../../src/game/w5Kit.ts';
 const arg = (k: string) => { const i = process.argv.indexOf(k); return i > 0 ? process.argv[i + 1] : undefined; };
 const N = Number(arg('--layouts') ?? 2);
@@ -23,7 +22,6 @@ function beatOf(o: any): Beat | null {
   if (num(o, 'idle', 'warn', 'puff', 'offset')) return { kind: 'teapot', period: o.idle + o.warn + o.puff, warn: o.warn, on: o.puff };
   if (num(o, 'pour', 'ease', 'quiet', 'offset')) return { kind: 'surge-fall', period: o.pour + o.ease + o.quiet, warn: o.ease, on: o.pour };
   if (num(o, 'period', 'open', 'offset', 'w')) return { kind: 'orchid', period: o.period, warn: ORCHID.tell, on: o.period - o.open - ORCHID.tell };
-  if (num(o, 'every', 'offset', 'x0', 'x1') && !('top' in o)) return { kind: 'eagle-nest', period: o.every, warn: NEST.stir, on: NEST.look };
   return null;
 }
 function crawl(o: any, out: Beat[], seen: Set<any>, depth = 0): void {

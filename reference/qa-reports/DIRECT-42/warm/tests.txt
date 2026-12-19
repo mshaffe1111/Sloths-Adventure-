@@ -1,0 +1,13 @@
+# on fa79f33e9 (src = 9c211a6da), 5:30 PM
+## directLevel42.test.ts whole (the file touched)
+# tests 18
+# pass 18
+# fail 0
+# todo 0
+EXIT 0
+## tsc: EXIT 0
+## w4Runtime.test.ts whole (reads 4-2's hints; not touched)
+# tests 16
+# pass 15
+# fail 0
+# todo 1

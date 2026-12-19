@@ -1,0 +1,3 @@
+# castBots 4-1 seeds 1-12 both, every tier: REL-41's rows (eb918b9fa, from its s1-40 run) vs this candidate's code (355911025): 108 vs 108 rows
+# rows that differ in (end, rescues, lives, time): 0
+EXIT 0

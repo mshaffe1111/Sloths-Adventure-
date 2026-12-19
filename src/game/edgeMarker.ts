@@ -206,3 +206,97 @@ export function stillMarks(): boolean {
   if (rm === undefined) rm = typeof window !== 'undefined' && window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   return !!rm?.matches;
 }
+
+/**
+ * THE WANT'S THING's MARKER (ENG-CAM39 job 16; Matt on 3-9, 12-14: by the pangolin mum, her pup off his screen on its bank, "I literally
+ * could not find it. It took me 10 minutes"). While a want waits for its thing (direct/lay.ts Beat.gives; puzzlePlay.ts wantThings), he is
+ * in its room (x0..x1) and the thing is off his screen (not carried), the same amber marker as a spooked little one's, at the edge on its
+ * side, at its height, carrying the thing's own picture: where to go. Gone when it is on the screen, carried or given, or he leaves the room.
+ * Kept clear of the HUD's band and the pad's (as edgeMarks), and of Dot's card (`onCard`: dotCardHit.ts, the boxes her card is drawn in).
+ */
+export interface ThingMark { side: -1 | 1; x: number; y: number }
+export function thingMark(
+  thing: { x: number; y: number; held: boolean; x0: number; x1: number }, him: number, v: MarkView, out: ThingMark, onCard?: (x: number, y: number) => boolean,
+): boolean {
+  if (thing.held || him < thing.x0 || him > thing.x1) return false;
+  // (what the screen shows, in world px, at the zoom drawn now: the view's own size is the base zoom's, and the zoom eases)
+  const ww = v.w / v.zoom, wh = v.h / v.zoom;
+  // (on the screen once its whole body is, OFF_PAD each side: at the edge the marker would sit on the thing itself)
+  const inX = thing.x - OFF_PAD >= v.camX && thing.x + OFF_PAD <= v.camX + ww;
+  const inY = thing.y - OFF_PAD >= v.camY && thing.y + OFF_PAD <= v.camY + wh;
+  if (inX && inY) return false;
+  const side: -1 | 1 = thing.x < v.camX + ww / 2 ? -1 : 1;
+  const yMin = v.ins.top + CLEAR_TOP + MARK_R;
+  const yMax = Math.max(yMin, v.h - v.ins.bottom - CLEAR_BOTTOM - MARK_R);
+  const x = side < 0 ? v.ins.left + MARK_EDGE + MARK_TIP + MARK_R : v.w - v.ins.right - MARK_EDGE - MARK_TIP - MARK_R;
+  const y0 = Math.max(yMin, Math.min(yMax, (thing.y - v.camY) * v.zoom));
+  // (off Dot's card: the nearest height down or up the edge where none of the marker's box is under it)
+  const R = MARK_R + MARK_TIP;
+  // (five points of its box, no array made: it is asked every frame it shows, PERFORMANCE-RULES §1)
+  const clear = (y: number) => !onCard || !(onCard(x, y) || onCard(x - R, y - R) || onCard(x + R, y - R) || onCard(x - R, y + R) || onCard(x + R, y + R));
+  let y = y0;
+  for (let k = 1; !clear(y) && k <= 40; k++) {
+    const d = Math.ceil(k / 2) * 12 * (k % 2 ? 1 : -1);
+    const c = y0 + d;
+    if (c >= yMin && c <= yMax && clear(c)) { y = c; break; }
+  }
+  if (!clear(y)) return false;
+  out.side = side;
+  out.x = x;
+  out.y = y;
+  return true;
+}
+
+/** the want's thing's marker, drawn in css px as drawEdgeMarks draws a little one's: `face` paints the thing's picture in the circle */
+export function drawThingMark(ctx: CanvasRenderingContext2D, m: ThingMark, t: number, still: boolean, face: (ctx: CanvasRenderingContext2D, x: number, y: number, r: number) => void): void {
+  const glow = still ? 1 : 0.8 + 0.2 * Math.sin(t * (Math.PI * 2) / 1.5);
+  const R = MARK_R;
+  const { x, y, side } = m;
+  ctx.save();
+  ctx.fillStyle = 'rgba(20, 10, 2, 0.16)';
+  ctx.beginPath();
+  ctx.arc(x, y + 2, R + 8, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = 'rgba(20, 10, 2, 0.22)';
+  ctx.beginPath();
+  ctx.arc(x, y + 2, R + 5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.fillStyle = '#f59e0b';
+  ctx.beginPath();
+  ctx.moveTo(x + side * (R + MARK_TIP), y);
+  ctx.lineTo(x + side * (R - 3), y - 13);
+  ctx.lineTo(x + side * (R - 3), y + 13);
+  ctx.closePath();
+  ctx.fill();
+  ctx.fillStyle = '#3f3a33';
+  ctx.beginPath();
+  ctx.arc(x, y, R + 2, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(40, 20, 4, 0.85)';
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.moveTo(x + side * (R + MARK_TIP), y);
+  ctx.lineTo(x + side * (R - 3), y - 13);
+  ctx.lineTo(x + side * (R - 3), y + 13);
+  ctx.closePath();
+  ctx.stroke();
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, R, 0, Math.PI * 2);
+  ctx.clip();
+  face(ctx, x, y, R);
+  ctx.restore();
+  ctx.globalAlpha = glow;
+  ctx.strokeStyle = '#f59e0b';
+  ctx.lineWidth = 3.5;
+  ctx.beginPath();
+  ctx.arc(x, y, R, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = 'rgba(40, 20, 4, 0.8)';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.arc(x, y, R + 2.5, 0, Math.PI * 2);
+  ctx.stroke();
+  ctx.restore();
+}

@@ -1,0 +1,33 @@
+# dotStoryPanel.test.ts on the merge a5420cb6e's code (RED expected)
+TAP version 13
+# /home/user/Sloths-Adventure-/src/game/dotStoryPanel.test.ts:17
+# import { FEATHER_KEEP, type featherAt } from './pieces/featherPiece.ts';
+#          ^
+# SyntaxError: The requested module './pieces/featherPiece.ts' does not provide an export named 'FEATHER_KEEP'
+#     at ModuleJob._instantiate (node:internal/modules/esm/module_job:226:21)
+#     at async ModuleJob.run (node:internal/modules/esm/module_job:335:5)
+#     at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)
+#     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5)
+# Node.js v22.23.5
+# Subtest: src/game/dotStoryPanel.test.ts
+not ok 1 - src/game/dotStoryPanel.test.ts
+  ---
+  duration_ms: 753.013735
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotStoryPanel.test.ts:1:1'
+  failureType: 'testCodeFailure'
+  exitCode: 1
+  signal: ~
+  error: 'test failed'
+  code: 'ERR_TEST_FAILURE'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 761.637518
+EXIT 1

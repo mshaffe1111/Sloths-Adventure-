@@ -1,0 +1,5 @@
+# freeze 6341276d14190c68eb352b2d1ab0b46e0d6e983b vs M1 355911025, outside reference/ (the lead's (5): the M1 castBots and lock stand for the freeze); Tue Dec 15 15:22:40 EST 2026
+ package.json         |  2 +-
+ src/game/whatsNew.ts | 10 ++++++++++
+ 2 files changed, 11 insertions(+), 1 deletion(-)
+EXIT 0

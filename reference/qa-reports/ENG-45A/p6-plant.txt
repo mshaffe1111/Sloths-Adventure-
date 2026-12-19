@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: normal: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+not ok 1 - normal: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+  ---
+  duration_ms: 65.735082
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:63:3'
+  failureType: 'testCodeFailure'
+  error: 'she turned back'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:80:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:26:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:26:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:64:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# normal: turned back false; nearest the falling rock came to her: 47 px
+# Subtest: normal: sent just before a gust, she flaps back to him; the knot stays tied
+ok 2 - normal: sent just before a gust, she flaps back to him; the knot stays tied
+  ---
+  duration_ms: 22.238913
+  type: 'test'
+  ...
+# Subtest: normal: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+ok 3 - normal: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+  ---
+  duration_ms: 13.131101
+  type: 'test'
+  ...
+# normal: sent at 5.8 s, the knot free
+# Subtest: easy: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+not ok 4 - easy: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the knot stays tied
+  ---
+  duration_ms: 20.943815
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:63:3'
+  failureType: 'testCodeFailure'
+  error: 'she turned back'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:80:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:26:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:26:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netTimeRow.test.ts:64:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# easy: turned back false; nearest the falling rock came to her: Infinity px
+# Subtest: easy: sent just before a gust, she flaps back to him; the knot stays tied
+ok 5 - easy: sent just before a gust, she flaps back to him; the knot stays tied
+  ---
+  duration_ms: 14.503266
+  type: 'test'
+  ...
+# Subtest: easy: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+ok 6 - easy: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+  ---
+  duration_ms: 6.767512
+  type: 'test'
+  ...
+# easy: sent at 6.0 s, the knot free
+1..6
+# tests 6
+# suites 0
+# pass 4
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1036.239871
+EXIT 1

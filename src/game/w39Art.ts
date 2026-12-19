@@ -23,8 +23,12 @@ const URLS: Record<string, string> = {
 export const ART39: Record<string, { w: number; h: number }> = {
   'mum-stand': { w: 90, h: 36 },
   'ball-curl': { w: 36, h: 33 },
-  'pup-stand': { w: 26, h: 14 },
-  'pup-curl': { w: 22, h: 16 },
+  // (the pup at twice its sizes.json size, ENG-CAM39 job 16: at 26 x 14 it stood 0.16 of Pokey's height, about 12 css px tall on an
+  //  upright phone, and Matt could not find it on its bank for 10 minutes. 52 x 28 is 0.31 of him, a baby to the mum's 90 x 36; its
+  //  file is 105 x 57, so the bake (twice the drawn size) stays sharp. Its pickup box does not change. Curled in his arms, 1.5 times
+  //  (at twice it covered his face): it does not shrink to half when he picks it up)
+  'pup-stand': { w: 52, h: 28 },
+  'pup-curl': { w: 33, h: 24 },
   'sal-walk': { w: 71, h: 20 },
   crack: { w: 75, h: 108 },
   'mum-stride': { w: 90, h: 35.5 },

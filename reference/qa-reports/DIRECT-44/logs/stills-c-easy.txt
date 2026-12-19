@@ -1,0 +1,12 @@
+BUILT upright {"stage":"4-4","easy":true,"roots":31,"animals":0,"width":21250}
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-petal-works-upright.jpg {"x":1000,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-petals-l3-upright.jpg {"x":3300,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-petals-l7-upright.jpg {"x":6800,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-swing-to-deck-upright.jpg {"x":18480,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-deck-moved-upright.jpg {"x":19100,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-4","easy":true,"roots":31,"animals":0,"width":21250}
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-petal-works-sideways.jpg {"x":1000,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-petals-l3-sideways.jpg {"x":3300,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-petals-l7-sideways.jpg {"x":6800,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-swing-to-deck-sideways.jpg {"x":18480,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-c/easy/4-4-easy-deck-moved-sideways.jpg {"x":19100,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 

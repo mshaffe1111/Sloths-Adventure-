@@ -1,0 +1,12 @@
+# chunkcheck on 91438e5bdff3c473418e5070bd064f5b7527919f after BASE_PATH=/Sloths-Adventure-/ npx vite build; Thu Dec 17 16:28:49 EST 2026
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+  ok     1,811,164 B    2,183,140 spare  assets/cast-BFeAes_6.js
+  ok     1,106,639 B    2,887,665 spare  assets/oldgen-CVgaryUc.js
+  ok       913,524 B    3,080,780 spare  assets/index-s3WrWtLr.js
+  ok       780,152 B    3,214,152 spare  assets/stagekit-Ch_I-_mu.js
+  ok       602,818 B    3,391,486 spare  assets/sheets-BU6IRRYJ.js
+  ok       292,553 B    3,701,751 spare  assets/world-1-parts-DGdzt2aQ.js
+  ok       282,915 B    3,711,389 spare  assets/story-BM-PTjRl.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+EXIT 0

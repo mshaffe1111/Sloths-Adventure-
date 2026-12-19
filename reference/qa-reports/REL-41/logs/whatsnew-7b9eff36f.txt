@@ -1,0 +1,9 @@
+# whatsNew.test on 7b9eff36f (run by hand 11:34 PM before the freeze commit; tsc 0)
+ok 1 - What's New: the top entry is this version (add one entry at the top for every release)
+ok 2 - What's New: newest first, each version listed once, every entry has 3-8 lines
+ok 3 - What's New: player words only, short lines
+ok 4 - What's New: dates read in words
+# tests 4
+# pass 4
+# fail 0
+EXIT 0

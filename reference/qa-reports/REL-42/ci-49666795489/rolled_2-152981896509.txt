@@ -1,0 +1,518 @@
+﻿2026-12-15T22:49:58.9779053Z Current runner version: '2.338.2'
+2026-12-15T22:49:58.9815697Z ##[group]Runner Image Provisioner
+2026-12-15T22:49:58.9817225Z Hosted Compute Agent
+2026-12-15T22:49:58.9818935Z Version: 20261111.635
+2026-12-15T22:49:58.9820283Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-15T22:49:58.9821724Z Build Date: 2026-11-11T01:49:01Z
+2026-12-15T22:49:58.9822942Z Worker ID: {a8d86cd4-dba2-4992-ae3a-c9d908cb2b53}
+2026-12-15T22:49:58.9824261Z Region: eastus
+2026-12-15T22:49:58.9825282Z Cloud: Azure
+2026-12-15T22:49:58.9826202Z ##[endgroup]
+2026-12-15T22:49:58.9828748Z ##[group]Operating System
+2026-12-15T22:49:58.9830218Z Ubuntu
+2026-12-15T22:49:58.9831238Z 26.04.1
+2026-12-15T22:49:58.9832120Z LTS
+2026-12-15T22:49:58.9833160Z ##[endgroup]
+2026-12-15T22:49:58.9834115Z ##[group]Runner Image
+2026-12-15T22:49:58.9835270Z Image: ubuntu-26.04
+2026-12-15T22:49:58.9836260Z Version: 20261129.15.1
+2026-12-15T22:49:58.9838493Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-15T22:49:58.9841422Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+2026-12-15T22:49:58.9843299Z ##[endgroup]
+2026-12-15T22:49:58.9845236Z ##[group]GITHUB_TOKEN Permissions
+2026-12-15T22:49:58.9847891Z Contents: read
+2026-12-15T22:49:58.9848863Z Metadata: read
+2026-12-15T22:49:58.9850304Z ##[endgroup]
+2026-12-15T22:49:58.9853548Z Secret source: Actions
+2026-12-15T22:49:58.9855200Z Cache mode: write
+2026-12-15T22:49:58.9856338Z Prepare workflow directory
+2026-12-15T22:49:59.0366918Z Prepare all required actions
+2026-12-15T22:49:59.0441793Z Getting action download info
+2026-12-15T22:49:59.2795377Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-15T22:49:59.3689472Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-15T22:49:59.5520936Z Uses: mshaffe1111/Sloths-Adventure-/.github/workflows/gates.yml@refs/heads/release-0.10.13 (c696fb36112b285c3f9e3e78298158fabbb5361f)
+2026-12-15T22:49:59.5525760Z Complete job name: gates / rolled (2)
+2026-12-15T22:49:59.6340555Z ##[group]Run actions/checkout@v4
+2026-12-15T22:49:59.6341487Z with:
+2026-12-15T22:49:59.6341998Z   repository: mshaffe1111/Sloths-Adventure-
+2026-12-15T22:49:59.6346032Z   token: ***
+2026-12-15T22:49:59.6346504Z   ssh-strict: true
+2026-12-15T22:49:59.6346960Z   ssh-user: git
+2026-12-15T22:49:59.6347423Z   persist-credentials: true
+2026-12-15T22:49:59.6347928Z   clean: true
+2026-12-15T22:49:59.6348497Z   sparse-checkout-cone-mode: true
+2026-12-15T22:49:59.6349353Z   fetch-depth: 1
+2026-12-15T22:49:59.6349825Z   fetch-tags: false
+2026-12-15T22:49:59.6350293Z   show-progress: true
+2026-12-15T22:49:59.6350755Z   lfs: false
+2026-12-15T22:49:59.6351182Z   submodules: false
+2026-12-15T22:49:59.6351660Z   set-safe-directory: true
+2026-12-15T22:49:59.6352186Z   allow-unsafe-pr-checkout: false
+2026-12-15T22:49:59.6353083Z ##[endgroup]
+2026-12-15T22:49:59.9220137Z Syncing repository: mshaffe1111/Sloths-Adventure-
+2026-12-15T22:49:59.9223722Z ##[group]Getting Git version info
+2026-12-15T22:49:59.9225598Z Working directory is '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-15T22:49:59.9228146Z [command]/usr/bin/git version
+2026-12-15T22:49:59.9229643Z git version 2.56.1
+2026-12-15T22:49:59.9245579Z ##[endgroup]
+2026-12-15T22:49:59.9263189Z Temporarily overriding HOME='/home/runner/work/_temp/6d50e1ee-4000-41cf-9ff8-f987bbf0e8b8' before making global git config changes
+2026-12-15T22:49:59.9266123Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T22:49:59.9270129Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-15T22:49:59.9378285Z Deleting the contents of '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-15T22:49:59.9381505Z ##[group]Initializing the repository
+2026-12-15T22:49:59.9383751Z [command]/usr/bin/git init /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-15T22:49:59.9576010Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-15T22:49:59.9578542Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-15T22:49:59.9581603Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-15T22:49:59.9583360Z hint: call:
+2026-12-15T22:49:59.9584470Z hint:
+2026-12-15T22:49:59.9585539Z hint: 	git config --global init.defaultBranch <name>
+2026-12-15T22:49:59.9586909Z hint:
+2026-12-15T22:49:59.9588294Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-15T22:49:59.9590550Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-15T22:49:59.9592336Z hint:
+2026-12-15T22:49:59.9593380Z hint: 	git branch -m <name>
+2026-12-15T22:49:59.9594431Z hint:
+2026-12-15T22:49:59.9595930Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-15T22:49:59.9598356Z Initialized empty Git repository in /home/runner/work/Sloths-Adventure-/Sloths-Adventure-/.git/
+2026-12-15T22:49:59.9627463Z [command]/usr/bin/git remote add origin https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-15T22:49:59.9707750Z ##[endgroup]
+2026-12-15T22:49:59.9709576Z ##[group]Disabling automatic garbage collection
+2026-12-15T22:49:59.9732113Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-15T22:49:59.9787624Z ##[endgroup]
+2026-12-15T22:49:59.9789324Z ##[group]Setting up auth
+2026-12-15T22:49:59.9810027Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T22:49:59.9861914Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T22:50:00.0461838Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T22:50:00.0499017Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T22:50:00.0797478Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T22:50:00.0836518Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T22:50:00.1115476Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-15T22:50:00.1158947Z ##[endgroup]
+2026-12-15T22:50:00.1160968Z ##[group]Fetching the repository
+2026-12-15T22:50:00.1171110Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c696fb36112b285c3f9e3e78298158fabbb5361f:refs/remotes/origin/release-0.10.13
+2026-12-15T22:51:13.3351285Z From https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-15T22:51:13.3352435Z  * [new ref]           c696fb36112b285c3f9e3e78298158fabbb5361f -> origin/release-0.10.13
+2026-12-15T22:51:13.3361140Z ##[endgroup]
+2026-12-15T22:51:13.3361573Z ##[group]Determining the checkout info
+2026-12-15T22:51:13.3362561Z ##[endgroup]
+2026-12-15T22:51:13.3365363Z [command]/usr/bin/git sparse-checkout disable
+2026-12-15T22:51:13.3430684Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-15T22:51:13.3457414Z ##[group]Checking out the ref
+2026-12-15T22:51:13.3461940Z [command]/usr/bin/git checkout --progress --force -B release-0.10.13 refs/remotes/origin/release-0.10.13
+2026-12-15T22:51:14.5719819Z Updating files:   6% (2129/33888)
+2026-12-15T22:51:14.7325929Z Updating files:   7% (2373/33888)
+2026-12-15T22:51:14.9375272Z Updating files:   8% (2712/33888)
+2026-12-15T22:51:15.0755700Z Updating files:   9% (3050/33888)
+2026-12-15T22:51:15.2015748Z Updating files:  10% (3389/33888)
+2026-12-15T22:51:15.3850070Z Updating files:  11% (3728/33888)
+2026-12-15T22:51:15.3894627Z Updating files:  11% (4055/33888)
+2026-12-15T22:51:15.5625572Z Updating files:  12% (4067/33888)
+2026-12-15T22:51:15.7791523Z Updating files:  13% (4406/33888)
+2026-12-15T22:51:16.0630098Z Updating files:  14% (4745/33888)
+2026-12-15T22:51:16.3851660Z Updating files:  15% (5084/33888)
+2026-12-15T22:51:16.3952978Z Updating files:  15% (5414/33888)
+2026-12-15T22:51:16.5959036Z Updating files:  16% (5423/33888)
+2026-12-15T22:51:16.7313659Z Updating files:  17% (5761/33888)
+2026-12-15T22:51:16.8574614Z Updating files:  18% (6100/33888)
+2026-12-15T22:51:16.9498424Z Updating files:  19% (6439/33888)
+2026-12-15T22:51:17.0695787Z Updating files:  20% (6778/33888)
+2026-12-15T22:51:17.2013047Z Updating files:  21% (7117/33888)
+2026-12-15T22:51:17.2405720Z Updating files:  22% (7456/33888)
+2026-12-15T22:51:17.3743701Z Updating files:  23% (7795/33888)
+2026-12-15T22:51:17.3846260Z Updating files:  24% (8134/33888)
+2026-12-15T22:51:17.4690457Z Updating files:  24% (8212/33888)
+2026-12-15T22:51:17.5712665Z Updating files:  25% (8472/33888)
+2026-12-15T22:51:17.8478222Z Updating files:  26% (8811/33888)
+2026-12-15T22:51:18.1472978Z Updating files:  27% (9150/33888)
+2026-12-15T22:51:18.2992190Z Updating files:  28% (9489/33888)
+2026-12-15T22:51:18.3850131Z Updating files:  29% (9828/33888)
+2026-12-15T22:51:18.4282779Z Updating files:  29% (10056/33888)
+2026-12-15T22:51:18.5548083Z Updating files:  30% (10167/33888)
+2026-12-15T22:51:18.7099624Z Updating files:  31% (10506/33888)
+2026-12-15T22:51:18.8910852Z Updating files:  32% (10845/33888)
+2026-12-15T22:51:18.9481359Z Updating files:  33% (11184/33888)
+2026-12-15T22:51:19.1067651Z Updating files:  34% (11522/33888)
+2026-12-15T22:51:19.3001317Z Updating files:  35% (11861/33888)
+2026-12-15T22:51:19.3847282Z Updating files:  36% (12200/33888)
+2026-12-15T22:51:19.4156573Z Updating files:  36% (12403/33888)
+2026-12-15T22:51:19.4352632Z Updating files:  37% (12539/33888)
+2026-12-15T22:51:19.5161221Z Updating files:  38% (12878/33888)
+2026-12-15T22:51:19.5698532Z Updating files:  39% (13217/33888)
+2026-12-15T22:51:19.6554819Z Updating files:  40% (13556/33888)
+2026-12-15T22:51:19.7456568Z Updating files:  41% (13895/33888)
+2026-12-15T22:51:19.8845418Z Updating files:  42% (14233/33888)
+2026-12-15T22:51:20.0772140Z Updating files:  43% (14572/33888)
+2026-12-15T22:51:20.2618506Z Updating files:  44% (14911/33888)
+2026-12-15T22:51:20.3492490Z Updating files:  45% (15250/33888)
+2026-12-15T22:51:20.3845449Z Updating files:  46% (15589/33888)
+2026-12-15T22:51:20.4618567Z Updating files:  46% (15698/33888)
+2026-12-15T22:51:20.5745392Z Updating files:  47% (15928/33888)
+2026-12-15T22:51:20.6387953Z Updating files:  48% (16267/33888)
+2026-12-15T22:51:20.6790818Z Updating files:  49% (16606/33888)
+2026-12-15T22:51:20.7769538Z Updating files:  50% (16944/33888)
+2026-12-15T22:51:20.8367248Z Updating files:  51% (17283/33888)
+2026-12-15T22:51:20.9557835Z Updating files:  52% (17622/33888)
+2026-12-15T22:51:21.0438092Z Updating files:  53% (17961/33888)
+2026-12-15T22:51:21.1080529Z Updating files:  54% (18300/33888)
+2026-12-15T22:51:21.1268400Z Updating files:  55% (18639/33888)
+2026-12-15T22:51:21.2464977Z Updating files:  56% (18978/33888)
+2026-12-15T22:51:21.3072773Z Updating files:  57% (19317/33888)
+2026-12-15T22:51:21.3582063Z Updating files:  58% (19656/33888)
+2026-12-15T22:51:21.3847638Z Updating files:  59% (19994/33888)
+2026-12-15T22:51:21.4205958Z Updating files:  59% (20127/33888)
+2026-12-15T22:51:21.5200341Z Updating files:  60% (20333/33888)
+2026-12-15T22:51:21.6827730Z Updating files:  61% (20672/33888)
+2026-12-15T22:51:21.7833112Z Updating files:  62% (21011/33888)
+2026-12-15T22:51:21.8894208Z Updating files:  63% (21350/33888)
+2026-12-15T22:51:22.0720683Z Updating files:  64% (21689/33888)
+2026-12-15T22:51:22.1242594Z Updating files:  65% (22028/33888)
+2026-12-15T22:51:22.1617022Z Updating files:  66% (22367/33888)
+2026-12-15T22:51:22.1861868Z Updating files:  67% (22705/33888)
+2026-12-15T22:51:22.2637070Z Updating files:  68% (23044/33888)
+2026-12-15T22:51:22.3846758Z Updating files:  69% (23383/33888)
+2026-12-15T22:51:22.4060388Z Updating files:  69% (23620/33888)
+2026-12-15T22:51:22.4730575Z Updating files:  70% (23722/33888)
+2026-12-15T22:51:22.5471324Z Updating files:  71% (24061/33888)
+2026-12-15T22:51:22.6026892Z Updating files:  72% (24400/33888)
+2026-12-15T22:51:22.6678794Z Updating files:  73% (24739/33888)
+2026-12-15T22:51:22.7487802Z Updating files:  74% (25078/33888)
+2026-12-15T22:51:22.8431789Z Updating files:  75% (25416/33888)
+2026-12-15T22:51:22.8917928Z Updating files:  76% (25755/33888)
+2026-12-15T22:51:22.9904960Z Updating files:  77% (26094/33888)
+2026-12-15T22:51:23.0840561Z Updating files:  78% (26433/33888)
+2026-12-15T22:51:23.1573291Z Updating files:  79% (26772/33888)
+2026-12-15T22:51:23.3447704Z Updating files:  80% (27111/33888)
+2026-12-15T22:51:23.3850356Z Updating files:  81% (27450/33888)
+2026-12-15T22:51:23.5495980Z Updating files:  81% (27497/33888)
+2026-12-15T22:51:23.7854002Z Updating files:  82% (27789/33888)
+2026-12-15T22:51:23.9103698Z Updating files:  83% (28128/33888)
+2026-12-15T22:51:24.1711863Z Updating files:  84% (28466/33888)
+2026-12-15T22:51:24.2656522Z Updating files:  85% (28805/33888)
+2026-12-15T22:51:24.3863976Z Updating files:  86% (29144/33888)
+2026-12-15T22:51:24.5098952Z Updating files:  86% (29210/33888)
+2026-12-15T22:51:24.5584109Z Updating files:  87% (29483/33888)
+2026-12-15T22:51:24.5901095Z Updating files:  88% (29822/33888)
+2026-12-15T22:51:24.6240957Z Updating files:  89% (30161/33888)
+2026-12-15T22:51:24.6574610Z Updating files:  90% (30500/33888)
+2026-12-15T22:51:24.6868995Z Updating files:  91% (30839/33888)
+2026-12-15T22:51:24.7177226Z Updating files:  92% (31177/33888)
+2026-12-15T22:51:24.7426586Z Updating files:  93% (31516/33888)
+2026-12-15T22:51:24.8096385Z Updating files:  94% (31855/33888)
+2026-12-15T22:51:25.0642858Z Updating files:  95% (32194/33888)
+2026-12-15T22:51:25.0960345Z Updating files:  96% (32533/33888)
+2026-12-15T22:51:25.1182508Z Updating files:  97% (32872/33888)
+2026-12-15T22:51:25.1494625Z Updating files:  98% (33211/33888)
+2026-12-15T22:51:25.1789421Z Updating files:  99% (33550/33888)
+2026-12-15T22:51:25.1790238Z Updating files: 100% (33888/33888)
+2026-12-15T22:51:25.1790639Z Updating files: 100% (33888/33888), done.
+2026-12-15T22:51:25.2458796Z Switched to a new branch 'release-0.10.13'
+2026-12-15T22:51:25.2473852Z branch 'release-0.10.13' set up to track 'origin/release-0.10.13'.
+2026-12-15T22:51:25.3215546Z ##[endgroup]
+2026-12-15T22:51:25.3270309Z [command]/usr/bin/git log -1 --format=%H
+2026-12-15T22:51:25.3299929Z c696fb36112b285c3f9e3e78298158fabbb5361f
+2026-12-15T22:51:25.5015635Z ##[group]Run actions/setup-node@v4
+2026-12-15T22:51:25.5015928Z with:
+2026-12-15T22:51:25.5016127Z   node-version: 22
+2026-12-15T22:51:25.5016333Z   always-auth: false
+2026-12-15T22:51:25.5016544Z   check-latest: false
+2026-12-15T22:51:25.5019219Z   token: ***
+2026-12-15T22:51:25.5019439Z ##[endgroup]
+2026-12-15T22:51:25.7618398Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+2026-12-15T22:51:25.7623523Z (node:2400) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T22:51:25.7624811Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T22:51:25.7626852Z ##[group]Environment details
+2026-12-15T22:51:26.2058309Z node: v22.23.5
+2026-12-15T22:51:26.2058714Z npm: 10.9.9
+2026-12-15T22:51:26.2059038Z yarn: 1.22.22
+2026-12-15T22:51:26.2060774Z ##[endgroup]
+2026-12-15T22:51:26.2205894Z ##[group]Run npm install --no-audit --no-fund --legacy-peer-deps
+2026-12-15T22:51:26.2206429Z [36;1mnpm install --no-audit --no-fund --legacy-peer-deps[0m
+2026-12-15T22:51:26.2251377Z shell: /usr/bin/bash -e {0}
+2026-12-15T22:51:26.2251652Z ##[endgroup]
+2026-12-15T22:51:30.6527407Z npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-15T22:51:32.6312970Z 
+2026-12-15T22:51:32.6313583Z added 459 packages in 6s
+2026-12-15T22:51:32.6945927Z ##[group]Run npx tsx tools/engine/rolledplan.ts --run 2/10
+2026-12-15T22:51:32.6946542Z [36;1mnpx tsx tools/engine/rolledplan.ts --run 2/10[0m
+2026-12-15T22:51:32.6985567Z shell: /usr/bin/bash -e {0}
+2026-12-15T22:51:32.6985869Z ##[endgroup]
+2026-12-15T22:51:33.1955410Z == 4 test file(s): npx tsx --test tools/engine/yield.test.ts tools/inspect/boaBots.test.ts tools/inspect/snapRide.test.ts tools/testlink/build.test.ts
+2026-12-15T22:51:33.5754252Z TAP version 13
+2026-12-15T22:51:33.8842697Z # Subtest: ruleOf names the rule and drops the numbers: two rolls of one rule are one row
+2026-12-15T22:51:33.8860902Z ok 1 - ruleOf names the rule and drops the numbers: two rolls of one rule are one row
+2026-12-15T22:51:33.8884161Z   ---
+2026-12-15T22:51:33.8944804Z   duration_ms: 1.778598
+2026-12-15T22:51:33.8969834Z   type: 'test'
+2026-12-15T22:51:33.9034393Z   ...
+2026-12-15T22:51:33.9081066Z # Subtest: tally: clean counts empty rolls only; stopped counts a roll once per rule; first counts the first line only
+2026-12-15T22:51:33.9083020Z ok 2 - tally: clean counts empty rolls only; stopped counts a roll once per rule; first counts the first line only
+2026-12-15T22:51:33.9084413Z   ---
+2026-12-15T22:51:33.9084914Z   duration_ms: 11.418296
+2026-12-15T22:51:33.9085432Z   type: 'test'
+2026-12-15T22:51:33.9085902Z   ...
+2026-12-15T22:51:33.9086647Z # Subtest: alone: a rule is counted only on rolls nothing else stops
+2026-12-15T22:51:33.9087672Z ok 3 - alone: a rule is counted only on rolls nothing else stops
+2026-12-15T22:51:33.9088416Z   ---
+2026-12-15T22:51:33.9088865Z   duration_ms: 0.34874
+2026-12-15T22:51:33.9089663Z   type: 'test'
+2026-12-15T22:51:33.9090146Z   ...
+2026-12-15T22:51:33.9091110Z # Subtest: easyOnly: the same rule at other numbers is not Easy's own; a rule only Easy breaks is
+2026-12-15T22:51:33.9092454Z ok 4 - easyOnly: the same rule at other numbers is not Easy's own; a rule only Easy breaks is
+2026-12-15T22:51:33.9093359Z   ---
+2026-12-15T22:51:33.9093885Z   duration_ms: 0.283549
+2026-12-15T22:51:33.9094641Z   type: 'test'
+2026-12-15T22:51:33.9095261Z   ...
+2026-12-15T22:51:51.2083916Z # middle: hit on 5/6 seeds without the freeze
+2026-12-15T22:51:52.0813564Z # middle easy: hit on 6/6 seeds without the freeze
+2026-12-15T22:51:52.8912664Z # child easy: hit on 3/6 seeds without the freeze
+2026-12-15T22:51:53.7229013Z # expert: hit on 6/6 seeds without the freeze
+2026-12-15T22:51:54.7583845Z # child normal: unhurt 3/6, beaten by stillness 5/6
+2026-12-15T22:51:59.9505798Z # roost: dropped to the bough below on 14/30 runs (the limb, not the boa)
+2026-12-15T22:52:03.8710458Z # Subtest: the freeze: every tier bot (child on Easy, middle both, expert) freezes in the boa's rear, beats it by stillness and walks on unhurt
+2026-12-15T22:52:03.8712582Z ok 5 - the freeze: every tier bot (child on Easy, middle both, expert) freezes in the boa's rear, beats it by stillness and walks on unhurt
+2026-12-15T22:52:03.8713937Z   ---
+2026-12-15T22:52:03.8714509Z   duration_ms: 8351.297196
+2026-12-15T22:52:03.8715500Z   type: 'test'
+2026-12-15T22:52:03.8716229Z   ...
+2026-12-15T22:52:03.8724340Z # Subtest: PLANTED: the freeze removed, every one of those bots fails the toy (its coil or strike takes a heart)
+2026-12-15T22:52:03.8726504Z ok 6 - PLANTED: the freeze removed, every one of those bots fails the toy (its coil or strike takes a heart)
+2026-12-15T22:52:03.8727635Z   ---
+2026-12-15T22:52:03.8728448Z   duration_ms: 3630.560698
+2026-12-15T22:52:03.8729060Z   type: 'test'
+2026-12-15T22:52:03.8729808Z   ...
+2026-12-15T22:52:03.8756970Z # Subtest: the child on Normal: its reaction (KID's stopReact 0.4 s + its thumb) against the 13 frames (0.43 s) Normal leaves: printed, named in the REPORT
+2026-12-15T22:52:03.8762131Z ok 7 - the child on Normal: its reaction (KID's stopReact 0.4 s + its thumb) against the 13 frames (0.43 s) Normal leaves: printed, named in the REPORT
+2026-12-15T22:52:03.8763643Z   ---
+2026-12-15T22:52:03.8764219Z   duration_ms: 1035.587446
+2026-12-15T22:52:03.8765964Z   type: 'test'
+2026-12-15T22:52:03.8767014Z   ...
+2026-12-15T22:52:03.8768225Z # Subtest: the roost: by an eagle's roost on a creaky limb, every tier walks on: the boa flees in its first rear frame, he is never hit
+2026-12-15T22:52:03.8770987Z ok 8 - the roost: by an eagle's roost on a creaky limb, every tier walks on: the boa flees in its first rear frame, he is never hit
+2026-12-15T22:52:03.8771975Z   ---
+2026-12-15T22:52:03.8772347Z   duration_ms: 5192.131006
+2026-12-15T22:52:03.8772783Z   type: 'test'
+2026-12-15T22:52:03.8774590Z   ...
+2026-12-15T22:52:03.8775970Z # Subtest: PLANTED: the roost taken away, the same bots must stop for the boa (beaten by stillness) or are hit, on every seed: the roost is what lets them walk on
+2026-12-15T22:52:03.8778154Z ok 9 - PLANTED: the roost taken away, the same bots must stop for the boa (beaten by stillness) or are hit, on every seed: the roost is what lets them walk on
+2026-12-15T22:52:03.8780257Z   ---
+2026-12-15T22:52:03.8780657Z   duration_ms: 3916.705388
+2026-12-15T22:52:03.8781108Z   type: 'test'
+2026-12-15T22:52:03.8781481Z   ...
+2026-12-15T22:52:27.7756060Z # Subtest: the step fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+2026-12-15T22:52:27.7758162Z ok 10 - the step fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+2026-12-15T22:52:27.7758908Z   ---
+2026-12-15T22:52:27.7759586Z   duration_ms: 452.589737
+2026-12-15T22:52:27.7762048Z   type: 'test'
+2026-12-15T22:52:27.7762746Z   ...
+2026-12-15T22:52:27.7763688Z # Subtest: planted: the step pond with a bar that bites without its creak is refused by the stage's verdict
+2026-12-15T22:52:27.7765081Z ok 11 - planted: the step pond with a bar that bites without its creak is refused by the stage's verdict
+2026-12-15T22:52:27.7765896Z   ---
+2026-12-15T22:52:27.7766236Z   duration_ms: 223.76596
+2026-12-15T22:52:27.7766637Z   type: 'test'
+2026-12-15T22:52:27.7767012Z   ...
+2026-12-15T22:52:27.7770522Z # Subtest: step: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7772003Z ok 12 - step: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7772627Z   ---
+2026-12-15T22:52:27.7772920Z   duration_ms: 6575.879514
+2026-12-15T22:52:27.7773362Z   type: 'test'
+2026-12-15T22:52:27.7773787Z   ...
+2026-12-15T22:52:27.7776630Z # Subtest: step: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7777993Z ok 13 - step: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7778964Z   ---
+2026-12-15T22:52:27.7779429Z   duration_ms: 3357.073771
+2026-12-15T22:52:27.7779836Z   type: 'test'
+2026-12-15T22:52:27.7780159Z   ...
+2026-12-15T22:52:27.7790406Z # Subtest: step: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7810267Z ok 14 - step: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7832040Z   ---
+2026-12-15T22:52:27.7832474Z   duration_ms: 5449.715432
+2026-12-15T22:52:27.7832915Z   type: 'test'
+2026-12-15T22:52:27.7833251Z   ...
+2026-12-15T22:52:27.7834098Z # Subtest: planted: with offBefore4 off, the step pond bites a bot the skill carried across unbitten
+2026-12-15T22:52:27.7834939Z ok 15 - planted: with offBefore4 off, the step pond bites a bot the skill carried across unbitten
+2026-12-15T22:52:27.7835382Z   ---
+2026-12-15T22:52:27.7835596Z   duration_ms: 10128.439001
+2026-12-15T22:52:27.7835830Z   type: 'test'
+2026-12-15T22:52:27.7836022Z   ...
+2026-12-15T22:52:27.7836607Z # Subtest: the wave fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+2026-12-15T22:52:27.7837506Z ok 16 - the wave fixture: one pond of snap stones over deep water, rolled clean and fair on both settings (snapFaults)
+2026-12-15T22:52:27.7838015Z   ---
+2026-12-15T22:52:27.7838205Z   duration_ms: 70.566596
+2026-12-15T22:52:27.7838640Z   type: 'test'
+2026-12-15T22:52:27.7839007Z   ...
+2026-12-15T22:52:27.7839754Z # Subtest: planted: the wave pond with a bar that bites without its creak is refused by the stage's verdict
+2026-12-15T22:52:27.7840524Z ok 17 - planted: the wave pond with a bar that bites without its creak is refused by the stage's verdict
+2026-12-15T22:52:27.7840966Z   ---
+2026-12-15T22:52:27.7841157Z   duration_ms: 31.695821
+2026-12-15T22:52:27.7841377Z   type: 'test'
+2026-12-15T22:52:27.7841560Z   ...
+2026-12-15T22:52:27.7842000Z # Subtest: wave: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7842667Z ok 18 - wave: middle, normal crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7843080Z   ---
+2026-12-15T22:52:27.7843269Z   duration_ms: 2682.961095
+2026-12-15T22:52:27.7843495Z   type: 'test'
+2026-12-15T22:52:27.7843679Z   ...
+2026-12-15T22:52:27.7844103Z # Subtest: wave: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7844765Z ok 19 - wave: middle, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7845158Z   ---
+2026-12-15T22:52:27.7845342Z   duration_ms: 2634.736117
+2026-12-15T22:52:27.7845562Z   type: 'test'
+2026-12-15T22:52:27.7845744Z   ...
+2026-12-15T22:52:27.7846153Z # Subtest: wave: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7846796Z ok 20 - wave: child, easy crosses unbitten and reaches the shrine (variants 1, 2, 3, 4)
+2026-12-15T22:52:27.7847193Z   ---
+2026-12-15T22:52:27.7847376Z   duration_ms: 3943.895351
+2026-12-15T22:52:27.7847593Z   type: 'test'
+2026-12-15T22:52:27.7847795Z   ...
+2026-12-15T22:52:27.7848368Z # Subtest: planted: with offBefore4 off, the wave pond bites a bot the skill carried across unbitten
+2026-12-15T22:52:27.7849188Z ok 21 - planted: with offBefore4 off, the wave pond bites a bot the skill carried across unbitten
+2026-12-15T22:52:27.7849762Z   ---
+2026-12-15T22:52:27.7849956Z   duration_ms: 9030.644695
+2026-12-15T22:52:27.7850175Z   type: 'test'
+2026-12-15T22:52:27.7850362Z   ...
+2026-12-15T22:52:27.9366235Z # Subtest: R-165.252: a build over 480 files fails before publish, prints its count and leaves no map or page to publish
+2026-12-15T22:52:27.9368269Z ok 22 - R-165.252: a build over 480 files fails before publish, prints its count and leaves no map or page to publish
+2026-12-15T22:52:27.9371269Z   ---
+2026-12-15T22:52:27.9372735Z   duration_ms: 145.578386
+2026-12-15T22:52:27.9373979Z   type: 'test'
+2026-12-15T22:52:27.9374383Z   ...
+2026-12-15T22:52:27.9375454Z # Subtest: R-165.252 (LINK-ROOM): a build of 440 files, 40 free under the cap, passes and prints its count and room
+2026-12-15T22:52:27.9377065Z ok 23 - R-165.252 (LINK-ROOM): a build of 440 files, 40 free under the cap, passes and prints its count and room
+2026-12-15T22:52:27.9378197Z   ---
+2026-12-15T22:52:27.9378584Z   duration_ms: 146.173558
+2026-12-15T22:52:27.9379250Z   type: 'test'
+2026-12-15T22:52:27.9379697Z   ...
+2026-12-15T22:52:27.9380911Z # Subtest: R-165.252 (LINK-ROOM): a build that leaves under 40 files free fails before publish, though the artifact would still take it
+2026-12-15T22:52:27.9382785Z ok 24 - R-165.252 (LINK-ROOM): a build that leaves under 40 files free fails before publish, though the artifact would still take it
+2026-12-15T22:52:27.9383840Z   ---
+2026-12-15T22:52:27.9384211Z   duration_ms: 263.988473
+2026-12-15T22:52:27.9384661Z   type: 'test'
+2026-12-15T22:52:27.9385025Z   ...
+2026-12-15T22:52:27.9386195Z # Subtest: R-165.252 (LINK-ROOM): a file over 13 MB fails before publish (the artifact takes 16 MB a file; index.js stood at 14.6 MB)
+2026-12-15T22:52:27.9388007Z ok 25 - R-165.252 (LINK-ROOM): a file over 13 MB fails before publish (the artifact takes 16 MB a file; index.js stood at 14.6 MB)
+2026-12-15T22:52:27.9389019Z   ---
+2026-12-15T22:52:27.9389561Z   duration_ms: 253.114992
+2026-12-15T22:52:27.9389973Z   type: 'test'
+2026-12-15T22:52:27.9390317Z   ...
+2026-12-15T22:52:27.9392437Z # Subtest: R-165.252 (LINK-ROOM): the real test-link build keeps 40 files free under the cap and every file under 13 MB (audio packs 15)
+2026-12-15T22:52:27.9394325Z ok 26 - R-165.252 (LINK-ROOM): the real test-link build keeps 40 files free under the cap and every file under 13 MB (audio packs 15)
+2026-12-15T22:52:27.9395383Z   ---
+2026-12-15T22:52:27.9395747Z   duration_ms: 12011.914401
+2026-12-15T22:52:27.9396188Z   type: 'test'
+2026-12-15T22:52:27.9396549Z   ...
+2026-12-15T22:52:27.9397577Z # Subtest: R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)
+2026-12-15T22:52:27.9399340Z ok 27 - R-165.252: the map is against the last PUBLISHED build, not a pre-build that was never published (D72)
+2026-12-15T22:52:27.9400260Z   ---
+2026-12-15T22:52:27.9400629Z   duration_ms: 466.68983
+2026-12-15T22:52:27.9401052Z   type: 'test'
+2026-12-15T22:52:27.9401412Z   ...
+2026-12-15T22:52:27.9402167Z # Subtest: R-165.252: --published refuses when there is no build to mark
+2026-12-15T22:52:27.9403384Z ok 28 - R-165.252: --published refuses when there is no build to mark
+2026-12-15T22:52:27.9404268Z   ---
+2026-12-15T22:52:27.9404806Z   duration_ms: 65.682995
+2026-12-15T22:52:27.9405240Z   type: 'test'
+2026-12-15T22:52:27.9405602Z   ...
+2026-12-15T22:52:27.9406828Z # Subtest: R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url import, so it can go in an art pack; nothing else changes
+2026-12-15T22:52:27.9408771Z ok 29 - R-165.252 (LINK-ROOM): the test link names each new URL(picture) as a ?url import, so it can go in an art pack; nothing else changes
+2026-12-15T22:52:27.9410116Z   ---
+2026-12-15T22:52:27.9410537Z   duration_ms: 1286.647657
+2026-12-15T22:52:27.9410998Z   type: 'test'
+2026-12-15T22:52:27.9411371Z   ...
+2026-12-15T22:52:27.9412428Z # Subtest: D174: a tree that lacks main's last release is refused before anything is built, and its merge-base is printed
+2026-12-15T22:52:27.9413968Z ok 30 - D174: a tree that lacks main's last release is refused before anything is built, and its merge-base is printed
+2026-12-15T22:52:27.9414814Z   ---
+2026-12-15T22:52:27.9415120Z   duration_ms: 189.679667
+2026-12-15T22:52:27.9415491Z   type: 'test'
+2026-12-15T22:52:27.9415867Z   ...
+2026-12-15T22:52:27.9416780Z # Subtest: D174: once main is merged into the line it builds, printing main's release as the merge-base
+2026-12-15T22:52:27.9418192Z ok 31 - D174: once main is merged into the line it builds, printing main's release as the merge-base
+2026-12-15T22:52:27.9419009Z   ---
+2026-12-15T22:52:27.9419545Z   duration_ms: 226.023888
+2026-12-15T22:52:27.9419969Z   type: 'test'
+2026-12-15T22:52:27.9420328Z   ...
+2026-12-15T22:52:27.9421327Z # Subtest: D174: with no main to judge against it refuses (a tree whose main was never fetched is not a pass)
+2026-12-15T22:52:27.9422808Z ok 32 - D174: with no main to judge against it refuses (a tree whose main was never fetched is not a pass)
+2026-12-15T22:52:27.9423668Z   ---
+2026-12-15T22:52:27.9423989Z   duration_ms: 253.534331
+2026-12-15T22:52:27.9424430Z   type: 'test'
+2026-12-15T22:52:27.9424796Z   ...
+2026-12-15T22:52:27.9425899Z # Subtest: D174: the real build judges the real line by default (main_guard is the default guard, against origin/main, fetched)
+2026-12-15T22:52:27.9427725Z ok 33 - D174: the real build judges the real line by default (main_guard is the default guard, against origin/main, fetched)
+2026-12-15T22:52:27.9436684Z   ---
+2026-12-15T22:52:27.9437493Z   duration_ms: 113.225777
+2026-12-15T22:52:27.9439592Z   type: 'test'
+2026-12-15T22:52:27.9440186Z   ...
+2026-12-15T22:52:27.9440681Z 1..33
+2026-12-15T22:52:27.9441137Z # tests 33
+2026-12-15T22:52:27.9441603Z # suites 0
+2026-12-15T22:52:27.9442066Z # pass 33
+2026-12-15T22:52:27.9442523Z # fail 0
+2026-12-15T22:52:27.9442981Z # cancelled 0
+2026-12-15T22:52:27.9443457Z # skipped 0
+2026-12-15T22:52:27.9443934Z # todo 0
+2026-12-15T22:52:27.9444455Z # duration_ms 54383.905766
+2026-12-15T22:52:27.9684167Z == 4 test file(s): PASS, 0.9 min
+2026-12-15T22:52:27.9685924Z == tools/engine/libstage.test.ts 1/3 (TEST_PART=1/3): npx tsx --test tools/engine/libstage.test.ts
+2026-12-15T22:52:28.3361278Z TAP version 13
+2026-12-15T23:00:00.3322988Z # Subtest: the rolls this run makes: every one, or its part of them (TEST_PART=p/k); never none
+2026-12-15T23:00:00.3332620Z ok 1 - the rolls this run makes: every one, or its part of them (TEST_PART=p/k); never none
+2026-12-15T23:00:00.3334451Z   ---
+2026-12-15T23:00:00.3334866Z   duration_ms: 1.492253
+2026-12-15T23:00:00.3335293Z   type: 'test'
+2026-12-15T23:00:00.3335655Z   ...
+2026-12-15T23:00:00.3340226Z # libstage rolls 108 of 324 items (part 1/3): 1-1\#0 1-1\#3 1-2\#0 1-2\#3 1-3\#0 1-3\#3 1-4\#0 1-4\#3 1-5\#0 1-5\#3 1-6\#0 1-6\#3 1-7\#0 1-7\#3 1-8\#0 1-8\#3 1-9\#0 1-9\#3 2-1\#0 2-1\#3 2-2\#0 2-2\#3 2-3\#0 2-3\#3 2-4\#0 2-4\#3 2-5\#0 2-5\#3 2-6\#0 2-6\#3 2-7\#0 2-7\#3 2-9\#0 2-9\#3 3-1\#0 3-1\#3 1-1@1 1-1@4 1-1@7 1-1@10 1-2@1 1-2@4 1-2@7 1-2@10 1-3@1 1-3@4 1-3@7 1-3@10 1-4@1 1-4@4 1-4@7 1-4@10 1-5@1 1-5@4 1-5@7 1-5@10 1-6@1 1-6@4 1-6@7 1-6@10 1-7@1 1-7@4 1-7@7 1-7@10 1-8@1 1-8@4 1-8@7 1-8@10 1-9@1 1-9@4 1-9@7 1-9@10 2-1@1 2-1@4 2-1@7 2-1@10 2-2@1 2-2@4 2-2@7 2-2@10 2-3@1 2-3@4 2-3@7 2-3@10 2-4@1 2-4@4 2-4@7 2-4@10 2-5@1 2-5@4 2-5@7 2-5@10 2-6@1 2-6@4 2-6@7 2-6@10 2-7@1 2-7@4 2-7@7 2-7@10 2-9@1 2-9@4 2-9@7 2-9@10 3-1@1 3-1@4 3-1@7 3-1@10
+2026-12-15T23:00:00.3343812Z # Subtest: a stage with no row is refused by name, and rolls report it as thrown, never clean
+2026-12-15T23:00:00.3344982Z ok 2 - a stage with no row is refused by name, and rolls report it as thrown, never clean
+2026-12-15T23:00:00.3345743Z   ---
+2026-12-15T23:00:00.3346115Z   duration_ms: 0.659921
+2026-12-15T23:00:00.3346522Z   type: 'test'
+2026-12-15T23:00:00.3346874Z   ...
+2026-12-15T23:00:00.3348102Z # Subtest: every listed stage-table stage: its first 6 listed seeds are clean on both settings here, and lay the beats its list holds (Normal)
+2026-12-15T23:00:00.3350334Z ok 3 - every listed stage-table stage: its first 6 listed seeds are clean on both settings here, and lay the beats its list holds (Normal)
+2026-12-15T23:00:00.3351491Z   ---
+2026-12-15T23:00:00.3351878Z   duration_ms: 136088.215958
+2026-12-15T23:00:00.3352305Z   type: 'test'
+2026-12-15T23:00:00.3352659Z   ...
+2026-12-15T23:00:00.3353814Z # Subtest: the seeds it calls clean on both settings are the ones the list search kept (the first 12 seeds of each list's search range)
+2026-12-15T23:00:00.3355672Z ok 4 - the seeds it calls clean on both settings are the ones the list search kept (the first 12 seeds of each list's search range)
+2026-12-15T23:00:00.3356689Z   ---
+2026-12-15T23:00:00.3357061Z   duration_ms: 314726.899766
+2026-12-15T23:00:00.3357511Z   type: 'test'
+2026-12-15T23:00:00.3357888Z   ...
+2026-12-15T23:00:00.3359030Z # Subtest: planted: the summary counts what its names say (clean, thrown, both, refusals per roll once, foes on clean rolls only)
+2026-12-15T23:00:00.3361446Z ok 5 - planted: the summary counts what its names say (clean, thrown, both, refusals per roll once, foes on clean rolls only)
+2026-12-15T23:00:00.3362459Z   ---
+2026-12-15T23:00:00.3362838Z   duration_ms: 0.980329
+2026-12-15T23:00:00.3363250Z   type: 'test'
+2026-12-15T23:00:00.3363615Z   ...
+2026-12-15T23:00:00.5094529Z 1..5
+2026-12-15T23:00:00.5094957Z # tests 5
+2026-12-15T23:00:00.5095285Z # suites 0
+2026-12-15T23:00:00.5095600Z # pass 5
+2026-12-15T23:00:00.5095905Z # fail 0
+2026-12-15T23:00:00.5096224Z # cancelled 0
+2026-12-15T23:00:00.5096764Z # skipped 0
+2026-12-15T23:00:00.5120136Z # todo 0
+2026-12-15T23:00:00.5125700Z # duration_ms 452186.173719
+2026-12-15T23:00:00.5336161Z == tools/engine/libstage.test.ts 1/3: PASS, 7.5 min
+2026-12-15T23:00:00.5338618Z rolledplan shard 2/10: PASS (5 lines: tools/engine/libstage.test.ts 1/3, tools/engine/yield.test.ts, tools/inspect/boaBots.test.ts, tools/inspect/snapRide.test.ts, tools/testlink/build.test.ts)
+2026-12-15T23:00:00.5816367Z Post job cleanup.
+2026-12-15T23:00:00.7377278Z (node:2925) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-15T23:00:00.7378855Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-15T23:00:00.7582994Z Post job cleanup.
+2026-12-15T23:00:00.8575453Z [command]/usr/bin/git version
+2026-12-15T23:00:00.8619592Z git version 2.56.1
+2026-12-15T23:00:00.8659007Z Temporarily overriding HOME='/home/runner/work/_temp/70bbbc2b-330c-4778-b27c-e36e1b38a519' before making global git config changes
+2026-12-15T23:00:00.8660725Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-15T23:00:00.8664031Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-15T23:00:00.8704900Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-15T23:00:00.8744919Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-15T23:00:00.9135057Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-15T23:00:00.9160880Z http.https://github.com/.extraheader
+2026-12-15T23:00:00.9173047Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-15T23:00:00.9221548Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-15T23:00:00.9767740Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-15T23:00:00.9866129Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-15T23:00:01.0389918Z Cleaning up orphan processes
+2026-12-15T23:00:01.0786158Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

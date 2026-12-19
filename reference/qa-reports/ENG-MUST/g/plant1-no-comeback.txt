@@ -1,0 +1,56 @@
+# plant 1: ownCutIn's comeback off
+TAP version 13
+# Subtest: a stage teach line due while an untapped wayside story card is up comes in over it on Tips, and the story card comes back once
+not ok 1 - a stage teach line due while an untapped wayside story card is up comes in over it on Tips, and the story card comes back once
+  ---
+  duration_ms: 10.126965
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotGuide.test.ts:577:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    4-2 'Warm air off the spr...', due 500 ms into the card: the story card came back once after (1 starts)
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/dotGuide.test.ts:614:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: (3) a story card cut short comes back once, in full; cut short again, it does not come back a second time (by the level's line, by a must)
+not ok 2 - (3) a story card cut short comes back once, in full; cut short again, it does not come back a second time (by the level's line, by a must)
+  ---
+  duration_ms: 4.269464
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/dotGuide.test.ts:619:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    teach: it came back once (1)
+    
+    1 !== 2
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 2
+  actual: 1
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/dotGuide.test.ts:643:12)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 0
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 221.590057
+EXIT 1

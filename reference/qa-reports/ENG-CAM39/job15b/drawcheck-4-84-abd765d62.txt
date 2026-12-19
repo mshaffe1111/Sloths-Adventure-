@@ -1,0 +1,15 @@
+# drawcheck 4-84 (the feather toy) on abd765d62 (t-eng-cam41)
+draw check: 4-84 at q0, upright and sideways, 4 spots each
+[land 04:34:06] 4-84 land 44s 4 spots, 34 counted frames, 100 sites 
+[port 04:34:07] 4-84 port 45s 4 spots, 32 counted frames, 77 sites 
+
+✓ 4-84 port
+✓ 4-84 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.26/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/pieces/featherPiece.ts:97 (draw) 0.03/frame  | ctx.drawImage(pic, -w / 2, -h / 2, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (66 s; raw results in /tmp/drawcheck-C5Y09h)
+EXIT 0

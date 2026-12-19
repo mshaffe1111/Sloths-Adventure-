@@ -42,5 +42,16 @@
    320
   ],
   "note": "white, alpha from brightness; tiles left-right; dense at its bottom: fill solid white below it for the long white nothing; take a-mist-s37"
+ },
+ "lip-root": {
+  "file": [
+   409,
+   400
+  ],
+  "world": [
+   153,
+   150
+  ],
+  "note": "keyed; a chunky slate rock KNUCKLE that caps a ledge lip's ROOT end where no face is behind it; scaled to the lip's 140 depth (150 tall); its CENTRE on the root's end, ~70 below the lip's top, so its top sits ~5 above the lip's grass and it reads as part of the ledge, not a column on it (the lead's fix 12-14: the first note said 'foot ~70 below', which stood it 120 above the shelf); take knot-s37; mirror freely"
  }
 }

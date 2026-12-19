@@ -1,0 +1,19 @@
+# rows of castBots 1-1 s1-12 on eb918b9faa7c9d8ae9fb43ead79b2092a3ac85ce (floor 120 s from castBots' own line)
+1-1 adult  easy   runs 12 shrine 12 pass 11 rescues 1 lives 0 hits 0 under-120s 0 time min 144.2 median 147.3 unlit-rows 0
+1-1 adult  normal runs 12 shrine 12 pass 11 rescues 1 lives 0 hits 0 under-120s 0 time min 143.2 median 148.0 unlit-rows 0
+1-1 child  easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 279.4 median 291.8 unlit-rows 0
+1-1 child  normal runs 12 shrine 12 pass 11 rescues 1 lives 0 hits 0 under-120s 0 time min 377.0 median 401.3 unlit-rows 0
+1-1 expert normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 161.6 median 169.3 unlit-rows 0
+1-1 kid    easy   runs 12 shrine 12 pass 11 rescues 1 lives 0 hits 0 under-120s 0 time min 147.2 median 151.8 unlit-rows 0
+1-1 kid    normal runs 12 shrine 12 pass 9 rescues 3 lives 0 hits 0 under-120s 0 time min 150.9 median 156.3 unlit-rows 0
+1-1 middle easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 180.9 median 195.1 unlit-rows 0
+1-1 middle normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 193.3 median 205.4 unlit-rows 0
+# rows 108; lives rows 0; RED rows 7
+  RED (('1-1', 'kid', 'normal'), 7, 'rescues 1 stuck []')
+  RED (('1-1', 'kid', 'normal'), 11, "rescues 1 stuck [{'x': 12511, 'what': 'the way on is 96 px up'}]")
+  RED (('1-1', 'kid', 'easy'), 11, "rescues 1 stuck [{'x': 13243, 'what': 'the way on is 96 px up'}]")
+  RED (('1-1', 'adult', 'normal'), 11, "rescues 1 stuck [{'x': 12509, 'what': 'the way on is 96 px up'}]")
+  RED (('1-1', 'adult', 'easy'), 11, "rescues 1 stuck [{'x': 13239, 'what': 'the way on is 96 px up'}]")
+  RED (('1-1', 'kid', 'normal'), 1, 'rescues 1 stuck []')
+  RED (('1-1', 'child', 'normal'), 1, "rescues 1 stuck [{'x': 6855, 'what': 'set down here 8 times'}]")
+EXIT 1
