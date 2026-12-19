@@ -121,6 +121,15 @@ export const X = {
   /** the flags (levels.test: none over 2,300 apart): the rock, L2, L3, L4, the step down, L6, the rest, before the last net, under its
    *  middle (a fall off M1 or M2 lands there), the top */
   flags: [1800, 3700, 5800, 7300, 9600, 11100, 12200, 14000, 15600, 16900],
+  /** petals (x, how many, the floor they float over) along the way he goes (petals.test 'spread out': no stretch over 2 screens + 400
+   *  without one). On a ledge, or on a net's top corner beside the ledge he takes it from or vaults onto (the level check counts a pickup
+   *  by a ledge, levelCheck.ts nearReachable). Never on the cascade's basin, the rock's lane, the gust lane, the tangle's old netting, the
+   *  catch shelf or a torn hole. The last net's climb has no ledge beside it: its one is on L8 under its middle, by the flag a fall finds */
+  petals: [
+    [500, 2, Y.ground], [1600, 1, Y.rock], [2000, 2, Y.rock], [3250, 2, Y.l2], [3900, 1, Y.l2], [5700, 1, Y.l3], [6050, 2, Y.l3],
+    [7550, 2, Y.l4], [8900, 2, Y.l5], [10100, 1, Y.trips], [10970, 1, Y.l6], [12440, 1, Y.l7], [13450, 2, Y.l8], [15480, 1, Y.l8],
+    [16830, 1, Y.l9], [17090, 1, Y.l9],
+  ] as ReadonlyArray<readonly [number, number, number]>,
 } as const;
 
 function layout(setting: Setting): DirectLayout {
@@ -128,20 +137,24 @@ function layout(setting: Setting): DirectLayout {
   const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
   const flagsIn = (x0: number, x1: number, y: number) => X.flags.filter((f) => f >= x0 && f < x1).map((x) => ({ x, floor: y }));
   const net = (r: { x0: number; x1: number; top: number; bottom: number }, more: Partial<NetRow> = {}): NetRow => ({ x0: r.x0, x1: r.x1, top: r.top, bottom: r.bottom, ...more });
+  const petalsIn = (x0: number, x1: number) => X.petals.filter(([x]) => x >= x0 && x < x1).map(([x, n, floor]) => ({ x, floor, n, apart: 170 }));
   const beats: Beat[] = [
     {
       name: '1 the start', x0: 0, x1: X.n1.x0,
+      petals: petalsIn(0, X.n1.x0),
       floors: [ground(0, X.n1.x0, Y.ground)],
       says: [{ x: X.netSay, text: LINES_45.net, teach: true }],
     },
     {
       name: '2 the first net', x0: X.n1.x0, x1: X.rock[1],
+      petals: petalsIn(X.n1.x0, X.rock[1]),
       floors: [ground(X.n1.x0, X.n1.x1, Y.ground), ground(X.rock[0], X.rock[1], Y.rock)],
       nets: [net(X.n1)],
       flags: flagsIn(X.rock[0], X.rock[1], Y.rock),
     },
     {
       name: '3 the first knot', x0: X.rock[1], x1: X.l2[1],
+      petals: petalsIn(X.rock[1], X.l2[1]),
       floors: [ground(X.rock[1], X.l2[0], Y.ground), ground(X.l2[0], X.l2[1], Y.l2)],
       nets: [net(X.n2), net(X.n3, { off: true })],
       // (named: its freeing is the moment World 4's wayside line for 4-5 waits on, wayside.ts)
@@ -150,6 +163,7 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '4 the cascade', x0: X.l2[1], x1: X.l3[1],
+      petals: petalsIn(X.l2[1], X.l3[1]),
       floors: [ground(X.l2[1], X.l3[0], Y.ground), ground(X.l3[0], X.l3[1], Y.l3)],
       nets: [net(X.n4, { holes: [{ ...X.h4 }] }), net(X.n5, { holes: [{ ...X.h5 }] })],
       cascades: [{ x0: X.fall1[0], x1: X.fall1[1], top: 0, floor: Y.ground }],
@@ -158,6 +172,7 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '5 she scouts', x0: X.l3[1], x1: X.l4[1],
+      petals: petalsIn(X.l3[1], X.l4[1]),
       floors: [ground(X.l3[1], X.l4[0], Y.ground), ground(X.l4[0], X.l4[1], Y.l4)],
       nets: [net(X.n6, { holes: X.h6.map((h) => ({ ...h })), scout: X.scout.map((q) => ({ ...q })) })],
       says: [{ x: X.slitSay, text: LINES_45.slit, teach: true }],
@@ -165,6 +180,7 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '6 hold it open', x0: X.l4[1], x1: X.l5[1],
+      petals: petalsIn(X.l4[1], X.l5[1]),
       floors: [ground(X.l4[1], X.l5[0], Y.ground), ground(X.l5[0], X.l5[1], Y.l5)],
       nets: [net(X.n7), net(X.n8, { off: true })],
       knots: [{ ...knotOf(X.n8), frees: 1, via: 0 }],
@@ -172,6 +188,7 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '7 timed trips', x0: X.l5[1], x1: X.l7[0],
+      petals: petalsIn(X.l5[1], X.l7[0]),
       floors: [ground(X.step[0], X.step[1], X.step[2]), ground(X.step[1], X.l6[0], Y.trips), ground(X.l6[0], X.l6[1], Y.l6), ground(X.l6[1], X.l7[0], Y.trips)],
       nets: [net(X.n10), net(X.n11, { off: true }), net(X.n12), net(X.n13, { off: true })],
       knots: [
@@ -186,12 +203,14 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '8 the rest', x0: X.l7[0], x1: X.n14.x0,
+      petals: petalsIn(X.l7[0], X.n14.x0),
       floors: [ground(X.l7[0], X.n14.x0, Y.l7)],
       flags: [{ x: X.restFlag, floor: Y.l7 }], hearts: [{ x: X.restHeart, floor: Y.l7 }],
       panels: [{ id: PANEL_45, x: X.panel, floor: Y.l7 }],
     },
     {
       name: '9 the tangle', x0: X.n14.x0, x1: X.l8[0],
+      petals: petalsIn(X.n14.x0, X.l8[0]),
       floors: [ground(X.n14.x0, X.l8[0], Y.l7)],
       nets: [net(X.n14, easy ? {} : { holes: [{ ...X.h14 }] }), net(X.n15, { off: true })],
       // (`mesh`: his spot is the old netting's foot (on L7, inside N14's box), so the knot is a NET knot and asks with the net knot's teach,
@@ -200,6 +219,7 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '10 the last net', x0: X.l8[0], x1: X.l8[1],
+      petals: petalsIn(X.l8[0], X.l8[1]),
       floors: [ground(X.l8[0], X.l8[1], Y.l8), { x0: X.catch.x0, x1: X.catch.x1, y: X.catch.y, style: 'moss_stone', thin: 40 }],
       nets: [net(X.m0), net(X.b1, { off: true }), net(X.m1), net(X.b2, { off: true }), net(X.m2), net(X.b3, { off: true })],
       knots: [
@@ -211,6 +231,7 @@ function layout(setting: Setting): DirectLayout {
     },
     {
       name: '11 the exit', x0: X.l9[0], x1: X.width,
+      petals: petalsIn(X.l9[0], X.width),
       floors: [ground(X.l9[0], X.l9[1], Y.l9)],
       flags: flagsIn(X.l9[0], X.l9[1], Y.l9),
     },
