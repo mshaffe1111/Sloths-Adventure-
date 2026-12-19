@@ -276,7 +276,7 @@ async function playOne(browser, scen, orient) {
     // all covered by what is drawn later changes none. Each row: the draw's site, its area on screen (device px, cut to the canvas) and
     // how many pixels it changes, with the box they lie in. Printed by tools/perf/covered.mjs
     if (process.env.PERF_COVER) {
-      state.cover = await page.evaluate((si) => {
+      state.cover = await page.evaluate(([si, wantCost]) => {
         const e = window.__perf.engine(), was = e.gameTime;
         const g = e.canvas.getContext('2d'), W = e.canvas.width, H = e.canvas.height;
         const P = CanvasRenderingContext2D.prototype, orig = P.drawImage;
@@ -326,10 +326,21 @@ async function playOne(browser, scen, orient) {
           for (let i = 0; i < A.length; i += 4) if (A[i] !== B[i] || A[i + 1] !== B[i + 1] || A[i + 2] !== B[i + 2]) { c++; const p = i >> 2, x = p % W, y = (p / W) | 0; if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y; }
           groups.push({ site, changed: c, bbox: c ? [bx0, by0, bx1 + 1, by1 + 1] : null });
         }
+        // PERF_COST=1: the frame's TIME with each site's draws left out (flushed by a one-pixel read each time; the median of `reps`), against
+        // the whole frame's: what each call site costs to raster here, where the draw's area does not say (ENG-47DRAW, 4-5's fall foot)
+        let cost = null;
+        if (wantCost) {
+          const reps = 15, med = (a) => a.sort((x, y) => x - y)[a.length >> 1];
+          const timed = () => { const t = []; for (let r = 0; r < reps; r++) { const t0 = performance.now(); n = 0; e.gameTime = 40 + si; e.render(); g.getImageData(0, 0, 1, 1); t.push(performance.now() - t0); } return med(t); };
+          const base0 = timed();
+          cost = { base: base0, sites: [] };
+          for (const [site, ks] of Object.entries(sites)) { skipSet = new Set(ks); cost.sites.push({ site, ms: base0 - timed() }); skipSet = null; }
+          cost.base2 = timed();
+        }
         P.drawImage = orig;
         e.gameTime = was;
-        return { W, H, control, rows, groups };
-      }, si);
+        return { W, H, control, rows, groups, cost };
+      }, [si, !!process.env.PERF_COST]);
       log(`cover: ${scen.id} ${orient.id} spot ${si} (x ${spot.x}): ${state.cover.rows.length} draws, control ${state.cover.control}`);
     }
     spotsOut.push({ ...spot, ...state, by });
@@ -376,7 +387,7 @@ async function mapSites(results) {
     cache.set(s, out);
     return out;
   };
-  for (const r of results) for (const sp of r.spots || []) for (const c of [...((sp.cover && sp.cover.rows) || []), ...((sp.cover && sp.cover.groups) || [])]) c.site = map(c.site);
+  for (const r of results) for (const sp of r.spots || []) for (const c of [...((sp.cover && sp.cover.rows) || []), ...((sp.cover && sp.cover.groups) || []), ...((sp.cover && sp.cover.cost && sp.cover.cost.sites) || [])]) c.site = map(c.site);
   for (const r of results) for (const s of r.sites || []) {
     s.site = map(s.site); s.caller = map(s.caller); s.layer = map(s.layer);
     const m = s.site.match(/^(.*):(\d+)$/);
