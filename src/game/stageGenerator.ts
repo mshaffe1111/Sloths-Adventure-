@@ -74,6 +74,8 @@ export interface GeneratedStage {
   dress?: import('./dressArt.ts').DressPiece[];
   /** shimmy ropes across gaps (the engine only lets Pokey use them once he has the skill) */
   ropes?: Rope[];
+  /** climbable nets (net.ts): a surface held anywhere, climbed up, down and across */
+  nets?: import('./net.ts').Net[];
   /** a feel-test room's sign and stopwatch (the QA build's vine pair test: feelPairStage.ts, run by feelPair.ts) */
   feelRoom?: import('./feelPairStage.ts').FeelRoomSpec;
   /** fruit clusters snagged on a vine field's climbs (vineField.ts: pushed up a vine they tear free and drop) */

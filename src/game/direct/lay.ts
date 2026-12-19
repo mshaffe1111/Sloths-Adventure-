@@ -8,6 +8,7 @@
  *
  * Heights are the y of a floor's TOP (y grows downward). A level's file gives two layouts, one a setting (Normal, Easy).
  */
+import { knotMomentNames, withNets } from './netLay.ts';
 import { ROOT_SPEED } from '../rope.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Anchor, ItemVariant, KitExtras, RoomSpec } from '../puzzleKit.ts';
@@ -463,6 +464,12 @@ export interface Beat {
    * and the ledge it makes. Checked: friendsFaults, THE SOFTLOCK GUARD (each piece's want is one the way requires before the foot)
    */
   friends?: FriendsRow;
+  /** CLIMBABLE NETS (net.ts, ENG-45A; 4-5): a surface held anywhere and climbed any way (direct/netLay.ts withNets) */
+  nets?: import('./netLay.ts').NetRow[];
+  /** DOT'S KNOTS that free a net of this beat tied up out of reach (w4Kit.ts DotKnot; netLay.ts KnotRow) */
+  knots?: import('./netLay.ts').KnotRow[];
+  /** SLITS torn in this beat's nets: he holds one open and Dot slips through to its far knot (w4Net.ts; netLay.ts SlitRow) */
+  slits?: import('./netLay.ts').SlitRow[];
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
@@ -519,9 +526,18 @@ export interface DirectLevel {
   /** a TOY's own World 4 pieces no row lays (a fall, a boulder plug, a pool and its log, a thief and its petal), laid after everything
    *  its rows lay (the falls toy's, direct/fallsHarness.ts). Never a level's: a level lays only rows */
   w4?: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4;
+  /** a TOY's own World 4 extras where no row lays them (a lookout capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' and
+   *  its `w4` pieces' (the veiled lookout's toy, direct/lookoutHarness.ts, ENG-45A job 4). Never a level's: a level lays only rows */
+  w4Extras?: () => Partial<import('../w4Play.ts').W4Extras>;
 }
 /** what a toy's patience hook lays: the platforms its spots make (their ids from `firstId` on) and the spots */
 export interface ToyPatience { platforms: Platform[]; spots: PatienceSpot[] }
+
+/** a TOY's own World 4 extras (DirectLevel.w4) merged over what its rows laid: a fresh stage, the laid one untouched */
+export function withW4Extras(st: GeneratedStage, extras: Partial<import('../w4Play.ts').W4Extras>): GeneratedStage {
+  const proto = (st as GeneratedStage & { proto?: { w4?: object } }).proto;
+  return { ...st, proto: { ...(proto ?? {}), w4: { ...(proto?.w4 ?? {}), ...extras } } } as GeneratedStage;
+}
 
 /** a stage with a toy's own patience spots added after its rows (DirectLevel.patience): their platforms, and the spots in its World 4 extras */
 export function withPatience(st: GeneratedStage, make: (platforms: readonly Platform[], firstId: number) => ToyPatience): GeneratedStage {
@@ -562,13 +578,18 @@ export function withRooms(st: GeneratedStage, make: (platforms: readonly Platfor
 /** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
+  return withNets(layRows(config, L, setting), L.beats);
+}
+
+function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const pebbleRows: Array<Spot & { n?: number; say?: string; beat: string }> = [];
   const beadRows: Array<NonNullable<Beat['beads']>[number] & { beat: string }> = [];
   const leads: Array<LeadRow & { beat: string }> = [];
   // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
-  const levelMoments = new Set(levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])));
+  // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
+  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...knotMomentNames(L.beats)]);
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});

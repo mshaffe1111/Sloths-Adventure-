@@ -1,0 +1,11 @@
+castBots 4-5, seeds 1-2; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+adult  normal PASS 0/2; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 2: time goal 0/1 rescued x3  (seeds 2,1)
+adult  easy   PASS 0/2; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 2: time goal 0/1 rescued x3  (seeds 2,1)
+expert normal PASS 0/2; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 2: time goal 0/1 rescued x3  (seeds 2,1)
+kid    normal PASS 0/2; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 2: time goal 0/1 rescued x3  (seeds 2,1)
+kid    easy   PASS 0/2; under the floor 0; time median - s (min -); hits 0 lives 0 (none); cleared none; told of traps 0/2; first trap sprung 0/2; traps sprung 0/0; turned back 0; left 0
+        fail 2: time goal 0/1 rescued x3  (seeds 2,1)

@@ -118,6 +118,7 @@ import { HAND_REACH, ROPE_RISE, ropeSpeed } from '../../src/game/rope.ts';
 import { winchPhase, type Winch } from '../../src/game/pieces/winchPiece.ts';
 import { LINE_HOP } from '../../src/game/lineReach.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
+import { netBotStep } from './netBot.ts';
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
 
@@ -8211,6 +8212,7 @@ export class FirstTimerRun {
   }
 
   private pad(): Pad {
+    const net = netBotStep(this); if (net) { if (net.wait) this.stillSpot = { until: this.t + DT }; return this.thumbOn(net.pad); } // the net skills (netBot.ts, ENG-45A)
     this.fuseWaiting = THREAD_SKILL.fuseWait && this.fuseHold();
     if (this.fuseWaiting) return this.thumbOn({});
     const hum = HUM_SKILL.keepBeat ? this.humHold() : null;

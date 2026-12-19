@@ -9,6 +9,8 @@
 /* Dot herself: the sharp frame over two blurred wing positions while she flies (the hummingbird blur), with her glow */
 .dg-dot { position: absolute; left: 0; top: 0; will-change: transform; opacity: 0; transition: opacity .2s ease; }
 .dg-dot.on { opacity: 1; }
+/* (Dot out in the stage itself, World 4's knots: the guide's Dot goes at once, never fading beside hers: DotGuide.tsx dotOut, ENG-45A B) */
+.dg-dot.cut { transition: none; }
 .dg-spr { position: absolute; left: 0; top: 0; background-repeat: no-repeat; }
 .dg-spr.main { filter: drop-shadow(0 0 5px rgba(205, 255, 215, .85)) drop-shadow(0 0 12px rgba(120, 230, 170, .45)) drop-shadow(0 2px 2px rgba(0, 0, 0, .45)); }
 .dg-spr.blur { filter: blur(2.2px); opacity: 0; transition: opacity .15s ease; }

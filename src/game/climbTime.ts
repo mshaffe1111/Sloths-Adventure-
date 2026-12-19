@@ -12,7 +12,7 @@
  * 10.8%, always reading short. Every other stage is timed by modelStage, unchanged; nothing here is read by a builder.
  */
 import type { GeneratedStage } from './stageGenerator.ts';
-import { MODEL_TYPICAL, modelStage, patienceSeconds, playedRoute, type ModelParams } from './stageTime.ts';
+import { MODEL_TYPICAL, modelStage, patienceSeconds, playedKnotSeconds, playedRoute, type ModelParams } from './stageTime.ts';
 
 /** a climb whose builder recorded no route to time it by: no chain of steps, no gen2 tower */
 export function isLaidClimb(stage: GeneratedStage): boolean {
@@ -30,12 +30,13 @@ export function routeSeconds(stage: GeneratedStage, P: ModelParams = MODEL_TYPIC
 }
 
 /**
- * a stage's seconds as played (a laid climb along its route, his wait at the patience spots on it (stageTime.ts patienceSeconds, the same
- * term the time model adds) and the animals as modelAscent counts them; any other stage by modelStage)
+ * a stage's seconds as played (a laid climb along its route, his wait at the patience spots on it (stageTime.ts patienceSeconds) and at
+ * Dot's knots (stageTime.ts playedKnotSeconds: the bots wait at every knot), the same terms the time model adds, and the animals as
+ * modelAscent counts them; any other stage by modelStage)
  */
 export function modelPlayed(stage: GeneratedStage, P: ModelParams = MODEL_TYPICAL): number {
   if (!isLaidClimb(stage)) return modelStage(stage, P).total;
   const r = playedRoute(stage, P);
   if (!r) return NaN;
-  return r.seconds + patienceSeconds(stage, r.through) + stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
+  return r.seconds + patienceSeconds(stage, r.through) + playedKnotSeconds(stage, P) + stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
 }

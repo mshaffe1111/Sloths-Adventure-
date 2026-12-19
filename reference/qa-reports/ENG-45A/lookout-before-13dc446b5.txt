@@ -1,0 +1,28 @@
+# w4Runtime 'a lookout' on DIRECT-45's 13dc446b5 (4-5 direct, no lookout) BEFORE; Thu Dec 17 11:51:03 EST 2026
+TAP version 13
+# Subtest: a lookout: seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+not ok 1 - a lookout: seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+  ---
+  duration_ms: 0.746324
+  type: 'test'
+  location: '/tmp/claude-0/s/254725671990/m45/src/game/w4Runtime.test.ts:202:1'
+  failureType: 'testCodeFailure'
+  error: 'no World 4 stage lays a lookout capuchin with a veil of water in its watch'
+  code: 'ERR_TEST_FAILURE'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/254725671990/m45/src/game/w4Runtime.test.ts:203:29)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2833.988669
+EXIT 1

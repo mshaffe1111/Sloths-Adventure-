@@ -1,0 +1,104 @@
+TAP version 13
+# Subtest: normal: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+not ok 1 - normal: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+  ---
+  duration_ms: 45.736852
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:43:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    she picked it
+    
+    'tied' !== 'free'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'free'
+  actual: 'tied'
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:51:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:23:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:23:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:44:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# normal: Dot freed the knot after 6.00 s of hanging still
+# Subtest: normal: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+ok 2 - normal: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+  ---
+  duration_ms: 6.38307
+  type: 'test'
+  ...
+# Subtest: easy: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+not ok 3 - easy: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and onto the ledge
+  ---
+  duration_ms: 6.458744
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:43:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    she picked it
+    
+    'tied' !== 'free'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'free'
+  actual: 'tied'
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:51:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:23:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:23:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:44:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# easy: Dot freed the knot after 6.00 s of hanging still
+# Subtest: easy: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+ok 4 - easy: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+  ---
+  duration_ms: 7.27374
+  type: 'test'
+  ...
+# Subtest: Easy: she picks faster than on Normal (DOT_HELP_EASY)
+not ok 5 - Easy: she picks faster than on Normal (DOT_HELP_EASY)
+  ---
+  duration_ms: 0.311591
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:71:1'
+  failureType: 'testCodeFailure'
+  error: 'Easy 6 s, Normal 6 s'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netKnotRow.test.ts:73:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 2
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1206.183495
+EXIT 1

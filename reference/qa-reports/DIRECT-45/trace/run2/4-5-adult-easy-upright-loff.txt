@@ -1,0 +1,13 @@
+{"stage":"4-5","bot":"adult","setting":"easy","orient":"upright","wall":162,"end":"shrine","g":147.2,"x":17233,"exitX":17270,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:27 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Me"}
+  SAID 3.1s x816: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 14.6s x2661: DotHang still under the knot. I'll untie it.Skip tips
+  SAID 16.6s x2682: Dot+1Hang still under the knot. I'll untie it.Skip tips
+  SAID 39.5s x5288: DotThe mist got in the notes. Meeca's last one is mostly weather.
+  SAID 45s x5989: DotI'll sit on the next hold. Follow me up!
+  SAID 56.8s x7707: DotToo tight for me! Hang still by the tear and hold it.
+  SAID 75.4s x10241: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID 86.8s x11344: Dot+2Rocks! Wait till they stop, then hang still. I'll go.
+  SAID 99s x12942: DotTied too high for you!
+  SAID 102.1s x12969: Dot+2Tied too high for you!
+  SAID 110.8s x14193: DotTied too high for you!
+EXIT 0

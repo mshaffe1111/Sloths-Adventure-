@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: pad 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+not ok 1 - pad 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 28.545609
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:49:3'
+  failureType: 'testCodeFailure'
+  error: 'up AND across (0, 103)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:61:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:23:58)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    onToy (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:23:5)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:50:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# pad 1034: up-and-over moved 0 across, 103 up
+# Subtest: touch 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+not ok 2 - touch 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 6.581471
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:49:3'
+  failureType: 'testCodeFailure'
+  error: 'up AND across (0, 84)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:61:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:23:58)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    onToy (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:23:5)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:50:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# touch 1034: up-and-over moved 0 across, 84 up
+# Subtest: touch 390: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+not ok 3 - touch 390: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, never off
+  ---
+  duration_ms: 4.055526
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:49:3'
+  failureType: 'testCodeFailure'
+  error: 'up AND across (0, 88)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:61:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:23:58)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    onToy (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:23:5)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netTouch.test.ts:50:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# touch 390: up-and-over moved 0 across, 88 up
+# Subtest: touch: a quick flick up and over still leaps off the net, the way it leans (as off a trunk)
+ok 4 - touch: a quick flick up and over still leaps off the net, the way it leans (as off a trunk)
+  ---
+  duration_ms: 4.861883
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 892.500036
+EXIT 1

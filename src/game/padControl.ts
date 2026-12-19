@@ -69,6 +69,8 @@ export function clampKnob(dx: number, dy: number): { x: number; y: number } {
 /** the parts of the InputEngine the Pad drives (inputEngine.ts) */
 export interface PadInputTarget {
   onVine: boolean;
+  /** on a climbable net (net.ts): the Pad climbs any way there, across as well as up and down */
+  onNet?: boolean;
   triggerTouchMove(d: 'left' | 'right' | 'none'): void;
   triggerTouchDuck(on: boolean): void;
   triggerTouchUp(lean?: -1 | 0 | 1, holdMs?: number): void;
@@ -156,7 +158,8 @@ export class PadInput {
   pad(dx: number, dy: number) {
     const it = padIntent(dx, dy);
     // (on a trunk or a liana a thumb resting a little sideways is not a push to get off: CT-4)
-    if (this.inp.onVine && !(Math.abs(dx) >= PAD.vineSideDx && Math.abs(dx) >= 2 * Math.abs(dy))) it.move = 'none';
+    // (on a net, across is a climb like up and down: a push that leans either way moves him that way too)
+    if (this.inp.onVine && !this.inp.onNet && !(Math.abs(dx) >= PAD.vineSideDx && Math.abs(dx) >= 2 * Math.abs(dy))) it.move = 'none';
     if (it.move !== this.move) {
       this.move = it.move;
       this.inp.triggerTouchMove(it.move);
@@ -167,8 +170,9 @@ export class PadInput {
         this.duck = false;
         this.inp.triggerTouchDuck(false);
       }
-      const leap = padLeap(dx, dy);
-      this.setClimb(leap ? 0 : padClimb(dx, dy));
+      // (on a net a push that leans over climbs that way, up or down AND across: there the Jump button is the only leap off)
+      const leap = this.inp.onNet ? 0 : padLeap(dx, dy);
+      this.setClimb(leap ? 0 : this.inp.onNet ? (dy < -PAD.climbDy ? -1 : dy > PAD.climbDy ? 1 : 0) : padClimb(dx, dy));
       this.jumpSet('pad', leap !== 0, leap);
       return;
     }

@@ -48,7 +48,6 @@ function stage(l: (typeof levels)[number], variant: number | null): GeneratedSta
  */
 const FORK_POP_0107 = ['2-8', '3-5', '3-6', '3-7', '3-8', '3-9', '4-2', '4-4', '4-5', '4-7', '4-8', '4-9', '5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '8-4',
   '9-1', '9-3', '9-4', '9-5', '9-6', '9-8', '9-9', '10-1', '10-3', '10-6', '10-7', '10-9'];
-const forkPop = FORK_POP_0107.map((id) => horizontal.find((l) => l.id === id)!);
 /**
  * THE ROWS THAT CHANGED GOING DIRECT, AS THEY WERE AT 0.10.7 (ENG-TESTS, the lead 12-11): copied from main bdd0b7720
  * src/game/stagePlan.ts:100-102 (World 3's rows 6-8). Going direct, 3-6 dropped its count to 2, 3-7 became a sprint ('The Hidden Door')
@@ -59,7 +58,17 @@ const ROWS_0107: Record<string, StageSpec> = {
   '3-6': { type: 'relic_hunt', name: "Grandma's Things", desc: "Dot hid Grandma's things in the ferns. Find {n} of them.", goal: 5 },
   '3-7': { type: 'relic_hunt', name: 'Which Fern?', desc: 'All ferns look alike. Find {n} more of Grandma\'s things.', goal: 6 },
   '3-8': { type: 'vine_runner', name: 'Thorn Vine Swing', desc: 'Swing past the thorn vines without touching the thorns.', goal: undefined },
+  // (DIRECT-45, 12-17: 4-5 went direct as an ascent ('Together'); at 0.10.7 it was this stealth row, main bdd0b7720 stagePlan.ts World 4 row 5)
+  '4-5': { type: 'stealth', name: "The Sovereign's Dive", desc: 'The Sky Sovereign is hunting. Stay under cover.', goal: undefined },
 };
+// (an id whose row changed type going direct (4-5: a stealth stage then, an ascent now) is found among every stage, and built from its
+//  0.10.7 row below (ROWS_0107); a missing id throws)
+const forkPop = FORK_POP_0107.map((id) => {
+  const l = (ROWS_0107[id] ? levels : horizontal).find((q) => q.id === id);
+  if (!l) throw new Error(`the fork population's ${id} is no stage`);
+  return l;
+});
+
 function oldStage(l: (typeof levels)[number], variant: number | null): GeneratedStage {
   const direct = DIRECT_LEVELS as Record<string, (typeof DIRECT_LEVELS)[string]>;
   const own = direct[l.id];

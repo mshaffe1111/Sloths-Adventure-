@@ -154,9 +154,11 @@ export const PAIR_CYCLE_K = 1.5;
 /** and his body sways a little toward the strand the reaching hand takes (radians either side; a code touch on the painted clip) */
 export const PAIR_SWAY = 0.07;
 /** where he is in the climb's hand-over-hand cycle (0..1): one pull per hand over CLIMB_CYCLE_PX of height (a pair's longer) */
-export function climbU(p: Pick<PlayerState, 'y' | 'climbPair'>): number {
+export function climbU(p: Pick<PlayerState, 'y' | 'climbPair' | 'netId' | 'netTravel'>): number {
   const cyc = CLIMB_CYCLE_PX * (p.climbPair ? PAIR_CYCLE_K : 1);
-  return (((-p.y / cyc) % 1) + 1) % 1;
+  // (on a net, the distance climbed any way: a climb across pulls hand over hand as a climb up does, net.ts)
+  const d = p.netId !== undefined ? (p.netTravel ?? 0) : -p.y;
+  return (((d / cyc) % 1) + 1) % 1;
 }
 /** the lean of a climb on a pair (radians, toward the reaching hand's strand); 0 on a single climb */
 export function pairSway(p: Pick<PlayerState, 'y' | 'climbPair' | 'climbing'>): number {

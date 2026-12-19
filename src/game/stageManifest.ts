@@ -48,6 +48,8 @@ export interface BuiltStage extends StageDraws {
   kit?: unknown;
   rivers?: readonly unknown[];
   waterY?: number;
+  /** climbable nets (net.ts): the painted net set (netArt.ts) */
+  nets?: readonly unknown[];
   /** a laid pacer and a laid post (stageGenerator.ts GeneratedStage.pacer, .post): World 2's next sheet */
   pacer?: unknown;
   post?: unknown;
@@ -68,6 +70,8 @@ export function builtStageKeys(st: BuiltStage): string[] {
   if (x.props2 || x.vine) out.add('props2');
   if (x.vine) out.add('vine');
   if (x.rope) out.add('rope');
+  // (climbable nets: the painted net set, loaded as plain pictures, netArt.ts; plainSheets.ts)
+  if (st.nets?.length) out.add('nets');
   // (a vine snake on a liana: its hanging and hissing poses, vineSnakeArt.ts)
   if ((st.vines ?? []).some((v) => !!(v as { snake?: unknown }).snake)) out.add('vine-snake');
   // (a bank narrower than Pokey standing alone, drawn as the live post: narrowBank.ts, livePostArt.ts, R-165.440)

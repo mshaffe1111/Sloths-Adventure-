@@ -1,0 +1,13 @@
+diff --git a/tools/inspect/netBot.ts b/tools/inspect/netBot.ts
+index c9f9de78a..d65007d4e 100644
+--- a/tools/inspect/netBot.ts
++++ b/tools/inspect/netBot.ts
+@@ -47,7 +47,7 @@ export function netBotStep(ft: NetBotHost): NetBotPad | null {
+     if (off && sim.t - off.t < OFF_AIR) return { pad: off.dir > 0 ? { right: true } : { left: true }, wait: false };
+     return null;
+   }
+-  const ahead = (x: number) => (dir > 0 ? x > p.x - 400 && x < exit.x + 100 : x < p.x + 400 && x > exit.x - 100);
++  const ahead = (x: number) => Math.abs(x - p.x) <= 500 && (dir > 0 ? x > p.x - 400 && x < exit.x + 100 : x < p.x + 400 && x > exit.x - 100);
+ 
+   // 1. Dot's work on his way, nearest first: a caught Dot, a slit to hold, a knot to wait under
+   const tasks: Array<{ x: number; feet: number; mesh: boolean }> = [];
