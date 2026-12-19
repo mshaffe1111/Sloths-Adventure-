@@ -88,6 +88,8 @@ async function playOne(browser, scen, orient) {
   }
   // PERF_SRCLOG=1: also name the image behind every draw and its largest drawn size (srclog.js; it changes no judged count)
   if (process.env.PERF_SRCLOG) await ctx.addInitScript({ path: path.join(here, 'srclog.js') });
+  // PERF_SHOT_SPOTS=1: uncut.js, the base's draws put back on demand (the still's A/B, below)
+  if (process.env.PERF_SHOT_SPOTS) await ctx.addInitScript({ path: path.join(here, 'uncut.js') });
   const page = await ctx.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message.slice(0, 200)));
@@ -218,17 +220,33 @@ async function playOne(browser, scen, orient) {
     if (process.env.PERF_SHOT_SPOTS) {
       // (drawn once more at a set time: the water, the mist and the sway all move with the stage's clock, which stands at a different
       //  time in each run; a still drawn at the same time in both shows only what the builds draw differently)
-      const url = await page.evaluate((si) => {
+      // (and in this page, from this state, the frame drawn three times: as this build draws it (A), again (A2: the control, nothing
+      //  changed), and with every draw ENG-FALLDRAW cut put back as the base drew it (B, uncut.js). A = B: the cuts change no pixel)
+      const shot = await page.evaluate((si) => {
         const e = window.__perf.engine(), was = e.gameTime;
-        e.gameTime = 40 + si;
-        e.render();
+        const g = e.canvas.getContext('2d');
+        const grab = () => { e.gameTime = 40 + si; e.render(); return g.getImageData(0, 0, e.canvas.width, e.canvas.height).data; };
+        window.__uncutCanvas = e.canvas;
+        const A = grab();
         const u = e.canvas.toDataURL('image/png');
+        const A2 = grab();
+        window.__uncut = true;
+        window.__uncutCount = 0;
+        const B = grab();
+        const back = window.__uncutCount;
+        const ub = e.canvas.toDataURL('image/png');
+        window.__uncut = false;
         e.gameTime = was;
-        return u;
+        const diff = (x, y) => { let n = 0, m = 0; for (let i = 0; i < x.length; i++) { const d = Math.abs(x[i] - y[i]); if (d) { n++; if (d > m) m = d; } } return [n, m]; };
+        const [nc, mc] = diff(A, A2), [nb, mb] = diff(A, B);
+        return { u, ub, uncut: { control: nc, controlMax: mc, differs: nb, differsMax: mb, putBack: back } };
       }, si);
       const f = path.join(outDir, 'spots', `${scen.id}-${orient.id}-${si}.png`);
       fs.mkdirSync(path.dirname(f), { recursive: true });
-      fs.writeFileSync(f, Buffer.from(url.split(',')[1], 'base64'));
+      fs.writeFileSync(f, Buffer.from(shot.u.split(',')[1], 'base64'));
+      if (shot.uncut.differs) fs.writeFileSync(f.replace('.png', '-uncut.png'), Buffer.from(shot.ub.split(',')[1], 'base64'));
+      state.uncut = shot.uncut;
+      log(`uncut spots: ${scen.id} ${orient.id} spot ${si} (x ${spot.x}): cut vs uncut ${shot.uncut.differs} channel values differ (largest ${shot.uncut.differsMax}), ${shot.uncut.putBack} draws put back; control ${shot.uncut.control}`);
     }
     spotsOut.push({ ...spot, ...state, by });
   }
