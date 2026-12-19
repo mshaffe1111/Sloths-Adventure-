@@ -87,6 +87,50 @@ reachable) judged a pickup by platforms, vines, ropes, water and glide only.
 | tsc, generality | exit 0; `26 literals, 26 known` PASS | inline |
 | Not run | the other ~100 test files that import levelCheck.ts. Its change is the same rule moved (130 over, 5 under, the same surface height), and the lock builds every stage through it | |
 
+## Job 3: realReach on the moss (the lead's ask, 3:19 PM; commits 9847ab61f, 78237206a, 367f2437a)
+DIRECT-47 found two gaps on its 4-7: (a) a leaf gap the engine crosses read as unreachable; (b) a thin high-road shelf read as a trap.
+CHECKED on its 4-7 (t-direct-47 d8da67aa9 merged with my 7bde1b1fa in a scratch worktree). The causes were not the ones guessed:
+- **(a)** viaMoss did offer the leaf move. In the air after the throw, `run()`'s steer capped him at run speed (285 px/s) and pressed
+  the way back against a ~500 px/s throw. The engine keeps a moss throw's speed unless pressed against (measured: holding the way and
+  pressing nothing carry him the same). He landed 90 px short of 4-7's 680 px gap. Fix `realReach.ts:495-496`: flung off the moss,
+  nothing is pressed while he is short of the floor he is going to; past its edge, or for a pickup, his own speed is the cap, so he
+  brakes only where he would overshoot. Also `:126`, `:460`, `:479`, `:817`: a gliding moss move takes its lip either way, 'press'
+  (Jump pressed on the frame the slide throws him: the ride bot's press, mossJump off the lip's face) or 'thrown' (the frame after, as
+  before).
+- **(b)** Not a model gap: the engine and realReach's own moves step off the shelf onto the moss and ride on to p9. The cause is
+  `stretchAt`. Walked out from p9, the floor's stretch ran onto the rest pool's level moss before the run's ground end (standingOn -1
+  was allowed), so a move aimed into that stretch stopped him on the moss, short of the floor. Fix `realReach.ts:268`: a stretch ends
+  where the moss takes him.
+- **(c)** Found on the way, on 4-7: once the search reached the shrine, the last lip's played ending (edgeExitPiece) stayed latched and
+  carried him into the sail on every later move. Every pickup tried after that read as missed: 3 a setting, once (a) and (b) let the
+  search reach the shrine sooner. Fix `realReach.ts:368-375`: `placeAt` ends a piece's played ending (skipPieces, exitOn off), beside
+  its existing unlatch of exitTotemReached.
+- Tried and taken back out: a lip-frame flight in mossReach.ts mossOutcomes (its plant stayed green, so no test needed it; the level
+  check is unchanged), the hold-the-way-until-over-the-aim steer (it overshot near targets), the proportional cap alone (it braked
+  over the gap), and the slide's moves put first for a pickup over a run (a wrong guess, no test).
+- `src/game/realReachMoss.test.ts` (new, 10 tests, both settings, on 4-95's fixture config with toy rows). (a) A leaf gap the engine
+  crosses (880 / 650; the engine: press yes, thrown yes, no leaf no) is crossed by the search. realReach's own lip-press move crosses
+  it. A gap past every way (1000 / 750): the engine falls short, and the search refuses it. Engine maxima, measured (20 px steps, the
+  landing's ledge help counted): press 940 / 720, thrown 900 / 680. (b) A shelf over a run: the floor's stretch is the floor, and a
+  move from the shelf reaches it. (c) 4-43's edge toy: after the search reached the shrine, a move placed at the top starts there.
+
+| Bar item | Counts line | Log |
+|---|---|---|
+| realReachMoss RED on the base (7bde1b1fa + the test) | `# tests 10 # pass 2 # fail 8` | logs4/rrm-base.txt |
+| GREEN at the head 367f2437a | `# tests 10 # pass 10 # fail 0` | logs5/t-realReachMoss.txt |
+| Plant: the steer fix out | `# tests 10 # pass 6 # fail 4` (the gap search and the lip move, both settings) | logs5/rrm-plant-steer.txt |
+| Plant: the lip-frame press out | `# tests 10 # pass 8 # fail 2` (realReach's own lip move, both settings) | logs5/rrm-plant-press.txt |
+| Plant: the stretch fix out | `# tests 10 # pass 8 # fail 2` (the shelf, both settings: the floor's stretch starts at 1616, on the moss) | logs5/rrm-plant-stretch.txt |
+| Plant: the played ending left latched | `# tests 10 # pass 8 # fail 2` (the edge toy, both settings: put at the top, he is at (2640, 1031), in the sail) | logs5/rrm-plant-latch.txt |
+| realReach's importers at 367f2437a | realReachMoss 10/10, slideBots.test 11/11, mossSlide 24/24, mossRoads 7/7, mossSpray 4/4, stage11 5/5, w5RealReach 5/5, edgeFooting 5/5, rollGuard 36/36; w4RealReach 7/8 (inherited, below) | logs5/t-*.txt |
+| … inherited (the same on 99e3ca85d, alone) | w4RealReach `# tests 8 # pass 7 # fail 1` (4-5 "everything picked up, the shrine reached") | logs3/base-w4RealReach.txt |
+| The other moss files at 78237206a (realReach not in their import graph past realReachMoss / slideBots.test / mossSlide / mossRoads / mossSpray, re-run above) | mossEnd 10/10, mossCam 4/4, mossEdge 6/6, mossPipe 4/4, mossRocks 7/7, mossArt 7/7, flowerReach 5/5 | logs4/t-*.txt |
+| slideBots seeds 1-12, both settings (at 78237206a; slideBots.ts does not import realReach, and 367f2437a changes only realReach.ts) | `slideBots seeds 1-12: 540/540 PASS, valley set-backs 0` | logs4/slideBots-head.txt |
+| Lock (at 78237206a; no non-test source imports realReach) | `lock: 102/102 stages unchanged` | logs4/lock-head.txt |
+| DIRECT-47's 4-7, reach47.ts: BEFORE (d8da67aa9 + 7bde1b1fa) | Normal `realReach exit false missed 36`, traps p1.0 p2.1 p3.2 p4.3 p5.4 v1, 18 level-check platforms never reached; Easy `exit true missed 0`, traps p8.7 p10.9 | logs4/reach47-before.txt |
+| … AFTER (367f2437a's realReach) | `normal realReach exit true missed 0 [] traps none dieOnly 0 [] level-check platforms the engine never reaches []`, and the same for easy | logs4/reach47-try2.txt |
+| tsc, generality | exit 0; `26 literals, 26 known` PASS | inline |
+
 ## Found, not mine
 - None in the code. In my own commits: commit c0e956396's `Claude-Session` trailer names the lead's session, not mine
   (session_01FhBbYL6UAMWNHvkTUtQNwv). It was pushed, so it stays. Later commits carry mine.
@@ -95,6 +139,9 @@ reachable) judged a pickup by platforms, vines, ropes, water and glide only.
 - A table sampled at a fixed spacing has a short LAST row. Read it as a full row and the end point comes out short. Test `at(len)` equals
   the last point exactly.
 - When one rule hands him off and another catches him, guard the hand-off frame. Do not trust a float to land exactly on the floor's top.
+- Before fixing a search's "unreachable", run its own moves on the real level and print where each one ends. On 4-7 all three causes
+  showed in the first trace (a braked throw, an aim on the moss, every move ending in the shrine's sail), and none was the guessed one.
+- A plant that stays green means the change is not needed. Take it out (the mossReach.ts flight here).
 
 ## Hours and cost
-Started 2:46 PM ET; checkpoint 1 at 2:50 PM; fix green and pushed (c0e956396) before 2:56 PM; bar done at 3:14 PM (the lock's two runs, about 14 min each, were most of it). Job 2 (flowerReach) started 3:14 PM, done at 3:26 PM. Cost: get_session gives no dollar figure for this session; REPORTED, not checked.
+Started 2:46 PM ET; checkpoint 1 at 2:50 PM; fix green and pushed (c0e956396) before 2:56 PM; bar done at 3:14 PM (the lock's two runs, about 14 min each, were most of it). Job 3 (realReach) started 3:26 PM, its bar done at 3:52 PM. Job 2 (flowerReach) started 3:14 PM, done at 3:26 PM. Cost: get_session gives no dollar figure for this session; REPORTED, not checked.
