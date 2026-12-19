@@ -44,8 +44,12 @@ await ctx.addInitScript(([d, stage, bot, setting, seed]) => {
           const GQ = dg.GuideQueue.prototype, D = GQ.drain, O = GQ.onScreen;
           PB.q = [];
           const at = () => { const e = window.__E; return e ? { g: +(e.gameTime ?? 0).toFixed(2), x: Math.round(e.player.x) } : { g: -1, x: -1 }; };
-          GQ.drain = function () { const ev = D.call(this); for (const v of ev) PB.q.push({ ev: v.type, why: v.why, n: v.show.n, key: v.show.line.key, text: v.show.line.text.slice(0, 60), kind: v.show.line.kind, rep: !!v.show.rep, ...at() }); return ev; };
-          GQ.onScreen = function (now) { const c = this.cur; if (c && !c.onScreen) PB.q.push({ ev: 'screen', n: c.n, key: c.line.key, ...at() }); return O.call(this, now); };
+          // (each queue by its own number: the page makes one per run of the stage, and the bot's own reader keeps another (FirstTimerRun's
+          //  dot, fed the same lines); `pg`: the page's, the one that sees the screen (DotGuide sets seesScreen), the one the card shows)
+          const ids = new WeakMap(); let nq = 0;
+          const qid = (g) => { if (!ids.has(g)) ids.set(g, ++nq); return ids.get(g); };
+          GQ.drain = function () { const ev = D.call(this); for (const v of ev) PB.q.push({ q: qid(this), pg: !!this.seesScreen, ev: v.type, why: v.why, n: v.show.n, key: v.show.line.key, text: v.show.line.text.slice(0, 60), kind: v.show.line.kind, rep: !!v.show.rep, ...at() }); return ev; };
+          GQ.onScreen = function (now) { const c = this.cur; if (c && !c.onScreen) PB.q.push({ q: qid(this), pg: !!this.seesScreen, ev: 'screen', n: c.n, key: c.line.key, ...at() }); return O.call(this, now); };
           PB.qHooked = true;
         }
         const U = em.GameEngine.prototype.update;
