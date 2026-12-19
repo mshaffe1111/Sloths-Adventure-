@@ -47,31 +47,36 @@ test('the rings laid flat repeat every turn, and the toy as the game builds it i
   }
 });
 
-test('the round draw: the front is the middle of the spire, the edge is R out, and a ledge lip shows past the rock only so far', () => {
+test('the round draw: the front is the middle of the spire, the edge is R out, a ledge lip shows past the rock only so far, and every sheared slice stays on the curve', () => {
   assert.equal(sideX(S, 0, S.depth), 0);
   assert.ok(Math.abs(sideX(S, Math.PI / 2) - S.r) < 1e-9 && Math.abs(sideX(S, -Math.PI / 2, S.depth) + S.r + S.depth) < 1e-9);
   const lim = lipLimit(S, S.depth);
   assert.ok(lim > Math.PI / 2 && lim < Math.PI, `a lip shows a little past the edge (${lim.toFixed(3)} rad)`);
   assert.ok(Math.abs(sideX(S, lim, S.depth) - S.r) < 1e-6, 'at the limit the lip is exactly at the rock edge');
   assert.equal(lipLimit(S, 0), Math.PI / 2);
-  // the slices round the front half, as the draw walks them (left to right, judged a little ahead past the front): no slice's top steps
-  // more than SLICE.step device px from the next, at the tilt the draw uses (spireArt.ts SPIRE_TILT 0.16) and a phone's 2x
+  // the slices round the front half, as the draw walks them (left to right), each SHEARED to the curve at its two sides (spireArt.ts
+  // shearStamp, ENG-49B: it replaced ENG-49A's square slices, whose tops stepped): every slice's straight edges stay within SLICE.tol
+  // device px of the true curve, across (x goes as sin) and up (the look down's rise goes as 1 - cos), at the tilt the draw uses
+  // (spireArt.ts SPIRE_TILT 0.16) and a phone's 2x; or the slice is held to its few px on the screen near the edge
   const tiltSin = Math.sin(0.16), k = 2;
-  const rise = (a: number) => S.r * (1 - Math.cos(a)) * tiltSin * k;
-  let n = 0, worst = 0, worstWide = false;
+  const x = (a: number) => S.r * Math.sin(a) * k, y = (a: number) => S.r * (1 - Math.cos(a)) * tiltSin * k;
+  let n = 0, worst = 0;
   for (let a = -Math.PI / 2; a < Math.PI / 2 - 1e-6; n++) {
-    const b = Math.min(Math.PI / 2, a + sliceWidth(a < 0 ? a : a + 0.05, S.r, tiltSin, k));
+    const b = Math.min(Math.PI / 2, a + sliceWidth(a, S.r, tiltSin, k));
     assert.ok(b - a >= Math.min(SLICE.min, Math.PI / 2 - a) - 1e-12 && b - a <= SLICE.max + 1e-12);
-    const step = Math.abs(rise(b) - rise(a)), onScreen = Math.abs(Math.sin(b) - Math.sin(a)) * S.r * k;
-    // a slice is either within the step, or held to its few px on the screen near the edge (never both over: a staircase)
-    assert.ok(step <= SLICE.step + 0.05 || onScreen <= SLICE.px * 1.6 + 0.5, `a slice at ${a.toFixed(3)} steps ${step.toFixed(2)} px over ${onScreen.toFixed(2)} px`);
-    if (step > worst) { worst = step; worstWide = step > SLICE.step + 0.05; }
+    // (the chord's worst stray: sampled along the slice against the straight line between its ends)
+    let stray = 0;
+    for (let i = 1; i < 8; i++) {
+      const t = i / 8, m = a + (b - a) * t;
+      stray = Math.max(stray, Math.abs(x(m) - (x(a) + (x(b) - x(a)) * t)), Math.abs(y(m) - (y(a) + (y(b) - y(a)) * t)));
+    }
+    const onScreen = Math.abs(x(b) - x(a));
+    assert.ok(stray <= SLICE.tol + 0.05 || onScreen <= SLICE.px * 1.6 + 0.5, `a slice at ${a.toFixed(3)} strays ${stray.toFixed(2)} px over ${onScreen.toFixed(2)} px`);
+    if (onScreen > SLICE.px * 1.6 + 0.5) worst = Math.max(worst, stray);
     a = b;
   }
-  // (where a slice is held to SLICE.px wide, its top may climb more than SLICE.step over those few px: the face's own steep edge)
-  assert.ok(worst <= SLICE.step + 0.05 || worstWide, `the worst step between two slices' tops is ${worst.toFixed(2)} device px`);
-  assert.ok(n < 120, `${n} slices round the front half`);
-  console.log(`# the rock in ${n} slices; the worst step ${worst.toFixed(2)} device px`);
+  assert.ok(n < 60, `${n} slices round the front half`);
+  console.log(`# the rock in ${n} slices; the worst stray of a slice's straight edge ${worst.toFixed(2)} device px`);
 });
 
 test('in the real engine, on the spire the view\'s middle is always him: walking turns the spire', () => {

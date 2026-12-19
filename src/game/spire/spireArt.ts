@@ -259,8 +259,7 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
     if (a1 > lim) a1 = lim;
     let n = 0;
     for (let c0 = a0; c0 < a1 - 1e-6; ) {
-      // (left to right: past the front the climb grows along the slice, so it is judged a little ahead, as the rock's)
-      const da = Math.min(a1 - c0, sliceWidth(c0 < 0 ? c0 : c0 + 0.05, R, TILT_SIN, k));
+      const da = Math.min(a1 - c0, sliceWidth(c0, R, TILT_SIN, k));
       const c1 = c0 + da, mid = (c0 + c1) / 2, start = c0;
       c0 = c1;
       if (Math.abs(mid) > Math.PI / 2 !== back) continue;
@@ -324,7 +323,7 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     const W = b.rock.width;
     const H = (yB - yA) * k, top = (yA - v.camY) * k;
     for (let a0 = -Math.PI / 2; a0 < Math.PI / 2 - 1e-6; ) {
-      const a1 = Math.min(Math.PI / 2, a0 + sliceWidth(a0 < 0 ? a0 : a0 + 0.05, s.r, TILT_SIN, k));
+      const a1 = Math.min(Math.PI / 2, a0 + sliceWidth(a0, s.r, TILT_SIN, k));
       // (each slice sheared to the curve's height at its two sides: the courses and joints run on round, never stair-stepped; the lead's
       //  send-back 12-19. ENG-49A's first proof stamped them square for the cost: spireprof measures the shear against it)
       const u0 = stripU(s, v.centre + a0 * s.r) * TS, uw = (a1 - a0) * s.r * TS, yA = ry(s, v, top, a0), yB = ry(s, v, top, a1);
@@ -374,7 +373,7 @@ function drawHerLedge(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView,
   a1 = Math.min(a1, Math.PI / 2);
   const span = hl.x1 - hl.x0, H = HER.h * k;
   for (let c0 = a0; c0 < a1 - 1e-6; ) {
-    const da = Math.min(a1 - c0, sliceWidth(c0 < 0 ? c0 : c0 + 0.05, R, TILT_SIN, k)), c1 = c0 + da;
+    const da = Math.min(a1 - c0, sliceWidth(c0, R, TILT_SIN, k)), c1 = c0 + da;
     const fx0 = v.centre + c0 * s.r, fx1 = v.centre + c1 * s.r;
     const u = ((fx0 - hl.x0) / span) * im.naturalWidth, uw = Math.max(0.5, ((fx1 - fx0) / span) * im.naturalWidth);
     const yA = (top - v.camY - rise(R, c0)) * k, yB = (top - v.camY - rise(R, c1)) * k;

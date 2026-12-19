@@ -74,22 +74,27 @@ export function unroll(s: SpireSpec, ledges: readonly RingLedge[]): Array<{ x0: 
 }
 
 /**
- * How wide the slice starting at angle `a` may be (radians) for a surface `rad` px from the axis, seen with the look down `tiltSin`
- * (sin of the tilt) at `k` device px per world px: wide where the curve is level (the front), narrow where it climbs (the edges), so
- * one slice's top never steps more than SLICE.step device px from the next. Every slice is then stamped square, the cheap path
- * (the first proof measured sheared slices at about 15 ms a frame more, headless).
+ * How wide the slice at angle `a` may be (radians) for a surface `rad` px from the axis, seen with the look down `tiltSin` (sin of the
+ * tilt) at `k` device px per world px. Every slice is SHEARED to the curve at its two sides (spireArt.ts shearStamp: the lead's send-back
+ * 12-19 replaced ENG-49A's square slices, whose tops stepped), so a slice is a straight chord of the true curve: it may be as wide as keeps
+ * that chord within SLICE.tol device px of the curve, across (the screen x goes as sin) and up (the look down's rise goes as 1 - cos):
+ * the chord's error is the curve's bend times width squared over 8. Never under SLICE.px device px on the screen (toward the edge the face
+ * turns away: a thinner slice is a draw call for less than a pixel; drawcheck's 400 calls a frame, PERFORMANCE-RULES §8.1).
  */
 export function sliceWidth(a: number, rad: number, tiltSin: number, k: number): number {
-  const climb = rad * tiltSin * k * Math.max(Math.abs(Math.sin(a)), 0.02);
-  // (and never under SLICE.px device px wide on the screen: toward the edge the face turns away, and a thinner slice is a draw call for
-  //  less than a pixel; drawcheck's 400 calls a frame, PERFORMANCE-RULES §8.1)
-  const wide = SLICE.px / (rad * k * Math.max(Math.abs(Math.cos(a)), 0.03));
-  return Math.max(SLICE.min, Math.min(SLICE.max, Math.max(SLICE.step / climb, wide)));
+  const at = (b: number) => {
+    const bend = rad * k * Math.max(Math.abs(Math.sin(b)), tiltSin * Math.abs(Math.cos(b)), 1e-6);
+    const wide = SLICE.px / (rad * k * Math.max(Math.abs(Math.cos(b)), 0.03));
+    return Math.max(SLICE.min, Math.min(SLICE.max, Math.max(Math.sqrt((8 * SLICE.tol) / bend), wide)));
+  };
+  // (judged at both ends: toward the edge the curve bends harder along the slice)
+  const w = at(a);
+  return Math.min(w, at(a + Math.sign(a || 1) * w));
 }
 
-/** the slices' bounds: the step between two slices' tops (device px), and the narrowest and widest slice (radians; the widest keeps a
- *  slice's straight-line error under half a px; `px`, the narrowest a slice is drawn on the screen) */
-export const SLICE = { step: 1.5, px: 3, min: 0.012, max: 0.12 } as const;
+/** the slices' bounds: the most a sheared slice's straight edge may stray from the true curve (device px), the narrowest a slice is drawn on
+ *  the screen (device px), and the narrowest and widest slice (radians) */
+export const SLICE = { tol: 0.5, px: 3, min: 0.012, max: 0.35 } as const;
 
 /** the rings laid flat with the ledges that meet (end to end, within a px, on the same floor) joined into one: a ring all the way round is
  *  one floor the whole way, never a floor a turn long with a seam at every turn (the bots' route landed a drop off a ring's end on the
