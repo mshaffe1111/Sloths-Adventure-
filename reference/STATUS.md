@@ -1,10 +1,12 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:09 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
 `reference/archive/status/2026-12-17.md`. Tue 12-15: `reference/archive/status/2026-12-15.md`. Fri 12-18: nothing ran (closed).
 
 ## Matt's rulings (standing)
+- WORLD LENGTH (Matt 12-19 1:08 PM, his answer to the lead's question): ship 4-5 and 4-6 as they are (about 2.5 min each); the lead's
+  own November line "each world plays longer on average than the one before" is RETIRED. Matt's 2-minute floor per stage stands.
 - CLOSING UP 12-17 (Matt 10:11 PM: "Can we start shutting down? Once everybody's done with what they're working on, let's close it up
   for tonight."): the running work finishes (REL-44's freeze-4 list + CI 50212390097; DIRECT-48's suite), nothing new starts, no fixes
   tonight; each lane reports once and stops; the lead updates Matt's test link only if freeze 4 is green, then closes.
@@ -168,3 +170,14 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   "no rescue" claim on piece 2 and redid it; P7 + P4 done. Ring drops fail leaf bots: SAME fault as BOTLEAF, try its head on a scratch
   merge. LOOKED at stills: SENT BACK 1 aliased stair-step edges on rims and slabs, 2 no gust strip visible, 3 words: the stone crumble
   look says "Cracked ledges fall. Keep moving!". ENG-47B 3561577f0: no new push since the 12:27 send-back (working).
+- 1:08 PM MATT ANSWERED J: "Ship as they are". REL-45 told to retire stageQuality's world-longer line (comment names the ruling; every
+  other line and the 2-minute floor untouched). L (artUse nestEmpty, its only draw retired with the eaglets): RULED (a), retire the entry
+  and its catalog row; pixels wait for the carried repack. ENG-NETREACH DONE 9cbe558bb: ACCEPTED (scratch merge with the petals:
+  pickupCheck [] and RealReach 4-5 ok both settings; it said plainly the petals sit beside ledges so the net rule is proven by netCheck 8
+  and its plant, not by them). Slip owned: an overwritten log restored by hand (marked RESTORED); rule given: re-run, never restore.
+  REL-45 b39930aa7: K done (coveragecheck FAIL(1) -> PASS), C squashed (petals 3/3, pickupCheck [] 4-5 23 and 4-6 27, both settings),
+  clipcheck PASS (83 known), Play Store diff scan 0 hits. E handed to REL-45. ENG-DOTQ 33324f1b9: b built, 4b/4c green, 5j red on base
+  and green on head; the gap it named (Dot's 0.6 s flight) RULED: window = flight + floor from the constants; plays restart on that head,
+  stop 2:15. ENG-BOTLEAF 35b20f5bd: wait-at-the-lip in (4-6 middle s3 177.2 s and child s7 274.6 s, no rescue), sweeps running.
+  ENG-49B 3b10b19e0: pieces 3, 5, 6 built before it read the 12:52/12:58 notes (owned); its queue now 1 edges, 2 gust still, 3 stone
+  line, 4 ring drops on BOTLEAF's head, 5 route proof, then 6 the far face's light + falls, 7 her-ledge sliced.
