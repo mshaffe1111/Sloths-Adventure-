@@ -1,21 +1,30 @@
 # DIRECT-47 report: 4-7 "Off the Edge", the whole level as data — NOT DONE (waiting on the engine line)
 
-**NEXT STEP (exact):** when the lead names ENG-MOSSBODY's head (session_01FhBbYLSvy7rQeAXh7TqSxR, t-eng-mossbody: the run's body solid,
-the bot's fork loop, the vine "fell back down", a flag on a moss run), merge it ONCE into t-direct-47 (one merge commit, every hunk named),
-then on that head: tsc; `npx tsx --test src/game/directLevel47.test.ts` (12/12 expected: its one red is the moss flags), levels.test,
-w4Runtime; `npx tsx reference/qa-reports/DIRECT-47/reach47.ts`; then `npx tsx tools/inspect/castBots.ts --stage 4-7 --seeds 1-40 --setting
-both --par 3 --rows …` (fake, then `--input touch`); the falls draw fix when named, then drawcheck 4-7 alone both ways; the page passes
-(trace/: pagebot47.mjs for the lines trace, PB_GAPS=1 frame gaps over the whole width, PB_HEAP=1 heap vs 4-6; a FRESH vite each run, stills
-written outside the repo, then copied in); the beat stills retaken (pipe, rock shadow, sideways gorge); the lock vs the fdf87b203 record;
-the unit suite on that head. The two tests of the dead old 4-7 builder stay red: the old builder's retirement, the engine line's (the lead, 4:54 PM).
+**NEXT STEPS (exact, for the lane that finishes 4-7; the lead, 5:16 PM):** head **372e8acb3** on t-direct-47 (release FREEZE 2 +
+t-eng-mossend + ENG-MOSSBODY jobs 1-3 merged; catch vines 1,800, the lead's ruling).
+1. Merge ENG-MOSSBODY job 4 (a flag on a moss run: respawn with the run's speed, the flag drawn on the slope) when the lead names it, and
+   the falls draw fix (ENG-47B's spray over the moss rock). One merge commit each, every hunk named. tsc.
+2. On that head: `npx tsx --test src/game/directLevel47.test.ts` (11/12 now; its red is the level check refusing the 11 moss flags,
+   job 4's), `src/game/levels.test.ts` (the moss flags), `src/game/w4Runtime.test.ts` (13/15: the moss flags; the old builder's mist test).
+3. `npx tsx reference/qa-reports/DIRECT-47/reach47.ts` (realReach + pickupCheck, both settings).
+4. castBots 4-7 seeds 1-40 both settings, fake then `--input touch` (`--par 3 --rows …`). At 1,800 the bots stall on the catch vines
+   ("no way on", ~9-11 s each): the bot's (engine line). A player holding Up climbs them in 8.3 s (holdup47.mts). Report the floor plainly:
+   the lead's figure for a clean quick run is ~121 s, UNDER 2:00, so 4-7 needs the +15 s plan (below, the lead's to approve) before it can pass.
+5. drawcheck 4-7 alone both ways (after the falls fix). The start frame gap (367/450 ms vs 4-6's 100 ms): profile 4-7's start (frameprof).
+6. The lines trace (trace/: pagebot47.mjs + says47.mts + trace.py; a FRESH `npx vite` per run; write outside the repo, copy in): way.4-7
+   is MISSING behind the warm-air card (both shapes) until the engine's card life is fixed (option A refused by the lead's condition 2).
+7. Stills at the final head, both shapes (shots47.mts + PB_SHOTS): retake the pipe, the rock shadow, the sideways gorge (the white now 150
+   under the spur), check "Flick up a little before the edge." is gone.
+8. The lock vs the fdf87b203 record (/tmp is gone: re-record on fdf87b203 with `tools/engine/lockall.ts --layouts 16 --out`); the unit
+   suite on the final head (the container restart at ~5:15 PM killed the run on 78dc85fbd at 1,369 results).
+9. Old-builder tests (w4LongDrop.test, w4Runtime's mist test): red, the old builder's retirement, the engine line's (the lead, 4:54 PM).
 
-Lane DIRECT-47, branch t-direct-47 from 6fce0a655, fast-forwarded to 99e3ca85d (the lead's (g)). Times Eastern, from `date`.
-Started 2:33 PM; plan 2:37 PM; GO 2:41 PM; release FREEZE 2 merged 3:57 PM (af9f5d0d5); t-eng-mossend merged 4:07 PM (bca8adf8a); the
-lead's split plan and ruling A laid 4:45 PM (90d2510df); this report 4:55 PM. **2 h 22 m, over the 2 h budget** (hard stop 6:41 PM).
-Cost: get_session shows $2.96 (REPORTED; it may lag).
+**The +15 s plan for DIRECT-47B (not built; the lead's to approve):** (a) the closing slide ends on a lip over a catch with a 1,300 vine
+to the last floor (a third catch-and-vine, ~+7 s, ~+300 px); (b) a third fork whose high road needs the leaf in the long one's second half
+(~+4 s, width from its last dip pair, -900 px); (c) the first rocks' flat widened to a flagged rest (~+3 s, +400 px). Net width ~-200.
 
 ## Head and what is laid
-Head c0807cfe8 (+ this report). src/game/direct/level47.ts is a chain: each beat starts where the one before it ends (Marks: every place
+Head 372e8acb3 (+ this report). src/game/direct/level47.ts is a chain: each beat starts where the one before it ends (Marks: every place
 by name, read by the tests, the stills and the probes). Width 49,950 (the lead's cap 50,000), height 8,640, 31 flags (20 on floors, 11 on
 the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on Easy).
 | # | Beat | What he does |
@@ -29,11 +38,11 @@ the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on 
 | 6 | the rest pool | a flag, a heart, a fall behind, the panel 'slide.rest' |
 | 6b | the high road by leaf (turn) | the fork again: its shelf only with Jump held from just before the lip (proved in the engine); its run-out is the calm flat with Dot's rock line |
 | 7 | rocks and spray | 4-41's two rocks, a flagged flat between them; the calm flat where the bar's half (the wayside line) falls; 4-42's lip beside the side fall, the spray lifts the leaf to the high ledge |
-| 7b | rocks into a lip, the climb (turn) | a rock, lip D throws him onto a catch 600 down, a vine 1,300 up (1,800 stranded the bots 220 px under its top) |
+| 7b | rocks into a lip, the climb (turn) | a rock, lip D throws him onto a catch 600 down, a vine 1,800 up (a player climbs it in 8.3 s; the bots stall: the bot's) |
 | 7c | the leaf chain (turn) | a lip over a wide drop, a spray in it lifts the leaf, the ledge past it |
 | 7d | back up the mountain (turn) | two vines of 1,300 with a ledge between (the lead's split) |
 | 8 | the long one + the pipe (turn) | the longest slide past a tall fall; its lip throws him onto a run that dips into mossPipe's U; the U's lip throws him out |
-| 8b | three rocks, the last climb (turn) | a rock, a flagged flat, two rocks 300 apart into lip E; a catch 600 down, a vine 1,300 up |
+| 8b | three rocks, the last climb (turn) | a rock, a flagged flat, two rocks 300 apart into lip E; a catch 600 down, a vine 1,800 up |
 | 9 | the last lip | the closing slide onto the last floor (the one stop); the shrine at the sheer edge; the sail into the white; no words |
 
 ## The words (directLevel47.test holds each verbatim)
@@ -63,9 +72,14 @@ the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on 
 | … on a86b45133 (vines 1,800) | 260/360: every miss on the 1,800 vines ('no way on' 220 px under the top) -> the vines 1,300 | castbots/castbots-fake-a86b45133.txt |
 | slideBots on 4-7 (its own tool runs only toys47.ts; its pass read off the castBots rows: no rescue, no heart, no life) | 347/360 (13 runs one 'other' hit each, middle Easy 9) | castbots/rows-fake-78969cc65.jsonl |
 | realReach 4-7, a86b45133, both | exit true, missed 0, traps none, dieOnly 0; pickupCheck [] | reach47-a86b45133.txt |
+| castBots at 78969cc65 (vines 1,300) — superseded: the lead ruled the vine length is set by a player, not the bots | 359/360 (see above); the kid's 137.7 s still held a 9.1 s vine stall | castbots/castbots-fake-78969cc65.txt |
+| scripted hold-up, both 1,800 vines, both settings (no bot) | 8/8 on the top floor in 8.3 s, no stop (Up, and Up+Right) | holdup47-1800.txt |
+| lines trace, real page, lessons off, fresh save, 78969cc65 (adult N upright, kid E sideways) | shrine both (2:40 / 2:37 game), 0 hits, 0 lives, 0 rescues, 0 page errors; moss, roads, rock, warm ok (lags 62-512); **way.4-7 MISSING** behind the warm card: BAR FAIL (1) each | page-78969cc65/trace-*.txt |
+| frame gaps, whole width, no stills, suite not running | 4-7 upright over-50 7 (median 17, p95 17, max 367 at the start), sideways 17 (max 450 at the start; a burst at the pool's panel x 17,090); 4-6 same machine: 8, max 100 | page-78969cc65/*.txt |
+| heap (CDP, forced GC) start -> shrine | 4-7 26.2 -> 31.6 MB upright, 26.6 -> 31.8 sideways; 4-6 26.5 -> 30.6 | page-78969cc65/*.txt |
 | 4-7-naming test files (38) | 33 green; towerBots, stageModes and stageQuality ('the lane check': the first old-generator stage with a fork, any world; 25/25, it passes on fdf87b203 and failed on mine) re-found by property; reds: levels.test + w4Runtime flags (the moss-flag piece), w4Runtime warm-air teach (green once the lead's line was laid), w4Runtime 'warm air (4-7) … lost in the mist' and w4LongDrop.test's real-engine test: the old builder's retirement, the engine line's (the lead, 4:54 PM) | named47/, named47b/ |
 | unit suite, first run (ea0330058, the first layout) | reds read: artUse nestEmpty, climbTime 4-5, directLevel32 (all the same on base 99e3ca85d: base-*.txt), flowerReach 12 moss rows (fixed by mossend: 5/5 at bca8adf8a), towerBots 4-7 (re-found) | suite run in scratch |
-| NOT RUN YET | castBots --input touch, the moss-flag respawn (job 4), drawcheck 4-7, frame gaps, heap vs 4-6, the lines trace, seedlist, the suite on the final head | — |
+| NOT RUN YET | castBots at 1,800 on the final head, castBots --input touch, the moss-flag respawn (job 4), drawcheck 4-7, frame gaps, heap vs 4-6, the lines trace, seedlist, the suite on the final head | — |
 
 ## Stills (stills-bca8adf8a/, 390x844 and 844x390 at 2x, the adult page bot, sheets included)
 Looked at every one. Reads: the spur over the gorge, the surprised slide, Dot's cards, lip B over its catch and vine, both forks, the panel,
@@ -86,6 +100,9 @@ over the long one is an art item (the lead's, later): the long one passes a fall
    page bot before the level starts: start a fresh vite for each page run, write outside the repo.
 
 ## Learned (what would have made this level faster)
+- Prove a climb with a scripted player before changing it for a bot: I shortened two vines for the bots' sake and the lead ruled it back.
+- A teach card stays up until the next line: a teach laid before the bar's half hides the wayside line; place the half's calm spot after
+  the last teach before it.
 - Run every test file that names the stage BEFORE the bots: levels.test's flag rule (2,300 px) and the old-id pins shaped the layout and
   were found two hours in.
 - Fly every leaf gap with the bots' own technique (pressed as thrown), not mine: my gaps cleared by 24 px.
