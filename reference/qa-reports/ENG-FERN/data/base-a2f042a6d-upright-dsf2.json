@@ -1,0 +1,458 @@
+{
+ "label": "base-a2f042a6d",
+ "orient": "upright",
+ "DSF": 2,
+ "rows": [
+  {
+   "id": "r1",
+   "at": "start",
+   "x": 1120,
+   "feet": 1500,
+   "frames": 30,
+   "drawImageMax": 181,
+   "drawImageMin": 181,
+   "renderMsMedian": 17.1,
+   "renderMsMax": 40.9,
+   "player": {
+    "x": 1120,
+    "y": 1500,
+    "cx": 988,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r1-start-x1120.png"
+  },
+  {
+   "id": "r1",
+   "at": "quarter",
+   "x": 1275,
+   "feet": 1500,
+   "frames": 29,
+   "drawImageMax": 179,
+   "drawImageMin": 179,
+   "renderMsMedian": 20.6,
+   "renderMsMax": 32.1,
+   "player": {
+    "x": 1275,
+    "y": 1500,
+    "cx": 1143,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r1-quarter-x1275.png"
+  },
+  {
+   "id": "r1",
+   "at": "half",
+   "x": 1450,
+   "feet": 1500,
+   "frames": 31,
+   "drawImageMax": 169,
+   "drawImageMin": 169,
+   "renderMsMedian": 1.8,
+   "renderMsMax": 6.4,
+   "player": {
+    "x": 1450,
+    "y": 1500,
+    "cx": 1318,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r1-half-x1450.png"
+  },
+  {
+   "id": "r1",
+   "at": "three-quarters",
+   "x": 1625,
+   "feet": 1500,
+   "frames": 30,
+   "drawImageMax": 212,
+   "drawImageMin": 212,
+   "renderMsMedian": 1,
+   "renderMsMax": 6.1,
+   "player": {
+    "x": 1625,
+    "y": 1500,
+    "cx": 1493,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r1-three-quarters-x1625.png"
+  },
+  {
+   "id": "r1",
+   "at": "far-end",
+   "x": 1780,
+   "feet": 1500,
+   "frames": 31,
+   "drawImageMax": 212,
+   "drawImageMin": 212,
+   "renderMsMedian": 8.8,
+   "renderMsMax": 13.7,
+   "player": {
+    "x": 1780,
+    "y": 1500,
+    "cx": 1648,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r1-far-end-x1780.png"
+  },
+  {
+   "id": "r2",
+   "at": "start",
+   "x": 3920,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 190,
+   "drawImageMin": 184,
+   "renderMsMedian": 18,
+   "renderMsMax": 33.4,
+   "player": {
+    "x": 3920,
+    "y": 1340,
+    "cx": 3788,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2-start-x3920.png"
+  },
+  {
+   "id": "r2",
+   "at": "quarter",
+   "x": 4075,
+   "feet": 1340,
+   "frames": 26,
+   "drawImageMax": 193,
+   "drawImageMin": 192,
+   "renderMsMedian": 22,
+   "renderMsMax": 42.1,
+   "player": {
+    "x": 4075,
+    "y": 1340,
+    "cx": 3943,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2-quarter-x4075.png"
+  },
+  {
+   "id": "r2",
+   "at": "half",
+   "x": 4250,
+   "feet": 1340,
+   "frames": 31,
+   "drawImageMax": 326,
+   "drawImageMin": 326,
+   "renderMsMedian": 0.9,
+   "renderMsMax": 15.1,
+   "player": {
+    "x": 4250,
+    "y": 1340,
+    "cx": 4118,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2-half-x4250.png"
+  },
+  {
+   "id": "r2",
+   "at": "three-quarters",
+   "x": 4425,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 338,
+   "drawImageMin": 338,
+   "renderMsMedian": 12,
+   "renderMsMax": 20.2,
+   "player": {
+    "x": 4425,
+    "y": 1340,
+    "cx": 4293,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2-three-quarters-x4425.png"
+  },
+  {
+   "id": "r2",
+   "at": "far-end",
+   "x": 4580,
+   "feet": 1340,
+   "frames": 29,
+   "drawImageMax": 336,
+   "drawImageMin": 335,
+   "renderMsMedian": 21.6,
+   "renderMsMax": 29.1,
+   "player": {
+    "x": 4580,
+    "y": 1340,
+    "cx": 4448,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2-far-end-x4580.png"
+  },
+  {
+   "id": "r2b",
+   "at": "start",
+   "x": 4840,
+   "feet": 1340,
+   "frames": 31,
+   "drawImageMax": 334,
+   "drawImageMin": 334,
+   "renderMsMedian": 12.2,
+   "renderMsMax": 18.7,
+   "player": {
+    "x": 4840,
+    "y": 1340,
+    "cx": 4708,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2b-start-x4840.png"
+  },
+  {
+   "id": "r2b",
+   "at": "quarter",
+   "x": 4995,
+   "feet": 1340,
+   "frames": 31,
+   "drawImageMax": 327,
+   "drawImageMin": 327,
+   "renderMsMedian": 13.2,
+   "renderMsMax": 21.6,
+   "player": {
+    "x": 4995,
+    "y": 1340,
+    "cx": 4863,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2b-quarter-x4995.png"
+  },
+  {
+   "id": "r2b",
+   "at": "half",
+   "x": 5170,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 186,
+   "drawImageMin": 186,
+   "renderMsMedian": 11.3,
+   "renderMsMax": 25.9,
+   "player": {
+    "x": 5170,
+    "y": 1340,
+    "cx": 5038,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2b-half-x5170.png"
+  },
+  {
+   "id": "r2b",
+   "at": "three-quarters",
+   "x": 5345,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 212,
+   "drawImageMin": 212,
+   "renderMsMedian": 0.9,
+   "renderMsMax": 5.5,
+   "player": {
+    "x": 5345,
+    "y": 1340,
+    "cx": 5213,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2b-three-quarters-x5345.png"
+  },
+  {
+   "id": "r2b",
+   "at": "far-end",
+   "x": 5500,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 213,
+   "drawImageMin": 213,
+   "renderMsMedian": 1,
+   "renderMsMax": 1.3,
+   "player": {
+    "x": 5500,
+    "y": 1340,
+    "cx": 5368,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r2b-far-end-x5500.png"
+  },
+  {
+   "id": "A",
+   "at": "start",
+   "x": 13280,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 195,
+   "drawImageMin": 181,
+   "renderMsMedian": 15.2,
+   "renderMsMax": 51.2,
+   "player": {
+    "x": 13280,
+    "y": 820,
+    "cx": 13148,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-A-start-x13280.png"
+  },
+  {
+   "id": "A",
+   "at": "quarter",
+   "x": 13435,
+   "feet": 820,
+   "frames": 31,
+   "drawImageMax": 193,
+   "drawImageMin": 193,
+   "renderMsMedian": 0.9,
+   "renderMsMax": 2.7,
+   "player": {
+    "x": 13435,
+    "y": 820,
+    "cx": 13303,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-A-quarter-x13435.png"
+  },
+  {
+   "id": "A",
+   "at": "half",
+   "x": 13610,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 212,
+   "drawImageMin": 212,
+   "renderMsMedian": 11.1,
+   "renderMsMax": 25.3,
+   "player": {
+    "x": 13610,
+    "y": 820,
+    "cx": 13478,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-A-half-x13610.png"
+  },
+  {
+   "id": "A",
+   "at": "three-quarters",
+   "x": 13785,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 215,
+   "drawImageMin": 215,
+   "renderMsMedian": 10.4,
+   "renderMsMax": 18.7,
+   "player": {
+    "x": 13785,
+    "y": 820,
+    "cx": 13653,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-A-three-quarters-x13785.png"
+  },
+  {
+   "id": "A",
+   "at": "far-end",
+   "x": 13940,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 219,
+   "drawImageMin": 219,
+   "renderMsMedian": 12.2,
+   "renderMsMax": 23.5,
+   "player": {
+    "x": 13940,
+    "y": 820,
+    "cx": 13808,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-A-far-end-x13940.png"
+  },
+  {
+   "id": "r8f",
+   "at": "start",
+   "x": 18120,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 173,
+   "drawImageMin": 173,
+   "renderMsMedian": 0.7,
+   "renderMsMax": 5.4,
+   "player": {
+    "x": 18120,
+    "y": 820,
+    "cx": 17988,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r8f-start-x18120.png"
+  },
+  {
+   "id": "r8f",
+   "at": "quarter",
+   "x": 18275,
+   "feet": 820,
+   "frames": 31,
+   "drawImageMax": 173,
+   "drawImageMin": 173,
+   "renderMsMedian": 12.6,
+   "renderMsMax": 22,
+   "player": {
+    "x": 18275,
+    "y": 820,
+    "cx": 18143,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r8f-quarter-x18275.png"
+  },
+  {
+   "id": "r8f",
+   "at": "half",
+   "x": 18450,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 173,
+   "drawImageMin": 173,
+   "renderMsMedian": 14.8,
+   "renderMsMax": 46,
+   "player": {
+    "x": 18450,
+    "y": 820,
+    "cx": 18318,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r8f-half-x18450.png"
+  },
+  {
+   "id": "r8f",
+   "at": "three-quarters",
+   "x": 18625,
+   "feet": 820,
+   "frames": 31,
+   "drawImageMax": 175,
+   "drawImageMin": 175,
+   "renderMsMedian": 0.9,
+   "renderMsMax": 7.6,
+   "player": {
+    "x": 18625,
+    "y": 820,
+    "cx": 18493,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r8f-three-quarters-x18625.png"
+  },
+  {
+   "id": "r8f",
+   "at": "far-end",
+   "x": 18780,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 187,
+   "drawImageMin": 187,
+   "renderMsMedian": 0.8,
+   "renderMsMax": 7,
+   "player": {
+    "x": 18780,
+    "y": 820,
+    "cx": 18648,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf2-r8f-far-end-x18780.png"
+  }
+ ],
+ "errs": []
+}

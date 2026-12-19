@@ -1,0 +1,98 @@
+{
+ "label": "base-a2f042a6d-t1",
+ "orient": "sideways",
+ "DSF": 2,
+ "rows": [
+  {
+   "id": "r1",
+   "at": "quarter",
+   "x": 1275,
+   "feet": 1500,
+   "frames": 30,
+   "drawImageMax": 216,
+   "drawImageMin": 216,
+   "renderMsMedian": 19.4,
+   "renderMsMax": 21.6,
+   "player": {
+    "x": 1275,
+    "y": 1500,
+    "cx": 839,
+    "cy": 1203
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/base-a2f042a6d-t1-sideways-dsf2-r1-quarter-x1275.png"
+  },
+  {
+   "id": "r2",
+   "at": "quarter",
+   "x": 4075,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 389,
+   "drawImageMin": 389,
+   "renderMsMedian": 14.9,
+   "renderMsMax": 17,
+   "player": {
+    "x": 4075,
+    "y": 1340,
+    "cx": 3639,
+    "cy": 1126
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/base-a2f042a6d-t1-sideways-dsf2-r2-quarter-x4075.png"
+  },
+  {
+   "id": "r2b",
+   "at": "quarter",
+   "x": 4995,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 383,
+   "drawImageMin": 383,
+   "renderMsMedian": 17,
+   "renderMsMax": 19.8,
+   "player": {
+    "x": 4995,
+    "y": 1340,
+    "cx": 4559,
+    "cy": 1126
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/base-a2f042a6d-t1-sideways-dsf2-r2b-quarter-x4995.png"
+  },
+  {
+   "id": "A",
+   "at": "quarter",
+   "x": 13435,
+   "feet": 820,
+   "frames": 31,
+   "drawImageMax": 252,
+   "drawImageMin": 252,
+   "renderMsMedian": 14.2,
+   "renderMsMax": 17.5,
+   "player": {
+    "x": 13435,
+    "y": 820,
+    "cx": 12999,
+    "cy": 526
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/base-a2f042a6d-t1-sideways-dsf2-A-quarter-x13435.png"
+  },
+  {
+   "id": "r8f",
+   "at": "quarter",
+   "x": 18275,
+   "feet": 820,
+   "frames": 27,
+   "drawImageMax": 219,
+   "drawImageMin": 217,
+   "renderMsMedian": 24,
+   "renderMsMax": 26.8,
+   "player": {
+    "x": 18275,
+    "y": 820,
+    "cx": 17839,
+    "cy": 526
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/base-a2f042a6d-t1-sideways-dsf2-r8f-quarter-x18275.png"
+  }
+ ],
+ "errs": []
+}
