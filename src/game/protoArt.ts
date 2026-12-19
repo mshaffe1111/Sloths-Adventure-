@@ -1512,9 +1512,7 @@ function drawWallChunks(
       const cv = c.tiles.get(k);
       if (!cv) continue;
       const s = c.at.get(k) ?? scale;
-      // (only where its paint can be: the rest of the square is clear and changes no pixel, inkBox.ts)
-      const q = squarePart(cv, tileInk.get(cv), s, cx, cy);
-      if (q) ctx.drawImage(cv, q.sx, q.sy, q.sw, q.sh, q.dx, q.dy, q.dw, q.dh);
+      ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHUNK, CHUNK, CHUNK);
     }
   // the darkening with depth, by the view (drawSoil's, with the set-back shade folded into its colour)
   const [sr, sg, sb, sa] = WALL_SET_BACK;
