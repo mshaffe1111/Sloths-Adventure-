@@ -1,0 +1,7 @@
+# PLANT: the chimes' teach row removed (level44.ts storm beat says: []), on 19d0676a8 + working tree
+not ok 2 - the words, verbatim: Dot's three lines and the kit's chime line (three teach lines, then the horn's story line, never one moment), the one panel; nothing else is said
+  error: |-
+not ok 9 - the chimes' teach: laid once, CHIME_SAY before the first chime, on Tips and on Help; the zone's own line never says it again
+  error: "normal: the chimes' teach before the first chime"
+# pass 7
+# fail 2

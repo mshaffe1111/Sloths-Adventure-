@@ -129,7 +129,8 @@ test("put past a puzzle room he goes on from there, not back into it: 6-3's sees
 test("a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)", () => {
   // (a lift room puts him on its own top, inside its box, and the way on crosses back over it: standing there 12 s later started the
   // room again, every 12 s until the cap. Found on 1-4's squirrel lift, then held on 4-1's knot pulley (protoStage.ts liftRoom); the
-  // direct 4-1 has no lift room, so the same room, piece for piece, is held on its toy (direct/liftHarness.ts, 4-80; ENG-W4 1d))
+  // direct 4-1 has no lift room, so the same room, piece for piece, is held on its toy (direct/liftHarness.ts, 4-80; ENG-W4 1d).
+  // The toy's room is laid by lay.ts DirectLevel.rooms, a FIXTURE path only: no live stage lays it (a level lays only rows), the lead 12-14)
   type Room = { box: { x0: number; x1: number; y0: number; y1: number }; beyond?: { x: number; y: number } };
   DIRECT_LEVELS[LIFT_TOY] = { id: LIFT_TOY, layouts: [{ normal: liftToyLayout('normal'), easy: liftToyLayout('easy') }], rooms: liftToyRooms };
   try {

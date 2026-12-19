@@ -1,0 +1,65 @@
+# pagebot42-4-2-adult-normal-upright on c696fb36112b285c3f9e3e78298158fabbb5361f (FREEZE 3; vite dev in wt-main; REL-42/tools/pagebot42.mjs: every card tapped after its read time, the page's own matchMedia; a fresh save: only sloth_difficulty and sloth_story_w3 stored; ?autostart=1&level=4-2&layout=1; out /tmp/claude-0/s/062640158831/scratchpad/plays42/pagebot42-4-2-adult-normal-upright-c696fb361-1797375060)
+Tue Dec 15 17:51:00 EST 2026
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":166,"end":"shrine","g":145,"x":15362,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":8,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 4,650 BEST New! PETALS 35/36 HI"}
+  SAID 2.6s x1609: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.2s x1775: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 4.2s x2061: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 9.9s x3627: DotFlick up to hop up or over.
+  SAID 10.4s x3783: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 11s x3940: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 16.9s x5526: DotHear the chimes? A gust is coming. Ride it!
+  SAID 17.4s x5683: Dot+4Hear the chimes? A gust is coming. Ride it!
+  SAID 19s x6125: Dot+3Hear the chimes? A gust is coming. Ride it!
+  SAID 22.5s x7113: Dot+2Hear the chimes? A gust is coming. Ride it!
+  SAID 24.1s x7555: DotChimes! Wind's coming.
+  SAID 24.7s x7712: Dot+2Chimes! Wind's coming.
+  SAID 25.2s x7859: Dot+3Chimes! Wind's coming.
+  SAID 25.7s x7997: Dot+2Chimes! Wind's coming.
+  SAID 26.3s x8145: DotSlide your thumb down to climb down.
+  SAID 27.4s x8458: Dot+2Slide your thumb down to climb down.
+  SAID 32.6s x10077: DotChimes! Wind's coming.
+  SAID 33.2s x10234: Dot+1Chimes! Wind's coming.
+  SAID 34.2s x10519: Dot+2Chimes! Wind's coming.
+  SAID 36.2s x11082: Dot+1Chimes! Wind's coming.
+  SAID 37.8s x11516: DotFlick up into the trunk to grab it.
+  SAID 38.4s x11672: Dot+1Flick up into the trunk to grab it.
+  SAID 48.2s x14206: The leaf is bigger than he is. He stepped off anyway.
+  SAID 70.8s x8677: DotWarm air off the spray! Glide into it and up you go.
+  SAID 71.4s x8511: Dot+1Warm air off the spray! Glide into it and up you go.
+  SAID 79.7s x6218: DotA flag! Fall, and you start again here.
+  SAID 144.4s x15223: DotReach the shrine to finish the stage.
+EXIT 0
+Tue Dec 15 17:53:58 EST 2026
+# said (the lines on the card, as read off the page):
+   2.6s x1609: DotFlick up, keep your thumb on the glass.Skip tips
+   3.2s x1775: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   4.2s x2061: Dot+1Flick up, keep your thumb on the glass.Skip tips
+   9.9s x3627: DotFlick up to hop up or over.
+   10.4s x3783: DotI've got you.Tap here when you've read it. I'll wait!
+   11s x3940: Dot+1I've got you.Tap here when you've read it. I'll wait!
+   16.9s x5526: DotHear the chimes? A gust is coming. Ride it!
+   17.4s x5683: Dot+4Hear the chimes? A gust is coming. Ride it!
+   19s x6125: Dot+3Hear the chimes? A gust is coming. Ride it!
+   22.5s x7113: Dot+2Hear the chimes? A gust is coming. Ride it!
+   24.1s x7555: DotChimes! Wind's coming.
+   24.7s x7712: Dot+2Chimes! Wind's coming.
+   25.2s x7859: Dot+3Chimes! Wind's coming.
+   25.7s x7997: Dot+2Chimes! Wind's coming.
+   26.3s x8145: DotSlide your thumb down to climb down.
+   27.4s x8458: Dot+2Slide your thumb down to climb down.
+   32.6s x10077: DotChimes! Wind's coming.
+   33.2s x10234: Dot+1Chimes! Wind's coming.
+   34.2s x10519: Dot+2Chimes! Wind's coming.
+   36.2s x11082: Dot+1Chimes! Wind's coming.
+   37.8s x11516: DotFlick up into the trunk to grab it.
+   38.4s x11672: Dot+1Flick up into the trunk to grab it.
+   48.2s x14206: The leaf is bigger than he is. He stepped off anyway.
+   70.8s x8677: DotWarm air off the spray! Glide into it and up you go.
+   71.4s x8511: Dot+1Warm air off the spray! Glide into it and up you go.
+   79.7s x6218: DotA flag! Fall, and you start again here.
+   144.4s x15223: DotReach the shrine to finish the stage.
+# page errors 0 []
+# console errors 0 []
+# lives [] hits 0 respawns 0 rescueWhy None
+# GUST LINE ON THE CARD: YES, first at 16.9s x5526: DotHear the chimes? A gust is coming. Ride it! (x 5526); frame card-04-x5526.png -> stills/pagebot42-4-2-adult-normal-upright-gust-card-x5526-c696fb361.png
+# WARM LINE ON THE CARD: YES, first at 70.8s x8677: DotWarm air off the spray! Glide into it and up you go. (x 8677); frame card-10-x8677.png -> stills/pagebot42-4-2-adult-normal-upright-warm-card-x8677-c696fb361.png

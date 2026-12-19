@@ -1,0 +1,119 @@
+REL-1213-e0b7ba89a 5574 tests, 16c682c73 5684 tests: +114 / -4
+  + 1x 1-1's finale (gen2 seam pit floor and catch bough): no walk-under joint on the layouts that had one (Normal L3, Easy L4, Normal L126, Easy L133)
+  + 1x 3-1's down tower lays no catch in the walk-under band (the builds that carried one on main)
+  + 1x 4-82 easy 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  + 1x 4-82 easy 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  + 1x 4-82 normal 780x360: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  + 1x 4-82 normal 844x390: under the overhang, and coming to it with the rock between, its lip and underside are under the HUD band and he is whole
+  + 1x 4-85: the expert on normal plays it through with no rescue
+  + 1x 4-85: the kid on easy plays it through with no rescue
+  + 1x 4-85: the middle on normal plays it through with no rescue
+  + 1x 4-86: the kid on normal plays it through with no rescue
+  + 1x 4-86: the middle on easy plays it through with no rescue
+  + 1x 4-89: the adult on normal plays it through with no rescue
+  + 1x 4-89: the child on easy plays it through with no rescue
+  + 1x Easy is never harder in any number: shallower catches, a lower root, half the rocks with longer warnings, every Normal flag and heart, a heart by every flag
+  + 1x P3: his claw's place by what he does; the tug once, toward the overhang, never moving him
+  + 1x P5: the leaf's skill card comes after the stage named 4-1, whatever made it (by stage id)
+  + 1x P5: the rock row's check refuses a cycle with no room, no floor under it, and a column under an overhang (planted)
+  + 1x STEP_WALK is the engine's own landing catch at no assist (engine.ts onFloor catchDrop)
+  + 1x World 4's climbs (4-1, 4-6): no closed hop gap leaves a walk-under joint (closeGap), 24 rolls each
+  + 1x a fall 160 px wide: no spray edge inside it, its outer edges as painted
+  + 1x a fall 300 px wide: no spray edge inside it, its outer edges as painted
+  + 1x a fall 340 px wide: no spray edge inside it, its outer edges as painted
+  + 1x a fall 520 px wide: no spray edge inside it, its outer edges as painted
+  + 1x a fall 900 px wide: no spray edge inside it, its outer edges as painted
+  + 1x a flag at the start of every pitch, none FLAG_SPAN or more apart; Easy a flag by every panel
+  + 1x a floating lip gets its cap at its root; back-to-back lips one cap at their joint; a root a face holds none
+  + 1x a floor a laid lip's picture covers is the lip's rock (no bank of earth, no pit wall); a floor no lip covers stays a floor
+  + 1x a laid climb with no chain is timed along its route, as played, never as a second
+  + 1x a laid loop is timed by the px walked along its route, not its spawn-to-exit x (the x span would read it a third as long)
+  + 1x a line is up for its typing and a moment to read, never under 3 s or over 9 s
+  + 1x a lip's root end sits in rock at its height, never floating (planted)
+  + 1x a lip's underside fades out toward its root end too (no crop line under the cap), along an uneven, smooth edge; its face is as painted
+  + 1x a miss costs a little, never a life: a catch ledge under every gap, the creep catch with a stair back to the near lip
+  + 1x a room starts again only when he has fallen back down into it, never while he stands on its top (the knot pulley lift, on its toy)
+  + 1x a seam he walks over is no way down: over roll 29's 25 px seam (an 11 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+  + 1x a spray is World 4's warm air: one list for the engine and the level check
+  + 1x a stage panel has 1 to 3 lines, each said by Pokey, Dot or the narrator, and no line is in two panels
+  + 1x due at a spot within reach, once; the card goes on the side away from him
+  + 1x each piece is drawn at the world size the cut gives, and its file is in the build
+  + 1x easy: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+  + 1x easy: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+  + 1x easy: a panel never opens over the stage's intro card: the hold waits for it to finish
+  + 1x easy: a step-off, a wider one, a real gap: each by its own move
+  + 1x easy: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+  + 1x easy: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+  + 1x easy: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+  + 1x easy: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+  + 1x easy: the horn sounds once as he passes it; never before, never again (a re-cross, a respawn); no words, no hurt
+  + 1x easy: the leaf toy passes the level check with the leaf, and fails without it
+  + 1x easy: the level check rides the spray to the high ledge; without it the high ledge is out of reach
+  + 1x easy: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+  + 1x every hollow is soft: under its gap, deeper than a double jump up to the far side, a climb back up its near wall
+  + 1x every skill card heads with the result cards' one ribbon, ClrRibbon: a single carved-log h2, nothing drawn beside it
+  + 1x her flight: out from his head to over the landing, a moment there, and back to him; then she is with him
+  + 1x it drifts down the leaf's line, rocking both ways, and lands still where he will land, for good
+  + 1x job 12b, 4-82 390x844: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+  + 1x job 12b, 4-82 844x390: the shelter's roof is a keep-out of her card (danger and law), and a card over it is placed again
+  + 1x job 12c, 4-82 780x360: under the shelf, her card covers neither the roof nor him, though the law fills the screen
+  + 1x job 12c, 4-82 844x390: under the shelf, her card covers neither the roof nor him, though the law fills the screen
+  + 1x no line a stage panel plays is also said in any scene the game plays
+  + 1x no marker on the screen, carried, or outside its room; off Dot's card when it can be, none when it cannot
+  + 1x normal: P3 Dot holds his claw on the ground, up the vine and on the root; the guide draws no second Dot; the tug once at the first rock
+  + 1x normal: P5 the loose rock falls on its cycle, hits him in its column, never under the overhang; the root, the catch floors, the crumble whole on a set-back
+  + 1x normal: a panel never opens over the stage's intro card: the hold waits for it to finish
+  + 1x normal: a step-off, a wider one, a real gap: each by its own move
+  + 1x normal: flown in the real engine, the spray lifts his open leaf past the high ledge and he drifts onto it
+  + 1x normal: in the real engine it lands where he will land; he glides over, its line plays beside it, then the Sovereign's
+  + 1x normal: in the real engine the chimes ring first, Dot says so, and a gust carries him along
+  + 1x normal: in the real engine, at the step-off she flies over to his landing and back, once, while play goes on
+  + 1x normal: the horn sounds once as he passes it; never before, never again (a re-cross, a respawn); no words, no hurt
+  + 1x normal: the leaf toy passes the level check with the leaf, and fails without it
+  + 1x normal: the level check rides the spray to the high ledge; without it the high ledge is out of reach
+  + 1x normal: the toy's five panels hold play, in order, at their spots, never in the air; each once a visit; then play goes on
+  + 1x past a band end the mist fades with no hard step, along an uneven edge, and is whole at the end itself
+  + 1x played: 4-1's teach line is said once, where the file put it, on both settings
+  + 1x played: every bot reaches the shrine on its own feet, both settings, no rescue
+  + 1x real engine, the pangolin toy: the kit lists the pup with its room until it is given; it glows lying, not held
+  + 1x scenery only: the ground is the same with the feather or without it, and the level check is too
+  + 1x the World 4 piece draws the cap over each bare root, once at a joint, at its size, and lays nothing
+  + 1x the act card keeps the fall and her grip: the chapter opens World 4, its climb is played
+  + 1x the band's middle draws as today and its soft ends lie wholly past its ends, over the rock
+  + 1x the broken top is never flat: teeth at uneven depths, no level step, inside the cap
+  + 1x the builder's check refuses a spot in the air, on a crumbling floor, by a foe, under a rock, an unknown or doubled id (planted)
+  + 1x the builder's check: a landing on no floor, a let-go too low, or let go past its start does not lay
+  + 1x the builder's check: a landing on no floor, or out of his view, does not lay
+  + 1x the builder's check: a spray on no floor, too short, or with a shelf in its column does not lay
+  + 1x the builder's check: no chime, a chime on no floor or behind the lane, or no warn does not lay
+  + 1x the check refuses a face, a lip or a mist outside the world (planted)
+  + 1x the chimes swing first, then the gust blows the way they leaned, then a quiet spell
+  + 1x the claw toy (4-82) as laid: every lip root sits in the rock mass, so no cap
+  + 1x the edge marker: in the room with the thing off the screen, at the edge on its side and its height, clear of the HUD and the pad
+  + 1x the falls piece: the fall behind the ground, the spray behind him
+  + 1x the falls scene is played in the stage: the feather line, then the Sovereign lines, out of the World 4 card
+  + 1x the first loose rock, taught safe: the line read in full before its warning can reach him at a run; her tug toward the overhang; the overhang out of reach
+  + 1x the flight judge flies the leaf he keeps held: a leaf-only gap lands with it, not without
+  + 1x the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  + 1x the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  + 1x the generators' stages are never timed by a played route (they record a chain, a tower route, or are not laid)
+  + 1x the hold: no tap needed; a tap finishes the typing, the next moves on
+  + 1x the horn is a sound of its own: the synthesized far horn, no recorded effect in its place
+  + 1x the horn once, far above, half way up the master; the top panels on firm ground past the last climb
+  + 1x the knot pulley lift (the old 4-1's, on its toy 4-80) in the real engine: a stone from the heap, set in Dot's basket from the lift, winds him up to the ledge above
+  + 1x the lane is a wind zone and its chime listens to it
+  + 1x the lead's words, verbatim: the teach line ONE row in dotLinesData.ts, laid once by Dot before the first rock; the five panels by id
+  + 1x the level's own check: a toy with a panel laid in the air does not lay (planted)
+  + 1x the lip's underside fades out up from its bottom edge, along an uneven, smooth edge, and only its underside
+  + 1x the mist's foot is read from its picture: its body's last dense row and that row's own white (ENG-W4 1b; the drawn check is tools/inspect/mistFoot.mjs)
+  + 1x the panels are the act card lines, in its order, with the pictures it gave them
+  + 1x the piece draws the faded lip, and a band's soft end lays the fill only under the band's rows
+  + 1x the registry: 4-1 is its hand-made file on both settings, the same stage on every build; the name is the new 4-1, its line kept
+  + 1x the seven beats in order, end to end with no hole, both settings the same stretches
+  + 1x the toys lay the gorge, the lip just over the creep's root, and the engine runs it on its three layers
+  + 1x the words stay "NEW SKILL!"
+  + 1x walkUnder: the band on a 24 px plank is a rise of 15-26 px (RealPlay, ENG-FALL rise probe); a wall or a walk-up is not in it
+  - 1x 4-1 in the real engine: a stone from the heap, set in Dot's basket from the lift, winds him up to the ledge above
+  - 1x a room starts again only when he has fallen back down into it, never while he stands on its top (4-1's knot pulley lift)
+  - 1x a seam he walks over is no way down: over roll 6's 22 px seam (a 15 px step) with the way on under it, he goes on and every rim he went over was lit (GREEN; planted: noSeamWalk)
+  - 1x the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it

@@ -1,0 +1,48 @@
+# M2 (the lead's ruling A, 11:28 PM ET) on pre-M2 head d7391ea8527d4deb7d018fc17ff5ce6dc167b4f8; delta ae51d398c0b65bbc8b778af9b23a509eb3f858a5..243d75e68e700f642d93d56703258ebfa016b369 (Mon Dec 14 23:31:42 EST 2026)
+== merge-base de0212a0e 243d75e68 = ae51d398c0b65bbc8b778af9b23a509eb3f858a5
+== expected tree: git merge-tree --write-tree --merge-base ae51d398c0b65bbc8b778af9b23a509eb3f858a5 HEAD 243d75e68e700f642d93d56703258ebfa016b369 = 3083bc201904c41001b06e266bd3dd1cd5d9ebc3
+<stdin>:52: trailing whitespace.
+a6dadf329 DIRECT-41: 4-1's preload row is the new 4-1's (no snake, no 
+<stdin>:93: trailing whitespace.
+1-1 1-2 1-3 1-4 1-5 1-6 1-7 1-8 1-9 1-10 2-1 2-2 2-3 2-4 2-5 2-6 2-7 2-8 2-9 2-10 3-1 3-2 3-3 3-4 3-5 3-6 3-7 3-8 3-9 3-10 4-1 4-2 4-3 4-4 4-5 4-D 4-6 4-7 4-8 4-9 4-10 5-M 5-1 5-2 5-3 5-4 5-5 5-6 5-7 5-8 5-9 5-10 6-1 6-2 6-3 6-4 6-5 6-6 6-7 6-8 6-9 6-10 7-1 7-2 7-3 7-4 7-5 7-6 7-7 7-8 7-9 7-10 8-1 8-2 8-3 8-4 8-5 8-6 8-7 8-8 8-9 8-10 9-1 9-2 9-3 9-4 9-5 9-6 9-7 9-8 9-9 9-10 10-1 10-2 10-3 10-4 10-5 10-6 10-7 10-8 10-9 10-10 
+<stdin>:3546: trailing whitespace.
+# \# plant, the count-in cut to a beat (easy): direct level 3-93: the listening ledge 'creep' (Easy): the note of the thread at x 2030, beat 1 is reached 4.28 s after the phrase's ONE at the earliest (set off on ONE, at full pace), its beat is due at 1.10 s: 3.18 s late, 271 px too far; the listening ledge 'creep' (Easy): the note of the thread at x 2124, beat 2 is reached 5.38 s after the phrase's ONE at the earliest (set off on ONE, at full 
+Falling back to direct application...
+Falling back to direct application...
+Falling back to direct application...
+Falling back to direct application...
+Applied patch to 'src/game/climbTime.test.ts' cleanly.
+Applied patch to 'src/game/climbTime.ts' cleanly.
+Falling back to direct application...
+Applied patch to 'src/game/direct/lay.ts' cleanly.
+Applied patch to 'src/game/direct/registry.ts' cleanly.
+Applied patch to 'src/game/stageTime.ts' cleanly.
+Falling back to direct application...
+Applied patch to 'src/game/threadFixtureStage.ts' cleanly.
+Applied patch to 'src/game/w4Runtime.test.ts' cleanly.
+warning: 3 lines add whitespace errors.
+git apply EXIT 0
+== staged tree: 3083bc201904c41001b06e266bd3dd1cd5d9ebc3
+staged tree == 3083bc201904c41001b06e266bd3dd1cd5d9ebc3: YES
+M2 commit 2372c48dd487c89ccff3da2ccd11289c6520aa0d; tree 3083bc201904c41001b06e266bd3dd1cd5d9ebc3; parents 2 words (2 = one)
+M2 commit tree == 3083bc201: YES
+== files:
+ 13 files changed, 5754 insertions(+), 77 deletions(-)
+reference/qa-reports/ENG-43A/REPORT-job2-frond.md
+reference/qa-reports/ENG-43A/frond-redgreen.txt
+reference/qa-reports/ENG-43A/lock-head-ac8e3fde7.txt
+reference/qa-reports/ENG-43A/touched-ac8e3fde7.txt
+src/game/climbTime.test.ts
+src/game/climbTime.ts
+src/game/direct/frondHarness.ts
+src/game/direct/lay.ts
+src/game/direct/registry.ts
+src/game/stageTime.ts
+src/game/stageTimeLaid.test.ts
+src/game/threadFixtureStage.ts
+src/game/w4Runtime.test.ts
+== size scan, added over 1 MiB outside public/:
+  (end)
+== tsc on 2372c48dd487c89ccff3da2ccd11289c6520aa0d
+tsc EXIT 0
+EXIT 0 (Mon Dec 14 23:31:48 EST 2026)

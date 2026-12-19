@@ -1,0 +1,18 @@
+{"stage":"4-4","bot":"kid","setting":"easy","orient":"sideways","wall":194,"end":"shrine","g":186.6,"x":20915,"exitX":20950,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Easy NEW MEDALS Not a scratch! TIME 3:06 SCORE 2,600 BEST New! PETALS 23/26 FOES 0 HITS 0 Meeca's trail: The Wind Lane The"}
+  SAID 4.2s x738: DotFlick up by the post to grab on.Skip tips
+  SAID 4.7s x885: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 5.3s x1042: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 6.9s x1449: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 8.9s x1693: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 12s x1924: DotFlick up as you swing forward to leap.
+  SAID 18.7s x2999: DotFlick up to hop up or over.
+  SAID 30.5s x4413: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 31.1s x4481: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 35.7s x5039: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 47.5s x6471: DotHear a horn? Hang still till the rope settles.
+  SAID 48.6s x6603: Dot+1Hear a horn? Hang still till the rope settles.
+  SAID 52.7s x7075: DotHear a horn? Hang still till the rope settles.
+  SAID 55.7s x7439: DotSomebody's on the other end of that.
+  SAID 69.1s x8245: DotA flag! Fall, and you start again here.
+  SAID 185.5s x20694: DotReach the shrine to finish the stage.
+EXIT 0

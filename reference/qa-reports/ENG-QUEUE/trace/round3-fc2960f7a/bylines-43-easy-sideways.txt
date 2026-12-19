@@ -1,0 +1,13 @@
+LOST     374                       Run through petals to pick them up.
+same     632 -> 678    (  +46 px)  A curled fern! Ferns open for a sloth who waits.
+LATER   2286 -> 3767   (+1481 px)  A flag! Fall, and you start again here.
+same    3840 -> 3840   (   +0 px)  Flick up to hop up or over.
+same    4758 -> 4758   (   +0 px)  Slide your thumb down to climb down.
+same    7518 -> 7482   (  -36 px)  Thick mist! Maybe it settles for sloths who wait.
+EARLY  10915 -> 8852   (-2063 px)  The mist is coming back!
+EARLY  11135 -> 10932  ( -203 px)  Pokey, the soldiers keep asking how to open the flower. It's
+EARLY  14804 -> 14601  ( -203 px)  Shaky branches drop. Don't stop on them!
+EARLY  16630 -> 15583  (-1047 px)  Don't look at my tail. Molting season. A real season.
+same   20622 -> 20586  (  -36 px)  A Heartbloom! And it's sitting right on the shrine door.
+NEW          -> 20420                Reach the shrine to finish the stage.
+LOST 1

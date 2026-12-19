@@ -1,0 +1,4 @@
+HEAD code (realPlay.ts, firsttimer.ts as at 97aacd38e = 964987e89's): tools/inspect/hopJudged.test.ts alone
+# pass 35
+# fail 0
+EXIT

@@ -1,0 +1,179 @@
+TAP version 13
+# Subtest: 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+ok 1 - 3-7's roof walk (shelves 40 deep, ditches 40 deep) is RED with exactly its 12 slots: every ditch, both ways
+  ---
+  duration_ms: 1.631547
+  type: 'test'
+  ...
+# Subtest: the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
+ok 2 - the same roof with shelves 80 deep (or anything WALL_H and over) is green: the shelf is his wall, he stops in the ditch
+  ---
+  duration_ms: 0.216072
+  type: 'test'
+  ...
+# Subtest: a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a slot at 70
+ok 3 - a short block over a short gap is walked across (SLOT.walk 60, measured): green at 60, a slot at 70
+  ---
+  duration_ms: 0.115058
+  type: 'test'
+  ...
+# Subtest: a shallow shelf capping a taller column is the column's top: the column walls him at the joint (World 8's step columns)
+ok 4 - a shallow shelf capping a taller column is the column's top: the column walls him at the joint (World 8's step columns)
+  ---
+  duration_ms: 0.091119
+  type: 'test'
+  ...
+# Subtest: 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+ok 5 - 1-3's 25 px bump (a copy, as laid): the floor runs on under it at the same height, so he walks on and never falls: green; without that floor it is a slot
+  ---
+  duration_ms: 0.097156
+  type: 'test'
+  ...
+# Subtest: validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is
+ok 6 - validateStage carries the slot errors (once, from its top call); a known live slot is not refused, an unlisted one is
+  ---
+  duration_ms: 840.282937
+  type: 'test'
+  ...
+# Subtest: the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)
+ok 7 - the known list: exact on layouts 1-2 of every live stage (a NEW slot and a listed one gone both fail); never 3-6, 3-7 or 3-8. Layouts 1-16: tools/engine/slotcheck.ts (CI)
+  ---
+  duration_ms: 62430.024774
+  type: 'test'
+  ...
+# ZONES counts: 3 listed or direct stage(s) whose own data declares the world's kind, each with 1+ laid: 3-1 spore 3; 3-9 spore 2; 4-2 wind 8
+# Subtest: a zone cycles idle, warn, active, then starts over
+ok 8 - a zone cycles idle, warn, active, then starts over
+  ---
+  duration_ms: 0.83652
+  type: 'test'
+  ...
+# Subtest: the effect ramps in and out so it never snaps on
+ok 9 - the effect ramps in and out so it never snaps on
+  ---
+  duration_ms: 0.216597
+  type: 'test'
+  ...
+# Subtest: the offset staggers neighbours
+ok 10 - the offset staggers neighbours
+  ---
+  duration_ms: 0.087099
+  type: 'test'
+  ...
+# Subtest: wind pushes by direction and force, less on the ground, and only inside the lane
+ok 11 - wind pushes by direction and force, less on the ground, and only inside the lane
+  ---
+  duration_ms: 0.168367
+  type: 'test'
+  ...
+# Subtest: stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+ok 12 - stages teach in order: first a harmless zone on open ground, then gaps, then more of them
+  ---
+  duration_ms: 0.849986
+  type: 'test'
+  ...
+# Subtest: the direct levels' zone rows are every zone lay.ts lays, by row
+ok 13 - the direct levels' zone rows are every zone lay.ts lays, by row
+  ---
+  duration_ms: 1.121688
+  type: 'test'
+  ...
+# Subtest: every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+ok 14 - every ordinary World 3 to 10 stage has its zones, and Worlds 1 and 2 have none
+  ---
+  duration_ms: 15813.582893
+  type: 'test'
+  ...
+# Subtest: every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+ok 15 - every zone stage passes the validator (waitable, jumpable, nothing hostile inside)
+  ---
+  duration_ms: 17215.248952
+  type: 'test'
+  ...
+# Subtest: the validator rejects a zone that cannot be waited out
+ok 16 - the validator rejects a zone that cannot be waited out
+  ---
+  duration_ms: 18.916387
+  type: 'test'
+  ...
+# Subtest: a firing column burns what stands in it, and only while it is firing
+ok 17 - a firing column burns what stands in it, and only while it is firing
+  ---
+  duration_ms: 0.46073
+  type: 'test'
+  ...
+# Subtest: a bolt is quick but always has a long warning, and every column has a pocket beside it
+ok 18 - a bolt is quick but always has a long warning, and every column has a pocket beside it
+  ---
+  duration_ms: 357.011397
+  type: 'test'
+  ...
+# Subtest: webs slow you and the mud slows you more once the tide is up
+ok 19 - webs slow you and the mud slows you more once the tide is up
+  ---
+  duration_ms: 0.228831
+  type: 'test'
+  ...
+# Subtest: the tide stays low long enough to cross, and every mudflat has dry banks
+ok 20 - the tide stays low long enough to cross, and every mudflat has dry banks
+  ---
+  duration_ms: 0.253731
+  type: 'test'
+  ...
+# Subtest: crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+ok 21 - crumbling ruins: short runs with a slab to rest on, and a hold longer than a step takes
+  ---
+  duration_ms: 496.939061
+  type: 'test'
+  ...
+# Subtest: every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+ok 22 - every dark stretch has a firefly swarm on each of its gaps, and the dark never costs a hit
+  ---
+  duration_ms: 1518.696703
+  type: 'test'
+  ...
+# Subtest: Worlds 5 to 8 teach gently: the first stage is the mildest
+ok 23 - Worlds 5 to 8 teach gently: the first stage is the mildest
+  ---
+  duration_ms: 0.207162
+  type: 'test'
+  ...
+# Subtest: every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+ok 24 - every spore cloud of every World 3 stage leaves a clear, awake spell long enough to cross
+  ---
+  duration_ms: 0.125907
+  type: 'test'
+  ...
+# Subtest: the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+ok 25 - the spell ends with the cloud: no lingering sleep, and a thin edge of a puff does nothing
+  ---
+  duration_ms: 0.062105
+  type: 'test'
+  ...
+# Subtest: drowsiness grows with the cloud and never more than the full spell
+ok 26 - drowsiness grows with the cloud and never more than the full spell
+  ---
+  duration_ms: 0.065699
+  type: 'test'
+  ...
+# Subtest: a jump made in the thick of a cloud still reaches every platform the generator calls safe
+ok 27 - a jump made in the thick of a cloud still reaches every platform the generator calls safe
+  ---
+  duration_ms: 0.057697
+  type: 'test'
+  ...
+# Subtest: a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+ok 28 - a sleeping glowworm is a faint small glint in the dark; waking opens its whole light
+  ---
+  duration_ms: 0.477133
+  type: 'test'
+  ...
+1..28
+# tests 28
+# suites 0
+# pass 28
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 69148.619906

@@ -1,0 +1,86 @@
+# the failure on t-direct-44 db6baaa8f before the fix: castBots expert Normal 8 (FT_TRACE=1), every jump; then FT_FRAMES=89,98 every 5th frame; then the relocate after the respawn (a debug print, not committed)
+  10.07 double from 1855,640 hold 0.32 up 0.00 d2 0.51 2nd false -> 2021,578 ok
+  12.80 single from 2234,543 hold 0.68 up 0.00 d2 0.44 2nd false -> 2455,651 ok
+  16.40 single from 2760,640 hold 0.24 up 0.00 d2 0.60 2nd false -> 2893,642 ok
+  28.00 single from 4150,640 hold 0.28 up 0.00 d2 0.42 2nd false -> 4283,643 ok
+  33.70 single from 4840,640 hold 0.18 up 0.00 d2 0.54 2nd false -> 4973,643 ok
+  39.60 single from 5530,640 hold 0.88 up 0.00 d2 0.67 2nd false -> 5718,646 ok
+  45.73 single from 6320,640 hold 0.22 up 0.00 d2 0.40 2nd false -> 6453,642 ok
+  55.17 single from 7501,640 hold 0.63 up 0.00 d2 0.59 2nd false -> 7693,648 ok
+  59.23 single from 8050,640 hold 0.27 up 0.00 d2 0.60 2nd false -> 8183,642 ok
+  66.67 single from 8940,640 hold 0.41 up 0.00 d2 0.58 2nd false -> 9091,648 ok
+  69.43 single from 9335,641 hold 0.79 up 0.00 d2 0.41 2nd false -> 9635,640 ok
+  77.43 single from 10450,640 hold 0.63 up 0.00 d2 0.46 2nd false -> 10638,648 ok
+  81.43 single from 11034,641 hold 0.55 up 0.00 d2 0.63 2nd false -> 11226,648 ok
+  84.50 single from 11570,641 hold 0.37 up 0.00 d2 0.60 2nd false -> 11629,547 ok
+  89.00 double from 11940,544 hold 0.89 d2 0.62 2nd true run false -> LIFE LOST
+  89.80 double from 10207,720 hold 0.52 up 0.00 d2 0.56 2nd false -> 10180,651 ok
+  97.00 single from 9650,640 hold 0.53 d2 0.58 2nd false run false -> LIFE LOST
+  97.60 double from 10210,720 hold 0.49 up 0.00 d2 0.52 2nd false -> 10183,651 ok
+  104.77 single from 9650,640 hold 0.19 d2 0.56 2nd false run false -> LIFE LOST
+  106.20 double from 10169,720 hold 0.59 up 0.06 d2 0.63 2nd false -> 10130,652 ok
+  112.93 single from 9650,640 hold 0.26 d2 0.45 2nd false run false -> LIFE LOST
+  113.60 double from 10210,720 hold 0.40 up 0.00 d2 0.43 2nd false -> 10183,651 ok
+  120.77 single from 9650,640 hold 0.23 d2 0.64 2nd false run false -> LIFE LOST
+
+    f 89.03 10210,720 g1 vx0 pad {} meant {"left":true} on 6
+    f 89.20 10207,720 g1 vx-87 pad {"left":true} meant {} on 6
+    f 89.37 10207,720 g1 vx0 pad {} meant {} on 6
+    f 89.53 10207,720 g1 vx0 pad {} meant {} on 6
+    f 89.70 10199,684 g0 vx-143 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 89.87 10172,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 90.03 10152,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 90.20 10132,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 90.37 10112,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 90.53 10092,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 90.70 10072,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 90.87 10052,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 91.03 10032,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 91.20 10012,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 91.37 9992,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 91.53 9972,652 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 91.70 9952,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 91.87 9932,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 92.03 9912,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 92.20 9892,650 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 92.37 9872,650 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 92.53 9852,649 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 92.70 9832,648 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 92.87 9812,648 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 93.03 9792,647 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 93.20 9772,646 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 93.37 9752,645 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 93.53 9732,644 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 93.70 9712,643 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 93.87 9692,642 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 94.03 9672,641 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 94.20 9652,640 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 94.37 9650,640 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 94.53 9650,640 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 94.70 9650,640 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 94.87 9645,625 g0 vx-285 pad {"left":true,"press":true,"jump":true} meant {"left":true,"press":true,"jump":true} on -1
+    f 95.03 9619,579 g0 vx-268 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 95.20 9592,582 g0 vx-285 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 95.37 9567,603 g0 vx-268 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 95.53 9540,624 g0 vx-285 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 95.70 9514,645 g0 vx-268 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 95.87 9479,666 g0 vx-285 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 96.03 9435,687 g0 vx-268 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 96.20 9389,707 g0 vx-285 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 96.37 9343,728 g0 vx-268 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 96.53 9297,749 g0 vx-285 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 96.70 9251,798 g0 vx-268 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 96.87 9205,916 g0 vx-285 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 97.00 9168,1042 g0 vx0 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 97.00 9168,1042 g0 vx0 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 97.00 9168,1042 g0 vx0 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 97.00 9168,1042 g0 vx0 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 97.00 9168,1042 g0 vx0 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 97.10 10210,720 g1 vx0 pad {} meant {} on 6
+    f 97.27 10210,720 g1 vx0 pad {} meant {} on 6
+    f 97.43 10210,720 g1 vx0 pad {} meant {} on 6
+    f 97.60 10183,651 g0 vx-120 pad {"left":true,"jump":true} meant {"left":true,"jump":true} on -1
+    f 97.77 10163,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+    f 97.93 10143,651 g0 vx-120 pad {"left":true} meant {"left":true} on -1
+
+RELOC at 10210,720 -> 54 {"x":1436,"y":700} (the works' ledge end; every point near him a rope point: 391:9516,700R ... 448:10883,700R)

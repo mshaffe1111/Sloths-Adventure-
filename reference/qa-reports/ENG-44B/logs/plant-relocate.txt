@@ -1,0 +1,40 @@
+# PLANT relocate on b8a64c78e, Tue Dec 15 19:04:20 EST 2026
+-    if (this.overLine && this.pts.some((_, i) => this.cap(i) === i && i >= this.pinFloor && over(i))) {
++    if (false && this.overLine && this.pts.some((_, i) => this.cap(i) === i && i >= this.pinFloor && over(i))) {
+not ok 1 - respawned on a soldiers' hung deck under its line, he jumps up to the line and goes on: never off the deck's end (ENG-44B, 4-4 L11)
+    0: "toy: kid normal 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    1: "toy: kid normal 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    2: "toy: kid easy 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    3: "toy: kid easy 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    4: "toy: adult normal 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    5: "toy: adult normal 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    6: "toy: adult easy 1: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    7: "toy: adult easy 2: went back to x 608 (the deck's flag 1180) before he was on line B again"
+    8: "long line A: kid normal 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    9: 'long line A: kid normal 1: ended shrine, 1 rescues'
+    10: "long line A: kid normal 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    11: 'long line A: kid normal 2: ended shrine, 1 rescues'
+    12: "long line A: kid easy 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    13: 'long line A: kid easy 1: ended shrine, 1 rescues'
+    14: "long line A: kid easy 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    15: 'long line A: kid easy 2: ended shrine, 1 rescues'
+    16: "long line A: adult normal 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    17: 'long line A: adult normal 1: ended shrine, 1 rescues'
+    18: "long line A: adult normal 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    19: 'long line A: adult normal 2: ended shrine, 1 rescues'
+    20: "long line A: adult easy 1: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    21: 'long line A: adult easy 1: ended shrine, 1 rescues'
+    22: "long line A: adult easy 2: went back to x 608 (the deck's flag 2380) before he was on line B again"
+    23: 'long line A: adult easy 2: ended shrine, 1 rescues'
+    24: "long line A: child normal 1: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    25: "long line A: child normal 2: went back to x 1957 (the deck's flag 2380) before he was on line B again"
+    26: "long line A: child easy 1: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    27: "long line A: child easy 2: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    28: "long line A: middle normal 1: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    29: "long line A: middle normal 2: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    30: "long line A: middle easy 1: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    31: "long line A: middle easy 2: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+    32: "long line A: expert normal 1: went back to x 1954 (the deck's flag 2380) before he was on line B again"
+    33: "long line A: expert normal 2: went back to x 1956 (the deck's flag 2380) before he was on line B again"
+# pass 0
+# fail 1

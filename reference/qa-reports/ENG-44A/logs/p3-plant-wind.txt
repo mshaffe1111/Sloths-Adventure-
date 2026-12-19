@@ -1,0 +1,8 @@
+# plant P3a on 17bb03ac5: engine.ts the wind added to his creep on a rope (windV in updateRope)
+ok 1 - a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+not ok 2 - normal: hanging on a line through a whole gust, his x never moves
+ok 3 - normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+not ok 4 - easy: hanging on a line through a whole gust, his x never moves
+ok 5 - easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+# pass 3
+# fail 2

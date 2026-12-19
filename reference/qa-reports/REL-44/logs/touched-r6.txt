@@ -1,0 +1,8 @@
+# touched since c609c46d2 (M1b + M-R6) on 4cf990361649e0b60947f485be0255a606a5836b: eraRoll's 17 test readers + storyNoTwice, directLevel43, zones, mistLook, ciTests; nice 19 beside the page plays; Thu Dec 17 17:26:13 EST 2026
+not ok 101 - 2 shown, 390x844: standing until the mist settles, he stays in view and the view holds the next ledges that fit with him, then comes back to him
+# tests 221
+# pass 220
+# fail 1
+# todo 0
+EXIT 1
+Thu Dec 17 17:30:18 EST 2026

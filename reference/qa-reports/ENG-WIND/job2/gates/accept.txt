@@ -1,0 +1,6 @@
+accept.ts (t-eng-accept b70dfd33d, run from a scratch copy) at 11:16 AM ET:
+accept: FAIL ENG-WIND engine head 7275bc1c8: RED no touched log in reference/qa-reports/ENG-WIND/ whose first line is `# touched 7275bc1c8...`; RED no lock log in reference/qa-reports/ENG-WIND/ naming 7275bc1c8 on its first line with a `lock: N/M stages unchanged` line
+EXIT 1
+--- and on fdb709ba5 (the touched log's hash):
+accept: FAIL ENG-WIND engine head fdb709ba5: the branch tip changes code after fdb709ba5, so no log at that hash covers it: src/game/w4Runtime.test.ts
+EXIT 1

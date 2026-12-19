@@ -1,0 +1,997 @@
+﻿2026-12-17T21:29:25.2940792Z Current runner version: '2.338.2'
+2026-12-17T21:29:25.2960412Z ##[group]Runner Image Provisioner
+2026-12-17T21:29:25.2961090Z Hosted Compute Agent
+2026-12-17T21:29:25.2961578Z Version: 20261207.648
+2026-12-17T21:29:25.2962027Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-17T21:29:25.2962563Z Build Date: 2026-12-07T12:11:09Z
+2026-12-17T21:29:25.2963393Z Worker ID: {dfc703f6-54f2-41aa-84f2-bba597448c40}
+2026-12-17T21:29:25.2963943Z Region: us-west-2
+2026-12-17T21:29:25.2964360Z Cloud: AWS
+2026-12-17T21:29:25.2964751Z ##[endgroup]
+2026-12-17T21:29:25.2965903Z ##[group]Operating System
+2026-12-17T21:29:25.2966364Z Ubuntu
+2026-12-17T21:29:25.2966741Z 26.04.1
+2026-12-17T21:29:25.2967134Z LTS
+2026-12-17T21:29:25.2967532Z ##[endgroup]
+2026-12-17T21:29:25.2967924Z ##[group]Runner Image
+2026-12-17T21:29:25.2968354Z Image: ubuntu-26.04
+2026-12-17T21:29:25.2968758Z Version: 20261214.36.1
+2026-12-17T21:29:25.2969740Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-17T21:29:25.2970830Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-17T21:29:25.2971528Z ##[endgroup]
+2026-12-17T21:29:25.2972520Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T21:29:25.2974666Z Contents: read
+2026-12-17T21:29:25.2975075Z Metadata: read
+2026-12-17T21:29:25.2975493Z ##[endgroup]
+2026-12-17T21:29:25.2977090Z Secret source: Actions
+2026-12-17T21:29:25.2977733Z Cache mode: write
+2026-12-17T21:29:25.2978266Z Prepare workflow directory
+2026-12-17T21:29:25.3219402Z Prepare all required actions
+2026-12-17T21:29:25.3258365Z Getting action download info
+2026-12-17T21:29:25.7857478Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-17T21:29:27.0348443Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-17T21:29:27.3488323Z Uses: mshaffe1111/Sloths-Adventure-/.github/workflows/gates.yml@refs/heads/release-0.10.14 (c609c46d2c6cec2139565ec52465e0ee985fd634)
+2026-12-17T21:29:27.3492325Z Complete job name: gates / rolled (10)
+2026-12-17T21:29:27.4223701Z ##[group]Run actions/checkout@v4
+2026-12-17T21:29:27.4224601Z with:
+2026-12-17T21:29:27.4225063Z   repository: mshaffe1111/Sloths-Adventure-
+2026-12-17T21:29:27.4229069Z   token: ***
+2026-12-17T21:29:27.4229518Z   ssh-strict: true
+2026-12-17T21:29:27.4229937Z   ssh-user: git
+2026-12-17T21:29:27.4230405Z   persist-credentials: true
+2026-12-17T21:29:27.4230917Z   clean: true
+2026-12-17T21:29:27.4231344Z   sparse-checkout-cone-mode: true
+2026-12-17T21:29:27.4231866Z   fetch-depth: 1
+2026-12-17T21:29:27.4232291Z   fetch-tags: false
+2026-12-17T21:29:27.4232792Z   show-progress: true
+2026-12-17T21:29:27.4233544Z   lfs: false
+2026-12-17T21:29:27.4234082Z   submodules: false
+2026-12-17T21:29:27.4234705Z   set-safe-directory: true
+2026-12-17T21:29:27.4235348Z   allow-unsafe-pr-checkout: false
+2026-12-17T21:29:27.4236406Z ##[endgroup]
+2026-12-17T21:29:27.5108530Z Syncing repository: mshaffe1111/Sloths-Adventure-
+2026-12-17T21:29:27.5111318Z ##[group]Getting Git version info
+2026-12-17T21:29:27.5112650Z Working directory is '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-17T21:29:27.5114506Z [command]/usr/bin/git version
+2026-12-17T21:29:27.5115290Z git version 2.56.1
+2026-12-17T21:29:27.5118433Z ##[endgroup]
+2026-12-17T21:29:27.5132577Z Temporarily overriding HOME='/home/runner/work/_temp/4bde31e2-6932-4b44-a400-90761e4270e1' before making global git config changes
+2026-12-17T21:29:27.5134779Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T21:29:27.5137139Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-17T21:29:27.5228880Z Deleting the contents of '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-17T21:29:27.5231489Z ##[group]Initializing the repository
+2026-12-17T21:29:27.5235435Z [command]/usr/bin/git init /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-17T21:29:27.6986512Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-17T21:29:27.6987608Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-17T21:29:27.6988702Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-17T21:29:27.6989395Z hint: call:
+2026-12-17T21:29:27.6989796Z hint:
+2026-12-17T21:29:27.6990392Z hint: 	git config --global init.defaultBranch <name>
+2026-12-17T21:29:27.6991111Z hint:
+2026-12-17T21:29:27.6991795Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-17T21:29:27.6992817Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-17T21:29:27.6993828Z hint:
+2026-12-17T21:29:27.6994344Z hint: 	git branch -m <name>
+2026-12-17T21:29:27.6994849Z hint:
+2026-12-17T21:29:27.6995417Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-17T21:29:27.7012910Z Initialized empty Git repository in /home/runner/work/Sloths-Adventure-/Sloths-Adventure-/.git/
+2026-12-17T21:29:27.7023911Z [command]/usr/bin/git remote add origin https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-17T21:29:27.7478009Z ##[endgroup]
+2026-12-17T21:29:27.7479230Z ##[group]Disabling automatic garbage collection
+2026-12-17T21:29:27.7482182Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-17T21:29:27.7777886Z ##[endgroup]
+2026-12-17T21:29:27.7778890Z ##[group]Setting up auth
+2026-12-17T21:29:27.7785398Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T21:29:27.7814063Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T21:29:28.0767194Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T21:29:28.0794969Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T21:29:28.0990201Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T21:29:28.1019155Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T21:29:28.1213650Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-17T21:29:28.1241460Z ##[endgroup]
+2026-12-17T21:29:28.1242793Z ##[group]Fetching the repository
+2026-12-17T21:29:28.1250581Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c609c46d2c6cec2139565ec52465e0ee985fd634:refs/remotes/origin/release-0.10.14
+2026-12-17T21:32:59.8934177Z From https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-17T21:32:59.8935175Z  * [new ref]           c609c46d2c6cec2139565ec52465e0ee985fd634 -> origin/release-0.10.14
+2026-12-17T21:32:59.8938208Z ##[endgroup]
+2026-12-17T21:32:59.8938854Z ##[group]Determining the checkout info
+2026-12-17T21:32:59.8939616Z ##[endgroup]
+2026-12-17T21:32:59.8945441Z [command]/usr/bin/git sparse-checkout disable
+2026-12-17T21:32:59.8991793Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-17T21:32:59.9016950Z ##[group]Checking out the ref
+2026-12-17T21:32:59.9018670Z [command]/usr/bin/git checkout --progress --force -B release-0.10.14 refs/remotes/origin/release-0.10.14
+2026-12-17T21:33:01.0986171Z Updating files:   6% (2174/34631)
+2026-12-17T21:33:01.2574897Z Updating files:   7% (2425/34631)
+2026-12-17T21:33:01.4514819Z Updating files:   8% (2771/34631)
+2026-12-17T21:33:01.5648300Z Updating files:   9% (3117/34631)
+2026-12-17T21:33:01.7384547Z Updating files:  10% (3464/34631)
+2026-12-17T21:33:01.9221235Z Updating files:  11% (3810/34631)
+2026-12-17T21:33:01.9274189Z Updating files:  12% (4156/34631)
+2026-12-17T21:33:02.0858173Z Updating files:  12% (4170/34631)
+2026-12-17T21:33:02.2935345Z Updating files:  13% (4503/34631)
+2026-12-17T21:33:02.6344281Z Updating files:  14% (4849/34631)
+2026-12-17T21:33:02.9124850Z Updating files:  15% (5195/34631)
+2026-12-17T21:33:02.9276821Z Updating files:  16% (5541/34631)
+2026-12-17T21:33:03.0463609Z Updating files:  16% (5622/34631)
+2026-12-17T21:33:03.1509210Z Updating files:  17% (5888/34631)
+2026-12-17T21:33:03.2507548Z Updating files:  18% (6234/34631)
+2026-12-17T21:33:03.3433765Z Updating files:  19% (6580/34631)
+2026-12-17T21:33:03.4955234Z Updating files:  20% (6927/34631)
+2026-12-17T21:33:03.5470415Z Updating files:  21% (7273/34631)
+2026-12-17T21:33:03.6678276Z Updating files:  22% (7619/34631)
+2026-12-17T21:33:03.7482241Z Updating files:  23% (7966/34631)
+2026-12-17T21:33:03.8339866Z Updating files:  24% (8312/34631)
+2026-12-17T21:33:03.9287163Z Updating files:  25% (8658/34631)
+2026-12-17T21:33:03.9859140Z Updating files:  25% (8960/34631)
+2026-12-17T21:33:04.3089598Z Updating files:  26% (9005/34631)
+2026-12-17T21:33:04.4364365Z Updating files:  27% (9351/34631)
+2026-12-17T21:33:04.5544064Z Updating files:  28% (9697/34631)
+2026-12-17T21:33:04.6751684Z Updating files:  29% (10043/34631)
+2026-12-17T21:33:04.7864365Z Updating files:  30% (10390/34631)
+2026-12-17T21:33:04.9275576Z Updating files:  31% (10736/34631)
+2026-12-17T21:33:04.9488490Z Updating files:  31% (11042/34631)
+2026-12-17T21:33:05.0438683Z Updating files:  32% (11082/34631)
+2026-12-17T21:33:05.1732965Z Updating files:  33% (11429/34631)
+2026-12-17T21:33:05.3305884Z Updating files:  34% (11775/34631)
+2026-12-17T21:33:05.4412266Z Updating files:  35% (12121/34631)
+2026-12-17T21:33:05.5006356Z Updating files:  36% (12468/34631)
+2026-12-17T21:33:05.5116923Z Updating files:  37% (12814/34631)
+2026-12-17T21:33:05.5958882Z Updating files:  38% (13160/34631)
+2026-12-17T21:33:05.6248490Z Updating files:  39% (13507/34631)
+2026-12-17T21:33:05.7192014Z Updating files:  40% (13853/34631)
+2026-12-17T21:33:05.8103477Z Updating files:  41% (14199/34631)
+2026-12-17T21:33:05.9277015Z Updating files:  42% (14546/34631)
+2026-12-17T21:33:05.9481962Z Updating files:  42% (14823/34631)
+2026-12-17T21:33:06.0972134Z Updating files:  43% (14892/34631)
+2026-12-17T21:33:06.3851149Z Updating files:  44% (15238/34631)
+2026-12-17T21:33:06.6014366Z Updating files:  45% (15584/34631)
+2026-12-17T21:33:06.7196079Z Updating files:  46% (15931/34631)
+2026-12-17T21:33:06.8857140Z Updating files:  47% (16277/34631)
+2026-12-17T21:33:06.9389427Z Updating files:  48% (16623/34631)
+2026-12-17T21:33:06.9808047Z Updating files:  48% (16705/34631)
+2026-12-17T21:33:07.0515525Z Updating files:  49% (16970/34631)
+2026-12-17T21:33:07.3336348Z Updating files:  50% (17316/34631)
+2026-12-17T21:33:07.4536632Z Updating files:  51% (17662/34631)
+2026-12-17T21:33:07.4964541Z Updating files:  52% (18009/34631)
+2026-12-17T21:33:07.6369754Z Updating files:  53% (18355/34631)
+2026-12-17T21:33:07.7440959Z Updating files:  54% (18701/34631)
+2026-12-17T21:33:07.7542755Z Updating files:  55% (19048/34631)
+2026-12-17T21:33:07.8217623Z Updating files:  56% (19394/34631)
+2026-12-17T21:33:07.9302397Z Updating files:  57% (19740/34631)
+2026-12-17T21:33:08.2565609Z Updating files:  57% (19803/34631)
+2026-12-17T21:33:08.3280553Z Updating files:  58% (20086/34631)
+2026-12-17T21:33:08.4157247Z Updating files:  59% (20433/34631)
+2026-12-17T21:33:08.5557017Z Updating files:  60% (20779/34631)
+2026-12-17T21:33:08.7330865Z Updating files:  61% (21125/34631)
+2026-12-17T21:33:08.9359340Z Updating files:  62% (21472/34631)
+2026-12-17T21:33:09.0352942Z Updating files:  62% (21708/34631)
+2026-12-17T21:33:09.2024857Z Updating files:  63% (21818/34631)
+2026-12-17T21:33:09.5982665Z Updating files:  64% (22164/34631)
+2026-12-17T21:33:09.7288047Z Updating files:  65% (22511/34631)
+2026-12-17T21:33:09.7548558Z Updating files:  66% (22857/34631)
+2026-12-17T21:33:09.7875329Z Updating files:  67% (23203/34631)
+2026-12-17T21:33:09.8766669Z Updating files:  68% (23550/34631)
+2026-12-17T21:33:09.9299728Z Updating files:  69% (23896/34631)
+2026-12-17T21:33:10.1505202Z Updating files:  69% (23959/34631)
+2026-12-17T21:33:10.2410436Z Updating files:  70% (24242/34631)
+2026-12-17T21:33:10.3712707Z Updating files:  71% (24589/34631)
+2026-12-17T21:33:10.4512730Z Updating files:  72% (24935/34631)
+2026-12-17T21:33:10.5280366Z Updating files:  73% (25281/34631)
+2026-12-17T21:33:10.6859937Z Updating files:  74% (25627/34631)
+2026-12-17T21:33:10.8054587Z Updating files:  75% (25974/34631)
+2026-12-17T21:33:10.8961882Z Updating files:  76% (26320/34631)
+2026-12-17T21:33:10.9276164Z Updating files:  77% (26666/34631)
+2026-12-17T21:33:11.1044371Z Updating files:  77% (26748/34631)
+2026-12-17T21:33:11.2361944Z Updating files:  78% (27013/34631)
+2026-12-17T21:33:11.3671720Z Updating files:  79% (27359/34631)
+2026-12-17T21:33:11.6925227Z Updating files:  80% (27705/34631)
+2026-12-17T21:33:11.9304785Z Updating files:  81% (28052/34631)
+2026-12-17T21:33:11.9917665Z Updating files:  81% (28329/34631)
+2026-12-17T21:33:12.1847914Z Updating files:  82% (28398/34631)
+2026-12-17T21:33:12.5077661Z Updating files:  83% (28744/34631)
+2026-12-17T21:33:12.7875526Z Updating files:  84% (29091/34631)
+2026-12-17T21:33:12.9299661Z Updating files:  85% (29437/34631)
+2026-12-17T21:33:12.9354769Z Updating files:  85% (29740/34631)
+2026-12-17T21:33:13.3701221Z Updating files:  86% (29783/34631)
+2026-12-17T21:33:13.5664320Z Updating files:  87% (30129/34631)
+2026-12-17T21:33:13.5968159Z Updating files:  88% (30476/34631)
+2026-12-17T21:33:13.6197864Z Updating files:  89% (30822/34631)
+2026-12-17T21:33:13.6433267Z Updating files:  90% (31168/34631)
+2026-12-17T21:33:13.6612664Z Updating files:  91% (31515/34631)
+2026-12-17T21:33:13.6827850Z Updating files:  92% (31861/34631)
+2026-12-17T21:33:13.7004911Z Updating files:  93% (32207/34631)
+2026-12-17T21:33:13.7663003Z Updating files:  94% (32554/34631)
+2026-12-17T21:33:13.9381112Z Updating files:  95% (32900/34631)
+2026-12-17T21:33:14.1211620Z Updating files:  95% (32966/34631)
+2026-12-17T21:33:14.1816181Z Updating files:  96% (33246/34631)
+2026-12-17T21:33:14.1938612Z Updating files:  97% (33593/34631)
+2026-12-17T21:33:14.2385026Z Updating files:  98% (33939/34631)
+2026-12-17T21:33:14.2578229Z Updating files:  99% (34285/34631)
+2026-12-17T21:33:14.2579073Z Updating files: 100% (34631/34631)
+2026-12-17T21:33:14.2579370Z Updating files: 100% (34631/34631), done.
+2026-12-17T21:33:14.2954969Z Switched to a new branch 'release-0.10.14'
+2026-12-17T21:33:14.2955696Z branch 'release-0.10.14' set up to track 'origin/release-0.10.14'.
+2026-12-17T21:33:14.3422488Z ##[endgroup]
+2026-12-17T21:33:14.3469641Z [command]/usr/bin/git log -1 --format=%H
+2026-12-17T21:33:14.3492095Z c609c46d2c6cec2139565ec52465e0ee985fd634
+2026-12-17T21:33:14.3715236Z ##[group]Run actions/setup-node@v4
+2026-12-17T21:33:14.3715526Z with:
+2026-12-17T21:33:14.3715769Z   node-version: 22
+2026-12-17T21:33:14.3716001Z   always-auth: false
+2026-12-17T21:33:14.3716259Z   check-latest: false
+2026-12-17T21:33:14.3718337Z   token: ***
+2026-12-17T21:33:14.3718586Z ##[endgroup]
+2026-12-17T21:33:14.6614596Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-17T21:33:14.6616365Z (node:2326) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-17T21:33:14.6616925Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-17T21:33:14.6618772Z ##[group]Environment details
+2026-12-17T21:33:17.4779482Z node: v22.24.0
+2026-12-17T21:33:17.4779906Z npm: 10.9.9
+2026-12-17T21:33:17.4780385Z yarn: 1.22.22
+2026-12-17T21:33:17.4781157Z ##[endgroup]
+2026-12-17T21:33:17.5068030Z ##[group]Run npm install --no-audit --no-fund --legacy-peer-deps
+2026-12-17T21:33:17.5068600Z [36;1mnpm install --no-audit --no-fund --legacy-peer-deps[0m
+2026-12-17T21:33:17.9012578Z shell: /usr/bin/bash -e {0}
+2026-12-17T21:33:17.9012970Z ##[endgroup]
+2026-12-17T21:33:21.7508562Z npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-17T21:33:22.6950597Z 
+2026-12-17T21:33:22.6951631Z added 459 packages in 5s
+2026-12-17T21:33:22.7217213Z ##[group]Run npx tsx tools/engine/rolledplan.ts --run 10/10
+2026-12-17T21:33:22.7217680Z [36;1mnpx tsx tools/engine/rolledplan.ts --run 10/10[0m
+2026-12-17T21:33:22.7250829Z shell: /usr/bin/bash -e {0}
+2026-12-17T21:33:22.7251144Z ##[endgroup]
+2026-12-17T21:33:23.0773991Z == 7 test file(s): npx tsx --test tools/difficulty/darkChannel.test.ts tools/engine/sideWall.test.ts tools/inspect/chaseBots.test.ts tools/inspect/lineBot.test.ts tools/inspect/posted.test.ts tools/inspect/rowWheels.test.ts tools/perf/knowncheck.test.mjs
+2026-12-17T21:33:23.3444951Z TAP version 13
+2026-12-17T21:33:34.6955580Z # Subtest: the toy is the dark's own: gen2/dark.ts reads the ledge's right end as a rim whose landing's glowworm sleeps
+2026-12-17T21:33:34.6967703Z ok 1 - the toy is the dark's own: gen2/dark.ts reads the ledge's right end as a rim whose landing's glowworm sleeps
+2026-12-17T21:33:34.6976964Z   ---
+2026-12-17T21:33:34.6977800Z   duration_ms: 1.590833
+2026-12-17T21:33:34.6978890Z   type: 'test'
+2026-12-17T21:33:34.6979574Z   ...
+2026-12-17T21:33:34.6985321Z # Subtest: darkOpen: the rule's own reaction at its stopping distance or under, and the spare room past it at a run on top
+2026-12-17T21:33:34.6987040Z ok 2 - darkOpen: the rule's own reaction at its stopping distance or under, and the spare room past it at a run on top
+2026-12-17T21:33:34.6992697Z   ---
+2026-12-17T21:33:34.6993398Z   duration_ms: 0.354191
+2026-12-17T21:33:34.6994091Z   type: 'test'
+2026-12-17T21:33:34.6994542Z   ...
+2026-12-17T21:33:34.6995743Z # Subtest: a stop at a sleeping rim is one press against a deadline on the room the laid stage gives; a retry; the zone's beat adds nothing
+2026-12-17T21:33:34.6997423Z ok 3 - a stop at a sleeping rim is one press against a deadline on the room the laid stage gives; a retry; the zone's beat adds nothing
+2026-12-17T21:33:34.6998275Z   ---
+2026-12-17T21:33:34.6998828Z   duration_ms: 2.106972
+2026-12-17T21:33:34.6999237Z   type: 'test'
+2026-12-17T21:33:34.6999797Z   ...
+2026-12-17T21:33:34.7000654Z # Subtest: less room reads harder, never past the rule's own reaction; Easy never over Normal
+2026-12-17T21:33:34.7001824Z ok 4 - less room reads harder, never past the rule's own reaction; Easy never over Normal
+2026-12-17T21:33:34.7002545Z   ---
+2026-12-17T21:33:34.7002981Z   duration_ms: 1.263695
+2026-12-17T21:33:34.7003773Z   type: 'test'
+2026-12-17T21:33:34.7004368Z   ...
+2026-12-17T21:33:34.7054828Z # Subtest: a hurt floor under the rim makes a blind step off cost a heart (the stage's own heartFalls), soft where it is soft
+2026-12-17T21:33:34.7084605Z ok 5 - a hurt floor under the rim makes a blind step off cost a heart (the stage's own heartFalls), soft where it is soft
+2026-12-17T21:33:34.7100575Z   ---
+2026-12-17T21:33:34.7112303Z   duration_ms: 0.253508
+2026-12-17T21:33:34.7112825Z   type: 'test'
+2026-12-17T21:33:34.7113486Z   ...
+2026-12-17T21:33:34.7114300Z # Subtest: a dark with no stop on the route asks nothing; a stage with no dark asks nothing
+2026-12-17T21:33:34.7115218Z ok 6 - a dark with no stop on the route asks nothing; a stage with no dark asks nothing
+2026-12-17T21:33:34.7148681Z   ---
+2026-12-17T21:33:34.7149657Z   duration_ms: 0.142539
+2026-12-17T21:33:34.7150438Z   type: 'test'
+2026-12-17T21:33:34.7151044Z   ...
+2026-12-17T21:33:34.7152024Z # Subtest: planted: a dark the channel cannot read is refused (UnpricedPiece), never priced as nothing
+2026-12-17T21:33:34.7170642Z ok 7 - planted: a dark the channel cannot read is refused (UnpricedPiece), never priced as nothing
+2026-12-17T21:33:34.7176492Z   ---
+2026-12-17T21:33:34.7254392Z   duration_ms: 0.814104
+2026-12-17T21:33:34.7269200Z   type: 'test'
+2026-12-17T21:33:34.7326796Z   ...
+2026-12-17T21:33:34.7328414Z # Subtest: a rim whose landing is lit on a clock is a window he waits for: the rule's go window (lit, less DARK_AHEAD) out of the period
+2026-12-17T21:33:34.7330515Z ok 8 - a rim whose landing is lit on a clock is a window he waits for: the rule's go window (lit, less DARK_AHEAD) out of the period
+2026-12-17T21:33:34.7331617Z   ---
+2026-12-17T21:33:34.7332309Z   duration_ms: 2.717048
+2026-12-17T21:33:34.7332795Z   type: 'test'
+2026-12-17T21:33:34.7333445Z   ...
+2026-12-17T21:33:34.7334430Z # Subtest: a spore cloud is a timed crossing on its own clock: the clear spell less his time in it, out of the period; a miss only slows him
+2026-12-17T21:33:34.7335917Z ok 9 - a spore cloud is a timed crossing on its own clock: the clear spell less his time in it, out of the period; a miss only slows him
+2026-12-17T21:33:34.7336770Z   ---
+2026-12-17T21:33:34.7337148Z   duration_ms: 1.031265
+2026-12-17T21:33:34.7337748Z   type: 'test'
+2026-12-17T21:33:34.7338159Z   ...
+2026-12-17T21:33:34.7423452Z # Subtest: 3-1 end to end (seed 1, both settings): scored, its dark priced stop by stop on the rule's numbers, its spore clouds on their clocks
+2026-12-17T21:33:34.7461075Z ok 10 - 3-1 end to end (seed 1, both settings): scored, its dark priced stop by stop on the rule's numbers, its spore clouds on their clocks
+2026-12-17T21:33:34.7574372Z   ---
+2026-12-17T21:33:34.7624039Z   duration_ms: 4753.187091
+2026-12-17T21:33:34.7699555Z   type: 'test'
+2026-12-17T21:33:34.7740072Z   ...
+2026-12-17T21:33:34.7741621Z # Subtest: planted: the coverage table without the dark's or the spore's channel or bot is a coveragecheck fault on a stage that lays them
+2026-12-17T21:33:34.7742751Z ok 11 - planted: the coverage table without the dark's or the spore's channel or bot is a coveragecheck fault on a stage that lays them
+2026-12-17T21:33:34.7743825Z   ---
+2026-12-17T21:33:34.7744330Z   duration_ms: 1119.636557
+2026-12-17T21:33:34.7744756Z   type: 'test'
+2026-12-17T21:33:34.7745141Z   ...
+2026-12-17T21:33:34.8815701Z # Subtest: a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED with a 24 x 94 face, GREEN at 60 wide
+2026-12-17T21:33:34.8835182Z ok 12 - a side-on wall painted as bank soil is caught: 2-6 GREEN as built, RED with a 24 x 94 face, GREEN at 60 wide
+2026-12-17T21:33:34.8860350Z   ---
+2026-12-17T21:33:34.8872484Z   duration_ms: 3135.24094
+2026-12-17T21:33:34.8904447Z   type: 'test'
+2026-12-17T21:33:34.8944311Z   ...
+2026-12-17T21:33:34.8974861Z # Subtest: 1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN with it; the post's shaft meets the collider and the sliver is part of one painted bank
+2026-12-17T21:33:34.8976382Z ok 13 - 1-6's posts and 8-1's sliver: RED without the narrow-bank drawer, GREEN with it; the post's shaft meets the collider and the sliver is part of one painted bank
+2026-12-17T21:33:34.9004269Z   ---
+2026-12-17T21:33:34.9034066Z   duration_ms: 4703.571839
+2026-12-17T21:33:34.9055893Z   type: 'test'
+2026-12-17T21:33:34.9074191Z   ...
+2026-12-17T21:33:43.9868422Z # MIDDLE strider, stood at the lip (s): without the hold 2.07, 1.50, 0.87, 0.70, 0.50, 0.00; with it 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+2026-12-17T21:33:45.1202843Z # stood at the lip (s), by the swing's starting moment: plain swing 0.13, 0.00, 2.07, 1.57, 1.10, 0.63; phased 0.00, 0.00, 0.00, 0.00, 0.00, 0.00
+2026-12-17T21:33:45.8526635Z # Subtest: chase bots: the CHILD bot on normal on a laid stretch, three seeds: the front never catches him
+2026-12-17T21:33:45.8528069Z ok 14 - chase bots: the CHILD bot on normal on a laid stretch, three seeds: the front never catches him
+2026-12-17T21:33:45.8528860Z   ---
+2026-12-17T21:33:45.8529345Z   duration_ms: 1994.348602
+2026-12-17T21:33:45.8529777Z   type: 'test'
+2026-12-17T21:33:45.8530212Z   ...
+2026-12-17T21:33:45.8531349Z # Subtest: chase bots: the MIDDLE bot on normal on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+2026-12-17T21:33:45.8532980Z ok 15 - chase bots: the MIDDLE bot on normal on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+2026-12-17T21:33:45.8535102Z   ---
+2026-12-17T21:33:45.8535539Z   duration_ms: 921.040981
+2026-12-17T21:33:45.8536021Z   type: 'test'
+2026-12-17T21:33:45.8536408Z   ...
+2026-12-17T21:33:45.8537739Z # Subtest: chase bots: the EXPERT bot on normal on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+2026-12-17T21:33:45.8539477Z ok 16 - chase bots: the EXPERT bot on normal on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+2026-12-17T21:33:45.8540433Z   ---
+2026-12-17T21:33:45.8540887Z   duration_ms: 703.399915
+2026-12-17T21:33:45.8541313Z   type: 'test'
+2026-12-17T21:33:45.8541717Z   ...
+2026-12-17T21:33:45.8542797Z # Subtest: chase bots: the MIDDLE bot on easy on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+2026-12-17T21:33:45.8544764Z ok 17 - chase bots: the MIDDLE bot on easy on a laid stretch, three seeds: the front never catches him; he reaches the fork on every seed (a missed gap is a fall: a heart and the flag)
+2026-12-17T21:33:45.8545786Z   ---
+2026-12-17T21:33:45.8546220Z   duration_ms: 618.000812
+2026-12-17T21:33:45.8546654Z   type: 'test'
+2026-12-17T21:33:45.8547035Z   ...
+2026-12-17T21:33:45.8547740Z # Subtest: chase bots (OPEN, todo): the CHILD bot on Normal reaches the fork on 2 or more of 3 seeds
+2026-12-17T21:33:45.8549137Z ok 18 - chase bots (OPEN, todo): the CHILD bot on Normal reaches the fork on 2 or more of 3 seeds # TODO measured 1 of 3 (ENG-B4): every miss a fall at a 120 px gap, never a catch
+2026-12-17T21:33:45.8550033Z   ---
+2026-12-17T21:33:45.8550439Z   duration_ms: 526.432677
+2026-12-17T21:33:45.8550879Z   type: 'test'
+2026-12-17T21:33:45.8551279Z   ...
+2026-12-17T21:33:45.8552199Z # Subtest: chase bots, PLANTED (rule 21): a player who stops at every edge past the stop budget is caught without the skill and safe with it
+2026-12-17T21:33:45.8588971Z ok 19 - chase bots, PLANTED (rule 21): a player who stops at every edge past the stop budget is caught without the skill and safe with it
+2026-12-17T21:33:45.8674783Z   ---
+2026-12-17T21:33:45.8724708Z   duration_ms: 319.159041
+2026-12-17T21:33:45.8747929Z   type: 'test'
+2026-12-17T21:33:45.8748722Z   ...
+2026-12-17T21:33:45.8761056Z # Subtest: chase bots read the nut and the fruit: the MIDDLE bot on normal, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+2026-12-17T21:33:45.8766848Z ok 20 - chase bots read the nut and the fruit: the MIDDLE bot on normal, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+2026-12-17T21:33:45.8768749Z   ---
+2026-12-17T21:33:45.8769983Z   duration_ms: 511.861741
+2026-12-17T21:33:45.8770870Z   type: 'test'
+2026-12-17T21:33:45.8771654Z   ...
+2026-12-17T21:33:45.8773945Z # Subtest: chase bots read the nut and the fruit: the EXPERT bot on normal, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+2026-12-17T21:33:45.8777504Z ok 21 - chase bots read the nut and the fruit: the EXPERT bot on normal, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+2026-12-17T21:33:45.8779516Z   ---
+2026-12-17T21:33:45.8780236Z   duration_ms: 469.976745
+2026-12-17T21:33:45.8780927Z   type: 'test'
+2026-12-17T21:33:45.8783026Z   ...
+2026-12-17T21:33:45.8785013Z # Subtest: chase bots read the nut and the fruit: the MIDDLE bot on easy, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+2026-12-17T21:33:45.8788001Z ok 22 - chase bots read the nut and the fruit: the MIDDLE bot on easy, three seeds: every hazard drops in, none touches him, the front never catches him, he reaches the fork
+2026-12-17T21:33:45.8848035Z   ---
+2026-12-17T21:33:45.8848981Z   duration_ms: 432.921439
+2026-12-17T21:33:45.8849615Z   type: 'test'
+2026-12-17T21:33:45.8849996Z   ...
+2026-12-17T21:33:45.8851000Z # Subtest: chase bots, PLANTED (rule 21): with the nut and fruit reading removed the same player is touched; with it he is not
+2026-12-17T21:33:45.8874712Z ok 23 - chase bots, PLANTED (rule 21): with the nut and fruit reading removed the same player is touched; with it he is not
+2026-12-17T21:33:45.8902659Z   ---
+2026-12-17T21:33:45.8903672Z   duration_ms: 955.766659
+2026-12-17T21:33:45.8904164Z   type: 'test'
+2026-12-17T21:33:45.8906219Z   ...
+2026-12-17T21:33:45.9012958Z # Subtest: chase bots at the still fork: the MIDDLE bot on normal, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+2026-12-17T21:33:45.9015350Z ok 24 - chase bots at the still fork: the MIDDLE bot on normal, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+2026-12-17T21:33:45.9042468Z   ---
+2026-12-17T21:33:45.9043265Z   duration_ms: 982.31238
+2026-12-17T21:33:45.9043971Z   type: 'test'
+2026-12-17T21:33:45.9044353Z   ...
+2026-12-17T21:33:45.9045820Z # Subtest: chase bots at the still fork: the EXPERT bot on normal, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+2026-12-17T21:33:45.9047585Z ok 25 - chase bots at the still fork: the EXPERT bot on normal, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+2026-12-17T21:33:45.9048525Z   ---
+2026-12-17T21:33:45.9048937Z   duration_ms: 521.184586
+2026-12-17T21:33:45.9049372Z   type: 'test'
+2026-12-17T21:33:45.9049835Z   ...
+2026-12-17T21:33:45.9050982Z # Subtest: chase bots at the still fork: the MIDDLE bot on easy, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+2026-12-17T21:33:45.9052714Z ok 26 - chase bots at the still fork: the MIDDLE bot on easy, three seeds: at a full run onto the fork, he stops in the moss, holds still through the eagle's pass, no heart, and runs on as the next crack sets off
+2026-12-17T21:33:45.9054034Z   ---
+2026-12-17T21:33:45.9054448Z   duration_ms: 682.6265
+2026-12-17T21:33:45.9055009Z   type: 'test'
+2026-12-17T21:33:45.9055418Z   ...
+2026-12-17T21:33:45.9056421Z # Subtest: chase bots, PLANTED (rule 21): at the still fork a player without the hide runs on into the eagle's pass and is dived on; with it he is not
+2026-12-17T21:33:45.9057952Z ok 27 - chase bots, PLANTED (rule 21): at the still fork a player without the hide runs on into the eagle's pass and is dived on; with it he is not
+2026-12-17T21:33:45.9058781Z   ---
+2026-12-17T21:33:45.9059182Z   duration_ms: 1292.996645
+2026-12-17T21:33:45.9059600Z   type: 'test'
+2026-12-17T21:33:45.9060014Z   ...
+2026-12-17T21:33:45.9061110Z # Subtest: chase bots and the runner liana: the MIDDLE STRIDER bot on normal, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+2026-12-17T21:33:45.9062750Z ok 28 - chase bots and the runner liana: the MIDDLE STRIDER bot on normal, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+2026-12-17T21:33:45.9063847Z   ---
+2026-12-17T21:33:45.9064198Z   duration_ms: 999.670106
+2026-12-17T21:33:45.9064583Z   type: 'test'
+2026-12-17T21:33:45.9064942Z   ...
+2026-12-17T21:33:45.9065851Z # Subtest: chase bots and the runner liana: the EXPERT STRIDER bot on normal, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+2026-12-17T21:33:45.9067295Z ok 29 - chase bots and the runner liana: the EXPERT STRIDER bot on normal, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+2026-12-17T21:33:45.9068491Z   ---
+2026-12-17T21:33:45.9068813Z   duration_ms: 786.254671
+2026-12-17T21:33:45.9069175Z   type: 'test'
+2026-12-17T21:33:45.9069499Z   ...
+2026-12-17T21:33:45.9070560Z # Subtest: chase bots and the runner liana: the MIDDLE STRIDER bot on easy, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+2026-12-17T21:33:45.9072035Z ok 30 - chase bots and the runner liana: the MIDDLE STRIDER bot on easy, from six moments of its swing: he never stands at the lip, catches it in stride and reaches the far bank
+2026-12-17T21:33:45.9072824Z   ---
+2026-12-17T21:33:45.9073327Z   duration_ms: 619.320894
+2026-12-17T21:33:45.9073843Z   type: 'test'
+2026-12-17T21:33:45.9074190Z   ...
+2026-12-17T21:33:45.9075455Z # Subtest: chase bots, PLANTED (rule 21): the runner liana's held thumb removed (noRunnerHold), the MIDDLE strider lifts his thumb on the run in by his rhythm and stands at the lip from some moments; with it, from none
+2026-12-17T21:33:45.9077406Z ok 31 - chase bots, PLANTED (rule 21): the runner liana's held thumb removed (noRunnerHold), the MIDDLE strider lifts his thumb on the run in by his rhythm and stands at the lip from some moments; with it, from none
+2026-12-17T21:33:45.9078539Z   ---
+2026-12-17T21:33:45.9078897Z   duration_ms: 1795.97342
+2026-12-17T21:33:45.9079317Z   type: 'test'
+2026-12-17T21:33:45.9079653Z   ...
+2026-12-17T21:33:45.9080742Z # Subtest: chase bots, PLANTED (rule 21): the liana not phased (the piece off the hook), the same strider stands at the lip to wait for it from some moments; phased, from none
+2026-12-17T21:33:45.9082319Z ok 32 - chase bots, PLANTED (rule 21): the liana not phased (the piece off the hook), the same strider stands at the lip to wait for it from some moments; phased, from none
+2026-12-17T21:33:45.9083511Z   ---
+2026-12-17T21:33:45.9083880Z   duration_ms: 1132.684134
+2026-12-17T21:33:45.9084303Z   type: 'test'
+2026-12-17T21:33:45.9084674Z   ...
+2026-12-17T21:33:45.9085660Z # Subtest: chase bots on EASY: the CHILD bot clears every chase gap Easy's lay allows (CHASE_LAY.easyGap 50 px) on 3 of 3 seeds: no fall, no catch, through
+2026-12-17T21:33:45.9087091Z ok 33 - chase bots on EASY: the CHILD bot clears every chase gap Easy's lay allows (CHASE_LAY.easyGap 50 px) on 3 of 3 seeds: no fall, no catch, through
+2026-12-17T21:33:45.9087972Z   ---
+2026-12-17T21:33:45.9088288Z   duration_ms: 391.987541
+2026-12-17T21:33:45.9088725Z   type: 'test'
+2026-12-17T21:33:45.9089081Z   ...
+2026-12-17T21:33:45.9089992Z # Subtest: chase bots on EASY, PLANTED (rule 21): 10 px past Easy's chase gap the same CHILD drops a seed (the number is the edge of what he clears)
+2026-12-17T21:33:45.9091351Z ok 34 - chase bots on EASY, PLANTED (rule 21): 10 px past Easy's chase gap the same CHILD drops a seed (the number is the edge of what he clears)
+2026-12-17T21:33:45.9092113Z   ---
+2026-12-17T21:33:45.9092505Z   duration_ms: 336.414292
+2026-12-17T21:33:45.9092957Z   type: 'test'
+2026-12-17T21:33:45.9093612Z   ...
+2026-12-17T21:33:46.0485450Z # Subtest: wait-for-the-tail: the bot crosses clump to clump under the heron with nobody spooked and brings all three home
+2026-12-17T21:33:46.0497007Z ok 35 - wait-for-the-tail: the bot crosses clump to clump under the heron with nobody spooked and brings all three home
+2026-12-17T21:33:46.0534480Z   ---
+2026-12-17T21:33:46.0564171Z   duration_ms: 1025.050267
+2026-12-17T21:33:46.0565129Z   type: 'test'
+2026-12-17T21:33:46.0591818Z   ...
+2026-12-17T21:33:46.0593354Z # Subtest: planted: with wait-for-the-tail off the heron catches the line out on the mud (a run the skill crossed clean spooks)
+2026-12-17T21:33:46.0594503Z ok 36 - planted: with wait-for-the-tail off the heron catches the line out on the mud (a run the skill crossed clean spooks)
+2026-12-17T21:33:46.0595133Z   ---
+2026-12-17T21:33:46.0595578Z   duration_ms: 1574.686072
+2026-12-17T21:33:46.0596046Z   type: 'test'
+2026-12-17T21:33:46.0596419Z   ...
+2026-12-17T21:33:46.0597061Z # Subtest: fetch-the-spooked: one spooked back to the stretch start, the bot goes back for it and brings all three home
+2026-12-17T21:33:46.0598438Z ok 37 - fetch-the-spooked: one spooked back to the stretch start, the bot goes back for it and brings all three home
+2026-12-17T21:33:46.0599127Z   ---
+2026-12-17T21:33:46.0599591Z   duration_ms: 220.613661
+2026-12-17T21:33:46.0599982Z   type: 'test'
+2026-12-17T21:33:46.0600316Z   ...
+2026-12-17T21:33:46.0600984Z # Subtest: planted: with fetch-the-spooked off the spooked one is left at its reed and the door stays sealed
+2026-12-17T21:33:46.0601972Z ok 38 - planted: with fetch-the-spooked off the spooked one is left at its reed and the door stays sealed
+2026-12-17T21:33:46.0602574Z   ---
+2026-12-17T21:33:46.0602961Z   duration_ms: 203.678271
+2026-12-17T21:33:46.0603661Z   type: 'test'
+2026-12-17T21:33:46.0604041Z   ...
+2026-12-17T21:33:46.0605094Z # Subtest: lead-the-line, time enough (the clock started as he sets off): the bot leads the line through the low road, nobody set back
+2026-12-17T21:33:46.0606324Z ok 39 - lead-the-line, time enough (the clock started as he sets off): the bot leads the line through the low road, nobody set back
+2026-12-17T21:33:46.0607126Z   ---
+2026-12-17T21:33:46.0607500Z   duration_ms: 546.094746
+2026-12-17T21:33:46.0607921Z   type: 'test'
+2026-12-17T21:33:46.0608340Z   ...
+2026-12-17T21:33:46.0609150Z # Subtest: planted: with keep-the-road off the edge press hops the porch off the wall-step on the low road, and time enough goes high
+2026-12-17T21:33:46.0610342Z ok 40 - planted: with keep-the-road off the edge press hops the porch off the wall-step on the low road, and time enough goes high
+2026-12-17T21:33:46.0611115Z   ---
+2026-12-17T21:33:46.0611545Z   duration_ms: 143.910602
+2026-12-17T21:33:46.0611988Z   type: 'test'
+2026-12-17T21:33:46.0612360Z   ...
+2026-12-17T21:33:46.0613521Z # Subtest: lead-the-line, too late for the line (he dawdled 19 s): the bot reads the water and leads them round by the high road, nobody set back
+2026-12-17T21:33:46.0614979Z ok 41 - lead-the-line, too late for the line (he dawdled 19 s): the bot reads the water and leads them round by the high road, nobody set back
+2026-12-17T21:33:46.0615824Z   ---
+2026-12-17T21:33:46.0616222Z   duration_ms: 387.474015
+2026-12-17T21:33:46.0616651Z   type: 'test'
+2026-12-17T21:33:46.0617092Z   ...
+2026-12-17T21:33:46.0617952Z # Subtest: planted: with the read removed the bot takes the low road late and the close splits the line (one or more set on the near bank)
+2026-12-17T21:33:46.0619227Z ok 42 - planted: with the read removed the bot takes the low road late and the close splits the line (one or more set on the near bank)
+2026-12-17T21:33:46.0619979Z   ---
+2026-12-17T21:33:46.0620393Z   duration_ms: 569.98619
+2026-12-17T21:33:46.0620809Z   type: 'test'
+2026-12-17T21:33:46.0621171Z   ...
+2026-12-17T21:33:46.0622044Z # Subtest: hop-back (2-3 gen2 row, seed 5): the line spooked back past the boulder, he hops it on his way back and fetches them, no rescue
+2026-12-17T21:33:46.0623496Z ok 43 - hop-back (2-3 gen2 row, seed 5): the line spooked back past the boulder, he hops it on his way back and fetches them, no rescue
+2026-12-17T21:33:46.0624289Z   ---
+2026-12-17T21:33:46.0624672Z   duration_ms: 1022.59109
+2026-12-17T21:33:46.0625082Z   type: 'test'
+2026-12-17T21:33:46.0625479Z   ...
+2026-12-17T21:33:46.0626155Z # Subtest: planted: with hop-back off he stands against the boulder until he is rescued past it
+2026-12-17T21:33:46.0633028Z ok 44 - planted: with hop-back off he stands against the boulder until he is rescued past it
+2026-12-17T21:33:46.0633982Z   ---
+2026-12-17T21:33:46.0634388Z   duration_ms: 685.05331
+2026-12-17T21:33:46.0634907Z   type: 'test'
+2026-12-17T21:33:46.0635273Z   ...
+2026-12-17T21:33:46.0636393Z # Subtest: fetch-clock (2-3 gen2 row, seed 5, beat 7: three clumps, the longest walk back): the child, at his own slow pace, fetches the whole line back with no rescue: the way back is not stuck
+2026-12-17T21:33:46.0638077Z ok 45 - fetch-clock (2-3 gen2 row, seed 5, beat 7: three clumps, the longest walk back): the child, at his own slow pace, fetches the whole line back with no rescue: the way back is not stuck
+2026-12-17T21:33:46.0651722Z   ---
+2026-12-17T21:33:46.0652316Z   duration_ms: 340.216999
+2026-12-17T21:33:46.0652958Z   type: 'test'
+2026-12-17T21:33:46.0653602Z   ...
+2026-12-17T21:33:46.0654367Z # Subtest: planted: with the fetch clock off the child is rescued while he is still walking back for them
+2026-12-17T21:33:46.0655228Z ok 46 - planted: with the fetch clock off the child is rescued while he is still walking back for them
+2026-12-17T21:33:46.0655683Z   ---
+2026-12-17T21:33:46.0655943Z   duration_ms: 405.122573
+2026-12-17T21:33:46.0656238Z   type: 'test'
+2026-12-17T21:33:46.0656518Z   ...
+2026-12-17T21:33:46.0657400Z # Subtest: no-line-go: nobody in his line (the cages left shut), he walks through the reeds that start before the stretch and on to the sealed door, no wait for a look
+2026-12-17T21:33:46.0658844Z ok 47 - no-line-go: nobody in his line (the cages left shut), he walks through the reeds that start before the stretch and on to the sealed door, no wait for a look
+2026-12-17T21:33:46.0659658Z   ---
+2026-12-17T21:33:46.0659971Z   duration_ms: 352.87439
+2026-12-17T21:33:46.0660303Z   type: 'test'
+2026-12-17T21:33:46.0660716Z   ...
+2026-12-17T21:33:46.0661645Z # Subtest: planted: with no-line-go off the middle stands in the clump before the stretch waiting for a look that never comes, until the clock runs out
+2026-12-17T21:33:46.0663752Z ok 48 - planted: with no-line-go off the middle stands in the clump before the stretch waiting for a look that never comes, until the clock runs out
+2026-12-17T21:33:46.0707517Z   ---
+2026-12-17T21:33:46.0708124Z   duration_ms: 789.566977
+2026-12-17T21:33:46.0708585Z   type: 'test'
+2026-12-17T21:33:46.0708965Z   ...
+2026-12-17T21:33:46.0709649Z # Subtest: the reading follows the kit row: the boa is posted and still-beaten, the snake walks
+2026-12-17T21:33:46.0710557Z ok 49 - the reading follows the kit row: the boa is posted and still-beaten, the snake walks
+2026-12-17T21:33:46.0711225Z   ---
+2026-12-17T21:33:46.0711593Z   duration_ms: 1.069807
+2026-12-17T21:33:46.0712751Z   type: 'test'
+2026-12-17T21:33:46.0713308Z   ...
+2026-12-17T21:33:46.0714118Z # Subtest: a posted animal stillness beats reads as the freeze (L), never a fight (normal)
+2026-12-17T21:33:46.0715096Z ok 50 - a posted animal stillness beats reads as the freeze (L), never a fight (normal)
+2026-12-17T21:33:46.0715645Z   ---
+2026-12-17T21:33:46.0715973Z   duration_ms: 163.939363
+2026-12-17T21:33:46.0716319Z   type: 'test'
+2026-12-17T21:33:46.0716612Z   ...
+2026-12-17T21:33:46.0717259Z # Subtest: a walking animal still reads as a fight or its trick, never the freeze (normal)
+2026-12-17T21:33:46.0718050Z ok 51 - a walking animal still reads as a fight or its trick, never the freeze (normal)
+2026-12-17T21:33:46.0718575Z   ---
+2026-12-17T21:33:46.0718874Z   duration_ms: 109.247605
+2026-12-17T21:33:46.0744151Z   type: 'test'
+2026-12-17T21:33:46.0744682Z   ...
+2026-12-17T21:33:46.0745323Z # Subtest: a posted animal stillness beats reads as the freeze (L), never a fight (easy)
+2026-12-17T21:33:46.0746147Z ok 52 - a posted animal stillness beats reads as the freeze (L), never a fight (easy)
+2026-12-17T21:33:46.0746677Z   ---
+2026-12-17T21:33:46.0746975Z   duration_ms: 167.421875
+2026-12-17T21:33:46.0747383Z   type: 'test'
+2026-12-17T21:33:46.0747666Z   ...
+2026-12-17T21:33:46.0748211Z # Subtest: a walking animal still reads as a fight or its trick, never the freeze (easy)
+2026-12-17T21:33:46.0748988Z ok 53 - a walking animal still reads as a fight or its trick, never the freeze (easy)
+2026-12-17T21:33:46.0749485Z   ---
+2026-12-17T21:33:46.0749858Z   duration_ms: 185.84081
+2026-12-17T21:33:46.0750189Z   type: 'test'
+2026-12-17T21:33:46.0750484Z   ...
+2026-12-17T21:33:46.0751010Z # Subtest: the move letter: a posted animal stillness beats is L, a plain animal F
+2026-12-17T21:33:46.0751734Z ok 54 - the move letter: a posted animal stillness beats is L, a plain animal F
+2026-12-17T21:33:46.0752266Z   ---
+2026-12-17T21:33:46.0752930Z   duration_ms: 0.384794
+2026-12-17T21:33:46.0753563Z   type: 'test'
+2026-12-17T21:33:46.0753859Z   ...
+2026-12-17T21:33:46.0754531Z # Subtest: enemy by a landing: a posted boa is measured from its body, a walking snake from its patrol span
+2026-12-17T21:33:46.0755629Z ok 55 - enemy by a landing: a posted boa is measured from its body, a walking snake from its patrol span
+2026-12-17T21:33:46.0756235Z   ---
+2026-12-17T21:33:46.0756541Z   duration_ms: 396.191745
+2026-12-17T21:33:46.0756877Z   type: 'test'
+2026-12-17T21:33:46.0757186Z   ...
+2026-12-17T21:34:06.0037157Z # Subtest: rideWheel ON, 2-6's row: every tier reaches the shrine, rides every wheel both ways round, no pond, across inside a turn
+2026-12-17T21:34:06.0038461Z ok 56 - rideWheel ON, 2-6's row: every tier reaches the shrine, rides every wheel both ways round, no pond, across inside a turn
+2026-12-17T21:34:06.0039509Z   ---
+2026-12-17T21:34:06.0039841Z   duration_ms: 5509.465936
+2026-12-17T21:34:06.0040178Z   type: 'test'
+2026-12-17T21:34:06.0040600Z   ...
+2026-12-17T21:34:06.0041281Z # Subtest: PLANTED: rideWheel OFF, every tier scrambles bucket to bucket on 2-6's row instead of riding (RED)
+2026-12-17T21:34:06.0042406Z ok 57 - PLANTED: rideWheel OFF, every tier scrambles bucket to bucket on 2-6's row instead of riding (RED)
+2026-12-17T21:34:06.0064492Z   ---
+2026-12-17T21:34:06.0094503Z   duration_ms: 4968.350479
+2026-12-17T21:34:06.0103719Z   type: 'test'
+2026-12-17T21:34:06.0104315Z   ...
+2026-12-17T21:34:06.0105401Z # Subtest: the meter's wheel channel prices every wheel on 2-6's row: a board each (every moment boards: 0 bits), a step-off each but the 'in' streets
+2026-12-17T21:34:06.0106801Z ok 58 - the meter's wheel channel prices every wheel on 2-6's row: a board each (every moment boards: 0 bits), a step-off each but the 'in' streets
+2026-12-17T21:34:06.0107626Z   ---
+2026-12-17T21:34:06.0108016Z   duration_ms: 318.325006
+2026-12-17T21:34:06.0108435Z   type: 'test'
+2026-12-17T21:34:06.0108891Z   ...
+2026-12-17T21:34:06.0109728Z # Subtest: the tower's turns, 2-6's row: the middle and the expert finish with NO rescue, seeds 1, 2, 20 and 28 (ENG-26e)
+2026-12-17T21:34:06.0110874Z ok 59 - the tower's turns, 2-6's row: the middle and the expert finish with NO rescue, seeds 1, 2, 20 and 28 (ENG-26e)
+2026-12-17T21:34:06.0111580Z   ---
+2026-12-17T21:34:06.0111980Z   duration_ms: 8046.805811
+2026-12-17T21:34:06.0112487Z   type: 'test'
+2026-12-17T21:34:06.0112856Z   ...
+2026-12-17T21:34:06.0113953Z # Subtest: PLANTED: trunkCatch OFF, a double that grabs a trunk or turn vine straight off the ground flicks him off it: rescues come back (RED)
+2026-12-17T21:34:06.0115293Z ok 60 - PLANTED: trunkCatch OFF, a double that grabs a trunk or turn vine straight off the ground flicks him off it: rescues come back (RED)
+2026-12-17T21:34:06.0116047Z   ---
+2026-12-17T21:34:06.0116459Z   duration_ms: 2340.272643
+2026-12-17T21:34:06.0116838Z   type: 'test'
+2026-12-17T21:34:06.0117122Z   ...
+2026-12-17T21:34:06.0683988Z # Subtest: (control) an entry added to a list FAILs
+2026-12-17T21:34:06.0684714Z ok 61 - (control) an entry added to a list FAILs
+2026-12-17T21:34:06.0685051Z   ---
+2026-12-17T21:34:06.0685587Z   duration_ms: 170.260782
+2026-12-17T21:34:06.0685935Z   type: 'test'
+2026-12-17T21:34:06.0686206Z   ...
+2026-12-17T21:34:06.0686946Z # Subtest: (new list) a list the base does not have is a new list, and passes with a note
+2026-12-17T21:34:06.0705029Z ok 62 - (new list) a list the base does not have is a new list, and passes with a note
+2026-12-17T21:34:06.0705651Z   ---
+2026-12-17T21:34:06.0706082Z   duration_ms: 119.552435
+2026-12-17T21:34:06.0706407Z   type: 'test'
+2026-12-17T21:34:06.0706682Z   ...
+2026-12-17T21:34:06.0707317Z # Subtest: (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+2026-12-17T21:34:06.0708467Z ok 63 - (failed read) a git show that fails makes the check FAIL naming the read and its error, never "new list"
+2026-12-17T21:34:06.0709149Z   ---
+2026-12-17T21:34:06.0709458Z   duration_ms: 78.838277
+2026-12-17T21:34:06.0710259Z   type: 'test'
+2026-12-17T21:34:06.0710587Z   ...
+2026-12-17T21:34:06.0710840Z 1..63
+2026-12-17T21:34:06.0711154Z # tests 63
+2026-12-17T21:34:06.0711431Z # suites 0
+2026-12-17T21:34:06.0711688Z # pass 62
+2026-12-17T21:34:06.0712017Z # fail 0
+2026-12-17T21:34:06.0712433Z # cancelled 0
+2026-12-17T21:34:06.0712726Z # skipped 0
+2026-12-17T21:34:06.0713021Z # todo 1
+2026-12-17T21:34:06.0713571Z # duration_ms 42739.076349
+2026-12-17T21:34:06.0878113Z == 7 test file(s): PASS, 0.7 min
+2026-12-17T21:34:06.0878963Z == buildcheck: npm install --no-save --no-audit --no-fund --legacy-peer-deps playwright@1.63.0 && npx playwright install --with-deps chromium && node tools/perf/buildcheck.mjs
+2026-12-17T21:34:07.2661047Z 
+2026-12-17T21:34:07.2661702Z added 2 packages in 1s
+2026-12-17T21:34:07.7950296Z Installing dependencies...
+2026-12-17T21:34:07.8010736Z Switching to root user to install dependencies...
+2026-12-17T21:34:07.9485787Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-17T21:34:07.9698352Z Hit:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute InRelease
+2026-12-17T21:34:07.9732282Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates InRelease [137 kB]
+2026-12-17T21:34:07.9822405Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-backports InRelease [137 kB]
+2026-12-17T21:34:07.9916129Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security InRelease [137 kB]
+2026-12-17T21:34:08.0029569Z Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 Packages [1021 kB]
+2026-12-17T21:34:08.0318147Z Get:19 https://packages.microsoft.com/ubuntu/26.04/prod resolute InRelease [3964 B]
+2026-12-17T21:34:08.0331854Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main Translation-en [228 kB]
+2026-12-17T21:34:08.0418628Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe amd64v3 Packages [822 kB]
+2026-12-17T21:34:08.0551547Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/universe Translation-en [186 kB]
+2026-12-17T21:34:08.0606209Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/restricted Translation-en [147 kB]
+2026-12-17T21:34:08.0653881Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse amd64v3 Packages [34.5 kB]
+2026-12-17T21:34:08.0654765Z Get:20 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main amd64 Packages [228 kB]
+2026-12-17T21:34:08.0681017Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/multiverse Translation-en [6780 B]
+2026-12-17T21:34:08.0706560Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main amd64v3 Packages [864 kB]
+2026-12-17T21:34:08.0836662Z Get:14 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/main Translation-en [188 kB]
+2026-12-17T21:34:08.0881100Z Get:15 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe amd64v3 Packages [628 kB]
+2026-12-17T21:34:08.0987489Z Get:16 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/universe Translation-en [127 kB]
+2026-12-17T21:34:08.1037345Z Get:17 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse amd64v3 Packages [44.6 kB]
+2026-12-17T21:34:08.1060937Z Get:18 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-security/multiverse Translation-en [8320 B]
+2026-12-17T21:34:08.1248381Z Get:21 https://packages.microsoft.com/ubuntu/26.04/prod resolute/main arm64 Packages [213 kB]
+2026-12-17T21:34:16.3920410Z Fetched 5161 kB in 0s (13.8 MB/s)
+2026-12-17T21:34:17.0689959Z Reading package lists...
+2026-12-17T21:34:17.0913530Z Reading package lists...
+2026-12-17T21:34:17.2514971Z Building dependency tree...
+2026-12-17T21:34:17.2522438Z Reading state information...
+2026-12-17T21:34:17.2856078Z libasound2t64 is already the newest version (1.2.15.3-1ubuntu1.3).
+2026-12-17T21:34:17.2856621Z libasound2t64 set to manually installed.
+2026-12-17T21:34:17.2857889Z libatk-bridge2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-17T21:34:17.2858936Z libatk-bridge2.0-0t64 set to manually installed.
+2026-12-17T21:34:17.2859491Z libatk1.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-17T21:34:17.2860092Z libatk1.0-0t64 set to manually installed.
+2026-12-17T21:34:17.2860558Z libatspi2.0-0t64 is already the newest version (2.60.4-0ubuntu0.1).
+2026-12-17T21:34:17.2861013Z libatspi2.0-0t64 set to manually installed.
+2026-12-17T21:34:17.2861406Z libcairo2 is already the newest version (1.18.4-3).
+2026-12-17T21:34:17.2861800Z libcairo2 set to manually installed.
+2026-12-17T21:34:17.2862207Z libcups2t64 is already the newest version (2.4.16-1ubuntu1.6).
+2026-12-17T21:34:17.2862651Z libcups2t64 set to manually installed.
+2026-12-17T21:34:17.2863057Z libdbus-1-3 is already the newest version (1.16.2-2ubuntu4.1).
+2026-12-17T21:34:17.2863730Z libdbus-1-3 set to manually installed.
+2026-12-17T21:34:17.2864164Z libdrm2 is already the newest version (2.4.134-3~ubuntu0.26.04.1).
+2026-12-17T21:34:17.2864638Z libdrm2 set to manually installed.
+2026-12-17T21:34:17.2865120Z libgbm1 is already the newest version (26.2.4-1ubuntu1~26.04.1).
+2026-12-17T21:34:17.2865555Z libgbm1 set to manually installed.
+2026-12-17T21:34:17.2865946Z libglib2.0-0t64 is already the newest version (2.88.0-1ubuntu0.1).
+2026-12-17T21:34:17.2866314Z libglib2.0-0t64 set to manually installed.
+2026-12-17T21:34:17.2866680Z libnspr4 is already the newest version (2:4.38.2-1ubuntu1).
+2026-12-17T21:34:17.2867045Z libnspr4 set to manually installed.
+2026-12-17T21:34:17.2867389Z libnss3 is already the newest version (2:3.120-1ubuntu2.2).
+2026-12-17T21:34:17.2867748Z libnss3 set to manually installed.
+2026-12-17T21:34:17.2868095Z libx11-6 is already the newest version (2:1.8.13-1ubuntu0.1).
+2026-12-17T21:34:17.2868447Z libx11-6 set to manually installed.
+2026-12-17T21:34:17.2868787Z libxcb1 is already the newest version (1.17.0-2ubuntu1).
+2026-12-17T21:34:17.2869115Z libxcb1 set to manually installed.
+2026-12-17T21:34:17.2869457Z libxcomposite1 is already the newest version (1:0.4.6-1build1).
+2026-12-17T21:34:17.2869874Z libxcomposite1 set to manually installed.
+2026-12-17T21:34:17.2870243Z libxdamage1 is already the newest version (1:1.1.7-1).
+2026-12-17T21:34:17.2870590Z libxdamage1 set to manually installed.
+2026-12-17T21:34:17.2870960Z libxext6 is already the newest version (2:1.3.4-1build3).
+2026-12-17T21:34:17.2871280Z libxext6 set to manually installed.
+2026-12-17T21:34:17.2871672Z libxfixes3 is already the newest version (1:6.0.0-2build2).
+2026-12-17T21:34:17.2872027Z libxfixes3 set to manually installed.
+2026-12-17T21:34:17.2872381Z libxkbcommon0 is already the newest version (1.13.1-1).
+2026-12-17T21:34:17.2872717Z libxkbcommon0 set to manually installed.
+2026-12-17T21:34:17.2873055Z libxrandr2 is already the newest version (2:1.5.4-1build1).
+2026-12-17T21:34:17.2873682Z libxrandr2 set to manually installed.
+2026-12-17T21:34:17.2874148Z xvfb is already the newest version (2:21.1.22-1ubuntu1.3).
+2026-12-17T21:34:17.2874684Z fonts-noto-color-emoji is already the newest version (2.051-1build1).
+2026-12-17T21:34:17.2875129Z libfontconfig1 is already the newest version (2.17.1-3ubuntu1).
+2026-12-17T21:34:17.2875485Z libfontconfig1 set to manually installed.
+2026-12-17T21:34:17.2875875Z libfreetype6 is already the newest version (2.14.2+dfsg-1ubuntu0.2).
+2026-12-17T21:34:17.2876282Z libfreetype6 set to manually installed.
+2026-12-17T21:34:17.2876669Z fonts-liberation is already the newest version (1:2.1.5-3build1).
+2026-12-17T21:34:17.2877034Z fonts-liberation set to manually installed.
+2026-12-17T21:34:17.3336632Z Solving dependencies...
+2026-12-17T21:34:17.4224994Z The following additional packages will be installed:
+2026-12-17T21:34:17.4229774Z   libpangocairo-1.0-0 libpangoft2-1.0-0 xfonts-encodings xfonts-utils
+2026-12-17T21:34:17.4237240Z Recommended packages:
+2026-12-17T21:34:17.4237597Z   fonts-ipafont-mincho fonts-tlwg-loma
+2026-12-17T21:34:17.6234234Z The following NEW packages will be installed:
+2026-12-17T21:34:17.6234840Z   fonts-freefont-ttf fonts-ipafont-gothic fonts-tlwg-loma-otf fonts-unifont
+2026-12-17T21:34:17.6245898Z   fonts-wqy-zenhei xfonts-cyrillic xfonts-encodings xfonts-scalable
+2026-12-17T21:34:17.6246383Z   xfonts-utils
+2026-12-17T21:34:17.6252530Z The following packages will be upgraded:
+2026-12-17T21:34:17.6257440Z   libpango-1.0-0 libpangocairo-1.0-0 libpangoft2-1.0-0
+2026-12-17T21:34:17.6440735Z 3 upgraded, 9 newly installed, 0 to remove and 42 not upgraded.
+2026-12-17T21:34:17.6441329Z Need to get 22.2 MB of archives.
+2026-12-17T21:34:17.6441832Z After this operation, 80.2 MB of additional disk space will be used.
+2026-12-17T21:34:17.6442442Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+2026-12-17T21:34:17.6591028Z Get:2 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-ipafont-gothic all 00303-23ubuntu1 [3703 kB]
+2026-12-17T21:34:17.7214642Z Get:3 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 fonts-freefont-ttf all 20211204+svn4273-4build1 [5656 kB]
+2026-12-17T21:34:17.7839639Z Get:4 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-tlwg-loma-otf all 1:0.7.3-1build1 [106 kB]
+2026-12-17T21:34:17.7877734Z Get:5 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-unifont all 1:16.0.04-1build1 [3169 kB]
+2026-12-17T21:34:17.8256680Z Get:6 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 fonts-wqy-zenhei all 0.9.45-8build1 [7863 kB]
+2026-12-17T21:34:17.8895919Z Get:7 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangocairo-1.0-0 amd64 1.57.0-1ubuntu0.1 [29.3 kB]
+2026-12-17T21:34:17.8920109Z Get:8 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpangoft2-1.0-0 amd64 1.57.0-1ubuntu0.1 [52.9 kB]
+2026-12-17T21:34:17.8965423Z Get:9 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute-updates/main amd64v3 libpango-1.0-0 amd64 1.57.0-1ubuntu0.1 [236 kB]
+2026-12-17T21:34:17.9049594Z Get:10 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-encodings all 1:1.0.5-0ubuntu3 [576 kB]
+2026-12-17T21:34:17.9117446Z Get:11 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/main amd64v3 xfonts-utils amd64 1:7.7+7build1 [97.3 kB]
+2026-12-17T21:34:17.9157222Z Get:12 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-cyrillic all 1:1.0.5+nmu1build1 [384 kB]
+2026-12-17T21:34:17.9234460Z Get:13 http://us-west-2.ec2.archive.ubuntu.com/ubuntu resolute/universe amd64v3 xfonts-scalable all 1:1.0.3-1.3build1 [304 kB]
+2026-12-17T21:34:18.7946073Z Fetched 22.2 MB in 0s (75.7 MB/s)
+2026-12-17T21:34:18.9175133Z Selecting previously unselected package fonts-ipafont-gothic.
+2026-12-17T21:34:19.2208364Z (Reading database ... 
+2026-12-17T21:34:19.2208880Z (Reading database ... 5%
+2026-12-17T21:34:19.2209143Z (Reading database ... 10%
+2026-12-17T21:34:19.2209472Z (Reading database ... 15%
+2026-12-17T21:34:19.2209727Z (Reading database ... 20%
+2026-12-17T21:34:19.2210008Z (Reading database ... 25%
+2026-12-17T21:34:19.2210288Z (Reading database ... 30%
+2026-12-17T21:34:19.2210520Z (Reading database ... 35%
+2026-12-17T21:34:19.2210793Z (Reading database ... 40%
+2026-12-17T21:34:19.2211065Z (Reading database ... 45%
+2026-12-17T21:34:19.2211395Z (Reading database ... 50%
+2026-12-17T21:34:19.6325784Z (Reading database ... 55%
+2026-12-17T21:34:19.7193599Z (Reading database ... 60%
+2026-12-17T21:34:19.8220719Z (Reading database ... 65%
+2026-12-17T21:34:19.9319067Z (Reading database ... 70%
+2026-12-17T21:34:20.0388650Z (Reading database ... 75%
+2026-12-17T21:34:21.4238661Z (Reading database ... 80%
+2026-12-17T21:34:22.7215381Z (Reading database ... 85%
+2026-12-17T21:34:23.3813667Z (Reading database ... 90%
+2026-12-17T21:34:24.5100864Z (Reading database ... 95%
+2026-12-17T21:34:24.5101275Z (Reading database ... 100%
+2026-12-17T21:34:24.5101905Z (Reading database ... 214573 files and directories currently installed.)
+2026-12-17T21:34:24.5145829Z Preparing to unpack .../00-fonts-ipafont-gothic_00303-23ubuntu1_all.deb ...
+2026-12-17T21:34:24.5219133Z Unpacking fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-17T21:34:24.6268578Z Selecting previously unselected package fonts-freefont-ttf.
+2026-12-17T21:34:24.6371863Z Preparing to unpack .../01-fonts-freefont-ttf_20211204+svn4273-4build1_all.deb ...
+2026-12-17T21:34:24.6382086Z Unpacking fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-17T21:34:24.7214453Z Selecting previously unselected package fonts-tlwg-loma-otf.
+2026-12-17T21:34:24.7316207Z Preparing to unpack .../02-fonts-tlwg-loma-otf_1%3a0.7.3-1build1_all.deb ...
+2026-12-17T21:34:24.7319326Z Unpacking fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-17T21:34:24.7472597Z Selecting previously unselected package fonts-unifont.
+2026-12-17T21:34:24.7575416Z Preparing to unpack .../03-fonts-unifont_1%3a16.0.04-1build1_all.deb ...
+2026-12-17T21:34:24.7579264Z Unpacking fonts-unifont (1:16.0.04-1build1) ...
+2026-12-17T21:34:24.8536419Z Selecting previously unselected package fonts-wqy-zenhei.
+2026-12-17T21:34:24.8640000Z Preparing to unpack .../04-fonts-wqy-zenhei_0.9.45-8build1_all.deb ...
+2026-12-17T21:34:24.8756565Z Unpacking fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-17T21:34:24.9610920Z Preparing to unpack .../05-libpangocairo-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-17T21:34:24.9643923Z Unpacking libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-17T21:34:24.9931378Z Preparing to unpack .../06-libpangoft2-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-17T21:34:24.9946738Z Unpacking libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-17T21:34:25.0228288Z Preparing to unpack .../07-libpango-1.0-0_1.57.0-1ubuntu0.1_amd64v3.deb ...
+2026-12-17T21:34:25.0244521Z Unpacking libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) over (1.57.0-1) ...
+2026-12-17T21:34:25.0419032Z Selecting previously unselected package xfonts-encodings.
+2026-12-17T21:34:25.0521161Z Preparing to unpack .../08-xfonts-encodings_1%3a1.0.5-0ubuntu3_all.deb ...
+2026-12-17T21:34:25.0524523Z Unpacking xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-17T21:34:25.0707752Z Selecting previously unselected package xfonts-utils.
+2026-12-17T21:34:25.0809571Z Preparing to unpack .../09-xfonts-utils_1%3a7.7+7build1_amd64v3.deb ...
+2026-12-17T21:34:25.0812363Z Unpacking xfonts-utils (1:7.7+7build1) ...
+2026-12-17T21:34:25.2067910Z Selecting previously unselected package xfonts-cyrillic.
+2026-12-17T21:34:25.2169606Z Preparing to unpack .../10-xfonts-cyrillic_1%3a1.0.5+nmu1build1_all.deb ...
+2026-12-17T21:34:25.2173589Z Unpacking xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-17T21:34:25.2375445Z Selecting previously unselected package xfonts-scalable.
+2026-12-17T21:34:25.2477425Z Preparing to unpack .../11-xfonts-scalable_1%3a1.0.3-1.3build1_all.deb ...
+2026-12-17T21:34:25.2481039Z Unpacking xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-17T21:34:25.2763460Z Setting up libpango-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-17T21:34:25.2773417Z Setting up fonts-wqy-zenhei (0.9.45-8build1) ...
+2026-12-17T21:34:25.2873389Z Setting up fonts-freefont-ttf (20211204+svn4273-4build1) ...
+2026-12-17T21:34:25.2880456Z Setting up fonts-tlwg-loma-otf (1:0.7.3-1build1) ...
+2026-12-17T21:34:25.2887060Z Setting up xfonts-encodings (1:1.0.5-0ubuntu3) ...
+2026-12-17T21:34:25.2895359Z Setting up fonts-ipafont-gothic (00303-23ubuntu1) ...
+2026-12-17T21:34:25.2932452Z update-alternatives: using /usr/share/fonts/opentype/ipafont-gothic/ipag.ttf to provide /usr/share/fonts/truetype/fonts-japanese-gothic.ttf (fonts-japanese-gothic.ttf) in auto mode
+2026-12-17T21:34:25.2939923Z Setting up libpangoft2-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-17T21:34:25.2947702Z Setting up libpangocairo-1.0-0:amd64 (1.57.0-1ubuntu0.1) ...
+2026-12-17T21:34:25.2954666Z Setting up fonts-unifont (1:16.0.04-1build1) ...
+2026-12-17T21:34:25.2962614Z Setting up xfonts-utils (1:7.7+7build1) ...
+2026-12-17T21:34:25.2999195Z Setting up xfonts-cyrillic (1:1.0.5+nmu1build1) ...
+2026-12-17T21:34:25.4877113Z Setting up xfonts-scalable (1:1.0.3-1.3build1) ...
+2026-12-17T21:34:25.5169499Z Processing triggers for libc-bin (2.43-2ubuntu2.8) ...
+2026-12-17T21:34:31.0902304Z Processing triggers for man-db (2.13.1-1build1) ...
+2026-12-17T21:34:31.1262781Z Not building database; man-db/auto-update is not 'true'.
+2026-12-17T21:34:31.1275044Z Processing triggers for fontconfig (2.17.1-3ubuntu1) ...
+2026-12-17T21:34:32.1712190Z 
+2026-12-17T21:34:32.1713487Z Running kernel seems to be up-to-date.
+2026-12-17T21:34:32.1713929Z 
+2026-12-17T21:34:32.1714088Z Restarting services...
+2026-12-17T21:34:32.1783310Z 
+2026-12-17T21:34:32.1783735Z Service restarts being deferred:
+2026-12-17T21:34:32.1789814Z  systemctl restart hosted-compute-agent.service
+2026-12-17T21:34:32.1790213Z 
+2026-12-17T21:34:32.1790578Z No containers need to be restarted.
+2026-12-17T21:34:32.1790800Z 
+2026-12-17T21:34:32.1791042Z No user sessions are running outdated binaries.
+2026-12-17T21:34:32.1791323Z 
+2026-12-17T21:34:32.1791635Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+2026-12-17T21:34:32.9801624Z Downloading Chrome for Testing 153.0.8010.12 (playwright chromium v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/linux64/chrome-linux64.zip
+2026-12-17T21:34:33.3410881Z |                                                                                |   0% of 186.8 MiB
+2026-12-17T21:34:33.5182596Z |■■■■■■■■                                                                        |  10% of 186.8 MiB
+2026-12-17T21:34:33.6072703Z |■■■■■■■■■■■■■■■■                                                                |  20% of 186.8 MiB
+2026-12-17T21:34:33.6525490Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 186.8 MiB
+2026-12-17T21:34:33.7118309Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 186.8 MiB
+2026-12-17T21:34:33.7721325Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 186.8 MiB
+2026-12-17T21:34:33.8314420Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 186.8 MiB
+2026-12-17T21:34:33.9056047Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 186.8 MiB
+2026-12-17T21:34:33.9651621Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 186.8 MiB
+2026-12-17T21:34:34.0255749Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 186.8 MiB
+2026-12-17T21:34:34.0841639Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 186.8 MiB
+2026-12-17T21:34:36.1636418Z Chrome for Testing 153.0.8010.12 (playwright chromium v1243) downloaded to /home/runner/.cache/ms-playwright/chromium-1243
+2026-12-17T21:34:36.1638494Z Downloading FFmpeg (playwright ffmpeg v1011) from https://cdn.playwright.dev/dbazure/download/playwright/builds/ffmpeg/1011/ffmpeg-linux.zip
+2026-12-17T21:34:36.4902814Z |                                                                                |   0% of 2.3 MiB
+2026-12-17T21:34:36.5096059Z |■■■■■■■■                                                                        |  10% of 2.3 MiB
+2026-12-17T21:34:36.5159817Z |■■■■■■■■■■■■■■■■                                                                |  20% of 2.3 MiB
+2026-12-17T21:34:36.5232460Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 2.3 MiB
+2026-12-17T21:34:36.5250584Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 2.3 MiB
+2026-12-17T21:34:36.5309104Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 2.3 MiB
+2026-12-17T21:34:36.5322329Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 2.3 MiB
+2026-12-17T21:34:36.5334861Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 2.3 MiB
+2026-12-17T21:34:36.5346529Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 2.3 MiB
+2026-12-17T21:34:36.5361175Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 2.3 MiB
+2026-12-17T21:34:36.5387722Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 2.3 MiB
+2026-12-17T21:34:36.5805227Z FFmpeg (playwright ffmpeg v1011) downloaded to /home/runner/.cache/ms-playwright/ffmpeg-1011
+2026-12-17T21:34:36.5806514Z Downloading Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) from https://cdn.playwright.dev/builds/cft/153.0.8010.12/linux64/chrome-headless-shell-linux64.zip
+2026-12-17T21:34:36.9357898Z |                                                                                |   0% of 114.3 MiB
+2026-12-17T21:34:37.0640553Z |■■■■■■■■                                                                        |  10% of 114.3 MiB
+2026-12-17T21:34:37.0923428Z |■■■■■■■■■■■■■■■■                                                                |  20% of 114.3 MiB
+2026-12-17T21:34:37.1135539Z |■■■■■■■■■■■■■■■■■■■■■■■■                                                        |  30% of 114.3 MiB
+2026-12-17T21:34:37.1429794Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                                |  40% of 114.3 MiB
+2026-12-17T21:34:37.1666932Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                        |  50% of 114.3 MiB
+2026-12-17T21:34:37.2034408Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                                |  60% of 114.3 MiB
+2026-12-17T21:34:37.2311160Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                        |  70% of 114.3 MiB
+2026-12-17T21:34:37.2632350Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■                |  80% of 114.3 MiB
+2026-12-17T21:34:37.2906951Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■        |  90% of 114.3 MiB
+2026-12-17T21:34:37.3183717Z |■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■■| 100% of 114.3 MiB
+2026-12-17T21:34:38.7872360Z Chrome Headless Shell 153.0.8010.12 (playwright chromium-headless-shell v1243) downloaded to /home/runner/.cache/ms-playwright/chromium_headless_shell-1243
+2026-12-17T21:34:46.2548141Z buildcheck (1-1, budget p95 <= 150 ms at CPU x4): PASS
+2026-12-17T21:34:46.2549401Z   normal: p50 43 ms, p95 85 ms, max 98 ms (30 builds, CPU x4)
+2026-12-17T21:34:46.2549928Z   easy: p50 37 ms, p95 50 ms, max 57 ms (30 builds, CPU x4)
+2026-12-17T21:34:46.2641665Z == buildcheck: PASS, 0.7 min
+2026-12-17T21:34:46.2642378Z == tipwalk: npx tsx tools/engine/tipwalk.ts --layouts 4
+2026-12-17T21:34:59.9659128Z tipwalk: 4 vertical stage(s) [1-4, 2-6, 2-7, 3-1], 4 layouts x Normal and Easy
+2026-12-17T21:35:00.1921498Z 1-4 normal layout 1 (up):
+2026-12-17T21:35:00.1922150Z   spawn x 140 y 10888, built normal seed 9937, up; TIP_NEAR 1026
+2026-12-17T21:35:00.1922617Z   after 20 s: x 1260 y 10888
+2026-12-17T21:35:00.3881688Z 1-4 normal layout 2 (up):
+2026-12-17T21:35:00.3882204Z   spawn x 140 y 10888, built normal seed 3, up; TIP_NEAR 1026
+2026-12-17T21:35:00.3883274Z   after 20 s: x 1260 y 10888
+2026-12-17T21:35:00.8169105Z 1-4 normal layout 3 (up):
+2026-12-17T21:35:00.8170014Z   spawn x 140 y 11546, built normal seed 4, up; TIP_NEAR 1026
+2026-12-17T21:35:00.8170481Z   after 20 s: x 1260 y 11546
+2026-12-17T21:35:01.0007126Z 1-4 normal layout 4 (up):
+2026-12-17T21:35:01.0007721Z   spawn x 140 y 10888, built normal seed 12964, up; TIP_NEAR 1026
+2026-12-17T21:35:01.0008081Z   after 20 s: x 1260 y 10888
+2026-12-17T21:35:01.3061851Z 1-4 easy layout 1 (up):
+2026-12-17T21:35:01.3062759Z   spawn x 140 y 11265, built easy seed 9937, up; TIP_NEAR 1026
+2026-12-17T21:35:01.3063474Z   after 20 s: x 1260 y 11265
+2026-12-17T21:35:01.5417434Z 1-4 easy layout 2 (up):
+2026-12-17T21:35:01.5418168Z   spawn x 140 y 10888, built easy seed 3, up; TIP_NEAR 1026
+2026-12-17T21:35:01.5418527Z   after 20 s: x 1260 y 10888
+2026-12-17T21:35:01.7763546Z 1-4 easy layout 3 (up):
+2026-12-17T21:35:01.7764155Z   spawn x 140 y 11265, built easy seed 4, up; TIP_NEAR 1026
+2026-12-17T21:35:01.7764840Z   after 20 s: x 1260 y 11265
+2026-12-17T21:35:01.9935677Z 1-4 easy layout 4 (up):
+2026-12-17T21:35:01.9936550Z   spawn x 140 y 10888, built easy seed 12964, up; TIP_NEAR 1026
+2026-12-17T21:35:01.9937045Z   after 20 s: x 1260 y 10888
+2026-12-17T21:35:02.0592452Z 2-6 normal layout 1 (up):
+2026-12-17T21:35:02.0593601Z   spawn x 140 y 6716, built normal seed 17856, up; TIP_NEAR 1026
+2026-12-17T21:35:02.0594218Z   t 2.1 s: "Ride a bucket up! Step off at the top." (tip x 696, band 6408..6901) said at x 697, feet 6728
+2026-12-17T21:35:02.0594642Z   after 20 s: x 1680 y 6716
+2026-12-17T21:35:02.1172759Z 2-6 normal layout 2 (up):
+2026-12-17T21:35:02.1173775Z   spawn x 140 y 6719, built normal seed 10946, up; TIP_NEAR 1026
+2026-12-17T21:35:02.1175243Z   t 2.1 s: "Ride a bucket up! Step off at the top." (tip x 696, band 6411..6904) said at x 697, feet 6731
+2026-12-17T21:35:02.1175906Z   after 20 s: x 1680 y 6719
+2026-12-17T21:35:02.1727379Z 2-6 normal layout 3 (up):
+2026-12-17T21:35:02.1727818Z   spawn x 140 y 6707, built normal seed 4, up; TIP_NEAR 1026
+2026-12-17T21:35:02.1728514Z   t 2.1 s: "Ride a bucket up! Step off at the top." (tip x 696, band 6399..6892) said at x 697, feet 6719
+2026-12-17T21:35:02.1728915Z   after 20 s: x 1680 y 6707
+2026-12-17T21:35:02.2273422Z 2-6 normal layout 4 (up):
+2026-12-17T21:35:02.2274175Z   spawn x 140 y 6709, built normal seed 12964, up; TIP_NEAR 1026
+2026-12-17T21:35:02.2274810Z   t 2.1 s: "Ride a bucket up! Step off at the top." (tip x 696, band 6401..6894) said at x 697, feet 6721
+2026-12-17T21:35:02.2275360Z   after 20 s: x 1680 y 6709
+2026-12-17T21:35:02.3089601Z 2-6 easy layout 1 (up):
+2026-12-17T21:35:02.3090445Z   spawn x 140 y 7551, built easy seed 17856, up; TIP_NEAR 1026
+2026-12-17T21:35:02.3090963Z   t 2.1 s: "Ride a bucket up! Step off at the top." (tip x 696, band 7243..7736) said at x 697, feet 7563
+2026-12-17T21:35:02.3091389Z   after 20 s: x 1680 y 7551
+2026-12-17T21:35:02.4048589Z 2-6 easy layout 2 (up):
+2026-12-17T21:35:02.4049294Z   spawn x 140 y 7582, built easy seed 10946, up; TIP_NEAR 1026
+2026-12-17T21:35:02.4051078Z   t 2.1 s: "Ride a bucket up! Step off at the top." (tip x 696, band 7274..7767) said at x 697, feet 7594
+2026-12-17T21:35:02.4051675Z   after 20 s: x 1680 y 7582
+2026-12-17T21:35:02.4843536Z 2-6 easy layout 3 (up):
+2026-12-17T21:35:02.4844343Z   spawn x 140 y 7542, built easy seed 4, up; TIP_NEAR 1026
+2026-12-17T21:35:02.4844875Z   t 2.1 s: "Ride a bucket up! Step off at the top." (tip x 696, band 7234..7727) said at x 697, feet 7554
+2026-12-17T21:35:02.4845302Z   after 20 s: x 1680 y 7542
+2026-12-17T21:35:02.5599943Z 2-6 easy layout 4 (up):
+2026-12-17T21:35:02.5600355Z   spawn x 140 y 7572, built easy seed 12964, up; TIP_NEAR 1026
+2026-12-17T21:35:02.5601122Z   t 2.1 s: "Ride a bucket up! Step off at the top." (tip x 696, band 7264..7757) said at x 697, feet 7584
+2026-12-17T21:35:02.5601518Z   after 20 s: x 1680 y 7572
+2026-12-17T21:35:02.6200340Z 2-7 normal layout 1 (legs):
+2026-12-17T21:35:02.6200809Z   spawn x 4112 y 730, built normal seed 2, legs; TIP_NEAR 1026
+2026-12-17T21:35:02.6201153Z   after 20 s: x 3991 y 730
+2026-12-17T21:35:02.6741944Z 2-7 normal layout 2 (legs):
+2026-12-17T21:35:02.6742616Z   spawn x 3666 y 732, built normal seed 3, legs; TIP_NEAR 1026
+2026-12-17T21:35:02.6743265Z   after 20 s: x 3545 y 732
+2026-12-17T21:35:02.7280284Z 2-7 normal layout 3 (legs):
+2026-12-17T21:35:02.7280940Z   spawn x 3712 y 756, built normal seed 4, legs; TIP_NEAR 1026
+2026-12-17T21:35:02.7281359Z   after 20 s: x 3591 y 756
+2026-12-17T21:35:02.7870671Z 2-7 normal layout 4 (legs):
+2026-12-17T21:35:02.7871146Z   spawn x 4582 y 730, built normal seed 5, legs; TIP_NEAR 1026
+2026-12-17T21:35:02.7871732Z   after 20 s: x 4461 y 730
+2026-12-17T21:35:02.8507877Z 2-7 easy layout 1 (legs):
+2026-12-17T21:35:02.8508461Z   spawn x 4550 y 730, built easy seed 2, legs; TIP_NEAR 1026
+2026-12-17T21:35:02.8509230Z   after 20 s: x 4429 y 730
+2026-12-17T21:35:02.9190732Z 2-7 easy layout 2 (legs):
+2026-12-17T21:35:02.9191522Z   spawn x 4194 y 732, built easy seed 3, legs; TIP_NEAR 1026
+2026-12-17T21:35:02.9191960Z   after 20 s: x 4073 y 732
+2026-12-17T21:35:02.9840849Z 2-7 easy layout 3 (legs):
+2026-12-17T21:35:02.9841933Z   spawn x 4230 y 748, built easy seed 4, legs; TIP_NEAR 1026
+2026-12-17T21:35:02.9842456Z   after 20 s: x 4109 y 748
+2026-12-17T21:35:03.0518297Z 2-7 easy layout 4 (legs):
+2026-12-17T21:35:03.0523273Z   spawn x 4925 y 730, built easy seed 5, legs; TIP_NEAR 1026
+2026-12-17T21:35:03.0523781Z   after 20 s: x 4804 y 730
+2026-12-17T21:35:03.7376973Z 3-1 normal layout 1 (down):
+2026-12-17T21:35:03.7377801Z   spawn x 140 y 580, built normal seed 9, down; TIP_NEAR 1026
+2026-12-17T21:35:03.7378322Z   after 20 s: x 20 y 580
+2026-12-17T21:35:05.0746141Z 3-1 normal layout 2 (down):
+2026-12-17T21:35:05.0746714Z   spawn x 140 y 580, built normal seed 19018, down; TIP_NEAR 1026
+2026-12-17T21:35:05.0747166Z   after 20 s: x 20 y 580
+2026-12-17T21:35:06.5321689Z 3-1 normal layout 3 (down):
+2026-12-17T21:35:06.5322389Z   spawn x 140 y 580, built normal seed 22045, down; TIP_NEAR 1026
+2026-12-17T21:35:06.5322807Z   after 20 s: x 20 y 580
+2026-12-17T21:35:07.8386507Z 3-1 normal layout 4 (down):
+2026-12-17T21:35:07.8387390Z   spawn x 140 y 580, built normal seed 18, down; TIP_NEAR 1026
+2026-12-17T21:35:07.8387911Z   after 20 s: x 20 y 580
+2026-12-17T21:35:08.7112726Z 3-1 easy layout 1 (down):
+2026-12-17T21:35:08.7113734Z   spawn x 140 y 580, built easy seed 9, down; TIP_NEAR 1026
+2026-12-17T21:35:08.7114616Z   after 20 s: x 20 y 580
+2026-12-17T21:35:09.9259106Z 3-1 easy layout 2 (down):
+2026-12-17T21:35:09.9259936Z   spawn x 140 y 580, built easy seed 19018, down; TIP_NEAR 1026
+2026-12-17T21:35:09.9260398Z   after 20 s: x 20 y 580
+2026-12-17T21:35:10.9948844Z 3-1 easy layout 3 (down):
+2026-12-17T21:35:10.9949441Z   spawn x 140 y 580, built easy seed 22045, down; TIP_NEAR 1026
+2026-12-17T21:35:10.9950181Z   after 20 s: x 20 y 580
+2026-12-17T21:35:12.1025618Z 3-1 easy layout 4 (down):
+2026-12-17T21:35:12.1026373Z   spawn x 140 y 580, built easy seed 18, down; TIP_NEAR 1026
+2026-12-17T21:35:12.1035222Z   after 20 s: x 20 y 580
+2026-12-17T21:35:12.1035640Z tipwalk: PASS
+2026-12-17T21:35:12.1339511Z == tipwalk: PASS, 0.4 min
+2026-12-17T21:35:12.1341197Z rolledplan shard 10/10: PASS (9 lines: buildcheck, tipwalk, tools/difficulty/darkChannel.test.ts, tools/engine/sideWall.test.ts, tools/inspect/chaseBots.test.ts, tools/inspect/lineBot.test.ts, tools/inspect/posted.test.ts, tools/inspect/rowWheels.test.ts, tools/perf/knowncheck.test.mjs)
+2026-12-17T21:35:12.1561276Z Post job cleanup.
+2026-12-17T21:35:12.2513681Z (node:3364) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-17T21:35:12.2514379Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-17T21:35:12.2755517Z Post job cleanup.
+2026-12-17T21:35:12.3475841Z [command]/usr/bin/git version
+2026-12-17T21:35:12.3508530Z git version 2.56.1
+2026-12-17T21:35:12.3535427Z Temporarily overriding HOME='/home/runner/work/_temp/a7067ea3-c8fb-4e3a-92f1-51ae194567b0' before making global git config changes
+2026-12-17T21:35:12.3536614Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T21:35:12.3540032Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-17T21:35:12.3581625Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T21:35:12.3603939Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T21:35:12.3857659Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T21:35:12.3878043Z http.https://github.com/.extraheader
+2026-12-17T21:35:12.3883879Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-17T21:35:12.3917739Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T21:35:12.4171844Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T21:35:12.4212045Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T21:35:12.4579948Z Cleaning up orphan processes
+2026-12-17T21:35:12.4897858Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

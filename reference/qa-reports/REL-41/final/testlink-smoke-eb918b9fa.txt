@@ -1,0 +1,14 @@
+# testlink smoke on eb918b9faa7c9d8ae9fb43ead79b2092a3ac85ce
+Tue Dec 15 10:41:13 EST 2026
+title: load 15 ms, 1 requests, 0.0 MB by load, 0.0 MB in all, 0 <img> decoded, 2 problems
+  HTTP 404: http://127.0.0.1:44547/index.html
+  console: Failed to load resource: the server responded with a status of 404 (Not Found)
+1-1: load 19 ms, 1 requests, 0.0 MB by load, 0.0 MB in all, 0 <img> decoded, 2 problems
+  HTTP 404: http://127.0.0.1:44547/index.html?autostart=1&level=1-1
+  console: Failed to load resource: the server responded with a status of 404 (Not Found)
+2-5: load 10 ms, 1 requests, 0.0 MB by load, 0.0 MB in all, 0 <img> decoded, 2 problems
+  HTTP 404: http://127.0.0.1:44547/index.html?autostart=1&level=2-5
+  console: Failed to load resource: the server responded with a status of 404 (Not Found)
+smoke: FAIL (6 problems)
+EXIT 1
+Tue Dec 15 10:41:50 EST 2026

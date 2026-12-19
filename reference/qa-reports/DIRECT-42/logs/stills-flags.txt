@@ -1,0 +1,12 @@
+# flag and water stills at b1ab5cc5e+flags+waterY, started 1:29 PM
+BUILT upright {"stage":"4-2","easy":false,"roots":0,"animals":0,"width":15840}
+shot reference/qa-reports/DIRECT-42/stills-flags/4-2-normal-f1-stepoff-flag-upright.jpg {"x":3050,"y":1980,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-flags/4-2-normal-f2-rock-flag-upright.jpg {"x":13200,"y":540,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-flags/4-2-normal-w1-deepest-hollow-upright.jpg {"x":11200,"y":2530,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-flags/4-2-normal-w2-hollow-2-upright.jpg {"x":9650,"y":2470,"panel":false}
+BUILT sideways {"stage":"4-2","easy":false,"roots":0,"animals":0,"width":15840}
+shot reference/qa-reports/DIRECT-42/stills-flags/4-2-normal-f1-stepoff-flag-sideways.jpg {"x":3050,"y":1980,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-flags/4-2-normal-f2-rock-flag-sideways.jpg {"x":13200,"y":540,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-flags/4-2-normal-w1-deepest-hollow-sideways.jpg {"x":11200,"y":2530,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-flags/4-2-normal-w2-hollow-2-sideways.jpg {"x":9650,"y":2470,"panel":false}
+# EXIT 0 1:30 PM

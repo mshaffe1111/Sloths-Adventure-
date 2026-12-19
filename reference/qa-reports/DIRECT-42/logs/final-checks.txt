@@ -1,0 +1,20 @@
+# final checks on 652a2517a (src = 81ee221ef), started 1:45 PM
+## tsc
+tsc EXIT 0
+## directLevel42 + named
+# tests 101
+# pass 100
+# fail 0
+# todo 1
+## paintcheck 4-2
+paintcheck: stages per part 0/1: 1; this run part 0/1
+4-2 
+paintcheck: 32 builds of 1 stages (listed stages on every listed seed, the rest on layouts 1-16), both settings
+paintcheck: PASS, no new painted style falls through to code terrain (0 known ids seen, R-165.292; 0 known depth steps seen, R-165.487)
+## knowncheck
+PASS
+## generalitycheck
+PASS
+## artcheck
+PASS
+# EXIT 1:48 PM

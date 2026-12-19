@@ -1,0 +1,13 @@
+# castBots 4-2 seeds 31-40 on bd7103343 (tree clean: 1 changed src files), started 9:47 PM
+castBots 4-2, seeds 31-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 9/10; under the floor 0; time median 207 s (min 149.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x2  (seeds 39)
+kid    easy   PASS 10/10; under the floor 0; time median 160.3 s (min 148.9); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 10/10; under the floor 0; time median 153.9 s (min 147.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 10/10; under the floor 0; time median 147.6 s (min 147.4); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 10/10; under the floor 0; time median 442.1 s (min 422.7); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 10/10; under the floor 0; time median 294.4 s (min 270.9); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 10/10; under the floor 0; time median 203.2 s (min 197.7); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 10/10; under the floor 0; time median 190.9 s (min 186); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 10/10; under the floor 0; time median 174.1 s (min 169.3); hits 0 lives 0 (none); cleared none; told of traps 0/10; first trap sprung 0/10; traps sprung 0/0; turned back 0; left 0
+# EXIT 0 9:48 PM

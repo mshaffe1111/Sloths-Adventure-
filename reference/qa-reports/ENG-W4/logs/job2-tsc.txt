@@ -1,0 +1,2 @@
+job 2 tsc (working tree over 83434b764) Tue Dec 15 00:14:31 UTC 2026
+EXIT 0

@@ -1,0 +1,36 @@
+# ENG-43A job 2, the frond's runtime test: RED / GREEN on head ac8e3fde7 (base ae51d398c), 9:46 PM ET
+## 1. RED: a scratch of ae51d398c + t-direct-41 a6dadf329 (the new 4-1, no frond)
+a6dadf329 DIRECT-41: 4-1's preload row is the new 4-1's (no snake, no 
+not ok 1 - the frond (4-1): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  error: "Cannot read properties of undefined (reading 'find')"
+# tests 1
+# pass 0
+# fail 1
+## 2. GREEN: the same scratch with ac8e3fde7 merged
+Auto-merging src/game/direct/lay.ts
+Auto-merging src/game/direct/registry.ts
+Auto-merging src/game/w4Runtime.test.ts
+2210317b2 Merge commit 'ac8e3fde7' into HEAD
+tsc EXIT 0
+ok 1 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+# tests 1
+# pass 1
+# fail 0
+## 3. GREEN: ac8e3fde7 alone
+ac8e3fde7 ENG-43A job 2: the frond's runtime test on its own toy (4-34
+ok 1 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+# tests 1
+# pass 1
+# fail 0
+## 4. PLANT: the frond never unrolls (patience.ts stepPatience: a frond is never done)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+not ok 1 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+  error: 'the rest of the wait unrolled it'
+# tests 1
+# pass 0
+# fail 1
+(put back: 0 files differ)
+## 5. generality
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+EXIT 0

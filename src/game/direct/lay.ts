@@ -8,12 +8,13 @@
  *
  * Heights are the y of a floor's TOP (y grows downward). A level's file gives two layouts, one a setting (Normal, Easy).
  */
+import { knotMomentNames, withNets } from './netLay.ts';
 import { ROOT_SPEED } from '../rope.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { Anchor, ItemVariant, KitExtras, RoomSpec } from '../puzzleKit.ts';
 import type { StageHint } from '../protoStage.ts';
 import type { Bush } from '../watcher.ts';
-import type { Zone } from '../zones.ts';
+import { zoneState, type Zone } from '../zones.ts';
 import type { Collectible, Enemy, LevelConfig, Platform, Rope, Vine } from '../types.ts';
 import { checkGait, gaitsFaults, walkOffFaults, type GaitClosing, type GaitDef } from '../gait.ts';
 import { seatFaults } from '../gaitDraw.ts';
@@ -24,7 +25,11 @@ import { checkBeatScript, type BeatScript } from '../beatScript.ts';
 import { beatWriterFaults } from '../footBeat.ts';
 import { capPlatform, dripPod, layBar, lianaVine, type CapRow, type DripRow, type LianaRow } from '../barRows.ts';
 import type { ListeningLedge } from '../phrase.ts';
-import type { TempoSpec } from '../tempo.ts';
+import { tempoBar, type TempoSpec } from '../tempo.ts';
+import type { Winch } from '../pieces/winchPiece.ts';
+import { lineHop, type HopTargets } from '../lineReach.ts';
+import { MIST_SINK, postFoot } from '../lineArt.ts';
+import { missionOf, skillHeldAt } from '../skills.ts';
 import type { PodColumn } from '../podfall.ts';
 import { phraseFaults, type CheckedLedge, type PutBack } from '../phraseCheck.ts';
 import { backdropFaults, type Backdrop } from '../backdrop.ts';
@@ -42,7 +47,8 @@ import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
 import type { FeatherRow } from '../pieces/featherPiece.ts';
-import { GORGE_ART } from '../gorgeArt.ts';
+import { DIVE, DIVE_EASY, wakeRide, type DiveRow } from '../dive.ts';
+import { GORGE_ART, LIP_ROOT } from '../gorgeArt.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { leadFaults, type LeadRow } from '../lead.ts';
 import { beadFaults } from '../beadCheck.ts';
@@ -52,9 +58,9 @@ import type { WantRow } from '../wants/types.ts';
 import { WANT_KINDS } from '../wants/kinds.ts';
 import { wantFaults } from '../wants/check.ts';
 import { wantMomentNames, type WantLaid } from '../wantPlay.ts';
+import type { PatienceSpot } from '../patience.ts';
 import { paradeFaults, type HallRow, type ParadeRow } from '../parade.ts';
 import { friendPlatforms, friendsFaults, type FriendsLaid, type FriendsRow } from '../friends.ts';
-import type { PatienceSpot } from '../patience.ts';
 import type { Pool, Waterfall } from '../waterfalls.ts';
 import type { Capuchin } from '../capuchin.ts';
 import { mossFaults, mossPath, mossY, type MossRun } from '../mossSlide.ts';
@@ -116,6 +122,111 @@ export interface Floor { x0: number; x1: number; y: number; style?: 'log' | 'mos
 /** (each end is set under a giant glow-cap, CAP, unless `bare`) */
 export interface Root { x0: number; x1: number; floor: number; up: number; bare?: true; /** the only way on (a root over water) */ required?: boolean; /** petals along it, this many, evenly */ petals?: number }
 export interface Climb { x: number; top: number; bottom: number }
+/**
+ * A SOLDIERS' TAUT LINE (World 4, 4-4 "Both Hands"; ENG-44A P1): a line strung from `x0` to `x1` at `y` (its ends' height; it sags a
+ * little between them, rope.ts ROPE_SAG), the rope he hangs from and creeps along hand over hand (a Rope with look 'line', required).
+ * Hanging is his rest: its end never lets him walk off it (there is no ledge under it), and a line is caught falling when he last held a
+ * line, taut or hanging (LianaRow.line): a hop from one line to the next needs no thumb on Up. `foot`: the y its posts stand on (a ledge
+ * under a line over ground; over the white, how far down its posts show; default LINE.post under it). Checked (lineFaults)
+ */
+export interface LineRow { x0: number; x1: number; y: number; foot?: number;
+  /** a BROKEN LINE (ENG-44A P5): it ends short at this end, frayed, no post; the way on from it is a long let-go with the gust behind.
+   *  Checked (brokenFaults): the hop off its end reaches the next catch only with the gust behind, never in the calm; on Easy a catch line
+   *  under the gap catches the miss and leads back to a ledge */
+  broken?: 'left' | 'right' }
+/** a taut line's numbers: its posts show this far down under it when it names no foot (px, 2.2 Pokey), and it is at least this long */
+export const LINE = { post: 200, min: 120 } as const;
+/**
+ * A WINCH ON A LINE (World 4, 4-4; ENG-44A P2, pieces/winchPiece.ts): the soldiers work the line through (`x`, `y`): a point on one of the
+ * level's taut lines (LineRow) on a clock HELD TO THE BAR (the layout's tempo is needed): every `every` bars (a whole number), `warn` s of
+ * the horn first (doubled on Easy: the horn warns twice as long), then `jerk` s of the line jerking and sagging (whoever hangs from it is
+ * shaken off, and it cannot be caught), then calm; `shift` bars into the cycle at the stage's start. Checked (winchFaults)
+ */
+export interface WinchRow { x: number; y: number; every: number; warn: number; jerk: number; shift?: number }
+/** a winch's numbers: its jerk is at least this long (s), and a quiet spell this long (s) is left in every cycle, on both settings */
+export const WINCH_ROW = { jerkMin: 0.5, quiet: 1 } as const;
+/** a laid winch's faults on its setting (none: it may be played): on a line, on the bar in whole bars, a warn of a second at the least,
+ *  a jerk, and a quiet spell left in the cycle */
+export function winchFaults(w: WinchRow & { beat: string }, lines: ReadonlyArray<{ x0: number; x1: number; y: number }>, tempo: TempoSpec | undefined, easy: boolean): string[] {
+  const out: string[] = [];
+  const at = `winch in beat '${w.beat}' at (${w.x}, ${w.y})`;
+  if (!lines.some((l) => w.x >= l.x0 && w.x <= l.x1 && Math.abs(l.y - w.y) < 1)) out.push(`${at} is on no taut line`);
+  if (!tempo) { out.push(`${at}: a winch is held to the bar, and the level names no tempo`); return out; }
+  if (!(Number.isInteger(w.every) && w.every >= 1)) out.push(`${at}: its cycle (${w.every} bars) is not a whole number of bars`);
+  if (!(w.warn >= 1)) out.push(`${at}: its horn warns ${w.warn} s, under 1 s`);
+  if (!(w.jerk >= WINCH_ROW.jerkMin)) out.push(`${at}: its jerk (${w.jerk} s) is under ${WINCH_ROW.jerkMin} s`);
+  const period = w.every * tempoBar(tempo, easy), warn = w.warn * (easy ? 2 : 1);
+  if (!(period - warn - w.jerk >= WINCH_ROW.quiet)) out.push(`${at}: no quiet spell on ${easy ? 'Easy' : 'Normal'} (cycle ${period.toFixed(2)} s, warn ${warn} s, jerk ${w.jerk} s)`);
+  return out;
+}
+/**
+ * A laid BROKEN LINE's faults on its setting (none: it may be played), every hop flown by the engine's steps (lineReach.ts): off its
+ * broken end, the way on (`dir`: the way the break faces),
+ *   - in the CALM no hop (tapped or held, the leaf open) reaches a line or a ledge beyond the break: the gap is a long one;
+ *   - with a GUST behind him at full force (a wind lane over the gap, blowing the way on, its gust as long as the flight) a hop reaches one;
+ *   - on Easy a CATCH LINE lies under the gap: the calm hop is caught by a lower line, and a hop off that line's end (either way) lands on a
+ *     ledge or catches another line (back onto the broken one): a miss costs a try again, never a life.
+ */
+export function brokenFaults(r: Rope, all: HopTargets, winds: readonly Zone[], easy: boolean, leaf: boolean): string[] {
+  const out: string[] = [];
+  const dir: -1 | 1 = r.broken === 'left' ? -1 : 1, end = dir > 0 ? r.x1 : r.x0;
+  const at = `the broken line at x ${r.x0}..${r.x1} (its end at ${end})`;
+  const beyond = (h: ReturnType<typeof lineHop>) => !!h && ('rope' in h ? (dir > 0 ? h.rope.x0 > end : h.rope.x1 < end) && h.rope.y <= r.y + 1 : (dir > 0 ? h.ledge.x > end : h.ledge.x + h.ledge.width < end));
+  const holds = [0, 0.2, 0.4, 0.6, 3];
+  if (holds.some((hold) => beyond(lineHop(r, end, dir, { hold, leaf, wind: 0 }, all)))) out.push(`${at}: a hop in the calm reaches beyond the break (it needs no gust; a broken gap is built for the leaf, so it is flown held, the leaf open)`);
+  const lane = winds.find((z) => z.dir === dir && end >= z.x0 && end <= z.x1 && r.y >= z.top && r.y <= z.bottom);
+  if (!lane) out.push(`${at}: no gust lane over its end blowing the way on`);
+  else {
+    // (a LET-GO WINDOW: some moment in BROKEN.cycles of the gust's own cycle (it keeps its own period, never the bar's) from which a hop,
+    //  flown with the gust's push as it really rises and dies over the flight (zones.ts zoneState), reaches beyond the break)
+    const push = (t0: number) => (s: number) => { const st = zoneState(lane, t0 + s); return st.phase === 'active' ? dir * lane.force * st.strength : 0; };
+    let window = false;
+    for (let t0 = 0; t0 < lane.period * BROKEN.cycles && !window; t0 += BROKEN.step) window = holds.some((hold) => beyond(lineHop(r, end, dir, { hold, leaf, wind: push(t0) }, all)));
+    if (!window) out.push(`${at}: no let-go window in ${BROKEN.cycles} gusts: no moment of the gust's cycle carries a hop beyond the break (a broken gap is built for the leaf${leaf ? '' : ', and everyone here may not hold it yet'}: the leaf held, the gust behind)`);
+  }
+  if (easy) {
+    // (every miss in the calm, tapped or held, the leaf open: each is caught by a lower line, and that line leads on)
+    for (const hold of holds) {
+      const miss = lineHop(r, end, dir, { hold, leaf, wind: 0 }, all);
+      const net = miss && 'rope' in miss && miss.rope.y > r.y + 1 ? miss.rope : null;
+      if (!net) { out.push(`${at}: on Easy no catch line under the gap catches a missed let-go (Jump held ${hold} s)`); break; }
+      if (!([-1, 1] as const).some((d) => { const h = lineHop(net, d > 0 ? net.x1 : net.x0, d, { hold: 0.4, leaf, wind: 0 }, all); return !!h && ('ledge' in h || h.rope !== net); })) { out.push(`${at}: on Easy its catch line leads nowhere (a hop off either end lands on no ledge and catches no other line)`); break; }
+    }
+  }
+  return out;
+}
+/** a broken line's let-go window is looked for over this many of its gust's cycles, a let-go tried every `step` s of them */
+export const BROKEN = { cycles: 3, step: 0.1 } as const;
+/**
+ * A HUNG PLATFORM (World 4, 4-4; ENG-44A P4): the soldiers' platform hung under a taut line, a rest over the white (a flag, a heart,
+ * Dot beside him). Laid as a thin shelf (`thin` deep) from `x0` to `x1`, its top at `y`; its two hangers go up from its ends to the line
+ * at `line` (that line's y). Checked (hungFaults): a taut line at `line` over its middle, high enough over it for him to stand under
+ * (his height and the rope's catch: HUNG.room), and a shelf thin enough to read as a hung deck
+ */
+export interface HungRow { x0: number; x1: number; y: number; line: number; thin?: number }
+/** a hung platform's numbers: its deck (px deep, 0.3 Pokey), the room under its line (px: he stands under it without his hands on it),
+ *  and how far under its top a mist band below it starts (px: a rest is never in cloud) */
+export const HUNG = { deck: 28, room: 150, clear: 40 } as const;
+export function hungFaults(h: HungRow & { beat: string }, lines: ReadonlyArray<{ x0: number; x1: number; y: number }>): string[] {
+  const out: string[] = [];
+  const at = `hung platform in beat '${h.beat}' at x ${h.x0}..${h.x1}`;
+  const mid = (h.x0 + h.x1) / 2;
+  if (!lines.some((l) => mid >= l.x0 && mid <= l.x1 && Math.abs(l.y - h.line) < 1)) out.push(`${at}: no taut line at y ${h.line} over its middle (it hangs from one)`);
+  if (!(h.y - h.line >= HUNG.room)) out.push(`${at}: its line is ${h.y - h.line} px over its deck, under ${HUNG.room} (he would stand with his hands on it)`);
+  if (!((h.thin ?? HUNG.deck) <= 40)) out.push(`${at}: a deck ${h.thin} px deep is not a hung deck (40 at most)`);
+  return out;
+}
+/** a laid taut line's faults (none: it may be played): long enough, inside the world, its foot under it */
+export function lineFaults(rows: ReadonlyArray<LineRow & { beat: string }>, world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  for (const r of rows) {
+    const at = `line in beat '${r.beat}' at x ${r.x0}..${r.x1}`;
+    if (!(r.x1 - r.x0 >= LINE.min)) out.push(`${at} is under ${LINE.min} px long`);
+    if (r.x0 < 0 || r.x1 > world.width || r.y < 0 || r.y > world.height) out.push(`${at} is outside the world`);
+    if (r.foot !== undefined && !(r.foot > r.y)) out.push(`${at}: its foot (${r.foot}) is not under it (${r.y})`);
+  }
+  return out;
+}
 /** a stretch of dark: sleeping glowworms (woken by a stop near them; `awake`: lit from the start) and a root's fixed lit patches */
 export interface Dark {
   x0: number; x1: number; floor: number; glows?: Array<{ x: number; y: number; awake?: boolean }>; patches?: Array<{ x: number; root: number; r: number }>;
@@ -156,7 +267,7 @@ export interface GiantNext extends Pick<GaitDef, 'from' | 'to' | 'far' | 'band' 
   easy?: GaitDef['easy'];
   closing?: Giant['closing'];
 }
-export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
+export interface Say { x: number; text: string; /** a stage's own teach line */ teach?: true; /** the thing it teaches (StageHint.thing: a dotTips.ts FIRST_OF thing, 'chimes'): said once per save on Tips, whichever line comes first */ thing?: string; /** a lesson he needs to pass: a must on every help setting (protoStage.ts StageHint.warn) */ warn?: true; /** a story line, by its speaker */ story?: 'Dot' | 'Pokey'; /** only while his feet are in this band of height */ band?: readonly [number, number]; /** and only while he is WEST of this x too (StageHint.beforeX): a line met going west on a loop waits for him there, never fires at a start east of it. Never under `x` */ beforeX?: number; /** it waits for this MOMENT too (engine.ts moments; StageHint.on): one this level's wants publish (wantPlay.ts wantMomentNames: `want:<id>:calm`, `want:<id>:collar` ...), its `x` a floor. Checked: a name no want here publishes is an error */ on?: string; /** the wants (ids) this line is ABOUT (GuideLine.about): it is done, up or waiting, when one is calmed. Only when the level says so; checked against this level's want ids */ about?: readonly string[] }
 
 /** one beat of the level: its name, its stretch, and everything that stands in it */
 export interface Beat {
@@ -201,6 +312,13 @@ export interface Beat {
   /** (`putBack`: stretches ahead of the ledge where a put-back to it is the level's INTENT, phraseCheck.ts: a hazard there in its phrase's
    *  reach is meant to send him back to it; anywhere else ahead in that reach a hazard is refused) */
   ledges?: Array<ListeningLedge & { putBack?: PutBack[] }>;
+  /** SOLDIERS' TAUT LINES (LineRow, ENG-44A P1): the ropes he hangs from and shimmies along over the white. A hanging line he swings on
+   *  is a liana with `line` (Beat.lianas, on the bar) */
+  lines?: LineRow[];
+  /** HUNG PLATFORMS under the level's taut lines (HungRow, ENG-44A P4): a rest over the white */
+  hung?: HungRow[];
+  /** WINCHES on the level's taut lines (WinchRow, ENG-44A P2): the horn, then the line jerks and sags */
+  winches?: WinchRow[];
   /** roof-rail hunters, each on its rail (RailRow) */
   rails?: RailRow[];
   /** a painted BACKDROP stood in the world behind everything he touches (backdrop.ts): its kind (the 'grotto', the fall home's tall shaft),
@@ -301,7 +419,13 @@ export interface Beat {
    *  down along the leaf's line to its landing (`to`: x, and that floor), where it lies for good. Scenery: no hit box, no words. Checked
    *  (featherFaults): the landing on a floor, `from` inside the world and well over the landing, and let go before he reaches `from` */
   feathers?: FeatherRow[];
-  gusts?: Array<{ x0: number; x1: number; floor: number; dir: 1 | -1; chimes: number[]; force?: number; period?: number; warn?: number; active?: number; offset?: number }>;
+  /** THE DIVE PASS (pieces/divePiece.ts, ENG-46A): the giant eagle's dive down her line on its own clock (the mist parts along it first,
+   *  her body hurts only in it and never under a rock lip), and the wake of rising air behind her that lifts an open leaf while it blows;
+   *  `once`: her great dive. Easy's softer numbers are laid here (diveEasy). The level check rides each wake as warm air (it blows again
+   *  every cycle, and a great dive is whole again on a respawn). Checked (diveFaults): a tell of DIVE.tellMin s or more, a quiet spell, a
+   *  wake that blows long enough to ride to its top, its column clear of every solid, all inside the world */
+  dives?: DiveRow[];
+  gusts?: Array<{ x0: number; x1: number; floor: number; dir: 1 | -1; chimes: number[]; /** the box's height over its floor (px; default GUST.up): the level check asks it to hold his jump from the lane's footing (levelCheck.ts) */ up?: number; force?: number; period?: number; warn?: number; active?: number; offset?: number }>;
   /** THE TUG: at `x` (the first loose rock), the first time he gets there, she pulls his claw toward `toward` (the overhang's middle),
    *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
   tug?: { x: number; toward: number };
@@ -316,7 +440,7 @@ export interface Beat {
    *          keeps still, stops where it is if he moves, never sinks, stays at the top. `rise` 0: it only opens: `exit` (the great bud
    *          before the shrine: the shrine is shut until it opens, and Dot says why, `say`, required) or `look` 'leaf' (Meeca's broad
    *          leaf: `say` is her note, required, read word for word as it opens)
-   *   mist   the mist settles while he stands, and the ledges it hides (`hides`, laid by the row: x0..x1 at y) show; move and it rises
+   *   mist   the mist settles while he stands, and the ledges it hides (`hides`, laid by the row: x0..x1 at y) show; once settled it stays
    * `shades`: the ids of the spots this one shades once grown (a spot in shade no longer fills): the order matters. The level check proves
    * no order of growing strands him (puzzleCheck.ts patienceLocks). Checked (patienceFaults): every stand on a floor, a frond's bridge
    * landing on one, a bud's top over it and in the world, a great bud before the shrine with Dot's words, a leaf with its note, shades
@@ -365,6 +489,12 @@ export interface Beat {
    * and the ledge it makes. Checked: friendsFaults, THE SOFTLOCK GUARD (each piece's want is one the way requires before the foot)
    */
   friends?: FriendsRow;
+  /** CLIMBABLE NETS (net.ts, ENG-45A; 4-5): a surface held anywhere and climbed any way (direct/netLay.ts withNets) */
+  nets?: import('./netLay.ts').NetRow[];
+  /** DOT'S KNOTS that free a net of this beat tied up out of reach (w4Kit.ts DotKnot; netLay.ts KnotRow) */
+  knots?: import('./netLay.ts').KnotRow[];
+  /** SLITS torn in this beat's nets: he holds one open and Dot slips through to its far knot (w4Net.ts; netLay.ts SlitRow) */
+  slits?: import('./netLay.ts').SlitRow[];
 }
 /** a fern door: its fern stands this far before the hollow's mouth (px; the fern overlaps the passage it hides, so he crouches beside it
  *  short of the door: FERN.reach), and a hollow is at least this tall inside (px: over his head with the kit's door, KIT.doorH) */
@@ -378,6 +508,9 @@ export interface DirectLayout {
   /** the world's width and height (px). Every ground block is drawn down to the bottom of the world. The camera never looks past the
    *  world's top or bottom, so the height sets where a floor can sit on an upright screen (it frames his feet about 71% down) */
   width: number; height: number; spawn: Spot; exit: Spot;
+  /** the STORM SKY behind everything he touches, its far lightning flashing (lineArt.ts drawStorm, pieces/linePiece.ts; 4-4): the
+   *  'over the white' read, with the mist band under the lines */
+  sky?: 'storm';
   /** the water's surface under the floors (only where a beat leaves a gap) */
   waterY?: number;
   /** the stage's beats (clock.ts ClockDef): what a thread on a clock swings on */
@@ -412,9 +545,33 @@ export interface DirectLevel {
   /** a TOY's own kit rooms, laid on its floors after everything its rows lay (a room no row lays: the lift toy's, direct/liftHarness.ts,
    *  ENG-W4 1d). Never a level's: a level lays only rows */
   rooms?: (platforms: readonly Platform[]) => RoomSpec[];
+  /** a TOY's own World 4 patience spots (patience.ts) and the platforms they make (a frond's bridge), laid after everything its rows lay
+   *  (no row lays one on this base: the frond toy's, direct/frondHarness.ts). Never a level's: a level lays only rows */
+  patience?: (platforms: readonly Platform[], firstId: number) => ToyPatience;
   /** a TOY's own World 4 pieces no row lays (a fall, a boulder plug, a pool and its log, a thief and its petal), laid after everything
    *  its rows lay (the falls toy's, direct/fallsHarness.ts). Never a level's: a level lays only rows */
   w4?: (platforms: readonly Platform[], firstId: number, firstCid: number) => ToyW4;
+  /** a TOY's own World 4 extras where no row lays them (a lookout capuchin, a curtain of water: w4Play.ts W4Extras), after its rows' and
+   *  its `w4` pieces' (the veiled lookout's toy, direct/lookoutHarness.ts, ENG-45A job 4). Never a level's: a level lays only rows */
+  w4Extras?: () => Partial<import('../w4Play.ts').W4Extras>;
+}
+/** what a toy's patience hook lays: the platforms its spots make (their ids from `firstId` on) and the spots */
+export interface ToyPatience { platforms: Platform[]; spots: PatienceSpot[] }
+
+/** a TOY's own World 4 extras (DirectLevel.w4) merged over what its rows laid: a fresh stage, the laid one untouched */
+export function withW4Extras(st: GeneratedStage, extras: Partial<import('../w4Play.ts').W4Extras>): GeneratedStage {
+  const proto = (st as GeneratedStage & { proto?: { w4?: object } }).proto;
+  return { ...st, proto: { ...(proto ?? {}), w4: { ...(proto?.w4 ?? {}), ...extras } } } as GeneratedStage;
+}
+
+/** a stage with a toy's own patience spots added after its rows (DirectLevel.patience): their platforms, and the spots in its World 4 extras */
+export function withPatience(st: GeneratedStage, make: (platforms: readonly Platform[], firstId: number) => ToyPatience): GeneratedStage {
+  const firstId = st.platforms.reduce((m, p) => Math.max(m, p.id), 0) + 1;
+  const { platforms, spots } = make(st.platforms, firstId);
+  st.platforms.push(...platforms);
+  const proto = (st as GeneratedStage & { proto?: { w4?: { patience?: PatienceSpot[] } } }).proto!;
+  proto.w4 = { ...(proto.w4 ?? {}), patience: [...(proto.w4?.patience ?? []), ...spots] };
+  return st;
 }
 
 /** what a toy's World 4 hook lays (DirectLevel.w4): its platforms (ids from `firstId` on), its collectibles (ids from `firstCid` on: a
@@ -446,13 +603,18 @@ export function withRooms(st: GeneratedStage, make: (platforms: readonly Platfor
 /** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
+  return withNets(layRows(config, L, setting), L.beats);
+}
+
+function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
   const platforms: Platform[] = [], vines: Vine[] = [], ropes: Rope[] = [], enemies: Enemy[] = [], collectibles: Collectible[] = [];
   const pebbleRows: Array<Spot & { n?: number; say?: string; beat: string }> = [];
   const beadRows: Array<NonNullable<Beat['beads']>[number] & { beat: string }> = [];
   const leads: Array<LeadRow & { beat: string }> = [];
   // (the level's wants, and every moment they can publish: what a line may be about, or wait on (Say.about, Say.on))
   const levelWants = L.beats.flatMap((b) => b.wants ?? []);
-  const levelMoments = new Set(levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])));
+  // (and every named knot's moments: a snag's catch, a knot freed; netLay.ts knotMomentNames)
+  const levelMoments = new Set([...levelWants.flatMap((w) => (WANT_KINDS[w.kind] ? wantMomentNames(w, WANT_KINDS[w.kind]) : [])), ...knotMomentNames(L.beats)]);
   const zones: Zone[] = [], hints: StageHint[] = [], bushes: Bush[] = [], checkpoints: Array<{ x: number; y: number; reached: boolean; order?: number }> = [];
   // (a loop's flags carry the order he meets them in: DirectLayout.flagsMet)
   const met = (): { order?: number } => (L.flagsMet ? { order: checkpoints.length } : {});
@@ -474,22 +636,27 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
-  const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [];
+  const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
   const moss: MossRun[] = [];
   const slideRockRows: Array<{ x: number; drop?: number; beat: string }> = [];
   let edgeExit: import('../pieces/edgeExitPiece.ts').EdgeExit | undefined;
-  const chimes: Array<{ x: number; y: number; zone: number }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
+  const chimes: Array<{ x: number; y: number; zone: number; post?: 1 | -1 }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
   const mushrooms: Array<{ x: number; floor: number; beat: string }> = [];
+  const lineRows: Array<LineRow & { beat: string }> = [];
+  const winchRows: Array<WinchRow & { beat: string }> = [];
+  const hungRows: Array<HungRow & { beat: string }> = [];
   const glints: NonNullable<GeneratedStage['glints']> = { threads: [], ledges: [] };
   const letDowns: Array<NonNullable<GeneratedStage['letDowns']>[number] & { bi: number }> = [], flagBeat: Array<{ x: number; y: number; bi: number }> = [];
   const searchFerns: Array<SearchFern & { beat: string; doorRow?: true }> = [], hollowRows: Array<NonNullable<Beat['hollows']>[number] & { beat: string }> = [];
   let pid = 1, cid = 1, lid = 1, eid = 500;
   const pick = (c: Omit<Collectible, 'id' | 'collected' | 'bobPhase'>) => collectibles.push({ ...c, id: cid, collected: false, bobPhase: (cid++ * 2.48) % 6.28 } as Collectible);
+  const floorPlats: Platform[] = [];
   for (const [bi, b] of L.beats.entries()) {
     for (const f of b.floors ?? []) {
       platforms.push({ id: pid++, x: f.x0, y: f.y, width: f.x1 - f.x0, height: f.thin ?? Math.max(L.height - f.y, GROUND_MIN), type: f.crumble ? 'fragile' : 'solid', style: f.style ?? 'log' } as Platform);
+      floorPlats.push(platforms[platforms.length - 1]);
       if (f.glints) glints.ledges.push({ x0: f.x0, x1: f.x1, y: f.y });
     }
     for (const r of b.roots ?? []) {
@@ -498,6 +665,16 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
       if (!r.bare) for (const end of [r.x0, r.x1]) platforms.push({ id: pid++, x: end - CAP.w / 2, y: rope.y - CAP.over, width: CAP.w, height: CAP.h, type: 'solid', style: 'fungus_shelf' } as Platform);
       // (petals hang where his paws pass: a reward for the roof road)
       for (let i = 0; i < (r.petals ?? 0); i++) pick({ type: 'flower', botanicalVariant: 'hibiscus', x: Math.round(r.x0 + ((i + 1) * (r.x1 - r.x0)) / (r.petals! + 1)), y: rope.y + 56 });
+    }
+    for (const l of b.lines ?? []) {
+      const foot = l.foot ?? l.y + LINE.post;
+      ropes.push({ id: ropes.length + 1, x0: l.x0, x1: l.x1, y: l.y, g0: foot, g1: foot, required: true, look: 'line', ...(l.broken ? { broken: l.broken } : {}) });
+      lineRows.push({ ...l, beat: b.name });
+    }
+    for (const w of b.winches ?? []) winchRows.push({ ...w, beat: b.name });
+    for (const h of b.hung ?? []) {
+      platforms.push({ id: pid++, x: h.x0, y: h.y, width: h.x1 - h.x0, height: h.thin ?? HUNG.deck, type: 'solid', style: 'log', art: 'deck' } as Platform);
+      hungRows.push({ ...h, beat: b.name });
     }
     for (const d of b.letDowns ?? []) {
       const R = (b.roots ?? []).find((r) => d.knot > r.x0 && d.knot < r.x1);
@@ -537,12 +714,13 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const d of b.backdrops ?? []) backdrops.push({ ...d });
     for (const c of b.cascades ?? []) cascades.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
     for (const g of b.gusts ?? []) {
-      const z = { kind: 'wind' as const, x0: g.x0, x1: g.x1, top: g.floor - GUST.up, bottom: g.floor + GUST.down, baseY: g.floor, dir: g.dir, period: g.period ?? GUST.period, warn: g.warn ?? GUST.warn, active: g.active ?? GUST.active, force: g.force ?? GUST.force, offset: g.offset ?? 0 };
+      const z = { kind: 'wind' as const, x0: g.x0, x1: g.x1, top: g.floor - (g.up ?? GUST.up), bottom: g.floor + GUST.down, baseY: g.floor, dir: g.dir, period: g.period ?? GUST.period, warn: g.warn ?? GUST.warn, active: g.active ?? GUST.active, force: g.force ?? GUST.force, offset: g.offset ?? 0 };
       zones.push(z as Zone);
       gustRows.push({ zone: z, chimes: g.chimes, beat: b.name });
       for (const x of g.chimes) chimes.push({ x, y: g.floor, zone: zones.length - 1 });
     }
     for (const f of b.feathers ?? []) feathers.push({ x: f.x, from: { ...f.from }, to: { ...f.to } });
+    for (const d of b.dives ?? []) dives.push(setting === 'easy' ? diveEasy(d) : structuredClone(d));
     for (const w of b.shows ?? []) shows.push({ x: w.x, floor: w.floor, to: { ...w.to } });
     for (const c of b.sprays ?? []) sprays.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
     for (const k of b.slideRocks ?? []) slideRockRows.push({ ...k, beat: b.name });
@@ -680,7 +858,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     for (const s of b.says ?? []) {
       for (const id of s.about ?? []) if (!levelWants.some((w) => w.id === id)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it is about '${id}', no want of this level (${levelWants.map((w) => w.id).join(', ') || 'none'})`);
       if (s.on !== undefined && !levelMoments.has(s.on)) throw new Error(`direct level ${config.id}: line '${s.text}' in beat '${b.name}': it waits on '${s.on}', no moment this level's wants publish (${[...levelMoments].join(', ') || 'none'})`);
-      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
+      hints.push({ x: s.x, text: s.text, pad: s.text, keys: s.text, ...(s.band ? { band: s.band } : {}), ...(s.beforeX !== undefined ? { beforeX: s.beforeX } : {}), ...(s.teach ? { teach: true as const } : {}), ...(s.thing ? { thing: s.thing } : {}), ...(s.warn ? { warn: true as const } : {}), ...(s.story ? { story: s.story } : {}), ...(s.about?.length ? { about: s.about } : {}), ...(s.on !== undefined ? { on: s.on } : {}) });
     }
     for (const w of b.softWater ?? []) safeWater.push({ x0: w.x0, x1: w.x1, backX: w.back.x, backY: w.back.floor });
     for (const g of b.giants ?? []) {
@@ -779,11 +957,62 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
   // (the feathers: each lands on a floor, from high over it, let go before he gets there, featherFaults)
   const badFeathers = featherFaults(feathers, platforms, { width: L.width, height: L.height });
   if (badFeathers.length) throw new Error(`direct level ${config.id}: ${badFeathers.join('; ')}`);
+  // (the dives: told first, a quiet spell, a wake long enough to ride and clear to its top, diveFaults)
+  const badDives = diveFaults(dives, platforms, { width: L.width, height: L.height });
+  if (badDives.length) throw new Error(`direct level ${config.id}: ${badDives.join('; ')}`);
   // (Dot's shows: both ends on a floor, the landing in view, showFaults)
   const badShows = showFaults(shows, platforms);
   if (badShows.length) throw new Error(`direct level ${config.id}: ${badShows.join('; ')}`);
+  // (a soldiers' post's painted mist foot always sinks into the mist band under it: a band's top is never lower than the highest post
+  //  foot over it, less MIST_SINK, whatever the level asked: the post piece's own default, the lead's ruling 12-15, lineArt.ts postFoot)
+  for (const m of gorge.mists) {
+    const feet = lineRows.flatMap((l) => [...(l.broken === 'left' ? [] : [l.x0]), ...(l.broken === 'right' ? [] : [l.x1])].filter((x) => x >= m.x0 && x <= m.x1).map(() => postFoot(l.y) - MIST_SINK));
+    if (feet.length) m.top = Math.min(m.top, ...feet);
+    // (A REST STAYS CLEAR: a hung deck over the band keeps the band's top HUNG.clear under its top, he and the deck never in cloud; the
+    //  posts beside it stand in clear air there, a deck hangs at their feet's height by its own room, hungFaults; the lead's ruling A)
+    const decks = hungRows.filter((h) => h.x1 > m.x0 && h.x0 < m.x1).map((h) => h.y + HUNG.clear);
+    if (decks.length) m.top = Math.max(m.top, ...decks);
+  }
+  // (the soldiers' taut lines: long enough, in the world, lineFaults)
+  const badTaut = lineFaults(lineRows, { width: L.width, height: L.height });
+  if (badTaut.length) throw new Error(`direct level ${config.id}: ${badTaut.join('; ')}`);
+  // (the hung platforms: under a taut line, room under it, hungFaults)
+  const badHung = hungRows.flatMap((h) => hungFaults(h, lineRows));
+  if (badHung.length) throw new Error(`direct level ${config.id}: ${badHung.join('; ')}`);
+  // (the winches: on a taut line, held to the bar, a horn and a quiet spell on this setting, winchFaults)
+  const badWinch = winchRows.flatMap((w) => winchFaults(w, lineRows, L.tempo, easy));
+  if (badWinch.length) throw new Error(`direct level ${config.id}: ${badWinch.join('; ')}`);
+  // (the broken lines: the way on only with the gust behind, and on Easy a catch line under the gap, brokenFaults; flown)
+  const hopTo: HopTargets = { ropes: ropes.filter((r) => r.look === 'line'), ledges: platforms.filter((p) => p.type === 'solid' || p.type === 'fragile') };
+  // (the leaf flies a held hop where everyone who reaches this stage has learned it: skills.ts skillHeldAt)
+  const leaf = skillHeldAt('glide', missionOf(config.id));
+  const badBroken = ropes.filter((r) => r.broken).flatMap((r) => brokenFaults(r, hopTo, zones.filter((z) => z.kind === 'wind'), easy, leaf));
+  if (badBroken.length) throw new Error(`direct level ${config.id}: ${badBroken.join('; ')}`);
+  const winches: Winch[] = winchRows.map((w) => {
+    const bar = tempoBar(L.tempo!, easy);
+    const rope = ropes.find((r) => r.look === 'line' && w.x >= r.x0 && w.x <= r.x1 && Math.abs(r.y - w.y) < 1)!;
+    return { rope: rope.id, period: w.every * bar, warn: w.warn * (easy ? 2 : 1), jerk: w.jerk, offset: (w.shift ?? 0) * bar };
+  });
   // (the gusts: each shown first by its chimes, on a floor, with a warn and a quiet spell, gustFaults)
-  const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms).map((f) => `gust in beat '${g.beat}': ${f}`));
+  // (a chime with no floor under it, at a soldiers' line's end, stands on that line's post: at the line's height, CHIME_POST)
+  const posts = lineRows.flatMap((l) => [...(l.broken === 'left' ? [] : [{ x: l.x0, y: l.y, side: -1 as const }]), ...(l.broken === 'right' ? [] : [{ x: l.x1, y: l.y, side: 1 as const }])]);
+  for (const c of chimes) {
+    if (platforms.some((p) => p.x <= c.x && p.x + p.width >= c.x && Math.abs(p.y - c.y) < 1)) continue;
+    const post = posts.find((q) => Math.abs(q.x - c.x) <= CHIME_POST);
+    // (it hangs from that post's top on the arm of its own painting, out on the side away from the line; no frame of its own: w4Play.ts)
+    if (post) { c.y = post.y; c.x = post.x; c.post = post.side; }
+  }
+  // (a soldiers' post over a ledge STANDS on it: the ledge's top under the post, at most LINE.post under the line; its painted mist foot
+  //  sinks under that grass line, lineArt.ts drawTautLine. A post over the white has none and keeps its mist foot)
+  for (const r of ropes) {
+    if (r.look !== 'line') continue;
+    for (const [end, x] of [['left', r.x0], ['right', r.x1]] as const) {
+      if (r.broken === end) continue;
+      const under = platforms.filter((p) => p.x <= x && p.x + p.width >= x && p.y > r.y && p.y <= r.y + LINE.post).map((p) => p.y);
+      if (under.length) r[end === 'left' ? 'stand0' : 'stand1'] = Math.min(...under);
+    }
+  }
+  const badGusts = gustRows.flatMap((g) => gustFaults(g.zone, g.chimes, platforms, posts).map((f) => `gust in beat '${g.beat}': ${f}`));
   if (badGusts.length) throw new Error(`direct level ${config.id}: ${badGusts.join('; ')}`);
   // (the falling rocks: each one's cycle fits, it lands on a floor, and its column is clear of every shelf, rockRowFaults)
   const badRocks = rockRowFaults(rocks, platforms);
@@ -843,6 +1072,8 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     const bad = friendsFaults(f, { platforms, zones, wants: wantRows.map((w) => ({ id: w.id, ...(w.opens ? { opens: { x: w.opens.x } } : {}) })), spawnX: L.spawn.x, width: L.width }, f.beat);
     if (bad.length) throw new Error(`direct level ${config.id}: ${bad.join('; ')}`);
   }
+  // (a floor a laid lip's picture covers is the lip's own rock: its art, never a bank of earth; lipRocks)
+  for (const q of lipRocks(floorPlats, gorge.lips)) q.art = 'lipRock';
   // (the patience spots: their pads, bridges and hidden ledges laid as platforms, then checked against the floors; patienceFaults)
   const patience = patienceRows.length ? layPatience(config.id, patienceRows, platforms, () => pid++, L, config.worldIndex, L.beats.flatMap((b) => (b.finds ?? []).map((f) => f.id))) : [];
   // (a spray is World 4's warm air: the engine's and the level check's, ONE list, as 4-7 lays it)
@@ -859,7 +1090,7 @@ export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Settin
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(moss.length ? { moss } : {}), ...(slideRocks.length ? { slideRocks } : {}), ...(edgeExit ? { edgeExit } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
@@ -1079,10 +1310,25 @@ export function rockRowFaults(rocks: readonly RockDrop[], platforms: ReadonlyArr
   return out;
 }
 
-/** a lip's ROOT END (the end away from its break) sits in rock: a solid within this far of it across, standing from at most `top` px
- *  under the lip's top to at least `foot` px over its underside (the lead, 12-12: "the level line lays each lip with its root end against
- *  rock at its height", never floating in air) */
-export const LIP_ROOT = { across: 12, top: 24, foot: 24 } as const;
+/** the floors a laid lip's picture covers (ENG-CAM39 job 14, the lead's ruling 12-14): a floor whose whole x span lies inside the lips'
+ *  drawn spans (a lip pair meeting over it counts as one) and whose top lies inside one of those lips' band (its top to its bottom). That
+ *  floor is the lip's own ROCK (4-1's chunk: the rock a lip pair's root ends sit in), drawn by the lip's picture: a direct row has no other
+ *  way to lay it than as a floor, and as a floor 90 or more deep it was a bank of earth to the ground painter (w1Pits.ts paintedBank), soil
+ *  under the picture and a WALL to the pit finder, whose shade then stood beside it as a dark see-through box with a hard top over the plain
+ *  ledge. A floor no lip covers stays a floor. */
+export function lipRocks<T extends { x: number; y: number; width: number }>(floors: readonly T[], lips: ReadonlyArray<{ x: number; y: number; w?: number }>): T[] {
+  const H = GORGE_ART.lip.h;
+  return floors.filter((f) => {
+    const band = lips.filter((l) => f.y >= l.y && f.y <= l.y + H).map((l) => [l.x, l.x + (l.w ?? GORGE_ART.lip.w)] as const).sort((a, b) => a[0] - b[0]);
+    // (the floor's span walked left to right through the lips' spans, which may meet or overlap)
+    let at = f.x;
+    for (const [a, b] of band) if (a <= at + 0.5 && b > at) at = b;
+    return band.length > 0 && at >= f.x + f.width - 0.5;
+  });
+}
+
+/** a lip's ROOT END rule (gorgeArt.ts LIP_ROOT, where the root cap reads it too) */
+export { LIP_ROOT };
 
 /** the builder's check on 4-1's painted gorge: every piece inside the world (a face box, a lip's box, a mist band's span), and each lip's
  *  root end in rock at its height (`platforms` given) */
@@ -1130,15 +1376,59 @@ export function sprayFaults(cascades: readonly FallsBox[], sprays: readonly Fall
   return out;
 }
 
+/** a dive's wake as warm air for the level check (levelCheck.ts drafts): its upright box */
+const wakeDraft = (d: DiveRow) => ({ x0: d.wake.x0, x1: d.wake.x1, top: d.wake.top, bottom: d.wake.bottom });
+
+/** a dive on Easy (STAGE-RULES §1b: softened, never removed): the tell DIVE_EASY.tell longer, the wake DIVE_EASY.widen wider (split either
+ *  side) and DIVE_EASY.wake longer, and the whole cycle DIVE_EASY.cycle longer with its start (offset) kept, so two dives laid to follow
+ *  each other (4-6's twist) keep their order and their spacing after her dive, every dive slower and its quiet spell whole */
+export function diveEasy(d: DiveRow): DiveRow {
+  const e = structuredClone(d);
+  e.period = d.period * DIVE_EASY.cycle;
+  e.tell = d.tell * DIVE_EASY.tell;
+  e.wake = { ...d.wake, x0: d.wake.x0 - DIVE_EASY.widen / 2, x1: d.wake.x1 + DIVE_EASY.widen / 2, time: d.wake.time * DIVE_EASY.wake };
+  return e;
+}
+
+/**
+ * the dives' faults, in words (none: they may be laid): her line inside the world and coming DOWN, a width; a tell of DIVE.tellMin s or
+ * more (the mist parts before she comes); a cyclic dive with a quiet spell of DIVE.quietMin s after its wake; a wake inside the world that
+ * blows long enough to carry an open leaf from its foot to its top (wakeRide), with nothing solid in its column (it would stop the rise the
+ * engine and the check both count on); a great dive's spire and a tall fall's foot inside the world
+ */
+export function diveFaults(dives: readonly DiveRow[], platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; type?: string }>, world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  const inX = (x: number) => x >= 0 && x <= world.width, inY = (y: number) => y >= 0 && y <= world.height;
+  for (const d of dives) {
+    const at = `the dive from x ${d.from.x} y ${d.from.y} to x ${d.to.x} y ${d.to.y}`;
+    if (!inX(d.from.x) || !inX(d.to.x) || !inY(d.from.y) || !inY(d.to.y) || !(d.from.y < d.to.y)) out.push(`${at} is outside the world or does not come down`);
+    if (!(d.width > 0)) out.push(`${at} has no width`);
+    if (!(d.tell >= DIVE.tellMin)) out.push(`${at}: its tell ${d.tell} s is under ${DIVE.tellMin} s (the mist has no time to part first)`);
+    if (!(d.dive > 0)) out.push(`${at}: its dive ${d.dive} s is not a time`);
+    if (!d.once && !(d.period - d.tell - d.dive - d.wake.time >= DIVE.quietMin)) out.push(`${at}: no quiet spell (period ${d.period}, tell ${d.tell}, dive ${d.dive}, wake ${d.wake.time})`);
+    const w = d.wake;
+    if (!inX(w.x0) || !inX(w.x1) || !(w.x0 < w.x1) || !inY(w.top) || !inY(w.bottom) || !(w.top < w.bottom)) out.push(`${at}: its wake x ${w.x0}..${w.x1} is outside the world or upside down`);
+    const need = wakeRide(w);
+    if (!(w.time >= need)) out.push(`${at}: its wake blows ${w.time} s, under the ${need.toFixed(2)} s it takes to ride ${w.bottom - w.top} px up`);
+    const shut = platforms.find((p) => p.x < w.x1 && p.x + p.width > w.x0 && p.y < w.bottom - 1 && p.y + p.height > w.top);
+    if (shut) out.push(`${at}: a solid at x ${shut.x} y ${shut.y} stands in its wake`);
+    if (d.once && (!inX(d.once.spire.x) || !inY(d.once.spire.y))) out.push(`${at}: its spire is outside the world`);
+    if (d.fall && (!inX(d.fall.x) || !inY(d.fall.bottom) || (d.fall.w !== undefined && !(d.fall.w > 0)))) out.push(`${at}: its tall fall is outside the world or has no width`);
+  }
+  return out;
+}
+
 /** a gust lane's defaults (World 4's kit, protoStage.ts gustZone): its cycle (s), its push (px/s, zones.ts windPush), and its box over its
  *  floor (px up, px down) */
 export const GUST = { period: 6.4, warn: 1.4, active: 2.2, force: 120, up: 560, down: 40 } as const;
 /** a chime stands at most this far before its lane, in the wind's way (px: in view as the gust comes) */
 export const CHIME_BEFORE = 400;
+/** a chime this near a soldiers' line's end (px) stands on its post, at the line's height (4-4: a chime over the white, ENG-44A P3) */
+export const CHIME_POST = 24;
 /** a gust lane's faults, in words (none: it may be laid): shown first by a chime (the chimes swing before every gust: the first gust is
- *  taught by them), each chime on a floor at its x and in the lane or just before it in the wind's way, and a cycle with a warn and a
- *  quiet spell between gusts */
-export function gustFaults(z: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>, xs: readonly number[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>): string[] {
+ *  taught by them), each chime on a floor at its x (or, over the white, on the post at a soldiers' line's end, `posts`: 4-4, ENG-44A P3)
+ *  and in the lane or just before it in the wind's way, and a cycle with a warn and a quiet spell between gusts */
+export function gustFaults(z: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>, xs: readonly number[], platforms: ReadonlyArray<{ x: number; y: number; width: number }>, posts: ReadonlyArray<{ x: number }> = []): string[] {
   const out: string[] = [];
   const at = `the lane at x ${z.x0}..${z.x1}`;
   if (!(z.x1 > z.x0)) out.push(`${at} is empty`);
@@ -1146,7 +1436,7 @@ export function gustFaults(z: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period
   if (!(z.warn >= 1)) out.push(`${at}: its warn ${z.warn} s is under 1 s (the chimes have no time to swing first)`);
   if (!(z.period - z.warn - z.active >= 1)) out.push(`${at}: no quiet spell between gusts (period ${z.period}, warn ${z.warn}, active ${z.active})`);
   for (const x of xs) {
-    if (!platforms.some((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - z.baseY) < 1)) out.push(`${at}: the chime at x ${x} is on no floor at y ${z.baseY}`);
+    if (!platforms.some((p) => p.x <= x && p.x + p.width >= x && Math.abs(p.y - z.baseY) < 1) && !posts.some((q) => Math.abs(q.x - x) <= CHIME_POST)) out.push(`${at}: the chime at x ${x} is on no floor at y ${z.baseY} and on no line's post`);
     const lo = z.dir > 0 ? z.x0 - CHIME_BEFORE : z.x0, hi = z.dir > 0 ? z.x1 : z.x1 + CHIME_BEFORE;
     if (x < lo || x > hi) out.push(`${at}: the chime at x ${x} is not in the lane or just before it in the wind's way`);
   }
@@ -1200,7 +1490,7 @@ export function layPatience(id: string, rows: ReadonlyArray<PatienceRow & { beat
   const index = new Map(rows.map((r, i) => [r.id, i]));
   return rows.map((r) => {
     const shades = (r.shades ?? []).map((n) => index.get(n)!);
-    const base = { x0: r.x0, x1: r.x1, y: r.floor, fill: r.fill, ...(shades.length ? { shades } : {}) };
+    const base = { id: r.id, x0: r.x0, x1: r.x1, y: r.floor, fill: r.fill, ...(shades.length ? { shades } : {}) };
     if (r.kind === 'frond') {
       const d = r.dir ?? 1;
       const edge = d > 0 ? r.x1 : r.x0;

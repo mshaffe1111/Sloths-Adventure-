@@ -1,0 +1,12 @@
+(a)+(b) working tree: tools/inspect/hopJudged.test.ts alone
+not ok 12 - the judged flight's ledge forgiveness is the engine's (ENG-PLANT-CI red 4): (b) from 5 px above, moving toward it at 60 px/s: both catch him on it (the guard: the forgiveness the engine gives stays)
+  error: |-
+  expected: 14
+  actual: 18
+not ok 13 - the judged flight's ledge forgiveness is the engine's (ENG-PLANT-CI red 4): (c) from 5 px above, moving away at 60 px/s: neither catches him
+  error: |-
+  expected: 18
+  actual: 14
+# pass 33
+# fail 2
+EXIT

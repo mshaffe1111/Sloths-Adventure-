@@ -1,0 +1,99 @@
+# castBots 4-6: main (left) vs the candidate (right), per tier: runs | to the shrine | passed | out of time | stranded | rescues | lives | time median
+  adult  easy   12 -> 12 | 8 -> 7 | 0 -> 0 | 4 -> 5 | 0 -> 0 | 104 -> 92 | 0 -> 1 | 1031.2 -> 1157.3
+  adult  normal 12 -> 12 | 2 -> 2 | 0 -> 0 | 10 -> 10 | 0 -> 0 | 76 -> 76 | 0 -> 3 | 1200.0 -> 1200.0
+  child  easy   12 -> 12 | 10 -> 11 | 0 -> 0 | 2 -> 1 | 0 -> 0 | 32 -> 32 | 0 -> 0 | 706.0 -> 691.0
+  child  normal 12 -> 12 | 3 -> 3 | 0 -> 0 | 9 -> 9 | 0 -> 0 | 31 -> 33 | 1 -> 2 | 1200.0 -> 1200.0
+  expert normal 12 -> 12 | 4 -> 4 | 1 -> 1 | 8 -> 8 | 0 -> 0 | 16 -> 18 | 1 -> 6 | 1200.0 -> 1200.0
+  kid    easy   12 -> 12 | 7 -> 6 | 0 -> 0 | 5 -> 6 | 0 -> 0 | 77 -> 76 | 1 -> 2 | 872.4 -> 1041.4
+  kid    normal 12 -> 12 | 3 -> 3 | 0 -> 0 | 9 -> 9 | 0 -> 0 | 70 -> 70 | 7 -> 5 | 1200.0 -> 1200.0
+  middle easy   12 -> 12 | 10 -> 11 | 3 -> 4 | 2 -> 1 | 0 -> 0 | 16 -> 15 | 0 -> 0 | 514.5 -> 490.4
+  middle normal 12 -> 12 | 4 -> 4 | 2 -> 3 | 8 -> 8 | 0 -> 0 | 15 -> 17 | 5 -> 2 | 1200.0 -> 1200.0
+# seeds worse on the candidate than on main: 30 of 108
+  WORSE ('adult', 'easy', 1) end shrine -> time stuck [{'x': 782, 'what': 'fell back down from here 3 times'}, {'x': 1668, 'what': 'fell into this pit 3 times (its far wall 444 px up)'}, {'x': 2403, 'what': 'fell back down from here 3 times'}]
+  WORSE ('adult', 'easy', 9) lives 0 -> 1 hitBy {'rock': 10}
+  WORSE ('adult', 'normal', 1) rescues 2 -> 4
+  WORSE ('adult', 'normal', 4) rescues 8 -> 9
+  WORSE ('adult', 'normal', 9) lives 0 -> 1 hitBy {'rock': 8}
+  WORSE ('adult', 'normal', 12) rescues 8 -> 9; lives 0 -> 2 hitBy {'rock': 14}
+  WORSE ('child', 'easy', 4) rescues 2 -> 3
+  WORSE ('child', 'easy', 5) rescues 2 -> 3
+  WORSE ('child', 'easy', 8) rescues 2 -> 3
+  WORSE ('child', 'easy', 12) rescues 3 -> 4
+  WORSE ('child', 'normal', 1) rescues 1 -> 2
+  WORSE ('child', 'normal', 5) rescues 2 -> 3
+  WORSE ('child', 'normal', 8) rescues 1 -> 3
+  WORSE ('child', 'normal', 9) rescues 3 -> 4
+  WORSE ('child', 'normal', 12) lives 0 -> 1 hitBy {'rock': 7}
+  WORSE ('expert', 'normal', 1) rescues 2 -> 3; lives 0 -> 3 hitBy {'rock': 22}
+  WORSE ('expert', 'normal', 3) lives 0 -> 2 hitBy {'foe:snake': 1, 'rock': 12}
+  WORSE ('expert', 'normal', 8) rescues 1 -> 2
+  WORSE ('expert', 'normal', 12) rescues 0 -> 2
+  WORSE ('kid', 'easy', 8) end shrine -> time stuck [{'x': 2320, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2787, 'what': 'fell back down from here 3 times'}, {'x': 1420, 'what': 'fell into this pit 3 times (its far wall 370 px up)'}, {'x': 1944, 'what': 'fell back down from here 3 times'}, {'x': 1789, 'what': 'fell back do
+  WORSE ('kid', 'easy', 9) rescues 12 -> 13; lives 1 -> 2 hitBy {'rock': 16}
+  WORSE ('kid', 'normal', 2) rescues 5 -> 6
+  WORSE ('kid', 'normal', 5) rescues 2 -> 5
+  WORSE ('kid', 'normal', 9) rescues 11 -> 14
+  WORSE ('kid', 'normal', 12) end shrine -> time stuck [{'x': 929, 'what': 'fell back down from here 3 times'}, {'x': 2706, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2706, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2322, 'what': 'fell back down from here 3 times'}, {'x': 2812, 'what': 'fell back down from here 3 times'}, {'
+  WORSE ('middle', 'easy', 8) rescues 1 -> 2
+  WORSE ('middle', 'normal', 1) rescues 1 -> 5
+  WORSE ('middle', 'normal', 3) lives 1 -> 2 hitBy {'rock': 12, 'foe:snake': 1}
+  WORSE ('middle', 'normal', 4) rescues 0 -> 1
+  WORSE ('middle', 'normal', 9) rescues 2 -> 3
+# candidate runs not at the shrine: 57
+  ('adult', 'easy', 1) end time (main: shrine, rescues 8) time 1200 stuck [{'x': 782, 'what': 'fell back down from here 3 times'}, {'x': 1668, 'what': 'fell into this pit 3 times (its far wall 444 px up)'}, {'x': 2403, 'what': 'fell back down from here 3 times'}]
+  ('adult', 'easy', 2) end time (main: time, rescues 6) time 1200 stuck [{'x': 2464, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2603, 'what': 'the puzzle "pinwheel-lift", a drop of 284 px ahead'}, {'x': 2603, 'what': 'the puzzle "pinwheel-lift", a drop of 284 px ahead'}
+  ('adult', 'easy', 3) end time (main: time, rescues 5) time 1200 stuck [{'x': 810, 'what': 'fell back down from here 3 times'}, {'x': 986, 'what': 'the puzzle "pinwheel-lift", in a dip 295 px deep, the way on is 125 px up'}, {'x': 2159, 'what': 'fell back down from here 
+  ('adult', 'easy', 10) end time (main: time, rescues 9) time 1200 stuck [{'x': 2377, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 1709, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 134 px up'}, {'x': 1879, 'what': 'fell back down from here 3 ti
+  ('adult', 'easy', 11) end time (main: time, rescues 7) time 1200 stuck [{'x': 1503, 'what': 'the puzzle "pinwheel-lift", in a dip 306 px deep, the way on is 123 px up'}, {'x': 2815, 'what': 'fell into this pit 3 times (its far wall 253 px up)'}, {'x': 979, 'what': 'fell 
+  ('adult', 'normal', 1) end time (main: time, rescues 2) time 1200 stuck [{'x': 829, 'what': 'fell back down from here 3 times'}, {'x': 1699, 'what': 'fell into this pit 3 times (its far wall 377 px up)'}, {'x': 2399, 'what': 'fell back down from here 3 times'}, {'x': 2244
+  ('adult', 'normal', 2) end time (main: time, rescues 8) time 1200 stuck [{'x': 2462, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2594, 'what': 'the puzzle "pinwheel-lift", a drop of 284 px ahead'}, {'x': 2462, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2462, 'what': 't
+  ('adult', 'normal', 3) end time (main: time, rescues 5) time 1200 stuck [{'x': 854, 'what': 'fell back down from here 3 times'}, {'x': 975, 'what': 'the puzzle "pinwheel-lift", in a dip 295 px deep, the way on is 125 px up'}, {'x': 2159, 'what': 'fell back down from here 
+  ('adult', 'normal', 6) end time (main: time, rescues 6) time 1200 stuck [{'x': 2444, 'what': 'the puzzle "pinwheel-lift", in a dip 34 px deep, a drop of 289 px ahead'}, {'x': 2036, 'what': 'the puzzle "pinwheel-lift", in a dip 277 px deep, the way on is 134 px up'}, {'x':
+  ('adult', 'normal', 7) end time (main: time, rescues 8) time 1200 stuck [{'x': 1659, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x': 1664, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x
+  ('adult', 'normal', 8) end time (main: time, rescues 3) time 1200 stuck [{'x': 2487, 'what': 'on a vine at 2487,7466 with no way on'}, {'x': 2810, 'what': 'fell back down from here 3 times'}, {'x': 2787, 'what': 'fell back down from here 3 times'}]
+  ('adult', 'normal', 9) end time (main: time, rescues 13) time 1200 stuck [{'x': 1659, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 117 px up'}, {'x': 927, 'what': 'fell back down from here 3 times'}, {'x': 2598, 'what': 'the puzzle "pinwheel-lif
+  ('adult', 'normal', 10) end time (main: time, rescues 5) time 1200 stuck [{'x': 1709, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 134 px up'}, {'x': 2382, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2382, 'what': 'the puzzle "pinwheel-lift"'},
+  ('adult', 'normal', 11) end time (main: time, rescues 4) time 1200 stuck [{'x': 1499, 'what': 'the puzzle "pinwheel-lift", in a dip 306 px deep, the way on is 123 px up'}, {'x': 2536, 'what': 'fell back down from here 3 times'}, {'x': 2543, 'what': 'fell back down from her
+  ('adult', 'normal', 12) end time (main: time, rescues 8) time 1200 stuck [{'x': 929, 'what': 'fell back down from here 3 times'}, {'x': 2714, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2714, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2714, 'what': 'the puzzle "pinwheel
+  ('child', 'easy', 2) end time (main: time, rescues 2) time 1200 stuck [{'x': 2384, 'what': 'fell back down from here 8 times'}, {'x': 2208, 'what': 'fell back down from here 8 times'}]
+  ('child', 'normal', 1) end time (main: time, rescues 1) time 1200 stuck [{'x': 2143, 'what': 'on a vine at 2143,8838 with no way on'}, {'x': 829, 'what': 'fell back down from here 8 times'}]
+  ('child', 'normal', 2) end time (main: time, rescues 4) time 1200 stuck [{'x': 1700, 'what': 'the puzzle "pinwheel-lift", the way on is 604 px up'}, {'x': 2651, 'what': 'fell back down from here 8 times'}, {'x': 2508, 'what': 'the puzzle "pinwheel-lift", in a dip 284 px d
+  ('child', 'normal', 3) end time (main: time, rescues 3) time 1200 stuck [{'x': 2488, 'what': 'a still spot (mist), the way on is 830 px up'}, {'x': 2592, 'what': 'fell back down from here 8 times'}, {'x': 854, 'what': 'fell back down from here 8 times'}]
+  ('child', 'normal', 7) end time (main: time, rescues 5) time 1200 stuck [{'x': 1660, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x': 1145, 'what': 'fell back down from here 8 times'}, {'x': 640, 'what': 'on a vine at 640,10159 w
+  ('child', 'normal', 8) end time (main: time, rescues 1) time 1200 stuck [{'x': 2004, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2450, 'what': 'the puzzle "pinwheel-lift", in a dip 25 px deep, a drop of 266 px ahead'}, {'x': 2968, 'what': 'fell back down from here 8 time
+  ('child', 'normal', 9) end time (main: time, rescues 3) time 1200 stuck [{'x': 1805, 'what': 'on a vine at 1805,9339 with no way on'}, {'x': 2595, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2842, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2809, 'what': 'the puzzle "pi
+  ('child', 'normal', 10) end time (main: time, rescues 3) time 1200 stuck [{'x': 1471, 'what': 'fell back down from here 8 times'}, {'x': 2468, 'what': 'the puzzle "pinwheel-lift", in a dip 273 px deep, the way on is 115 px up'}, {'x': 1789, 'what': 'fell back down from her
+  ('child', 'normal', 11) end time (main: time, rescues 2) time 1200 stuck [{'x': 2804, 'what': 'a still spot (mist), the way on is 860 px up'}, {'x': 2654, 'what': 'fell back down from here 8 times'}, {'x': 890, 'what': 'a still spot (mist)'}, {'x': 1607, 'what': 'fell back
+  ('child', 'normal', 12) end time (main: time, rescues 4) time 1200 stuck [{'x': 2636, 'what': 'the puzzle "pinwheel-lift", the way on is 829 px up'}, {'x': 2634, 'what': 'fell back down from here 8 times'}, {'x': 2883, 'what': 'on a vine at 2883,7632 with no way on'}, {'x'
+  ('expert', 'normal', 1) end time (main: time, rescues 2) time 1200 stuck [{'x': 1685, 'what': 'fell back down from here 8 times'}, {'x': 1592, 'what': 'fell back down from here 8 times'}, {'x': 1429, 'what': 'fell back down from here 8 times'}]
+  ('expert', 'normal', 2) end time (main: time, rescues 1) time 1200 stuck [{'x': 1012, 'what': 'fell back down from here 8 times'}]
+  ('expert', 'normal', 3) end time (main: time, rescues 1) time 1200 stuck []
+  ('expert', 'normal', 8) end time (main: time, rescues 1) time 1200 stuck [{'x': 2307, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2040, 'what': 'the puzzle "pinwheel-lift", the way on is 860 px up'}, {'x': 3012, 'what': 'fell back down from here 8 times'}]
+  ('expert', 'normal', 9) end time (main: time, rescues 4) time 1200 stuck [{'x': 1761, 'what': 'the puzzle "pinwheel-lift", a drop of 150 px ahead, a trunk beside him'}, {'x': 673, 'what': 'fell back down from here 8 times'}, {'x': 1797, 'what': 'fell back down from here 8 
+  ('expert', 'normal', 10) end time (main: time, rescues 0) time 1200 stuck []
+  ('expert', 'normal', 11) end time (main: time, rescues 2) time 1200 stuck [{'x': 2195, 'what': 'fell back down from here 8 times'}, {'x': 979, 'what': 'fell back down from here 8 times'}]
+  ('expert', 'normal', 12) end time (main: time, rescues 0) time 1200 stuck [{'x': 1257, 'what': 'fell back down from here 8 times'}, {'x': 2883, 'what': 'on a vine at 2883,7724 with no way on'}, {'x': 2855, 'what': 'the puzzle "pinwheel-lift", a 27 px waist-high step ahead, 
+  ('kid', 'easy', 1) end time (main: time, rescues 1) time 1200 stuck [{'x': 1651, 'what': 'fell into this pit 3 times (its far wall 355 px up)'}]
+  ('kid', 'easy', 3) end time (main: time, rescues 2) time 1200 stuck [{'x': 901, 'what': 'fell back down from here 3 times'}, {'x': 975, 'what': 'the puzzle "pinwheel-lift", in a dip 295 px deep, the way on is 125 px up'}]
+  ('kid', 'easy', 7) end time (main: time, rescues 10) time 1200 stuck [{'x': 1655, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x': 1653, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x
+  ('kid', 'easy', 8) end time (main: shrine, rescues 6) time 1200 stuck [{'x': 2320, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2787, 'what': 'fell back down from here 3 times'}, {'x': 1420, 'what': 'fell into this pit 3 times (its far wall 370 px up)'}, {'x': 1944, 'wh
+  ('kid', 'easy', 10) end time (main: time, rescues 4) time 1200 stuck [{'x': 1716, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 134 px up'}, {'x': 1566, 'what': 'the puzzle "pinwheel-lift", in a dip 272 px deep, the way on is 131 px up'}, {'x
+  ('kid', 'easy', 11) end time (main: time, rescues 2) time 1200 stuck [{'x': 1479, 'what': 'the puzzle "pinwheel-lift", in a dip 306 px deep, the way on is 123 px up'}, {'x': 2536, 'what': 'fell back down from here 3 times'}]
+  ('kid', 'normal', 1) end time (main: time, rescues 2) time 1200 stuck [{'x': 1488, 'what': 'fell back down from here 3 times'}, {'x': 1651, 'what': 'fell into this pit 3 times (its far wall 355 px up)'}]
+  ('kid', 'normal', 2) end time (main: time, rescues 5) time 1200 stuck [{'x': 2603, 'what': 'the puzzle "pinwheel-lift", a drop of 284 px ahead'}, {'x': 2037, 'what': 'fell back down from here 3 times'}, {'x': 1582, 'what': 'the puzzle "pinwheel-lift", in a dip 296 px de
+  ('kid', 'normal', 3) end time (main: time, rescues 3) time 1200 stuck [{'x': 901, 'what': 'fell back down from here 3 times'}, {'x': 986, 'what': 'the puzzle "pinwheel-lift", in a dip 295 px deep, the way on is 125 px up'}]
+  ('kid', 'normal', 6) end time (main: time, rescues 4) time 1200 stuck [{'x': 2038, 'what': 'the puzzle "pinwheel-lift", in a dip 277 px deep, the way on is 134 px up'}, {'x': 2937, 'what': 'fell back down from here 3 times'}, {'x': 2889, 'what': 'the puzzle "pinwheel-li
+  ('kid', 'normal', 7) end time (main: time, rescues 8) time 1200 stuck [{'x': 1655, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x': 1653, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x
+  ('kid', 'normal', 8) end time (main: time, rescues 7) time 1200 stuck [{'x': 2400, 'what': 'the puzzle "pinwheel-lift", in a dip 266 px deep, the way on is 116 px up'}, {'x': 2857, 'what': 'the puzzle "pinwheel-lift", an open drop ahead, a trunk beside him'}, {'x': 2837
+  ('kid', 'normal', 10) end time (main: time, rescues 3) time 1200 stuck [{'x': 1710, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 134 px up'}, {'x': 2374, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 1566, 'what': 'the puzzle "pinwheel-lift", i
+  ('kid', 'normal', 11) end time (main: time, rescues 2) time 1200 stuck [{'x': 413, 'what': 'fell back down from here 3 times'}, {'x': 1481, 'what': 'the puzzle "pinwheel-lift", in a dip 306 px deep, the way on is 123 px up'}]
+  ('kid', 'normal', 12) end time (main: shrine, rescues 14) time 1200 stuck [{'x': 929, 'what': 'fell back down from here 3 times'}, {'x': 2706, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2706, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2322, 'what': 'fell back down from 
+  ('middle', 'easy', 11) end time (main: time, rescues 3) time 1200 stuck [{'x': 1118, 'what': 'fell back down from here 8 times'}, {'x': 1149, 'what': 'fell back down from here 8 times'}, {'x': 1654, 'what': 'fell back down from here 8 times'}]
+  ('middle', 'normal', 1) end time (main: time, rescues 1) time 1200 stuck [{'x': 1685, 'what': 'fell back down from here 8 times'}, {'x': 1592, 'what': 'fell back down from here 8 times'}, {'x': 1429, 'what': 'fell back down from here 8 times'}, {'x': 1248, 'what': 'fell ba
+  ('middle', 'normal', 2) end time (main: time, rescues 0) time 1200 stuck []
+  ('middle', 'normal', 7) end time (main: time, rescues 5) time 1200 stuck [{'x': 1674, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x': 1669, 'what': 'the puzzle "pinwheel-lift", in a dip 150 px deep, the way on is 129 px up'}, {'x
+  ('middle', 'normal', 8) end time (main: time, rescues 1) time 1200 stuck [{'x': 2487, 'what': 'on a vine at 2487,7386 with no way on'}, {'x': 2529, 'what': 'the puzzle "pinwheel-lift"'}, {'x': 2945, 'what': 'fell back down from here 8 times'}]
+  ('middle', 'normal', 9) end time (main: time, rescues 2) time 1200 stuck [{'x': 927, 'what': 'fell back down from here 8 times'}, {'x': 2821, 'what': 'the puzzle "pinwheel-lift", a trunk beside him'}, {'x': 2450, 'what': 'the puzzle "pinwheel-lift", the way on is 993 px up
+  ('middle', 'normal', 10) end time (main: time, rescues 0) time 1200 stuck [{'x': 1706, 'what': 'the puzzle "pinwheel-lift", in a dip 68 px deep, the way on is 91 px up'}]
+  ('middle', 'normal', 11) end time (main: time, rescues 0) time 1200 stuck []
+  ('middle', 'normal', 12) end time (main: time, rescues 4) time 1200 stuck [{'x': 2338, 'what': 'fell back down from here 8 times'}, {'x': 2883, 'what': 'on a vine at 2883,7714 with no way on'}]

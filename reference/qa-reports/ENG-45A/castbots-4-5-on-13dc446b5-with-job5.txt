@@ -1,0 +1,8 @@
+castBots 4-5, seeds 1-6; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+child  normal PASS 6/6; under the floor 0; time median 173.1 s (min 165.4); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 5/6; under the floor 0; time median 149.1 s (min 147.7); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 2)
+middle normal PASS 6/6; under the floor 0; time median 159.6 s (min 157.7); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 6/6; under the floor 0; time median 149 s (min 147.4); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 6/6; under the floor 0; time median 158.1 s (min 157.7); hits 0 lives 0 (none); cleared none; told of traps 0/6; first trap sprung 0/6; traps sprung 0/0; turned back 0; left 0
+EXIT 0

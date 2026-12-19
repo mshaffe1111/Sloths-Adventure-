@@ -1,0 +1,12 @@
+# rows of castBots-4-2-s1-12-c609c46d2 (floor 120 s from castBots' own line)
+4-2 adult  easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 143.4 median 144.6 unlit-rows 0
+4-2 adult  normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 143.4 median 144.1 unlit-rows 0
+4-2 child  easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 243.2 median 275.5 unlit-rows 0
+4-2 child  normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 355.5 median 381.1 unlit-rows 0
+4-2 expert normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 163.0 median 168.7 unlit-rows 0
+4-2 kid    easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 145.0 median 146.9 unlit-rows 0
+4-2 kid    normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 147.1 median 148.8 unlit-rows 0
+4-2 middle easy   runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 176.7 median 183.8 unlit-rows 0
+4-2 middle normal runs 12 shrine 12 pass 12 rescues 0 lives 0 hits 0 under-120s 0 time min 186.3 median 197.9 unlit-rows 0
+# rows 108; lives rows 0; RED rows 0
+EXIT 0

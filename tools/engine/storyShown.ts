@@ -8,6 +8,7 @@
 // and the wayside asides the page itself says (DotGuide.tsx) are not said here, so on Skip tips less is in a line's way than on a phone.
 //   npx tsx tools/engine/storyShown.ts 1-2,2-7,3-2 [--cards]     --cards: every card of the run too, with when it came up and went
 import '../../src/game/headlessDom.ts';
+import { phonePointer } from '../../src/game/phonePointer.ts';
 
 /** the moves a route's step makes (tools/inspect/dotPace.ts): a move tip closes once its move is done */
 const MOVE_OF: Record<string, string[]> = { walk: ['run'], hop: ['jump'], jump: ['jump'], timedHop: ['jump'], bounce: ['bounce'], climb: ['grab', 'climb'], swing: ['grab', 'leap'], rope: ['grab'], glide: ['jump', 'glide'] };
@@ -29,8 +30,9 @@ async function shown(id: string, setting: 'normal' | 'easy', help: 'teach' | 're
   const { findRoute } = await import('../inspect/route.ts');
   const { sampleRoute } = await import('../inspect/beats.ts');
   try { localStorage.clear(); } catch { /* none */ }
-  const w = globalThis as unknown as { window?: { matchMedia?: unknown; innerWidth?: number; innerHeight?: number } };
-  if (w.window) Object.assign(w.window, { matchMedia: () => ({ matches: true }), innerWidth: 390, innerHeight: 844 });
+  const w = globalThis as unknown as { window?: { innerWidth?: number; innerHeight?: number } };
+  phonePointer(true);
+  if (w.window) Object.assign(w.window, { innerWidth: 390, innerHeight: 844 });
   setDifficulty(setting);
   try {
     const seed = provenSeeds(id)[0] ?? 1;

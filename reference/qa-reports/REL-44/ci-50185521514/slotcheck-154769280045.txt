@@ -1,0 +1,265 @@
+﻿2026-12-18T00:23:52.7475932Z Current runner version: '2.338.2'
+2026-12-18T00:23:52.7497518Z ##[group]Runner Image Provisioner
+2026-12-18T00:23:52.7498244Z Hosted Compute Agent
+2026-12-18T00:23:52.7498713Z Version: 20261207.648
+2026-12-18T00:23:52.7499292Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+2026-12-18T00:23:52.7499878Z Build Date: 2026-12-07T12:11:09Z
+2026-12-18T00:23:52.7500476Z Worker ID: {8706ab43-d13a-4c6d-8c73-eb0f5532b85c}
+2026-12-18T00:23:52.7501132Z Region: westus
+2026-12-18T00:23:52.7501564Z Cloud: Azure
+2026-12-18T00:23:52.7502058Z ##[endgroup]
+2026-12-18T00:23:52.7503133Z ##[group]Operating System
+2026-12-18T00:23:52.7503683Z Ubuntu
+2026-12-18T00:23:52.7504158Z 26.04.1
+2026-12-18T00:23:52.7504575Z LTS
+2026-12-18T00:23:52.7505044Z ##[endgroup]
+2026-12-18T00:23:52.7505781Z ##[group]Runner Image
+2026-12-18T00:23:52.7506339Z Image: ubuntu-26.04
+2026-12-18T00:23:52.7506932Z Version: 20261214.36.1
+2026-12-18T00:23:52.7507911Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261214.36/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-18T00:23:52.7509153Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261214.36
+2026-12-18T00:23:52.7510020Z ##[endgroup]
+2026-12-18T00:23:52.7510955Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T00:23:52.7512932Z Contents: read
+2026-12-18T00:23:52.7513440Z Metadata: read
+2026-12-18T00:23:52.7513900Z ##[endgroup]
+2026-12-18T00:23:52.7516010Z Secret source: Actions
+2026-12-18T00:23:52.7516801Z Cache mode: write
+2026-12-18T00:23:52.7517472Z Prepare workflow directory
+2026-12-18T00:23:52.8297642Z Prepare all required actions
+2026-12-18T00:23:52.8336823Z Getting action download info
+2026-12-18T00:23:53.2781862Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+2026-12-18T00:23:53.4304162Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+2026-12-18T00:23:53.6562074Z Uses: mshaffe1111/Sloths-Adventure-/.github/workflows/gates.yml@refs/heads/release-0.10.14 (579a85d8cee90d9444b5e79784d6762b6e532139)
+2026-12-18T00:23:53.6566876Z Complete job name: gates / slotcheck
+2026-12-18T00:23:53.8496378Z ##[group]Run actions/checkout@v4
+2026-12-18T00:23:53.8497265Z with:
+2026-12-18T00:23:53.8497710Z   repository: mshaffe1111/Sloths-Adventure-
+2026-12-18T00:23:53.8501221Z   token: ***
+2026-12-18T00:23:53.8501610Z   ssh-strict: true
+2026-12-18T00:23:53.8502009Z   ssh-user: git
+2026-12-18T00:23:53.8502414Z   persist-credentials: true
+2026-12-18T00:23:53.8502845Z   clean: true
+2026-12-18T00:23:53.8503237Z   sparse-checkout-cone-mode: true
+2026-12-18T00:23:53.8503702Z   fetch-depth: 1
+2026-12-18T00:23:53.8504091Z   fetch-tags: false
+2026-12-18T00:23:53.8504493Z   show-progress: true
+2026-12-18T00:23:53.8504879Z   lfs: false
+2026-12-18T00:23:53.8505236Z   submodules: false
+2026-12-18T00:23:53.8505902Z   set-safe-directory: true
+2026-12-18T00:23:53.8506364Z   allow-unsafe-pr-checkout: false
+2026-12-18T00:23:53.8507067Z ##[endgroup]
+2026-12-18T00:23:53.9416120Z Syncing repository: mshaffe1111/Sloths-Adventure-
+2026-12-18T00:23:53.9419120Z ##[group]Getting Git version info
+2026-12-18T00:23:53.9420375Z Working directory is '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-18T00:23:53.9422009Z [command]/usr/bin/git version
+2026-12-18T00:23:53.9422778Z git version 2.56.1
+2026-12-18T00:23:53.9425112Z ##[endgroup]
+2026-12-18T00:23:53.9430620Z Temporarily overriding HOME='/home/runner/work/_temp/2336fb9e-152b-4a4d-a966-00201781abc2' before making global git config changes
+2026-12-18T00:23:53.9432612Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T00:23:53.9434442Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-18T00:23:53.9490189Z Deleting the contents of '/home/runner/work/Sloths-Adventure-/Sloths-Adventure-'
+2026-12-18T00:23:53.9493051Z ##[group]Initializing the repository
+2026-12-18T00:23:53.9497684Z [command]/usr/bin/git init /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-18T00:23:53.9577952Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T00:23:53.9579430Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T00:23:53.9580803Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T00:23:53.9581883Z hint: call:
+2026-12-18T00:23:53.9582614Z hint:
+2026-12-18T00:23:53.9583372Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T00:23:53.9584268Z hint:
+2026-12-18T00:23:53.9585139Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T00:23:53.9586805Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T00:23:53.9587909Z hint:
+2026-12-18T00:23:53.9588530Z hint: 	git branch -m <name>
+2026-12-18T00:23:53.9589263Z hint:
+2026-12-18T00:23:53.9590204Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T00:23:53.9591869Z Initialized empty Git repository in /home/runner/work/Sloths-Adventure-/Sloths-Adventure-/.git/
+2026-12-18T00:23:53.9598027Z [command]/usr/bin/git remote add origin https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-18T00:23:53.9664667Z ##[endgroup]
+2026-12-18T00:23:53.9666188Z ##[group]Disabling automatic garbage collection
+2026-12-18T00:23:53.9677630Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T00:23:53.9725841Z ##[endgroup]
+2026-12-18T00:23:53.9726885Z ##[group]Setting up auth
+2026-12-18T00:23:53.9732443Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T00:23:53.9771486Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T00:23:54.0167174Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T00:23:54.0199978Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T00:23:54.0449769Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T00:23:54.0485894Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T00:23:54.0733488Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T00:23:54.0771094Z ##[endgroup]
+2026-12-18T00:23:54.0778364Z ##[group]Fetching the repository
+2026-12-18T00:23:54.0779779Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +579a85d8cee90d9444b5e79784d6762b6e532139:refs/remotes/origin/release-0.10.14
+2026-12-18T00:26:26.9812152Z From https://github.com/mshaffe1111/Sloths-Adventure-
+2026-12-18T00:26:26.9823944Z  * [new ref]           579a85d8cee90d9444b5e79784d6762b6e532139 -> origin/release-0.10.14
+2026-12-18T00:26:26.9835169Z ##[endgroup]
+2026-12-18T00:26:26.9836117Z ##[group]Determining the checkout info
+2026-12-18T00:26:26.9836843Z ##[endgroup]
+2026-12-18T00:26:26.9837321Z [command]/usr/bin/git sparse-checkout disable
+2026-12-18T00:26:26.9868025Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-18T00:26:26.9898096Z ##[group]Checking out the ref
+2026-12-18T00:26:26.9902459Z [command]/usr/bin/git checkout --progress --force -B release-0.10.14 refs/remotes/origin/release-0.10.14
+2026-12-18T00:26:28.0801383Z Updating files:   6% (2349/34773)
+2026-12-18T00:26:28.2207547Z Updating files:   7% (2435/34773)
+2026-12-18T00:26:28.3986161Z Updating files:   8% (2782/34773)
+2026-12-18T00:26:28.5026765Z Updating files:   9% (3130/34773)
+2026-12-18T00:26:28.6596439Z Updating files:  10% (3478/34773)
+2026-12-18T00:26:28.8258974Z Updating files:  11% (3826/34773)
+2026-12-18T00:26:28.9939162Z Updating files:  12% (4173/34773)
+2026-12-18T00:26:29.0201906Z Updating files:  13% (4521/34773)
+2026-12-18T00:26:29.1867427Z Updating files:  13% (4549/34773)
+2026-12-18T00:26:29.4901316Z Updating files:  14% (4869/34773)
+2026-12-18T00:26:29.7468552Z Updating files:  15% (5216/34773)
+2026-12-18T00:26:29.8747650Z Updating files:  16% (5564/34773)
+2026-12-18T00:26:29.9789008Z Updating files:  17% (5912/34773)
+2026-12-18T00:26:30.0188697Z Updating files:  18% (6260/34773)
+2026-12-18T00:26:30.0774972Z Updating files:  18% (6366/34773)
+2026-12-18T00:26:30.1541302Z Updating files:  19% (6607/34773)
+2026-12-18T00:26:30.3017665Z Updating files:  20% (6955/34773)
+2026-12-18T00:26:30.3491433Z Updating files:  21% (7303/34773)
+2026-12-18T00:26:30.4669811Z Updating files:  22% (7651/34773)
+2026-12-18T00:26:30.5431512Z Updating files:  23% (7998/34773)
+2026-12-18T00:26:30.6252114Z Updating files:  24% (8346/34773)
+2026-12-18T00:26:30.7959645Z Updating files:  25% (8694/34773)
+2026-12-18T00:26:31.0194618Z Updating files:  26% (9041/34773)
+2026-12-18T00:26:31.1287071Z Updating files:  26% (9264/34773)
+2026-12-18T00:26:31.2411894Z Updating files:  27% (9389/34773)
+2026-12-18T00:26:31.3513029Z Updating files:  28% (9737/34773)
+2026-12-18T00:26:31.4647893Z Updating files:  29% (10085/34773)
+2026-12-18T00:26:31.5686573Z Updating files:  30% (10432/34773)
+2026-12-18T00:26:31.7257209Z Updating files:  31% (10780/34773)
+2026-12-18T00:26:31.7927091Z Updating files:  32% (11128/34773)
+2026-12-18T00:26:31.9242102Z Updating files:  33% (11476/34773)
+2026-12-18T00:26:32.0188716Z Updating files:  34% (11823/34773)
+2026-12-18T00:26:32.1166605Z Updating files:  34% (12037/34773)
+2026-12-18T00:26:32.3320697Z Updating files:  35% (12171/34773)
+2026-12-18T00:26:32.4493161Z Updating files:  36% (12519/34773)
+2026-12-18T00:26:32.4817649Z Updating files:  37% (12867/34773)
+2026-12-18T00:26:32.6628354Z Updating files:  38% (13214/34773)
+2026-12-18T00:26:32.7304617Z Updating files:  39% (13562/34773)
+2026-12-18T00:26:33.0187913Z Updating files:  40% (13910/34773)
+2026-12-18T00:26:33.0432990Z Updating files:  40% (14193/34773)
+2026-12-18T00:26:33.1614310Z Updating files:  41% (14257/34773)
+2026-12-18T00:26:33.4870494Z Updating files:  42% (14605/34773)
+2026-12-18T00:26:33.9636574Z Updating files:  43% (14953/34773)
+2026-12-18T00:26:34.0240597Z Updating files:  44% (15301/34773)
+2026-12-18T00:26:34.4318585Z Updating files:  44% (15342/34773)
+2026-12-18T00:26:34.6686752Z Updating files:  45% (15648/34773)
+2026-12-18T00:26:34.8550596Z Updating files:  46% (15996/34773)
+2026-12-18T00:26:35.0187957Z Updating files:  47% (16344/34773)
+2026-12-18T00:26:35.0366371Z Updating files:  47% (16669/34773)
+2026-12-18T00:26:35.1344100Z Updating files:  48% (16692/34773)
+2026-12-18T00:26:35.2042587Z Updating files:  49% (17039/34773)
+2026-12-18T00:26:35.5762860Z Updating files:  50% (17387/34773)
+2026-12-18T00:26:35.7746627Z Updating files:  51% (17735/34773)
+2026-12-18T00:26:35.7894295Z Updating files:  52% (18082/34773)
+2026-12-18T00:26:35.9150118Z Updating files:  53% (18430/34773)
+2026-12-18T00:26:35.9913897Z Updating files:  54% (18778/34773)
+2026-12-18T00:26:36.0330595Z Updating files:  55% (19126/34773)
+2026-12-18T00:26:36.0356276Z Updating files:  55% (19414/34773)
+2026-12-18T00:26:36.4407143Z Updating files:  56% (19473/34773)
+2026-12-18T00:26:36.6609918Z Updating files:  57% (19821/34773)
+2026-12-18T00:26:36.7448695Z Updating files:  58% (20169/34773)
+2026-12-18T00:26:36.8718725Z Updating files:  59% (20517/34773)
+2026-12-18T00:26:37.0270937Z Updating files:  60% (20864/34773)
+2026-12-18T00:26:37.1056762Z Updating files:  60% (21097/34773)
+2026-12-18T00:26:37.4307770Z Updating files:  61% (21212/34773)
+2026-12-18T00:26:37.8068170Z Updating files:  62% (21560/34773)
+2026-12-18T00:26:38.0193522Z Updating files:  63% (21907/34773)
+2026-12-18T00:26:38.0606533Z Updating files:  63% (22211/34773)
+2026-12-18T00:26:38.6651754Z Updating files:  64% (22255/34773)
+2026-12-18T00:26:38.7324951Z Updating files:  65% (22603/34773)
+2026-12-18T00:26:38.7713866Z Updating files:  66% (22951/34773)
+2026-12-18T00:26:38.8342640Z Updating files:  67% (23298/34773)
+2026-12-18T00:26:39.0198596Z Updating files:  68% (23646/34773)
+2026-12-18T00:26:39.0722981Z Updating files:  68% (23981/34773)
+2026-12-18T00:26:39.2911832Z Updating files:  69% (23994/34773)
+2026-12-18T00:26:39.3972087Z Updating files:  70% (24342/34773)
+2026-12-18T00:26:39.5312048Z Updating files:  71% (24689/34773)
+2026-12-18T00:26:39.6287279Z Updating files:  72% (25037/34773)
+2026-12-18T00:26:39.7553907Z Updating files:  73% (25385/34773)
+2026-12-18T00:26:40.0056456Z Updating files:  74% (25733/34773)
+2026-12-18T00:26:40.0185117Z Updating files:  75% (26080/34773)
+2026-12-18T00:26:40.1598784Z Updating files:  75% (26119/34773)
+2026-12-18T00:26:40.2849178Z Updating files:  76% (26428/34773)
+2026-12-18T00:26:40.5471361Z Updating files:  77% (26776/34773)
+2026-12-18T00:26:40.6978011Z Updating files:  78% (27123/34773)
+2026-12-18T00:26:40.8800137Z Updating files:  79% (27471/34773)
+2026-12-18T00:26:41.0204072Z Updating files:  80% (27819/34773)
+2026-12-18T00:26:41.2182873Z Updating files:  80% (27942/34773)
+2026-12-18T00:26:41.6600660Z Updating files:  81% (28167/34773)
+2026-12-18T00:26:41.9058164Z Updating files:  82% (28514/34773)
+2026-12-18T00:26:42.0187522Z Updating files:  83% (28862/34773)
+2026-12-18T00:26:42.2923398Z Updating files:  83% (29042/34773)
+2026-12-18T00:26:42.6043195Z Updating files:  84% (29210/34773)
+2026-12-18T00:26:42.7999554Z Updating files:  85% (29558/34773)
+2026-12-18T00:26:43.0260677Z Updating files:  86% (29905/34773)
+2026-12-18T00:26:43.3193491Z Updating files:  86% (30004/34773)
+2026-12-18T00:26:43.5828476Z Updating files:  87% (30253/34773)
+2026-12-18T00:26:43.6277981Z Updating files:  88% (30601/34773)
+2026-12-18T00:26:43.6542155Z Updating files:  89% (30948/34773)
+2026-12-18T00:26:43.6897227Z Updating files:  90% (31296/34773)
+2026-12-18T00:26:43.7120790Z Updating files:  91% (31644/34773)
+2026-12-18T00:26:43.7379010Z Updating files:  92% (31992/34773)
+2026-12-18T00:26:43.7597618Z Updating files:  93% (32339/34773)
+2026-12-18T00:26:43.8494511Z Updating files:  94% (32687/34773)
+2026-12-18T00:26:44.0230013Z Updating files:  95% (33035/34773)
+2026-12-18T00:26:44.4584844Z Updating files:  95% (33102/34773)
+2026-12-18T00:26:44.5860630Z Updating files:  96% (33383/34773)
+2026-12-18T00:26:44.6017421Z Updating files:  97% (33730/34773)
+2026-12-18T00:26:44.6279192Z Updating files:  98% (34078/34773)
+2026-12-18T00:26:44.6510479Z Updating files:  99% (34426/34773)
+2026-12-18T00:26:44.6510877Z Updating files: 100% (34773/34773)
+2026-12-18T00:26:44.6511172Z Updating files: 100% (34773/34773), done.
+2026-12-18T00:26:44.7226726Z Switched to a new branch 'release-0.10.14'
+2026-12-18T00:26:44.7227862Z branch 'release-0.10.14' set up to track 'origin/release-0.10.14'.
+2026-12-18T00:26:44.7975776Z ##[endgroup]
+2026-12-18T00:26:44.8035565Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T00:26:44.8062488Z 579a85d8cee90d9444b5e79784d6762b6e532139
+2026-12-18T00:26:44.9385175Z ##[group]Run actions/setup-node@v4
+2026-12-18T00:26:44.9385583Z with:
+2026-12-18T00:26:44.9385760Z   node-version: 22
+2026-12-18T00:26:44.9385950Z   always-auth: false
+2026-12-18T00:26:44.9386146Z   check-latest: false
+2026-12-18T00:26:44.9388059Z   token: ***
+2026-12-18T00:26:44.9388248Z ##[endgroup]
+2026-12-18T00:26:45.0589561Z Found in cache @ /opt/hostedtoolcache/node/22.24.0/x64
+2026-12-18T00:26:45.0593261Z (node:2162) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T00:26:45.0593997Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T00:26:45.0595225Z ##[group]Environment details
+2026-12-18T00:26:45.4401806Z node: v22.24.0
+2026-12-18T00:26:45.4402094Z npm: 10.9.9
+2026-12-18T00:26:45.4402319Z yarn: 1.22.22
+2026-12-18T00:26:45.4403094Z ##[endgroup]
+2026-12-18T00:26:45.6146478Z ##[group]Run npm install --no-audit --no-fund --legacy-peer-deps
+2026-12-18T00:26:45.6146961Z [36;1mnpm install --no-audit --no-fund --legacy-peer-deps[0m
+2026-12-18T00:26:45.6190086Z shell: /usr/bin/bash -e {0}
+2026-12-18T00:26:45.6190519Z ##[endgroup]
+2026-12-18T00:26:49.5105683Z npm warn deprecated glob@11.1.0: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
+2026-12-18T00:26:50.8914784Z 
+2026-12-18T00:26:50.8915562Z added 459 packages in 5s
+2026-12-18T00:26:50.9718115Z ##[group]Run npx tsx tools/engine/slotcheck.ts --layouts 16
+2026-12-18T00:26:50.9718500Z [36;1mnpx tsx tools/engine/slotcheck.ts --layouts 16[0m
+2026-12-18T00:26:50.9750995Z shell: /usr/bin/bash -e {0}
+2026-12-18T00:26:50.9751217Z ##[endgroup]
+2026-12-18T00:35:55.7616319Z slotcheck: 3264 builds (layouts 1-16, both settings) in 542 s; 0 slots found, 0 listed; 0 new, 0 fixed-still-listed
+2026-12-18T00:35:55.9142879Z Post job cleanup.
+2026-12-18T00:35:56.0195089Z (node:2410) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T00:35:56.0196051Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T00:35:56.0693481Z Post job cleanup.
+2026-12-18T00:35:56.1462757Z [command]/usr/bin/git version
+2026-12-18T00:35:56.1505749Z git version 2.56.1
+2026-12-18T00:35:56.1538611Z Temporarily overriding HOME='/home/runner/work/_temp/e2453bbb-e5dd-4bdd-b017-a3275e626a4b' before making global git config changes
+2026-12-18T00:35:56.1539881Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T00:35:56.1546546Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/Sloths-Adventure-/Sloths-Adventure-
+2026-12-18T00:35:56.1586103Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T00:35:56.1624993Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T00:35:56.2018131Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T00:35:56.2077100Z http.https://github.com/.extraheader
+2026-12-18T00:35:56.2079168Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-18T00:35:56.2116736Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T00:35:56.2498757Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T00:35:56.2538050Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T00:35:56.3002878Z Cleaning up orphan processes
+2026-12-18T00:35:56.3353878Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

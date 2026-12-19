@@ -1,0 +1,412 @@
+TAP version 13
+# Subtest: 1-1: every sampled roll is long enough and passes the level check
+ok 1 - 1-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1610.750047
+  type: 'test'
+  ...
+# Subtest: 1-2: every sampled roll is long enough and passes the level check
+ok 2 - 1-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1289.170225
+  type: 'test'
+  ...
+# Subtest: 1-3: every sampled roll is long enough and passes the level check
+ok 3 - 1-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1033.80908
+  type: 'test'
+  ...
+# Subtest: 1-4: every sampled roll is long enough and passes the level check
+ok 4 - 1-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4425.116881
+  type: 'test'
+  ...
+# Subtest: 1-5: every sampled roll is long enough and passes the level check
+ok 5 - 1-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2853.811131
+  type: 'test'
+  ...
+# Subtest: 1-6: every sampled roll is long enough and passes the level check
+ok 6 - 1-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 35783.998439
+  type: 'test'
+  ...
+# Subtest: 1-7: every sampled roll is long enough and passes the level check
+ok 7 - 1-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 8993.752176
+  type: 'test'
+  ...
+# Subtest: 1-8: every sampled roll is long enough and passes the level check
+ok 8 - 1-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1258.440194
+  type: 'test'
+  ...
+# Subtest: 1-9: every sampled roll is long enough and passes the level check
+ok 9 - 1-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2039.108075
+  type: 'test'
+  ...
+# Subtest: 2-1: every sampled roll is long enough and passes the level check
+ok 10 - 2-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 25597.3148
+  type: 'test'
+  ...
+# Subtest: 2-2: every sampled roll is long enough and passes the level check
+ok 11 - 2-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 996.845521
+  type: 'test'
+  ...
+# Subtest: 2-3: every sampled roll is long enough and passes the level check
+ok 12 - 2-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 720.125989
+  type: 'test'
+  ...
+# Subtest: 2-4: every sampled roll is long enough and passes the level check
+ok 13 - 2-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 7172.140229
+  type: 'test'
+  ...
+# Subtest: 2-5: every sampled roll is long enough and passes the level check
+ok 14 - 2-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 928.319148
+  type: 'test'
+  ...
+# Subtest: 2-6: every sampled roll is long enough and passes the level check
+ok 15 - 2-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1921.085472
+  type: 'test'
+  ...
+# Subtest: 2-7: every sampled roll is long enough and passes the level check
+ok 16 - 2-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1393.256948
+  type: 'test'
+  ...
+# Subtest: 2-8: every sampled roll is long enough and passes the level check
+ok 17 - 2-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 2689.289747
+  type: 'test'
+  ...
+# Subtest: 2-9: every sampled roll is long enough and passes the level check
+ok 18 - 2-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 1133.384797
+  type: 'test'
+  ...
+# Subtest: 3-1: every sampled roll is long enough and passes the level check
+ok 19 - 3-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 15123.026137
+  type: 'test'
+  ...
+# Subtest: 3-2: every sampled roll is long enough and passes the level check
+ok 20 - 3-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 37.262207
+  type: 'test'
+  ...
+# Subtest: 3-3: every sampled roll is long enough and passes the level check
+ok 21 - 3-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 35.095116
+  type: 'test'
+  ...
+# Subtest: 3-4: every sampled roll is long enough and passes the level check
+ok 22 - 3-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 48.52262
+  type: 'test'
+  ...
+# Subtest: 3-5: every sampled roll is long enough and passes the level check
+ok 23 - 3-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 28.483705
+  type: 'test'
+  ...
+# Subtest: 3-6: every sampled roll is long enough and passes the level check
+ok 24 - 3-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 144.774846
+  type: 'test'
+  ...
+# Subtest: 3-7: every sampled roll is long enough and passes the level check
+ok 25 - 3-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 51.858327
+  type: 'test'
+  ...
+# Subtest: 3-8: every sampled roll is long enough and passes the level check
+ok 26 - 3-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 63698.378706
+  type: 'test'
+  ...
+# Subtest: 3-9: every sampled roll is long enough and passes the level check
+ok 27 - 3-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 23.190705
+  type: 'test'
+  ...
+# Subtest: 4-1: every sampled roll is long enough and passes the level check
+ok 28 - 4-1: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 102.069921
+  type: 'test'
+  ...
+# Subtest: 4-2: every sampled roll is long enough and passes the level check
+ok 29 - 4-2: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 207.971867
+  type: 'test'
+  ...
+# Subtest: 4-3: every sampled roll is long enough and passes the level check
+ok 30 - 4-3: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 365.602415
+  type: 'test'
+  ...
+# Subtest: 4-4: every sampled roll is long enough and passes the level check
+ok 31 - 4-4: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 421.880853
+  type: 'test'
+  ...
+# Subtest: 4-5: every sampled roll is long enough and passes the level check
+ok 32 - 4-5: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 698.659483
+  type: 'test'
+  ...
+# Subtest: 4-6: every sampled roll is long enough and passes the level check
+ok 33 - 4-6: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 8950.756724
+  type: 'test'
+  ...
+# Subtest: 4-7: every sampled roll is long enough and passes the level check
+ok 34 - 4-7: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 895.596965
+  type: 'test'
+  ...
+# Subtest: 4-8: every sampled roll is long enough and passes the level check
+ok 35 - 4-8: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 4357.166759
+  type: 'test'
+  ...
+# Subtest: 4-9: every sampled roll is long enough and passes the level check
+ok 36 - 4-9: every sampled roll is long enough and passes the level check
+  ---
+  duration_ms: 3718.524001
+  type: 'test'
+  ...
+# Subtest: 4-3's first roll: the quick model reads one frond spot fewer (its bridge left) exactly that frond's settle + fill less
+ok 37 - 4-3's first roll: the quick model reads one frond spot fewer (its bridge left) exactly that frond's settle + fill less
+  ---
+  duration_ms: 332.99228
+  type: 'test'
+  ...
+# PLAYED World 1: 1-1 189.2 gen2 | 1-2 212.6 gen2 | 1-3 240.5 gen2 | 1-4 299.7 gen2 | 1-5 261.2 gen2 | 1-6 277.0 gen2 | 1-7 204.6 gen2 | 1-8 206.4 gen2 | 1-9 194.0 gen2
+# PLAYED World 2: 2-1 223.7 gen2 | 2-2 257.3 gen2 | 2-3 179.0 gen2 | 2-4 245.7 gen2 | 2-5 225.4 gen2 | 2-6 172.0 gen2 | 2-7 207.7 gen2 | 2-8 185.1 | 2-9 245.1 gen2
+# PLAYED World 3: 3-1 169.7 gen2 | 3-2 173.0 | 3-3 160.2 | 3-4 201.3 | 3-5 172.6 | 3-6 212.9 | 3-7 214.5 | 3-8 151.9 | 3-9 139.2
+# PLAYED World 4: 4-1 137.1 | 4-2 130.7 | 4-3 178.7 | 4-4 220.7 | 4-5 199.3 | 4-D 126.1 | 4-6 224.3 | 4-7 103.9 | 4-8 303.0 | 4-9 294.8
+# PLAYED World 5: 5-M 32.5 | 5-1 247.0 | 5-2 316.5 | 5-3 243.8 | 5-4 350.1 | 5-5 251.7 | 5-6 197.2 | 5-7 189.4 gen2 | 5-8 186.6 | 5-9 219.8 gen2
+# PLAYED World 6: 6-1 196.9 gen2 | 6-2 195.8 gen2 | 6-3 192.3 gen2 | 6-4 201.6 gen2 | 6-5 207.2 gen2 | 6-6 198.6 gen2 | 6-7 197.0 gen2 | 6-8 178.5 | 6-9 251.6 gen2
+# PLAYED World 7: 7-1 211.3 gen2 | 7-2 210.0 | 7-3 227.8 gen2 | 7-4 40.4 | 7-5 205.5 gen2 | 7-6 193.3 gen2 | 7-7 211.8 gen2 | 7-8 213.6 | 7-9 219.0 gen2
+# PLAYED World 8: 8-1 217.9 gen2 | 8-2 218.2 gen2 | 8-3 206.9 gen2 | 8-4 231.1 | 8-5 224.0 gen2 | 8-6 200.7 gen2 | 8-7 242.9 | 8-8 218.3 gen2 | 8-9 287.5 gen2
+# PLAYED World 9: 9-1 215.9 | 9-2 229.5 | 9-3 220.2 | 9-4 234.7 | 9-5 225.0 | 9-6 234.7 | 9-7 221.8 | 9-8 244.5 | 9-9 242.5
+# PLAYED World 10: 10-1 230.7 | 10-2 234.5 | 10-3 238.2 | 10-4 238.5 | 10-5 220.7 | 10-6 223.4 | 10-7 241.5 | 10-8 257.3 | 10-9 255.7
+# GROWTH World 1 -> 2 (gen2 9g+0o -> gen2 8g+1o): whole 212.6 -> 223.7 JUDGED; gen2 212.6 (9) -> 225.4 (8); old NaN (0) -> 185.1 (1); line: at most 6 s shorter (as played)
+# GROWTH World 2 -> 3 (gen2 8g+1o -> old 1g+8o): whole 223.7 -> 172.6; gen2 225.4 (8) -> 169.7 (1); old 185.1 (1) -> 173.0 (8); line: at most 6 s shorter (as played)
+# GROWTH World 3 -> 4 (old 1g+8o -> old 0g+10o): whole 172.6 -> 199.3 JUDGED; gen2 169.7 (1) -> NaN (0); old 173.0 (8) -> 199.3 (10); line: at most 6 s shorter (as played)
+# GROWTH World 4 -> 5 (old 0g+10o -> old 2g+8o): whole 199.3 -> 243.8 JUDGED; gen2 NaN (0) -> 219.8 (2); old 199.3 (10) -> 247.0 (8); line: at most 6 s shorter (as played)
+# GROWTH World 5 -> 6 (old 2g+8o -> gen2 8g+1o): whole 243.8 -> 197.0; gen2 219.8 (2) -> 198.6 (8); old 247.0 (8) -> 178.5 (1); line: at most 6 s shorter (as played)
+# GROWTH World 6 -> 7 (gen2 8g+1o -> mix 6g+3o): whole 197.0 -> 211.3; gen2 198.6 (8) -> 211.8 (6) JUDGED; old 178.5 (1) -> 210.0 (3); line: at most 6 s shorter (as played)
+# GROWTH World 7 -> 8 (mix 6g+3o -> gen2 7g+2o): whole 211.3 -> 218.3; gen2 211.8 (6) -> 218.2 (7) JUDGED; old 210.0 (3) -> 242.9 (2); line: at most 6 s shorter (as played)
+# GROWTH World 8 -> 9 (gen2 7g+2o -> old 0g+9o): whole 218.3 -> 229.5; gen2 218.2 (7) -> NaN (0); old 242.9 (2) -> 229.5 (9); line: at most 6 s shorter (as played)
+# GROWTH World 9 -> 10 (old 0g+9o -> old 0g+9o): whole 229.5 -> 238.2 JUDGED; gen2 NaN (0) -> NaN (0); old 229.5 (9) -> 238.2 (9); line: at most 6 s shorter (as played)
+# FORKS counts: the old population, designed layouts: odd stages ordinary 20 reversed 19; every old-generator stage ordinary 34 reversed 34. 31 old-generator stages (the fixed 0.10.7 population; 3-5, 3-6, 3-7, 3-8, 3-9, 4-2, 4-4 now direct, built here as the old generator laid it) x 3 variants: 14 builds with one fork, 6 of them reversed (at most half); 78 builds with 2+ forks, 16 of them not alternating from ordinary (printed, not a rule: a retry shifts the parity)
+# FORKS counts: the reversed share 34 of 68 = 50% (at most 60%)
+# FORKS counts, AS SHIPPED (printed, not a rule): 24 old-generator stages: designed layouts ordinary 29 reversed 30; 3 builds with one fork, 2 of them reversed
+# speed: machine Intel(R) Xeon(R) Processor @ 2.30GHz x4; reference 60.5 ms median of 75 (min 35, max 83; 58 ms on the CI runner of run 48453927816 (raw p90 296 ms)), scale 0.96; raw thread CPU p90 99 ms, max 382 ms; scaled p90 138 ms, max 348 ms (25 stages)
+# Subtest: every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 38 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+  ---
+  duration_ms: 112278.097722
+  type: 'test'
+  ...
+# Subtest: the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 39 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+  ---
+  duration_ms: 23005.727382
+  type: 'test'
+  ...
+# Subtest: the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+ok 40 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+  ---
+  duration_ms: 0.29911
+  type: 'test'
+  ...
+# Subtest: two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 41 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+  ---
+  duration_ms: 0.158649
+  type: 'test'
+  ...
+# Subtest: the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 42 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+  ---
+  duration_ms: 0.552747
+  type: 'test'
+  ...
+# Subtest: a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+ok 43 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+  ---
+  duration_ms: 0.310682
+  type: 'test'
+  ...
+# Subtest: the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 44 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+  ---
+  duration_ms: 840.786693
+  type: 'test'
+  ...
+# Subtest: ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 45 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+  ---
+  duration_ms: 6735.88169
+  type: 'test'
+  ...
+# Subtest: every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 46 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+  ---
+  duration_ms: 1702.006644
+  type: 'test'
+  ...
+# Subtest: both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 47 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+  ---
+  duration_ms: 72206.094842
+  type: 'test'
+  ...
+# Subtest: some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 48 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+  ---
+  duration_ms: 3645.558669
+  type: 'test'
+  ...
+# Subtest: the lane check catches a lane that cannot be crossed
+ok 49 - the lane check catches a lane that cannot be crossed
+  ---
+  duration_ms: 33.237741
+  type: 'test'
+  ...
+# Subtest: a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 50 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+  ---
+  duration_ms: 3644.72825
+  type: 'test'
+  ...
+# Subtest: skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 51 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+  ---
+  duration_ms: 201.218652
+  type: 'test'
+  ...
+# Subtest: every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 52 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+  ---
+  duration_ms: 1717.080704
+  type: 'test'
+  ...
+# Subtest: fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 53 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+  ---
+  duration_ms: 243.855199
+  type: 'test'
+  ...
+# Subtest: no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 54 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+  ---
+  duration_ms: 1326.538322
+  type: 'test'
+  ...
+# Subtest: animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 55 - animals stand clear of take-offs and landings; narrow landings are rare and late
+  ---
+  duration_ms: 15547.576622
+  type: 'test'
+  ...
+# Subtest: checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 56 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+  ---
+  duration_ms: 593.522159
+  type: 'test'
+  ...
+# Subtest: platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 57 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+  ---
+  duration_ms: 570.638732
+  type: 'test'
+  ...
+# Subtest: a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 58 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+  ---
+  duration_ms: 56.873954
+  type: 'test'
+  ...
+# Subtest: a row or an arc of flowers is one species
+ok 59 - a row or an arc of flowers is one species
+  ---
+  duration_ms: 3740.055713
+  type: 'test'
+  ...
+# Subtest: every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 60 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+  ---
+  duration_ms: 14857.457238
+  type: 'test'
+  ...
+# Subtest: the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 61 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+  ---
+  duration_ms: 7582.478906
+  type: 'test'
+  ...
+# Subtest: generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 62 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+  ---
+  duration_ms: 10661.804064
+  type: 'test'
+  ...
+# Subtest: the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 63 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+  ---
+  duration_ms: 2152.147815
+  type: 'test'
+  ...
+1..63
+# tests 63
+# suites 0
+# pass 63
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 284505.363149
+EXIT 0

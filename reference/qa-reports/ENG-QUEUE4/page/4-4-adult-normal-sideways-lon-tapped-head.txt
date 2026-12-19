@@ -1,0 +1,24 @@
+# 4-4-adult-normal-sideways-lon-tapped-head on ba1e4c7a2 clean 19:02
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"sideways","wall":161,"end":"shrine","g":154.3,"x":20933,"exitX":20970,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! TIME 2:34 SCORE 2,600 BEST New! PETALS 24/25 FOES 0 HITS 0 Meeca's trail: The Wind Lane T"}
+  SAID 3.7s x738: DotFlick up by the post to grab on.Skip tips
+  SAID 4.2s x894: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 4.8s x1051: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 6.3s x1459: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 8.4s x1703: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 11.4s x2074: DotFlick up as you swing forward to leap.
+  SAID 17.1s x3038: DotFlick up to hop up or over.
+  SAID 28.4s x4408: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 29s x4476: Dot+1When the chimes ring, a gust is coming. Hold tight!
+  SAID 33.6s x5038: DotWhen the chimes ring, a gust is coming. Hold tight!
+  SAID 45.8s x6522: DotHear a horn? Hang still till the rope settles.
+  SAID 46.4s x6590: Dot+1Hear a horn? Hang still till the rope settles.
+  SAID 50.5s x7078: DotHear a horn? Hang still till the rope settles.
+  SAID 53.5s x7446: DotSomebody's on the other end of that.
+  SAID 96.6s x13784: DotA flag! Fall, and you start again here.
+  SAID 152.2s x20353: DotReach the shrine to finish the stage.
+EXIT 0
+# LAID x760 "Soldiers' ropes! Grab on. Tap once to let go.": SHOWN at 4.2 s x894 (+134 px from its spot)
+# LAID x4390 "When the chimes ring, a gust is coming. Hold tight!": SHOWN at 28.4 s x4408 (+18 px from its spot)
+# LAID x6470 "Hear a horn? Hang still till the rope settles.": SHOWN at 45.8 s x6522 (+52 px from its spot)
+# LAID x7430 "Somebody's on the other end of that.": SHOWN at 53.5 s x7446 (+16 px from its spot)
+# WAITING at the end: []

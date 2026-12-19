@@ -1,0 +1,9 @@
+# the freeze's tree before its commit: M1's code + whatsNew.ts (0.10.13 entry, the lead's approval 3:08 PM) + package.json 0.10.13, on 9c8c613a42a9c5a9115da7bc6c31787d215ff3bc's worktree
+Tue Dec 15 15:07:45 EST 2026
+tsc EXIT 0
+# tests 86
+# pass 86
+# fail 0
+# todo 0
+EXIT 0
+Tue Dec 15 15:07:59 EST 2026

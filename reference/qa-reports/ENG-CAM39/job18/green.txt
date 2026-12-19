@@ -1,0 +1,9 @@
+# GREEN: the new fixture on 7b9eff36f's code, 9:49 AM ET
+ok 1 - a rescue inside a puzzle room's 3 s wait is not undone by the wait (the first stage that lays a puzzle room with a put-past spot)
+# pass 1
+# fail 0
+
+real	0m11.797s
+user	0m15.917s
+sys	0m0.512s
+EXIT 0

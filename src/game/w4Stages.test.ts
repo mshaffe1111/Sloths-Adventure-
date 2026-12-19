@@ -5,7 +5,7 @@ import { buildProtoStage, EXPERT_SECONDS, G, HAND_STAGES, stageSeconds } from '.
 import { validateStage } from './levelCheck.ts';
 import { reachJump } from './physics.ts';
 import { ROCK, rockFits } from './rockfall.ts';
-import { DT, RealPlay } from './realPlay.ts';
+import { DT, RealPlay, levelConfig, withFixtureConfig } from './realPlay.ts';
 import type { LevelConfig } from './types.ts';
 
 const cfg = (id: string, type: LevelConfig['objectiveType']): LevelConfig =>
@@ -146,9 +146,22 @@ test('4-2: the second twist rides the leaf on a high wind and turns the wind hal
   }
 });
 
-test('4-2 in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds', () => {
+/**
+ * The old generated 4-2's plan (protoStage.ts, plan '4-2') is played by no stage of the game since 4-2 became the hand-made level
+ * "First Glide" (DIRECT-42, direct/level42.ts). As with the ring (ringKillsCounted.test.ts, the lead's ruling 12-14), the real-engine
+ * test of its lesson perches flies that plan under a fixture name; no stage of the game is pinned. Keep or remove the plan: the lead's call.
+ */
+const OLD42_FIXTURE = 'old-4-2-fixture';
+function withOld42<T>(fn: () => T): T {
+  const c: LevelConfig = { ...levelConfig('4-2'), id: OLD42_FIXTURE, name: 'The old generated 4-2 (a test fixture)' };
+  const had = HAND_STAGES[OLD42_FIXTURE];
+  HAND_STAGES[OLD42_FIXTURE] = '4-2';
+  try { return withFixtureConfig(c, fn); } finally { if (had === undefined) delete HAND_STAGES[OLD42_FIXTURE]; else HAND_STAGES[OLD42_FIXTURE] = had; }
+}
+
+test('the old generated 4-2 (a fixture) in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds', () => withOld42(() => {
   for (const s of SEEDS.slice(0, 4)) {
-    const sim = new RealPlay('4-2', s);
+    const sim = new RealPlay(OLD42_FIXTURE, s);
     const st = sim.stage as typeof sim.stage & { proto: { beats: Array<[number, number, string]> } };
     const [b0, b1] = st.proto.beats.find((b) => b[2].startsWith('Learn'))!;
     // the lesson's two drops: a trunk, its perch branch out to the edge, the pit
@@ -184,4 +197,4 @@ test('4-2 in the real engine: a short flick off the lesson perches drops him in 
       }
     }
   }
-});
+}));

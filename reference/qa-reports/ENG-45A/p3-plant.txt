@@ -1,0 +1,89 @@
+TAP version 13
+# Subtest: the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+ok 1 - the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+  ---
+  duration_ms: 0.683064
+  type: 'test'
+  ...
+# Subtest: normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+ok 2 - normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  ---
+  duration_ms: 28.144229
+  type: 'test'
+  ...
+# normal: the far knot freed 3.67 s after he stopped at the slit
+# Subtest: normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+not ok 3 - normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+  ---
+  duration_ms: 5.724379
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:67:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'done' !== 'shut'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'shut'
+  actual: 'done'
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:71:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:23:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:23:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:68:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+ok 4 - easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  ---
+  duration_ms: 3.994332
+  type: 'test'
+  ...
+# easy: the far knot freed 2.33 s after he stopped at the slit
+# Subtest: easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+not ok 5 - easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays tied
+  ---
+  duration_ms: 7.546055
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:67:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    
+    'done' !== 'shut'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'shut'
+  actual: 'done'
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:71:14)
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:23:70)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:132:16)
+    play (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:23:12)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/netSlitRow.test.ts:68:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 3
+# fail 2
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 856.6895
+EXIT 1

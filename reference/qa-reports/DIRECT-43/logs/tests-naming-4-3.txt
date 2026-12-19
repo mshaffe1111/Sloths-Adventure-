@@ -1,0 +1,30 @@
+# test files naming '4-3' / Waterfall Steps, at b485634a5
+== src/game/artDress.test.ts: # pass 7 # fail 0 # todo 0
+== src/game/badges.test.ts: # pass 26 # fail 1 # todo 0
+not ok 15 - naturalist needs all 19 journal creatures: the 11 predators and the 8 met on the road (the glowworms, the 3-1 card, KIT-W3a)
+  location: '/home/user/Sloths-Adventure-/src/game/badges.test.ts:164:1'
+  error: |-
+== src/game/directLevel43.test.ts: # pass 6 # fail 0 # todo 0
+== src/game/dotLines.test.ts: # pass 11 # fail 0 # todo 0
+== src/game/dotTips.test.ts: # pass 14 # fail 0 # todo 0
+== src/game/realPlay.test.ts: # pass 8 # fail 0 # todo 0
+== src/game/stageSheets.test.ts: # pass 8 # fail 1 # todo 0
+not ok 6 - every sheet a built stage draws is in its preload list, for every stage and roll 1-3 (QA 2026-10-29: blank waits at 80, 179, 201 and 650 s)
+  location: '/home/user/Sloths-Adventure-/src/game/stageSheets.test.ts:75:1'
+  error: |-
+== src/game/w4Catch.test.ts: # pass 2 # fail 0 # todo 0
+== src/game/w4Runtime.test.ts: # pass 10 # fail 6 # todo 0
+not ok 3 - a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:73:1'
+  error: "Cannot read properties of undefined (reading '0')"
+not ok 4 - pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:93:1'
+  error: "Cannot read properties of undefined (reading 'findIndex')"
+not ok 5 - a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:120:1'
+  error: "Cannot read properties of undefined (reading 'findIndex')"
+not ok 7 - the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+  location: '/home/user/Sloths-Adventure-/src/game/w4Runtime.test.ts:153:1'
+  error: "Cannot read properties of undefined (reading 'findIndex')"
+== src/game/w4Stage43.test.ts: # pass 17 # fail 0 # todo 0
+== src/game/w4Water.test.ts: # pass 11 # fail 0 # todo 0

@@ -1,0 +1,9 @@
+same     731 -> 731    (   +0 px)  The leaf is bigger than he is. He steps off anyway.
+same    1185 -> 1065   ( -120 px)  Flick up into the trunk to grab it.
+same    5661 -> 5624   (  -37 px)  Chimes! Wind's coming.
+LOST    9031                       Chimes swinging at you? That's a headwind.
+EARLY   9503 -> 7279   (-2224 px)  Flick up to hop up or over.
+EARLY  21153 -> 16110  (-5043 px)  A flag! Fall, and you start again here.
+same   27588 -> 27602  (  +14 px)  Slide down beside the fern to search it.
+NEW          -> 12409                Something shiny out there... too far, for now.
+LOST 1

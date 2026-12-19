@@ -43,8 +43,10 @@ export interface FindDef {
 
 /** the stage of each world (1..9) that hides each kind of find; stage 7 hides the Thorn Gate in World 7 and stage 10 is the boss */
 export const FIND_STAGE: Record<FindKind, number> = { note: 2, keepsake: 5, book: 8, pocket: 6, notch: 4, snail: 3 };
-/** a world whose stages hide a find somewhere else, by design (World 4: the ribbon is behind the falls in 4-3, Waterfall Steps) */
-export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 3, snail: 9 }, 5: { snail: 9 } };
+/** a world whose stages hide a find somewhere else, by design (World 4: the ribbon on the highest ledge of 4-2, The Falls, up the spray:
+ *  direct/level42.ts; Grandma's note on 4-3, Not in a Hurry, where its story belongs: the lead's ruling 12-14; on Meeca's leaf,
+ *  direct/level43.ts) */
+export const FIND_STAGE_IN: Record<number, Partial<Record<FindKind, number>>> = { 4: { keepsake: 2, note: 3, snail: 9 }, 5: { snail: 9 } };
 /** the stage of world `world` that hides each kind of find */
 export const findStage = (world: number, kind: FindKind): number => FIND_STAGE_IN[world]?.[kind] ?? FIND_STAGE[kind];
 
@@ -126,12 +128,12 @@ export const FINDS: FindDef[] = [
     id: 'w4_note', world: 4, kind: 'note', paper: 'journal',
     title: 'Not a door',
     hint: 'World 4, in plain sight. Look for a pink bell.',
-    pages: [{ text: "Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.\n\nGrandma said the Heartbloom only opens for people who aren't in a hurry. I always thought she was being poetic. I'm starting to think she was giving instructions.\n\nLove, M." }],
+    pages: [{ text: "Pokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M." }],
   },
   {
     id: 'w4_keepsake', world: 4, kind: 'keepsake', icon: 'ribbon-knot',
     title: 'Half a ribbon',
-    hint: 'World 4, hidden. Crouch beside a fern.',
+    hint: 'World 4, hidden. Up where the spray goes.',
     pages: [{ text: 'Half of a pink ribbon, the end torn clean across. A knot is still tied in it. Somewhere, someone is keeping the other half.' }],
   },
   {
@@ -353,6 +355,22 @@ export function allFound(found: string[]): boolean {
 export const allOf = (set: FindDef[], found: string[]) => set.length > 0 && set.every((f) => found.includes(f.id));
 
 /** the find that hides in this stage, if there is one */
+/**
+ * Every find a stage lays, from every source the engine lays one (ENG-43A-FINDS, the lead 12-15 5:41 PM: 4-3's note is given by its
+ * leaf, so a count of its find collectibles alone read 0):
+ *  - a find to touch: a collectible of type 'find' (`c`);
+ *  - a find a patience spot gives as it opens, kept silently as Dot reads it (proto.w4.patience[i].find, lay.ts PatienceRow): `spot` i.
+ * One rule for the engine and its checks: addFinds places none where a spot gives the stage's find, and finds.test.ts and
+ * findsPlaced.test.ts count a stage's finds with this.
+ */
+export function stageFinds<C extends { type: string; findId?: string }>(stage: { collectibles: readonly C[]; proto?: unknown }): Array<{ findId: string; c?: C; spot?: number }> {
+  const out: Array<{ findId: string; c?: C; spot?: number }> = [];
+  for (const c of stage.collectibles) if (c.type === 'find') out.push({ findId: c.findId ?? '', c });
+  const spots = (stage.proto as { w4?: { patience?: ReadonlyArray<{ find?: string }> } } | null | undefined)?.w4?.patience ?? [];
+  spots.forEach((q, spot) => { if (q.find) out.push({ findId: q.find, spot }); });
+  return out;
+}
+
 export function findForStage(world: number, mini: number): FindDef | null {
   for (const kind of Object.keys(FIND_STAGE) as FindKind[]) {
     if (findStage(world, kind) === mini) return FIND_BY_ID[`w${world}_${kind}`] ?? null;
@@ -419,8 +437,8 @@ export const DOT_HINTS: Record<string, string> = {
   w3_keepsake: 'Sleeping Vines: where the glowworms are still awake.',
   w3_book: "Throw the Light: after the pits, rest where it's quiet.",
   w3_snail: 'Footprints in a Circle? Some of those prints are very slow.',
-  w4_note: 'First Glide. Look down while you float. Pink bells!',
-  w4_keepsake: 'Wait in the cave behind the first falls. Check the back.',
+  w4_note: 'Not in a Hurry. Wait by the rolled leaf. Pink bells!',
+  w4_keepsake: 'First Glide. Ride the spray up, leaf open. Way up!',
   w4_book: 'Nests on the Cliff hide more than eggs. Peek everywhere.',
   w4_pocket: 'Above the Mist. I dropped it flying, it could be anywhere!',
   w4_snail: "Early in The Aerie. He can't have got far.",

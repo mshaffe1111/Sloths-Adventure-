@@ -1,0 +1,75 @@
+# located 58 names; by file:
+  +  18 src/game/directLevel42.test.ts (changed)
+  +  16 src/game/stepToy.test.ts (changed)
+  +   6 src/game/windLane.test.ts (changed)
+  +   4 src/game/dotStoryPanel.test.ts (changed)
+  +   3 src/game/restLanding.test.ts (changed)
+  +   2 src/game/featherArt.test.ts (changed)
+  +   2 src/game/skills.test.ts (changed)
+  +   1 src/game/w4Stage46.test.ts (changed)
+  +   1 src/game/w4Stages.test.ts (changed)
+  +   1 src/game/wayside.test.ts (changed)
+  -   1 src/game/skills.test.ts (changed)
+  -   1 src/game/w4Stage46.test.ts (changed)
+  -   1 src/game/w4Stages.test.ts (changed)
+  -   1 src/game/wayside.test.ts (changed)
+# not located: 0
+# every name:
+   + 1x [src/game/windLane.test.ts (changed, 135 chars)] 4-4's own headwind (its taught lane, dir -1, crossed going east): cut a plain jump's gap into its footing and the headwind fault stands
+   + 1x [src/game/w4Stage46.test.ts (changed, 115 chars)] 4-6 is hand-built, and comes after the leaf is taught (4-2 First Glide is the first stage that needs it, DIRECT-42)
+   + 1x [src/game/directLevel42.test.ts (changed, 97 chars)] Easy is never harder in any number: every gap narrower by its kind's EASY, every Normal flag and heart, a heart by every flag; flags before the last d
+   + 1x [src/game/skills.test.ts (changed, 125 chars)] Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-2 (First Glide, DIRECT-42; it was 4-7 The Long Drop)
+   + 1x [src/game/windLane.test.ts (changed, 59 chars)] a gust row's own `up` lays its box that tall over its floor
+   + 1x [src/game/directLevel42.test.ts (changed, 104 chars)] a miss is soft: the low road under the way back (and no climb up from it but the rock's); a catch or basin under every top door and spray door, reachi
+   + 1x [src/game/featherArt.test.ts (changed, 144 chars)] a soft warm halo is drawn UNDER the feather, 1.6 x its box, turned with it, baked once: cream, alpha 0.45 at most, no hard edge (the lead 12-14)
+   + 1x [src/game/restLanding.test.ts (changed, 94 chars)] at rest the landing asked for is its near part and the air over it; walking, its lip as before
+   + 1x [src/game/directLevel42.test.ts (changed, 178 chars)] each door by its kind: past any jump without the leaf; a plain door STEP down; a gust door a real gap the leaf crosses without the gust; a spray door 
+   + 1x [src/game/dotStoryPanel.test.ts (changed, 119 chars)] easy: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+   + 1x [src/game/dotStoryPanel.test.ts (changed, 113 chars)] easy: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+   + 1x [src/game/directLevel42.test.ts (changed, 96 chars)] every way-back door is a gap he walked under: right over a hollow or a gust lane of the low road
+   + 1x [src/game/stepToy.test.ts (changed, 96 chars)] jumpHold: a hold begins only with a press; a hold kept from a press carries on; a let-go ends it
+   + 1x [src/game/skills.test.ts (changed, 122 chars)] lastStageBefore: the last stage before each skill may be required, moving with its requiredFromStage (no stage of its own)
+   + 1x [src/game/directLevel42.test.ts (changed, 122 chars)] no way up skips a pass: every ledge of the top and the way back stands out of a double jump over whatever is under it (the fence's top too)
+   + 1x [src/game/dotStoryPanel.test.ts (changed, 119 chars)] normal: after each panel closes her card waits a breath (STORY_BREATH_MS), then is free to fade back in: never a snap (job 15b)
+   + 1x [src/game/dotStoryPanel.test.ts (changed, 113 chars)] normal: the guide is told a story panel is up on exactly its frames, and keeps the drifting feather's box in her must set
+   + 1x [src/game/wayside.test.ts (changed, 82 chars)] only the stages that hide a fern (a keepsake in 5, or 2 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and 
+   + 1x [src/game/directLevel42.test.ts (changed, 135 chars)] petals spread out on EACH pass of the loop (Matt 10-30: at most 2 screens + 400 px without one, petals.test), the same on both settings
+   + 1x [src/game/directLevel42.test.ts (changed, 109 chars)] played: every bot reaches the shrine on its own feet, both settings, no rescue, none under the 2-minute floor
+   + 1x [src/game/directLevel42.test.ts (changed, 121 chars)] played: the leaf's lesson, Dot's line and the warm-air line are each said once, where the file put them, on both settings
+   + 1x [src/game/windLane.test.ts (changed, 102 chars)] the box must hold his jump from its footing: up 100 lets go of him mid-jump (a fault), up 200 holds it
+   + 1x [src/game/directLevel42.test.ts (changed, 164 chars)] the doors: seven on the way back and seven on the top, kinds mixed (no two neighbours alike), the two orders not one copy, no shelf between two doors 
+   + 1x [src/game/stepToy.test.ts (changed, 33 chars)] the drivers, fake: walked off the stone, a hold begun with a flick opens the leaf
+   + 1x [src/game/stepToy.test.ts (changed, 28 chars)] the drivers, fake: walked off the stone, a hold with no flick opens nothing
+   + 1x [src/game/stepToy.test.ts (changed, 33 chars)] the drivers, touch: walked off the stone, a hold begun with a flick opens the leaf
+   + 1x [src/game/stepToy.test.ts (changed, 28 chars)] the drivers, touch: walked off the stone, a hold with no flick opens nothing
+   + 1x [src/game/featherArt.test.ts (changed, 127 chars)] the feather is drawn from its painting, 64 x 16, turned both ways as it drifts and still on the far ledge (never the boss dart)
+   + 1x [src/game/directLevel42.test.ts (changed, 40 chars)] the fence: a waist-high wall on the vine top's shelf at the fence door's lip; Dot shows that door from it, once
+   + 1x [src/game/directLevel42.test.ts (changed, 118 chars)] the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first, in the wind's way
+   + 1x [src/game/directLevel42.test.ts (changed, 131 chars)] the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+   + 1x [src/game/directLevel42.test.ts (changed, 136 chars)] the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the leaf's lesson the kit's own; the two falls panels by id, in order
+   + 1x [src/game/stepToy.test.ts (changed, 132 chars)] the leaf flick, in a lift: low in the spray, 50 px over its basin (no real drop under him), he flicks so the spray can lift the leaf
+   + 1x [src/game/stepToy.test.ts (changed, 121 chars)] the leaf flick, rule 1: falling 60 px over a floor he wants the leaf but makes no flick; 250 px over the hollow he flicks
+   + 1x [src/game/stepToy.test.ts (changed, 148 chars)] the leaf flick, rule 2: mid-hop with his own second flick still to come, the leaf's flick is that second flick (marked pressed, never pressed again)
+   + 1x [src/game/directLevel42.test.ts (changed, 126 chars)] the leaf is needed: without it (the level check as 4-1, a stage where the leaf is not yet required) the shrine is out of reach
+   + 1x [src/game/directLevel42.test.ts (changed, 155 chars)] the leaf lesson is up long enough before the first step-off; the feather lets go ahead of him and lands across it; the panels where it lies, on firm g
+   + 1x [src/game/directLevel42.test.ts (changed, 147 chars)] the leaf taught over soft hollows: a step-off, a wider one, a real gap, each by its own move, each over moss deeper than a jump with a vine back up
+   + 1x [src/game/w4Stages.test.ts (changed, 169 chars)] the old generated 4-2 (a fixture) in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up t
+   + 1x [src/game/restLanding.test.ts (changed, 84 chars)] the real engine, upright: a short stop at the door's edge (land, then hop) moves nothing; a long one frames the landing (REST_LAND.dwell)
+   + 1x [src/game/directLevel42.test.ts (changed, 120 chars)] the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line
+   + 1x [src/game/directLevel42.test.ts (changed, 156 chars)] the spray doors and the grown-up's route: each spray stands on its basin, clear, rising past the shelf it lifts him to; the keepsake on the highest le
+   + 1x [src/game/stepToy.test.ts (changed, 55 chars)] the step toy, adult easy, FakeInput: off the raised stone the leaf opens and he lands across
+   + 1x [src/game/stepToy.test.ts (changed, 55 chars)] the step toy, adult easy, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+   + 1x [src/game/stepToy.test.ts (changed, 55 chars)] the step toy, adult normal, FakeInput: off the raised stone the leaf opens and he lands across
+   + 1x [src/game/stepToy.test.ts (changed, 55 chars)] the step toy, adult normal, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+   + 1x [src/game/stepToy.test.ts (changed, 55 chars)] the step toy, kid easy, FakeInput: off the raised stone the leaf opens and he lands across
+   + 1x [src/game/stepToy.test.ts (changed, 55 chars)] the step toy, kid easy, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+   + 1x [src/game/stepToy.test.ts (changed, 55 chars)] the step toy, kid normal, FakeInput: off the raised stone the leaf opens and he lands across
+   + 1x [src/game/stepToy.test.ts (changed, 55 chars)] the step toy, kid normal, the game's InputEngine (the page's touch path): off the raised stone the leaf opens and he lands across
+   + 1x [src/game/windLane.test.ts (changed, 126 chars)] toy loop: a real eastward headwind over a gap too wide for it still errors (the low road, dir -1, a gap he crosses going east)
+   + 1x [src/game/windLane.test.ts (changed, 106 chars)] toy loop: the check reads lane A as crossed westward (the east lip is fewer hops from the spawn), and lane B's footing is its floor alone
+   + 1x [src/game/windLane.test.ts (changed, 98 chars)] toy loop: the westward lanes are tailwinds for him and the high catch is no footing: no wind fault
+   + 1x [src/game/restLanding.test.ts (changed, 40 chars)] upright: him and the landing's first REST_LAND.frame px framed together
+   - 1x [src/game/w4Stages.test.ts (changed, 139 chars)] 4-2 in the real engine: a short flick off the lesson perches drops him in a soft pit, two hops out either way, back up the trunk in seconds
+   - 1x [src/game/w4Stage46.test.ts (changed, 88 chars)] 4-6 is hand-built, and is judged without the leaf (4-7 is the first stage that needs it)
+   - 1x [src/game/skills.test.ts (changed, 90 chars)] Leaf Glide is taught by 4-1 (when the ledge gives way) and needed from 4-7 (The Long Drop)
+   - 1x [src/game/wayside.test.ts (changed, 82 chars)] only the stages that hide a fern (a keepsake in 5, or 3 in World 4; a book in 8; Dot's pocket in 6 of Worlds 4-9; the Notch in 1-4) get the hint, and 

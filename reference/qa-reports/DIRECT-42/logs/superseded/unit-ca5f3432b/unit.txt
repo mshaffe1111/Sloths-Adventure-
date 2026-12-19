@@ -1,0 +1,14 @@
+=== shard 1
+# unit shard 1/12 on ca5f3432b, started 9:43 PM
+# tests 462
+# pass 455
+# fail 7
+# cancelled 0
+# EXIT 1 9:56 PM
+not ok 104 - finds never share a stage with a boss or the Thorn Gate
+not ok 105 - each find sits in its own stage, on ground the player can reach, clear of the start and exit
+not ok 299 - normal: the leaf toy passes the level check with the leaf, and fails without it
+not ok 301 - easy: the leaf toy passes the level check with the leaf, and fails without it
+not ok 380 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+not ok 391 - the lane check catches a lane that cannot be crossed
+not ok 401 - a row or an arc of flowers is one species

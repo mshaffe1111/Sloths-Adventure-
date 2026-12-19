@@ -1,0 +1,24 @@
+# castBots 4-3 seeds 1-40 both settings, every tier, on 6ce526f55988bdb8e21d975181430003c6584889 (M1b, wt43); rows castBots-4-3-s1-40-6ce526f55-rows.jsonl
+Thu Dec 17 16:58:41 EST 2026
+castBots 4-3, seeds 1-40; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 40/40; under the floor 0; time median 143.5 s (min 142.9); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 40/40; under the floor 0; time median 125.3 s (min 124.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 40/40; under the floor 0; time median 143.1 s (min 142.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 40/40; under the floor 0; time median 124.8 s (min 124.5); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 37/40; under the floor 0; time median 355 s (min 305.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 3: shrine rescued x1  (seeds 35,13,17)
+        rescued at: x 8640 (set down here 8 times) 1; x 12963 (the way on is 260 px down) 1; x 16640 (set down here 8 times) 1
+child  easy   PASS 32/40; under the floor 0; time median 236.4 s (min 212.1); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 8: shrine rescued x1  (seeds 16,28,40,7,15,25,29,14)
+        rescued at: x 8640 (set down here 8 times) 6; x 16640 (set down here 8 times) 2
+middle normal PASS 39/40; under the floor 0; time median 197 s (min 175.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 22)
+        rescued at: x 8640 (set down here 8 times) 1
+middle easy   PASS 38/40; under the floor 0; time median 164.1 s (min 151.4); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 1,22)
+        rescued at: x 8640 (set down here 8 times) 2
+expert normal PASS 38/40; under the floor 0; time median 170 s (min 156.7); hits 0 lives 0 (none); cleared none; told of traps 0/40; first trap sprung 0/40; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 7,13)
+        rescued at: x 8640 (set down here 8 times) 2
+EXIT 0
+Thu Dec 17 16:59:21 EST 2026

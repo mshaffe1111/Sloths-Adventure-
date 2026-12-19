@@ -3,7 +3,7 @@
  * The stage loader (stageGenerator.ts generateStage, which the game and every tool build through) asks here first for a stage id.
  * An id that is not listed gets exactly the stage it got before (registry.test.ts). The next direct level is one more line.
  */
-import { layDirect, withRooms, withToyW4, type DirectLevel, type Setting } from './lay.ts';
+import { layDirect, withPatience, withRooms, withToyW4, withW4Extras, type DirectLevel, type Setting } from './lay.ts';
 import { LEVEL_32 } from './level32.ts';
 import { LEVEL_33 } from './level33.ts';
 import { LEVEL_34 } from './level34.ts';
@@ -12,6 +12,12 @@ import { LEVEL_36 } from './level36.ts';
 import { LEVEL_37 } from './level37.ts';
 import { LEVEL_38 } from './level38.ts';
 import { LEVEL_39 } from './level39.ts';
+import { LEVEL_41 } from './level41.ts';
+import { LEVEL_42 } from './level42.ts';
+import { LEVEL_43 } from './level43.ts';
+import { LEVEL_44 } from './level44.ts';
+import { LEVEL_45 } from './level45.ts';
+import { LEVEL_46 } from './level46.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { LevelConfig } from '../types.ts';
 
@@ -24,6 +30,12 @@ export const DIRECT_LEVELS: Record<string, DirectLevel> = {
   [LEVEL_37.id]: LEVEL_37,
   [LEVEL_38.id]: LEVEL_38,
   [LEVEL_39.id]: LEVEL_39,
+  [LEVEL_41.id]: LEVEL_41,
+  [LEVEL_42.id]: LEVEL_42,
+  [LEVEL_43.id]: LEVEL_43,
+  [LEVEL_44.id]: LEVEL_44,
+  [LEVEL_45.id]: LEVEL_45,
+  [LEVEL_46.id]: LEVEL_46,
 };
 
 /** a direct level's stage for this setting, or undefined when the id is not a direct level (a world's secret stage never is) */
@@ -32,7 +44,11 @@ export function directStage(config: LevelConfig, setting: Setting, levels: Recor
   // (one layout today; whether a level gets more is Matt's open decision, and nothing here picks between them yet)
   if (!level) return undefined;
   const st = layDirect(config, level.layouts[0][setting], setting);
-  // (a toy's own kit rooms and World 4 falls pieces, after its rows': lay.ts DirectLevel.rooms and .w4)
+  // (a toy's own kit rooms, patience spots and World 4 falls pieces, after its rows': lay.ts DirectLevel.rooms, .patience and .w4)
   const roomed = level.rooms ? withRooms(st, level.rooms) : st;
-  return level.w4 ? withToyW4(roomed, level.w4) : roomed;
+  const patient = level.patience ? withPatience(roomed, level.patience) : roomed;
+  // (a toy's own World 4 pieces (falls, plugs, pools, a thief: withToyW4), then its own World 4 extras (a lookout capuchin, a curtain:
+  //  withW4Extras); two hooks since REL-45 joined 4-3's falls toy and 4-5's lookout toy, which had each named theirs `w4`)
+  const toyed = level.w4 ? withToyW4(patient, level.w4) : patient;
+  return level.w4Extras ? withW4Extras(toyed, level.w4Extras()) : toyed;
 }

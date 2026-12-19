@@ -1,0 +1,13 @@
+# M1b identity on 7c02ac6b08684b468c9331fcddc2da0ee90f2216 (Mon Dec 14 23:23:00 EST 2026)
+== no file over 1 MiB ADDED outside public/ vs d0d425734efbf3cc346c3a031dcd0acef5b8f7d6:
+  (end)
+== the candidate == de0212a0e's tree, outside job 16's six files, freeze 3's own reports (REL-1213, ENG-CAM39/job16) and the 57 left out + their notes:
+git diff --quiet EXIT 0
+== the 6 notes added:
+reference/qa-reports/ENG-41A/logs/STILLS-OFF-MAIN.md
+reference/qa-reports/ENG-41A/pics-claw/STILLS-OFF-MAIN.md
+reference/qa-reports/ENG-41A/pics/STILLS-OFF-MAIN.md
+reference/qa-reports/ENG-42A/logs/STILLS-OFF-MAIN.md
+reference/qa-reports/ENG-FALL/logs/1212/STILLS-OFF-MAIN.md
+reference/qa-reports/ENG-W4/logs/STILLS-OFF-MAIN.md
+EXIT 0

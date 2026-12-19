@@ -1,0 +1,184 @@
+# directLevel42.test.ts on f23cbe18f+wip 10:13 PM
+TAP version 13
+# bots to the shrine: 10/10; the quickest 148.3 s
+# Subtest: the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line
+ok 1 - the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line
+  ---
+  duration_ms: 15.207294
+  type: 'test'
+  ...
+# Subtest: the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the leaf's lesson the kit's own; the two falls panels by id, in order
+ok 2 - the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the leaf's lesson the kit's own; the two falls panels by id, in order
+  ---
+  duration_ms: 1.411441
+  type: 'test'
+  ...
+# Subtest: the leaf lesson is up long enough before the first step-off; the feather lets go ahead of him and lands across it; the panels where it lies, on firm ground
+ok 3 - the leaf lesson is up long enough before the first step-off; the feather lets go ahead of him and lands across it; the panels where it lies, on firm ground
+  ---
+  duration_ms: 1.756022
+  type: 'test'
+  ...
+# Subtest: the leaf taught over soft hollows: a step-off, a wider one, a real gap, each by its own move, each over moss deeper than a jump with a vine back up
+ok 4 - the leaf taught over soft hollows: a step-off, a wider one, a real gap, each by its own move, each over moss deeper than a jump with a vine back up
+  ---
+  duration_ms: 10.929792
+  type: 'test'
+  ...
+# Subtest: the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first, in the wind's way
+ok 5 - the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first, in the wind's way
+  ---
+  duration_ms: 0.283849
+  type: 'test'
+  ...
+# Subtest: the doors: seven on the way back and seven on the top, kinds mixed (no two neighbours alike), the two orders not one copy, no shelf between two doors over SHELF_MAX
+ok 6 - the doors: seven on the way back and seven on the top, kinds mixed (no two neighbours alike), the two orders not one copy, no shelf between two doors over SHELF_MAX
+  ---
+  duration_ms: 0.357764
+  type: 'test'
+  ...
+# Subtest: every way-back door is a gap he walked under: right over a hollow or a gust lane of the low road
+ok 7 - every way-back door is a gap he walked under: right over a hollow or a gust lane of the low road
+  ---
+  duration_ms: 0.1754
+  type: 'test'
+  ...
+# Subtest: each door by its kind: past any jump without the leaf; a plain door STEP down; a gust door a real gap the leaf crosses without the gust; a spray door lifts to a higher shelf; the fence's door from the fence's top
+ok 8 - each door by its kind: past any jump without the leaf; a plain door STEP down; a gust door a real gap the leaf crosses without the gust; a spray door lifts to a higher shelf; the fence's door from the fence's top
+  ---
+  duration_ms: 0.19982
+  type: 'test'
+  ...
+# Subtest: the fence: a waist-high wall on the vine top's shelf at the fence door's lip; Dot shows that door from it, once
+ok 9 - the fence: a waist-high wall on the vine top's shelf at the fence door's lip; Dot shows that door from it, once
+  ---
+  duration_ms: 1.368593
+  type: 'test'
+  ...
+# Subtest: a miss is soft: the low road under the way back (and no climb up from it but the rock's); a catch or basin under every top door and spray door, reaching on under the far shelf, with a climb back
+ok 10 - a miss is soft: the low road under the way back (and no climb up from it but the rock's); a catch or basin under every top door and spray door, reaching on under the far shelf, with a climb back
+  ---
+  duration_ms: 1.610772
+  type: 'test'
+  ...
+# Subtest: no way up skips a pass: every ledge of the top and the way back stands out of a double jump over whatever is under it (the fence's top too)
+not ok 11 - no way up skips a pass: every ledge of the top and the way back stands out of a double jump over whatever is under it (the fence's top too)
+  ---
+  duration_ms: 1.398998
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/directLevel42.test.ts:196:1'
+  failureType: 'testCodeFailure'
+  error: 'normal: the ledge at x 13030 y 1020 is 80 px over the ledge at x 13030 y 1100'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/directLevel42.test.ts:205:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the spray doors and the grown-up's route: each spray stands on its basin, clear, rising past the shelf it lifts him to; the keepsake on the highest ledge; the keepsake and the leaf moved here
+not ok 12 - the spray doors and the grown-up's route: each spray stands on its basin, clear, rising past the shelf it lifts him to; the keepsake on the highest ledge; the keepsake and the leaf moved here
+  ---
+  duration_ms: 2.502201
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/directLevel42.test.ts:210:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+    + actual - expected
+    
+    + 'First Glide. Ride the spray up, leaf open. Way up!'
+    - 'World 4, hidden. Up where the spray goes.'
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 'World 4, hidden. Up where the spray goes.'
+  actual: 'First Glide. Ride the spray up, leaf open. Way up!'
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/directLevel42.test.ts:227:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: the leaf is needed: without it (the level check as 4-1, a stage where the leaf is not yet required) the shrine is out of reach
+ok 13 - the leaf is needed: without it (the level check as 4-1, a stage where the leaf is not yet required) the shrine is out of reach
+  ---
+  duration_ms: 20.618988
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: every gap narrower by its kind's EASY, every Normal flag and heart, a heart by every flag; flags before the last door and the exit
+ok 14 - Easy is never harder in any number: every gap narrower by its kind's EASY, every Normal flag and heart, a heart by every flag; flags before the last door and the exit
+  ---
+  duration_ms: 0.451376
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+not ok 15 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 9.790682
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/directLevel42.test.ts:252:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    normal: the level check
+    + actual - expected
+    
+    + [
+    +   'wind zone at x=10870: a 460px gap is wider than a plain jump',
+    +   'wind zone at x=10870: a headwind of 120 makes the 460px gap too far even for a double jump',
+    +   'wind zone at x=4770: a 210px gap is wider than a plain jump',
+    +   'wind zone at x=4770: a headwind of 120 makes the 210px gap too far even for a double jump'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'wind zone at x=10870: a 460px gap is wider than a plain jump'
+    1: 'wind zone at x=10870: a headwind of 120 makes the 460px gap too far even for a double jump'
+    2: 'wind zone at x=4770: a 210px gap is wider than a plain jump'
+    3: 'wind zone at x=4770: a headwind of 120 makes the 210px gap too far even for a double jump'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/directLevel42.test.ts:255:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# Subtest: played: the leaf's lesson and Dot's line are each said once, where the file put them, on both settings
+ok 16 - played: the leaf's lesson and Dot's line are each said once, where the file put them, on both settings
+  ---
+  duration_ms: 43.043161
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue, none under the 2-minute floor
+ok 17 - played: every bot reaches the shrine on its own feet, both settings, no rescue, none under the 2-minute floor
+  ---
+  duration_ms: 4315.333463
+  type: 'test'
+  ...
+1..17
+# tests 17
+# suites 0
+# pass 14
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 5290.140817
+# EXIT 1

@@ -1,0 +1,30 @@
+TAP version 13
+# Subtest: riding a wake while another blows far off, he keeps over the middle of his own
+not ok 1 - riding a wake while another blows far off, he keeps over the middle of his own
+  ---
+  duration_ms: 1933.259462
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/merge46/tools/inspect/firsttimer.test.ts:451:1'
+  failureType: 'testCodeFailure'
+  error: `at x 5030 in the wake at 5000-5200 he steers right, to its middle (not to the far wake's): {"left":true,"right":false}`
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/merge46/tools/inspect/firsttimer.test.ts:465:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3573.801726

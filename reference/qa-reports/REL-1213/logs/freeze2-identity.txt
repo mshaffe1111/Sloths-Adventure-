@@ -1,0 +1,8 @@
+# freeze 2 identity on e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2 (Mon Dec 14 16:16:27 EST 2026)
+$ git diff --stat b2ffa2c67 e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2 -- src tools scripts package.json package-lock.json
+(end of output; lines above: 0)
+$ git diff --stat b2ffa2c67 e0b7ba89a9dbdeaa596d97c8ff69077885fc23f2 (all; only reference/ expected)
+ .../qa-reports/REL-1213/tools/scratch-build.txt    |   4 +
+ 14 files changed, 1622 insertions(+)
+stageSheets.ts == route39 final: yes
+freeze message has no skip: 0

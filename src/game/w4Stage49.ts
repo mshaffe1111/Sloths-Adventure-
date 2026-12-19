@@ -460,7 +460,7 @@ export function buildAerie(config: LevelConfig, seed: number): GeneratedStage & 
     const top = shelf(E - 470, E, foot - (n + 1) * rise);
     hidden.push(top.id);
     if (first) {
-      hint(cx - 560, 'Mist again! Stand still at the foot and it settles to show the ledges. Then remember the way');
+      hint(cx - 560, 'Mist again! Stand still at the foot to settle it.');
       hint(cx - 260, 'And the wind blows across it. Wait for the chimes to stop, then climb in the calm');
       // while he stands still for the mist, one of the Sovereign's feathers drifts down through it; Dot says so at the top
       omens.push({ kind: 'feather', x: cx - 160, y: foot });

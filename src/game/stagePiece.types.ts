@@ -157,9 +157,14 @@ export interface StagePiece {
   respawn?(host: PieceHost): void;
   /** does it hurt him now; null when not. Asked once a step, after every piece has stepped */
   hurts?(host: PieceHost): PieceHurt | null;
+  /** is (x, y) in rising air this piece blows now (4-6's wake, pieces/divePiece.ts): an open leaf there is lifted (engine.ts glideLift) */
+  lifts?(x: number, y: number): boolean;
   /** the lights this piece cuts in the dark veil this frame (world px, pushed onto `out`): Dot's lamp (pieces/lampPiece.ts). Returns the
    *  veil's strongest strength it allows while it lights (the grotto's faint glow: 1 - LAMP.ambient), or nothing */
   veil?(host: PieceHost, out: import('./lightField.ts').VeilLight[]): number | void;
+  /** the boxes (world px) of what this piece shows that the stage is ABOUT right now (4-2's feather while it drifts): pushed onto `out`,
+   *  they join Dot's `must` set (GuideView.wants, dotGuidePerch.ts placeBubble), so her card never covers them (ENG-CAM39 job 15) */
+  guideWants?(out: Array<{ x0: number; y0: number; x1: number; y1: number }>): void;
   /** what Dot reads of the light this frame (3-4's hum, dotLight.ts): a piece that makes her light writes `out` (on: true); others leave it */
   dotLight?(host: PieceHost, out: import('./dotLight.ts').DotLight): void;
   /** he has reached the open exit (the door's own moment begins): a piece's exit moment starts here */

@@ -1,0 +1,63 @@
+# plant 2: the once flag ignored
+TAP version 13
+# Subtest: normal: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+not ok 1 - normal: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+  ---
+  duration_ms: 36.659781
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/exitSpotLine.test.ts:36:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    said once (2)
+    
+    2 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 2
+  operator: 'strictEqual'
+  stack: |-
+    <anonymous> (/home/user/Sloths-Adventure-/src/game/exitSpotLine.test.ts:56:14)
+    withFixtureConfig (/home/user/Sloths-Adventure-/src/game/realPlay.ts:123:16)
+    withToy (/home/user/Sloths-Adventure-/src/game/exitSpotLine.test.ts:21:5)
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/exitSpotLine.test.ts:37:5)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: normal: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+ok 2 - normal: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+  ---
+  duration_ms: 14.526817
+  type: 'test'
+  ...
+# Subtest: easy: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+ok 3 - easy: stopping in the great bud's box, short of the door, Dot says why the shrine is shut, at once, as the locked exit's line, once
+  ---
+  duration_ms: 9.258034
+  type: 'test'
+  ...
+# Subtest: easy: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+ok 4 - easy: walking straight to the door, the line comes once on the way in, and the door does not say it again while it is up
+  ---
+  duration_ms: 13.109955
+  type: 'test'
+  ...
+# Subtest: an exit spot already open, or a spot that is not an exit, says nothing on entering its box
+ok 5 - an exit spot already open, or a spot that is not an exit, says nothing on entering its box
+  ---
+  duration_ms: 6.158208
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 4
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1179.01529
+EXIT 1

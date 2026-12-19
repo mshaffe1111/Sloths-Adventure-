@@ -1,0 +1,35 @@
+head: 3559110250916f58c39ff6e958cd9fac072f742e (M1, worktree wt-main)
+Tue Dec 15 19:07:28 UTC 2026
+== P2 again, its error line: 4-2's warm line beforeX west of its x
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: "direct level 4-2: line 'Warm air off the spray! Glide into it and up you go.' in beat '2 the way back': its beforeX 8150 is under its x 8250 (it could never be said)"
+# pass 0
+# fail 1
+== S1 main's side (band): 4-1 + a line banded where no floor is
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-1: nowhere to stand where "A plant line." shows'
+# pass 0
+# fail 1
+== S2 t-direct-42's side (beforeX): 4-2 + a line whose beforeX is west of its x
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: "direct level 4-2: line 'A plant line.' in beat '2 the way back': its beforeX 8150 is under its x 8250 (it could never be said)"
+# pass 0
+# fail 1
+== S3 t-direct-42's side (band at his feet): 4-2 + a line banded 3000 px over the shelf
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-2: nowhere to stand where "A plant line." shows'
+# pass 0
+# fail 1
+== S0 baseline
+# pass 1
+# fail 0
+Tue Dec 15 19:07:40 UTC 2026
+EXIT 0
+== S2b t-direct-42's side (beforeX): 4-2 + a line whose beforeX is 1 px past its x (lay.ts accepts it; no stand spot is west of it)
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  error: '4-2: nowhere to stand where "A plant line." shows'
+# pass 0
+# fail 1
+clean
+Tue Dec 15 19:07:49 UTC 2026
+EXIT 0

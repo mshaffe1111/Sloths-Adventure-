@@ -1,0 +1,20 @@
+castBots 4-3, seeds 1-20; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 18/20; under the floor 18; time median 100.5 s (min 99.9); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 2: shrine rescued x1  (seeds 3,16)
+kid    easy   PASS 18/20; under the floor 18; time median 90.1 s (min 89.4); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x2  (seeds 1)
+        fail 1: shrine rescued x1  (seeds 16)
+adult  normal PASS 20/20; under the floor 20; time median 99.9 s (min 99.6); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 20/20; under the floor 20; time median 89.4 s (min 89.2); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 12/20; under the floor 0; time median 238.6 s (min 223); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 7: shrine rescued x1  (seeds 17,6,10,18,7,19,20)
+        fail 1: shrine rescued x2  (seeds 12)
+child  easy   PASS 11/20; under the floor 0; time median 160.5 s (min 141.8); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 9: shrine rescued x1  (seeds 5,9,13,6,14,7,11,8,16)
+middle normal PASS 15/20; under the floor 1; time median 128.7 s (min 119.8); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 5: shrine rescued x1  (seeds 5,18,8,12,20)
+middle easy   PASS 19/20; under the floor 15; time median 112.7 s (min 105); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 15)
+expert normal PASS 14/20; under the floor 12; time median 115.5 s (min 109.9); hits 0 lives 0 (none); cleared none; told of traps 0/20; first trap sprung 0/20; traps sprung 0/0; turned back 0; left 0
+        fail 6: shrine rescued x1  (seeds 1,13,14,19,8,20)
+exit 0

@@ -20,6 +20,37 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.14',
+    date: '2026-12-17',
+    title: 'Slow down, then hold on',
+    items: [
+      'New stage: Not in a Hurry. When I wait, ferns unroll, buds lift me and the mist settles.',
+      "New stage: Both Hands. No ground at all, just the soldiers' ropes in a storm. I hang on.",
+      'When something new can hurt me, Dot warns me before I get there.',
+      'If Dot has to stop a story, she tells me the whole thing after.',
+    ],
+  },
+  {
+    version: '0.10.13',
+    date: '2026-12-15',
+    title: 'Off the edge, leaf open',
+    items: [
+      'New stage: First Glide. A feather shows me how, and I glide over the gaps I walked past.',
+      "When I stand still at a gap's edge, I can see where I'll land.",
+      "When a story picture is up, Dot waits until it's gone before she talks.",
+    ],
+  },
+  {
+    version: '0.10.12',
+    date: '2026-12-15',
+    title: 'Up out of the mist',
+    items: [
+      'New stage: Out of the Gorge. I climb out of the mist with Dot hanging on my claw.',
+      "Where a low ledge meets a higher one, I step up. I don't slip under it and fall.",
+      'When I learn a new skill, its sign sits on a carved log and is easy to read.',
+    ],
+  },
+  {
     version: '0.10.11',
     date: '2026-12-14',
     title: 'Everyone wants something',

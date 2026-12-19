@@ -48,7 +48,6 @@ function stage(l: (typeof levels)[number], variant: number | null): GeneratedSta
  */
 const FORK_POP_0107 = ['2-8', '3-5', '3-6', '3-7', '3-8', '3-9', '4-2', '4-4', '4-5', '4-7', '4-8', '4-9', '5-1', '5-2', '5-3', '5-4', '5-5', '5-6', '8-4',
   '9-1', '9-3', '9-4', '9-5', '9-6', '9-8', '9-9', '10-1', '10-3', '10-6', '10-7', '10-9'];
-const forkPop = FORK_POP_0107.map((id) => horizontal.find((l) => l.id === id)!);
 /**
  * THE ROWS THAT CHANGED GOING DIRECT, AS THEY WERE AT 0.10.7 (ENG-TESTS, the lead 12-11): copied from main bdd0b7720
  * src/game/stagePlan.ts:100-102 (World 3's rows 6-8). Going direct, 3-6 dropped its count to 2, 3-7 became a sprint ('The Hidden Door')
@@ -59,7 +58,17 @@ const ROWS_0107: Record<string, StageSpec> = {
   '3-6': { type: 'relic_hunt', name: "Grandma's Things", desc: "Dot hid Grandma's things in the ferns. Find {n} of them.", goal: 5 },
   '3-7': { type: 'relic_hunt', name: 'Which Fern?', desc: 'All ferns look alike. Find {n} more of Grandma\'s things.', goal: 6 },
   '3-8': { type: 'vine_runner', name: 'Thorn Vine Swing', desc: 'Swing past the thorn vines without touching the thorns.', goal: undefined },
+  // (DIRECT-45, 12-17: 4-5 went direct as an ascent ('Together'); at 0.10.7 it was this stealth row, main bdd0b7720 stagePlan.ts World 4 row 5)
+  '4-5': { type: 'stealth', name: "The Sovereign's Dive", desc: 'The Sky Sovereign is hunting. Stay under cover.', goal: undefined },
 };
+// (an id whose row changed type going direct (4-5: a stealth stage then, an ascent now) is found among every stage, and built from its
+//  0.10.7 row below (ROWS_0107); a missing id throws)
+const forkPop = FORK_POP_0107.map((id) => {
+  const l = (ROWS_0107[id] ? levels : horizontal).find((q) => q.id === id);
+  if (!l) throw new Error(`the fork population's ${id} is no stage`);
+  return l;
+});
+
 function oldStage(l: (typeof levels)[number], variant: number | null): GeneratedStage {
   const direct = DIRECT_LEVELS as Record<string, (typeof DIRECT_LEVELS)[string]>;
   const own = direct[l.id];
@@ -340,7 +349,8 @@ test('some forks run the other way round: a quick hollow below, the scenic high 
 });
 
 test('the lane check catches a lane that cannot be crossed', () => {
-  const l = horizontal.find((x) => x.worldIndex === 4)!;
+  // (World 4's first old-generator stage with a fork: 4-2 left for a direct file, DIRECT-42, and has no lanes)
+  const l = oldGen.find((x) => x.worldIndex === 4 && stage(x, null).lanes?.length)!;
   const s = stage(l, null);
   assert.deepEqual(checkLanes(s), []);
   const f = s.lanes![0];
@@ -470,8 +480,22 @@ test('a row or an arc of flowers is one species', () => {
   let pairs = 0;
   let mixed = 0;
   // (each world's first four stages: with three, 2-1's few petals (the keeper's number) left 148 neighbours, under the guard; with four,
-  //  201, the share judged on more rows, never a lower guard: INT-11 11-15)
-  for (const l of horizontal.filter((x) => x.miniIndex <= 4)) {
+  //  201, the share judged on more rows, never a lower guard: INT-11 11-15; 4-2 going direct, DIRECT-42, left 149 with four: five)
+  // (each world's first four GENERATED stages, ENG-44D 12-17: 4-4 going direct took its rows and left 142. Two joins, measured on the
+  //  direct 4-4: "miniIndex <= 4" took fewer than four where a world's first slots are ascents or boss rooms (Worlds 1 and 9 one short; 4, 7 and 10 two):
+  //  four horizontal stages per world, 180; and a direct level (direct/registry.ts) lays its petals one by one, 150+ px apart, never in
+  //  rows, so it holds no row to judge: its place goes to the world's next generated stage, 187. Every stage added lays rows as the game
+  //  lays them (the designed layout); the same question asked of more rows, never a lower guard, as INT-11)
+  const taken = new Map<number, number>();
+  const sample = horizontal
+    .filter((x) => !DIRECT_LEVELS[x.id])
+    .sort((a, b) => a.worldIndex - b.worldIndex || a.miniIndex - b.miniIndex)
+    .filter((x) => {
+      const n = taken.get(x.worldIndex) ?? 0;
+      taken.set(x.worldIndex, n + 1);
+      return n < 4;
+    });
+  for (const l of sample) {
     const s = stage(l, null);
     const fl = s.collectibles.filter((c) => c.type === 'flower' || c.type === 'leaf').sort((a, b) => a.x - b.x);
     for (let i = 1; i < fl.length; i++) {

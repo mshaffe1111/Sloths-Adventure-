@@ -1,0 +1,11 @@
+# plant P1b on 25fe9036c: engine.ts a line's end lets him walk off again (the look !== 'line' read removed)
+ok 1 - a taut line is a required rope with the line look, a hanging line a swing liana with line; a short line is refused
+not ok 2 - normal: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
+ok 3 - normal: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
+ok 4 - normal: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
+not ok 5 - easy: hanging is his rest: at a line's end, his thumb held on outward for 3 s, he holds on
+ok 6 - easy: a tapped hop from one line's end is caught by the next line, falling, with no thumb on Up
+ok 7 - easy: the toy's way: the teach line from the ledge, line A, the hop onto the hanging line, the let-go onto line B
+# pass 5
+# fail 2
+EXIT 0

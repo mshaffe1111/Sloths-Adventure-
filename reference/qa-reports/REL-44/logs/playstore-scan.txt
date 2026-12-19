@@ -1,0 +1,19 @@
+# Play Store 6 diff scan: git diff 8939dee94 c609c46d2 -- src (added lines only); Thu Dec 17 16:28:57 EST 2026
+ 128 files changed, 8120 insertions(+), 248 deletions(-)
+added lines: 8120
+fetch(: 0
+XMLHttpRequest: 0
+sendBeacon: 0
+WebSocket: 0
+http://: 0
+https://: 0
+wakeLock: 0
+visibilitychange: 0
+history.: 0
+popstate: 0
+indexedDB: 0
+localStorage: 5
+AudioContext: 0
+navigator.: 0
+import(: 24
+(hits by file: every localStorage / import( hit is in a .test.ts but one: src/game/stageGenerator.ts '+  winches?: import('./pieces/winchPiece.ts').Winch[];' = a TypeScript type, not a load)

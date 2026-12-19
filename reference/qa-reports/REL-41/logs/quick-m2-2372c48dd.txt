@@ -1,0 +1,68 @@
+# quick sight on 252e97067db17fb0ebfa2e2b428f160ee28f13ac (M2): DIRECT-41's three reds' files + M2's tests + directLevel41 (Mon Dec 14 23:32:02 EST 2026)
+ok 1 - asPlayed turns the played stages on for its call only: off after it returns, off after it throws, and a browser is unchanged
+ok 2 - the played list is the game's: the extra stages (4-D, 5-M) and the hand-built ones, built by their own builders
+ok 3 - a laid climb is timed along its route, not as a second: every played climb of Worlds 3 and 4 takes over 100 s
+ok 4 - the route model agrees with the old chain model on the old builder's own climbs: within 10% each, and reads short on average
+ok 5 - a climb the route does not reach reads NaN, never a short number (planted: the exit piece cut off)
+ok 6 - the registry: 4-1 is its hand-made file on both settings, the same stage on every build; the name is the new 4-1, its line kept
+ok 7 - the lead's words, verbatim: the teach line ONE row in dotLinesData.ts, laid once by Dot before the first rock; the five panels by id
+ok 8 - the seven beats in order, end to end with no hole, both settings the same stretches
+ok 9 - the first loose rock, taught safe: the line read in full before its warning can reach him at a run; her tug toward the overhang; the overhang out of reach
+ok 10 - a flag at the start of every pitch, none FLAG_SPAN or more apart; Easy a flag by every panel
+ok 11 - a miss costs a little, never a life: a catch ledge under every gap, the creep catch with a stair back to the near lip
+ok 12 - Easy is never harder in any number: shallower catches, a lower root, half the rocks with longer warnings, every Normal flag and heart, a heart by every flag
+ok 13 - the horn once, far above, half way up the master; the top panels on firm ground past the last climb
+ok 14 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 15 - played: 4-1's teach line is said once, where the file put it, on both settings
+ok 16 - played: every bot reaches the shrine on its own feet, both settings, no rescue
+ok 17 - every ordinary stage takes the typical player at least 125 s and the quick player at least 95 s (all 100 stages, several layouts)
+ok 18 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 19 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+ok 20 - two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)
+ok 21 - the growth check reads like with like: a gen2 World 2 shorter than World 1 by 7 s fails, an old-builder World 2 is read against World 1's old stages (planted)
+ok 22 - a fragment is a stage, not a world: an old world with one or two gen2 stages reads WHOLE against an old world, on the same 6 s line; with three it is a mix again (planted)
+ok 23 - the generator lands near the seconds the level list asks for (not far under it, not far over it)
+ok 24 - ascents take at least two minutes and ten seconds from World 1 on, and every ascent in every layout has a route up
+ok 25 - every ordinary stage has one to three forks, apart from each other, and not in the opening or the final approach
+ok 26 - both lanes of every fork can be crossed on their own, and the lanes differ by at least six seconds
+ok 27 - some forks run the other way round: a quick hollow below, the scenic high lane the long way
+ok 28 - the lane check catches a lane that cannot be crossed
+ok 29 - a fork shows its choice at a glance: the high lane is up in the branches, the low lane on or under the ground, a lure of flowers on each
+ok 30 - skills are respected on the lanes: no swing before the swing is taught, no double jump needed before mission 6
+ok 31 - every stage shows nine kinds of piece at least, never the same kind twice in a row, and no kind over a quarter of the length
+ok 32 - fight stages are not flat yards: plain ground is under 45% of them, with relief, ledges and tiers
+ok 33 - no long empty corridors: the longest stretch with nothing in the way stays under 2400 px (3200 at the very most)
+ok 34 - animals stand clear of take-offs and landings; narrow landings are rare and late
+ok 35 - checkpoints stand 900 to 1900 px apart (the first at least 700 px from the start)
+ok 36 - platforms come in at least four styles per stage and no style is over 40% of the thin platforms
+ok 37 - a harvest stage holds about 1.6 times its quota in flowers: the quota is on the shared ground, the surplus on the lanes
+ok 38 - a row or an arc of flowers is one species
+ok 39 - every kind of animal the game defines turns up in the stages (the frog too: the Naturalist badge needs it)
+ok 40 - the same stage and layout number always give the same stage, byte for byte (forks, styles and flowers included)
+ok 41 - generating a stage is quick: p90 under 500 ms, none over 1500 ms (this thread's CPU time, so the box's other jobs do not count)
+ok 42 - the speed test fails on a planted slowdown (every stage built over, as a doubled loop would: enough to cross the bar)
+ok 43 - a laid loop is timed by the px walked along its route, not its spawn-to-exit x (the x span would read it a third as long)
+ok 44 - a laid climb with no chain is timed along its route, as played, never as a second
+ok 45 - the generators' stages are never timed by a played route (they record a chain, a tower route, or are not laid)
+ok 46 - rocks (4-1): standing where one lands, the falling rock hurts him once a fall; a step aside, never
+ok 47 - the frond (its toy): standing still on its spot unrolls the bridge; leaving half way just stops it, and the rest finishes it
+ok 48 - a plugged fall (4-3): sliding the boulder into its channel dries the fall, and its pool drains so the log sinks
+ok 49 - pouring water (4-3): it pushes him down in the air and folds the leaf; out of it, the leaf opens
+ok 50 - a surging fall (4-3) pours and goes quiet on its own beat, in the running game
+ok 51 - Dot's knot (4-4): standing still under it, she flies up and picks it, and the vine drops; passing by does not
+ok 52 - the thief (4-3): it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his
+ok 53 - a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees nothing
+ok 54 - a guard (4-8): on its feet it will not let him by; once a gust knocks it over he walks past
+ok 55 - the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+ok 56 - warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist
+ok 57 - a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead
+ok 58 - the chimes (4-2): they ring while the gust warns and Dot says what they mean; the gust then pushes him in the air
+ok 59 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+ok 60 - the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet
+ok 61 - walking along the floor under a boulder never moves it, and it is no wall down there # TODO the engine's wall check has no bottom: every block 50+ tall is a wall all the way down, so walking under a boulder on a ledge above pushes it (4-3, 4-8) — for the boulder fixer
+# tests 61
+# pass 60
+# fail 0
+# todo 1
+EXIT 0
+end Mon Dec 14 23:35:40 EST 2026

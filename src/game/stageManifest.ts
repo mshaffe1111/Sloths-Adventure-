@@ -27,6 +27,7 @@
 import { stageAnims, stageExtras, type StageDraws } from './sheetWarm.ts';
 import { narrowPosts } from './narrowBank.ts';
 import type { Platform } from './types.ts';
+import { findNooks } from './pieces/nookPiece.ts';
 
 /** the sheets every stage draws or may draw from its first frame, whatever it holds */
 export const ALWAYS: readonly string[] = ['hud', 'perch', 'hero-clips', 'pickups'];
@@ -48,6 +49,8 @@ export interface BuiltStage extends StageDraws {
   kit?: unknown;
   rivers?: readonly unknown[];
   waterY?: number;
+  /** climbable nets (net.ts): the painted net set (netArt.ts) */
+  nets?: readonly unknown[];
   /** a laid pacer and a laid post (stageGenerator.ts GeneratedStage.pacer, .post): World 2's next sheet */
   pacer?: unknown;
   post?: unknown;
@@ -68,6 +71,8 @@ export function builtStageKeys(st: BuiltStage): string[] {
   if (x.props2 || x.vine) out.add('props2');
   if (x.vine) out.add('vine');
   if (x.rope) out.add('rope');
+  // (climbable nets: the painted net set, loaded as plain pictures, netArt.ts; plainSheets.ts)
+  if (st.nets?.length) out.add('nets');
   // (a vine snake on a liana: its hanging and hissing poses, vineSnakeArt.ts)
   if ((st.vines ?? []).some((v) => !!(v as { snake?: unknown }).snake)) out.add('vine-snake');
   // (a bank narrower than Pokey standing alone, drawn as the live post: narrowBank.ts, livePostArt.ts, R-165.440)
@@ -78,6 +83,10 @@ export function builtStageKeys(st: BuiltStage): string[] {
   const MOSS = ['moss', 'mossPatch', 'mossHang'];
   if (st.proto?.bushes?.some((b) => MOSS.includes((b as { kind?: string }).kind ?? '')) || st.vines?.some((v) => (v as { mossy?: boolean }).mossy) ||
     st.enemies?.some((e) => (e as { kitPerch?: boolean }).kitPerch)) out.add('w17');
+  // (4-6's dive pass: her paintings, diveArt.ts, loaded as plain pictures, plainSheets.ts)
+  if (((st as { dives?: unknown[] }).dives?.length ?? 0) > 0) out.add('dive-art');
+  // (a roof over a story panel: the painted rest nook, nookArt.ts, pieces/nookPiece.ts; a plain picture, plainSheets.ts)
+  if (findNooks((st as { panels?: Array<{ x: number; y: number }> }).panels, st.platforms as unknown as readonly Platform[]).length) out.add('nook-art');
   // (World 1's eagle roosts, the lure posts a boa fears: w19Art.ts, 1-9)
   if (((st.proto as { gen2?: { roosts?: unknown[] } } | undefined)?.gen2?.roosts?.length ?? 0) > 0) out.add('w19');
   const w = st.config.worldIndex;

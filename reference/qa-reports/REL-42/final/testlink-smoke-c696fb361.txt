@@ -1,0 +1,8 @@
+# testlink-smoke on c696fb36112b285c3f9e3e78298158fabbb5361f (FREEZE 3; wt-main)
+Tue Dec 15 18:18:10 EST 2026
+title: load 681 ms, 34 requests, 50.0 MB by load, 54.4 MB in all, 11 <img> decoded, 0 problems
+1-1: load 752 ms, 80 requests, 50.0 MB by load, 84.8 MB in all, 7 <img> decoded, 0 problems
+2-5: load 888 ms, 61 requests, 60.4 MB by load, 77.2 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /home/user/wt-main/tools/testlink/smoke-out)
+EXIT 0
+Tue Dec 15 18:18:54 EST 2026

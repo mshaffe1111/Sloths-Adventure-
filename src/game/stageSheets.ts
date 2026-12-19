@@ -127,9 +127,11 @@ export const STAGE_DRAWS: Record<string, readonly string[]> = {
   //  5), the pup and the salamanders draw from w39Art.ts's pictures ('w39': no sprite sheet), and its parades, chimney and hall mouth
   //  from friendsArt.ts's ('friends'); ENG-CAM39 job 11e: neither was preloaded, so the code stand-ins could show at the spawn)
   '3-9': ['foe:jaguar', 'w39', 'friends'],
-  '4-1': ['foe:goldsnake', 'props2'],
-  '4-5': ['foe:eagle', 'props2'],
-  '4-6': ['foe:goldsnake', 'props2'],
+  // (4-1 the direct level, direct/level41.ts: no animal, no bush; its gorge, lips, caps, mist, rocks, claw and panels draw from their own
+  //  pictures, asked for by their pieces (gorgeArt.ts, w4Grit.ts, clawPiece.ts, StagePanel). The old 4-1's snake and bushes are gone)
+  '4-5': ['props2'],
+  // (4-6 the direct level, direct/level46.ts: no animal, no prop sheet; her dives, wakes and tall falls draw from their own pictures
+  //  (stageManifest 'dive-art'), its falls and gusts from World 4's kit. The old 4-6's snakes, eaglets and props are gone)
   '5-1': ['foe:spider'],
   '5-2': ['foe:spider'],
   '5-3': ['foe:spider'],
@@ -172,7 +174,7 @@ const BOSS_MINIONS: Record<number, readonly string[]> = { 1: ['goldsnake'], 5: [
 const GEN2_ROOMS: ReadonlySet<string> = new Set<string>([...W5_ROOM_STAGES, ...W6_ROOM_STAGES, ...W7_ROOM_STAGES, ...W8_ROOM_STAGES]);
 
 /** World 4's stages with waterfalls (w4Play.ts: the painted waterfall set, w4FallsArt.ts) */
-export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-3', '4-5', '4-8', '4-9']);
+export const W4_FALL_STAGES: ReadonlySet<string> = new Set(['4-5', '4-8', '4-9']);
 /** World 3's stages that draw from its caps sheet (w3CapsArt.ts: a glowing cap over a 'fungus_shelf' piece, the snapped trunk top where a
  *  down tower's trunk goes through a floor). The sheet was asked for by every built World 3 stage, so the seven hand-built stages with
  *  neither loaded it for nothing (ENG-REDS 12-04; stageSheets.test.ts holds this set to exactly the stages that draw from it) */

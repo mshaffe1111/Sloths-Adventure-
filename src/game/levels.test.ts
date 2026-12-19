@@ -4,6 +4,7 @@ import { generateAllLevels } from './worldsData.ts';
 import { buildStage, generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { validateAsJudged, validateStage } from './levelCheck.ts';
 import { LEVEL_ATTEMPTS } from './levelSeeds.ts';
+import { missionOf, SKILL_BY_ID } from './skills.ts';
 import { isGen2Stage } from './gen2/game.ts';
 import { builtOnGen2 } from './stageGenerator.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -140,10 +141,16 @@ test('validator rejects a cliff whose climbing vine is removed', () => {
 });
 
 test('validator rejects a wide swing gap with no liana', () => {
-  // (before 4-7: from there the leaf glide may carry him over a gap a liana spans, see skills.ts)
-  const wide = levels.find((l) => (l.worldIndex - 1) * 10 + l.miniIndex < 37 && buildStage(l, LEVEL_ATTEMPTS[l.id] ?? 0).meta!.chunks.some((c) => /^swing3[1-9]/.test(c)));
+  // (judged as at the stage just before the one that needs the leaf (skills.ts; 4-2 since DIRECT-42, it was 4-7): with the leaf the glide
+  //  may carry him over a gap a liana spans. The first stage with a wide swing gap, 4-4, now comes after the leaf, so its liana-less copy
+  //  is judged as at that stage, in its own world)
+  const wide = levels.find((l) => buildStage(l, LEVEL_ATTEMPTS[l.id] ?? 0).meta!.chunks.some((c) => /^swing3[1-9]/.test(c)));
   assert.ok(wide, 'some level has a wide swing gap');
-  const r = broken(wide!.id, (s) => { s.vines = s.vines.filter((v) => v.vineType !== 'swing_liana'); });
+  const m = missionOf(SKILL_BY_ID.glide.requiredFromStage) - 1;
+  const r = broken(wide!.id, (s) => {
+    s.vines = s.vines.filter((v) => v.vineType !== 'swing_liana');
+    if ((s.config.worldIndex - 1) * 10 + s.config.miniIndex > m) s.config = { ...s.config, worldIndex: Math.floor((m - 1) / 10) + 1, miniIndex: ((m - 1) % 10) + 1 };
+  });
   assert.equal(r.ok, false);
 });
 
@@ -190,8 +197,9 @@ test('random layouts are not stuck in "safe mode": vine-swing stages really have
   for (const l of vineLevels.slice(0, 12)) {
     setLayoutVariant(777);
     const stage = generateStage(l);
-    // (the old generator's swing chunks, or a gen2 stage's lianas: World 6's swing stages)
-    if ((stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || (isGen2Stage(l) && stage.vines.some((v) => v.vineType === 'swing_liana'))) withSwing++;
+    // (the old generator's swing chunks, or a gen2 stage's lianas: World 6's swing stages; or a DIRECT level's lianas, its hanging lines:
+    //  4-4 'Both Hands', DIRECT-44, found by the property, never by its id)
+    if ((stage.meta?.chunks ?? []).some((c) => c.startsWith('swing')) || ((isGen2Stage(l) || stage.direct) && stage.vines.some((v) => v.vineType === 'swing_liana'))) withSwing++;
   }
   setLayoutVariant(null);
   assert.equal(withSwing, Math.min(12, vineLevels.length), 'a Vine Swing stage came out without a single swing');

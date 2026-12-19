@@ -1,0 +1,41 @@
+# pagebot-4-1-adult-normal-upright on eb918b9faa7c9d8ae9fb43ead79b2092a3ac85ce (vite dev, REL-41/tools/pagebot41.mjs = DIRECT-36s + story cards read 2 s then Next, fresh save, ?autostart=1&level=4-1&layout=1; out /tmp/claude-0/s/545029026025/scratchpad/rel/pagebot/pagebot-4-1-adult-normal-upright-eb918b9fa-1797349769)
+Tue Dec 15 10:49:29 EST 2026
+{"stage":"4-1","bot":"adult","setting":"normal","orient":"upright","wall":188,"end":"shrine","g":121.7,"x":21978,"exitX":22016,"lost":[],"hits":2,"rescues":0,"taps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[66,66],"endText":"NEW SKILL! YOU LEARNED Leaf Glide Open a big leaf and drift far over the drop. Flick up, keep your thumb on the glass. Yours to keep. Drops from 4-7 need it. Co"}
+  SAID STORY (Next): The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.
+  SAID STORY (Next): She had hold of one of his claws and was pulling with everything she had. The vine didn't notice.
+  SAID STORY (Next): Waterfalls as tall as the sky. The water ran cloudy, which the old sloths say happens when the Heartbloom has stayed closed too long.
+  SAID 3.5s x451: DotFlick up into the trunk to grab it.Skip tips
+  SAID 5s x536: Dot+1Flick up into the trunk to grab it.Skip tips
+  SAID 6s x536: DotGrit falling means a rock's coming. Under the ledge, quick!Tap here when you've read it. I'll wait!
+  SAID 6.5s x617: Dot+1Grit falling means a rock's coming. Under the ledge, quick!Tap here when you've read it. I'll wait!
+  SAID 9.1s x1336: DotSlide your thumb up to climb.
+  SAID 15.2s x2693: DotSlide your thumb down to climb down.
+  SAID 20.4s x3456: Dot+1Slide your thumb down to climb down.
+  SAID 23.4s x3967: Dot+2Slide your thumb down to climb down.
+  SAID 29.6s x5000: Dot+1Slide your thumb down to climb down.
+  SAID 32.6s x5532: DotFlick up to hop up or over.
+  SAID 63.9s x10176: DotA flag! Fall, and you start again here.
+  SAID 87.9s x15331: DotShaky branches drop. Don't stop on them!
+  SAID 120.7s x21748: DotReach the shrine to finish the stage.
+EXIT 0
+Tue Dec 15 10:52:46 EST 2026
+# said (the lines on the card, as read off the page):
+   STORY (Next): The vine held. Pokey hung from the end of it, turning a little, over the long white nothing where the ledge used to be.
+   STORY (Next): She had hold of one of his claws and was pulling with everything she had. The vine didn't notice.
+   STORY (Next): Waterfalls as tall as the sky. The water ran cloudy, which the old sloths say happens when the Heartbloom has stayed closed too long.
+   3.5s x451: DotFlick up into the trunk to grab it.Skip tips
+   5s x536: Dot+1Flick up into the trunk to grab it.Skip tips
+   6s x536: DotGrit falling means a rock's coming. Under the ledge, quick!Tap here when you've read it. I'll wait!
+   6.5s x617: Dot+1Grit falling means a rock's coming. Under the ledge, quick!Tap here when you've read it. I'll wait!
+   9.1s x1336: DotSlide your thumb up to climb.
+   15.2s x2693: DotSlide your thumb down to climb down.
+   20.4s x3456: Dot+1Slide your thumb down to climb down.
+   23.4s x3967: Dot+2Slide your thumb down to climb down.
+   29.6s x5000: Dot+1Slide your thumb down to climb down.
+   32.6s x5532: DotFlick up to hop up or over.
+   63.9s x10176: DotA flag! Fall, and you start again here.
+   87.9s x15331: DotShaky branches drop. Don't stop on them!
+   120.7s x21748: DotReach the shrine to finish the stage.
+# page errors 0 []
+# console errors 0 []
+# lives [] hits 2 respawns 0

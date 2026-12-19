@@ -1,0 +1,16 @@
+# drawcheck 4-2 ALONE (DRAWCHECK_SCENARIOS=4-2, upright and sideways) on 6f4d441e9e0bf1f0058bc5964bce5ac08dd597df (FREEZE 2; wt-main)
+Tue Dec 15 16:19:05 EST 2026
+[land 21:20:12] 4-2 land 46s 4 spots, 32 counted frames, 115 sites 
+[port 21:20:12] 4-2 port 47s 4 spots, 32 counted frames, 125 sites 
+
+✓ 4-2 port
+✓ 4-2 land
+  note shrunkOver2_5x 3.00 at spot 3 (x 15035) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.25/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (68 s; raw results in /tmp/drawcheck-6m6Kqf)
+EXIT 0
+Tue Dec 15 16:20:12 EST 2026

@@ -1,0 +1,17 @@
+# GREEN on 5712d6c01, clean worktree, Tue Dec 15 15:48:21 EST 2026
+ok 1 - every painting is an inventory row, its file in the build, sized against Pokey as it is drawn
+ok 2 - a soldiers' line lays its own painted rope and posts, a broken end its frayed end: no stand-in
+ok 3 - the hanging line, the hung deck and the storm draw their paintings; the engine draws no liana or platform look for them
+ok 4 - in the real engine a hanging line is in neither of the engine's liana lists (its piece draws it)
+ok 5 - on every toy a post's painted mist foot sinks into the mist band: the band's top is no lower than the post foot + 4 px over it
+ok 6 - a post standing on ground shows no painted mist puff above the grass line; a post over the white keeps its foot
+ok 7 - a chime over the white stands on line A's end post, at the line's height, and listens to the lane
+ok 8 - a chime on a post (the wind right) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 9 - a chime on a post (the wind left) hangs from that post's top, out on the side away from the line, with no upright of its own
+ok 10 - Dot's line for a gust lane: its chimes' line where the lane has chimes, the leaves' line where it has none
+ok 11 - normal: hanging on a line through a whole gust, his x never moves
+ok 12 - normal: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+ok 13 - easy: hanging on a line through a whole gust, his x never moves
+ok 14 - easy: on the hanging line a gust leaves his swing as it is; a let-go in it goes further with the wind behind, shorter into it
+# pass 14
+# fail 0

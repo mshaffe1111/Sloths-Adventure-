@@ -75,11 +75,26 @@ test('validateStage carries the slot errors (once, from its top call); a known l
   // (ENG-FALL, the lead 12-11: 4-1 layout 1's two live slots are fixed where they were made (protoStage closeGap): none now, none refused)
   assert.equal(walkUnderSlotsAll(st).length, 0, '4-1 layout 1: its two slots fixed (ENG-FALL)');
   assert.ok(!validateStage(st).errors.some((e) => e.includes('walk-under slot')), 'fixed: nothing refused');
-  // (planted: a shelf laid with its bottom level with a plank's top, at its end, nothing past it: refused unlisted, passed when listed)
+  // (planted: a shelf laid with its bottom level with a plank's top, at its end, nothing past it: refused unlisted, passed when listed.
+  //  On World 4's old climb builder's 24 px planks, found BY PROPERTY: the first World 4 stage whose layout 1 has no slot and a 24 px
+  //  plank with room past its end (4-1 became a direct level, DIRECT-41, then 4-6, DIRECT-46: neither lays one); none is a failure)
   const end = (p: Platform) => p.x + p.width;
-  const plank = st.platforms.find((p) => p.height === 24 && p.type === 'solid' && !st.platforms.some((q) => q !== p && q.x < end(p) + 300 && q.x + q.width > end(p) && Math.abs(q.y - p.y) < 160))!;
+  const roomy = (st: ReturnType<typeof generateStage>) => st.platforms.find((p) => p.height === 24 && p.type === 'solid' && !st.platforms.some((q) => q !== p && q.x < end(p) + 300 && q.x + q.width > end(p) && Math.abs(q.y - p.y) < 160));
+  let st6: ReturnType<typeof generateStage> | undefined;
+  let plank: Platform | undefined;
+  setLayoutVariant(1);
+  try {
+    for (const l of generateAllLevels().filter((q) => q.worldIndex === 4 && !q.secret)) {
+      const st = withGoals(generateStage({ ...l, unlocked: true }, 'normal'));
+      const pl = walkUnderSlotsAll(st).length === 0 ? roomy(st) : undefined;
+      if (pl) { st6 = st; plank = pl; break; }
+    }
+  } finally {
+    setLayoutVariant(null);
+  }
+  if (!st6 || !plank) throw new Error('no World 4 stage on layout 1 lays a 24 px plank with room past its end and no slot: the planting has nowhere to go');
   assert.ok(plank, 'a plank with room past its end');
-  const planted = { ...st, platforms: [...st.platforms, { id: 99999, x: end(plank), y: plank.y - 24, width: 200, height: 24, type: 'solid' as const, style: 'branch' as const }] };
+  const planted = { ...st6, platforms: [...st6.platforms, { id: 99999, x: end(plank), y: plank.y - 24, width: 200, height: 24, type: 'solid' as const, style: 'branch' as const }] };
   const ids = walkUnderSlotsAll(planted).map((q) => q.id);
   assert.equal(ids.length, 1, 'the planted slot is found');
   assert.equal(validateStage(planted).errors.filter((e) => e.includes('walk-under slot')).length, 1, 'unlisted: refused (validateStage)');

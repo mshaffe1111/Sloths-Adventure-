@@ -172,9 +172,9 @@ test('4-9: each puzzle is needed: take it away and the way is shut', () => {
       const without = { ...st, platforms: st.platforms.filter((p) => p !== shelf && p !== b) };
       assert.ok(!reached(without).has(far.id) && exitBlocked(without), `seed ${s}: the fall at ${w.x} is got around`);
     }
-    // the glides: judged before the leaf can be counted on (4-6), the far side of every one is out of reach
+    // the glides: judged before the leaf can be counted on (4-1: required from 4-2, DIRECT-42), the far side of every one is out of reach
     assert.ok(a.glides.length >= 4, `seed ${s}`);
-    const noLeaf = reached({ ...st, config: { ...st.config, miniIndex: 6 } });
+    const noLeaf = reached({ ...st, config: { ...st.config, miniIndex: 1 } });
     const all = reached(st);
     for (const g of a.glides) assert.ok(all.has(g.to) && !noLeaf.has(g.to), `seed ${s}: a glide gap a jump crosses`);
     assert.ok(a.glides.some((g) => g.rock !== undefined) && a.glides.some((g) => g.draft !== undefined), `seed ${s}`);

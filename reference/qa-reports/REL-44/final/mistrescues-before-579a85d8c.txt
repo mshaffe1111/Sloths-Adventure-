@@ -1,0 +1,20 @@
+# castBots-4-6-s1-12-579a85d8c-rows.jsonl: runs 108, runs stuck at a mist spot 71, mist stuck spots 171 (rescued 87), all rescues 529
+  adult  easy    runs  12  at mist  12  mist spots  29 (rescued  19)  all rescues   98
+  adult  normal  runs  12  at mist  12  mist spots  30 (rescued  19)  all rescues  104
+  child  easy    runs  12  at mist   7  mist spots  10 (rescued   0)  all rescues   38
+  child  normal  runs  12  at mist   8  mist spots  11 (rescued   1)  all rescues   29
+  expert normal  runs  12  at mist   1  mist spots   1 (rescued   0)  all rescues   20
+  kid    easy    runs  12  at mist  12  mist spots  37 (rescued  19)  all rescues  100
+  kid    normal  runs  12  at mist  11  mist spots  44 (rescued  29)  all rescues  112
+  middle easy    runs  12  at mist   4  mist spots   5 (rescued   0)  all rescues   17
+  middle normal  runs  12  at mist   4  mist spots   4 (rescued   0)  all rescues   11
+# castBots-4-9-s1-12-579a85d8c-rows.jsonl: runs 108, runs stuck at a mist spot 32, mist stuck spots 72 (rescued 59), all rescues 1506
+  adult  easy    runs  12  at mist   8  mist spots  17 (rescued  15)  all rescues  221
+  adult  normal  runs  12  at mist   7  mist spots  15 (rescued  13)  all rescues  224
+  child  easy    runs  12  at mist   2  mist spots   2 (rescued   1)  all rescues  122
+  child  normal  runs  12  at mist   0  mist spots   0 (rescued   0)  all rescues  137
+  expert normal  runs  12  at mist   0  mist spots   0 (rescued   0)  all rescues  146
+  kid    easy    runs  12  at mist   5  mist spots  14 (rescued  12)  all rescues  162
+  kid    normal  runs  12  at mist   9  mist spots  23 (rescued  18)  all rescues  179
+  middle easy    runs  12  at mist   0  mist spots   0 (rescued   0)  all rescues  153
+  middle normal  runs  12  at mist   1  mist spots   1 (rescued   0)  all rescues  162

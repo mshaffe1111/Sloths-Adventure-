@@ -1,0 +1,45 @@
+PLANT on ee4452c5e + the general rider, narrowed to 4-5 (scratch only): w4Play.ts says no chime tip
+diff --git a/src/game/w4Play.ts b/src/game/w4Play.ts
+index 5e8169223..6b14e1c98 100644
+--- a/src/game/w4Play.ts
++++ b/src/game/w4Play.ts
+@@ -444,7 +444,7 @@ export class W4Play {
+       if (lean.ringing && h.t - this.chimeRang[i] > 0.6) {
+         this.chimeRang[i] = h.t;
+         h.sfx('chime');
+-        if (zoneState(z, h.t).phase === 'warn') h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4);
++        if (false && zoneState(z, h.t).phase === 'warn') h.tip('w4:chime', 'Hear the chimes? The wind is coming, and they swing the way it blows', 3.4);
+       }
+     });
+ 
+TAP version 13
+# Subtest: Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+not ok 1 - Dot explains each World 4 piece before he first meets it, and every one of her hints really shows in the game
+  ---
+  duration_ms: 112.45115
+  type: 'test'
+  location: '/tmp/claude-0/s/881042970637/scratchpad/mrg/src/game/w4Runtime.test.ts:381:1'
+  failureType: 'testCodeFailure'
+  error: '4-5: nothing says "chime|wind" before the first of chimes at (11440, 2580)'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/881042970637/scratchpad/mrg/src/game/w4Runtime.test.ts:489:14)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1122.272163
+EXIT 1

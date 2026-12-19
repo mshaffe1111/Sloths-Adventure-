@@ -1,0 +1,14 @@
+{"stage":"4-5","bot":"adult","setting":"easy","orient":"upright","wall":165,"end":"shrine","g":150.6,"x":17233,"exitX":17270,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:30 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Me"}
+  SAID 4.1s x816: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 15.8s x2676: DotHang still under the knot. I'll untie it.Skip tips
+  SAID 17.9s x2706: Dot+1Hang still under the knot. I'll untie it.Skip tips
+  SAID 40.8s x5318: DotThe mist got in the notes. Meeca's last one is mostly weather.
+  SAID 46s x5989: DotI'll sit on the next hold. Follow me up!
+  SAID 57.7s x7661: DotToo tight for me! Hang still by the tear and hold it.
+  SAID 76.1s x10149: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID 86.7s x11049: Dot+1Rocks! Wait till they stop, then hang still. I'll go.
+  SAID 87.8s x11344: Dot+2Rocks! Wait till they stop, then hang still. I'll go.
+  SAID 95.9s x12019: Dot+1Rocks! Wait till they stop, then hang still. I'll go.
+  SAID 105.7s x12969: Dot+1I AM holding still. This is me holding still.
+  SAID 114.4s x14205: DotI AM holding still. This is me holding still.
+EXIT 0

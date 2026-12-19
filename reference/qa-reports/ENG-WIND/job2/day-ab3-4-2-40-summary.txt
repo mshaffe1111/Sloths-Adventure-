@@ -1,0 +1,10 @@
+kid normal 40/40 pass, rescues 0 
+kid easy 40/40 pass, rescues 0 
+adult normal 40/40 pass, rescues 0 
+adult easy 40/40 pass, rescues 0 
+child normal 40/40 pass, rescues 0 
+child easy 40/40 pass, rescues 0 
+middle normal 40/40 pass, rescues 0 
+middle easy 40/40 pass, rescues 0 
+expert normal 40/40 pass, rescues 0 
+TOTAL 360 / 360

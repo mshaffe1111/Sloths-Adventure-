@@ -1,0 +1,28 @@
+# pagebot42 TRIAL (the harness proven before freeze 3) on 6f4d441e9 (freeze 2; wt-main, vite dev): 4-2 adult normal upright, fresh save
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":166,"end":"shrine","g":144.4,"x":15368,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":5,"cardTaps":5,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:24 SCORE 4,650 BEST New! PETAL
+# cards (first frame each, card-NN-x<x>.png):
+card-01-x1656.png
+card-02-x3636.png
+card-03-x3802.png
+card-04-x7775.png
+card-05-x11544.png
+card-06-x14206.png
+card-07-x6439.png
+card-08-x15212.png
+# said:
+   2.6s x1656: DotFlick up, keep your thumb on the glass.Skip tips
+   3.6s x1951: Dot+2Flick up, keep your thumb on the glass.Skip tips
+   4.1s x2088: Dot+1Flick up, keep your thumb on the glass.Skip tips
+   9.7s x3636: DotFlick up to hop up or over.
+   10.3s x3802: DotI've got you.Tap here when you've read it. I'll wait!
+   10.9s x3959: Dot+1I've got you.Tap here when you've read it. I'll wait!
+   24.7s x7775: DotSlide your thumb down to climb down.
+   25.3s x7932: Dot+2Slide your thumb down to climb down.
+   25.8s x8070: Dot+1Slide your thumb down to climb down.
+   37.7s x11544: DotFlick up into the trunk to grab it.
+   38.2s x11701: Dot+1Flick up into the trunk to grab it.
+   48s x14206: The leaf is bigger than he is. He stepped off anyway.
+   78.3s x6439: DotA flag! Fall, and you start again here.
+   143.9s x15212: DotReach the shrine to finish the stage.
+# warm line on the card: 0 (expected 0 on freeze 2: the Tips drop)
+EXIT 0

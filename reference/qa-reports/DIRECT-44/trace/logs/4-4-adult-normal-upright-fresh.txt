@@ -1,0 +1,15 @@
+{"stage":"4-4","bot":"adult","setting":"normal","orient":"upright","wall":161,"end":"shrine","g":152.8,"x":20735,"exitX":20770,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:33 SCORE 0 YOUR BEST 0 HITS TAKEN 0 FOES "}
+  SAID 3.1s x756: DotFlick up by the post to grab on.Skip tips
+  SAID 3.7s x922: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 4.3s x1088: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 5.3s x1364: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 8.4s x1779: Dot+1Soldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 11s x1906: DotFlick up as you swing forward to leap.
+  SAID 17.7s x3110: DotFlick up to hop up or over.
+  SAID 45.6s x6506: DotHear a horn? Hang still till the rope settles.
+  SAID 46.1s x6574: Dot+1Hear a horn? Hang still till the rope settles.
+  SAID 50.3s x7070: DotHear a horn? Hang still till the rope settles.
+  SAID 53.4s x7442: DotSomebody's on the other end of that.
+  SAID 96.4s x13764: DotA flag! Fall, and you start again here.
+  SAID 152.2s x20634: DotReach the shrine to finish the stage.
+EXIT 0

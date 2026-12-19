@@ -1,0 +1,22 @@
+# stills 4-2 normal, the way back from the low road, on 17b1eced5 + the lowered way back, 11:54 PM
+BUILT upright {"stage":"4-2","easy":false,"roots":0,"animals":0,"width":15840}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-08-hollow3-upright.jpg {"x":7670,"y":2100,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-15-back-3-plain-upright.jpg {"x":9890,"y":1860,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-1-fence-upright.jpg {"x":12510,"y":2280,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-2-gust-upright.jpg {"x":10850,"y":2220,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-3-plain-upright.jpg {"x":9350,"y":2160,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-4-spray-upright.jpg {"x":7690,"y":2100,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-5-plain-upright.jpg {"x":6300,"y":2100,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-6-gust-upright.jpg {"x":4750,"y":2040,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-7-plain-upright.jpg {"x":3620,"y":1980,"panel":false}
+BUILT sideways {"stage":"4-2","easy":false,"roots":0,"animals":0,"width":15840}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-08-hollow3-sideways.jpg {"x":7670,"y":2100,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-15-back-3-plain-sideways.jpg {"x":9890,"y":1860,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-1-fence-sideways.jpg {"x":12510,"y":2280,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-2-gust-sideways.jpg {"x":10850,"y":2220,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-3-plain-sideways.jpg {"x":9350,"y":2160,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-4-spray-sideways.jpg {"x":7690,"y":2100,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-5-plain-sideways.jpg {"x":6300,"y":2100,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-6-gust-sideways.jpg {"x":4750,"y":2040,"panel":false}
+shot reference/qa-reports/DIRECT-42/stills-low/4-2-normal-40-low-under-door-7-plain-sideways.jpg {"x":3620,"y":1980,"panel":false}
+# EXIT 0 11:55 PM

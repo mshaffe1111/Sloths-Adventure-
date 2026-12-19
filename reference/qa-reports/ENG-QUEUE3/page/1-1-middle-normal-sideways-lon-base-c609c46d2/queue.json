@@ -1,0 +1,114 @@
+[
+ {
+  "at": 22732,
+  "ev": "push",
+  "text": "Run through petals to pick them up.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 111
+ },
+ {
+  "at": 22750,
+  "ev": "push",
+  "text": "Run through petals to pick them up.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 109
+ },
+ {
+  "at": 25330,
+  "ev": "push",
+  "text": "This way, Pokey! Try over here.",
+  "src": "struggle",
+  "kind": "struggle",
+  "x": 203
+ },
+ {
+  "at": 30864,
+  "ev": "push",
+  "text": "Slide your thumb to run. Keep it down.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 675
+ },
+ {
+  "at": 30879,
+  "ev": "push",
+  "text": "Slide your thumb to run. Keep it down.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 675
+ },
+ {
+  "at": 65463,
+  "ev": "push",
+  "text": "Flick up and forward to jump.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 2154
+ },
+ {
+  "at": 65486,
+  "ev": "push",
+  "text": "Flick up and forward to jump.",
+  "src": "engine",
+  "kind": "teach",
+  "x": 2154
+ },
+ {
+  "at": 73895,
+  "ev": "push",
+  "text": "This way, Pokey! Try over here.",
+  "src": "struggle",
+  "kind": "struggle",
+  "x": 2050
+ },
+ {
+  "at": 104727,
+  "ev": "push",
+  "text": "Flick up onto the mushroom to bounce.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 25983
+ },
+ {
+  "at": 104741,
+  "ev": "push",
+  "text": "Flick up onto the mushroom to bounce.",
+  "src": "lesson",
+  "kind": "teach",
+  "x": 25985
+ },
+ {
+  "at": 125126,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 30454
+ },
+ {
+  "at": 125141,
+  "ev": "push",
+  "text": "A flag! Fall, and you start again here.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 30463
+ },
+ {
+  "at": 131325,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 31934
+ },
+ {
+  "at": 131338,
+  "ev": "push",
+  "text": "Reach the shrine to finish the stage.",
+  "src": "lesson",
+  "kind": "info",
+  "x": 31934
+ }
+]

@@ -8,7 +8,7 @@
  * her middle, 17 px over her floor (direct/lay.ts BODY.pangolinMum).
  */
 import type { Enemy } from './types.ts';
-import { draw39, has39 } from './w39Art.ts';
+import { ART39, draw39, has39 } from './w39Art.ts';
 
 const UP = 17;
 const BALL = 18;
@@ -153,6 +153,12 @@ function stars(ctx: CanvasRenderingContext2D, x: number, floor: number, t: numbe
  * her pup, a CODE-DRAWN STAND-IN (ENG-39B B2; puzzleKit.ts ITEM.pup): curled, ~22 px across (0.25 Pokey), lying or carried. `x`, `y`: the
  * spot under it (the kit's item spot); carried, it peeks out (its snout).
  */
+/** the lying pup's half-size (world px), its painting's drawn size (w39Art.ts ART39 'pup-stand'): the want glow's ring and the edge marker
+ *  read it */
+export function pupLyingHalf(): { w: number; h: number } {
+  const s = ART39['pup-stand'];
+  return { w: s.w / 2, h: s.h / 2 };
+}
 export function drawPupStandIn(ctx: CanvasRenderingContext2D, x: number, y: number, scale: number, held: boolean): void {
   // (the lead's painted pup, w39Art.ts: curled in his hands, standing on its ledge)
   if (draw39(ctx, held ? 'pup-curl' : 'pup-stand', x, y, { scale })) return;

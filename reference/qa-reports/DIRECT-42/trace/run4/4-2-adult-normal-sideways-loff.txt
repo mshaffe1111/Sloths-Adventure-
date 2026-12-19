@@ -1,0 +1,12 @@
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"sideways","wall":167,"end":"shrine","g":144.9,"x":15367,"exitX":15400,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal NEW MEDALS Not a scratch! TIME 2:24 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: A Long Feather A feathe"}
+  SAID 2.6s x1646: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.6s x1923: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 10.7s x3894: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 11.2s x4032: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 12.8s x4446: Dot+2I've got you.Tap here when you've read it. I'll wait!
+  SAID 14.1s x4789: DotGusts blow on a beat. Watch the leaves.
+  SAID 15.1s x5065: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 16.1s x5342: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 24.8s x7763: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 39.6s x12055: The leaf is bigger than he is. He stepped off anyway.
+EXIT 0

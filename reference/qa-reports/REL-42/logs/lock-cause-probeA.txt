@@ -1,0 +1,6 @@
+# cause probe on M1 355911025 (wt-main): A = skills.ts glide requiredFromStage back to main's '4-7' only; lock 4-3,4-6 vs main a8cc5b746's record; start Tue Dec 15 14:36:36 EST 2026
+lock: wrote 64 builds of 2 stages
+
+lock: 2/2 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): none
+EXIT 0

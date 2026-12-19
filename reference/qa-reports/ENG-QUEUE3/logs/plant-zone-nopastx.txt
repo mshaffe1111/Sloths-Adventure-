@@ -1,0 +1,52 @@
+TAP version 13
+# Subtest: 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+not ok 1 - 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dropped by time
+  ---
+  duration_ms: 65.364802
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/queueThree.test.ts:128:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    the wind's first line said once: 5.5s x1150 Dot is flying low again tonight. I prete | 18s x3400 Chimes! Wind's coming.
+    
+    0 !== 1
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 1
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/queueThree.test.ts:132:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+# Subtest: 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+ok 2 - 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+  ---
+  duration_ms: 23.508521
+  type: 'test'
+  ...
+# Subtest: 2. "Reach the shrine" waiting behind the level's card at the shrine is never shown after it, and the shrine is learned for the save
+ok 3 - 2. "Reach the shrine" waiting behind the level's card at the shrine is never shown after it, and the shrine is learned for the save
+  ---
+  duration_ms: 42.124897
+  type: 'test'
+  ...
+# Subtest: 2b. with nothing in its way, "Reach the shrine" is shown before the shrine (a new player still sees it)
+ok 4 - 2b. with nothing in its way, "Reach the shrine" is shown before the shrine (a new player still sees it)
+  ---
+  duration_ms: 15.121637
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 3
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1314.578313

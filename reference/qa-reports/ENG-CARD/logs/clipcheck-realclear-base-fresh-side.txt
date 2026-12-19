@@ -1,0 +1,5 @@
+# clipcheck CLIPCHECK_WALKS=fresh:side CLIPCHECK_STEPS='a real clear' on the BASE 6f4d441e9 + the final clipcheck.mjs (wt-card-base): the real clear PASSES on the base (the game was right), and its plant (the base bot's matchMedia line) is caught
+  planted (fresh side): the bot's matchMedia before a real clear: 4 card buttons caught off the safe area
+✓ no breaches
+PASS (69 s)
+EXIT 0 (run 17:18-17:19 ET; output copied from the terminal, shots in ../clip-realclear-base-fresh-side)

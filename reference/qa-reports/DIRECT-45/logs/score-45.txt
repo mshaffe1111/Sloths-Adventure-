@@ -1,0 +1,5 @@
+4-5 normal seed 1: NOT SCORED (UnpricedPiece: unpriced piece beat:falling rocks (4-5 x 10634): the meter has no channel for it; price it in score.ts and give it its row in reference/design/me)
+4-2 normal seed 1: NOT SCORED (UnpricedPiece: unpriced piece move:draft (4-2 x 8210): the meter has no channel for it; price it in score.ts and give it its row in reference/design/meter-cover)
+4-5 easy seed 1: NOT SCORED (UnpricedPiece: unpriced piece beat:falling rocks (4-5 x 10634): the meter has no channel for it; price it in score.ts and give it its row in reference/design/me)
+4-2 easy seed 1: NOT SCORED (UnpricedPiece: unpriced piece move:draft (4-2 x 8210): the meter has no channel for it; price it in score.ts and give it its row in reference/design/meter-cover)
+SCALE NaN (1 meter point = NaN raw points a minute)

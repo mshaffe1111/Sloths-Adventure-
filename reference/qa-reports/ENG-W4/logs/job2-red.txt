@@ -1,0 +1,7 @@
+job 2 featherArt.test.ts RED on the OLD piece (pieces/featherPiece.ts as at 83434b764: bossFx 'feather', the gold dart; under the stand-in loader its sheet never readies, so it draws its code ellipse) Tue Dec 15 00:14:30 UTC 2026
+not ok 1 - the feather is drawn from its painting, 64 x 16, turned both ways as it drifts and still on the far ledge (never the boss dart)
+  error: 'at 0.3 s: no picture drawn (a code shape instead: ellipse, fill)'
+# tests 1
+# pass 0
+# fail 1
+EXIT 1

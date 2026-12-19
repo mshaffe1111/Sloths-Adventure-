@@ -1,0 +1,92 @@
+{"toy":"4-50","bot":"kid","setting":"normal","seed":1,"end":"shrine","time":19,"rescues":0,"lives":0,"hits":0,"stuck":[],"verdict":"PASS"}
+{"toy":"4-50","bot":"kid","setting":"easy","seed":1,"end":"shrine","time":19,"rescues":0,"lives":0,"hits":0,"stuck":[],"verdict":"PASS"}
+{"toy":"4-50","bot":"adult","setting":"normal","seed":1,"end":"shrine","time":29,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1424,"what":"on a vine at 1424,608 with no way on"}],"verdict":"FAIL"}
+{"toy":"4-50","bot":"adult","setting":"easy","seed":1,"end":"shrine","time":29,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1424,"what":"on a vine at 1424,608 with no way on"}],"verdict":"FAIL"}
+{"toy":"4-50","bot":"child","setting":"normal","seed":1,"end":"shrine","time":41,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1450,"what":"on a vine at 1450,573 with no way on"}],"verdict":"FAIL"}
+{"toy":"4-50","bot":"child","setting":"easy","seed":1,"end":"shrine","time":122,"rescues":0,"lives":0,"hits":0,"stuck":[{"x":1412,"what":"on a vine at 1412,833 with no way on"},{"x":1518,"what":"on a vine at 1518,858 with no way on"},{"x":1518,"what":"on a vine at 1518,885 with no way on"},{"x":1590,"what":"on a vine at 1590,907 with no way on"},{"x":1662,"what":"on a vine at 1662,942 with no way on"},{"x":1730,"what":"on a vine at 1730,972 with no way on"},{"x":1876,"what":"on a vine at 1876,754 with no way on"},{"x":1942,"what":"on a vine at 1942,960 with no way on"},{"x":2000,"what":"on a vine at 2000,898 with no way on"},{"x":2073,"what":"on a vine at 2073,681 with no way on"}],"verdict":"PASS"}
+{"toy":"4-50","bot":"middle","setting":"normal","seed":1,"end":"shrine","time":35,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1422,"what":"on a vine at 1422,836 with no way on"}],"verdict":"FAIL"}
+{"toy":"4-50","bot":"middle","setting":"easy","seed":1,"end":"shrine","time":36,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1424,"what":"on a vine at 1424,845 with no way on"}],"verdict":"FAIL"}
+{"toy":"4-50","bot":"expert","setting":"normal","seed":1,"end":"shrine","time":36,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1393,"what":"on a vine at 1393,844 with no way on"}],"verdict":"FAIL"}
+4-50 kid normal: 1/1 PASS, times 19 s
+4-50 kid easy: 1/1 PASS, times 19 s
+4-50 adult normal: 0/1 PASS, times 29 s
+4-50 adult easy: 0/1 PASS, times 29 s
+4-50 child normal: 0/1 PASS, times 41 s
+4-50 child easy: 1/1 PASS, times 122 s
+4-50 middle normal: 0/1 PASS, times 35 s
+4-50 middle easy: 0/1 PASS, times 36 s
+4-50 expert normal: 0/1 PASS, times 36 s
+{"toy":"4-51","bot":"kid","setting":"normal","seed":1,"end":"shrine","time":18,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-51","bot":"kid","setting":"easy","seed":1,"end":"shrine","time":26,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-51","bot":"adult","setting":"normal","seed":1,"end":"shrine","time":15,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-51","bot":"adult","setting":"easy","seed":1,"end":"shrine","time":15,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-51","bot":"child","setting":"normal","seed":1,"end":"shrine","time":29,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-51","bot":"child","setting":"easy","seed":1,"end":"shrine","time":25,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-51","bot":"middle","setting":"normal","seed":1,"end":"shrine","time":19,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-51","bot":"middle","setting":"easy","seed":1,"end":"shrine","time":18,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-51","bot":"expert","setting":"normal","seed":1,"end":"shrine","time":18,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+4-51 kid normal: 0/1 PASS, times 18 s
+4-51 kid easy: 0/1 PASS, times 26 s
+4-51 adult normal: 0/1 PASS, times 15 s
+4-51 adult easy: 0/1 PASS, times 15 s
+4-51 child normal: 0/1 PASS, times 29 s
+4-51 child easy: 0/1 PASS, times 25 s
+4-51 middle normal: 0/1 PASS, times 19 s
+4-51 middle easy: 0/1 PASS, times 18 s
+4-51 expert normal: 0/1 PASS, times 18 s
+{"toy":"4-52","bot":"kid","setting":"normal","seed":1,"end":"shrine","time":21,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-52","bot":"kid","setting":"easy","seed":1,"end":"shrine","time":25,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-52","bot":"adult","setting":"normal","seed":1,"end":"shrine","time":16,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-52","bot":"adult","setting":"easy","seed":1,"end":"shrine","time":17,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-52","bot":"child","setting":"normal","seed":1,"end":"shrine","time":36,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-52","bot":"child","setting":"easy","seed":1,"end":"shrine","time":38,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"},{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-52","bot":"middle","setting":"normal","seed":1,"end":"shrine","time":28,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"},{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-52","bot":"middle","setting":"easy","seed":1,"end":"shrine","time":19,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-52","bot":"expert","setting":"normal","seed":1,"end":"shrine","time":19,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1381,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+4-52 kid normal: 0/1 PASS, times 21 s
+4-52 kid easy: 0/1 PASS, times 25 s
+4-52 adult normal: 0/1 PASS, times 16 s
+4-52 adult easy: 0/1 PASS, times 17 s
+4-52 child normal: 0/1 PASS, times 36 s
+4-52 child easy: 0/1 PASS, times 38 s
+4-52 middle normal: 0/1 PASS, times 28 s
+4-52 middle easy: 0/1 PASS, times 19 s
+4-52 expert normal: 0/1 PASS, times 19 s
+{"toy":"4-53","bot":"kid","setting":"normal","seed":1,"end":"shrine","time":18,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-53","bot":"kid","setting":"easy","seed":1,"end":"shrine","time":26,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-53","bot":"adult","setting":"normal","seed":1,"end":"shrine","time":15,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-53","bot":"adult","setting":"easy","seed":1,"end":"shrine","time":15,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-53","bot":"child","setting":"normal","seed":1,"end":"shrine","time":29,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-53","bot":"child","setting":"easy","seed":1,"end":"shrine","time":25,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-53","bot":"middle","setting":"normal","seed":1,"end":"shrine","time":19,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-53","bot":"middle","setting":"easy","seed":1,"end":"shrine","time":18,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+{"toy":"4-53","bot":"expert","setting":"normal","seed":1,"end":"shrine","time":21,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1221,"what":"a 480 px wall ahead, an open drop ahead, the way on is 120 px up"}],"verdict":"FAIL"}
+4-53 kid normal: 0/1 PASS, times 18 s
+4-53 kid easy: 0/1 PASS, times 26 s
+4-53 adult normal: 0/1 PASS, times 15 s
+4-53 adult easy: 0/1 PASS, times 15 s
+4-53 child normal: 0/1 PASS, times 29 s
+4-53 child easy: 0/1 PASS, times 25 s
+4-53 middle normal: 0/1 PASS, times 19 s
+4-53 middle easy: 0/1 PASS, times 18 s
+4-53 expert normal: 0/1 PASS, times 21 s
+{"toy":"4-54","bot":"kid","setting":"normal","seed":1,"end":"shrine","time":19,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+{"toy":"4-54","bot":"kid","setting":"easy","seed":1,"end":"shrine","time":20,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+{"toy":"4-54","bot":"adult","setting":"normal","seed":1,"end":"shrine","time":15,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+{"toy":"4-54","bot":"adult","setting":"easy","seed":1,"end":"shrine","time":16,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+{"toy":"4-54","bot":"child","setting":"normal","seed":1,"end":"shrine","time":33,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+{"toy":"4-54","bot":"child","setting":"easy","seed":1,"end":"shrine","time":28,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+{"toy":"4-54","bot":"middle","setting":"normal","seed":1,"end":"shrine","time":17,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+{"toy":"4-54","bot":"middle","setting":"easy","seed":1,"end":"shrine","time":21,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+{"toy":"4-54","bot":"expert","setting":"normal","seed":1,"end":"shrine","time":18,"rescues":1,"lives":0,"hits":0,"stuck":[{"x":1281,"what":"a 510 px wall ahead, an open drop ahead, the way on is 139 px up"}],"verdict":"FAIL"}
+4-54 kid normal: 0/1 PASS, times 19 s
+4-54 kid easy: 0/1 PASS, times 20 s
+4-54 adult normal: 0/1 PASS, times 15 s
+4-54 adult easy: 0/1 PASS, times 16 s
+4-54 child normal: 0/1 PASS, times 33 s
+4-54 child easy: 0/1 PASS, times 28 s
+4-54 middle normal: 0/1 PASS, times 17 s
+4-54 middle easy: 0/1 PASS, times 21 s
+4-54 expert normal: 0/1 PASS, times 18 s
+netBots seeds 1-1: 3/45 PASS
+EXIT 0

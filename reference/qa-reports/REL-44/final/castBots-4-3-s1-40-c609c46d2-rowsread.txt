@@ -1,0 +1,27 @@
+# rows of castBots-4-3-s1-40-c609c46d2 (floor 120 s from castBots' own line)
+4-3 adult  easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 0 under-120s 0 time min 124.6 median 125.0 unlit-rows 0
+4-3 adult  normal runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 0 under-120s 0 time min 142.7 median 143.1 unlit-rows 0
+4-3 child  easy   runs 40 shrine 40 pass 35 rescues 5 lives 0 hits 0 under-120s 0 time min 210.6 median 241.4 unlit-rows 0
+4-3 child  normal runs 40 shrine 40 pass 34 rescues 6 lives 0 hits 0 under-120s 0 time min 311.2 median 353.6 unlit-rows 0
+4-3 expert normal runs 40 shrine 40 pass 39 rescues 1 lives 0 hits 0 under-120s 0 time min 156.7 median 172.3 unlit-rows 0
+4-3 kid    easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 0 under-120s 0 time min 124.8 median 125.3 unlit-rows 0
+4-3 kid    normal runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 0 under-120s 0 time min 142.9 median 143.5 unlit-rows 0
+4-3 middle easy   runs 40 shrine 40 pass 40 rescues 0 lives 0 hits 0 under-120s 0 time min 151.7 median 165.1 unlit-rows 0
+4-3 middle normal runs 40 shrine 40 pass 37 rescues 3 lives 0 hits 0 under-120s 0 time min 176.4 median 196.2 unlit-rows 0
+# rows 360; lives rows 0; RED rows 15
+  RED (('4-3', 'child', 'normal'), 16, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12453, 'what': 'a drop of 222 px ahead, the way on is 222 px down', 'dur': 13.5}, {'x': 15540, 'what': 'a still spot (bud), a 260 px wall ahead', 'dur': 10}]")
+  RED (('4-3', 'child', 'normal'), 28, "rescues 1 stuck [{'x': 12461, 'what': 'the way on is 244 px down', 'dur': 20, 'rescued': True}, {'x': 15550, 'what': 'a still spot (bud)', 'dur': 9.6}]")
+  RED (('4-3', 'child', 'normal'), 40, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12466, 'what': 'the way on is 260 px down', 'dur': 16.7}, {'x': 15548, 'what': 'a still spot (bud)', 'dur': 9.8}]")
+  RED (('4-3', 'child', 'easy'), 26, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12714, 'what': 'the way on is 260 px down', 'dur': 9.4}, {'x': 15546, 'what': 'a still spot (bud)', 'dur': 9.4}]")
+  RED (('4-3', 'middle', 'normal'), 30, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12456, 'what': 'a drop of 244 px ahead, the way on is 244 px down', 'dur': 11.2}]")
+  RED (('4-3', 'middle', 'normal'), 38, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12474, 'what': 'the way on is 246 px down', 'dur': 12.4}]")
+  RED (('4-3', 'child', 'normal'), 1, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12493, 'what': 'a 14 px waist-high step ahead, a drop of 246 px ahead, the way on is 246 px down', 'dur': 14.7}, {'x': 15540, 'what': 'a still spot (bud), a 248 px wall ahead', 'dur': 8.5}]")
+  RED (('4-3', 'child', 'easy'), 37, "rescues 1 stuck [{'x': 9878, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12475, 'what': 'the way on is 260 px down', 'dur': 13.6}]")
+  RED (('4-3', 'expert', 'normal'), 25, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12462, 'what': 'a 10 px waist-high step ahead, the way on is 250 px down', 'dur': 10.3}]")
+  RED (('4-3', 'child', 'normal'), 31, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12487, 'what': 'a 12 px waist-high step ahead, a drop of 248 px ahead, the way on is 248 px down', 'dur': 14.4}]")
+  RED (('4-3', 'child', 'normal'), 35, "rescues 1 stuck [{'x': 12462, 'what': 'a 10 px waist-high step ahead, the way on is 250 px down', 'dur': 17.4}, {'x': 15529, 'what': 'a still spot (bud)', 'dur': 11.6}, {'x': 17656, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}]")
+  RED (('4-3', 'child', 'easy'), 3, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12469, 'what': 'the way on is 260 px down', 'dur': 13.4}]")
+  RED (('4-3', 'child', 'easy'), 15, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12781, 'what': 'the way on is 260 px down', 'dur': 10.9}]")
+  RED (('4-3', 'child', 'easy'), 39, "rescues 1 stuck [{'x': 10256, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12744, 'what': 'the way on is 260 px down', 'dur': 9.2}]")
+  RED (('4-3', 'middle', 'normal'), 11, "rescues 1 stuck [{'x': 9556, 'what': 'set down here 8 times', 'dur': 0, 'rescued': True}, {'x': 12456, 'what': 'a drop of 244 px ahead, the way on is 244 px down', 'dur': 11.2}]")
+EXIT 1

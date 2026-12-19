@@ -19,7 +19,10 @@ const lvl = (id: string) => levels.find((l) => l.id === id)!;
 
 test('4-2 gets World 4 ready: both kit sheets, the World 4 props and the puzzle sheets it is dressed with, nothing else', () => {
   assert.deepEqual(stageSheets(lvl('4-2'), on), ['kit:1', 'kit:4', 'w4-props', 'kit-pieces', 'dress:4', 'perch', 'stage-art', 'gate:4', 'pit-water:4']);
-  assert.deepEqual(stageSheets(lvl('4-3'), on).slice(0, 4), ['kit:1', 'kit:4', 'w4-props', 'w4-falls']);
+  // (a World 4 stage with falls, found by the property, never by its id: the old 4-3 was pinned here, DIRECT-43)
+  const falls = [...W4_FALL_STAGES].sort()[0];
+  assert.ok(falls, 'a World 4 stage has falls');
+  assert.deepEqual(stageSheets(lvl(falls), on).slice(0, 4), ['kit:1', 'kit:4', 'w4-props', 'w4-falls'], falls);
 });
 
 test('every hand-built World 3 stage gets the World 3 props and kit; 3-3 (the direct level, direct/level33.ts) its painted walking giant (giantArt.ts: its body, legs, prints, ring and wall) and its painted threads (humArt.ts) and no creature sheet: its frogs are drawn in code', () => {

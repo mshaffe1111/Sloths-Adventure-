@@ -1,0 +1,17 @@
+TAP version 13
+# Subtest: (B) a card read in full gives way to a line waiting; alone, it keeps its 3x
+ok 1 - (B) a card read in full gives way to a line waiting; alone, it keeps its 3x
+  ---
+  duration_ms: 97.133193
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 238.023447
+EXIT 0

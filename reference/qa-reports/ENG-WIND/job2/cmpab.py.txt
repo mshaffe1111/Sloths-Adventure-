@@ -1,0 +1,27 @@
+# (a)+(b) rows vs base rows, row for row (stage, bot, setting, seed): pass / rescues / leaf, per stage, and every row that moved
+import sys, json, glob, collections
+def load(fs):
+    d = {}
+    for f in fs:
+        for l in open(f):
+            if l.startswith('{'):
+                r = json.loads(l)
+                if 'error' in r: continue
+                d[(r['stage'], r['bot'], r['setting'], r['seed'])] = r
+    return d
+base = load(sys.argv[1].split(','))
+ab = load(sys.argv[2].split(','))
+st = collections.OrderedDict()
+for k in ab:
+    if k not in base: continue
+    b, a = base[k], ab[k]
+    s = st.setdefault(k[0], {'n': 0, 'pb': 0, 'pa': 0, 'rb': 0, 'ra': 0, 'lb': 0, 'la': 0, 'moved': []})
+    s['n'] += 1; s['pb'] += b['pass']; s['pa'] += a['pass']; s['rb'] += b['rescues']; s['ra'] += a['rescues']; s['lb'] += b['leaf'] > 0; s['la'] += a['leaf'] > 0
+    if b['pass'] != a['pass'] or b['rescues'] != a['rescues']:
+        s['moved'].append(f"{k[1]} {k[2]} s{k[3]}: {'PASS' if b['pass'] else b['end']}/r{b['rescues']} -> {'PASS' if a['pass'] else a['end']}/r{a['rescues']}")
+print(f"{'stage':6} {'rows':>4} {'pass base':>9} {'pass a+b':>8} {'rescues base':>12} {'rescues a+b':>11} {'leaf runs base':>14} {'leaf runs a+b':>13}  moved rows")
+for k in sorted(st, key=lambda x: [int(p) if p.isdigit() else 0 for p in x.split('-')]):
+    s = st[k]
+    print(f"{k:6} {s['n']:>4} {s['pb']:>9} {s['pa']:>8} {s['rb']:>12} {s['ra']:>11} {s['lb']:>14} {s['la']:>13}  {'; '.join(s['moved'])}")
+T = lambda f: sum(s[f] for s in st.values())
+print(f"TOTAL rows {T('n')}: pass {T('pb')} -> {T('pa')}; rescues {T('rb')} -> {T('ra')}; stages with a moved row: {sum(1 for s in st.values() if s['moved'])} ({', '.join(k for k, s in st.items() if s['moved'])})")

@@ -412,6 +412,13 @@ export const SWING_SPAN = { grabX: 60, below: 30 } as const;
  *  where it is the one move that takes him on (dotGuide.ts GuideLine.wayOn, R-165.664) */
 export const WAY_ON_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['climbdown']);
 export const HARMLESS_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['fruit', 'heart', 'idol', 'power', 'checkpoint', 'shrine', 'cage']);
+/** the stage's goal ("Reach the shrine"): harmless, but it is SEEN before the end of the stage or never. The lessons' breather does not
+ *  hold it back (engine.ts lessonTick), and on the card it does not wait out Tips' gaps (GuideLine.soon). ENG-QUEUE4 */
+export const GOAL_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['shrine']);
+/** the lessons about a HAZARD, something that costs him (a foe, a gap, a crumbling or moving floor, the water): the first one shows before
+ *  the hazard, so it comes in over a card up (dotGuide.ts GuideLine.hazard; ENG-QUEUE ruling 1). A move to learn (climb, swing, rope,
+ *  bounce) is not one */
+export const HAZARD_LESSONS: ReadonlySet<LessonId> = new Set<LessonId>(['foe', 'nostomp', 'eagle', 'tough', 'gap', 'crumble', 'moving', 'water']);
 
 /**
  * The ropes the rope lesson may be taught at: not one he has hung on this run (he has done its move there: taught late at the same
@@ -485,9 +492,13 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   for (const p of s.platforms) {
     if (p.broken) continue;
     const cx = p.x + p.width / 2;
-    if (p.type === 'bouncy' && want('bounce') && near(cx, p.y, NEAR.thing)) return pin('bounce', cx);
-    if (p.type === 'fragile' && want('crumble') && near(cx, p.y, NEAR.thing)) return pin('crumble', cx);
-    if (p.type === 'moving' && want('moving') && near(cx, p.y, NEAR.thing)) return pin('moving', cx);
+    // (measured to the platform's NEAR END, the nearest point of its span to him, never its middle: on a wide crumbling shelf the middle
+    //  is past its start, so the lesson came with him already on it. ENG-QUEUE, 4-3: sent at x 14,647 for a shelf from 14,760, shown at
+    //  15,122. Its place, for 'behind him' (GuideLine.pastX), stays the middle: a waiting tip is not old news any sooner)
+    const nx = Math.max(p.x, Math.min(p.x + p.width, s.px));
+    if (p.type === 'bouncy' && want('bounce') && near(nx, p.y, NEAR.thing)) return pin('bounce', cx);
+    if (p.type === 'fragile' && want('crumble') && near(nx, p.y, NEAR.thing)) return pin('crumble', cx);
+    if (p.type === 'moving' && want('moving') && near(nx, p.y, NEAR.thing)) return pin('moving', cx);
   }
   { const rv = want('water') ? s.rivers.find((r) => (r.x0 <= s.px + NEAR.thing && r.x1 >= s.px - 40) && s.py >= 0 && Math.abs(r.x0 - s.px) <= 500 && waterNear(r, s.px, s.py, s.platforms)) : undefined;
     if (rv) return pin('water', rv.x0); }
@@ -501,7 +512,11 @@ export function pickLesson(s: LessonScene, seen: ReadonlySet<LessonId>): LessonI
   if (want('fruit') && col(FRUIT)) return 'fruit';
   { const cp = want('checkpoint') ? s.checkpoints.find((c) => c.reached && near(c.x, c.y, NEAR.thing)) : undefined;
     if (cp) return pin('checkpoint', cp.x); }
-  if (want('shrine') && col(['exit_totem'])) return 'shrine';
+  // (the goal: picked when the shrine first comes ON SCREEN, not within NEAR.thing of it. A new player must see it before he is there: on
+  //  1-1 the flag lesson 1,500 px before the shrine took the last stretch and "Reach the shrine" was never sent. ENG-QUEUE4, the lead's
+  //  ruling 12-17)
+  { const sh = want('shrine') ? s.collectibles.find((c) => !c.collected && c.type === 'exit_totem' && c.x >= s.px - 40 && onScreen(c.x, c.y)) : undefined;
+    if (sh) return pin('shrine', sh.x); }
   return null;
 }
 
@@ -590,9 +605,14 @@ function lessonStep(lesson: LessonId, ids: string[], i: number, mode: InputMode)
     skill: `lesson:${lesson}${i ? `:${i}` : ''}`,
     source: 'lesson',
     // (a first-time hazard about to hit does not wait out the Tips gap: dotGuide.ts TIPS_GAP_MS)
-    ...(HARMLESS_LESSONS.has(lesson) ? {} : { soon: true }),
+    // (and the goal's, which must be seen before the stage ends: GOAL_LESSONS)
+    ...(HARMLESS_LESSONS.has(lesson) && !GOAL_LESSONS.has(lesson) ? {} : { soon: true }),
     // (the way on from where he stands: pickLesson asks it only there, dotGuide.ts GuideLine.wayOn)
     ...(i === 0 && WAY_ON_LESSONS.has(lesson) ? { wayOn: true as const } : {}),
+    // (a hazard's first line: it shows before the hazard, coming in over a card up, dotGuide.ts cutsIn; ENG-QUEUE ruling 1)
+    ...(i === 0 && HAZARD_LESSONS.has(lesson) ? { hazard: true as const } : {}),
+    // (the goal's: it goes NEXT, over whatever is up once that has had its minimum time: dotGuide.ts GuideLine.goalNext, ENG-QUEUE4)
+    ...(i === 0 && GOAL_LESSONS.has(lesson) ? { goalNext: true as const } : {}),
     waitMs: d.waitMs ?? 9000,
     next: mode === 'screen' && i + 1 < ids.length ? lessonStep(lesson, ids, i + 1, mode) : undefined,
   };

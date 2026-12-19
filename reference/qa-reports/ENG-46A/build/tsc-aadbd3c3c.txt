@@ -1,0 +1,5 @@
+# tsc and generalitycheck on aadbd3c3c093ebb26a9d9c7e04dc19df095d442b
+tsc EXIT 0
+generality check: 103 engine files (310 exempt under the engine folders), 26 literals, 26 known
+PASS
+generality EXIT 0

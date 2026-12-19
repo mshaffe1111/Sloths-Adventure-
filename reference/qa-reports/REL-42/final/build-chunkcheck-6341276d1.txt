@@ -1,0 +1,20 @@
+# build-chunkcheck on 6341276d14190c68eb352b2d1ab0b46e0d6e983b (the freeze; wt-main)
+Tue Dec 15 15:24:23 EST 2026
+  - plugin vite:asset load (949 calls)
+  - plugin vite:asset-import-meta-url transform (160 calls)
+  - plugin vite:css transform (10 calls)
+  … and 1 more
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+chunkcheck: base /Sloths-Adventure-/, budget 3,994,304 B a chunk, 68 JS files, 22 loaded at the start
+  ok     1,809,786 B    2,184,518 spare  assets/cast-kPDKSKFD.js
+  ok     1,066,795 B    2,927,509 spare  assets/oldgen-BDYTgnQ4.js
+  ok       908,160 B    3,086,144 spare  assets/index-CzIwlHja.js
+  ok       773,169 B    3,221,135 spare  assets/stagekit-DczCxXr2.js
+  ok       595,195 B    3,399,109 spare  assets/sheets-DemlW554.js
+  ok       292,443 B    3,701,861 spare  assets/world-1-parts-B5LjdM9Y.js
+  ok       282,947 B    3,711,357 spare  assets/story-CD49pMKL.js
+  ok       264,093 B    3,730,211 spare  assets/w6-ytX5NVTP.js
+chunkcheck: PASS
+EXIT 0
+Tue Dec 15 15:24:30 EST 2026

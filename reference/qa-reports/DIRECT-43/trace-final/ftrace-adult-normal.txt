@@ -1,0 +1,21 @@
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"upright","wall":159,"end":"shrine","g":145.2,"x":20668,"exitX":20700,"lost":[],"hits":0,"rescues":0,"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[38,38],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 2:25 SCORE 6,200 BEST New! PETALS 32/33"}
+  SAID 2.5s x669: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x954: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 5.7s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 19.5s x3840: DotSlide your thumb down to climb down.
+  SAID 20.5s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 24.6s x4088: DotSlide your thumb down to climb down.
+  SAID 53.3s x7297: DotA flag! Fall, and you start again here.
+  SAID 53.8s x7436: Dot+1A flag! Fall, and you start again here.
+  SAID 55.4s x7859: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 74.5s x10951: DotPokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbloo
+  SAID 100.7s x14647: Dot+1Pokey, the soldiers keep asking me how to make the flower open. I keep telling them it's a plant, not a door.
+
+Grandma said the Heartbl
+  SAID 103.8s x15122: DotShaky branches drop. Don't stop on them!
+  SAID 133.4s x18672: DotDon't look at my tail. Molting season. A real season.
+  SAID 140s x20496: Dot+1Don't look at my tail. Molting season. A real season.
+  SAID 140.6s x20632: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 141.1s x20632: Dot+2A Heartbloom! And it's sitting right on the shrine door.

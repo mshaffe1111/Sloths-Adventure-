@@ -1,0 +1,12 @@
+# pagebot 4-94 (diveGreat) expert normal sideways on aadbd3c3c
+{"stage":"4-94","bot":"expert","setting":"normal","orient":"sideways","wall":28,"end":"shrine","g":20.5,"x":3168,"exitX":3200,"lost":[],"hits":0,"rescues":0,"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[3,3],"endText":"STAGE CLEARED! Stage 4-94 · Out of the Gorge Normal NEW MEDALS Not a scratch! TIME 0:20 SCORE 0 YOUR BEST 0 FOES 0 HITS TAKEN 0 Meeca's trail: The Trail Goes On"}
+  SAID 2.5s x535: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 4.1s x892: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 5.6s x1183: DotHere she comes, the big one!
+  SAID 6.6s x1185: Dot+2Here she comes, the big one!
+  SAID 9.7s x1433: Dot+3Here she comes, the big one!
+  SAID 10.2s x1571: Dot+2Here she comes, the big one!
+  SAID 12.9s x1587: Dot+1Here she comes, the big one!
+  SAID 19.5s x3020: Dot+2Here she comes, the big one!
+  SAID 20.5s x3168: DotSlide your thumb down to climb down.Tap here when you've read it. I'll wait!
+EXIT 0

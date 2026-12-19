@@ -1,0 +1,10 @@
+# lockall --layouts 16 on 261a94d6860a2c94fba8751357ba8c04e4dfdcff (FREEZE 2; the main checkout, src = the freeze) --check main 8939dee94's own record --intended 4-2,4-3,4-4 --out /tmp/claude-0/s/474728116739/scratchpad/lock-f2.json; nice 19; Thu Dec 17 17:48:18 EST 2026
+lock: wrote 3264 builds of 102 stages
+
+lock: 99/102 stages unchanged
+lock: gen2 gained verdicts and drops (not hashed): 1-1, 1-2, 1-3, 1-4, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-6, 2-7, 2-9, 3-1, 5-7, 5-9, 6-1, 6-2, 6-3, 6-4, 6-5, 6-6, 6-7, 6-9, 7-1, 7-3, 7-5, 7-6, 7-7, 7-9, 8-1, 8-2, 8-3, 8-5, 8-6, 8-8, 8-9
+  4-2 (intended): proto.hints
+  4-3 (intended): size, trees, platforms, vines, collectibles, spawnX, spawnY, exitTotemX, exitTotemY, checkpoints, zones, panels, waterY, safeWater, direct, proto.hints, proto.beats, proto.w4, proto.ownPetals, falls43, tides43, proto.movedPickups, proto.kitDecor, proto.dress
+  4-4 (intended): size, platforms, vines, ropes, collectibles, spawnY, exitTotemX, exitTotemY, checkpoints, zones, panels, winches, sky, hung, gorge, waterY, tempo, direct, proto.hints, proto.covers, proto.beats, proto.w4, proto.ownPetals, waterSigns, proto.movedPickups, proto.kitDecor, proto.dress, trees
+EXIT 0
+Thu Dec 17 17:57:28 EST 2026

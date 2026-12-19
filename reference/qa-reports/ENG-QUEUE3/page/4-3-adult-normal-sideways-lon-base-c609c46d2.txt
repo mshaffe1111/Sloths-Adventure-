@@ -1,0 +1,44 @@
+# 4-3-adult-normal-sideways-lon-base-c609c46d2 on c609c46d2 clean Thu Dec 17 17:27:56 EST 2026
+{"stage":"4-3","bot":"adult","setting":"normal","orient":"sideways","wall":157,"end":"shrine","g":144.6,"x":20667,"exitX":20700,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[37,37],"endText":"STAGE CLEARED! Stage 4-3 · Not in a Hurry Normal NEW MEDALS Not a scratch! TIME 2:24 SCORE 5,550 BEST New! PETALS 32/33 FOES 0 HITS 0 Meeca's trail: Behind the "}
+  SAID 0.5s x200: WAITING []
+  SAID 3s x706: WAITING ["A curled fern! Ferns open for a sloth who waits."]
+  SAID 3s x706: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 3.5s x853: WAITING ["A curled fern! Ferns open for a sloth who waits.","Flick up to hop up or over.","Flick up to hop up or over."]
+  SAID 3.5s x853: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!
+  SAID 4.1s x1001: WAITING ["Flick up to hop up or over.","Flick up to hop up or over."]
+  SAID 6.2s x1034: WAITING ["Flick up to hop up or over."]
+  SAID 6.2s x1034: DotFlick up to hop up or over.Skip tips
+  SAID 9.7s x1319: WAITING ["Flick up to hop up or over.","Slide your thumb down to climb down."]
+  SAID 9.7s x1319: Dot+1Flick up to hop up or over.Skip tips
+  SAID 11.2s x1743: WAITING []
+  SAID 11.2s x1743: DotFlick up to hop up or over.Skip tips
+  SAID 18.9s x3657: WAITING ["A flag! Fall, and you start again here."]
+  SAID 19.9s x3840: WAITING ["Slide your thumb down to climb down.","A flag! Fall, and you start again here."]
+  SAID 19.9s x3840: DotSlide your thumb down to climb down.
+  SAID 20.5s x3840: WAITING ["A flag! Fall, and you start again here."]
+  SAID 20.5s x3840: Dot+1Slide your thumb down to climb down.
+  SAID 25s x4106: WAITING []
+  SAID 25s x4106: DotSlide your thumb down to climb down.
+  SAID 35.3s x5697: WAITING ["A flag! Fall, and you start again here.","A flag! Fall, and you start again here."]
+  SAID 37.3s x6259: WAITING ["A flag! Fall, and you start again here."]
+  SAID 39.8s x6959: WAITING []
+  SAID 53.6s x7260: DotA flag! Fall, and you start again here.
+  SAID 54.6s x7537: WAITING ["Thick mist! Maybe it settles for sloths who wait."]
+  SAID 54.6s x7537: Dot+1A flag! Fall, and you start again here.
+  SAID 55.6s x7823: WAITING []
+  SAID 55.6s x7823: DotThick mist! Maybe it settles for sloths who wait.
+  SAID 62.8s x8723: WAITING ["The mist is coming back!"]
+  SAID 64.3s x9137: WAITING []
+  SAID 75.1s x11006: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.
+
+Grandma said it only opens for people who aren't in a 
+  SAID 100.7s x14546: DotShaky branches drop. Don't stop on them!
+  SAID 113s x15647: DotDon't look at my tail. Molting season. A real season.
+  SAID 138.9s x20476: WAITING ["Reach the shrine to finish the stage."]
+  SAID 139.4s x20614: WAITING ["Reach the shrine to finish the stage.","Reach the shrine to finish the stage."]
+  SAID 139.4s x20614: DotA Heartbloom! And it's sitting right on the shrine door.
+  SAID 139.9s x20622: Dot+1A Heartbloom! And it's sitting right on the shrine door.
+EXIT 0
+# LAID x620 "A curled fern! Ferns open for a sloth who waits.": SHOWN at 3 s x706 (+86 px from its spot)
+# LAID x7400 "Thick mist! Maybe it settles for sloths who wait.": SHOWN at 55.6 s x7823 (+423 px from its spot)
+# WAITING at the end: ["Reach the shrine to finish the stage.","Reach the shrine to finish the stage."]

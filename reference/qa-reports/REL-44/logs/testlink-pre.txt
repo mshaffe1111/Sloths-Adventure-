@@ -1,0 +1,21 @@
+# python3 tools/testlink/build.py "0.10.14 candidate: 4-3 + 4-4" on 4cf990361649e0b60947f485be0255a606a5836b (M-R6 + reports; NOT the freeze: re-built there); Thu Dec 17 17:26:25 EST 2026
+The slowest callbacks, timed inside each callback (the wait before a callback starts is excluded, the time it awaits is included):
+  - plugin @tailwindcss/vite:generate:build transform (45%, 3.7s, 10 calls)
+Additional callback time came from the callbacks below and from callbacks under 1s.
+2 callbacks are listed without a time. Their calls overlapped, so the time inside one call includes work from other calls. To find their cost, profile the build with `node --cpu-prof`:
+  - plugin vite:asset load (1216 calls)
+  - plugin vite:css transform (10 calls)
+See https://rolldown.rs/reference/InputOptions.checks#bundlertimings for more details.
+
+test link: 430 files (limit 480, 50 free; largest file 7.8 MB, limit 13)
+test link: no dist-published (a fresh machine): the map lists every file and removes none; add every live path not in dist as null first (Artifact list, scope "files"), and run build.py --published once it is published
+429 new/changed, 0 removed against the last publish -> tools/testlink/filesmap.json
+work-index.html refreshed from dist/index.html
+EXIT 0
+# node tools/testlink/smoke.mjs
+title: load 1093 ms, 34 requests, 50.6 MB by load, 55.0 MB in all, 11 <img> decoded, 0 problems
+1-1: load 914 ms, 80 requests, 50.6 MB by load, 85.4 MB in all, 7 <img> decoded, 0 problems
+2-5: load 1377 ms, 61 requests, 61.0 MB by load, 77.9 MB in all, 14 <img> decoded, 0 problems
+smoke: OK (stills in /home/user/Sloths-Adventure-/tools/testlink/smoke-out)
+EXIT 0
+Thu Dec 17 17:27:20 EST 2026

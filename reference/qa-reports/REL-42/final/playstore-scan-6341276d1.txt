@@ -1,0 +1,19 @@
+# Play Store §6 diff scan: added lines of git diff a8cc5b746 6341276d1 -- src (Tue Dec 15 15:23:13 EST 2026)
+ 47 files changed, 1852 insertions(+), 97 deletions(-)
+A	src/assets/w4-42/feather.webp
+A	src/game/direct/level42.ts
+A	src/game/direct/stepHarness.ts
+A	src/game/featherArt.ts
+fetch\(: 0
+XMLHttpRequest: 0
+sendBeacon: 0
+WebSocket: 0
+https?://: 0
+wakeLock: 0
+visibilitychange|document\.hidden: 0
+history\.|popstate|backButton: 0
+indexedDB: 0
+localStorage: 0
+AudioContext: 0
+navigator\.: 0
+EXIT 0

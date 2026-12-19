@@ -1,0 +1,37 @@
+# castBots 4-3: main (left) vs the candidate (right), per tier: runs | to the shrine | passed | out of time | stranded | rescues | lives | time median
+  adult  easy   12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 305 -> 302 | 0 -> 0 | 770.0 -> 762.4
+  adult  normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 307 -> 306 | 1 -> 0 | 785.0 -> 781.2
+  child  easy   12 -> 12 | 9 -> 11 | 0 -> 0 | 3 -> 1 | 0 -> 0 | 438 -> 384 | 0 -> 0 | 1176.8 -> 1061.5
+  child  normal 12 -> 12 | 0 -> 0 | 0 -> 0 | 12 -> 12 | 0 -> 0 | 478 -> 446 | 2 -> 2 | 1200.0 -> 1200.0
+  expert normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 386 -> 318 | 0 -> 0 | 938.1 -> 818.7
+  kid    easy   12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 307 -> 302 | 0 -> 0 | 775.5 -> 766.8
+  kid    normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 307 -> 305 | 0 -> 0 | 795.3 -> 785.8
+  middle easy   12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 375 -> 315 | 0 -> 0 | 892.1 -> 787.4
+  middle normal 12 -> 12 | 12 -> 12 | 0 -> 0 | 0 -> 0 | 0 -> 0 | 420 -> 338 | 0 -> 1 | 1032.2 -> 901.9
+# seeds worse on the candidate than on main: 11 of 108
+  WORSE ('adult', 'easy', 3) rescues 24 -> 25
+  WORSE ('adult', 'normal', 1) rescues 26 -> 27
+  WORSE ('adult', 'normal', 4) rescues 25 -> 26
+  WORSE ('child', 'easy', 8) end shrine -> time stuck [{'x': 2727, 'what': 'a thing to push'}, {'x': 2730, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to pu
+  WORSE ('child', 'easy', 12) rescues 29 -> 31
+  WORSE ('child', 'normal', 8) lives 0 -> 1 hitBy {'rock': 7}
+  WORSE ('child', 'normal', 11) lives 0 -> 1 hitBy {'rock': 6, 'pit': 1}
+  WORSE ('kid', 'easy', 2) rescues 24 -> 25
+  WORSE ('kid', 'easy', 3) rescues 25 -> 26
+  WORSE ('kid', 'easy', 8) rescues 24 -> 25
+  WORSE ('middle', 'normal', 1) lives 0 -> 1 hitBy {'rock': 6}
+# candidate runs not at the shrine: 13
+  ('child', 'easy', 8) end time (main: shrine, rescues 34) time 1200 stuck [{'x': 2727, 'what': 'a thing to push'}, {'x': 2730, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'},
+  ('child', 'normal', 1) end time (main: time, rescues 39) time 1200 stuck [{'x': 2736, 'what': 'a thing to push'}, {'x': 2736, 'what': 'a thing to push'}, {'x': 2733, 'what': 'a thing to push'}, {'x': 2736, 'what': 'a thing to push'}, {'x': 2733, 'what': 'a thing to push'},
+  ('child', 'normal', 2) end time (main: time, rescues 38) time 1200 stuck [{'x': 2712, 'what': 'a thing to push'}, {'x': 2712, 'what': 'a thing to push'}, {'x': 2712, 'what': 'a thing to push'}, {'x': 2712, 'what': 'a thing to push'}, {'x': 2712, 'what': 'a thing to push'},
+  ('child', 'normal', 3) end time (main: time, rescues 42) time 1200 stuck [{'x': 2720, 'what': 'a thing to push'}, {'x': 2720, 'what': 'a thing to push'}, {'x': 2720, 'what': 'a thing to push'}, {'x': 2720, 'what': 'a thing to push'}, {'x': 2720, 'what': 'a thing to push'},
+  ('child', 'normal', 4) end time (main: time, rescues 41) time 1200 stuck [{'x': 2695, 'what': 'a thing to push'}, {'x': 2686, 'what': 'a thing to push'}, {'x': 2686, 'what': 'a thing to push'}, {'x': 2686, 'what': 'a thing to push'}, {'x': 2689, 'what': 'a thing to push'},
+  ('child', 'normal', 5) end time (main: time, rescues 39) time 1200 stuck [{'x': 2680, 'what': 'a thing to push'}, {'x': 2680, 'what': 'a thing to push'}, {'x': 2671, 'what': 'a thing to push'}, {'x': 2671, 'what': 'a thing to push'}, {'x': 2671, 'what': 'a thing to push'},
+  ('child', 'normal', 6) end time (main: time, rescues 40) time 1200 stuck [{'x': 2659, 'what': 'a thing to push'}, {'x': 2659, 'what': 'a thing to push'}, {'x': 2662, 'what': 'a thing to push'}, {'x': 2659, 'what': 'a thing to push'}, {'x': 2659, 'what': 'a thing to push'},
+  ('child', 'normal', 7) end time (main: time, rescues 40) time 1200 stuck [{'x': 2643, 'what': 'a thing to push'}, {'x': 2643, 'what': 'a thing to push'}, {'x': 2643, 'what': 'a thing to push'}, {'x': 2643, 'what': 'a thing to push'}, {'x': 2643, 'what': 'a thing to push'},
+  ('child', 'normal', 8) end time (main: time, rescues 41) time 1200 stuck [{'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'}, {'x': 2727, 'what': 'a thing to push'},
+  ('child', 'normal', 9) end time (main: time, rescues 39) time 1200 stuck [{'x': 2791, 'what': 'a thing to push'}, {'x': 2791, 'what': 'a thing to push'}, {'x': 2791, 'what': 'a thing to push'}, {'x': 2794, 'what': 'a thing to push'}, {'x': 2791, 'what': 'a thing to push'},
+  ('child', 'normal', 10) end time (main: time, rescues 38) time 1200 stuck [{'x': 2789, 'what': 'a thing to push'}, {'x': 2789, 'what': 'a thing to push'}, {'x': 2789, 'what': 'a thing to push'}, {'x': 2789, 'what': 'a thing to push'}, {'x': 2789, 'what': 'a thing to push'},
+  ('child', 'normal', 11) end time (main: time, rescues 41) time 1200 stuck [{'x': 2774, 'what': 'a thing to push'}, {'x': 2774, 'what': 'a thing to push'}, {'x': 2774, 'what': 'a thing to push'}, {'x': 2774, 'what': 'a thing to push'}, {'x': 2774, 'what': 'a thing to push'},
+  ('child', 'normal', 12) end time (main: time, rescues 40) time 1200 stuck [{'x': 2735, 'what': 'a thing to push'}, {'x': 2735, 'what': 'a thing to push'}, {'x': 2735, 'what': 'a thing to push'}, {'x': 2735, 'what': 'a thing to push'}, {'x': 2735, 'what': 'a thing to push'},
+EXIT 0

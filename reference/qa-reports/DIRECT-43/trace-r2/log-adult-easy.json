@@ -1,0 +1,4844 @@
+{
+ "log": [
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "none": true,
+   "hooked": true,
+   "bub": ""
+  },
+  {
+   "x": 200,
+   "y": 1500,
+   "g": 0.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 200,
+   "y": 1500,
+   "g": 1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": false,
+   "frames": 0,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 328,
+   "y": 1500,
+   "g": 1.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 15,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 466,
+   "y": 1500,
+   "g": 2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 30,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 604,
+   "y": 1500,
+   "g": 2.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 45,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 743,
+   "y": 1500,
+   "g": 3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 60,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 890,
+   "y": 1500,
+   "g": 3.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 76,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 1028,
+   "y": 1500,
+   "g": 4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 91,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 4.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 106,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 5.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 122,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 5.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 139,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 6.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 154,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1034,
+   "y": 1500,
+   "g": 6.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 169,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1061,
+   "y": 1500,
+   "g": 7.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 184,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1199,
+   "y": 1500,
+   "g": 7.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 199,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1347,
+   "y": 1500,
+   "g": 8.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 215,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1485,
+   "y": 1500,
+   "g": 8.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 230,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1623,
+   "y": 1500,
+   "g": 9.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 245,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1761,
+   "y": 1500,
+   "g": 9.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 260,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 1899,
+   "y": 1500,
+   "g": 10.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 275,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotFlick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 2047,
+   "y": 1500,
+   "g": 10.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 291,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 2185,
+   "y": 1500,
+   "g": 11.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 306,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "Dot+1Flick up to hop up or over.Skip tips",
+   "exitX": 20700
+  },
+  {
+   "x": 2323,
+   "y": 1500,
+   "g": 11.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 321,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 2461,
+   "y": 1500,
+   "g": 12.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 336,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 2627,
+   "y": 1500,
+   "g": 12.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 354,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 2765,
+   "y": 1500,
+   "g": 13.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 369,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 2912,
+   "y": 1500,
+   "g": 13.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 385,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3051,
+   "y": 1500,
+   "g": 14.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 400,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3189,
+   "y": 1500,
+   "g": 14.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 415,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3283,
+   "y": 1425,
+   "g": 15.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 430,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3371,
+   "y": 1420,
+   "g": 15.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 446,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3444,
+   "y": 1420,
+   "g": 16.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 461,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3537,
+   "y": 1329,
+   "g": 16.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 476,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3675,
+   "y": 1340,
+   "g": 17.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 491,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotA flag! Fall, and you start again here.",
+   "exitX": 20700
+  },
+  {
+   "x": 3814,
+   "y": 1340,
+   "g": 17.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 506,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 18.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 522,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 18.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 537,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 19.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 552,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 19.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 568,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3840,
+   "y": 1340,
+   "g": 20.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 583,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3843,
+   "y": 1340,
+   "g": 20.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 598,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 3986,
+   "y": 1340,
+   "g": 21.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 614,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4124,
+   "y": 1340,
+   "g": 22,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 629,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4262,
+   "y": 1340,
+   "g": 22.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 644,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4401,
+   "y": 1340,
+   "g": 23,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 659,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4548,
+   "y": 1340,
+   "g": 23.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 675,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotSlide your thumb down to climb down.",
+   "exitX": 20700
+  },
+  {
+   "x": 4686,
+   "y": 1340,
+   "g": 24,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 690,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 24.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 706,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 25,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 721,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 25.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 736,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 26.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 752,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 26.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 767,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4758,
+   "y": 1340,
+   "g": 27.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 782,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 4849,
+   "y": 1340,
+   "g": 27.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 797,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5015,
+   "y": 1340,
+   "g": 28.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 815,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5154,
+   "y": 1340,
+   "g": 28.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 830,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5292,
+   "y": 1340,
+   "g": 29.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 845,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5430,
+   "y": 1340,
+   "g": 29.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 860,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5568,
+   "y": 1340,
+   "g": 30.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 875,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5715,
+   "y": 1340,
+   "g": 30.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 891,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5854,
+   "y": 1340,
+   "g": 31.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 906,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 5992,
+   "y": 1340,
+   "g": 31.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 921,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6130,
+   "y": 1340,
+   "g": 32.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 936,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6277,
+   "y": 1340,
+   "g": 32.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 952,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6415,
+   "y": 1340,
+   "g": 33.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 967,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6554,
+   "y": 1340,
+   "g": 33.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 982,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6701,
+   "y": 1340,
+   "g": 34.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 998,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6839,
+   "y": 1340,
+   "g": 34.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1013,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 6978,
+   "y": 1340,
+   "g": 35.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1028,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 35.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1044,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 36.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1059,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 36.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1074,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 37.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1090,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1340,
+   "g": 37.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1105,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1308,
+   "g": 38.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1121,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1278,
+   "g": 38.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1136,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1248,
+   "g": 39.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1151,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1218,
+   "g": 39.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1166,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1186,
+   "g": 40.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1182,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1156,
+   "g": 40.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1197,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1126,
+   "g": 41.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1212,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1094,
+   "g": 41.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1228,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1064,
+   "g": 42.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1243,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1030,
+   "g": 43,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1260,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 1000,
+   "g": 43.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1275,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 970,
+   "g": 44,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1290,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 940,
+   "g": 44.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1305,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 908,
+   "g": 45,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1321,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 878,
+   "g": 45.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1336,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 848,
+   "g": 46,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1351,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7022,
+   "y": 820,
+   "g": 46.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1366,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7150,
+   "y": 820,
+   "g": 47,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1381,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7297,
+   "y": 820,
+   "g": 47.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1397,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 7436,
+   "y": 820,
+   "g": 48.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1412,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 7574,
+   "y": 820,
+   "g": 48.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1427,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 7712,
+   "y": 820,
+   "g": 49.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1442,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 7859,
+   "y": 820,
+   "g": 49.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1458,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 7997,
+   "y": 820,
+   "g": 50.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1473,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8136,
+   "y": 820,
+   "g": 50.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1488,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8274,
+   "y": 820,
+   "g": 51.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1503,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8421,
+   "y": 820,
+   "g": 51.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1519,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8568,
+   "y": 820,
+   "g": 52.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1535,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 52.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1550,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 53.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1565,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 53.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1580,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 54.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1596,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8641,
+   "y": 820,
+   "g": 54.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1611,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThick mist! Maybe it settles for sloths who wait.",
+   "exitX": 20700
+  },
+  {
+   "x": 8732,
+   "y": 725,
+   "g": 55.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1626,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 8870,
+   "y": 820,
+   "g": 55.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1641,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9018,
+   "y": 769,
+   "g": 56.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1657,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9156,
+   "y": 816,
+   "g": 56.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1672,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9293,
+   "y": 769,
+   "g": 57.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1687,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9459,
+   "y": 770,
+   "g": 57.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1705,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9598,
+   "y": 719,
+   "g": 58.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1720,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9736,
+   "y": 766,
+   "g": 58.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1735,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 9884,
+   "y": 770,
+   "g": 59.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1751,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10023,
+   "y": 710,
+   "g": 59.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1766,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10161,
+   "y": 820,
+   "g": 60.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1781,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10308,
+   "y": 776,
+   "g": 60.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1797,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10447,
+   "y": 820,
+   "g": 61.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1812,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10585,
+   "y": 820,
+   "g": 61.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1827,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10723,
+   "y": 820,
+   "g": 62.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1842,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10871,
+   "y": 820,
+   "g": 62.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1858,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 63.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1873,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 63.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1888,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 64.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1903,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 64.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1918,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 10915,
+   "y": 820,
+   "g": 65.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1933,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotThe mist is coming back!",
+   "exitX": 20700
+  },
+  {
+   "x": 11034,
+   "y": 820,
+   "g": 66,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1949,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11172,
+   "y": 820,
+   "g": 66.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1964,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11310,
+   "y": 820,
+   "g": 67,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1979,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11448,
+   "y": 820,
+   "g": 67.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 1994,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11596,
+   "y": 820,
+   "g": 68,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2010,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11734,
+   "y": 820,
+   "g": 68.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2025,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11872,
+   "y": 820,
+   "g": 69,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2040,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2055,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2071,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2086,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2101,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2116,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2132,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2147,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2164,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2179,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2195,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2210,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 11995,
+   "y": 820,
+   "g": 69.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2225,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12028,
+   "y": 769,
+   "g": 69.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2240,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12166,
+   "y": 816,
+   "g": 70.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2255,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12314,
+   "y": 820,
+   "g": 70.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2271,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12451,
+   "y": 820,
+   "g": 71.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2286,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 71.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2301,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 72.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2316,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 72.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2331,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 820,
+   "g": 73.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2346,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 818,
+   "g": 73.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2362,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 788,
+   "g": 74.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2377,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 758,
+   "g": 74.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2392,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 728,
+   "g": 75.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2407,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 698,
+   "g": 75.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2422,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 666,
+   "g": 76.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2438,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 636,
+   "g": 76.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2453,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 606,
+   "g": 77.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2468,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12476,
+   "y": 576,
+   "g": 77.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2483,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12531,
+   "y": 560,
+   "g": 78.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2499,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12669,
+   "y": 560,
+   "g": 78.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2514,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12807,
+   "y": 560,
+   "g": 79.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2529,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 12945,
+   "y": 560,
+   "g": 79.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2544,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13083,
+   "y": 775,
+   "g": 80.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2559,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 80.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2575,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 81.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2590,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 81.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2607,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 82.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2622,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 82.8,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2637,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13193,
+   "y": 820,
+   "g": 83.3,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2652,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13265,
+   "y": 820,
+   "g": 83.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2668,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13404,
+   "y": 820,
+   "g": 84.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2683,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13541,
+   "y": 820,
+   "g": 84.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2698,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13680,
+   "y": 820,
+   "g": 85.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2713,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13818,
+   "y": 820,
+   "g": 85.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2728,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 13965,
+   "y": 820,
+   "g": 86.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2744,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14104,
+   "y": 820,
+   "g": 86.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2759,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14241,
+   "y": 820,
+   "g": 87.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2774,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14380,
+   "y": 820,
+   "g": 87.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2789,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a hurry. I think that's instructions.\n\nLove, M.",
+   "exitX": 20700
+  },
+  {
+   "x": 14518,
+   "y": 820,
+   "g": 88.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2804,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 14665,
+   "y": 820,
+   "g": 88.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2820,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 14804,
+   "y": 820,
+   "g": 89.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2835,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 14942,
+   "y": 745,
+   "g": 89.9,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2850,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15080,
+   "y": 867,
+   "g": 90.4,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2865,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15227,
+   "y": 1080,
+   "g": 91,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2881,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15365,
+   "y": 1080,
+   "g": 91.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2896,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15504,
+   "y": 1080,
+   "g": 92,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2911,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 92.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2926,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 93,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2941,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 93.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2957,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 94,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2972,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotShaky branches drop. Don't stop on them!",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1080,
+   "g": 94.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 2987,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1050,
+   "g": 95,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3002,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 1020,
+   "g": 95.5,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3017,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 988,
+   "g": 96,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3033,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 954,
+   "g": 96.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3050,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 924,
+   "g": 97.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3065,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 894,
+   "g": 97.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3080,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 864,
+   "g": 98.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3095,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15538,
+   "y": 834,
+   "g": 98.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3110,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "",
+   "exitX": 20700
+  },
+  {
+   "x": 15601,
+   "y": 820,
+   "g": 99.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3126,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 15739,
+   "y": 820,
+   "g": 99.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3141,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 15878,
+   "y": 820,
+   "g": 100.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3156,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16015,
+   "y": 820,
+   "g": 100.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3171,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16154,
+   "y": 820,
+   "g": 101.1,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3186,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16292,
+   "y": 820,
+   "g": 101.6,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3201,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16439,
+   "y": 820,
+   "g": 102.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3217,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16578,
+   "y": 820,
+   "g": 102.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3232,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16630,
+   "y": 820,
+   "g": 103.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3247,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16630,
+   "y": 820,
+   "g": 103.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3262,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16630,
+   "y": 820,
+   "g": 104.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3277,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16630,
+   "y": 820,
+   "g": 104.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3293,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16630,
+   "y": 820,
+   "g": 105.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3308,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16739,
+   "y": 736,
+   "g": 105.7,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3323,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "x": 16878,
+   "y": 820,
+   "g": 106.2,
+   "hp": 5,
+   "livesLeft": 3,
+   "started": true,
+   "frames": 3338,
+   "done": "",
+   "err": "",
+   "lost": 0,
+   "hits": 0,
+   "rescues": 0,
+   "livesAt": [],
+   "plats": [
+    37,
+    37
+   ],
+   "bub": "DotDon't look at my tail. Molting season. A real season.",
+   "exitX": 20700
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  },
+  {
+   "err": "Error: page.evaluate: Target page, context or browser has been closed"
+  }
+ ],
+ "said": [
+  "3s x743: DotA curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+  "3.5s x890: Dot+1A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+  "4s x1028: Dot+2A curled fern! Ferns open for a sloth who waits.Tap here when you've read it. I'll wait!",
+  "6.1s x1034: DotFlick up to hop up or over.Skip tips",
+  "6.6s x1034: Dot+1Flick up to hop up or over.Skip tips",
+  "8.2s x1347: DotFlick up to hop up or over.Skip tips",
+  "10.7s x2047: Dot+1Flick up to hop up or over.Skip tips",
+  "12.2s x2461: DotA flag! Fall, and you start again here.",
+  "17.9s x3814: DotSlide your thumb down to climb down.",
+  "48.1s x7436: DotThick mist! Maybe it settles for sloths who wait.",
+  "55.7s x8870: DotThe mist is coming back!",
+  "66s x11034: DotPokey, the soldiers keep asking how to open the flower. It's a plant, not a door.\n\nGrandma said it only opens for people who aren't in a ",
+  "88.4s x14518: DotShaky branches drop. Don't stop on them!",
+  "99.1s x15601: DotDon't look at my tail. Molting season. A real season."
+ ],
+ "errs": [],
+ "cerrs": [],
+ "det": {}
+}

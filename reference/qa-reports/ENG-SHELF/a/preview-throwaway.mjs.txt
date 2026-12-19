@@ -1,0 +1,86 @@
+// THROWAWAY (checkpoint a): the real game, 4-3, Pokey pinned; each World 4 kit 'branch' frame draw is swapped for a shelf drawn from the
+// World 4 ground sheet (lips + bank end's top corner). Not repo code.
+import { spawn } from 'node:child_process';
+import { createRequire } from 'node:module';
+const { chromium } = createRequire('/home/user/Sloths-Adventure-/package.json')('playwright');
+const [stage, x, out, mode] = process.argv.slice(2);
+const port = 5199;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const vite = spawn('npx', ['vite', '--port', String(port), '--strictPort', '--host', '127.0.0.1'], { cwd: '/home/user/Sloths-Adventure-', stdio: ['ignore', 'pipe', 'pipe'] });
+let vout = ''; vite.stdout.on('data', (d) => (vout += d));
+for (let i = 0; i < 120 && !/Local:|ready in/.test(vout); i++) await sleep(500);
+const browser = await chromium.launch();
+for (const o of [{ id: 'sideways', viewport: { width: 844, height: 390 } }, { id: 'upright', viewport: { width: 390, height: 844 } }]) {
+  const ctx = await browser.newContext({ viewport: o.viewport, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
+  await ctx.route(/script\.google\.com/, (r) => r.abort());
+  await ctx.addInitScript(() => { try { localStorage.setItem('sloth_difficulty', 'normal'); } catch {} });
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => console.log('pageerror', e.message.slice(0, 200)));
+  await page.goto(`http://127.0.0.1:${port}/?lessons=off`, { timeout: 300000 });
+  for (let t = Date.now(); Date.now() - t < 300000; ) { if (await page.evaluate(() => typeof window.__play === 'function').catch(() => false)) break; await sleep(1000); }
+  await sleep(2500);
+  for (let i = 0; i < 6; i++) { await page.evaluate((s) => window.__play(s, 1), stage).catch(() => {}); await sleep(5000); if (await page.evaluate((s) => window.__engine()?.currentStage?.config?.id === s, stage).catch(() => false)) break; }
+  await page.waitForFunction(() => document.documentElement.dataset.hudCard !== '1', null, { timeout: 30000 }).catch(() => {});
+  await sleep(2500);
+  const info = await page.evaluate(async ([x, mode]) => {
+    const e = window.__engine(), p = e.player;
+    const R = Object.getPrototypeOf(e).render;
+    let drawn = new Set();
+    e.render = function () { drawn = new Set(); const pin = window.__pin; if (pin) { Object.assign(this.player, { x: pin.x, y: pin.y, vx: 0, vy: 0, grounded: true }); this.player.hp = this.player.maxHp; } R.call(this); };
+    for (const h of e.currentStage.proto?.hints ?? []) h.shown = true;
+    const under = e.platforms.filter((q) => !q.broken && x >= q.x && x <= q.x + q.width).sort((a, c) => a.y - c.y)[0];
+    window.__pin = { x, y: under.y };
+    if (mode === 'base') return { shelf: { x: under.x, y: under.y, w: under.width, h: under.height, style: under.style } };
+    const img = new Image(); img.src = '/src/assets/ground/w4.webp'; await img.decode();
+    const LIPS = [{ x: 0, y: 2048 }, { x: 1024, y: 2048 }, { x: 0, y: 2208 }], LW = 1024, LH = 160, SURF = 0.2437, LIP_W = 700, INSET = 4;
+    const E = { x: 1024, y: 2208, w: 384, h: 576, surf: 0.092, cx: 0.849 }, END_H = 300;
+    const lipH = (LIP_W * LH) / LW, kL = lipH / LH;
+    // the end's top corner, cut and faded under (baked once)
+    const CUT = 70; // units below the walk line the corner is kept to (fading over its last FADE)
+    const FADE = 34;
+    const ek = END_H / E.h, ew = E.w * ek, etop = -E.surf * END_H;
+    const cornerH = -etop + CUT;
+    const cv = document.createElement('canvas'); cv.width = E.w; cv.height = Math.ceil(cornerH / ek);
+    const g = cv.getContext('2d'); g.drawImage(img, E.x, E.y, E.w, cv.height, 0, 0, E.w, cv.height);
+    g.globalCompositeOperation = 'destination-in';
+    const gr = g.createLinearGradient(0, (cornerH - FADE) / ek, 0, cornerH / ek); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(0, 0, cv.width, cv.height);
+    const shelf = (c, q) => {
+      const top = q.y - SURF * lipH, mid = q.x + q.width / 2;
+      c.save(); c.beginPath(); c.rect(q.x + 20, top - 10, q.width - 40, lipH + 20); c.clip();
+      for (let xx = Math.floor((q.x) / LIP_W) * LIP_W; xx < q.x + q.width; xx += LIP_W) {
+        const l = LIPS[((Math.round(xx / LIP_W) % 3) + 3) % 3];
+        c.drawImage(img, l.x, l.y + INSET, LW, LH - 2 * INSET, xx, top + INSET * kL, LIP_W + 0.6, (LH - 2 * INSET) * kL);
+      }
+      c.restore();
+      for (const right of [false, true]) {
+        c.save(); c.beginPath(); c.rect(right ? mid : q.x - ew, top - 40, ew + q.width / 2, cornerH + 80); c.clip();
+        c.translate(right ? q.x + q.width : q.x, 0); if (!right) c.scale(-1, 1);
+        c.drawImage(cv, -E.cx * ew, q.y + etop, ew, cornerH);
+        c.restore();
+      }
+    };
+    const DI = CanvasRenderingContext2D.prototype.drawImage;
+    CanvasRenderingContext2D.prototype.drawImage = function (im, ...a) {
+      if (a.length === 8 && im && im.src && /kits\/w4/.test(im.src) && a[1] === 1244) {
+        const dx = a[4], dy = a[5];
+        const q = e.platforms.filter((q) => q.height < 50 && dx > q.x - 220 && dx < q.x + q.width + 50 && Math.abs(dy - q.y) < 60).sort((A, B) => Math.abs(dy - A.y) - Math.abs(dy - B.y))[0];
+        if (q && !drawn.has(q.id)) { drawn.add(q.id); shelf(this, q); }
+        if (q) return;
+      }
+      return DI.call(this, im, ...a);
+    };
+    return { shelf: { x: under.x, y: under.y, w: under.width, h: under.height, style: under.style } };
+  }, [Number(x), mode]);
+  await sleep(3500);
+  await page.evaluate(() => window.__engine().clearGuide?.());
+  const skip = page.getByText('Skip tips'); if (await skip.count().catch(() => 0)) await skip.first().click({ timeout: 3000 }).catch(() => {});
+  await sleep(1500);
+  await page.evaluate(() => window.__engine().clearGuide?.());
+  await sleep(300);
+  const z = await page.evaluate(() => { const e = window.__engine(); return { zoom: e.zoom, px: Math.round(e.player.x), py: Math.round(e.player.y) }; });
+  await page.screenshot({ path: `${out}-${o.id}.jpg`, type: 'jpeg', quality: 80 });
+  console.log(o.id, JSON.stringify(info), JSON.stringify(z));
+  await ctx.close();
+}
+await browser.close(); vite.kill(); process.exit(0);

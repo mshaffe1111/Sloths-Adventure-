@@ -1,0 +1,54 @@
+BUILT upright {"stage":"4-4","easy":false,"roots":26,"animals":0,"width":21070}
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-01-works-upright.jpg {"x":760,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-02-catch-upright.jpg {"x":1020,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-03-white-upright.jpg {"x":1700,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-04-swing-upright.jpg {"x":1850,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-05-hands-upright.jpg {"x":3600,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+06-chime phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-06-chime-upright.jpg {"x":4830,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+07-gust phase gust yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-07-gust-upright.jpg {"x":4830,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+08-horn phase warn yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-08-horn-upright.jpg {"x":7500,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+09-jerk phase jerk yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-09-jerk-upright.jpg {"x":7500,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-10-rest-upright.jpg {"x":8340,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+11-broken phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-11-broken-upright.jpg {"x":9330,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+12-broken-gust phase gust yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-12-broken-gust-upright.jpg {"x":9330,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-13-swinghorn-upright.jpg {"x":11570,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+14-behind phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-14-behind-upright.jpg {"x":13240,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-15-twohorns-upright.jpg {"x":14840,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-16-master-upright.jpg {"x":18030,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+17-master-chime phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-17-master-chime-upright.jpg {"x":19230,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-18-cliff-upright.jpg {"x":20090,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+BUILT sideways {"stage":"4-4","easy":false,"roots":26,"animals":0,"width":21070}
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-01-works-sideways.jpg {"x":760,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-02-catch-sideways.jpg {"x":1020,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-03-white-sideways.jpg {"x":1700,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-04-swing-sideways.jpg {"x":1850,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-05-hands-sideways.jpg {"x":3600,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+06-chime phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-06-chime-sideways.jpg {"x":4830,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+07-gust phase gust yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-07-gust-sideways.jpg {"x":4830,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+08-horn phase warn yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-08-horn-sideways.jpg {"x":7500,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+09-jerk phase jerk yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-09-jerk-sideways.jpg {"x":7500,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-10-rest-sideways.jpg {"x":8340,"y":720,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 
+11-broken phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-11-broken-sideways.jpg {"x":9330,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+12-broken-gust phase gust yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-12-broken-gust-sideways.jpg {"x":9330,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-13-swinghorn-sideways.jpg {"x":11570,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+14-behind phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-14-behind-sideways.jpg {"x":13240,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-15-twohorns-sideways.jpg {"x":14840,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-16-master-sideways.jpg {"x":18030,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+17-master-chime phase chime yes
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-17-master-chime-sideways.jpg {"x":19230,"y":640,"hanging":true,"lit":false,"hearts":5,"prowlers":[]} 
+shot reference/qa-reports/DIRECT-44/stills-final/4-4-normal-18-cliff-sideways.jpg {"x":20090,"y":700,"hanging":false,"lit":false,"hearts":5,"prowlers":[]} 

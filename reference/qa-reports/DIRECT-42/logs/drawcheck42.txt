@@ -1,0 +1,14 @@
+# drawcheck 4-2 alone (upright and sideways) on f501d8fe9, 10:30 PM
+draw check: 4-2 at q0, upright and sideways, 4 spots each
+[land 03:32:06] 4-2 land 46s 4 spots, 32 counted frames, 115 sites 
+[port 03:32:09] 4-2 port 48s 4 spots, 32 counted frames, 118 sites 
+
+✓ 4-2 port
+✓ 4-2 land
+  note shrunkOver2_5x 3.00 at spot 3 (x 15035) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.75/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (105 s; raw results in /tmp/drawcheck-uICsT5)
+# EXIT 0 10:32 PM
