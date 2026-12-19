@@ -1,0 +1,21 @@
+# drawcheck 4-5,4-6 alone (DRAWCHECK_SCENARIOS=4-5,4-6) on 327913b8c6033c5e6ecf87e5b3911eb2806fc0db; Sat Dec 19 12:35:59 EST 2026
+draw check: 4-5, 4-6 at q0, upright and sideways, 4 spots each
+[land 17:37:01] 4-5 land 42s 4 spots, 32 counted frames, 107 sites 
+[port 17:37:02] 4-5 port 42s 4 spots, 32 counted frames, 85 sites 
+[land 17:37:47] 4-6 land 47s 4 spots, 32 counted frames, 131 sites 
+[port 17:37:49] 4-6 port 47s 4 spots, 32 counted frames, 120 sites 
+
+✓ 4-5 port
+✓ 4-6 port
+✓ 4-5 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/stageArt.ts:96 (blitAt) 0.09/frame  | ctx.drawImage(img, f.x, f.y, f.w, f.h, x - f.ax * k, y - f.ay * k, f.w * k, f.h * k);
+✓ 4-6 land
+  note shrunkOver2_5x 1.00 at spot 0 (x 650) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (111 s; raw results in /tmp/drawcheck-PMhRuW)
+EXIT 0
