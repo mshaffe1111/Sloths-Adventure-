@@ -1,0 +1,111 @@
+TAP version 13
+# Subtest: 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+not ok 1 - 4-6 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+  ---
+  duration_ms: 403.085171
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/m46b/src/game/w4RealReach.test.ts:29:3'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+    
+    + [
+    +   'seed 1: the shrine is never reached',
+    +   'seed 1: flower #5 at (2900, 4366) is never picked up',
+    +   'seed 1: flower #6 at (3070, 4366) is never picked up',
+    +   'seed 1: flower #7 at (3700, 4366) is never picked up',
+    +   'seed 1: find #8 at (4950, 3974) is never picked up',
+    +   'seed 1: heart #9 at (8260, 3154) is never picked up',
+    +   'seed 1: flower #10 at (7200, 3166) is never picked up',
+    +   'seed 1: flower #11 at (7370, 3166) is never picked up',
+    +   'seed 1: flower #12 at (7700, 3166) is never picked up',
+    +   'seed 1: flower #13 at (9700, 2786) is never picked up',
+    +   'seed 1: flower #14 at (10900, 2786) is never picked up',
+    +   'seed 1: flower #15 at (11900, 1936) is never picked up',
+    +   'seed 1: flower #16 at (12070, 1936) is never picked up',
+    +   'seed 1: flower #17 at (13500, 1096) is never picked up',
+    +   'seed 1: flower #18 at (13670, 1096) is never picked up',
+    +   'seed 1: flower #19 at (14000, 1096) is never picked up',
+    +   'seed 1: stranded at p1.0 (x 20..1295, y 4800)',
+    +   'seed 1: stranded at p2.1 (x 1301..2003, y 4800)',
+    +   'seed 1: stranded at v1',
+    +   'seed 1: stranded at p3.2 (x 2019..2261, y 4900)',
+    +   'seed 1: the level check reaches platform 4 (x 2280..5100, y 4400), the engine never does',
+    +   'seed 1: the level check reaches platform 5 (x 4050..4170, y 4274), the engine never does',
+    +   'seed 1: the level check reaches platform 9 (x 5100..5380, y 4500), the engine never does',
+    +   'seed 1: the level check reaches platform 6 (x 4800..5080, y 4000), the engine never does',
+    +   'seed 1: the level check reaches platform 7 (x 5380..5880, y 4000), the engine never does',
+    +   'seed 1: the level check reaches platform 10 (x 5880..6160, y 4100), the engine never does',
+    +   'seed 1: the level check reaches platform 8 (x 6160..6660, y 3600), the engine never does',
+    +   'seed 1: the level check reaches platform 11 (x 6660..6940, y 3700), the engine never does',
+    +   'seed 1: the level check reaches platform 12 (x 6940..9000, y 3200), the engine never does',
+    +   'seed 1: the level check reaches platform 14 (x 9000..10100, y 3300), the engine never does',
+    +   'seed 1: the level check reaches platform 13 (x 8100..8800, y 2980), the engine never does',
+    +   'seed 1: the level check reaches platform 15 (x 9300..10100, y 2820), the engine never does',
+    +   'seed 1: the level check reaches platform 16 (x 10100..11000, y 2820), the engine never does',
+    +   'seed 1: the level check reaches platform 17 (x 11000..11260, y 2920), the engine never does',
+    +   'seed 1: the level check reaches platform 18 (x 11260..12500, y 1970), the engine never does',
+    +   'seed 1: the level check reaches platform 19 (x 12500..12860, y 2070), the engine never does',
+    +   'seed 1: the level check reaches platform 20 (x 12860..14700, y 1130), the engine never does'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'seed 1: the shrine is never reached'
+    1: 'seed 1: flower #5 at (2900, 4366) is never picked up'
+    2: 'seed 1: flower #6 at (3070, 4366) is never picked up'
+    3: 'seed 1: flower #7 at (3700, 4366) is never picked up'
+    4: 'seed 1: find #8 at (4950, 3974) is never picked up'
+    5: 'seed 1: heart #9 at (8260, 3154) is never picked up'
+    6: 'seed 1: flower #10 at (7200, 3166) is never picked up'
+    7: 'seed 1: flower #11 at (7370, 3166) is never picked up'
+    8: 'seed 1: flower #12 at (7700, 3166) is never picked up'
+    9: 'seed 1: flower #13 at (9700, 2786) is never picked up'
+    10: 'seed 1: flower #14 at (10900, 2786) is never picked up'
+    11: 'seed 1: flower #15 at (11900, 1936) is never picked up'
+    12: 'seed 1: flower #16 at (12070, 1936) is never picked up'
+    13: 'seed 1: flower #17 at (13500, 1096) is never picked up'
+    14: 'seed 1: flower #18 at (13670, 1096) is never picked up'
+    15: 'seed 1: flower #19 at (14000, 1096) is never picked up'
+    16: 'seed 1: stranded at p1.0 (x 20..1295, y 4800)'
+    17: 'seed 1: stranded at p2.1 (x 1301..2003, y 4800)'
+    18: 'seed 1: stranded at v1'
+    19: 'seed 1: stranded at p3.2 (x 2019..2261, y 4900)'
+    20: 'seed 1: the level check reaches platform 4 (x 2280..5100, y 4400), the engine never does'
+    21: 'seed 1: the level check reaches platform 5 (x 4050..4170, y 4274), the engine never does'
+    22: 'seed 1: the level check reaches platform 9 (x 5100..5380, y 4500), the engine never does'
+    23: 'seed 1: the level check reaches platform 6 (x 4800..5080, y 4000), the engine never does'
+    24: 'seed 1: the level check reaches platform 7 (x 5380..5880, y 4000), the engine never does'
+    25: 'seed 1: the level check reaches platform 10 (x 5880..6160, y 4100), the engine never does'
+    26: 'seed 1: the level check reaches platform 8 (x 6160..6660, y 3600), the engine never does'
+    27: 'seed 1: the level check reaches platform 11 (x 6660..6940, y 3700), the engine never does'
+    28: 'seed 1: the level check reaches platform 12 (x 6940..9000, y 3200), the engine never does'
+    29: 'seed 1: the level check reaches platform 14 (x 9000..10100, y 3300), the engine never does'
+    30: 'seed 1: the level check reaches platform 13 (x 8100..8800, y 2980), the engine never does'
+    31: 'seed 1: the level check reaches platform 15 (x 9300..10100, y 2820), the engine never does'
+    32: 'seed 1: the level check reaches platform 16 (x 10100..11000, y 2820), the engine never does'
+    33: 'seed 1: the level check reaches platform 17 (x 11000..11260, y 2920), the engine never does'
+    34: 'seed 1: the level check reaches platform 18 (x 11260..12500, y 1970), the engine never does'
+    35: 'seed 1: the level check reaches platform 19 (x 12500..12860, y 2070), the engine never does'
+    36: 'seed 1: the level check reaches platform 20 (x 12860..14700, y 1130), the engine never does'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/m46b/src/game/w4RealReach.test.ts:51:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.start (node:internal/test_runner/test:944:17)
+    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 0
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2048.70382

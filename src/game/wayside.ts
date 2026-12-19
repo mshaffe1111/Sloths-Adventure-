@@ -119,7 +119,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       4: petal('half', 'A glowworm lights his next handhold. He thanks it. It glows a little brighter and pretends not to.'),
       5: pokey('start', 'I used to be good at quiet. In here, quiet is a thing that listens back.'),
       // (he is picking up Grandma's things here, the bell among them: the garden memory's supper line and the finale's bell answer these)
-      6: pokey('start', 'Grandma rang a bell when somebody was coming home. Mostly me.'),
+      // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
+      //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
+      6: pokey('half', 'Grandma rang a bell when somebody was coming home. Mostly me.'),
       7: dot('half', 'I can still hear it humming. It\'s being very patient with us.'),
       8: pokey('half', 'It goes the speed it goes. So do I.'),
       // (3-9's aside waits for the cub's walk to end (want:cub:done), after his "Meeca said be kind to them.": on 'half' it took the free
@@ -144,7 +146,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       // (5: on the first knot freed, a calm moment after the nets' teach, never at the start: the lead's ruling 12-17, as 4-3's molting aside;
       //  4-5's first knot is named 'first' in direct/level45.ts)
       5: dotOn('knot:first:free', 'The mist got into the notes. Meeca\'s last one is now mostly weather.'),
-      6: pokey('start', 'Dot\'s flying lower than yesterday. I\'m pretending I haven\'t noticed. She\'s pretending I haven\'t.'),
+      // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
+      //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
+      6: pokey('half', 'Dot\'s flying lower than yesterday. I\'m pretending I haven\'t noticed. She\'s pretending I haven\'t.'),
       7: petal('half', 'Dot flies with her bare patch to the wind, so it won\'t show. It shows.'),
     },
     hurt: [
@@ -161,7 +165,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       3: petal('start', 'The orchids fold shut as he passes, one after another, like doors closing down a hall.'),
       4: dot('half', 'It\'s a bridge. It\'s a lovely bridge. I\'m not admiring it. You\'re not admiring it.'),
       5: petal('near', 'Tally marks scratched into the silk, row after row. He doesn\'t count them. He cuts the threads.'),
-      6: pokey('start', 'I started carving her a reply on a branch. I\'m up to "M." It\'s a good M.'),
+      // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
+      //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
+      6: pokey('half', 'I started carving her a reply on a branch. I\'m up to "M." It\'s a good M.'),
       7: dot('half', 'Every thread here hums when you step on it. Walk like you owe the place money.'),
       8: dot('half', 'I\'m just checking it\'s still there. It\'s still there... I\'m going to check again.'),
     },
@@ -200,7 +206,9 @@ export const WAYSIDE: Record<number, WorldWay> = {
       4: petal('start', 'Every statue faces the temple, as if waiting for somebody to finish a sentence.'),
       5: pokey('start', 'I\'m the loudest thing in these ruins. That has never happened before.'),
       // (his tell: his light stutters when he isn't telling the whole truth; the night before the mountain says why)
-      6: pokey('start', 'Flicker\'s quiet. When I say Meeca\'s name, his light goes funny.'),
+      // (6: halfway, on calm ground after the first ride (H4's first stretch, before the rest's panel: direct/level46.ts sets its exit
+      //  so the bar's halfway falls there), never at the start: the lead's ruling 12-17; no dive moment exists)
+      6: pokey('half', 'Flicker\'s quiet. When I say Meeca\'s name, his light goes funny.'),
       7: pokey('half', 'There\'s a ledge about Dot\'s size, made for sitting on and complaining from. I check it anyway.'),
       8: petal('near', 'The steps were cut for someone much bigger. He climbs each one like a small wall, and doesn\'t mind.'),
       9: pokey('start', 'Nobody in these ruins is in a hurry. It\'s the first place I\'ve ever felt like the youngest.'),

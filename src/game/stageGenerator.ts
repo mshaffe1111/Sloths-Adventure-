@@ -154,6 +154,8 @@ export interface GeneratedStage {
   shows?: import('./pieces/showPiece.ts').ShowSpot[];
   /** THE DRIFTING FEATHER (pieces/featherPiece.ts; direct/lay.ts Beat.feathers): drifts down the leaf's line, lies on the landing for good */
   feathers?: import('./pieces/featherPiece.ts').FeatherRow[];
+  /** THE DIVE PASS (pieces/divePiece.ts; direct/lay.ts Beat.dives): her line told, her dive, her wake lifting an open leaf, her great dive */
+  dives?: import('./dive.ts').DiveRow[];
   /** World 8 Normal's swing and glide gaps (gen2 heartFalls): a fall there costs a heart and sets him back on the ledge he left; a
    *  `soft` one (a level block gap, World 1's double gaps) sets him back with nothing lost */
   /** `y` (a hollow with a hurt floor, gen2 WorldManifest.hurtFloor): the floor's top, the hurt line; his feet reaching it inside the zone is

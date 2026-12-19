@@ -38,6 +38,7 @@ import { CLAW_TOY, clawToyLayout } from './direct/clawHarness.ts';
 import { HORN_TOY, hornToyLayout } from './direct/hornHarness.ts';
 import { LEAF_TOY, leafToyLayout } from './direct/leafHarness.ts';
 import { STEP_TOY, stepToyLayout } from './direct/stepHarness.ts';
+import { DIVE_CROSS_TOY, DIVE_GREAT_TOY, DIVE_LETGO_TOY, DIVE_LINE_TOY, DIVE_WAKE_TOY, crossToyLayout, greatToyLayout, letGoToyLayout, lineToyLayout, wakeToyLayout } from './direct/diveHarness.ts';
 import { SPRAY_TOY, sprayToyLayout } from './direct/sprayHarness.ts';
 import { GUST_TOY, gustToyLayout } from './direct/gustHarness.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
@@ -308,6 +309,12 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   shade: { id: SHADE_TOY, layout: shadeToyLayout, from: '4-1', cfg: { asides: false } },
   still: { id: STILL_TOY, layout: stillToyLayout, from: '4-1', cfg: { asides: false } },
   note: { id: NOTE_TOY, layout: noteToyLayout, from: '4-1', cfg: { asides: false } },
+  // (4-6's dive pass, ENG-46A: on 4-1's config too)
+  diveLine: { id: DIVE_LINE_TOY, layout: lineToyLayout, from: '4-1', cfg: { asides: false } },
+  diveWake: { id: DIVE_WAKE_TOY, layout: wakeToyLayout, from: '4-1', cfg: { asides: false } },
+  diveLetGo: { id: DIVE_LETGO_TOY, layout: letGoToyLayout, from: '4-1', cfg: { asides: false } },
+  diveCross: { id: DIVE_CROSS_TOY, layout: crossToyLayout, from: '4-1', cfg: { asides: false } },
+  diveGreat: { id: DIVE_GREAT_TOY, layout: greatToyLayout, from: '4-1', cfg: { asides: false } },
   // (the mist's foot seen from above in a tall world, ENG-W4 1b)
   mist: { id: MIST_TOY, layout: mistToyLayout, from: '4-1', cfg: { asides: false } },
   // (World 4's pieces no level lays now 4-3 is hand-made: a pouring fall, a plugged fall and its pool, a surge, the thief; ENG-43A-toys)

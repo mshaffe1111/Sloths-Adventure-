@@ -10,6 +10,8 @@
 import { NET_ART_URLS, warmNetArt } from './netArt.ts';
 import { HERO_CLIPS } from './heroClipsData.ts';
 import { heroClipsEnabled } from './heroClips.ts';
+import { diveArtUrls } from './diveArt.ts';
+import { nookArtUrls } from './nookArt.ts';
 
 // (no bundler under the test runner: no pickups there)
 let PICKUPS: string[] = [];
@@ -19,7 +21,8 @@ try {
   PICKUPS = [];
 }
 
-/** the addresses of the sheets these keys load as plain pictures ('hero-clips', 'pickups': stageManifest.ts ALWAYS) */
+/** the addresses of the sheets these keys load as plain pictures ('hero-clips', 'pickups': stageManifest.ts ALWAYS; 'dive-art': a stage
+ *  that lays dives) */
 export function plainUrls(keys: readonly string[]): string[] {
   const out: string[] = [];
   if (keys.includes('hero-clips') && heroClipsEnabled() && typeof document !== 'undefined') {
@@ -31,6 +34,10 @@ export function plainUrls(keys: readonly string[]): string[] {
     warmNetArt();
     out.push(...Object.values(NET_ART_URLS));
   }
+  // (4-6's dive: her four frames, her lane, the wake and its crown, the tall fall: diveArt.ts, pieces/divePiece.ts)
+  if (keys.includes('dive-art') && typeof document !== 'undefined') out.push(...diveArtUrls());
+  // (the rest nook under a roof over a story panel: nookArt.ts, pieces/nookPiece.ts)
+  if (keys.includes('nook-art') && typeof document !== 'undefined') out.push(...nookArtUrls());
   return out;
 }
 

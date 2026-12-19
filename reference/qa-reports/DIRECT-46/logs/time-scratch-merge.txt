@@ -1,0 +1,1 @@
+scratch merge 8d1875940 = bf3a815cc + origin/t-eng-46a 287a22ed3 (has bdc0be979): climbTime modelPlayed 4-6 normal 118.9 s, easy 120.1 s; rollGuard guardRoll quick 119.4 s (floor 100) ok; climbTime.test 'laid climb' PASS; rollGuard 4-6 PASS; directLevel46 8/8

@@ -12,7 +12,7 @@
  * 10.8%, always reading short. Every other stage is timed by modelStage, unchanged; nothing here is read by a builder.
  */
 import type { GeneratedStage } from './stageGenerator.ts';
-import { MODEL_TYPICAL, modelStage, patienceSeconds, playedKnotSeconds, playedRoute, type ModelParams } from './stageTime.ts';
+import { MODEL_TYPICAL, modelStage, patienceSeconds, playedDiveSeconds, playedKnotSeconds, playedRoute, type ModelParams } from './stageTime.ts';
 
 /** a climb whose builder recorded no route to time it by: no chain of steps, no gen2 tower */
 export function isLaidClimb(stage: GeneratedStage): boolean {
@@ -38,5 +38,5 @@ export function modelPlayed(stage: GeneratedStage, P: ModelParams = MODEL_TYPICA
   if (!isLaidClimb(stage)) return modelStage(stage, P).total;
   const r = playedRoute(stage, P);
   if (!r) return NaN;
-  return r.seconds + patienceSeconds(stage, r.through) + playedKnotSeconds(stage, P) + stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
+  return r.seconds + patienceSeconds(stage, r.through) + playedKnotSeconds(stage, P) + playedDiveSeconds(stage, P) + stage.enemies.reduce((acc, e) => acc + (e.type === 'eagle' ? 0 : P.fightGround), 0);
 }

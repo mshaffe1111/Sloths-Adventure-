@@ -793,7 +793,10 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
   }
   if (a.kind === 'plat' && b.kind === 'draft') {
     const A = a.plat!, u = b.draft!;
-    const tx = clamp((u.x0 + u.x1) / 2, ...ext(A));
+    // (he goes in from the end of the floor he walks on to it: A and the still floors that join it end to end at its height. From A's own
+    //  end the way rose as a straight line 420 px short of the lip, over the second floor (4-6's second crosswind, a ground laid on from a
+    //  shelf), and the bots walked back under it each time her wake began: 0/40, ENG-46B)
+    const tx = clamp((u.x0 + u.x1) / 2, ...levelRun(stage, A, (u.x0 + u.x1) / 2));
     walkTo(tx, A.y);
     const mid = clamp(tx, u.x0, u.x1);
     segs.push({ kind: 'draft', x0: tx, y0: A.y, x1: mid, y1: u.top + 36, dt: Math.abs(mid - tx) / RUN + Math.abs(A.y - u.top) / 260 + 0.5, from: A });
@@ -810,6 +813,22 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
 }
 
 const sum = (s: Seg[]) => s.reduce((t, x) => t + x.dt, 0);
+
+/** the floor he walks along from `A` toward `x` with no step: A's own extent, and on toward x the still floors that join it end to end at
+ *  its height (one ground laid as two floors). A floor that is not still keeps its own extent */
+export function levelRun(stage: Stage, A: Platform, x: number): [number, number] {
+  let [lo, hi] = ext(A);
+  if (!still(A)) return [lo, hi];
+  const level = stage.platforms.filter((q) => q !== A && still(q) && !q.broken && Math.abs(q.y - A.y) <= 1);
+  for (let grew = true; grew;) {
+    grew = false;
+    for (const q of level) {
+      if (x > hi && q.x <= hi + 1 && q.x + q.width > hi) { hi = q.x + q.width; grew = true; }
+      if (x < lo && q.x + q.width >= lo - 1 && q.x < lo) { lo = q.x; grew = true; }
+    }
+  }
+  return [lo, hi];
+}
 
 function dijkstra(nodes: Map<string, Node>, edges: Map<string, Edge[]>, s: string, from: At, e: string, endX: number, stage: Stage, allowPresumed: boolean): { segs: Seg[]; end: At } | null {
   const dist = new Map<string, number>([[s, 0]]);

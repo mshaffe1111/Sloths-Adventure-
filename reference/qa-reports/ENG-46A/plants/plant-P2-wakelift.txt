@@ -1,0 +1,311 @@
+TAP version 13
+# Subtest: the dive kind is registered, and a stage with no dives runs no dive piece
+ok 1 - the dive kind is registered, and a stage with no dives runs no dive piece
+  ---
+  duration_ms: 0.651063
+  type: 'test'
+  ...
+# Subtest: normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+ok 2 - normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+  ---
+  duration_ms: 34.491414
+  type: 'test'
+  ...
+# normal: in her line 1 hits, out of it 0, under the lip at x 2110 0; told 1.57 s
+# Subtest: easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+ok 3 - easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+  ---
+  duration_ms: 23.983079
+  type: 'test'
+  ...
+# easy: in her line 1 hits, out of it 0, under the lip at x 2110 0; told 2.40 s
+# Subtest: normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
+not ok 4 - normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
+  ---
+  duration_ms: 15.951497
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:145:3'
+  failureType: 'testCodeFailure'
+  error: 'he landed on the high ledge'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:158:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# normal: ride: leaf at frame 13, feet rose to 802 (-302 px over the ledge), landed {"x":1626.5888888888892,"y":1000}; early: landed {"x":1626.5888888888892,"y":1000}
+# Subtest: easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
+not ok 5 - easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drops into the basin
+  ---
+  duration_ms: 7.134741
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:145:3'
+  failureType: 'testCodeFailure'
+  error: 'he landed on the high ledge'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:158:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# easy: ride: leaf at frame 13, feet rose to 802 (-302 px over the ledge), landed {"x":1626.5888888888892,"y":1000}; early: landed {"x":1626.5888888888892,"y":1000}
+# Subtest: the wake lifts only while it blows, inside its column
+ok 6 - the wake lifts only while it blows, inside its column
+  ---
+  duration_ms: 4.850954
+  type: 'test'
+  ...
+# Subtest: the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, out of reach)
+ok 7 - the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, out of reach)
+  ---
+  duration_ms: 34.12312
+  type: 'test'
+  ...
+# Subtest: Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
+ok 8 - Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from the same start
+  ---
+  duration_ms: 0.983493
+  type: 'test'
+  ...
+# Subtest: the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
+ok 9 - the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line going up: none lays
+  ---
+  duration_ms: 1.491213
+  type: 'test'
+  ...
+# Subtest: her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
+ok 10 - her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
+  ---
+  duration_ms: 0.418194
+  type: 'test'
+  ...
+# Subtest: normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
+not ok 11 - normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
+  ---
+  duration_ms: 12.646174
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:236:3'
+  failureType: 'testCodeFailure'
+  error: 'he was well up the wake when he let go'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:259:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# normal: let go at feet NaN: landed {"x":1524.255555555556,"y":1400}; second wake landed {"x":1524.255555555556,"y":1400}, 0 hits; held on: feet rose to 1202, 0 hits
+# Subtest: easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
+not ok 12 - easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second wake takes him up
+  ---
+  duration_ms: 19.0663
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:236:3'
+  failureType: 'testCodeFailure'
+  error: 'he was well up the wake when he let go'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:259:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# easy: let go at feet NaN: landed {"x":1524.255555555556,"y":1400}; second wake landed {"x":1524.255555555556,"y":1400}, 0 hits; held on: feet rose to 1202, 0 hits
+# Subtest: the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
+not ok 13 - the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake opens it and lifts him again
+  ---
+  duration_ms: 4.676112
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:267:1'
+  failureType: 'testCodeFailure'
+  error: 'Jump and Down held, he still rises: vy 125'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    <anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:275:12)
+    <anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:63:14)
+    withFixtureConfig (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/realPlay.ts:132:16)
+    play (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:58:12)
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:269:3)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+  ...
+# Subtest: normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+not ok 14 - normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+  ---
+  duration_ms: 8.396981
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:288:3'
+  failureType: 'testCodeFailure'
+  error: 'he landed on the far high shelf'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:301:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# normal: feet rose to 802, landed {"x":1623.6111111111109,"y":1000}
+# Subtest: easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+not ok 15 - easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+  ---
+  duration_ms: 6.583056
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:288:3'
+  failureType: 'testCodeFailure'
+  error: 'he landed on the far high shelf'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:301:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# easy: feet rose to 802, landed {"x":1623.6111111111109,"y":1000}
+# Subtest: the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
+ok 16 - the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it is still
+  ---
+  duration_ms: 14.976736
+  type: 'test'
+  ...
+# Subtest: normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+not ok 17 - normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+  ---
+  duration_ms: 20.71289
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:321:3'
+  failureType: 'testCodeFailure'
+  error: 'he landed above the mist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:343:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# normal: landed {"x":1583.299999999999,"y":1400}, done false, then tell and gone, 2 hits
+# Subtest: easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+not ok 18 - easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+  ---
+  duration_ms: 19.145916
+  type: 'test'
+  location: '/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:321:3'
+  failureType: 'testCodeFailure'
+  error: 'he landed above the mist'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/tmp/claude-0/s/427294711286/scratchpad/plant/src/game/diveRow.test.ts:343:12)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+# easy: landed {"x":1583.299999999999,"y":1400}, done false, then gone and dive, 1 hits
+# Subtest: her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is at its mark
+ok 19 - her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is at its mark
+  ---
+  duration_ms: 18.569856
+  type: 'test'
+  ...
+# Subtest: her great dive is whole again on a respawn until he has stood above the mist
+ok 20 - her great dive is whole again on a respawn until he has stood above the mist
+  ---
+  duration_ms: 8.255549
+  type: 'test'
+  ...
+# Subtest: her paintings (diveArt.ts): each file in the game at 2x its world size, each with its catalog row; the piece draws no other bird
+ok 21 - her paintings (diveArt.ts): each file in the game at 2x its world size, each with its catalog row; the piece draws no other bird
+  ---
+  duration_ms: 82.046432
+  type: 'test'
+  ...
+# Subtest: her paintings are in the art inventory (inventory.ts): each row names the very file diveArt loads, at its size, in game
+ok 22 - her paintings are in the art inventory (inventory.ts): each row names the very file diveArt loads, at its size, in game
+  ---
+  duration_ms: 55.325885
+  type: 'test'
+  ...
+# Subtest: a stage that lays dives loads her paintings before its first frame (stageReady: dive-art, plain pictures); one without, never
+ok 23 - a stage that lays dives loads her paintings before its first frame (stageReady: dive-art, plain pictures); one without, never
+  ---
+  duration_ms: 1.179695
+  type: 'test'
+  ...
+# Subtest: every dive toy lays on both settings and passes the stage check
+ok 24 - every dive toy lays on both settings and passes the stage check
+  ---
+  duration_ms: 5.579365
+  type: 'test'
+  ...
+1..24
+# tests 24
+# suites 0
+# pass 15
+# fail 9
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1307.021843

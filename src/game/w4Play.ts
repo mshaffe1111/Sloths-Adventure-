@@ -16,7 +16,6 @@ import { drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } fro
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
-import { NEST, nearNest, nestAt, nestCycle, type Nest, type NestPhase } from './eaglet.ts';
 import { capBlocks, newCapuchin, stepGuard, stepLookout, stepThief, type CapState, type Capuchin } from './capuchin.ts';
 import { budOpen, frondSolid, full, inShade, isStill, mistReveal, newPatience, onSpot, PATIENCE, spotY, stepPatience, type PatienceSpot, type PatienceState } from './patience.ts';
 import { BUD_IN, budArtLoad, budFade, budLook, drawBudArt, drawBudPad, LEAF_BESIDE, PAD_OVER } from './budArt.ts';
@@ -106,8 +105,6 @@ export interface W4Extras {
   pillarTrunks?: boolean;
   /** 4-3: what Dot says as the first boulder stops its fall, in place of the plain line (its dry steps are each a double jump up) */
   dryTip?: string;
-  /** 4-6: sleeping eaglets (eaglet.ts) */
-  nests?: Nest[];
   decor?: W4Decor[];
   /** 4-8's nests on the cliff (w4Nests.ts): which cage each one is and the puzzle around it; a freed chick's parent blows a tailwind */
   cliffNests?: CliffNest[];
@@ -293,8 +290,6 @@ export class W4Play {
   private view = { x0: -Infinity, x1: Infinity };
   /** the first boulder's line (dryTip) has been said */
   private dryTold = false;
-  /** each nest: the last look that blew him back, and when its latest flurry started and which way it pushes */
-  private nestBlow: Array<{ cycle: number; at: number; dir: number }>;
   /** 4-9: the guards that have been blown off their ledges while he was close (each counts once), and when each omen began */
   private blownOff = new Set<number>();
   private omenAt: number[];
@@ -319,7 +314,6 @@ export class W4Play {
     this.monkeys = (w4.monkeys ?? []).map((m) => newCapuchin(m));
     this.fruit = (w4.fruit ?? []).map((f) => ({ state: 'hang', x: f.x, y: f.y, vy: 0, at: 0 }));
     this.chimeRang = (w4.chimes ?? []).map(() => -9);
-    this.nestBlow = (w4.nests ?? []).map(() => ({ cycle: -1, at: -9, dir: 1 }));
     this.omenAt = (w4.omens ?? []).map(() => NaN);
     // a frond's bridge is not there until it unrolls
     for (const s of w4.patience ?? []) {
@@ -458,32 +452,6 @@ export class W4Play {
       }
     });
 
-    // the eaglets: moving near the nest while they look about blows him back a few steps, again and again while he keeps moving there
-    // (a flurry holds him where he is, so a look cannot be walked through); standing still, nothing happens. Once he is out of their
-    // sight no new flurry starts, so he is never blown further than one flurry past the edge of it (eaglet.ts)
-    (w4.nests ?? []).forEach((n, i) => {
-      const b = this.nestBlow[i];
-      const near = nearNest(n, p.x, p.y);
-      const phase = nestAt(n, h.t).phase;
-      if (near && phase === 'stir') h.tip('w4:nestStir', 'Shh! One is waking. Stand still while they look', 3);
-      if (near && !still && phase === 'look' && h.t - b.at >= NEST.blow) {
-        const cycle = nestCycle(n, h.t);
-        if (b.cycle !== cycle) {
-          h.float('PEEP PEEP!', n.x, n.y - 100, '#fde68a');
-          h.tip('w4:nestBlow', 'Whoa! Stand still while they look, and go while they sleep', 3.4);
-        }
-        b.cycle = cycle;
-        b.at = h.t;
-        b.dir = p.x >= n.x ? 1 : -1;
-        h.sfx('gust');
-      }
-      const u = (h.t - b.at) / NEST.blow;
-      if (u >= 0 && u < 1) {
-        p.x += b.dir * NEST.push * (1 - u) * dt;
-        p.vx = 0;
-        speed = Math.min(speed, 0.1);
-      }
-    });
 
     // the falls: plugged by their boulder, or pouring on their own rhythm; the pools follow them, and the logs float on the pools
     const platX = (id: number) => h.platforms.find((q) => q.id === id)?.x;
@@ -801,7 +769,6 @@ export class W4Play {
       if (o.kind === 'shadow' && since < OMEN.shadow) drawSovereignPass(ctx, view, o, since / OMEN.shadow);
       else if (o.kind === 'feather' && since < OMEN.feather + OMEN.rest) drawFeather(ctx, o, since);
     });
-    (w4.nests ?? []).forEach((n, i) => near(n.x) && drawNest(ctx, n, t, t - this.nestBlow[i].at));
     // the mist bank over everything in it (ledges and trunks alike), behind Pokey so he can always be seen in it
     if (view.y0 !== undefined && view.y1 !== undefined) this.drawMistBank(ctx, t, { x0: view.x0, x1: view.x1, y0: view.y0, y1: view.y1 });
     // the places that settle the mist: a soft glow on the ledge, over the mist, so he can tell which ledges to stand still on
@@ -2141,138 +2108,6 @@ export function drawLandingShadow(ctx: CanvasRenderingContext2D, x: number, feet
   if (h < 30) return;
   const u = Math.max(0, 1 - h / 700);
   drawSoftShadow(ctx, x, ledgeY + 2, 44 + 44 * u, 12 + 9 * u, 0.3 + 0.55 * u);
-}
-
-/** a nest of harpy eaglets: asleep (heads tucked, a z), one stirring (a head up), both looking about, and a flurry of wings */
-function drawNest(ctx: CanvasRenderingContext2D, n: Nest, t: number, sinceBlow: number) {
-  const { phase, u } = nestAt(n, t);
-  const blowing = sinceBlow >= 0 && sinceBlow < NEST.blow + 0.3;
-  const painted = drawPaintedNest(ctx, n, phase, u, blowing, t);
-  ctx.save();
-  ctx.translate(n.x, n.y);
-  ctx.scale(1.3, 1.3);
-  if (!painted) drawStandInNest(ctx, phase, u, blowing, t);
-  // (over the painted eaglet's head, which stands taller than the stand-in's, and higher still over it flying)
-  else ctx.translate(0, phase === 'look' ? -84 : -48);
-  // what they are doing, over their heads
-  ctx.font = `bold 22px ${FONT_UI}`;
-  ctx.textAlign = 'center';
-  if (phase === 'sleep') {
-    const z = (t * 0.8) % 1;
-    ctx.globalAlpha = 1 - z * 0.8;
-    ctx.strokeStyle = '#1e293b';
-    ctx.lineWidth = 3;
-    ctx.strokeText('z', 18 + z * 14, -50 - z * 26);
-    ctx.fillStyle = '#f8fafc';
-    ctx.fillText('z', 18 + z * 14, -50 - z * 26);
-  } else if (phase === 'stir') {
-    ctx.fillStyle = '#f59e0b';
-    ctx.fillText('?', -12, -80);
-  } else {
-    ctx.fillStyle = '#dc2626';
-    ctx.fillText('!', 0, -86);
-  }
-  // a flurry of the painted wind (the gust strip, bossFx.ts) out both ways when they blow him back
-  if (blowing) {
-    const a = Math.max(0, 1 - sinceBlow / (NEST.blow + 0.3));
-    for (let k = 0; k < 2; k++) {
-      for (const side of [-1, 1]) drawFx(ctx, 'gust', side * (90 + sinceBlow * 260 + k * 14), -24 - k * 22, 110 - k * 20, { h: 22 - k * 4, alpha: a, flipX: side < 0 });
-    }
-  }
-  ctx.restore();
-}
-
-/** the painted nest is drawn this wide (the stand-in's bowl, a little wider); its bowl's underside is this far up the painting */
-const NEST_ART = { w: 150, bowlFull: 0.28, bowlEmpty: 0.05 };
-
-/**
- * The painted nest: the eaglet in it while it sleeps (bobbing up as it stirs), and once it looks about, the empty nest with the eaglet
- * up and flapping over it (harder in a flurry), until it settles back in. False before the atlas loads.
- */
-function drawPaintedNest(ctx: CanvasRenderingContext2D, n: Nest, phase: NestPhase, u: number, blowing: boolean, t: number): boolean {
-  if (!w4ArtReady()) return false;
-  if (phase !== 'look') {
-    const hop = phase === 'stir' ? Math.abs(Math.sin(u * Math.PI * 3)) * 6 : 0;
-    return drawW4(ctx, 'nestEaglet', n.x, n.y + w4Height('nestEaglet', NEST_ART.w) * NEST_ART.bowlFull - hop, NEST_ART.w);
-  }
-  drawW4(ctx, 'nestEmpty', n.x, n.y + w4Height('nestEmpty', NEST_ART.w) * NEST_ART.bowlEmpty, NEST_ART.w);
-  // (it lifts out over the first moment of the look, then hovers, bobbing with its wingbeats)
-  const lift = Math.min(1, u * 5);
-  const beat = Math.sin(t * (blowing ? 30 : 12));
-  return drawW4(ctx, 'eagletFly', n.x + (blowing ? beat * 3 : 0), n.y - 20 - 70 * lift + beat * 4, 130, { rot: blowing ? beat * 0.12 : beat * 0.04 });
-}
-
-/** the stand-in nest: two chicks, asleep (heads tucked), one stirring (a head up), both looking about, flapping in a flurry */
-function drawStandInNest(ctx: CanvasRenderingContext2D, phase: NestPhase, u: number, blowing: boolean, t: number) {
-  // (a stand-in until the painted nest loads, made to read as the same bird: one big grey harpy eaglet with a pale face, in a deep nest,
-  // so the eaglets never look like two different birds on two screens)
-  const chick = (dx: number, up: number, eyes: boolean, flap: number) => {
-    ctx.fillStyle = '#94a3b8';
-    ctx.strokeStyle = '#334155';
-    ctx.lineWidth = 2;
-    if (flap) {
-      for (const side of [-1, 1]) {
-        ctx.beginPath();
-        ctx.ellipse(dx + side * 18, -28, 15, 6, side * (0.5 + flap), 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-      }
-    }
-    ctx.beginPath();
-    ctx.ellipse(dx, -22, 17, 15, 0, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    const hy = -30 - up * 18;
-    ctx.beginPath();
-    ctx.arc(dx + 4, hy, 11, 0, Math.PI * 2);
-    ctx.fill();
-    ctx.stroke();
-    // the little crest
-    ctx.beginPath();
-    ctx.moveTo(dx, hy - 9);
-    ctx.lineTo(dx - 3, hy - 17);
-    ctx.lineTo(dx + 5, hy - 10);
-    ctx.fill();
-    ctx.fillStyle = '#334155';
-    ctx.beginPath();
-    ctx.moveTo(dx + 13, hy - 1);
-    ctx.lineTo(dx + 20, hy + 2);
-    ctx.lineTo(dx + 13, hy + 4);
-    ctx.fill();
-    if (eyes) {
-      ctx.fillStyle = '#0f172a';
-      ctx.beginPath();
-      ctx.arc(dx + 7, hy - 2, 2.4, 0, Math.PI * 2);
-      ctx.fill();
-    } else {
-      ctx.strokeStyle = '#475569';
-      ctx.beginPath();
-      ctx.moveTo(dx + 4, hy - 2);
-      ctx.lineTo(dx + 10, hy - 2);
-      ctx.stroke();
-    }
-  };
-  const flap = blowing ? 0.5 * Math.sin(t * 40) : 0;
-  const up1 = phase === 'look' ? 1 : phase === 'stir' ? Math.min(1, u * 3) : 0;
-  ctx.save();
-  ctx.translate(0, -26);
-  ctx.scale(1.5, 1.5);
-  chick(-4, up1, phase !== 'sleep', flap);
-  ctx.restore();
-  // the nest: a deep bowl of woven sticks in front of it
-  ctx.fillStyle = '#7c5a36';
-  ctx.beginPath();
-  ctx.ellipse(0, -30, 56, 30, 0, 0, Math.PI);
-  ctx.closePath();
-  ctx.fill();
-  ctx.strokeStyle = '#4a3420';
-  ctx.lineWidth = 3;
-  for (let k = 0; k < 7; k++) {
-    ctx.beginPath();
-    ctx.moveTo(-50 + k * 14, -30 + (k % 2) * 8);
-    ctx.lineTo(-36 + k * 14, -6 - (k % 2) * 8);
-    ctx.stroke();
-  }
 }
 
 /**

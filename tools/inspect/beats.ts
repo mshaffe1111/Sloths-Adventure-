@@ -266,10 +266,6 @@ export function findBeats(stage: Stage, route: Route, samples: Sample[]): BeatRe
     const i = firstIn(samples, { x0: r.x - 70, x1: r.x + 70, y0: r.land - 160, y1: r.land + 40 });
     if (i < 0) off('falling rocks'); else addAs('falling rocks', i, 'Z', 'falling rock: read the shadow', 0.8);
   }
-  for (const n of w4?.nests ?? []) {
-    const i = firstIn(samples, { x0: n.x0 - 20, x1: n.x1 + 20, y0: n.y - 100, y1: n.y + 40 });
-    if (i < 0) off('eaglet nests'); else addAs('eaglet nests', i, 'Z', 'sneak past the eaglets', 1.0);
-  }
   for (const v of stage.proto?.thorns ?? []) {
     const i = firstIn(samples, { x0: v.x - v.reach, x1: v.x + v.reach, y0: v.top, y1: v.bud + (v.below ?? VINE.below) });
     if (i < 0) off('thorn vines'); else addAs('thorn vines', i, 'Z', 'sleeping thorn vine', 1.0);

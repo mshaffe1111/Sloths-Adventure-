@@ -40,7 +40,9 @@ import type { Rolling } from '../../src/game/pieces/rollingPiece.ts';
 import { MODES, along, reached } from '../../src/game/stageModes.ts';
 import type { StageMode } from '../../src/game/stageKit.types.ts';
 import { setDifficulty } from '../../src/game/difficulty.ts';
-import { GuideQueue, type GuideLine, type MoveId, type TopicId } from '../../src/game/dotGuide.ts';
+import { GuideQueue, moveOf, type GuideLine, type MoveId, type TopicId } from '../../src/game/dotGuide.ts';
+import { generateStage } from '../../src/game/stageGenerator.ts';
+import { generateAllLevels } from '../../src/game/worldsData.ts';
 import { DotSay } from '../../src/game/dotSay.ts';
 import { dotHelp, movesDone, seenSkills } from '../../src/game/dotGuideHelp.ts';
 import { engineGuideLine } from '../../src/game/dotLines.ts';
@@ -77,7 +79,7 @@ import { HERO_CORE, rearmost, type GaitPiece } from '../../src/game/pieces/gaitP
 import { FOOT_HALF } from '../../src/game/gait.ts';
 import { aheadOf, along as gaitAlong, frontDown, headOf, noseRoom, stretchLen } from '../../src/game/gait.ts';
 import { onVine, type SnakeNow } from '../../src/game/vineSnake.ts';
-import type { Enemy, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
+import type { Enemy, LevelConfig, Platform, PlayerState, Rope, Vine } from '../../src/game/types.ts';
 import { headRect, MOVES } from '../../src/game/fight.ts';
 import { runnerLip, RUNNER } from '../../src/game/runnerLiana.ts';
 import { scares } from '../../src/game/dropTrap.ts';
@@ -121,6 +123,7 @@ import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { netBotStep } from './netBot.ts';
 import { HUM, threadHang } from '../../src/game/thread.ts';
 import { climbReach } from '../../src/game/vinePair.ts';
+import { DIVE, bodyMeets, diveBody, underLip, type DivePhase, type DiveRow } from '../../src/game/dive.ts';
 
 /** how far ahead along a roof root a creeping first-timer looks for a watched glowworm ring (px): he stops just short of its edge, in the dark
  *  (rootPlan; at the root's 85 px/s a thumb off stops him on the frame) */
@@ -958,6 +961,17 @@ export class Progress {
     this.hi = bi;
     this.floor = 0;
   }
+  /** which way in x the way runs on from point `q` (one of its points): the sign of the first point past it more than `by` px across from
+   *  it; 0 where it runs straight up or down to its end, or `q` is not on it */
+  runsFrom(q: Pt, by = 16): -1 | 0 | 1 {
+    const i = this.pts.indexOf(q);
+    if (i < 0) return 0;
+    for (let k = i + 1; k < this.pts.length; k++) {
+      const dx = this.pts[k].x - q.x;
+      if (Math.abs(dx) > by) return dx > 0 ? 1 : -1;
+    }
+    return 0;
+  }
   /** the point he heads for: the first one ahead that is more than `far` px from him */
   target(p: Pt & { hanging?: boolean }, far = 90): Pt | null {
     if (this.via) return this.via;
@@ -1662,6 +1676,20 @@ const BACK_OUT = { deep: 200, reach: 500, ledge: 40, at: 8, give: 12 } as const;
 const LEAF_DEEP = 180;
 /** riding a lift, a rise faster than this (px/s) is still rising: he keeps off a ledge still over him (liftHold) */
 const LIFT_STEADY = 30;
+/**
+ * THE DIVE PASS's skills (ENG-46A; 4-6, pieces/divePiece.ts): he reads her line as the mist parts along it, as a player sees it. `look`:
+ * how far ahead (px) a told or diving line stops his walk (he waits it out); `scan`: how far along his floor (px) he looks for a stand out
+ * of her reach (or under a rock lip in it); `reach`: how far (px) from his floor's end a wake's column may stand for him to wait there for
+ * it; `stop`: within this (px) of his floor's end he stops for it (short of a running jump's take-off), and `edge`: he goes to the lip till
+ * his floor's end is this near (px) as it blows; `spare`: the wake must still blow his climb's time and this (s) for him
+ * to go; `over`: a line crossing his column at most this far over him (px) is one the wake would carry him into; `fold`: once he lets go,
+ * he keeps off the leaf this long (s) inside the lift, or until he stands; `seek`: in the air with the leaf, a blowing wake's column this near
+ * (px, at his height) is one he steers into; `topNear`: within this (px) of a wake's top, a spent rise hands his steer back to his route;
+ * `jumpIn`: for this long (s) after he jumps into a blowing wake from its lip or its foot, he steers for its column until it holds him
+ */
+export const DIVE_SKILL = { look: 70, scan: 420, reach: 300, edge: 90, stop: 260, spare: 0.5, over: 520, fold: 1.6, seek: 220, topNear: 120, jumpIn: 1.2 } as const;
+/** the dive piece as the bot reads it (pieces/divePiece.ts DivePiece) */
+interface DiveSight { rows: readonly DiveRow[]; phase(i: number): { phase: DivePhase; u: number; since: number }; lifts(x: number, y: number): boolean; wakeMiddle(i: number, y: number): number }
 export type DrawnThumb = { drift: number[]; slip: number[]; release: number[] };
 /** the thumb at a judgment (FirstTimerRun.thumbify's state): the steer it holds, its drift, the late lift-off armed and left, and when
  *  the travel and a slip end (s from the judgment), with the habit (thumbSpeed, a tier bot's one lift-off per let-go) */
@@ -2043,8 +2071,40 @@ export interface RunOptions {
    *  Off by default: the tier bots are calibrated to the testers without it (tierBots.test) */
   dotSetting?: boolean;
   /** moves an earlier stage of the world taught him, known from the start (a player plays a world in order: 1-8's still fork asks the
-   *  hide 1-7 taught, and Dot need not say it again). The learned words' own ids ('hide', 'still', 'double', ...) */
+   *  hide 1-7 taught, and Dot need not say it again). The learned words' own ids ('hide', 'still', 'double', ...). Unset, he
+   *  knows the moves the world's earlier stages taught (taughtBefore); set, exactly these */
   knows?: readonly string[];
+}
+
+/**
+ * THE SAVE HE BRINGS (ENG-46A fault job, 12-17): a player plays a world in order, so a move an earlier stage of this stage's world taught
+ * is in his hands from the start, as the double is for a bot that knowsDouble. Read from those stages' own lines (their hints, every one he
+ * passed) by the game's own move words (dotGuide.ts moveOf: the `move` the queue gives a line, which takeIn adds), never from an id: 4-2's
+ * leaf line teaches the leaf, and a later stage of its world that never says "leaf" (4-6) still rides on it. Only moves: a stage's own
+ * situational words (hide, still, freeze, low, trap) stay its own, said where they are needed. The stage that teaches a move still learns
+ * it from its own line (nothing before it in its world names it). Cached per stage and setting.
+ */
+const TAUGHT = new Map<string, readonly string[]>();
+export function taughtBefore(id: string, setting: 'easy' | 'normal'): readonly string[] {
+  const key = `${id}|${setting}`;
+  const hit = TAUGHT.get(key);
+  if (hit) return hit;
+  let me: LevelConfig | undefined;
+  try { me = levelConfig(id); } catch { me = undefined; }
+  const out = new Set<string>();
+  if (me && !me.secret) {
+    for (const c of generateAllLevels()) {
+      if (c.worldIndex !== me.worldIndex || c.secret || c.miniIndex >= me.miniIndex) continue;
+      const st = generateStage({ ...c, unlocked: true }, setting) as { proto?: { hints?: readonly { text: string }[] } };
+      for (const h of st.proto?.hints ?? []) {
+        const m = moveOf(h.text)?.move;
+        if (m) out.add(m);
+      }
+    }
+  }
+  const list = [...out].sort();
+  TAUGHT.set(key, list);
+  return list;
 }
 
 /** a fresh phone: no lessons, tips or settings from the last run (a first-timer's own lessons carry over within one pass) */
@@ -2285,6 +2345,10 @@ export class FirstTimerRun {
   railHeldLongest = 0;
   /** this frame he waits out a sleeping head (its pass): the no-progress clock holds, as for a watcher's pass (ENG-WATCH) */
   private railWaiting = false;
+  /** he stands waiting at a ride for her next blow (diveStep): the stuck clock HOLDS, as for a rail head or a hide, for at most one of
+   *  her cycles from when he began (diveWait); a ride no blow of hers lets him take in that long is a stall again (ENG-46A fault job D) */
+  private diveWaiting = false;
+  private diveWait: { row: number; since: number } | null = null;
   /** the pebble past a sleeping head (railPlan): fetching one, carrying it to the throw, or thrown (when, and the head it was for) */
   private pebble: { phase: 'fetch' | 'carry' | 'thrown'; t: number; head: unknown } | null = null;
   /** when he last threw past a head (one try each RAIL_PEBBLE_AGAIN s) */
@@ -2489,7 +2553,7 @@ export class FirstTimerRun {
     this.start = { x: this.sim.p.x };
     this.mode = MODES[this.sim.stage.config.travel ?? 'right'];
     this.sim.safe = false;
-    for (const k of opts.knows ?? []) this.learned.add(k);
+    for (const k of opts.knows ?? taughtBefore(id, who.setting)) this.learned.add(k);
     const e = (this.e = this.sim.e as Eng);
     // the engine's own lessons, stuck help and camera (the harness turns them off)
     for (const m of ['lessonTick', 'watchForStuck', 'updateCamera']) delete e[m];
@@ -4006,6 +4070,9 @@ export class FirstTimerRun {
       this.aim.onLog = on && on.type === 'drift' ? on.id : null;
       this.aim.react = SKILLS.reAim && who.reAim ? who.stopReact : 0;
     }
+    // (4-6's dive: out of her told line, wait one out ahead, wait at the lip for her wake and go as it blows, DIVE_SKILL)
+    const dive = this.diveStep(p);
+    if (dive) return dive;
     // (down in a soft pit with the way on far over him: back out by the climb behind him, BACK_OUT)
     const backOut = this.backOutStep(p);
     if (backOut) return backOut;
@@ -8223,6 +8290,7 @@ export class FirstTimerRun {
     this.rollHeld = false;
     this.steady = false;
     this.railWaiting = false;
+    this.diveWaiting = false;
     this.rootHeld = false;
     const intended = this.intend();
     if (TRACE_FRAMES) this.meantPad = intended;
@@ -8230,6 +8298,7 @@ export class FirstTimerRun {
     const out = this.figTap ? this.tapped(want) : this.thumbify(want);
     this.glowSteer(out);
     this.liftHold(out);
+    this.wakeSteer(out);
     this.wasOnTrunk = !!this.sim.p.climbing;
     // (the leaf as a thumb opens it, "Flick up, keep your thumb on the glass": Jump held only begins with a flick (realPlay.ts jumpHold, the
     //  touch layer's rule on both drivers), so a leaf hold his thumb is not already keeping from a press starts with his press: off a lip
@@ -8243,6 +8312,8 @@ export class FirstTimerRun {
       out.press = true;
       if (this.jump && this.jump.kind === 'double' && !this.jump.pressed2) this.jump.pressed2 = true;
     }
+    // (let go of the leaf in a wake (wakeSteer): his thumb stays off the glass while he is still in rising air)
+    if (this.t < this.foldUntil && this.inLift()) { out.jump = false; out.press = false; }
     if (out.press) this.lastPress = this.t;
     return this.thumbOn(out);
   }
@@ -8330,13 +8401,187 @@ export class FirstTimerRun {
   private inLift(): boolean {
     const p = this.sim.p;
     const w4 = (this.sim as unknown as { w4?: { inUpdraft?: (x: number, y: number) => boolean } | null }).w4;
-    return !!w4?.inUpdraft?.(p.x, p.y - 32);
+    // (and 4-6's wake while it blows: pieces/divePiece.ts lifts)
+    return !!w4?.inUpdraft?.(p.x, p.y - 32) || !!this.diveSight()?.lifts(p.x, p.y - 32);
+  }
+
+  // ── THE DIVE PASS (ENG-46A; 4-6 Mid-Dive: pieces/divePiece.ts, dive.ts; DIVE_SKILL) ──
+
+  /** the stage's dive piece, if it has one */
+  private diveSight(): DiveSight | null {
+    const ps = (this.e as unknown as { pieces?: Array<{ kind: string }> }).pieces;
+    return (ps?.find((q) => q.kind === 'dive') as unknown as DiveSight | undefined) ?? null;
+  }
+
+  /** the wake he last jumped into from its lip or its foot (diveStep), and when: in the air he steers for its column (wakeSteer) */
+  private rideJump: { row: number; t: number } | null = null;
+  /** he lets go of the leaf in a wake until this game time (wakeSteer) */
+  private foldUntil = -1;
+  /** times he let go of the leaf in a wake, out of her line (FTRun.letGo) */
+  letGos = 0;
+  /** times he stepped out of a told line, and stood waiting for a dive or a wake (the report) */
+  diveDodges = 0;
+
+  /** her body somewhere along line d meets him at (x, feet): the whole lane she will come down */
+  private inHerLane(d: DiveRow, x: number, feet: number): boolean {
+    const h = this.sim.p.height;
+    for (let u = 0; u <= 1.0001; u += 0.05) if (bodyMeets(d, diveBody(d, u), x, feet, h)) return true;
+    return false;
+  }
+
+  /** a line told or diving now has him at (x, feet) in its lane, out from under any rock lip */
+  private herLineAt(ds: DiveSight, x: number, feet: number): boolean {
+    const h = this.sim.p.height;
+    return ds.rows.some((d, i) => {
+      const ph = ds.phase(i).phase;
+      return (ph === 'tell' || ph === 'dive') && this.inHerLane(d, x, feet) && !underLip(this.sim.platforms, x, feet, h);
+    });
+  }
+
+  /**
+   * On the ground: (1) STEP OUT / TUCK: in a told or diving line, to the nearest stand on his floor out of her reach (a rock lip that juts
+   * into her lane is such a stand); (2) WAIT THE TELL: a told or diving line just ahead on his way, he stands till it has passed; (3) WAIT
+   * FOR THE WAKE: his way on is up, a wake's column stands just past his floor's end (or he stands at its foot): he waits at the lip till it
+   * blows with time to carry him up, then jumps in (the leaf held by liftHold, kept over the column by wakeSteer)
+   */
+  private diveStep(p: PlayerState): Pad | null {
+    const ds = this.diveSight();
+    if (!ds || !p.grounded || p.climbing) return null;
+    const side = (d: number): Pad => (d > 0 ? { right: true } : { left: true });
+    const on = this.sim.platforms.find((q) => q.id === this.e.standingOnId);
+    if (this.herLineAt(ds, p.x, p.y)) {
+      for (let dx = 8; dx <= DIVE_SKILL.scan; dx += 8) {
+        for (const s of [1, -1] as const) {
+          const x = p.x + s * dx;
+          if (on && (x < on.x + 12 || x > on.x + on.width - 12)) continue;
+          if (!this.herLineAt(ds, x, p.y)) { this.diveDodges++; return side(s); }
+        }
+      }
+      return null;
+    }
+    const tgt = this.prog.target(p);
+    let dir = tgt ? (tgt.x > p.x + 16 ? 1 : tgt.x < p.x - 16 ? -1 : 0) : 1;
+    // (the way on rises over him, a ride's line up out of the flat: the point he heads for is in the air over him, or just behind him once
+    //  he has walked on under the line, so its x says nothing of his way along the floor; the way the route runs on from it does. Read
+    //  from that point alone, he walked back from the lip each time her wake began: 4-6 Normal and Easy, kid and adult, 0/40, ENG-46B)
+    if (tgt && tgt.y < p.y - 40) dir = this.prog.runsFrom(tgt) || dir;
+    if (dir && this.herLineAt(ds, p.x + dir * DIVE_SKILL.look, p.y)) return {};
+    // (her wake: a column whose top is far over him, standing just past his floor's end, or he is down at its foot; two dives may share
+    //  one column: he goes on whichever blows long enough, and waits while none does)
+    let wait: Pad | null = null;
+    let waitRow = -1;
+    for (let i = 0; i < ds.rows.length; i++) {
+      const w = ds.rows[i].wake;
+      // (a great dive not yet armed comes only when he walks on to its mark: he never waits for it)
+      if (w.top > p.y - 150 || ds.phase(i).phase === 'wait') continue;
+      const atFoot = Math.abs(p.y - w.bottom) < 4 && p.x >= w.x0 - DIVE_SKILL.reach / 2 && p.x <= w.x1 + DIVE_SKILL.reach / 2;
+      const ahead = dir >= 0 ? w.x0 - p.x : p.x - w.x1;
+      if (!atFoot && (ahead < 0 || ahead > DIVE_SKILL.reach)) continue;
+      // (near his floor's end he stops (DIVE_SKILL.stop: short of where a running jump would set off), and goes to the lip as it blows)
+      let end = 0;
+      if (!atFoot && on) {
+        end = dir >= 0 ? on.x + on.width - p.x : p.x - on.x;
+        if (end > DIVE_SKILL.stop) continue;
+      }
+      // (it must blow long enough to carry him from here to its top)
+      const ph = ds.phase(i), need = (p.y - w.top) / GLIDE.liftMax + DIVE_SKILL.spare;
+      const left = ph.phase === 'wake' ? w.time * (1 - ph.u) : 0;
+      const mid = (w.x0 + w.x1) / 2, into = mid > p.x ? 1 : -1;
+      if (left >= need + (end > DIVE_SKILL.edge ? (end - DIVE_SKILL.edge) / 200 : 0)) {
+        if (end > DIVE_SKILL.edge) return side(dir || 1);
+        // (he jumps in: in the air he steers for her column until it holds him (wakeSteer, rideJump))
+        this.rideJump = { row: i, t: this.t };
+        return { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
+      }
+      // (at its foot, out of her lane, he stands under it: a step toward its middle, never into her line)
+      if (!wait) waitRow = i;
+      wait ??= atFoot && Math.abs(mid - p.x) > (w.x1 - w.x0) / 2 - 20 && !this.herLineAt(ds, p.x + into * 30, p.y) ? side(into) : {};
+    }
+    // (waiting at a ride for her next blow is a wait, not a stall: the stuck clock holds for one of her cycles from when he began.
+    //  Without it the tier bots were put forward at 4-6's ride lips, 'nothing in the way the bot can see', 6 of 360 runs, ENG-46A job D)
+    if (wait && waitRow >= 0) {
+      const d = ds.rows[waitRow];
+      if (!this.diveWait || this.diveWait.row !== waitRow) this.diveWait = { row: waitRow, since: this.t };
+      this.diveWaiting = this.t - this.diveWait.since <= (d.period > 0 ? d.period : d.tell + d.dive + d.wake.time + DIVE.again) + d.tell + d.dive;
+    } else this.diveWait = null;
+    return wait;
+  }
+
+  /**
+   * In a wake: RIDE (keep over the column's middle as it lifts him and leans with a gust; once the rise is spent his steer stands) and LET GO EARLY
+   * (a line told or diving crosses his column over him, DIVE_SKILL.over at most, and the wake rises past it: it would carry him into her:
+   * he lets go of the leaf and drops out, foldUntil)
+   */
+  private wakeSteer(out: Pad): void {
+    const ds = this.diveSight(), p = this.sim.p;
+    if (!ds || p.grounded || p.climbing) return;
+    // (the wake that holds him: the row whose own column, at his height, he is in. Not the first row blowing anywhere: on a stage with
+    //  many dives (4-6 has nine) another wake far off blows while he rides, and he steered for its middle, out of his own. ENG-46A, 12-17)
+    const holds = (k: number) => {
+      const w = ds.rows[k].wake, y = p.y - 32;
+      return ds.phase(k).phase === 'wake' && y >= w.top && y <= w.bottom && Math.abs(ds.wakeMiddle(k, y) - p.x) <= (w.x1 - w.x0) / 2;
+    };
+    const i = ds.rows.findIndex((_d, k) => holds(k));
+    // (JUMPED IN: just off the lip or its foot for a wake that blows, before the leaf opens in it, he steers for its column at his height.
+    //  His route's point there rises straight over the lip, so his steer stood and a jump from standing came down on the lip, short of the
+    //  column, blow after blow: 4-6's twist after a let-go, back up its basin's vine, kid Normal seeds 1, 14, 19, 39 rescued, ENG-46B (2))
+    const jr = this.rideJump;
+    if (i < 0 && jr && this.t - jr.t <= DIVE_SKILL.jumpIn && this.t >= this.foldUntil && ds.phase(jr.row).phase === 'wake') {
+      const w = ds.rows[jr.row].wake, mid = ds.wakeMiddle(jr.row, Math.min(w.bottom, Math.max(w.top, p.y - 32)));
+      out.left = p.x > mid + 15;
+      out.right = p.x < mid - 15;
+      return;
+    }
+    if (i < 0) {
+      // (SEEK: in the air with the leaf by a wake that blows, the way on up, he steers into the column where it stands at his height: a
+      //  gust leans it off his lip, so jumped straight in he came down short of it and his route turned him back: 4-93 touch, ENG-46A)
+      if (this.t < this.foldUntil || !(this.e as unknown as { glide?: { on?: boolean } }).glide?.on) return;
+      const tgt = this.prog.target(p);
+      if (tgt && tgt.y > p.y - 40) return;
+      for (let k = 0; k < ds.rows.length; k++) {
+        const w = ds.rows[k].wake;
+        if (ds.phase(k).phase !== 'wake' || p.y - 32 < w.top || p.y - 32 > w.bottom) continue;
+        const mid = ds.wakeMiddle(k, p.y - 32);
+        if (Math.abs(mid - p.x) > DIVE_SKILL.seek) continue;
+        out.left = p.x > mid + 15;
+        out.right = p.x < mid - 15;
+        return;
+      }
+      return;
+    }
+    for (let j = 0; j < ds.rows.length; j++) {
+      const ph = ds.phase(j).phase;
+      if (ph !== 'tell' && ph !== 'dive') continue;
+      const d = ds.rows[j];
+      let cross = -Infinity;
+      for (let u = 0; u <= 1.0001; u += 0.05) {
+        const b = diveBody(d, u);
+        if (Math.abs(b.x - p.x) <= d.width / 2 + p.width && b.y < p.y - p.height && b.y > p.y - DIVE_SKILL.over) cross = Math.max(cross, b.y);
+      }
+      // (the wake rises past her line: it would carry him into her)
+      if (cross > -Infinity && ds.rows[i].wake.top < cross) {
+        if (this.t >= this.foldUntil) this.letGos++;
+        this.foldUntil = this.t + DIVE_SKILL.fold;
+        out.jump = false;
+        out.press = false;
+        this.leafWant = false;
+        return;
+      }
+    }
+    // (at the top, the rise spent: his steer stands, onto the ledge it carried him to. Only near its top: just in at its foot or its edge
+    //  he is still falling, and his route turned him back out of it: 4-93 touch, ENG-46A)
+    if (p.vy >= -LIFT_STEADY && p.y - 32 < ds.rows[i].wake.top + DIVE_SKILL.topNear) return;
+    const mid = ds.wakeMiddle(i, p.y - 32);
+    out.left = p.x > mid + 15;
+    out.right = p.x < mid - 15;
   }
 
   private liftHold(out: Pad): void {
     const p = this.sim.p;
     const e = this.e as unknown as { skills?: { has: (k: string) => boolean } };
     if (!this.learned.has('glide') || !e.skills?.has('glide') || p.grounded || p.climbing || !this.inLift()) return;
+    // (let go of the leaf in a wake, out of her line: he keeps off it, wakeSteer)
+    if (this.t < this.foldUntil) return;
     out.jump = this.leafWant = true;
     // (still rising: whatever floor his steer makes for is still over him; let the lift carry him clear of it first)
     if (p.vy < -LIFT_STEADY && (out.left || out.right)) {
@@ -8801,7 +9046,7 @@ export class FirstTimerRun {
       if (this.stuckOpen && this.noProg >= 8) this.stuckOpen.dur = +this.noProg.toFixed(1);
       this.stuckOpen = null;
       this.noProg = 0;
-    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
+    } else if (this.hiding || this.fuseWaiting || this.railWaiting || this.diveWaiting || this.wantWorking || this.helpWorking || this.storyHeld() || (LINE_SKILL.fetchClock && this.fetching && this.fetchLoops < this.tries3)) {
       // (working a want, wantPlan: hanging for the bat, waiting out the cub's drop, sitting beside it; or the want's carry and lead,
       //  helpWorking: the clock holds, as for hiding)
       // (a STORY PANEL holds play, ENG-41A P6, stagePanel.ts: the stage itself stands still while its lines show and his thumbs do nothing;

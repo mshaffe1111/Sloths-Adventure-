@@ -28,7 +28,6 @@ import type { W3Decor } from './w3Art.ts';
 import type { ThornVine } from './thornVine.ts';
 import { ROCK, rockFits, type RockDrop } from './rockfall.ts';
 import { PATIENCE, type PatienceSpot } from './patience.ts';
-import { NEST, type Nest } from './eaglet.ts';
 import { DOT_HELP, KNOT_TEACH, type Chime, type DotKnot } from './w4Kit.ts';
 import { buildWaterfallSteps } from './w4Stage43.ts';
 import type { CliffNest, NestKind } from './w4Nests.ts';
@@ -4655,7 +4654,6 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
   const gusts: Zone[] = [];
   /** 4-6: the mist's spots, one at the foot of each hidden column, and the eagle nests above it */
   const mistSpots: PatienceSpot[] = [];
-  const nests: Nest[] = [];
   /**
    * World 4's two climbs take a theme from the roll (w4Sections.ts, the variety pass 2026-10-28: 200 rolls were 89-90% alike): 4-1 up
    * the wide ledges by hops (its rocks), by more ropes, or the two in turn; 4-6 across the tree by ropes, by hops, or both. The zigzag's
@@ -5058,11 +5056,10 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
     expert += h / CLIMB + 0.8;
     cur = ledge(x0, x0 + len, cur.y - h);
     const e = d === 1 ? cur.x : cur.x + cur.width;
-    if (first) hint('Sleeping eaglets! Go while they sleep. When one peeks up, stand still', 'Sleeping eaglets! Go while they sleep. When one peeks up, stand still', 'Sleeping eaglets! Go while they sleep. When one peeks up, stand still', cur.y + 10);
     for (const u of at) {
       const x = Math.round(e + d * u);
       const every = Math.round(R.r(5.4, 6.4) * 10) / 10;
-      nests.push({ x, y: cur.y, x0: x - reach, x1: x + reach, every, offset: Math.round(R.r(0, every) * 10) / 10 });
+      R.r(0, every); // (the draw its retired nest took: the rest of the roll is laid as before)
       expert += 2.4;
     }
     // petals between the nests and past them (worth the wait)
@@ -5081,22 +5078,20 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
   const NEST_OFF = 150, NEST_SEES = 255, SPOT_IN = 580;
   const nestMist = (two: boolean, n: number, first: boolean, at?: 1 | -1) => {
     // (laid out from the trunk: the way in, the near nest's sight, the spot, the far nest's sight, and room past each to be blown back)
-    const push = (NEST.push * NEST.blow) / 2 + 10;
+    // (room past each sight to be blown back: the retired eaglets' flurry, kept so the ledges are laid as before)
+    const push = (520 * 0.45) / 2 + 10;
     const len = Math.ceil(SPOT_IN + NEST_SEES - NEST_OFF + push + 10 + (two ? 2 * NEST_OFF : 0));
     const { e, d } = trunkTo(len, at);
     const foot = cur;
     const cx = Math.round(e + d * SPOT_IN);
     checkpoints.push({ x: Math.round(e + d * 100), y: foot.y, reached: false });
-    if (first) hint('Eaglets by the mist! Stand still and it settles: they do not mind that. Then climb while they sleep', 'Eaglets by the mist! Stand still and it settles: they do not mind that. Then climb while they sleep', 'Eaglets by the mist! Stand still and it settles: they do not mind that. Then climb while they sleep', foot.y + 10);
     const every = Math.round(R.r(two ? 6.2 : 5.6, two ? 6.6 : 6.4) * 10) / 10;
     const offset = Math.round(R.r(0, every) * 10) / 10;
     const nx = Math.round(cx - d * NEST_OFF);
-    nests.push({ x: nx, y: foot.y, x0: nx - NEST_SEES, x1: nx + NEST_SEES, every, offset });
     if (two) {
       const fx = Math.round(cx + d * NEST_OFF);
       // (the same rhythm, a little ahead: it wakes first, then the other, and both sleep again for a while before the next look)
       const lag = Math.round(R.r(1, 1.3) * 10) / 10;
-      nests.push({ x: fx, y: foot.y, x0: fx - NEST_SEES, x1: fx + NEST_SEES, every, offset: Math.round(((offset + lag) % every) * 10) / 10 });
     }
     // petals by the trunk, before their sight
     row(e + d * 60, e + d * 120, foot.y - 34, 2, 'hibiscus');
@@ -5171,7 +5166,6 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
     // (round 5: a roll whose climb is by turns crosses on its ropes to the snakes' ledges, ledgeSnakes below, not the eaglets')
     const snakesAcross = w4Climb?.theme === 'turns';
     if (snakesAcross) hint('All the way across the tree, rope after rope!', 'All the way across the tree, rope after rope!', 'All the way across the tree, rope after rope!', cur.y + 10);
-    else hint('All the way across the tree! Stop at the end of each rope, and go while the eaglets doze', 'All the way across the tree! Stop at the end of each rope, and go while the eaglets doze', 'All the way across the tree! Stop at the end of each rope, and go while the eaglets doze', cur.y + 10);
     /** room to land on past the rope, a nest's sight, and room to be blown back and to leave from past it */
     const IN = 140, SEES = 160, GAP2 = 120;
     [1, 2, 1].forEach((k, i) => {
@@ -5198,7 +5192,7 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
       for (const u of at) {
         const x = Math.round(e + dir * u);
         const every = Math.round(R.r(5.4, 6.4) * 10) / 10;
-        nests.push({ x, y: cur.y, x0: x - SEES, x1: x + SEES, every, offset: Math.round(R.r(0, every) * 10) / 10 });
+        R.r(0, every); // (the draw its retired nest took: the rest of the roll is laid as before)
         expert += 2.4;
       }
       if (i === 1) flag();
@@ -5439,7 +5433,7 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
     // clear of the knots at the branch ends; and the rocks down the trunks are the hops' flavour, a few in the others)
     if (w4Climb?.theme === 'turns') {
       const misty = new Set(mistSpots.flatMap((m) => m.hides));
-      ledgeSnakes((p) => misty.has(p.id) || mistSpots.some((m) => Math.abs(m.y - p.y) < 4 && m.x0 < p.x + p.width && m.x1 > p.x) || nests.some((q) => Math.abs(q.y - p.y) < 4 && q.x > p.x - 200 && q.x < p.x + p.width + 200), 110);
+      ledgeSnakes((p) => misty.has(p.id) || mistSpots.some((m) => Math.abs(m.y - p.y) < 4 && m.x0 < p.x + p.width && m.x1 > p.x), 110);
     }
     if (firstMist > -Infinity && climbRocks(firstMist - 200, w4Climb?.theme === 'hops' ? 12 : 4)) {
       const low = rocks.reduce((m, q) => Math.max(m, q.land), -Infinity);
@@ -5512,7 +5506,6 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
         if (ROPES.some((r) => r.x1 > x0 - 60 && r.x0 < x1 + 60 && r.y + HANG_DROP + 100 > top + 30 && r.y < y + 30)) return false;
         if (ROOMS.some((rm) => { const bx = roomBox(rm, P); return x1 > bx.x0 - 60 && x0 < bx.x1 + 60 && y > bx.y0 - 60 && top < bx.y1 + 60; })) return false;
         if (mistSpots.some((m) => m.area && x1 > m.x0 - 300 && x0 < m.x1 + 300 && y > m.area.top - 60 && top < m.area.bottom + 60)) return false;
-        if (nests.some((q) => q.x > x0 - 320 && q.x < x1 + 320 && q.y > top - 60 && q.y < y + 60)) return false;
         if (E.some((e) => e.x > x0 - 240 && e.x < x1 + 240 && e.y + 14 > top + 20 && e.y < y + 60)) return false;
         if (rocks.some((r) => r.x > x0 - 120 && r.x < x1 + 120 && r.land > top + 20 && r.land < y + 60)) return false;
         return true;
@@ -5540,7 +5533,6 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
     m.area!.bottom += shift;
     m.view!.y += shift;
   }
-  for (const n of nests) n.y += shift;
   for (const d of w3decor) d.b += shift;
   for (const p of P) p.y += shift;
   for (const v of V) { v.topY += shift; v.bottomY += shift; }
@@ -5583,7 +5575,7 @@ export function buildKapok(config: LevelConfig, seed: number, grotto = false, cl
     proto: {
       hints, covers: [], beats, movedPickups, hollows, ...(catches.length ? { catches } : {}), ...(w3decor.length ? { w3decor } : {}),
       ...(cliff ? { w4: { rocks, patience: spot ? [spot] : [], rockTip: ROCKS_LOOSE } } : {}),
-      ...(mist ? { w4: { patience: mistSpots, nests, floor: { y: floorY, trunkX: firstTrunkX }, ...(rocks.length ? { rocks, rockTip: ROCKS_LOOSE } : {}) } } : {}),
+      ...(mist ? { w4: { patience: mistSpots, floor: { y: floorY, trunkX: firstTrunkX }, ...(rocks.length ? { rocks, rockTip: ROCKS_LOOSE } : {}) } } : {}),
     },
   };
   // (the catch branches, judged by the level check itself: one that lets any place be reached in fewer moves than without the catches

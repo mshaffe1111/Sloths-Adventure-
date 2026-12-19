@@ -47,6 +47,7 @@ import type { GorgeRow } from '../pieces/gorgePiece.ts';
 import type { FallsBox } from '../pieces/fallsPiece.ts';
 import type { ShowSpot } from '../pieces/showPiece.ts';
 import type { FeatherRow } from '../pieces/featherPiece.ts';
+import { DIVE, DIVE_EASY, wakeRide, type DiveRow } from '../dive.ts';
 import { GORGE_ART, LIP_ROOT } from '../gorgeArt.ts';
 import { addKitPlatforms, KIT } from '../puzzleKit.ts';
 import { leadFaults, type LeadRow } from '../lead.ts';
@@ -400,6 +401,12 @@ export interface Beat {
    *  down along the leaf's line to its landing (`to`: x, and that floor), where it lies for good. Scenery: no hit box, no words. Checked
    *  (featherFaults): the landing on a floor, `from` inside the world and well over the landing, and let go before he reaches `from` */
   feathers?: FeatherRow[];
+  /** THE DIVE PASS (pieces/divePiece.ts, ENG-46A): the giant eagle's dive down her line on its own clock (the mist parts along it first,
+   *  her body hurts only in it and never under a rock lip), and the wake of rising air behind her that lifts an open leaf while it blows;
+   *  `once`: her great dive. Easy's softer numbers are laid here (diveEasy). The level check rides each wake as warm air (it blows again
+   *  every cycle, and a great dive is whole again on a respawn). Checked (diveFaults): a tell of DIVE.tellMin s or more, a quiet spell, a
+   *  wake that blows long enough to ride to its top, its column clear of every solid, all inside the world */
+  dives?: DiveRow[];
   gusts?: Array<{ x0: number; x1: number; floor: number; dir: 1 | -1; chimes: number[]; /** the box's height over its floor (px; default GUST.up): the level check asks it to hold his jump from the lane's footing (levelCheck.ts) */ up?: number; force?: number; period?: number; warn?: number; active?: number; offset?: number }>;
   /** THE TUG: at `x` (the first loose rock), the first time he gets there, she pulls his claw toward `toward` (the overhang's middle),
    *  once. Checked (clawFaults): inside a claw stretch, a falling rock within 400 px, an overhang over `toward` */
@@ -611,7 +618,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   const claw: ClawRow = { stretches: [], tugs: [] };
   const horns: number[] = [];
   const gorge: GorgeRow = { faces: [], lips: [], mists: [] };
-  const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [];
+  const cascades: FallsBox[] = [], sprays: FallsBox[] = [], shows: ShowSpot[] = [], feathers: FeatherRow[] = [], dives: DiveRow[] = [];
   const chimes: Array<{ x: number; y: number; zone: number; post?: 1 | -1 }> = [], gustRows: Array<{ zone: Pick<Zone, 'x0' | 'x1' | 'baseY' | 'dir' | 'period' | 'warn' | 'active' | 'force'>; chimes: number[]; beat: string }> = [];
   let rockTip: string | undefined;
   const lanterns: Lantern[] = [], leaves: LeafStrip[] = [], curtains: Array<{ x: number; y: number }> = [], tangle = new Set<string>();
@@ -692,6 +699,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
       for (const x of g.chimes) chimes.push({ x, y: g.floor, zone: zones.length - 1 });
     }
     for (const f of b.feathers ?? []) feathers.push({ x: f.x, from: { ...f.from }, to: { ...f.to } });
+    for (const d of b.dives ?? []) dives.push(setting === 'easy' ? diveEasy(d) : structuredClone(d));
     for (const w of b.shows ?? []) shows.push({ x: w.x, floor: w.floor, to: { ...w.to } });
     for (const c of b.sprays ?? []) sprays.push({ x0: c.x0, x1: c.x1, top: c.top, bottom: c.floor });
     for (const d of b.riverDoors ?? []) riverDoors.push({ ...d });
@@ -886,6 +894,9 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
   // (the feathers: each lands on a floor, from high over it, let go before he gets there, featherFaults)
   const badFeathers = featherFaults(feathers, platforms, { width: L.width, height: L.height });
   if (badFeathers.length) throw new Error(`direct level ${config.id}: ${badFeathers.join('; ')}`);
+  // (the dives: told first, a quiet spell, a wake long enough to ride and clear to its top, diveFaults)
+  const badDives = diveFaults(dives, platforms, { width: L.width, height: L.height });
+  if (badDives.length) throw new Error(`direct level ${config.id}: ${badDives.join('; ')}`);
   // (Dot's shows: both ends on a floor, the landing in view, showFaults)
   const badShows = showFaults(shows, platforms);
   if (badShows.length) throw new Error(`direct level ${config.id}: ${badShows.join('; ')}`);
@@ -1016,7 +1027,7 @@ function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): Gener
     //  R-165.336): the Easy build writes Easy's own goal, as it writes every other Easy number, since easyMode.ts leaves a direct level whole)
     config: { ...config, levelWidth: L.width, levelHeight: L.height, ...(setting === 'easy' && config.countSet ? { targetCount: heldEasyGoal(config.targetCount) } : {}) }, trees: [], platforms, vines, ropes, enemies, boss: null, collectibles,
     spawnX: L.spawn.x, spawnY: L.spawn.floor, exitTotemX: L.exit.x, exitTotemY: L.exit.floor, checkpoints: L.flagsMet ? checkpoints : checkpoints.sort((a, b) => a.x - b.x),
-    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays, updrafts } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
+    ...(zones.length ? { zones } : {}), ...(lamp.length ? { lamp } : {}), ...(panels.length ? { panels } : {}), ...(claw.stretches.length ? { claw } : {}), ...(horns.length ? { horns: horns.sort((a, b) => a - b) } : {}), ...(winches.length ? { winches } : {}), ...(L.sky ? { sky: L.sky } : {}), ...(hungRows.length ? { hung: hungRows.map((h) => ({ x0: h.x0, x1: h.x1, y: h.y, line: h.line })) } : {}), ...(gorge.faces.length || gorge.lips.length || gorge.mists.length ? { gorge } : {}), ...(cascades.length ? { cascades } : {}), ...(shows.length ? { shows } : {}), ...(feathers.length ? { feathers } : {}), ...(sprays.length ? { sprays } : {}), ...(sprays.length || dives.length ? { updrafts: dives.length ? [...updrafts, ...dives.map(wakeDraft)] : updrafts } : {}), ...(dives.length ? { dives } : {}), ...(gaits.length ? { gaits } : {}), ...(L.waterY !== undefined ? { waterY: L.waterY } : {}), ...(safeWater.length ? { safeWater } : {}),
     ...(L.clocks?.length ? { clocks: L.clocks } : {}), ...(threads.length ? { threads } : {}), ...(fuses.length ? { fuses } : {}), ...(eyes.length ? { eyes } : {}), ...(parades.length ? { parades } : {}), ...(halls.length ? { halls } : {}), ...(friends.length ? { friends } : {}), ...(frogLines.length ? { frogLines } : {}), ...(walkers.length ? { walkers } : {}),
     ...(L.tempo ? { tempo: L.tempo } : {}), ...(pods.length ? { pods } : {}), ...(ledges.length ? { ledges } : {}), ...(backdrops.length ? { backdrops } : {}),
     ...(lanterns.length || leaves.length || border ? { hush: { lanterns, leaves, ...(border ? { border } : {}) } } : {}),
@@ -1298,6 +1309,48 @@ export function sprayFaults(cascades: readonly FallsBox[], sprays: readonly Fall
     if (!platforms.some((p) => p.type !== 'fragile' && p.x <= s.x0 && p.x + p.width >= s.x1 && Math.abs(p.y - s.bottom) < 1)) out.push(`${at} stands on no floor at y ${s.bottom}`);
     const shut = platforms.find((p) => p.x < s.x1 && p.x + p.width > s.x0 && p.y < s.bottom - 1 && p.y + p.height > s.top);
     if (shut) out.push(`${at}: a solid at x ${shut.x} y ${shut.y} stands in its column`);
+  }
+  return out;
+}
+
+/** a dive's wake as warm air for the level check (levelCheck.ts drafts): its upright box */
+const wakeDraft = (d: DiveRow) => ({ x0: d.wake.x0, x1: d.wake.x1, top: d.wake.top, bottom: d.wake.bottom });
+
+/** a dive on Easy (STAGE-RULES §1b: softened, never removed): the tell DIVE_EASY.tell longer, the wake DIVE_EASY.widen wider (split either
+ *  side) and DIVE_EASY.wake longer, and the whole cycle DIVE_EASY.cycle longer with its start (offset) kept, so two dives laid to follow
+ *  each other (4-6's twist) keep their order and their spacing after her dive, every dive slower and its quiet spell whole */
+export function diveEasy(d: DiveRow): DiveRow {
+  const e = structuredClone(d);
+  e.period = d.period * DIVE_EASY.cycle;
+  e.tell = d.tell * DIVE_EASY.tell;
+  e.wake = { ...d.wake, x0: d.wake.x0 - DIVE_EASY.widen / 2, x1: d.wake.x1 + DIVE_EASY.widen / 2, time: d.wake.time * DIVE_EASY.wake };
+  return e;
+}
+
+/**
+ * the dives' faults, in words (none: they may be laid): her line inside the world and coming DOWN, a width; a tell of DIVE.tellMin s or
+ * more (the mist parts before she comes); a cyclic dive with a quiet spell of DIVE.quietMin s after its wake; a wake inside the world that
+ * blows long enough to carry an open leaf from its foot to its top (wakeRide), with nothing solid in its column (it would stop the rise the
+ * engine and the check both count on); a great dive's spire and a tall fall's foot inside the world
+ */
+export function diveFaults(dives: readonly DiveRow[], platforms: ReadonlyArray<{ x: number; y: number; width: number; height: number; type?: string }>, world: { width: number; height: number }): string[] {
+  const out: string[] = [];
+  const inX = (x: number) => x >= 0 && x <= world.width, inY = (y: number) => y >= 0 && y <= world.height;
+  for (const d of dives) {
+    const at = `the dive from x ${d.from.x} y ${d.from.y} to x ${d.to.x} y ${d.to.y}`;
+    if (!inX(d.from.x) || !inX(d.to.x) || !inY(d.from.y) || !inY(d.to.y) || !(d.from.y < d.to.y)) out.push(`${at} is outside the world or does not come down`);
+    if (!(d.width > 0)) out.push(`${at} has no width`);
+    if (!(d.tell >= DIVE.tellMin)) out.push(`${at}: its tell ${d.tell} s is under ${DIVE.tellMin} s (the mist has no time to part first)`);
+    if (!(d.dive > 0)) out.push(`${at}: its dive ${d.dive} s is not a time`);
+    if (!d.once && !(d.period - d.tell - d.dive - d.wake.time >= DIVE.quietMin)) out.push(`${at}: no quiet spell (period ${d.period}, tell ${d.tell}, dive ${d.dive}, wake ${d.wake.time})`);
+    const w = d.wake;
+    if (!inX(w.x0) || !inX(w.x1) || !(w.x0 < w.x1) || !inY(w.top) || !inY(w.bottom) || !(w.top < w.bottom)) out.push(`${at}: its wake x ${w.x0}..${w.x1} is outside the world or upside down`);
+    const need = wakeRide(w);
+    if (!(w.time >= need)) out.push(`${at}: its wake blows ${w.time} s, under the ${need.toFixed(2)} s it takes to ride ${w.bottom - w.top} px up`);
+    const shut = platforms.find((p) => p.x < w.x1 && p.x + p.width > w.x0 && p.y < w.bottom - 1 && p.y + p.height > w.top);
+    if (shut) out.push(`${at}: a solid at x ${shut.x} y ${shut.y} stands in its wake`);
+    if (d.once && (!inX(d.once.spire.x) || !inY(d.once.spire.y))) out.push(`${at}: its spire is outside the world`);
+    if (d.fall && (!inX(d.fall.x) || !inY(d.fall.bottom) || (d.fall.w !== undefined && !(d.fall.w > 0)))) out.push(`${at}: its tall fall is outside the world or has no width`);
   }
   return out;
 }

@@ -275,6 +275,11 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-5.scout", "4-5", "stage hint", "info", "I'll sit on the next hold. Follow me up!", "I'll sit on the next hold. Follow me up!", null, null, "the net's holds"],
   ["say.4-5.slit", "4-5", "stage hint", "info", "Too tight for me! Hang still by the tear and hold it.", "Too tight for me! Hang still by the tear and hold it.", null, null, "the tear"],
   ["say.4-5.rocks", "4-5", "stage hint", "info", "Rocks! Wait till they stop, then hang still. I'll go.", "Rocks! Wait till they stop, then hang still. I'll go.", null, null, "the falling rocks"],
+  // (4-6's own lines, said where direct/level46.ts lays them (LINE_IDS_46): the lead's words, 12-17 (DIRECT-46's brief; the ride line's words 12-17, said on calm ground before the first wake); three teach rows, the ending)
+  ["say.4-6.ride", "4-6", "stage hint", "info", "When she dives, jump into her wind and hold on!", "When she dives, jump into her wind and hold on!", null, null, "her wake"],
+  ["say.4-6.line", "4-6", "stage hint", "info", "See the line in the mist? Get out of it!", "See the line in the mist? Get out of it!", null, null, "her line in the mist"],
+  ["say.4-6.drop", "4-6", "stage hint", "info", "Let go early to drop out of her next dive.", "Let go early to drop out of her next dive.", null, null, "her second dive"],
+  ["say.4-6.gone", "4-6", "stage hint", "story", "She's gone. Okay. I can breathe again.", "She's gone. Okay. I can breathe again.", null, null, null],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
@@ -297,7 +302,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.4-5.shadow", "4-5", "stage hint", "move", "Her shadow! Slide down inside a bush to hide", null, null, "slide-down", "nearest bush"],
   ["hint.4-6.climb", "4-6", "stage hint", "move", "Up toward the eagle nests, above the mist! Slide up a trunk to climb", null, null, "climb-up", "trunk"],
   ["hint.4-6.rope", "4-6", "stage hint", "move", "A rope! Stand by its post and jump straight up to grab it, then slide the way to go", null, null, "flick-up", "rope post"],
-  ["w4.nestStir", "4-6", "guide", "move", "Shh! One is waking. Stand still while they look", "Shh! One's waking. Lift your thumb and freeze.", null, "lift", "waking eaglet"],
   ["float.warmAir", "4-7", "float", "move", "WARM AIR! HOLD THE LEAF OPEN TO RISE", "WARM AIR! THUMB ON THE GLASS TO RISE", null, "flick-hold", "warm air"],
   ["hint.4-7.far", "4-7", "stage hint", "move", "Too far to jump! Flick up and keep your thumb on the glass: your leaf opens and drifts you across", null, null, "flick-hold", "far ledge"],
   ["hint.4-7.glide", "4-7", "stage hint", "move", "Jump the gaps! Flick up, and keep your thumb on the glass as you fall", "Flick up, keep your thumb on the glass.", null, "flick-hold", "first gap"],
@@ -363,9 +367,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["hint.4-6.snakes", "4-6", "stage hint", "move", "Snakes on the ledges! Punch them or hop over them", null, null, "tap", "snakes"],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
   ["hint.4-6.acrossSnakes", "4-6", "stage hint", "info", "All the way across the tree, rope after rope!", null, null, null, "rope"],
-  ["hint.4-6.across", "4-6", "stage hint", "info", "All the way across the tree! Stop at the end of each rope, and go while the eaglets doze", null, null, null, "rope end"],
-  ["hint.4-6.eaglets", "4-6", "stage hint", "info", "Sleeping eaglets! Go while they sleep. When one peeks up, stand still", null, null, null, "eaglets"],
-  ["hint.4-6.eagletsMist", "4-6", "stage hint", "info", "Eaglets by the mist! Stand still and it settles: they do not mind that. Then climb while they sleep", null, null, null, "eaglets"],
   ["hint.4-6.halfway", "4-6", "stage hint", "info", "A ledge to stop on, halfway up! Stand still on it too, and the mist above settles", null, null, null, "halfway ledge"],
   ["hint.4-6.mist", "4-6", "stage hint", "info", "Thick mist! Stand still here and it settles to show the ledges.", "Thick mist! Stand still and it shows the ledges.", null, null, "mist"],
   ["hint.4-6.mist2", "4-6", "stage hint", "info", "More mist further up. Stand still and it settles again.", "More mist further up. Stand still and it settles again.", null, null, "mist"],
@@ -425,7 +426,6 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["w4.floor", "4-1", "guide", "help", "Back on the ground! Follow the petals ${way}, to the trunk by the start, and climb back up", "Back on the ground! Follow the petals ${way} to the trunk.", null, null, "trunk by the start"],
   ["w4.rockHit", "4-1", "guide", "help", "Ouch! Stop before the shadow, and go once the rock has fallen", "Ouch! Lift your thumb before the shadow.", null, null, "rock shadow"],
   ["w4.screech", "4-5", "guide", "help", "It gave you away! Knock some fruit down, and it will be too busy to look", "It gave you away! Tap some fruit down to distract it.", null, null, "fruit"],
-  ["w4.nestBlow", "4-6", "guide", "help", "Whoa! Stand still while they look, and go while they sleep", "Whoa! Lift your thumb while they look.", null, null, "eaglets"],
   ["hint.4-7.slipped", "4-7", "stage hint", "help", "Slipped off an edge? Flick up and keep your thumb on the glass: one more hop, and your leaf opens", "Slipped? Flick up and hold. Your leaf opens.", null, "flick-hold", "pokey"],
   ["flight.emptyFlap", "flight", "flight", "help", "I can't. I'm empty. Nothing left in the wings. Get me to a flower and I'll flap all you like.", "Flicking won't help. Slide me to a flower!", null, "slide", "nearest glowing flower"],
   ["flight.lifeLost", "flight", "flight", "help", "Oof. A life gone, so it's back to the last flower I drank at. ${head}${tally}", "Oof. Back to the last flower. ${head}", null, null, null],
