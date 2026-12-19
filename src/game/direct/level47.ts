@@ -62,9 +62,9 @@ const GORGE_WHITE = 280;
 /** the calm flat after the first rocks run, where the bar's halfway (the wayside line, at 'half') falls (px) */
 const REST = 1200;
 /** the leaf gaps (px across, lip to landing): the first (safe: a catch ledge under it) and Easy's (nearer) */
-const GAP = { normal: 650, easy: 550 } as const;
+const GAP = { normal: 550, easy: 450 } as const;
 /** the second leaf gap (the turn: longer, nothing under it) */
-const LEAF_GAP = { normal: 720, easy: 620 } as const;
+const LEAF_GAP = { normal: 680, easy: 490 } as const;
 
 /** what the tests and the stills read: every place, by name (x, and the floor's y where one stands) */
 export interface Marks {
@@ -193,7 +193,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       moss: [r0, r],
       floors: [ground(e.x, c2.x, e.y), shelf(m.high[0], m.high[1], m.high[2])],
       says: [{ x: m.roadsSay.x, text: LINES_47.roads, teach: true, band: [e.y - 100, e.y + 100] }],
-      petals: [...along(r0, c.x + 150, c.x + 450, 2), { x: m.high[0] + 80, floor: m.high[2], n: 5, apart: 90 }],
+      petals: [...along(r0, c.x + 150, c.x + 450, 2), { x: m.high[0] + 100, floor: m.high[2], n: 3, apart: 170 }],
       flags: [fl], hearts: hearts([fl]),
     });
     c = last(r);
@@ -229,7 +229,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       moss: [r],
       floors: [shelf(m.high2[0], m.high2[1], m.high2[2]), ground(e.x, e.x + 500, e.y)],
       says: [{ x: m.rockSay.x, text: LINES_47.rock, teach: true, band: [e.y - 100, e.y + 100] }],
-      petals: [{ x: m.high2[0] + 80, floor: m.high2[2], n: 5, apart: 90 }],
+      petals: [{ x: m.high2[0] + 100, floor: m.high2[2], n: 3, apart: 170 }],
       flags: [fl], hearts: hearts([fl]),
     });
     c = pt(e.x + 500, e.y);
