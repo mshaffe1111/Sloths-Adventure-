@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:18 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:45 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -29,7 +29,7 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 - 0.10.14 LIVE (4-3 Not in a Hurry + 4-4 Both Hands): PR #91 merged by Matt 11:08 AM (main a2f042a6d, a merge commit). APK v0.10.14-59
   on Releases, target a2f042a6d, 193.5 MB, uploaded (run 50509104032 success; CHECKED):
   https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.14-59/app-debug.apk. Site: publish run 50509104041 runs the
-  full gates first (in progress 11:18); gh-pages and the pages run checked when it ends (a background watch).
+  full gates first (2 test shards left at 11:44; the last deploy took 45 min); gh-pages and the pages run checked when it ends.
 - Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 4 e6d5e1dad (version 1797565676-e41a; smoke OK;
   CHECKED), the same code as main now (outside reference/).
 
@@ -37,7 +37,8 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
 1. 0.10.14: merged 11:08 AM; APK link sent; site check when the publish run ends (~11:35).
 2. 0.10.15 (4-5 Together + 4-6 Mid-Dive, + the fern bridge's polish): REL-45 started 11:17 AM; union ~12:20, freeze ~2:45, full set
    ~4:15; Matt's test link after the lead's own play, ~5 PM. NOT promised until the full set is green.
-3. After the union (~12:20): ENG-DOTQ (4-8's Dot lines) and the 4-7 and 4-9 piece lanes resume on it.
+3. The union came at 11:41 AM (60e9d8e5a); ENG-DOTQ (4-8's Dot lines), ENG-47B (4-7's pieces with their art) and ENG-49B (4-9's
+   spire pieces 2-8) started on it 11:43-11:45. 4-7's level can start once ENG-47B is accepted (~3 PM); 4-8's release after ENG-DOTQ.
 
 ## Lanes (about five working; the lead opens each every 30 minutes: its branch, logs and pictures, not its summary)
 Briefs: reference/handoffs/briefs-1215/. accept.ts on t-eng-accept (b70dfd33d); worktree scratchpad/wt-accept. Inherited reds by
@@ -48,6 +49,15 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 - ENG-FERN session_01FhBbYNbbfednBEJVpSoFPV (engine, high): CREATED 11:17 AM. Brief briefs-1219/eng-fern.txt: the fern bridge's
   dotted lower edge at device scale 2 and its 384/400 draw calls sideways; base main a2f042a6d, branch t-eng-fern; stills base vs head
   both shapes for the lead to LOOK at. Budget 1 h 15, hard stop 1 h 45 from start. Lands in REL-45.
+- ENG-DOTQ session_01FhBbYP6E7E5nXa3YMK7sAE (engine, xhigh): CREATED 11:43 AM. Brief briefs-1219/eng-dotq.txt (9ee472b93): a level's
+  laid line is said at its place; kit, lesson and repeat lines wait behind it (4-8's collar x2850 shown x3943/x5228; the spire line's
+  slot taken by lesson.shrine). Base 60e9d8e5a, branch t-eng-dotq; design in 20 min, WAIT FOR GO. Hard stop 2 h 15 from start.
+- ENG-47B session_01FhBbYMwLHsBs3DbQHLDrtH (engine, high): CREATED 11:45 AM. Brief briefs-1219/eng-47b.txt (581dc8719): takes over
+  t-eng-47a a2dae1286 (ENG-47A's session closed at 244k context): merge the union, then the painted art (hf789/cut/47) replaces the
+  stand-ins; stills, drawcheck, frame gaps. Branch t-eng-47b. Hard stop 3 h 45 from start.
+- ENG-49B session_01FhBbYNXDjaFqgn8QPgA5bX (engine, high): CREATED 11:45 AM. Brief briefs-1219/eng-49b.txt (581dc8719): takes over
+  t-eng-49a dbe46e167 (ENG-49A closed at 460k context; piece 1 proved): merge the union, then pieces 2-8 in its plan's order with the
+  hf789/cut/49 art; crown-band and spire-wall HELD for the next HF run. Branch t-eng-49b. Hard stop 5 h from start.
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release): 0.10.14 DONE: freeze 4 e6d5e1dad, full set green, docs final 5573297cc.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level): 4-8 merge 76da216d5, REPORT final t-direct-48 389ce333e; HELD for the Dot-queue item.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine): ENG-43FIX ACCEPTED e0c617cdc (in freeze 4). Knows the fern bridge: the polish job.
@@ -62,10 +72,10 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 ## Next, in order
 1. 0.10.14's site check (gh-pages + the pages run).
 2. REL-45 (RUNNING) and ENG-FERN (RUNNING). ENG-46B's queued tool job (touch-input castBots 4-6: 4 bot rescues) stays CARRIED.
-3. On REL-45's union: ENG-DOTQ (brief to write), ENG-47A and ENG-49A resume (merge the union first; their art is in reference/art/hf789/cut).
+3. RUNNING on REL-45's union: ENG-DOTQ, ENG-47B, ENG-49B. Then DIRECT-47 (4-7's level) and 4-8's release union.
 4. The Dot-queue engine item (a kit/lesson line ahead of a level's story line: 4-8's collar line late, the spire line losing its slot
    to lesson.shrine), then 4-8's release from t-direct-48 389ce333e.
-5. Next HF run (when 4-9 comes near): re-cut 4-9's crown-band and spire-wall with the seam in plain wall.
+5. Next HF run (this afternoon, while ENG-49B builds): re-cut 4-9's crown-band and spire-wall with the seam in plain wall.
 CARRIED: child N s26 bot late start (a real child makes it, 0.29 s spare); castBots `--input touch` taps; 4-2 updraft-top HUD overlap;
 netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due in a frame is said;
 old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 archive's item 4 list.
@@ -81,3 +91,10 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   PR #91 opened (not a draft); 11:05 mergeable_state clean (CHECKED). 12-17's page saved to archive/status/2026-12-17.md.
 - 11:12 AM Matt: "I just merged". PR #91 merged 11:08 AM (a2f042a6d). APK v0.10.14-59 on Releases (CHECKED). Publish run queued on its gates.
 - 11:17 AM: REL-45 and ENG-FERN created (briefs-1219, 5e438aa79). Lane looks re-armed (:19, :49). 4-2's chimes row already on main.
+- 11:25 AM: ENG-FERN's design (b) APPROVED: one bake per painting (816 one-pixel columns shifted by the deck curve, ~1.15 MB), one draw per
+  bridge (136 -> 1), no strips so no seams; conditions: bake only after the atlas loads, fix43 1c's assertion kept, red/green + plant.
+- 11:28 AM: REL-45's order APPROVED (CHECKED: ENG-46F 8a1d89684 holds 4-6's 5dfb549d3; 46E grows from 46B inside 4-6's line): queue4,
+  chime2, 4-5, 4-6, then 46E + 46F by their own diffs.
+- 11:41 AM: REL-45's UNION pushed 60e9d8e5a (tsc 0; 4-5 18 conflicts, 4-6 19, both sides kept; one TipOpts bag for main's thing/at and
+  4-5's who/teach/story). Early reds being traced: climbTime W3/W4 > 100 s, netCaughtRow N+E, petals spread, levels 'nothing past the shrine' x2.
+- 11:43-11:45 AM: ENG-DOTQ (xhigh), ENG-47B and ENG-49B created on the union: five lanes running.
