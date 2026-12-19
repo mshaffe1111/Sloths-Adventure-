@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:45 AM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 11:50 AM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -58,6 +58,9 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 - ENG-49B session_01FhBbYNXDjaFqgn8QPgA5bX (engine, high): CREATED 11:45 AM. Brief briefs-1219/eng-49b.txt (581dc8719): takes over
   t-eng-49a dbe46e167 (ENG-49A closed at 460k context; piece 1 proved): merge the union, then pieces 2-8 in its plan's order with the
   hf789/cut/49 art; crown-band and spire-wall HELD for the next HF run. Branch t-eng-49b. Hard stop 5 h from start.
+- DIRECT-45P session_01FhBbYJspNB2BrdKujbHzYB (level, high): CREATED 11:53 AM. Brief briefs-1219/direct-45p.txt (02762cab8): 4-5 lays
+  NO petals (petals.test 'spread out' 17070 px; red on 4-5's own head too): lay them on t-direct-45p from the union; list first.
+  Hard stop 1 h 30 from start. (DIRECT-45 itself closed: 594k context.)
 - REL-44 session_01FhBbYLm9adbjQaVGD2qffj (release): 0.10.14 DONE: freeze 4 e6d5e1dad, full set green, docs final 5573297cc.
 - DIRECT-48 session_01FhBbYNTBQGR8jv3nPnkTvD (level): 4-8 merge 76da216d5, REPORT final t-direct-48 389ce333e; HELD for the Dot-queue item.
 - ENG-MIST session_01FhBbYMBzZuXtU5wUpyCLde (engine): ENG-43FIX ACCEPTED e0c617cdc (in freeze 4). Knows the fern bridge: the polish job.
@@ -98,3 +101,11 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
 - 11:41 AM: REL-45's UNION pushed 60e9d8e5a (tsc 0; 4-5 18 conflicts, 4-6 19, both sides kept; one TipOpts bag for main's thing/at and
   4-5's who/teach/story). Early reds being traced: climbTime W3/W4 > 100 s, netCaughtRow N+E, petals spread, levels 'nothing past the shrine' x2.
 - 11:43-11:45 AM: ENG-DOTQ (xhigh), ENG-47B and ENG-49B created on the union: five lanes running.
+- 11:50 AM: ENG-DOTQ's design GO: "the level's NEW line goes first" (before the goal line, kit tips, lessons, asides, struggle tips and
+  every repeat; cuts a general card at once, the cut first showing back once after); a danger line, a must line, a first-time hazard
+  lesson under its minimum and the hurt/start cards may still go ahead. Added: flicker count (cards under 0.5 s) base vs head; the collar
+  against the first lookout 3260 at each speed.
+- 11:53 AM: REL-45's union World-4 set 295/303 on M4 (CHECKED by it on main and 4-5's head). RULED: A climbTime (4-5 joins the named
+  ascent list), D realPlay re-find by property, F w4Runtime knot re-find (a knot that releases a vine): fix at root. B netCaughtRow: the
+  composed rule, minimum not pinned. C 4-5's petals: DIRECT-45P. E realReach climbs no nets (tool gap): an engine lane next. The freeze
+  waits for C, E, ENG-FERN and the clue ruling.
