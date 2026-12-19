@@ -1696,6 +1696,8 @@ export const LEAF_HOLD = { vy: 150, age: 0.4 } as const;
  *  the rule alone let go, folded it, and opened it again, frame after frame: 4-85's kid fluttered down short into the moss, ENG-42A P8) */
 /** a far side at most this far under his ledge (px) is read for a double by a bot that knows the leaf (jumpFor) */
 const LEAF_LOW = 200;
+/** a crumble keeps the pad pause (padPause) only when it still has this long (s) past the beat before it gives */
+const CRUMBLE_BEAT = 0.4;
 /** a vine he holds (followVine): a route point within `across` px of its x is on it; one at most `below` px under his feet is not behind
  *  him; the next `look` points are searched; a point within `topBand` px of its top's height is the way on from its top */
 const VINE_FOLLOW = { across: 40, below: 40, look: 200, topBand: 80 } as const;
@@ -4925,10 +4927,11 @@ export class FirstTimerRun {
       //  the water, ENG-24 drop toy gap280, middle Normal 17 lives. Every other river keeps it as it was (its bots' plants are measured on
       //  it, riverRide.test; the general change is ENG-24 REPORT's suggestion)
       if (here && here.width < 220 && !this.padPause && !(PAD_SKILL.keepHopping && here.pad) && !(SKILLS.ride && SKILLS.handed && SKILLS.dropOnLog && here.drift && here.drift.dir === dir && this.lianaRiver(here))) this.padPause = { until: t + between(this.r, [0.25, 0.5]), id: here.id };
-      // (never a beat on a CRUMBLE: it gives under him while he stands. A person who has seen one shake walks on off it; the beat let
-      //  4-9's crumbling ledge at a vine's top give under the kid, who had been set on it by the vine's own top-out (ENG-SPIRECRUMBLE's
-      //  'a bot weakness', ENG-BOTS1 job 4))
-      if (this.padPause && here?.type === 'fragile') this.padPause = null;
+      // (never a beat on a CRUMBLE that gives before it is over: a person sees it shaking and walks on off it. The beat let 4-9's
+      //  crumbling ledge at a vine's top, already cracking from his touch at the top before, give under the kid, who had been set on it
+      //  by the vine's own top-out (ENG-SPIRECRUMBLE's 'a bot weakness', ENG-BOTS1 job 4). A fresh one (4-1's, 1.1 s) outlasts the beat
+      //  and keeps it: dropped there, 4-1's child Normal met its rocks on other beats and lost lives (seeds 1, 7))
+      if (this.padPause && here?.type === 'fragile' && (here.fragileTimer ?? here.crumbleAfter ?? 1.1) < this.padPause.until - t + CRUMBLE_BEAT) this.padPause = null;
       if (!this.padPause) return side(pullBack ? (-dir as -1 | 1) : dir);
     }
     if (this.padPause) {
