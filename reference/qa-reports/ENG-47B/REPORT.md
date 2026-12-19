@@ -1,9 +1,31 @@
 # ENG-47B report: 4-7 "Off the Edge"'s pieces, finished with their art
 
+## OPEN AT THE HARD STOP (3:00 PM ET): 4-42's drawcheck, upright, still over its limit
+- **Where it stands**: drawcheck on the 5 toys at 0a555ae47: 9 of 10 pass; 4-42 upright drawImageScreens **7.99 > 7.5** at x 2350
+  (spots 1 and 2, the basin under the side fall; was 8.29, and 8.29 on a2dae1286 too: ENG-47A's toy). 4-42 sideways 7.22 (was 7.46-7.49).
+  logs/final-0a555ae47/drawcheck-toys-0a555ae47.txt.
+- **Done (0a555ae47, w4FallsArt.ts drawFallBodies)**: a fall's body tiles were laid whole from above the box's top to past its foot and
+  the clip cut the rest away unseen, but drawcheck counts (and the screen fills) every drawImage's area inside the canvas, clip or not:
+  each tile is now cropped to the box before it is drawn. The picture is the same (stills/spot-4-42/, before 99e3ca85d / after, both
+  shapes; only the water's phase differs). fallsCrop.test GREEN `# tests 1 # pass 1`, RED on 99e3ca85d (`72 tile parts outside their
+  box`). Moss tests 9/9 files green, w4FallsSeam 5/5, fallsToy 5/5, waterfalls 5/5, tsc EXIT 0, lock `102/102 stages unchanged`.
+- **The cause of the rest (0.49 screens)**: at x 2350 upright the view is the basin under a fall that fills most of it, and every
+  layer behind and over the fall is drawn in full: per frame averaged over all four spots (the two at x 2350 carry about twice that),
+  the backdrop (scenery.ts drawFitted 1.58 + its foot 0.69), the vignette 1.00, the ground chunks 0.91, mistDrift 0.69, the fall's
+  bodies 0.61 (after the crop), the updraft's glow column and wisps (w4Grit.ts drawSoftColumn, w4Play.ts drawUpdraft) 0.35, lanePool
+  0.28, the falls' lips and foot (w4FallsArt.ts blit) ~0.4. None of it is plainly unseen: the falls are see-through by design.
+- **Next step (a new engine lane)**: measure per call site AT x 2350 (drawcheck averages sites over all spots; the harness keeps only
+  per-frame totals per spot: add per-spot site areas to tools/perf/instrument.js, or play only that spot), then cut what the fall's
+  body covers: (1) the updraft glow's sprite is faded at its sides and ends, so its rectangle fills far more than it shows: draw it as
+  a narrower core plus the faded strips only where they are in view, or bake it at its drawn size; (2) the backdrop layers behind the
+  fall's opaque middle (if its middle is opaque at alpha 1, a clip-free skip of the backdrop rows it covers); (3) the falls' foot and
+  lip pieces cropped to the box as the bodies now are. The 4-7 level will lay that spray and a longer curtain: its own drawcheck needs it.
+
+
 Lane ENG-47B, branch t-eng-47b (taken over from ENG-47A's t-eng-47a a2dae1286). Brief: reference/handoffs/briefs-1219/eng-47b.txt on
 ccr-30301e37-pzupmq. Started 11:46 AM ET (from `TZ=America/New_York date`). Every count below is CHECKED by me unless it says REPORTED,
-copied from the log named beside it (logs/ beside this file). Final head: 99e3ca85d (code b61858ba7, the second rock take, + mossSlide.test's layer line; FROZEN there for DIRECT-47 on the lead's
-word). The 4-7 stills set (stills/compare, stills/head) is at 668e6d207; 5ed3261ad after it touches only a shelf under a
+copied from the log named beside it (logs/ beside this file). Final head: 0a555ae47 (b61858ba7's code, the second rock take, + mossSlide.test's layer line 99e3ca85d + the falls' tile crop
+0a555ae47). 4-7's pieces FROZEN at b61858ba7 for DIRECT-47 on the lead's word; 0a555ae47's crop for the lead to name. The 4-7 stills set (stills/compare, stills/head) is at 668e6d207; 5ed3261ad after it touches only a shelf under a
 piece that paints its own floor (none on the 4-7 toys).
 
 ## Step 1: the base (t-eng-47a + release-0.10.15 60e9d8e5a, one merge commit eeb928d7c)
