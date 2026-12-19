@@ -1,0 +1,349 @@
+/**
+ * 4-7 "Off the Edge" (World 4's seventh stage; the lead's mix, reference/design/v2/w4-mix.md "4-7 Off the Edge"): the whole level,
+ * hand-made. One idea: "the slowest animal in the forest is the fastest thing on the mountain". Wet moss all the way down: the speed comes
+ * from the ground, never from pressing; a tap jumps, a held Jump opens the leaf. Left to right, down the mountain, in the design's order:
+ *
+ *   1 THE TOP          a spur he starts on, 4-1's gorge under it (its painted face behind, its white below). No words
+ *   2 THE FIRST SLIDE  a moss slope over a level stretch: he slides and can't stop (his first slide: the surprised face, no words), and
+ *                      comes to rest on the level moss, where Dot teaches it
+ *   3 LONG SLOPES      one long run: slopes into dips, the speed from the ground; nothing to press
+ *   4 THE LIPS         lip A throws him in an arc onto a ledge under it (the first throw: safe); lip B throws him over a gap that only the
+ *                      leaf (Jump held) crosses; the first leaf gap is safe (the lead, 12-19): a miss lands on a catch ledge with a vine up
+ *                      to the landing
+ *   5 TWO ROADS        Dot's line on the calm flat before it; then the fork (4-40's shape): jump at the lip for the high road (a shelf
+ *                      with petals); no jump rides the low road on, always safe
+ *   6 THE REST POOL    a flag, a heart, a fall painted behind; the wayside's halfway on its first stretch, the panel 'slide.rest' after it
+ *   7 ROCKS AND SPRAY  Dot's rock line on the calm flat at the pool's end, the head of the rocks run; rocks drop across the slope ahead, a
+ *                      shadow first (4-41's shape); then a lip beside a side fall: its spray lifts the open leaf to the high ledge (4-42's)
+ *   8 THE LONG ONE     the longest slide, past a tall fall, and the half-pipe (mossPipe's U): down, up its far wall and out on its lip
+ *   9 THE LAST LIP     a run out onto the last floor: the one stop in the stage; the shrine at its sheer edge; he steps off and the leaf
+ *                      carries him down into the white (4-43's ending). Dot says nothing
+ *
+ * Every piece is ENG-47A/47B's, FROZEN: the moss slide (mossSlide.ts, pieces/mossPiece.ts), two roads at a lip (MossRun.lips, mossReach.ts
+ * lipFaults), the speed camera, rocks across a slope (slideRocks.ts), the falls and their spray (pieces/fallsPiece.ts), the last lip
+ * (pieces/edgeExitPiece.ts), the in-stage panel (stagePanel.ts). Every moss run's GROUND end is reached on a level stretch, as every toy
+ * lays it (a ground end met on a slope strands him: reported to the lead, 12-19 2:44 PM).
+ *
+ * The level is laid as a chain: each beat starts where the one before it ends (`Cur`: the x where the next run starts and its height),
+ * so a beat's shape is its toy's, moved.
+ *
+ * Easy (never harder in any number): the pieces' own Easy (the slide's top speed 510, the rocks' longer shadow and slower fall); every
+ * landing nearer the lip that throws him (Easy throws shorter); the high road's shelf nearer its lip; a heart by every flag.
+ *
+ * The words: Dot's lines are ONE row each in dotLinesData.ts (LINE_IDS_47); the panel by id (storyStage.ts STAGE_PANELS); World 4's
+ * wayside line for 4-7 is wayside.ts's (at 'half': on the rest pool's first stretch). directLevel47.test.ts holds them verbatim.
+ */
+import type { Beat, DirectLayout, DirectLevel, Floor, Setting } from './lay.ts';
+import type { MossRun } from '../mossSlide.ts';
+import { DOT_LINES } from '../dotLinesData.ts';
+
+/** the level's lines by their dotLinesData id (the lead's words, 12-19: a change is a text edit in that one row) */
+export const LINE_IDS_47 = { moss: 'say.4-7.moss', roads: 'say.4-7.roads', rock: 'say.4-7.rock' } as const;
+const line = (id: string): string => {
+  const r = DOT_LINES.find((q) => q[0] === id);
+  if (!r?.[5]) throw new Error(`4-7: no line '${id}' in dotLinesData.ts`);
+  return r[5];
+};
+export const LINES_47 = Object.fromEntries(Object.entries(LINE_IDS_47).map(([k, id]) => [k, line(id)])) as Record<keyof typeof LINE_IDS_47, string>;
+/** the panel at the rest pool (storyStage.ts STAGE_PANELS) */
+export const PANEL_47 = 'slide.rest' as const;
+
+type Pt = { x: number; y: number };
+/** where the next beat starts: the end of the floor he is on (x) and its height (y) */
+type Cur = Pt;
+const pt = (x: number, y: number): Pt => ({ x, y });
+const at = (c: Cur, dx: number, dy: number): Pt => pt(c.x + dx, c.y + dy);
+
+/** a slope run's joints are rounded this wide (px): a crest this round keeps him on the moss at the top speed */
+const ROUND = 400;
+/** the top: its height and its end; the gorge's face and white run under it to `GORGE` */
+const TOP = { y: 1000, end: 1200, spawn: 200 } as const;
+const GORGE_WHITE = 280;
+/** the leaf gaps (px across, lip to landing): the first (safe: a catch ledge under it) and Easy's (nearer) */
+const GAP = { normal: 650, easy: 550 } as const;
+/** the second leaf gap (the turn: longer, nothing under it) */
+const LEAF_GAP = { normal: 720, easy: 620 } as const;
+
+/** what the tests and the stills read: every place, by name (x, and the floor's y where one stands) */
+export interface Marks {
+  spawn: Pt; mossSay: Pt; lipA: Pt; ledgeA: [number, number, number]; lipB: Pt; land: [number, number, number]; catchB: [number, number, number]; lipC: Pt; landC: [number, number, number];
+  roadsSay: Pt; fork: Pt; high: [number, number, number]; pool: [number, number, number]; panel: Pt; rockSay: Pt; rocks: number[];
+  rocks2: number[]; lipD: Pt; ledgeD: [number, number, number]; climbTop: [number, number, number];
+  chainLip: Pt; chainBasin: [number, number, number]; chainSpray: [number, number]; chainLedge: [number, number, number];
+  sprayLip: Pt; basin: [number, number, number]; highLedge: [number, number, number]; longLip: Pt; pipeStep: [number, number, number]; rocks3: number[]; pipeLip: Pt; pipeFlat: [number, number, number];
+  last: [number, number, number]; edge: number; exit: Pt; width: number; height: number;
+  /** the runs in the order he rides them, by name */
+  runs: Array<{ name: string; run: MossRun }>;
+}
+
+/** the run's surface height at x (on a straight stretch: the petals ride it) */
+function surface(run: MossRun, x: number): number {
+  const P = run.pts;
+  for (let i = 1; i < P.length; i++) if (x <= P[i].x) return P[i - 1].y + ((x - P[i - 1].x) * (P[i].y - P[i - 1].y)) / (P[i].x - P[i - 1].x);
+  return P[P.length - 1].y;
+}
+/** petals along a run's straight stretch, `n` of them from x0 to x1, each where he slides */
+const along = (run: MossRun, x0: number, x1: number, n: number) => Array.from({ length: n }, (_, i) => {
+  const x = Math.round(x0 + (i * (x1 - x0)) / Math.max(1, n - 1));
+  return { x, floor: Math.round(surface(run, x)), n: 1 };
+});
+const ground = (x0: number, x1: number, y: number): Floor => ({ x0, x1, y, style: 'moss_stone' });
+const shelf = (x0: number, x1: number, y: number, thin = 24): Floor => ({ x0, x1, y, style: 'moss_stone', thin });
+const f = (x: number, floor: number) => ({ x, floor });
+const run = (c: Cur, rel: Array<[number, number]>, ends: MossRun['ends'], more: Partial<MossRun> = {}): MossRun => ({ pts: rel.map(([dx, dy]) => at(c, dx, dy)), ends, ...more });
+const last = (r: MossRun): Pt => r.pts[r.pts.length - 1];
+
+function build(s: Setting): { layout: DirectLayout; marks: Marks } {
+  const easy = s === 'easy';
+  const hearts = (q: Array<{ x: number; floor: number }>, normal = false) => (easy || normal ? q.map((h) => ({ x: h.x + 60, floor: h.floor })) : []);
+  const beats: Beat[] = [];
+  const runs: Marks['runs'] = [];
+  const m: Partial<Marks> = {};
+  const add = (name: string, r: MossRun) => { runs.push({ name, run: r }); return r; };
+
+  // 1 THE TOP
+  m.spawn = pt(TOP.spawn, TOP.y);
+  let c: Cur = pt(TOP.end, TOP.y);
+  beats.push({
+    name: '1 the top', x0: 0, x1: c.x,
+    floors: [ground(0, c.x, TOP.y)],
+    petals: [{ x: 700, floor: TOP.y, n: 2 }],
+  });
+
+  // 2 THE FIRST SLIDE: 12° onto level moss; he comes to rest on it (~350 px), Dot's line there; a floor after it
+  {
+    const r = add('first', run(c, [[0, 0], [950, 200], [1500, 200]], ['ground', 'ground'], { r: ROUND }));
+    const e = last(r), fl = f(e.x + 200, e.y);
+    m.mossSay = pt(c.x + 1280, e.y);
+    beats.push({
+      name: '2 the first slide', x0: c.x, x1: e.x + 400,
+      moss: [r], floors: [ground(e.x, e.x + 400, e.y)],
+      says: [{ x: m.mossSay.x, text: LINES_47.moss, teach: true, band: [e.y - 100, e.y + 100] }],
+      petals: along(r, c.x + 250, c.x + 750, 3),
+      flags: [fl], hearts: hearts([fl]),
+    });
+    c = pt(e.x + 400, e.y);
+  }
+  // (4-1's gorge under the top and the first slide: its face behind, its white GORGE_WHITE under the top)
+  beats[0].face = { x0: 0, x1: c.x, top: 0 };
+  beats[0].mist = { x0: 0, x1: c.x, top: TOP.y + GORGE_WHITE };
+
+  // 3 LONG SLOPES: slopes into dips, each rise far under what he climbs at speed; it ends on lip A
+  {
+    const r = add('long slopes', run(c, [[0, 0], [800, 270], [1100, 200], [2000, 530], [2300, 460], [3200, 790], [3500, 730], [4300, 1000], [4550, 950]], ['ground', 'lip'], { r: ROUND }));
+    m.lipA = last(r);
+    beats.push({
+      name: '3 long slopes', x0: c.x, x1: m.lipA.x,
+      moss: [r],
+      petals: [...along(r, c.x + 200, c.x + 600, 2), ...along(r, c.x + 1400, c.x + 1800, 2), ...along(r, c.x + 2600, c.x + 3000, 2)],
+    });
+  }
+
+  // 4 THE LIPS: lip A onto the ledge under its throw; lip B over the first leaf gap, a catch ledge under it (the first is safe)
+  {
+    const A = m.lipA!;
+    m.ledgeA = [A.x + 50, A.x + 450, A.y + 170];
+    const r = add('lip B', run(pt(m.ledgeA[1], m.ledgeA[2]), [[0, 0], [600, 240], [780, 190]], ['ground', 'lip'], { r: ROUND }));
+    const B = (m.lipB = last(r));
+    const land0 = B.x + GAP[s], landEnd = B.x + 1120;
+    m.land = [land0, landEnd, B.y + 50];
+    m.catchB = [B.x, land0, B.y + 350];
+    const flA = f(A.x + 300, m.ledgeA[2]), flB = f(B.x + 800, m.land[2]);
+    beats.push({
+      name: '4 the lips', x0: A.x, x1: landEnd,
+      moss: [r],
+      floors: [ground(m.ledgeA[0], m.ledgeA[1], m.ledgeA[2]), shelf(m.catchB[0], m.catchB[1], m.catchB[2], 40), ground(land0, landEnd, m.land[2])],
+      climbs: [{ x: land0 - 24, top: m.land[2], bottom: m.catchB[2] }],
+      petals: [...along(r, m.ledgeA[1] + 150, m.ledgeA[1] + 450, 2), { x: B.x + 900, floor: m.land[2], n: 2 }],
+      flags: [flA, flB], hearts: hearts([flA, flB]),
+    });
+    c = pt(landEnd, m.land[2]);
+  }
+
+  // 4b THE LEAF GAP AGAIN (a turn of beat 4: after a dip, a longer gap, and nothing under it: a miss costs a life)
+  {
+    const r = add('leaf gap', run(c, [[0, 0], [700, 330], [950, 290]], ['ground', 'lip'], { r: ROUND }));
+    const L = (m.lipC = last(r));
+    m.landC = [L.x + LEAF_GAP[s], L.x + 1300, L.y + 60];
+    const fl = f(L.x + 1000, m.landC[2]);
+    beats.push({
+      name: '4b the leaf gap', x0: c.x, x1: m.landC[1],
+      moss: [r],
+      floors: [ground(m.landC[0], m.landC[1], m.landC[2])],
+      petals: [...along(r, c.x + 200, c.x + 500, 2)],
+      flags: [fl], hearts: hearts([fl]),
+    });
+    c = pt(m.landC[1], m.landC[2]);
+  }
+
+  // 5 TWO ROADS: a run down to the calm flat (Dot's line), then 4-40's fork, moved
+  {
+    const r0 = add('to the roads', run(c, [[0, 0], [650, 340], [1000, 340]], ['ground', 'ground'], { r: ROUND }));
+    const e = last(r0);
+    m.roadsSay = pt(e.x + 150, e.y);
+    const fl = f(e.x + 300, e.y);
+    const c2 = pt(e.x + 500, e.y);
+    const r = add('two roads', run(c2, [[0, 0], [700, 350], [900, 370], [1500, 730], [2000, 830], [2300, 830]], ['ground', 'ground'], { lips: [2] }));
+    m.fork = r.pts[2];
+    m.high = [c2.x + (easy ? 1020 : 1060), c2.x + 1600, c2.y + 300];
+    beats.push({
+      name: '5 two roads', x0: c.x, x1: last(r).x,
+      moss: [r0, r],
+      floors: [ground(e.x, c2.x, e.y), shelf(m.high[0], m.high[1], m.high[2])],
+      says: [{ x: m.roadsSay.x, text: LINES_47.roads, teach: true, band: [e.y - 100, e.y + 100] }],
+      petals: [...along(r0, c.x + 150, c.x + 450, 2), { x: m.high[0] + 80, floor: m.high[2], n: 5, apart: 90 }],
+      flags: [fl], hearts: hearts([fl]),
+    });
+    c = last(r);
+  }
+
+  // 6 THE REST POOL: the wayside's halfway on its first stretch, the fall behind, the panel after; Dot's rock line at its end
+  {
+    m.pool = [c.x, c.x + 2800, c.y];
+    m.panel = pt(c.x + 1900, c.y);
+    m.rockSay = pt(c.x + 2500, c.y);
+    const fl = f(c.x + 200, c.y);
+    beats.push({
+      name: '6 the rest pool', x0: c.x, x1: m.pool[1],
+      floors: [ground(m.pool[0], m.pool[1], c.y)],
+      cascades: [{ x0: c.x + 1100, x1: c.x + 1700, top: 0, floor: c.y }],
+      panels: [{ id: PANEL_47, x: m.panel.x, floor: c.y }],
+      says: [{ x: m.rockSay.x, text: LINES_47.rock, teach: true, band: [c.y - 100, c.y + 100] }],
+      petals: [{ x: c.x + 600, floor: c.y, n: 2 }],
+      flags: [fl], hearts: hearts([fl], true),
+    });
+    c = pt(m.pool[1], c.y);
+  }
+
+  // 7 ROCKS AND SPRAY: 4-41's run, moved; then 4-42's lip beside the side fall, its basin, the spray, the high ledge
+  {
+    const r = add('rocks', run(c, [[0, 0], [1500, 660], [2400, 910], [2800, 910]], ['ground', 'ground']));
+    m.rocks = [c.x + 1350, c.x + 2200];
+    const e = last(r), fl = f(e.x + 200, e.y);
+    const c2 = pt(e.x + 400, e.y);
+    const rs = add('spray', run(c2, [[0, 0], [900, 400], [1050, 360]], ['ground', 'lip']));
+    m.sprayLip = last(rs);
+    m.basin = [c2.x + 1200, c2.x + 1700, c2.y + 900];
+    m.highLedge = [c2.x + 1700, c2.x + 2800, c2.y + 260];
+    const flH = f(m.highLedge[0] + 900, m.highLedge[2]);
+    beats.push({
+      name: '7 rocks and spray', x0: c.x, x1: m.highLedge[1],
+      moss: [r, rs],
+      slideRocks: m.rocks.map((x) => ({ x })),
+      floors: [ground(e.x, c2.x, e.y), ground(m.basin[0], m.basin[1], m.basin[2]), ground(m.highLedge[0], m.highLedge[1], m.highLedge[2])],
+      cascades: [{ x0: m.basin[0] - 20, x1: m.basin[1], top: 0, floor: m.basin[2] }],
+      sprays: [{ x0: m.basin[0] + 40, x1: m.basin[1], top: m.highLedge[2] - 140, floor: m.basin[2] }],
+      petals: [...along(r, c.x + 400, c.x + 900, 2), ...along(r, c.x + 1700, c.x + 2000, 2), ...along(rs, c2.x + 300, c2.x + 700, 2)],
+      flags: [fl, flH], hearts: hearts([fl, flH]),
+    });
+    c = pt(m.highLedge[1], m.highLedge[2]);
+  }
+
+  // 7b ROCKS INTO A LIP, AND THE CLIMB (turns of beats 7 and 4: a rock across the slope, the slope ends in a lip that throws him down
+  //    onto a catch ledge far under it; a vine straight up the wall at its end to the next run's top: the slide after it the reward)
+  {
+    const r = add('rocks to a lip', run(c, [[0, 0], [1500, 660], [2200, 880], [2400, 850]], ['ground', 'lip'], { r: ROUND }));
+    m.rocks2 = [c.x + 1350];
+    const L = (m.lipD = last(r));
+    m.ledgeD = [L.x + 50, L.x + 800, L.y + 400];
+    m.climbTop = [L.x + 800, L.x + 1300, L.y - 300];
+    const fl = f(L.x + 500, m.ledgeD[2]), flT = f(m.climbTop[0] + 250, m.climbTop[2]);
+    beats.push({
+      name: '7b rocks into a lip, and the climb', x0: c.x, x1: m.climbTop[1],
+      moss: [r],
+      slideRocks: m.rocks2.map((x) => ({ x })),
+      floors: [ground(m.ledgeD[0], m.ledgeD[1], m.ledgeD[2]), ground(m.climbTop[0], m.climbTop[1], m.climbTop[2])],
+      climbs: [{ x: m.climbTop[0] - 24, top: m.climbTop[2], bottom: m.ledgeD[2] }],
+      petals: [...along(r, c.x + 400, c.x + 900, 2), ...along(r, c.x + 1600, c.x + 1900, 2), { x: m.climbTop[0] + 350, floor: m.climbTop[2], n: 1 }],
+      flags: [fl, flT], hearts: hearts([fl, flT]),
+    });
+    c = pt(m.climbTop[1], m.climbTop[2]);
+  }
+
+  // 7c THE LEAF CHAIN (a turn of beats 4 and 7: a lip over a wide drop; the leaf carries him out, a spray in the middle of the drop lifts
+  //    it again, and a second glide carries him on to a ledge higher than the lip. Short glides, each refilled by a lift: World 4 ruling 5.
+  //    A miss lands in the basin, and the spray rides him up from there too)
+  {
+    const r = add('leaf chain', run(c, [[0, 0], [700, 330], [950, 290]], ['ground', 'lip'], { r: ROUND }));
+    const L = (m.chainLip = last(r));
+    m.chainBasin = [L.x + 150, L.x + 900, L.y + 700];
+    m.chainSpray = [L.x + 520, L.x + 900];
+    m.chainLedge = [L.x + 900, L.x + 1500, L.y - 50];
+    const fl = f(m.chainLedge[0] + 300, m.chainLedge[2]);
+    beats.push({
+      name: '7c the leaf chain', x0: c.x, x1: m.chainLedge[1],
+      moss: [r],
+      floors: [ground(m.chainBasin[0], m.chainBasin[1], m.chainBasin[2]), ground(m.chainLedge[0], m.chainLedge[1], m.chainLedge[2])],
+      cascades: [{ x0: m.chainSpray[0] - 40, x1: m.chainSpray[1] + 40, top: 0, floor: m.chainBasin[2] }],
+      sprays: [{ x0: m.chainSpray[0], x1: m.chainSpray[1], top: m.chainLedge[2] - 140, floor: m.chainBasin[2] }],
+      petals: [...along(r, c.x + 200, c.x + 500, 2)],
+      flags: [fl], hearts: hearts([fl]),
+    });
+    c = pt(m.chainLedge[1], m.chainLedge[2]);
+  }
+
+  // 8 THE LONG ONE: the longest slide past a tall fall; it ends on a lip that throws him onto a run that dips straight into mossPipe's U (a
+  //   turn: a throw onto a slope; its near wall about 32°, its far wall about 32° and short); the pipe's lip throws him out onto the flat
+  {
+    const r = add('the long one', run(c, [[0, 0], [900, 350], [1200, 290], [2100, 620], [2400, 560], [3300, 890], [3600, 830], [4500, 1160], [4760, 1110]], ['ground', 'lip'], { r: 90 }));
+    const L = (m.longLip = last(r));
+    m.pipeStep = [L.x + 40, L.x + 140, L.y + 200];
+    const rp = add('the pipe', run(pt(m.pipeStep[1], m.pipeStep[2]), [[0, 0], [450, 280], [595, 190]], ['ground', 'lip'], { r: 90 }));
+    m.pipeLip = last(rp);
+    m.pipeFlat = [m.pipeLip.x + 5, m.pipeLip.x + 805, m.pipeLip.y + 30];
+    const fl = f(m.pipeFlat[0] + 400, m.pipeFlat[2]);
+    beats.push({
+      name: '8 the long one', x0: c.x, x1: m.pipeFlat[1],
+      moss: [r, rp],
+      floors: [ground(m.pipeStep[0], m.pipeStep[1], m.pipeStep[2]), ground(m.pipeFlat[0], m.pipeFlat[1], m.pipeFlat[2])],
+      cascades: [{ x0: c.x + 2500, x1: c.x + 3000, top: 0, floor: c.y + 1300 }],
+      petals: [...along(r, c.x + 300, c.x + 700, 2), ...along(r, c.x + 1500, c.x + 1900, 2), ...along(r, c.x + 2700, c.x + 3100, 2), ...along(r, c.x + 3900, c.x + 4300, 2)],
+      flags: [fl], hearts: hearts([fl]),
+    });
+    c = pt(m.pipeFlat[1], m.pipeFlat[2]);
+  }
+
+  // 8b THREE ROCKS (a turn of beat 7: 4-41's run with its rocks closer together, three of them)
+  {
+    const r = add('three rocks', run(c, [[0, 0], [1500, 660], [2400, 910], [2800, 910]], ['ground', 'ground']));
+    m.rocks3 = [c.x + 1350, c.x + 1750, c.x + 2150];
+    const e = last(r), fl = f(e.x + 200, e.y);
+    beats.push({
+      name: '8b three rocks', x0: c.x, x1: e.x + 400,
+      moss: [r],
+      slideRocks: m.rocks3.map((x) => ({ x })),
+      floors: [ground(e.x, e.x + 400, e.y)],
+      petals: [...along(r, c.x + 400, c.x + 900, 2)],
+      flags: [fl], hearts: hearts([fl]),
+    });
+    c = pt(e.x + 400, e.y);
+  }
+
+  // 9 THE LAST LIP: a run out onto the last floor (the one stop); the shrine at its sheer edge; the white under the sail down (4-43's)
+  {
+    const r = add('the last run', run(c, [[0, 0], [1100, 430], [1500, 430]], ['ground', 'ground'], { r: ROUND }));
+    const e = last(r);
+    m.last = [e.x, e.x + 800, e.y];
+    m.edge = m.last[1];
+    m.exit = pt(m.edge - 60, e.y);
+    m.width = m.edge + 500;
+    const fl = f(e.x + 200, e.y);
+    beats.push({
+      name: '9 the last lip', x0: c.x, x1: m.width,
+      moss: [r],
+      floors: [ground(m.last[0], m.last[1], e.y)],
+      edgeExit: { x: m.edge, floor: e.y, dir: 1, drop: 700 },
+      mist: { x0: m.edge, x1: m.width, top: e.y + 700 - 120 },
+      petals: along(r, c.x + 300, c.x + 800, 2),
+      flags: [fl], hearts: hearts([fl]),
+    });
+  }
+  m.height = m.last![2] + 1050;
+  m.runs = runs;
+  const marks = m as Marks;
+  return { layout: { width: marks.width, height: marks.height, spawn: f(marks.spawn.x, marks.spawn.y), exit: f(marks.exit.x, marks.exit.y), beats }, marks };
+}
+
+/** every place, by name, on each setting (the tests and the stills read them) */
+export const MARKS_47: Record<Setting, Marks> = { normal: build('normal').marks, easy: build('easy').marks };
+export const LEVEL_47: DirectLevel = { id: '4-7', layouts: [{ normal: build('normal').layout, easy: build('easy').layout }] };

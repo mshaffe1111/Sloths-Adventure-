@@ -280,6 +280,10 @@ export const DOT_LINES: readonly DotLineRow[] = [
   ["say.4-6.line", "4-6", "stage hint", "info", "See the line in the mist? Get out of it!", "See the line in the mist? Get out of it!", null, null, "her line in the mist"],
   ["say.4-6.drop", "4-6", "stage hint", "info", "Let go early to drop out of her next dive.", "Let go early to drop out of her next dive.", null, null, "her second dive"],
   ["say.4-6.gone", "4-6", "stage hint", "story", "She's gone. Okay. I can breathe again.", "She's gone. Okay. I can breathe again.", null, null, null],
+  // (4-7's own lines, said where direct/level47.ts lays them (LINE_IDS_47): the lead's words, 12-19 (DIRECT-47's brief); three teach rows, no ending line)
+  ["say.4-7.moss", "4-7", "stage hint", "info", "On wet moss you slide. You can still jump!", "On wet moss you slide. You can still jump!", null, null, "the wet moss"],
+  ["say.4-7.roads", "4-7", "stage hint", "info", "Jump at the edge for the high road!", "Jump at the edge for the high road!", null, null, "the high road"],
+  ["say.4-7.rock", "4-7", "stage hint", "info", "A shadow means a rock. Jump it!", "A shadow means a rock. Jump it!", null, null, "the falling rocks"],
   ["hint.3-9.prints", "3-9", "stage hint", "story", "Pawprints in a circle, and they all go one way...", "Pawprints in a circle, and they all go one way...", null, null, "pawprints"],
   ["way.3-9", "3-9", "wayside", "story", "Slow is how I notice who needs me.", "Slow is how I notice who needs me.", null, null, null],
   // (Matt approved, 2026-10-28: round 5, the snakes' flavour of the climbs)
