@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:57 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:58 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -316,3 +316,7 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   39 10/10, 44 12/12 (REPORTED; agrees with my own union run). Final tip 564968934 = f1af8870b + report only (CHECKED by its word; DIRECT-47 may merge
   either). Lane stopped, worktrees removed. CARRIED (new): realReach reads 3-8 and 3-9 as exit-unreached on every head (3-8 trapped at p1.0, 40 level-
   check platforms unreached; 3-9 at p1.0 and rope r1): World 3's ropes/trunks are outside its model; their directLevel tests do not run it.
+- 3:58 PM DIRECT-47 merged FREEZE 2 fdf87b203 as af9f5d0d5 (REPORTED: the same 4 hunks I resolved in scratch, both sides kept, w4.json emitted, tsc 0,
+  directLevel47 10/10). Its slots fix 7ee43a954 ACCEPTED. It had started castBots 4-7 on af9f5d0d5, without t-eng-mossend's engine fix: told to STOP,
+  merge 564968934 first, re-run tsc / directLevel47 / flowerReach / reach47 / the lock, then castBots 1-40 both settings on that head. CI 50535780640:
+  29 of 31 success, test (3) and test (5) running, 0 red (CHECKED).
