@@ -1,0 +1,12 @@
+head a2f042a6dfe5cc56440ab6002b005b88df8a64aa (main) castBots 4-1 s1-12 both
+castBots 4-1, seeds 1-12; the floor 100 s (STAGE-RULES.md:77: a climb, 20 s short)
+kid    normal PASS 12/12; under the floor 0; time median 123 s (min 119.8); hits 14 lives 0 (rock 14); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 12/12; under the floor 0; time median 117.4 s (min 115.2); hits 6 lives 0 (rock 6); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 12/12; under the floor 0; time median 118.2 s (min 116.7); hits 20 lives 0 (rock 20); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 12/12; under the floor 0; time median 114.6 s (min 112.9); hits 10 lives 0 (rock 10); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 12/12; under the floor 0; time median 271.8 s (min 258.1); hits 48 lives 1 (rock 49); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  easy   PASS 12/12; under the floor 0; time median 191.5 s (min 178.6); hits 13 lives 0 (rock 13); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle normal PASS 12/12; under the floor 0; time median 149.9 s (min 139.3); hits 16 lives 0 (rock 16); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 0; time median 140.6 s (min 133.5); hits 1 lives 0 (rock 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 12/12; under the floor 0; time median 134.8 s (min 130.1); hits 16 lives 0 (rock 16); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+EXIT 0

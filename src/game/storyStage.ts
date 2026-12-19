@@ -66,6 +66,13 @@ const MIDDIVE = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue:
   D('Good. Small and quiet. That\'s us today.', 'P:happy@.3 D:perch@.4^.35', { p: { plate: 'w4-day' } }),
 ]);
 
+// ── WORLD 4 · 4-7 Off the Edge: the rest pool between runs, Dot catching up out of breath (the lead's words, 12-19; Matt 12-15: the
+//    story in a box). On the World 4 day scene, 'w4-day' (no pool plate exists), Dot close by him ──
+const SLIDE = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'sparkles' } }, [
+  D('Pokey, you\'re going FAST.', 'P:idle@.3 D@.4^.35', { p: { plate: 'w4-day' } }),
+  P('I\'m not. The mountain is.', 'P:happy@.3 D:perch@.4^.35', { p: { plate: 'w4-day' } }),
+]);
+
 /** every in-stage story panel, by id (the id a stage lays): its lines, each a story panel the story player can draw */
 export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   /** the opening hang, at the vine's knot */
@@ -90,6 +97,8 @@ export const STAGE_PANELS: Readonly<Record<string, readonly StoryPanel[]>> = {
   'together.rest': TOGETHER.slice(0, 2),
   /** 4-6: the rest in the cave behind a fall, while she dives */
   'dive.rest': MIDDIVE.slice(0, 2),
+  /** 4-7: the rest pool between runs, Dot catching up */
+  'slide.rest': SLIDE.slice(0, 2),
 };
 
 /** every line any stage panel plays (for the no-line-twice test and the panel check) */

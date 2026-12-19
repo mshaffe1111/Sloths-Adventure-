@@ -1,0 +1,9 @@
+PLANT nets off in realReach on 7878fdf2a74063eb5ea3675a621f06b741d2a75e
+not ok 1 - 4-5 in the real engine: everything picked up, the shrine reached, nowhere he is stranded
+    +   'seed 1: the shrine is never reached',
+    +   'seed 1: stranded at p1.0 (x 20..1295, y 4200)',
+    +   'easy seed 1: the shrine is never reached',
+    +   'easy seed 1: stranded at p1.0 (x 20..1295, y 4200)',
+    0: 'seed 1: the shrine is never reached'
+    4: 'seed 1: stranded at p1.0 (x 20..1295, y 4200)'
+    24: 'easy seed 1: the shrine is never reached'

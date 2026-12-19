@@ -1,0 +1,5 @@
+PLANT on 327913b8c+worktree: nearPuzzle's height rule removed (firsttimer.ts:3720 'y > room.box.y0 - 40 && y < room.box.y1 + 40')
+not ok 1 - a stop on a floor 200 px and more under a puzzle room's box is not "at the puzzle" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)
+  error: |-
+# pass 0
+# fail 1

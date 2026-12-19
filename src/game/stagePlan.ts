@@ -120,7 +120,8 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     S('ascent', 'Together', 'Rope nets across the falls. Climb them together.'),
     // (4-6 is a direct level (direct/level46.ts): the giant eagle dives down her falls for fish, and he rides the wind she leaves up)
     S('ascent', 'Mid-Dive', 'Her falls, the tallest. Ride the wind she leaves.'),
-    { ...S('sprint', 'The Long Drop', 'Glide down the long drops to the shrine.'), travel: 'down' },
+    // (4-7 is a direct level (direct/level47.ts): wet moss all the way down, the speed from the ground)
+    S('sprint', 'Off the Edge', 'Wet moss all the way down. The mountain does the running.'),
     S('rescue', 'Nests on the Cliff', 'Free the little ones caught on the cliff.'),
     S('gauntlet', 'The Aerie', "Fight through the Sovereign's aerie and reach the shrine."),
   ],

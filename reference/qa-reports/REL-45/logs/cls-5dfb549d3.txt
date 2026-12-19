@@ -1,0 +1,8 @@
+head 5dfb549d3
+# PLAYED World 4: 4-1 137.1 | 4-2 130.7 | 4-3 221.7 | 4-4 324.1 | 4-5 199.3 | 4-D 126.1 | 4-6 118.9 | 4-7 103.9 | 4-8 303.0 | 4-9 291.5
+# GROWTH World 3 -> 4 (old 1g+8o -> old 0g+10o): whole 172.6 -> 199.3 JUDGED; gen2 169.7 (1) -> NaN (0); old 173.0 (8) -> 199.3 (10); line: at most 6 s shorter (as played)
+ok 1 - the stages AS PLAYED grow from about two and a quarter minutes in World 1 to about four in World 10, and none runs past five
+ok 2 - the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)
+# pass 2
+# fail 0
+EXIT

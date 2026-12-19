@@ -4,7 +4,7 @@
 // 50 s at x 1120 to 1088 on the y 4381 ledge), and REL-41's kid stops on 4-6's floor read "the puzzle pinwheel-lift" 540 px under its
 // room. And a still spot's 'still' is used up where he stands for it (stillSpot): takeIn re-reads Dot's last lines every frame, so the
 // same line taught it again the next frame and at a real mist column he stood for good (kid Easy seed 8: the 1200 s cap).
-// Places are found on the stage as built (4-6, seeds 1 and 8), never written in.
+// Places are found on the stage as built, never written in; a shape no built stage has any more is its own toy's (REL-45: the room over a floor).
 import './headlessDom.ts';
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,6 +16,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import type { DirectLayout } from './direct/lay.ts';
 import { generateAllLevels } from './worldsData.ts';
 import type { LevelConfig } from './types.ts';
+import { LIFT_ROW, liftToyLayout, liftToyRooms } from './direct/liftHarness.ts';
 
 type Spot = { kind: string; x0: number; x1: number; y: number };
 type Knot = DotKnot;
@@ -136,16 +137,38 @@ test("a still spot's 'still' is used up where he stands for it: the line he stoo
   assert.ok(b.stillSpot, 'a line put up after his stand: he stands again');
 }));
 
-test("a stop on a floor 200 px and more under a puzzle room's box is not \"at the puzzle\" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)", () => {
-  const b = botOn('4-6', 8);
+/** THE ROOM-OVER-A-FLOOR TOY (REL-45, the lead's ruling I, 12-19 12:30 PM). The row below read the old 4-6 seed 8: its pinwheel lift room
+ *  540 px over his floor was the only puzzle room on any built stage with a floor 200 px and more under it (seeds 1 and 8 of every stage,
+ *  probed 12-19). 4-6 is now the direct level 'Mid-Dive' with no room, and no built stage has that shape: the old 4-6 seed 8 is RETIRED
+ *  from this row. Its shape in small, made with the builders the stages use: the lift toy's kit room (direct/liftHarness.ts: liftRoom's
+ *  knot pulley, laid on the toy's floors by withRooms, the registry's own path) with a floor ROOM_UNDER px under its branch */
+const ROOMFLOOR_TOY = '4-37';
+const ROOM_UNDER = 540;
+const roomFloorToy = (): DirectLayout => {
+  const L = liftToyLayout('normal');
+  const [branch, ...rest] = L.beats;
+  const low = LIFT_ROW.floor + ROOM_UNDER;
+  return { ...L, height: low + 400, beats: [{ ...branch, floors: [...(branch.floors ?? []), { x0: 0, x1: branch.x1, y: low, style: 'branch', thin: 24 }] }, ...rest] };
+};
+function onRoomToy(fn: () => void): void {
+  DIRECT_LEVELS[ROOMFLOOR_TOY] = { id: ROOMFLOOR_TOY, layouts: [{ normal: roomFloorToy(), easy: roomFloorToy() }], rooms: liftToyRooms };
+  const cfg = { ...generateAllLevels().find((l) => l.id === '4-1')!, id: ROOMFLOOR_TOY, miniIndex: 9, unlocked: true, asides: false } as LevelConfig;
+  try {
+    withFixtureConfig(cfg, fn);
+  } finally {
+    delete DIRECT_LEVELS[ROOMFLOOR_TOY];
+  }
+}
+test("a stop on a floor 200 px and more under a puzzle room's box is not \"at the puzzle\" (REL-41's kid on 4-6's floor, 540 px under the pinwheel lift)", () => onRoomToy(() => {
+  const b = botOn(ROOMFLOOR_TOY, 1);
   let at: { x: number; y: number } | null = null;
   for (const r of b.sim.e.kit?.rooms ?? []) if ((at = under(b, r.box.x0, r.box.x1, r.box.y1, 200))) break;
-  assert.ok(at, '4-6 seed 8 has a floor 200 px or more under a puzzle room');
+  assert.ok(at, 'the room-over-a-floor toy has a floor 200 px or more under its puzzle room');
   standAt(b, at);
   const d = b.describe(1);
   assert.equal(d.puzzle, false, `his stop there reads "${d.what}"`);
   assert.ok(!/pinwheel|puzzle/.test(d.what), `and names no puzzle: "${d.what}"`);
-});
+}));
 
 // Dot's knots the same way (ENG-WIND job 6, the lead 12-15): a knot is read where he stands to ask for it (its ground), not by x alone.
 // Read by x alone, a knot at another height came first and hid a still spot under it, and named his stop "Dot's knot" (a stop at a

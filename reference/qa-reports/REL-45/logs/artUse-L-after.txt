@@ -1,0 +1,4 @@
+# artUse AFTER (nestEmpty retired), on 42ca474b4+the change
+ok 1 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+# pass 1
+# fail 0

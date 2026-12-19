@@ -80,6 +80,7 @@ import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
 import { MOSS, MOSS_SETBACK_LINE, mossAt, mossJump, mossLand, mossPath, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
+import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
 import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
 import { revealSet, setBackdropStage } from './paintedBackdrops.ts';
@@ -957,13 +958,18 @@ export class GameEngine {
   private mossCarry = false;
   /** … and the slide's own upward speed at the throw (<= 0): a tap's short hop is cut to this plus the hop, never under the throw */
   private mossThrowVy = 0;
-  /** thrown off the moss this frame: not caught back on it before the air has moved him (mossFrame, the floors) */
+  /** off the moss this frame (thrown, or handed to a ground end's floor): not caught back on it before he has moved (mossFrame, the floors) */
   private mossThrown = false;
   /** a piece's played ending carries him (carryPieces): no life lost, no fall's set-back */
   private heroCarried = false;
   /** stopped in a valley of the moss this long (s): at MOSS.stuck he is set back to the last flag (mossSetBack); Dot's line said yet */
   private mossStuck = 0;
   private mossSetBackSaid = false;
+  /** THE ROCK UNDER A RUN (mossBody.ts): each run's side faces; the floors that meet a lip's undercut, carried to its face; and how far
+   *  he may still be into a face he came down past the corner of (it only shrinks: he slides down off the corner, never snapped) */
+  private mossFaceList: MossFace[] = [];
+  private mossFillList: MossFill[] = [];
+  private mossGrace: { face: number; ov: number } | null = null;
   /** seconds a pod's knock keeps every climb out of his hands (he falls to the catch bough; landing ends it) */
   private knocked = 0;
   /** what the vine field asks of the engine (fieldPlay.ts FieldHost): made once, it reads the engine live */
@@ -1471,6 +1477,9 @@ export class GameEngine {
     this.startPieces();
     this.field = st.pods?.length || st.gates?.length || this.clusters.length ? new FieldPlay(st.pods ?? [], st.gates ?? [], this.platforms, this.vines, this.clusters) : null;
     this.mossPaths = (st.moss ?? []).map(mossPath);
+    this.mossFaceList = mossFaces(this.mossPaths);
+    this.mossFillList = mossFills(this.mossFaceList, this.platforms);
+    this.mossGrace = null;
     this.mossRide = null;
     this.mossCarry = false;
     this.mossThrowVy = 0;
@@ -3264,6 +3273,8 @@ export class GameEngine {
           if (!p.grounded) wallSide = fromLeft ? 1 : -1;
         }
       } else this.leftFloorId = -1; // (a climb, a hang or a swing: he has not just left a floor)
+      // THE ROCK UNDER A RUN (mossBody.ts): what a run draws as rock is rock to him from the side and from below, as a wall is
+      if (this.mossFaceList.length) this.mossBodyHold(p.y - p.vy * dt);
       // World 5, by touch: jumping into a face carries him on into it until he is over its top, unless the thumb steers away. One thumb
       // steers to the face, lifts and flicks: the face stopped him dead, and with the thumb off the glass he rose past its top and came
       // straight back down beside it (QA v198: the same flick worked one try and not the next, by whether the thumb was still on).
@@ -3335,6 +3346,8 @@ export class GameEngine {
       const floors = (p.hanging || this.mossRide ? [] : this.platforms).filter(onFloor);
       // (a shut fig gate's bough, met from over it: he lands on its drawn top, never through it; fieldPlay.ts footings)
       if (this.field && !p.hanging && !this.mossRide) for (const f of this.field.footings(p.x)) if (onFloor(f)) floors.push(f);
+      // (a floor that meets a lip's undercut, carried to the rock's face at its top: he stands against the rock, mossBody.ts mossFills)
+      if (!p.hanging && !this.mossRide) for (const m of this.mossFillList) if (!m.floor.broken && onFloor(m.fill)) floors.push(m.fill);
       // (the moss: caught on a run from the air, or walked into a slope from its ground end; a floor over it, or level with it, wins: at
       // a ground end the run hands him to its floor, and the moss there caught him straight back, every frame, mossSlide.ts mossLand)
       const mossNew = this.mossRide || this.mossThrown || p.hanging || p.climbing || p.isVineSwinging || !this.mossPaths.length ? null
@@ -8860,6 +8873,40 @@ export class GameEngine {
 
   /** The one ground take-off: a press on the ground or in coyote time, and a press buffered before landing (audit A-04: the buffered
    *  path had its own copy that left at the full jump, ignoring a web's drag and a spore cloud's drowsiness). */
+  /**
+   * THE ROCK UNDER A RUN (mossBody.ts; ENG-MOSSBODY): his body held out of each run's side faces, as drawn, as out of a wall: pushed back
+   * to the face, his speed into it stopped. Not while he rides the moss (the slide is his ground), climbs, hangs or swings (as the walls).
+   * Coming down past a lip's corner already partly over the rock (thrown slowly off it), what he overlaps then may only shrink (mossGrace):
+   * he slides down the corner as the undercut falls away, never snapped sideways off it, and never further in. His middle deeper in the
+   * rock than half his width is the moss surface's business (over the run), not a face's.
+   */
+  private mossBodyHold(prevFeet: number) {
+    const p = this.player;
+    if (this.mossRide || p.climbing || p.isVineSwinging || p.hanging) { this.mossGrace = null; return; }
+    // (his body from his head to his feet, where they were at the frame's start and where the fall has put them now: a floor sets his
+    //  feet back on its top after this, and the face he stands against there is the one held out)
+    const half = 19, top = Math.min(p.y, prevFeet) - p.height, feet = Math.max(p.y, prevFeet);
+    let grace: { face: number; ov: number } | null = null;
+    for (let i = 0; i < this.mossFaceList.length; i++) {
+      const f = this.mossFaceList[i];
+      if (Math.abs(p.x - f.x) > half + 140) continue;
+      const F = mossFaceOut(f, top, feet);
+      if (F === null || (p.x - F) * f.out < -half) continue;
+      const ov = mossFaceIn(f, p.x, half, top, feet);
+      if (ov <= 0) continue;
+      // (what he may keep: the overlap he came down past the corner with, shrinking only, his middle never over the rock (half of him at
+      //  most); none if he walked, fell or jumped into it)
+      const was = this.mossGrace?.face === i ? this.mossGrace.ov : prevFeet < f.y + MOSS.step ? Math.min(ov, half) : 0;
+      const keep = Math.min(was, ov);
+      if (keep > 0) grace = { face: i, ov: keep };
+      if (ov > keep) {
+        p.x += f.out * (ov - keep);
+        if (p.vx * f.out < 0) p.vx = 0;
+      }
+    }
+    this.mossGrace = grace;
+  }
+
   /** he is still where his ride on the moss says (nothing else moved him: a respawn, a climb, a piece's carry ends the ride) */
   private mossRideHere(): boolean {
     const p = this.player, r = this.mossRide!;
@@ -8912,13 +8959,15 @@ export class GameEngine {
     p.x = o.x;
     p.y = o.y;
     p.vx = o.vx;
+    // (left the moss this frame, thrown or handed to the floor at a ground end: the moss is not to catch him back on the spot. A ground
+    //  end's floor may lie a hair off the end's height (mossFaults allows 1 px); caught back there, he froze at the end, ENG-MOSSEND)
+    this.mossThrown = true;
     if (o.kind === 'air') {
       // (thrown: a lip's arc; a jump a moment after is still a jump off the ground, coyote time, and the slide's speed carries)
       p.vy = o.vy;
       p.grounded = false;
       this.mossCarry = true;
       this.mossThrowVy = Math.min(0, o.vy);
-      this.mossThrown = true;
       p.flung = true;
     } else p.vy = 0;
   }

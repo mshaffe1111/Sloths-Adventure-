@@ -1,0 +1,98 @@
+{
+ "label": "base-a2f042a6d",
+ "orient": "upright",
+ "DSF": 3,
+ "rows": [
+  {
+   "id": "r1",
+   "at": "half",
+   "x": 1450,
+   "feet": 1500,
+   "frames": 30,
+   "drawImageMax": 170,
+   "drawImageMin": 170,
+   "renderMsMedian": 17,
+   "renderMsMax": 21.2,
+   "player": {
+    "x": 1450,
+    "y": 1500,
+    "cx": 1318,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf3-r1-half-x1450.png"
+  },
+  {
+   "id": "r2",
+   "at": "half",
+   "x": 4250,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 325,
+   "drawImageMin": 325,
+   "renderMsMedian": 14.2,
+   "renderMsMax": 25.2,
+   "player": {
+    "x": 4250,
+    "y": 1340,
+    "cx": 4118,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf3-r2-half-x4250.png"
+  },
+  {
+   "id": "r2b",
+   "at": "half",
+   "x": 5170,
+   "feet": 1340,
+   "frames": 31,
+   "drawImageMax": 185,
+   "drawImageMin": 185,
+   "renderMsMedian": 12.6,
+   "renderMsMax": 22.2,
+   "player": {
+    "x": 5170,
+    "y": 1340,
+    "cx": 5038,
+    "cy": 976
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf3-r2b-half-x5170.png"
+  },
+  {
+   "id": "A",
+   "at": "half",
+   "x": 13610,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 212,
+   "drawImageMin": 212,
+   "renderMsMedian": 14.2,
+   "renderMsMax": 22.6,
+   "player": {
+    "x": 13610,
+    "y": 820,
+    "cx": 13478,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf3-A-half-x13610.png"
+  },
+  {
+   "id": "r8f",
+   "at": "half",
+   "x": 18450,
+   "feet": 820,
+   "frames": 31,
+   "drawImageMax": 173,
+   "drawImageMin": 173,
+   "renderMsMedian": 14.1,
+   "renderMsMax": 17.4,
+   "player": {
+    "x": 18450,
+    "y": 820,
+    "cx": 18318,
+    "cy": 547
+   },
+   "still": "stills-full (not pushed)/base-a2f042a6d-upright-dsf3-r8f-half-x18450.png"
+  }
+ ],
+ "errs": []
+}

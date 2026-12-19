@@ -7,6 +7,8 @@ import { generateStage, setLayoutVariant } from './stageGenerator.ts';
 import { buildProtoStage } from './protoStage.ts';
 import { skillHeldAt } from './skills.ts';
 import { validateAsJudged } from './levelCheck.ts';
+import { MOSS_PICK, mossPath, mossY } from './mossSlide.ts';
+import { MOSS_ROW, mossToyRun } from './direct/mossHarness.ts';
 
 const plat = (id: number, x: number, y: number, width: number, height = 26): Platform => ({ id, x, y, width, height, type: 'solid' });
 const flower = (id: number, x: number, y: number): Collectible => ({ id, type: 'flower', x, y, collected: false, bobPhase: 0 });
@@ -43,6 +45,30 @@ test('a jump arc over a gap and a let-go arc off a swing count as reachable', ()
   assert.equal(reachable(swing, 1060, 420), true);
 });
 
+test('a petal over a moss run he comes onto is his; one out of his reach above it is not; with a route, only a run the route leads onto', () => {
+  // (4-95's run, mossHarness.ts: from the top floor's end at (400, 500) down to the rest pool's level moss at y 860 (x 1600-2000) and on to
+  //  its lip at x 2850; the landing floor far past it. Nothing to stand on within a jump of the rest pool but the moss itself)
+  const run = mossToyRun();
+  const top = plat(1, 0, MOSS_ROW.top, MOSS_ROW.start, 90);
+  const land = plat(2, MOSS_ROW.land0.normal, MOSS_ROW.land, 1300, 90);
+  const w = { platforms: [top, land], vines: [], moss: [run] };
+  const x = (MOSS_ROW.rest0 + MOSS_ROW.rest1) / 2, sy = MOSS_ROW.restY;
+  // (on the slide, a petal 40 px over the moss: he slides through it)
+  assert.equal(reachable(w, x, sy - 40), true, 'a petal on the run counts');
+  assert.equal(reachable({ ...w, moss: undefined }, x, sy - 40), false, 'without the moss nothing reaches it (the case: no stand-in floor near)');
+  assert.deepEqual(badPickups(w, [flower(1, x, sy - 40)]), []);
+  // (and down the first slope, the moss's own height there)
+  const m = mossPath(run), sx = 900, ssy = mossY(m, sx);
+  assert.equal(reachable(w, sx, ssy - 60), true);
+  // (300 px over the rest pool: a jump off the moss rises about 108; out of reach, as the level check says)
+  assert.equal(reachable(w, x, sy - 300), false, 'a petal far over the run does not count');
+  assert.equal(reachable(w, x, sy - MOSS_PICK.over - 2), false);
+  assert.equal(reachable(w, x, sy + 40), false, 'under the moss is not his');
+  // (with the route given: the run counts when a floor on the route leads onto it, the top floor's end; not when none does)
+  assert.equal(reachable({ ...w, onRoute: new Set([1]) }, x, sy - 40), true);
+  assert.equal(reachable({ ...w, onRoute: new Set([2]) }, x, sy - 40), false, 'a run no floor on the route leads onto does not count');
+});
+
 test('every flower, fruit and leaf in every stage is somewhere he can get it', () => {
   const levels = generateAllLevels();
   const bad: string[] = [];
@@ -50,7 +76,8 @@ test('every flower, fruit and leaf in every stage is somewhere he can get it', (
     for (const v of [1, 2]) {
       setLayoutVariant(v);
       const st = generateStage(l);
-      const w = { platforms: st.platforms, vines: st.vines, ropes: st.ropes, waterY: st.waterY, glide: skillHeldAt('glide', (l.worldIndex - 1) * 10 + l.miniIndex) };
+      // (the stage's moss runs too: a petal over a run he slides is his, as the level check counts it)
+      const w = { platforms: st.platforms, vines: st.vines, ropes: st.ropes, waterY: st.waterY, glide: skillHeldAt('glide', (l.worldIndex - 1) * 10 + l.miniIndex), moss: st.moss };
       for (const c of badPickups(w, st.collectibles)) bad.push(`${l.id}/${v} ${c.type} (${Math.round(c.x)}, ${Math.round(c.y)})`);
       if (v === 1) {
         // (as the game judges it: 1-1 on its flown arcs, levelCheck.ts validateAsJudged; changed, INT-1-1)

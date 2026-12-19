@@ -28,12 +28,18 @@ import type { Collectible, Platform, Vine } from './types.ts';
 import { ORCHID, orchidAt, type Orchid } from './w5Kit.ts';
 import { PATIENCE, spotY, type PatienceSpot } from './patience.ts';
 import { nextWakeStart, type DiveRow } from './dive.ts';
-import { mossPath, mossAt, mossS, type MossPath } from './mossSlide.ts';
+import { mossPath, mossAt, mossS, mossStep, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossOutcomes, type ReachFloor } from './mossReach.ts';
 import { isEasy } from './difficulty.ts';
+import { NET, holdable, type Net } from './net.ts';
+import type { Slit } from './w4Net.ts';
+import { CAUGHT, caughtAt, knotSpotX, type DotKnot } from './w4Kit.ts';
+import { skipPieces } from './pieces/index.ts';
+import type { StagePiece } from './stagePiece.types.ts';
 
-export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b';
-/** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced) */
+export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b' | 'n';
+/** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced), a net (the part of
+ *  its mesh he can climb about in from where he took it: a torn hole that cuts it in two makes two places) */
 export interface Anchor {
   key: string;
   kind: NodeKind;
@@ -45,9 +51,11 @@ export interface Anchor {
   /** a liana as he caught it */
   swing?: { angle: number; omega: number; len: number };
   x?: number;
-  /** a trunk or liana: its top and bottom */
+  /** a trunk or liana: its top and bottom (a net's part: the highest and lowest his feet go in it, `a`..`b` across) */
   top?: number;
   bottom?: number;
+  /** a net: which part of its mesh (RealReach.partsOf) */
+  part?: number;
 }
 
 export interface ReachReport {
@@ -105,9 +113,12 @@ interface MoveSpec {
   /** stand: where he starts (anywhere along the stretch he walked) and where he jumps (null: he walks off) */
   start?: number;
   takeoff?: number | null;
-  /** trunk: the height, and how he leaves it */
+  /** trunk: the height, and how he leaves it (a net: `h` his feet's height on it, `nx` where across; 'across' onto a net hung beside) */
   h?: number;
-  exit?: 'leap' | 'hop' | 'vault' | 'down' | 'drop' | 'end';
+  nx?: number;
+  exit?: 'leap' | 'hop' | 'vault' | 'down' | 'drop' | 'end' | 'across';
+  /** toward a net: Up held from the start (the engine's grab takes a net his hands are inside, standing or in the air) */
+  grab?: boolean;
   /** liana: frames to wait before letting go; rope: where along it */
   wait?: number;
   rx?: number;
@@ -116,8 +127,12 @@ interface MoveSpec {
   glide: boolean;
   /** steer toward this x in the air */
   aim: number;
-  /** a slide down the moss (viaMoss): the move goes on while he rides, and at a lip a held move presses as it is thrown */
+  /** a slide down the moss (viaMoss): the move goes on while he rides, and at a lip a gliding move presses Jump and holds it */
   moss?: boolean;
+  /** how a gliding move on the moss takes its lip: 'press', Jump pressed the frame the slide throws him (a jump off the lip's own face,
+   *  mossJump: the slide's upward speed kept, as the ride bot presses); 'thrown', pressed the frame after (a jump in coyote time: the
+   *  better one off a crest on a down-slope, where the slide's speed is downward) */
+  lip?: 'press' | 'thrown';
   dir: -1 | 0 | 1;
   /** hold up in the air (to catch a trunk or a rope) */
   up?: boolean;
@@ -126,6 +141,12 @@ interface MoveSpec {
   /** set off when the vines' swing is this far through a swing (a share of a period: a player waits for the liana he jumps for) */
   clock?: number;
 }
+
+/** a net's mesh is mapped in cells this many px apart (his feet's point): enough to find a torn hole that cuts it in two */
+const NET_CELL = 8;
+
+/** a net's mesh in cells: each cell's part (-1 not held), and each part's box (his feet's point) */
+interface NetParts { x0: number; y0: number; cols: number; rows: number; part: Int32Array; boxes: Array<{ x0: number; x1: number; top: number; bottom: number }> }
 
 /** how many moments of the vines' swing a move toward a liana is tried at */
 const SWING_MOMENTS = 6;
@@ -224,6 +245,112 @@ export class RealReach {
     return this.sim.platforms.find((q) => q.id === id);
   }
 
+  // ───────────── nets (net.ts: held anywhere in the mesh, climbed any way, round its torn holes) ─────────────
+
+  /** the stage's nets as the engine holds them now (a knot unties one in play: Net.off) */
+  private nets(): Net[] {
+    return (this.sim.e as unknown as { nets?: Net[] }).nets ?? [];
+  }
+
+  private netById(id: number): Net | undefined {
+    return this.nets().find((n) => n.id === id);
+  }
+
+  private netParts = new Map<number, NetParts>();
+
+  /** a net's mesh cut into the parts he can climb about in (net.ts holdable: a torn hole is not held), as it is once untied */
+  private partsOf(n: Net): NetParts {
+    const had = this.netParts.get(n.id);
+    if (had) return had;
+    const free: Net = { ...n, off: false };
+    const x0 = n.x0, y0 = n.top + NET.hands;
+    const cols = Math.max(1, Math.floor((n.x1 - x0) / NET_CELL) + 1), rows = Math.max(1, Math.floor((n.bottom - y0) / NET_CELL) + 1);
+    const cx = (c: number) => Math.min(n.x1, x0 + c * NET_CELL), cy = (r: number) => Math.min(n.bottom, y0 + r * NET_CELL);
+    const part = new Int32Array(cols * rows).fill(-1);
+    const held = new Uint8Array(cols * rows);
+    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) held[r * cols + c] = holdable(free, cx(c), cy(r)) ? 1 : 0;
+    const boxes: NetParts['boxes'] = [];
+    for (let i = 0; i < cols * rows; i++) {
+      if (!held[i] || part[i] >= 0) continue;
+      const id = boxes.length;
+      const box = { x0: Infinity, x1: -Infinity, top: Infinity, bottom: -Infinity };
+      const stack = [i];
+      part[i] = id;
+      while (stack.length) {
+        const j = stack.pop()!;
+        const c = j % cols, r = (j - c) / cols;
+        box.x0 = Math.min(box.x0, cx(c));
+        box.x1 = Math.max(box.x1, cx(c));
+        box.top = Math.min(box.top, cy(r));
+        box.bottom = Math.max(box.bottom, cy(r));
+        for (const [dc, dr] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+          const c2 = c + dc, r2 = r + dr;
+          if (c2 < 0 || r2 < 0 || c2 >= cols || r2 >= rows) continue;
+          const k = r2 * cols + c2;
+          if (held[k] && part[k] < 0) {
+            part[k] = id;
+            stack.push(k);
+          }
+        }
+      }
+      boxes.push(box);
+    }
+    const g = { x0, y0, cols, rows, part, boxes };
+    this.netParts.set(n.id, g);
+    return g;
+  }
+
+  /** the held cell of a net nearest (x, y) (feet), within `part` when given: [x, y, its part], or null when none is within `within` px */
+  private holdNear(n: Net, x: number, y: number, part?: number, within = Infinity): [number, number, number] | null {
+    const g = this.partsOf(n);
+    let best: [number, number, number] | null = null;
+    let bd = within;
+    for (let i = 0; i < g.part.length; i++) {
+      const q = g.part[i];
+      if (q < 0 || (part !== undefined && q !== part)) continue;
+      const c = i % g.cols, r = (i - c) / g.cols;
+      const hx = Math.min(n.x1, g.x0 + c * NET_CELL), hy = Math.min(n.bottom, g.y0 + r * NET_CELL);
+      const d = Math.hypot(hx - x, hy - y);
+      if (d < bd) {
+        bd = d;
+        best = [hx, hy, q];
+      }
+    }
+    return best;
+  }
+
+  /** the place a net is, for the part of it he holds at (x, y) */
+  private netAnchor(n: Net, x: number, y: number): Anchor | null {
+    const h = this.holdNear(n, x, y, undefined, NET_CELL * 1.5);
+    if (!h) return null;
+    const b = this.partsOf(n).boxes[h[2]];
+    return { key: `n${n.id}.${h[2]}`, kind: 'n', id: n.id, part: h[2], a: b.x0, b: b.x1, top: b.top, bottom: b.bottom, x: (b.x0 + b.x1) / 2, y: b.bottom };
+  }
+
+  /** put him on a net, holding it at the cell of `part` nearest (x, y) (feet), still; false when that part has no hold there */
+  private holdAt(n: Net, part: number, x: number, y: number, within = Infinity): boolean {
+    const h = this.holdNear(n, x, y, part, within);
+    if (!h) return false;
+    const sim = this.sim;
+    sim.stand(h[0], h[1]);
+    Object.assign(sim.p, { climbing: true, grounded: false, netId: n.id, netTravel: 10, netStill: 0 });
+    Object.assign(sim.e as unknown as Record<string, unknown>, { netCooldown: 0, climbGrace: 0 });
+    return true;
+  }
+
+  /** the reached net parts that hold a point within `within` px of (x, y) (feet), nearest first */
+  private netHoldsNear(x: number, y: number, within: number): Array<{ a: Anchor; n: Net; d: number }> {
+    const out: Array<{ a: Anchor; n: Net; d: number }> = [];
+    for (const a of this.reached.values()) {
+      if (a.kind !== 'n') continue;
+      const n = this.netById(a.id);
+      if (!n || n.off) continue;
+      const h = this.holdNear(n, x, y, a.part, within);
+      if (h) out.push({ a, n, d: Math.hypot(h[0] - x, h[1] - y) });
+    }
+    return out.sort((p, q) => p.d - q.d);
+  }
+
   /** the parts of a platform's top he could stand on: not under another solid block */
   private standable(pl: Platform): Array<[number, number]> {
     const hit = this.openArea.get(pl.id);
@@ -256,6 +383,10 @@ export class RealReach {
         sim.frame(dir < 0 ? { left: true } : { right: true });
         this.frames++;
         const p = sim.p;
+        // (walked off the floor onto the moss at a run's ground end: the moss is the slide's, not this floor's stretch (viaMoss rides it).
+        //  Counted in, a floor's stretch took in a rest pool's level moss up to the slope, and a move aimed into it stopped him there on
+        //  the moss, short of the floor: 4-7's high-road shelves read as traps, ENG-MOSSEND)
+        if ((sim.e as unknown as { mossRide?: unknown }).mossRide) break;
         if (sim.died || !p.grounded || (sim.standingOn !== pl.id && sim.standingOn !== -1)) {
           // walked straight onto the next platform: it is found once this stretch is done
           if (p.grounded && !sim.died && sim.standingOn !== pl.id) this.pending.push({ id: sim.standingOn, x: p.x, fromId: pl.id, fromX: x });
@@ -355,7 +486,14 @@ export class RealReach {
     // (every move is played from a place on the way, before the shrine: the engine latches the exit once an earlier move reached it, and
     // with it latched every frame is the win again (isGameOver), which refuses every rope grab (engine updateRope). The trap search runs
     // after the shrine is reached, so a jump from a hung deck to the line over it was never caught there, though the engine allows it)
-    (sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached = false;
+    const latched = sim.e as unknown as { exitTotemReached: boolean; exitOn: boolean; pieces: StagePiece[] };
+    latched.exitTotemReached = false;
+    // (and a piece's played ending is over, as a tap ends it: latched, 4-7's last lip's sail into the white (edgeExitPiece) carried him on
+    //  every later move, from wherever he was put: every pickup tried after the shrine was reached read as missed, ENG-MOSSEND)
+    if (latched.exitOn) {
+      skipPieces(latched.pieces);
+      latched.exitOn = false;
+    }
     const pool = a.kind === 'p' ? (sim.w4?.w4?.pools ?? []).find((q: { platformId: number }) => q.platformId === a.id) : undefined;
     if (pool) {
       // a log on a pool rides the water: he stands on it and waits for it to lift him as high as it goes (4-3's tide pool)
@@ -392,6 +530,7 @@ export class RealReach {
       const r = sim.ropes.find((q) => q.id === a.id)!;
       sim.hang(r, m.rx!, ropeYAt(r, m.rx!) + HANG_DROP);
     } else if (a.kind === 'l') sim.swing(sim.vines.find((v) => v.id === a.id)!, a.swing!);
+    else if (a.kind === 'n') this.holdAt(this.netById(a.id)!, a.part!, m.nx!, m.h!);
     else {
       sim.fly(a.x!, a.y!, 0, -PHYS.bounceV, 1);
       sim.e.launched = true;
@@ -424,8 +563,11 @@ export class RealReach {
     let ride = u ? 0 : 2;
     let slow = 0;
     let limit = u ? MAX_FRAMES_VIA : MAX_FRAMES;
-    const eng = sim.e as unknown as { mossRide?: unknown };
+    const eng = sim.e as unknown as { mossRide?: MossRide | null };
     let rodeLast = false;
+    let lipPressed = false;
+    /** left the moss in this move (thrown, or jumped off it) and not down yet */
+    let offMoss = false;
     for (let f = 0; f < limit; f++) {
       // (on the moss: the slide plays itself, left and right do nothing on a slope; stopped on level moss he walks for the aim. The move
       //  goes on while he rides (MOSS_FRAMES more at most), and thrown off a lip a gliding move presses then and holds)
@@ -436,11 +578,18 @@ export class RealReach {
         const want = Math.max(-PHYS.maxRun, Math.min(PHYS.maxRun, (m.aim - p.x) * 4));
         if (want - p.vx > 30) pad.right = true;
         else if (want - p.vx < -30) pad.left = true;
+        // (a gliding move that presses at the lip: the next step, on a copy, throws him; Jump pressed now, held from here)
+        if (m.glide && m.lip === 'press' && !lipPressed && mossStep(this.mossPaths, { ...eng.mossRide! }, { dir: pad.right ? 1 : pad.left ? -1 : 0, easy: isEasy() }, DT).kind === 'air') {
+          pad.press = true;
+          pad.jump = true;
+          lipPressed = true;
+        }
         sim.frame(pad);
         this.frames++;
         if (air < 0) air = 0;
         landedFor = 0;
-        rodeLast = true;
+        rodeLast = !lipPressed;
+        offMoss = !eng.mossRide && !p.grounded;
         if (c && c.collected) return { end: null, hit: true, died: false };
         if (sim.died) return { end: null, hit: false, died: true };
         if (p.grounded && !eng.mossRide && sim.standingOn >= 0) {
@@ -449,7 +598,7 @@ export class RealReach {
         }
         continue;
       }
-      if (rodeLast && m.glide && !p.grounded) {
+      if (rodeLast && m.glide && m.lip !== 'press' && !p.grounded) {
         // (thrown off the moss: the press at the lip, held from here)
         rodeLast = false;
         sim.frame({ press: true, jump: true });
@@ -458,9 +607,16 @@ export class RealReach {
         continue;
       }
       rodeLast = false;
+      if (p.grounded) offMoss = false;
       const pad: Pad = {};
       const steer = (aim: number) => {
-        const want = Math.max(-PHYS.maxRun, Math.min(PHYS.maxRun, (aim - p.x) * 4));
+        // (flung off the moss: the engine keeps a moss throw's speed unless pressed against (engine.ts mossCarry). Short of a floor he is
+        //  going to, nothing is pressed; past its edge, or for a pickup, his own speed is the cap, not his run's, so he brakes only where
+        //  he would overshoot. Capped at run speed, the way back was pressed against the throw and he fell short of a gap the engine
+        //  crosses: 4-7's 680 px leaf gap, ENG-MOSSEND)
+        if (offMoss && target.kind !== 'c' && (aim - p.x) * p.vx > 0 && (p.vx > 0 ? p.x < target.x0 : p.x > target.x1)) return;
+        const cap = offMoss ? Math.max(PHYS.maxRun, Math.abs(p.vx)) : PHYS.maxRun;
+        const want = Math.max(-cap, Math.min(cap, (aim - p.x) * 4));
         const d = want - p.vx;
         if (d > 30) pad.right = true;
         else if (d < -30) pad.left = true;
@@ -472,11 +628,24 @@ export class RealReach {
           if (m.dir > 0) pad.right = true;
           else if (m.dir < 0) pad.left = true;
           else if (m.takeoff === null) steer(aimNow);
+          if (m.grab) pad.up = true;
           if (m.takeoff !== null && !pressed && (m.dir === 0 || (m.dir > 0 ? p.x >= m.takeoff! - 1 : p.x <= m.takeoff! + 1))) {
             pad.press = true;
             pressed = true;
           }
         } else if (from.kind === 'v') {
+          if (m.dir > 0) pad.right = true;
+          else if (m.dir < 0) pad.left = true;
+          if (m.exit === 'leap' && f >= 1 && !pressed) {
+            pad.press = true;
+            pressed = true;
+          } else if (m.exit === 'vault') pad.up = true;
+          else if (m.exit === 'down') {
+            pad.down = true;
+            pad.left = pad.right = false;
+          }
+        } else if (from.kind === 'n') {
+          // (off a net: a jump leaps off, up at its top vaults onto a ledge there, down at its foot lets go; across takes the net beside)
           if (m.dir > 0) pad.right = true;
           else if (m.dir < 0) pad.left = true;
           if (m.exit === 'leap' && f >= 1 && !pressed) {
@@ -517,7 +686,7 @@ export class RealReach {
           if (air === m.dbl - 1) pad.jump = false;
           if (air === m.dbl) pad.press = true;
         }
-        if (m.up) pad.up = true;
+        if (m.up || m.grab) pad.up = true;
       }
       sim.frame(pad);
       this.frames++;
@@ -533,8 +702,16 @@ export class RealReach {
       }
       if (c && c.collected) return { end: null, hit: true, died: false };
       if (sim.died) return { end: null, hit: false, died: true };
-      // caught something
-      if (p.climbing && (air >= 0 || from.kind !== 'v')) {
+      // caught something: a net (the part of it he holds), a trunk, a liana, a rope
+      if (p.climbing && p.netId !== undefined) {
+        const n = this.netById(p.netId);
+        const na = n ? this.netAnchor(n, p.x, p.y) : null;
+        if (na && na.key !== from.key) {
+          end = na;
+          break;
+        }
+      }
+      if (p.climbing && p.netId === undefined && (air >= 0 || from.kind !== 'v')) {
         const v = sim.e.nearTreeVine as Vine | null;
         if (v && v.id !== startVine) {
           end = { key: `v${v.id}`, kind: 'v', id: v.id };
@@ -611,6 +788,7 @@ export class RealReach {
       const v = sim.vines.find((q) => q.id === a.id)!;
       return { fy: v.topY + (a.swing?.len ?? 100), x0: v.x - 140, x1: v.x + 140 };
     }
+    if (a.kind === 'n') return { fy: Math.max(a.top!, Math.min(a.bottom!, t.y + 60)), x0: a.a!, x1: a.b! };
     return { fy: a.y!, x0: a.x!, x1: a.x! };
   }
 
@@ -625,6 +803,7 @@ export class RealReach {
     if (t.kind === 'c') return t.y + 54;
     if (t.kind === 'v' || t.kind === 'l') return Math.min(t.bottom! + 25, Math.max(t.top! - 12, fy));
     if (t.kind === 'r') return t.y + 70;
+    if (t.kind === 'n') return Math.min(t.bottom!, Math.max(t.top!, fy));
     return t.y;
   }
 
@@ -636,7 +815,7 @@ export class RealReach {
     const gap = Math.max(0, t.x0 - x1, x0 - t.x1);
     if (gap === 0) return true;
     const r = this.far(dy);
-    const extra = a.kind === 'l' ? 260 : a.kind === 'b' ? 120 : a.kind === 'v' ? 80 : 40;
+    const extra = a.kind === 'l' ? 260 : a.kind === 'b' ? 120 : a.kind === 'v' || a.kind === 'n' ? 80 : 40;
     return r >= 0 ? gap <= r * 1.15 + extra : dy < 0 && gap <= 700;
   }
 
@@ -727,6 +906,8 @@ export class RealReach {
     const point = t.kind === 'c' || t.kind === 'v' || t.kind === 'l';
     const aimFor = (fromX: number) => (point ? (t.x0 + t.x1) / 2 : Math.max(t.x0 + 26, Math.min(t.x1 - 26, fromX)));
     const up = t.kind === 'v' || t.kind === 'r';
+    // (toward a net: Up held all the way, standing or in the air, so the engine's grab takes it as his hands come inside it)
+    const grab = t.kind === 'n' ? true : undefined;
     const plain = this.boundPlain(a, t);
     const via = this.viaDrafts(a, t);
     if (a.kind === 'p') {
@@ -765,7 +946,12 @@ export class RealReach {
           }
         }
       }
-      if (plain) for (const d of dbls) for (const g of glides) for (const tk of takeoffs) out.push({ start: tk.start, takeoff: tk.takeoff, dir: tk.dir, dbl: d, glide: g, aim: tk.aim ?? aimFor(tk.takeoff ?? tk.start), up });
+      // (a net over or beside this ledge: first walked to and taken with Up, no jump)
+      if (grab && plain) {
+        const nx = clampAB(Math.max(t.x0, Math.min(t.x1, (A + B) / 2)));
+        out.push({ start: clampAB(nx - (dir || 1) * 40), takeoff: null, dir: 0, glide: false, aim: Math.max(t.x0, Math.min(t.x1, nx)), up, grab });
+      }
+      if (plain) for (const d of dbls) for (const g of glides) for (const tk of takeoffs) out.push({ start: tk.start, takeoff: tk.takeoff, dir: tk.dir, dbl: d, glide: g, aim: tk.aim ?? aimFor(tk.takeoff ?? tk.start), up, grab });
       // by way of warm air: off the end nearer it, gliding all the way
       const viaMoves: MoveSpec[] = [];
       for (const i of via) {
@@ -779,7 +965,11 @@ export class RealReach {
       // by way of the moss: walked off either end onto the slide, the leaf held or not (the slide plays itself; at a lip a held move
       // presses as it is thrown: run())
       const mossMoves: MoveSpec[] = [];
-      if (this.viaMoss(a, t)) for (const d of [1, -1] as const) for (const g of glides) mossMoves.push({ start: clampAB((d > 0 ? B : A) - d * 60), takeoff: null, dir: d, glide: g, aim: aimFor(d > 0 ? B : A), moss: true });
+      if (this.viaMoss(a, t)) {
+        for (const d of [1, -1] as const) for (const g of glides) for (const lip of g ? (['press', 'thrown'] as const) : [undefined]) {
+          mossMoves.push({ start: clampAB((d > 0 ? B : A) - d * 60), takeoff: null, dir: d, glide: g, aim: aimFor(d > 0 ? B : A), moss: true, lip });
+        }
+      }
       // (warm air first when nothing plain reaches it in the model)
       return plain ? [...out.slice(0, 8), ...viaMoves, ...mossMoves, ...out.slice(8)] : [...viaMoves, ...mossMoves];
     }
@@ -796,6 +986,33 @@ export class RealReach {
         ends.push({ h: v.bottomY, exit: 'down', dir, dbl: d, glide: g, aim: aimFor(v.x), up });
       }
       return [...out.slice(0, 6), ...ends, ...out.slice(6)];
+    }
+    if (a.kind === 'n') {
+      const n = this.netById(a.id)!;
+      const cx = (t.x0 + t.x1) / 2;
+      const ty = t.kind === 'c' ? t.y + 20 : t.y;
+      const clampX = (x: number) => Math.round(Math.max(a.a!, Math.min(a.b!, x)));
+      const clampY = (y: number) => Math.round(Math.max(a.top!, Math.min(a.bottom!, y)));
+      const xs = [...new Set([clampX(cx), a.a!, a.b!, clampX((a.a! + a.b!) / 2)])];
+      const hs = [...new Set([ty + 30, ty - 20, ty + 90, a.top!, a.bottom!, (a.top! + a.bottom!) / 2].map(clampY))];
+      const toward = (nx: number): -1 | 0 | 1 => (cx > nx + 4 ? 1 : cx < nx - 4 ? -1 : 0);
+      const ends: MoveSpec[] = [];
+      // (the way off it the target asks for first: up over its top to a ledge above, down its foot to one below, across to a net beside)
+      const above = this.targetTop(t, a.top!) < a.top! + 30;
+      for (const nx of xs) {
+        const vault: MoveSpec = { nx, h: a.top!, exit: 'vault', dir: toward(nx), glide: false, aim: aimFor(nx), up, grab };
+        const down: MoveSpec = { nx, h: a.bottom!, exit: 'down', dir: 0, glide: false, aim: aimFor(nx), up, grab };
+        ends.push(...(above ? [vault, down] : [down, vault]));
+      }
+      for (const side of [-1, 1] as const) {
+        const nx = side < 0 ? a.a! : a.b!;
+        if ((side < 0 ? n.x0 : n.x1) === nx && this.nets().some((q) => q !== n && !q.off && (side < 0 ? Math.abs(q.x1 - n.x0) <= 4 : Math.abs(q.x0 - n.x1) <= 4))) {
+          for (const h of hs.slice(0, 3)) ends.unshift({ nx, h, exit: 'across', dir: side, glide: false, aim: aimFor(nx), up, grab });
+        }
+      }
+      const leaps: MoveSpec[] = [];
+      for (const d of [8, undefined, 4, 12, 16, 22]) for (const g of glides) for (const h of hs) for (const nx of xs) leaps.push({ nx, h, exit: 'leap', dir: toward(nx) || (cx >= nx ? 1 : -1), dbl: d, glide: g, aim: aimFor(nx), up, grab });
+      return [...ends.slice(0, 3), ...leaps.slice(0, 5), ...ends.slice(3), ...leaps.slice(5)];
     }
     if (a.kind === 'r') {
       const r = sim.ropes.find((q) => q.id === a.id)!;
@@ -853,6 +1070,13 @@ export class RealReach {
       if (!this.reached.has(`${k}${v.id}`)) out.push({ key: `${k}${v.id}`, kind: k, x0: v.x, x1: v.x, y: v.bottomY, top: v.topY, bottom: v.bottomY });
     }
     for (const r of sim.ropes) if (!this.reached.has(`r${r.id}`)) out.push({ key: `r${r.id}`, kind: 'r', x0: r.x0, x1: r.x1, y: r.y });
+    for (const n of this.nets()) {
+      if (n.off) continue;
+      this.partsOf(n).boxes.forEach((b, i) => {
+        const key = `n${n.id}.${i}`;
+        if (!this.reached.has(key)) out.push({ key, kind: 'n', x0: b.x0, x1: b.x1, y: b.bottom, top: b.top, bottom: b.bottom });
+      });
+    }
     return out;
   }
 
@@ -963,8 +1187,10 @@ export class RealReach {
     const w4 = sim.w4?.w4;
     if (!w4) return false;
     let changed = false;
-    (w4.knots ?? []).forEach((k: { x0: number; x1: number; ground: number }, i: number) => {
+    (w4.knots ?? []).forEach((k: DotKnot, i: number) => {
       if (sim.w4!.knots[i].phase === 'free') return;
+      // (a knot whose spot is on a net's mesh is asked from the net: below)
+      if (k.mesh) return;
       const a = this.standingNear(k.x0, k.x1, k.ground, 40);
       if (!a) return;
       sim.stand((Math.max(k.x0, a.a!) + Math.min(k.x1, a.b!)) / 2, a.y!);
@@ -975,6 +1201,7 @@ export class RealReach {
         this.notes.push(`knot ${i} freed`);
       } else this.notes.push(`knot ${i}: standing under it did not free it`);
     });
+    if (this.workNets()) changed = true;
     (w4.patience ?? []).forEach((s: { kind: string; x0: number; x1: number; y: number; fill: number }, i: number) => {
       if (s.kind !== 'frond' || sim.w4!.frondDone(i)) return;
       const a = this.standingNear(s.x0, s.x1, s.y, 40);
@@ -989,6 +1216,74 @@ export class RealReach {
       } else this.notes.push(`frond ${i}: standing on its spot did not unroll it`);
     });
     return changed;
+  }
+
+  /**
+   * the knots and slits on nets (w4Kit.ts DotKnot.mesh, w4Net.ts Slit), worked the way the engine asks, wherever a net part he has got to
+   * holds the spot: he hangs still there (net.ts stillOnNet). A slit held open sends Dot through to its far knot. A knot whose trip is
+   * timed may turn her back (a rock, a gust): he asks again. One that snags her (DotKnot.snag) has him climb beside her and keep still.
+   * True when any came free.
+   */
+  private workNets(): boolean {
+    const sim = this.sim;
+    const w4 = sim.w4?.w4;
+    const st = sim.w4 as unknown as { knots: Array<{ phase: string }>; slits: Array<{ phase: string }> } | null;
+    if (!w4 || !st || !this.nets().length) return false;
+    let changed = false;
+    const knots: DotKnot[] = w4.knots ?? [];
+    const hang = (x: number, y: number, within: number, secs: number): boolean => {
+      const h = this.netHoldsNear(x, y, within)[0];
+      if (!h || !this.holdAt(h.n, h.a.part!, x, y, within)) return false;
+      sim.wait(secs);
+      this.frames += Math.round(secs * 30);
+      return true;
+    };
+    // (Dot snagged at a knot: he climbs beside her and keeps still until she is out)
+    const unsnag = (k: DotKnot, i: number) => {
+      if (st.knots[i]?.phase !== 'caught') return;
+      const d = caughtAt(k);
+      if (!hang(d.x, d.y + 45, CAUGHT.beside - 4, 4)) this.notes.push(`knot ${i}: snagged, and no net he got to holds a place beside her`);
+    };
+    (w4.slits ?? []).forEach((s: Slit, i: number) => {
+      if (st.slits[i]?.phase === 'done') return;
+      for (let tries = 0; tries < 4 && st.slits[i]?.phase !== 'done'; tries++) {
+        if (!hang((s.x0 + s.x1) / 2, s.feet, 30, 4)) return;
+        if (st.knots[s.knot]) {
+          // (she goes on through to its knot: he waits on, still holding)
+          sim.wait(4);
+          this.frames += 120;
+          unsnag(knots[s.knot], s.knot);
+        }
+      }
+      this.notes.push(`slit ${i}: ${st.slits[i]?.phase === 'done' ? 'held open' : 'NOT held open'}`);
+    });
+    knots.forEach((k, i) => {
+      if (!k.mesh || st.knots[i]?.phase === 'free') return;
+      for (let tries = 0; tries < 6 && st.knots[i]?.phase !== 'free'; tries++) {
+        if (st.knots[i]?.phase !== 'caught' && !hang(knotSpotX(k), k.ground, 30, 4.2)) return;
+        unsnag(k, i);
+      }
+      this.notes.push(`knot ${i} (on a net): ${st.knots[i]?.phase === 'free' ? 'freed' : `NOT freed (${st.knots[i]?.phase})`}`);
+    });
+    for (let i = 0; i < knots.length; i++) if (st.knots[i]?.phase === 'free' && !this.netFreed.has(i)) {
+      this.netFreed.add(i);
+      changed = true;
+    }
+    return changed;
+  }
+
+  private netFreed = new Set<number>();
+
+  /** a pickup held on a net: he climbs to it (put at the holds of each net part he got to near it) and the engine says if he took it */
+  private touchOnNet(c: Collectible) {
+    const sim = this.sim;
+    for (const dy of [50, 20, 80, 110, -10]) for (const dx of [0, -20, 20]) {
+      if (c.collected) return;
+      const h = this.netHoldsNear(c.x + dx, c.y + dy, 24)[0];
+      if (!h || !this.holdAt(h.n, h.a.part!, c.x + dx, c.y + dy, 24)) continue;
+      for (let f = 0; f < 3 && !c.collected; f++) sim.frame();
+      this.frames += 3;
+    }
   }
 
   /** push the boulders he can stand beside into their channels; true if any moved */
@@ -1066,6 +1361,8 @@ export class RealReach {
     for (const c of sim.collectibles) {
       if (c.collected || c.type === 'exit_totem' || c.type === 'thorn_gate') continue;
       const t: Target = { key: `c${c.id}`, kind: 'c', x0: c.x, x1: c.x, y: c.y, c };
+      if (this.nets().length) this.touchOnNet(c);
+      if (c.collected) continue;
       const places = [...this.reached.values()].filter((a) => this.bound(a, t));
       places.sort((p, q) => distTo(p, c) - distTo(q, c));
       for (const a of places.slice(0, this.opts.deepPlaces * 2)) {
@@ -1141,7 +1438,7 @@ export class RealReach {
     // a place with no known way on: look for a move into somewhere that has one, the nearest first (and then anywhere near: a place
     // found only as a target may never have had a move tried from it)
     const gapTo = (a: Anchor, t: Target) => {
-      const ax0 = a.kind === 'p' || a.kind === 'r' ? a.a! : anchorX(a), ax1 = a.kind === 'p' || a.kind === 'r' ? a.b! : anchorX(a);
+      const ax0 = a.kind === 'p' || a.kind === 'r' || a.kind === 'n' ? a.a! : anchorX(a), ax1 = a.kind === 'p' || a.kind === 'r' || a.kind === 'n' ? a.b! : anchorX(a);
       return Math.max(0, t.x0 - ax1, ax0 - t.x1) + Math.abs((a.y ?? t.y) - t.y) * 0.3;
     };
     for (let pass = 0; pass < 4; pass++) {
@@ -1178,6 +1475,7 @@ export class RealReach {
     if (a.kind === 'p') return { key: a.key, kind: 'p', x0: a.a! - 11, x1: a.b! + 11, y: a.y!, id: a.id };
     if (a.kind === 'v' || a.kind === 'l') return { key: a.key, kind: a.kind, x0: a.x!, x1: a.x!, y: a.bottom!, top: a.top, bottom: a.bottom };
     if (a.kind === 'r') return { key: a.key, kind: 'r', x0: a.a!, x1: a.b!, y: a.y! - HANG_DROP };
+    if (a.kind === 'n') return { key: a.key, kind: 'n', x0: a.a!, x1: a.b!, y: a.bottom!, top: a.top, bottom: a.bottom };
     const pl = this.platformById(a.id);
     return pl ? { key: a.key, kind: 'b', x0: pl.x, x1: pl.x + pl.width, y: pl.y, id: pl.id } : null;
   }
@@ -1253,7 +1551,7 @@ export class RealReach {
 
 /** how far a place is from a target (sideways, and a little for height) */
 function gapToTarget(a: Anchor, t: Target): number {
-  const ax0 = a.kind === 'p' || a.kind === 'r' ? a.a! : anchorX(a), ax1 = a.kind === 'p' || a.kind === 'r' ? a.b! : anchorX(a);
+  const ax0 = a.kind === 'p' || a.kind === 'r' || a.kind === 'n' ? a.a! : anchorX(a), ax1 = a.kind === 'p' || a.kind === 'r' || a.kind === 'n' ? a.b! : anchorX(a);
   // (a climb counts for more than the same distance across or down)
   const up = (a.y ?? t.y) - t.y;
   return Math.max(0, t.x0 - ax1, ax0 - t.x1) + (up > 0 ? up : -up * 0.3);
@@ -1267,5 +1565,6 @@ function anchorX(a: Anchor): number {
 function distTo(a: Anchor, c: Collectible): number {
   if (a.kind === 'p' || a.kind === 'r') return Math.max(0, a.a! - c.x, c.x - a.b!) + Math.abs(a.y! - c.y) * 0.5;
   if (a.kind === 'v' || a.kind === 'l') return Math.abs(a.x! - c.x) + Math.max(0, a.top! - c.y, c.y - a.bottom!) * 0.5;
+  if (a.kind === 'n') return Math.max(0, a.a! - c.x, c.x - a.b!) + Math.max(0, a.top! - (c.y + 50), c.y + 50 - a.bottom!) * 0.5;
   return Math.abs(anchorX(a) - c.x) + Math.abs((a.y ?? c.y) - c.y) * 0.5;
 }
