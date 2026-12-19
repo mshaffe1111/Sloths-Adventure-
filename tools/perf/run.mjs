@@ -227,6 +227,9 @@ async function playOne(browser, scen, orient) {
         const g = e.canvas.getContext('2d');
         const grab = () => { e.gameTime = 40 + si; e.render(); return g.getImageData(0, 0, e.canvas.width, e.canvas.height).data; };
         window.__uncutCanvas = e.canvas;
+        // (settled first: a frame still making its ground squares or backdrop fits within its per-frame budget changes from one draw to
+        //  the next with nothing cut, and the control then reads it: 1-1 and 2-1 upright, ENG-FALLDRAW)
+        for (let k = 0; k < 6; k++) { e.gameTime = 40 + si; e.render(); }
         const A = grab();
         const u = e.canvas.toDataURL('image/png');
         const A2 = grab();
