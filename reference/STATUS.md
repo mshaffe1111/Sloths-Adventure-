@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:29 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:31 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -270,3 +270,9 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   and petals.test 'spread out' (4-5 17,070 px from 200, 4-6 3,600 px from 6300), only because 4-5's petals (b39930aa7) are not on its base 99e3ca85d:
   CHECKED myself, petals.test on release-0.10.15 b4b872e1e 3/3 pass. Sent on to job 3, realReach's moss model (a leaf glide from a lip's throw; a step off
   a thin shelf onto a run), as toys, RED first, plants, hard stop 5:45 PM; its final head is the one DIRECT-47 merges.
+- 3:31 PM REL-45 FREEZE 2 = fdf87b203 (pushed 3:26 PM; CHECKED: its message has no skip word, grep -ci skip = 0; over b4b872e1e it adds only N 1c3e396ed,
+  paintcheck.known.json's two fixed old-4-6 ids out, and O 97818136e, stageSheets '4-5' off W4_FALL_STAGES and its stale 'props2' row gone; diff read).
+  CI candidate run 50535780640 queued (CHECKED via the API, head_sha fdf87b203). REPORTED by REL-45: paintcheck --part 0/3 PASS, stageSheets.test 9/9,
+  4-5's page start both shapes 0 sheets pending / 0 errors, drawcheck 4-5 alone PASS (70 s), tsc 0, knowncheck PASS, timecheck PASS. Test link BUILT by
+  me from fdf87b203 in wt-rel (433 files, 23 changed / 19 removed), NOT published: waits for CI and my own plays (4-5 adult Normal sideways, 4-6
+  middle Easy upright, real page, every card tapped) now running.
