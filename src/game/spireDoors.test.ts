@@ -18,7 +18,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
 import { setDifficulty } from './difficulty.ts';
 import { validateStage } from './levelCheck.ts';
-import { circ } from './spire/spire.ts';
+import { circ, farness } from './spire/spire.ts';
 import { DOOR, doorAt, doorFrame, spireDoorFaults } from './spire/spireDoor.ts';
 import { SPIRE_DOOR_TOY, spireDoorLayout, spireDoorSpec } from './direct/spireDoorHarness.ts';
 import { DOOR_SKILL, firstTimer } from '../../tools/inspect/firsttimer.ts';
@@ -140,4 +140,17 @@ test('PLANT: DOOR_SKILL off, the kid never goes in: he does not reach the exit w
   } finally {
     DOOR_SKILL.use = true;
   }
+});
+
+test('the far face: farness 1 at its middle round the spire, 0 a quarter turn away and on the near side, the same one turn on; none with no far face', () => {
+  const far = SP.far!;
+  const at = (u: number) => farness(SP, SP.x0 + u);
+  assert.ok(Math.abs(at(far.at) - 1) < 1e-9);
+  assert.ok(Math.abs(at(far.at + C / 4)) < 1e-9 && Math.abs(at(far.at - C / 4)) < 1e-9);
+  assert.equal(at(far.at + C / 2), 0, 'the near face: none of it');
+  assert.ok(Math.abs(at(far.at + C / 6) - 0.5) < 1e-9, 'a sixth of a turn away: half');
+  assert.ok(Math.abs(at(far.at + 3 * C) - 1) < 1e-9, 'one turn on, the same');
+  // (the door comes out on the far face; the near mouth is on the near side)
+  assert.ok(farness(SP, THROUGH.to!) > 0.99 && farness(SP, THROUGH.x) < 0.01);
+  assert.equal(farness({ ...SP, far: undefined }, THROUGH.to!), 0);
 });

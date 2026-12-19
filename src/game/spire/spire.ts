@@ -33,6 +33,12 @@ export interface SpireSpec {
   doors?: import('./spireDoor.ts').SpireDoor[];
   /** the exit's own door (4-9: hers, at the top): its painted mouth drawn round behind the exit (spireDoorArt.ts) */
   exitDoor?: { x: number; y: number };
+  /** THE FAR FACE (4-9: where the doors come out, the falls pour past and the light and the wind change): the middle of it round the
+   *  spire (turn space, 0..C). As it turns to the front, the falls show behind the spire and its own light comes in (farness) */
+  far?: { at: number };
+  /** HER LEDGE at the top (4-9; the painting src/assets/w4-49/her-ledge.webp): its floor's two ends and its walking line (y). It is drawn
+   *  round from the painting in slices (spireArt.ts drawHerLedge), not as a stone ledge */
+  herLedge?: { x0: number; x1: number; y: number };
 }
 
 /** a ledge written once in turn space: its two ends (px round from turn 0's angle 0, 0..C, a1 > a0; a ledge may run past C) and its floor */
@@ -96,4 +102,14 @@ export function joinLedges<T extends { x0: number; x1: number; y: number }>(ledg
     else out.push({ ...l });
   }
   return out;
+}
+
+/** how much the view faces the far face (0..1): 1 with its middle at the front, falling off with the angle round to 0 a quarter turn
+ *  away and on round the near side (0 with no far face) */
+export function farness(s: SpireSpec, centre: number): number {
+  if (!s.far) return 0;
+  const c = circ(s);
+  let a = ((stripU(s, centre) - s.far.at) / c) * 2 * Math.PI;
+  a = Math.atan2(Math.sin(a), Math.cos(a));
+  return Math.max(0, Math.cos(a));
 }

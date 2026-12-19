@@ -15,6 +15,9 @@ const TS = 2;
 /** the spire's ledge look: stone, and the crumble tip it names (Dot's line for a crumbling ledge drawn so; the lead's words 12-19:
  *  "Shaky branches drop" was said over stone slabs). The engine sets it for a spire stage (lessons.ts setLessonLookTip, helpRung's words) */
 export const LEDGE_LOOK = { name: 'stone', crumbleTip: 'lesson.crumble.stone' } as const;
+/** the far face's own light: a cool, dim wash over the view, this strong at the far face's middle (farness 1); and its falls behind the
+ *  spire, this much wider than the rock each side (world px on the screen) */
+export const FAR_LIGHT = { tint: 'rgb(28, 46, 72)', alpha: 0.3, fallsOut: 110 } as const;
 /** a ledge's drawn face (world px): its top band and its full height under its floor line */
 export const LEDGE_FACE = { top: 9, h: 46 } as const;
 /** the ledge picture's length (world px): it repeats along a longer ledge */
@@ -251,6 +254,9 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
   for (let i = 0; i < ledges.length; i++) {
     const pl = ledges[i];
     if (pl.broken || pl.art) continue;
+    // (her ledge is drawn from its painting, drawHerLedge)
+    const hl = s.herLedge;
+    if (hl && pl.y === hl.y && pl.x >= hl.x0 - 1 && pl.x + pl.width <= hl.x1 + 1) continue;
     if (pl.y + LEDGE_FACE.h < v.camY || pl.y > v.camY + v.vh) continue;
     // (a crumbling ledge going: how far gone, 0..1; it shakes and is drawn a shade darker)
     const go = pl.fragileTimer === undefined ? 0 : Math.max(0, Math.min(1, 1 - pl.fragileTimer / (pl.crumbleAfter ?? CRUMBLE.hold)));
@@ -347,5 +353,43 @@ export function drawSpire(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireV
     ctx.drawImage(b.shade, 0, 0, b.shade.width, 1, L, S0, Rr - L, S1 - S0);
   }
   drawLedges(ctx, s, v, b, ledges, false);
+  if (s.herLedge) drawHerLedge(ctx, s, v, s.herLedge);
   ctx.restore();
+}
+
+/** her ledge's painting (160 x ... at 2x: 900 x 390, its walking line 202 px from its top), loaded once */
+const HER = { url: new URL('../../assets/w4-49/her-ledge.webp', import.meta.url).href, w: 450, h: 195, walk: 101 } as const;
+let herPic: HTMLImageElement | null = null, herStarted = false;
+function herLedgePic(): HTMLImageElement | null {
+  if (!herStarted && typeof Image !== 'undefined') {
+    herStarted = true;
+    const im = new Image();
+    im.onload = () => { herPic = im; };
+    im.src = HER.url;
+  }
+  return herPic;
+}
+
+/**
+ * Her ledge round the spire: the painting stretched over its floor (x0..x1), its walking line on the floor, drawn in slices sheared to the
+ * curve at the ledges' depth, the front half only (its far end turns away behind the rock). Device px, as drawSpire.
+ */
+function drawHerLedge(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, hl: { x0: number; x1: number; y: number }): void {
+  const im = herLedgePic();
+  if (!im) return;
+  const R = s.r + s.depth, k = v.k, top = hl.y - HER.walk;
+  if (top + HER.h < v.camY || top > v.camY + v.vh) return;
+  let a0 = (hl.x0 - v.centre) / s.r, a1 = (hl.x1 - v.centre) / s.r;
+  if (a1 < -Math.PI / 2 || a0 > Math.PI / 2) return;
+  a0 = Math.max(a0, -Math.PI / 2);
+  a1 = Math.min(a1, Math.PI / 2);
+  const span = hl.x1 - hl.x0, H = HER.h * k;
+  for (let c0 = a0; c0 < a1 - 1e-6; ) {
+    const da = Math.min(a1 - c0, sliceWidth(c0 < 0 ? c0 : c0 + 0.05, R, TILT_SIN, k)), c1 = c0 + da;
+    const fx0 = v.centre + c0 * s.r, fx1 = v.centre + c1 * s.r;
+    const u = ((fx0 - hl.x0) / span) * im.naturalWidth, uw = Math.max(0.5, ((fx1 - fx0) / span) * im.naturalWidth);
+    const yA = (top - v.camY - rise(R, c0)) * k, yB = (top - v.camY - rise(R, c1)) * k;
+    shearStamp(ctx, im, u, uw, im.naturalHeight, (v.axis + R * Math.sin(c0)) * k, (v.axis + R * Math.sin(c1)) * k, yA, yB, H);
+    c0 = c1;
+  }
 }

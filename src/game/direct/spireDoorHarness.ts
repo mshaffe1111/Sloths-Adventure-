@@ -5,7 +5,8 @@
  * The spire as 4-96's. He starts on ring 1. Along it: first a DEAD END (its mouth blocked by a rock fall: in, the alcove, back out),
  * then a DOOR, and past the door two buttresses (rock standing from the foot to well over his double jump) bar the walk round the near
  * face: the way on is through the door, half a turn round to its far mouth on the same ring, then on to the exit. Ring 0, the foot,
- * all the way round under it (a miss lands there; a climbing vine takes him back up to ring 1).
+ * all the way round under it (a miss lands there; a climbing vine takes him back up to ring 1). The FAR FACE is where the door comes
+ * out (spire.ts far): there the falls pour past behind the spire and its own light comes in.
  */
 import type { DirectLayout, Floor, Setting } from './lay.ts';
 import { circ, type SpireSpec } from '../spire/spire.ts';
@@ -22,7 +23,9 @@ const ring1 = (): number => DOOR_ROW.foot - DOOR_ROW.ringH;
 export function spireDoorSpec(): SpireSpec {
   const T = DOOR_ROW, c = 2 * Math.PI * T.r, s1 = T.x0 + T.start * c;
   const doors: SpireDoor[] = [{ x: Math.round(s1 + T.dead), y: ring1(), to: null }, { x: Math.round(s1 + T.door), y: ring1(), to: Math.round(s1 + T.door + c / 2) }];
-  return { r: T.r, ringH: T.ringH, ringY: T.foot, x0: T.x0, turns: T.turns, depth: T.depth, top: -4000, foot: T.foot + LEDGE_FACE.h, doors };
+  // (the far face: where the door comes out, half a turn round from it)
+  const far = { at: (((doors[1].to! - T.x0) % c) + c) % c };
+  return { r: T.r, ringH: T.ringH, ringY: T.foot, x0: T.x0, turns: T.turns, depth: T.depth, top: -4000, foot: T.foot + LEDGE_FACE.h, doors, far };
 }
 
 export function spireDoorLayout(_setting: Setting): DirectLayout {

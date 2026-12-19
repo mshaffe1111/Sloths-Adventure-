@@ -105,9 +105,10 @@ import { drawFrogSprite } from './frogSprite.ts';
 import { drawCaimanSprite } from './caimanSprite.ts';
 import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
-import { spireCamX, type SpireSpec } from './spire/spire.ts';
-import { clipOutsideRock, drawSpire, LEDGE_LOOK, spireArtRelease } from './spire/spireArt.ts';
+import { farness, spireCamX, type SpireSpec } from './spire/spire.ts';
+import { clipOutsideRock, drawSpire, FAR_LIGHT, LEDGE_LOOK, spireArtRelease } from './spire/spireArt.ts';
 import { SpireCtx } from './spire/spireCtx.ts';
+import { drawFallBodies } from './w4FallsArt.ts';
 import { doorAt, doorFrame, type DoorRun } from './spire/spireDoor.ts';
 import { drawDoorMouth } from './spire/spireDoorArt.ts';
 import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
@@ -9777,9 +9778,13 @@ export class GameEngine {
     const vw = this.camera.viewportWidth, vh = this.camera.viewportHeight;
     const stripVh = vh > vw ? (WORLD_VIEW_H * vw) / PORTRAIT_VIEW_W : vh;
     // (the backdrop only round the rock: the rock is opaque, so what it covers is never drawn, spireArt.ts clipOutsideRock)
+    // (how much the far face is at the front: its falls behind the spire and its own light, spire.ts farness)
+    const far = farness(s, this.camera.x + vw / 2);
     ctx.save();
     clipOutsideRock(ctx, s, vw / 2, this.camera.y, vw, vh);
     renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
+    // (the far face: the falls pour past behind the spire, World 4's own falls, faded in by the angle round)
+    if (far > 0.02) drawFallBodies(ctx, { x: vw / 2 - s.r - FAR_LIGHT.fallsOut, width: 2 * (s.r + FAR_LIGHT.fallsOut), top: 0, bottom: vh }, 1, this.gameTime, far);
     ctx.restore();
     profMark(ctx, 'bg');
     const k = dpr * this.zoom, t = this.gameTime;
@@ -9831,6 +9836,13 @@ export class GameEngine {
     // (the zones' own effects over him: a gust's streaks down its lane, zoneArt.ts drawZoneEffects; the lead's send-back 12-19)
     drawZoneEffects(wf, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     this.spireCtx.end();
+    // (the far face's own light over everything there, him too: cool and dim, faded in by the angle round)
+    if (far > 0.02) {
+      ctx.globalAlpha = far * FAR_LIGHT.alpha;
+      ctx.fillStyle = FAR_LIGHT.tint;
+      ctx.fillRect(0, 0, vw, vh);
+      ctx.globalAlpha = 1;
+    }
     if (this.pieces.length) { drawPieces(this.pieces, ctx, 'screen', this.pieceHost); drawPieces(this.pieces, ctx, 'glow', this.pieceHost); }
     this.drawIris(ctx);
   }

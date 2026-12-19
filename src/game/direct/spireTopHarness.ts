@@ -26,7 +26,8 @@ const ringY = (k: number): number => TOP_ROW.foot - k * TOP_ROW.ringH;
 export function spireTopSpec(): SpireSpec {
   const T = TOP_ROW, c = 2 * Math.PI * T.r, s2 = T.x0 + 2 * c;
   return { r: T.r, ringH: T.ringH, ringY: T.foot, x0: T.x0, turns: T.turns, depth: T.depth, top: -4000, foot: T.foot + LEDGE_FACE.h,
-    exitDoor: { x: Math.round(s2 + T.door), y: ringY(T.rings + 1) } };
+    exitDoor: { x: Math.round(s2 + T.door), y: ringY(T.rings + 1) },
+    herLedge: { x0: Math.round(s2 + T.ledge.x0), x1: Math.round(s2 + T.ledge.x1), y: ringY(T.rings + 1) } };
 }
 
 export function spireTopLayout(_setting: Setting): DirectLayout {
