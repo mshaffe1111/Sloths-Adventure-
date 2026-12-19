@@ -33,10 +33,12 @@ import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
  *   pool    a level stretch at least this long (px) is a rest pool: the dip lies on its middle
  *   lipCut  the lip picture is drawn from this x of it (world px): its flat top and face; the ramp left of it lies under the crust
  *   face    under a lip end the rock breaks off: every `step` px down it steps in by the `jag` profile plus `slant` a step, `max` at most
+ *   col     the rock under a run is drawn in columns this wide (px, a 512 tile's divisor), each from its own highest surface down
  */
 export const MOSS_LAY = {
   bend: 0.05, slice: 128, turn: 0.25, pool: 200, lipCut: 100,
   face: { step: 46, jag: [0, 16, 6, 24, 10, 30, 14, 4], slant: 5, max: 90 },
+  col: 128,
 } as const;
 /**
  * His slide frames (drawHero):
@@ -263,22 +265,36 @@ function drawBody(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: nu
   const pic = gorgePic('face');
   if (!pic) return;
   const T = GORGE_ART.face;
-  let ymin = Infinity;
   ctx.save();
   ctx.beginPath();
   const last = m.x.length - 1, d = MOSS_ART.crust.h / 2;
   // (a lip end in view: the rock under it breaks off in a rough undercut face, never a ruler line down the screen)
   if (j0 === 0 && m.run.ends[0] === 'lip') breakFace(ctx, m.x[0], m.y[0] + d, foot, 1, true);
   else ctx.moveTo(m.x[j0], foot);
-  for (let j = j0; j <= j1; j += 4) { ctx.lineTo(m.x[j], m.y[j] + d); ymin = Math.min(ymin, m.y[j]); }
+  for (let j = j0; j <= j1; j += 4) ctx.lineTo(m.x[j], m.y[j] + d);
   ctx.lineTo(m.x[j1], m.y[j1] + d);
   if (j1 === last && m.run.ends[1] === 'lip') breakFace(ctx, m.x[last], m.y[last] + d, foot, -1, false);
   else ctx.lineTo(m.x[j1], foot);
   ctx.closePath();
   ctx.clip();
-  const x0 = m.x[j0], x1 = m.x[j1], y0 = Math.max(top, ymin);
-  for (let tx = Math.floor(x0 / T.w) * T.w; tx < x1; tx += T.w)
-    for (let ty = Math.floor(y0 / T.h) * T.h; ty < foot; ty += T.h) ctx.drawImage(pic, tx, ty, T.w, T.h);
+  // (the rock in columns MOSS_LAY.col wide, each drawn only from its own highest surface down: never a whole tile under the clip, which
+  //  is what the screen fills (drawcheck's drawImageScreens: whole tiles drew ~4x the body's own area, 4-42 sideways over its limit))
+  const C = MOSS_LAY.col, sx = pic.naturalWidth / T.w, sy = pic.naturalHeight / T.h;
+  let q = j0;
+  for (let cx = Math.floor(m.x[j0] / C) * C; cx < m.x[j1]; cx += C) {
+    // (the column's highest surface: every row inside it and the rows either side of it)
+    while (q < j1 && m.x[q + 1] <= cx) q++;
+    let hi = m.y[q];
+    for (let k = q; k <= j1; k++) { hi = Math.min(hi, m.y[k]); if (m.x[k] >= cx + C) break; }
+    const a = Math.max(cx, m.x[j0]), b = Math.min(cx + C, m.x[j1]);
+    const y0 = Math.max(top, hi + d);
+    if (!(b > a) || !(foot > y0)) continue;
+    const tx = Math.floor(a / T.w) * T.w;
+    for (let ty = Math.floor(y0 / T.h) * T.h; ty < foot; ty += T.h) {
+      const ya = Math.max(y0, ty), yb = Math.min(foot, ty + T.h);
+      ctx.drawImage(pic, (a - tx) * sx, (ya - ty) * sy, (b - a) * sx, (yb - ya) * sy, a, ya, b - a, yb - ya);
+    }
+  }
   ctx.restore();
 }
 
