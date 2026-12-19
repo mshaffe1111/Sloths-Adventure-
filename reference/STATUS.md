@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:56 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:59 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -227,3 +227,6 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   on 83f5978e6, green on head, plant caught; lock 4-1..4-6 6/6. Shipped shelves over open air: 4-1 1, 4-2 24, 4-3 10, 4-5 1, 4-6 7.
   LOOKED at 4-2 x3250 and 4-6 x10860: 4-2 now reads as a floor, ACCEPTED; 4-6 over the painted rest nook read better before: SENT BACK,
   a shelf over a painted piece that draws its own floor gets its lip only. Ships with 4-7's release (it changes shipped stages' look).
+- 1:59 PM: REL-45 phase 2 read: every check green on aa00697df, full drawcheck running alone. Its freeze plan accepted with one change: BOTLEAF2 also touches two test files (offWay.test, netFarBots.test), so the carry diff also leaves out *.test.ts and names them; no game file may differ. FREEZE word waits on BOTLEAF2 (sweeps to ~2:20 PM). My note to REL-45 carried a typed stamp "1:59 PM" when the clock read 1:58; owned.
+- 1:59 PM: ENG-49B 31edb38e1 (spire-top camera) LOOKED at topcam 412x915/915x412 top: camera ACCEPTED (gate and its call under the band, feet in view). SENT BACK two faults in the same stills: (1) a thin dark line up the spire's left edge past the wall's top into the sky; (2) the exit gate floats ~25-45 px over the ledge near the right rim. Rule: what stands on a ledge has its foot on the ledge's drawn top at its own point of the round, at every turn; tested at front, half-way, rim, with a plant.
+
