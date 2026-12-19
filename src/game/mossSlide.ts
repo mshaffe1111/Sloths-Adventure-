@@ -69,6 +69,17 @@ export const MOSS = {
   hurtKeep: 0.6,
 } as const;
 
+/** a pickup over a moss run he comes onto is in his reach from this far under its surface to this far over it (px): a jump off the slope's
+ *  face rises about 108 px (levelCheck.ts JUMP_RISE) and a little; the level check and flowerReach judge a pickup over a run by this */
+export const MOSS_PICK = { over: 130, under: 5 } as const;
+
+/** is (x, y) a pickup over this run within his reach of its surface (MOSS_PICK)? */
+export function mossPickup(m: MossPath, x: number, y: number): boolean {
+  if (x < m.x0 || x > m.x1) return false;
+  const sy = mossAt(m, mossS(m, x)).y;
+  return y <= sy + MOSS_PICK.under && y >= sy - MOSS_PICK.over;
+}
+
 /** a run made ready: its table along the length */
 export interface MossPath {
   run: MossRun;
