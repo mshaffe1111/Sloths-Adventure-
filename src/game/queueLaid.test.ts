@@ -59,6 +59,10 @@ const MUST: GuideLine = { key: 'engine:w4.keeper', text: "It's watching its stai
 const OUCH: GuideLine = { key: 'engine:w4.rockHit', text: 'Ouch! Lift your thumb before the shadow.', kind: 'struggle', who: 'Dot', source: 'engine' };
 const SPIRE: GuideLine = { key: 'engine:say.toy.spire', text: "Her spire. That's where we're going, isn't it?", kind: 'story', who: 'Dot', source: 'engine', laid: true };
 const LOOKOUT = 3260;
+/** the lead's blink floor (12-19 12:19 PM, dotGuide.ts GUIDE.blinkMs): a card that has just landed keeps the screen 0.5 s, so the level's line
+ *  may start that much after its place: at `speed` px/s, 40 px (a tick and Dot's step) + half a second's walk */
+const BLINK_MS = 500;
+const allowance = (speed: number) => 40 + Math.ceil((speed * BLINK_MS) / 1000);
 
 /** a line to send: at game time `g`, or once he reaches `x`; `until`: sent again each frame until it has started once (the wayside fern
  *  hint: wayside.ts dueLine gives it again until it has been shown, so one dropped waiting by the LATE window is queued afresh) */
@@ -108,11 +112,12 @@ function collarReport(said: Said[]): { at?: number; up?: number; why?: string; l
   return { at: c?.x, up: c?.ms, why: c?.why, line: c ? `collar at x${c.x} (${c.x - LOOKOUT} px from the lookout ${LOOKOUT}), up ${c.ms} ms, ended '${c.why}'${again ? `; ${again}` : ''}` : 'collar NEVER on the card' };
 }
 
-test('5a. 4-8 fresh: the collar teach is said at its place (x2850), before the keeper\'s must line, though the fern clue is on the card', () => {
-  const runs: Array<{ name: string; tr: Track; fernAt: number }> = [
-    { name: 'the page track (76da216d5), fern first shown', tr: KID_FRESH, fernAt: 3.5 },
-    { name: 'the page track, fern back as a repeat', tr: KID_FRESH, fernAt: 2.7 },
-    ...[200, 240, 290].map((v) => ({ name: `${v} px/s, fern first shown`, tr: walk(v), fernAt: 3.5 })),
+test('5a. 4-8 fresh: the collar teach is said at its place (x2850, the blink floor allowed), before the keeper\'s must line, though the fern clue is on the card', () => {
+  // (the page track walks at 290 px/s through x2850: 2748 at 10.5 s, 2922 at 11.1 s)
+  const runs: Array<{ name: string; tr: Track; fernAt: number; speed: number }> = [
+    { name: 'the page track (76da216d5), fern first shown', tr: KID_FRESH, fernAt: 3.5, speed: 290 },
+    { name: 'the page track, fern back as a repeat', tr: KID_FRESH, fernAt: 2.7, speed: 290 },
+    ...[200, 240, 290].map((v) => ({ name: `${v} px/s, fern first shown`, tr: walk(v), fernAt: 3.5, speed: v })),
   ];
   const bad: string[] = [];
   for (const r of runs) {
@@ -120,7 +125,7 @@ test('5a. 4-8 fresh: the collar teach is said at its place (x2850), before the k
     const c = collarReport(said);
     const must = said.find((s) => s.key === MUST.key);
     console.log(`# 5a ${r.name}: ${c.line}; the must at x${must?.x}`);
-    if (c.at === undefined || c.at > 2850 + 40) bad.push(`${r.name}: ${c.line}: ${trace(said)}`);
+    if (c.at === undefined || c.at > 2850 + allowance(r.speed)) bad.push(`${r.name}: ${c.line} (its place 2850, the blink floor allows +${allowance(r.speed)}): ${trace(said)}`);
     if (!must || (c.at !== undefined && must.x < c.at)) bad.push(`${r.name}: the must at x${must?.x} came before the collar: ${trace(said)}`);
     // (the fern clue, cut before its minimum by the collar, comes back and is seen: up its minimum time, or still up at the end)
     if (!said.some((s) => s.key === FERN.key && (s.ms === undefined || s.ms >= GUIDE.minShowMs))) bad.push(`${r.name}: the fern clue was never seen: ${trace(said)}`);
@@ -217,7 +222,7 @@ function toyRow(o: { flag: number; teachAt: number; storyBack: number; width?: n
 }
 
 /** walk him east at `speed` to the exit; every line that STARTS on the card (queueThree.test.ts's harness: the page's path, untapped) */
-function play(l: DirectLayout, speed: number): Said[] {
+function play(l: DirectLayout, speed: number, o: { holdAt?: number; holdS?: number } = {}): Said[] {
   try { localStorage.clear(); } catch { /* none */ }
   forgetSent();
   DIRECT_LEVELS[ID] = { id: ID, layouts: [{ normal: l, easy: l }] };
@@ -244,9 +249,12 @@ function play(l: DirectLayout, speed: number): Said[] {
         if (ll) dot.say(lessonSaidBy(ll, true), clock);
       };
       const toX = l.exit.x + 40;
-      const frames = Math.round(30 * ((toX - x) / speed + 1));
+      // (`holdAt`: he stands there `holdS` seconds on his way)
+      let held = 0;
+      const frames = Math.round(30 * ((toX - x) / speed + 1 + (o.holdS ?? 0)));
       for (let i = 0; i < frames; i++) {
-        if (x < toX) x = Math.min(toX, x + speed / 30);
+        if (o.holdAt !== undefined && x >= o.holdAt && held < (o.holdS ?? 0) * 30) held++;
+        else if (x < toX) x = Math.min(toX, x + speed / 30);
         sim.stand(x, FLOOR);
         sim.frame({});
         clock += 1000 / 30;
@@ -271,7 +279,7 @@ function play(l: DirectLayout, speed: number): Said[] {
   }
 }
 
-test('5d. the toy row, the real engine: each laid line starts at its place; the flag lesson and the goal line are still said', () => {
+test('5d. the toy row, the real engine: each laid line starts at its place (the blink floor allowed); the flag lesson and the goal line are still said', () => {
   const bad: string[] = [];
   for (const c of [{ speed: 180, teachAt: 120, storyBack: 120 }, { speed: 260, teachAt: 120, storyBack: 120 }, { speed: 260, teachAt: 220, storyBack: 200 }]) {
     const l = toyRow({ flag: 1400, teachAt: c.teachAt, storyBack: c.storyBack });
@@ -280,10 +288,64 @@ test('5d. the toy row, the real engine: each laid line starts at its place; the 
     console.log(`# 5d ${name}: ${trace(said)}`);
     const teach = said.find((s) => s.text === TEACH), story = said.find((s) => s.text === STORY);
     const tAt = 1400 + c.teachAt, sAt = l.exit.x - c.storyBack;
-    if (!teach || teach.x > tAt + 40) bad.push(`${name}: the teach line at x${teach?.x}, laid ${tAt}: ${trace(said)}`);
-    if (!story || story.x > sAt + 40) bad.push(`${name}: the story line at x${story?.x}, laid ${sAt}: ${trace(said)}`);
+    if (!teach || teach.x > tAt + allowance(c.speed)) bad.push(`${name}: the teach line at x${teach?.x}, laid ${tAt} (+${allowance(c.speed)} allowed): ${trace(said)}`);
+    if (!story || story.x > sAt + allowance(c.speed)) bad.push(`${name}: the story line at x${story?.x}, laid ${sAt} (+${allowance(c.speed)} allowed): ${trace(said)}`);
     if (!said.some((s) => s.text === FLAG_LINE)) bad.push(`${name}: the flag lesson was never said: ${trace(said)}`);
     if (!said.some((s) => s.text === GOAL_LINE)) bad.push(`${name}: the goal line was never said: ${trace(said)}`);
   }
   assert.deepEqual(bad, []);
+});
+
+// ── the lead's two rulings on the first page pairs (12-19 12:19 PM) ──
+
+test('5g. F1, the blink floor: a card that has just LANDED keeps the screen 0.5 s before the level\'s new line comes in; one not yet landed is cut at once', () => {
+  const runOne = (saidAfterStart: number) => {
+    const q = new GuideQueue(true, TIPS_GAP);
+    q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+    const dot = new DotSay(q, 'teach', new Set(), new Set());
+    const t0 = 20000, rows: Array<{ ev: string; key: string; t: number }> = [];
+    dot.say(FERN, t0);
+    for (let clock = t0; clock < t0 + 6000; clock += 1000 / 30) {
+      if (clock - t0 >= saidAfterStart && clock - t0 < saidAfterStart + 1000 / 30) dot.say(COLLAR, clock);
+      q.tick(clock, { danger: false, moveCount: () => 0 } as never);
+      // (Dot lands with the card 0.6 s after it starts)
+      if (q.cur && clock - q.cur.startedAt >= 600) q.onScreen(clock);
+      for (const ev of q.drain()) rows.push({ ev: ev.type === 'start' ? 'start' : `end ${ev.why}`, key: ev.show.line.key, t: Math.round(clock - t0) });
+    }
+    return rows;
+  };
+  // (the fern card lands at 0.6 s; the collar is said 0.1 s after: it starts at the landing + 0.5 s, not at once, not after 1.5 s)
+  const a = runOne(700);
+  const at = a.find((r) => r.ev === 'start' && r.key === COLLAR.key)?.t ?? -1;
+  // (she lands on the first tick 600 ms or more after the start, 633 ms at 30 fps; the floor ends 500 ms after: the next tick)
+  assert.ok(at >= 600 + BLINK_MS && at <= 633 + BLINK_MS + 40, `landed: the collar at ${at} ms (the fern landed at ~633; blink floor ${BLINK_MS}): ${JSON.stringify(a)}`);
+  // (said at 0.3 s, Dot still flying in with the fern card: the collar at once, the fern card after it)
+  const b = runOne(300);
+  const bt = b.find((r) => r.ev === 'start' && r.key === COLLAR.key)?.t ?? -1;
+  assert.ok(bt >= 300 && bt <= 300 + 40, `not landed: the collar at ${bt} ms (said at 300): ${JSON.stringify(b)}`);
+});
+
+/**
+ * 4-2's case as a toy row in the real engine (the real 4-2 on the page's track stalls the engine's clock where the bot's track leaves the
+ * floor, so it is laid as a toy): a gust lane whose chime hangs at C, the level's row naming the chimes 60 px past it (4-2: the chime at
+ * 5440, the row at 5500), and he stands 480 px before the row while that chime rings (4-2: x5020, the kit's line started there), then walks
+ * on at the adult's 280 px/s. Fresh save, Tips (Normal's default).
+ */
+const ROW_TEXT = 'Hear the chimes? A gust is coming. Ride it!';
+function chimeRow(): DirectLayout {
+  const C = 2440, l = toyRow({ flag: 600, teachAt: 120, storyBack: 120, width: 5200 });
+  l.beats[0].says = [{ x: C + 60, text: ROW_TEXT, teach: true, thing: 'chimes' }];
+  l.beats[0].flags = [];
+  l.beats[0].gusts = [{ x0: C + 40, x1: C + 1400, floor: FLOOR, dir: 1, chimes: [C] }];
+  return l;
+}
+
+test('5h. F2 (4-2\'s case, a toy in the real engine): the kit\'s chime line waits behind the level\'s row that names the chimes 480 px ahead; the row is on the card at its place', () => {
+  const C = 2440;
+  const said = play(chimeRow(), 280, { holdAt: C + 60 - 480, holdS: 9 });
+  console.log(`# 5h ${trace(said)}`);
+  const row = said.find((x) => x.text === ROW_TEXT);
+  const kit = said.find((x) => x.text === "Chimes! Wind's coming.");
+  assert.ok(row && row.x <= C + 60 + allowance(280), `the row on the card at its place (${C + 60}): ${trace(said)}`);
+  assert.ok(!kit || kit.t > row!.t, `the kit's chime line did not go ahead of the row: ${trace(said)}`);
 });

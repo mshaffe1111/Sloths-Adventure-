@@ -14,7 +14,7 @@ import { goalLine, sealedLine } from './stagePlan.ts';
 import { bindSent, FIRST_OF_STAGE, forgetSent, markTipHeard, tipHeard } from './tipMemory.ts';
 import { FERN, inHollow, newFernRun, thingWords, type ThingId, stepCover, stepFern, type FernRun, type FernView, type LightQuery } from './fernPiece.ts';
 import { drawFoundThing, drawGlowMushrooms, drawHollowBack, drawHollowCover, drawSearchFern, warmFernArt } from './fernArt.ts';
-import { FERN_HMM, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
+import { FERN_HMM, laidAhead, teachDue, zoneLine, zoneLineHushed, zoneLineNear, zoneLineWaits } from './dotTips.ts';
 import { harmlessPass, hidden, lureShadow, newWatch, sees, shadowX as plainShadowX, stepWatch, WATCH, zoneAt, type WatchState } from './watcher.ts';
 import { drawPostItem } from './postDraw.ts';
 import { stretchAt } from './chase.ts';
@@ -11078,6 +11078,9 @@ export class GameEngine {
         //  lesson. 4-4's kit chime tip fired 240 px before the stage's chime row and, on Help, that row was then the same thing again)
         // (`at`: where the thing it is about stands, the ringing chime: only a teach laid at or before it is due for it)
         if (o?.thing && teachDue(o.thing, this.proto?.hints ?? [], p.x, o.at)) return;
+        // (ENG-DOTQ, the lead's ruling 12-19 12:19 PM: nor while a line the level lays naming the same thing stands just ahead of him
+        //  (dotTips laidAhead): the kit's line waits behind the level's, and once that has shown the thing is taught)
+        if (o?.thing && laidAhead(o.thing, this.proto?.hints ?? [], p.x, this.mode.travel === 'right' ? 1 : this.mode.travel === 'left' ? -1 : 0)) return;
         markTipHeard(id, key);
         // (a story moment, o.story: its speaker named and held as a story line the stage lays, GuideOpts `laid`: the 60 s wait)
         const g = {

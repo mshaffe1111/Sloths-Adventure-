@@ -158,6 +158,9 @@ export const GUIDE = {
   storyGapMs: 8000,
   /** any other line waits this short breath */
   breathMs: 600,
+  /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a card that has landed keeps the screen at least this long before the level's new line
+   *  comes in over it: it does not blink (4-2 on the page: the opening aside landed and was cut 0.03 s later). One not yet landed is cut at once */
+  blinkMs: 500,
   /** default queue waits by kind (ms): a tip for a spot he has run past is old news, a story line can wait a while */
   waitMs: { must: 12000, danger: 2500, teach: 12000, goal: 30000, struggle: 15000, info: 9000, story: 60000, journal: 120000 } as Record<GuideKind, number>,
   /** the pause menu shows this many of her last lines */
@@ -286,6 +289,8 @@ export interface Showing {
   n: number;
   /** its bubble has appeared (onScreen) */
   onScreen?: boolean;
+  /** ENG-DOTQ: when it landed (onScreen): a card just landed keeps the screen GUIDE.blinkMs (ownCutIn), so it never blinks */
+  landedAt?: number;
   /** the tap's lesson rides on this card (TAP_HINT): its words are read too */
   hint?: string;
   /** ENG-QUEUE4: this card has been on the card before (the same key started earlier, or the same words heard this stage): a repeat. It
@@ -564,6 +569,8 @@ export class GuideQueue {
     // (the goal line waiting holds the level's other lines (it goes next, ENG-QUEUE4), but not its NEW one)
     if (this.waiting.some((x) => x.line.goalNext) && !this.waiting.some(first)) return false;
     const early = !!cur && !unseen && now - cur.startedAt < GUIDE.minShowMs;
+    // (ENG-DOTQ: a card that has just landed keeps the screen GUIDE.blinkMs: no blink)
+    if (cur?.landedAt !== undefined && now - cur.landedAt < GUIDE.blinkMs) return false;
     if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs) return false;
     let w: Waiting | null = null;
     for (const x of this.waiting) {
@@ -1026,6 +1033,7 @@ export class GuideQueue {
     const c = this.cur;
     if (!c || c.onScreen) return;
     c.onScreen = true;
+    c.landedAt = now;
     // (on the phone, R-165.175: from the moment it is on screen, however long her flight; 1-2 measured 3.7 s on screen of a 5 s line)
     if (now > c.startedAt) c.startedAt = this.readDone ? now : Math.min(now, c.startedAt + 1500);
   }
