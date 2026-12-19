@@ -488,9 +488,11 @@ export class RealReach {
       if (p.grounded) offMoss = false;
       const pad: Pad = {};
       const steer = (aim: number) => {
-        // (flung off the moss faster than his run: his own speed is the cap, not his run's, so he brakes only where he would overshoot the
-        //  aim; the engine keeps a moss throw's speed unless pressed against (engine.ts mossCarry). Capped at run speed, the throw was
-        //  braked by the way back pressed against it and fell short of a gap the engine crosses: 4-7's 680 px leaf gap, ENG-MOSSEND)
+        // (flung off the moss: the engine keeps a moss throw's speed unless pressed against (engine.ts mossCarry). Short of a floor he is
+        //  going to, nothing is pressed; past its edge, or for a pickup, his own speed is the cap, not his run's, so he brakes only where
+        //  he would overshoot. Capped at run speed, the way back was pressed against the throw and he fell short of a gap the engine
+        //  crosses: 4-7's 680 px leaf gap, ENG-MOSSEND)
+        if (offMoss && target.kind !== 'c' && (aim - p.x) * p.vx > 0 && (p.vx > 0 ? p.x < target.x0 : p.x > target.x1)) return;
         const cap = offMoss ? Math.max(PHYS.maxRun, Math.abs(p.vx)) : PHYS.maxRun;
         const want = Math.max(-cap, Math.min(cap, (aim - p.x) * 4));
         const d = want - p.vx;
