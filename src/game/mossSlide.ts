@@ -448,3 +448,63 @@ export function mossCamBox(paths: readonly MossPath[], x: number, y: number, vx:
   const x0 = vx >= 0 ? x - 30 + lag : Math.min(x - 30, ax - 30), x1 = vx >= 0 ? Math.max(x + 30, ax + 30) : x + 30 - lag;
   return { x0, x1, y0: Math.min(y - 104, gy - 104), y1: Math.max(y + 12, gy + 12) };
 }
+
+/**
+ * A FLAG ON A RUN (ENG-MOSSBODY job 4; the lead's ruling 12-19: 4-7's runs are longer than the flags' spacing, so a flag may stand on a
+ * run). Put back at a flag on a run, he comes back RIDING, with the speed a ride from the run's top has at that point, so what comes
+ * after it (a crest, a lip's throw) goes as it does on the way down. The ride: walked onto the higher ground end at walking pace (as the
+ * level check's entries are), nothing pressed on the slopes, walking on (the run's way) after a stop on level moss; to the flag's x.
+ * Null where that ride never reaches it on the moss: past a throw (a lip, a crest taken fast), off a ground end, or stopped in a valley
+ * (the level check refuses a flag there). The ride's speed along the run, + toward its right end.
+ */
+export function mossFlagRide(m: MossPath, x: number, easy: boolean): { s: number; v: number } | null {
+  if (x < m.x0 || x > m.x1) return null;
+  const E = m.run.ends, P = m.run.pts;
+  // (from the higher ground end; a run with one ground end, from that one)
+  const from: 0 | 1 = E[0] !== 'ground' ? 1 : E[1] !== 'ground' ? 0 : P[0].y <= P[P.length - 1].y ? 0 : 1;
+  if (E[from] !== 'ground') return null;
+  const dir: -1 | 1 = from === 0 ? 1 : -1;
+  const target = mossS(m, x);
+  const r: MossRide = { run: 0, s: from === 0 ? 0 : m.len, v: dir * PHYS.maxRun * Math.cos(mossAt(m, from === 0 ? 0 : m.len).a) };
+  if ((target - r.s) * dir <= 0) return { s: target, v: r.v };
+  let walk: -1 | 0 | 1 = 0;
+  for (let t = 0; t < 600 * 30; t++) {
+    const s0 = r.s, v0 = r.v;
+    const o = mossStep([m], r, { dir: walk, easy }, 1 / 30);
+    if (o.kind !== 'on') return null;
+    if ((r.s - target) * dir >= 0) {
+      // (crossed the flag this step: his speed there, between the step's two)
+      const u = Math.abs(r.s - s0) > 1e-9 ? (target - s0) / (r.s - s0) : 1;
+      return { s: target, v: v0 + (r.v - v0) * u };
+    }
+    if (r.v === 0) {
+      if (mossValley(m, r.s)) return null;
+      walk = dir;
+    } else if (Math.abs(r.v) > PHYS.maxRun) walk = 0;
+  }
+  return null;
+}
+
+/**
+ * Why a flag on a run is refused (the level check, levelCheck.ts checkpoints; null: it stands): a flag in a VALLEY (stopped there, the
+ * set-back would put him back where he stops again), one the ride from the run's top never reaches on the moss (past a throw, off a
+ * ground end, stopped in a valley before it: mossFlagRide), and one whose ride ON from it stops in a valley (put back there, set back
+ * there, for ever).
+ */
+export function mossFlagFault(m: MossPath, x: number, easy: boolean): string | null {
+  const f = mossFlagRide(m, x, easy);
+  if (!f) return 'the ride from the run\'s top never reaches it on the moss (past a throw, or stopped in a valley before it)';
+  if (Math.abs(f.v) < 1e-6 && mossValley(m, f.s)) return 'it stands in a valley';
+  const r: MossRide = { run: 0, s: f.s, v: f.v };
+  const dir = Math.sign(f.v) || 1;
+  let walk: -1 | 0 | 1 = 0;
+  for (let t = 0; t < 600 * 30; t++) {
+    const o = mossStep([m], r, { dir: walk, easy }, 1 / 30);
+    if (o.kind !== 'on') return null;
+    if (r.v === 0) {
+      if (mossValley(m, r.s)) return `its ride on stops in a valley at x ${Math.round(mossAt(m, r.s).x)}`;
+      walk = dir > 0 ? 1 : -1;
+    } else if (Math.abs(r.v) > PHYS.maxRun) walk = 0;
+  }
+  return 'its ride on never leaves the run';
+}
