@@ -1,0 +1,17 @@
+ENG-NETREACH (ENG-FERN's job 2): THE CHECKERS CLIMB NETS. Engine work, Opus 5.5 high. It unblocks REL-45's freeze (0.10.15).
+Same rules as your first brief (the lead's session, times from date, hashes from git, the message queue).
+BASE: origin/release-0.10.15, its current head (say which). Branch t-eng-netreach. Read on that base: src/game/realReach.ts,
+src/game/levelCheck.ts (:1074 nets as links; :1214 nearReachable), src/game/w4RealReach.test.ts, the nets piece (grep NET/netPiece),
+src/game/direct/level45.ts, and how ENG-45A taught its bots nets (t-eng-45a: 465a7c759 netBot reach, toy 4-55; its REPORT's job 6).
+THE FAULTS (REPORTED by REL-45 and DIRECT-45P, 12:00 PM; red on 4-5's own head 244bafe7b too):
+1. w4RealReach '4-5 in the real engine': "the shrine is never reached ... stranded at p1.0" (x 20..1295, then p2): realReach (the
+   real-engine search) climbs no nets, so it cannot cross 4-5, a stage of nets.
+2. levelCheck's pickups: nearReachable counts a pickup only within 150 px / 190 px above a reachable LEDGE; a petal held on a net with no
+   ledge beside it reads as out of reach, though he climbs right past it.
+THE JOB: (1) realReach climbs nets the way the engine does (grab, climb up/down/across, the knots and tears as 4-5 lays them, let go),
+by the pieces' own state, no stage ids; (2) nearReachable counts a pickup within reach of a net's climbable area as reached.
+BAR: w4RealReach 4-5 red on base -> green (Normal and Easy), plants red (nets off in realReach; nearReachable without nets), every other
+RealReach stage identical (count lines base vs head), levelCheck/pickupCheck tests green, the touched set (direct importers of what you
+change) in fresh processes, lockall --layouts 16 --check (first line names the head), tsc. DIRECT-45P's petals (t-direct-45p) on a
+scratch merge: pickupCheck [] with any petal it moves onto a net named.
+CHECKPOINTS: the cause and plan (20 min); the head with the bar. BUDGET 1 h 15; hard stop 1 h 45 from start.
