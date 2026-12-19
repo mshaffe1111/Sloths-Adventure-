@@ -104,3 +104,31 @@ test("a ground square is drawn over its ink box alone, on the whole square's own
   assert.deepEqual([q.sx, q.sy, q.sx + q.sw, q.sy + q.sh], [100, 300, whole.sx + whole.sw, whole.sy + whole.sh], 'cut to the box and the square');
   assert.ok(q.sw * q.sh < whole.sw * whole.sh / 2);
 });
+
+test("a shadow or filter set on the context's own setters is followed, and a restore takes it back", () => {
+  /** shadow and filter as accessors on the prototype, as a browser's context has them */
+  class AccCtx extends FakeCtx {
+    constructor() { super(); for (const k of ['shadowBlur', 'shadowOffsetX', 'shadowOffsetY', 'filter']) delete (this as Record<string, unknown>)[k]; }
+  }
+  Object.defineProperty(AccCtx.prototype, 'shadowBlur', { configurable: true, get(this: { blurV?: number }) { return this.blurV ?? 0; }, set(this: { blurV?: number }, v: number) { this.blurV = v; } });
+  for (const k of ['shadowOffsetX', 'shadowOffsetY']) Object.defineProperty(AccCtx.prototype, k, { configurable: true, get(this: Record<string, number>) { return this['_' + k] ?? 0; }, set(this: Record<string, number>, v: number) { this['_' + k] = v; } });
+  Object.defineProperty(AccCtx.prototype, 'filter', { configurable: true, get(this: { filterV?: string }) { return this.filterV ?? 'none'; }, set(this: { filterV?: string }, v: string) { this.filterV = v; } });
+  // (the saved state for the accessors above: kept on the instance)
+  AccCtx.prototype.save = function (this: FakeCtx & { blurV?: number; filterV?: string; acc?: Array<[number, string]> }) { FakeCtx.prototype.save.call(this); (this.acc ??= []).push([this.blurV ?? 0, this.filterV ?? 'none']); };
+  AccCtx.prototype.restore = function (this: FakeCtx & { blurV?: number; filterV?: string; acc?: Array<[number, string]> }) { FakeCtx.prototype.restore.call(this); const s = this.acc?.pop(); if (s) [this.blurV, this.filterV] = s; };
+  const run = (draw: (g: CanvasRenderingContext2D) => void) => {
+    const f = new AccCtx();
+    const g = f as unknown as CanvasRenderingContext2D;
+    const t = trackInk(g);
+    draw(g);
+    const b = t.stop();
+    assert.equal(Object.getOwnPropertyDescriptor(f, 'shadowBlur'), undefined, 'the watch on the setter is taken off');
+    return b;
+  };
+  const all = { x0: 0, y0: 0, x1: 200, y1: 100 };
+  assert.ok(holds(run((g) => { g.shadowBlur = 6; g.fillRect(10, 10, 4, 4); }), all), 'a shadow set: the whole clip');
+  assert.ok(holds(run((g) => { g.filter = 'blur(3px)'; g.fillRect(10, 10, 4, 4); }), all), 'a filter set: the whole clip');
+  assert.ok(holds(run((g) => { g.shadowOffsetY = 5; g.fillRect(10, 10, 4, 4); }), all), 'a shadow offset set: the whole clip');
+  const back = run((g) => { g.save(); g.shadowBlur = 6; g.restore(); g.fillRect(10, 10, 4, 4); });
+  assert.ok(holds(back, { x0: 10, y0: 10, x1: 14, y1: 14 }) && inside(back, { x0: 4, y0: 4, x1: 20, y1: 20 }), `the restore took the shadow back: ${JSON.stringify(back)}`);
+});
