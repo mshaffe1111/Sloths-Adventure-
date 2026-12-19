@@ -493,6 +493,9 @@ export interface DirectLayout {
   /** the STORM SKY behind everything he touches, its far lightning flashing (lineArt.ts drawStorm, pieces/linePiece.ts; 4-4): the
    *  'over the white' read, with the mist band under the lines */
   sky?: 'storm';
+  /** a TURNING SPIRE (spire/spire.ts, 4-9): the stage is laid round it, flat in play and drawn round by the engine; its rings are the
+   *  beats' floors, laid every turn (spire.ts unroll). Carried to the stage as it is (GeneratedStage.spire) */
+  spire?: import('../spire/spire.ts').SpireSpec;
   /** the water's surface under the floors (only where a beat leaves a gap) */
   waterY?: number;
   /** the stage's beats (clock.ts ClockDef): what a thread on a clock swings on */
@@ -585,7 +588,8 @@ export function withRooms(st: GeneratedStage, make: (platforms: readonly Platfor
 /** the engine's stage for a layout: every row turned into the engine's own record, where the file put it. `setting`: the setting the
  *  layout is played on (its bar's length: Easy stretches it); a layout with a tempo is refused without it */
 export function layDirect(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {
-  return withNets(layRows(config, L, setting), L.beats);
+  const st = withNets(layRows(config, L, setting), L.beats);
+  return L.spire ? { ...st, spire: L.spire } : st;
 }
 
 function layRows(config: LevelConfig, L: DirectLayout, setting?: Setting): GeneratedStage {

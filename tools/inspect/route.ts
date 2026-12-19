@@ -297,7 +297,12 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
   // other stage keeps the check's links and the clock its routes were read on (ENG-ROUTE-a's REPORT.md: what would move, measured).
   FALLS.delete(stage);
   const laid = g && (stage as { gen2?: { tower?: { flow?: string } } }).gen2?.tower?.flow === 'down' ? towerCorners(stage as never, { x: stage.spawnX, y: stage.spawnY }) : null;
-  if (g && laid) {
+  // (a stage laid round a TURNING SPIRE (spire/spire.ts, 4-9): its rings stand one over another all the way round, so every ledge has the
+  //  foot's ring, and others, under it. Read as moves, the check's links down took the route straight down where he stood, through the
+  //  ring between (the ring-catch toy 4-97: 'drop 2271 660 -> 2271 1200' through ring 1 at 930; every bot but two paced ring 2 until
+  //  rescued, ENG-49B). So (1) holds there too: a link down is a move only where the fall lands. The corners, (2), are a tower's alone)
+  const spire = !!g && !!(stage as { spire?: unknown }).spire;
+  if (g && (laid || spire)) {
     const falls = new Map<Platform, Lands>();
     FALLS.set(stage, falls);
     for (const [a, list] of edges) {
@@ -663,7 +668,10 @@ function move(stage: Stage, a: Node, b: Node, kind: Edge['kind'], at: At): Step 
     let walkOff = false;
     const down = FALLS.has(stage);
     const zones = kind === 'graph' && B.y > A.y + FALL_MIN && !(bx0 >= ax1) && !(bx1 <= ax0) ? FALLS.get(stage)?.get(A)?.get(B) : undefined;
-    if (zones && ![...zones.L, ...zones.R].some(([z0, z1]) => lx >= z0 - 2 && lx <= z1 + 2)) {
+    // (on a spire every fall onto a ring under the ledge leaves by an end of the ledge, even where the spot straight under him is in the
+    //  fall's zone: there is no dropping through the ledge he stands on. 4-97's route left ring 2 at 2271, mid-ledge, for ring 1 at 930)
+    const spire = !!(stage as { spire?: unknown }).spire;
+    if (zones && (spire || ![...zones.L, ...zones.R].some(([z0, z1]) => lx >= z0 - 2 && lx <= z1 + 2))) {
       let best: { tx: number; lx: number; d: number } | undefined;
       for (const [end, zs] of [[ax0, zones.L], [ax1, zones.R]] as Array<[number, Span[]]>) for (const [z0, z1] of zs) {
         const land = clamp(end, z0, z1), d = Math.abs(at.x - end) + Math.abs(land - end);

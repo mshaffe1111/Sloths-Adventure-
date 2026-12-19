@@ -35,7 +35,7 @@ export function spireToyLayout(_setting: Setting): DirectLayout {
   const floors: Floor[] = unroll(s, spireToyRings()).map((l) => ({ x0: l.x0, x1: l.x1, y: l.y, style: 'moss_stone', thin: LEDGE_FACE.h }));
   const width = Math.ceil(T.x0 * 2 + T.turns * c);
   return {
-    width, height: T.height,
+    width, height: T.height, spire: s,
     spawn: { x: Math.round(T.x0 + T.spawnTurn * c + 60), floor: T.foot - T.ringH },
     exit: { x: Math.round(T.x0 + (T.turns - 0.5) * c), floor: T.foot },
     beats: [{ name: 'A the spire, bare', x0: 0, x1: width, floors }],
