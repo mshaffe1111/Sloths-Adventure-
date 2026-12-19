@@ -272,3 +272,9 @@ Balance after: ~$52.66 (ESTIMATED, upper bound charged).
 Decided by the lead (1:27 PM ET): the 12-17 sources (hf48v/src crown-band-s11, spire-wall-s37) re-cut locally by hf48v/cut49.py (a
 minimum-difference join, no cross-fade), the wall toned to the crown's stone, the crown's foot cut on its lowest mortar line.
 No sandbox, no job: $0. Files: hf48v/cut/spire-wall.webp, crown-band.webp (README-49.md). Balance unchanged: ~$52.66 (ESTIMATED).
+
+## 2026-12-19 afternoon (4-7's second rock take re-cut: the LEAD, no HF job)
+Decided by the lead (2:05 PM ET): the parked 12-12 take hf41/cut/gorge-face-b.webp re-cut locally by hf41/cutb2.py to meet gorge-face.webp at
+both edges (cuts down the dark cracks, never a fade). This replaces Next item 5's planned HF run for the moss rock's second take.
+No sandbox, no job: $0. File: hf41/cut/gorge-face-b2.webp (README.md there). Balance unchanged: ~$52.66 (ESTIMATED).
+

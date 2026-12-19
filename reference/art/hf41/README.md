@@ -37,3 +37,11 @@ change): the rubble below row 300 is cleared, rows 262-300 fade out (the rock's 
 pebble is cleared, and the rock (not the moss) is graded toward the lip's rock (saturation x0.67, brightness x0.875: mean HSV
 0.408/0.182/0.447 against the lip's 0.416/0.181/0.445). A cut and a grade of the painted take, no new painting.
 
+Re-cut (the lead, 12-19 2:05 PM ET; for 4-7's moss rock, ENG-47B's ROCK_TAKES): **gorge-face-b2.webp**, the parked second face take made to
+meet the first at both edges. `cutb2.py` keeps the first tile's own left and right edges (it already wraps onto itself) and lays take
+b-face2-s11 between two cheapest top-to-bottom cuts that run down the dark crack columns both paintings have; each cut ends on the
+column it starts on, so the tile still wraps top to bottom; no fade. The second take's own faded strip (its first ~125 columns, ghost
+moss) is never used; it is shifted 44 columns so its cracks meet the first's; it fills 72% of the tile. Same size as the first
+(661x1321 file, 512x1024 world). LOOKED at the run first|second|first|second two tiles high: no straight seam, the 512 px repeat
+broken. Known and kept: both takes' own top-bottom cross-fade band (the first's is in 4-1 today). $0, no HF job.
+

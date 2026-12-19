@@ -53,5 +53,16 @@
    150
   ],
   "note": "keyed; a chunky slate rock KNUCKLE that caps a ledge lip's ROOT end where no face is behind it; scaled to the lip's 140 depth (150 tall); its CENTRE on the root's end, ~70 below the lip's top, so its top sits ~5 above the lip's grass and it reads as part of the ledge, not a column on it (the lead's fix 12-14: the first note said 'foot ~70 below', which stood it 120 above the shelf); take knot-s37; mirror freely; re-cut 6:02 PM 12-14: no rubble foot (cleared below row 300, faded 262-300), graded to the lip's rock"
+ },
+ "gorge-face-b2": {
+  "file": [
+   661,
+   1321
+  ],
+  "world": [
+   512,
+   1024
+  ],
+  "note": "the second take re-cut (hf41/cutb2.py, 12-19) to meet gorge-face at both edges: the first tile's own edges kept, take b-face2-s11 laid between two closed cheapest cuts down the dark cracks (shift d 44, 72% of the tile); for the moss rock's ROCK_TAKES (4-7), alternated with gorge-face; tiles top-bottom with itself"
  }
 }
