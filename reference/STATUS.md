@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:04 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:05 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -123,3 +123,11 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   lock 102/102; drawImage sideways 389 -> 119): REL-45 merges it. ENG-FERN's job 2 = ENG-NETREACH (realReach + levelCheck pickups climb
   nets; brief ef340eee2), unblocks the freeze.
 - 12:04 PM: 0.10.14's site deployed: publish success, gh-pages 84899d7a4, pages run success 12:03 PM (CHECKED).
+- 12:05 PM: WHAT'S NEW 0.10.15 APPROVED: 'Nets, knots and her wind': "New stage: Together. I climb the soldiers' nets and hang still while
+  Dot unties knots." / "New stage: Mid-Dive. When the Sky Sovereign dives, I jump into her wind and ride it up." / "Riding warm air, the
+  view rises with me, so my head never hides under the buttons." / "Dot's tip about something new now waits until I get there, instead of
+  getting lost." ENG-DOTQ red/green: queueLaid base 1/5 -> head 5/5; collar now x2853-2857 (406 px before lookout 3260), cut by the must,
+  back after it; spire x18206 (base never); 5b green on base (the rocks repeat was already dropped). Plays cut to 30 (A; 1-1 and
+  lessons-OFF upright out), ETA ~1:30, its hard stop 2:15 for the plays. ENG-NETREACH plan a-e APPROVED. ENG-49B merge 7e7e2d3b8 (33
+  conflicts, release side each, spire files byte-identical; tsc clean, spire.test 4/4, drawcheck 4-96 PASS); RULED: the frame-time
+  control is the bare spire toy on dbe46e167 vs the head (4-1 now opens on its story panel).
