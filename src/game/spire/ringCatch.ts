@@ -9,7 +9,10 @@
  * their own place), so every edge on every ring is flown. A toy whose rings repeat every turn may ask for its middle turn only
  * (`{ turn: 'middle' }`, its neighbours on both sides laid; spireCatchHarness.ts), the toy's own ends being no ring's.
  * A full-speed run-off that never leaves the ground is no miss: he ran into a wall he cannot run off (a door's buttress, the stage's
- * end, the exit's ledge past the exit) and stands at it; it is not counted. Every DROP is flown and checked, wall or none.
+ * end, the exit's ledge past the exit) and stands at it; it is not counted. A DROP is flown off every end but one a wall closes: where
+ * his body, just past the lip, would stand inside a platform (a pillar or a buttress standing over the floor's level), he cannot walk
+ * off that end, so there is nothing to drop off (ENG-SPIRE2 job 2: 4-9's 30 "fell past the spire's foot" were each a drop placed inside
+ * such a wall, falling down through its inside).
  * Run on Easy and Normal by its tests (spireCatch.test.ts, ringCatchStrip.test.ts); a spire stage's level is not done until it passes on both.
  */
 import { RealPlay } from '../realPlay.ts';
@@ -57,7 +60,17 @@ export function ringEdges(s: SpireSpec, platforms: readonly Platform[], read: Ri
 }
 
 /** one flight off an edge: where he came down (his feet's y), or why he did not */
-export interface Flight { how: 'drop' | 'run'; edge: RingEdge; landedY: number | null; died: boolean; t: number; /** he left the ground (a run-off that never did ran into a wall) */ left: boolean }
+export interface Flight { how: 'drop' | 'run'; edge: RingEdge; landedY: number | null; died: boolean; t: number; /** he left the ground (a run-off that never did ran into a wall) */ left: boolean;
+  /** a drop not flown: the end is closed by a wall (his body just past the lip stands inside a platform: endClosed) */
+  closed?: boolean }
+
+/** an end a wall closes: his body (`half` either side of his middle, `height` tall), stood just past the lip on the floor's level as a drop
+ *  puts it, overlaps a platform (a pillar, a buttress, the rock): he cannot walk off there. A floor at the lip's own level is not a wall
+ *  (ledges that meet are joined, ringEdges) */
+export function endClosed(platforms: readonly Platform[], edge: RingEdge, half: number, height: number): boolean {
+  const cx = edge.x + edge.side * (half + 1), x0 = cx - half, x1 = cx + half, y0 = edge.y - height, y1 = edge.y;
+  return platforms.some((q) => !q.broken && q.x < x1 && q.x + q.width > x0 && q.y < y1 && q.y + q.height > y0);
+}
 
 /** fly off one edge, both ways (drop and run-off), in a fresh run of the stage */
 export function flyOff(make: () => RealPlay, edge: RingEdge): Flight[] {
@@ -66,6 +79,10 @@ export function flyOff(make: () => RealPlay, edge: RingEdge): Flight[] {
     const r = make();
     r.useRealInput();
     const half = r.p.width / 2;
+    if (how === 'drop' && endClosed(r.e.platforms as Platform[], edge, half, r.p.height)) {
+      out.push({ how, edge, landedY: null, died: false, t: 0, left: false, closed: true });
+      continue;
+    }
     const steer = edge.side > 0 ? { right: true } : { left: true };
     if (how === 'drop') {
       // (his body just past the lip, still: he steps off and lets go)
@@ -97,8 +114,8 @@ export function ringCatchFaults(s: SpireSpec, make: () => RealPlay, read: RingRe
   const out: string[] = [];
   for (const edge of edges) {
     for (const f of flyOff(make, edge)) {
-      // (a run-off that never left the ground ran into a wall he cannot run off: no miss. A drop is always checked)
-      if (f.how === 'run' && !f.left && !f.died) continue;
+      // (a run-off that never left the ground ran into a wall he cannot run off: no miss. A drop off an end a wall closes is not flown)
+      if (f.closed || (f.how === 'run' && !f.left && !f.died)) continue;
       const at = `the ${edge.side < 0 ? 'left' : 'right'} end at x ${Math.round(edge.x)} (ring ${ringOf(s, edge.y)}, y ${edge.y}), ${f.how === 'drop' ? 'a drop' : 'a full-speed run-off'}`;
       if (f.died) out.push(`${at}: fell past the spire's foot`);
       else if (f.landedY === null) out.push(`${at}: never landed in ${FLIGHT_MAX} s`);
