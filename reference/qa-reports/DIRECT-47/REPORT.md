@@ -1,23 +1,24 @@
 # DIRECT-47 report: 4-7 "Off the Edge", the whole level as data — NOT DONE (waiting on the engine line)
 
-**NEXT STEPS (exact, for the lane that finishes 4-7; the lead, 5:16 PM):** head **372e8acb3** on t-direct-47 (release FREEZE 2 +
-t-eng-mossend + ENG-MOSSBODY jobs 1-3 merged; catch vines 1,800, the lead's ruling).
-1. Merge ENG-MOSSBODY job 4 (a flag on a moss run: respawn with the run's speed, the flag drawn on the slope) when the lead names it, and
-   the falls draw fix (ENG-47B's spray over the moss rock). One merge commit each, every hunk named. tsc.
-2. On that head: `npx tsx --test src/game/directLevel47.test.ts` (11/12 now; its red is the level check refusing the 11 moss flags,
-   job 4's), `src/game/levels.test.ts` (the moss flags), `src/game/w4Runtime.test.ts` (13/15: the moss flags; the old builder's mist test).
-3. `npx tsx reference/qa-reports/DIRECT-47/reach47.ts` (realReach + pickupCheck, both settings).
-4. castBots 4-7 seeds 1-40 both settings, fake then `--input touch` (`--par 3 --rows …`). At 1,800 the bots stall on the catch vines
-   ("no way on", ~9-11 s each): the bot's (engine line). A player holding Up climbs them in 8.3 s (holdup47.mts). Report the floor plainly:
-   the lead's figure for a clean quick run is ~121 s, UNDER 2:00, so 4-7 needs the +15 s plan (below, the lead's to approve) before it can pass.
-5. drawcheck 4-7 alone both ways (after the falls fix). The start frame gap (367/450 ms vs 4-6's 100 ms): profile 4-7's start (frameprof).
-6. The lines trace (trace/: pagebot47.mjs + says47.mts + trace.py; a FRESH `npx vite` per run; write outside the repo, copy in): way.4-7
-   is MISSING behind the warm-air card (both shapes) until the engine's card life is fixed (option A refused by the lead's condition 2).
-7. Stills at the final head, both shapes (shots47.mts + PB_SHOTS): retake the pipe, the rock shadow, the sideways gorge (the white now 150
-   under the spur), check "Flick up a little before the edge." is gone.
-8. The lock vs the fdf87b203 record (/tmp is gone: re-record on fdf87b203 with `tools/engine/lockall.ts --layouts 16 --out`); the unit
-   suite on the final head (the container restart at ~5:15 PM killed the run on 78dc85fbd at 1,369 results).
-9. Old-builder tests (w4LongDrop.test, w4Runtime's mist test): red, the old builder's retirement, the engine line's (the lead, 4:54 PM).
+**NEXT STEPS (exact, for DIRECT-47B; the lead, 5:16 / 5:50 PM):** head **30e6c7027** on t-direct-47 = release FREEZE 2 + t-eng-mossend
++ ENG-MOSSBODY jobs 1-4 (b8dcf2f3e) merged; catch vines 1,800 (the lead's ruling); 30 flags, 10 on the moss, the level check clean.
+1. Merge, when the lead names them: the bots' vine fix (castBots stalls "no way on" on the two 1,800 catch vines: a player climbs them in
+   8.3 s, holdup47.mts); the falls draw fix; the engine's card life (way.4-7 hidden behind the warm card); the old builder's retirement
+   (w4LongDrop.test, w4Runtime's mist test). One merge commit each, every hunk named; tsc.
+2. On that head: directLevel47 (12/12 now), levels.test (14/14 now), w4Runtime (13/15 now: #14 "each flag puts him back on his feet"
+   fails on a moss flag BY DESIGN of job 4 (the respawn slides him): the engine line's, the World 4 flag test vs the piece; #10 the old
+   builder), `reference/qa-reports/DIRECT-47/reach47.ts` (exit true, missed 0, traps none both now).
+3. Build the +15 s plan below (accepted by the lead 5:50 PM). Measure a CLEAN quick run with a scripted runner (like holdup47.mts), never
+   by subtracting the bots' stuck seconds: they don't subtract cleanly (1,300 vines gave a slower kid than 1,800 minus the stalls).
+4. castBots 4-7 seeds 1-40 both settings, fake then `--input touch`; no run under 2:00, quick median >= 2:15.
+5. drawcheck 4-7 alone both ways; a start profile (4-7's start gap 367/450 ms vs 4-6's 100 on one machine: the moss tables, mossArt's
+   bakes, the rock takes are the suspects, untested); the frame-gap pass (PB_GAPS=1) and heap (PB_HEAP=1) on the final head.
+6. The lines trace both shapes (trace/: pagebot47.mjs, says47.mts, trace.py; a FRESH `npx vite` per run, write outside the repo, never
+   commit while a page run is live: the dev server reloads and the bot stalls); pin any moved x in directLevel47.test.
+7. Stills at the final head both shapes (trace/shots47.mts with PB_SHOTS; windows for the pipe and rock shadow already moved): check the
+   sideways gorge (white now 150 under the spur) and that "Flick up a little before the edge." no longer appears.
+8. The lock vs a record on fdf87b203 (re-record: the /tmp copy may be gone) and the unit suite on the final head (the container restart
+   at ~5:15 PM killed the last run at 1,369 results: logs/suite-78dc85fbd-PARTIAL-*.txt).
 
 **The +15 s plan for DIRECT-47B (not built; the lead's to approve):** (a) the closing slide ends on a lip over a catch with a 1,300 vine
 to the last floor (a third catch-and-vine, ~+7 s, ~+300 px); (b) a third fork whose high road needs the leaf in the long one's second half
@@ -26,13 +27,14 @@ to the last floor (a third catch-and-vine, ~+7 s, ~+300 px); (b) a third fork wh
 Lane DIRECT-47, branch t-direct-47 from 6fce0a655, fast-forwarded to 99e3ca85d (the lead's (g)). Times Eastern, from `date`.
 Started 2:33 PM; plan 2:37 PM; GO 2:41 PM; release FREEZE 2 merged 3:57 PM (af9f5d0d5); t-eng-mossend merged 4:07 PM (bca8adf8a); the
 lead's split plan and ruling A laid 4:45 PM (90d2510df); ENG-MOSSBODY 1-3 merged 5:16 PM (a86b45133); the vines back to 1,800 5:47 PM
-(372e8acb3); this report 5:48 PM: **3 h 07 m from GO, over the 2 h budget, under the 4 h hard stop (6:41 PM)**. Cost: get_session showed
+(372e8acb3); ENG-MOSSBODY job 4 merged 5:56 PM (58369f72f); the flags fitted to it 6:00 PM (30e6c7027); this report 6:03 PM:
+**3 h 22 m from GO, over the 2 h budget, under the 4 h hard stop (6:41 PM)**. Cost: get_session showed
 $2.96 at 4:55 PM (REPORTED; it lags).
 
 ## Head and what is laid
-Head 372e8acb3 (+ this report). src/game/direct/level47.ts is a chain: each beat starts where the one before it ends (Marks: every place
-by name, read by the tests, the stills and the probes). Width 49,950 (the lead's cap 50,000), height 8,640, 31 flags (20 on floors, 11 on
-the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on Easy).
+Head 30e6c7027 (+ this report). src/game/direct/level47.ts is a chain: each beat starts where the one before it ends (Marks: every place
+by name, read by the tests, the stills and the probes). Width 49,950 (the lead's cap 50,000), height 8,640, 30 flags (20 on floors, 10 on
+the moss: ruling A; none within 1,100 px after a fork's lip, where the low road's throw flies over), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on Easy).
 | # | Beat | What he does |
 |---|---|---|
 | 1 | the top | a spur; 4-1's gorge under it: its face behind, the white 150 px down (seen upright and sideways) |
@@ -80,6 +82,10 @@ the moss: ruling A), 52 petals, hearts 1 Normal / 31 Easy (one by every flag on 
 | realReach 4-7, a86b45133, both | exit true, missed 0, traps none, dieOnly 0; pickupCheck [] | reach47-a86b45133.txt |
 | castBots at 78969cc65 (vines 1,300) — superseded: the lead ruled the vine length is set by a player, not the bots | 359/360 (see above); the kid's 137.7 s still held a 9.1 s vine stall | castbots/castbots-fake-78969cc65.txt |
 | scripted hold-up, both 1,800 vines, both settings (no bot) | 8/8 on the top floor in 8.3 s, no stop (Up, and Up+Right) | holdup47-1800.txt |
+| on 30e6c7027 (+ job 4, the flags fitted): validateStage / pickupCheck | [] / [] both settings | inline, reach47-30e6c7027.txt |
+| directLevel47 / levels.test / w4Runtime on 30e6c7027 | 12/12 / 14/14 / 13/15 (#14 a moss flag slides him by design: job 4 vs the W4 flag test; #10 the old builder) | *-flags.txt |
+| castBots 4-7 1-40 both, fake, 30e6c7027 (vines 1,800) | 260/360, none under 2:00, 0 lives (no flag respawns); every miss the bots' stall on the two catch vines ('no way on'); kid N 142.2 s median holds ~21 s of that stall (the lead) | castbots/castbots-fake-30e6c7027.txt |
+| realReach 4-7, 30e6c7027, both | exit true, missed 0, traps none, dieOnly 0 | reach47-30e6c7027.txt |
 | lines trace, real page, lessons off, fresh save, 78969cc65 (adult N upright, kid E sideways) | shrine both (2:40 / 2:37 game), 0 hits, 0 lives, 0 rescues, 0 page errors; moss, roads, rock, warm ok (lags 62-512); **way.4-7 MISSING** behind the warm card: BAR FAIL (1) each | page-78969cc65/trace-*.txt |
 | frame gaps, whole width, no stills, suite not running | 4-7 upright over-50 7 (median 17, p95 17, max 367 at the start), sideways 17 (max 450 at the start; a burst at the pool's panel x 17,090); 4-6 same machine: 8, max 100 | page-78969cc65/*.txt |
 | heap (CDP, forced GC) start -> shrine | 4-7 26.2 -> 31.6 MB upright, 26.6 -> 31.8 sideways; 4-6 26.5 -> 30.6 | page-78969cc65/*.txt |
@@ -94,6 +100,12 @@ the spray beside its fall, the climb, the leaf chain, the long one past the tall
 white reads as grey mist (art, the lead's); the pipe and rock-shadow stills missed their moment (retakes); Dot's roads card and the wayside
 card stay up 16-23 s (card life, the engine's); 2 lives lost at lip E in the run (the fall through the rock). The missing spray curtain
 over the long one is an art item (the lead's, later): the long one passes a fall painted behind him.
+
+## Retaken stills (stills-372e8acb3/, both shapes, sheets): the rock-shadow still now shows Dot's line and the slope ahead; "Flick up a
+little before the edge." no longer said. Still rough: sideways the top shows no white (the stage card covers the spur; the white shows from
+beat 2); the warm-air card stays up over the spray lift and the 1,800 climb (card life, the engine's); the clear card's TIME read 0:59 in
+the sideways run (the bot was rescued twice: the time looks counted from a rescue; not the level's, named); the adult was rescued at both
+1,800 vines (the bots' stall).
 
 ## Found, not mine (each to the lead with its log)
 1. A ground end met on a slope froze him (2:44 PM) -> fixed by t-eng-mossend (merged).
