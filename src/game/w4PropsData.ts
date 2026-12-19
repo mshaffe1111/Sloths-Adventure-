@@ -54,7 +54,6 @@ export const W4_FRAMES = {
   lipTrickle: { x: 0, y: 1322, w: 218, h: 111 },
   logJam: { x: 786, y: 708, w: 197, h: 163 },
   nestEaglet: { x: 1582, y: 0, w: 166, h: 193 },
-  nestEmpty: { x: 935, y: 1322, w: 163, h: 90 },
   nestPillar: { x: 602, y: 0, w: 128, h: 348 },
   nestTorn: { x: 736, y: 1322, w: 195, h: 100 },
   orange: { x: 1641, y: 1186, w: 122, h: 124 },
