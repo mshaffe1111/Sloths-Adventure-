@@ -9554,20 +9554,7 @@ export class GameEngine {
     if (this.debugBoxes) this.drawHitboxes(ctx);
 
     // Render Particles
-    this.particles.forEach((pt) => {
-      if (pt.type !== 'star') return drawFxParticle(ctx, pt);
-      // a four-pointed sparkle
-      const r = pt.size * (pt.life / pt.maxLife);
-      const k = r * 1.7;
-      ctx.fillStyle = pt.color;
-      ctx.beginPath();
-      ctx.moveTo(pt.x, pt.y - k);
-      ctx.quadraticCurveTo(pt.x, pt.y, pt.x + k, pt.y);
-      ctx.quadraticCurveTo(pt.x, pt.y, pt.x, pt.y + k);
-      ctx.quadraticCurveTo(pt.x, pt.y, pt.x - k, pt.y);
-      ctx.quadraticCurveTo(pt.x, pt.y, pt.x, pt.y - k);
-      ctx.fill();
-    });
+    this.drawParticles(ctx);
 
     drawZoneEffects(ctx, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: this.camera.viewportWidth, h: this.camera.viewportHeight }, this.gameTime);
 
@@ -9807,6 +9794,25 @@ export class GameEngine {
    * its ledges, every turn's copy), then him at its front in the world's own transform (at the view's middle the round draw is the flat
    * one). The pieces a spire stage may hold get their round draw as they are built (ENG-49A's plan): the bare spire draws only these.
    */
+  /** the particles (the dust, the debris, the sparks: emit), in world px: the flat world pass's, and on a turning spire through the
+   *  projecting context, each at its own world point round the spire (renderSpire; ENG-SPIRECRUMBLE job 4) */
+  private drawParticles(ctx: CanvasRenderingContext2D) {
+    this.particles.forEach((pt) => {
+      if (pt.type !== 'star') return drawFxParticle(ctx, pt);
+      // a four-pointed sparkle
+      const r = pt.size * (pt.life / pt.maxLife);
+      const k = r * 1.7;
+      ctx.fillStyle = pt.color;
+      ctx.beginPath();
+      ctx.moveTo(pt.x, pt.y - k);
+      ctx.quadraticCurveTo(pt.x, pt.y, pt.x + k, pt.y);
+      ctx.quadraticCurveTo(pt.x, pt.y, pt.x, pt.y + k);
+      ctx.quadraticCurveTo(pt.x, pt.y, pt.x - k, pt.y);
+      ctx.quadraticCurveTo(pt.x, pt.y, pt.x, pt.y - k);
+      ctx.fill();
+    });
+  }
+
   private renderSpire(ctx: CanvasRenderingContext2D, dpr: number, world: (typeof WORLDS_DATA)[number], s: SpireSpec) {
     const worldId = world.id;
     const vw = this.camera.viewportWidth, vh = this.camera.viewportHeight;
@@ -9871,6 +9877,9 @@ export class GameEngine {
     const wf = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k, out: s.depth });
     if (this.pieces.length) drawPieces(this.pieces, wf, 'front', this.pieceHost);
     this.w4?.drawFront(wf, this.platforms, t);
+    // (the particles, as on a flat stage after him: a crumbling ledge's debris, his jump and landing dust, a re-formed ledge's spark, each at
+    //  its own world point round the spire; ENG-SPIRECRUMBLE job 4: the spire drew none)
+    this.drawParticles(wf);
     // (the zones' own effects over him: a gust's streaks down its lane, zoneArt.ts drawZoneEffects; the lead's send-back 12-19)
     drawZoneEffects(wf, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     this.spireCtx.end();
