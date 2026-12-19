@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 4:14 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 4:21 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -346,3 +346,4 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   NEW LANE REL-48 (session_01FhBbYKvCmKYgQhbm8kEEFt, xhigh, integration; brief 4dec2d6b5): 0.10.16 = 4-8 'Her Cliff, Floor by Floor' + ENG-DOTQ,
   on release-0.10.15 15964ab45. Trials CHECKED: DOTQ 0 conflicts; t-direct-48 49 files (its base e0b7ba89a, 12-14). Room left for 4-7 to join
   before the freeze. Lanes: ENG-49B (to 4:46), ENG-FALLDRAW (to 5:15), DIRECT-47, ENG-MOSSBODY, REL-48.
+- 4:21 PM lane look (the 4:19 one). ENG-49B: report tip f8a1dbda6, code 5a5f7acc7; its frame profile was not run (its machine was busy), so the lead is running it now on a quiet machine (spire and spireTop, both shapes, q0) beside shipped 4-6 on the same machine for comparison. ENG-FALLDRAW: 11a44d4c5 (the ink tracker follows translate/scale/setTransform by arithmetic, saved and restored with the clip; the math read, it is right); waiting on its bake re-measure, the A/B and drawcheck by 5:15. DIRECT-47: 6a1b0d882, stills on bca8adf8a still to come, and its +20 s plan. ENG-MOSSBODY (started 4:08) and REL-48 (started 4:15): nothing pushed yet.
