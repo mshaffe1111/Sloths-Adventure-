@@ -1258,8 +1258,8 @@ export const SKILLS = { railHunter: true, trunkCatch: true, ride: true, upstream
  * lip: the leaf's press comes inside the engine's coyote time and is a full jump UP, he glides out past the route's line down the wall,
  * steers back for it, the leaf carries him back to the wall and he grabs the ledge he left (4-5's two walk-off steps, 380 and 400 px:
  * every tier but the kid rescued at both, REL-45 12-19). A gap crossing keeps the leaf: the floor under it (a pit's) is not on his route.
- * (ENG-BOTLEAF) `diveStand`, the dive pass's wait for her wake (diveStep): a stand from which not even a whole blow carries him up is no
- * stand; he walks on toward the lip. With it off he waits there for good (a blow that is never long enough).
+ * (ENG-BOTLEAF) `diveStand`, the dive pass's wait for her wake (diveStep): while it is not blowing long enough to carry him, he waits AT
+ * the lip (DIVE_SKILL.edge), not up to DIVE_SKILL.stop back. With it off he stands where he stopped, and a blow is spent on his walk.
  */
 /**
  * (ENG-39C) `friends`, the friends' chimney (friends.ts; pieces/friendsPiece.ts; direct/lay.ts Beat.friends): read off what a person
@@ -8523,11 +8523,12 @@ export class FirstTimerRun {
         this.rideJump = { row: i, t: this.t };
         return { press: true, jump: true, ...side(atFoot ? into : dir || 1) };
       }
-      // (a stand from which not even a whole blow, from the first frame he sees it, would carry him up is no stand to wait at: he walks on
-      //  toward the lip (his look ahead is clear of her line, read above) and waits where one would. DIVE_SKILL.stop's 260 px with the
-      //  walk to the lip's cost made 970 px of rise need 5.37 s of a 5.4 s blow, first seen at 5.367 s: he stood to the rescue, 4-6 middle
-      //  Normal seed 3 at x 16444, ENG-BOTLEAF)
-      if (SKILLS.diveStand && !atFoot && end > DIVE_SKILL.edge && w.time - 2 * DT < need + (end - DIVE_SKILL.edge) / 200) {
+      // (WAIT AT THE LIP: while it is not blowing long enough to carry him, he walks on to the lip (DIVE_SKILL.edge; his look ahead is
+      //  clear of her line, read above) and waits there, as a player stands at the lip while her wake is quiet: when it blows he jumps in
+      //  at once, with no walk to pay out of the blow. Standing up to DIVE_SKILL.stop back, a blow begun was spent on the walk: 970 px of
+      //  rise from 256 px back needed 5.37 s of a 5.4 s blow, first seen at 5.367 s, and he stood to the rescue (4-6 middle Normal seed 3,
+      //  x 16444); a child whose first steps came late lost each blow 35 px at a time (4-6 child Normal seed 7, x 18052). ENG-BOTLEAF)
+      if (SKILLS.diveStand && !atFoot && end > DIVE_SKILL.edge) {
         if (!wait) waitRow = i;
         wait ??= side(dir || 1);
         continue;
