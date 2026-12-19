@@ -78,7 +78,8 @@ test("the words, verbatim: Dot's three teach lines (one row each), the panel, th
 test("the design's order: the top over the gorge, the first slide onto a flat, the lips, the roads, the rest pool, the rocks, the spray, the long one and the pipe, the last lip", () => {
   for (const s of SETTINGS) {
     const M = MARKS_47[s], b = L(s).beats;
-    assert.deepEqual(b.map((q) => q.name), ['1 the top', '2 the first slide', '3 long slopes', '4 the lips', '4b the leaf gap', '5 two roads', '6 the rest pool', '6b the high road by leaf', '7 rocks and spray', '7b rocks into a lip, and the climb', '7c the leaf chain', '8 the long one', '8b three rocks, and the last climb', '9 the last lip']);
+    const by = (name: string) => b.find((q) => q.name === name)!;
+    assert.deepEqual(b.map((q) => q.name), ['1 the top', '2 the first slide', '3 long slopes', '4 the lips', '4b the leaf gap', '5 two roads', '6 the rest pool', '6b the high road by leaf', '7 rocks and spray', '7b rocks into a lip, and the climb', '7c the leaf chain', '7d back up the mountain', '8 the long one', '8b three rocks, and the last climb', '9 the last lip']);
     // (1: no words; 4-1's gorge under the top: its face, its white under the spur)
     assert.ok(!b[0].says?.length && b[0].face && b[0].mist && b[0].mist.top > M.spawn.y && b[0].mist.top - M.spawn.y <= 300, `${s}: the top over the gorge`);
     // (2: the first slide ends on a level stretch, then a floor; Dot's line on the level moss, never on the slope)
@@ -90,16 +91,16 @@ test("the design's order: the top over the gorge, the first slide onto a flat, t
     // (5: the fork's lip and the high shelf over the slope past it; Dot's line on the flat before the fork)
     assert.ok(M.roadsSay.x < M.fork.x - 400 && M.high[0] > M.fork.x && M.high[2] < M.fork.y, `${s}: the two roads`);
     // (6: the rest pool: a flag, a heart (both settings), the fall behind, the panel, no words)
-    assert.ok(b[6].flags?.length === 1 && b[6].hearts?.length === 1 && b[6].cascades?.length === 1 && b[6].panels?.length === 1 && !b[6].says?.length, `${s}: the rest pool`);
+    assert.ok(by('6 the rest pool').flags?.length === 1 && by('6 the rest pool').hearts?.length === 1 && by('6 the rest pool').cascades?.length === 1 && by('6 the rest pool').panels?.length === 1 && !by('6 the rest pool').says?.length, `${s}: the rest pool`);
     assert.ok(M.panel.x > M.pool[0] && M.panel.x < M.pool[1], `${s}: the panel on the pool`);
     // (6b: the fork again, its high shelf too far for a jump alone; it runs out onto the calm flat at the head of the rocks run, the rock line there)
     assert.ok(M.high2[0] - M.fork2.x > M.high[0] - M.fork.x && M.rockSay.x > M.high2[1] && M.rockSay.x < M.rocks[0], `${s}: the leaf fork, then the rock line`);
     // (7: rocks across the slope ahead of the first rock line; then the spray under the high ledge)
     assert.ok(M.rocks.length === 2 && M.rocks[0] - M.rockSay.x >= 1000, `${s}: the first rock well past its line`);
-    assert.ok((b[8].sprays ?? []).length === 1 && M.highLedge[2] < M.sprayLip.y, `${s}: the spray lifts him above the lip`);
+    assert.ok((by('7 rocks and spray').sprays ?? []).length === 1 && M.highLedge[2] < M.sprayLip.y, `${s}: the spray lifts him above the lip`);
     // (8: the pipe: a U whose far wall ends in a lip, the flat past it; 9: the last lip: no words, the edge, the white under it)
     assert.ok(M.pipeFlat[0] > M.pipeLip.x && M.pipeFlat[2] > M.pipeLip.y, `${s}: the pipe's flat past its lip`);
-    assert.ok(!b[13].says?.length && b[13].edgeExit?.x === M.edge && b[13].mist && M.exit.x < M.edge, `${s}: the last lip`);
+    assert.ok(!by('9 the last lip').says?.length && by('9 the last lip').edgeExit?.x === M.edge && by('9 the last lip').mist && M.exit.x < M.edge, `${s}: the last lip`);
   }
 });
 
@@ -120,6 +121,32 @@ test('no slot under a lip: every ledge, catch and basin under a lip starts at th
     const M = MARKS_47[s];
     for (const [name, lip, x0] of [['lip A', M.lipA, M.ledgeA[0]], ['lip B', M.lipB, M.catchB[0]], ['lip D', M.lipD, M.ledgeD[0]], ['the spray', M.sprayLip, M.basin[0]], ['the chain', M.chainLip, M.chainBasin[0]], ['the long one', M.longLip, M.pipeStep[0]], ['lip E', M.lipE, M.catchE[0]]] as const) {
       assert.equal(x0, lip.x, `${s}: ${name}'s floor under it starts ${x0 - lip.x} px past the lip`);
+    }
+  }
+});
+
+test("the climbs (the lead's plan, 12-19): lips D and E each throw him onto a catch 600 under, a vine 1,800 up to the next top; back up the mountain is two vines of 1,300 with a ledge between", () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_47[s], climbs = all(s, 'climbs');
+    for (const [name, lip, low, top] of [['lip D', M.lipD, M.ledgeD, M.climbTop], ['lip E', M.lipE, M.catchE, M.climbTop2]] as const) {
+      assert.equal(low[2] - lip.y, 600, `${s}: ${name}'s catch`);
+      assert.ok(climbs.some((c) => c.x === top[0] - 24 && c.top === top[2] && c.bottom === low[2] && c.bottom - c.top === 1800), `${s}: ${name}'s vine`);
+    }
+    assert.ok(climbs.some((c) => c.top === M.upLedge[2] && c.bottom - c.top === 1300) && climbs.some((c) => c.top === M.upTop[2] && c.bottom === M.upLedge[2] && c.bottom - c.top === 1300), `${s}: back up the mountain`);
+  }
+});
+
+test('flags every 2,300 px at most (levels.test), the last within 2,000 of the shrine; a flag on the moss never in the 1,300 px a rock needs ahead of him, nor within 250 of a lip or joint (the lead, 12-19: ruling A)', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_47[s];
+    let prev = 0;
+    for (const q of M.flags) { assert.ok(q.x - prev < 2300, `${s}: flag gap ${prev} -> ${q.x}`); prev = q.x; }
+    assert.ok(M.exit.x - prev < 2000, `${s}: the last flag ${prev}`);
+    const rocks = all(s, 'slideRocks').map((r) => r.x);
+    const onFloor = (q: { x: number; y: number }) => all(s, 'floors').some((f) => q.x >= f.x0 && q.x <= f.x1 && f.y === q.y);
+    for (const q of M.flags.filter((z) => !onFloor(z))) {
+      assert.ok(!rocks.some((rx) => q.x > rx - 1300 && q.x < rx + 150), `${s}: a flag at ${q.x} in a rock's way`);
+      assert.ok(!M.runs.some(({ run }) => run.pts.some((p) => Math.abs(p.x - q.x) < 250)), `${s}: a flag at ${q.x} by a joint or lip`);
     }
   }
 });

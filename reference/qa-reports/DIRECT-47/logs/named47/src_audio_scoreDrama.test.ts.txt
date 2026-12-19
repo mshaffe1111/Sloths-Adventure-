@@ -1,0 +1,88 @@
+TAP version 13
+# Subtest: the eight pieces are written in the keys and at the speeds of what they are
+ok 1 - the eight pieces are written in the keys and at the speeds of what they are
+  ---
+  duration_ms: 14.010692
+  type: 'test'
+  ...
+# Subtest: each piece sounds within the first dozen seconds, and none is longer than two minutes
+ok 2 - each piece sounds within the first dozen seconds, and none is longer than two minutes
+  ---
+  duration_ms: 0.840694
+  type: 'test'
+  ...
+# Subtest: nothing in these pieces is a bell, a pluck or a mallet, and no melody goes above A5
+ok 3 - nothing in these pieces is a bell, a pluck or a mallet, and no melody goes above A5
+  ---
+  duration_ms: 6.350597
+  type: 'test'
+  ...
+# Subtest: every piece keeps its tune in voices that every phone plays: a melody that is neither gated away nor optional
+ok 4 - every piece keeps its tune in voices that every phone plays: a melody that is neither gated away nor optional
+  ---
+  duration_ms: 0.207195
+  type: 'test'
+  ...
+# Subtest: hush is almost nothing: no drums, no loud voice, the lullaby sung once at the start and once at the end, the middle gone
+ok 5 - hush is almost nothing: no drums, no loud voice, the lullaby sung once at the start and once at the end, the middle gone
+  ---
+  duration_ms: 0.465993
+  type: 'test'
+  ...
+# Subtest: dread: the cello creeps the Iron-Claw figure, the March is only hinted, and the piece never plays it through
+ok 6 - dread: the cello creeps the Iron-Claw figure, the March is only hinted, and the piece never plays it through
+  ---
+  duration_ms: 0.549673
+  type: 'test'
+  ...
+# Subtest: war: the March, whole, twice, low in the trombone, with the timpani on one and three
+ok 7 - war: the March, whole, twice, low in the trombone, with the timpani on one and three
+  ---
+  duration_ms: 0.488549
+  type: 'test'
+  ...
+# Subtest: chase: Pokey's tune cut short and breathless, passed from voice to voice, caught by the iron figure, and every round is harmonized as the tune leans
+ok 8 - chase: Pokey's tune cut short and breathless, passed from voice to voice, caught by the iron figure, and every round is harmonized as the tune leans
+  ---
+  duration_ms: 0.847988
+  type: 'test'
+  ...
+# Subtest: reveal: the lullaby is sung up to its climb, its last two bars are withheld, and the fall stops on the second note, hanging
+ok 9 - reveal: the lullaby is sung up to its climb, its last two bars are withheld, and the fall stops on the second note, hanging
+  ---
+  duration_ms: 4.649471
+  type: 'test'
+  ...
+# Subtest: resolve: Pokey's tune alone in the cello, Grandma's four rising notes climbing from higher steps, then the tune brave with the four notes as a flick
+ok 10 - resolve: Pokey's tune alone in the cello, Grandma's four rising notes climbing from higher steps, then the tune brave with the four notes as a flick
+  ---
+  duration_ms: 12.695598
+  type: 'test'
+  ...
+# Subtest: mercy: the March unlocks into the lullaby: the sixth rises first, then the third, then the lilt, and the tune ends on the D the two songs share
+ok 11 - mercy: the March unlocks into the lullaby: the sixth rises first, then the third, then the lilt, and the tune ends on the D the two songs share
+  ---
+  duration_ms: 0.999273
+  type: 'test'
+  ...
+# Subtest: finale: the song three times, the bud first, the tune climbing D E F-sharp over the bloom, and Grandma's phrase at last arriving on the tonic
+ok 12 - finale: the song three times, the bud first, the tune climbing D E F-sharp over the bloom, and Grandma's phrase at last arriving on the tonic
+  ---
+  duration_ms: 0.701431
+  type: 'test'
+  ...
+# Subtest: the pieces share one tonal world: the March is the lullaby's notes with the third and sixth lowered, and nothing else
+ok 13 - the pieces share one tonal world: the March is the lullaby's notes with the third and sixth lowered, and nothing else
+  ---
+  duration_ms: 0.483039
+  type: 'test'
+  ...
+1..13
+# tests 13
+# suites 0
+# pass 13
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 332.590661
