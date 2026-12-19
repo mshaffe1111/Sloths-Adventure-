@@ -24,7 +24,7 @@ import { PATIENCE } from './patience.ts';
 import { zoneState } from './zones.ts';
 import type { Platform } from './types.ts';
 import type { ProtoExtras } from './protoStage.ts';
-import { mossAt, mossFlagRide, mossS, type MossPath, type MossRide } from './mossSlide.ts';
+import { mossAt, mossFlagRide, mossS, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { MOSS_TOY } from './direct/mossHarness.ts';
 import type { DirectLayout } from './direct/lay.ts';
 
@@ -550,7 +550,7 @@ function mossFlagOf(sim: RealPlay, cp: { x: number; y: number }): { run: number;
 /**
  * Back at a flag after a fall. A flag on the ground: he lands on his feet there, and stays. A flag on a MOSS RUN (ENG-MOSSBODY job 4,
  * the lead's ruling 12-19): he comes back riding it at the speed a ride from the run's top has there (mossFlagRide), held at the flag
- * while the iris opens, then rides on down the run; never a life lost.
+ * while the iris opens, then rides on down the run (or, on a rest pool's level moss, to a stop he walks on from); never a life lost.
  */
 function backAtFlag(sim: RealPlay, id: string, cp: { x: number; y: number }) {
   sim.stand(cp.x, cp.y);
@@ -575,8 +575,13 @@ function backAtFlag(sim: RealPlay, id: string, cp: { x: number; y: number }) {
     assert.ok(e.mossRide && Math.abs(sim.p.x - cp.x) < 1 && Math.abs(sim.p.y - cp.y) < 1 && !sim.died, `${where}, on a moss run: not held at the flag while the iris opens (at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}, frame ${held})`);
   }
   assert.ok(held >= 10, `${where}, on a moss run: held ${held} frames, the iris is 0.45 s`);
-  sim.wait(0.5);
-  assert.ok(!sim.died && (sim.p.x - cp.x) * Math.sign(moss.v) > 40, `${where}, on a moss run: did not ride on from it (at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)})`);
+  // (then on as the ride goes: down the run, or (a flag on a rest pool's level moss, reached slowly) to a stop there he walks on from,
+  //  never a valley: the level check refuses a flag before one)
+  sim.wait(1.0);
+  const r = e.mossRide;
+  const paths = (sim.e as unknown as { mossPaths: MossPath[] }).mossPaths;
+  const rests = !!r && r.v === 0 && !mossValley(paths[r.run], r.s);
+  assert.ok(!sim.died && ((sim.p.x - cp.x) * Math.sign(moss.v) > 40 || rests), `${where}, on a moss run: did not ride on from it, nor come to rest on level moss (at ${Math.round(sim.p.x)}, ${Math.round(sim.p.y)}, ride ${JSON.stringify(r)})`);
 }
 
 test('the flags (World 4): a flag further on replaces the last one, an earlier one never does, and each puts him back on his feet (riding, on a moss run)', () => {
