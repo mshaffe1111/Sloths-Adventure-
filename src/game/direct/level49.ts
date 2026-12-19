@@ -169,7 +169,7 @@ function layout(setting: Setting): DirectLayout {
   const back = (k: number, edge: number) => ({ x: Math.round(edge - BACK), top: ringY(k), bottom: ringY(k - 1) });
   const flag = (k: number) => ({ x: Math.round(START[k] + 120), floor: ringY(k) });
   /** Easy: a heart by every flag (easyMode.test.ts: a heart at every flag where anything costs) */
-  const hearts = (k: number) => (easy ? [{ x: Math.round(START[k] + 180), floor: ringY(k) }] : []);
+  const hearts = (k: number) => (easy ? [{ x: Math.round(START[k] + 40), floor: ringY(k) }] : []);
   const petal = (x: number, k: number, n = 2) => ({ x: Math.round(x), floor: ringY(k), n, apart: 120 });
   const d = s.doors!;
   /** a door's two buttresses (blocks from the bed to `over` above its ring), and its ring's gap between them */
