@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:46 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:50 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -294,3 +294,12 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   build + smoke OK; build:store PASS; Play Store scan 0 hits. RULED: 4-6's "Slide your thumb down to climb down." is the climbdown lesson pinned to the
   vine on the stump at x~1950, a real way down, and reads right standing on the ledge (my still); shown while he rides her wind it is mistimed: an
   ENGINE item (lessons.ts: no move tip while he is carried), queued for the next engine lane, not a release red. CI: 18 of 31 green, 0 red.
+- 3:50 PM LANE LOOK (the :49 task; branches opened). REL-45: release-0.10.15 = fdf87b203; CI 50535780640 24 of 31 success, 7 running, 0 red (CHECKED).
+  ENG-MOSSEND: a third take 367f2437a (realReach.ts steer: nothing pressed short of the floor he is going to; diff read, 8 lines); bar running.
+  ENG-49B: ea7e92fed, the suite's log and TAP as they stand pushed; the list still running (2 h cap 4:25). DIRECT-47: 7ee43a954 READ: every ledge,
+  catch and basin under a lip now starts at the lip (its adult page bot fell into 50 px slots 4 times at d8da67aa9), pinned in directLevel47.test
+  (10/10); lock 101/102, only 4-7; no stills pushed yet (asked 3:2x). ENG-FALLDRAW: STILL nothing on origin at 48 minutes; its draft REPORT read from
+  its session: the cuts are (1) the fall bodies' clear inner columns (w4FallsArt.ts fadedCols) and (2) the ground squares drawn only over the box
+  their bake inks (inkBox.ts trackInk, protoArt.ts paintTile/drawGroundChunks), which touches EVERY stage's ground. RULED IN (the bodies alone leave
+  4-42 near 7.68), on a widened proof: the zero-pixel spot diff over drawcheck's whole scenario set both shapes, a RED plant (one ink box 1 unit
+  short), the bake cost measured base vs head, drawcheck full and the lock. Told again: push now.
