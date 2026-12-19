@@ -5,10 +5,18 @@ Everything below is CHECKED by me (my runs; the log named) unless it says REPORT
 stamps of 12-19, "1:05 PM" and "12:50 PM", were wrong and were corrected to the lead).
 
 ## FIRST: where it stands, and the exact next step
-Pieces 2, 7, 4, 3, 5, 6 (the plan's order) and the bots inside each are built, each with its toy, test, plant and stills; the lead's
-send-backs of 12:58 and 1:09 PM are done (smooth rims, the gust lane, the stone crumble words, the far face's light and falls, her ledge
-painted). **PENDING at the time of writing (see the bottom table): the drawcheck on the five spire toys, the lock, the full test list on
-the final head.** Their counts lines are added below when they end; if this session stops first, run them as written there.
+Pieces 2, 7, 4, 3, 5, 6 (the plan's order) and the bots inside each are built, each with its toy, test, plant and stills. Every lead
+send-back is done and ACCEPTED by the lead on the real stills, up to the last two (1:59 PM: the edge line, the gate's foot), which are
+done at 04ff29904 and wait for the lead's look:
+- 12:58 PM: smooth rims, the gust lane on the stone, the stone crumble words.
+- 1:09 PM: the far face's light and falls, her ledge painted.
+- 1:24 PM: the exit standing on her ledge.
+- 1:27 PM: the painted rock, crown and ledge lips.
+- 1:49 PM: the spire-top camera.
+- 1:59 PM: the edge line and the gate's foot.
+
+Final code head: **04ff29904**. The proof table at the bottom gives each check's head. Anything still marked PENDING there ran out of
+the session's time: run it as written.
 
 ## Step 1: the merge (7e7e2d3b8)
 33 files conflicted (merge base e0b7ba89a). Every hunk read both sides (zdiff3); in each, release-0.10.15 holds the later form of the same
@@ -42,9 +50,23 @@ first pass used `checkout --theirs` (whole files) and dropped cleanly merged lin
   setLessonLookTip, engine.ts:1474 (and the help rung's words). **(6) the far face**: spire.ts:109 farness, SpireSpec.far; engine.ts:9782
   falls behind the spire (w4FallsArt drawFallBodies) and FAR_LIGHT's wash. **(7) her ledge**: spireArt.ts:366 drawHerLedge, her-ledge.webp
   sliced round the spire.
-- **Where the HELD paintings plug in**: the spire's stone is spireArt.ts:76 bakeRing (code-baked stand-in): the painted spire-wall strip
-  replaces it as the baked `rock` (same size: C x one ring at 2x, tiled ring over ring). The crown-band (the broken top) is drawn as one
-  more sliced band at the rock's top (s.top), the way drawHerLedge slices a painting.
+- **The painted rock (the lead's 1:27 PM; d6a6a00ae)**:
+  - spireArt.ts SPIRE_PAINT, bakeRock: the lead's re-cut spire-wall.webp tiled round C in whole tiles (3, each 0.93x as painted) and
+    down from the ring line (8 courses of 45 world px a tile), so every ring's floor is on a mortar line.
+  - bakeCrown: crown-band.webp 2 round C (its stones 0.7x; 1 round would stretch them 1.4x), its foot CROWN.foot = 11 world px over
+    the wall's top, never faded. Its own shadow is stamped over it in 0.05 rad slices: chord-wide slices showed bands.
+  - bakeLips: the painted ledge lips FIT the projection and replace the code shelf (atlas capL | mid | capR, ten shades; each slice
+    is cut where the parts meet).
+  - bakeRing, bakeLedges and the rim lines are deleted (new replaces old). warmSpireArt loads the pictures at a spire stage's start.
+  - Toy 4-76's top is 3 courses over her ledge. All eight w4-49 pictures have catalog rows (six were missing since P3/P6: my miss)
+    and the inventory is re-emitted.
+- **The spire-top camera (1:49 PM; 31edb38e1)**: engine.ts updateCamera. On a spire, on the exit's floor or over it, the view's top
+  stays a HUD band over the exit gate's top (GATE_H), his feet kept in view first.
+- **The edge line and the gate's foot (1:59 PM; 04ff29904)**:
+  - The line was the crown's own edge squeezed to a sliver by the turn (no stroke: a page hook saw no path point held at the edge).
+    CROWN.limb draws the crown to acos(0.2) each side.
+  - spireCtx.ts at(): the projection carries the look down's slope at each call's point, so what stands on a ledge has its foot on
+    the ledge's drawn top across its width at every turn.
 
 ## The proof (counts lines copied from the logs; logs in reference/qa-reports/ENG-49B/logs/)
 | Item | Result | Log |
@@ -61,16 +83,28 @@ first pass used `checkout --theirs` (whole files) and dropped cleanly merged lin
 | route.ts touches no shipped stage | findRoute on every stage of the game, both settings, seed 1, base 7e7e2d3b8 vs head: **ALL 204 IDENTICAL** | route-base-all.txt, route-head-all.txt |
 | frame time, merge | same toy 4-96, dbe46e167 vs 7e7e2d3b8: upright p95 36.6 vs 34.2, sideways 24.4 vs 23.4 (clean rep) | ab-49a-vs-merge.txt |
 | frame time, shear (send-back) | 4-96, dbe46e167 vs head, busy box: upright 1.28x / 1.06x / 0.93x / 0.96x; sideways 0.98x / 1.08x / 1.11x / 1.24x | ab-shear-busy.txt, ab-shear-3reps.txt |
-| drawcheck upright, the five toys | PENDING (below) | drawcheck-final.txt |
-| the lock | PENDING (below) | lock-*.txt |
-| full test list, final head | PENDING (below). On d5bc2188e (piece 2): 1,973 ok, 3 not ok, all 3 red on 60e9d8e5a too (INHERITED: artUse nestEmpty, climbTime 4-5, directLevel32); cut at 1 h by my own timeout in darkBots | suite-d5bc2188e.txt, inherited-3reds-on-60e9d8e5a.txt |
+| painted rock | spireTop.test "the painted rock": the wall round C in 3 tiles of 670.3 px (painted 718), the rock's top on a mortar line; PLANT top 10 px off -> `the rock's top 275 is 10 px off a mortar line`; inventory tests 17/17 (the footing check red until the lip rows had walk spans); spire tests `# tests 70 # pass 70` | paint-plant.txt, paint-green.txt |
+| spire-top camera | the real updateCamera, 412x915 and 915x412, two spots on her ledge: the gate's top under the HUD band, his feet in view; PLANT (rule out) -> `915x412 at 2571: view top 169.2, the gate's top 170, the band 146.8`; spireTop.test `# tests 17 # pass 17` | topcam-plant.txt, topcam-green.txt |
+| foot on the ledge at every turn | a 120 px foot at the front, half way, the rim: never over the ledge's drawn top; PLANT (no slope) -> `half way: the foot -10.2 px from the ledge's top (-10.2, 0.0, 20.3)`; spire tests `# tests 62 # pass 62` | footslope-plant.txt, edge-foot-green.txt |
+| drawcheck before/after the painted rock (the five toys) | 8a8dfcf7d `PASS (247 s)` -> d6a6a00ae `PASS (239 s)`; worst-spot drawImage calls, upright/sideways: 4-96 146->166 / 108->125, 4-97 101->109 / 66->70, 4-75 162->174 / 140->149, 4-98 142->148 / 134->140, 4-76 (the crown) 187->236 / 138->188 (limit 400); drawImageScreens unchanged (4-96 4.48 / 3.92; worst 4-98 6.16, limit 7.5); fill+stroke calls down (4-96 20->7) | drawcheck-8a8dfcf7d-pre-paint.txt, drawcheck-d6a6a00ae-paint.txt, drawcheck-pre-vs-paint-verbose.txt |
+| drawcheck, later heads | 31edb38e1 `PASS (224 s)`; 04ff29904: DC_FINAL | drawcheck-31edb38e1.txt, drawcheck-04ff29904.txt |
+| the lock | record on 7e7e2d3b8 `lock: wrote 816 builds of 102 stages` EXIT 0; check on 8a8dfcf7d `lock: 102/102 stages unchanged` EXIT 0; on 31edb38e1 `lock: 102/102 stages unchanged` EXIT 0; on 04ff29904: LOCK_FINAL | lock-base-7e7e2d3b8.txt, lock-check-8a8dfcf7d.txt, lock-check-31edb38e1.txt, lock-check-04ff29904.txt |
+| frame time, QUIET A/B (the lead's control: the same toy 4-96) | 3 reps, nothing else running but rep 1 of "pre" (my worktree cleanup overlapped it). Work p95 (ms), ENG-49A dbe46e167 / before the painted rock 8a8dfcf7d / head 04ff29904: upright 27.5 28.1 29.2 / 34.9 33.4 30.2 / 33.0 26.8 33.7, median **head/49A 1.17x** (per rep 1.20x 0.95x 1.15x); sideways 22.9 19.6 20.6 / 28.6 22.6 21.7 / 23.2 21.3 21.9, median **1.06x** (1.01x 1.09x 1.06x). Every rep under the ruled 1.25x | ab-quiet-49a-pre-head.txt |
+| full test list, final head 04ff29904 | SUITE_FINAL. Earlier, on d5bc2188e (piece 2): 1,973 ok, 3 not ok, all 3 red on 60e9d8e5a too (INHERITED: artUse nestEmpty, climbTime 4-5, directLevel32); cut at 1 h by my own timeout in darkBots | suite-04ff29904.txt, suite-d5bc2188e.txt, inherited-3reds-on-60e9d8e5a.txt |
 
 ## Pictures (stills/, phone size, DPR 2, both shapes)
 spireCatch-*-ring{1,2}; spireMoves-*-{steps,vine,gust,frond,glide}; spireDoors-*-{dead,door,far}; spireTop-*-{look,door};
 sendback-rims-before-after (the shear, 2x), sendback-rims-*, sendback-gust-*; farface-spireDoors-*-{near,far}; herledge-spireTop-*.
-Polish named: the rock and ledges are the code-baked stand-ins (the painted spire-wall/crown are held); the step slabs' moss is blocky
-stand-in texture; the toy's buttresses draw as ledge stubs; the stage's exit shrine stands over her door's mouth; under the foot is the flat
-cut over mist; he does not look up after the look down (both carried to the lead's 4-9 art job).
+paint-spireMoves-*-gust (a ring with a ledge), paint-spireDoors-*-door, paint-spireTop-*-top (the crown), paint-crown-crop;
+topcam-spireTop-*-{near,top}; edgefoot-spireTop-*-{near,top}, edgefoot-left-edge-crop, edgefoot-gate-foot-zoom-walkline (the walk line
+drawn in red).
+
+Polish named:
+- One faint 1 px column in the crown at one place (the lead: not visible at phone scale, leave it).
+- At the limb the crown is cut on the rock's straight edge.
+- The gate art stands 3-8 px over the walk line at every turn: its own margin, the same as at the front.
+- The door toy's buttresses draw as ledge stubs.
+- Under the foot is the flat cut over mist, and he does not look up after the look down. Both are carried to the lead's 4-9 art job.
 
 ## Not done, named
 - The leaf bots' purposeful ring drop waits for ENG-BOTLEAF to land (then the test's bot loop opens to every bot).
@@ -86,8 +120,21 @@ cut over mist; he does not look up after the look down (both carried to the lead
 - This container: frameprof's first 5.6 s shows 67-154 ms gaps on ENG-49A's own head too (the lead: the 60 ms item is judged on a phone).
 
 ## Learned
-- A spire's round draw is a CONTEXT, not adapters: hand the game's own draw code a wrapper that sets the transform at each call's point.
+- A spire's round draw is a CONTEXT, not adapters: hand the game's own draw code a wrapper that sets the transform at each call's point,
+  and carry the curve's SLOPE there too, not only its position: a wide thing placed flat at its middle floats off a sloped ledge.
+- A painted band with a broken top cannot be drawn to the cylinder's limb: the turn squeezes anything standing up out of it to a sliver.
+  Stop it a little inside the limb.
+- A shading stamped one alpha a slice shows bands where the slices are wide: step it finer than the slice.
+- Every picture copied into src/assets gets its catalog row in the same commit (my six w4-49 rows were missing for hours; the inventory
+  test's footing check caught the new ones only once rows existed).
+- Worktrees here are about 5 GB each: remove each one when its check ends, or the disk allowance runs out mid-run (it did: the final suite's worktree failed to check out, "No space left on device").
 - Read the message queue at every checkpoint; and never add an assertion after the green run it is reported from.
+
+Lessons applied (reference/LESSONS.md):
+- Times and hashes pasted from `date` and git (D30): two typed stamps early on were wrong, corrected to the lead, and none typed after.
+- The queue read at every checkpoint and push (D57).
+- Stills judged on the real page in both shapes before reporting, with the lead's numbers checked against a walk line drawn in (D79).
+- RED first and a plant for every new test.
 
 ## Hours and cost
 11:46 AM ET to (end, below). get_session shows no cost figure.
