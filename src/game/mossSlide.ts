@@ -142,16 +142,26 @@ export function mossPath(run: MossRun): MossPath {
       k[j] = e.turn / e.len;
     }
   }
+  // (the ends are the run's own points, exactly: a ground end hands him to the floor at its height, mossStep)
+  x[0] = P[0].x; y[0] = P[0].y;
+  x[n - 1] = P[P.length - 1].x; y[n - 1] = P[P.length - 1].y;
   return { run, len, x, y, a, k, x0: P[0].x, x1: P[P.length - 1].x };
 }
 
-/** the table row at s, and how far to the next (for the lerp) */
+/** the distance along the run of table row j (every MOSS.ds px; the LAST row is the run's end, nearer than MOSS.ds when the run's length
+ *  is not a whole number of rows) */
+const rowS = (m: MossPath, j: number) => Math.min(m.len, j * MOSS.ds);
+
+/** the table row at s, and how far to the next (for the lerp); the short last row read as it is (ENG-MOSSEND: read as a whole MOSS.ds
+ *  row, the run's end came out short of its last point, on a slope a fraction of a px over the floor there, and the floor never took him) */
 function at(m: MossPath, s: number): { i: number; f: number } {
-  const t = Math.max(0, Math.min(m.x.length - 1, s / MOSS.ds));
-  const i = Math.min(m.x.length - 2, Math.floor(t));
-  return { i, f: t - i };
+  const n = m.x.length;
+  const c = Math.max(0, Math.min(m.len, s));
+  const i = Math.min(n - 2, Math.floor(c / MOSS.ds));
+  const s0 = rowS(m, i), s1 = rowS(m, i + 1);
+  return { i, f: s1 > s0 ? Math.min(1, (c - s0) / (s1 - s0)) : 0 };
 }
-const lerp = (arr: Float64Array, i: number, f: number) => arr[i] + (arr[i + 1] - arr[i]) * f;
+const lerp = (arr: Float64Array, i: number, f: number) => (f >= 1 ? arr[i + 1] : arr[i] + (arr[i + 1] - arr[i]) * f);
 
 /** where he is at s along the run: x, y (his feet), the slope's angle and curvature there */
 export function mossAt(m: MossPath, s: number): { x: number; y: number; a: number; k: number } {
@@ -169,7 +179,7 @@ export function mossS(m: MossPath, x: number): number {
     if (m.x[mid] <= x) lo = mid; else hi = mid;
   }
   const f = (x - m.x[lo]) / Math.max(1e-9, m.x[hi] - m.x[lo]);
-  return Math.min(m.len, (lo + f) * MOSS.ds);
+  return Math.min(m.len, rowS(m, lo) + f * (rowS(m, hi) - rowS(m, lo)));
 }
 
 /** the surface's height at x, or NaN outside the run */
