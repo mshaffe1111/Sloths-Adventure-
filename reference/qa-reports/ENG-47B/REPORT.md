@@ -1,6 +1,6 @@
 # ENG-47B report: 4-7 "Off the Edge"'s pieces, finished with their art
 
-## OPEN AT THE HARD STOP (3:00 PM ET): 4-42's drawcheck, upright, still over its limit
+## OPEN, stopped at 2:59 PM ET (from date; the lead's 3:20 PM line): 4-42's drawcheck, upright, still over its limit
 - **Where it stands**: drawcheck on the 5 toys at 0a555ae47: 9 of 10 pass; 4-42 upright drawImageScreens **7.99 > 7.5** at x 2350
   (spots 1 and 2, the basin under the side fall; was 8.29, and 8.29 on a2dae1286 too: ENG-47A's toy). 4-42 sideways 7.22 (was 7.46-7.49).
   logs/final-0a555ae47/drawcheck-toys-0a555ae47.txt.
