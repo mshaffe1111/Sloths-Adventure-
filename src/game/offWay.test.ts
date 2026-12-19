@@ -123,7 +123,10 @@ test('off the way over it reads only a ride: on the petal shelf with no ride no 
 
 // The page bot runs firsttimer.ts in a browser, where there is no `process`: every read of process.env is behind a typeof guard (the
 // lead 12-15: DIRECT-43's real-page run on 4-3 died at 68 s, "process is not defined", on the unguarded FT_BROKEN read in the "fell back
-// down" stall). Run with `process` taken away, a run that reaches that stall (the still toy 4-32, child Normal seed 2) plays to its end
+// down" stall). Run with `process` taken away, a run that reaches that stall (the still toy 4-32, child Normal seed 2) plays to its end.
+// (The stall is this test's means, not its point: a child who does NOT know the leaf, set here (`knows: []`), falls back down the 540 px
+//  wall 8 times. Since ENG-46A's taughtBefore a bot on 4-32 brings 4-2's leaf, rides up the wall and never falls back, so the run no
+//  longer reached the read under test; the premise is now stated, the assertion is the same. ENG-BOTLEAF2, REL-45 12-19)
 test('the bot reads no process in the browser: with `process` taken away, a run that falls back down to its stall plays to the end', () => {
   DIRECT_LEVELS[STILL_TOY] = { id: STILL_TOY, layouts: [{ normal: stillToyLayout('normal'), easy: stillToyLayout('easy') }] };
   const saved = Object.getOwnPropertyDescriptor(globalThis, 'process')!;
@@ -131,7 +134,7 @@ test('the bot reads no process in the browser: with `process` taken away, a run 
   try {
     withFixtureConfig(threadFixtureLevel(STILL_TOY), () => {
       Object.defineProperty(globalThis, 'process', { value: undefined, configurable: true, writable: true });
-      try { r = firstTimer(STILL_TOY, 2, CAST_BOTS.child.normal!, { cap: 1200, dotSetting: true }); } catch (e) { err = e; } finally { Object.defineProperty(globalThis, 'process', saved); }
+      try { r = firstTimer(STILL_TOY, 2, CAST_BOTS.child.normal!, { cap: 1200, dotSetting: true, knows: [] }); } catch (e) { err = e; } finally { Object.defineProperty(globalThis, 'process', saved); }
     });
   } finally {
     Object.defineProperty(globalThis, 'process', saved);

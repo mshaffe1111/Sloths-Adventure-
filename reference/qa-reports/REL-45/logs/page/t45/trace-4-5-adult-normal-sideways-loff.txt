@@ -1,0 +1,8 @@
+# 4-5-adult-normal-sideways-loff on 0e2c370d9 (vite dev, the lead's pagebot.mjs, lessons off, fresh save)
+{"stage":"4-5","bot":"adult","setting":"normal","orient":"sideways","wall":230,"end":"shrine","g":210.2,"x":17235,"exitX":17270,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":96.7,"x":9611,"y":2296,"stuck":"{\"x\":9506,\"y\":2320,\"t\":76.7,\"dur\":20,\"what\":\"the way on is 143 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":119.2,"x":9891,"y":2684,"stuck":"{\"x\":9806,\"y\":2700,\"t\":99.2,\"dur\":20,\"what\":\"the way on is 141 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Normal NEW MEDALS Not a scratch! TIME 3:30 SCORE 0 BEST 0 FOES 0 HITS 0 Meeca's trail: Two Kinds of Knot One knot is a soldi"}
+EXIT 0
+ok          760 -> x835    lag    75 @   3.8s  teach  A net! Climb it any way: up, down or acr
+ok         5900 -> x5980   lag    80 @  46.6s  teach  I'll sit on the next hold. Follow me up!
+ok         7400 -> x7679   lag   279 @  58.4s  teach  Too tight for me! Hang still by the tear
+ok         9960 -> x9950   lag   -10 @  98.7s  teach  Rocks! Wait till they stop, then hang st
+BAR PASS

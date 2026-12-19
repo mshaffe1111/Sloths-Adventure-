@@ -183,17 +183,15 @@ test('the stages AS PLAYED grow from about two and a quarter minutes in World 1 
   assert.ok(m1 >= 135, `World 1 median ${m1.toFixed(0)} s`);
   assert.ok(m10 >= 215 && m10 <= 255, `World 10 median ${m10.toFixed(0)} s`);
   assert.ok(m1 <= m10, `World 1 median ${m1.toFixed(0)} s is past World 10's ${m10.toFixed(0)} s`);
-  assert.deepEqual(growthBreaks(worlds, (line) => console.log(`${line} (as played)`)), []);
+  // (RETIRED 12-19, Matt's ruling 1:08 PM ET via the lead: "ship 4-5 and 4-6 as they are"; the line "each world plays longer than the
+  //  last" (growthBreaks on the stages as played, the lead's own from November, never Matt's) is dropped: with 4-5 and 4-6 World 4's
+  //  median as played is 148 s against World 3's 173 s. Every other line here and the 2-minute floor stand as they were; REL-45)
   for (const q of worlds[9]) assert.ok(q.t <= 300, `${q.id} runs past five minutes`);
 });
 
-test('the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6 s passes (planted)', () => {
-  const worlds = playedWorlds();
-  const m3 = median(worlds[2].map((q) => q.t));
-  const w4 = (under: number) => worlds.map((w, i) => (i === 3 ? w.map((q) => ({ ...q, t: Math.min(q.t, m3 - under) })) : w));
-  assert.deepEqual(growthBreaks(w4(7)), ['World 4 is shorter than World 3'], 'World 4 shortened to 7 s under World 3, read as played');
-  assert.deepEqual(growthBreaks(w4(6)), [], 'six seconds under: inside the line');
-});
+// (RETIRED 12-19 with the line it planted, Matt's ruling 1:08 PM ET: 'the growth check on the played stages fails a played World 4
+//  shortened in the read' proved the as-played growth line above on the real stages; that line is dropped, so is its plant. growthBreaks
+//  and its own rows below stand as they were; REL-45)
 
 test('two mixed worlds read like with like: a mix of short old stages after a mix of long gen2 ones passes; its gen2 stages 7 s shorter fail (planted)', () => {
   const T = (gen2: boolean, ts: number[]): Timed[] => ts.map((t) => ({ gen2, t }));

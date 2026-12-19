@@ -1,0 +1,16 @@
+{"stage":"4-5","bot":"adult","setting":"easy","orient":"upright","wall":215,"end":"shrine","g":199.6,"x":17235,"exitX":17270,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":93.8,"x":9609,"y":2291,"stuck":"{\"x\":9506,\"y\":2320,\"t\":73.8,\"dur\":20,\"what\":\"the way on is 143 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":120.8,"x":9901,"y":2676,"stuck":"{\"x\":9806,\"y\":2700,\"t\":100.8,\"dur\":20,\"what\":\"the way on is 141 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":1,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Easy NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:19 SCORE 0 YOUR BEST 0 HITS TAKEN 0 FOES 0 Me"}
+  SAID 3.2s x807: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 15s x2676: DotHang still under the knot. I'll untie it.Skip tips
+  SAID 17s x2706: Dot+1Hang still under the knot. I'll untie it.Skip tips
+  SAID 21.1s x3243: DotThe mist got in the notes. Meeca's last one is mostly weather.
+  SAID 45.1s x5980: DotI'll sit on the next hold. Follow me up!
+  SAID 56.9s x7698: DotToo tight for me! Hang still by the tear and hold it.
+  SAID 96s x9904: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID 131.7s x11113: DotChimes! Wind's coming.
+  SAID 132.7s x11399: Dot+1Chimes! Wind's coming.
+  SAID 136.8s x11755: DotGusts blow on a beat. Watch the leaves.
+  SAID 150.4s x12969: Pokey+2Hold still.
+  SAID 154.6s x13234: DotI AM holding still. This is me holding still.
+  SAID 155.6s x13431: Dot+1I AM holding still. This is me holding still.
+  SAID 162.2s x14376: DotGusts blow on a beat. Watch the leaves.
+EXIT 0

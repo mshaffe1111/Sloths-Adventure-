@@ -1,0 +1,7 @@
+# artUse BEFORE, on 42ca474b4
+not ok 1 - every packed piece and art file is drawn, or on the reasoned allow-list (which only shrinks)
+    W4 src/game/w4PropsData.ts#nestEmpty
+    +   'W4 src/game/w4PropsData.ts#nestEmpty'
+    0: 'W4 src/game/w4PropsData.ts#nestEmpty'
+# pass 0
+# fail 1

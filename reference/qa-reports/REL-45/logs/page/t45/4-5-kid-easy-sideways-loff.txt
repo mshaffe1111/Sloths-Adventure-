@@ -1,0 +1,16 @@
+{"stage":"4-5","bot":"kid","setting":"easy","orient":"sideways","wall":173,"end":"shrine","g":157.6,"x":17236,"exitX":17270,"lost":[],"hits":0,"rescues":0,"beads":{"fetch":0,"refetch":0,"set":0,"toss":0,"throw":0,"cradle":0},"taps":0,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Easy NEW MEDALS Not a scratch! TIME 2:38 SCORE 0 BEST 0 FOES 0 HITS 0 Meeca's trail: Two Kinds of Knot One knot is a soldier"}
+  SAID 3.3s x816: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 14.7s x2652: DotHang still under the knot. I'll untie it.Skip tips
+  SAID 17.3s x2723: Dot+1Hang still under the knot. I'll untie it.Skip tips
+  SAID 21.4s x3298: DotThe mist got in the notes. Meeca's last one is mostly weather.
+  SAID 45.4s x6054: DotI'll sit on the next hold. Follow me up!
+  SAID 56.8s x7633: DotToo tight for me! Hang still by the tear and hold it.
+  SAID 77.9s x9819: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID 93.9s x11031: DotChimes! Wind's coming.
+  SAID 94.9s x11316: Dot+1Chimes! Wind's coming.
+  SAID 99s x11755: DotGusts blow on a beat. Watch the leaves.
+  SAID 112.8s x12969: Pokey+2Hold still.
+  SAID 117.4s x13264: DotI AM holding still. This is me holding still.
+  SAID 117.9s x13376: Dot+1I AM holding still. This is me holding still.
+  SAID 124.7s x14376: DotGusts blow on a beat. Watch the leaves.
+EXIT 0

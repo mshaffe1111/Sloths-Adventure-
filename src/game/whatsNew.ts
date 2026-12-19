@@ -20,6 +20,17 @@ export interface Release {
 
 export const WHATS_NEW: Release[] = [
   {
+    version: '0.10.15',
+    date: '2026-12-19',
+    title: 'Nets, knots and her wind',
+    items: [
+      "New stage: Together. I climb the soldiers' nets and hang still while Dot unties knots.",
+      'New stage: Mid-Dive. When the Sky Sovereign dives, I jump into her wind and ride it up.',
+      'Riding warm air, the view now rises with me instead of falling behind.',
+      "Dot's tip about something new now waits until I get there, instead of getting lost.",
+    ],
+  },
+  {
     version: '0.10.14',
     date: '2026-12-17',
     title: 'Slow down, then hold on',

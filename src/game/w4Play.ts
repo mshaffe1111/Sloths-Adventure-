@@ -12,7 +12,7 @@
  */
 import { drawDotFrame, flyFrame } from './dotSprite.ts';
 import { sovereignSprite } from './sovereignSprite.ts';
-import { drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
+import { bakeW4Bent, drawW4, drawW4Bent, drawW4Cut, w4ArtReady, w4Height, type W4Piece } from './w4Art.ts';
 import { drawFallBodies, drawFallFoot, drawFallLips, drawFallsBit } from './w4FallsArt.ts';
 import { drawFx } from './bossFx.ts';
 import { drawLogArt } from './protoArt.ts';
@@ -306,6 +306,8 @@ export class W4Play {
     // (and 4-3's painted buds and leaf, when the stage has a bud: budArt.ts)
     if ((w4.patience ?? []).some((q) => q.kind === 'bud')) budArtLoad();
     this.patience = (w4.patience ?? []).map(() => newPatience());
+    // (a fern that unrolls into a bridge: its bent painting baked now, as the stage starts, not on the frame the bridge first shows)
+    if ((w4.patience ?? []).some((q) => q.kind === 'frond' && q.platformId !== undefined)) bakeW4Bent('frondBridge', FROND_DECK.top);
     this.flow = (w4.falls ?? []).map(() => 1);
     this.fallSide = (w4.falls ?? []).map(() => -1);
     this.pool = (w4.pools ?? []).map(() => 1);
@@ -1579,7 +1581,7 @@ function drawUpdraft(ctx: CanvasRenderingContext2D, u: Updraft, t: number) {
 
 /** the fern bridge painting's deck (the walk along its stem): its top in the frame's own px at column `col`, a curve fitted to the
  *  painting (tools/art/frond/opaque.py measures it; frame 408 x 130, w4PropsData.ts frondBridge) */
-const FROND_DECK = { frameW: 408, top: (col: number) => 135.1 - 0.4456 * col + 0.0010804 * col * col } as const;
+const FROND_DECK = { top: (col: number) => 135.1 - 0.4456 * col + 0.0010804 * col * col } as const;
 
 /** a frond's drawn span across [left, right] (world px): its root at the spot's edge, the curl that stands there, and the bridge it
  *  unrolls into with the painting's 20 px past each end (drawFrond) */
@@ -1600,11 +1602,10 @@ function drawFrond(ctx: CanvasRenderingContext2D, s: PatienceSpot, st: PatienceS
   const edge = d === 1 ? s.x1 + 20 : s.x0 - 20;
   const bridge = s.platformId !== undefined ? platforms.find((q) => q.id === s.platformId) : undefined;
   // (the bridge: its painting is arched, its deck (the stem's walk) rising some 43 px mid-span, so drawn whole he walked UNDER the leaves.
-  //  It is drawn in strips, each lowered so the deck lies flat on the bridge he walks on, his feet on it end to end: FROND_DECK, Matt's
-  //  look at 0.10.14 and the lead's bar 12-17, ENG-43FIX)
+  //  It is drawn bent, each column lowered so the deck lies flat on the bridge he walks on, his feet on it end to end: FROND_DECK, Matt's
+  //  look at 0.10.14 and the lead's bar 12-17, ENG-43FIX. Baked once and drawn as one image, so no join shows: ENG-FERN)
   if (u >= 1 && bridge) {
-    const w = bridge.width + 40, k = w / FROND_DECK.frameW;
-    if (drawW4Bent(ctx, 'frondBridge', bridge.x - 20, w, (col) => bridge.y - k * FROND_DECK.top(col), 3, d < 0)) return;
+    if (drawW4Bent(ctx, 'frondBridge', bridge.x - 20, bridge.width + 40, bridge.y, FROND_DECK.top, d < 0)) return;
   } else if (drawW4(ctx, u < 0.34 ? 'frondCurl' : u < 0.67 ? 'frondUncurl' : 'frondHalf', edge, s.y + 4, 64 + 30 * u, { rot: d * u * 0.6, flip: d < 0 })) return;
   if (d < 0) return; // (the plain-shape stand-in only draws the rightward frond; the atlas is there long before anyone reaches one)
   const x0 = s.x1;

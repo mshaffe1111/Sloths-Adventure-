@@ -1,0 +1,12 @@
+head aa00697df (base) castBots 3-9 s1-12 both
+castBots 3-9, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 12/12; under the floor 0; time median 181.7 s (min 180); hits 33 lives 0 (foe:pangolinMum 33); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+kid    easy   PASS 12/12; under the floor 0; time median 166.9 s (min 164.3); hits 16 lives 0 (foe:pangolinMum 16); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+adult  normal PASS 12/12; under the floor 0; time median 171.7 s (min 168.8); hits 25 lives 0 (foe:pangolinMum 25); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+adult  easy   PASS 12/12; under the floor 0; time median 158.2 s (min 157.3); hits 12 lives 0 (foe:pangolinMum 12); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+child  normal PASS 12/12; under the floor 0; time median 423.5 s (min 387); hits 9 lives 0 (foe:pangolinMum 2, foe:jaguar 7); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+child  easy   PASS 12/12; under the floor 0; time median 290.7 s (min 268.1); hits 21 lives 1 (foe:pangolinMum 20, foe:jaguar 2); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+middle normal PASS 12/12; under the floor 0; time median 221.2 s (min 215.6); hits 16 lives 0 (foe:pangolinMum 15, foe:jaguar 1); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+middle easy   PASS 12/12; under the floor 0; time median 202.5 s (min 186.1); hits 23 lives 2 (foe:pangolinMum 25); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+expert normal PASS 12/12; under the floor 0; time median 191.6 s (min 182.8); hits 17 lives 0 (foe:pangolinMum 17); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 36
+EXIT 0

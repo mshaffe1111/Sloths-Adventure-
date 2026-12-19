@@ -139,9 +139,17 @@ test('the leaf is his from 4-2 on, even when no stage was cleared on this device
   assert.ok(new RealPlay('4-2', 1).e.skills.has('glide'), 'the engine in 4-2 has the leaf');
 });
 
+/** a hand-built stage the old builder still builds (not a direct level), travelling sideways to the right: the shrine tests' stage, found by
+ *  property (they named the old 4-5 by id until it became the direct climb 'Together', DIRECT-45 12-17; REL-45) */
+const SIDEWAYS_HAND = Object.keys(HAND_STAGES).find((id) => {
+  const c = levelConfig(id) as { objectiveType: string; travel?: string };
+  return !DIRECT_LEVELS[id] && c.objectiveType !== 'ascent' && !c.travel;
+});
+
 test('the engine stops him at the shrine, so nothing in a hand-built stage lies past it (one flower did, in every one)', () => {
   // the engine's stop, in the engine
-  const sim = new RealPlay('4-5', 1);
+  assert.ok(SIDEWAYS_HAND, 'a hand-built stage that travels sideways');
+  const sim = new RealPlay(SIDEWAYS_HAND!, 1);
   const exitX = sim.stage.exitTotemX;
   const floor = sim.platforms.find((q) => exitX >= q.x && exitX <= q.x + q.width && Math.abs(q.y - sim.stage.exitTotemY) < 8)!;
   sim.e.currentStage.config = { ...sim.e.currentStage.config, targetCount: 99, objectiveType: 'harvest' }; // (a sealed door, so he stays)
@@ -168,7 +176,7 @@ test('the engine stops him at the shrine, so nothing in a hand-built stage lies 
     }
   }
   // the level check says so when one is
-  const st = buildProtoStage(levelConfig('4-5'), 1, '4-5');
+  const st = buildProtoStage(levelConfig(SIDEWAYS_HAND!), 1, HAND_STAGES[SIDEWAYS_HAND!]);
   st.collectibles.push({ id: 9999, type: 'flower', x: st.exitTotemX + 180, y: st.exitTotemY - 34, collected: false, bobPhase: 0 });
   assert.ok(validateStage(st).errors.some((e) => /past the shrine/.test(e)));
 });
@@ -176,7 +184,8 @@ test('the engine stops him at the shrine, so nothing in a hand-built stage lies 
 test("the level check's 'past the shrine' is the engine's own wall, whichever way the stage travels (a left stage's beyond is its left)", () => {
   // (ENG-27 made the check read config.travel for a stage whose last leg runs left, gen2 legs; ENG-27k: the check and the engine's wall,
   //  stageModes walls, must agree both ways, so a pickup the check passes is one he can reach and one it refuses is one he cannot)
-  const base = buildProtoStage(levelConfig('4-5'), 1, '4-5');
+  assert.ok(SIDEWAYS_HAND, 'a hand-built stage that travels sideways');
+  const base = buildProtoStage(levelConfig(SIDEWAYS_HAND!), 1, HAND_STAGES[SIDEWAYS_HAND!]);
   for (const travel of ['right', 'left'] as const) {
     const ahead = travel === 'left' ? -1 : 1;
     const st = { ...base, config: { ...base.config, travel }, collectibles: [...base.collectibles] };

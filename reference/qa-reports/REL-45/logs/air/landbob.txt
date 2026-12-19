@@ -1,0 +1,31 @@
+== 4-2 main
+{"stage":"4-2","shape":"upright","ride":{"frames":206,"top":274},"headUnderHudFrames":0,"landedAfterRelease":2.03,"landedY":1930,"camAfterLanding":{"turns":1,"maxStep":28.7,"first":1116,"last":1360}}
+{"stage":"4-2","shape":"sideways","ride":{"frames":206,"top":274},"headUnderHudFrames":10,"landedAfterRelease":2.03,"landedY":1930,"camAfterLanding":{"turns":0,"maxStep":11,"first":598,"last":1269}}
+== 4-2 union
+{"stage":"4-2","shape":"upright","ride":{"frames":206,"top":274},"headUnderHudFrames":0,"landedAfterRelease":2.03,"landedY":1930,"camAfterLanding":{"turns":1,"maxStep":11,"first":1095,"last":1360}}
+{"stage":"4-2","shape":"sideways","ride":{"frames":206,"top":274},"headUnderHudFrames":0,"landedAfterRelease":2.03,"landedY":1930,"camAfterLanding":{"turns":1,"maxStep":11,"first":1405,"last":1456}}
+== 9-1 main
+{"stage":"9-1","shape":"upright","ride":{"frames":61,"top":84},"headUnderHudFrames":36,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":0,"first":0,"last":0}}
+{"stage":"9-1","shape":"sideways","ride":{"frames":61,"top":84},"headUnderHudFrames":66,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":21.6,"first":94,"last":283}}
+== 9-1 union
+{"stage":"9-1","shape":"upright","ride":{"frames":61,"top":84},"headUnderHudFrames":36,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":0,"first":0,"last":0}}
+{"stage":"9-1","shape":"sideways","ride":{"frames":61,"top":84},"headUnderHudFrames":36,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":11,"first":80,"last":283}}
+== 9-3 main
+{"stage":"9-3","shape":"upright","ride":{"frames":61,"top":105},"headUnderHudFrames":32,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":0,"first":0,"last":0}}
+{"stage":"9-3","shape":"sideways","ride":{"frames":61,"top":105},"headUnderHudFrames":72,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":19,"first":106,"last":283}}
+== 9-3 union
+{"stage":"9-3","shape":"upright","ride":{"frames":61,"top":105},"headUnderHudFrames":32,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":0,"first":0,"last":0}}
+{"stage":"9-3","shape":"sideways","ride":{"frames":61,"top":105},"headUnderHudFrames":34,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":11,"first":96,"last":283}}
+== 9-8 main
+{"stage":"9-8","shape":"upright","ride":{"frames":61,"top":284},"headUnderHudFrames":0,"landedAfterRelease":0.8,"landedY":780,"camAfterLanding":{"turns":0,"maxStep":17.4,"first":24,"last":148}}
+{"stage":"9-8","shape":"sideways","ride":{"frames":61,"top":284},"headUnderHudFrames":40,"landedAfterRelease":0.8,"landedY":780,"camAfterLanding":{"turns":0,"maxStep":11,"first":201,"last":483}}
+== 9-8 union
+{"stage":"9-8","shape":"upright","ride":{"frames":61,"top":284},"headUnderHudFrames":0,"landedAfterRelease":0.8,"landedY":780,"camAfterLanding":{"turns":0,"maxStep":11,"first":20,"last":148}}
+{"stage":"9-8","shape":"sideways","ride":{"frames":61,"top":284},"headUnderHudFrames":0,"landedAfterRelease":0.8,"landedY":780,"camAfterLanding":{"turns":0,"maxStep":11,"first":260,"last":483}}
+== 9-9 main
+{"stage":"9-9","shape":"upright","ride":{"frames":61,"top":84},"headUnderHudFrames":36,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":0,"first":0,"last":0}}
+{"stage":"9-9","shape":"sideways","ride":{"frames":61,"top":84},"headUnderHudFrames":66,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":21.6,"first":94,"last":283}}
+== 9-9 union
+{"stage":"9-9","shape":"upright","ride":{"frames":61,"top":84},"headUnderHudFrames":36,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":0,"first":0,"last":0}}
+{"stage":"9-9","shape":"sideways","ride":{"frames":61,"top":84},"headUnderHudFrames":36,"landedAfterRelease":0.8,"landedY":580,"camAfterLanding":{"turns":0,"maxStep":11,"first":80,"last":283}}
+DONE
