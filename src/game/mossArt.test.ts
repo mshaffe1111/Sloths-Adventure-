@@ -31,9 +31,10 @@ test('the joint pieces lie where each 4-7 toy run says: dips on rest pools and i
   const d95 = toy('4-95').flatMap((r) => mossDecor(mossPath(r)));
   assert.deepEqual(d95.map((d) => d.pic).sort(), ['dip', 'dip', 'dip', 'lip', 'top']);
   const dips = d95.filter((d) => d.pic === 'dip').sort((a, b) => a.x - b.x);
-  assert.ok(near(dips[0].x, 1250, 12) && dips[0].k2 !== undefined && dips[0].k > 0 && dips[0].k2 < 0, `valley 1: ${JSON.stringify(dips[0])}`);
+  // (a valley's dip sits at the arc's LOWEST point: 13 px on from 4-95's first joint, its slopes 26° in and 10° out)
+  assert.ok(near(dips[0].x, 1250, 20) && dips[0].k2 !== undefined && dips[0].k > 0 && dips[0].k2 < 0, `valley 1: ${JSON.stringify(dips[0])}`);
   assert.ok(near(dips[1].x, 1800) && dips[1].k === 0 && dips[1].k2 === undefined && near(dips[1].y, 860), `the rest pool: ${JSON.stringify(dips[1])}`);
-  assert.ok(near(dips[2].x, 2650, 12) && dips[2].k2 !== undefined, `valley 2: ${JSON.stringify(dips[2])}`);
+  assert.ok(near(dips[2].x, 2650, 20) && dips[2].k2 !== undefined, `valley 2: ${JSON.stringify(dips[2])}`);
   const top = d95.find((d) => d.pic === 'top')!, lip = d95.find((d) => d.pic === 'lip')!;
   assert.ok(top.x === 2000 && top.y === 860 && top.k === 0 && !top.flip, `the crest: ${JSON.stringify(top)}`);
   assert.ok(lip.x === 2850 && lip.y === 1060 && lip.k < 0 && !lip.flip, `the lip end, on the up-ramp: ${JSON.stringify(lip)}`);
@@ -62,7 +63,7 @@ test('the slide frame: surprised first, lean on a rise, the wobble at speed, flu
   assert.equal(slideCell(at(undefined, 400, { vy: 100 }), 5, false, 0), null, 'his own jump: the standard hero');
   assert.equal(slideCell(at(0, 0), 5, false, 0), null, 'stopped on a rest pool: on his feet');
   assert.equal(slideCell(at(0, 120), 5, false, 0), null, 'walking on level moss: on his feet');
-  assert.equal(slideCell(at(0, 400), 5, false, 0), 'slide', 'sliding fast across level moss');
+  assert.equal(slideCell(at(0, 300), 5, false, 0), 'slide', 'sliding across level moss faster than walking');
 });
 
 for (const s of ['normal', 'easy'] as const) {
@@ -91,15 +92,17 @@ for (const s of ['normal', 'easy'] as const) {
         const ej = j.e as unknown as { mossRide: unknown };
         j.useRealInput();
         j.stand(T.start - 60, T.top);
-        let onJ = false, tapped = -1;
-        for (let i = 0; i < 30 * 4; i++) {
+        let onJ = false, tapped = -1, back = -1;
+        for (let i = 0; i < 30 * 4 && back < 0; i++) {
           const pad: Parameters<RealPlay['frame']>[0] = onJ ? {} : { right: true };
           if (onJ && tapped < 0 && j.p.x > T.start + 200) { pad.jump = true; pad.press = true; tapped = i; }
           j.frame(pad);
           onJ ||= !!ej.mossRide;
-          if (tapped >= 0) assert.ok(!j.p.flung, `flung after his own jump at frame ${i}`);
+          // (in the air of his own jump, until he is back on the moss: never flung)
+          if (tapped >= 0 && i > tapped && (ej.mossRide || j.p.grounded)) back = i;
+          else if (tapped >= 0) assert.ok(!j.p.flung, `flung after his own jump at frame ${i}`);
         }
-        assert.ok(tapped >= 0, 'never on the slope to tap');
+        assert.ok(tapped >= 0 && back > tapped + 3, `never on the slope to tap, or never in the air (tapped ${tapped}, back ${back})`);
       });
     } finally {
       delete DIRECT_LEVELS[MOSS_SPRAY_TOY];
