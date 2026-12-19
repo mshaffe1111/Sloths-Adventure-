@@ -47,6 +47,14 @@ Each bridge on screen saves 135 calls (136 strips become 1). Full rows: `data/*.
 
 Both swing between about 1 and 24 ms from window to window, so I claim no speed-up from these. The drawImage count is the hard number (`data/timing-*.json`).
 
+## The lead's three conditions (11:25 AM, read 12:01 PM)
+1. **Bake only once the atlas is really loaded.**
+   - `bentBake` runs only behind `w4ArtReady()`, which is true only after the image's `onload` AND its `decode()` (atlasLoader.ts:36-37, `ready()` sets the flag).
+   - Before that, `bakeW4Bent` and `drawW4Bent` return false and cache nothing.
+   - The bake is tied to the image it was made from (`of === img`). A sheet that is dropped and loaded again (a new image object) is baked again; a blank bake is never reused.
+2. **1c keeps the same assertion**: the painting within 8 px of his feet at 31 points, both ways. The plant the lead named, `FROND_DECK.top` off by 20 px (135.1 to 155.1), turns 1c red both ways (`not ok 4`, `not ok 6`, "# pass 5 # fail 2"). Restored, it is "# pass 7 # fail 0".
+3. **The draw-count test (1d)**: red on base (136), green on head (1), plants red (see Proof).
+
 ## Pictures (PLACED, NOT PLAYED: all five fronds set unrolled, Pokey stood still at each point on the real page)
 Made by `tools/frondshots.mjs`, with Pokey stood at 20, 175, 350, 525 and 680 px across each 700 px bridge (start, quarter, half, three-quarters, far end):
 - `stills/sheet-<frond>-<shape>-dsf2.jpg`: every 4-3 frond (r1, r2, r2b, A, r8f), all five points, base left and head right, both shapes.
