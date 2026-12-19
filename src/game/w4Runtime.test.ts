@@ -182,10 +182,12 @@ test('a surging fall pours and goes quiet on its own beat, in the running game',
   assert.ok(quiet > 30 && pour > 30, `both: quiet ${quiet}, pouring ${pour} frames`);
 }));
 
-// (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15)
+// (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15. The knot
+//  that RELEASES A VINE: 4-5's knots free nets (DIRECT-45; REL-45), their own tests are netKnotRow's)
 test('Dot\'s knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
-  const sim = w4With('a knot of Dot\'s', (_, w4) => (w4.knots ?? []).length > 0);
-  const k = w4Of(sim).knots[0];
+  const sim = w4With('a knot of Dot\'s that frees a vine', (_, w4) => (w4.knots ?? []).some((q: DotKnot) => q.releases.kind === 'vine'));
+  const ki = (w4Of(sim).knots as DotKnot[]).findIndex((q) => q.releases.kind === 'vine');
+  const k = w4Of(sim).knots[ki];
   const v = sim.vines.find((q) => q.id === k.releases.id)!;
   const tied = v.bottomY;
   const ground = floorAt(sim, (k.x0 + k.x1) / 2, k.ground, DOT_HELP.reach)!;
@@ -193,10 +195,10 @@ test('Dot\'s knot: standing still under it, she flies up and picks it, and the v
   sim.stand(k.x0 - 80, ground.y);
   for (let f = 0; f < 40; f++) sim.frame({ right: true });
   sim.wait(0.2);
-  assert.equal(sim.w4!.knots[0].phase, 'tied', 'passing by');
+  assert.equal(sim.w4!.knots[ki].phase, 'tied', 'passing by');
   sim.stand((k.x0 + k.x1) / 2, ground.y);
   sim.wait(DOT_HELP.ask + DOT_HELP.fly + DOT_HELP.pick + 1.2);
-  assert.equal(sim.w4!.knots[0].phase, 'free');
+  assert.equal(sim.w4!.knots[ki].phase, 'free');
   assert.ok(v.bottomY > tied + 100, `the vine came down (${tied} to ${v.bottomY})`);
   assert.ok(sim.said.some((s) => /tied up|knot/i.test(s.text)), 'Dot says so');
 });
