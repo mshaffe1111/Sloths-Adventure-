@@ -8458,6 +8458,7 @@ export class GameEngine {
     out.lives = this.lives;
     out.lostTo = this.lostTo;
     out.kickNear = this.input.kickNear;
+    out.hints = this.proto?.hints ?? out.hints;
     out.boss = !!this.boss || !!this.currentStage.arena;
     // (a chase: he is on a laid chase's stretch (chase.ts ChaseLay: its front runs behind him there))
     out.chase = !!this.currentStage.chase && stretchAt(this.currentStage.chase, p.x) >= 0;

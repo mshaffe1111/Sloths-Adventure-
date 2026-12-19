@@ -24,6 +24,7 @@ import { DotSay } from './dotSay.ts';
 import { forgetSent } from './tipMemory.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, type LessonId } from './lessons.ts';
 import { thingBehind } from './dotBehind.ts';
+import { laidAhead } from './dotTips.ts';
 import { DIRECT_LEVELS } from './direct/registry.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { NOTE_TOY } from './direct/noteHarness.ts';
@@ -71,10 +72,10 @@ interface Send { line: GuideLine; g?: number; x?: number; until?: true }
  * Play a track through the page's queue: Help (Easy's default: the kid plays Easy), readDone, FADE_K, seesScreen; Dot lands 0.6 s after a card starts (onScreen); a reader taps a
  * card once it has been on screen max(4 s, 1.5 s + 0.5 s a word), as DIRECT-48's page bot did; `danger` at game time g, his x.
  */
-function replay(tr: Track, sends: Send[], o: { from: number; to: number; danger?: (g: number, x: number) => boolean }): Said[] {
+function replay(tr: Track, sends: Send[], o: { from: number; to: number; danger?: (g: number, x: number) => boolean; help?: 'teach' | 'reminders'; hints?: ReadonlyArray<{ x: number; text: string; thing?: string }> }): Said[] {
   const q = new GuideQueue(true, TIPS_GAP);
   q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
-  const dot = new DotSay(q, 'teach', new Set(), new Set());
+  const dot = new DotSay(q, o.help ?? 'teach', new Set(), new Set());
   const said: Said[] = [];
   const sent = new Set<Send>();
   let shownAt = -1, shownN = -1;
@@ -87,7 +88,8 @@ function replay(tr: Track, sends: Send[], o: { from: number; to: number; danger?
       sent.add(s);
       dot.say(s.line, now);
     }
-    q.tick(now, { danger: !!o.danger?.(g, x), moveCount: () => 0, px: x, behind: (gl: GuideLine) => gl.pastX !== undefined && x > gl.pastX + 600 } as never);
+    // (the page's env: DotGuide.tsx's laidAhead reads the stage's own lines from the view, dotTips laidAhead)
+    q.tick(now, { danger: !!o.danger?.(g, x), moveCount: () => 0, px: x, behind: (gl: GuideLine) => gl.pastX !== undefined && x > gl.pastX + 600, laidAhead: (gl: GuideLine) => !!gl.mech && !!o.hints && laidAhead(gl.mech, o.hints, x, 1) } as never);
     if (q.cur && now - q.cur.startedAt >= 600) q.onScreen(now);
     dot.keep(now);
     if (q.cur && q.cur.onScreen && q.cur.n !== shownN) { shownN = q.cur.n; shownAt = now; }
@@ -348,4 +350,23 @@ test('5h. F2 (4-2\'s case, a toy in the real engine): the kit\'s chime line wait
   const kit = said.find((x) => x.text === "Chimes! Wind's coming.");
   assert.ok(row && row.x <= C + 60 + allowance(280), `the row on the card at its place (${C + 60}): ${trace(said)}`);
   assert.ok(!kit || kit.t > row!.t, `the kit's chime line did not go ahead of the row: ${trace(said)}`);
+});
+
+/** 4-2 adult Normal upright, fresh (the head's page play on 47a4efdd1, before the queue's hold): g, x, 9-22 s */
+const ADULT_42: Track = [[9.2, 3065], [9.8, 3231], [10.3, 3378], [10.8, 3516], [11.4, 3682], [12, 3839], [12.6, 4004], [13.1, 4152], [13.4, 4219], [13.5, 4234], [14.2, 4436], [14.4, 4495], [14.6, 4524], [15.2, 4679], [15.9, 4872], [16.4, 5029], [17.1, 5204], [17.5, 5333], [18.3, 5554], [18.9, 5701], [19.4, 5849], [20, 6014], [20.6, 6171], [21.1, 6328], [21.8, 6512]];
+
+test('5i. F2 in the queue, 4-2\'s adult page timing: the kit\'s chime line, sent while the row was still 700 px ahead, waits behind "I\'ve got you." and does not start once the row is within 600 px; the row is on the card at 5500', () => {
+  // (the page, 47a4efdd1: "I've got you." (laid 3650) up from x4096 and tapped at x5360; the kit's "Chimes! Wind's coming." started at x5499,
+  //  1 px before the row, which was then refused as the same thing again. The kit's line, sent with the row 700 px ahead (x4800): not held
+  //  at the engine (laidAhead's 600 px), so it waited in the queue)
+  // (each as the engine hands it to the page: engineGuideLine with the engine's words and options)
+  const GOT = engineGuideLine("I've got you.", '4-2', { dot: true, who: 'Dot', laid: true })!;
+  const KIT = engineGuideLine('Hear the chimes? The wind is coming, and they swing the way it blows', '4-2', { dot: true, ms: 3400, thing: 'chimes' })!;
+  const ROW = engineGuideLine('Hear the chimes? A gust is coming. Ride it!', '4-2', { dot: true, teach: true, thing: 'chimes' })!;
+  const said = replay(ADULT_42, [{ line: GOT, g: 12.93 }, { line: KIT, x: 4800 }, { line: ROW, x: 5500 }], { from: 9.2, to: 21.8, help: 'reminders', hints: [{ x: 5500, text: 'Hear the chimes? A gust is coming. Ride it!', thing: 'chimes' }] });
+  console.log(`# 5i kit ${KIT.key} ${KIT.text} mech ${KIT.mech}; row ${ROW.key} mech ${ROW.mech}; got ${GOT.key} ${GOT.source}`);
+  console.log(`# 5i 4-2 adult N: ${trace(said)}`);
+  const row = said.find((x) => x.key === ROW.key), kit = said.find((x) => x.key === KIT.key);
+  assert.ok(row && row.x <= 5500 + allowance(280), `the row on the card at its place (5500): ${trace(said)}`);
+  assert.ok(!kit || kit.t > row!.t, `the kit's chime line did not start ahead of the row: ${trace(said)}`);
 });

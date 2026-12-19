@@ -8,7 +8,7 @@ import type { CoachStep } from '../../game/touchCoach.ts';
 import type { ControlStyle } from '../../game/controlPrefs.ts';
 import { lessonDotLine, lessonOfLine, lessonSaidBy, lessonStale, lessonsSeen, type LessonId } from '../../game/lessons.ts';
 import { DotSay } from '../../game/dotSay.ts';
-import { PUZZLE_STEPS } from '../../game/dotTips.ts';
+import { PUZZLE_STEPS, laidAhead } from '../../game/dotTips.ts';
 import { dotLine, dotText, engineGuideLine, swapLine } from '../../game/dotLines.ts';
 import { countedText, FADE_K, GuideQueue, isUrgent, noteSaid, roomMaySay, readMs, storyWaits, wordCount, type GuideLine, type MoveId, type Showing, type TickEnv, type TopicId } from '../../game/dotGuide.ts';
 import { MoveWatch, StruggleWatch, inDanger, type DeathCause, type StruggleHelp } from '../../game/dotGuideWatch.ts';
@@ -1155,7 +1155,9 @@ export const DotGuide: React.FC<DotGuideProps> = (props) => {
       }
       run.wasReveal = v.reveal;
       run.engineNow = latest.current.engine;
-      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, behind: run.behind, away: run.away, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px };
+      run.lastEnv = { danger, hold: cardUp, moveCount: run.countMove, swinging: run.view.swinging, gone: run.gone, stale: run.stale, behind: run.behind, away: run.away, hush: v.reveal ? run.hushReveal : inRoom ? run.hushRoom : undefined, px: run.view.px,
+        // (ENG-DOTQ: a kit line about a thing a line the level lays names just ahead waits behind it, dotTips laidAhead)
+        laidAhead: (l) => !!l.mech && laidAhead(l.mech, v.hints, v.px, v.travel === 'right' ? 1 : v.travel === 'left' ? -1 : 0) };
       run.queue.tick(run.clock, run.lastEnv);
       // (a line up its minimum time is heard: its tip, its lesson and its thing are kept, DOT-1)
       run.dotSay.keep(run.clock);

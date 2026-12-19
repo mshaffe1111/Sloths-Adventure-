@@ -105,6 +105,9 @@ export interface GuideView {
   lostTo: '' | 'water' | 'pit' | 'hurt';
   /** something is close enough to kick (the engine works it out for the touch rules) */
   kickNear: boolean;
+  /** ENG-DOTQ: the stage's own lines (proto.hints: each one's place, words, the thing it names, shown yet): a kit line about a thing that one of
+   *  them names just ahead of him waits behind it (DotGuide.tsx TickEnv.laidAhead, dotTips.ts laidAhead) */
+  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; shown?: boolean; beforeX?: number }>;
   boss: boolean;
   chase: boolean;
   /** the camera is showing something (a puzzle room's far gate, a boss's entrance, a stage's reveal): lines that can wait, wait */
@@ -190,6 +193,7 @@ export function emptyGuideView(): GuideView {
     lives: 1,
     lostTo: '',
     kickNear: false,
+    hints: [],
     boss: false,
     chase: false,
     reveal: false,

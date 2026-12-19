@@ -325,6 +325,9 @@ export interface TickEnv {
   hush?(l: GuideLine): boolean;
   /** his world x now: a laid line or an aside more than LATE.px from where it was queued is past its moment (ENG-QUEUE ruling 2) */
   px?: number;
+  /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a line the level lays naming this line's thing stands just ahead of him (dotTips.ts
+   *  laidAhead): this general line does not start; it waits behind the level's line, and once that has shown the thing is taught */
+  laidAhead?(l: GuideLine): boolean;
 }
 
 /**
@@ -371,7 +374,7 @@ const firstTime = (l: GuideLine): boolean => l.source === 'lesson' || l.source =
 /** a waiting line's place in the order: its kind's; the level's own lines ahead of every general line (its teach line first, then the
  *  story lines its data lays) */
 const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
-const heldBack = (l: GuideLine, env?: TickEnv): boolean => !!env?.swinging && l.topic === 'gap' && l.move === 'jump';
+const heldBack = (l: GuideLine, env?: TickEnv): boolean => (!!env?.swinging && l.topic === 'gap' && l.move === 'jump') || (!!env?.laidAhead && general(l) && env.laidAhead(l));
 
 export type GuideEvent =
   | { type: 'start'; show: Showing }
@@ -531,6 +534,9 @@ export class GuideQueue {
     //  Only the first time it is shown: coming back once after a level's line came in over it, it waits its turn (no taking turns)
     //  Not over the level's own TEACH card (StageHint.teach, stageTeach) either: that card is its beat's lesson, and a stock lesson cutting it
     //  was P13's defect (1-3's trap tip, cut at 1.5 s by the snake's punch lesson: dotTeach.test). A deviation from "any card" put to the lead
+    // (ENG-DOTQ: no general line comes in over the card up while the level's NEW line waits: that goes first, and the general line would be
+    //  cut the moment it went up; wantLines job 6's move tip was, and lost)
+    if (general(line) && this.waiting.some((w) => w.line !== line && this.ownFirst(w))) return false;
     if (this.hazardCuts(line, now)) return true;
     // (ENG-QUEUE4: the goal line goes next once the shrine is on screen: over ANY card up, once that card has had its minimum time)
     // (ENG-DOTQ: over the level's NEW line, not before that line's whole reading time: the goal line came due near it and waits behind it;
@@ -587,9 +593,10 @@ export class GuideQueue {
     const l = cur.line;
     // (the tap's lesson rode on the card cut: the next card that waits to be read carries it)
     if (cur.hint) this.tapHint = true;
-    if (unseen || (early && !cur.rep)) {
+    if (unseen || (early && !this.shownMin.has(l.key))) {
       // (never on screen: not heard, not said; it is next after the level's line, as it was)
-      // (ENG-DOTQ: nor a first showing cut before its minimum time by the level's new line: not heard (DOT-1); it comes once more, right after)
+      // (ENG-DOTQ: nor a card cut before it has EVER had its minimum time (a first showing, or one coming back to be finished: wantLines job
+      //  6's move tip): not heard (DOT-1); it comes once more, right after. A card already seen its minimum is not brought back)
       const h = this.heard.get(norm(l.text));
       if (h) h.n = Math.max(0, h.n - 1);
       this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined });
@@ -605,6 +612,13 @@ export class GuideQueue {
     this.clearCur = false;
     this.begin(w.line, now, w.line.move ? env.moveCount(w.line.move) : 0);
     return true;
+  }
+  /** ENG-DOTQ: the keys of the cards that have been up their minimum time this stage (seen, DOT-1): marked each tick (markShown) */
+  private shownMin = new Set<string>();
+  /** the env of the last tick: push's cut-in asks it whether the line is held back where he is (heldBack) */
+  private lastEnv: TickEnv | undefined;
+  private markShown(now: number): void {
+    if (this.cur && now - this.cur.startedAt >= GUIDE.minShowMs) this.shownMin.add(this.cur.line.key);
   }
   /** ENG-DOTQ: a waiting line that is the level's own (ownLine) and not yet heard: never started this stage (its key, or its words), or cut
    *  short and coming back to be read in full (Waiting.back). It goes first (best, ownCutIn) */
@@ -656,7 +670,8 @@ export class GuideQueue {
     // too, for a warning that cuts in at once. 1-7's "Hide! Into a bush!" came 10 s after "Slide down in a bush to hide!")
     if (this.calm && line.kind === 'danger' && ((this.heard.get(norm(line.text))?.n ?? 0) >= this.repeatWarn || SAME_TIP.get(line.key)?.some((k) => now - (this.saidAt.get(k) ?? -1e9) < CALM.nearMs))) return;
     const cur = this.cur;
-    const lessonCut = this.cutsIn(line, now);
+    // (a line held back where he is now (heldBack: on a liana, or the level's line about its thing just ahead, ENG-DOTQ) does not cut in)
+    const lessonCut = !heldBack(line, this.lastEnv) && this.cutsIn(line, now);
     // (the lead's ruling (c), 12-17: a hazard lesson ruling 1 brings forward does not count toward Tips' busy limit: it is one more, as the
     //  busy rule allows a first-time hazard about to hit. 4-2's headwind teach met the limit behind the gap lesson and was lost)
     const forward = lessonCut && this.hazardCuts(line, now);
@@ -792,6 +807,8 @@ export class GuideQueue {
     // A move tip for a move he has already done this stage is not said at all (QA v189: "Flick up again midair" came 21 s after she
     // had been double jumping)
     // (the next step of a lesson still comes, in its place)
+    this.markShown(now);
+    this.lastEnv = env;
     const skipped: GuideLine[] = [];
     const before = this.waiting;
     const dt = this.lastTick >= 0 ? Math.max(0, now - this.lastTick) : 0;
@@ -858,7 +875,7 @@ export class GuideQueue {
     }
     // (calm: a lesson that came while the line up was still new comes in once that line has had its minimum time, DOT-6)
     if (this.cur && this.calm) {
-      const w = this.waiting.find((x) => this.cutsIn(x.line, now));
+      const w = this.waiting.find((x) => !heldBack(x.line, env) && this.cutsIn(x.line, now));
       if (w) {
         this.waiting.splice(this.waiting.indexOf(w), 1);
         this.push(w.line, now);
