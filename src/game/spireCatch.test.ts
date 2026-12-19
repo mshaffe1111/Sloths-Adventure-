@@ -26,7 +26,7 @@ function check(s: S, without: number[] = []): { faults: string[]; edges: number 
   try {
     return withFixtureConfig(threadFixtureLevel(SPIRE_CATCH_TOY), () => {
       const make = () => new RealPlay(SPIRE_CATCH_TOY, 1);
-      return { faults: ringCatchFaults(S, make), edges: ringEdges(S, make().e.platforms).length };
+      return { faults: ringCatchFaults(S, make, { turn: 'middle' }), edges: ringEdges(S, make().e.platforms, { turn: 'middle' }).length };
     });
   } finally {
     delete DIRECT_LEVELS[SPIRE_CATCH_TOY];
@@ -50,7 +50,7 @@ test('both flights off ring 2 land on ring 1, and the run-off comes down inside 
   try {
     withFixtureConfig(threadFixtureLevel(SPIRE_CATCH_TOY), () => {
       const make = () => new RealPlay(SPIRE_CATCH_TOY, 1);
-      const edge = ringEdges(S, make().e.platforms).find((e) => e.y === CATCH_ROW.foot - 2 * CATCH_ROW.ringH && e.side > 0)!;
+      const edge = ringEdges(S, make().e.platforms, { turn: 'middle' }).find((e) => e.y === CATCH_ROW.foot - 2 * CATCH_ROW.ringH && e.side > 0)!;
       for (const f of flyOff(make, edge)) assert.equal(f.landedY, edge.y + CATCH_ROW.ringH, `${f.how}: lands on ring 1`);
       // where across: fly the run-off again and read his x on landing
       const r = make();

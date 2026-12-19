@@ -5,8 +5,12 @@
  * and lets go of the stick) and a FULL-SPEED RUN-OFF (he runs off at his top speed and keeps the stick held the way he ran, the furthest a
  * miss carries him). Each must come down on a ledge no lower than the ring under that edge, never past the spire's foot.
  *
- * The rings repeat every turn (spire.ts unroll), so one turn is flown: the middle one, its neighbours on both sides laid. Run on Easy and
- * Normal by its test (spire.test.ts); a spire stage's level is not done until it passes on both.
+ * The WHOLE STRIP is read (ENG-SPIRECRUMBLE job 3): a real stage's rings do not repeat (4-9's moves, doors and her ledge each stand at
+ * their own place), so every edge on every ring is flown. A toy whose rings repeat every turn may ask for its middle turn only
+ * (`{ turn: 'middle' }`, its neighbours on both sides laid; spireCatchHarness.ts), the toy's own ends being no ring's.
+ * A full-speed run-off that never leaves the ground is no miss: he ran into a wall he cannot run off (a door's buttress, the stage's
+ * end, the exit's ledge past the exit) and stands at it; it is not counted. Every DROP is flown and checked, wall or none.
+ * Run on Easy and Normal by its tests (spireCatch.test.ts, ringCatchStrip.test.ts); a spire stage's level is not done until it passes on both.
  */
 import { RealPlay } from '../realPlay.ts';
 import { circ, type SpireSpec } from './spire.ts';
@@ -28,10 +32,14 @@ export function ringOf(s: SpireSpec, y: number): number | null {
   return Math.abs(k - Math.round(k)) < 1e-6 ? Math.round(k) : null;
 }
 
-/** the floors on the rings (the stage's solid platforms whose top is a ring's floor), in one turn: the middle one */
-export function ringEdges(s: SpireSpec, platforms: readonly Platform[]): RingEdge[] {
+/** how much of the strip is read: the whole of it (a stage), or the middle turn of a toy whose rings repeat every turn */
+export interface RingRead { turn?: 'middle' }
+
+/** the edges of the floors on the rings (the stage's platforms whose top is a ring's floor): on the whole strip, or `turn: 'middle'` */
+export function ringEdges(s: SpireSpec, platforms: readonly Platform[], read: RingRead = {}): RingEdge[] {
   // (the turn's window starts a px early: a layout rounds its ledges' ends to whole px, so an end on the turn's own start may round under it)
-  const c = circ(s), t = Math.floor(s.turns / 2), lo = s.x0 + t * c - 1, hi = lo + c;
+  const c = circ(s), t = Math.floor(s.turns / 2);
+  const [lo, hi] = read.turn === 'middle' ? [s.x0 + t * c - 1, s.x0 + t * c - 1 + c] : [-Infinity, Infinity];
   const onRing = platforms.filter((p) => ringOf(s, p.y) !== null);
   const out: RingEdge[] = [];
   for (const p of onRing) {
@@ -49,7 +57,7 @@ export function ringEdges(s: SpireSpec, platforms: readonly Platform[]): RingEdg
 }
 
 /** one flight off an edge: where he came down (his feet's y), or why he did not */
-export interface Flight { how: 'drop' | 'run'; edge: RingEdge; landedY: number | null; died: boolean; t: number }
+export interface Flight { how: 'drop' | 'run'; edge: RingEdge; landedY: number | null; died: boolean; t: number; /** he left the ground (a run-off that never did ran into a wall) */ left: boolean }
 
 /** fly off one edge, both ways (drop and run-off), in a fresh run of the stage */
 export function flyOff(make: () => RealPlay, edge: RingEdge): Flight[] {
@@ -73,7 +81,7 @@ export function flyOff(make: () => RealPlay, edge: RingEdge): Flight[] {
       if (!r.p.grounded) left = true;
       else if (left) { landedY = r.p.y; break; }
     }
-    out.push({ how, edge, landedY, died: r.died, t: +t.toFixed(2) });
+    out.push({ how, edge, landedY, died: r.died, t: +t.toFixed(2), left });
   }
   return out;
 }
@@ -82,13 +90,15 @@ export function flyOff(make: () => RealPlay, edge: RingEdge): Flight[] {
  * Every edge of every ring above the foot, flown off both ways: the faults, each naming the edge (empty: every miss lands on the ring
  * below or nearer). `make` builds a fresh run of the stage on the setting under test.
  */
-export function ringCatchFaults(s: SpireSpec, make: () => RealPlay): string[] {
+export function ringCatchFaults(s: SpireSpec, make: () => RealPlay, read: RingRead = {}): string[] {
   const probe = make();
-  const edges = ringEdges(s, probe.e.platforms as Platform[]);
+  const edges = ringEdges(s, probe.e.platforms as Platform[], read);
   if (!edges.length) return ['the spire has no ledge edge above its foot to fly off'];
   const out: string[] = [];
   for (const edge of edges) {
     for (const f of flyOff(make, edge)) {
+      // (a run-off that never left the ground ran into a wall he cannot run off: no miss. A drop is always checked)
+      if (f.how === 'run' && !f.left && !f.died) continue;
       const at = `the ${edge.side < 0 ? 'left' : 'right'} end at x ${Math.round(edge.x)} (ring ${ringOf(s, edge.y)}, y ${edge.y}), ${f.how === 'drop' ? 'a drop' : 'a full-speed run-off'}`;
       if (f.died) out.push(`${at}: fell past the spire's foot`);
       else if (f.landedY === null) out.push(`${at}: never landed in ${FLIGHT_MAX} s`);
