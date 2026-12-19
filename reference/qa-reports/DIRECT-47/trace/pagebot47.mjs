@@ -114,7 +114,7 @@ page.on('pageerror', (e) => { errs.push(e.message.slice(0, 200)); console.log('P
 const cerrs = [];
 page.on('console', (m) => { if (m.type() === 'error') { cerrs.push(m.text().slice(0, 600)); if (cerrs.length < 6) console.log('CONSOLE.ERROR', m.text().slice(0, 600)); } });
 await page.goto(`http://127.0.0.1:${port}/index.html?autostart=1&level=${stage}&layout=${layout}${process.env.PB_Q ?? ""}`, { timeout: 300000 });
-const shots = (process.env.PB_SHOTS ?? '').split(',').filter(Boolean).map((q) => { const [name, x0, x1] = q.split(':'); return { name, x0: +x0, x1: +x1 }; });
+const shots = (process.env.PB_SHOTS ?? '').split(',').filter(Boolean).map((q) => { const [name, x0, x1, ymax] = q.split(':'); return { name, x0: +x0, x1: +x1, ymax: ymax === undefined ? Infinity : +ymax }; });
 const POLL = +(process.env.PB_POLL ?? 500);
 const cdp = process.env.PB_HEAP ? await ctx.newCDPSession(page) : null;
 const heap = async () => { await cdp.send('HeapProfiler.collectGarbage'); const u = await cdp.send('Runtime.getHeapUsage'); return Math.round(u.usedSize / 1048576 * 10) / 10; };
@@ -131,7 +131,7 @@ while (Date.now() - t0 < 1800 * 1000) {
     if (!e) return { none: true, hooked: PB?.hooked, bub };
     return { x: Math.round(e.player.x), y: Math.round(e.player.y), g: +(e.gameTime ?? 0).toFixed(1), hp: e.player.hp, livesLeft: e.lives, started: PB.started,
       frames: PB.frames, done: PB.done, err: PB.err, lost: PB.lives.length, hits: PB.hits.length, rescues: PB.rescues, why: PB.rescueWhy, livesAt: PB.lives, plats: PB.plats, bub,
-      exitX: e.currentStage?.exitTotemX };
+      exitX: e.currentStage?.exitTotemX, panel: e.panelHolding ?? null };
   }).catch((err) => ({ err: String(err).slice(0, 120) }));
   if (st.bub && st.bub !== lastBub) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`); lastBub = st.bub; }
   if (st.bub && st.bub.includes("I'll wait")) { if (!bubSince) bubSince = Date.now(); else if (Date.now() - bubSince > 2000) { await page.locator('.dg-bub').first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); bubSince = 0; } } else bubSince = 0;
@@ -140,13 +140,13 @@ while (Date.now() - t0 < 1800 * 1000) {
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
   log.push(st);
   if (cdp && st.started && heaps.start === undefined) heaps.start = await heap();
-  for (const q of shots) if (!q.done && st.x !== undefined && st.x >= q.x0 && st.x <= q.x1) { q.done = true; const f = `${out}/${stage}-${setting}-${q.name}-${orient}.jpg`; await page.screenshot({ path: f, type: 'jpeg', quality: 80 }).catch(() => {}); console.log('  SHOT', q.name, JSON.stringify({ x: st.x, y: st.y, g: st.g, bub: st.bub?.slice(0, 60) })); }
+  for (const q of shots) if (!q.done && st.x !== undefined && st.x >= q.x0 && st.x <= q.x1 && st.y <= q.ymax && (!q.name.includes('panel') || st.panel)) { q.done = true; const f = `${out}/${stage}-${setting}-${q.name}-${orient}.jpg`; await page.screenshot({ path: f, type: 'jpeg', quality: 80 }).catch(() => {}); console.log('  SHOT', q.name, JSON.stringify({ x: st.x, y: st.y, g: st.g, bub: st.bub?.slice(0, 60) })); }
   if (!shots.length && Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
   // (DIRECT-42: PB_WATCH="x0,x1,ymin,ymax": a still every poll while he is in that box (the lead: the frames before the kid's falls at
   //  the fence door), up to 80)
   if (process.env.PB_WATCH && st.x !== undefined) { const [wx0, wx1, wy0, wy1] = process.env.PB_WATCH.split(',').map(Number); if (st.x >= wx0 && st.x <= wx1 && st.y >= wy0 && st.y <= wy1 && (globalThis.__w = (globalThis.__w ?? 0) + 1) <= 80) await page.screenshot({ path: `${out}/w-${String(st.g).padStart(6, '0')}-x${st.x}-y${st.y}.png` }).catch(() => {}); }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
-  if (st.done) { if (cdp) heaps.shrine = await heap(); if (shots.length) { for (const [n, ms] of [['sail', 1000], ['into-white', 1500], ['clear', 2500]]) { await sleep(ms); await page.screenshot({ path: `${out}/${stage}-${setting}-${n}-${orient}.jpg`, type: 'jpeg', quality: 80 }).catch(() => {}); console.log('  SHOT', n, 'after the shrine'); } } else await sleep(4000); break; }
+  if (st.done) { if (cdp) heaps.shrine = await heap(); if (shots.length) { for (const [n, ms] of [['shrine', 0], ['sail', 1000], ['into-white', 1500], ['clear', 2500]]) { await sleep(ms); await page.screenshot({ path: `${out}/${stage}-${setting}-${n}-${orient}.jpg`, type: 'jpeg', quality: 80 }).catch(() => {}); console.log('  SHOT', n, 'after the shrine'); } } else await sleep(4000); break; }
 }
 await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
 const det = await page.evaluate(() => ({ lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, beads: window.__PB.beads, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));

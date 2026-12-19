@@ -144,7 +144,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
   // 4 THE LIPS: lip A onto the ledge under its throw; lip B over the first leaf gap, a catch ledge under it (the first is safe)
   {
     const A = m.lipA!;
-    m.ledgeA = [A.x + 50, A.x + 450, A.y + 170];
+    m.ledgeA = [A.x, A.x + 450, A.y + 170];
     const r = add('lip B', run(pt(m.ledgeA[1], m.ledgeA[2]), [[0, 0], [600, 240], [780, 190]], ['ground', 'lip'], { r: ROUND }));
     const B = (m.lipB = last(r));
     const land0 = B.x + GAP[s], landEnd = B.x + 1120;
@@ -245,16 +245,17 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     m.half = pt(Math.round((m.spawn!.x + 0) / 2), e.y);
     const rs = add('spray', run(c2, [[0, 0], [900, 400], [1050, 360]], ['ground', 'lip']));
     m.sprayLip = last(rs);
-    m.basin = [c2.x + 1200, c2.x + 1700, c2.y + 900];
+    m.basin = [m.sprayLip.x, c2.x + 1700, c2.y + 900];
     m.highLedge = [c2.x + 1700, c2.x + 2800, c2.y + 260];
     const flH = f(m.highLedge[0] + 900, m.highLedge[2]);
     beats.push({
       name: '7 rocks and spray', x0: c.x, x1: m.highLedge[1],
       moss: [r, rs],
       slideRocks: m.rocks.map((x) => ({ x })),
+      // (every ledge or basin under a lip starts at the lip's own x: no slot between his rock and the floor to fall into)
       floors: [ground(e.x, c2.x, e.y), ground(m.basin[0], m.basin[1], m.basin[2]), ground(m.highLedge[0], m.highLedge[1], m.highLedge[2])],
-      cascades: [{ x0: m.basin[0] - 20, x1: m.basin[1], top: 0, floor: m.basin[2] }],
-      sprays: [{ x0: m.basin[0] + 40, x1: m.basin[1], top: m.highLedge[2] - 140, floor: m.basin[2] }],
+      cascades: [{ x0: c2.x + 1180, x1: m.basin[1], top: 0, floor: m.basin[2] }],
+      sprays: [{ x0: c2.x + 1240, x1: m.basin[1], top: m.highLedge[2] - 140, floor: m.basin[2] }],
       petals: [...along(r, c.x + 400, c.x + 900, 2), ...along(r, c.x + 1700, c.x + 2000, 2), ...along(rs, c2.x + 300, c2.x + 700, 2)],
       flags: [fl, flH], hearts: hearts([fl, flH]),
     });
@@ -267,7 +268,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     const r = add('rocks to a lip', run(c, [[0, 0], [1500, 660], [2200, 880], [2400, 850]], ['ground', 'lip'], { r: ROUND }));
     m.rocks2 = [c.x + 1350];
     const L = (m.lipD = last(r));
-    m.ledgeD = [L.x + 50, L.x + 800, L.y + 400];
+    m.ledgeD = [L.x, L.x + 800, L.y + 400];
     m.climbTop = [L.x + 800, L.x + 1300, L.y - 600];
     const fl = f(L.x + 500, m.ledgeD[2]), flT = f(m.climbTop[0] + 250, m.climbTop[2]);
     beats.push({
@@ -288,7 +289,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
   {
     const r = add('leaf chain', run(c, [[0, 0], [700, 330], [950, 290]], ['ground', 'lip'], { r: ROUND }));
     const L = (m.chainLip = last(r));
-    m.chainBasin = [L.x + 150, L.x + 900, L.y + 700];
+    m.chainBasin = [L.x, L.x + 900, L.y + 700];
     m.chainSpray = [L.x + 520, L.x + 900];
     m.chainLedge = [L.x + 900, L.x + 1500, L.y - 50];
     const fl = f(m.chainLedge[0] + 300, m.chainLedge[2]);
@@ -309,7 +310,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
   {
     const r = add('the long one', run(c, [[0, 0], [900, 350], [1200, 290], [2100, 620], [2400, 560], [3300, 890], [3600, 830], [4500, 1160], [4760, 1110]], ['ground', 'lip'], { r: 90 }));
     const L = (m.longLip = last(r));
-    m.pipeStep = [L.x + 40, L.x + 140, L.y + 200];
+    m.pipeStep = [L.x, L.x + 140, L.y + 200];
     const rp = add('the pipe', run(pt(m.pipeStep[1], m.pipeStep[2]), [[0, 0], [450, 280], [595, 190]], ['ground', 'lip'], { r: 90 }));
     m.pipeLip = last(rp);
     m.pipeFlat = [m.pipeLip.x + 5, m.pipeLip.x + 805, m.pipeLip.y + 30];
@@ -331,7 +332,7 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     const r = add('three rocks', run(c, [[0, 0], [1500, 660], [2400, 910], [2600, 880]], ['ground', 'lip']));
     m.rocks3 = [c.x + 1350, c.x + 1750, c.x + 2150];
     const L = (m.lipE = last(r));
-    m.catchE = [L.x + 50, L.x + 700, L.y + 400];
+    m.catchE = [L.x, L.x + 700, L.y + 400];
     m.climbTop2 = [L.x + 700, L.x + 1100, L.y - 500];
     const fl = f(L.x + 400, m.catchE[2]), flT = f(m.climbTop2[0] + 200, m.climbTop2[2]);
     beats.push({

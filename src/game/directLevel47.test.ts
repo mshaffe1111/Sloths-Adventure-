@@ -115,6 +115,15 @@ test('every moss run: no stretch over the steepest; every ground end met on a le
   }
 });
 
+test('no slot under a lip: every ledge, catch and basin under a lip starts at the lip itself (12-19: the bot fell into 50 px slots four times)', () => {
+  for (const s of SETTINGS) {
+    const M = MARKS_47[s];
+    for (const [name, lip, x0] of [['lip A', M.lipA, M.ledgeA[0]], ['lip B', M.lipB, M.catchB[0]], ['lip D', M.lipD, M.ledgeD[0]], ['the spray', M.sprayLip, M.basin[0]], ['the chain', M.chainLip, M.chainBasin[0]], ['the long one', M.longLip, M.pipeStep[0]], ['lip E', M.lipE, M.catchE[0]]] as const) {
+      assert.equal(x0, lip.x, `${s}: ${name}'s floor under it starts ${x0 - lip.x} px past the lip`);
+    }
+  }
+});
+
 test("the wayside's halfway (the bar's half, from the spawn to the shrine) falls on the calm flat after the first rocks, far from the panel", () => {
   for (const s of SETTINGS) {
     const M = MARKS_47[s], st = built(s);
