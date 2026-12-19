@@ -1,0 +1,58 @@
+TAP version 13
+# Subtest: the registry: 4-7 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it (no way down)
+ok 1 - the registry: 4-7 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it (no way down)
+  ---
+  duration_ms: 135.191934
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the wayside; nothing else is laid
+ok 2 - the words, verbatim: Dot's three teach lines (one row each), the panel, the journal, the wayside; nothing else is laid
+  ---
+  duration_ms: 10.010349
+  type: 'test'
+  ...
+# Subtest: the design's order: the top over the gorge, the first slide onto a flat, the lips, the roads, the rest pool, the rocks, the spray, the long one and the pipe, the last lip
+ok 3 - the design's order: the top over the gorge, the first slide onto a flat, the lips, the roads, the rest pool, the rocks, the spray, the long one and the pipe, the last lip
+  ---
+  duration_ms: 0.375201
+  type: 'test'
+  ...
+# Subtest: every moss run: no stretch over the steepest; every ground end met on a level stretch (12-19: a ground end met on a slope strands him)
+ok 4 - every moss run: no stretch over the steepest; every ground end met on a level stretch (12-19: a ground end met on a slope strands him)
+  ---
+  duration_ms: 0.294459
+  type: 'test'
+  ...
+# Subtest: the wayside's halfway (the bar's half, from the spawn to the shrine) falls on the calm flat after the first rocks, far from the panel
+ok 5 - the wayside's halfway (the bar's half, from the spawn to the shrine) falls on the calm flat after the first rocks, far from the panel
+  ---
+  duration_ms: 8.834565
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the landings nearer, the high shelf nearer, a heart by every flag; nothing removed
+ok 6 - Easy is never harder: the landings nearer, the high shelf nearer, a heart by every flag; nothing removed
+  ---
+  duration_ms: 0.246632
+  type: 'test'
+  ...
+# Subtest: the game's own checks pass on both settings: the level check reaches every floor, petal and heart
+ok 7 - the game's own checks pass on both settings: the level check reaches every floor, petal and heart
+  ---
+  duration_ms: 444.405588
+  type: 'test'
+  ...
+# Subtest: played: the moss line is said on the level moss after the first slide, the roads line on its flat, the rock line on the pool; once each
+ok 8 - played: the moss line is said on the level moss after the first slide, the roads line on its flat, the rock line on the pool; once each
+  ---
+  duration_ms: 175.583213
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6181.410717

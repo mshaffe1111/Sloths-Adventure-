@@ -59,6 +59,8 @@ const ROUND = 400;
 /** the top: its height and its end; the gorge's face and white run under it to `GORGE` */
 const TOP = { y: 1000, end: 1200, spawn: 200 } as const;
 const GORGE_WHITE = 280;
+/** the calm flat after the first rocks run, where the bar's halfway (the wayside line, at 'half') falls (px) */
+const REST = 1200;
 /** the leaf gaps (px across, lip to landing): the first (safe: a catch ledge under it) and Easy's (nearer) */
 const GAP = { normal: 650, easy: 550 } as const;
 /** the second leaf gap (the turn: longer, nothing under it) */
@@ -67,7 +69,7 @@ const LEAF_GAP = { normal: 720, easy: 620 } as const;
 /** what the tests and the stills read: every place, by name (x, and the floor's y where one stands) */
 export interface Marks {
   spawn: Pt; mossSay: Pt; lipA: Pt; ledgeA: [number, number, number]; lipB: Pt; land: [number, number, number]; catchB: [number, number, number]; lipC: Pt; landC: [number, number, number];
-  roadsSay: Pt; fork: Pt; high: [number, number, number]; pool: [number, number, number]; panel: Pt; rockSay: Pt; rocks: number[];
+  roadsSay: Pt; fork: Pt; half: Pt; high: [number, number, number]; pool: [number, number, number]; panel: Pt; rockSay: Pt; rocks: number[];
   rocks2: number[]; lipD: Pt; ledgeD: [number, number, number]; climbTop: [number, number, number];
   chainLip: Pt; chainBasin: [number, number, number]; chainSpray: [number, number]; chainLedge: [number, number, number];
   sprayLip: Pt; basin: [number, number, number]; highLedge: [number, number, number]; longLip: Pt; pipeStep: [number, number, number]; rocks3: number[]; pipeLip: Pt; pipeFlat: [number, number, number];
@@ -220,7 +222,9 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     const r = add('rocks', run(c, [[0, 0], [1500, 660], [2400, 910], [2800, 910]], ['ground', 'ground']));
     m.rocks = [c.x + 1350, c.x + 2200];
     const e = last(r), fl = f(e.x + 200, e.y);
-    const c2 = pt(e.x + 400, e.y);
+    // (the floor after the rocks is a calm flat REST wide: the wayside's halfway falls on it, Marks.half)
+    const c2 = pt(e.x + REST, e.y);
+    m.half = pt(Math.round((m.spawn!.x + 0) / 2), e.y);
     const rs = add('spray', run(c2, [[0, 0], [900, 400], [1050, 360]], ['ground', 'lip']));
     m.sprayLip = last(rs);
     m.basin = [c2.x + 1200, c2.x + 1700, c2.y + 900];
@@ -338,6 +342,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       flags: [fl], hearts: hearts([fl]),
     });
   }
+  // (the bar's halfway on a run to the right: half the way from the spawn to the shrine, engine.ts mode.progress)
+  m.half = pt((m.spawn!.x + m.exit!.x) / 2, m.half!.y);
   m.height = m.last![2] + 1050;
   m.runs = runs;
   const marks = m as Marks;
