@@ -11,6 +11,7 @@ import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { FROND_TOY, frondToyLayout, frondToyPatience } from './direct/frondHarness.ts';
 import { FALLS_TOY, fallsToyLayout, fallsToyW4 } from './direct/fallsHarness.ts';
 import { LOOKOUT_TOY, lookoutToyLayout, lookoutToyW4 } from './direct/lookoutHarness.ts';
+import { KNOT_TOY, knotToyLayout, knotToyW4 } from './direct/knotToyHarness.ts';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { rockAt } from './rockfall.ts';
@@ -40,6 +41,28 @@ function w4With(what: string, has: (sim: RealPlay, w4: W4) => boolean): RealPlay
     if (w4 && has(sim, w4)) return sim;
   }
   throw new Error(`no World 4 stage has ${what}`);
+}
+/**
+ * The same, for a piece no shipped stage may lay any more (ENG-47DRAW: the old 4-9 was the last to lay Dot's vine knot and a boulder over a
+ * floor; the new 4-9, a spire, lays neither): the first World 4 stage that has it, else the knot toy (4-39, direct/knotToyHarness.ts), built
+ * as the game builds it inside the fixture config, as onFallsToy does; `body` runs on it. Throws only if neither has it
+ */
+function onW4With(what: string, has: (sim: RealPlay, w4: W4) => boolean, body: (sim: RealPlay) => void): void {
+  for (const id of W4_IDS) {
+    const sim = new RealPlay(id, 1);
+    const w4 = sim.w4?.w4;
+    if (w4 && has(sim, w4)) return body(sim);
+  }
+  let found = false;
+  DIRECT_LEVELS[KNOT_TOY] = { id: KNOT_TOY, layouts: [{ normal: knotToyLayout('normal'), easy: knotToyLayout('easy') }], w4: knotToyW4 };
+  try {
+    withFixtureConfig(threadFixtureLevel(KNOT_TOY), () => {
+      const sim = new RealPlay(KNOT_TOY, 1);
+      const w4 = sim.w4?.w4;
+      if (w4 && has(sim, w4)) { found = true; body(sim); }
+    });
+  } finally { delete DIRECT_LEVELS[KNOT_TOY]; }
+  if (!found) throw new Error(`no World 4 stage and not the knot toy has ${what}`);
 }
 /**
  * THE FALLS TOY (4-35, direct/fallsHarness.ts, ENG-43A-toys 5008aae64): the old 4-3's plugged fall with its pool, its plain pouring fall,
@@ -185,7 +208,7 @@ test('a surging fall pours and goes quiet on its own beat, in the running game',
 // (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15. The knot
 //  that RELEASES A VINE: 4-5's knots free nets (DIRECT-45; REL-45), their own tests are netKnotRow's)
 test('Dot\'s knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
-  const sim = w4With('a knot of Dot\'s that frees a vine', (_, w4) => (w4.knots ?? []).some((q: DotKnot) => q.releases.kind === 'vine'));
+  onW4With('a knot of Dot\'s that frees a vine', (_, w4) => (w4.knots ?? []).some((q: DotKnot) => q.releases.kind === 'vine'), (sim) => {
   const ki = (w4Of(sim).knots as DotKnot[]).findIndex((q) => q.releases.kind === 'vine');
   const k = w4Of(sim).knots[ki];
   const v = sim.vines.find((q) => q.id === k.releases.id)!;
@@ -201,6 +224,7 @@ test('Dot\'s knot: standing still under it, she flies up and picks it, and the v
   assert.equal(sim.w4!.knots[ki].phase, 'free');
   assert.ok(v.bottomY > tied + 100, `the vine came down (${tied} to ${v.bottomY})`);
   assert.ok(sim.said.some((s) => /tied up|knot/i.test(s.text)), 'Dot says so');
+  });
 });
 
 test('the thief: it takes the petal when he comes near, drops it when he catches it at a post, and then the petal is his', () => onFallsToy(() => {
@@ -540,7 +564,7 @@ test('the flags (World 4): a flag further on replaces the last one, an earlier o
 // (the wall check's bottom: physics.ts blockBeside, engine.ts's side pass; planted out, the boulder moves 2478 -> 2656: ENG-43A)
 test('walking along the floor under a boulder never moves it, and it is no wall down there', () => {
   const over = (sim: RealPlay) => sim.platforms.find((q) => q.push && sim.platforms.some((f) => f !== q && f.y > q.y + q.height + 48 && f.x < q.x && f.x + f.width > q.x + q.width));
-  const sim = w4With('a boulder over a floor', (sim) => !!over(sim));
+  onW4With('a boulder over a floor', (sim) => !!over(sim), (sim) => {
   const b = over(sim)!;
   const floor = sim.platforms.filter((f) => f !== b && f.y > b.y + b.height + 48 && f.x < b.x && f.x + f.width > b.x + b.width).sort((p, q) => p.y - q.y)[0];
   const x0 = b.x;
@@ -548,4 +572,5 @@ test('walking along the floor under a boulder never moves it, and it is no wall 
   for (let f = 0; f < 60; f++) sim.frame({ right: true });
   assert.equal(b.x, x0, 'the boulder above moved');
   assert.ok(sim.p.x > b.x + b.width, 'he could not walk under it');
+  });
 });
