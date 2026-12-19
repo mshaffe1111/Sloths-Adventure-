@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+ok 1 - the lookout row lays a gatekeeper keeping its stair and its fruit tree; the level check passes it; Easy's bristle is twice Normal's
+  ---
+  duration_ms: 60.912406
+  type: 'test'
+  ...
+# Subtest: unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+ok 2 - unfed, the lookout will not let him up its stair: he is bumped back, no hurt (both settings)
+  ---
+  duration_ms: 26.003537
+  type: 'test'
+  ...
+# Subtest: seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+ok 3 - seen in the open, it bristles for its stare (Easy twice as long), then screeches and shoos him back a step, no hurt
+  ---
+  duration_ms: 6.200255
+  type: 'test'
+  ...
+# Subtest: he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+ok 4 - he knocks the fruit down from outside its watch: it goes to eat, sees nothing, and he slips up the stair while it eats; then it goes back to its post (both settings)
+  ---
+  duration_ms: 25.448987
+  type: 'test'
+  ...
+# Subtest: the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, fruit that keeps it on its stair, or a meal out of view of its stair
+ok 5 - the lay refuses a gatekeeper with no stair at its feet, no fruit in its reach, fruit that keeps it on its stair, or a meal out of view of its stair
+  ---
+  duration_ms: 1.992462
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1135.884893
+EXIT 0

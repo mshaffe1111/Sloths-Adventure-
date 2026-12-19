@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: every effect the game asks for has recorded takes, and every take its level
+ok 1 - every effect the game asks for has recorded takes, and every take its level
+  ---
+  duration_ms: 12.075853
+  type: 'test'
+  ...
+# Subtest: the effects that fire often have three or more takes, and every hit is its own body (no shared generic hit)
+ok 2 - the effects that fire often have three or more takes, and every hit is its own body (no shared generic hit)
+  ---
+  duration_ms: 6.235301
+  type: 'test'
+  ...
+# Subtest: a landing is picked by how far he fell; footsteps by the ground
+ok 3 - a landing is picked by how far he fell; footsteps by the ground
+  ---
+  duration_ms: 0.124948
+  type: 'test'
+  ...
+# Subtest: the shuffle bag plays every take once before any repeats, and never the same one twice in a row
+ok 4 - the shuffle bag plays every take once before any repeats, and never the same one twice in a row
+  ---
+  duration_ms: 0.467358
+  type: 'test'
+  ...
+# Subtest: rocks never stack: four inside 0.7 s play at most three, and two inside the gap play one
+ok 5 - rocks never stack: four inside 0.7 s play at most three, and two inside the gap play one
+  ---
+  duration_ms: 0.237811
+  type: 'test'
+  ...
+# Subtest: every place has its recorded bed and level, and its one-shots exist
+ok 6 - every place has its recorded bed and level, and its one-shots exist
+  ---
+  duration_ms: 2.302889
+  type: 'test'
+  ...
+# Subtest: the recorded set stays small: under 3 MB in all, no take over 200 KB, and the pack adds up
+ok 7 - the recorded set stays small: under 3 MB in all, no take over 200 KB, and the pack adds up
+  ---
+  duration_ms: 0.643055
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 7
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 827.726702
+EXIT 0

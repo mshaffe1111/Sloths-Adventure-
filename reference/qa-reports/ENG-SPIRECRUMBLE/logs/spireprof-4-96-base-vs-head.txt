@@ -1,0 +1,13 @@
+rep 1 412x915 base: SPIREPROF spire-412x915-x1-q0 frames=613 fps=30 work p50=23.9 p95=28.2 max=33.6 draw p95=28 gaps>50=2 worstGap=50.5 quality=0 hero={"x":7899,"y":1200,"zoom":0.9363636363636364}
+rep 1 412x915 head: SPIREPROF spire-412x915-x1-q0 frames=611 fps=29.86 work p50=26.7 p95=29.6 max=61.5 draw p95=29.4 gaps>50=3 worstGap=64.2 quality=0 hero={"x":7921,"y":1200,"zoom":0.9363636363636364}
+rep 1 915x412 base: SPIREPROF spire-915x412-x1-q0 frames=603 fps=30 work p50=16.4 p95=19.7 max=28.3 draw p95=19.4 gaps>50=0 worstGap=47.7 quality=0 hero={"x":7817,"y":1200,"zoom":0.762962962962963}
+rep 1 915x412 head: SPIREPROF spire-915x412-x1-q0 frames=603 fps=30 work p50=17.8 p95=19.7 max=23.7 draw p95=19.3 gaps>50=0 worstGap=45.1 quality=0 hero={"x":7809,"y":1200,"zoom":0.762962962962963}
+rep 2 412x915 base: SPIREPROF spire-412x915-x1-q0 frames=613 fps=30 work p50=20.1 p95=22.4 max=27.5 draw p95=22 gaps>50=1 worstGap=53.2 quality=0 hero={"x":7911,"y":1200,"zoom":0.9363636363636364}
+rep 2 412x915 head: SPIREPROF spire-412x915-x1-q0 frames=612 fps=30 work p50=25.3 p95=27.5 max=40.2 draw p95=27.2 gaps>50=1 worstGap=50.5 quality=0 hero={"x":7899,"y":1200,"zoom":0.9363636363636364}
+rep 2 915x412 base: SPIREPROF spire-915x412-x1-q0 frames=603 fps=30 work p50=16.2 p95=19.2 max=26.2 draw p95=19 gaps>50=0 worstGap=44.2 quality=0 hero={"x":7817,"y":1200,"zoom":0.762962962962963}
+rep 2 915x412 head: SPIREPROF spire-915x412-x1-q0 frames=602 fps=30 work p50=17.5 p95=19.7 max=22.4 draw p95=19.4 gaps>50=1 worstGap=59.1 quality=0 hero={"x":7807,"y":1200,"zoom":0.762962962962963}
+rep 3 412x915 base: SPIREPROF spire-412x915-x1-q0 frames=612 fps=30 work p50=23.8 p95=28.6 max=32.2 draw p95=28.3 gaps>50=4 worstGap=57.9 quality=0 hero={"x":7899,"y":1200,"zoom":0.9363636363636364}
+rep 3 412x915 head: SPIREPROF spire-412x915-x1-q0 frames=610 fps=30 work p50=26.2 p95=29.2 max=35.2 draw p95=28.8 gaps>50=1 worstGap=53.2 quality=0 hero={"x":7884,"y":1200,"zoom":0.9363636363636364}
+rep 3 915x412 base: SPIREPROF spire-915x412-x1-q0 frames=602 fps=30 work p50=15.8 p95=18.4 max=21.3 draw p95=18.2 gaps>50=0 worstGap=44.1 quality=0 hero={"x":7807,"y":1200,"zoom":0.762962962962963}
+rep 3 915x412 head: SPIREPROF spire-915x412-x1-q0 frames=604 fps=30 work p50=17.6 p95=19.7 max=23.6 draw p95=19.4 gaps>50=0 worstGap=42.9 quality=0 hero={"x":7817,"y":1200,"zoom":0.762962962962963}
+EXIT 0

@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: a fill petal on a soft pit's floor is never one the door counts: a creaky limb between two liana gaps, the pit floor the only wide piece (RED: exclusion off)
+ok 1 - a fill petal on a soft pit's floor is never one the door counts: a creaky limb between two liana gaps, the pit floor the only wide piece (RED: exclusion off)
+  ---
+  duration_ms: 2.527583
+  type: 'test'
+  ...
+# Subtest: the fill still lays on the walked path: a perch level with the banks in the same stretch gets the trail, and the door counts it
+ok 2 - the fill still lays on the walked path: a perch level with the banks in the same stretch gets the trail, and the door counts it
+  ---
+  duration_ms: 1.289671
+  type: 'test'
+  ...
+# Subtest: a fill petal over a hurt floor (the thorn bed) is never counted, with no record of the stage's falls (RED: exclusion off)
+ok 3 - a fill petal over a hurt floor (the thorn bed) is never counted, with no record of the stage's falls (RED: exclusion off)
+  ---
+  duration_ms: 0.411804
+  type: 'test'
+  ...
+# Subtest: a heart-fall zone counts as a fall: below its lower lip is the pit (gen2 heartFalls, any world)
+ok 4 - a heart-fall zone counts as a fall: below its lower lip is the pit (gen2 heartFalls, any world)
+  ---
+  duration_ms: 0.771135
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 217.152545
+EXIT 0

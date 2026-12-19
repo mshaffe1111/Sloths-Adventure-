@@ -1,0 +1,34 @@
+TAP version 13
+# \# normal: jumps furthest 413 px past the lip; leaf from the lip: 597@690 597@690 597@690 597@690 597@690; double + leaf: 569@420 569@420 569@420 569@420 569@420
+# \# normal: gap 380 px; 35 jumps, none across (the furthest came down at x 4934, the far lip at 4901); the leaf across from 0/5, double + leaf 5/5
+# \# easy: jumps furthest 422 px past the lip; leaf from the lip: 366@420 376@420 597@690 597@690 597@690; double + leaf: 615@420 615@420 615@420 615@420 615@420
+# \# easy: gap 380 px; 35 jumps, none across (the furthest came down at x 4943, the far lip at 4901); the leaf across from 2/5, double + leaf 5/5
+# \# planted: 9 of 35 jumps cross
+# Subtest: normal: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+ok 1 - normal: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+  ---
+  duration_ms: 168.038973
+  type: 'test'
+  ...
+# Subtest: easy: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+ok 2 - easy: across the glide ledge's gap no jump lands, from any take-off spot; a short glide does
+  ---
+  duration_ms: 92.261212
+  type: 'test'
+  ...
+# Subtest: PLANT: the far ledge 60 px nearer: a double jump crosses, and "no jump lands" goes red
+ok 3 - PLANT: the far ledge 60 px nearer: a double jump crosses, and "no jump lands" goes red
+  ---
+  duration_ms: 58.576131
+  type: 'test'
+  ...
+1..3
+# tests 3
+# suites 0
+# pass 3
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1306.45068
+EXIT 0

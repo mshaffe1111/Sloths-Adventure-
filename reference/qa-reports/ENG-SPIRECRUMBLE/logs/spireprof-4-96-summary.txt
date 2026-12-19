@@ -1,0 +1,5 @@
+spireprof toy 4-96 (?fixture=spire), q0, DPR 2, no throttle, 20 s scripted walk (Right held, a jump every 1.1 s), 3 reps a shape, base 3a999da3b (vite :5301) and head d5326a69e (vite :5300) alternating, nothing else running
+412x915 base: work p50 [23.9, 20.1, 23.8] p95 [28.2, 22.4, 28.6] (median 28.2), max [33.6, 27.5, 32.2], frames over 50 ms work [0, 0, 0]
+412x915 head: work p50 [26.7, 25.3, 26.2] p95 [29.6, 27.5, 29.2] (median 29.2), max [61.5, 40.2, 35.2], frames over 50 ms work [1, 0, 0]
+915x412 base: work p50 [16.4, 16.2, 15.8] p95 [19.7, 19.2, 18.4] (median 19.2), max [28.3, 26.2, 21.3], frames over 50 ms work [0, 0, 0]
+915x412 head: work p50 [17.8, 17.5, 17.6] p95 [19.7, 19.7, 19.7] (median 19.7), max [23.7, 22.4, 23.6], frames over 50 ms work [0, 0, 0]

@@ -1,0 +1,39 @@
+TAP version 13
+# \# spire normal: laid 1.6 -> breaks 1.567 s after he lands; absent -> 1.1 s (the engine's 1.1)
+# \# spire easy: laid 1.6 -> breaks 1.567 s after he lands; absent -> 1.1 s (the engine's 1.1)
+# \# flat normal: laid 1.6 -> breaks 1.567 s after he lands; absent -> 1.1 s (the engine's 1.1)
+# \# flat easy: laid 1.6 -> breaks 1.567 s after he lands; absent -> 1.1 s (the engine's 1.1)
+# Subtest: a spire: a floor laid with crumbleAfter 1.6 crumbles at 1.6 s; absent, at the engine's 1.1
+ok 1 - a spire: a floor laid with crumbleAfter 1.6 crumbles at 1.6 s; absent, at the engine's 1.1
+  ---
+  duration_ms: 101.152937
+  type: 'test'
+  ...
+# Subtest: a flat stage: a floor laid with crumbleAfter 1.6 crumbles at 1.6 s; absent, at the engine's 1.1
+ok 2 - a flat stage: a floor laid with crumbleAfter 1.6 crumbles at 1.6 s; absent, at the engine's 1.1
+  ---
+  duration_ms: 20.883021
+  type: 'test'
+  ...
+# Subtest: layDirect: a hold under 1.1 on Easy is refused (Easy never harder); on Normal it lays; on a floor that does not crumble, or no time, refused
+ok 3 - layDirect: a hold under 1.1 on Easy is refused (Easy never harder); on Normal it lays; on a floor that does not crumble, or no time, refused
+  ---
+  duration_ms: 3.419566
+  type: 'test'
+  ...
+# Subtest: the hold is not World 7's ruin tile: the same look as a crumbling floor laid without one, and no ruin-tile field
+ok 4 - the hold is not World 7's ruin tile: the same look as a crumbling floor laid without one, and no ruin-tile field
+  ---
+  duration_ms: 1.489859
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1847.985124
+EXIT 0

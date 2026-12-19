@@ -1,0 +1,95 @@
+TAP version 13
+# Subtest: P4 easy: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+ok 1 - P4 easy: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+  ---
+  duration_ms: 158.336289
+  type: 'test'
+  ...
+# Subtest: P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 2 - P4 easy: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+  ---
+  duration_ms: 83.471107
+  type: 'test'
+  ...
+# Subtest: P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+ok 3 - P4 easy: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+  ---
+  duration_ms: 92.174521
+  type: 'test'
+  ...
+# Subtest: P3 easy: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+ok 4 - P3 easy: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+  ---
+  duration_ms: 73.242668
+  type: 'test'
+  ...
+# Subtest: P5 easy: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+ok 5 - P5 easy: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+  ---
+  duration_ms: 66.888376
+  type: 'test'
+  ...
+# Subtest: (c) easy: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+ok 6 - (c) easy: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+  ---
+  duration_ms: 86.088444
+  type: 'test'
+  ...
+# Subtest: P4 normal: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+ok 7 - P4 normal: set into the cradle, the bead latches it, the gate lifts and the bead rolls home to his feet
+  ---
+  duration_ms: 74.324169
+  type: 'test'
+  ...
+# Subtest: P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+ok 8 - P4 normal: a bead THROWN to drop through the cradle's mouth in, 28 px from its middle: latches it
+  ---
+  duration_ms: 62.894268
+  type: 'test'
+  ...
+# Subtest: P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+ok 9 - P4 normal: a bead THROWN to drop through the cradle's mouth just outside, 34 px: does not
+  ---
+  duration_ms: 67.961832
+  type: 'test'
+  ...
+# Subtest: P3 normal: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+ok 10 - P3 normal: up the shaft, a landed bead keeps its ledge and the one under it lit while he stands on the lower one; two ledges over him it rolls home
+  ---
+  duration_ms: 64.046332
+  type: 'test'
+  ...
+# Subtest: P5 normal: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+ok 11 - P5 normal: the eye pairs beside the shaft leave as the bead lights the span by them; a pair the light does not reach stays
+  ---
+  duration_ms: 59.618426
+  type: 'test'
+  ...
+# Subtest: (c) normal: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+ok 12 - (c) normal: the 'roll' line is said once, the first time a bead he THREW is lost and rolls home; never on a latch, a respawn or out of reach
+  ---
+  duration_ms: 75.231069
+  type: 'test'
+  ...
+# Subtest: ENG-38C normal: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+ok 13 - ENG-38C normal: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+  ---
+  duration_ms: 172.868793
+  type: 'test'
+  ...
+# Subtest: ENG-38C easy: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+ok 14 - ENG-38C easy: the shaft hall (3-82) validates CLEAN: both cradles latch their gates, the bead tossed up the shaft's light-only ledges
+  ---
+  duration_ms: 140.54689
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2279.470075
+EXIT 0

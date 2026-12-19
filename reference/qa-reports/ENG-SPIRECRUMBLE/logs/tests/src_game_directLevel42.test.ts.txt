@@ -1,0 +1,120 @@
+TAP version 13
+# bots to the shrine: 10/10; the quickest 144.7 s
+# Subtest: the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line
+ok 1 - the registry: 4-2 is its hand-made file on both settings, the same stage on every build; its row keeps its name and line
+  ---
+  duration_ms: 24.597187
+  type: 'test'
+  ...
+# Subtest: the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the leaf's lesson the kit's own; the two falls panels by id, in order
+ok 2 - the lead's words, verbatim: Dot's line ONE row in dotLinesData.ts; the leaf's lesson the kit's own; the two falls panels by id, in order
+  ---
+  duration_ms: 2.058838
+  type: 'test'
+  ...
+# Subtest: the leaf lesson is up long enough before the first step-off; the feather lets go ahead of him and lands across it; the panels where it lies, on firm ground
+ok 3 - the leaf lesson is up long enough before the first step-off; the feather lets go ahead of him and lands across it; the panels where it lies, on firm ground
+  ---
+  duration_ms: 2.569533
+  type: 'test'
+  ...
+# Subtest: the leaf taught over soft hollows: a step-off, a wider one, a real gap, each by its own move, each over moss deeper than a jump with a vine back up
+ok 4 - the leaf taught over soft hollows: a step-off, a wider one, a real gap, each by its own move, each over moss deeper than a jump with a vine back up
+  ---
+  duration_ms: 44.163134
+  type: 'test'
+  ...
+# Subtest: the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first, in the wind's way
+ok 5 - the first gust is on flat moss with its chime before it, no gap in its lane; every gust shown by a chime first, in the wind's way
+  ---
+  duration_ms: 0.376846
+  type: 'test'
+  ...
+# Subtest: the doors: seven on the way back and seven on the top, kinds mixed (no two neighbours alike), the two orders not one copy, no shelf between two doors over SHELF_MAX
+ok 6 - the doors: seven on the way back and seven on the top, kinds mixed (no two neighbours alike), the two orders not one copy, no shelf between two doors over SHELF_MAX
+  ---
+  duration_ms: 0.621188
+  type: 'test'
+  ...
+# Subtest: every way-back door is a gap he walked under: right over a hollow or a gust lane of the low road
+ok 7 - every way-back door is a gap he walked under: right over a hollow or a gust lane of the low road
+  ---
+  duration_ms: 0.350998
+  type: 'test'
+  ...
+# Subtest: each door by its kind: past any jump without the leaf; a plain door STEP down; a gust door a real gap the leaf crosses without the gust; a spray door lifts to a higher shelf; the fence's door from the fence's top
+ok 8 - each door by its kind: past any jump without the leaf; a plain door STEP down; a gust door a real gap the leaf crosses without the gust; a spray door lifts to a higher shelf; the fence's door from the fence's top
+  ---
+  duration_ms: 0.448364
+  type: 'test'
+  ...
+# Subtest: the fence: a waist-high wall on the vine top's shelf at the fence door's lip; Dot shows that door from it, once
+ok 9 - the fence: a waist-high wall on the vine top's shelf at the fence door's lip; Dot shows that door from it, once
+  ---
+  duration_ms: 8.768437
+  type: 'test'
+  ...
+# Subtest: a miss is soft: the low road under the way back (and no climb up from it but the rock's); a catch or basin under every top door and spray door, reaching on under the far shelf, with a climb back
+ok 10 - a miss is soft: the low road under the way back (and no climb up from it but the rock's); a catch or basin under every top door and spray door, reaching on under the far shelf, with a climb back
+  ---
+  duration_ms: 8.661581
+  type: 'test'
+  ...
+# Subtest: no way up skips a pass: every ledge of the top and the way back stands out of a double jump over whatever is under it (the fence's top too)
+ok 11 - no way up skips a pass: every ledge of the top and the way back stands out of a double jump over whatever is under it (the fence's top too)
+  ---
+  duration_ms: 6.677409
+  type: 'test'
+  ...
+# Subtest: the spray doors and the grown-up's route: each spray stands on its basin, clear, rising past the shelf it lifts him to; the keepsake on the highest ledge; the keepsake and the leaf moved here
+ok 12 - the spray doors and the grown-up's route: each spray stands on its basin, clear, rising past the shelf it lifts him to; the keepsake on the highest ledge; the keepsake and the leaf moved here
+  ---
+  duration_ms: 6.140377
+  type: 'test'
+  ...
+# Subtest: the leaf is needed: without it (the level check as 4-1, a stage where the leaf is not yet required) the shrine is out of reach
+ok 13 - the leaf is needed: without it (the level check as 4-1, a stage where the leaf is not yet required) the shrine is out of reach
+  ---
+  duration_ms: 53.813884
+  type: 'test'
+  ...
+# Subtest: Easy is never harder in any number: every gap narrower by its kind's EASY, every Normal flag and heart, a heart by every flag; flags before the last door and the exit
+ok 14 - Easy is never harder in any number: every gap narrower by its kind's EASY, every Normal flag and heart, a heart by every flag; flags before the last door and the exit
+  ---
+  duration_ms: 10.150814
+  type: 'test'
+  ...
+# Subtest: the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+ok 15 - the game's own checks on the stage as built: the level check finds no fault, and every heart keeps the pickup rules (both settings)
+  ---
+  duration_ms: 53.184194
+  type: 'test'
+  ...
+# Subtest: petals spread out on EACH pass of the loop (Matt 10-30: at most 2 screens + 400 px without one, petals.test), the same on both settings
+ok 16 - petals spread out on EACH pass of the loop (Matt 10-30: at most 2 screens + 400 px without one, petals.test), the same on both settings
+  ---
+  duration_ms: 2.409639
+  type: 'test'
+  ...
+# Subtest: played: the leaf's lesson, Dot's line and the warm-air line are each said once, where the file put them, on both settings
+ok 17 - played: the leaf's lesson, Dot's line and the warm-air line are each said once, where the file put them, on both settings
+  ---
+  duration_ms: 190.271228
+  type: 'test'
+  ...
+# Subtest: played: every bot reaches the shrine on its own feet, both settings, no rescue, none under the 2-minute floor
+ok 18 - played: every bot reaches the shrine on its own feet, both settings, no rescue, none under the 2-minute floor
+  ---
+  duration_ms: 16033.302776
+  type: 'test'
+  ...
+1..18
+# tests 18
+# suites 0
+# pass 18
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18209.870157
+EXIT 0

@@ -1,0 +1,43 @@
+TAP version 13
+# Subtest: a bud opens while he waits, then lifts him; moving on it stops it; left empty it settles back to its floor, open, and lifts him again
+ok 1 - a bud opens while he waits, then lifts him; moving on it stops it; left empty it settles back to its floor, open, and lifts him again
+  ---
+  duration_ms: 2.659473
+  type: 'test'
+  ...
+# Subtest: the builder's check: a great bud with no words, one that lifts, or one far from the shrine does not lay; nor a bud on no floor
+ok 2 - the builder's check: a great bud with no words, one that lifts, or one far from the shrine does not lay; nor a bud on no floor
+  ---
+  duration_ms: 14.836522
+  type: 'test'
+  ...
+# Subtest: planted: a pad without its `rises` field (lift.ts pickFloor) rises without him: he is left on the ground it grew from
+ok 3 - planted: a pad without its `rises` field (lift.ts pickFloor) rises without him: he is left on the ground it grew from
+  ---
+  duration_ms: 97.21744
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+ok 4 - normal: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+  ---
+  duration_ms: 193.161766
+  type: 'test'
+  ...
+# normal: the shrine shut with Dot's line at 19.03 s; in at 22.90 s
+# Subtest: easy: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+ok 5 - easy: in the real engine the bud lifts him up the face no jump climbs, and the great bud opens the shrine for him
+  ---
+  duration_ms: 74.517318
+  type: 'test'
+  ...
+# easy: the shrine shut with Dot's line at 18.10 s; in at 20.93 s
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3098.93472
+EXIT 0

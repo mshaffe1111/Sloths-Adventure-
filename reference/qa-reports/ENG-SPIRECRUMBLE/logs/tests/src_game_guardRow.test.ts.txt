@@ -1,0 +1,35 @@
+TAP version 13
+# Subtest: the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+ok 1 - the guard row lays a guard pacing its ledge, a gust lane over its beat, and the level check passes it, both settings and winds
+  ---
+  duration_ms: 54.856373
+  type: 'test'
+  ...
+# Subtest: knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+ok 2 - knocked down by the gust, the guard tumbles along its own ledge the wind's way, is drawn there all the while, and paces on from where it lay
+  ---
+  duration_ms: 46.202244
+  type: 'test'
+  ...
+# Subtest: on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+ok 3 - on its feet the guard bumps him back; down, he walks past it and up the stair (both settings, both winds)
+  ---
+  duration_ms: 38.025607
+  type: 'test'
+  ...
+# Subtest: the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+ok 4 - the lay refuses a guard whose beat runs over a drop, or that no gust lane covers
+  ---
+  duration_ms: 3.553991
+  type: 'test'
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1588.670818
+EXIT 0

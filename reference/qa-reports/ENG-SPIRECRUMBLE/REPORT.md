@@ -3,9 +3,18 @@
 Base: t-direct-49 at 3a999da3b. Started 4:54 PM ET 12-19; GO at 4:56 PM (the lead's message). Every time is pasted from `date`; every
 hash from git. CHECKED means by me, on the log named (logs/ in this folder); REPORTED means someone else said it.
 
-## FIRST: where it stands
-Jobs 1-4 are built, tested and pushed. Code head: **d5326a69e** (job 4); then report-only commits. PROOF table below; PENDING rows
-are still running or were not run, named.
+## FIRST: where it stands, and the exact next step
+Jobs 1-3 are done and meet their bar: code head **8d75784ef**. Job 4 (the particles on the spire, **d5326a69e**, its own commit on
+top) is built and draws, but it does **NOT meet the lead's frame bar**: on toy 4-96 upright, one frame of 61.5 ms of work in 3 runs
+(base: none over 50), and work p50 +2.4 to +5.2 ms upright (the particles cost what they cost on a flat stage; the spire drew none).
+Likely cause (not yet proven): the effects sheet (boss-fx.webp, bossFx.ts drawFx -> sheetBake.ts drawSheet) was never drawn before
+stageReady's settle on the spire, so it is never baked to its drawn size or mip-warmed, and every dust and spark draws from the full
+sheet, shrunk; the first such draw builds its mipmaps on a frame of play (sheetBake.ts's own note: "Pokey's sheet alone cost about
+140 ms"). **Next step**: either (a) DIRECT-49 merges 8d75784ef (jobs 1-3) and job 4 waits; or (b) a follow-up job: stageReady notes
+the effects sheet's draw size before settleSheetBakes (every stage, not only the spire: a flat stage that draws no particle in its
+ready frames has the same first-use cost), then spireprof 4-96 again (the command below) and drawcheck. The lead's call.
+spireprof command (both dev servers: base `node_modules/.bin/vite --strictPort --port 5301` in a 3a999da3b worktree, head :5300):
+`SPIREPROF_Q=0 node tools/perf/spireprof.mjs http://localhost:5300/ spire 412x915 1 20 <outdir>` (and 915x412), 3 reps each, alternating.
 
 ## What changed (file:line on d5326a69e)
 - **Job 1, a fall to the ring below makes the ring he fell from whole** (one rule for every spire, none in a level):
@@ -54,10 +63,10 @@ are still running or were not run, named.
 | drawcheck 4-75, 4-96 | base 3a999da3b `PASS (150 s)`; head d5326a69e `PASS (165 s)`; every count the same but drawImageScreens 3.93 -> 3.92; worst drawImage calls 174 / 400 | drawcheck-base-3a999da3b.txt, drawcheck-head-d5326a69e.txt |
 | castBots 4-1..4-8 seeds 1-12 both settings | base 3a999da3b vs head c2a5e9315 (the engine of jobs 1-2; job 3 is kit-only, job 4 render-only, RealPlay never renders): **every row identical** on all 8 stages (108 rows each) | castbots-base-vs-head.txt, castbots/ |
 | castBots 4-9 seeds 1-3 (named) | the same pass rates base and head; kid Normal seed 1: base 1 rescue (x 6341), head 2 (x 5903, 5611): see Found | castbots-4-9-seeds1-3-{base,fin}.txt, k49-kid-seed1-normal-frames-{base,head}.txt |
-| lock | record on base `lock: wrote 816 builds of 102 stages` EXIT 0; check on head: PENDING | lock-record-base-3a999da3b.txt, lock-check-head-d5326a69e.txt |
-| tierBots | PENDING | tierbots-head-d5326a69e.txt |
-| test files (each in its own process) | PENDING | tests-summary.txt |
-| frame pass 4-96 (spireprof q0) | PENDING | spireprof-*.txt |
+| lock (--layouts 4) | record on base 3a999da3b `lock: wrote 816 builds of 102 stages` EXIT 0; check on head d5326a69e `lock: 102/102 stages unchanged` EXIT 0 (nothing moved; no level sets crumbleAfter, so job 2 lays nothing yet) | lock-record-base-3a999da3b.txt, lock-check-head-d5326a69e.txt |
+| tierBots (head d5326a69e) | `# pass 9 # fail 0` EXIT 0 | tierbots-head-d5326a69e.txt |
+| test files, each in its own process (head d5326a69e) | 180 files: the spire ones (spire, spireCatch, spireCrumble, spireDoors, spireGlide, spireMoves, spireTop, ringCatchStrip, crumbleHold, w4Stage49), every src/ and tools/ test naming crumble or fragile (paintFall included: `# pass 20`), and every test that imports direct/lay.ts (there is no lay.test file: these are its tests). **176 EXIT 0; 4 red, all INHERITED** (the same reds and the same messages on base 3a999da3b): groundwork 1 (`'1 stages checked'`), w4Runtime 3 (no knot of Dot's; 4-9 Tips says no "fern" before the frond; no boulder over a floor), zones 1, validate 4 (route/beats). Total 1,647 pass, 9 fail | tests-summary.txt, tests/, inherited-*-on-base.txt |
+| frame pass 4-96 (spireprof q0, 3 reps a shape, base/head alternating, nothing else running) | upright: base work p95 28.2/22.4/28.6 (median 28.2), max 33.6/27.5/32.2, **0** frames over 50 ms; head p95 29.6/27.5/29.2 (median 29.2, 1.04x), max **61.5**/40.2/35.2, **1** frame over 50 ms (3.34 s in: draw 61.3, then 40-47 ms at 3.44, 3.52, 4.17 s); p50 23.9/20.1/23.8 -> 26.7/25.3/26.2. Sideways: base p95 19.7/19.2/18.4, head 19.7/19.7/19.7, max 28.3 -> 23.7, 0 over 50 both. **Job 4 fails the bar upright (one 61.5 ms frame)** | spireprof-4-96-base-vs-head.txt, spireprof-4-96-summary.txt |
 
 ## Found, not mine
 - **4-9's run B back-up vine tops out on run A's crumbling ledge** (level49.ts, DIRECT-49's): the vine at x 6000 (run B's x0 6200 -
@@ -73,6 +82,8 @@ are still running or were not run, named.
 - A rule that restores state on a set-back has to look at every way the level can put him back on that state. Here a back-up vine
   topped out on a crumbling ledge: harmless while the ledge stayed broken, a loop once it came back whole. Check vine tops against fragile floors.
 - A run-off that never leaves the ground is no miss. Judge a kit check by the flight's own outcome, not by geometry.
+- A draw pass added where nothing drew it before (the spire's particles) brings its sheets' first-use cost into play. Check that stageReady's
+  warm and settle cover what the new pass draws.
 
 ## Hours and cost
-4:54 PM ET to (final time below). get_session shows no cost figure.
+4:54 PM ET to 5:45 PM ET (pasted), inside the 1 h 30 from GO (4:56 PM) and the 2 h 15 hard stop. get_session shows no cost figure.

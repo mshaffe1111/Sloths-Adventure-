@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: every horizontal stage is built around a core idea
+ok 1 - every horizontal stage is built around a core idea
+  ---
+  duration_ms: 449.644585
+  type: 'test'
+  ...
+# Subtest: from the third mission on, every stage pays its core idea off
+ok 2 - from the third mission on, every stage pays its core idea off
+  ---
+  duration_ms: 431.351642
+  type: 'test'
+  ...
+# Subtest: fight stages are not wall-to-wall yards: terrain separates them
+ok 3 - fight stages are not wall-to-wall yards: terrain separates them
+  ---
+  duration_ms: 76.588607
+  type: 'test'
+  ...
+# Subtest: a flag always follows the first look at the idea within reach, and flags are never crowded
+ok 4 - a flag always follows the first look at the idea within reach, and flags are never crowded
+  ---
+  duration_ms: 385.537304
+  type: 'test'
+  ...
+# Subtest: random layouts with recipes are always beatable
+ok 5 - random layouts with recipes are always beatable
+  ---
+  duration_ms: 355.074129
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 12451.197376
+EXIT 0

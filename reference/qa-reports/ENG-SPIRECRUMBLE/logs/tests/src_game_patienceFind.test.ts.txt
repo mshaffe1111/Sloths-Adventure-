@@ -1,0 +1,37 @@
+TAP version 13
+# Subtest: the builder's check: a find is a note of this world, given by a bud with its words, laid once
+ok 1 - the builder's check: a find is a note of this world, given by a bud with its words, laid once
+  ---
+  duration_ms: 13.257613
+  type: 'test'
+  ...
+# Subtest: the stage generator never places a find a spot gives (addFinds): one, never two
+ok 2 - the stage generator never places a find a spot gives (addFinds): one, never two
+  ---
+  duration_ms: 32.631474
+  type: 'test'
+  ...
+# Subtest: normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 3 - normal: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+  ---
+  duration_ms: 43.763532
+  type: 'test'
+  ...
+# normal: open 1, read 1, kept ["w4_note"], cards [], waiting []
+# Subtest: easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+ok 4 - easy: in the real engine, the leaf opens, Dot reads the note, and it is in the satchel once, silently: no bell, no card
+  ---
+  duration_ms: 15.241154
+  type: 'test'
+  ...
+# easy: open 1, read 1, kept ["w4_note"], cards [], waiting []
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1085.700907
+EXIT 0

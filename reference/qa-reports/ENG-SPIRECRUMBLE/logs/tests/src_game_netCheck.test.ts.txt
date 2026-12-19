@@ -1,0 +1,59 @@
+TAP version 13
+# Subtest: a net joins the ledge under it to the ledge at its top, both ways only where he can take it; side by side nets are one way
+ok 1 - a net joins the ledge under it to the ledge at its top, both ways only where he can take it; side by side nets are one way
+  ---
+  duration_ms: 1.254375
+  type: 'test'
+  ...
+# Subtest: 4-50: the level check passes with its nets, both settings; without them it does not
+ok 2 - 4-50: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 45.196319
+  type: 'test'
+  ...
+# Subtest: 4-51: the level check passes with its nets, both settings; without them it does not
+ok 3 - 4-51: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 4.252899
+  type: 'test'
+  ...
+# Subtest: 4-52: the level check passes with its nets, both settings; without them it does not
+ok 4 - 4-52: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 2.264686
+  type: 'test'
+  ...
+# Subtest: 4-53: the level check passes with its nets, both settings; without them it does not
+ok 5 - 4-53: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 2.947952
+  type: 'test'
+  ...
+# Subtest: 4-54: the level check passes with its nets, both settings; without them it does not
+ok 6 - 4-54: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 2.569078
+  type: 'test'
+  ...
+# Subtest: 4-55: the level check passes with its nets, both settings; without them it does not
+ok 7 - 4-55: the level check passes with its nets, both settings; without them it does not
+  ---
+  duration_ms: 1.81589
+  type: 'test'
+  ...
+# Subtest: a pickup held on a net he gets onto is in reach, with no ledge beside it (he climbs past it); one past the net is not (ENG-NETREACH)
+ok 8 - a pickup held on a net he gets onto is in reach, with no ledge beside it (he climbs past it); one past the net is not (ENG-NETREACH)
+  ---
+  duration_ms: 21.352407
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1098.114802
+EXIT 0
