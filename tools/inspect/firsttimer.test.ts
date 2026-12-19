@@ -638,3 +638,40 @@ test('in the real engine: told of the leaf and the grab, he walks off two steps 
   const b = play(false, FT_ADULT);
   assert.ok(b.y === 600 && b.lip.length > 0, `RED: with SKILLS.leafStepOff off the leaf's press at the lip jumps him back up to it (at ${b.x},${b.y}, stuck ${JSON.stringify(b.r.stuck)})`);
 });
+
+// A STAND NO BLOW CAN CARRY HIM FROM (ENG-BOTLEAF, 4-6 middle Normal seed 3 once the leaf rule moved its timing: he stopped 256 px from
+// his floor's end (DIVE_SKILL.stop 260) for a wake whose 970 px rise, with the walk to the lip's cost, needs 5.37 s of a 5.4 s blow, first
+// seen at 5.367 s left; he stood to the rescue). From such a stand he walks on toward the lip; from one a whole blow carries him he waits.
+// Plant: SKILLS.diveStand off, he stands still
+test('waiting for her wake where not even a whole blow would carry him up, he walks on toward the lip (SKILLS.diveStand; RED with it off)', () => {
+  const run = new FirstTimerRun('4-6', 1, FT_MIDDLE) as unknown as {
+    sim: { p: Record<string, unknown>; platforms: Platform[] }; e: Record<string, unknown>; prog: Progress;
+    diveSight: () => unknown; diveStep: (p: unknown) => Record<string, boolean> | null;
+  };
+  // (his floor 4000-4600 at y 1000; her wake's column 4640-4820 from the floor past it (1100) up to 30, blowing 5.4 s, quiet now; her line
+  //  far off his way)
+  const row = { from: { x: 4730, y: -2000 }, to: { x: 4730, y: -1500 }, width: 110, period: 13, offset: 0, tell: 1.6, dive: 1, wake: { x0: 4640, x1: 4820, top: 30, bottom: 1100, time: 5.4 } };
+  run.diveSight = () => ({ rows: [row], phase: () => ({ phase: 'quiet', u: 0, since: 1 }), lifts: () => false, wakeMiddle: () => 4730 });
+  const ground = { id: 9003, x: 4000, y: 1000, width: 600, height: 40, type: 'solid' } as unknown as Platform;
+  run.sim.platforms.push(ground);
+  run.e.standingOnId = ground.id;
+  (run as unknown as { prog: Progress }).prog = new Progress([...Array.from({ length: 25 }, (_, i) => ({ x: 4000 + i * 25, y: 1000 })), { x: 4730, y: 60 }, { x: 4900, y: 60 }]);
+  const at = (x: number, on: boolean) => {
+    const was = SKILLS.diveStand;
+    SKILLS.diveStand = on;
+    try {
+      Object.assign(run.sim.p, { x, y: 1000, vx: 0, vy: 0, grounded: true, climbing: false });
+      run.prog.step(run.sim.p as never);
+      return run.diveStep(run.sim.p);
+    } finally {
+      SKILLS.diveStand = was;
+    }
+  };
+  // (970 px of rise: 970 / 240 + 0.5 = 4.54 s, plus (end - 90) / 200 to walk to the lip; at 256 px from the end, 5.37 s of a 5.4 s blow)
+  const far = at(4344, true);
+  assert.ok(far && far.right && !far.left, `256 px from his floor's end, where no whole blow is enough, he walks on to the lip: ${JSON.stringify(far)}`);
+  const near = at(4500, true);
+  assert.deepEqual(near, {}, `100 px from it, where a whole blow is enough, he waits for it: ${JSON.stringify(near)}`);
+  const red = at(4344, false);
+  assert.deepEqual(red, {}, `RED: with SKILLS.diveStand off he stands 256 px back for good: ${JSON.stringify(red)}`);
+});
