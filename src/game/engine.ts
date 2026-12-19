@@ -188,7 +188,7 @@ import { dotText, isStoryRow } from './dotLines.ts';
 import { DotLog } from './dotRecord.ts';
 import { FALLS } from './waterfalls.ts';
 import { drawNest } from './w4Nests.ts';
-import { drawCheckpointArt } from './stageArt.ts';
+import { drawCheckpointArt, GATE_H } from './stageArt.ts';
 import { drawW4Bush } from './w4Art.ts';
 import { camAnchor, hurtFocus, shelterFrame, shelterRoof, camLook, camRun, CAM, FRAME, framing, RUN, runOffset, snapCam, HUD_BAND, landingAhead, landingBox, REST_LAND, restFrame, showBoth, swingWideTarget, swingWideEase, SWING_CAM, swingHeroBox, AHEAD, underHud, keepHeroX, HERO_KEEP, travelFeet, newRepick, repick, markCam, HERO_HEAD, focusY, focusHero, nearAcross, WORLD_VIEW_H, PORTRAIT_VIEW_W, usualZoom, chaseBack, chaseSpan, TIP_VIEW, camXRange, type Box } from './cameraFollow.ts';
 import { ArrivalWarm, warmStageSheets } from './sheetWarm.ts';
@@ -7961,6 +7961,13 @@ export class GameEngine {
     const lift = riding || (!p.grounded && Number.isFinite(this.camAnchorY) && topY + JUMP_RISE < this.camAnchorY);
     const refY = p.grounded || !Number.isFinite(this.camAnchorY) || riding ? Math.min(p.y, topY) : Math.min(this.camAnchorY, Math.max(topY, 3 * topY + 3 * JUMP_RISE - 2 * this.camAnchorY));
     this.camera.targetY = Math.min(this.camera.targetY, underHud(refY, band));
+    // at a turning spire's top (on the exit's floor, or over it), what stands on that ledge stays under the HUD band: the exit's gate
+    // (GATE_H over its floor), its "Touch the door!" with it; his feet kept over the view's foot first. Sideways on toy 4-76 the gate's top
+    // and its call stood under the progress bar (the lead's send-back 12-19)
+    const st = this.currentStage;
+    if (this.spire && st.exitTotemX > 0 && p.y < st.exitTotemY + this.spire.ringH / 2) {
+      this.camera.targetY = Math.min(this.camera.targetY, Math.max(st.exitTotemY - GATE_H - band, p.y - vh * AHEAD.heroPad.b));
+    }
     // a piece's focus (PieceHost.focus: a vine snake on his liana, its tell and its trip down to his hands): the box between the HUD band
     // and the view's foot where it fits, him whole and as much of the threat's side as fits where not (cameraFollow.ts focusY)
     // (a framed box is kept in the clear view the same way, and across the view where it fits: bossCamera.ts keepInView)

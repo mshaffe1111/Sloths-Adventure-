@@ -19,6 +19,9 @@ import { spireKindFaults } from './spire/spireKinds.ts';
 import { SPIRE_TOP_TOY, spireTopLayout, spireTopSpec, TOP_ROW } from './direct/spireTopHarness.ts';
 import { firstTimer } from '../../tools/inspect/firsttimer.ts';
 import { loadInventory } from './art/inventory.ts';
+import { GameEngine } from './engine.ts';
+import { GATE_H } from './stageArt.ts';
+import { AHEAD, HUD_BAND } from './cameraFollow.ts';
 import { COURSE, WALL_H, wallTiles } from './spire/spireArt.ts';
 import { circ } from './spire/spire.ts';
 import { DOOR } from './spire/spireDoor.ts';
@@ -134,4 +137,35 @@ test('the painted rock: the wall goes round C in whole tiles near its painted wi
   // (the wall starts on a mortar line at the ring line; a whole number of courses from it is one)
   assert.equal(((s.ringY - s.top) % COURSE + COURSE) % COURSE, 0, `the rock's top ${s.top} is ${(s.ringY - s.top) % COURSE} px off a mortar line`);
   assert.ok(s.top < s.herLedge!.y - DOOR.h, 'the crown stands over her door, not across it');
+});
+
+test('at the spire\'s top the view keeps what stands on the top ledge under the HUD band: the exit\'s gate and its call, upright and sideways, his feet in view', () => {
+  setDifficulty('normal');
+  DIRECT_LEVELS[SPIRE_TOP_TOY] = { id: SPIRE_TOP_TOY, layouts: [{ normal: spireTopLayout('normal'), easy: spireTopLayout('easy') }] };
+  try {
+    for (const [w, h] of [[412, 915], [915, 412]] as const) {
+      const r = withFixtureConfig(threadFixtureLevel(SPIRE_TOP_TOY), () => new RealPlay(SPIRE_TOP_TOY, 1));
+      const e = r.e as unknown as { camera: { y: number; viewportHeight: number }; zoom: number; updateCamera: () => void; viewCssW: number; viewCssH: number; introT: number; applyZoom(): void; stop(): void };
+      e.updateCamera = (GameEngine.prototype as unknown as Record<string, () => void>).updateCamera.bind(e);
+      e.viewCssW = w;
+      e.viewCssH = h;
+      e.introT = 99;
+      e.applyZoom();
+      try {
+        const ex = r.stage.exitTotemX, ey = r.stage.exitTotemY;
+        for (const x of [ex - 160, ex - 60]) {
+          r.stand(x, ey);
+          for (let i = 0; i < 90; i++) r.frame();
+          const band = (h > w ? HUD_BAND.port : HUD_BAND.land) / e.zoom, c = e.camera;
+          const where = `${w}x${h} at ${x}: view top ${c.y.toFixed(1)}, the gate's top ${ey - GATE_H}, the band ${band.toFixed(1)}`;
+          assert.ok(c.y <= ey - GATE_H - band + 0.5, `${where}: the gate's top is under the HUD band`);
+          assert.ok(r.p.y <= c.y + c.viewportHeight * AHEAD.heroPad.b + 0.5, `${where}: his feet in view`);
+        }
+      } finally {
+        e.stop();
+      }
+    }
+  } finally {
+    delete DIRECT_LEVELS[SPIRE_TOP_TOY];
+  }
 });
