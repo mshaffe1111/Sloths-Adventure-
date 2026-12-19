@@ -34,16 +34,18 @@ const hash = (n: number) => {
   return v - Math.floor(v);
 };
 
-function blit(ctx: CanvasRenderingContext2D, n: Piece, x: number, y: number, w: number, h: number, flip = false) {
+/** draw piece `n` into (x, y, w, h), mirrored if `flip`; only the rows v0..v1 of it (shares of its height: the rest is never drawn) */
+function blit(ctx: CanvasRenderingContext2D, n: Piece, x: number, y: number, w: number, h: number, flip = false, v0 = 0, v1 = 1) {
   const f = FALL_FRAMES[n];
+  const sy = f.y + v0 * f.h, sh = (v1 - v0) * f.h, dy = v0 * h, dh = (v1 - v0) * h;
   if (!flip) {
-    ctx.drawImage(img!, f.x, f.y, f.w, f.h, x, y, w, h);
+    ctx.drawImage(img!, f.x, sy, f.w, sh, x, y + dy, w, dh);
     return;
   }
   ctx.save();
   ctx.translate(x + w, y);
   ctx.scale(-1, 1);
-  ctx.drawImage(img!, f.x, f.y, f.w, f.h, 0, 0, w, h);
+  ctx.drawImage(img!, f.x, sy, f.w, sh, 0, dy, w, dh);
   ctx.restore();
 }
 
@@ -208,10 +210,14 @@ export function drawFallBodies(ctx: CanvasRenderingContext2D, w: FallBox, flow: 
     const r = fallBodyRect(b, bw, all.length);
     const inL = b.k > 0, inR = b.k < all.length - 1;
     const pic = inL || inR ? fadedBody(b.n, b.flip, inL, inR) : null;
-    // (edge to edge, no overlap: the water is see-through, so an overlap would show as a line across it)
+    // (edge to edge, no overlap: the water is see-through, so an overlap would show as a line across it. Each tile only its rows inside
+    //  the box: the clip cut the rest away unseen, but it was still filled (4-42's fall over the moss: drawcheck's drawImageScreens 8.29
+    //  over 7.5 upright, ENG-47B))
     for (let y = w.top - th + off; y < w.bottom; y += th) {
-      if (pic) ctx.drawImage(pic, r.x0, y, r.x1 - r.x0, th);
-      else blit(ctx, b.n, r.x0, y, r.x1 - r.x0, th, b.flip);
+      const v0 = Math.max(0, (w.top - y) / th), v1 = Math.min(1, (w.bottom - y) / th);
+      if (!(v1 > v0)) continue;
+      if (pic) ctx.drawImage(pic, 0, v0 * pic.height, pic.width, (v1 - v0) * pic.height, r.x0, y + v0 * th, r.x1 - r.x0, (v1 - v0) * th);
+      else blit(ctx, b.n, r.x0, y, r.x1 - r.x0, th, b.flip, v0, v1);
     }
   }
   ctx.restore();
