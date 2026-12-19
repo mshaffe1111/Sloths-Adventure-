@@ -76,8 +76,9 @@ const CLIFF = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: '
 // ── WORLD 4 · 4-9 Nothing Climbs My Cliffs: the look down near the top of her spire (new lines, the lead's 12-19; Matt 12-15: the story in a
 //    box). The bookend of 4-1's first panel (COST: "I'm looking down." on the gorge plate): the same plate, the gorge, the falls, the white ──
 const SPIRE_LOOK = chapter({ name: 'WORLD 4 · MIST CASCADES', w: 4, m: 'day', cue: 'tender', i: 0.35, base: { particles: 'sparkles' } }, [
-  P('I\'m looking down again.', 'P:idle@.3 D@.4^.35', { p: { plate: 'gorge', zoom: 1.08, focusX: 0.5, focusY: 0.3 } }),
-  D('Look at the up! The up is nice!', 'P:happy@.3 D:perch@.4^.35', { p: { plate: 'gorge', zoom: 1.05, focusX: 0.48, focusY: 0.4 } }),
+  // (no cast over the plate: the gorge plate is painted with him on the vine and Dot, as 4-1's first panel draws it; a cast drew them twice)
+  P('I\'m looking down again.', '', { p: { plate: 'gorge', zoom: 1.08, focusX: 0.5, focusY: 0.3 } }),
+  D('Look at the up! The up is nice!', '', { p: { plate: 'gorge', zoom: 1.05, focusX: 0.48, focusY: 0.4 } }),
 ]);
 
 /** every in-stage story panel, by id (the id a stage lays): its lines, each a story panel the story player can draw */
