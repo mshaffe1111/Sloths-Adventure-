@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 4:07 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 4:10 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -33,8 +33,8 @@ Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's m
   https://github.com/mshaffe1111/Sloths-Adventure-/releases/download/v0.10.14-59/app-debug.apk. Site: publish run 50509104041
   success; gh-pages 84899d7a4 "Publish a2f042a"; pages run 50514636975 success 12:03 PM (its twin 50514636640 cancelled, as on 12-15)
   (CHECKED via the API; the live host is blocked from here).
-- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = FREEZE 4 e6d5e1dad (version 1797565676-e41a; smoke OK;
-  CHECKED), the same code as main now (outside reference/).
+- Matt's test link EnK5 (https://claude.ai/artifact/EnK5hmtGubQeKhKEdgignb) = 0.10.15 FREEZE 2 fdf87b203 (version 1797714562-4b0a, updated
+  4:10 PM 12-19; smoke OK; CHECKED): 4-5 Together + 4-6 Mid-Dive as they ship.
 
 ## Today, Sat 12-19: what reaches Matt, and by when
 1. 0.10.14: merged 11:08 AM; APK link sent 11:18; the site deployed 12:03 PM (CHECKED). DONE.
@@ -329,3 +329,7 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   NEW LANE ENG-MOSSBODY (session_01FhBbYLSvy7rQeAXh7TqSxR, high, engine; brief 63e0c6564; base t-direct-47 bca8adf8a, branch t-eng-mossbody):
   (1) the run's body solid, (2) the bot's fork loop, (3) the vine's 'fell back down 8 times' traced; castBots 4-1..4-6 base = head because a bot
   change reaches every stage. Lanes now: REL-45, ENG-49B, ENG-FALLDRAW, DIRECT-47, ENG-MOSSBODY (five).
+- 4:10 PM 0.10.15 FREEZE 2 CI 50535780640 COMPLETED SUCCESS, 31/31 jobs (CHECKED via the API). Matt's test link UPDATED from my wt-rel build of fdf87b203
+  (version 1797714562-4b0a over 1797565676-e41a; 21 files up, 17 removed, 433 own files; the map computed against the LIVE file list's sha256, since
+  dist-published was behind it by 33 files); smoke.mjs on the build: title, 1-1, 2-5 0 problems, 'smoke: OK'; dist-published now holds this build
+  (here and in wt-rel). Link sent to Matt. Release: REL-45's REPORT + PR-BODY next; a PR only on Matt's 'push'.
