@@ -2,7 +2,7 @@
 
 Lane ENG-47B, branch t-eng-47b (taken over from ENG-47A's t-eng-47a a2dae1286). Brief: reference/handoffs/briefs-1219/eng-47b.txt on
 ccr-30301e37-pzupmq. Started 11:46 AM ET (from `TZ=America/New_York date`). Every count below is CHECKED by me unless it says REPORTED,
-copied from the log named beside it (logs/ beside this file). Code head: 5ed3261ad. The 4-7 stills set (stills/compare, stills/head) is at 668e6d207; 5ed3261ad after it touches only a shelf under a
+copied from the log named beside it (logs/ beside this file). Code head: b61858ba7 (the second rock take; 5ed3261ad before it). The 4-7 stills set (stills/compare, stills/head) is at 668e6d207; 5ed3261ad after it touches only a shelf under a
 piece that paints its own floor (none on the 4-7 toys).
 
 ## Step 1: the base (t-eng-47a + release-0.10.15 60e9d8e5a, one merge commit eeb928d7c)
@@ -72,6 +72,10 @@ Logs: logs/ (step 1: logs/ and logs/a39ec3e28/; step 2: logs/step2/, logs/gaps/,
 | Lock, World 4 stages, after the shelf change (look only) | 3b931d6ee vs the 60e9d8e5a record: `lock: 6/6 stages unchanged` | logs/step2/lock-check-w4-3b931d6ee.txt |
 | Every shipped World 4 thin shelf over open air, before/after | 4-1 1, 4-2 24, 4-3 10, 4-4 0, 4-5 1, 4-6 7 (Normal; Easy the same): list stills/shelves/shelves-normal.json; 86 stills a build, both shapes: stills/shelves/<stage>-<shape>.jpg, pairs pair-*.jpg, the nook nook-4-6-x10860-*.jpg | logs/step2/shelf-before.txt, shelf-after.txt |
 | Whole unit suite (CLAUDE.md's list) at b4c9b156d, PARTIAL (stopped by me at 1:47 PM to free the CPU for the send-backs) | `ok 1973 not-ok 3`; the 3 inherited, red on 60e9d8e5a too: artUse nestEmpty (`# tests 1 # pass 0`), climbTime (`# tests 5 # pass 4 # fail 1`), directLevel32 (`# tests 22 # pass 21 # fail 1`). The rest of the suite (~3,200 tests) NOT run by me | logs/step2/suite-b4c9b156d-PARTIAL.txt |
+| The second rock take (b61858ba7): tests | mossArt `# tests 7 # pass 7 # fail 0` (takes alternate across, never the second beside itself; the file the face's size; its inventory row); lipShelf 3/3; inventory 10/10; artUse only the inherited nestEmpty (the new file counts as drawn) | logs/step2/*-b61858ba7.txt |
+| … drawcheck on the toys | `played 10 of 10 asked`, 9 pass; 4-42 upright 8.29 = base (inherited); every number the same as 5ed3261ad's | logs/step2/drawcheck-toys-b61858ba7.txt |
+| … lock, 16 layouts, every stage | `lock: 102/102 stages unchanged` | logs/step2/lock-check-b61858ba7.txt |
+| … stills: one long run (4-41) before 5ed3261ad / after, both shapes | stills/rock-b2/rockb2-sideways.jpg, -upright.jpg, full-size pair; no straight seam at the 512 px joins that I can find; the blotch repeat gone | stills/rock-b2/ |
 | CPU profile, 4-95 Normal upright, one slide (1.0-8.5 s, mossShoot's frameprof) | render total: head b4c9b156d 1358 ms vs base a2dae1286 745 ms (base's profile taken with the other stills lane running beside it). With the rock body off (a throwaway build): 752 ms. With the crust off: 1358. Clip off: 1334. Rock from a decoded canvas: 1470. **The extra ~2.7 ms a rendered frame is the rock body's own paint** (half the screen of painted rock where the stand-in was one flat fill), headless desktop software drawing: not a phone's milliseconds | logs/prof/*.txt |
 
 ## Polish check (stills: stills/head/ vs stills/base/, 390x844 and 844x390 at 2x, Normal and Easy, every toy)
@@ -92,8 +96,8 @@ Normal stills in stills/head/ (668e6d207) and stills/base/; the send-backs' pick
   spray; on his feet, standing, on the rest pool (4-95 rest; he sat there in my first stills: fixed). The surprised face shows in his
   first 1.1 s on the moss (mossArt.test; the stills' moments come after it).
 - **Rough, named, not fixed by me**:
-  1. One rock take still repeats every 512 px across a long run (each run now starts at its own origin, so two runs never repeat in
-     step). The lead's second take plugs into ROCK_TAKES (the lead, 2:06 PM: gorge-face-b2.webp, 3cf890c2a).
+  1. The rock's repeat: fixed by the lead's second take (gorge-face-b2.webp, 3cf890c2a, re-cut to meet the face at both edges), first,
+     second, first... across each run from its own origin (b61858ba7; stills/rock-b2/). The 4-7 compare set is at 668e6d207, before it.
   2. Where a start floor meets the moss: the hard line is gone (feathered 72 px, the lead accepted it); the two rocks still differ in
      tone, read as a different cliff behind (the lead, 1:47 PM).
   3. Upright at full speed the camera (ENG-47A's piece 3) frames a second ahead, so he is small on screen (4-95 mid-slide upright).
@@ -124,5 +128,4 @@ Normal stills in stills/head/ (668e6d207) and stills/base/; the send-backs' pick
 Started 11:46 AM ET; DONE sent 2:14 PM ET (2 h 28 m; budget 3 h). Step 1 (merge, the bot fix, its proof) to 11:55 AM; step 2 and the
 bar to 12:31 PM's first stills; the lead's send-backs and the lipShelf job 1:24-2:09 PM; the rest the bar's runs. Cost: get_session
 shows no cost figure for this session (REPORTED as unknown).
-Next (the lead's 2:06 PM ask, not in this DONE): the second rock take (gorge-face-b2.webp, 3cf890c2a) into ROCK_TAKES, alternating
-first/second across a run; its proof: drawcheck on the toys, a long run's stills before/after both shapes, lock.
+After DONE: the second rock take in (b61858ba7, its proof above) by 2:28 PM ET.
