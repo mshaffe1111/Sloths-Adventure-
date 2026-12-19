@@ -9209,7 +9209,11 @@ export class FirstTimerRun {
     const rides = this.sim.platforms.find((q) => q.id === this.e.standingOnId);
     const under = !(p.grounded && rides && (rides.type === 'moving' || rides.type === 'drift' || (rides as { wheel?: unknown }).wheel)) && this.prog.under(p);
     // (nor while he stands on a patience spot waiting for it, STILL_SKILL: a bud's pad lifts him onto the way, from under it)
-    if ((far || under) && !held && !onRun && !this.stillAim) {
+    // (nor on a ledge over the route he is walking off down onto the moss, dropToMoss: a high road's shelf over the low road is off the
+    //  way by its height, and each half second up there was counted a fall back; the slow child dawdling to its end was rescued at the
+    //  eighth, 4-7's second shelf, child Normal seed 8, ENG-MOSSBODY)
+    const leaving = p.grounded && !!this.mossDrop;
+    if ((far || under) && !held && !onRun && !this.stillAim && !leaving) {
       this.offRoute += DT;
       if (this.offRoute > 0.5 && p.grounded) {
         const top = this.prog.best;
