@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:58 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 4:07 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -320,3 +320,12 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   directLevel47 10/10). Its slots fix 7ee43a954 ACCEPTED. It had started castBots 4-7 on af9f5d0d5, without t-eng-mossend's engine fix: told to STOP,
   merge 564968934 first, re-run tsc / directLevel47 / flowerReach / reach47 / the lock, then castBots 1-40 both settings on that head. CI 50535780640:
   29 of 31 success, test (3) and test (5) running, 0 red (CHECKED).
+- 4:07 PM DIRECT-47 checkpoint (b) RED: castBots 4-7 1-40 both (fake) on af9f5d0d5 2/360 (CHECKED in its log 350d87d1c: rescues cluster at the leaf fork's
+  high shelf x 19,7xx-19,9xx 'the way on is 1xx px down', and pit deaths x 27900, 40350, 42722 'the same death 8 times'). Its merge of t-eng-mossend
+  564968934 is bca8adf8a. RULED: (a) the fork stays (the loop is firsttimer's rideMoss; never shape a level around a bot); (b) the catch-under-lip
+  climbs stay (my lip B ruling A): a run's drawn rock is not solid, so he walks into it and falls through: an ENGINE fault a player meets too;
+  (c) the time bar stands (no run under 2:00, quick median >= 2:15): the kid median was 118.2 s with the loop taken out, so DIRECT-47 sends a PLAN
+  for about +20 s from beats that hold him (climbs cost little width) before laying; the cap stays 50,000 unless it shows no other way.
+  NEW LANE ENG-MOSSBODY (session_01FhBbYLSvy7rQeAXh7TqSxR, high, engine; brief 63e0c6564; base t-direct-47 bca8adf8a, branch t-eng-mossbody):
+  (1) the run's body solid, (2) the bot's fork loop, (3) the vine's 'fell back down 8 times' traced; castBots 4-1..4-6 base = head because a bot
+  change reaches every stage. Lanes now: REL-45, ENG-49B, ENG-FALLDRAW, DIRECT-47, ENG-MOSSBODY (five).
