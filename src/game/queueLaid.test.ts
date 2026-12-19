@@ -122,7 +122,8 @@ test('5a. 4-8 fresh: the collar teach is said at its place (x2850), before the k
     console.log(`# 5a ${r.name}: ${c.line}; the must at x${must?.x}`);
     if (c.at === undefined || c.at > 2850 + 40) bad.push(`${r.name}: ${c.line}: ${trace(said)}`);
     if (!must || (c.at !== undefined && must.x < c.at)) bad.push(`${r.name}: the must at x${must?.x} came before the collar: ${trace(said)}`);
-    if (!said.some((s) => s.key === FERN.key)) bad.push(`${r.name}: the fern clue was lost: ${trace(said)}`);
+    // (the fern clue, cut before its minimum by the collar, comes back and is seen: up its minimum time, or still up at the end)
+    if (!said.some((s) => s.key === FERN.key && (s.ms === undefined || s.ms >= GUIDE.minShowMs))) bad.push(`${r.name}: the fern clue was never seen: ${trace(said)}`);
   }
   assert.deepEqual(bad, []);
 });

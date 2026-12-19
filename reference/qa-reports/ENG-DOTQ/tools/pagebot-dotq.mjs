@@ -1,6 +1,7 @@
 // ENG-DOTQ COPY of DIRECT-48's pagebot48.mjs (t-direct-48 389ce333e), every Dot card tapped once read, plus a QUEUE SPY: every card's
 // start, on-screen and end (why) as the page's GuideQueue reports them (drain/onScreen), with the game clock and his x, in log.json `q`
-// (the lead's flicker count: a card on screen under 0.5 s before it is cut).
+// (the lead's flicker count: a card on screen under 0.5 s before it is cut). Cards are tapped by GAME time (the page here runs at about a third
+// of real time; a wall-clock reader would clear cards three times sooner in the game than DIRECT-48's did). No stills (they cost CPU).
 // DIRECT-48 COPY of reference/qa-reports/DIRECT-44/tools/pagebot44.mjs (t-direct-44), unchanged: the real page, every card tapped as a player would.
 // DIRECT-48, one change (5:24 PM): its RealPlay shell's `real` gains `taps: true` (as ENG-48A's pagebot48 and REL-1211's copy): without it every punch was dropped on the page and the bot stood at each lookout's tree until it was put past (12 rescues, logs-fcffab75c).
 // REL-42 COPY of REL-41's pagebot41.mjs (harness only, 12-15; the lead's ruling for freeze 3): EVERY Dot card is tapped as a player would,
@@ -150,11 +151,12 @@ while (Date.now() - t0 < 600 * 1000) {
   }).catch((err) => ({ err: String(err).slice(0, 120) }));
   if (st.bub && st.bub !== lastBub) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: ${st.bub.slice(0, 140)}`); lastBub = st.bub; }
   { const words = (st.bub || '').replace(/^Dot/, '').replace(/^\+\d+/, '').replace(/Skip tips$/, '').replace(/Tap here when you've read it\. I'll wait!$/, '').trim();
-    if (words && words !== cardText) { cardText = words; cardSince = Date.now(); cardN++; await page.screenshot({ path: `${out}/card-${String(cardN).padStart(2, '0')}-x${st.x ?? 'na'}.png` }).catch(() => {}); }
+    const gms = (st.g ?? 0) * 1000;
+    if (words && words !== cardText) { cardText = words; cardSince = gms; cardN++; }
     else if (!words) cardText = '';
     const read = Math.max(4000, 1500 + 500 * words.split(/\s+/).filter(Boolean).length);
     // (PB_NOTAP_STORY=1: a story card (.dg-bub.story, the wayside line) is left on screen untapped, as a player who lets it be: the lead 12-15)
-    if (words && Date.now() - cardSince > read && !(process.env.PB_NOTAP_STORY === '1' && st.story)) { await page.evaluate(() => { const b = document.querySelector('.dg-bub'); if (b) b.click(); }).then(() => { taps++; cardTaps++; }).catch(() => {}); cardSince = Date.now(); } }
+    if (words && gms - cardSince > read && !(process.env.PB_NOTAP_STORY === '1' && st.story)) { await page.evaluate(() => { const b = document.querySelector('.dg-bub'); if (b) b.click(); }).then(() => { taps++; cardTaps++; }).catch(() => {}); cardSince = gms; } }
   // a find's card (a keepsake, a note) pauses the stage until it is closed: read 2 s, then Close, as a reader would
   { const close = page.getByRole('button', { name: /^Close$/ });
     if (await close.count().catch(() => 0)) { if (!findSince) findSince = Date.now(); else if (Date.now() - findSince > 2000) { said.push(`${st.g ?? '?'}s x${st.x ?? '?'}: FIND CARD closed`); await close.first().click({ timeout: 1000 }).then(() => taps++).catch(() => {}); findSince = 0; } } else findSince = 0; }
@@ -165,11 +167,9 @@ while (Date.now() - t0 < 600 * 1000) {
       else if (Date.now() - storySince > 2000) { await page.evaluate(() => document.querySelector('.sp-next')?.click()).then(() => { taps++; storyTaps++; }).catch(() => {}); storySince = Date.now(); }
     } else storyText = ''; }
   log.push(st);
-  if (Date.now() - t0 > shot * 15000) { await page.screenshot({ path: `${out}/s${String(shot).padStart(2, '0')}.png` }).catch(() => {}); shot++; }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
   if (st.done) { await sleep(4000); break; }
 }
-await page.screenshot({ path: `${out}/end.png` }).catch(() => {});
 const det = await page.evaluate(() => ({ q: window.__PB.q, lives: window.__PB.lives, hits: window.__PB.hits, rescueWhy: window.__PB.rescueWhy, respawns: window.__PB.respawns, t0: window.__PB.t0, text: document.body.innerText.slice(0, 300) })).catch(() => ({}));
 const lastSt = log[log.length - 1];
 fs.writeFileSync(`${out}/log.json`, JSON.stringify({ log, said, errs, cerrs, det }, null, 1));

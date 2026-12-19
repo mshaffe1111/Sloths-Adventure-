@@ -1,0 +1,23 @@
+# plant floor on 703625528 (dotGuide.ts), queueLaid.test.ts
+diff --git a/src/game/dotGuide.ts b/src/game/dotGuide.ts
+index a88926411..d6ebf3881 100644
+--- a/src/game/dotGuide.ts
++++ b/src/game/dotGuide.ts
+@@ -571,7 +571,7 @@ export class GuideQueue {
+     const early = !!cur && !unseen && now - cur.startedAt < GUIDE.minShowMs;
+     // (a repeat up, not urgent and not being finished, steps aside for the level's new line, the level's own line said again included)
+     const over = !!cur && (general(cur.line) || (!!cur.rep && !cur.back && !isUrgent(cur.line)));
+-    if (!this.calm || !cur || !over || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs) return false;
++    if (!this.calm || !cur || !over || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || (early && !cur.rep)) return false;
+     let w: Waiting | null = null;
+     for (const x of this.waiting) {
+       if (!ownLine(x.line) || heldBack(x.line, env) || env.hush?.(x.line)) continue;
+
+not ok 1 - 5a. 4-8 fresh: the collar teach is said at its place (x2850), before the keeper's must line, though the fern clue is on the card
+ok 2 - 5b. 4-8 lessons off: the collar teach goes before the hurt tip ("Ouch!") at its place, and the rocks line said again never goes ahead of it
+not ok 3 - 5c. 4-8's end: the spire line laid at x18200 is on the card before the shrine, though the goal line came first (x18140)
+not ok 4 - 5f. the order: the level's NEW line goes before the goal line, whatever is up, and the goal line waits out its reading time
+not ok 5 - 5d. the toy row, the real engine: each laid line starts at its place; the flag lesson and the goal line are still said
+# pass 1
+# fail 4
+EXIT 1
