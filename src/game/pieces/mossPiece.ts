@@ -25,6 +25,7 @@ import { PHYS } from '../physics.ts';
 import { MOSS_FACE, mossFaces, mossFaceX, mossFills, type MossFace } from '../mossBody.ts';
 import { drawSlidePokey, MOSS_ART, MOSS_ART_FIT, mossPic, mossRockB, warmMossArt, type SlideCell } from '../mossArt.ts';
 import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
+import { groundBanks } from '../protoArt.ts';
 
 /**
  * How the painting is laid along a run:
@@ -35,7 +36,8 @@ import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
  *   lipCut  the lip picture is drawn from this x of it (world px): its flat top and face; the ramp left of it lies under the crust
  *   face    under a lip end the rock breaks off: every `step` px down it steps in by the `jag` profile plus `slant` a step, `max` at most
  *   col     the rock under a run is drawn in columns this wide (px, a 512 tile's divisor), each from its own highest surface down
- *   slot    under a lip whose undercut a floor meets (mossBody.ts mossFills), the run's rock is laid BEHIND the floor (layer 'under', before
+ *   slot    under a lip whose undercut a bank of ground meets (mossBody.ts mossFills; protoArt.ts groundBanks: its soil runs on down, never
+ *           a thin ledge over open air), the run's rock is laid BEHIND the floor (layer 'under', before
  *           the ground) from `into` px inside the drawn face out to `under` px under the floor's near end, from the floor's top down: the
  *           rock reads as one mass from the lip down to the ledge, no slot of backdrop between them (ENG-47DRAW)
  *   join    where a floor meets a run's ground end, the moss's rock is laid over the floor's end, fading out `w` px onto it in `step` px
@@ -87,7 +89,10 @@ class MossPiece implements StagePiece {
     this.states = this.rocks.map(newSlideRock);
     this.burst = this.rocks.map(() => NaN);
     this.joins = mossJoins(this.paths, stage.platforms);
-    this.slots = mossFaces(this.paths).flatMap((f) => (f.lip ? mossFills([f], stage.platforms).map(({ floor }) => ({ face: f, top: floor.y, near: f.out > 0 ? floor.x : floor.x + floor.width })) : []));
+    // (only a floor that is a bank of ground, its soil running on down out of sight: under a thin ledge the drop is open air all along it,
+    //  and rock hung under its near end stood as a box with a straight side, 4-7's lip B)
+    const banks = groundBanks(stage.platforms);
+    this.slots = mossFaces(this.paths).flatMap((f) => (f.lip ? mossFills([f], stage.platforms).filter(({ floor }) => banks.includes(floor)).map(({ floor }) => ({ face: f, top: floor.y, near: f.out > 0 ? floor.x : floor.x + floor.width })) : []));
     this.layers = [...(this.slots.length ? ['under' as const] : []), 'back', ...(this.rocks.length || this.joins.length ? ['world' as const] : [])];
     // (4-1's painted rock and its grit: their sheets loading from the stage's start)
     if (this.rocks.length) { w4ArtReady(); w4GritReady(); }
