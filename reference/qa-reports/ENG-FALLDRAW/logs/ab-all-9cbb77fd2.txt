@@ -1,0 +1,261 @@
+draw check: ctest-mix14, 1-4, 2-6, 3-3, 4-1, 7-3, 8-4, 1-2, 1-3, 1-1, 1-5, 1-6, 1-7, 1-8, 1-9, 2-1, 2-2, 2-3, 2-4, 2-5, 2-7, 2-9, 3-1, 3-1-sky, 5-1, 6-1, 9-1, 10-1, 4-42 at q0, upright and sideways, 4 spots each
+[land 21:34:44] uncut spots: ctest-mix14 land spot 0 (x 320): cut vs uncut 8 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:34:45] uncut spots: ctest-mix14 port spot 0 (x 320): cut vs uncut 15 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:34:49] uncut spots: ctest-mix14 land spot 1 (x 10615): cut vs uncut 8 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:34:50] uncut spots: ctest-mix14 port spot 1 (x 10615): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[land 21:34:55] uncut spots: ctest-mix14 land spot 2 (x 20393): cut vs uncut 29 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:34:56] uncut spots: ctest-mix14 port spot 2 (x 20393): cut vs uncut 7 channel values differ (largest 1), 2 draws put back; control 0
+[land 21:35:00] uncut spots: ctest-mix14 land spot 3 (x 29777): cut vs uncut 14997 channel values differ (largest 8), 7 draws put back; control 0
+[land 21:35:00] ctest-mix14 land 65s 4 spots, 32 counted frames, 107 sites 
+[port 21:35:01] uncut spots: ctest-mix14 port spot 3 (x 29777): cut vs uncut 222 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:35:01] ctest-mix14 port 68s 4 spots, 32 counted frames, 101 sites 
+[land 21:35:46] uncut spots: 1-1 land spot 0 (x 320): cut vs uncut 4 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:35:47] uncut spots: 1-1 port spot 0 (x 320): cut vs uncut 2 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:35:51] uncut spots: 1-1 land spot 1 (x 11593): cut vs uncut 45 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:35:52] uncut spots: 1-1 port spot 1 (x 11593): cut vs uncut 9 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:35:56] uncut spots: 1-1 land spot 2 (x 21502): cut vs uncut 27 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:35:57] uncut spots: 1-1 port spot 2 (x 21502): cut vs uncut 607564 channel values differ (largest 32), 2 draws put back; control 399091
+[land 21:36:01] uncut spots: 1-1 land spot 3 (x 34064): cut vs uncut 10369 channel values differ (largest 6), 6 draws put back; control 0
+[land 21:36:01] 1-1 land 61s 4 spots, 32 counted frames, 101 sites 
+[port 21:36:03] uncut spots: 1-1 port spot 3 (x 34064): cut vs uncut 238 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:36:03] 1-1 port 62s 4 spots, 32 counted frames, 82 sites 
+[land 21:36:43] uncut spots: 1-3 land spot 0 (x 320): cut vs uncut 17 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:36:48] uncut spots: 1-3 port spot 0 (x 320): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[land 21:36:48] uncut spots: 1-3 land spot 1 (x 11717): cut vs uncut 202 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:36:52] uncut spots: 1-3 port spot 1 (x 11717): cut vs uncut 0 channel values differ (largest 0), 2 draws put back; control 0
+[land 21:36:54] uncut spots: 1-3 land spot 2 (x 23435): cut vs uncut 122 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:36:57] uncut spots: 1-3 port spot 2 (x 23435): cut vs uncut 0 channel values differ (largest 0), 2 draws put back; control 0
+[land 21:36:59] uncut spots: 1-3 land spot 3 (x 35222): cut vs uncut 189 channel values differ (largest 1), 6 draws put back; control 0
+[land 21:36:59] 1-3 land 58s 4 spots, 32 counted frames, 116 sites 
+[port 21:37:02] uncut spots: 1-3 port spot 3 (x 35222): cut vs uncut 253 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:37:03] 1-3 port 59s 4 spots, 32 counted frames, 103 sites 
+[land 21:37:49] uncut spots: 2-1 land spot 0 (x 320): cut vs uncut 118 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:37:53] uncut spots: 2-1 port spot 0 (x 320): cut vs uncut 1 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:37:54] uncut spots: 2-1 land spot 1 (x 10840): cut vs uncut 26 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:37:57] uncut spots: 2-1 port spot 1 (x 10840): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[land 21:37:59] uncut spots: 2-1 land spot 2 (x 21428): cut vs uncut 2496 channel values differ (largest 7), 6 draws put back; control 0
+[port 21:38:02] uncut spots: 2-1 port spot 2 (x 21428): cut vs uncut 624356 channel values differ (largest 26), 3 draws put back; control 338084
+[land 21:38:04] uncut spots: 2-1 land spot 3 (x 32865): cut vs uncut 212 channel values differ (largest 1), 7 draws put back; control 0
+[land 21:38:04] 2-1 land 65s 4 spots, 32 counted frames, 112 sites 
+[port 21:38:07] uncut spots: 2-1 port spot 3 (x 32865): cut vs uncut 19578 channel values differ (largest 6), 4 draws put back; control 0
+[port 21:38:08] 2-1 port 65s 4 spots, 32 counted frames, 86 sites 
+[land 21:38:51] uncut spots: 4-1 land spot 0 (x 280): cut vs uncut 273 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:38:57] uncut spots: 4-1 land spot 1 (x 8826): cut vs uncut 120 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:38:58] uncut spots: 4-1 port spot 0 (x 280): cut vs uncut 187 channel values differ (largest 1), 4 draws put back; control 0
+[land 21:39:03] uncut spots: 4-1 land spot 2 (x 13506): cut vs uncut 59 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:39:04] uncut spots: 4-1 port spot 1 (x 8826): cut vs uncut 37 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:39:09] uncut spots: 4-1 land spot 3 (x 21416): cut vs uncut 27 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:39:09] uncut spots: 4-1 port spot 2 (x 13506): cut vs uncut 174 channel values differ (largest 1), 2 draws put back; control 0
+[land 21:39:10] 4-1 land 65s 4 spots, 32 counted frames, 97 sites 
+[port 21:39:17] uncut spots: 4-1 port spot 3 (x 21416): cut vs uncut 407 channel values differ (largest 1), 2 draws put back; control 0
+[port 21:39:17] 4-1 port 69s 4 spots, 32 counted frames, 81 sites 
+[land 21:39:59] uncut spots: 5-1 land spot 0 (x 1029): cut vs uncut 50 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:40:06] uncut spots: 5-1 port spot 0 (x 1029): cut vs uncut 4 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:40:06] uncut spots: 5-1 land spot 1 (x 19732): cut vs uncut 80 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:40:13] uncut spots: 5-1 port spot 1 (x 19732): cut vs uncut 477663 channel values differ (largest 13), 3 draws put back; control 240711
+[land 21:40:15] uncut spots: 5-1 land spot 2 (x 31333): cut vs uncut 96 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:40:21] uncut spots: 5-1 port spot 2 (x 31333): cut vs uncut 14 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:40:24] uncut spots: 5-1 land spot 3 (x 37999): cut vs uncut 37838 channel values differ (largest 10), 6 draws put back; control 0
+[land 21:40:24] 5-1 land 74s 4 spots, 32 counted frames, 138 sites 
+[port 21:40:30] uncut spots: 5-1 port spot 3 (x 37999): cut vs uncut 70 channel values differ (largest 1), 4 draws put back; control 0
+[port 21:40:30] 5-1 port 73s 4 spots, 32 counted frames, 143 sites 
+[land 21:41:12] uncut spots: 6-1 land spot 0 (x 320): cut vs uncut 10 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:41:18] uncut spots: 6-1 port spot 0 (x 320): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[land 21:41:20] uncut spots: 6-1 land spot 1 (x 12172): cut vs uncut 139 channel values differ (largest 1), 8 draws put back; control 0
+[port 21:41:24] uncut spots: 6-1 port spot 1 (x 12172): cut vs uncut 134 channel values differ (largest 1), 4 draws put back; control 0
+[land 21:41:28] uncut spots: 6-1 land spot 2 (x 22692): cut vs uncut 1294 channel values differ (largest 3), 7 draws put back; control 0
+[port 21:41:30] uncut spots: 6-1 port spot 2 (x 22692): cut vs uncut 0 channel values differ (largest 0), 2 draws put back; control 0
+[land 21:41:34] uncut spots: 6-1 land spot 3 (x 33181): cut vs uncut 2180 channel values differ (largest 7), 6 draws put back; control 0
+[land 21:41:34] 6-1 land 71s 4 spots, 32 counted frames, 88 sites 
+[port 21:41:36] uncut spots: 6-1 port spot 3 (x 33181): cut vs uncut 29138 channel values differ (largest 4), 3 draws put back; control 0
+[port 21:41:37] 6-1 port 66s 4 spots, 32 counted frames, 80 sites 
+[land 21:42:20] uncut spots: 1-4 land spot 0 (x 320): cut vs uncut 2027 channel values differ (largest 2), 7 draws put back; control 0
+[port 21:42:24] uncut spots: 1-4 port spot 0 (x 320): cut vs uncut 183 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:42:27] uncut spots: 1-4 land spot 1 (x 1245): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:42:30] uncut spots: 1-4 port spot 1 (x 1245): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 21:42:32] uncut spots: 1-4 land spot 2 (x 57): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:42:35] uncut spots: 1-4 port spot 2 (x 57): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 21:42:38] uncut spots: 1-4 land spot 3 (x 347): cut vs uncut 9349 channel values differ (largest 7), 6 draws put back; control 0
+[land 21:42:38] 1-4 land 64s 4 spots, 31 counted frames, 121 sites 
+[port 21:42:40] uncut spots: 1-4 port spot 3 (x 347): cut vs uncut 3 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:42:40] 1-4 port 64s 4 spots, 34 counted frames, 113 sites 
+[land 21:43:23] uncut spots: 2-6 land spot 0 (x 320): cut vs uncut 1529 channel values differ (largest 3), 6 draws put back; control 0
+[land 21:43:29] uncut spots: 2-6 land spot 1 (x 52): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:43:29] uncut spots: 2-6 port spot 0 (x 320): cut vs uncut 43 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:43:34] uncut spots: 2-6 land spot 2 (x 243): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:43:34] uncut spots: 2-6 port spot 1 (x 52): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:43:38] uncut spots: 2-6 port spot 2 (x 243): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 21:43:40] uncut spots: 2-6 land spot 3 (x 610): cut vs uncut 7129 channel values differ (largest 5), 6 draws put back; control 0
+[land 21:43:40] 2-6 land 62s 4 spots, 32 counted frames, 127 sites 
+[port 21:43:45] uncut spots: 2-6 port spot 3 (x 610): cut vs uncut 4 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:43:45] 2-6 port 65s 4 spots, 32 counted frames, 127 sites 
+[land 21:44:24] uncut spots: 3-3 land spot 0 (x 650): cut vs uncut 10 channel values differ (largest 1), 6 draws put back; control 0
+[land 21:44:32] uncut spots: 3-3 land spot 1 (x 3000): cut vs uncut 15059 channel values differ (largest 32), 8 draws put back; control 2625
+[port 21:44:36] uncut spots: 3-3 port spot 0 (x 650): cut vs uncut 0 channel values differ (largest 0), 2 draws put back; control 0
+[land 21:44:39] uncut spots: 3-3 land spot 2 (x 5975): cut vs uncut 76839 channel values differ (largest 10), 6 draws put back; control 1156
+[port 21:44:43] uncut spots: 3-3 port spot 1 (x 3000): cut vs uncut 0 channel values differ (largest 0), 2 draws put back; control 0
+[land 21:44:46] uncut spots: 3-3 land spot 3 (x 13600): cut vs uncut 39032 channel values differ (largest 23), 6 draws put back; control 31216
+[land 21:44:46] 3-3 land 66s 4 spots, 32 counted frames, 155 sites 
+[port 21:44:49] uncut spots: 3-3 port spot 2 (x 5975): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[port 21:44:56] uncut spots: 3-3 port spot 3 (x 13600): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[port 21:44:56] 3-3 port 71s 4 spots, 33 counted frames, 135 sites 
+[land 21:45:37] uncut spots: 7-3 land spot 0 (x 320): cut vs uncut 46 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:45:45] uncut spots: 7-3 land spot 1 (x 11564): cut vs uncut 19500 channel values differ (largest 6), 5 draws put back; control 0
+[port 21:45:49] uncut spots: 7-3 port spot 0 (x 320): cut vs uncut 3 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:45:52] uncut spots: 7-3 land spot 2 (x 22359): cut vs uncut 223 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:45:56] uncut spots: 7-3 port spot 1 (x 11564): cut vs uncut 172 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:45:58] uncut spots: 7-3 land spot 3 (x 33829): cut vs uncut 126 channel values differ (largest 1), 6 draws put back; control 0
+[land 21:45:59] 7-3 land 72s 4 spots, 32 counted frames, 94 sites 
+[port 21:46:02] uncut spots: 7-3 port spot 2 (x 22359): cut vs uncut 33 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:46:09] uncut spots: 7-3 port spot 3 (x 33829): cut vs uncut 11806 channel values differ (largest 4), 5 draws put back; control 0
+[port 21:46:09] 7-3 port 73s 4 spots, 32 counted frames, 85 sites 
+[land 21:46:48] uncut spots: 8-4 land spot 0 (x 750): cut vs uncut 77 channel values differ (largest 1), 6 draws put back; control 0
+[land 21:46:55] uncut spots: 8-4 land spot 1 (x 11902): cut vs uncut 163 channel values differ (largest 1), 9 draws put back; control 0
+[port 21:46:59] uncut spots: 8-4 port spot 0 (x 750): cut vs uncut 14 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:47:02] uncut spots: 8-4 land spot 2 (x 23450): cut vs uncut 5692 channel values differ (largest 2), 8 draws put back; control 0
+[port 21:47:05] uncut spots: 8-4 port spot 1 (x 11902): cut vs uncut 32 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:47:09] uncut spots: 8-4 land spot 3 (x 34963): cut vs uncut 48 channel values differ (largest 1), 7 draws put back; control 0
+[land 21:47:09] 8-4 land 70s 4 spots, 33 counted frames, 135 sites 
+[port 21:47:12] uncut spots: 8-4 port spot 2 (x 23450): cut vs uncut 228 channel values differ (largest 1), 4 draws put back; control 0
+[port 21:47:19] uncut spots: 8-4 port spot 3 (x 34963): cut vs uncut 9 channel values differ (largest 1), 2 draws put back; control 0
+[port 21:47:19] 8-4 port 70s 4 spots, 32 counted frames, 112 sites 
+[land 21:47:55] uncut spots: 1-2 land spot 0 (x 320): cut vs uncut 6 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:48:02] uncut spots: 1-2 land spot 1 (x 10615): cut vs uncut 7 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:48:04] uncut spots: 1-2 port spot 0 (x 320): cut vs uncut 15 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:48:08] uncut spots: 1-2 land spot 2 (x 20393): cut vs uncut 27 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:48:09] uncut spots: 1-2 port spot 1 (x 10615): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[land 21:48:13] uncut spots: 1-2 land spot 3 (x 29777): cut vs uncut 14985 channel values differ (largest 8), 7 draws put back; control 0
+[land 21:48:13] 1-2 land 64s 4 spots, 32 counted frames, 107 sites 
+[port 21:48:15] uncut spots: 1-2 port spot 2 (x 20393): cut vs uncut 7 channel values differ (largest 1), 2 draws put back; control 0
+[port 21:48:21] uncut spots: 1-2 port spot 3 (x 29777): cut vs uncut 223 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:48:22] 1-2 port 62s 4 spots, 32 counted frames, 101 sites 
+[land 21:48:58] uncut spots: 1-5 land spot 0 (x 320): cut vs uncut 31 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:49:03] uncut spots: 1-5 port spot 0 (x 320): cut vs uncut 10 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:49:04] uncut spots: 1-5 land spot 1 (x 10920): cut vs uncut 4 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:49:09] uncut spots: 1-5 port spot 1 (x 10920): cut vs uncut 4 channel values differ (largest 1), 2 draws put back; control 0
+[land 21:49:10] uncut spots: 1-5 land spot 2 (x 21488): cut vs uncut 202 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:49:15] uncut spots: 1-5 port spot 2 (x 21488): cut vs uncut 131 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:49:16] uncut spots: 1-5 land spot 3 (x 32260): cut vs uncut 87 channel values differ (largest 1), 7 draws put back; control 0
+[land 21:49:16] 1-5 land 63s 4 spots, 33 counted frames, 130 sites 
+[port 21:49:21] uncut spots: 1-5 port spot 3 (x 32260): cut vs uncut 86 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:49:21] 1-5 port 59s 4 spots, 31 counted frames, 112 sites 
+[land 21:50:01] uncut spots: 1-6 land spot 0 (x 320): cut vs uncut 0 channel values differ (largest 0), 5 draws put back; control 0
+[land 21:50:06] uncut spots: 1-6 land spot 1 (x 17828): cut vs uncut 195 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:50:08] uncut spots: 1-6 port spot 0 (x 320): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[land 21:50:12] uncut spots: 1-6 land spot 2 (x 33437): cut vs uncut 358 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:50:13] uncut spots: 1-6 port spot 1 (x 17828): cut vs uncut 3622 channel values differ (largest 3), 2 draws put back; control 0
+[land 21:50:17] uncut spots: 1-6 land spot 3 (x 48682): cut vs uncut 0 channel values differ (largest 0), 8 draws put back; control 0
+[land 21:50:17] 1-6 land 61s 4 spots, 32 counted frames, 93 sites 
+[port 21:50:18] uncut spots: 1-6 port spot 2 (x 33437): cut vs uncut 295 channel values differ (largest 1), 2 draws put back; control 0
+[port 21:50:23] uncut spots: 1-6 port spot 3 (x 48682): cut vs uncut 585742 channel values differ (largest 11), 2 draws put back; control 557581
+[port 21:50:23] 1-6 port 63s 4 spots, 32 counted frames, 97 sites 
+[land 21:50:55] uncut spots: 1-7 land spot 0 (x 320): cut vs uncut 80 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:51:00] uncut spots: 1-7 land spot 1 (x 11908): cut vs uncut 47 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:51:02] uncut spots: 1-7 port spot 0 (x 320): cut vs uncut 3 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:51:04] uncut spots: 1-7 land spot 2 (x 22849): cut vs uncut 9 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:51:06] uncut spots: 1-7 port spot 1 (x 11908): cut vs uncut 17 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:51:09] uncut spots: 1-7 land spot 3 (x 33821): cut vs uncut 14759 channel values differ (largest 7), 7 draws put back; control 0
+[land 21:51:09] 1-7 land 52s 4 spots, 32 counted frames, 95 sites 
+[port 21:51:11] uncut spots: 1-7 port spot 2 (x 22849): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[port 21:51:15] uncut spots: 1-7 port spot 3 (x 33821): cut vs uncut 10957 channel values differ (largest 6), 4 draws put back; control 0
+[port 21:51:15] 1-7 port 52s 4 spots, 32 counted frames, 90 sites 
+[land 21:51:44] uncut spots: 1-8 land spot 0 (x 320): cut vs uncut 22 channel values differ (largest 1), 10 draws put back; control 0
+[land 21:51:48] uncut spots: 1-8 land spot 1 (x 12531): cut vs uncut 12 channel values differ (largest 1), 2 draws put back; control 0
+[land 21:51:53] uncut spots: 1-8 land spot 2 (x 23923): cut vs uncut 20 channel values differ (largest 1), 1 draws put back; control 0
+[port 21:51:53] uncut spots: 1-8 port spot 0 (x 320): cut vs uncut 4 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:51:57] uncut spots: 1-8 port spot 1 (x 12531): cut vs uncut 0 channel values differ (largest 0), 1 draws put back; control 0
+[land 21:51:57] uncut spots: 1-8 land spot 3 (x 37040): cut vs uncut 10786 channel values differ (largest 3), 10 draws put back; control 0
+[land 21:51:57] 1-8 land 48s 4 spots, 32 counted frames, 78 sites 
+[port 21:52:01] uncut spots: 1-8 port spot 2 (x 23923): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 21:52:06] uncut spots: 1-8 port spot 3 (x 37040): cut vs uncut 21 channel values differ (largest 1), 4 draws put back; control 0
+[port 21:52:06] 1-8 port 51s 4 spots, 32 counted frames, 71 sites 
+[land 21:52:34] uncut spots: 1-9 land spot 0 (x 320): cut vs uncut 18 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:52:39] uncut spots: 1-9 land spot 1 (x 9865): cut vs uncut 2 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:52:44] uncut spots: 1-9 port spot 0 (x 320): cut vs uncut 16 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:52:44] uncut spots: 1-9 land spot 2 (x 18895): cut vs uncut 47 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:52:49] uncut spots: 1-9 port spot 1 (x 9865): cut vs uncut 0 channel values differ (largest 0), 2 draws put back; control 0
+[land 21:52:50] uncut spots: 1-9 land spot 3 (x 28445): cut vs uncut 11372 channel values differ (largest 6), 7 draws put back; control 0
+[land 21:52:50] 1-9 land 53s 4 spots, 33 counted frames, 90 sites 
+[port 21:52:54] uncut spots: 1-9 port spot 2 (x 18895): cut vs uncut 16 channel values differ (largest 1), 2 draws put back; control 0
+[port 21:53:00] uncut spots: 1-9 port spot 3 (x 28445): cut vs uncut 47 channel values differ (largest 1), 4 draws put back; control 0
+[port 21:53:00] 1-9 port 54s 4 spots, 33 counted frames, 85 sites 
+[land 21:53:32] uncut spots: 2-2 land spot 0 (x 320): cut vs uncut 13 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:53:37] uncut spots: 2-2 land spot 1 (x 9308): cut vs uncut 1844 channel values differ (largest 5), 6 draws put back; control 0
+[port 21:53:42] uncut spots: 2-2 port spot 0 (x 320): cut vs uncut 31 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:53:44] uncut spots: 2-2 land spot 2 (x 19105): cut vs uncut 78 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:53:47] uncut spots: 2-2 port spot 1 (x 9308): cut vs uncut 8 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:53:49] uncut spots: 2-2 land spot 3 (x 31719): cut vs uncut 153 channel values differ (largest 1), 7 draws put back; control 0
+[land 21:53:49] 2-2 land 59s 4 spots, 32 counted frames, 135 sites 
+[port 21:53:53] uncut spots: 2-2 port spot 2 (x 19105): cut vs uncut 51 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:53:58] uncut spots: 2-2 port spot 3 (x 31719): cut vs uncut 52 channel values differ (largest 1), 4 draws put back; control 0
+[port 21:53:59] 2-2 port 58s 4 spots, 32 counted frames, 118 sites 
+[land 21:54:29] uncut spots: 2-3 land spot 0 (x 320): cut vs uncut 14 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:54:34] uncut spots: 2-3 land spot 1 (x 9019): cut vs uncut 36716 channel values differ (largest 10), 7 draws put back; control 0
+[land 21:54:39] uncut spots: 2-3 land spot 2 (x 18183): cut vs uncut 61 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:54:41] uncut spots: 2-3 port spot 0 (x 320): cut vs uncut 2 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:54:44] uncut spots: 2-3 land spot 3 (x 27600): cut vs uncut 38 channel values differ (largest 2), 7 draws put back; control 0
+[land 21:54:44] 2-3 land 55s 4 spots, 32 counted frames, 89 sites 
+[port 21:54:46] uncut spots: 2-3 port spot 1 (x 9019): cut vs uncut 1992 channel values differ (largest 4), 4 draws put back; control 0
+[port 21:54:51] uncut spots: 2-3 port spot 2 (x 18183): cut vs uncut 19 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:54:56] uncut spots: 2-3 port spot 3 (x 27600): cut vs uncut 3 channel values differ (largest 1), 2 draws put back; control 0
+[port 21:54:56] 2-3 port 58s 4 spots, 34 counted frames, 84 sites 
+[land 21:55:26] uncut spots: 2-4 land spot 0 (x 320): cut vs uncut 109 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:55:31] uncut spots: 2-4 land spot 1 (x 9494): cut vs uncut 24766 channel values differ (largest 6), 8 draws put back; control 0
+[land 21:55:36] uncut spots: 2-4 land spot 2 (x 18630): cut vs uncut 148 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:55:39] uncut spots: 2-4 port spot 0 (x 320): cut vs uncut 3 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:55:42] uncut spots: 2-4 land spot 3 (x 30451): cut vs uncut 407 channel values differ (largest 1), 7 draws put back; control 0
+[land 21:55:42] 2-4 land 58s 4 spots, 33 counted frames, 132 sites 
+[port 21:55:44] uncut spots: 2-4 port spot 1 (x 9494): cut vs uncut 29 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:55:50] uncut spots: 2-4 port spot 2 (x 18630): cut vs uncut 516278 channel values differ (largest 47), 3 draws put back; control 136403
+[port 21:55:55] uncut spots: 2-4 port spot 3 (x 30451): cut vs uncut 25 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:55:55] 2-4 port 58s 4 spots, 32 counted frames, 87 sites 
+[land 21:56:20] uncut spots: 2-5 land spot 0 (x 320): cut vs uncut 9 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:56:26] uncut spots: 2-5 land spot 1 (x 10297): cut vs uncut 3724 channel values differ (largest 3), 8 draws put back; control 0
+[land 21:56:31] uncut spots: 2-5 land spot 2 (x 19223): cut vs uncut 92 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:56:36] uncut spots: 2-5 port spot 0 (x 320): cut vs uncut 4 channel values differ (largest 1), 3 draws put back; control 0
+[land 21:56:37] uncut spots: 2-5 land spot 3 (x 28437): cut vs uncut 61 channel values differ (largest 1), 8 draws put back; control 0
+[land 21:56:37] 2-5 land 55s 4 spots, 34 counted frames, 113 sites 
+[port 21:56:42] uncut spots: 2-5 port spot 1 (x 10297): cut vs uncut 33 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:56:48] uncut spots: 2-5 port spot 2 (x 19223): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[port 21:56:53] uncut spots: 2-5 port spot 3 (x 28437): cut vs uncut 143 channel values differ (largest 1), 7 draws put back; control 0
+[port 21:56:54] 2-5 port 59s 4 spots, 31 counted frames, 91 sites 
+[land 21:57:20] uncut spots: 2-7 land spot 0 (x 280): cut vs uncut 44 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:57:27] uncut spots: 2-7 land spot 1 (x 7004): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 21:57:32] uncut spots: 2-7 land spot 2 (x 11866): cut vs uncut 19 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:57:36] uncut spots: 2-7 land spot 3 (x 16943): cut vs uncut 295 channel values differ (largest 1), 6 draws put back; control 0
+[land 21:57:36] 2-7 land 59s 4 spots, 33 counted frames, 114 sites 
+[port 21:57:39] uncut spots: 2-7 port spot 0 (x 280): cut vs uncut 52 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:57:47] uncut spots: 2-7 port spot 1 (x 7004): cut vs uncut 5 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:57:51] uncut spots: 2-7 port spot 2 (x 11866): cut vs uncut 8 channel values differ (largest 1), 4 draws put back; control 0
+[port 21:57:54] uncut spots: 2-7 port spot 3 (x 16943): cut vs uncut 369 channel values differ (largest 1), 5 draws put back; control 0
+[port 21:57:54] 2-7 port 60s 4 spots, 31 counted frames, 102 sites 
+[land 21:58:14] uncut spots: 2-9 land spot 0 (x 320): cut vs uncut 11 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:58:19] uncut spots: 2-9 land spot 1 (x 11457): cut vs uncut 52 channel values differ (largest 1), 5 draws put back; control 0
+[land 21:58:25] uncut spots: 2-9 land spot 2 (x 19181): cut vs uncut 40129 channel values differ (largest 8), 4 draws put back; control 0
+[land 21:58:30] uncut spots: 2-9 land spot 3 (x 29032): cut vs uncut 147 channel values differ (largest 1), 7 draws put back; control 0
+[land 21:58:30] 2-9 land 54s 4 spots, 32 counted frames, 124 sites 
+[port 21:58:32] uncut spots: 2-9 port spot 0 (x 320): cut vs uncut 3 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:58:37] uncut spots: 2-9 port spot 1 (x 11457): cut vs uncut 6 channel values differ (largest 1), 2 draws put back; control 0
+[port 21:58:43] uncut spots: 2-9 port spot 2 (x 19181): cut vs uncut 233 channel values differ (largest 1), 4 draws put back; control 0
+[port 21:58:47] uncut spots: 2-9 port spot 3 (x 29032): cut vs uncut 6 channel values differ (largest 1), 6 draws put back; control 0
+[port 21:58:47] 2-9 port 53s 4 spots, 32 counted frames, 96 sites 
+[land 21:59:42] uncut spots: 3-1 land spot 0 (x 640): cut vs uncut 5 channel values differ (largest 1), 3 draws put back; control 0
+[port 21:59:52] uncut spots: 3-1 port spot 0 (x 640): cut vs uncut 0 channel values differ (largest 0), 5 draws put back; control 0
+[land 21:59:58] uncut spots: 3-1 land spot 1 (x 830): cut vs uncut 13 channel values differ (largest 1), 11 draws put back; control 0
+[port 22:00:05] uncut spots: 3-1 port spot 1 (x 830): cut vs uncut 3 channel values differ (largest 1), 6 draws put back; control 0
+[land 22:00:12] uncut spots: 3-1 land spot 2 (x 455): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[port 22:00:19] uncut spots: 3-1 port spot 2 (x 455): cut vs uncut 0 channel values differ (largest 0), 0 draws put back; control 0
+[land 22:00:25] uncut spots: 3-1 land spot 3 (x 843): cut vs uncut 1 channel values differ (largest 1), 10 draws put back; control 0
+[land 22:00:25] 3-1 land 115s 4 spots, 32 counted frames, 141 sites 
+[port 22:00:32] uncut spots: 3-1 port spot 3 (x 843): cut vs uncut 0 channel values differ (largest 0), 6 draws put back; control 0
+[port 22:00:32] 3-1 port 104s 4 spots, 32 counted frames, 122 sites 
+[land 22:00:56] uncut spots: 9-1 land spot 0 (x 875): cut vs uncut 7 channel values differ (largest 1), 7 draws put back; control 0
+[land 22:01:01] uncut spots: 9-1 land spot 1 (x 10323): cut vs uncut 17 channel values differ (largest 1), 6 draws put back; control 0
+[port 22:01:02] uncut spots: 9-1 port spot 0 (x 875): cut vs uncut 0 channel values differ (largest 0), 3 draws put back; control 0
+[land 22:01:06] uncut spots: 9-1 land spot 2 (x 18075): cut vs uncut 22 channel values differ (largest 1), 6 draws put back; control 0
+[port 22:01:06] uncut spots: 9-1 port spot 1 (x 10323): cut vs uncut 10 channel values differ (largest 1), 3 draws put back; control 0
+[port 22:01:11] uncut spots: 9-1 port spot 2 (x 18075): cut vs uncut 11 channel values differ (largest 1), 2 draws put back; control 0
+[land 22:01:11] uncut spots: 9-1 land spot 3 (x 26140): cut vs uncut 14051 channel values differ (largest 6), 7 draws put back; control 0
+[land 22:01:11] 9-1 land 46s 4 spots, 32 counted frames, 123 sites 
+[port 22:01:16] uncut spots: 9-1 port spot 3 (x 26140): cut vs uncut 231 channel values differ (largest 1), 5 draws put back; control 0
+[port 22:01:16] 9-1 port 45s 4 spots, 32 counted frames, 110 sites 

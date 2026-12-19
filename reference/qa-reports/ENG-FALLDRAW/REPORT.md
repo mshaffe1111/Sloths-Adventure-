@@ -1,12 +1,11 @@
 # ENG-FALLDRAW report: a see-through fall over the screen drew too much (4-42 upright over 7.5)
 
-**STOPPED at 4:05 PM ET on the lead's bar of ZERO changed pixels (the lead's 3:49 message, read late: I did not read my queue after
-checkpoint 1). The cuts change pixels by at most 1/255 where drawn 1:1 and up to 5-8/255 where a cut picture is drawn shrunk (the
-counts under "The look"); the lead chooses: accept, cut only 1:1 draws, or pull the ground cut. The bake cost, measured 4:11 PM:
-median per square base -> head, two passes: 4-42 1.60->1.70 / 1.80->1.80, 4-3 1.90->2.50 / 2.00->2.50, 1-1 3.70->3.30 / 2.10->2.90,
-2-6 2.40->2.50 / 2.30->2.50 ms (a timer round paintTile in scratch worktrees, Chromium, each stage started and walked across; logs/bake-*.txt).**
+**The lead's rulings after my 4:05 PM stop: (a) at 4:1x PM: the pixel bar is "at most 1/255 where drawn 1:1, at most 8/255 where drawn
+shrunk", by the in-page A/B (cut vs the base's draws, one frame, control 0); then: make the tracker cheap and measure the bake (bar: head
+median per square within +10% of base, or 0.2 ms where 10% is smaller), the A/B over the scenario set (one per world, every falls spot),
+the full gate and the lock on the final head. FINAL HEAD 9cbb77fd2: see "Final head" below.**
 
-**Code head 179cb226d; branch head: the commit carrying this report. 4-42 upright 7.99 -> 7.04, sideways 7.22 -> 6.71;
+**First code head 179cb226d (superseded by 9cbb77fd2: the tracker made cheap, nothing else). 4-42 upright 7.99 -> 7.04, sideways 7.22 -> 6.71;
 the 5 toys and 4-2, 4-3 pass in both shapes with every number the same or lower.**
 
 Lane ENG-FALLDRAW, branch t-eng-falldraw from origin/t-eng-47b 50a044d00. Brief: reference/handoffs/briefs-1219/eng-falldraw.txt on
@@ -33,7 +32,8 @@ frame is full-bleed in the sheet: no clear margin); the updraft glow (its faded 
 - `src/game/inkBox.ts` (new) trackInk: watches a bake's draws and keeps the box they can reach, never smaller than what they paint (each
   draw's box under its transform, cut to its clip's box, plus 4 px; a curve by its control points, a stroke by width x miter limit; a
   shadow, a filter, text or a Path2D: the whole clip). No pixel is read back (PERFORMANCE-RULES §2); the transform is read once until it
-  changes. It is NOT free: MEASURED, a square's bake median +0 to +0.8 ms (4-3 +0.5 in both passes; logs/bake-*.txt, below).
+  changes. Made cheap at 9cbb77fd2 (every box plain numbers, the transform followed by arithmetic, the shadow and filter followed on
+  their setters, the hot calls hooked without argument arrays). Its bake cost is measured under "Final head".
 - `src/game/protoArt.ts:2454-2464` paintTile keeps each ground square's ink box; `:2477` squarePart; `:2431` drawGroundChunks draws each
   square over its box alone (an empty one not at all), on the square's own mapping. Every stage's ground goes through it. The earth
   wall's squares (drawWallChunks) are unchanged.
@@ -53,6 +53,31 @@ frame is full-bleed in the sheet: no clear margin); the updraft glow (its faded 
 | Every test file importing protoArt.ts or w4FallsArt.ts, each its own process | 27 files green, each `EXIT 0` (bankCull ... w1Pits, tests/head/); stageSheets `# pass 8 # fail 1`: **inherited**, the same red alone on 50a044d00 (`W4_FALL_STAGES`: `+ '4-5'`) | tests/head/, tests/stageSheets-base-50a044d00.txt |
 | Lock, 16 layouts | record on 50a044d00 `lock: wrote 3264 builds of 102 stages`; check on 9d85d8b2e `lock: 102/102 stages unchanged` (later commits change drawing and tools only) | lock-record-50a044d00.txt, lock-check-head.txt |
 | tsc | `tsc EXIT 0` at every commit | inline |
+
+## Final head 9cbb77fd2
+- **The bake** (a timer round paintTile in scratch worktrees, not committed; Chromium; 4-42, 4-3, 1-1, 2-6 each started and walked across
+  in 24 steps; base 50a044d00 and head run one after the other on a quiet machine, two passes; logs/bakeS-*.txt; the timer steps 0.1 ms).
+  Median ms per square, base -> head: pass 1: 4-42 1.40->1.50, 4-3 1.70->1.80, 1-1 1.90->2.10, 2-6 2.00->2.20 (all within the bar);
+  pass 2: 4-42 1.30->1.60 (**+0.3: misses by 0.1**), 4-3 1.70->1.90, 1-1 2.10->2.30, 2-6 2.00->2.40 (**+0.4: misses by 0.2**).
+  The base alone moved 0.1-0.2 between its two passes. Earlier heads: ff506d49b (no object a point) and 11a44d4c5 (the transform by
+  arithmetic) missed by up to 0.4 (logs/bakeQ-*, bakeR-*); 07108a8ce (an object a point) +0 to +0.8 under load (logs/bake-*).
+- inkBox.test `# pass 6 # fail 0`; nine plants each `# fail 1` or more (logs/tests/inkBox-PLANT2-*, PLANT3-*, PLANT4-*); fallsCrop 2/2; tsc EXIT 0.
+- Lock on 9cbb77fd2: `lock: 102/102 stages unchanged` (logs/lock-check-9cbb77fd2.txt).
+- Full drawcheck gate on 9cbb77fd2: `played 48 of 48 asked (scenario x orientation)`, `PASS (1605 s ...)` (logs/gate-9cbb77fd2.txt).
+- **The in-page A/B on 9cbb77fd2** (run.mjs PERF_SHOT_SPOTS; the gate's scenarios plus 5-1, 6-1, 9-1, 10-1, 4-42, both shapes, 4 spots
+  each; logs/ab-all-9cbb77fd2.txt, each spot's line "cut vs uncut N channel values differ (largest M), K draws put back; control C").
+  Against the lead's bar (at most 1/255 where drawn 1:1, at most 8/255 where drawn shrunk):
+  - **OVER the bar, control 0: 5-1 sideways spot 3 (x 37999) `37838 channel values differ (largest 10)`; 2-3 sideways spot 1 (x 9019)
+    `36716 (largest 10)`.**
+  - NOT JUDGED (the control itself changed: the frame was still baking its squares or fits between draws): 1-1 upright x 21502 (control
+    399091), 2-1 upright x 21428 (338084), 5-1 upright x 19732 (240711), 3-3 sideways x 3000 / 5975 / 13600 (2625 / 1156 / 31216), 1-6
+    upright x 48682 (557581), 2-4 upright x 18630 (136403). daff9cc5e settles the frame (six draws) before the A/B; not yet re-shot.
+  - 2 to 8, control 0 (sideways spots mostly; whether each such draw was shrunk is not checked draw by draw): ctest-mix14 / 1-2 sideways
+    x 29777 (8), 1-1 sideways x 34064 (6), 2-1 sideways x 21428 (7) and upright x 32865 (6), 6-1 (3, 7, 4), 1-4 (2, 7), 2-6 (3, 5), 7-3
+    (6, 4), 8-4 (2), 1-6 upright x 17828 (3), 1-7 (7, 6), 1-8 (3), 1-9 (6), 2-2 (5), 2-3 (2, 4), 2-4 sideways x 9494 (6), 2-5 sideways x 10297 (3), 2-9 sideways x 19181 (8), 9-1 sideways x 26140 (6).
+  - Every other spot played: at most 1. Played by the hard stop (5:15 PM): ctest-mix14, worlds 1-9 (1-1..1-9, 2-1..2-9 but 2-8, 3-1, 3-3,
+    4-1, 5-1, 6-1, 7-3, 8-4, 9-1). NOT played: 10-1, 3-1-sky, 4-42 and the 4-2 falls spots in this run (4-42 x 2350 and the 4-2 falls were
+    A/B'd on bc8654da2/179cb226d above: largest 1-6 and 1-8).
 
 ## The look
 stills/: each is ONE frame drawn three ways in one page (run.mjs PERF_SHOT_SPOTS): with the base's draws put back | as the head draws it

@@ -1,0 +1,4 @@
+4-42: 130 squares baked, total 336.6 ms, mean 2.59 ms, median 1.60, p95 2.70, max 119.70
+4-3: 135 squares baked, total 286.5 ms, mean 2.12 ms, median 1.90, p95 4.70, max 5.80
+1-1: 89 squares baked, total 258.3 ms, mean 2.90 ms, median 2.30, p95 5.80, max 28.10
+2-6: 76 squares baked, total 234.2 ms, mean 3.08 ms, median 2.40, p95 4.00, max 56.50

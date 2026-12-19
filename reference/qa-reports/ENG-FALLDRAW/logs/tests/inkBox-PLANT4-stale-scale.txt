@@ -1,0 +1,62 @@
+TAP version 13
+# Subtest: a bake that draws nothing has no ink, and the context is given back as it was
+ok 1 - a bake that draws nothing has no ink, and the context is given back as it was
+  ---
+  duration_ms: 1.842861
+  type: 'test'
+  ...
+# Subtest: a draw is held whole, under the transform it is drawn in, and the box stays near it
+not ok 2 - a draw is held whole, under the transform it is drawn in, and the box stays near it
+  ---
+  duration_ms: 1.602099
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/inkBox.test.ts:54:1'
+  failureType: 'testCodeFailure'
+  error: 'a scale after a draw: {"x0":0,"y0":0,"x1":34,"y1":89}'
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/inkBox.test.ts:67:10)
+    Test.runInAsyncScope (node:async_hooks:214:14)
+    Test.run (node:internal/test_runner/test:1047:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:744:18)
+    Test.postRun (node:internal/test_runner/test:1173:19)
+    Test.run (node:internal/test_runner/test:1101:12)
+    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)
+  ...
+# Subtest: a clip cuts the box, and is let go on restore
+ok 3 - a clip cuts the box, and is let go on restore
+  ---
+  duration_ms: 0.380474
+  type: 'test'
+  ...
+# Subtest: a draw whose reach is not known fills its whole clip: a shadow, a filter, text, a Path2D
+ok 4 - a draw whose reach is not known fills its whole clip: a shadow, a filter, text, a Path2D
+  ---
+  duration_ms: 0.475662
+  type: 'test'
+  ...
+# Subtest: a ground square is drawn over its ink box alone, on the whole square's own mapping
+ok 5 - a ground square is drawn over its ink box alone, on the whole square's own mapping
+  ---
+  duration_ms: 0.330538
+  type: 'test'
+  ...
+# Subtest: a shadow or filter set on the context's own setters is followed, and a restore takes it back
+ok 6 - a shadow or filter set on the context's own setters is followed, and a restore takes it back
+  ---
+  duration_ms: 0.492504
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 5
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 304.201251
