@@ -35,8 +35,9 @@
         // ENG-47DRAW's backdrop stop: a fitted strip (scenery.ts drawFitted) cut short of the view's foot: its rows carried on down to the
         // canvas's bottom as drawFitted drew them (whole rows of the fit, at the same rate). A fit is never a power of two wide; the falls'
         // and other sheets are (2048)
-        const k = this.getTransform().d, per = dh / sh, want = Math.min(H - sy, Math.ceil((this.canvas.height / k - dy) / per - 1e-9));
-        if (want > sh) {
+        // (the backdrop is drawn before the world's camera move: no translation; a sprite sheet drawn in the world is not a fit)
+        const m = this.getTransform(), k = m.d, per = dh / sh, want = Math.min(H - sy, Math.ceil((this.canvas.height / k - dy) / per - 1e-9));
+        if (m.e === 0 && m.f === 0 && m.b === 0 && m.c === 0 && want > sh) {
           window.__uncutCount++;
           return orig.call(this, img, sx, sy, sw, want, dx, dy, dw, want * per);
         }

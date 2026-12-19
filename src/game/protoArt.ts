@@ -2075,12 +2075,13 @@ export function groundCeilings(platforms: readonly Platform[], banks: readonly P
  * THE GROUND'S COVER (ENG-47DRAW): the highest world y below which the painted ground's opaque soil spans the whole of [x0, x1], or
  * Infinity where it does not (a gap, a pit, water, a hung bank, a stage drawing its ground some other way). A bank's soil runs on down
  * out of sight (paintTile), so under a bank, from COVER.top under its top, nothing drawn before the ground can show: the backdrop band
- * (scenery.ts renderScenery: the strips, their feet, the mist and the lane's pool) stops there. At an end no other counted bank meets, a
- * bank counts only inside its end's face (groundPaint.ts endFace: it wobbles and curves), COVER.edge in from it. Left out: a stage with stacked legs (a
+ * (scenery.ts renderScenery: the strips, their feet, the mist and the lane's pool) stops there. Each bank counts inside its soil's own
+ * outline (soilOutline, as drawBankArt clips it: an open end's face wobbles and curves), COVER.edge in from it. Left out: a stage with stacked legs (a
  * ceiling hangs banks over air), a bough stage, World 1's hurt pits and dip pockets, a bank drawGround does not paint itself, a broken one.
  * The banks are read once per platform list (no allocation per frame; only `broken` is read each frame).
  */
 export const COVER = { top: 40, deep: 4000, edge: 8 } as const;
+/** (the banks counted, one entry a band, in coverSpan's order) */
 let coverFor: readonly Platform[] | null = null;
 let coverLen = -1;
 let coverBanks: Platform[] = [];
@@ -2090,27 +2091,36 @@ function coverBuild(platforms: readonly Platform[]) {
   coverFor = platforms;
   coverLen = platforms.length;
   coverBanks = [];
-  if (groundLook === 'bough' || stackZones.length) { coverSpan = new Float64Array(0); return; }
-  const banks = groundBanks(platforms);
-  const sig = bankSig(banks);
-  const ok = banks.filter((p) => p.pit !== 'hurt' && !isPocket(p, banks) && bankOpen(p, banks, sig) !== null);
-  const meets = (p: Platform, ex: number) => ok.some((q) => q !== p && q.x - 2 <= ex && q.x + q.width + 2 >= ex && (Math.abs(q.x - ex) < 2 || Math.abs(q.x + q.width - ex) < 2 || (q.x < ex - 2 && q.x + q.width > ex + 2)));
-  // (an open end: the soil reaches only as far out as the end's face (groundPaint.ts endFace, with and without the bank's other side as
-  //  `inner`, its wobble included), at every depth from COVER.top under the top down COVER.deep, and COVER.edge in from it)
-  const faceIn = (p: Platform, right: boolean): number => {
-    const ex = right ? p.x + p.width : p.x, y0 = p.y + COVER.top;
-    let at = right ? Infinity : -Infinity;
-    for (const inner of [undefined, right ? p.x : p.x + p.width])
-      for (const [fx, fy] of endFace(kitWorld, ex, p.y, p.y + COVER.deep, right, inner)) if (fy >= y0 - 24) at = right ? Math.min(at, fx) : Math.max(at, fx);
-    return right ? at - COVER.edge : at + COVER.edge;
-  };
-  coverSpan = new Float64Array(ok.length * 3);
-  ok.forEach((p, i) => {
-    coverSpan[i * 3] = meets(p, p.x) ? p.x : faceIn(p, false);
-    coverSpan[i * 3 + 1] = meets(p, p.x + p.width) ? p.x + p.width : faceIn(p, true);
-    coverSpan[i * 3 + 2] = p.y + COVER.top;
-  });
-  coverBanks = ok;
+  const rows: number[] = [];
+  if (groundLook !== 'bough' && !stackZones.length) {
+    const banks = groundBanks(platforms);
+    const sig = bankSig(banks);
+    for (const p of banks) {
+      if (p.pit === 'hurt' || isPocket(p, banks) || (kitWorld === 7 && highLedge(p, banks))) continue;
+      const how = bankOpen(p, banks, sig);
+      if (!how || how.open.underside) continue;
+      // (the soil's own outline, as drawBankArt clips it (soilOutline: a closed side straight down, an open end its face, a step's face down
+      //  to the lower bank's top and straight under it), read in bands: from COVER.top under the top, and from under each side's step;
+      //  in each band the soil spans from its left side's furthest-in x to its right side's, at every depth in the band and below)
+      const o = soilOutline(kitWorld, p, how.open, p.y + COVER.deep);
+      const n = o.pts.length;
+      const levels = [p.y + COVER.top];
+      for (const st of [how.open.leftStep, how.open.rightStep]) if (st !== undefined) levels.push(faceCut(p.y, st) + COVER.edge);
+      for (const L of levels) {
+        let x0 = -Infinity, x1 = Infinity;
+        for (let i = 0; i < n; i++) {
+          const [x, y] = o.pts[i];
+          // (a point in the band, or the one just above it on its side: the segment that crosses into the band)
+          const next = o.pts[(i + 1) % n], prev = o.pts[(i - 1 + n) % n];
+          if (!(y >= L || next[1] >= L || prev[1] >= L)) continue;
+          if (x < p.x + p.width / 2) x0 = Math.max(x0, x);
+          else x1 = Math.min(x1, x);
+        }
+        if (x1 - x0 > 2 * COVER.edge) { rows.push(x0 + COVER.edge, x1 - COVER.edge, L); coverBanks.push(p); }
+      }
+    }
+  }
+  coverSpan = Float64Array.from(rows);
 }
 export function groundCoverTop(platforms: readonly Platform[], x0: number, x1: number): number {
   if (!protoArtReady() || !warmGround(kitWorld)) return Infinity;
