@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:21 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:29 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -265,3 +265,8 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   hold it to the same zero-pixel spot diff (4-42 both shapes, the 4-2/4-3 falls, the five toys) with a RED plant. DIRECT-47: 9997b59d3 + d8da67aa9 READ
   (width 48,800, the leaf gaps 550/450 and 680/490 inside the reach, the high roads' petals); its draft REPORT matches my rulings; no stills yet, so I
   asked for the beat stills at d8da67aa9 now, both shapes, before the long bar, so look problems come back early.
+- 3:29 PM ENG-MOSSEND flowerReach job ACCEPTED at 98ee90018 (report 7bde1b1fa). CHECKED in its logs2: flowerReach base 4/5, head 5/5, plant 4/5 (the same
+  assertion); the 9 moss files, slideBots 11/11, stage19 and directLevel33-44 all fail 0; lock 102/102. Its two inherited reds: directLevel32 (as before)
+  and petals.test 'spread out' (4-5 17,070 px from 200, 4-6 3,600 px from 6300), only because 4-5's petals (b39930aa7) are not on its base 99e3ca85d:
+  CHECKED myself, petals.test on release-0.10.15 b4b872e1e 3/3 pass. Sent on to job 3, realReach's moss model (a leaf glide from a lip's throw; a step off
+  a thin shelf onto a run), as toys, RED first, plants, hard stop 5:45 PM; its final head is the one DIRECT-47 merges.
