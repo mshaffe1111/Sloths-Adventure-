@@ -183,10 +183,14 @@ test('a surging fall pours and goes quiet on its own beat, in the running game',
 }));
 
 // (found by the property: the old 4-4's knots were pinned by id; 4-4 became the direct level 'Both Hands', DIRECT-44, 12-15. The knot
-//  that RELEASES A VINE: 4-5's knots free nets (DIRECT-45; REL-45), their own tests are netKnotRow's)
+//  that RELEASES A VINE: 4-5's knots free nets (DIRECT-45; REL-45), their own tests are netKnotRow's. And one he can walk straight
+//  through: its floor runs on past it (REL-48: the old 4-8 laid the first, then 4-8 went direct without knots; 4-9's first ends at a wall,
+//  where walking on stops him under it)
+const throughKnot = (sim: RealPlay, q: DotKnot) => q.releases.kind === 'vine' && !q.mesh && sim.platforms.some((p) => !p.broken
+  && Math.abs(p.y - q.ground) <= DOT_HELP.reach && p.x <= q.x0 - 80 && p.x + p.width >= q.x1 + 300);
 test('Dot\'s knot: standing still under it, she flies up and picks it, and the vine drops; passing by does not', () => {
-  const sim = w4With('a knot of Dot\'s that frees a vine', (_, w4) => (w4.knots ?? []).some((q: DotKnot) => q.releases.kind === 'vine'));
-  const ki = (w4Of(sim).knots as DotKnot[]).findIndex((q) => q.releases.kind === 'vine');
+  const sim = w4With('a knot of Dot\'s that frees a vine, on a floor running on past it', (s, w4) => (w4.knots ?? []).some((q: DotKnot) => throughKnot(s, q)));
+  const ki = (w4Of(sim).knots as DotKnot[]).findIndex((q) => throughKnot(sim, q));
   const k = w4Of(sim).knots[ki];
   const v = sim.vines.find((q) => q.id === k.releases.id)!;
   const tied = v.bottomY;
