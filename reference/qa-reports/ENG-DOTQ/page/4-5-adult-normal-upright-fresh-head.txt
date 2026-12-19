@@ -1,0 +1,23 @@
+# 4-5-adult-normal-upright-fresh-head on ec1c74a37 clean 1:23 PM
+{"stage":"4-5","bot":"adult","setting":"normal","orient":"upright","wall":225,"end":"shrine","g":209.9,"x":17235,"exitX":17270,"lost":[],"hits":0,"rescues":2,"rescueWhy":[{"t":96,"x":9611,"y":2296,"stuck":"{\"x\":9506,\"y\":2320,\"t\":76,\"dur\":20,\"what\":\"the way on is 143 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0},{"t":118.6,"x":9891,"y":2684,"stuck":"{\"x\":9806,\"y\":2700,\"t\":98.6,\"dur\":20,\"what\":\"the way on is 141 px down\",\"step\":null,\"dip\":null,\"puzzle\":false,\"rescued\":false}","lives":0}],"taps":10,"cardTaps":10,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Normal NEW MEDALS Not a scratch! Pokey got through without a single bump. TIME 3:30 SCORE 0 YOUR BEST 0 HITS TAKEN 0 FOES 0 "}
+  SAID 3.1s x807: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 5.8s x1387: Dot+1A net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 11.3s x2257: DotFlick up to hop up or over.Skip tips
+  SAID 14.9s x2676: DotHang still under the knot. I'll untie it.
+  SAID 15.5s x2676: Dot+1Hang still under the knot. I'll untie it.
+  SAID 18.2s x2732: Dot+2Hang still under the knot. I'll untie it.
+  SAID 21.3s x3040: DotFlick up to hop up or over.
+  SAID 21.8s x3188: Dot+1Flick up to hop up or over.
+  SAID 22.3s x3326: DotFlick up to hop up or over.
+  SAID 23.9s x3768: Dot+1Flick up to hop up or over.
+  SAID 27.6s x4127: DotA flag! Fall, and you start again here.
+  SAID 46.1s x6035: DotI'll sit on the next hold. Follow me up!
+  SAID 56.8s x7430: DotToo tight for me! Hang still by the tear and hold it.
+  SAID 98.2s x9931: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID 131.2s x10762: DotChimes! Wind's coming.
+  SAID 134.5s x11454: Dot+1Chimes! Wind's coming.
+  SAID 136.7s x11683: DotGusts blow on a beat. Watch the leaves.
+  SAID 157s x12969: Pokey+1Hold still.
+  SAID 161.8s x13210: DotI AM holding still. This is me holding still.
+  SAID 209.4s x17125: DotReach the shrine to finish the stage.
+EXIT 0

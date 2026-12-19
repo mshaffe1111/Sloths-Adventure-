@@ -50,10 +50,10 @@ by GAME time), plays-dotq.sh, analyze.py (laid lines' landing x and the flicker 
 |---|---|---|
 | queueLaid.test.ts on base 60e9d8e5a | **1 pass / 9 fail**: 5a, 5c, 5d, 5f, 5g, 5h, 5i, 5j, 5k red; 5b green on base too (named below) | queueLaid-base-60e9d8e5a.txt |
 | queueLaid.test.ts on head ec1c74a37 | **10 / 10** | queueLaid-head-ec1c74a37.txt |
-| Plants on ec1c74a37 (queueLaid + dotOnTime + dotTeach + storySeen + queueThree), each RED | floor (ENG-DQ's 1.5 s floor back): 9 red incl. the 4 rewritten pins; goal-first, goal-holds, goal-cuts: 5f; no-back: 5a + dotOnTime x2; blink: 5g; rep-blink: queueThree 4b, 4c; rep-start: 5j; window-0.5 (the repeat's hold on the blink floor alone): 5k; laid-ahead (engine send): 5h | plant-*.txt (the diff, then the run) |
+| Plants on ec1c74a37 (queueLaid + dotOnTime + dotTeach + storySeen + queueThree), each RED | floor (ENG-DQ's 1.5 s floor back): 9 red incl. the 4 rewritten pins; goal-first, goal-holds, goal-cuts: 5f; no-back: 5a + dotOnTime x2; blink: 5g; rep-blink: queueThree 4b, 4c; rep-start: 5j; window-0.5 (the repeat's hold on the blink floor alone): 5k; laid-ahead (engine send): 5h. (An `order` plant on c5ca0bf34, the level's new line ranked ahead of repeats in `best`, turned NOTHING red: the repeat rule drops the level's line said again first. That bonus was removed as dead code, 12:06 PM.) | plant-*.txt (the diff, then the run) |
 | tsc | EXIT 0 | tsc-ec1c74a37.txt |
 | generalitycheck | PASS (26 literals, 26 known) | generality-ec1c74a37.txt |
-| lockall --layouts 16 --check vs base 60e9d8e5a | LOCKLINE | lock-head-ec1c74a37.txt (base record lock-base-60e9d8e5a.txt, .json.gz) |
+| lockall --layouts 16 --check vs base 60e9d8e5a | **lock: 102/102 stages unchanged** (and on 647d1f6a9 earlier: 102/102). Its "gen2 gained verdicts and drops (not hashed)" line is the check's note on unhashed data, not a change | lock-head-ec1c74a37.txt (base record lock-base-60e9d8e5a.txt, .json.gz) |
 | touched + every queue/dot test (117 files: touched.ts 60e9d8e5a, 87, + every dot/queue/story/help/lesson/want file) | QSETLINE | qset-head-ec1c74a37.txt |
 
 ### The two 4-8 faults as replays (DIRECT-48's 76da216d5 page timings; Easy is Help, the kid replays run on Help)
@@ -82,9 +82,43 @@ GuideQueue, tagged so the bot's own reader queue is left out), every card tapped
 real time; DIRECT-48's wall-clock reader would clear cards three times sooner in the game). One vite per stream, each its own worktree.
 "Laid lines": each line the level lays (laidlines.ts, the play's setting) where it first LANDS on the card, px from its spot (bar: within
 600). "Flicker": cards on screen under 0.5 s and then cut (the lead's count). 1-1 and lessons-OFF upright were cut by the lead (option A).
-Logs: page/<stage>-<bot>-<setting>-<shape>-<fresh|loff>-<base|head>.txt and its log.json (the spy's `q`); tools/analyze.py reads them.
+Logs: page/<stage>-<bot>-<setting>-<shape>-<fresh|loff>-<base|head>.txt and .log.json.gz (the spy's `q`); page/laid-<stage>.json (laidlines.ts on
+the base); tools/analyze.py and tools/table.py read them (gunzip the log.json into a folder of the play's name).
 
-PLAYSTABLE
+| Play | Laid lines, base 60e9d8e5a (px from spot) | Laid lines, head (px from spot) | Flicker b/h | End b / h |
+|---|---|---|---|---|
+| 4-2-adult-normal-upright-fresh | 1250:+332, 3650:+569, 5500:+201, 8250:+371 | 1250:+351, 3650:+569, 5500:+183, 8250:+381 | 0 / 0 | shrine 145.6s r0 h0 / shrine 145.4s r0 h0 |
+| 4-2-kid-easy-sideways-fresh | 1250:+185, 3650:MISSING, 5500:MISSING, 8250:+355 | 1250:+369, 3650:+178, 5500:+182, 8250:+373 | 0 / 0 | shrine 147.5s r0 h0 / shrine 147.1s r0 h0 |
+| 4-2-kid-easy-sideways-loff | 1250:+498, 3650:+178, 5500:+283, 8250:+373 | 1250:+544, 3650:+178, 5500:+182, 8250:+373 | 0 / 0 | shrine 147.2s r0 h0 / shrine 147.1s r0 h0 |
+| 4-3-adult-normal-upright-fresh | 620:+159, 1990:+351, 7400:+596 | 620:+178, 1990:+306, 7400:+294 | 0 / 1 | shrine 192s r2 h0 / shrine 209.7s r2 h0 |
+| 4-3-kid-easy-sideways-fresh | 620:+178, 1990:+224, 7400:+563 | 620:+178, 1990:+178, 7400:+180 | 0 / 0 | shrine 148.4s r1 h0 / shrine 138s r1 h0 |
+| 4-3-kid-easy-sideways-loff | 620:+215, 1990:+187, 7400:+176 | 620:+224, 1990:+178, 7400:+176 | 0 / 0 | shrine 184.6s r3 h0 / shrine 184.6s r3 h0 |
+| 4-4-adult-normal-upright-fresh | 760:+189, 4390:+76, 6470:+93, 7430:+77 | 760:+171, 4390:+76, 6470:+89, 7430:+77 | 0 / 0 | shrine 154.3s r0 h0 / shrine 154.3s r0 h0 |
+| 4-4-kid-easy-sideways-fresh | 760:+236, 4390:+76, 6470:+97, 7430:+77 | 760:+181, 4390:+76, 6470:+93, 7430:+77 | 0 / 0 | shrine 167.1s r0 h0 / shrine 166.6s r0 h0 |
+| 4-4-kid-easy-sideways-loff | 760:+181, 4390:+76, 6470:+93, 7430:+77 | 760:+181, 4390:+76, 6470:+89, 7430:+73 | 0 / 0 | shrine 166.5s r0 h0 / shrine 166.6s r0 h0 |
+| 4-5-adult-normal-upright-fresh | 760:+185, 5900:+181, 7400:+178, 9960:-121 | 760:+176, 5900:+181, 7400:+178, 9960:-121 | 0 / 0 | shrine 210.4s r2 h0 / shrine 209.9s r2 h0 |
+| 4-5-kid-easy-sideways-fresh | 760:+194, 5900:+200, 7400:+178, 9960:-75 | 760:+176, 5900:+181, 7400:+178, 9960:-75 | 0 / 0 | shrine 157.9s r0 h0 / shrine 158s r0 h0 |
+| 4-5-kid-easy-sideways-loff | 760:+176, 5900:+181, 7400:+169, 9960:-75 | 760:+176, 5900:+181, 7400:+169, 9960:-66 | 0 / 0 | shrine 157.9s r0 h0 / shrine 158s r0 h0 |
+| 4-6-adult-normal-upright-fresh | 1700:+64, 3100:+193, 16300:+159, 18900:+179 | 1700:+64, 3100:+184, 16300:+159, 18900:+179 | 0 / 0 | shrine 147.9s r0 h0 / shrine 148.1s r0 h0 |
+| 4-6-kid-easy-sideways-fresh | 1700:+222, 3100:+270, 16300:+168, 18900:+183 | 1700:+212, 3100:+178, 16300:+171, 18900:+174 | 0 / 0 | shrine 130.2s r0 h0 / shrine 130.4s r0 h0 |
+| 4-6-kid-easy-sideways-loff | 1700:+194, 3100:+169, 16300:+168, 18900:+183 | 1700:+175, 3100:+178, 16300:+158, 18900:+183 | 0 / 0 | shrine 130.4s r0 h0 / shrine 130.4s r0 h0 |
+
+FLICKER total: base 0, head 1 (15 play pairs)
+
+- **Every laid line on the card within 600 px on all 15 head plays.** Base missed two (4-2 kid fresh: "I've got you." and the chime row).
+- **Better on head**: 4-2's chime row in both lessons-ON shapes (+183/+182; base +201 adult, MISSING kid); 4-3's mist line +180-294 (base
+  +563-596); 4-6's mist line (kid) +178 (base +270).
+- **Later on head, named**: 4-2's leaf line (x1250) +351/+369/+544 vs base +332/+185/+498. It is the stage's FIRST card on every play and
+  starts at the same game time on both trees (2.5-2.6 s, as the stage-start hold lifts, nothing ahead of it); the bot stood in a different
+  place at that moment (kid fresh: base x1167 at 2.2 s, head x1343 at 2.1 s). Play-to-play, not the queue. Every other line within 20 px.
+- **Flicker: base 0, head 1**, named and accepted by the lead (1:31 PM): 4-3 adult N upright, "Reach the shrine to finish the stage." landed
+  at x20576 (g 204.43) and was cut IN THE SAME FRAME by the must "A Heartbloom! And it's sitting right on the shrine door..." (urgent: a must
+  cuts at once, the GO'd rule). Base had the same pair one frame apart (the goal line started g 186.6, cut by the same must at g 187.2 as Dot
+  landed: counted as "cut before landing"). 0 ms on screen; the must's arrival, not the new rule.
+- Every play reached the shrine; 0 hits, 0 lives lost, 0 page and 0 console errors on all 30. Rescues (4-3, 4-5: 1-3 a play) are the bot's
+  route and appear on both trees.
+- Earlier head sets (c5ca0bf34, 47a4efdd1, 647d1f6a9, 33324f1b9) were stopped or superseded as the rulings came; they are not used. The
+  first base set (wall-clock taps, 1-1 only) was set aside when the bot was fixed.
 
 ## Found, not mine
 - **The page runs at ~1/3 real time in this container** (two Chromium streams, 4 CPUs): a page bot that taps by wall clock clears cards ~3x
@@ -97,6 +131,10 @@ PLAYSTABLE
   time (~2.5 s, when the stage-start hold lifts); the bot was further on at that moment. Play-to-play, not the queue.
 - **The bots' routes are not repeatable run to run** (4-3's rescues 1-3 on both trees, end times 148-209 s): compare by the laid lines.
 - 4-8 itself is not on this base: its page play is at its release union (the brief).
+- **CARRIED (the lead, 1:31 PM; not built): the goal line "Reach the shrine..." still WAITING at the shrine itself**, where it teaches
+  nothing. 4-3 adult N upright, head ec1c74a37 (page/4-3-adult-normal-upright-fresh-head.log.json.gz, the spy's `q`): started g 203.8 x20401,
+  landed g 204.43 x20576, cut that frame by the Heartbloom must; it came back after the must at the door (base: g 192.37 x20669, the shrine
+  at 20700). The lead's carried rule: a goal line not yet shown is dropped once the shrine is in view.
 
 ## Learned
 - Read the PAGE's queue, not the page: the page bot's own reader keeps a second GuideQueue fed the same lines; a spy on GuideQueue's

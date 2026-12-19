@@ -1,0 +1,23 @@
+# 4-6-adult-normal-upright-fresh-base on 60e9d8e5a clean 12:25 PM
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":171,"end":"shrine","g":147.9,"x":20065,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"×3 Dot +1 She's gone. Okay. I can breathe again."}
+  SAID 3.2s x558: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 8s x1764: DotWhen she dives, jump into her wind and hold on!Skip tips
+  SAID 15.5s x2002: DotSlide your thumb down to climb down.
+  SAID 21.1s x3210: DotSee the line in the mist? Get out of it!
+  SAID 21.7s x3357: Dot+1See the line in the mist? Get out of it!
+  SAID 27s x4840: Dot+2See the line in the mist? Get out of it!
+  SAID 29s x4857: DotSlide your thumb down to climb down.
+  SAID 29.7s x4857: Dot+1Slide your thumb down to climb down.
+  SAID 35.3s x5544: DotA flag! Fall, and you start again here.
+  SAID 75.8s x10270: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 79.9s x11391: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 84.6s x11518: DotChimes! Wind's coming.
+  SAID 85.1s x11518: Dot+1Chimes! Wind's coming.
+  SAID 89.1s x12002: DotChimes! Wind's coming.
+  SAID 90.2s x12316: DotGusts blow on a beat. Watch the leaves.
+  SAID 112.7s x16333: DotLet go early to drop out of her next dive.
+  SAID 125s x16793: DotFlick up into the trunk to grab it.
+  SAID 131.7s x17270: DotSlide your thumb up to climb.
+  SAID 144.3s x19052: DotShe's gone. Okay. I can breathe again.
+  SAID 147.9s x20065: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0

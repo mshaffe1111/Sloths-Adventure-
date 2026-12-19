@@ -1,0 +1,13 @@
+# 4-2-kid-easy-sideways-loff-head on ec1c74a37 clean 1:30 PM
+{"stage":"4-2","bot":"kid","setting":"easy","orient":"sideways","wall":169,"end":"shrine","g":147.1,"x":15368,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Easy NEW MEDALS Not a scratch! TIME 2:27 SCORE 4,500 BEST New! PETALS 35/36 FOES 0 HITS 0 Meeca's trail: A Long Feather A"}
+  SAID 2.6s x1665: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.1s x1803: Dot+1Flick up, keep your thumb on the glass.Skip tips
+  SAID 5.2s x2374: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 9.9s x3664: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 12.7s x4426: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 15.2s x5074: DotGusts blow on a beat. Watch the leaves.
+  SAID 16.8s x5516: DotHear the chimes? A gust is coming. Ride it!
+  SAID 17.8s x5802: Dot+1Hear the chimes? A gust is coming. Ride it!
+  SAID 18.9s x6103: DotHear the chimes? A gust is coming. Ride it!
+  SAID 71.5s x8669: DotWarm air off the spray! Glide into it and up you go.
+EXIT 0

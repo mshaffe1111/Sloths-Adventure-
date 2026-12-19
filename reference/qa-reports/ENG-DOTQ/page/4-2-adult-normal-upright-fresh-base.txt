@@ -1,0 +1,21 @@
+# 4-2-adult-normal-upright-fresh-base on 60e9d8e5a clean 12:10 PM
+{"stage":"4-2","bot":"adult","setting":"normal","orient":"upright","wall":171,"end":"shrine","g":145.6,"x":15362,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Normal Not a scratch! Pokey got through without a single bump. TIME 0:00 SCORE 0 BEST – PETALS 0/36 HITS TAKEN 0 FOES 0 M"}
+  SAID 2.9s x1517: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.4s x1665: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 5.2s x2162: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 10.6s x3654: DotFlick up to hop up or over.
+  SAID 11.2s x3802: Dot+1Flick up to hop up or over.
+  SAID 12.7s x4219: DotI've got you.Tap here when you've read it. I'll wait!
+  SAID 13.3s x4372: Dot+1I've got you.Tap here when you've read it. I'll wait!
+  SAID 15.7s x5020: Dot+2I've got you.Tap here when you've read it. I'll wait!
+  SAID 17.6s x5554: DotHear the chimes? A gust is coming. Ride it!
+  SAID 18.2s x5720: Dot+2Hear the chimes? A gust is coming. Ride it!
+  SAID 19.4s x6033: Dot+1Hear the chimes? A gust is coming. Ride it!
+  SAID 19.9s x6180: DotHear the chimes? A gust is coming. Ride it!
+  SAID 25.9s x7851: DotSlide your thumb down to climb down.
+  SAID 38.6s x11502: DotFlick up into the trunk to grab it.
+  SAID 71s x8741: DotWarm air off the spray! Glide into it and up you go.
+  SAID 71.6s x8576: Dot+1Warm air off the spray! Glide into it and up you go.
+  SAID 79.8s x6300: DotA flag! Fall, and you start again here.
+  SAID 145.1s x15261: DotReach the shrine to finish the stage.
+EXIT 0

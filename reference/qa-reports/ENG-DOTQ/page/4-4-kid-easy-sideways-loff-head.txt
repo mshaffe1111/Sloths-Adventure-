@@ -1,0 +1,7 @@
+# 4-4-kid-easy-sideways-loff-head on ec1c74a37 clean 1:28 PM
+{"stage":"4-4","bot":"kid","setting":"easy","orient":"sideways","wall":174,"end":"shrine","g":166.6,"x":20910,"exitX":20950,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[12,12],"endText":"STAGE CLEARED! Stage 4-4 · Both Hands Easy NEW MEDALS Not a scratch! TIME 2:46 SCORE 2,600 BEST New! PETALS 24/25 FOES 0 HITS 0 Meeca's trail: The Wind Lane The"}
+  SAID 3.7s x904: DotSoldiers' ropes! Grab on. Tap once to let go.Tap here when you've read it. I'll wait!
+  SAID 29.4s x4430: DotWhen the chimes ring, a gust is coming. Hold tight!Skip tips
+  SAID 46.3s x6539: DotHear a horn? Hang still till the rope settles.
+  SAID 54s x7447: DotSomebody's on the other end of that.
+EXIT 0

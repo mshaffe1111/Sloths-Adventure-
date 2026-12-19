@@ -1,0 +1,21 @@
+# 4-2-kid-easy-sideways-fresh-base on 60e9d8e5a clean 12:11 PM
+{"stage":"4-2","bot":"kid","setting":"easy","orient":"sideways","wall":178,"end":"shrine","g":147.5,"x":15367,"exitX":15400,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[47,47],"endText":"STAGE CLEARED! Stage 4-2 · First Glide Easy Not a scratch! TIME 0:00 SCORE 0 BEST – PETALS 0/36 FOES 0 HITS 0 Meeca's trail: A Long Feather A feather as long as"}
+  SAID 2.8s x1324: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 3.4s x1499: Dot+2Flick up, keep your thumb on the glass.Skip tips
+  SAID 5.4s x2043: DotFlick up, keep your thumb on the glass.Skip tips
+  SAID 9.7s x3231: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 11s x3599: Dot+1A flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 11.6s x3774: DotFlick up to hop up or over.
+  SAID 12.9s x4132: Dot+1Flick up to hop up or over.
+  SAID 13.7s x4325: DotFlick up to hop up or over.
+  SAID 14.3s x4493: Dot+1Flick up to hop up or over.
+  SAID 15.7s x4835: Dot+2Flick up to hop up or over.
+  SAID 16.8s x5148: DotChimes! Wind's coming.
+  SAID 17.3s x5286: Dot+1Chimes! Wind's coming.
+  SAID 20.5s x6161: DotChimes! Wind's coming.
+  SAID 26.1s x7699: DotSlide your thumb down to climb down.
+  SAID 49.2s x14206: DotFlick up into the trunk to grab it.
+  SAID 51.7s x14071: DotSlide your thumb up to climb.
+  SAID 72s x8715: DotWarm air off the spray! Glide into it and up you go.
+  SAID 145.7s x14904: DotReach the shrine to finish the stage.
+EXIT 0
