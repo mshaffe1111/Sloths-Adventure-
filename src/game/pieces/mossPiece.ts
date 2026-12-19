@@ -237,8 +237,9 @@ export function mossDecor(m: MossPath): MossDecor[] {
   }
   for (let i = 1; i + 1 < P.length; i++) {
     const t0 = ang(i - 1), t1 = ang(i), turn = t1 - t0;
-    if (turn <= -MOSS_LAY.turn && !level(t0) && !level(t1)) {
-      // (a valley: the dip at its lowest point, along the arc)
+    if (turn <= -MOSS_LAY.turn && Math.sin(t0) > MOSS.flat && Math.sin(t1) < -MOSS.flat) {
+      // (a valley: falling into it, rising out of it; the dip at its lowest point, along the arc. A bend that only eases a fall (4-40's
+      //  27° into 6°) is no valley: nothing there)
       let jb = 0;
       for (let j = 0; j < m.x.length; j++) if (Math.abs(m.x[j] - P[i].x) < MOSS.r * 1.5 && (jb === 0 || m.y[j] > m.y[jb])) jb = j;
       out.push({ pic: 'dip', x: m.x[jb], y: m.y[jb], k: Math.tan(t0), flip: false, k2: Math.tan(t1) });
