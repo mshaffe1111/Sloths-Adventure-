@@ -291,6 +291,9 @@ export interface Showing {
   /** ENG-QUEUE4: this card has been on the card before (the same key started earlier, or the same words heard this stage): a repeat. It
    *  gives way at once to a NEW teach line of the level's own (ownCutIn), never pushing it past its thing */
   rep?: boolean;
+  /** ENG-DOTQ: a card cut short coming back to be read in full (Waiting.back): being finished, not a repeat; a level's line up so is not
+   *  cut by the level's next line */
+  back?: boolean;
 }
 
 export interface TickEnv {
@@ -367,6 +370,9 @@ const firstTime = (l: GuideLine): boolean => l.source === 'lesson' || l.source =
  *  story lines its data lays) */
 const rank = (l: GuideLine): number => (l.laid ? PRIORITY.teach + 0.25 : PRIORITY[l.kind] + (l.stageTeach ? 0.5 : 0));
 const heldBack = (l: GuideLine, env?: TickEnv): boolean => !!env?.swinging && l.topic === 'gap' && l.move === 'jump';
+/** ENG-DOTQ: how far the level's new line (GuideQueue.ownFirst) is put ahead in the order: past every line that is not urgent (the stage's
+ *  teach line ranks PRIORITY.teach + 0.5), never past a warning or a must */
+const OWN_FIRST = 5;
 
 export type GuideEvent =
   | { type: 'start'; show: Showing }
@@ -528,7 +534,9 @@ export class GuideQueue {
     //  was P13's defect (1-3's trap tip, cut at 1.5 s by the snake's punch lesson: dotTeach.test). A deviation from "any card" put to the lead
     if (this.hazardCuts(line, now)) return true;
     // (ENG-QUEUE4: the goal line goes next once the shrine is on screen: over ANY card up, once that card has had its minimum time)
-    if (line.goalNext && !!cur && !this.saidAt.has(line.key) && now - cur.startedAt >= GUIDE.minShowMs) return true;
+    // (ENG-DOTQ: over the level's NEW line, not before that line's whole reading time: the goal line came due near it and waits behind it;
+    //  and not while the level's new line waits: that goes first, and the goal line would be cut the moment it went up)
+    if (line.goalNext && !!cur && !this.saidAt.has(line.key) && !this.waiting.some((w) => this.ownFirst(w)) && now - cur.startedAt >= (ownLine(cur.line) && !cur.rep ? Math.max(GUIDE.minShowMs, readMs(cur.line.text)) : GUIDE.minShowMs)) return true;
     // (ENG-DQ: the level's own line over a general card comes in by ownCutIn, from tick; a general line never cuts the level's own card
     //  before its whole reading time, whatever it is, and once read that card has been heard)
     if (cur && ownLine(line) && !ownLine(cur.line)) return false;
@@ -552,19 +560,26 @@ export class GuideQueue {
     // (nor over a hazard's first lesson (GuideLine.hazard) before it has been on screen its minimum time: it came in to show before the
     //  hazard; then the level's line may come in as over any general card, and the lesson comes back once. ENG-QUEUE)
     if (cur?.line.hazard && (!cur.onScreen && this.seesScreen || now - cur.startedAt < GUIDE.minShowMs)) return false;
-    // (ENG-QUEUE4, the lead's ruling 12-17: a REPEAT up, a card he has been shown already (Showing.rep: 4-8's fern clue come back), does not
-    //  hold a NEW teach line of the level's own for its minimum time: it gives way at once, and that line is shown before its thing)
-    // (nor while the goal line waits: it goes next, ENG-QUEUE4)
-    if (this.waiting.some((x) => x.line.goalNext)) return false;
+    // (ENG-DOTQ, the lead's GO 12-19 11:50 AM: THE LEVEL'S NEW LINE GOES FIRST. Its own line not yet heard (ownFirst) comes in AT ONCE over
+    //  a general card up (a kit tip, a lesson, the goal line, an aside, a help tip), seen or not, and over any repeat (Showing.rep), the
+    //  level's own line said again included: a line that came due near it never goes ahead of it (4-8: the collar teach, laid at x2850,
+    //  waited behind the fern clue, the rocks line again and the hurt tip; the spire line behind the goal line). Still ahead of it: a must
+    //  or a warning (urgent: push), a first-time hazard lesson in its minimum time (above), danger and the goal card (below)
+    const first = (x: Waiting): boolean => this.ownFirst(x) && !heldBack(x.line, env) && !env.hush?.(x.line);
+    // (the goal line waiting holds the level's other lines (it goes next, ENG-QUEUE4), but not its NEW one)
+    if (this.waiting.some((x) => x.line.goalNext) && !this.waiting.some(first)) return false;
     const early = !!cur && !unseen && now - cur.startedAt < GUIDE.minShowMs;
-    if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs || (early && !cur.rep)) return false;
+    // (a repeat up, not urgent and not being finished, steps aside for the level's new line, the level's own line said again included)
+    const over = !!cur && (general(cur.line) || (!!cur.rep && !cur.back && !isUrgent(cur.line)));
+    if (!this.calm || !cur || !over || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs) return false;
     let w: Waiting | null = null;
     for (const x of this.waiting) {
       if (!ownLine(x.line) || heldBack(x.line, env) || env.hush?.(x.line)) continue;
-      if (early && !(x.line.kind === 'teach' && !this.saidAt.has(x.line.key))) continue;
+      // (before the card up has had its minimum time, or over the level's own line said again, only the level's NEW line comes in)
+      if ((early || !general(cur.line)) && !first(x)) continue;
       // (a card coming back to be finished does not cut a hazard's lesson: it waits its turn, ENG-QUEUE)
       if (cur.line.hazard && x.back) continue;
-      if (!w || rank(x.line) > rank(w.line) || (rank(x.line) === rank(w.line) && x.seq < w.seq)) w = x;
+      if (!w || this.order(x) > this.order(w) || (this.order(x) === this.order(w) && x.seq < w.seq)) w = x;
     }
     if (!w) return false;
     this.waiting.splice(this.waiting.indexOf(w), 1);
@@ -572,8 +587,9 @@ export class GuideQueue {
     const l = cur.line;
     // (the tap's lesson rode on the card cut: the next card that waits to be read carries it)
     if (cur.hint) this.tapHint = true;
-    if (unseen) {
+    if (unseen || (early && !cur.rep)) {
       // (never on screen: not heard, not said; it is next after the level's line, as it was)
+      // (ENG-DOTQ: nor a first showing cut before its minimum time by the level's new line: not heard (DOT-1); it comes once more, right after)
       const h = this.heard.get(norm(l.text));
       if (h) h.n = Math.max(0, h.n - 1);
       this.waiting.push({ line: l, until: now + Math.max(GUIDE.backMs, waitFor(l)), seq: -++this.seq, base: l.move ? -1 : undefined });
@@ -587,8 +603,17 @@ export class GuideQueue {
     }
     this.cur = null;
     this.clearCur = false;
-    this.begin(w.line, now, w.line.move ? env.moveCount(w.line.move) : 0);
+    this.begin(w.line, now, w.line.move ? env.moveCount(w.line.move) : 0, w.back);
     return true;
+  }
+  /** ENG-DOTQ: a waiting line that is the level's own (ownLine) and not yet heard: never started this stage (its key, or its words), or cut
+   *  short and coming back to be read in full (Waiting.back). It goes first (best, ownCutIn) */
+  private ownFirst(w: Waiting): boolean {
+    return ownLine(w.line) && (!!w.back || (!this.saidAt.has(w.line.key) && !((this.heard.get(norm(w.line.text))?.n ?? 0) > 0)));
+  }
+  /** ENG-DOTQ: a waiting line's place in the order: its rank, and the level's new line (ownFirst) ahead of every line that is not urgent */
+  private order(w: Waiting): number {
+    return rank(w.line) + (this.ownFirst(w) ? OWN_FIRST : 0);
   }
   /** story cards cut short that have come back once (ENG-MUST (3): a second cut does not bring one back again) */
   private storyCut = new Set<string>();
@@ -729,25 +754,26 @@ export class GuideQueue {
 
   private best(now: number, env?: TickEnv): Waiting | null {
     let best: Waiting | null = null;
-    // (ENG-QUEUE4: the goal line waiting goes before everything else waiting)
+    // (ENG-QUEUE4: the goal line waiting goes before everything else waiting; ENG-DOTQ: but the level's NEW line (ownFirst) goes before it)
     const goal = this.waiting.find((w) => w.line.goalNext && !heldBack(w.line, env) && !env?.hush?.(w.line));
-    if (goal) return goal;
+    if (goal && !this.waiting.some((w) => this.ownFirst(w) && !heldBack(w.line, env) && !env?.hush?.(w.line))) return goal;
     for (const w of this.waiting) {
       if (heldBack(w.line, env) || env?.hush?.(w.line)) continue;
       // (a stage's own teach line outranks the stock lines of its priority waiting with it, R-165.147: 1-3's trap tip queued behind the
       // gap's and the foe's lessons and came after the first trap)
       // (and a story line the stage's data lays goes before the asides and the plain information waiting with it: GuideLine.laid)
-      const pw = rank(w.line);
-      const pb = best ? rank(best.line) : -1;
+      // (ENG-DOTQ: the level's NEW line goes before every line that is not urgent, a repeat of its own lines included: order)
+      const pw = this.order(w);
+      const pb = best ? this.order(best) : -1;
       if (!best || pw > pb || (pw === pb && w.seq < best.seq)) best = w;
     }
     void now;
     return best;
   }
 
-  private begin(line: GuideLine, now: number, base: number): void {
+  private begin(line: GuideLine, now: number, base: number, back?: boolean): void {
     const rep = this.saidAt.has(line.key) || (this.heard.get(norm(line.text))?.n ?? 0) > 0;
-    this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}) };
+    this.cur = { line, startedAt: now, base, n: ++this.n, ...(rep ? { rep } : {}), ...(back ? { back } : {}) };
     // (the tap's lesson: on Dot's first card that waits to be read; a move tip closes when its move is done, and Pokey's own thought
     // is not hers)
     if (this.tapHint && !line.move && !isUrgent(line) && line.who === 'Dot' && line.capMs === undefined) {
@@ -970,7 +996,7 @@ export class GuideQueue {
     if (!this.mayStart(b, now, env)) return null;
     this.waiting.splice(this.waiting.indexOf(b), 1);
     if (inWindow(b)) this.moments.set(b.line.key, { t0: b.t0, paused: b.paused, at: b.at });
-    this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0);
+    this.begin(b.line, now, b.line.move ? env.moveCount(b.line.move) : 0, b.back);
     return this.cur;
   }
 
