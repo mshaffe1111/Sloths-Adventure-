@@ -1,0 +1,162 @@
+old 5909 tests, new 6050 tests; new fails 0
++150 / -9
+  + src/game/queueThree.test.ts (changed) : 1. the wind's first line, waiting behind the level's long card, is said while the wind is still ahead: not dro
+  + src/game/queueThree.test.ts (changed) : 1b. ... and once the wind is behind him it is old news: dropped, never said a screen later
+  + src/game/fix43.test.ts (changed) : 1d leftward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once as
+  + src/game/fix43.test.ts (changed) : 1d rightward: an unrolled fern bridge is ONE drawn image (no joins to show at a phone's density), baked once a
+  + src/game/netCheck.test.ts (changed) : 4-50: the level check passes with its nets, both settings; without them it does not
+  + src/game/netKnotTeach.test.ts (changed) : 4-51's first net knot: Dot says the net teach even though the vine teach 'w4:knot' was already heard
+  + src/game/netKnotTeach.test.ts (changed) : 4-51's net knot on a fresh phone: the net teach, not the vine words
+  + src/game/netKnotTeach.test.ts (changed) : 4-51's net teach goes out as the stage's own teach, so Tips (Normal's default) lets it through; plain, it woul
+  + src/game/stageTimeNets.test.ts (changed) : 4-51: its knot costs his wait for Dot in the stage's time, Normal and Easy
+  + src/game/stageTimeNets.test.ts (changed) : 4-51: its route up is climbed on the nets at net speed (480 px up from the floor to the ledge), not hopped
+  + src/game/stageTimeNets.test.ts (changed) : 4-51: its time as played (climbTime.ts modelPlayed) holds the same knot wait as the time model, Normal and Eas
+  + src/game/netCheck.test.ts (changed) : 4-51: the level check passes with its nets, both settings; without them it does not
+  + src/game/netCheck.test.ts (changed) : 4-52: the level check passes with its nets, both settings; without them it does not
+  + src/game/netCheck.test.ts (changed) : 4-53: the level check passes with its nets, both settings; without them it does not
+  + src/game/netCheck.test.ts (changed) : 4-54: the level check passes with its nets, both settings; without them it does not
+  + src/game/netFarBots.test.ts (changed) : 4-55: the adult on normal frees the first knot, climbs the net, frees the second from the ledge and reaches th
+  + src/game/netFarBots.test.ts (changed) : 4-55: the child on normal frees the first knot, climbs the net, frees the second from the ledge and reaches th
+  + src/game/netFarBots.test.ts (changed) : 4-55: the expert on normal frees the first knot, climbs the net, frees the second from the ledge and reaches t
+  + src/game/netFarBots.test.ts (changed) : 4-55: the kid on easy frees the first knot, climbs the net, frees the second from the ledge and reaches the ex
+  + src/game/netCheck.test.ts (changed) : 4-55: the level check passes with its nets, both settings; without them it does not
+  + src/game/netFarBots.test.ts (changed) : 4-55: the middle on easy frees the first knot, climbs the net, frees the second from the ledge and reaches the
+  + src/game/netFarBots.test.ts (changed) : 4-55: the middle on normal frees the first knot, climbs the net, frees the second from the ledge and reaches t
+  + src/game/dotOutKnot.test.ts (changed) : 4-8 vine knot: the guide knows Dot is out while she asks, flies and picks, and not once it is free
+  + src/game/netKnotTeach.test.ts (changed) : 4-8's first vine knot is unchanged: KNOT_TEACH under 'w4:knot', and not said again once 'w4:knot' is heard
+  + src/game/netKnotTeach.test.ts (changed) : 4-8's vine teach is said as before: not as a teach (its stage hint teaches it on Normal; no second card)
+  + src/game/stageTimeDives.test.ts (changed) : 4-91 (one ride on her cycle): the time model reads his mean wait for a usable blow on top of the ride's rise, 
+  + src/game/queueThree.test.ts (changed) : 4a. the goal line: a flag before the shrine does not keep "Reach the shrine" from being SEEN (up its minimum t
+  + src/game/queueThree.test.ts (changed) : 4b. a teach line for a thing still ahead is SEEN before he reaches it (its minimum time up before the thing's 
+  + src/game/queueThree.test.ts (changed) : 4c. a repeat yields: the fern clue said again gives way at once to the level's NEW teach line (started where i
+  + src/game/queueThree.test.ts (changed) : 4d. item 3: the level's laid line for a thing whose kit line is still WAITING takes its place; once the kit li
+  + src/game/queueThree.test.ts (changed) : 4e. the goal line goes NEXT once the shrine is on screen: a hazard's first tip up keeps only its minimum time,
+  + src/game/netSlitRow.test.ts (changed) : Dot at the slit: waiting in its open middle and slipping through away from his side, never at his head (the le
+  + src/game/netArt.test.ts (changed) : Dot tangled loops 1-2-3-2, a frame every 0.18 s
+  + src/game/stageTimeNets.test.ts (changed) : Dot's knots: ask, fly and pick (2.6 s; Easy 1.7 s), a far knot the slit's hold and through instead of the ask,
+  + src/game/directLevel45.test.ts (changed) : Easy is never harder: the same nets and knots, the tangle's climb one turn shorter (no hole), the gust gentler
+  + src/game/diveRow.test.ts (changed) : Easy softens every dive in one place: the tell x1.5, the wake 60 px wider and x1.5 longer, the cycle x1.5 from
+  + src/game/netKnotRow.test.ts (changed) : Easy: she picks faster than on Normal (DOT_HELP_EASY)
+  + src/game/net.test.ts (changed) : a grab inside it, or just past a side, takes it; one far off, or a tied-up net, does not
+  + src/game/diveTime.test.ts (changed) : a great dive forces its tell and dive from his mark, and the hold pushes the next ride back
+  + src/game/netArt.test.ts (changed) : a hole is a patch on the cell lines, a slit a 128 x 160 box on them; the lay refuses either off them
+  + src/game/net.test.ts (changed) : a hole stops his hands at its edge, the other way goes on
+  + src/game/netCaughtRow.test.ts (changed) : a laid line can wait on the snag MOMENT (knot:<id>:caught): said as she is caught, never before; an unknown mo
+  + src/game/w4Runtime.test.ts (changed) : a lookout (toy 4-56): seen in the open it stares, then screeches and calls her; behind a curtain of water it s
+  + src/game/stageTimeNets.test.ts (changed) : a net climb: up at 110, down at 130, across at 90 px/s, the longer of the two on a diagonal, plus the grab and
+  + src/game/netCheck.test.ts (changed) : a net joins the ledge under it to the ledge at its top, both ways only where he can take it; side by side nets
+  + src/game/netRow.test.ts (changed) : a painted hole: its torn middle is not held, the cords round it are (net.ts holeTorn on a 160 patch: 120 torn)
+  + src/game/netCheck.test.ts (changed) : a pickup held on a net he gets onto is in reach, with no ledge beside it (he climbs past it); one past the net
+  + src/game/diveTime.test.ts (changed) : a ride on her cycle: its rise, less his own time across it (he can come to its lip as it blows: no wait is for
+  + src/game/diveRow.test.ts (changed) : a stage that lays dives loads her paintings before its first frame (stageReady: dive-art, plain pictures); one
+  + src/game/netKnotDraw.test.ts (changed) : a vine's knot keeps its code ring; a net's knot (the painted bundle's) draws none
+  + src/game/diveCam.test.ts (changed) : easy sideways: where he is in the clear view and her told line can fit with him, the line is in it
+  + src/game/diveCam.test.ts (changed) : easy upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+  + src/game/netRow.test.ts (changed) : easy: REAL ENGINE: on the cascade net Dot sits on the hold he needs next, and hops on as he reaches each one
+  + src/game/netRow.test.ts (changed) : easy: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catches 
+  + src/game/netCaughtRow.test.ts (changed) : easy: a card held over 9 s as he reaches her: Pokey's and Dot's caught lines are both said after it, once each
+  + src/game/diveRow.test.ts (changed) : easy: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+  + src/game/netRow.test.ts (changed) : easy: a jump leaps off the net; down at its foot over the ground steps off
+  + src/game/netCaughtRow.test.ts (changed) : easy: beside her but moving, she is not freed (only keeping still frees her)
+  + src/game/netSlitRow.test.ts (changed) : easy: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays t
+  + src/game/netKnotRow.test.ts (changed) : easy: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+  + src/game/netSlitRow.test.ts (changed) : easy: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  + src/game/netKnotRow.test.ts (changed) : easy: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and o
+  + src/game/netSlitRow.test.ts (changed) : easy: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12-1
+  + src/game/diveRow.test.ts (changed) : easy: her first wake would carry him through her second line: let go as it is told, drop out, and her second w
+  + src/game/diveRow.test.ts (changed) : easy: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+  + src/game/diveRow.test.ts (changed) : easy: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+  + src/game/diveRow.test.ts (changed) : easy: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he drop
+  + src/game/netCaughtRow.test.ts (changed) : easy: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still, a
+  + src/game/netTimeRow.test.ts (changed) : easy: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+  + src/game/netTimeRow.test.ts (changed) : easy: sent just before a gust, she flaps back to him; the knot stays tied
+  + src/game/netTimeRow.test.ts (changed) : easy: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; the 
+  + src/game/netRow.test.ts (changed) : easy: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+  + src/game/netRow.test.ts (changed) : easy: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+  + src/game/chimeLane.test.ts (changed) : every chime on every built stage rings in a warning before he walks into its lane
+  + src/game/diveRow.test.ts (changed) : every dive toy lays on both settings and passes the stage check
+  + src/game/directLevel45.test.ts (changed) : every knot in one screen with the spot he asks from (upright and sideways); the slit too; the scouted holds ho
+  + src/game/directLevel45.test.ts (changed) : every knot is the only way on: the ledge its net leads to stands out of a leap off the net he waits on, and of
+  + src/game/directLevel45.test.ts (changed) : every ledge he vaults onto off a net stands at its top + NET.hands; every ledge he takes a net from stands out
+  + src/game/netArt.test.ts (changed) : every painting is an inventory row, its file in the build, drawn at its world size against Pokey
+  + src/game/directLevel46.test.ts (changed) : every ride is the only way up: the next ledge out of a double jump, the wake from the basin floor to WAKE_OVER
+  + src/game/netFarBots.test.ts (changed) : grabbed at a net's top from the ledge beside it, he climbs a step first and vaults onto the ledge (NET_SKILL.c
+  + src/game/net.test.ts (changed) : held anywhere in its box by his hands, his feet never under its bottom; not in a hole, not tied up
+  + src/game/diveRow.test.ts (changed) : her clock: tell, dive, wake, quiet, then again; a great dive waits, then goes once and is gone
+  + src/game/diveLook.test.ts (changed) : her dive is drawn BEHIND him: on the world layer, last in it, over her lane and her wake; no front layer
+  + src/game/diveRow.test.ts (changed) : her great dive is whole again on a respawn until he has stood above the mist
+  + src/game/diveRow.test.ts (changed) : her great dive's spray stamps no picture over the view (one soft veil there: stamped mist puffs read as rows o
+  + src/game/diveRow.test.ts (changed) : her great dive, missed (its wake blown out with him still below): she comes again a little after, while he is 
+  + src/game/diveLook.test.ts (changed) : her lane is drawn from the shaded lane picture (baked once), not the clear one
+  + src/game/directLevel46.test.ts (changed) : her line: the rock lip in her lane covers him; out of her lane she never meets him
+  + src/game/diveRow.test.ts (changed) : her paintings (diveArt.ts): each file in the game at 2x its world size, each with its catalog row; the piece d
+  + src/game/diveRow.test.ts (changed) : her paintings are in the art inventory (inventory.ts): each row names the very file diveArt loads, at its size
+  + src/game/diveLook.test.ts (changed) : her wake: one strip up the column, each piece starting where the last ended, its ends faded, its painting clim
+  + src/game/net.test.ts (changed) : holding still is counted only while he does not move on it
+  + src/game/net.test.ts (changed) : never past its edges: at the top, the bottom and the sides it says so and holds him there
+  + src/game/diveTime.test.ts (changed) : no dives, a wake no higher than a jump, and a wake his route does not reach hold him nothing
+  + src/game/diveCam.test.ts (changed) : normal sideways: where he is in the clear view and her told line can fit with him, the line is in it
+  + src/game/diveCam.test.ts (changed) : normal upright: riding her first wake up, her second line is in the clear view on every frame of its tell
+  + src/game/netRow.test.ts (changed) : normal: REAL ENGINE: on the cascade net Dot sits on the hold he needs next, and hops on as he reaches each one
+  + src/game/netRow.test.ts (changed) : normal: REAL FLIGHT (the game's InputEngine, a touch flick): a jump at the net from the ledge beside it catche
+  + src/game/netCaughtRow.test.ts (changed) : normal: a card held over 9 s as he reaches her: Pokey's and Dot's caught lines are both said after it, once ea
+  + src/game/diveRow.test.ts (changed) : normal: a gust over the wake leans it with the wind; jumped in upwind, it carries him up to the far high shelf
+  + src/game/netRow.test.ts (changed) : normal: a jump leaps off the net; down at its foot over the ground steps off
+  + src/game/netCaughtRow.test.ts (changed) : normal: beside her but moving, she is not freed (only keeping still frees her)
+  + src/game/netSlitRow.test.ts (changed) : normal: climbing past the slit does nothing; letting go while she slips through sends her back, the knot stays
+  + src/game/netKnotRow.test.ts (changed) : normal: climbing through the knot's patch without stopping does not send her; the tied net cannot be climbed
+  + src/game/netSlitRow.test.ts (changed) : normal: hanging still at the slit holds it open; Dot slips through, picks the far knot, the net beyond unrolls
+  + src/game/netKnotRow.test.ts (changed) : normal: hanging still on the net under the knot sends Dot; she picks it, the net unrolls, he climbs across and
+  + src/game/netSlitRow.test.ts (changed) : normal: he holds the slit from its EDGE: while Dot slips through, his body is clear of its middle (the lead 12
+  + src/game/diveRow.test.ts (changed) : normal: her first wake would carry him through her second line: let go as it is told, drop out, and her second
+  + src/game/diveRow.test.ts (changed) : normal: her great dive: armed at its mark, its wake lands him above the mist, then she is gone for good
+  + src/game/diveRow.test.ts (changed) : normal: her line is told first; her dive meets him in it, never a step out of it, never under the rock lip
+  + src/game/diveRow.test.ts (changed) : normal: jumped into as it blows, the wake lifts his open leaf to the high ledge; jumped before it blows, he dr
+  + src/game/netCaughtRow.test.ts (changed) : normal: picking the high knot she is caught; she stays caught while he is away; he climbs to her, keeps still,
+  + src/game/netTimeRow.test.ts (changed) : normal: sent in the quiet (the chimes still, no shadow), she picks it and the net unrolls
+  + src/game/netTimeRow.test.ts (changed) : normal: sent just before a gust, she flaps back to him; the knot stays tied
+  + src/game/netTimeRow.test.ts (changed) : normal: sent just before a rock, she ducks back on its shadow; no frame of the falling rock comes near her; th
+  + src/game/netRow.test.ts (changed) : normal: up at the top puts him on the shelf; across the cascade on the second net and up onto the far ledge
+  + src/game/netRow.test.ts (changed) : normal: up grabs the net; he climbs up, across and down slowly, and stops where his thumb stops
+  + src/game/netTouch.test.ts (changed) : pad 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, ne
+  + src/game/netRow.test.ts (changed) : she scouts: sitting on the next hold he needs, hopping on as his hands reach it; not while he is off the net
+  + src/game/clockMove.test.ts (changed) : teapots and orchids on the clock: each does exactly what it did
+  + src/game/diveRow.test.ts (changed) : the builder's check: a tell under 1 s, no quiet spell, a wake too short to ride, a solid in the wake, a line g
+  + src/game/directLevel46.test.ts (changed) : the design's order, and each teach before its thing, on calm ground
+  + src/game/directLevel45.test.ts (changed) : the design's order: the first net, the first knot, the cascade, she scouts, hold it open, timed trips, the res
+  + src/game/diveRow.test.ts (changed) : the dive kind is registered, and a stage with no dives runs no dive piece
+  + src/game/journalMet.test.ts (changed) : the eaglets card is met only on a stage whose own lines name its eaglets
+  + src/game/directLevel46.test.ts (changed) : the game's own checks pass on both settings: the level check, the dives' faults
+  + src/game/directLevel45.test.ts (changed) : the game's own checks: the level check passes on both settings (the nets joined); flags no more than 2,300 apa
+  + src/game/netKnotTeach.test.ts (changed) : the kit holds the teach: a mesh knot is 'w4:knotNet' with the lead's words, any other knot 'w4:knot' with KNOT
+  + src/game/diveRow.test.ts (changed) : the lead's Q1: Down does nothing to the leaf in a wake; letting go drops him; a re-press inside the live wake 
+  + src/game/diveRow.test.ts (changed) : the lean: while the gust blows, the column stands over with the wind, more the higher it goes; upright when it
+  + src/game/directLevel45.test.ts (changed) : the registry: 4-5 is its hand-made file on both settings, the same stage on every build; its row as the lead g
+  + src/game/directLevel46.test.ts (changed) : the registry: 4-6 is its hand-made file on both settings, the same stage on every build; its row as the lead g
+  + src/game/diveLook.test.ts (changed) : the rest nook's picture: in the game at 2x its world size, with its catalog row
+  + src/game/diveLook.test.ts (changed) : the rest nook: only under a ROOF over a story panel (thin, at roof height, reaching well past the panel both w
+  + src/game/netSlitRow.test.ts (changed) : the slit: held still it opens and she slips through; let go while she is in it, she backs out; Easy is wider
+  + src/game/diveTime.test.ts (changed) : the time model reads her dives from the pieces alone: each ride's rise once per column, a great dive's forced 
+  + src/game/directLevel45.test.ts (changed) : the timed trips are timed: a rock falls across her way to the first, a gust lane blows over her way to the sec
+  + src/game/stageTimeDives.test.ts (changed) : the wait: one per column, either dive over a twist will do, never for a great dive or a wake that is no ride
+  + src/game/diveRow.test.ts (changed) : the wake is shown first: a feather rides it up, and the stage check rides it to the high ledge (without it, ou
+  + src/game/diveRow.test.ts (changed) : the wake lifts only while it blows, inside its column
+  + src/game/directLevel46.test.ts (changed) : the wayside's halfway falls on the rest ledge's calm ground, after every ride before it and before the panel, 
+  + src/game/directLevel45.test.ts (changed) : the words, verbatim: Dot's four teach lines (one row each), the one panel, the journal row; nothing else is la
+  + src/game/directLevel46.test.ts (changed) : the words, verbatim: Dot's three teach lines and the ending (one row each), the panel, the journal, the waysid
+  + src/game/netTouch.test.ts (changed) : touch 1034: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, 
+  + src/game/netTouch.test.ts (changed) : touch 390: up takes the net; a slide up and over climbs up and across at once; a slide across climbs across, n
+  + src/game/netTouch.test.ts (changed) : touch: a quick flick up and over still leaps off the net, the way it leans (as off a trunk)
+  + src/game/net.test.ts (changed) : up at the top vaults onto a ledge beside it, not one far off or too high
+  + src/game/directLevel46.test.ts (changed) : up the wall her dives come closer together; the twist's second dive comes inside the first's wake; Easy never 
+  + src/game/net.test.ts (changed) : up, down and across at the net speeds, slow beside a trunk; stopped, he stays
+  - src/game/w4Puzzles.test.ts (changed) : 4-6 in the real engine: shut, the pinwheel stands still; the lever opens the shutter and the gusts wind the li
+  - src/game/w4Stage46.test.ts (changed) : 4-6: across the tree: ropes between nest ledges, each rope landing and leaving out of the eaglets' sight
+  - src/game/w4Stage46.test.ts (changed) : 4-6: the nests and the mist together: the eaglets watch the spot and the first step, stand clear of the mist, 
+  - src/game/w4Stage46.test.ts (changed) : 4-6: the nests are fair: taught alone first, time to cross while they sleep, room to be blown back, clear of t
+  - src/game/w4Runtime.test.ts (changed) : a lookout (4-5): seen in the open it stares, then screeches and calls her; behind a curtain of water it sees n
+  - src/game/clockMove.test.ts (changed) : eagle nests, teapots and orchids on the clock: each does exactly what it did
+  - src/game/w4Runtime.test.ts (changed) : the eaglets (4-6): moving near the nest while they look blows him back; standing still, nothing happens
+  - src/game/stageQuality.test.ts (changed) : the growth check on the played stages fails a played World 4 shortened in the read: 7 s under World 3 fails, 6
+  - src/game/w4Stage46.test.ts (changed) : the nests: moving while they look blows him back a few steps; standing still while they look, nothing happens
+# located on fdf87b203 (+) / e6d5e1dad (-); not located: 0

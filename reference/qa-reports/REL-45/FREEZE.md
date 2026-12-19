@@ -58,3 +58,5 @@ Freeze 1 `b4b872e1e` (pushed 3:11:40 PM) started NO candidate run: its commit me
   0 sheets pending, 0 sheets loaded after the start, 0 page / 0 console errors (logs/fz/sheetstart-4-5-97818136e.txt, stills
   start-4-5-*.jpg); drawcheck 4-5 alone "played 2 of 2", "PASS (70 s)".
 On the tree before this commit: tsc 0; knowncheck PASS; timecheck PASS. This commit adds reference/ only.
+Freeze 2's candidate run 50535780640 (head_sha fdf87b203): "completed success", 31 of 31 jobs, 3:26 PM-4:07 PM ET (the runs API's times
+read through `date`); its every job log in `ci-50535780640/`, its count lines in REPORT.md's check table.
