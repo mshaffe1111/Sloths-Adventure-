@@ -1,0 +1,13 @@
+# 4-6-kid-easy-sideways-loff-base on 60e9d8e5a clean 12:34 PM
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":148,"end":"shrine","g":130.4,"x":20069,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":4,"cardTaps":4,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Easy NEW MEDALS Flawless! TIME 2:10 SCORE 3,800 BEST New! PETALS 24/24 FOES 0 HITS 0 Meeca's trail: Old Orders The nests are"}
+  SAID 2.8s x558: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 7s x1719: DotWhen she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 13.4s x3140: DotSee the line in the mist? Get out of it!Skip tips
+  SAID 54.9s x10303: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 58.7s x11334: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 63.4s x11544: DotGusts blow on a beat. Watch the leaves.
+  SAID 65.5s x11544: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 70.3s x12415: DotChimes! Wind's coming.
+  SAID 96.8s x16323: DotLet go early to drop out of her next dive.
+  SAID 126.2s x18963: DotShe's gone. Okay. I can breathe again.
+EXIT 0

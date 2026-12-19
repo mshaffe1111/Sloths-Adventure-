@@ -1,0 +1,21 @@
+# 4-5-kid-easy-sideways-fresh-base on 60e9d8e5a clean 12:22 PM
+{"stage":"4-5","bot":"kid","setting":"easy","orient":"sideways","wall":177,"end":"shrine","g":157.9,"x":17236,"exitX":17270,"lost":[],"hits":0,"rescues":0,"taps":11,"cardTaps":11,"pageErrors":0,"consoleErrors":0,"err":"","plats":[20,20],"endText":"STAGE CLEARED! Stage 4-5 · Together Easy NEW MEDALS Not a scratch! TIME 2:38 SCORE 0 BEST 0 FOES 0 HITS 0 Meeca's trail: A Shadow Overhead A great shadow passes"}
+  SAID 4.9s x927: DotA net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 6.8s x1348: Dot+1A net! Climb it any way: up, down or across.Tap here when you've read it. I'll wait!
+  SAID 13.2s x2406: DotFlick up to hop up or over.Skip tips
+  SAID 16.2s x2676: DotHang still under the knot. I'll untie it.
+  SAID 16.8s x2676: Dot+1Hang still under the knot. I'll untie it.
+  SAID 18.6s x2726: Dot+2Hang still under the knot. I'll untie it.
+  SAID 22.6s x3270: DotFlick up to hop up or over.
+  SAID 24.4s x3777: Dot+1Flick up to hop up or over.
+  SAID 29.1s x4214: DotA flag! Fall, and you start again here.
+  SAID 46.6s x6026: DotI'll sit on the next hold. Follow me up!
+  SAID 57.4s x7467: DotToo tight for me! Hang still by the tear and hold it.
+  SAID 78.1s x9992: DotRocks! Wait till they stop, then hang still. I'll go.
+  SAID 93.1s x10828: DotChimes! Wind's coming.
+  SAID 95.4s x11381: Dot+1Chimes! Wind's coming.
+  SAID 98.8s x11755: DotGusts blow on a beat. Watch the leaves.
+  SAID 113.1s x12969: Pokey+1Hold still.
+  SAID 117.9s x13302: DotI AM holding still. This is me holding still.
+  SAID 151s x16424: DotReach the shrine to finish the stage.
+EXIT 0

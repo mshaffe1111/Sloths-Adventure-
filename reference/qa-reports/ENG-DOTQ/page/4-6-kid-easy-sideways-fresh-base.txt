@@ -1,0 +1,24 @@
+# 4-6-kid-easy-sideways-fresh-base on 60e9d8e5a clean 12:25 PM
+{"stage":"4-6","bot":"kid","setting":"easy","orient":"sideways","wall":153,"end":"shrine","g":130.2,"x":20069,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":6,"cardTaps":6,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Easy Flawless! TIME 0:00 SCORE 0 BEST – PETALS 0/24 FOES 0 HITS 0 Meeca's trail: Old Orders The nests are woven from old ord"}
+  SAID 2.9s x577: DotOne of these plants isn't like the others. Hmm.Tap here when you've read it. I'll wait!
+  SAID 7.2s x1765: DotWhen she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 7.8s x1940: Dot+1When she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 11.7s x2661: DotSlide your thumb down to climb down.Skip tips
+  SAID 13.5s x3177: Dot+1Slide your thumb down to climb down.Skip tips
+  SAID 14.1s x3324: DotSee the line in the mist? Get out of it!
+  SAID 14.7s x3490: Dot+1See the line in the mist? Get out of it!
+  SAID 19.3s x4770: Dot+2See the line in the mist? Get out of it!
+  SAID 21.1s x5263: DotSlide your thumb down to climb down.
+  SAID 21.7s x5244: Dot+1Slide your thumb down to climb down.
+  SAID 27.4s x6645: DotA flag! Fall, and you start again here.
+  SAID 44.9s x8239: DotFlick up into the trunk to grab it.
+  SAID 52.3s x9575: DotSlide your thumb up to climb.
+  SAID 55.4s x10423: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 59s x11408: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 63.9s x11544: DotGusts blow on a beat. Watch the leaves.
+  SAID 65.7s x11544: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 70.6s x12479: DotChimes! Wind's coming.
+  SAID 97s x16360: DotLet go early to drop out of her next dive.
+  SAID 126s x18927: DotShe's gone. Okay. I can breathe again.
+  SAID 129.2s x19802: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0

@@ -77,17 +77,21 @@ const LAID = gl('laid', 'story', 'The words the level lays at this place', { wai
 
 // (ENG-DQ, the lead's ruling 10:22 AM 12-10: the level's own line comes in over a general card once that card has had its 1.5 s minimum;
 //  before, it waited the card's whole reading time, and on the page 3-4's and 3-5's lines fell 1,000-3,300 px behind their spots)
-test('a line the stage lays goes before an aside and plain information waiting with it; the card up has its minimum time (1.5 s) first, and no more', () => {
+// (ENG-DOTQ replaces ENG-DQ's 1.5 s floor here, the lead's GO 12-19 11:50 AM (rewrite GO 12:52 PM): the level's NEW line comes in over a
+//  general card AT ONCE; that card, cut before its minimum, was not seen and comes back once after it. Was: "the card up has its minimum
+//  time (1.5 s) first, and no more")
+test('a line the stage lays goes before an aside and plain information waiting with it, and comes in over the card up AT ONCE; that card, cut before its minimum, comes back once after it', () => {
   const q = phoneQueue();
   q.push(gl('up', 'info', UP), 3000);
   assert.deepEqual(cards(q, 3000, 3100).map((c) => c[0]), ['up']);
   q.push(gl('aside', 'story', 'One of the story asides of the game', { source: 'story', waitMs: 60000 }), 3200);
   q.push(gl('info', 'info', 'A plain information line of the game', { waitMs: 60000 }), 3300);
   q.push(LAID, 3400);
-  const next = cards(q, 3400, 3000 + 3 * readMs(UP))[0];
+  const got = cards(q, 3400, 3000 + 3 * readMs(UP) + 20000);
+  const next = got[0];
   assert.equal(next?.[0], 'laid', 'the level\'s line is the next card');
-  assert.ok(next[1] >= 3000 + GUIDE.minShowMs, `the card up was not cut before its minimum: it had ${next[1] - 3000} ms (${GUIDE.minShowMs})`);
-  assert.ok(next[1] <= 3000 + GUIDE.minShowMs + 100, `and the level's line came in then (${next[1] - 3000} ms), not after its reading time ${readMs(UP)} or the 3x an unread card stays`);
+  assert.ok(next[1] <= 3400 + 40, `and it came in at once (said at 3400 ms, came at ${next[1]}), not at the card's minimum ${3000 + GUIDE.minShowMs}`);
+  assert.ok(got.some(([k, t]) => k === 'up' && t > next[1]), `the card cut before its minimum comes back once after it: ${JSON.stringify(got)}`);
 });
 
 // (ENG-MUST (B), the lead's ruling 12-15 6:43 PM: this pinned the card's 3x WITH lines waiting; rewritten: the card up gives way at its

@@ -74,14 +74,18 @@ test('1. waiting together: the line the level lays goes before a general tip que
 /** a plain stock tip of the game's (no new mechanic, not a lesson): a general move tip */
 const PLAIN_TIP = (): GuideLine => ({ key: 'engine:plain', text: 'Flick up onto the stump to hop up.', kind: 'teach', who: 'Dot', move: 'jump', source: 'engine' });
 
-test('1. up: the level\'s line comes in over a general tip once that card has had its minimum time (1.5 s), not after its 12 s cap; the plain tip counts as seen', () => {
+// (ENG-DOTQ replaces ENG-DQ's 1.5 s floor here, the lead's GO 12-19 11:50 AM: THE LEVEL'S NEW LINE GOES FIRST. It comes in over a general
+//  card AT ONCE; that card, cut before its minimum, was not seen: it comes back once, after it. Was: "once that card has had its minimum
+//  time (1.5 s)": 4-8's collar teach, laid at x2850, waited out the fern clue's minimum and the keeper's must line came first)
+test('1. up: the level\'s NEW line comes in over a general tip AT ONCE, not after its minimum or its 12 s cap; the tip, cut before its minimum, comes back once after it', () => {
   for (const own of [LAID(), OWN_TEACH()]) {
     const q = phoneQueue();
     const tip = PLAIN_TIP();
     const rows = run(q, T0, T0 + 60000, [[T0, tip], [T0 + 300, own]]);
     const at = firstStart(rows, own.key);
-    assert.ok(at >= T0 + GUIDE.minShowMs && at <= T0 + GUIDE.minShowMs + STEP + 1, `${own.laid ? 'laid' : 'teach'}: the level's line came at ${at - T0} ms (the card's minimum ${GUIDE.minShowMs}; its cap is 12 s)`);
-    assert.deepEqual(startsOf(rows, tip.key), [T0], `${own.laid ? 'laid' : 'teach'}: the plain tip was on screen once: it is not said again`);
+    assert.ok(at >= T0 + 300 && at <= T0 + 300 + STEP + 1, `${own.laid ? 'laid' : 'teach'}: the level's line came at ${at - T0} ms (said at 300)`);
+    const tips = startsOf(rows, tip.key);
+    assert.ok(tips.length === 2 && tips[0] === T0 && tips[1] > at, `${own.laid ? 'laid' : 'teach'}: the plain tip once before and once after the level's line (${tips.map((t) => t - T0).join(', ')} ms)`);
   }
 });
 
@@ -96,13 +100,17 @@ test('1. the wayside fern card up and the fern tip waiting: the line the level l
   assert.deepEqual(startsOf(rows, card.key), [T0], 'the wayside card was on screen once');
 });
 
-test('1. the fair minimum: the level\'s line never cuts a general card short before its minimum time (1.5 s)', () => {
+test('1. no fair minimum for a general card (ENG-DOTQ): the level\'s NEW line cuts it at once, and that card comes back once, in full, after it', () => {
   const q = phoneQueue();
   const card = FERN_CARD(), own = LAID();
   const rows = run(q, T0, T0 + 30000, [[T0, card], [T0 + 200, own]]);
   const end = rows.find((r) => r.type === 'end' && r.key === card.key)!;
-  assert.ok(end.t >= T0 + GUIDE.minShowMs, `the card was up ${end.t - T0} ms (its minimum ${GUIDE.minShowMs})`);
+  assert.ok(end.t <= T0 + 200 + STEP + 1 && end.why === 'cut', `the card was cut at ${end.t - T0} ms (${end.why}); the level's line was said at 200`);
   assert.equal(firstStart(rows, own.key), end.t, 'and the level\'s line came in then');
+  const back = startsOf(rows, card.key);
+  assert.ok(back.length === 2 && back[1] > end.t, `the card once more after it (${back.map((t) => t - T0).join(', ')} ms)`);
+  const last = rows.filter((r) => r.key === card.key && r.type === 'end')[1];
+  assert.ok(!last || last.t - back[1] >= readMs(card.text), `read in full the second time (${last ? last.t - back[1] : '-'} ms)`);
 });
 
 test('1. a FIRST-TIME lesson the level\'s line comes in over comes back once, right after it; not if he has done its move meanwhile (the lead, 10:22 AM)', () => {
