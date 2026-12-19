@@ -1,0 +1,29 @@
+ENG-DOTQ: A LEVEL'S OWN LINE IS NOT PUSHED BACK BY A KIT OR LESSON LINE. Engine work, Opus 5.5 xhigh (Dot's queue is shared by every
+stage). It unblocks 4-8's release.
+The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Paste every time from `TZ=America/New_York date '+%-I:%M %p'` and every hash
+from git's output; never type either by hand. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+READ FIRST: `git fetch origin ccr-30301e37-pzupmq`, from FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. Then:
+ENG-QUEUE3's and ENG-QUEUE4's REPORT.md (origin/t-eng-queue3, origin/t-eng-queue4: the queue rules they built and their tests
+queueThree.test.ts), and DIRECT-48's REPORT.md on origin/t-direct-48 (389ce333e): its HELD section and its lines-trace rows.
+BASE: release-0.10.15 at 60e9d8e5a (REL-45's union: main 0.10.14 + ENG-QUEUE3/4 + ENG-CHIME2 + 4-5 + 4-6). Branch t-eng-dotq.
+REL-45 is still fixing reds on that union (climbTime, netCaughtRow, petals, levels 'nothing past the shrine'); merge release-0.10.15
+again when the lead says, and name any red you meet that is not yours as inherited (red on 60e9d8e5a too).
+
+THE FAULT (DIRECT-48's traces, REPORTED and read by the lead), one family: Dot's queue puts a kit or lesson line ahead of a level's laid line.
+(a) the collar teach say.4-8.collar "That collar. That's his." laid at x2850: kid Easy sideways shown at x3943 (fresh) and x5228
+    (lessons-off), behind the fern clue (shown twice), the kit's keeper must-tip, "Ouch! Lift your thumb before the shadow" x5 and the
+    rocks line again x3. The first lookout is at 3260: the collar must be said before it.
+(b) the story line say.4-8.spire "Her spire. That's where we're going, isn't it?" laid at x18200: lesson.shrine "Reach the shrine"
+    takes the slot at x18140; the spire line is never on the card before the end (the end card carries it).
+THE RULE TO BUILD (your design inside it; send it to the lead in 20 min and wait for GO): a level's laid line with a place is said at
+its place; a kit tip, a lesson line or a repeat that comes due near it waits behind it, never ahead; a repeat of a line already shown
+(fern twice, rocks again, "Ouch" five times) never takes a laid line's slot. Say what, if anything, may still go ahead of a laid line
+(a first-time danger warning?) and why. By rule, no stage ids.
+BAR:
+- A queue test red on base, green on the head, for (a) and (b) as replays with DIRECT-48's timings (as queueThree 4b/4c did), plus a toy
+  stage built for it; plants red.
+- queueThree, storyNoTwice and every queue/dot test green; tsc; lockall --layouts 16 --check (first line names the head); touched set.
+- Real-page lessons-ON and lessons-OFF plays, fresh saves, both shapes, on 1-1, 4-2, 4-3, 4-4, 4-5, 4-6: every laid line on the card
+  within 600 px of its spot, base vs head, none worse (name any that moves and why). 4-8's real play happens at its release union.
+CHECKPOINTS: the design (20 min, wait for GO); red/green; the plays. BUDGET 1 h 45; hard stop 2 h 15 from start. Each check run gets its
+own worktree; stop only programs you started. NOT YOURS: any level's layout or words (tell the lead).
