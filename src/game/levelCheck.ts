@@ -31,7 +31,7 @@ import { hopLimit, lianasOver, lianasOverLogs, onRiver } from './river.ts';
 import { logCatches } from './gen2/riverLay.ts';
 import { skillGuaranteedAt, skillHeldAt } from './skills.ts';
 import { isEasy } from './difficulty.ts';
-import { mossAt, mossPath, mossPickup, type MossPath, type MossRide } from './mossSlide.ts';
+import { mossAt, mossFlagFault, mossPath, mossPickup, mossS, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFlight, mossOutcomes, type ReachFloor } from './mossReach.ts';
 import { idleTime, isDamaging, sporeClearTime, SPORE_CLEAR_MIN, isStatic, keepsClear, tideCrossTime, CRUMBLE_TILE_W, CRUMBLE_RUN_MAX, CRUMBLE_STEP, ZONE_BODY_UP } from './zones.ts';
 import {
@@ -1254,7 +1254,14 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
   let lastCp: { x: number; y: number } | undefined;
   for (const cp of stage.checkpoints ?? []) {
     const p = plats.find((q2) => cp.x >= ext(q2)[0] && cp.x <= ext(q2)[1] && Math.abs(q2.y - cp.y) < 6);
-    if (!p || !reach(p)) errors.push(`checkpoint at x=${Math.round(cp.x)} is not on a reachable platform`);
+    // (a flag on a moss run, no floor there (the lead's ruling 12-19, ENG-MOSSBODY job 4): on a run he comes onto, where the ride from
+    //  the run's top reaches it on the moss, never in a valley nor before one his ride on stops in: mossSlide.ts mossFlagFault)
+    const mi = p ? -1 : mossPaths.findIndex((m) => cp.x >= m.x0 && cp.x <= m.x1 && Math.abs(mossAt(m, mossS(m, cp.x)).y - cp.y) < 6);
+    if (mi >= 0) {
+      const why = mossFlagFault(mossPaths[mi], cp.x, isEasy());
+      if (why) errors.push(`checkpoint at x=${Math.round(cp.x)} on a moss run: ${why}`);
+      else if (![...mossFrom[mi]].some((k) => seen.has(k))) errors.push(`checkpoint at x=${Math.round(cp.x)} is on a moss run he never comes onto`);
+    } else if (!p || !reach(p)) errors.push(`checkpoint at x=${Math.round(cp.x)} is not on a reachable platform`);
     if (routed ? lastCp && !flagFurther(stage, { further: () => false }, cp, lastCp) : cfg.objectiveType !== 'ascent' && cp.x <= lastX) errors.push('checkpoints are out of order');
     lastX = cp.x;
     lastCp = cp;

@@ -79,7 +79,7 @@ import { drawNets } from './netArt.ts';
 import { drawRopes, ropeDip, type RopeLoad } from './ropeArt.ts';
 import { learnedSkills, type SkillId } from './skills.ts';
 import { newGlide, glideStep, glideBrake, glideLift, drawGlideLeaf } from './glide.ts';
-import { MOSS, MOSS_SETBACK_LINE, mossAt, mossJump, mossLand, mossPath, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
+import { MOSS, MOSS_SETBACK_LINE, mossAt, mossFlagRide, mossJump, mossLand, mossPath, mossS, mossStep, mossValley, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossFaceIn, mossFaceOut, mossFaces, mossFills, type MossFace, type MossFill } from './mossBody.ts';
 import { drawGlideSprite, drawLeafBit } from './leafSprites.ts';
 import { renderScenery, renderOverlay, takeVignette, renderDrift, setCanopy, setReveal, setWeatherAvoid, lookFor } from './scenery.ts';
@@ -970,6 +970,8 @@ export class GameEngine {
   private mossFaceList: MossFace[] = [];
   private mossFillList: MossFill[] = [];
   private mossGrace: { face: number; ov: number } | null = null;
+  /** put back on a run at a flag and held there while the iris opens (mossPutBack, mossFrame) */
+  private mossHeld = false;
   /** seconds a pod's knock keeps every climb out of his hands (he falls to the catch bough; landing ends it) */
   private knocked = 0;
   /** what the vine field asks of the engine (fieldPlay.ts FieldHost): made once, it reads the engine live */
@@ -7119,6 +7121,8 @@ export class GameEngine {
     this.letGoOfRope(0.5);
     p.jumpsLeft = 2;
     p.invincibleTimer = Math.max(p.invincibleTimer, 1.2);
+    // (set back to a flag on a moss run, a valley's set-back: back riding it, mossPutBack)
+    this.mossPutBack();
     this.irisOpen = IRIS_OPEN_SECS;
     this.inputGrace = 0.35;
     this.graceMoves = this.input.moves;
@@ -7289,6 +7293,8 @@ export class GameEngine {
     this.letGoOfRope(0.5);
     p.jumpsLeft = 2;
     p.invincibleTimer = 2.0;
+    // (a flag on a moss run: back riding it, mossPutBack)
+    this.mossPutBack();
     this.irisOpen = IRIS_OPEN_SECS;
     // the respawn take starts with the iris opening, not before it (SN-13): the lost life's two-part sound, the hurt then this
     if (respawnTake) sound.playRespawn();
@@ -8871,8 +8877,6 @@ export class GameEngine {
     return rideHidden(c, this.riders?.list.find((r) => r.c === c)?.plat ?? this.platforms.find((q) => q.id === c.rides?.id));
   }
 
-  /** The one ground take-off: a press on the ground or in coyote time, and a press buffered before landing (audit A-04: the buffered
-   *  path had its own copy that left at the full jump, ignoring a web's drag and a spore cloud's drowsiness). */
   /**
    * THE ROCK UNDER A RUN (mossBody.ts; ENG-MOSSBODY): his body held out of each run's side faces, as drawn, as out of a wall: pushed back
    * to the face, his speed into it stopped. Not while he rides the moss (the slide is his ground), climbs, hangs or swings (as the walls).
@@ -8907,6 +8911,43 @@ export class GameEngine {
     this.mossGrace = grace;
   }
 
+  /**
+   * PUT BACK ON A RUN (a flag on the moss, mossSlide.ts mossFlagRide; ENG-MOSSBODY job 4): every put-back ends the slide he was on; put
+   * back where a run's surface is (a flag laid on a run, with no floor there), he comes back RIDING it at the speed a ride from the run's
+   * top has at that point, so a crest or a lip after it throws him as it does on the way down; held at the flag while the iris opens
+   * (mossFrame). Nowhere the ride never reaches on the moss (the level check refuses a flag there): he is left to land on it as before.
+   */
+  private mossPutBack() {
+    const p = this.player;
+    this.mossHeld = false;
+    this.mossRide = null;
+    this.mossGrace = null;
+    this.mossStuck = 0;
+    this.mossCarry = false;
+    this.mossThrowVy = 0;
+    p.sliding = undefined;
+    p.flung = undefined;
+    if (!this.mossPaths.length || this.platforms.some((q) => !q.broken && p.x >= q.x && p.x <= q.x + q.width && Math.abs(q.y - p.y) < 6)) return;
+    for (let i = 0; i < this.mossPaths.length; i++) {
+      const m = this.mossPaths[i];
+      if (p.x < m.x0 || p.x > m.x1 || Math.abs(mossAt(m, mossS(m, p.x)).y - p.y) > 6) continue;
+      const f = mossFlagRide(m, p.x, this.easy);
+      if (!f) continue;
+      const at = mossAt(m, f.s);
+      this.mossRide = { run: i, s: f.s, v: f.v };
+      p.x = at.x;
+      p.y = at.y;
+      p.vx = f.v * Math.cos(at.a);
+      p.vy = f.v * Math.sin(at.a);
+      p.grounded = true;
+      p.sliding = at.a;
+      if (Math.abs(f.v) > 20) p.facing = f.v > 0 ? 1 : -1;
+      this.standingOnId = -1;
+      this.mossHeld = true;
+      return;
+    }
+  }
+
   /** he is still where his ride on the moss says (nothing else moved him: a respawn, a climb, a piece's carry ends the ride) */
   private mossRideHere(): boolean {
     const p = this.player, r = this.mossRide!;
@@ -8920,6 +8961,20 @@ export class GameEngine {
     const p = this.player, r = this.mossRide!;
     p.ducking = false;
     this.edgeTarget = 0;
+    // (put back at a flag on the run: held there, his speed kept, while the iris opens, so he is seen at his flag before he goes; at
+    //  the ride's speed he was 270 px down the slope before the screen had opened, mossPutBack)
+    if (this.mossHeld) {
+      if (this.irisOpen > 0) {
+        const at = mossAt(this.mossPaths[r.run], r.s);
+        p.x = at.x;
+        p.y = at.y;
+        p.vx = 0;
+        p.vy = 0;
+        this.jumpBufferTimer = 0;
+        return;
+      }
+      this.mossHeld = false;
+    }
     if (this.jumpBufferTimer > 0) this.jumpBufferTimer -= dt;
     if (this.input.state.jumpPressed || this.jumpBufferTimer > 0) {
       const j = mossJump(this.mossPaths, r, PHYS.jumpV * drowsyJump(this.drowsy) * this.dragJump);
@@ -9002,6 +9057,8 @@ export class GameEngine {
     if (land > 260 / 30) this.spawnJumpDust(p.x, p.y, land * 30);
   }
 
+  /** The one ground take-off: a press on the ground or in coyote time, and a press buffered before landing (audit A-04: the buffered
+   *  path had its own copy that left at the full jump, ignoring a web's drag and a spore cloud's drowsiness). */
   private groundJump() {
     const p = this.player;
     p.flung = undefined;
