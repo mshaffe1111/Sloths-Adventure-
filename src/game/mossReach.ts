@@ -120,7 +120,6 @@ export function mossOutcomes(paths: readonly MossPath[], floors: readonly ReachF
         fly(here.x, here.y, j.vx, j.vy, -PHYS.cutV + Math.min(0, r.v * Math.sin(here.a)), false);
       }
       since += DT;
-      const before = { ...r };
       const step = mossStep(paths, r, { dir: 0, easy: o.easy }, DT);
       if (step.kind === 'ground') {
         const fk = floorAtEnd(r.run, r.s <= 0 ? 0 : 1);
@@ -129,14 +128,6 @@ export function mossOutcomes(paths: readonly MossPath[], floors: readonly ReachF
       }
       if (step.kind === 'air') {
         fly(step.x, step.y, step.vx, step.vy, -PHYS.cutV + Math.min(0, step.vy), jumps);
-        // (and Jump pressed on the frame the slide throws him: engine.ts mossFrame takes the press before the step, a jump off the lip's
-        //  own face from where he stands (mossJump), the slide's upward speed kept: the ride bot's press at a lip. Sampled only every
-        //  MOSS_REACH.every s, the slope's jumps missed it, and a leaf gap the engine crosses read as out of reach, ENG-MOSSEND)
-        if (jumps) {
-          const j = mossJump(paths, before, PHYS.jumpV);
-          const here = mossAt(paths[before.run], before.s);
-          fly(here.x, here.y, j.vx, j.vy, -PHYS.cutV + Math.min(0, before.v * Math.sin(here.a)), false);
-        }
         break;
       }
       if (r.v === 0) {

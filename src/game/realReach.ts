@@ -31,6 +31,8 @@ import { nextWakeStart, type DiveRow } from './dive.ts';
 import { mossPath, mossAt, mossS, mossStep, type MossPath, type MossRide } from './mossSlide.ts';
 import { mossOutcomes, type ReachFloor } from './mossReach.ts';
 import { isEasy } from './difficulty.ts';
+import { skipPieces } from './pieces/index.ts';
+import type { StagePiece } from './stagePiece.types.ts';
 
 export type NodeKind = 'p' | 'v' | 'r' | 'l' | 'b';
 /** where a move can start: a stretch of a platform, a trunk, a rope, a liana (as caught), a mushroom (where he bounced) */
@@ -363,7 +365,14 @@ export class RealReach {
     // (every move is played from a place on the way, before the shrine: the engine latches the exit once an earlier move reached it, and
     // with it latched every frame is the win again (isGameOver), which refuses every rope grab (engine updateRope). The trap search runs
     // after the shrine is reached, so a jump from a hung deck to the line over it was never caught there, though the engine allows it)
-    (sim.e as unknown as { exitTotemReached: boolean }).exitTotemReached = false;
+    const latched = sim.e as unknown as { exitTotemReached: boolean; exitOn: boolean; pieces: StagePiece[] };
+    latched.exitTotemReached = false;
+    // (and a piece's played ending is over, as a tap ends it: latched, 4-7's last lip's sail into the white (edgeExitPiece) carried him on
+    //  every later move, from wherever he was put: every pickup tried after the shrine was reached read as missed, ENG-MOSSEND)
+    if (latched.exitOn) {
+      skipPieces(latched.pieces);
+      latched.exitOn = false;
+    }
     const pool = a.kind === 'p' ? (sim.w4?.w4?.pools ?? []).find((q: { platformId: number }) => q.platformId === a.id) : undefined;
     if (pool) {
       // a log on a pool rides the water: he stands on it and waits for it to lift him as high as it goes (4-3's tide pool)
@@ -479,15 +488,11 @@ export class RealReach {
       if (p.grounded) offMoss = false;
       const pad: Pad = {};
       const steer = (aim: number) => {
-        // (flung off the moss faster than his run, short of the aim: the way held, as the ride bot holds it; the engine keeps a moss
-        //  throw's speed while the way is held (engine.ts mossCarry). Steered down to run speed, the throw was braked by Left pressed
-        //  against it and fell short of a gap the engine crosses: 4-7's 680 px leaf gap, ENG-MOSSEND)
-        if (offMoss && (aim - p.x) * p.vx > 0 && Math.abs(p.vx) > PHYS.maxRun) {
-          if (p.vx > 0) pad.right = true;
-          else pad.left = true;
-          return;
-        }
-        const want = Math.max(-PHYS.maxRun, Math.min(PHYS.maxRun, (aim - p.x) * 4));
+        // (flung off the moss faster than his run: his own speed is the cap, not his run's, so he brakes only where he would overshoot the
+        //  aim; the engine keeps a moss throw's speed unless pressed against (engine.ts mossCarry). Capped at run speed, the throw was
+        //  braked by the way back pressed against it and fell short of a gap the engine crosses: 4-7's 680 px leaf gap, ENG-MOSSEND)
+        const cap = offMoss ? Math.max(PHYS.maxRun, Math.abs(p.vx)) : PHYS.maxRun;
+        const want = Math.max(-cap, Math.min(cap, (aim - p.x) * 4));
         const d = want - p.vx;
         if (d > 30) pad.right = true;
         else if (d < -30) pad.left = true;

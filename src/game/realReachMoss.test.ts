@@ -7,6 +7,8 @@
  *   (b) a shelf over a run read as a trap: the floor a run's ground end hands him to had its walked stretch taken onto the level moss
  *       before the end (stretchAt walked him off the floor onto the moss and on), so a move aimed into that stretch stopped him on the
  *       moss, short of the floor. Now a stretch ends where the moss takes him.
+ *   (c) found on the way, on 4-7 itself: once the search reached the shrine, a piece's played ending (the last lip's sail into the white)
+ *       stayed latched and carried him on every later move; every pickup tried after it read as missed. Now a move's placing ends it.
  * Toy rows on 4-95's fixture config (the leaf is his there), in the real engine; both settings. Each move the engine makes, realReach
  * must find; the gap the engine cannot cross, realReach must still refuse.
  */
@@ -20,6 +22,7 @@ import { DIRECT_LEVELS } from './direct/registry.ts';
 import type { DirectLayout, Setting } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { MOSS_TOY } from './direct/mossHarness.ts';
+import { EDGE_ROW, EDGE_TOY, edgeToyLayout } from './direct/edgeHarness.ts';
 import { mossStep, type MossPath, type MossRide } from './mossSlide.ts';
 import type { Platform } from './types.ts';
 
@@ -163,5 +166,31 @@ for (const s of SETTINGS) {
       assert.ok(res.exitReached, 'the shrine is never reached');
       assert.deepEqual(res.traps.map((a) => a.key), []);
     });
+  });
+}
+
+// ───── (c) after the shrine's played ending: 4-43's toy, the shrine at a sheer edge he sails off into the white (edgeExitPiece). Once
+// the search reached the shrine, the ending stayed latched and carried him into the sail on every later move, wherever he was put; on
+// 4-7 every pickup tried after that read as missed. A move from a place before the shrine starts there, and the ending does not take him
+for (const s of SETTINGS) {
+  test(`${s}: after the shrine's played ending (the sail off a sheer edge), a move from a place before it starts there`, () => {
+    setDifficulty(s);
+    DIRECT_LEVELS[EDGE_TOY] = { id: EDGE_TOY, layouts: [{ normal: edgeToyLayout('normal'), easy: edgeToyLayout('easy') }] };
+    try {
+      withFixtureConfig(threadFixtureLevel(EDGE_TOY), () => {
+        const rr = new RealReach(EDGE_TOY, 1);
+        const res = rr.search();
+        assert.ok(res.exitReached, 'the shrine is never reached (the toy needs the ending played)');
+        const inner = rr as unknown as Inner & { placeAt(a: Anchor, m: unknown): void; sim: RealPlay };
+        const top = inner.sim.platforms.find((p) => p.x === 0)!;
+        const a = inner.standAnchor(top, EDGE_ROW.spawn);
+        inner.placeAt(a, { start: EDGE_ROW.spawn, takeoff: null, dir: 1, glide: false, aim: EDGE_ROW.spawn + 100 });
+        for (let i = 0; i < 6; i++) inner.sim.frame({ right: true });
+        const p = inner.sim.p;
+        assert.ok(Math.abs(p.x - EDGE_ROW.spawn) < 120 && Math.abs(p.y - EDGE_ROW.top) < 2, `put at the top (${EDGE_ROW.spawn}, ${EDGE_ROW.top}), he is at (${Math.round(p.x)}, ${Math.round(p.y)})`);
+      });
+    } finally {
+      setDifficulty('normal');
+    }
   });
 }
