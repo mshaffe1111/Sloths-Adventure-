@@ -1,0 +1,14 @@
+node:fs:2430
+    return binding.writeFileUtf8(
+                   ^
+
+Error: ENOENT: no such file or directory, open 'reference/qa-reports/DIRECT-48/trace/logs-fcffab75c/4-8-adult-normal-upright-loff/live.json'
+    at Object.writeFileSync (node:fs:2430:20)
+    at file:///home/user/Sloths-Adventure-/reference/qa-reports/DIRECT-48/tools/pagebot48.mjs:156:32 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: 'reference/qa-reports/DIRECT-48/trace/logs-fcffab75c/4-8-adult-normal-upright-loff/live.json'
+}
+
+Node.js v22.23.5

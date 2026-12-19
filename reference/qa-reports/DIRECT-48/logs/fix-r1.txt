@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+ok 1 - the registry: 4-8 is its hand-made file on both settings, the same stage on every build; its row as the lead gave it
+  ---
+  duration_ms: 14.753677
+  type: 'test'
+  ...
+# Subtest: the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)
+ok 2 - the words, verbatim: the rocks' and the collar's teaches and the ending, the one panel, the journal, the clue; nothing else is said (the horn lookout's and the gatekeepers' lessons are the kit's own)
+  ---
+  duration_ms: 1.879839
+  type: 'test'
+  ...
+# Subtest: five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; each outcrop a climb up and back down to its own floor; the top past stair V
+ok 3 - five floors climbing left to right, each a run ending in a stair RISE high, its notch I..V carved beside it; each outcrop a climb up and back down to its own floor; the top past stair V
+  ---
+  duration_ms: 0.520931
+  type: 'test'
+  ...
+# Subtest: the design's order: I the collared lookout (after the rocks), II the guard (its lane met first), III the gate (after the headwind), the rest, IV two on one ledge (Normal), V the horn lookout and its three veils
+ok 4 - the design's order: I the collared lookout (after the rocks), II the guard (its lane met first), III the gate (after the headwind), the rest, IV two on one ledge (Normal), V the horn lookout and its three veils
+  ---
+  duration_ms: 0.222124
+  type: 'test'
+  ...
+# Subtest: every lookout's watch and each veil he stands in, and the stair he goes up, in one upright screen; the horn lookout's fumble framed with him
+ok 5 - every lookout's watch and each veil he stands in, and the stair he goes up, in one upright screen; the horn lookout's fumble framed with him
+  ---
+  duration_ms: 0.206614
+  type: 'test'
+  ...
+# Subtest: Easy is never harder: the same floors, flags and stairs; floor IV one gatekeeper; the rocks slower and longer warned; a heart at every flag
+ok 6 - Easy is never harder: the same floors, flags and stairs; floor IV one gatekeeper; the rocks slower and longer warned; a heart at every flag
+  ---
+  duration_ms: 0.192213
+  type: 'test'
+  ...
+# Subtest: the game's own checks pass on both settings (levelCheck), and every piece's lay check (cliffKeep's, rocks, gusts) holds, or the build throws
+ok 7 - the game's own checks pass on both settings (levelCheck), and every piece's lay check (cliffKeep's, rocks, gusts) holds, or the build throws
+  ---
+  duration_ms: 83.033825
+  type: 'test'
+  ...
+# Subtest: easy: every generated stage is still a good stage on Easy
+ok 8 - easy: every generated stage is still a good stage on Easy
+  ---
+  duration_ms: 33572.208258
+  type: 'test'
+  ...
+# Subtest: easy: every hand-built stage is still a good stage on Easy
+ok 9 - easy: every hand-built stage is still a good stage on Easy
+  ---
+  duration_ms: 9002.941043
+  type: 'test'
+  ...
+# Subtest: easy: no stage needs a full-hold jump on Easy, on rolls 1-3 (Gemini G8, a ~70% hold climbs and crosses all of it)
+ok 10 - easy: no stage needs a full-hold jump on Easy, on rolls 1-3 (Gemini G8, a ~70% hold climbs and crosses all of it)
+  ---
+  duration_ms: 34004.380618
+  type: 'test'
+  ...
+# Subtest: easy: fewer animals, a goal that still can be met, and a heart at every flag
+ok 11 - easy: fewer animals, a goal that still can be met, and a heart at every flag
+  ---
+  duration_ms: 52926.602694
+  type: 'test'
+  ...
+# Subtest: H1 both ways, planted: a listed stage with nothing that costs on Easy has no flag hearts; give the same build one real cost and every flag gets its heart
+ok 12 - H1 both ways, planted: a listed stage with nothing that costs on Easy has no flag hearts; give the same build one real cost and every flag gets its heart
+  ---
+  duration_ms: 387.057597
+  type: 'test'
+  ...
+# Subtest: easy: a far jump over a drop gets a stone each side of it can reach with a single jump
+ok 13 - easy: a far jump over a drop gets a stone each side of it can reach with a single jump
+  ---
+  duration_ms: 22274.969997
+  type: 'test'
+  ...
+# Subtest: every shipped level passes the reachability validator
+ok 14 - every shipped level passes the reachability validator
+  ---
+  duration_ms: 24579.467046
+  type: 'test'
+  ...
+# Subtest: the seed table is complete and not stale
+ok 15 - the seed table is complete and not stale
+  ---
+  duration_ms: 0.268983
+  type: 'test'
+  ...
+# Subtest: generation is deterministic
+ok 16 - generation is deterministic
+  ---
+  duration_ms: 158.810572
+  type: 'test'
+  ...
+# Subtest: stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+ok 17 - stages are long and grow by world (about two and a quarter minutes in World 1 to about four in World 10)
+  ---
+  duration_ms: 0.701448
+  type: 'test'
+  ...
+# Subtest: ascent stages get taller by world
+ok 18 - ascent stages get taller by world
+  ---
+  duration_ms: 0.205107
+  type: 'test'
+  ...
+# Subtest: flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+ok 19 - flagGaps: a loop is walked in its met order from the spawn (a 2400 gap in that order is RED); a stage without order by x as before
+  ---
+  duration_ms: 0.926603
+  type: 'test'
+  ...
+# Subtest: every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+ok 20 - every level has a flag every ~1500px (never more than 2300 apart) and a lives-safe spawn
+  ---
+  duration_ms: 16106.186731
+  type: 'test'
+  ...
+# Subtest: validator rejects a pit that is too wide to jump
+ok 21 - validator rejects a pit that is too wide to jump
+  ---
+  duration_ms: 10.964886
+  type: 'test'
+  ...
+# Subtest: validator rejects a cliff whose climbing vine is removed
+ok 22 - validator rejects a cliff whose climbing vine is removed
+  ---
+  duration_ms: 13.503214
+  type: 'test'
+  ...
+# Subtest: validator rejects a wide swing gap with no liana
+ok 23 - validator rejects a wide swing gap with no liana
+  ---
+  duration_ms: 207.158752
+  type: 'test'
+  ...
+# Subtest: validator rejects an exit hanging in mid air
+ok 24 - validator rejects an exit hanging in mid air
+  ---
+  duration_ms: 5.291366
+  type: 'test'
+  ...
+# Subtest: random layout variants are always beatable, and the same variant gives the same layout
+ok 25 - random layout variants are always beatable, and the same variant gives the same layout
+  ---
+  duration_ms: 48078.52301
+  type: 'test'
+  ...
+# Subtest: different variants give different layouts, but boss lairs stay as designed
+ok 26 - different variants give different layouts, but boss lairs stay as designed
+  ---
+  duration_ms: 44.955621
+  type: 'test'
+  ...
+# Subtest: random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+ok 27 - random layouts are not stuck in "safe mode": vine-swing stages really have swing vines
+  ---
+  duration_ms: 3068.29845
+  type: 'test'
+  ...
+# Subtest: every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+ok 28 - every stage the game builds keeps the petal rules (Worlds 1-10, Normal and Easy, rolls 1-2)
+  ---
+  duration_ms: 83679.453751
+  type: 'test'
+  ...
+# Subtest: the rules themselves: a crowded screen, a row and a petal below a jump are caught
+ok 29 - the rules themselves: a crowded screen, a row and a petal below a jump are caught
+  ---
+  duration_ms: 0.199328
+  type: 'test'
+  ...
+# Subtest: spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+ok 30 - spread out (Matt, 2026-10-30): the long petal-free stretches are few; every world but its special stages runs at most 2 screens without a petal
+  ---
+  duration_ms: 15124.635468
+  type: 'test'
+  ...
+# Subtest: World 4's rooms: the validator solves each on every roll, each fails without its stone, mango or lever, and none can be passed by
+ok 31 - World 4's rooms: the validator solves each on every roll, each fails without its stone, mango or lever, and none can be passed by
+  ---
+  duration_ms: 23799.185552
+  type: 'test'
+  ...
+# Subtest: World 4's rooms: narrow and tall enough for an upright phone, nothing in them that hurts, and each says what it is
+ok 32 - World 4's rooms: narrow and tall enough for an upright phone, nothing in them that hurts, and each says what it is
+  ---
+  duration_ms: 4072.176129
+  type: 'test'
+  ...
+# Subtest: 4-1 in the real engine: a stone from the heap, set in Dot's basket from the lift, winds him up to the ledge above
+ok 33 - 4-1 in the real engine: a stone from the heap, set in Dot's basket from the lift, winds him up to the ledge above
+  ---
+  duration_ms: 110.876039
+  type: 'test'
+  ...
+# Subtest: 4-6 in the real engine: shut, the pinwheel stands still; the lever opens the shutter and the gusts wind the lift up with him on it
+ok 34 - 4-6 in the real engine: shut, the pinwheel stands still; the lever opens the shutter and the gusts wind the lift up with him on it
+  ---
+  duration_ms: 471.797501
+  type: 'test'
+  ...
+# Subtest: 4-8 is hand-built
+ok 35 - 4-8 is hand-built
+  ---
+  duration_ms: 0.658286
+  type: 'test'
+  ...
+# Subtest: 4-8: every roll can be finished, has one exit, and takes a quick player about three minutes
+ok 36 - 4-8: every roll can be finished, has one exit, and takes a quick player about three minutes
+  ---
+  duration_ms: 2669.808991
+  type: 'test'
+  ...
+# Subtest: 4-8: the goal is the nests, with one and a half times as many on the cliff, every one of them reachable
+ok 37 - 4-8: the goal is the nests, with one and a half times as many on the cliff, every one of them reachable
+  ---
+  duration_ms: 1766.84858
+  type: 'test'
+  ...
+# Subtest: 4-8: each puzzle is needed: the nest cannot be reached without what it teaches
+ok 38 - 4-8: each puzzle is needed: the nest cannot be reached without what it teaches
+  ---
+  duration_ms: 5625.604369
+  type: 'test'
+  ...
+# Subtest: 4-8: each idea is taught where it first comes, and the netting for every control
+ok 39 - 4-8: each idea is taught where it first comes, and the netting for every control
+  ---
+  duration_ms: 1246.242457
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: standing still under a knot, Dot frees the vine and it drops to the ground
+ok 40 - 4-8 runtime: standing still under a knot, Dot frees the vine and it drops to the ground
+  ---
+  duration_ms: 79.297028
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: the fall pushes a jump down and folds the leaf until the boulder is in its channel
+ok 41 - 4-8 runtime: the fall pushes a jump down and folds the leaf until the boulder is in its channel
+  ---
+  duration_ms: 129.724112
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: a guard will not let him by, nor over; a gust knocks it down long enough to pass, on every beat
+ok 42 - 4-8 runtime: a guard will not let him by, nor over; a gust knocks it down long enough to pass, on every beat
+  ---
+  duration_ms: 98.324191
+  type: 'test'
+  ...
+# Subtest: 4-8 runtime: a freed chick's parent blows a tailwind ahead of the nest for a while, and only then
+ok 43 - 4-8 runtime: a freed chick's parent blows a tailwind ahead of the nest for a while, and only then
+  ---
+  duration_ms: 70.283914
+  type: 'test'
+  ...
+1..43
+# tests 43
+# suites 0
+# pass 43
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 152958.883664

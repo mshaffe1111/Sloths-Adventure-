@@ -1,0 +1,24 @@
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":180,"end":"shrine","g":160.5,"x":18285,"exitX":18320,"lost":[],"hits":3,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot Her spire. That's where we're going, isn't it?"}
+  SAID 2.8s x629: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 3.5s x813: Dot+1Rocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 7.9s x2029: DotOuch! Lift your thumb before the shadow.
+  SAID 8.5s x2204: Dot+2Ouch! Lift your thumb before the shadow.
+  SAID 9.6s x2499: Dot+3Ouch! Lift your thumb before the shadow.
+  SAID 11.2s x2932: Dot+4Ouch! Lift your thumb before the shadow.
+  SAID 12.2s x3218: Dot+5Ouch! Lift your thumb before the shadow.
+  SAID 13.9s x3225: DotIt's watching its stair. Knock some fruit down!
+  SAID 14.5s x3233: Dot+5It's watching its stair. Knock some fruit down!
+  SAID 20.3s x3630: DotRocks again! Wait under the ledge till they fall.Skip tips
+  SAID 21.5s x3906: Dot+3Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 23.7s x4330: Dot+5Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 27.9s x5228: DotThat collar. That's his.
+  SAID 28.4s x5385: Dot+4That collar. That's his.
+  SAID 30s x5827: Dot+3That collar. That's his.
+  SAID 32.6s x6356: DotIt won't let you pass. Wait for the wind.
+  SAID 33.2s x6330: Dot+3It won't let you pass. Wait for the wind.
+  SAID 33.7s x6306: Dot+1It won't let you pass. Wait for the wind.
+  SAID 40s x6578: DotOne of these plants isn't like the others. Hmm.
+  SAID 101.9s x12171: DotSlide down beside the fern to search it.
+  SAID 117s x15237: DotBehind falling water, nobody can see you. Wait here.
+  SAID 159.8s x18258: DotHer spire. That's where we're going, isn't it?
+EXIT 0

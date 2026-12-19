@@ -1,0 +1,1 @@
+{"off":"hide","bot":"kid","setting":"normal","seed":1,"end":"shrine","pass":true,"time":135.8,"rescues":0,"hits":3,"hitBy":{"rock":2,"other":1},"stuck":[]}

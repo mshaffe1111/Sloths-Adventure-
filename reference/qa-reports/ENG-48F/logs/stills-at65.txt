@@ -1,0 +1,2 @@
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48F/stills/at65/4-8-normal-scoot-upright.jpg {"i":8,"cover":16610,"x":17060,"veils":[15200,15650,16100,16550,17150,17750]} {"x":16745,"to":16610,"monkey":"screech","rocks":1}
+shot /home/user/Sloths-Adventure-/reference/qa-reports/ENG-48F/stills/at65/4-8-normal-scoot-sideways.jpg {"i":8,"cover":16610,"x":17060,"veils":[15200,15650,16100,16550,17150,17750]} {"x":16745,"to":16610,"monkey":"screech","rocks":1}

@@ -1,7 +1,7 @@
 // hf-art-stage: before/after shots of the every-stage pieces, upright (390x844) and sideways (844x390) at dpr 3 like a phone.
 //   node tools/art/shot-stage-art.mjs <port> <outPrefix> <stage> <what> [layout]
 // what: flag | flaglit | heart | super_heart | powerup_speed | powerup_invincible | powerup_magnet | exit | exitopen | water | thorn |
-//       fern | bell | nest | nesttorn
+//       fern | bell
 // Pokey is set down just left of the thing (on the ground under it), kept from harm, and the shot taken when the camera has caught up.
 import { createRequire } from 'module';
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -38,11 +38,6 @@ const place = (what) => {
     // (a hand-built stage's pit water mostly sits deep under its banks: for the shot it is raised to just under this lip, so the
     // painting shows across the gap beside him)
     if (best.y < wy - 140) st.waterY = best.y + 90;
-  } else if (what === 'nest' || what === 'nesttorn') {
-    const c = pick((c) => c.type === 'cage' && c.critter === 'eaglet');
-    if (!c) return 'no nest';
-    if (what === 'nesttorn') c.cageHp = 1;
-    tx = c.x - 130; ty = c.y + 26;
   } else {
     const type = what === 'fern' || what === 'bell' ? 'find' : what === 'thorn' ? 'thorn_gate' : what;
     let c = what === 'bell' ? null : pick((c) => c.type === type && !c.collected && (what === 'fern' ? c.hidden : what === 'bell' ? !c.hidden : true));

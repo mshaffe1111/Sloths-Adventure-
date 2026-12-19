@@ -1,0 +1,4 @@
+normal {"every":4,"warn":1.6,"offset":0.598} 0.00 idle | 0.56 warn | 2.17 fall | 2.91 shatter | 3.41 idle | 4.57 warn | 6.17 fall | 6.91 shatter | 7.41 idle
+easy {"every":5,"warn":2.6,"offset":1.598} 0.00 warn | 2.17 fall | 2.91 shatter | 3.41 idle | 4.57 warn | 7.17 fall | 7.91 shatter
+plain closest to rock A during its first fall: 149 px (x at the fall's end 951); first within its hit (36 px) at 3.33 s; hurt in 6 s: none
+jumps closest to rock A during its first fall: 149 px (x at the fall's end 951); first within its hit (36 px) at 3.33 s; hurt in 6 s: none

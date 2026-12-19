@@ -1,0 +1,16 @@
+# collarArt.test.ts, 8:02 PM; on B the file collarArt.ts does not exist (RED by import)
+## GREEN
+ok 1 - every pose a collared lookout or guard is drawn in has a neck anchor inside its frame
+ok 2 - a level's capuchins are laid in the General's collar
+# pass 2
+# fail 0
+## PLANT: capEat's anchor removed
+not ok 1 - every pose a collared lookout or guard is drawn in has a neck anchor inside its frame
+ok 2 - a level's capuchins are laid in the General's collar
+# pass 1
+# fail 1
+## PLANT: a guard laid with no collar
+ok 1 - every pose a collared lookout or guard is drawn in has a neck anchor inside its frame
+not ok 2 - a level's capuchins are laid in the General's collar
+# pass 1
+# fail 1

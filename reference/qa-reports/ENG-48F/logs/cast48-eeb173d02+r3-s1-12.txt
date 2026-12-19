@@ -1,0 +1,15 @@
+castBots 4-8, seeds 1-12; the floor 120 s (STAGE-RULES.md:77)
+kid    normal PASS 12/12; under the floor 0; time median 167 s (min 145.9); hits 14 lives 0 (rock 14); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+kid    easy   PASS 12/12; under the floor 0; time median 174 s (min 159.9); hits 5 lives 0 (rock 5); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  normal PASS 12/12; under the floor 0; time median 188 s (min 187.9); hits 12 lives 0 (rock 12); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+adult  easy   PASS 12/12; under the floor 0; time median 181 s (min 174); hits 4 lives 0 (rock 4); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+child  normal PASS 0/12; under the floor 0; time median - s (min -); hits 21 lives 0 (rock 21); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 6: shrine rescued x1  (seeds 3,5,2,4,8,12)
+        fail 5: shrine rescued x2  (seeds 1,9,11,6,10)
+        fail 1: shrine rescued x4  (seeds 7)
+child  easy   PASS 11/12; under the floor 0; time median 240.1 s (min 212.7); hits 11 lives 0 (rock 11); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+        fail 1: shrine rescued x1  (seeds 12)
+middle normal PASS 12/12; under the floor 0; time median 223.9 s (min 168.5); hits 11 lives 0 (rock 11); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+middle easy   PASS 12/12; under the floor 0; time median 161.5 s (min 149.2); hits 8 lives 0 (rock 8); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+expert normal PASS 12/12; under the floor 0; time median 202.6 s (min 152.9); hits 8 lives 0 (rock 8); cleared none; told of traps 0/12; first trap sprung 0/12; traps sprung 0/0; turned back 0; left 0
+EXIT 0

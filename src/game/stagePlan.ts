@@ -121,7 +121,10 @@ export const STAGE_PLAN: Record<number, StageSpec[]> = {
     // (4-6 is a direct level (direct/level46.ts): the giant eagle dives down her falls for fish, and he rides the wind she leaves up)
     S('ascent', 'Mid-Dive', 'Her falls, the tallest. Ride the wind she leaves.'),
     { ...S('sprint', 'The Long Drop', 'Glide down the long drops to the shrine.'), travel: 'down' },
-    S('rescue', 'Nests on the Cliff', 'Free the little ones caught on the cliff.'),
+    // (4-8 is a direct level (direct/level48.ts): her cliff climbed floor by floor past the General's lookouts. Its goal is the shrine at
+    //  the top: nobody to free on it now (a 'rescue' locks the exit behind freed animals), and its time is in the gatekeepers' waits, which
+    //  the climb model (climbTime.ts, every World 3-4 'ascent') does not read)
+    S('sprint', 'Her Cliff, Floor by Floor', 'Her cliff, five floors. A lookout on every one.'),
     S('gauntlet', 'The Aerie', "Fight through the Sovereign's aerie and reach the shrine."),
   ],
   5: [

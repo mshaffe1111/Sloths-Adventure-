@@ -15,7 +15,8 @@ import { withGoals } from '../../src/game/goals.ts';
 import { easyStage } from '../../src/game/easyMode.ts';
 import { surfaceOf } from '../../src/game/stageMetrics.ts';
 import { gaitFloor } from '../../src/game/gaitTime.ts';
-import { beadRoomSeconds, MODEL_FAST, patienceSeconds } from '../../src/game/stageTime.ts';
+import { hornSeconds } from '../../src/game/hornTime.ts';
+import { beadRoomSeconds, MODEL_FAST, patienceSeconds, walkSpeed } from '../../src/game/stageTime.ts';
 import { railFloor, type RailHead } from '../../src/game/railTime.ts';
 import { wantFloor, type WantTimeStage } from '../../src/game/wantTime.ts';
 import { diveFloor, type DiveTimeStage } from '../../src/game/diveTime.ts';
@@ -212,8 +213,16 @@ function variantRoute(st: Stage, targets: Array<{ x: number; y: number }>) {
   //  wait is counted once, from one place; ENG-R6, 4-3)
   const through = new Set<number>(route.segs.flatMap((s) => (s.plat ? [s.plat.id] : [])));
   const beatFills = br.beats.filter((b) => b.fam === 'beat:patience spots').reduce((sum, b) => sum + b.dur, 0);
+  // (and at a horn lookout's stretch, World 4's keep, hornTime.ts: each open leg veil to veil inside one of its turn-aways, at this
+  //  route's own clock, the quick player arriving just as it turns away (`best`: a floor), less the route's own walk across; in place of
+  //  the 1 s the beats give any lookout watching (beats.ts 'capuchin lookouts'), so a horn lookout is counted once; ENG-48D)
+  const hornWatch = (st as unknown as { proto?: { w4?: { monkeys?: Array<{ x: number; x0?: number; x1?: number; horn?: unknown }> } } }).proto?.w4?.monkeys ?? [];
+  const hornBeats = br.beats.filter((b) => b.fam === 'beat:capuchin lookouts' && hornWatch.some((m) => m.horn && b.x >= (m.x0 ?? m.x - 300) && b.x <= (m.x1 ?? m.x + 300)))
+    .reduce((sum, b) => sum + b.dur, 0);
+  const leg = (a: number, b: number) => { const t = ownX(a, b); return Number.isFinite(t) ? t : (b - a) / walkSpeed(MODEL_FAST); };
   const time = br.total - beatFills + gaitFloor((st as { gaits?: GaitDef[] }).gaits, own) + railFloor(railHeads(st), leafStrips(st), ownX)
-    + beadRoomSeconds(st as never, MODEL_FAST) + wantFloor(st as unknown as WantTimeStage, ownX) + patienceSeconds(st as never, through) + diveFloor(st as unknown as DiveTimeStage, ownX, samples[0]?.x ?? NaN);
+    + beadRoomSeconds(st as never, MODEL_FAST) + wantFloor(st as unknown as WantTimeStage, ownX) + patienceSeconds(st as never, through) + diveFloor(st as unknown as DiveTimeStage, ownX, samples[0]?.x ?? NaN)
+    - hornBeats + hornSeconds(st as never, leg, 'best');
   return { route, samples, br, time, perMin: (beats / Math.max(1, time)) * 60 };
 }
 

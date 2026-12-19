@@ -1,0 +1,10 @@
+# RED on base 5da01ddcd: the ENG-48G tests (gorgeArt.test.ts, viewRow.test.ts as on the head) against the base's code
+# SyntaxError: The requested module './pieces/gorgePiece.ts' does not provide an export named 'MIST_END'
+not ok 1 - src/game/gorgeArt.test.ts
+# pass 0
+# fail 1
+# SyntaxError: The requested module './pieces/viewPiece.ts' does not provide an export named 'haze'
+not ok 1 - src/game/viewRow.test.ts
+# pass 0
+# fail 1
+EXIT 0

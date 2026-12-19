@@ -1,0 +1,25 @@
+# PLANTS on t-eng-48c (each alone, then restored), 4:57 PM
+## P1 the view drawn on 'world' (in front of the backdrop, in the world)
+not ok 1 - the toy lays its view; the piece draws the painting on the far layer only, one picture, at its own parallax
+ok 2 - the lay check refuses a view whose art is not in the catalog, and one no camera can show; it passes the toy's
+ok 3 - its painting is in World 4's inventory, its file in the build at 2x its world size; a stage with a view preloads it
+# pass 2
+# fail 1
+## P2 the catalog refusal off
+ok 1 - the toy lays its view; the piece draws the painting on the far layer only, one picture, at its own parallax
+not ok 2 - the lay check refuses a view whose art is not in the catalog, and one no camera can show; it passes the toy's
+ok 3 - its painting is in World 4's inventory, its file in the build at 2x its world size; a stage with a view preloads it
+# pass 2
+# fail 1
+## P3 'no camera can show it' off (always seen)
+ok 1 - the toy lays its view; the piece draws the painting on the far layer only, one picture, at its own parallax
+not ok 2 - the lay check refuses a view whose art is not in the catalog, and one no camera can show; it passes the toy's
+ok 3 - its painting is in World 4's inventory, its file in the build at 2x its world size; a stage with a view preloads it
+# pass 2
+# fail 1
+## restored
+ok 1 - the toy lays its view; the piece draws the painting on the far layer only, one picture, at its own parallax
+ok 2 - the lay check refuses a view whose art is not in the catalog, and one no camera can show; it passes the toy's
+ok 3 - its painting is in World 4's inventory, its file in the build at 2x its world size; a stage with a view preloads it
+# pass 3
+# fail 0

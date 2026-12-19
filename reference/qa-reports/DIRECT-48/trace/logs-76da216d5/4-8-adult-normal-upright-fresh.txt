@@ -1,0 +1,30 @@
+{"stage":"4-8","bot":"adult","setting":"normal","orient":"upright","wall":213,"end":"shrine","g":195.5,"x":18285,"exitX":18320,"lost":[],"hits":1,"rescues":0,"taps":9,"cardTaps":9,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 2.7s x638: DotRocks again! Wait under the ledge till they fall.Tap here when you've read it. I'll wait!
+  SAID 11.2s x2996: DotThat collar. That's his.Skip tips
+  SAID 11.9s x3171: Dot+1That collar. That's his.Skip tips
+  SAID 12.4s x3233: DotIt's watching its stair. Knock some fruit down!
+  SAID 13s x3189: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 18.3s x3938: Dot+1It's watching its stair. Knock some fruit down!
+  SAID 18.9s x4101: DotThat collar. That's his.
+  SAID 20s x4267: Dot+1That collar. That's his.
+  SAID 20.5s x4330: Dot+2That collar. That's his.
+  SAID 23.2s x4844: Dot+1That collar. That's his.
+  SAID 24.3s x5166: DotGusts blow on a beat. Watch the leaves.
+  SAID 25s x5354: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 26.6s x5838: Dot+2Gusts blow on a beat. Watch the leaves.
+  SAID 28.8s x6453: DotFlick up to hop up or over.
+  SAID 29.4s x6562: Dot+3Flick up to hop up or over.
+  SAID 34.1s x6568: Dot+2Flick up to hop up or over.
+  SAID 35.1s x6586: DotGusts blow on a beat. Watch the leaves.
+  SAID 48.7s x7672: DotIt won't let you pass. Wait for the wind.
+  SAID 49.3s x7699: Dot+1It won't let you pass. Wait for the wind.
+  SAID 125.9s x11368: DotFlick up into the trunk to grab it.
+  SAID 129.5s x12025: DotSlide your thumb up to climb.
+  SAID 130.1s x12191: Dot+1Slide your thumb up to climb.
+  SAID 137.1s x13228: DotSlide your thumb down to climb down.
+  SAID 159.6s x15681: DotBehind falling water, nobody can see you. Wait here.
+  SAID 165.6s x16113: Dot+1Behind falling water, nobody can see you. Wait here.
+  SAID 166.8s x16139: DotA flag! Fall, and you start again here.
+  SAID 194.8s x18240: DotHer spire. That's where we're going, isn't it?
+  SAID 195.5s x18285: Dot+1Her spire. That's where we're going, isn't it?
+EXIT 0

@@ -1,0 +1,14 @@
+known-list check against e0b7ba89
+✓ tools/perf/clipknown.json: 44 entries
+✓ src/game/playerText.known.json: 4 entries
+✓ tools/perf/limits.json: 14 entries
+✓ tools/engine/generality.known.json: 26 entries
+✓ src/game/ciTests.known.json: 2 entries
+✓ tools/difficulty/coverage.known.json: 6 entries
+✓ tools/engine/paintcheck.known.json: 360 entries
+✓ tools/engine/depthSteps.known.json: 0 entries
+✓ src/game/heroBody.known.json: 2 entries
+✓ src/game/walkUnderSlot.known.json: 0 entries, 32 fewer than the base
+✓ src/game/artUse.allow.json: 208 entries
+PASS
+EXIT 0
