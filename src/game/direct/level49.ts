@@ -106,8 +106,9 @@ export const MOVES = {
   dead: 300, door3: { turn: 32 }, look: { from: 600, w: 120, below: 200 },
   /** her ledge (ring 7) from its start: the climb, her ledge, her door; the feather's let-go, its start over the ledge and its landing */
   top: { climb: 100, ledge: [120, 620] as const, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 }, crown: 3 },
-  /** the door's buttresses (spireDoorHarness.ts's): from the mouth and from the far mouth, how wide, how far over the ring */
-  buttress: { near: 110, far: 110, w: 50, over: 260 },
+  /** the door's buttresses (spireDoorHarness.ts's, 70 wide, not 50: no landing under 64 px before World 5, stageQuality.test.ts): from the
+   *  mouth and from the far mouth, how wide, how far over the ring */
+  buttress: { near: 110, far: 110, w: 70, over: 260 },
 } as const;
 
 /** THE TURN of a move from a STONE (ring 1's, 3's and 5's third): before the move's gap a hop (HOP wide) onto a stone (STONE_W wide)
