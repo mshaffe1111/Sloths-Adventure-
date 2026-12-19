@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:19 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 12:52 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -150,3 +150,21 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   diff (ownFirst; goalNext waits behind the level's new line; the early cut-in only for ownFirst; the cut first showing comes back) and
   the three rewritten tests; queueLaid.test +289. t-eng-49b d5bc2188e. t-eng-netreach 9cbe558bb (a net pickup test). t-eng-47b a4d8f6838
   (step 1 logs; the art not pushed yet, 25 min). t-direct-45p NOT ON ORIGIN though it named heads: told to push (12:21). ENG-BOTLEAF just started.
+- 12:27-12:30 PM: REL-45 (12:26): lock vs main's record 100/102 (only 4-5, 4-6 moved, intended); castBots 4-6 s1-40 360/360, 0 rescues;
+  4-6 lessons-ON trace: way.4-6 at once, the chime line kept, the gust line waits into lane 1; 4-5's four traces pass, the caught pair
+  once, Pokey first. Reds: I (stillSpot pins old 4-6 seed 8's room): RULED a TEST-ONLY toy, same assertion, plant red, old seed named
+  retired. J (stageQuality: World 4's median 148.0 s vs World 3's 172.6 s): HELD for Matt. ENG-47B stills LOOKED (4-95 slide, 4-41
+  shadow, 4-40 lip): SENT BACK 1 break the rock tile's 512 px repeat, 2 feather the start-floor/moss seam, 3 4-40's pale see-through
+  flower floor must read solid, 4 a 15%-darker crust still beside the current one.
+- 12:49 PM LANE LOOK (branches opened; read 14 messages). release-0.10.15 8f043754c (I done: stillSpot on toy 4-37, plant red). REL-45 K
+  (coveragecheck: the retired eaglet piece's row left in meter-coverage.json): RULED YES, delete the row. ENG-BOTLEAF 0b807fe15: coyote
+  guard alone TRIED, NOT ENOUGH (the double press still opens the leaf); leafStepOff alone kept (4-5 108/108; 4-3 0/12s -> 12/12);
+  diveStand added for 4-6 middle seed 3; 4-6 child Normal 39/40 vs base 40/40: NOT ACCEPTED, wait-at-the-lip GO, budget 1:32 PM.
+  ENG-DOTQ 647d1f6a9/ddd44a073: F2 hold now in the queue too (4-2's row x5517, the kit line never); (1) job-6 fix KEPT, (2) storySeen
+  rewrite GO, (3) RULED b + a repeat does not START while a laid line is due within 0.5 s of walk; flicker must stay 0. Head plays so
+  far: 4-2/4-3/4-4 lessons-ON both shapes, every laid line on the card, flicker 0. DIRECT-45P 1ac4865a9: LOOKED at B, D, E, H3, H5:
+  ACCEPTED; REL-45 takes C. ENG-NETREACH 5a5d9943a: READ the report (realReach 58/59 -> 59/59, other stages' search byte-identical,
+  plants red, lock 102/102); asked for 4-5 RealReach + pickupCheck with the new petals. ENG-49B 4a391bb21/dbd0a1f76: owned an UNCHECKED
+  "no rescue" claim on piece 2 and redid it; P7 + P4 done. Ring drops fail leaf bots: SAME fault as BOTLEAF, try its head on a scratch
+  merge. LOOKED at stills: SENT BACK 1 aliased stair-step edges on rims and slabs, 2 no gust strip visible, 3 words: the stone crumble
+  look says "Cracked ledges fall. Keep moving!". ENG-47B 3561577f0: no new push since the 12:27 send-back (working).
