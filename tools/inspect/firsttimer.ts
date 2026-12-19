@@ -8401,6 +8401,14 @@ export class FirstTimerRun {
     const p = this.sim.p;
     let below = Infinity;
     for (const q of this.sim.platforms) if (!q.broken && q.x <= p.x && q.x + q.width >= p.x && q.y >= p.y - 1) below = Math.min(below, q.y - p.y);
+    // (a moss run's surface under him is ground he comes down on, as a floor is: over a slope he is not over a drop. Read as a drop, the
+    //  leaf's flick off the moss's run-up was spent as his second jump and set him down a rock's window late: 4-41 middle Easy seed 1, once
+    //  the leaf was his from the start (taughtBefore), ENG-47B)
+    for (const m of (this.e as unknown as { mossPaths?: MossPath[] }).mossPaths ?? []) {
+      if (p.x < m.x0 || p.x > m.x1) continue;
+      const y = mossAt(m, mossS(m, p.x)).y;
+      if (y >= p.y - 1) below = Math.min(below, y - p.y);
+    }
     return below >= LEAF_DEEP;
   }
 

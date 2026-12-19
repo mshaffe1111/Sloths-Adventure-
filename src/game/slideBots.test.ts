@@ -1,7 +1,8 @@
 /**
  * THE BOTS ON 4-7's TOYS (ENG-47A piece 7, landing with each piece; tools/inspect/slideBots.ts is the full run, every bot, seeds 1-12):
  * the tier bots and the first-timers (castBots.ts castRun) on the real engine, both settings, seed 1 of each:
- *   - the moss slide (4-95): every bot passes with no life lost and no valley set-back (ride; leaf over the gap off the lip);
+ *   - the moss slide (4-95), and every toy after it: every bot passes with no life lost, no heart lost and no valley set-back (ride;
+ *     leaf over the gap off the lip);
  *   - two roads at a lip (4-40): every bot passes with no life lost and no set-back, and each one that sees the high ledge's petals jumps
  *     at the lip for them: the petals are picked up (the high road), and the bot that rides on takes the low road safely;
  *   - the real-engine search (realReach.ts) on every toy, both settings: the shrine is reached, no pickup is missed, no place strands him.
@@ -26,7 +27,7 @@ const setBack = proto.mossSetBack;
 proto.mossSetBack = function (this: unknown) { setBacks++; return setBack.call(this); };
 
 for (const [id, lay] of TOYS_47) {
-  test(`${id}: every bot, both settings, seed 1: the shrine, no life lost, no valley set-back`, () => {
+  test(`${id}: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back`, () => {
     DIRECT_LEVELS[id] = { id, layouts: [{ normal: lay('normal'), easy: lay('easy') }] };
     try {
       withFixtureConfig(threadFixtureLevel(id), () => {
@@ -34,7 +35,10 @@ for (const [id, lay] of TOYS_47) {
           if (!CAST_BOTS[bot]?.[setting]) continue;
           setBacks = 0;
           const r = castRun(bot, setting, id, 1);
-          assert.ok(r.pass && r.lives === 0 && setBacks === 0, `${bot} ${setting}: ${JSON.stringify({ end: r.end, rescues: r.rescues, lives: r.lives, setBacks, stuck: r.stuck })}`);
+          // (no heart lost either, as slideBots.ts counts a pass: a rock across a slope touched him means he did not jump it. With the
+          //  moves his world taught before (firsttimer.ts taughtBefore: the leaf, from 4-2) the middle bot Easy flicked the leaf over the
+          //  moss's run-up as if over a drop and took 4-41's first rock, ENG-47B)
+          assert.ok(r.pass && r.lives === 0 && r.hits === 0 && setBacks === 0, `${bot} ${setting}: ${JSON.stringify({ end: r.end, rescues: r.rescues, lives: r.lives, hits: r.hits, setBacks, stuck: r.stuck })}`);
         }
       });
     } finally {
