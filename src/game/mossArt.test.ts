@@ -6,6 +6,8 @@
  *   - the slide frame he is drawn in: surprised on his first slide, leaning back on a rise, the wobble a moment in each beat at speed,
  *     sliding otherwise, flung off a lip in the air, and on his feet (the standard hero) stopped or walking on level moss;
  *   - in the REAL engine (4-42, both settings): a lip's throw marks him flung until he is down, and his own jump never does;
+ *   - each floor that meets a run's ground end is found (its rock feathered over the floor's end): 4-95 one (its start floor), the toys
+ *     that run out onto a floor two, and none where no floor meets the end;
  *   - the pictures' sizes are the cut's (sizes.json, at 2x world), each file in the inventory (w4-47#*).
  */
 import test from 'node:test';
@@ -13,7 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import './headlessDom.ts';
 import { mossPath, MOSS, type MossRun } from './mossSlide.ts';
-import { mossDecor, slideCell, SLIDE_POSE } from './pieces/mossPiece.ts';
+import { mossDecor, mossJoins, slideCell, SLIDE_POSE } from './pieces/mossPiece.ts';
 import { MOSS_ART } from './mossArt.ts';
 import { TOYS_47 } from '../../tools/inspect/toys47.ts';
 import { RealPlay, withFixtureConfig } from './realPlay.ts';
@@ -125,4 +127,21 @@ test('the pictures are the cut\'s sizes at 2x world, and each file is in the inv
     assert.deepEqual([w, h], [A.w * 2, A.h * 2], `${f}.webp is ${w}x${h}, drawn ${A.w}x${A.h}`);
     assert.ok(inv.includes(`"w4-47#${f}"`) && inv.includes(`src/assets/w4-47/${f}.webp`), `${f} in the inventory`);
   }
+});
+
+test('the floor joins: every toy floor that meets a ground end at its height, and none elsewhere', () => {
+  for (const [id, lay] of TOYS_47) {
+    const runs = runsOf(lay), paths = runs.map(mossPath);
+    const floors = lay('normal').beats.flatMap((b) => (b.floors ?? []).map((f) => ({ x: f.x0, y: f.y, width: f.x1 - f.x0 })));
+    const joins = mossJoins(paths, floors).map((j) => `${j.side}@${j.x}`);
+    const want = runs.flatMap((r) => [
+      ...(r.ends[0] === 'ground' && floors.some((f) => f.x + f.width === r.pts[0].x && f.y === r.pts[0].y) ? [`-1@${r.pts[0].x}`] : []),
+      ...(r.ends[1] === 'ground' && floors.some((f) => f.x === r.pts[r.pts.length - 1].x && f.y === r.pts[r.pts.length - 1].y) ? [`1@${r.pts[r.pts.length - 1].x}`] : []),
+    ]);
+    assert.ok(want.length >= 1, `${id}: its start floor meets the moss`);
+    assert.deepEqual(joins, want, id);
+  }
+  // (a floor 40 px under the end, or 40 px short of it, is no join)
+  const m = mossPath({ pts: [{ x: 400, y: 500 }, { x: 900, y: 700 }], ends: ['ground', 'ground'] });
+  assert.deepEqual(mossJoins([m], [{ x: 0, y: 540, width: 400 }, { x: 940, y: 700, width: 300 }]), []);
 });

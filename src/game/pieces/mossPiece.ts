@@ -20,7 +20,7 @@ import { drawRockFx, drawSoftShadow, w4GritReady } from '../w4Grit.ts';
 import { drawW4, w4ArtReady, w4Height } from '../w4Art.ts';
 import type { GeneratedStage } from '../stageGenerator.ts';
 import type { PlayerState } from '../types.ts';
-import { MOSS, mossAt, mossCamBox, mossPath, mossS, MOSS_CAM, type MossPath, type MossRide } from '../mossSlide.ts';
+import { MOSS, mossAt, mossCamBox, mossPath, mossS, MOSS_CAM, type MossPath, type MossRide, type MossRun } from '../mossSlide.ts';
 import { PHYS } from '../physics.ts';
 import { drawSlidePokey, MOSS_ART, MOSS_ART_FIT, mossPic, warmMossArt, type SlideCell } from '../mossArt.ts';
 import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
@@ -34,11 +34,14 @@ import { GORGE_ART, gorgePic, warmGorgeArt } from '../gorgeArt.ts';
  *   lipCut  the lip picture is drawn from this x of it (world px): its flat top and face; the ramp left of it lies under the crust
  *   face    under a lip end the rock breaks off: every `step` px down it steps in by the `jag` profile plus `slant` a step, `max` at most
  *   col     the rock under a run is drawn in columns this wide (px, a 512 tile's divisor), each from its own highest surface down
+ *   join    where a floor meets a run's ground end, the moss's rock is laid over the floor's end, fading out `w` px onto it in `step` px
+ *           strips, from `under` px below the floor's top (its walking band stays its own); a floor's end within `near` px of the run's
  */
 export const MOSS_LAY = {
   bend: 0.05, slice: 128, turn: 0.25, pool: 200, lipCut: 100,
   face: { step: 46, jag: [0, 16, 6, 24, 10, 30, 14, 4], slant: 5, max: 90 },
   col: 128,
+  join: { w: 72, step: 12, under: 34, near: 8 },
 } as const;
 /**
  * His slide frames (drawHero):
@@ -65,6 +68,8 @@ class MossPiece implements StagePiece {
   private readonly decor: MossDecor[];
   /** when his first slide on this visit began (game time, s); NaN: not yet */
   private firstRide = NaN;
+  /** each floor that meets a run's ground end (mossJoins): its rock feathered over the floor's end */
+  private readonly joins: MossJoin[];
 
   constructor(stage: GeneratedStage) {
     this.paths = (stage.moss ?? []).map(mossPath);
@@ -74,7 +79,8 @@ class MossPiece implements StagePiece {
     this.rocks = stage.slideRocks ?? [];
     this.states = this.rocks.map(newSlideRock);
     this.burst = this.rocks.map(() => NaN);
-    this.layers = this.rocks.length ? ['back', 'world'] : ['back'];
+    this.joins = mossJoins(this.paths, stage.platforms);
+    this.layers = this.rocks.length || this.joins.length ? ['back', 'world'] : ['back'];
     // (4-1's painted rock and its grit: their sheets loading from the stage's start)
     if (this.rocks.length) { w4ArtReady(); w4GritReady(); }
   }
@@ -147,6 +153,8 @@ class MossPiece implements StagePiece {
   draw(ctx: CanvasRenderingContext2D, layer: PieceLayer, host: PieceHost) {
     const v = host.view, vx0 = v.x - 40, vx1 = v.x + v.w / v.zoom + 40, foot = v.y + v.h / v.zoom + 40;
     if (layer === 'world') {
+      // (the moss's rock feathered over the end of each floor that meets a run: no straight seam where two paintings of rock meet)
+      for (const j of this.joins) if (j.x + MOSS_LAY.join.w > vx0 && j.x - MOSS_LAY.join.w < vx1) drawJoin(ctx, j, v.y - 40, foot);
       this.drawRocks(ctx, host, vx0, vx1);
       return;
     }
@@ -264,7 +272,6 @@ export function mossDecor(m: MossPath): MossDecor[] {
 function drawBody(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: number, top: number, foot: number) {
   const pic = gorgePic('face');
   if (!pic) return;
-  const T = GORGE_ART.face;
   ctx.save();
   ctx.beginPath();
   const last = m.x.length - 1, d = MOSS_ART.crust.h / 2;
@@ -279,23 +286,71 @@ function drawBody(ctx: CanvasRenderingContext2D, m: MossPath, j0: number, j1: nu
   ctx.clip();
   // (the rock in columns MOSS_LAY.col wide, each drawn only from its own highest surface down: never a whole tile under the clip, which
   //  is what the screen fills (drawcheck's drawImageScreens: whole tiles drew ~4x the body's own area, 4-42 sideways over its limit))
-  const C = MOSS_LAY.col, sx = pic.naturalWidth / T.w, sy = pic.naturalHeight / T.h;
+  const C = MOSS_LAY.col, o = rockOrigin(m.run);
   let q = j0;
-  for (let cx = Math.floor(m.x[j0] / C) * C; cx < m.x[j1]; cx += C) {
+  for (let cx = o.x + Math.floor((m.x[j0] - o.x) / C) * C; cx < m.x[j1]; cx += C) {
     // (the column's highest surface: every row inside it and the rows either side of it)
     while (q < j1 && m.x[q + 1] <= cx) q++;
     let hi = m.y[q];
     for (let k = q; k <= j1; k++) { hi = Math.min(hi, m.y[k]); if (m.x[k] >= cx + C) break; }
     const a = Math.max(cx, m.x[j0]), b = Math.min(cx + C, m.x[j1]);
-    const y0 = Math.max(top, hi + d);
-    if (!(b > a) || !(foot > y0)) continue;
-    const tx = Math.floor(a / T.w) * T.w;
-    for (let ty = Math.floor(y0 / T.h) * T.h; ty < foot; ty += T.h) {
-      const ya = Math.max(y0, ty), yb = Math.min(foot, ty + T.h);
-      ctx.drawImage(pic, (a - tx) * sx, (ya - ty) * sy, (b - a) * sx, (yb - ya) * sy, a, ya, b - a, yb - ya);
-    }
+    rockRect(ctx, pic, o, a, b, Math.max(top, hi + d), foot);
   }
   ctx.restore();
+}
+
+/**
+ * Where a run's rock tiles start (world px): from the run's own first point, so two runs never repeat in step. Columns are laid from it
+ * and every other tile across is drawn MIRRORED (its edges meet its neighbour's edges, so no seam): the moss blotches of 4-1's face no
+ * longer repeat every 512 px down a long slope (the lead's send-back 1, 12-19)
+ */
+function rockOrigin(run: MossRun): { x: number; y: number } {
+  const T = GORGE_ART.face, p = run.pts[0];
+  return { x: p.x - (((p.x * 0.618 + p.y) % T.w) + T.w) % T.w, y: p.y - (((p.y * 0.382 + p.x) % T.h) + T.h) % T.h };
+}
+
+/** the rock in one column [a, b) from y0 down to y1, tiled from the origin `o`, every other tile across mirrored (rockOrigin) */
+function rockRect(ctx: CanvasRenderingContext2D, pic: HTMLImageElement, o: { x: number; y: number }, a: number, b: number, y0: number, y1: number) {
+  if (!(b > a) || !(y1 > y0)) return;
+  const T = GORGE_ART.face, sx = pic.naturalWidth / T.w, sy = pic.naturalHeight / T.h;
+  const i = Math.floor((a - o.x) / T.w), tx = o.x + i * T.w, flip = (i & 1) === 1;
+  // (in a mirrored tile the column reads the picture from its far side)
+  const u = flip ? T.w - (b - tx) : a - tx;
+  if (flip) { ctx.save(); ctx.translate(a + b, 0); ctx.scale(-1, 1); }
+  for (let ty = o.y + Math.floor((y0 - o.y) / T.h) * T.h; ty < y1; ty += T.h) {
+    const ya = Math.max(y0, ty), yb = Math.min(y1, ty + T.h);
+    ctx.drawImage(pic, u * sx, (ya - ty) * sy, (b - a) * sx, (yb - ya) * sy, a, ya, b - a, yb - ya);
+  }
+  if (flip) ctx.restore();
+}
+
+/** a floor meeting a run's ground end: the end's x, the floor's top, and the side the floor is on (-1 left of the run, 1 right) */
+export interface MossJoin { x: number; y: number; side: -1 | 1; run: MossRun }
+
+/** every floor that meets a run's ground end at its height (its end within MOSS_LAY.join.near of the run's end, its top too) */
+export function mossJoins(paths: readonly MossPath[], platforms: ReadonlyArray<{ x: number; y: number; width: number; type?: string }>): MossJoin[] {
+  const out: MossJoin[] = [], N = MOSS_LAY.join.near;
+  for (const m of paths) {
+    const P = m.run.pts, a = P[0], z = P[P.length - 1];
+    if (m.run.ends[0] === 'ground' && platforms.some((q) => Math.abs(q.x + q.width - a.x) <= N && Math.abs(q.y - a.y) <= N)) out.push({ x: a.x, y: a.y, side: -1, run: m.run });
+    if (m.run.ends[1] === 'ground' && platforms.some((q) => Math.abs(q.x - z.x) <= N && Math.abs(q.y - z.y) <= N)) out.push({ x: z.x, y: z.y, side: 1, run: m.run });
+  }
+  return out;
+}
+
+/** the moss's rock laid over the floor's end at a join, fading out across MOSS_LAY.join.w onto the floor, under its top band */
+function drawJoin(ctx: CanvasRenderingContext2D, j: MossJoin, top: number, foot: number) {
+  const pic = gorgePic('face');
+  if (!pic) return;
+  const J = MOSS_LAY.join, o = rockOrigin(j.run), y0 = Math.max(top, j.y + J.under), n = Math.ceil(J.w / J.step);
+  const was = ctx.globalAlpha;
+  for (let k = 0; k < n; k++) {
+    // (k = 0 at the run's end, fully the moss's rock; fading to nothing a join's width onto the floor)
+    const a = j.side < 0 ? j.x - (k + 1) * J.step : j.x + k * J.step;
+    ctx.globalAlpha = was * (1 - (k + 0.5) / n);
+    rockRect(ctx, pic, o, a, a + J.step, y0, foot);
+  }
+  ctx.globalAlpha = was;
 }
 
 /**
