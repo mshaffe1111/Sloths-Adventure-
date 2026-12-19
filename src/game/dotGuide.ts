@@ -276,8 +276,9 @@ interface Waiting {
   back?: boolean;
   /** a first-time lesson a level's line came in over (ENG-DQ): it comes once more, right after, unless its move is done or it is stale */
   again?: boolean;
-  /** ENG-CARDLIFE (3): a card a must or a warning cut short, coming back to be read in full: dropped once he is LATE.px past where it
-   *  first went up (GuideQueue.firstAt) */
+  /** ENG-CARDLIFE (3): a card a must or a warning cut short (the cutter urgent), coming back to be read in full: dropped once he is LATE.px
+   *  past where it first went up (GuideQueue.firstAt). A card a first-time hazard lesson cut keeps its comeback (ENG-QUEUE ruling 1:
+   *  queueBeats.test 1) */
   cutBack?: boolean;
   /** (ruling 2) when it was queued; how long its window clock has stood still since (the goal card, or a camera moment hushing it); and
    *  his x at its first tick: its moment */
@@ -707,7 +708,7 @@ export class GuideQueue {
       const floor = this.readFloor(cur);
       const heard = (cur.line.scene && up >= readMs(cur.line.text) * GUIDE.sceneHeard) || (lessonCut && up >= floor) || (this.calm && up >= floor && !cur.line.move);
       // (on the phone it waits longer: the cards ahead of it stay till tapped, up to 3x their reading time, and it is being finished)
-      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}), cutBack: true });
+      if (!heard && (cur.line.kind !== 'story' || this.storyBack(cur.line, up))) this.waiting.push({ line: cur.line, until: now + Math.max(this.readDone ? GUIDE.backReadMs : GUIDE.backMs, waitFor(cur.line)), seq: -++this.seq, base: cur.line.move ? cur.base : undefined, ...(this.readDone ? { back: true } : {}), ...(isUrgent(line) ? { cutBack: true } : {}) });
       this.cur = null;
       this.begin(line, now, 0);
       if (forward) this.starts.pop();
