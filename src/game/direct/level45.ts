@@ -126,7 +126,7 @@ export const X = {
    *  by a ledge, levelCheck.ts nearReachable). Never on the cascade's basin, the rock's lane, the gust lane, the tangle's old netting, the
    *  catch shelf or a torn hole. The last net's climb has no ledge beside it: its one is on L8 under its middle, by the flag a fall finds */
   petals: [
-    [500, 2, Y.ground], [1600, 1, Y.rock], [2000, 2, Y.rock], [3250, 2, Y.l2], [3900, 1, Y.l2], [5700, 1, Y.l3], [6050, 2, Y.l3],
+    [500, 2, Y.ground], [1650, 1, Y.rock + 14], [2000, 2, Y.rock], [3250, 2, Y.l2], [3900, 1, Y.l2], [5700, 1, Y.l3], [6050, 2, Y.l3],
     [7550, 2, Y.l4], [8900, 2, Y.l5], [10100, 1, Y.trips], [10970, 1, Y.l6], [12440, 1, Y.l7], [13450, 2, Y.l8], [15480, 1, Y.l8],
     [16830, 1, Y.l9], [17090, 1, Y.l9],
   ] as ReadonlyArray<readonly [number, number, number]>,
