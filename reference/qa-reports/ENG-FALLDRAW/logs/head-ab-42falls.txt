@@ -1,0 +1,38 @@
+draw check: 4-2 at q0, upright and sideways, 4 spots each
+[land 20:49:25] 4-2 land retrying after page.evaluate: Target crashed 
+[port 20:49:32] uncut spots: 4-2 port spot 0 (x 560): cut vs uncut 46 channel values differ (largest 1), 21 draws put back; control 0
+[port 20:50:05] 4-2 port retrying after page.evaluate: Target crashed 
+[land 20:52:56] uncut spots: 4-2 land spot 0 (x 560): cut vs uncut 47 channel values differ (largest 1), 22 draws put back; control 0
+[land 20:53:04] uncut spots: 4-2 land spot 1 (x 4550): cut vs uncut 3274 channel values differ (largest 8), 19 draws put back; control 0
+[land 20:53:04] 4-2 land 324s 2 spots, 16 counted frames, 110 sites 
+[port 20:53:08] uncut spots: 4-2 port spot 0 (x 560): cut vs uncut 46 channel values differ (largest 1), 21 draws put back; control 0
+[port 20:53:14] uncut spots: 4-2 port spot 1 (x 4550): cut vs uncut 946 channel values differ (largest 1), 14 draws put back; control 0
+[port 20:53:14] 4-2 port 334s 2 spots, 16 counted frames, 98 sites 
+
+✓ 4-2 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.56 (limit 7.5)
+    drawImageCalls 146.50 (limit 400)
+    fillStrokeCalls 760.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 1.13 (limit 32)
+  note shrunkOver2_5x 1.13 at spot 1 (x 4550) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.56/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-2 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.03 (limit 7.5)
+    drawImageCalls 177.25 (limit 400)
+    fillStrokeCalls 1381.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 1 (x 4550) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.50/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (382 s; raw results in /tmp/drawcheck-Gn99nz)
+EXIT 0

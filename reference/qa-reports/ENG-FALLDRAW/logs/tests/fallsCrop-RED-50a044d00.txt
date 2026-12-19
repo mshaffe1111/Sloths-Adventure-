@@ -1,0 +1,53 @@
+TAP version 13
+# Subtest: a fall's bodies are drawn only between its box's top and foot (no tile part the clip would cut away)
+ok 1 - a fall's bodies are drawn only between its box's top and foot (no tile part the clip would cut away)
+  ---
+  duration_ms: 47.901688
+  type: 'test'
+  ...
+# Subtest: a fall's bodies leave out their inner sides' clear columns
+not ok 2 - a fall's bodies leave out their inner sides' clear columns
+  ---
+  duration_ms: 4.545886
+  type: 'test'
+  location: '/home/user/Sloths-Adventure-/src/game/fallsCrop.test.ts:65:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    76 faded body draws over their clear columns
+    + actual - expected
+    
+    + [
+    +   'fall at 2080 body 1 t 0: drawn from column 0 of 168, its first 26.9 clear',
+    +   'fall at 2080 body 1 t 0: drawn to column 168 of 168, its last 26.9 clear',
+    +   'fall at 2080 body 1 t 0: drawn from column 0 of 168, its first 26.9 clear',
+    +   'fall at 2080 body 1 t 0: drawn to column 168 of 168, its last 26.9 clear',
+    +   'fall at 2080 body 1 t 0: drawn from column 0 of 168, its first 26.9 clear',
+    +   'fall at 2080 body 1 t 0: drawn to column 168 of 168, its last 26.9 clear'
+    + ]
+    - []
+    
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+  actual:
+    0: 'fall at 2080 body 1 t 0: drawn from column 0 of 168, its first 26.9 clear'
+    1: 'fall at 2080 body 1 t 0: drawn to column 168 of 168, its last 26.9 clear'
+    2: 'fall at 2080 body 1 t 0: drawn from column 0 of 168, its first 26.9 clear'
+    3: 'fall at 2080 body 1 t 0: drawn to column 168 of 168, its last 26.9 clear'
+    4: 'fall at 2080 body 1 t 0: drawn from column 0 of 168, its first 26.9 clear'
+    5: 'fall at 2080 body 1 t 0: drawn to column 168 of 168, its last 26.9 clear'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (/home/user/Sloths-Adventure-/src/game/fallsCrop.test.ts:118:10)
+    async Test.run (node:internal/test_runner/test:1054:7)
+    async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+  ...
+1..2
+# tests 2
+# suites 0
+# pass 1
+# fail 1
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 418.820335

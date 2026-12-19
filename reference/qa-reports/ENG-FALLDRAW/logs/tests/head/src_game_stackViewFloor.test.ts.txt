@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: 1. on the upper earth over a ceiling: the line less the reach
+ok 1 - 1. on the upper earth over a ceiling: the line less the reach
+  ---
+  duration_ms: 0.993637
+  type: 'test'
+  ...
+# Subtest: 2. on the lower leg, past the run, or no ceiling: null
+ok 2 - 2. on the lower leg, past the run, or no ceiling: null
+  ---
+  duration_ms: 0.131118
+  type: 'test'
+  ...
+# Subtest: 3. a view past the run's end: the run's own line is the floor (its ends slant down)
+ok 3 - 3. a view past the run's end: the run's own line is the floor (its ends slant down)
+  ---
+  duration_ms: 0.082831
+  type: 'test'
+  ...
+# Subtest: 4. the stand-in's reach where a world has no painted underside
+ok 4 - 4. the stand-in's reach where a world has no painted underside
+  ---
+  duration_ms: 0.092678
+  type: 'test'
+  ...
+# Subtest: 5. the stand-in band: whole layers along the line, no columns (their overlaps were the seams)
+ok 5 - 5. the stand-in band: whole layers along the line, no columns (their overlaps were the seams)
+  ---
+  duration_ms: 1.465117
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 395.554622
+EXIT 0

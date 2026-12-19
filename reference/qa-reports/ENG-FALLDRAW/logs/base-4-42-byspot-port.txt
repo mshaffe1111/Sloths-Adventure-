@@ -1,0 +1,80 @@
+
+4-42 port ?layout=null spot 0 (x 450, y 500, camera 318,0): drawImage 5.04 screens a frame
+  1.583 screens  3.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2439 (drawVignette)
+  0.736 screens  8.0 draws  src/game/protoArt.ts:2429 (drawGroundChunks)
+  0.696 screens  5.0 draws  src/game/scenery.ts:1496 (mistDrift)
+  0.667 screens  3.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.283 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.048 screens  1.0 draws  src/game/life.ts:808 (renderSwayLeaves)
+  0.017 screens  1.0 draws  src/game/sheetBake.ts:125 (drawSheet)
+  0.007 screens  6.0 draws  src/game/paintedScenery.ts:102 (drawGroundFlora)
+  images drawn (draws a frame):
+    6.0  canvas 473x473 <- w4.webp
+    5.0  canvas 128x128 <- (drawn in code)
+    2.0  canvas 125x102 <- plants-atlas.webp
+    1.0  canvas 2390x1585 <- w4-far.webp,w4-sky.webp
+    1.0  canvas 48x48 <- w4-far.webp,w4-sky.webp
+    1.0  canvas 1843x982 <- w4-mid.webp
+    1.0  canvas 48x48 <- w4-mid.webp
+    1.0  canvas 1935x1031 <- w4-near.webp
+    1.0  canvas 48x48 <- w4-near.webp
+    1.0  canvas 160x160 <- (drawn in code)
+    1.0  canvas 125x102 <- flowers-atlas.webp
+    1.0  hero-standard.webp
+    1.0  canvas 360x360 <- (drawn in code)
+    1.0  canvas 55x121 <- (drawn in code)
+
+4-42 port ?layout=null spot 1 (x 2350, y 1400, camera 2218,629): drawImage 7.99 screens a frame
+  1.579 screens  4.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.212 screens  20.0 draws  src/game/w4FallsArt.ts:219 (drawFallBodies)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2439 (drawVignette)
+  1.000 screens  15.0 draws  src/game/protoArt.ts:2429 (drawGroundChunks)
+  0.700 screens  10.0 draws  src/game/w4Grit.ts:353 (drawSoftColumn)
+  0.698 screens  4.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.690 screens  5.0 draws  src/game/scenery.ts:1496 (mistDrift)
+  0.296 screens  5.0 draws  src/game/w4FallsArt.ts:42 (blit)
+  0.283 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.218 screens  1.0 draws  src/game/w4FallsArt.ts:42 (blit)
+  0.149 screens  2.0 draws  src/game/w4FallsArt.ts:48 (blit)
+  0.133 screens  1.0 draws  src/game/w4FallsArt.ts:48 (blit)
+  0.017 screens  1.0 draws  src/game/sheetBake.ts:125 (drawSheet)
+  0.012 screens  4.0 draws  src/game/paintedScenery.ts:104 (drawGroundFlora)
+  images drawn (draws a frame):
+    15.0  canvas 473x473 <- w4.webp
+    9.0  falls.webp
+    9.0  canvas 64x256 <- (drawn in code)
+    6.0  canvas 233x598 <- falls.webp
+    5.0  canvas 128x128 <- (drawn in code)
+    3.0  canvas 125x102 <- plants-atlas.webp
+    3.0  canvas 355x598 <- falls.webp
+    3.0  canvas 168x598 <- falls.webp
+    2.0  canvas 1935x1031 <- w4-near.webp
+    2.0  canvas 48x48 <- w4-near.webp
+    1.0  canvas 2390x1585 <- w4-far.webp,w4-sky.webp
+    1.0  canvas 48x48 <- w4-far.webp,w4-sky.webp
+    1.0  canvas 1843x982 <- w4-mid.webp
+    1.0  canvas 48x48 <- w4-mid.webp
+
+4-42 port ?layout=null spot 2 (x 2350, y 1400, camera 2218,629): drawImage 7.99 screens a frame
+  1.579 screens  4.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.212 screens  18.3 draws  src/game/w4FallsArt.ts:219 (drawFallBodies)
+  1.000 screens  15.0 draws  src/game/protoArt.ts:2429 (drawGroundChunks)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2439 (drawVignette)
+  0.703 screens  10.0 draws  src/game/w4Grit.ts:353 (drawSoftColumn)
+  0.698 screens  4.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.685 screens  5.0 draws  src/game/scenery.ts:1496 (mistDrift)
+  0.305 screens  5.0 draws  src/game/w4FallsArt.ts:42 (blit)
+  0.283 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.218 screens  1.0 draws  src/game/w4FallsArt.ts:42 (blit)
+  0.147 screens  2.0 draws  src/game/w4FallsArt.ts:48 (blit)
+  0.133 screens  1.0 draws  src/game/w4FallsArt.ts:48 (blit)
+  0.017 screens  1.0 draws  src/game/sheetBake.ts:125 (drawSheet)
+  0.012 screens  4.0 draws  src/game/paintedScenery.ts:104 (drawGroundFlora)
+  images drawn (draws a frame):
+    15.0  canvas 473x473 <- w4.webp
+    9.0  falls.webp
+    9.0  canvas 64x256 <- (drawn in code)
+    6.0  canvas 233x598 <- falls.webp
+    5.0  canvas 128x128 <- (drawn in code)
+    3.0  canvas 125x102 <- plants-atlas.webp

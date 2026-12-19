@@ -1,0 +1,115 @@
+draw check: 4-95, 4-40, 4-41, 4-42, 4-43 at q0, upright and sideways, 4 spots each
+[land 20:58:25] 4-95 land 45s 4 spots, 32 counted frames, 90 sites 
+[port 20:58:28] 4-95 port 48s 4 spots, 33 counted frames, 80 sites 
+[land 20:59:04] 4-40 land 39s 4 spots, 32 counted frames, 96 sites 
+[port 20:59:09] 4-40 port 42s 4 spots, 32 counted frames, 85 sites 
+[land 20:59:43] 4-41 land 39s 4 spots, 33 counted frames, 90 sites 
+[port 20:59:49] 4-41 port 40s 4 spots, 32 counted frames, 82 sites 
+[land 21:00:24] 4-42 land 42s 4 spots, 32 counted frames, 107 sites 
+[port 21:00:36] 4-42 port 47s 4 spots, 33 counted frames, 94 sites 
+[land 21:01:03] 4-43 land 38s 4 spots, 32 counted frames, 78 sites 
+[port 21:01:16] 4-43 port 40s 4 spots, 32 counted frames, 75 sites 
+
+✓ 4-95 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.89 (limit 7.5)
+    drawImageCalls 47.00 (limit 400)
+    fillStrokeCalls 540.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-40 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.89 (limit 7.5)
+    drawImageCalls 50.00 (limit 400)
+    fillStrokeCalls 683.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-41 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.19 (limit 7.5)
+    drawImageCalls 47.00 (limit 400)
+    fillStrokeCalls 474.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-42 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.04 (limit 7.5)
+    drawImageCalls 68.88 (limit 400)
+    fillStrokeCalls 668.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-43 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 4.89 (limit 7.5)
+    drawImageCalls 47.00 (limit 400)
+    fillStrokeCalls 246.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-95 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.64 (limit 7.5)
+    drawImageCalls 98.00 (limit 400)
+    fillStrokeCalls 582.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 2 (x 3950) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-40 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.69 (limit 7.5)
+    drawImageCalls 88.00 (limit 400)
+    fillStrokeCalls 704.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-41 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.67 (limit 7.5)
+    drawImageCalls 80.00 (limit 400)
+    fillStrokeCalls 487.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 2 (x 3750) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.48/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-42 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.71 (limit 7.5)
+    drawImageCalls 87.88 (limit 400)
+    fillStrokeCalls 933.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-43 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.33 (limit 7.5)
+    drawImageCalls 82.00 (limit 400)
+    fillStrokeCalls 246.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 2 (x 2250) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.50/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 10 of 10 asked (scenario x orientation)
+
+PASS (252 s; raw results in /tmp/drawcheck-3Peuau)
+EXIT 0

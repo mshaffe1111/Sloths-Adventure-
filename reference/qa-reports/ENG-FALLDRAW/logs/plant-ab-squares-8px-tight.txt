@@ -1,0 +1,6 @@
+draw check: 4-42 at q0, upright and sideways, 4 spots each
+[port 20:50:05] 4-42 port retrying after clock.runFor: Target crashed 
+[land 20:50:06] uncut spots: 4-42 land spot 0 (x 450): cut vs uncut 28608 channel values differ (largest 197), 12 draws put back; control 0
+[land 20:50:15] uncut spots: 4-42 land spot 1 (x 2350): cut vs uncut 33396 channel values differ (largest 181), 30 draws put back; control 0
+[land 20:50:23] uncut spots: 4-42 land spot 2 (x 2350): cut vs uncut 33421 channel values differ (largest 183), 31 draws put back; control 0
+[land 20:50:34] 4-42 land retrying after clock.runFor: Target crashed 

@@ -1,0 +1,16 @@
+
+4-42 port ?layout=null spot 1 (x 2350, y 1400, camera 2218,629): drawImage 7.03 screens a frame
+  1.579 screens  4.0 draws  src/game/scenery.ts:2085 (drawFitted)
+  1.000 screens  1.0 draws  src/game/scenery.ts:2439 (drawVignette)
+  0.902 screens  19.6 draws  src/game/w4FallsArt.ts:232 (drawFallBodies)
+  0.701 screens  10.0 draws  src/game/w4Grit.ts:353 (drawSoftColumn)
+  0.698 screens  4.0 draws  src/game/scenery.ts:2089 (drawFitted)
+  0.691 screens  5.0 draws  src/game/scenery.ts:1496 (mistDrift)
+  0.346 screens  9.0 draws  src/game/protoArt.ts:2434 (drawGroundChunks)
+  0.296 screens  5.0 draws  src/game/w4FallsArt.ts:42 (blit)
+  0.283 screens  1.0 draws  src/game/scenery.ts:1510 (lanePool)
+  0.218 screens  1.0 draws  src/game/w4FallsArt.ts:42 (blit)
+  0.149 screens  2.0 draws  src/game/w4FallsArt.ts:48 (blit)
+  0.133 screens  1.0 draws  src/game/w4FallsArt.ts:48 (blit)
+  0.017 screens  1.0 draws  src/game/sheetBake.ts:125 (drawSheet)
+  0.012 screens  4.0 draws  src/game/paintedScenery.ts:104 (drawGroundFlora)

@@ -1,0 +1,41 @@
+TAP version 13
+# Subtest: a bake that draws nothing has no ink, and the context is given back as it was
+ok 1 - a bake that draws nothing has no ink, and the context is given back as it was
+  ---
+  duration_ms: 4.774778
+  type: 'test'
+  ...
+# Subtest: a draw is held whole, under the transform it is drawn in, and the box stays near it
+ok 2 - a draw is held whole, under the transform it is drawn in, and the box stays near it
+  ---
+  duration_ms: 0.739562
+  type: 'test'
+  ...
+# Subtest: a clip cuts the box, and is let go on restore
+ok 3 - a clip cuts the box, and is let go on restore
+  ---
+  duration_ms: 0.315575
+  type: 'test'
+  ...
+# Subtest: a draw whose reach is not known fills its whole clip: a shadow, a filter, text, a Path2D
+ok 4 - a draw whose reach is not known fills its whole clip: a shadow, a filter, text, a Path2D
+  ---
+  duration_ms: 0.43139
+  type: 'test'
+  ...
+# Subtest: a ground square is drawn over its ink box alone, on the whole square's own mapping
+ok 5 - a ground square is drawn over its ink box alone, on the whole square's own mapping
+  ---
+  duration_ms: 0.236008
+  type: 'test'
+  ...
+1..5
+# tests 5
+# suites 0
+# pass 5
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2477.041019
+EXIT 0

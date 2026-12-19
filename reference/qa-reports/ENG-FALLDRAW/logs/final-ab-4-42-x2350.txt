@@ -1,0 +1,13 @@
+draw check: 4-42 at q0, upright and sideways, 4 spots each
+[port 20:58:18] uncut spots: 4-42 port spot 0 (x 2350): cut vs uncut 10401 channel values differ (largest 5), 24 draws put back; control 0
+[port 20:58:18] 4-42 port 38s 1 spots, 8 counted frames, 72 sites 
+[land 21:03:02] uncut spots: 4-42 land spot 0 (x 2350): cut vs uncut 177 channel values differ (largest 1), 22 draws put back; control 0
+[land 21:03:03] 4-42 land 32s 1 spots, 9 counted frames, 76 sites 
+
+✓ 4-42 port
+✓ 4-42 land
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (358 s; raw results in /tmp/drawcheck-m2cVgZ)
+EXIT 0

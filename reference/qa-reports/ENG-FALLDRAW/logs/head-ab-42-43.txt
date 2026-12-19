@@ -1,0 +1,61 @@
+draw check: 4-42, 4-3 at q0, upright and sideways, 4 spots each
+[land 20:48:33] 4-42 land retrying after clock.runFor: Target crashed 
+[port 20:49:02] 4-42 port retrying after clock.runFor: Target crashed 
+[land 20:50:37] uncut spots: 4-42 land spot 0 (x 450): cut vs uncut 5 channel values differ (largest 1), 6 draws put back; control 0
+[land 20:50:47] uncut spots: 4-42 land spot 1 (x 2350): cut vs uncut 19589 channel values differ (largest 6), 21 draws put back; control 0
+[port 20:51:12] uncut spots: 4-42 port spot 0 (x 450): cut vs uncut 7 channel values differ (largest 1), 2 draws put back; control 0
+[port 20:52:42] 4-42 port FAILED clock.runFor: Target crashed 
+[land 20:52:44] uncut spots: 4-42 land spot 2 (x 2350): cut vs uncut 19590 channel values differ (largest 6), 22 draws put back; control 0
+[land 20:52:51] uncut spots: 4-42 land spot 3 (x 3350): cut vs uncut 7 channel values differ (largest 1), 5 draws put back; control 0
+[land 20:52:51] 4-42 land 309s 4 spots, 32 counted frames, 107 sites 
+[port 20:53:26] uncut spots: 4-3 port spot 0 (x 550): cut vs uncut 17 channel values differ (largest 1), 3 draws put back; control 0
+[land 20:53:29] uncut spots: 4-3 land spot 0 (x 550): cut vs uncut 20 channel values differ (largest 1), 6 draws put back; control 0
+[port 20:53:31] uncut spots: 4-3 port spot 1 (x 7900): cut vs uncut 5 channel values differ (largest 1), 3 draws put back; control 0
+[land 20:53:33] uncut spots: 4-3 land spot 1 (x 7900): cut vs uncut 3 channel values differ (largest 1), 5 draws put back; control 0
+[port 20:53:35] uncut spots: 4-3 port spot 2 (x 13610): cut vs uncut 1 channel values differ (largest 1), 3 draws put back; control 0
+[land 20:53:38] uncut spots: 4-3 land spot 2 (x 13610): cut vs uncut 17 channel values differ (largest 1), 6 draws put back; control 0
+[port 20:53:39] uncut spots: 4-3 port spot 3 (x 20625): cut vs uncut 0 channel values differ (largest 0), 2 draws put back; control 0
+[port 20:53:39] 4-3 port 57s 4 spots, 34 counted frames, 84 sites 
+[land 20:53:42] uncut spots: 4-3 land spot 3 (x 20625): cut vs uncut 21 channel values differ (largest 1), 7 draws put back; control 0
+[land 20:53:42] 4-3 land 51s 4 spots, 32 counted frames, 96 sites 
+
+✗ 4-42 port: could not be played (clock.runFor: Target crashed )
+
+✓ 4-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.20 (limit 7.5)
+    drawImageCalls 57.00 (limit 400)
+    fillStrokeCalls 707.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-42 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.71 (limit 7.5)
+    drawImageCalls 86.75 (limit 400)
+    fillStrokeCalls 933.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 0 (x 450) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+✓ 4-3 land
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.35 (limit 7.5)
+    drawImageCalls 85.00 (limit 400)
+    fillStrokeCalls 1075.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 1 (x 7900) (reported; fails over 32)
+      src/game/w4Play.ts:1200 (drawSettleGlow) 1.00/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.75/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.25/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 3 of 4 asked (scenario x orientation)
+
+FAIL: some scenarios could not be played (411 s; raw results in /tmp/drawcheck-Zb2Gk2)
+EXIT 2

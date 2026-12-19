@@ -1,0 +1,56 @@
+draw check: 4-2, 4-3 at q0, upright and sideways, 4 spots each
+[land 20:29:39] 4-2 land 68s 4 spots, 31 counted frames, 115 sites 
+[port 20:29:46] 4-2 port 71s 4 spots, 32 counted frames, 125 sites 
+[land 20:30:35] 4-3 land 56s 4 spots, 33 counted frames, 96 sites 
+[port 20:30:42] 4-3 port 56s 4 spots, 33 counted frames, 84 sites 
+
+✓ 4-2 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.68 (limit 7.5)
+    drawImageCalls 110.00 (limit 400)
+    fillStrokeCalls 1103.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 1.00 (limit 32)
+  note shrunkOver2_5x 1.00 at spot 1 (x 5100) (reported; fails over 32)
+      src/game/sheetBake.ts:125 (drawSheet) 0.25/frame  | } else ctx.drawImage(im, sx, sy, sw, sh, dx, dy, dw, dh);
+✓ 4-3 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.49 (limit 7.5)
+    drawImageCalls 60.00 (limit 400)
+    fillStrokeCalls 707.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-2 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.56 (limit 7.5)
+    drawImageCalls 153.50 (limit 400)
+    fillStrokeCalls 1111.00 (limit 1800)
+    clips 3.00 (limit 19)
+    shrunkOver2_5x 3.00 (limit 32)
+  note shrunkOver2_5x 3.00 at spot 3 (x 15035) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.68/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.26/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+✓ 4-3 land
+    gradients 1.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 5.64 (limit 7.5)
+    drawImageCalls 91.00 (limit 400)
+    fillStrokeCalls 1075.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 4.00 (limit 32)
+  note shrunkOver2_5x 4.00 at spot 1 (x 7900) (reported; fails over 32)
+      src/game/w4Play.ts:1200 (drawSettleGlow) 0.97/frame  | ctx.drawImage(mote, mx - 6, s.y - 12 - u * 46, 12, 12);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.73/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 0.24/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+
+played 4 of 4 asked (scenario x orientation)
+
+PASS (166 s; raw results in /tmp/drawcheck-JCeaB2)
+EXIT 0

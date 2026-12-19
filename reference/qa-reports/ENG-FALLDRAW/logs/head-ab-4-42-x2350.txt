@@ -1,0 +1,29 @@
+draw check: 4-42 at q0, upright and sideways, 4 spots each
+[land 20:55:21] uncut spots: 4-42 land spot 0 (x 2350): cut vs uncut 19582 channel values differ (largest 6), 22 draws put back; control 0
+[land 20:55:21] 4-42 land 30s 1 spots, 8 counted frames, 76 sites 
+[port 20:55:24] uncut spots: 4-42 port spot 0 (x 2350): cut vs uncut 1631 channel values differ (largest 1), 24 draws put back; control 0
+[port 20:55:24] 4-42 port 32s 1 spots, 8 counted frames, 72 sites 
+
+✓ 4-42 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.02 (limit 7.5)
+    drawImageCalls 65.13 (limit 400)
+    fillStrokeCalls 216.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✓ 4-42 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 6.71 (limit 7.5)
+    drawImageCalls 84.13 (limit 400)
+    fillStrokeCalls 49.00 (limit 1800)
+    clips 2.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+
+played 2 of 2 asked (scenario x orientation)
+
+PASS (56 s; raw results in /tmp/drawcheck-nD4PBT)
+EXIT 0

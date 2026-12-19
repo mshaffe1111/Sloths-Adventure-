@@ -1,0 +1,81 @@
+TAP version 13
+# Subtest: 4-95: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+ok 1 - 4-95: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  ---
+  duration_ms: 4837.036919
+  type: 'test'
+  ...
+# Subtest: 4-40: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+ok 2 - 4-40: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  ---
+  duration_ms: 3770.931812
+  type: 'test'
+  ...
+# Subtest: 4-41: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+ok 3 - 4-41: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  ---
+  duration_ms: 2124.170348
+  type: 'test'
+  ...
+# Subtest: 4-42: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+ok 4 - 4-42: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  ---
+  duration_ms: 2197.961111
+  type: 'test'
+  ...
+# Subtest: 4-43: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+ok 5 - 4-43: every bot, both settings, seed 1: the shrine, no life lost, no heart lost, no valley set-back
+  ---
+  duration_ms: 1248.567713
+  type: 'test'
+  ...
+# Subtest: 4-40: a bot that sees the petals on the high ledge jumps at the lip and stands on the ledge (the high road)
+ok 6 - 4-40: a bot that sees the petals on the high ledge jumps at the lip and stands on the ledge (the high road)
+  ---
+  duration_ms: 113.413035
+  type: 'test'
+  ...
+# Subtest: 4-95: the real-engine search, both settings: the shrine, every pickup, no trap
+ok 7 - 4-95: the real-engine search, both settings: the shrine, every pickup, no trap
+  ---
+  duration_ms: 179.983902
+  type: 'test'
+  ...
+# Subtest: 4-40: the real-engine search, both settings: the shrine, every pickup, no trap
+ok 8 - 4-40: the real-engine search, both settings: the shrine, every pickup, no trap
+  ---
+  duration_ms: 236.946752
+  type: 'test'
+  ...
+# Subtest: 4-41: the real-engine search, both settings: the shrine, every pickup, no trap
+ok 9 - 4-41: the real-engine search, both settings: the shrine, every pickup, no trap
+  ---
+  duration_ms: 137.026285
+  type: 'test'
+  ...
+# Subtest: 4-42: the real-engine search, both settings: the shrine, every pickup, no trap
+ok 10 - 4-42: the real-engine search, both settings: the shrine, every pickup, no trap
+  ---
+  duration_ms: 121.181105
+  type: 'test'
+  ...
+# Subtest: 4-43: the real-engine search, both settings: the shrine, every pickup, no trap
+ok 11 - 4-43: the real-engine search, both settings: the shrine, every pickup, no trap
+  ---
+  duration_ms: 53.585562
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 18566.53254
+
+real	0m19.446s
+user	0m10.726s
+sys	0m0.540s
+EXIT 0
