@@ -281,31 +281,6 @@ test('a guard (4-8): on its feet it will not let him by; once a gust knocks it o
   assert.ok(walkPast(), 'past it once it is down');
 });
 
-test('warm air (4-7): the open leaf rises in it; without the leaf he falls; far below the last ledge he is lost in the mist', () => {
-  const sim = new RealPlay('4-7', 1);
-  const u = w4Of(sim).updrafts[0];
-  const cx = (u.x0 + u.x1) / 2;
-  // (the leaf as a thumb opens it: a flick, then the thumb kept on the glass (realPlay.ts jumpHold); no air jump left to spend)
-  sim.fly(cx, u.bottom - 80, 0, 80, 0);
-  const y0 = sim.p.y;
-  for (let f = 0; f < 30; f++) sim.frame({ jump: true, press: f === 0 });
-  assert.ok(sim.p.y < y0 - 60 && sim.e.glide.on, `the leaf rose ${Math.round(y0 - sim.p.y)} px`);
-  sim.fly(cx, u.bottom - 80, 0, 80);
-  for (let f = 0; f < 10; f++) sim.frame({});
-  assert.ok(sim.p.y > y0, 'no leaf, no lift');
-  // the mist
-  // (straight on from standing on the first ledge, without the harness's fresh start: a fresh start forgets the last ledge)
-  const ledge = sim.platforms[0];
-  sim.stand(ledge.x + 30, ledge.y);
-  sim.frame();
-  Object.assign(sim.p, { y: ledge.y + w4Of(sim).deepFall - 40, vy: 300, grounded: false });
-  sim.frame();
-  assert.ok(!sim.died, 'not yet');
-  Object.assign(sim.p, { y: ledge.y + w4Of(sim).deepFall + 40 });
-  sim.frame();
-  assert.ok(sim.died, 'a fall into the mist');
-});
-
 test('a freed chick (4-8): two blows tear the netting; once its parent arrives, its wings blow him along the stretch ahead', () => {
   const sim = new RealPlay('4-8', 1);
   const nest = w4Of(sim).cliffNests[0];

@@ -112,7 +112,6 @@ export interface ZoneKind extends CatKind {
 const fromW = (w: number) => Array.from({ length: 11 - w }, (_, i) => w + i);
 export const ZONES: ZoneKind[] = [
   { name: 'warm air', arr: 'updrafts', element: 'air', footing: 'open drop space under it', mayFloat: 'yes', uses: 'glide (taught 4-7)', worlds: [4, 8, 9], notes: 'needs the glide known' },
-  { name: 'warm air (4-7 drafts)', arr: 'drafts47', kinds: ['across', 'bonus', 'rock', 'up'], element: 'air', footing: 'open drop space under it', mayFloat: 'yes', uses: 'glide (taught 4-7)', worlds: [4] },
   { name: 'wind', arr: 'zones', kinds: ['wind'], element: 'air', footing: 'cliffs and tops', mayFloat: 'yes', uses: 'wind (taught 4-2)', worlds: fromW(4), artIn: [4, 8, 10] },
   { name: 'dark', arr: 'zones', kinds: ['dark'], element: 'cave', footing: 'caves and the dark forest', mayFloat: 'yes', uses: 'dark (3-1)', worlds: fromW(3), artIn: [3, 5, 6, 8] },
   { name: 'spore', arr: 'zones', kinds: ['spore'], element: 'cave', footing: 'caves', mayFloat: 'yes', uses: 'spore (3-1)', worlds: fromW(3), artIn: [3] },
