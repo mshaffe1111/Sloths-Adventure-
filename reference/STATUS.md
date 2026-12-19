@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:33 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:44 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -85,6 +85,8 @@ ruling: validate.test 40-43 (not in CI). Every lane below is STOPPED since 12-17
 3. The Dot-queue engine item (a kit/lesson line ahead of a level's story line: 4-8's collar line late, the spire line losing its slot
    to lesson.shrine), then 4-8's release from t-direct-48 389ce333e.
 4. DONE 1:27 PM without an HF run: 4-9's crown-band and spire-wall re-cut (33b8f0a04); ENG-49B plugs them in.
+5. Next HF run (the lead, this afternoon, one batch): 4-7's second moss-rock take (ENG-47B alternates A/B per tile); add any 4-9
+   piece ENG-49B's report names as still code-drawn.
 CARRIED: child N s26 bot late start (a real child makes it, 0.29 s spare); castBots `--input touch` taps; 4-2 updraft-top HUD overlap;
 netting frames art repack; 4-2 tapped wind-line drop; Dot over "Touch the door!" (4-8); only the last hint due in a frame is said;
 old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 archive's item 4 list.
@@ -204,3 +206,8 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   top-corner vault, same seeds as DIRECT-45): ACCEPTED as carried, named in FREEZE.md. NEW REDS offWay #5 + hopJudged #41: red from M5
   (4-6's line's "the save he brings", the bot knows earlier stages' moves), green on main: ENG-BOTLEAF resumed on t-eng-botleaf2 from
   aa00697df, budget 2:20 PM (hopJudged fixed in the bot; offWay's premise made explicit in the test only if the stall is its means).
+- 1:44 PM: ENG-47B 8ee197da0 (owned: missed the 12:27 note until 1:24; pushes every commit now). LOOKED at its send-back stills:
+  1 rock: B (each run's own origin); C's mirror reads as carved arches, out; a second painted take on the next HF run. 2 floor join
+  feathered: ACCEPTED. 3 4-40's pale see-through shelf is lipShelf.ts (on main since 4-3): 47B takes it as its own commit, every shipped
+  World 4 thin shelf over open air shown before/after. 4 crust: the 15% darker one. drawcheck 9/10 (the 1 = base's same 4-42 8.29),
+  gaps clean, slideBots 540/540, lock 102/102.
