@@ -37,7 +37,8 @@ for (const sp of spots) {
   const x = m ? spec.x0 + Number(m[1]) * spec.c + Number(m[2]) : Number(xs);
   await pg.evaluate(([x, y]) => { const p = window.__eng.player; p.x = x; p.y = y; p.vx = 0; p.vy = 0; p.facing = 1; }, [x, Number(ys)]);
   if (process.env.SPIRESTILL_EVAL) await pg.evaluate(process.env.SPIRESTILL_EVAL);
-  await pg.waitForTimeout(1200);
+  // (SPIRESTILL_WAIT=<ms>: how long he stands before the still, default 1200: a look down or a drifting feather takes longer)
+  await pg.waitForTimeout(Number(process.env.SPIRESTILL_WAIT ?? 1200));
   const file = path.join(outdir, `${which}-${size}-${name}.png`);
   await pg.screenshot({ path: file });
   const behind = await pg.evaluate(() => window.__eng.spireCtx?.behind ?? -1);

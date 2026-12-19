@@ -9796,6 +9796,7 @@ export class GameEngine {
     drawZoneBases(w, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     if (this.ropes.length) drawRopes(w, this.ropes, t, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
     for (const d of s.doors ?? []) { drawDoorMouth(w, d.x, d.y, d.to !== null); if (d.to !== null) drawDoorMouth(w, d.to, d.y, true); }
+    if (s.exitDoor) drawDoorMouth(w, s.exitDoor.x, s.exitDoor.y, true);
     this.drawWaterAndFlags(w, world);
     this.drawCollectibles(w);
     this.w4?.drawOverShrine(w, t);

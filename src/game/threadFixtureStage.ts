@@ -45,6 +45,7 @@ import { SPIRE_TOY, spireToyLayout } from './direct/spireHarness.ts';
 import { SPIRE_CATCH_TOY, spireCatchLayout } from './direct/spireCatchHarness.ts';
 import { SPIRE_MOVES_TOY, spireMovesLayout } from './direct/spireMovesHarness.ts';
 import { SPIRE_DOOR_TOY, spireDoorLayout } from './direct/spireDoorHarness.ts';
+import { SPIRE_TOP_TOY, spireTopLayout } from './direct/spireTopHarness.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { NET_CAUGHT_TOY, netCaughtToyLayout } from './direct/netCaughtHarness.ts';
@@ -306,6 +307,8 @@ const TOYS: Record<string, { id: string; layout: (s: Setting) => DirectLayout; l
   spireMoves: { id: SPIRE_MOVES_TOY, layout: spireMovesLayout, from: '4-1', cfg: { asides: false } },
   // (4-9's piece 3: doors through to the far face, and a dead end, ENG-49B: spire/spireDoor.ts)
   spireDoors: { id: SPIRE_DOOR_TOY, layout: spireDoorLayout, from: '4-1', cfg: { asides: false } },
+  // (4-9's pieces 5 and 6: the look down near the top, her door and the feather, ENG-49B)
+  spireTop: { id: SPIRE_TOP_TOY, layout: spireTopLayout, from: '4-1', cfg: { asides: false } },
   net: { id: NET_TOY, layout: netToyLayout, from: '4-1', cfg: { asides: false } },
   netKnot: { id: NET_KNOT_TOY, layout: netKnotToyLayout, from: '4-1', cfg: { asides: false } },
   netCaught: { id: NET_CAUGHT_TOY, layout: netCaughtToyLayout, from: '4-1', cfg: { asides: false } },

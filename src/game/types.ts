@@ -102,6 +102,9 @@ export interface LevelConfig {
   bestTime: number;
   /** a hidden bonus level that is not part of the 100 (see secret.ts) */
   secret?: 'thornbark';
+  /** the stage ends at the next one's door (4-9's climb ends at her door, the guardian's line said there, once): cleared, it goes straight on
+   *  into the next stage, by that stage's own story before it, with no victory card between (screenFlow.ts straightOnTo) */
+  straightOn?: true;
   /** which way the route leads (stageModes.ts); unset is 'right'. The engine reads travel only from here */
   travel?: import('./stageKit.types.ts').Travel;
 }

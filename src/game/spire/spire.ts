@@ -31,6 +31,8 @@ export interface SpireSpec {
   foot: number;
   /** its doors through to the far face, and its dead ends (spireDoor.ts) */
   doors?: import('./spireDoor.ts').SpireDoor[];
+  /** the exit's own door (4-9: hers, at the top): its painted mouth drawn round behind the exit (spireDoorArt.ts) */
+  exitDoor?: { x: number; y: number };
 }
 
 /** a ledge written once in turn space: its two ends (px round from turn 0's angle 0, 0..C, a1 > a0; a ledge may run past C) and its floor */
