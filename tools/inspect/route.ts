@@ -12,7 +12,7 @@ import { NET, netJoins } from '../../src/game/net.ts';
 import { validateAsJudged, jumpOK, lianaCaught, lineLinks, type CheckGraph } from '../../src/game/levelCheck.ts';
 import { missionOf, skillHeldAt } from '../../src/game/skills.ts';
 import { lesserArcs } from '../../src/game/gen2/reach.ts';
-import { PHYS, JUMP_RISE, reachJump, reachGlide, reachMin, reachBounce, reachBounceGlide } from '../../src/game/physics.ts';
+import { PHYS, JUMP_RISE, DOUBLE_RISE, reachJump, reachGlide, reachMin, reachBounce, reachBounceGlide } from '../../src/game/physics.ts';
 import { ROPE_SPEED, ropeSpeed } from '../../src/game/rope.ts';
 import { HANG, LEAP } from '../../src/game/gen2/tower.ts';
 import { skillGuaranteedAt } from '../../src/game/skills.ts';
@@ -455,13 +455,17 @@ export function findRoute(stage: Stage, targets: Array<{ x: number; y: number }>
     if (presumedAdded) return;
     presumedAdded = true;
     // last resort: a presumed hop between any two ledges close together (a piece the check does not model: a pushed log, a lift)
+    // (on a turning spire never up a whole ring: the rings stand a ring apart all the way round, so a presumed hop of up to 300 px took
+    //  the route from each ring straight up onto the next past its own way up, a vine band, a climb, a frond; 4-75, ENG-49B. There a hop
+    //  is presumed no higher than his double jump rises)
+    const up = (stage as { spire?: unknown }).spire ? DOUBLE_RISE : 300;
     for (const a of walkable) {
       const [ax0, ax1] = ext(a);
       for (const b of walkable) {
         if (a === b) continue;
         const [bx0, bx1] = ext(b);
         const gap = Math.max(0, bx0 - ax1, ax0 - bx1);
-        if (gap <= 420 && a.y - b.y <= 300 && b.y - a.y <= 600) addEdge(keyOf(a), keyOf(b), 'presumed');
+        if (gap <= 420 && a.y - b.y <= up && b.y - a.y <= 600) addEdge(keyOf(a), keyOf(b), 'presumed');
       }
     }
   };

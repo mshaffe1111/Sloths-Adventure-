@@ -80,3 +80,16 @@ export function sliceWidth(a: number, rad: number, tiltSin: number, k: number): 
 /** the slices' bounds: the step between two slices' tops (device px), and the narrowest and widest slice (radians; the widest keeps a
  *  slice's straight-line error under half a px; `px`, the narrowest a slice is drawn on the screen) */
 export const SLICE = { step: 1.5, px: 3, min: 0.012, max: 0.12 } as const;
+
+/** the rings laid flat with the ledges that meet (end to end, within a px, on the same floor) joined into one: a ring all the way round is
+ *  one floor the whole way, never a floor a turn long with a seam at every turn (the bots' route landed a drop off a ring's end on the
+ *  next turn's copy of the foot, 330 px on, and called it a glide: 4-97, ENG-49B) */
+export function joinLedges<T extends { x0: number; x1: number; y: number }>(ledges: readonly T[]): T[] {
+  const out: T[] = [];
+  for (const l of [...ledges].sort((a, b) => a.y - b.y || a.x0 - b.x0)) {
+    const last = out[out.length - 1];
+    if (last && last.y === l.y && l.x0 <= last.x1 + 1) last.x1 = Math.max(last.x1, l.x1);
+    else out.push({ ...l });
+  }
+  return out;
+}

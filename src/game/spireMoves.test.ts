@@ -1,0 +1,126 @@
+/**
+ * 4-9's piece 7, ONE WORLD 4 MOVE PER RING ON A TURNING WALL (toy 4-75 direct/spireMovesHarness.ts; ENG-49B):
+ *   - the projecting context (spire/spireCtx.ts): the game's own draw code drawn round, each call at its own world point, behind the rock
+ *     skipped, a path's point held at the edge; one turn round, the same picture;
+ *   - the kind table (spire/spireKinds.ts): the level check refuses a kind laid on a spire that it cannot draw round (the plant: a moving
+ *     platform and a creature);
+ *   - the bots: every bot, every setting it plays, climbs the toy ring by ring on the game's own InputEngine, making each move (the
+ *     crumbling steps, the vine band, the climbs, the gust lane, the frond, the glide ledge), with no rescue.
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './headlessDom.ts';
+import { RealPlay, withFixtureConfig } from './realPlay.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { buildThreadFixtureStage, threadFixtureLevel } from './threadFixtureStage.ts';
+import { setDifficulty } from './difficulty.ts';
+import { validateStage } from './levelCheck.ts';
+import { SpireCtx } from './spire/spireCtx.ts';
+import { spireKindFaults } from './spire/spireKinds.ts';
+import { circ } from './spire/spire.ts';
+import { glideGap, MOVES_ROW, ringStart, ringY, SPIRE_MOVES_TOY, spireMovesLayout, spireMovesSpec } from './direct/spireMovesHarness.ts';
+import { firstTimer } from '../../tools/inspect/firsttimer.ts';
+import { CAST_BOTS } from '../../tools/inspect/castBots.ts';
+import type { GeneratedStage } from './stageGenerator.ts';
+import type { Platform } from './types.ts';
+
+type S = 'normal' | 'easy';
+const SP = spireMovesSpec(), C = circ(SP);
+
+/** a canvas that only records the transform each placing call was made under */
+function recorder() {
+  const calls: Array<{ op: string; t: number[] }> = [];
+  let t = [1, 0, 0, 1, 0, 0];
+  const ctx = {
+    save() {}, restore() {}, setTransform(a: number, b: number, c: number, d: number, e: number, f: number) { t = [a, b, c, d, e, f]; },
+    drawImage() { calls.push({ op: 'drawImage', t }); }, fillRect() { calls.push({ op: 'fillRect', t }); },
+    moveTo(x: number, y: number) { calls.push({ op: `moveTo ${x},${y}`, t }); }, lineTo(x: number, y: number) { calls.push({ op: `lineTo ${x},${y}`, t }); },
+  } as unknown as CanvasRenderingContext2D;
+  return { ctx, calls };
+}
+/** where a local point lands on the screen (device px) under a recorded transform */
+const place = (t: number[], x: number, y: number) => [t[0] * x + t[2] * y + t[4], t[1] * x + t[3] * y + t[5]];
+
+test('the projecting context: each call drawn at its own point round the spire; behind the rock skipped; a path point held at the edge; one turn on, the same', () => {
+  const k = 2, axis = 206, camY = 0;
+  for (const centre of [5000, 5000 + C]) {
+    const { ctx, calls } = recorder();
+    const sc = new SpireCtx();
+    const w = sc.begin(ctx, SP, { centre, camX: centre - axis, camY, axis, k });
+    // an image 40 px wide, its middle half a radian to the right of the front: placed at the axis + R sin(0.5), narrowed by cos(0.5)
+    const a = 0.5, x = centre + a * SP.r;
+    w.drawImage({ width: 40, height: 20 } as unknown as CanvasImageSource, x - 20, 100, 40, 20);
+    const [sx] = place(calls[0].t, x, 110);
+    assert.ok(Math.abs(sx - k * (axis + SP.r * Math.sin(a))) < 1e-6, `placed at ${sx}`);
+    assert.ok(Math.abs(calls[0].t[0] - k * Math.cos(a)) < 1e-9, 'narrowed by cos');
+    // one behind the rock is not drawn
+    w.fillRect(centre + 2 * SP.r - 5, 100, 10, 10);
+    assert.equal(calls.length, 1);
+    assert.equal(sc.behind, 1);
+    // a path point behind is held at the edge
+    w.translate(centre, 0);
+    w.moveTo(3 * SP.r, 50);
+    const [ex] = place(calls[1].t, 3 * SP.r, 50);
+    assert.ok(Math.abs(ex - k * (axis + SP.r)) < 1e-6, `held at the edge (${ex})`);
+    sc.end();
+  }
+  // (one turn on, the camera one turn on: the same transforms; asserted above by placing in both)
+});
+
+for (const s of ['normal', 'easy'] as const) {
+  test(`${s}: the moves toy passes the level check, every thing on it is a kind the spire draws round`, () => {
+    setDifficulty(s);
+    const st = buildThreadFixtureStage(threadFixtureLevel(SPIRE_MOVES_TOY), s);
+    assert.ok(st.spire, 'the stage carries its spire (laid by its layout)');
+    assert.deepEqual(spireKindFaults(st), []);
+    assert.deepEqual(validateStage(st).errors, []);
+    setDifficulty('normal');
+  });
+}
+
+test('PLANT: a moving platform and a creature laid on the spire: the kind table names both, and the level check refuses the stage', () => {
+  setDifficulty('normal');
+  const st = buildThreadFixtureStage(threadFixtureLevel(SPIRE_MOVES_TOY), 'normal');
+  const mover = { ...st.platforms[1], id: 99001, type: 'moving' } as Platform;
+  const planted = { ...st, platforms: [...st.platforms, mover], enemies: [...st.enemies, { ...(st.enemies[0] ?? {}), id: 99002, type: 'snake', x: 1500, y: 1200, width: 40, height: 20 }] } as GeneratedStage;
+  const faults = spireKindFaults(planted);
+  assert.equal(faults.length, 2, faults.join(' | '));
+  assert.ok(faults[0].includes('moving') && faults[1].includes('snake'), faults.join(' | '));
+  const errs = validateStage(planted).errors.filter((e) => e.startsWith('on the turning spire'));
+  assert.equal(errs.length, 2, errs.join(' | '));
+  console.log(`# planted: "${errs[0]}" / "${errs[1]}"`);
+});
+
+// THE BOTS: every bot climbs the toy, ring by ring, making each move
+for (const [name, by] of Object.entries(CAST_BOTS)) for (const [setting, who] of Object.entries(by)) {
+  test(`the bots: ${name} ${setting} climbs the moves toy ring by ring, making each move, with no rescue`, () => {
+    setDifficulty(setting as S);
+    DIRECT_LEVELS[SPIRE_MOVES_TOY] = { id: SPIRE_MOVES_TOY, layouts: [{ normal: spireMovesLayout('normal'), easy: spireMovesLayout('easy') }] };
+    try {
+      const did = { crumble: false, rope: false, climb: 0, gust: false, frond: false, glide: false };
+      const g = glideGap(setting as S), S2 = ringStart(2);
+      let lastClimb = false;
+      const r = withFixtureConfig(threadFixtureLevel(SPIRE_MOVES_TOY), () => firstTimer(SPIRE_MOVES_TOY, 1, who!, {
+        cap: 240, realInput: true,
+        onFrame: (sim: RealPlay) => {
+          const p = sim.p, e = sim.e as unknown as { platforms: Platform[]; glide: { on: boolean }; ropes: unknown[]; w4?: { frondDone?: (i: number) => boolean } };
+          if (p.grounded && e.platforms.some((q) => q.type === 'fragile' && Math.abs(q.y - p.y) < 2 && p.x >= q.x - 4 && p.x <= q.x + q.width + 4)) did.crumble = true;
+          if (p.hanging) did.rope = true;
+          if (p.climbing && !lastClimb) did.climb++;
+          lastClimb = !!p.climbing;
+          if (Math.abs(p.y - ringY(2)) < 2 && p.x > S2 + MOVES_ROW.gust.x0 && p.x < S2 + MOVES_ROW.gust.x1) did.gust = true;
+          if (p.grounded && Math.abs(p.y - ringY(3)) < 2 && p.x > ringStart(3) + MOVES_ROW.frond.edge + 20 && p.x < ringStart(3) + MOVES_ROW.frond.edge + MOVES_ROW.frond.gap - 20) did.frond = true;
+          if (e.glide.on && p.x > g.x0 && p.x < g.x1 && p.y < g.y + 80) did.glide = true;
+        },
+      }));
+      assert.equal(r.end, 'shrine', `${name} ${setting}: ended ${r.end} at ${r.time} s (${JSON.stringify(did)}; stuck ${JSON.stringify(r.stuck).slice(0, 400)})`);
+      assert.deepEqual(r.stuck.filter((q) => (q as { rescued?: boolean }).rescued), [], `${name} ${setting}: rescued`);
+      assert.deepEqual(did, { crumble: true, rope: true, climb: did.climb, gust: true, frond: true, glide: true }, `${name} ${setting}: the moves made`);
+      assert.ok(did.climb >= 3, `${name} ${setting}: ${did.climb} climbs`);
+      console.log(`# ${name} ${setting}: the exit at ${r.time} s; every move made (${did.climb} climbs)`);
+    } finally {
+      delete DIRECT_LEVELS[SPIRE_MOVES_TOY];
+      setDifficulty('normal');
+    }
+  });
+}

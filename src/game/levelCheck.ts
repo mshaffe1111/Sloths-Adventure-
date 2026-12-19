@@ -7,6 +7,7 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
+import { spireKindFaults } from './spire/spireKinds.ts';
 import { netJoins } from './net.ts';
 import { goalCountsPetals } from './goals.ts';
 import { withSetting } from './settingDials.ts';
@@ -639,6 +640,14 @@ export function validateStage(stage: GeneratedStage, opts: CheckOptions = {}): C
     const slots = walkUnderSlots(stage);
     if (slots.length) {
       res.errors.push(...slots);
+      res.ok = false;
+    }
+  }
+  // (a turning spire draws round only the kinds it knows: anything else laid on one is in play but not drawn, spire/spireKinds.ts)
+  if (!opts.walls && laid.spire) {
+    const kinds = spireKindFaults(laid);
+    if (kinds.length) {
+      res.errors.push(...kinds.map((k) => `on the turning spire: ${k}`));
       res.ok = false;
     }
   }

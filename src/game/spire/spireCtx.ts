@@ -1,0 +1,173 @@
+/**
+ * THE SPIRE'S PROJECTING CONTEXT (4-9's piece 7, ENG-49B): every World 4 thing on the turning spire is drawn round by the game's OWN draw
+ * code, with no adapter per kind. The engine hands a draw function this wrapper in place of the canvas: the function draws in flat world
+ * px as it always does, and before each call that places something (an image, a rect, a path's point, an arc, a line of text) the wrapper
+ * sets the real canvas's transform to the spire's projection LINEARISED AT THAT CALL'S OWN WORLD POINT (spire.ts: a flat x sits at the
+ * angle (x - centre) / R; on the screen it is at the axis + R sin(angle), its width shrunk by cos(angle), lifted by the look down). So
+ * each path point lands exactly where the round spire puts it, and each picture or rect is placed and narrowed at its middle (exact for a
+ * thing narrow next to the spire; a wide one bows less than the rock: a level lays wide pieces in parts). Nothing is drawn twice, so no
+ * draw call is added (drawcheck's counts are the flat pass's); the wrapper only sets the transform, the cheap call.
+ *
+ * Behind the rock: a picture, rect or text whose middle is past the spire's edge is not drawn; a path point past it is held at the edge
+ * (the shape folds round the edge, never across the front).
+ *
+ * The draw code's own translate / rotate / scale are kept as its local matrix (a stack with save and restore), so its world points are
+ * known. getTransform answers the flat world's transform (the draw code culls with it as on a flat stage), and a transform the draw code
+ * sets outright is read as one made from it (ropeArt.ts turns each rope slice so): made local again, and still projected. So a draw in
+ * screen px has no place in a pass drawn through this (the engine draws its 'screen' and 'glow' layers on the real canvas).
+ */
+import { lipLimit, type SpireSpec } from './spire.ts';
+import { SPIRE_TILT } from './spireArt.ts';
+
+const TILT_SIN = Math.sin(SPIRE_TILT);
+
+/** where the view is: the spire's flat centre (the camera's middle: him), the camera's top, the axis on the screen (CSS px), the flat
+ *  camera's left (for getTransform), and the device px per world px */
+export interface SpireCtxView { centre: number; camX: number; camY: number; axis: number; k: number }
+
+type M = [number, number, number, number, number, number];
+const ID: M = [1, 0, 0, 1, 0, 0];
+
+/** the projecting wrapper (one per engine, reused every frame: no allocation in the frame but the stack's entries, kept) */
+export class SpireCtx {
+  ctx!: CanvasRenderingContext2D;
+  private s!: SpireSpec;
+  private v!: SpireCtxView;
+  private lim = Math.PI / 2;
+  /** the draw code's local matrix (local px -> flat world px) */
+  private m: M = [...ID] as M;
+  /** saved matrices */
+  private stack: M[] = [];
+  private depth = 0;
+  /** draws skipped as behind the rock this frame (the tests read it) */
+  behind = 0;
+
+  /** start a frame's pass on this canvas, spire and view; the caller's canvas state is saved and put back by end() */
+  begin(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireCtxView): CanvasRenderingContext2D {
+    this.ctx = ctx;
+    this.s = s;
+    this.v = v;
+    this.lim = Math.min(Math.PI / 2, lipLimit(s, 0));
+    this.m = [...ID] as M;
+    this.depth = 0;
+    this.behind = 0;
+    ctx.save();
+    return this as unknown as CanvasRenderingContext2D;
+  }
+  end(): void {
+    while (this.depth > 0) this.restore();
+    this.ctx.restore();
+  }
+
+  // ---- the projection -------------------------------------------------------------------------------------------------------------
+  /** set the real transform to the projection at the local point (x, y); false if that point is behind the rock (`clamp`: held at the
+   *  edge instead, for a path's point) */
+  private at(x: number, y: number, clamp = false): boolean {
+    const c = this.ctx;
+    const m = this.m, s = this.s, v = this.v, k = v.k;
+    const wx = m[0] * x + m[2] * y + m[4];
+    let a = (wx - v.centre) / s.r;
+    if (a > this.lim || a < -this.lim) {
+      if (!clamp) { this.behind++; return false; }
+      a = a > 0 ? this.lim : -this.lim;
+    }
+    const cos = Math.cos(a), sx = v.axis + s.r * Math.sin(a), dy = -v.camY - s.r * (1 - cos) * TILT_SIN;
+    // (the point's own world x lands on sx: on the face where it is, or held at the edge where it is behind it)
+    const e = sx - cos * wx;
+    c.setTransform(k * cos * m[0], k * m[1], k * cos * m[2], k * m[3], k * (cos * m[4] + e), k * (m[5] + dy));
+    return true;
+  }
+
+  // ---- the draw code's own transform ------------------------------------------------------------------------------------------------
+  save(): void {
+    const e = this.stack[this.depth] ?? (this.stack[this.depth] = [...ID] as M);
+    for (let i = 0; i < 6; i++) e[i] = this.m[i];
+    this.depth++;
+    this.ctx.save();
+  }
+  restore(): void {
+    if (this.depth <= 0) return;
+    this.depth--;
+    const e = this.stack[this.depth];
+    for (let i = 0; i < 6; i++) this.m[i] = e[i];
+    this.ctx.restore();
+  }
+  private mul(a: number, b: number, c: number, d: number, e: number, f: number): void {
+    const m = this.m;
+    const m0 = m[0] * a + m[2] * b, m1 = m[1] * a + m[3] * b, m2 = m[0] * c + m[2] * d, m3 = m[1] * c + m[3] * d;
+    m[4] = m[0] * e + m[2] * f + m[4];
+    m[5] = m[1] * e + m[3] * f + m[5];
+    m[0] = m0; m[1] = m1; m[2] = m2; m[3] = m3;
+  }
+  translate(x: number, y: number): void { this.mul(1, 0, 0, 1, x, y); }
+  scale(x: number, y: number): void { this.mul(x, 0, 0, y, 0, 0); }
+  rotate(r: number): void {
+    const c = Math.cos(r), s = Math.sin(r);
+    this.mul(c, s, -s, c, 0, 0);
+  }
+  transform(a: number, b: number, c: number, d: number, e: number, f: number): void { this.mul(a, b, c, d, e, f); }
+  /** the draw code sets the transform outright from the flat world's (getTransform, as ropeArt.ts layRope turns each slice): read back as
+   *  that flat matrix, made local again (less the scale and the flat camera), so what it then draws is still projected */
+  setTransform(a: number | DOMMatrix2DInit, b?: number, c?: number, d?: number, e?: number, f?: number): void {
+    if (typeof a === 'object') { const q = a; this.setFlat(q.a ?? 1, q.b ?? 0, q.c ?? 0, q.d ?? 1, q.e ?? 0, q.f ?? 0); }
+    else this.setFlat(a, b!, c!, d!, e!, f!);
+  }
+  resetTransform(): void { this.setFlat(1, 0, 0, 1, 0, 0); }
+  private setFlat(a: number, b: number, c: number, d: number, e: number, f: number): void {
+    const k = this.v.k, m = this.m;
+    m[0] = a / k; m[1] = b / k; m[2] = c / k; m[3] = d / k; m[4] = e / k + this.v.camX; m[5] = f / k + this.v.camY;
+  }
+  getTransform(): DOMMatrix {
+    // (the flat world's: scale k, the flat camera, then the local matrix)
+    const m = this.m, k = this.v.k, ox = -this.v.camX * k, oy = -this.v.camY * k;
+    return { a: k * m[0], b: k * m[1], c: k * m[2], d: k * m[3], e: k * m[4] + ox, f: k * m[5] + oy, is2D: true } as unknown as DOMMatrix;
+  }
+
+  // ---- calls that place something ----------------------------------------------------------------------------------------------------
+  drawImage(img: CanvasImageSource, ...a: number[]): void {
+    let cx: number, cy: number;
+    if (a.length >= 8) { cx = a[4] + a[6] / 2; cy = a[5] + a[7] / 2; }
+    else if (a.length >= 4) { cx = a[0] + a[2] / 2; cy = a[1] + a[3] / 2; }
+    else { const im = img as { width?: number; height?: number }; cx = a[0] + (im.width ?? 0) / 2; cy = a[1] + (im.height ?? 0) / 2; }
+    if (!this.at(cx, cy)) return;
+    (this.ctx.drawImage as (i: CanvasImageSource, ...r: number[]) => void)(img, ...a);
+  }
+  fillRect(x: number, y: number, w: number, h: number): void { if (this.at(x + w / 2, y + h / 2)) this.ctx.fillRect(x, y, w, h); }
+  strokeRect(x: number, y: number, w: number, h: number): void { if (this.at(x + w / 2, y + h / 2)) this.ctx.strokeRect(x, y, w, h); }
+  clearRect(x: number, y: number, w: number, h: number): void { if (this.at(x + w / 2, y + h / 2)) this.ctx.clearRect(x, y, w, h); }
+  fillText(t: string, x: number, y: number, mw?: number): void { if (this.at(x, y)) this.ctx.fillText(t, x, y, mw); }
+  strokeText(t: string, x: number, y: number, mw?: number): void { if (this.at(x, y)) this.ctx.strokeText(t, x, y, mw); }
+  moveTo(x: number, y: number): void { this.at(x, y, true); this.ctx.moveTo(x, y); }
+  lineTo(x: number, y: number): void { this.at(x, y, true); this.ctx.lineTo(x, y); }
+  quadraticCurveTo(cx: number, cy: number, x: number, y: number): void { this.at(x, y, true); this.ctx.quadraticCurveTo(cx, cy, x, y); }
+  bezierCurveTo(a: number, b: number, c: number, d: number, x: number, y: number): void { this.at(x, y, true); this.ctx.bezierCurveTo(a, b, c, d, x, y); }
+  arcTo(x1: number, y1: number, x2: number, y2: number, r: number): void { this.at(x2, y2, true); this.ctx.arcTo(x1, y1, x2, y2, r); }
+  arc(x: number, y: number, r: number, a0: number, a1: number, ccw?: boolean): void { this.at(x, y, true); this.ctx.arc(x, y, r, a0, a1, ccw); }
+  ellipse(x: number, y: number, rx: number, ry: number, rot: number, a0: number, a1: number, ccw?: boolean): void { this.at(x, y, true); this.ctx.ellipse(x, y, rx, ry, rot, a0, a1, ccw); }
+  rect(x: number, y: number, w: number, h: number): void { this.at(x + w / 2, y + h / 2, true); this.ctx.rect(x, y, w, h); }
+  roundRect(x: number, y: number, w: number, h: number, r?: number | number[]): void { this.at(x + w / 2, y + h / 2, true); this.ctx.roundRect(x, y, w, h, r as number); }
+
+  // ---- calls passed straight through --------------------------------------------------------------------------------------------------
+  beginPath(): void { this.ctx.beginPath(); }
+  closePath(): void { this.ctx.closePath(); }
+  fill(...a: unknown[]): void { (this.ctx.fill as (...r: unknown[]) => void)(...a); }
+  stroke(...a: unknown[]): void { (this.ctx.stroke as (...r: unknown[]) => void)(...a); }
+  clip(...a: unknown[]): void { (this.ctx.clip as (...r: unknown[]) => void)(...a); }
+  setLineDash(d: number[]): void { this.ctx.setLineDash(d); }
+  getLineDash(): number[] { return this.ctx.getLineDash(); }
+  measureText(t: string): TextMetrics { return this.ctx.measureText(t); }
+  createLinearGradient(a: number, b: number, c: number, d: number): CanvasGradient { return this.ctx.createLinearGradient(a, b, c, d); }
+  createRadialGradient(a: number, b: number, c: number, d: number, e: number, f: number): CanvasGradient { return this.ctx.createRadialGradient(a, b, c, d, e, f); }
+  createPattern(i: CanvasImageSource, r: string | null): CanvasPattern | null { return this.ctx.createPattern(i, r); }
+  get canvas(): HTMLCanvasElement { return this.ctx.canvas; }
+}
+
+// (the canvas's style properties: read and written straight through)
+for (const p of ['fillStyle', 'strokeStyle', 'lineWidth', 'globalAlpha', 'lineCap', 'lineJoin', 'miterLimit', 'lineDashOffset', 'globalCompositeOperation',
+  'font', 'textAlign', 'textBaseline', 'direction', 'imageSmoothingEnabled', 'imageSmoothingQuality', 'shadowBlur', 'shadowColor', 'shadowOffsetX',
+  'shadowOffsetY', 'filter', 'letterSpacing'] as const) {
+  Object.defineProperty(SpireCtx.prototype, p, {
+    get(this: SpireCtx) { return (this.ctx as unknown as Record<string, unknown>)[p]; },
+    set(this: SpireCtx, val: unknown) { (this.ctx as unknown as Record<string, unknown>)[p] = val; },
+  });
+}

@@ -25,8 +25,12 @@ const TILT_SIN = Math.sin(SPIRE_TILT);
 /** how far up the screen a point at angle `a`, `r` px from the axis, is drawn by the tilt (world px; 0 at the front) */
 const rise = (r: number, a: number): number => r * (1 - Math.cos(a)) * TILT_SIN;
 
-/** a ledge as the drawing reads it (an engine platform is one) */
-export interface SpireLedge { x: number; y: number; width: number }
+/** a ledge as the drawing reads it (an engine platform is one): a crumbling one (type 'fragile') shakes and darkens while its timer runs
+ *  (fragileTimer, of crumbleAfter or the engine's 1.1 s) and is not drawn while broken (it grows back: regrow.ts) */
+export interface SpireLedge { x: number; y: number; width: number; type?: string; fragileTimer?: number; crumbleAfter?: number; broken?: boolean; /** drawn by its own
+   *  painted piece (a frond's bridge, a bud's pad: w4Play.ts), never as a stone ledge */ art?: string }
+/** a crumbling ledge's shake while it goes (world px at its worst) and the engine's hold when it names none (s; engine.ts) */
+const CRUMBLE = { shake: 1.6, hold: 1.1 } as const;
 
 /** a baked picture as the frame draws it: an ImageBitmap (§2.12), or the canvas where a browser has no OffscreenCanvas */
 type Pic = ImageBitmap | HTMLCanvasElement;
@@ -199,7 +203,7 @@ export function spireArtRelease(): void {
 }
 
 /** where the view is: the spire's axis on the screen and the camera (CSS px), and the device px per world px */
-export interface SpireView { centre: number; camY: number; axis: number; vw: number; vh: number; k: number }
+export interface SpireView { centre: number; camY: number; axis: number; vw: number; vh: number; k: number; /** the game's clock (s): a crumbling ledge's shake */ t?: number }
 
 /** a point of the rock's face at angle `a`: its screen x, and the top of the drawn rock there (device px; no closure made per frame) */
 const rx = (s: SpireSpec, v: SpireView, a: number): number => (v.axis + s.r * Math.sin(a)) * v.k;
@@ -217,7 +221,11 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
   const h = LEDGE_FACE.h * k;
   for (let i = 0; i < ledges.length; i++) {
     const pl = ledges[i];
+    if (pl.broken || pl.art) continue;
     if (pl.y + LEDGE_FACE.h < v.camY || pl.y > v.camY + v.vh) continue;
+    // (a crumbling ledge going: how far gone, 0..1; it shakes and is drawn a shade darker)
+    const go = pl.fragileTimer === undefined ? 0 : Math.max(0, Math.min(1, 1 - pl.fragileTimer / (pl.crumbleAfter ?? CRUMBLE.hold)));
+    const shakeY = go > 0 ? Math.sin((v.t ?? 0) * 83) * CRUMBLE.shake * go * k : 0;
     let a0 = (pl.x - v.centre) / s.r, a1 = (pl.x + pl.width - v.centre) / s.r;
     if (a1 < -lim || a0 > lim) continue;
     if (a0 < -lim) a0 = -lim;
@@ -229,8 +237,8 @@ function drawLedges(ctx: CanvasRenderingContext2D, s: SpireSpec, v: SpireView, b
       c0 = c1;
       if (Math.abs(mid) > Math.PI / 2 !== back) continue;
       const x0 = (v.axis + R * Math.sin(start)) * k, x1 = (v.axis + R * Math.sin(c1)) * k;
-      const y = (pl.y - v.camY - rise(R, mid)) * k - 2;
-      const shade = Math.min(LEDGE_SHADES - 1, Math.floor(Math.abs(mid) / (Math.PI / 2 / LEDGE_SHADES) + (back ? 1 : 0)));
+      const y = (pl.y - v.camY - rise(R, mid)) * k - 2 + shakeY;
+      const shade = Math.min(LEDGE_SHADES - 1, Math.floor(Math.abs(mid) / (Math.PI / 2 / LEDGE_SHADES) + (back ? 1 : 0) + (go > 0 ? 1 : 0)));
       let u = (((v.centre + start * s.r - pl.x) * TS) % texW + texW) % texW;
       const uw = Math.min(da * s.r * TS, texW);
       if (u + uw > texW) u = texW - uw;

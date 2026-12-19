@@ -107,6 +107,7 @@ import { drawJaguarSprite } from './jaguarSprite.ts';
 import { renderWorldObjects, drawWater, drawBounceCaps } from './terrain.ts';
 import { spireCamX, type SpireSpec } from './spire/spire.ts';
 import { clipOutsideRock, drawSpire, spireArtRelease } from './spire/spireArt.ts';
+import { SpireCtx } from './spire/spireCtx.ts';
 import { deepEnough, kitPools, poolAt, startsSwim, SWIM, SWIM_CAM, SWIM_FIRST_LINE, SWIM_LINES, swimStep, underOf, type CalmPool, type SwimState } from './swim.ts';
 import { drawCalmRing, drawCalmWaterBack, drawCalmWaterFront, drawCalmWaterOver, drawCalmWaterPlain } from './calmWaterArt.ts';
 import { swimHeadY } from './heroSwim.ts';
@@ -990,6 +991,8 @@ export class GameEngine {
   private slideRun: SlideRun | null = null;
   /** 4-9's turning spire (spire/spire.ts): the stage plays flat and is drawn round, the camera's middle on him (renderSpire) */
   private spire: SpireSpec | null = null;
+  /** the spire's projecting context, reused every frame (spire/spireCtx.ts) */
+  private readonly spireCtx = new SpireCtx();
   /** Meeca's thought cloud: her box and the way ahead of her it keeps off (the law, D10), reused every frame; and where it was drawn last (for the tests) */
   private mcLaw = { body: { x0: 0, y0: 0, x1: 0, y1: 0 }, ahead: { x0: 0, y0: 0, x1: 0, y1: 0 }, facing: 1 as 1 | -1 };
   private mcProbe: AheadProbe = { px: 0, py: 0, pw: 0, ph: 0, zoom: 1, camX: 0, camY: 0, cssW: 0, cssH: 0, facing: 1, climbing: false, grounded: true, vy: 0, gliding: false };
@@ -8955,7 +8958,7 @@ export class GameEngine {
       return;
     }
     if (this.spire) {
-      this.renderSpire(ctx, dpr, world.id, this.spire);
+      this.renderSpire(ctx, dpr, world, this.spire);
       ctx.restore(); // end DPR transform
       profMark(ctx, 'overlay');
       profEnd(this.player.x, (what, detail) => recorder.event(what, detail));
@@ -9244,32 +9247,7 @@ export class GameEngine {
 
     if (this.currentStage.searchFerns) this.drawFerns(ctx);
     // Render Collectibles
-    this.collectibles.forEach((item) => {
-      if (!this.onScreen(item.x, item.y, 260)) return;
-      // (a thing in a search fern: the fern draws it, fernArt.ts)
-      if (item.searchFern) return;
-      // (a petal riding a log under a bank is hidden with it, never drawn over the bank's art)
-      if (item.rides && this.riderHidden(item)) return;
-      if (this.w5?.shut(item)) return;
-      // World 5's painted pink bell (Pell's note) and the painted exit totem
-      if (this.w5?.drawItem(ctx, item, this.gameTime, this.currentStage.config.worldIndex)) return;
-      if (item.type === 'seed') {
-        if (!item.collected && !drawSeedArt(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex)) drawSeed(ctx, item, this.gameTime);
-        return;
-      }
-      // a reed cage hanging over the water: the kit draws it (puzzlePlay.ts), and the little one hopping home once it is free
-      if (item.type === 'cage' && this.kit?.holdsCage(item)) {
-        if (item.collected) drawW2Cage(ctx, item, this.gameTime, true);
-        return;
-      }
-      // World 2's painted reed cages, and the little one hopping home once it is free
-      if (item.type === 'cage' && item.critter && drawW2Cage(ctx, item, this.gameTime, false, !!this.follow)) return;
-      // 4-8's eaglets in their nests, the netting over them, and their parents (w4Nests.ts)
-      if (item.type === 'cage' && item.critter === 'eaglet') return drawNest(ctx, item, this.gameTime);
-      // (the post's letters and replies, post.ts: their art, else the plain petal)
-      if ((item.mark === 'letter' || item.mark === 'reply') && !item.collected && this.currentStage.post && drawPostItem(ctx, item, this.gameTime, this.currentStage.post.art)) return;
-      drawCollectible(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex);
-    });
+    this.drawCollectibles(ctx);
     // (a great bud holding the shrine shut stands over its door, under him: w4Play.ts drawOverShrine)
     this.w4?.drawOverShrine(ctx, this.gameTime);
 
@@ -9709,12 +9687,44 @@ export class GameEngine {
     profEnd(this.player.x, (what, detail) => recorder.event(what, detail));
   }
 
+  /** the stage's pickups, the exit totem among them (render's world pass; on a turning spire, renderSpire draws them through the
+   *  projecting context, spire/spireCtx.ts) */
+  private drawCollectibles(ctx: CanvasRenderingContext2D) {
+    this.collectibles.forEach((item) => {
+      if (!this.onScreen(item.x, item.y, 260)) return;
+      // (a thing in a search fern: the fern draws it, fernArt.ts)
+      if (item.searchFern) return;
+      // (a petal riding a log under a bank is hidden with it, never drawn over the bank's art)
+      if (item.rides && this.riderHidden(item)) return;
+      if (this.w5?.shut(item)) return;
+      // World 5's painted pink bell (Pell's note) and the painted exit totem
+      if (this.w5?.drawItem(ctx, item, this.gameTime, this.currentStage.config.worldIndex)) return;
+      if (item.type === 'seed') {
+        if (!item.collected && !drawSeedArt(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex)) drawSeed(ctx, item, this.gameTime);
+        return;
+      }
+      // a reed cage hanging over the water: the kit draws it (puzzlePlay.ts), and the little one hopping home once it is free
+      if (item.type === 'cage' && this.kit?.holdsCage(item)) {
+        if (item.collected) drawW2Cage(ctx, item, this.gameTime, true);
+        return;
+      }
+      // World 2's painted reed cages, and the little one hopping home once it is free
+      if (item.type === 'cage' && item.critter && drawW2Cage(ctx, item, this.gameTime, false, !!this.follow)) return;
+      // 4-8's eaglets in their nests, the netting over them, and their parents (w4Nests.ts)
+      if (item.type === 'cage' && item.critter === 'eaglet') return drawNest(ctx, item, this.gameTime);
+      // (the post's letters and replies, post.ts: their art, else the plain petal)
+      if ((item.mark === 'letter' || item.mark === 'reply') && !item.collected && this.currentStage.post && drawPostItem(ctx, item, this.gameTime, this.currentStage.post.art)) return;
+      drawCollectible(ctx, item, this.gameTime, this.currentStage.config.worldIndex, this.currentStage.config.miniIndex);
+    });
+  }
+
   /**
    * 4-9's turning spire (spire/spire.ts, spireArt.ts): the backdrop, then the spire with its ledges drawn round (the stage's platforms are
    * its ledges, every turn's copy), then him at its front in the world's own transform (at the view's middle the round draw is the flat
    * one). The pieces a spire stage may hold get their round draw as they are built (ENG-49A's plan): the bare spire draws only these.
    */
-  private renderSpire(ctx: CanvasRenderingContext2D, dpr: number, worldId: number, s: SpireSpec) {
+  private renderSpire(ctx: CanvasRenderingContext2D, dpr: number, world: (typeof WORLDS_DATA)[number], s: SpireSpec) {
+    const worldId = world.id;
     const vw = this.camera.viewportWidth, vh = this.camera.viewportHeight;
     const stripVh = vh > vw ? (WORLD_VIEW_H * vw) / PORTRAIT_VIEW_W : vh;
     // (the backdrop only round the rock: the rock is opaque, so what it covers is never drawn, spireArt.ts clipOutsideRock)
@@ -9723,9 +9733,28 @@ export class GameEngine {
     renderScenery(ctx, worldId, this.camera.x, this.camera.y, vw, vh, this.gameTime, this.quality > 0, stripVh);
     ctx.restore();
     profMark(ctx, 'bg');
-    const k = dpr * this.zoom;
-    drawSpire(ctx, s, { centre: this.camera.x + vw / 2, camY: this.camera.y, axis: vw / 2, vw, vh, k }, this.platforms);
+    const k = dpr * this.zoom, t = this.gameTime;
+    drawSpire(ctx, s, { centre: this.camera.x + vw / 2, camY: this.camera.y, axis: vw / 2, vw, vh, k, t }, this.platforms);
     profMark(ctx, 'ground');
+    // (the stage's own things, drawn round by their own draw code through the projecting context, spire/spireCtx.ts: World 4's pieces
+    //  (its chimes, fronds and the rest: w4Play), the gusts' strips, the ropes, the flags, the pickups and the exit, the stage's pieces)
+    const view = { x0: this.camera.x, x1: this.camera.x + vw, y0: this.camera.y, y1: this.camera.y + vh };
+    const w = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k });
+    this.w4?.drawUnder(w, view);
+    if (this.pieces.length) { drawPieces(this.pieces, w, 'under', this.pieceHost); drawPieces(this.pieces, w, 'back', this.pieceHost); }
+    // (the climbing vines and trunks: the world's own drawing, with no platforms, the spire draws its ledges itself)
+    glowView(ctx, k);
+    renderWorldObjects(w, worldId, [], this.paintKit && protoArtReady() ? this.swingVines : this.drawnVines, [], this.camera, t, this.platforms);
+    glowView(null);
+    this.w4?.drawBack(w, t, view, this.currentStage.zones ?? [], this.platforms);
+    drawZoneBases(w, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
+    if (this.ropes.length) drawRopes(w, this.ropes, t, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
+    this.drawWaterAndFlags(w, world);
+    this.drawCollectibles(w);
+    this.w4?.drawOverShrine(w, t);
+    if (this.pieces.length) drawPieces(this.pieces, w, 'world', this.pieceHost);
+    this.spireCtx.end();
+    profMark(ctx, 'decor');
     ctx.save();
     ctx.translate(-snapCam(this.camera.x, k), -snapCam(this.camera.y, k));
     const p = this.player;
@@ -9739,6 +9768,11 @@ export class GameEngine {
     heroClipsLive(false);
     ctx.restore();
     profMark(ctx, 'hero');
+    const wf = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k });
+    if (this.pieces.length) drawPieces(this.pieces, wf, 'front', this.pieceHost);
+    this.w4?.drawFront(wf, this.platforms, t);
+    this.spireCtx.end();
+    if (this.pieces.length) { drawPieces(this.pieces, ctx, 'screen', this.pieceHost); drawPieces(this.pieces, ctx, 'glow', this.pieceHost); }
     this.drawIris(ctx);
   }
 
