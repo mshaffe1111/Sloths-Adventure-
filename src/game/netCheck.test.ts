@@ -11,7 +11,8 @@ import { layDirect } from './direct/lay.ts';
 import { threadFixtureLevel } from './threadFixtureStage.ts';
 import { validateStage } from './levelCheck.ts';
 import { setDifficulty } from './difficulty.ts';
-import { netJoins, type Net } from './net.ts';
+import { netJoins, NET, type Net } from './net.ts';
+import type { Collectible } from './types.ts';
 import { NET_TOY, netToyLayout } from './direct/netHarness.ts';
 import { NET_KNOT_TOY, netKnotToyLayout } from './direct/netKnotHarness.ts';
 import { NET_SLIT_TOY, netSlitToyLayout } from './direct/netSlitHarness.ts';
@@ -45,3 +46,22 @@ for (const [id, lay] of TOYS) {
     setDifficulty('normal');
   });
 }
+
+test('a pickup held on a net he gets onto is in reach, with no ledge beside it (he climbs past it); one past the net is not (ENG-NETREACH)', () => {
+  setDifficulty('normal');
+  const st = layDirect(threadFixtureLevel(NET_TOY), netToyLayout('normal'), 'normal');
+  // (the tallest net, and a point in its mesh at least 150 px across from every ledge's end or more than 190 px above every ledge near it:
+  //  the ledge rule alone never counts it)
+  const n = [...(st.nets ?? [])].sort((a, b) => b.bottom - b.top - (a.bottom - a.top))[0];
+  assert.ok(n, 'the toy has a net');
+  const ledgeNear = (x: number, y: number) => st.platforms.some((p) => Math.max(0, p.x - x, x - (p.x + p.width)) <= 150 && p.y - y >= -14 && p.y - y <= 190);
+  let at: { x: number; y: number } | undefined;
+  for (let y = n.top + NET.hands; y < n.bottom - 40 && !at; y += 10) for (let x = n.x0 + 20; x <= n.x1 - 20 && !at; x += 10) if (!ledgeNear(x, y)) at = { x, y };
+  assert.ok(at, `no point on net ${n.id} away from every ledge`);
+  const petal = (x: number, y: number, id: number): Collectible => ({ id, x, y, type: 'flower', collected: false } as unknown as Collectible);
+  const on = { ...st, collectibles: [...st.collectibles, petal(at.x, at.y, 9901)] };
+  assert.deepEqual(validateStage(on).errors.filter((e) => e.includes('#9901')), [], `a petal on the net at (${at.x}, ${at.y})`);
+  // (and one well out past the net's side, the same height, is still out of reach)
+  const out = { ...st, collectibles: [...st.collectibles, petal(n.x1 + 400, at.y, 9902)] };
+  if (!ledgeNear(n.x1 + 400, at.y)) assert.ok(validateStage(out).errors.some((e) => e.includes('#9902')), 'a petal in the air past the net counts as reached');
+});

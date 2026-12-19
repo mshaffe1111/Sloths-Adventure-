@@ -7,7 +7,7 @@
  * Then it walks the graph from the spawn point and checks the exit, the checkpoints,
  * and the quota items are all reachable.
  */
-import { netJoins } from './net.ts';
+import { netJoins, netsHeld, netTouches } from './net.ts';
 import { goalCountsPetals } from './goals.ts';
 import { withSetting } from './settingDials.ts';
 import type { GeneratedStage } from './stageGenerator.ts';
@@ -1211,11 +1211,14 @@ function validateStageOn(stage: GeneratedStage, opts: CheckOptions): CheckResult
 
   // items must be near something reachable
   const heldGlide = skillHeldAt('glide', (cfg.worldIndex - 1) * 10 + cfg.miniIndex);
+  // (the nets he gets onto: a pickup held on one is touched as he climbs past it, with no ledge beside it, net.ts netsHeld)
+  const heldNets = netsHeld(stage.nets ?? [], plats, reach);
   const nearReachable = (x: number, y: number) => {
     for (const p of reachPlats) {
       const [x0, x1] = ext(p);
       if (dxTo(x0, x1, x) <= 150 && p.y - y >= -14 && p.y - y <= 190) return true;
     }
+    for (const n of heldNets) if (netTouches(n, x, y)) return true;
     // up the warm air he rode
     for (let i = 0; i < drafts.length; i++) {
       const u = drafts[i];
