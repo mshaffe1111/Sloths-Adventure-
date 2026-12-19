@@ -1,8 +1,5 @@
 # ENG-DOTQ: the level's NEW line goes first (Dot's queue), and the kit's line about a thing waits behind the level's line naming it
 
-**LEFT at the stop (1:52 PM):** gen2/darkBots.test.ts (touched: it imports engine.ts) still running alone, 35+ min; the other 116 files of the
-touched + queue set are in (873/875, the 2 inherited). If it finishes, its result goes at the end of logs/qset-head-ec1c74a37.txt.
-
 Engine lane. Brief: reference/handoffs/briefs-1219/eng-dotq.txt (ccr-30301e37-pzupmq 9ee472b93). Start **11:44 AM ET** (date).
 Base **60e9d8e5a** (release-0.10.15, REL-45 M3). Branch **t-eng-dotq**. Code head **ec1c74a37**; report and logs after it.
 Every row below was CHECKED by me (ENG-DOTQ) with its log, unless it says REPORTED.
@@ -57,7 +54,7 @@ by GAME time), plays-dotq.sh, analyze.py (laid lines' landing x and the flicker 
 | tsc | EXIT 0 | tsc-ec1c74a37.txt |
 | generalitycheck | PASS (26 literals, 26 known) | generality-ec1c74a37.txt |
 | lockall --layouts 16 --check vs base 60e9d8e5a | **lock: 102/102 stages unchanged** (and on 647d1f6a9 earlier: 102/102). Its "gen2 gained verdicts and drops (not hashed)" line is the check's note on unhashed data, not a change | lock-head-ec1c74a37.txt (base record lock-base-60e9d8e5a.txt, .json.gz) |
-| touched + every queue/dot test (117 files: touched.ts 60e9d8e5a, 87, + every dot/queue/story/help/lesson/want file) | 116 files without darkBots: **875 tests / 873 pass / 2 fail**; the 2 are netCaughtRow normal/easy ("not over the card: after it, his first"), the same red on base 60e9d8e5a (qset-base-60e9d8e5a.txt #376/#377): INHERITED (the lead 11:54 AM, REL-45 rewrites it). queueThree, storyNoTwice, every dot/queue/story/help/lesson file green. gen2/darkBots.test.ts (imports engine.ts): **STILL RUNNING at 1:52 PM (35+ min under load): NOT PASSED, not failed**; its run's own output is held behind it (node prints in file order) | qset116-head-ec1c74a37.txt; qset-head-ec1c74a37.txt (darkBots' run) |
+| touched + every queue/dot test (117 files: touched.ts 60e9d8e5a, 87, + every dot/queue/story/help/lesson/want file) | 116 files without darkBots: **875 tests / 873 pass / 2 fail**; the 2 are netCaughtRow normal/easy ("not over the card: after it, his first"), the same red on base 60e9d8e5a (qset-base-60e9d8e5a.txt #376/#377): INHERITED (the lead 11:54 AM, REL-45 rewrites it). queueThree, storyNoTwice, every dot/queue/story/help/lesson file green. gen2/darkBots.test.ts (imports engine.ts) ran alone in the first run, 43 min under load: that run, all 117 files, **917 tests / 915 pass / 2 fail** (the same 2 inherited), darkBots' 42 tests all pass (#363-#404) | qset116-head-ec1c74a37.txt; qset-head-ec1c74a37.txt (darkBots' run) |
 
 ### The two 4-8 faults as replays (DIRECT-48's 76da216d5 page timings; Easy is Help, the kid replays run on Help)
 (a) fresh, the collar (laid 2850, first lookout 3260, the keeper's must at 3217), where it first goes on the card, base -> head:
@@ -146,6 +143,6 @@ FLICKER total: base 0, head 1 (15 play pairs)
   line, 1 px before the row). Hold it where lines START (the queue), and at the send too.
 
 ## Hours and cost
-- 11:44 AM to 1:52 PM ET (date): about 2 h 10 min. Budget 1 h 45; the lead moved the plays' hard stop to 2:15 PM. The overrun is four head restarts as the
+- 11:44 AM to 1:53 PM ET (date), DONE sent; darkBots' result landed at 2:02 PM and is in the bar above. Budget 1 h 45; the lead moved the plays' hard stop to 2:15 PM. The overrun is four head restarts as the
   rulings came (12:19, 12:52, 1:09 PM) and one page-bot measurement fix.
 - Cost: get_session reports no figure for this session; not known here.
