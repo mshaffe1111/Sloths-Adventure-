@@ -1,0 +1,45 @@
+ENG-BOTS1: THE BOTS PLAY LIKE A PERSON AT FIVE PLACES, FIVE JOBS. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run right before you write it, pasted. Every
+hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Every push carries
+[skip ci].
+
+WHY: a level is never shaped around a bot (RULES). Three levels in progress (4-7, 4-8, 4-9) now have places where a PERSON passes
+(scripted runs and real-page plays prove it) and the castBots bots are rescued. Until the bots play those places as a person does,
+castBots can't measure those levels. You fix the BOTS, never a level.
+
+BASE: release-0.10.16 at f0aef5788 (4-8, ENG-DOTQ). BRANCH t-eng-bots1. YOUR FILES: the bots only (tools/inspect/firsttimer.ts and the
+bot tools beside it, tools/direct castBots/slideBots/tierBots, their tests: src/game/firstTimerBot.test.ts and the bot tests next to it).
+NEVER src/game/direct/level*.ts, any level's data, or engine play code. To reproduce 4-7 and 4-9, make a SCRATCH worktree that merges
+t-direct-47 at d94d0aae1 and t-direct-49 at the head the lead names (ask; it is moving) onto your base. Never commit those merges to
+t-eng-bots1: your commits must cherry-pick cleanly onto any line.
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief. On the
+branches named below: each job's logs.
+
+JOB (1), A FALL INTO A WALLED ZONE (4-9, t-direct-49): after a miss he lands on the ring below inside a walled zone; the bot walks
+FORWARD to the pillar and stops, though its route knows "the way on is 270 px up"; the zone's only vine is 76-1,340 px BEHIND it. A
+person turns round and climbs it. Logs: t-direct-49 reference/qa-reports/DIRECT-49/logs/castbots/misses-s1-3-77137bcbb.txt (every
+rescue named by cause: the "pillar turn-back" rows). Fix: when the way on is up and no way up lies ahead in the bot's sight, it turns
+back to the nearest climb behind it in the same enclosed stretch.
+JOB (2), THE TOP OF A LONG VINE (4-7, t-direct-47): on the two 1,800 px catch vines (lip D x 31,426, lip E x 45,926) the bots stop
+about 220 px under the top floor ("on a vine ... with no way on"), sit 10-14 s, and the adult lets go. A scripted hold-up climbs to
+the top floor in 8.3 s with no stop (t-direct-47 tools holdup47.mts, logs/holdup47-1800.txt; rows: logs/castbots/rows-fake-
+a86b45133.jsonl, kid rows stall too). Find why the top floor is out of the bot's sight or plan on a long vine, and fix it.
+JOB (3), A VINE CAUGHT IN MID-AIR (4-7): child Normal seed 17, thrown off lip E with the leaf held, catches lip E's vine in the air,
+climbs to y ~5,890, then jumps LEFT off it instead of stepping right onto the floor; 8 fall-backs, rescued. Climbed from the bottom,
+the same bot steps off fine. Trace: t-direct-47 logs/castbots/trace-child-normal-s17-frames231-262.txt.
+JOB (4), STILL ON A CRUMBLE (4-9): the kid bot stands still on a crumbling ledge after a vine and falls when it gives
+(ENG-SPIRECRUMBLE's REPORT on t-eng-spirecrumble f269c02f3, "a bot weakness"). A person walks on.
+JOB (5), FLOOR V's VEILS (4-8, your base): three headless rescues where the real page passes the same seeds (REL-48
+logs/rescues-4-8-f58aa94ad.jsonl: kid Easy s39 x 17,153; child Normal s7 x 16,316 then stalls 17,561 and 18,015; child Normal s22
+x 15,131 then stalls 15,479 and 17,101; the page plays: SHRINE, 0 rescues). Find where the headless bot and the page bot part.
+
+THE BAR (one final head): each job a plant or toy test, RED on base and GREEN on head, in firstTimerBot.test or beside it; the named
+rescues gone in castBots on the scratch merge (4-7 seeds 1-40 both settings; 4-9 seeds 1-12 both; 4-8 seeds 1-40 both); castBots of
+4-1..4-6 seeds 1-12 both settings: NO ROW WORSE than base, each change named; slideBots and tierBots no worse; realReach unchanged
+(it is not a bot of yours); the lock 102/102 (you change no build); tsc; every test file you touched, each in its own process. A bot
+must never pass a place a person can't: if a change lets a bot through by something a thumb can't do, it's wrong.
+CHECKPOINTS: (a) 25 min: the scratch merge named, and each job's cause found (the line in the bot, with numbers), and WAIT FOR GO;
+(b) jobs (1)-(3) with their tests; (c) final.
+BUDGET 2 h from GO, hard stop 2 h 45 from start. If you stop, push, and write the exact next step at the top of your REPORT
+(reference/qa-reports/ENG-BOTS1/REPORT.md).
