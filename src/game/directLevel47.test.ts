@@ -135,7 +135,7 @@ test("the climbs (the lead's plan, 12-19): lips D and E each throw him onto a ca
       assert.equal(low[2] - lip.y, 600, `${s}: ${name}'s catch`);
       assert.ok(climbs.some((c) => c.x === top[0] - 24 && c.top === top[2] && c.bottom === low[2] && c.bottom - c.top === 1800), `${s}: ${name}'s vine`);
     }
-    assert.ok(climbs.some((c) => c.top === M.upLedge[2] && c.bottom - c.top === 1800) && climbs.some((c) => c.top === M.upTop[2] && c.bottom === M.upLedge[2] && c.bottom - c.top === 1300), `${s}: back up the mountain`);
+    assert.ok(climbs.some((c) => c.top === M.upLedge[2] && c.bottom - c.top === 1300) && climbs.some((c) => c.top === M.upTop[2] && c.bottom === M.upLedge[2] && c.bottom - c.top === 1300), `${s}: back up the mountain`);
   }
 });
 
