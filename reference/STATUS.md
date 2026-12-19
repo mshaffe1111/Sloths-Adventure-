@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:36 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 3:43 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -281,3 +281,10 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   0 lost / hits / rescues / errors, 'Flawless!', petals 27/27, 9 cards. Every still LOOKED at (title cards, nets, knots, the falls, the dives, the
   shrine, the cleared cards). 4-5's card offers 'Next stage 4-D': Dot's flight sits after 4-5 by design (extraStages.ts, Matt 10-25), not a fault.
   CI 50535780640 at 3:36 PM: 10 done all success, 20 running, 1 queued, 0 failed (CHECKED via the API).
+- 3:43 PM ENG-MOSSEND realReach job pushed 78237206a (9847ab61f + 78237206a over 7bde1b1fa; diff READ: realReach.ts only + realReachMoss.test.ts).
+  Causes REPORTED as measured on 4-7 (d8da67aa9 + 7bde1b1fa, scratch): (a) the steer capped a moss throw at run speed and braked it short (fix: flung off
+  the moss, his own speed is the cap; the lip move also presses on the lip frame); (b) a floor's stretch ran onto the rest pool's moss (fix: a stretch
+  ends where the moss takes him); (c) found: the last lip's played ending stayed latched after the shrine, so every later pickup read missed (fix:
+  placeAt ends it). REPORTED 4-7 after: exit true, missed 0, traps none, both settings. Asked: (c) reaches 3-8, 3-9, 4-4 (each lays edgeExit), so
+  realReach base vs head on those three, both settings, each changed line named; directLevel38/39/44; slideBots; moss files; the lock. CI 50535780640:
+  16 of 31 done, all success.
