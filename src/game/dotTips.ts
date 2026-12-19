@@ -299,6 +299,18 @@ export function laidAhead(thing: string, hints: readonly { x?: number; text: str
 }
 
 /**
+ * ENG-DOTQ (the lead's ruling 12-19 12:52 PM): a line the level lays at a place (its teach or its story line), not shown yet, is due
+ * within `dist` px ahead of him (`dir` as laidAhead). A repeat of a general line does not start then: it would yield to that line at once.
+ */
+export function laidSoon(hints: readonly { x?: number; text: string; teach?: true; story?: string; shown?: boolean; beforeX?: number }[], x: number, dir: 1 | -1 | 0, dist: number): boolean {
+  return hints.some((h) => {
+    if (h.x === undefined || h.shown || !(h.teach || h.story) || (h.beforeX !== undefined && x > h.beforeX)) return false;
+    const ahead = dir === 0 ? Math.abs(h.x - x) : (h.x - x) * dir;
+    return ahead >= 0 && ahead <= dist;
+  });
+}
+
+/**
  * How far above or below a zone's box (world px) he may be and still be "near" it for its zone line: a third of an upright phone's view,
  * so the zone is on his screen when Dot names it. 3-1's first look (TAIL-31-a): the line's proximity read x only, so a spore zone
  * ~3,000 px down a DOWN tower fired "Sleepy spores puff out here." at spawn.

@@ -107,7 +107,7 @@ export interface GuideView {
   kickNear: boolean;
   /** ENG-DOTQ: the stage's own lines (proto.hints: each one's place, words, the thing it names, shown yet): a kit line about a thing that one of
    *  them names just ahead of him waits behind it (DotGuide.tsx TickEnv.laidAhead, dotTips.ts laidAhead) */
-  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; shown?: boolean; beforeX?: number }>;
+  hints: ReadonlyArray<{ x?: number; text: string; thing?: string; teach?: true; story?: string; shown?: boolean; beforeX?: number }>;
   boss: boolean;
   chase: boolean;
   /** the camera is showing something (a puzzle room's far gate, a boss's entrance, a stage's reveal): lines that can wait, wait */

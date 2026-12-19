@@ -328,6 +328,9 @@ export interface TickEnv {
   /** ENG-DOTQ (the lead's ruling 12-19 12:19 PM): a line the level lays naming this line's thing stands just ahead of him (dotTips.ts
    *  laidAhead): this general line does not start; it waits behind the level's line, and once that has shown the thing is taught */
   laidAhead?(l: GuideLine): boolean;
+  /** ENG-DOTQ (the lead's ruling 12-19 12:52 PM): a line the level lays, not said yet, is due within GUIDE.blinkMs of his walk ahead
+   *  (dotTips.ts laidSoon): a REPEAT does not start now (it would yield to that line at once, and blink) */
+  laidSoon?(): boolean;
 }
 
 /**
@@ -575,8 +578,9 @@ export class GuideQueue {
     // (the goal line waiting holds the level's other lines (it goes next, ENG-QUEUE4), but not its NEW one)
     if (this.waiting.some((x) => x.line.goalNext) && !this.waiting.some(first)) return false;
     const early = !!cur && !unseen && now - cur.startedAt < GUIDE.minShowMs;
-    // (ENG-DOTQ: a card that has just landed keeps the screen GUIDE.blinkMs: no blink)
-    if (cur?.landedAt !== undefined && now - cur.landedAt < GUIDE.blinkMs) return false;
+    // (ENG-DOTQ: a FIRST showing that has just landed keeps the screen GUIDE.blinkMs: no blink. A repeat (Showing.rep) yields at once, as
+    //  QUEUE4 ruled; it does not start when the level's line it would yield to is that close ahead (mayStart, TickEnv.laidSoon))
+    if (cur?.landedAt !== undefined && !cur.rep && now - cur.landedAt < GUIDE.blinkMs) return false;
     if (!this.calm || !cur || !general(cur.line) || cur.line.anyway || cur.line.ctest || env.hold || env.danger || now < CALM.startMs) return false;
     let w: Waiting | null = null;
     for (const x of this.waiting) {
@@ -1017,6 +1021,9 @@ export class GuideQueue {
    *  in full gives way to it by this too (ENG-MUST (B)) */
   private mayStart(b: Waiting, now: number, env: TickEnv): boolean {
     if (env.hold) return false;
+    // (ENG-DOTQ: a repeat, a general line said before, does not start with the level's own line due a blink away ahead: it would be cut
+    //  at once. It waits and comes after that line)
+    if (general(b.line) && !b.back && (this.saidAt.has(b.line.key) || (this.heard.get(norm(b.line.text))?.n ?? 0) > 0) && env.laidSoon?.()) return false;
     if (env.danger && !isUrgent(b.line) && !b.line.anyway) return false;
     // (the cards he asked for by tapping: only the breath, R-165.175; on the phone, a card a warning cut short too: it comes back to be
     // read in full, not 30 s later)

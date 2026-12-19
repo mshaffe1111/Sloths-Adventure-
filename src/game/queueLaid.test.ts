@@ -370,3 +370,32 @@ test('5i. F2 in the queue, 4-2\'s adult page timing: the kit\'s chime line, sent
   assert.ok(row && row.x <= 5500 + allowance(280), `the row on the card at its place (5500): ${trace(said)}`);
   assert.ok(!kit || kit.t > row!.t, `the kit's chime line did not start ahead of the row: ${trace(said)}`);
 });
+
+test('5j. (the lead 12:52 PM) a REPEAT does not start while the level\'s line is due a blink\'s walk ahead: it comes after that line; a repeat up yields at once', () => {
+  const q = new GuideQueue(true, TIPS_GAP);
+  q.fadeK = FADE_K; q.readDone = true; q.seesScreen = true;
+  const dot = new DotSay(q, 'teach', new Set(), new Set());
+  const starts: Array<{ key: string; t: number }> = [];
+  let clock = 20000, soonFrom = Infinity, soonTo = -Infinity;
+  const step = (ms: number, at?: (t: number) => void) => {
+    for (const end = clock + ms; clock < end; clock += 1000 / 30) {
+      at?.(clock);
+      q.tick(clock, { danger: false, moveCount: () => 0, laidSoon: () => clock >= soonFrom && clock < soonTo } as never);
+      if (q.cur && clock - q.cur.startedAt >= 600) q.onScreen(clock);
+      dot.keep(clock);
+      for (const ev of q.drain()) if (ev.type === 'start') starts.push({ key: ev.show.line.key, t: Math.round(clock) });
+    }
+  };
+  // (4-8's opening, QUEUE4's reading: the fern clue goes up and the rocks teach cuts it 0.5 s in, Dot still flying; it waits behind the rocks
+  //  card to come back: a repeat, Showing.rep)
+  dot.say(FERN, clock); step(500);
+  dot.say(ROCKS, clock); step(3000);
+  // (the rocks card is tapped with the collar 0.9 s ahead of him: due within the walk the env says)
+  const T = clock;
+  soonFrom = T; soonTo = T + 900;
+  q.tap(clock);
+  step(3000, (t) => { if (t >= T + 900 && t < T + 900 + 1000 / 30) dot.say(COLLAR, t); });
+  const fern2 = starts.filter((s) => s.key === FERN.key)[1], collar = starts.find((s) => s.key === COLLAR.key);
+  assert.ok(collar, `the collar said: ${JSON.stringify(starts)}`);
+  assert.ok(!fern2 || fern2.t > collar!.t, `the repeat did not start before the collar (fern ${fern2 ? fern2.t - T : '-'} ms, collar ${collar!.t - T} ms after the tap)`);
+});
