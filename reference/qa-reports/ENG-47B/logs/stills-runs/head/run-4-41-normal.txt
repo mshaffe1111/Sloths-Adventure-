@@ -1,0 +1,21 @@
+shot /tmp/claude-0/s/416289399975/stills-head/4-41-normal-shadow-upright.jpg {"x":1113,"y":814,"vx":549,"rocks":["warn","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-41-normal-rock-lies-upright.jpg {"x":1534,"y":999,"vx":549,"rocks":["lie","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-41-normal-over-rock-upright.jpg {"x":2573,"y":1262,"vx":578,"rocks":["gone","lie"]}
+run 4-41 normal upright: shrine reached, hearts lost 1, lives lost 0, moments missed none; frame gaps n 469 median 17 p95 50 max 67 ms, over 50 ms 9 (stills' captures included)
+  gap over 50 ms {"ms":50,"at":1.65,"x":692,"moss":true,"rocks":"idle/idle"}
+  gap over 50 ms {"ms":50,"at":1.87,"x":802,"moss":true,"rocks":"idle/idle"}
+  gap over 50 ms {"ms":50,"at":9.05,"x":3804,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":9.2,"x":3840,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":9.5,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":9.65,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":9.95,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":10.47,"x":3868,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":50,"at":10.52,"x":3868,"moss":false,"rocks":"gone/gone"}
+shot /tmp/claude-0/s/416289399975/stills-head/4-41-normal-shadow-sideways.jpg {"x":830,"y":689,"vx":549,"rocks":["warn","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-41-normal-rock-lies-sideways.jpg {"x":1544,"y":1003,"vx":549,"rocks":["lie","idle"]}
+shot /tmp/claude-0/s/416289399975/stills-head/4-41-normal-over-rock-sideways.jpg {"x":1727,"y":1010,"vx":549,"rocks":["lie","warn"]}
+run 4-41 normal sideways: shrine reached, hearts lost 0, lives lost 0, moments missed none; frame gaps n 579 median 17 p95 33 max 67 ms, over 50 ms 2 (stills' captures included)
+  gap over 50 ms {"ms":67,"at":10.8,"x":3867,"moss":false,"rocks":"gone/gone"}
+  gap over 50 ms {"ms":67,"at":10.87,"x":3867,"moss":false,"rocks":"gone/gone"}
+EXIT 1
+EXIT 1
