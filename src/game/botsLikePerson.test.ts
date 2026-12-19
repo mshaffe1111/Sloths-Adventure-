@@ -4,6 +4,9 @@
  * the fix (base f0aef5788) and GREEN after.
  *   1. a fall into a walled zone (4-9's ring zones): he turns back to the zone's climb, however far behind him, never one past a wall
  *      (backOutStep, backStretch).
+ *   2-3. a long vine caught in the AIR (4-7's 1,800 px catch vines): his place on the way follows him up it, and at its top he steps on
+ *      to the way, never jumping back off it toward the lip he was thrown from (followVine).
+ *   4. a crumble: he never stands a beat on one (the pad pause, padPause), as on 4-9's crumbling ledge at a vine's top.
  */
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -60,6 +63,77 @@ for (const [name, who] of WHO) {
       assert.ok(r.backOuts >= 1, `seed ${seed}: never backed out (x ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)}; stuck ${JSON.stringify(r.stuck)})`);
       assert.ok(top > 3200, `seed ${seed}: never up on the storey past the pillar (furthest up there x ${Math.round(top)}; now ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)})`);
       assert.equal(r.stuck.filter((s) => s.rescued).length, 0, `seed ${seed}: rescued ${JSON.stringify(r.stuck)}`);
+    }
+  });
+}
+
+/**
+ * 4-7's catch vines, as laid (lip D, adult Normal 1): thrown off the lip, he catches the 1,800 px vine in the air; the way runs down into
+ * the pit, along it and up the vine (its points 65 past the lip's: Progress.step follows only 40 on). A person climbs and steps onto the
+ * top floor. Before: the climb counted no progress, and at the top he jumped LEFT, back toward the lip, and fell to the pit floor.
+ */
+const CATCH = (() => {
+  const T = 3000, VX = 1450, TOP = T - 1000, BOT = T + 800;
+  return {
+    T, VX, TOP,
+    platforms: [block(1, 0, T, 1000, 900), block(2, 1000, BOT, 600, 300), block(3, VX + 20, TOP, 2600)],
+    vines: [trunk(10, VX, TOP, BOT)],
+    route: [
+      ...Array.from({ length: 40 }, (_, i) => ({ x: 40 + i * 24, y: T })),
+      ...Array.from({ length: 20 }, (_, i) => ({ x: 1000 + i * 22, y: T + 40 * (i + 1) })),
+      ...Array.from({ length: 75 }, (_, i) => ({ x: VX, y: BOT - i * 24 })),
+      ...Array.from({ length: 100 }, (_, i) => ({ x: VX + 24 + i * 24, y: TOP })),
+    ],
+  };
+})();
+
+for (const [name, who] of WHO) {
+  test(`${name}: a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it`, () => {
+    for (const seed of [1, 2]) {
+      const r = new FirstTimerRun('1-1', seed, who, { route: CATCH.route, cap: 12, rescueAfter: 1000 });
+      r.sim.bare(CATCH.platforms, CATCH.vines);
+      r.sim.stand(900, CATCH.T);
+      r.prog.relocate(r.sim.p);
+      // (caught in the air 100 px over the lip's height, his place still at the lip)
+      r.sim.fly(CATCH.VX, CATCH.T - 100, 0, 0);
+      r.sim.p.climbing = true;
+      let lowest = -Infinity, onTop = -1;
+      const frame = r.sim.frame.bind(r.sim);
+      r.sim.frame = (pad) => {
+        frame(pad);
+        const p = r.sim.p;
+        lowest = Math.max(lowest, p.y);
+        if (onTop < 0 && p.grounded && Math.abs(p.y - CATCH.TOP) < 4 && p.x > CATCH.VX + 20) onTop = r.t;
+      };
+      r.play();
+      assert.ok(lowest <= CATCH.T - 90, `seed ${seed}: fell off the vine (down to y ${Math.round(lowest)}, the catch at ${CATCH.T - 100})`);
+      assert.ok(onTop >= 0 && onTop < 7, `seed ${seed}: not on the top floor within 7 s (${onTop})`);
+    }
+  });
+}
+
+/**
+ * A crumble on the way (4-9's crumbling ledges, a 110 px one): he hops on and goes on. The pad pause (a beat on a small floor before he
+ * flicks on) stood him still on it while it gave: 4-9 kid Normal 1, set on the crumbling ledge by a vine's top-out, stood 0.43 s.
+ */
+for (const [name, who] of WHO) {
+  test(`${name}: on a crumble he never stands a beat`, () => {
+    for (const seed of [1, 2, 3, 4]) {
+      const r = new FirstTimerRun('1-1', seed, who, { route: Array.from({ length: 160 }, (_, i) => ({ x: 100 + i * 24, y: Y })), cap: 8, rescueAfter: 1000 });
+      const crumble = { ...block(2, 1100, Y, 110), type: 'fragile', crumbleAfter: 0.6 } as Platform;
+      r.sim.bare([block(1, 0, Y, 1000), crumble, block(3, 1310, Y, 2600), block(4, 0, Y + 300, 4000, 300)]);
+      r.sim.stand(600, Y);
+      r.prog.relocate(r.sim.p);
+      let still = 0, most = 0;
+      const frame = r.sim.frame.bind(r.sim);
+      r.sim.frame = (pad) => {
+        frame(pad);
+        const p = r.sim.p;
+        still = p.grounded && r.e.standingOnId === 2 && Math.abs(p.vx) < 20 ? still + 1 : 0;
+        most = Math.max(most, still);
+      };
+      r.play();
+      assert.ok(most <= 2, `seed ${seed}: stood still on the crumble ${most} frames`);
     }
   });
 }

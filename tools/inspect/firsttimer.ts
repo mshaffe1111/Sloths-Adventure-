@@ -1696,6 +1696,9 @@ export const LEAF_HOLD = { vy: 150, age: 0.4 } as const;
  *  the rule alone let go, folded it, and opened it again, frame after frame: 4-85's kid fluttered down short into the moss, ENG-42A P8) */
 /** a far side at most this far under his ledge (px) is read for a double by a bot that knows the leaf (jumpFor) */
 const LEAF_LOW = 200;
+/** a vine he holds (followVine): a route point within `across` px of its x is on it; one at most `below` px under his feet is not behind
+ *  him; the next `look` points are searched; a point within `topBand` px of its top's height is the way on from its top */
+const VINE_FOLLOW = { across: 40, below: 40, look: 200, topBand: 80 } as const;
 /** backing out of a soft pit (backOutStep): the way on at least `deep` px over him, a climb in the stretch he is shut in on his floor
  *  (backStretch: to its drop or to a wall over a double's rise, either way) whose top is a ledge's (within `ledge` px of its end), reached
  *  within `at` px; given up after `give` s. (`reach` was a flat 500 px: 4-9's walled ring zones keep their vine 741-1,451 px from where a
@@ -4912,6 +4915,10 @@ export class FirstTimerRun {
       //  the water, ENG-24 drop toy gap280, middle Normal 17 lives. Every other river keeps it as it was (its bots' plants are measured on
       //  it, riverRide.test; the general change is ENG-24 REPORT's suggestion)
       if (here && here.width < 220 && !this.padPause && !(PAD_SKILL.keepHopping && here.pad) && !(SKILLS.ride && SKILLS.handed && SKILLS.dropOnLog && here.drift && here.drift.dir === dir && this.lianaRiver(here))) this.padPause = { until: t + between(this.r, [0.25, 0.5]), id: here.id };
+      // (never a beat on a CRUMBLE: it gives under him while he stands. A person who has seen one shake walks on off it; the beat let
+      //  4-9's crumbling ledge at a vine's top give under the kid, who had been set on it by the vine's own top-out (ENG-SPIRECRUMBLE's
+      //  'a bot weakness', ENG-BOTS1 job 4))
+      if (this.padPause && here?.type === 'fragile') this.padPause = null;
       if (!this.padPause) return side(pullBack ? (-dir as -1 | 1) : dir);
     }
     if (this.padPause) {
@@ -9132,6 +9139,33 @@ export class FirstTimerRun {
     this.prog.best = Math.max(this.prog.best, bi);
   }
 
+  /**
+   * HIS PLACE FOLLOWS HIM UP A VINE (ENG-BOTS1 jobs 2-4). Progress.step follows him only VINE_FOLLOW.window points on, so a vine caught in
+   * the AIR past that (4-7's 1,800 px catch vines: thrown off a lip, caught 46+ points on, cur 1310 at the lip x 30445 while he climbed at
+   * 31426) or a vine the route does not run up (it arcs from the vine's foot to the ledge beside: 4-9's x 6000) left his place behind:
+   * the climb counted no progress ('on a vine ... with no way on', 13-20 s) and at the top the way on read behind and below him, so he
+   * jumped off LEFT (4-7 adult Normal 1, child Normal 17) or stepped onto the crumble on the wrong side (4-9 kid Normal 1). While he holds
+   * a climbing vine and the point he is at is not on it at or over his feet, he is put at the first point ahead that is: on the vine's
+   * column at or over his feet, or at its top's height within LEVEL_REACH (the way on from its top). Only points of the way's own,
+   * ahead of him, never past a pin (Progress.ahead): he is where he is, on the vine, and the way on from there is what a person sees
+   */
+  private followVine(p: PlayerState): boolean {
+    if (!p.climbing) return false;
+    // (the trunk in his hands: the engine's own (nearTreeVine, kept while he climbs); PlayerState.climbingVineId is not set on a climb)
+    const v = (this.e as unknown as { nearTreeVine?: Vine | null }).nearTreeVine;
+    if (!v || v.vineType !== 'tree_climb') return false;
+    const pts = this.prog.pts, cur = this.prog.cur;
+    if (!pts.length) return false;
+    const col = (q: Pt) => Math.abs(q.x - v.x) <= VINE_FOLLOW.across && q.y >= v.topY - VINE_FOLLOW.across && q.y <= v.bottomY + 10;
+    // (a point on the vine at or over his feet, or the way on at its top's height: where his place belongs while he holds it)
+    const fits = (q: Pt) => (col(q) && q.y <= p.y + VINE_FOLLOW.below) || (Math.abs(q.y - v.topY) <= VINE_FOLLOW.topBand && Math.abs(q.x - v.x) <= LEVEL_REACH);
+    if (fits(pts[cur])) return false;
+    for (let k = cur + 1; k < Math.min(pts.length, cur + VINE_FOLLOW.look); k++) {
+      if (!pts[k].rope && fits(pts[k])) return this.prog.ahead(k);
+    }
+    return false;
+  }
+
   private closeStuck(_rescued: boolean) {
     this.stuckOpen = null;
     this.noProg = 0;
@@ -9143,6 +9177,7 @@ export class FirstTimerRun {
     // (on a soldiers' hanging line he still holds a line: the route's rope points along the chain are his to follow, 4-4, ENG-44A)
     const onLine = p.isVineSwinging && !!sim.vines.find((q) => q.id === p.swingVineId)?.line;
     let more = this.prog.step(onLine ? { x: p.x, y: p.y, hanging: true } : p);
+    if (this.followVine(p)) more = true;
     if (p.grounded && this.airFrom && this.landedAhead(p)) more = true;
     // landings: did the jump get him on?
     const held = p.climbing || p.isVineSwinging || p.hanging;
