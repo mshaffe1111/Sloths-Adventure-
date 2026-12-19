@@ -1,0 +1,78 @@
+DIRECT-47: 4-7 "OFF THE EDGE", THE WHOLE LEVEL AS DATA, ONE SITTING, CLOCK ON. Role level, Opus 5.5 high. The lead:
+session_01FhBbYNaMzqjyr4Y3Ldjhke (send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, pasted.
+Every hash is pasted from git's own output, never typed. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run.
+Other lanes run beside you (the 0.10.15 release, 4-9's spire pieces). Touch only 4-7's files and rows. Every push carries [skip ci].
+
+BASE: ENG-47B's final head on t-eng-47b (the lead names it in your first message; code frozen at b61858ba7). Every 4-7 piece and its
+painted art is wired there: the moss slide (dips, rises, lips), two roads at a lip, the speed camera, rocks across a slope, the side
+fall's spray, the half-pipe, the last lip, the rest nook, slideBots and realReach. BRANCH t-direct-47 (checked free 12-19).
+The bots on this base lack the release's bot fixes (ENG-BOTLEAF leafStepOff/diveStand, ENG-BOTLEAF2 ropeAlong/climbFirst,
+ENG-NETREACH). LAY AND PLAN NOW; run castBots only after you merge release-0.10.15 at the FREEZE head the lead names (ONE merge commit,
+every conflict read from both sides, both sides' tests kept). A conflict you cannot read, or a red that is not your data: STOP, tell
+the lead. The release unions 4-7 later.
+
+READ FIRST (nothing else unless the build needs it): from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md,
+reference/cards/level.md, this brief, reference/STAGE-RULES.md, reference/design/v2/w4-mix.md "Rulings across the world" and
+"4-7 Off the Edge". On your base: reference/qa-reports/ENG-47A/PLAN.md and REPORT.md (the pieces, their toys 4-40..4-43 and 4-95,
+the direct/*Harness.ts files that lay them) and reference/qa-reports/ENG-47B/REPORT.md (the art and what changed), and
+src/game/direct/level46.ts for how a direct level is written, its panel and its story card rows (read only).
+
+THE LEVEL ("the slowest animal in the forest is the fastest thing on the mountain"): about 2:15 quick, NEVER under 2:00 (Matt 12-19:
+World 4 ships as it is; the 2-minute floor stands), Normal target 35. In order:
+ 1. The top: a floor where he starts, the gorge he fell into in 4-1 in view below. No words. PLAN QUESTION (a): how the opening shows
+    the gorge with the pieces that exist (no new camera piece; if it needs one, say so and lay without it).
+ 2. The first moss slope over a flat: he slides and can't stop; the surprised face (his first slide) is the joke. Safe: it ends on a flat.
+ 3. Long slopes into dips: the speed comes from the ground; no input to keep going, a tap jumps.
+ 4. Lips throw him in an arc; hold Jump and the leaf carries him over a gap (the leaf is known from 4-2).
+ 5. Two roads at a lip: jump at the lip for the high line (petals, the find); no jump takes the low road, always safe, never a pit.
+ 6. A rest pool between runs: a flag, a heart, the falls loud; the story panel (below).
+ 7. Rocks drop across a slope ahead, a shadow first; jump it or leaf over. A side fall's spray pushes a glide.
+ 8. The long one: the longest slide, through a spray curtain behind a fall; the half-pipe throws him up, back and down.
+ 9. The last lip at a sheer drop: the one stop in the stage. Dot says nothing. He steps off on purpose, and the leaf carries him down
+    into the white to the river: a short played ending (World 4 ruling 5: never a long single glide test).
+EASY (never harder in any number): slower rocks with longer shadows, wider landings (the pieces' own Easy); nothing removed.
+LEFT OUT (the design's list): rocks that chase him; "Same gorge. Your way this time."
+UPRIGHT and SIDEWAYS: every landing he must reach, every lip's throw and every rock's shadow ahead of him, in one screen at speed.
+
+STORY IN A BOX (Matt 12-15): ONE panel at the rest pool, laid by id ('slide.rest'); its two lines in storyStage.ts ONLY (one row;
+storyNoTwice green), on the plate that room shows (name it at (a)):
+   D: "Pokey, you're going FAST."
+   P: "I'm not. The mountain is."
+THE OTHER WORDS (the lead's; verbatim; each held in ONE place and pinned in directLevel47.test.ts; every teach row `teach: true`):
+- the stage row (world 4 row 7): name 'Off the Edge', line 'Wet moss all the way down. The mountain does the running.'
+- the first slide: NO words (the face is the joke).
+- the moss, taught on the flat after the first slide, where he stops: Dot "On wet moss you slide. You can still jump!"
+- the first two roads, before that lip, in time to read: Dot "Jump at the edge for the high road!"
+- the rocks: if the kit (ENG-47A's rocks piece, W4Host.tip) has a lesson line, it is the kit's: lay nothing and tell me its words.
+  If it has none: Dot "A shadow means a rock. Jump it!" where he first sees a shadow.
+- The moss lesson and the roads lesson: if the kit already has a line for either, tell me both and lay nothing for it.
+- the last lip: nothing. No ending line.
+- Pokey's journal '4-7' (pokeyJournal.ts, replacing the old leaf-down-the-cliff row):
+  "Slid down the whole mountain on wet moss. The quickest I've ever been anywhere was down."
+- KEEP, not yours to change: stageClue '4-7' ('Soft Landing') and a wayside line way.4-7 if one exists (find it; said ONCE, laid at a
+  calm spot).
+- The old 4-7's hint rows (the old leaf-down-the-cliff stage) go dead as the old 4-3..4-6 rows did; none may show. Invent no other
+  line: if a beat needs one, ask. ONE card per moment; a line held or dropped on the page is the engine line's: STOP with the trace.
+
+THE JOB (data only): src/game/direct/level47.ts, its line in direct/registry.ts, directLevel47.test.ts, the panel row in
+storyStage.ts, the stage row, the journal row, the wayside trigger. An engine or piece fault STOPS you: one line to the lead with the
+log; never patch it here. Any test that pinned the OLD 4-7 by id is re-found BY PROPERTY (throwing when nothing is found), each named
+in the REPORT; run every test file naming '4-7' (tools/** included) right after the level is laid.
+CHECKPOINTS (evidence each): (a) 20 min: the plan (each beat with x and y ranges; each run's slope, dips, rises and lips; the two
+roads' high and low lines and where the petals and the find sit; the rest pool's flag/heart/panel and its plate; each rock's shadow and
+drop; the spray; the long one and the half-pipe; the last lip and the ending; the opening's answer; Easy's changes; the words' spots)
+and WAIT FOR GO; (b) the whole level playable: castBots' counts line (after the release merge); (c) final.
+THE BAR (the level card, plus): your FIRST full run right after it is laid: the whole unit suite in the background (every red read) AND,
+by name: rollGuard, groundwork, thread, storyNoTwice, w4Runtime, coveragecheck, knowncheck, registrycheck. Then: tsc; layDirect's checks
+clean on 4-7 both settings (every moss/lip/rock/spray check the kit has; name them); directLevel47.test.ts green; the 4-7 piece tests
+(mossSlide, mossCam, mossEdge, mossPipe, mossRoads, mossRocks, mossSpray, slideBots.test, mossArt) each in its own process;
+castBots 4-7 seeds 1-40 both settings: every tier to the exit, NO RUN UNDER 2:00, quick median >= 2:15, 0 strands, rescues named;
+slideBots on 4-7 seeds 1-12 both settings, fake AND touch input; realReach 4-7 both; pickupCheck 4-7 both (every petal reachable);
+seedlist --check both; paintcheck 4-7; the lock vs your base: ONLY 4-7 moved (named); drawcheck 4-7 ALONE both ways; the frame-gap pass
+on 4-7 (pageSlideBot STILLS=0: gaps over 50 ms named; it must hold 30 fps scrolling fast); the lines trace (lessons off, a fresh save):
+every line ok; a real-page play (cards tapped as a player would) where each teach line SHOWS on Dot's card (x, still); stills of every
+beat from the real game, 390x844 and 844x390 (the top and the gorge, the first slide's face, a dip, a lip's throw, both roads, the
+rest and the panel, a rock's shadow and the jump, the spray glide, the long one, the half-pipe, the last lip, the sail into the white,
+the exit). Look at each; say plainly what looks rough.
+BUDGET 2 h from GO, hard stop 4 h. If you stop, push, and write the exact next step at the top of your REPORT.
+Not yours: the words (the lead), the art (the lead), any engine piece (the engine line), the release (REL).
