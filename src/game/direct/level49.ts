@@ -65,7 +65,7 @@ export const DOOR_U = 620;
 export const doorAt = (n: number): number => Math.round(SPIRE.x0 + n * C + DOOR_U);
 
 /** where each ring starts (x: its climbing vine stands CLIMB before it, its floor runs from START before it) */
-export const START = [0, 1800, 4800, 9100, 12400, 16100, 18300, 20500] as const;
+export const START = [0, 1800, 6400, 13100, 19000, 25050, 31100, 34500] as const;
 /** a climbing vine up to a ring stands this far before its start; the ring's floor starts this far before it */
 const CLIMB = 80;
 const LEAD = 60;
@@ -74,31 +74,46 @@ const BACK = 200;
 
 /** each ring's move, from its start (px) */
 export const MOVES = {
-  /** ring 1, the frond (4-3; spireMovesHarness.ts's): its stand ends at `edge` (STAND wide), the gap its bridge, filled in `fill` s */
-  frond: { stand: 120, fill: { normal: 3, easy: 2 }, at: [{ edge: 700, gap: 400 }, { edge: 1900, gap: 520 }] as const },
-  /** ring 2, the crumbling ledges: each run from `at`, its ledges `n`, each this wide with this hop between (Easy: wider, shorter hops) */
-  crumble: { w: { normal: 110, easy: 130 }, hop: { normal: 90, easy: 70 }, at: [{ at: 600, n: 3 }, { at: 1400, n: 5 }] as const },
+  /** ring 1, the frond (4-3; spireMovesHarness.ts's): its stand ends at `edge` (STAND wide), the gap its bridge, filled in `fill` s.
+   *  A small one, a wide one, then the turn: from a little STONE out over the drop (a hop onto it, then the wait on it) */
+  frond: { stand: 120, fill: { normal: 3, easy: 2 }, at: [{ edge: 700, gap: 400 }, { edge: 2200, gap: 520 }, { edge: 3800, gap: 480, stone: true }] as const },
+  /** ring 2, the crumbling ledges: each run from `at`, its ledges `n`, each this wide with this hop between (Easy: wider, shorter hops).
+   *  Three, five, then the turn: four with longer hops, a running jump from a ledge that is going */
+  crumble: { w: { normal: 110, easy: 130 }, hop: { normal: 90, easy: 70 }, at: [{ at: 600, n: 3 }, { at: 1700, n: 5 }, { at: 3200, n: 4, hop: { normal: 150, easy: 120 } }] as const },
   /** ring 2's first door: the turn its mouth is on; Dot's line this far before the mouth */
-  door1: { turn: 7, say: 450 },
-  /** ring 3, the vine band (4-4; spireMovesHarness.ts's): the gap from `at`, this wide; the vine this far past each lip and this far up */
-  vine: { over: 44, up: { normal: 190, easy: 170 }, at: [{ at: 350, gap: 450 }, { at: 1500, gap: 650 }] as const },
-  /** ring 4, the gust lane: A behind him on flat ring (the chime first), B a headwind across a gap: the lane, its chime, the gap */
+  door1: { turn: 11, say: 600 },
+  /** ring 3, the vine band (4-4; spireMovesHarness.ts's): the gap from `at`, this wide; the vine this far past each lip and this far up.
+   *  One, a longer one, then the turn: from a little STONE out over the drop (a hop onto it, then the grab from it) */
+  vine: { over: 44, up: { normal: 190, easy: 170 }, at: [{ at: 350, gap: 450 }, { at: 1800, gap: 650 }, { at: 3500, gap: 500, stone: true }] as const },
+  /** ring 4, the gust lane: A behind him on flat ring (the chime first), B a headwind across a gap, then the turn: the wind turns, a lane
+   *  behind him across a gap and straight after it one against him across the next. Each: the lane, its chime, the way it blows, its gap */
   gust: {
     force: { normal: 120, easy: 90 }, up: 250,
-    a: { chime: 150, x0: 200, x1: 750 },
-    b: { chime: 1250, x0: 1150, x1: 1850, gap: [1420, 1550] as const },
+    lanes: [
+      { chime: 150, x0: 200, x1: 750, dir: 1 },
+      { chime: 1250, x0: 1150, x1: 1850, dir: -1, gap: [1420, 1550] },
+      { chime: 2650, x0: 2700, x1: 3300, dir: 1, gap: [3050, 3180] },
+      { chime: 3500, x0: 3400, x1: 4000, dir: -1, gap: [3700, 3830] },
+    ] as ReadonlyArray<{ chime: number; x0: number; x1: number; dir: 1 | -1; gap?: readonly [number, number] }>,
   },
-  /** ring 4's second door (no words): the turn its mouth is on */
-  door2: { turn: 14 },
-  /** ring 5, the glide ledge (piece 4): the gap from `at`, 380 both settings */
-  glide: { gap: 380, at: [300, 1500] as const },
-  /** ring 6: the dead end this far in, the real door on its turn; the look down's spot and the panel past the far mouth */
-  dead: 300, door3: { turn: 18 }, look: { from: 600, w: 120, below: 200 },
+  /** the doors used with no words after the first, each at its ring's end (the far face again, the falls and the light): ring 3's, ring 4's
+   *  and ring 5's, by the turn its mouth is on */
+  doors: { r3: 17, r4: 23, r5: 29 },
+  /** ring 5, the glide ledge (piece 4): the gap from `at`, 380 both settings. One, another, then the turn:
+   *  from a little STONE out over the drop (a hop onto it, then the glide from it, little run-up) */
+  glide: { gap: 380, at: [{ at: 300 }, { at: 1800 }, { at: 3500, stone: true }] as ReadonlyArray<{ at: number; stone?: true }> },
+  /** ring 6: the dead end this far in, the real door on its turn (back out of the dead end and go round, more than a turn on); the look down's spot and the panel past the far mouth */
+  dead: 300, door3: { turn: 32 }, look: { from: 600, w: 120, below: 200 },
   /** her ledge (ring 7) from its start: the climb, her ledge, her door; the feather's let-go, its start over the ledge and its landing */
   top: { climb: 100, ledge: [120, 620] as const, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 }, crown: 3 },
   /** the door's buttresses (spireDoorHarness.ts's): from the mouth and from the far mouth, how wide, how far over the ring */
   buttress: { near: 110, far: 110, w: 50, over: 260 },
 } as const;
+
+/** THE TURN of a move from a STONE (ring 1's, 3's and 5's third): before the move's gap a hop (HOP wide) onto a stone (STONE_W wide)
+ *  standing out over the drop. A miss in either gap lands on the ring below; the back-up vine goes up onto the stone (STONE_UP in from
+ *  its far end), so a miss in the move's gap tries it again from the stone, and one in the hop's gap skips only the hop */
+export const HOP = 120, STONE_W = 160, STONE_UP = 40;
 
 /** where Dot teaches the turn: on the foot, where he first walks (x) */
 export const TURN_SAY = 700;
@@ -107,14 +122,15 @@ export const SPAWN = 500;
 /** the snail on the foot (x) */
 export const SNAIL = 1150;
 
-/** the level's doors: the first (ring 2), the second (ring 4), the dead end and the real door (ring 6) */
-function doorsOf(): SpireDoor[] {
-  const d1 = doorAt(MOVES.door1.turn), d2 = doorAt(MOVES.door2.turn), d3 = doorAt(MOVES.door3.turn);
+/** the level's doors, in the order he meets them: the first (ring 2, taught), ring 3's, ring 4's and ring 5's, then on the grown-up's
+ *  ring the dead end and the real door (DOOR names each one's place in this list) */
+export const DOOR = { first: 0, r3: 1, r4: 2, r5: 3, dead: 4, last: 5 } as const;
+export function doorsOf(): SpireDoor[] {
+  const through = (turn: number, k: number): SpireDoor => { const x = doorAt(turn); return { x, y: ringY(k), to: Math.round(x + C / 2) }; };
   return [
-    { x: d1, y: ringY(2), to: Math.round(d1 + C / 2) },
-    { x: d2, y: ringY(4), to: Math.round(d2 + C / 2) },
+    through(MOVES.door1.turn, 2), through(MOVES.doors.r3, 3), through(MOVES.doors.r4, 4), through(MOVES.doors.r5, 5),
     { x: Math.round(START[6] + MOVES.dead), y: ringY(6), to: null },
-    { x: d3, y: ringY(6), to: Math.round(d3 + C / 2) },
+    through(MOVES.door3.turn, 6),
   ];
 }
 
@@ -131,7 +147,7 @@ export function spire49(): SpireSpec {
     top: top - MOVES.top.crown * COURSE, foot: SPIRE.foot + LEDGE_FACE.h,
     doors: d,
     // (the far face: where every door comes out, half a turn round from the door column)
-    far: { at: stripU({ r: SPIRE.r, x0: SPIRE.x0 } as SpireSpec, d[0].to!) },
+    far: { at: stripU({ r: SPIRE.r, x0: SPIRE.x0 } as SpireSpec, d[DOOR.first].to!) },
     exitDoor: { x: exitX(), y: top },
     herLedge: { x0: Math.round(START[7] + MOVES.top.ledge[0]), x1: Math.round(START[7] + MOVES.top.ledge[1]), y: top },
   };
@@ -178,23 +194,28 @@ function layout(setting: Setting): DirectLayout {
   });
 
   // 1 the frond: two, small then wide
-  const S1 = START[1], fronds = M.frond.at.map((f) => ({ edge: S1 + f.edge, gap: f.gap }));
+  /** a move's gap at x0 from a stone: the hop's gap before the stone */
+  const hopOf = (x0: number) => [x0 - STONE_W - HOP, x0 - STONE_W] as const;
+  /** the back-up vine onto the stone before a move's gap at x0, from ring k - 1 */
+  const onStone = (k: number, x0: number) => ({ x: Math.round(x0 - STONE_UP), top: ringY(k), bottom: ringY(k - 1) });
+  const S1 = START[1], fronds = M.frond.at.map((f) => ({ edge: S1 + f.edge, gap: f.gap, stone: 'stone' in f }));
   beats.push({
     name: '1 the frond', x0: S1, x1: START[2],
-    floors: ring(1, fronds.map((f) => [f.edge, f.edge + f.gap] as const)),
+    floors: ring(1, fronds.flatMap((f) => [[f.edge, f.edge + f.gap] as const, ...(f.stone ? [hopOf(f.edge)] : [])])),
     patience: fronds.map((f, i) => ({ id: `frond${i + 1}`, kind: 'frond' as const, x0: f.edge - M.frond.stand, x1: f.edge, floor: ringY(1), fill: M.frond.fill[setting], span: f.gap, dir: 1 as const })),
-    climbs: [...fronds.map((f) => back(1, f.edge - M.frond.stand)), up(2)],
+    climbs: [...fronds.map((f) => (f.stone ? onStone(1, f.edge) : back(1, f.edge - M.frond.stand))), up(2)],
     flags: [flag(1)],
-    petals: [petal(S1 + 400, 1), petal(fronds[0].edge + fronds[0].gap + 250, 1), petal(fronds[1].edge + fronds[1].gap + 300, 1)],
+    petals: [petal(S1 + 400, 1), petal(fronds[0].edge + fronds[0].gap + 250, 1), petal(fronds[1].edge + fronds[1].gap + 300, 1), petal(fronds[2].edge + fronds[2].gap + 250, 1)],
   });
 
   // 2 the crumbling ledges, then the first door
-  const S2 = START[2], w = M.crumble.w[setting], hop = M.crumble.hop[setting];
+  const S2 = START[2], w = M.crumble.w[setting];
   const runs = M.crumble.at.map((r) => {
+    const hop = 'hop' in r ? r.hop[setting] : M.crumble.hop[setting];
     const x0 = S2 + r.at, ledges = Array.from({ length: r.n }, (_, i) => x0 + hop + i * (w + hop));
     return { x0, x1: x0 + hop + r.n * (w + hop), ledges };
   });
-  const D1 = doorRing(d[0]);
+  const D1 = doorRing(d[DOOR.first]);
   beats.push({
     name: '2 crumbling ledges, the first door', x0: S2, x1: START[3],
     floors: [
@@ -202,49 +223,48 @@ function layout(setting: Setting): DirectLayout {
       ...runs.flatMap((r) => r.ledges.map((x) => shelf(x, x + w, ringY(2), true))),
       ...D1.blocks,
     ],
-    says: [{ x: d[0].x - M.door1.say, text: LINES_49.door, teach: true, band: [ringY(2) - 50, ringY(2) + 50] }],
+    says: [{ x: d[DOOR.first].x - M.door1.say, text: LINES_49.door, teach: true, band: [ringY(2) - 50, ringY(2) + 50] }],
     climbs: [...runs.map((r) => back(2, r.x0)), up(3)],
     flags: [flag(2)],
-    petals: [petal(S2 + 350, 2), petal(runs[0].x1 + 300, 2), petal(runs[1].x1 + 250, 2), petal(d[0].to! + 250, 2)],
+    petals: [petal(S2 + 350, 2), petal(runs[0].x1 + 300, 2), petal(runs[1].x1 + 250, 2), petal(runs[2].x1 + 100, 2, 1), petal(d[DOOR.first].to! + 250, 2)],
   });
 
   // 3 the vine band, twice
-  const S3 = START[3], bands = M.vine.at.map((v) => ({ x0: S3 + v.at, x1: S3 + v.at + v.gap }));
+  const S3 = START[3], bands = M.vine.at.map((v) => ({ x0: S3 + v.at, x1: S3 + v.at + v.gap, stone: 'stone' in v })), DA = doorRing(d[DOOR.r3]);
   beats.push({
-    name: '3 the vine band', x0: S3, x1: START[4],
-    floors: ring(3, bands.map((b) => [b.x0, b.x1] as const)),
+    name: '3 the vine band, a door', x0: S3, x1: START[4],
+    floors: [...ring(3, [...bands.flatMap((b) => [[b.x0, b.x1] as const, ...(b.stone ? [hopOf(b.x0)] : [])]), DA.gap]), ...DA.blocks],
     roots: bands.map((b) => ({ x0: b.x0 - M.vine.over, x1: b.x1 + M.vine.over, floor: ringY(3), up: M.vine.up[setting], required: true, bare: true as const })),
-    climbs: [...bands.map((b) => back(3, b.x0)), up(4)],
+    climbs: [...bands.map((b) => (b.stone ? onStone(3, b.x0) : back(3, b.x0))), up(4)],
     flags: [flag(3)],
-    petals: [petal(S3 + 200, 3), petal(bands[0].x1 + 300, 3), petal(bands[1].x1 + 300, 3)],
+    petals: [petal(S3 + 200, 3), petal(bands[0].x1 + 300, 3), petal(bands[1].x1 + 300, 3), petal(bands[2].x1 + 100, 3, 1), petal(d[DOOR.r3].to! + 250, 3)],
   });
 
   // 4 the gust lane (behind him, then a headwind across a gap), then the second door
-  const S4 = START[4], G = M.gust, gB = [S4 + G.b.gap[0], S4 + G.b.gap[1]] as const, D2 = doorRing(d[1]);
+  const S4 = START[4], G = M.gust, D2 = doorRing(d[DOOR.r4]);
+  const gGaps = G.lanes.flatMap((l) => (l.gap ? [[S4 + l.gap[0], S4 + l.gap[1]] as const] : []));
   beats.push({
     name: '4 the gust lane, the second door', x0: S4, x1: START[5],
-    floors: [...ring(4, [gB, D2.gap]), ...D2.blocks],
-    gusts: [
-      { x0: S4 + G.a.x0, x1: S4 + G.a.x1, floor: ringY(4), dir: 1, chimes: [S4 + G.a.chime], up: G.up, force: G.force[setting] },
-      { x0: S4 + G.b.x0, x1: S4 + G.b.x1, floor: ringY(4), dir: -1, chimes: [S4 + G.b.chime], up: G.up, force: G.force[setting] },
-    ],
-    climbs: [back(4, gB[0]), up(5)],
+    floors: [...ring(4, [...gGaps, D2.gap]), ...D2.blocks],
+    gusts: G.lanes.map((l) => ({ x0: S4 + l.x0, x1: S4 + l.x1, floor: ringY(4), dir: l.dir, chimes: [S4 + l.chime], up: G.up, force: G.force[setting] })),
+    climbs: [...gGaps.map((g) => back(4, g[0])), up(5)],
     flags: [flag(4)],
-    petals: [petal(S4 + 900, 4), petal(gB[1] + 300, 4), petal(d[1].to! + 250, 4)],
+    petals: [petal(S4 + 900, 4), petal(gGaps[0][1] + 300, 4, 1), petal(gGaps[2][1] + 350, 4), petal(d[DOOR.r4].to! + 250, 4)],
   });
 
   // 5 the glide ledge, twice
-  const S5 = START[5], glides = M.glide.at.map((a) => [S5 + a, S5 + a + M.glide.gap] as const);
+  const S5 = START[5], glides = M.glide.at.map((a) => ({ g: [S5 + a.at, S5 + a.at + M.glide.gap] as const, stone: !!a.stone }));
+  const DB = doorRing(d[DOOR.r5]);
   beats.push({
-    name: '5 the glide ledge', x0: S5, x1: START[6],
-    floors: ring(5, glides),
-    climbs: [...glides.map((g) => back(5, g[0])), up(6)],
+    name: '5 the glide ledge, a door', x0: S5, x1: START[6],
+    floors: [...ring(5, [...glides.flatMap((q) => [q.g, ...(q.stone ? [hopOf(q.g[0])] : [])]), DB.gap]), ...DB.blocks],
+    climbs: [...glides.map((q) => (q.stone ? onStone(5, q.g[0]) : back(5, q.g[0]))), up(6)],
     flags: [flag(5)],
-    petals: [petal(S5 + 150, 5), petal(glides[0][1] + 300, 5), petal(glides[1][1] + 300, 5)],
+    petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5), petal(glides[1].g[1] + 300, 5), petal(glides[2].g[1] + 150, 5, 1), petal(d[DOOR.r5].to! + 250, 5)],
   });
 
   // 6 the grown-up's ring: the dead end, the real door, the far face; the look down and the panel
-  const S6 = START[6], D3 = doorRing(d[3]), lookX = d[3].to! + M.look.from;
+  const S6 = START[6], D3 = doorRing(d[DOOR.last]), lookX = d[DOOR.last].to! + M.look.from;
   beats.push({
     name: "6 the grown-up's ring, the look down", x0: S6, x1: START[7],
     floors: [...ring(6, [D3.gap]), ...D3.blocks],
@@ -252,7 +272,7 @@ function layout(setting: Setting): DirectLayout {
     panels: [{ id: PANEL_49, x: Math.round(lookX + M.look.w / 2), floor: ringY(6) }],
     climbs: [up(7)],
     flags: [flag(6)],
-    petals: [petal(S6 + 250, 6), petal(d[3].to! + 300, 6)],
+    petals: [petal(S6 + 250, 6), petal(d[DOOR.last].to! + 300, 6)],
   });
 
   // 7 her ledge: the feather, her door
