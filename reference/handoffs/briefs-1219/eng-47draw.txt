@@ -13,8 +13,15 @@ reference/PERFORMANCE-RULES.md §1-2 and §8.1. On your base: reference/qa-repor
 parked, the A/B tool and its settle), reference/qa-reports/ENG-47B/REPORT.md, and after the merge
 reference/qa-reports/ENG-MOSSBODY/REPORT.md (the faces, MOSS_FACE is the drawing's own object).
 
-JOB (1), 0.19 OF DRAW: toy 4-42 upright drawcheck `drawImageScreens 7.69 at spot 2 (x 2350) > limit 7.5` (sideways 7.10): the side
-fall's spray over the moss rock, the scene 4-7's level lays. Bring it under 7.5 WITH NO LOOK CHANGE. Find first, by call site and by
+JOB (1), THE LAST DRAW OVER 7.5, TWO PLACES. (a) toy 4-42 upright, on your base ab7a4f958: `drawImageScreens 7.68 at spot 0 (x 2350)
+> limit 7.5` (pinned; the gate's spot 2) (sideways 7.10): the side fall's spray over the moss rock, the scene 4-7's level lays.
+(b) 4-5 AT ITS FALL'S FOOT (x 4800, his feet at y 4200; the cascade spans x 3900-5700), a spot the gate's own four 4-5 spots miss: on
+ab7a4f958 upright passes, SIDEWAYS `drawImageScreens 7.56 > 7.5`; on 50a044d00 (before the falls cut) 7.53 upright / 7.90 sideways.
+Top sites there: scenery.ts:2085 drawFitted 1.77, w4FallsArt.ts:233 drawFallBodies 1.08, drawVignette 1.00, mistDrift 0.69,
+drawGroundChunks 0.53 (ENG-FALLDRAW's logs/fab-4-5.txt and base-4-5-pinned.txt on t-eng-falldraw ef927dab7). MAKE THE GATE SEE IT:
+copy ENG-FALLDRAW's spot tools from t-eng-falldraw ef927dab7 as they are (tools/perf/run.mjs PERF_SPOT_AT / PERF_SHOT_SPOTS,
+tools/perf/uncut.js, tools/perf/spotdiff.mjs; NOT inkBox.ts or protoArt.ts) and add 4-5's fall foot to the gate as a spot it plays,
+so the gate FAILS on your base and PASSES on your head (both runs logged). Bring both places under 7.5 WITH NO LOOK CHANGE. Find first, by call site and by
 layer, what is drawn at x 2350 and then covered (the moss rock body drawn from the surface down to the view's foot under the falls
 and spray? the backdrop under an opaque fall?); cut what is never seen. NOT the parked ground ink box (inkBox.ts/protoArt.ts on
 t-eng-falldraw: it touches every stage and has open items). Bar: drawcheck 4-42 both shapes under every limit; the A/B (tools/perf,
@@ -40,6 +47,6 @@ last stage laying either; the new 4-9 (a spire, DIRECT-49) lays neither. Pieces 
 Prove each test green with the old 4-9 in place AND with 4-9's builder removed from the plan (a scratch run).
 THE BAR (all four, one final head): tsc; every test you touched or that imports what you changed, each in its own process; every
 moss test file each in its own process; drawcheck full gate; the lock; castBots 4-1..4-6 seeds 1-12 both settings base = head.
-CHECKPOINTS: (a) 20 min: the merge (conflicts named), job (1)'s finding (what is drawn and covered at x 2350, with numbers) and the
+CHECKPOINTS: (a) 20 min: the merge (conflicts named), job (1)'s finding (what is drawn and covered at 4-42 x 2350 and at 4-5's fall foot, with numbers) and the
 plan for (2), and WAIT FOR GO; (b) (1) and (2) with their proofs; (c) final.
-BUDGET 1 h 45 from GO, hard stop 2 h 30 from start. If you stop, push, and write the exact next step at the top of your REPORT.
+BUDGET 2 h from GO, hard stop 2 h 45 from start. If you stop, push, and write the exact next step at the top of your REPORT.
