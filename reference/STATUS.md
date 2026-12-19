@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 4:10 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 4:14 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -333,3 +333,16 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   (version 1797714562-4b0a over 1797565676-e41a; 21 files up, 17 removed, 433 own files; the map computed against the LIVE file list's sha256, since
   dist-published was behind it by 33 files); smoke.mjs on the build: title, 1-1, 2-5 0 problems, 'smoke: OK'; dist-published now holds this build
   (here and in wt-rel). Link sent to Matt. Release: REL-45's REPORT + PR-BODY next; a PR only on Matt's 'push'.
+- 4:14 PM REL-45 DONE: report-only tip 15964ab45 (CHECKED: git diff fdf87b203 15964ab45 outside reference/ is empty; PR-BODY.md read). CI by name
+  (REPORTED): 6,050 tests fail 0, +150/-9 vs REL-44 all located; drawcheck 48/48; clipcheck, kbdcheck, paintcheck, slotcheck, rolled, seedlists PASS.
+  Cost: $50.23 by get_session (11:17 AM-4:11 PM). 0.10.15 waits for Matt's 'push'.
+  ENG-FALLDRAW (pushed at last, t-eng-falldraw 5102bb1eb; code 179cb226d + comment 95f0e6c3a): STOPPED on my zero-pixel bar and said why: a cut source
+  rect cannot be bit-identical under the browser's filtering. In-page A/B (one frame, cut vs the base's draws, control 0): at most 1/255 at 1:1,
+  4-42 x2350 upright largest 5, 4-2's fall sideways largest 8, where drawn shrunk; 8 px plant 181-197. I LOOKED at 4-42-x2350-upright (base | head |
+  x40): no visible change. RULED (a): the bar is now <= 1/255 at 1:1 and <= 8/255 where shrunk. Its bake cost MEASURED, not zero: +0 to +0.8 ms per
+  square median (4-3 +0.5 both passes). Asked: the tracker made min/max (no object per point) and the bake re-measured, within +10% or 0.2 ms of base
+  on each stage; the A/B over at least one scenario per world plus every falls spot; drawcheck full and the lock on the final head; hard stop 5:15 PM.
+  REPORTED so far: 4-42 7.99 -> 7.04 upright, 7.22 -> 6.71 sideways; 5 toys + 4-2/4-3 PASS, every number same or lower; lock 102/102.
+  NEW LANE REL-48 (session_01FhBbYKvCmKYgQhbm8kEEFt, xhigh, integration; brief 4dec2d6b5): 0.10.16 = 4-8 'Her Cliff, Floor by Floor' + ENG-DOTQ,
+  on release-0.10.15 15964ab45. Trials CHECKED: DOTQ 0 conflicts; t-direct-48 49 files (its base e0b7ba89a, 12-14). Room left for 4-7 to join
+  before the freeze. Lanes: ENG-49B (to 4:46), ENG-FALLDRAW (to 5:15), DIRECT-47, ENG-MOSSBODY, REL-48.
