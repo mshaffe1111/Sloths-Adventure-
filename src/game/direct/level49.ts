@@ -22,9 +22,10 @@
  * in ZONES, one for each use of the ring's move, a pillar between each two: a miss lands in its own move's zone, and that zone's BACK-UP vine
  * (BACK before the move's first gap) takes him up to just before it. A vine never takes him past a move he has not made (DIRECT-49's first
  * page play, 5:31 PM: with the ring below running on under the whole ring, the bot walked the foot to ring 1's third frond's back-up vine).
- * The moves' gaps are their proven toy's (4-75: the frond's 520, the band's 450; spireMovesHarness.ts MOVES_ROW). A double jump with the leaf
- * carries 569-615 px from a lip (spireGlide.test.ts), so a grown-up can glide some of them: named to the lead (DIRECT-49 REPORT). The
- * double jump rises 185 px; a ring is 270.
+ * The FIRST (taught) use of each move that bridges a gap is STRICT: its gap is wider than a double jump with the leaf, which carries 569-615
+ * px from a lip (spireGlide.test.ts), so the move is asked (the lead's ruling, 12-19 5:45 PM). The later uses keep their proven toy's gaps
+ * (4-75: the frond's 520, the band's 450; spireMovesHarness.ts MOVES_ROW): a grown-up may glide one, a skilled player's choice. The double
+ * jump rises 185 px; a ring is 270.
  * Every door's mouth stands at one angle round the spire (DOOR_U), so every far mouth comes out on the one far face (SpireSpec.far).
  *
  * Easy (never harder in any number): a heart by every flag, the fronds fill faster, the crumbling ledges wider with shorter hops, the vine band hung lower, the
@@ -78,19 +79,23 @@ const LEAD = 60;
 export const BACK = 200;
 export const PILLAR = [180, 70] as const;
 
+/** the first use's gap of a move that bridges one (the frond, the band, the crumbling run): the double jump with the leaf's furthest, 615 px
+ *  (spireGlide.test.ts, Easy from the lip), and a clear 85 px more */
+export const STRICT = 700;
+
 /** each ring's move, from its start (px) */
 export const MOVES = {
   /** ring 1, the frond (4-3; spireMovesHarness.ts's): its stand ends at `edge` (STAND wide), the gap its bridge, filled in `fill` s.
    *  A small one, a wide one, then the turn: from a little STONE out over the drop (a hop onto it, then the wait on it) */
-  frond: { stand: 120, fill: { normal: 3, easy: 2 }, at: [{ edge: 700, gap: 400 }, { edge: 2200, gap: 520 }, { edge: 3800, gap: 480, stone: true }] as const },
+  frond: { stand: 120, fill: { normal: 3, easy: 2 }, at: [{ edge: 700, gap: STRICT }, { edge: 2200, gap: 520 }, { edge: 3800, gap: 480, stone: true }] as const },
   /** ring 2, the crumbling ledges: each run from `at`, its ledges `n`, each this wide with this hop between (Easy: wider, shorter hops).
    *  Three, five, then the turn: four with longer hops, a running jump from a ledge that is going */
-  crumble: { w: { normal: 110, easy: 130 }, hop: { normal: 90, easy: 70 }, at: [{ at: 600, n: 3 }, { at: 1800, n: 5 }, { at: 3400, n: 4, hop: { normal: 150, easy: 120 } }] as const },
+  crumble: { w: { normal: 110, easy: 130 }, hop: { normal: 90, easy: 70 }, at: [{ at: 600, n: 3, hop: { normal: 100, easy: 80 } }, { at: 1800, n: 5 }, { at: 3400, n: 4, hop: { normal: 150, easy: 120 } }] as const },
   /** ring 2's first door: the turn its mouth is on; Dot's line this far before the mouth */
   door1: { turn: 12, say: 600 },
   /** ring 3, the vine band (4-4; spireMovesHarness.ts's): the gap from `at`, this wide; the vine this far past each lip and this far up.
    *  One, a longer one, then the turn: from a little STONE out over the drop (a hop onto it, then the grab from it) */
-  vine: { over: 44, up: { normal: 190, easy: 170 }, at: [{ at: 350, gap: 450 }, { at: 1800, gap: 650 }, { at: 3500, gap: 500, stone: true }] as const },
+  vine: { over: 44, up: { normal: 190, easy: 170 }, at: [{ at: 350, gap: STRICT }, { at: 1800, gap: 650 }, { at: 3500, gap: 500, stone: true }] as const },
   /** ring 4, the gust lane: A behind him on flat ring (the chime first), B a headwind across a gap, then the turn: the wind turns, a lane
    *  behind him across a gap and straight after it one against him across the next. Each: the lane, its chime, the way it blows, its gap */
   gust: {

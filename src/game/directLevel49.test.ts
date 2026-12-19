@@ -15,7 +15,7 @@ import { stageSpec } from './stagePlan.ts';
 import { STAGE_PANELS } from './storyStage.ts';
 import { directStage } from './direct/registry.ts';
 import { layDirect, type Beat, type DirectLayout, type Floor, type Setting } from './direct/lay.ts';
-import { C, DOOR, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, START, TURN_SAY, ringY } from './direct/level49.ts';
+import { C, DOOR, STRICT, FIND_49, LEVEL_49, LINE_IDS_49, LINES_49, MOVES, PANEL_49, SPAWN, START, TURN_SAY, ringY } from './direct/level49.ts';
 import { DOT_LINES } from './dotLinesData.ts';
 import { STAGE_LINES } from './pokeyJournal.ts';
 import { DOT_HINTS } from './finds.ts';
@@ -193,6 +193,19 @@ test("no way round a move: a pillar where each ring starts and between each two 
       assert.ok(f, `${s}: the vine at ${v.x} comes out on no floor`);
     }
     assert.ok(climbs.some((v) => v.x === her.x0 - 20 && v.top === ringY(7)), `${s}: the climb to her ledge`);
+  }
+});
+
+test('the first use of each move that bridges a gap is strict: wider than a double jump with the leaf (615 px from the lip), by a clear margin', () => {
+  assert.ok(STRICT >= 680, `STRICT ${STRICT}`);
+  for (const s of SETTINGS) {
+    const fr = all(s, 'patience')[0], band = all(s, 'roots')[0];
+    const g1 = gapsOf(s, 1).find(([a]) => a === fr.x1)!;
+    assert.ok(g1 && g1[1] - g1[0] >= STRICT, `${s}: the first frond's gap ${g1 && g1[1] - g1[0]}`);
+    const g3 = gapsOf(s, 3).find(([a, b]) => a >= band.x0 && b <= band.x1)!;
+    assert.ok(g3 && g3[1] - g3[0] >= STRICT, `${s}: the first band's gap ${g3 && g3[1] - g3[0]}`);
+    const g2 = gapsOf(s, 2)[0];
+    assert.ok(g2[1] - g2[0] >= STRICT, `${s}: the first crumbling run spans ${g2[1] - g2[0]}`);
   }
 });
 
