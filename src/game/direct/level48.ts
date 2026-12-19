@@ -88,12 +88,14 @@ export const BUD = { pad: 130, fill: 2.5, easyFill: 1.5 } as const;
 /** I: the loose rocks (4-1's: A, the overhang a step past it, B past that), and the collared lookout at stair I (4-60's spacing from
  *  its climb: the tree 160 short, the lookout 40 short, its watch the last 140) */
 /** I: the rocks on two rhythms (4-1's master: 4 s and 6 s), each pair split by an overhang to stand under; a flag past them; the collar's
- *  teach INSIDE the first (taught) lookout's watch, past where the keeper's must is said (its watch begins KEEPER.watch short of the
- *  outcrop's climb), so it queues behind the must and is said after it, in full (the lead's ruling 12-19 4:58 PM ET, REL-48: at x 2850
- *  the must cut it 0.23-0.5 s after it landed); the second lookout at stair I with a rock between its tree and its stair (`rock` short of
- *  the climb: the floor's rocks joined to it) */
+ *  teach where the SECOND collared lookout (at stair I, KEEPER.monkey short of its climb) first shows whole on an upright screen as he
+ *  walks on to it, after the first lookout's must (the lead's rulings 12-19 4:58 and 5:43 PM ET, REL-48: at x 2850 the must cut it
+ *  0.23-0.5 s after it landed; inside the first watch it waited out the must and landed 724-903 px past its spot). REL-48's camera measure
+ *  (reference/qa-reports/REL-48/tools/firstshow48.mts, the engine's own camera): upright from x 3962, sideways from x 3643; so STAIR.I - 370
+ *  (3960), the lookout 330 px ahead; the second lookout at stair I with a rock between its tree and its stair (`rock` short of the climb:
+ *  the floor's rocks joined to it) */
 export const ONE = {
-  spawn: 160, flag: 260, rocksSay: 560, flag2: 2550, say: OUTCROP.I - 100, rock: 100,
+  spawn: 160, flag: 260, rocksSay: 560, flag2: 2550, say: STAIR.I - 370, rock: 100,
   rocks: [{ x: 1100, every: 4, offset: 0 }, { x: 1600, every: 6, offset: 2 }, { x: 1850, every: 4, offset: 2 }, { x: 2400, every: 6, offset: 4 }] as const,
   overs: [[1200, 1380], [2000, 2180]] as const,
 } as const;
@@ -255,7 +257,7 @@ function layout(setting: Setting): DirectLayout {
       petals: [...petals(420, 700, Y.I), { x: (ONE.overs[0][0] + ONE.overs[0][1]) / 2, floor: Y.I, n: 1 }, ...petals(2700, 2900, Y.I), ...petals(head(p1) + OUTCROP.w + 80, S.I - KEEPER.tree - 120, Y.I)],
       fruit: [...k0.fruit, ...k1.fruit], monkeys: [k0.monkey, k1.monkey],
       // (the rocks' teach (the lead's words, 12-17 4:46 PM: the rocks have no kit line before the first one) a read before rock A, past
-      //  the stage's opening card; the collar's inside the first lookout's watch, after its must (REL-48, the lead 12-19))
+      //  the stage's opening card; the collar's where the second lookout first shows on an upright screen, after the first's must (REL-48))
       says: [{ x: ONE.rocksSay, text: LINES_48.rocks, teach: true }, { x: ONE.say, text: LINES_48.collar, teach: true }],
     },
     {

@@ -101,10 +101,12 @@ test("the words, verbatim: the rocks' and the collar's teaches and the ending, t
     // (the rocks' teach before the first rock, a read ahead of it (at a walk, KEEP.walk, at least 2 s))
     const firstRock = Math.min(...all(s, 'rocks').map((r) => r.x));
     assert.ok(says[0].x < firstRock && (firstRock - says[0].x) / KEEP.walk >= 2, `${s}: the rocks line at ${says[0].x}, the first rock at ${firstRock}`);
-    // (the collar's teach INSIDE the first lookout's watch, past where its must is said (entering the watch), before the lookout: it queues
-    //  behind the must and is said after it in full (the lead's ruling 12-19, REL-48: before the watch the must cut it as it landed))
-    const first = all(s, 'monkeys').find((m) => m.job === 'lookout')!;
-    assert.ok(says[1].x > first.x0 && says[1].x < first.x && first.x - says[1].x <= PORTRAIT_VIEW_W, `${s}: the collar line at ${says[1].x}, the first lookout's watch ${first.x0}..${first.x}`);
+    // (the collar's teach where the SECOND collared lookout first shows on an upright screen, before that one's watch and past the first
+    //  one's stair, after its must (the lead's rulings 12-19, REL-48: before the first watch the must cut it as it landed; inside it, it
+    //  landed 724-903 px past its spot); within one upright screen of it)
+    const [first, second] = all(s, 'monkeys').filter((m) => m.job === 'lookout');
+    assert.ok(second && says[1].x > first.stair! && says[1].x < second.x0 && second.x - says[1].x <= PORTRAIT_VIEW_W,
+      `${s}: the collar line at ${says[1].x}, past the first lookout's stair ${first.stair}, the second lookout's watch ${second?.x0}..${second?.x}`);
     // (the ending at the top, past where the horn lookout fumbles its horn)
     const horn = all(s, 'monkeys').find((m) => m.job === 'horn')!;
     assert.ok(horn.job === 'horn' && says[2].x > horn.fumble && says[2].x < L(s).exit.x, `${s}: the ending line after the fumble, before the exit`);
