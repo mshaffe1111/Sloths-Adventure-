@@ -1,4 +1,4 @@
-# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:52 PM ET.
+# Status (one page; rewritten, never appended). Lead: session_01FhBbYNaMzqjyr4Y3Ldjhke. Sat 12-19, updated 1:56 PM ET.
 
 Rules: `reference/RULES.md`. CHECKED = the lead saw it himself; REPORTED = a helper said so. Every time here comes from `date`.
 Thu 12-17 in full (freeze 4 of 0.10.14, 4-8's five engine jobs and DIRECT-48's merge, every lane's entry and ruling):
@@ -223,3 +223,7 @@ old 4-9 mist band hard ends; the knot stall near x7400; the rest of the 12-17 ar
   fixed on the release by REL-45 B; darkBots still running, NOT counted as passed). It goes into 4-8's release union, not 0.10.15.
   ENG-49B d6a6a00ae: LOOKED at the painted rock, crown and ledge lips (gust upright, top and door sideways, crown crop): ACCEPTED; the
   spire-top camera (HUD band) still owed.
+- 1:56 PM: ENG-47B lipShelf 3b931d6ee (proof 668e6d207): a World 4 thin shelf's body opaque to its foot, foot shaded; lipShelf.test red
+  on 83f5978e6, green on head, plant caught; lock 4-1..4-6 6/6. Shipped shelves over open air: 4-1 1, 4-2 24, 4-3 10, 4-5 1, 4-6 7.
+  LOOKED at 4-2 x3250 and 4-6 x10860: 4-2 now reads as a floor, ACCEPTED; 4-6 over the painted rest nook read better before: SENT BACK,
+  a shelf over a painted piece that draws its own floor gets its lip only. Ships with 4-7's release (it changes shipped stages' look).
