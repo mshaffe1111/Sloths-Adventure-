@@ -267,3 +267,8 @@ spec-48v.json (2be08cbd7): spire-far x4 (seeds 11, 23, 37, 51; on magenta), crow
 |---|---|---|---|---|
 | 4:27-~4:34 PM | sandbox 6b2453d20b2303e815904099 (rtx-pro-6000, ostris/aitoolkit:latest, --forward-hf-token, limit 30 min, name paint-48v): files stamped 21:27 UTC (4:27 PM ET), READY at once; 6 takes in 241 s; TERMINATED by the lead at ~4:34 PM (terminated: true, CHECKED) | the lead | ~$0.32 (about 7 min x $2.75/60; <= $0.45 upper bound) | spire-far-s51 PICKED -> reference/art/hf48v/cut/spire-far.webp (500x1140, keyed; LOOKED at over grey beside s37); crown-band-s11 and spire-wall-s37 brought back as webp q92 sources (hf48v/src) for 4-9's re-cut. |
 Balance after: ~$52.66 (ESTIMATED, upper bound charged).
+
+## 2026-12-19 early afternoon (4-9's spire wall and crown band re-cut: the LEAD, no HF job)
+Decided by the lead (1:27 PM ET): the 12-17 sources (hf48v/src crown-band-s11, spire-wall-s37) re-cut locally by hf48v/cut49.py (a
+minimum-difference join, no cross-fade), the wall toned to the crown's stone, the crown's foot cut on its lowest mortar line.
+No sandbox, no job: $0. Files: hf48v/cut/spire-wall.webp, crown-band.webp (README-49.md). Balance unchanged: ~$52.66 (ESTIMATED).
