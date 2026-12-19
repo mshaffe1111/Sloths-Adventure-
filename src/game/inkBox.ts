@@ -26,8 +26,10 @@ export function trackInk(g: CanvasRenderingContext2D): { stop(): InkBox | null }
   const clips: InkBox[] = [];
   let path: InkBox | null = null;
   const own: Array<[string, unknown]> = [];
+  // (the transform, read once until it changes: a square's outline is thousands of points)
+  let mm: DOMMatrix | null = null;
   const pt = (x: number, y: number, b: InkBox | null): InkBox => {
-    const m = g.getTransform();
+    const m = mm ?? (mm = g.getTransform());
     const X = m.a * x + m.c * y + m.e, Y = m.b * x + m.d * y + m.f;
     return b ? { x0: Math.min(b.x0, X), y0: Math.min(b.y0, Y), x1: Math.max(b.x1, X), y1: Math.max(b.y1, Y) } : { x0: X, y0: Y, x1: X, y1: Y };
   };
@@ -56,8 +58,9 @@ export function trackInk(g: CanvasRenderingContext2D): { stop(): InkBox | null }
   };
   const stroke = () => (g.lineWidth * Math.max(1, g.lineJoin === 'miter' ? g.miterLimit : 1)) / 2 * scale();
   wrap('save', () => { clips.push(clip); });
-  wrap('restore', () => { clip = clips.pop() ?? whole; });
-  wrap('reset', () => { clip = whole; clips.length = 0; path = null; });
+  wrap('restore', () => { clip = clips.pop() ?? whole; mm = null; });
+  wrap('reset', () => { clip = whole; clips.length = 0; path = null; mm = null; });
+  for (const t of ['translate', 'scale', 'rotate', 'transform', 'setTransform', 'resetTransform']) wrap(t, () => { mm = null; });
   wrap('beginPath', () => { path = null; });
   wrap('moveTo', (x: number, y: number) => { path = pt(x, y, path); });
   wrap('lineTo', (x: number, y: number) => { path = pt(x, y, path); });

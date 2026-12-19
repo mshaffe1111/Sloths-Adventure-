@@ -58,6 +58,11 @@ test('a draw is held whole, under the transform it is drawn in, and the box stay
   const s = bake((g) => { g.setTransform(2, 0, 0, 2, -40, -10); g.fillRect(30, 10, 20, 15); });
   assert.ok(holds(s, { x0: 20, y0: 10, x1: 60, y1: 40 }), JSON.stringify(s));
   assert.ok(inside(s, { x0: 16, y0: 6, x1: 64, y1: 44 }), JSON.stringify(s));
+  // (a transform changed between draws, and given back by restore: each draw under its own)
+  const m = bake((g) => { g.fillRect(0, 0, 10, 10); g.save(); g.translate(100, 50); g.fillRect(0, 0, 10, 10); g.restore(); g.fillRect(20, 0, 10, 10); });
+  assert.ok(holds(m, { x0: 0, y0: 0, x1: 110, y1: 60 }) && inside(m, { x0: -4, y0: -4, x1: 114, y1: 64 }), JSON.stringify(m));
+  const n = bake((g) => { g.save(); g.translate(100, 50); g.fillRect(0, 0, 10, 10); g.restore(); g.fillRect(20, 0, 10, 10); });
+  assert.ok(holds(n, { x0: 20, y0: 0, x1: 110, y1: 60 }), `the restore's transform: ${JSON.stringify(n)}`);
   // (a path: its points as they were drawn, a curve by its control points; a stroke by its width)
   const p = bake((g) => { g.beginPath(); g.moveTo(10, 10); g.bezierCurveTo(10, 80, 60, 80, 60, 10); g.fill(); });
   assert.ok(holds(p, { x0: 10, y0: 10, x1: 60, y1: 80 }), JSON.stringify(p));

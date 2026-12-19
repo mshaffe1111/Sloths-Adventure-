@@ -174,6 +174,8 @@ async function playOne(browser, scen, orient) {
     };
   }, { n: SPOTS || scen.spots, sky: !!scen.sky });
   if (info.error) { await ctx.close(); return { scenario: scen.id, orient: orient.id, error: info.error, errors }; }
+  // PERF_SPOT_AT=x:y[,x:y..]: these standing spots (his feet at y) in place of the stage's own, to read or shoot one place (a fall's basin)
+  if (process.env.PERF_SPOT_AT) info.spots = process.env.PERF_SPOT_AT.split(',').map((s) => { const [x, y] = s.split(':').map(Number); return { x, y }; });
 
   const spotsOut = [];
   for (let si = 0; si < info.spots.length; si++) {
