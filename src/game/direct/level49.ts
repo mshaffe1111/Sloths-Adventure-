@@ -16,12 +16,15 @@
  *     RING              THE LOOK DOWN near the top (the gorge, the falls, the white far below) and the story panel 'spire.look'
  *   7 HER LEDGE         the feather drifts down onto it; the stage ends at her door (straightOn NOT set: 4-10's level sets it)
  *
- * The rings: each ring's stretch is its own (ring k from RING[k].start to the next ring's start); every ring runs on to the end under the
- * rings above it, so a miss anywhere lands on the ring below (spire/ringCatch.ts; STAGE-RULES §2), never a life. The ONLY way up to a ring
- * is its own climbing vine just before its start: a miss costs the walk back round to it (Tower Toppler's own rule). No vine goes up from
- * the ring below anywhere along a ring's stretch: the ring below runs on under the whole of it, so a vine there is a way round every move
- * before it (DIRECT-49's first page play, 5:31 PM: back-up vines at each gap let the bot walk the foot to ring 1's third frond). The double
- * jump rises 185 px; a ring is 270.
+ * The rings: each ring's stretch is its own (ring k from START[k] to START[k + 1]); a miss anywhere lands on the ring below (spire/ringCatch.ts;
+ * STAGE-RULES §2), never a life. The way up to a ring is its own climbing vine just before its start, where the ring's ground stands up as
+ * a wall (a PILLAR, a block from the bed), so the ring below never runs on under it from its own stretch. Under a ring the ring below lies
+ * in ZONES, one for each use of the ring's move, a pillar between each two: a miss lands in its own move's zone, and that zone's BACK-UP vine
+ * (BACK before the move's first gap) takes him up to just before it. A vine never takes him past a move he has not made (DIRECT-49's first
+ * page play, 5:31 PM: with the ring below running on under the whole ring, the bot walked the foot to ring 1's third frond's back-up vine).
+ * The moves' gaps are their proven toy's (4-75: the frond's 520, the band's 450; spireMovesHarness.ts MOVES_ROW). A double jump with the leaf
+ * carries 569-615 px from a lip (spireGlide.test.ts), so a grown-up can glide some of them: named to the lead (DIRECT-49 REPORT). The
+ * double jump rises 185 px; a ring is 270.
  * Every door's mouth stands at one angle round the spire (DOOR_U), so every far mouth comes out on the one far face (SpireSpec.far).
  *
  * Easy (never harder in any number): a heart by every flag, the fronds fill faster, the crumbling ledges wider with shorter hops, the vine band hung lower, the
@@ -67,10 +70,13 @@ export const DOOR_U = 620;
 export const doorAt = (n: number): number => Math.round(SPIRE.x0 + n * C + DOOR_U);
 
 /** where each ring starts (x: its climbing vine stands CLIMB before it, its floor runs from START before it) */
-export const START = [0, 1800, 6400, 13100, 19000, 25050, 31100, 34500] as const;
+export const START = [0, 1800, 6500, 14090, 20120, 26150, 32180, 35520] as const;
 /** a climbing vine up to a ring stands this far before its start; the ring's floor starts this far before it */
 const CLIMB = 80;
 const LEAD = 60;
+/** a back-up vine stands this far before its move's first gap; the pillar after a move stands PILLAR[0] past its last gap, PILLAR[1] wide */
+export const BACK = 200;
+export const PILLAR = [180, 70] as const;
 
 /** each ring's move, from its start (px) */
 export const MOVES = {
@@ -79,9 +85,9 @@ export const MOVES = {
   frond: { stand: 120, fill: { normal: 3, easy: 2 }, at: [{ edge: 700, gap: 400 }, { edge: 2200, gap: 520 }, { edge: 3800, gap: 480, stone: true }] as const },
   /** ring 2, the crumbling ledges: each run from `at`, its ledges `n`, each this wide with this hop between (Easy: wider, shorter hops).
    *  Three, five, then the turn: four with longer hops, a running jump from a ledge that is going */
-  crumble: { w: { normal: 110, easy: 130 }, hop: { normal: 90, easy: 70 }, at: [{ at: 600, n: 3 }, { at: 1700, n: 5 }, { at: 3200, n: 4, hop: { normal: 150, easy: 120 } }] as const },
+  crumble: { w: { normal: 110, easy: 130 }, hop: { normal: 90, easy: 70 }, at: [{ at: 600, n: 3 }, { at: 1800, n: 5 }, { at: 3400, n: 4, hop: { normal: 150, easy: 120 } }] as const },
   /** ring 2's first door: the turn its mouth is on; Dot's line this far before the mouth */
-  door1: { turn: 11, say: 600 },
+  door1: { turn: 12, say: 600 },
   /** ring 3, the vine band (4-4; spireMovesHarness.ts's): the gap from `at`, this wide; the vine this far past each lip and this far up.
    *  One, a longer one, then the turn: from a little STONE out over the drop (a hop onto it, then the grab from it) */
   vine: { over: 44, up: { normal: 190, easy: 170 }, at: [{ at: 350, gap: 450 }, { at: 1800, gap: 650 }, { at: 3500, gap: 500, stone: true }] as const },
@@ -98,12 +104,12 @@ export const MOVES = {
   },
   /** the doors used with no words after the first, each at its ring's end (the far face again, the falls and the light): ring 3's, ring 4's
    *  and ring 5's, by the turn its mouth is on */
-  doors: { r3: 17, r4: 23, r5: 29 },
+  doors: { r3: 18, r4: 24, r5: 30 },
   /** ring 5, the glide ledge (piece 4): the gap from `at`, 380 both settings. One, another, then the turn:
    *  from a little STONE out over the drop (a hop onto it, then the glide from it, little run-up) */
   glide: { gap: 380, at: [{ at: 300 }, { at: 1800 }, { at: 3500, stone: true }] as ReadonlyArray<{ at: number; stone?: true }> },
   /** ring 6: the dead end this far in, the real door on its turn (back out of the dead end and go round, more than a turn on); the look down's spot and the panel past the far mouth */
-  dead: 300, door3: { turn: 32 }, look: { from: 600, w: 120, below: 200 },
+  dead: 300, door3: { turn: 33 }, look: { from: 600, w: 120, below: 200 },
   /** her ledge (ring 7) from its start: the climb, her ledge, her door; the feather's let-go, its start over the ledge and its landing */
   top: { climb: 100, ledge: [120, 620] as const, door: 520, feather: { let: 160, up: 360, from: 300, land: 420 }, crown: 3 },
   /** the door's buttresses (spireDoorHarness.ts's, 70 wide, not 50: no landing under 64 px before World 5, stageQuality.test.ts): from the
@@ -158,13 +164,27 @@ export function spire49(): SpireSpec {
 function layout(setting: Setting): DirectLayout {
   const M = MOVES, s = spire49(), W = width(), easy = setting === 'easy';
   const shelf = (x0: number, x1: number, y: number, crumble = false): Floor => ({ x0: Math.round(x0), x1: Math.round(x1), y, style: 'moss_stone', thin: LEDGE_FACE.h, ...(crumble ? { crumble: true as const } : {}) });
-  /** ring k's floor from its start to the end of the stage, broken at each gap (x0, x1) */
-  const ring = (k: number, gaps: ReadonlyArray<readonly [number, number]>): Floor[] => {
-    const out: Floor[] = [];
+  /** solid ground, down to the bed (a block) */
+  const ground = (x0: number, x1: number, y: number): Floor => ({ x0: Math.round(x0), x1: Math.round(x1), y, style: 'moss_stone' });
+  type Use = ReadonlyArray<readonly [number, number]>;
+  /**
+   * Ring k's floors and back-up vines: its shelf from its climb to the next ring's start (the last ring to the end, under her ledge), broken
+   * at each gap of its move's uses (each use one gap, or a hop and its gap from a stone) and at its door's hidden stretch; a pillar where it
+   * starts and between each two uses; under it the ring below in zones between the pillars, each with its use's back-up vine
+   */
+  const ring = (k: number, uses: readonly Use[], door?: readonly [number, number]) => {
+    const end = k < 6 ? START[k + 1] - LEAD : W;
+    const floors: Floor[] = [], climbs: Array<{ x: number; top: number; bottom: number }> = [];
+    const gaps = [...uses.flat(), ...(door ? [door] : [])].sort((p, q) => p[0] - q[0]);
     let x = k === 0 ? 0 : START[k] - LEAD;
-    for (const [a, b] of [...gaps].sort((p, q) => p[0] - q[0])) { out.push(shelf(x, a, ringY(k))); x = b; }
-    out.push(shelf(x, W, ringY(k)));
-    return out;
+    for (const [a, b] of gaps) { floors.push(k === 0 ? ground(x, a, ringY(k)) : shelf(x, a, ringY(k))); x = b; }
+    floors.push(k === 0 ? ground(x, end, ringY(k)) : shelf(x, end, ringY(k)));
+    if (k === 0) return { floors, climbs };
+    const pillars = [[START[k] - LEAD, START[k] - LEAD + PILLAR[1]], ...uses.slice(0, -1).map((u) => { const p0 = u[u.length - 1][1] + PILLAR[0]; return [p0, p0 + PILLAR[1]]; })];
+    for (const [a, b] of pillars) floors.push(ground(a, b, ringY(k)));
+    pillars.forEach(([, b], i) => floors.push(ground(b, i + 1 < pillars.length ? pillars[i + 1][0] : end, ringY(k - 1))));
+    for (const u of uses) climbs.push({ x: Math.round(u[0][0] - BACK), top: ringY(k), bottom: ringY(k - 1) });
+    return { floors, climbs };
   };
   const up = (k: number) => ({ x: Math.round(START[k] - CLIMB), top: ringY(k), bottom: ringY(k - 1) });
   const flag = (k: number) => ({ x: Math.round(START[k] + 120), floor: ringY(k) });
@@ -188,7 +208,7 @@ function layout(setting: Setting): DirectLayout {
   // 0 the foot: all the way along; the turn taught where he first walks; the snail
   beats.push({
     name: '0 the foot', x0: 0, x1: START[1],
-    floors: ring(0, []),
+    floors: ring(0, []).floors,
     says: [{ x: TURN_SAY, text: LINES_49.turn, teach: true, band: [ringY(0) - 50, ringY(0) + 50] }],
     finds: [{ id: FIND_49, x: SNAIL, floor: ringY(0) }],
     petals: [petal(950, 0), petal(1450, 0)],
@@ -199,14 +219,15 @@ function layout(setting: Setting): DirectLayout {
   /** a move's gap at x0 from a stone: the hop's gap before the stone */
   const hopOf = (x0: number) => [x0 - STONE_W - HOP, x0 - STONE_W] as const;
   const S1 = START[1], fronds = M.frond.at.map((f) => ({ edge: S1 + f.edge, gap: f.gap, stone: 'stone' in f }));
+  const R1 = ring(1, fronds.map((f) => [...(f.stone ? [hopOf(f.edge)] : []), [f.edge, f.edge + f.gap] as const]));
   beats.push({
     name: '1 the frond', x0: S1, x1: START[2],
-    floors: ring(1, fronds.flatMap((f) => [[f.edge, f.edge + f.gap] as const, ...(f.stone ? [hopOf(f.edge)] : [])])),
+    floors: R1.floors,
     says: [{ x: S1 + FERN_SAY, text: LINES_49.fern, teach: true, band: [ringY(1) - 50, ringY(1) + 50] }],
     patience: fronds.map((f, i) => ({ id: `frond${i + 1}`, kind: 'frond' as const, x0: f.edge - M.frond.stand, x1: f.edge, floor: ringY(1), fill: M.frond.fill[setting], span: f.gap, dir: 1 as const })),
-    climbs: [up(2)],
+    climbs: [...R1.climbs, up(2)],
     flags: [flag(1)], hearts: hearts(1),
-    petals: [petal(S1 + 400, 1), petal(fronds[0].edge + fronds[0].gap + 250, 1), petal(fronds[1].edge + fronds[1].gap + 300, 1), petal(fronds[2].edge + fronds[2].gap + 250, 1)],
+    petals: [petal(S1 + 400, 1), petal(fronds[0].edge + fronds[0].gap + 250, 1), petal(fronds[1].edge + fronds[1].gap + 300, 1), petal(fronds[2].edge + fronds[2].gap + 150, 1, 1)],
   });
 
   // 2 the crumbling ledges, then the first door
@@ -216,27 +237,28 @@ function layout(setting: Setting): DirectLayout {
     const x0 = S2 + r.at, ledges = Array.from({ length: r.n }, (_, i) => x0 + hop + i * (w + hop));
     return { x0, x1: x0 + hop + r.n * (w + hop), ledges };
   });
-  const D1 = doorRing(d[DOOR.first]);
+  const D1 = doorRing(d[DOOR.first]), R2 = ring(2, runs.map((r) => [[r.x0, r.x1] as const]), D1.gap);
   beats.push({
     name: '2 crumbling ledges, the first door', x0: S2, x1: START[3],
     floors: [
-      ...ring(2, [...runs.map((r) => [r.x0, r.x1] as const), D1.gap]),
+      ...R2.floors,
       ...runs.flatMap((r) => r.ledges.map((x) => shelf(x, x + w, ringY(2), true))),
       ...D1.blocks,
     ],
     says: [{ x: d[DOOR.first].x - M.door1.say, text: LINES_49.door, teach: true, band: [ringY(2) - 50, ringY(2) + 50] }],
-    climbs: [up(3)],
+    climbs: [...R2.climbs, up(3)],
     flags: [flag(2)], hearts: hearts(2),
     petals: [petal(S2 + 350, 2), petal(runs[0].x1 + 300, 2), petal(runs[1].x1 + 250, 2), petal(runs[2].x1 + 100, 2, 1), petal(d[DOOR.first].to! + 250, 2)],
   });
 
   // 3 the vine band, twice
   const S3 = START[3], bands = M.vine.at.map((v) => ({ x0: S3 + v.at, x1: S3 + v.at + v.gap, stone: 'stone' in v })), DA = doorRing(d[DOOR.r3]);
+  const R3 = ring(3, bands.map((b) => [...(b.stone ? [hopOf(b.x0)] : []), [b.x0, b.x1] as const]), DA.gap);
   beats.push({
     name: '3 the vine band, a door', x0: S3, x1: START[4],
-    floors: [...ring(3, [...bands.flatMap((b) => [[b.x0, b.x1] as const, ...(b.stone ? [hopOf(b.x0)] : [])]), DA.gap]), ...DA.blocks],
+    floors: [...R3.floors, ...DA.blocks],
     roots: bands.map((b) => ({ x0: b.x0 - M.vine.over, x1: b.x1 + M.vine.over, floor: ringY(3), up: M.vine.up[setting], required: true, bare: true as const })),
-    climbs: [up(4)],
+    climbs: [...R3.climbs, up(4)],
     flags: [flag(3)], hearts: hearts(3),
     petals: [petal(S3 + 200, 3), petal(bands[0].x1 + 300, 3), petal(bands[1].x1 + 300, 3), petal(bands[2].x1 + 100, 3, 1), petal(d[DOOR.r3].to! + 250, 3)],
   });
@@ -244,11 +266,12 @@ function layout(setting: Setting): DirectLayout {
   // 4 the gust lane (behind him, then a headwind across a gap), then the second door
   const S4 = START[4], G = M.gust, D2 = doorRing(d[DOOR.r4]);
   const gGaps = G.lanes.flatMap((l) => (l.gap ? [[S4 + l.gap[0], S4 + l.gap[1]] as const] : []));
+  const R4 = ring(4, gGaps.map((g) => [g]), D2.gap);
   beats.push({
     name: '4 the gust lane, the second door', x0: S4, x1: START[5],
-    floors: [...ring(4, [...gGaps, D2.gap]), ...D2.blocks],
+    floors: [...R4.floors, ...D2.blocks],
     gusts: G.lanes.map((l) => ({ x0: S4 + l.x0, x1: S4 + l.x1, floor: ringY(4), dir: l.dir, chimes: [S4 + l.chime], up: G.up, force: G.force[setting] })),
-    climbs: [up(5)],
+    climbs: [...R4.climbs, up(5)],
     flags: [flag(4)], hearts: hearts(4),
     petals: [petal(S4 + 900, 4), petal(gGaps[0][1] + 300, 4, 1), petal(gGaps[2][1] + 350, 4), petal(d[DOOR.r4].to! + 250, 4)],
   });
@@ -256,10 +279,11 @@ function layout(setting: Setting): DirectLayout {
   // 5 the glide ledge, twice
   const S5 = START[5], glides = M.glide.at.map((a) => ({ g: [S5 + a.at, S5 + a.at + M.glide.gap] as const, stone: !!a.stone }));
   const DB = doorRing(d[DOOR.r5]);
+  const R5 = ring(5, glides.map((q) => [...(q.stone ? [hopOf(q.g[0])] : []), q.g]), DB.gap);
   beats.push({
     name: '5 the glide ledge, a door', x0: S5, x1: START[6],
-    floors: [...ring(5, [...glides.flatMap((q) => [q.g, ...(q.stone ? [hopOf(q.g[0])] : [])]), DB.gap]), ...DB.blocks],
-    climbs: [up(6)],
+    floors: [...R5.floors, ...DB.blocks],
+    climbs: [...R5.climbs, up(6)],
     flags: [flag(5)], hearts: hearts(5),
     petals: [petal(S5 + 150, 5), petal(glides[0].g[1] + 300, 5), petal(glides[1].g[1] + 300, 5), petal(glides[2].g[1] + 150, 5, 1), petal(d[DOOR.r5].to! + 250, 5)],
   });
@@ -268,7 +292,7 @@ function layout(setting: Setting): DirectLayout {
   const S6 = START[6], D3 = doorRing(d[DOOR.last]), lookX = d[DOOR.last].to! + M.look.from;
   beats.push({
     name: "6 the grown-up's ring, the look down", x0: S6, x1: START[7],
-    floors: [...ring(6, [D3.gap]), ...D3.blocks],
+    floors: [...ring(6, [], D3.gap).floors, ...D3.blocks],
     looks: [{ x0: Math.round(lookX), x1: Math.round(lookX + M.look.w), floor: ringY(6), down: SPIRE.foot + M.look.below }],
     panels: [{ id: PANEL_49, x: Math.round(lookX + M.look.w / 2), floor: ringY(6) }],
     flags: [flag(6)], hearts: hearts(6),

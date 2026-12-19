@@ -145,38 +145,54 @@ test('the design, in order: the foot, six rings each with its one move and its f
   }
 });
 
-test('a miss lands on the ring below: every ring runs on under the one above it, to the end', () => {
+/** a ring's zones below it: the ring below's floors under its stretch (blocks), between its pillars (blocks on its own line) */
+const zonesOf = (s: Setting, k: number) => all(s, 'floors').filter((f) => f.y === ringY(k - 1) && !f.thin && f.x0 >= START[k] - 60).sort((a, b) => a.x0 - b.x0);
+const pillarsOf = (s: Setting, k: number) => all(s, 'floors').filter((f) => f.y === ringY(k) && !f.thin && !f.crumble).sort((a, b) => a.x0 - b.x0);
+
+test('a miss lands on the ring below: under every gap of a ring, a zone of the ring below, from before the gap to 175 px past it', () => {
   for (const s of SETTINGS) {
-    const W = L(s).width;
     for (let k = 1; k <= 6; k++) {
-      const below = ringFloors(s, k - 1).filter((f) => !f.crumble);
-      // (the ring below runs from before this ring starts to the stage's end, broken only by its own move's gaps, which are before it)
-      const under = (x: number) => below.some((f) => f.x0 <= x && f.x1 >= x);
-      for (let x = START[k] - 60; x <= W; x += 20) assert.ok(under(x) || x > W - 1, `${s}: ring ${k - 1} is not under ring ${k} at x ${x}`);
+      const zones = zonesOf(s, k);
+      const under = (x: number) => zones.some((f) => f.x0 <= x && f.x1 >= x);
+      for (const [a, b] of gapsOf(s, k)) for (let x = a; x <= b + 175; x += 10) assert.ok(under(x), `${s}: ring ${k}'s gap ${a}..${b}: no ring below at x ${x}`);
     }
-    // (her ledge over ring 6)
     const her = L(s).spire!.herLedge!;
-    assert.ok(ringFloors(s, 6).some((f) => f.x0 <= her.x0 - 200 && f.x1 >= her.x1 + 200), `${s}: ring 6 under her ledge`);
+    assert.ok(zonesOf(s, 7).some((f) => f.x0 <= her.x0 - 175 && f.x1 >= her.x1 + 175) || ringFloors(s, 6).some((f) => f.x0 <= her.x0 - 175 && f.x1 >= her.x1 + 175), `${s}: ring 6 under her ledge`);
   }
 });
 
-test("the only way up to a ring is its own climb at its start: no vine from the ring below along a ring's stretch, none on a crumbling ledge", () => {
-  // (the ring below runs on under the whole of a ring, so a vine up anywhere along it is a way round every move before it: DIRECT-49's first
-  //  page play, 5:31 PM, walked the foot to ring 1's third frond's back-up vine. A miss walks back round to the ring's own climb)
+test("no way round a move: a pillar where each ring starts and between each two uses of its move; each zone below has one back-up vine, its own use's, never one past a gap he has not crossed", () => {
   assert.ok(DOUBLE_RISE < ringY(0) - ringY(1), 'a ring is past the double jump');
   for (const s of SETTINGS) {
     const climbs = all(s, 'climbs');
     const her = L(s).spire!.herLedge!;
-    const want = [...[1, 2, 3, 4, 5, 6].map((k) => ({ x: START[k] - 80, top: ringY(k), bottom: ringY(k - 1) })), { x: her.x0 - 20, top: ringY(7), bottom: ringY(6) }];
-    assert.deepEqual(climbs.map((v) => [v.x, v.top, v.bottom]), want.map((v) => [v.x, v.top, v.bottom]), `${s}: the climbs`);
+    for (let k = 1; k <= 6; k++) {
+      // (the ring's own climb, before its first pillar: the ring below's own stretch ends at that pillar, so nothing walks in under it)
+      const own = climbs.filter((v) => v.top === ringY(k) && v.x === START[k] - 80);
+      assert.equal(own.length, 1, `${s}: ring ${k}'s own climb`);
+      const pil = pillarsOf(s, k);
+      assert.ok(pil[0] && pil[0].x0 === START[k] - 60, `${s}: ring ${k} starts with a pillar`);
+      // (every zone of the ring below: the vines up from it to this ring stand in it, at most one, and lead to before a gap that is in it)
+      const zones = zonesOf(s, k), gaps = gapsOf(s, k);
+      for (const z of zones) {
+        const vs = climbs.filter((v) => v.top === ringY(k) && v.bottom === ringY(k - 1) && v.x >= z.x0 && v.x <= z.x1);
+        assert.ok(vs.length <= 1, `${s}: ring ${k}: ${vs.length} vines up from the zone ${z.x0}..${z.x1}`);
+        for (const v of vs) {
+          const next = gaps.find(([a]) => a > v.x);
+          assert.ok(next && next[0] - v.x <= 400 && next[0] <= z.x1, `${s}: ring ${k}: the vine at ${v.x} is not before a gap of its own zone`);
+          // (no gap between the vine and the zone's start: a miss lands past the vine, never past a gap the vine would let him skip)
+          assert.ok(!gaps.some(([a, b]) => b <= v.x && a >= z.x0), `${s}: ring ${k}: the vine at ${v.x} is past a gap in its zone`);
+        }
+      }
+    }
     for (const v of climbs) {
       // (it tops out on still ground, never a crumbling ledge: the lead's 5:23 PM, ENG-SPIRECRUMBLE's trace on run B's old back-up)
       const fragile = all(s, 'floors').filter((q) => q.crumble && q.y === v.top && q.x0 - 30 <= v.x && q.x1 + 30 >= v.x);
       assert.deepEqual(fragile.map((q) => `${q.x0}..${q.x1}`), [], `${s}: the vine at ${v.x} tops out on a crumbling ledge`);
-      // (and on a floor of its ring, its far side the ring's stretch: as the moves toy 4-75 lays it, the floor a little after the vine)
       const f = all(s, 'floors').find((q) => q.y === v.top && !q.crumble && q.x0 - 30 <= v.x && q.x1 >= v.x);
       assert.ok(f, `${s}: the vine at ${v.x} comes out on no floor`);
     }
+    assert.ok(climbs.some((v) => v.x === her.x0 - 20 && v.top === ringY(7)), `${s}: the climb to her ledge`);
   }
 });
 
