@@ -234,8 +234,8 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
     m.fork2 = r.pts[2];
     m.high2 = [c.x + (easy ? 1240 : 1300), c.x + 1900, c.y + 360];
     const e = last(r);
-    m.rockSay = pt(e.x + 150, e.y);
-    const fl = f(e.x + 300, e.y);
+    m.rockSay = pt(e.x + 250, e.y);
+    const fl = f(e.x + 100, e.y);
     beats.push({
       name: '6b the high road by leaf', x0: c.x, x1: e.x + 500,
       moss: [r],
@@ -421,6 +421,9 @@ function build(s: Setting): { layout: DirectLayout; marks: Marks } {
       const P = run.pts;
       if (x < P[0].x + 200 || x > P[P.length - 1].x - FLAG_LIP) return false;
       if (P.some((q) => Math.abs(q.x - x) < FLAG_LIP)) return false;
+      // (nor in the 1,100 px past an inner lip (a fork): the low road's throw carries him over it in the air, and a flag there is never reached
+      //  on the moss (ENG-MOSSBODY's flag check, 12-19))
+      if ((run.lips ?? []).some((i) => x > P[i].x && x < P[i].x + 1100)) return false;
       return !rocks.some((rx) => x > rx - FLAG_ROCK && x < rx + 150);
     };
     const cands: Array<{ x: number; y: number }> = [];
