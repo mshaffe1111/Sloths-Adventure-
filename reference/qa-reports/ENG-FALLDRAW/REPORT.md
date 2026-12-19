@@ -4,6 +4,15 @@
 - **The falls cut ALONE** (branch t-eng-falldraw-falls, ab7a4f958 = 50a044d00 + w4FallsArt.ts fadedCols + fallsCrop.test, nothing else):
   drawcheck 4-42 upright `✗ drawImageScreens 7.69 at spot 2 (x 2350) > limit 7.5`, **over by 0.19**; sideways 7.10;
   `FAIL: 1 breach(es)` (logs/falls-only-ab7a4f958-4-42.txt). Stopped there as told: no A/B, no lock on it.
+- **The falls cut alone, the A/B at the falls spots** (the lead's 5:16 PM word; ab7a4f958 with run.mjs/uncut.js from t-eng-falldraw as
+  uncommitted check tools, settled as daff9cc5e; logs/fab-*.txt). Bar 1/255 at 1:1, 8/255 shrunk. **All at most 1, every control 0**:
+  4-42 x 2350 up `192 channel values differ (largest 1)`, side `98 (largest 1)`; 4-42 x 450 up/side `0 (largest 0)` (no fall there);
+  4-2 x 560 up 23 / side 3, x 4550 up 134 / side 89 (all largest 1); 4-5's fall (x 3900-5700, foot 4200) at x 4800 y 4200 up 2522 /
+  side 1549, y 2500 up 6190 / side 5632 (all largest 1, 111-116 draws put back). So the 5-8s seen before were the ground ink box's.
+- **Found, not mine: 4-5 at its fall's foot (x 4800, y 4200) is over 7.5 on the BASE**: 50a044d00 upright `drawImageScreens 7.53`,
+  sideways `7.90` (logs/base-4-5-pinned.txt; a pinned spot: drawcheck's own four 4-5 spots do not land there, so the gate passes it).
+  The falls cut brings it to: upright under 7.5 (✓), sideways `7.56`, still over by 0.06 (logs/fab-4-5.txt).
+- Lock on ab7a4f958 (the falls cut alone): `lock: 102/102 stages unchanged` (logs/lock-check-ab7a4f958.txt). Closed 5:29 PM ET.
 - **The ground ink box (inkBox.ts, protoArt.ts paintTile/squarePart/drawGroundChunks) is PARKED** as it stands on t-eng-falldraw
   (code 9cbb77fd2); it does not ship. Its open items: the in-page A/B over the bar at 5-1 sideways x 37999 and 2-3 sideways x 9019
   (10/255); nine spots not judged (their control changed: re-shoot with daff9cc5e's settle); the bake misses the bar in pass 2 on 4-42

@@ -1,0 +1,42 @@
+draw check: 4-5 at q0, upright and sideways, 4 spots each
+[land 22:20:47] 4-5 land 38s 2 spots, 17 counted frames, 67 sites 
+[port 22:20:48] 4-5 port 41s 2 spots, 17 counted frames, 62 sites 
+
+✗ 4-5 port
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.53 (limit 7.5)
+  ✗ drawImageScreens 7.53 at spot 0 (x 4800) > limit 7.5
+      src/game/w4FallsArt.ts:219 (drawFallBodies) 1.84/frame  | if (pic) ctx.drawImage(pic, 0, v0 * pic.height, pic.width, (v1 - v0) * pic.height, r.x0, y
+      src/game/scenery.ts:2085 (drawFitted) 1.25/frame  | if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r)
+      src/game/scenery.ts:2439 (drawVignette) 1.00/frame  | ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
+      src/game/scenery.ts:2089 (drawFitted) 0.72/frame  | if (gap > 0 && f.foot) ctx.drawImage(f.foot, 0, 0, FOOT_W, FOOT_H, px, top + dh - 1 / k, (
+      src/game/scenery.ts:1496 (mistDrift) 0.69/frame  | ctx.drawImage(pic, x - rx, vh * (0.55 + i * 0.07) - ry, rx * 2, ry * 2);
+    drawImageCalls 163.11 (limit 400)
+    fillStrokeCalls 230.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 0.00 (limit 32)
+✗ 4-5 land
+    gradients 0.00 (limit 2)
+    shadowOrFilter 0.00 (limit 0)
+    readbacks 0.00 (limit 0)
+    drawImageScreens 7.90 (limit 7.5)
+  ✗ drawImageScreens 7.90 at spot 0 (x 4800) > limit 7.5
+      src/game/scenery.ts:2085 (drawFitted) 1.77/frame  | if (sw > 0 && sh2 > 0) ctx.drawImage(cv, sx, sy, sw, sh2, (dx + sx * r) / k, (y0 + sy * r)
+      src/game/w4FallsArt.ts:219 (drawFallBodies) 1.57/frame  | if (pic) ctx.drawImage(pic, 0, v0 * pic.height, pic.width, (v1 - v0) * pic.height, r.x0, y
+      src/game/scenery.ts:2439 (drawVignette) 1.00/frame  | ctx.drawImage(pic, 0, 0, pic.width, pic.height, 0, 0, vw, vh);
+      src/game/scenery.ts:1496 (mistDrift) 0.69/frame  | ctx.drawImage(pic, x - rx, vh * (0.55 + i * 0.07) - ry, rx * 2, ry * 2);
+      src/game/protoArt.ts:2429 (drawGroundChunks) 0.47/frame  | ctx.drawImage(cv, CHUNK_PAD * s, CHUNK_PAD * s, CHUNK * s, CHUNK * s, cx * CHUNK, cy * CHU
+    drawImageCalls 185.13 (limit 400)
+    fillStrokeCalls 779.00 (limit 1800)
+    clips 1.00 (limit 19)
+    shrunkOver2_5x 5.00 (limit 32)
+  note shrunkOver2_5x 5.00 at spot 0 (x 4800) (reported; fails over 32)
+      src/game/paintedScenery.ts:102 (drawGroundFlora) 1.88/frame  | ctx.drawImage(spr, -w / 2, y - h, w, h);
+      src/game/paintedScenery.ts:104 (drawGroundFlora) 0.47/frame  | } else ctx.drawImage(spr, x - w / 2, y - h, w, h);
+
+played 2 of 2 asked (scenario x orientation)
+
+FAIL: 2 breach(es) (74 s; raw results in /tmp/drawcheck-xYgyoZ)
+EXIT 1
