@@ -168,15 +168,8 @@ export function netVault<P extends { x: number; y: number; width: number; broken
   return best;
 }
 
-/**
- * the ledges a net joins, for the level check (levelCheck.ts 3c) and the bots' route: from a ledge he can take the net from (its top
- * between his hands' reach and the net's bottom, beside or under the net) he can reach every ledge he can leave a net of the same group
- * onto: up at its top (the vault, netVault's reach) or down at its foot. Nets hung side by side are one group (he climbs across).
- * A net still tied up (`off`) counts as the net it will be: a knot unties it in play (w4Kit.ts DotKnot), and the bots prove that.
- * Pairs [from, to], each way it goes.
- */
-export function netJoins<P extends { x: number; y: number; width: number; broken?: boolean }>(nets: readonly Net[], plats: readonly P[]): Array<[P, P]> {
-  // (the groups: nets whose sides meet)
+/** nets in groups: nets whose sides meet, hung over the same rows, are one group (he climbs across from one to the next) */
+function netGroups(nets: readonly Net[]): Net[][] {
   const group = nets.map((_, i) => i);
   const root = (i: number): number => (group[i] === i ? i : (group[i] = root(group[i])));
   nets.forEach((a, i) => nets.forEach((b, j) => {
@@ -185,10 +178,25 @@ export function netJoins<P extends { x: number; y: number; width: number; broken
     const rows = a.top < b.bottom - NET.hands && b.top < a.bottom - NET.hands;
     if (meet && rows) group[root(i)] = root(j);
   }));
-  const out: Array<[P, P]> = [];
   const groups = new Map<number, Net[]>();
   nets.forEach((n, i) => groups.set(root(i), [...(groups.get(root(i)) ?? []), n]));
-  for (const g of groups.values()) {
+  return [...groups.values()];
+}
+
+/** can he take net `n` standing on `p` (his hands inside the net, the ledge beside or under it)? */
+const takesFrom = (n: Net, p: { x: number; y: number; width: number; broken?: boolean }): boolean =>
+  !p.broken && p.x + p.width > n.x0 - NET.grabSide && p.x < n.x1 + NET.grabSide && p.y >= n.top + NET.hands && p.y <= n.bottom + 2;
+
+/**
+ * the ledges a net joins, for the level check (levelCheck.ts 3c) and the bots' route: from a ledge he can take the net from (its top
+ * between his hands' reach and the net's bottom, beside or under the net) he can reach every ledge he can leave a net of the same group
+ * onto: up at its top (the vault, netVault's reach) or down at its foot. Nets hung side by side are one group (he climbs across).
+ * A net still tied up (`off`) counts as the net it will be: a knot unties it in play (w4Kit.ts DotKnot), and the bots prove that.
+ * Pairs [from, to], each way it goes.
+ */
+export function netJoins<P extends { x: number; y: number; width: number; broken?: boolean }>(nets: readonly Net[], plats: readonly P[]): Array<[P, P]> {
+  const out: Array<[P, P]> = [];
+  for (const g of netGroups(nets)) {
     const from = new Set<P>();
     const to = new Set<P>();
     for (const n of g) {
@@ -196,7 +204,7 @@ export function netJoins<P extends { x: number; y: number; width: number; broken
         if (p.broken) continue;
         const near = (pad: number) => p.x + p.width > n.x0 - pad && p.x < n.x1 + pad;
         // take it: standing there, his hands inside the net
-        if (near(NET.grabSide) && p.y >= n.top + NET.hands && p.y <= n.bottom + 2) from.add(p);
+        if (takesFrom(n, p)) from.add(p);
         // leave it: the vault at its top, or down at its foot
         if (near(44) && p.y >= n.top - 24 && p.y <= n.top + NET.hands + 12) to.add(p);
         if (near(0) && Math.abs(p.y - n.bottom) <= 12) to.add(p);
@@ -206,3 +214,13 @@ export function netJoins<P extends { x: number; y: number; width: number; broken
   }
   return out;
 }
+
+/** the nets he gets onto, for the level check's pickups (levelCheck.ts nearReachable): every net of a group he can take one of from a
+ *  ledge he can reach (`reached`), as netJoins counts it (a tied-up net as the net it will be) */
+export function netsHeld<P extends { x: number; y: number; width: number; broken?: boolean }>(nets: readonly Net[], plats: readonly P[], reached: (p: P) => boolean): Net[] {
+  return netGroups(nets).filter((g) => g.some((n) => plats.some((p) => takesFrom(n, p) && reached(p)))).flat();
+}
+
+/** a pickup at (x, y) he touches while holding net `n` somewhere: inside its box, as high as his body reaches with his hands at its top
+ *  (his hands NET.hands over his feet, his body some 60 over them) and as low as his feet go */
+export const netTouches = (n: Net, x: number, y: number): boolean => x >= n.x0 - 24 && x <= n.x1 + 24 && y >= n.top - 20 && y <= n.bottom + 10;

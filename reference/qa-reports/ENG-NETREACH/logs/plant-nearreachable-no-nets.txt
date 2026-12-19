@@ -1,0 +1,6 @@
+PLANT nearReachable without nets (levelCheck.ts line taken out; netCheck.test.ts as on the head)
+not ok 8 - a pickup held on a net he gets onto is in reach, with no ledge beside it (he climbs past it); one past the net is not (ENG-NETREACH)
+    +   'flower #9901 at (14120, 1490) is out of reach'
+    0: 'flower #9901 at (14120, 1490) is out of reach'
+# pass 7
+# fail 1
