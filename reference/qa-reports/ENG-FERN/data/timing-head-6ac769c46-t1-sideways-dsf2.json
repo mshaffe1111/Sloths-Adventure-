@@ -1,0 +1,98 @@
+{
+ "label": "head-6ac769c46-t1",
+ "orient": "sideways",
+ "DSF": 2,
+ "rows": [
+  {
+   "id": "r1",
+   "at": "quarter",
+   "x": 1275,
+   "feet": 1500,
+   "frames": 30,
+   "drawImageMax": 81,
+   "drawImageMin": 81,
+   "renderMsMedian": 25.6,
+   "renderMsMax": 33.6,
+   "player": {
+    "x": 1275,
+    "y": 1500,
+    "cx": 839,
+    "cy": 1203
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/head-6ac769c46-t1-sideways-dsf2-r1-quarter-x1275.png"
+  },
+  {
+   "id": "r2",
+   "at": "quarter",
+   "x": 4075,
+   "feet": 1340,
+   "frames": 30,
+   "drawImageMax": 119,
+   "drawImageMin": 119,
+   "renderMsMedian": 14.3,
+   "renderMsMax": 17,
+   "player": {
+    "x": 4075,
+    "y": 1340,
+    "cx": 3639,
+    "cy": 1126
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/head-6ac769c46-t1-sideways-dsf2-r2-quarter-x4075.png"
+  },
+  {
+   "id": "r2b",
+   "at": "quarter",
+   "x": 4995,
+   "feet": 1340,
+   "frames": 31,
+   "drawImageMax": 113,
+   "drawImageMin": 113,
+   "renderMsMedian": 1.3,
+   "renderMsMax": 3.4,
+   "player": {
+    "x": 4995,
+    "y": 1340,
+    "cx": 4559,
+    "cy": 1126
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/head-6ac769c46-t1-sideways-dsf2-r2b-quarter-x4995.png"
+  },
+  {
+   "id": "A",
+   "at": "quarter",
+   "x": 13435,
+   "feet": 820,
+   "frames": 30,
+   "drawImageMax": 117,
+   "drawImageMin": 117,
+   "renderMsMedian": 1.2,
+   "renderMsMax": 2.6,
+   "player": {
+    "x": 13435,
+    "y": 820,
+    "cx": 12999,
+    "cy": 526
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/head-6ac769c46-t1-sideways-dsf2-A-quarter-x13435.png"
+  },
+  {
+   "id": "r8f",
+   "at": "quarter",
+   "x": 18275,
+   "feet": 820,
+   "frames": 29,
+   "drawImageMax": 84,
+   "drawImageMin": 82,
+   "renderMsMedian": 26.5,
+   "renderMsMax": 29.1,
+   "player": {
+    "x": 18275,
+    "y": 820,
+    "cx": 17839,
+    "cy": 526
+   },
+   "still": "/tmp/claude-0/s/558724415054/scratchpad/timing/head-6ac769c46-t1-sideways-dsf2-r8f-quarter-x18275.png"
+  }
+ ],
+ "errs": []
+}
