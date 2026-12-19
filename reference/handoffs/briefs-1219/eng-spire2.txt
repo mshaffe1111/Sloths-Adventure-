@@ -1,0 +1,41 @@
+ENG-SPIRE2: WHAT 4-9 STILL NEEDS FROM THE ENGINE, FOUR JOBS. Role engine, Opus 5.5 high. The lead: session_01FhBbYNaMzqjyr4Y3Ldjhke
+(send_message). Every time you write comes from `TZ=America/New_York date '+%-I:%M %p'`, run right before you write it, pasted. Every
+hash is pasted from git's own output. READ YOUR MESSAGE QUEUE after every checkpoint and before every long run. Every push carries
+[skip ci].
+
+BASE: t-direct-49 at 1d7b770a5 (4-9, the spire, with ENG-SPIRECRUMBLE's jobs 1-3 merged at ad0d96987). STEP 1: merge ENG-SPIRECRUMBLE's
+job 4 commit d5326a69e (t-eng-spirecrumble: the spire's particles through spireCtx) as ONE merge commit, conflicts read from both sides.
+BRANCH t-eng-spire2. ENGINE, KIT AND TOOL FILES ONLY: never src/game/direct/level49.ts or any level's data (DIRECT-49 is still laying it;
+it merges your head when you are accepted).
+
+READ FIRST: from `git fetch origin ccr-30301e37-pzupmq` FETCH_HEAD: reference/RULES.md, reference/cards/engine.md, this brief,
+reference/PERFORMANCE-RULES.md §1-2. On t-eng-spirecrumble f269c02f3: reference/qa-reports/ENG-SPIRECRUMBLE/REPORT.md (job 4's frame
+pass, the likely cause). On t-direct-49: reference/qa-reports/DIRECT-49/ (its logs: ringcatch49, the realReach failure).
+
+JOB (1), THE EFFECTS SHEET WARMED BEFORE PLAY: job 4's particles fail the frame bar upright (spireprof 4-96 q0: one 61 ms frame 3.3 s in,
+then 40-47 ms frames). Likely cause (not proven): the effects sheet (boss-fx.webp, sheetBake drawSheet) is never drawn in stageReady's
+ready frames on the spire, so settleSheetBakes never bakes it and warmSheetMips never warms it, and its first draw in play builds the
+mipmaps. Prove the cause first, then fix it for EVERY stage (stageReady notes the effects sheet's draw size before the settle), not for
+the spire alone. Bar: spireprof 4-96 both shapes, 3 reps a shape, base and head alternating: no frame over 50 ms in play, p95 within 10%
+of base; the same on one stage of another world that draws particles (name it), no worse; drawcheck full gate PASS; the lock 102/102.
+JOB (2), RING CATCH AT A WALL: the kit's ringCatchFaults reports 30 faults on 4-9, all "a drop: fell past the spire's foot" at a floor
+end that abuts a wall standing over its level (a pillar or a buttress): the drop's spot, just past the end, is INSIDE the wall
+(DIRECT-49's ringcatch49.mts: "30 faults; 30 a drop placed inside a wall the floor's end abuts; others 0"). He can't walk off an end a
+wall closes. The rule must not test a drop there. Fix it in the kit, not the level. Bar: a toy with a walled end and an open end, RED on
+base (the walled end faults), GREEN on head (the open end still checked: a plant that removes the catch under it still faults).
+JOB (3), A VINE'S TOP NEVER ON A FRAGILE FLOOR: a kit level-check rule (the lead's 5:22 PM ruling to DIRECT-49, found by
+ENG-SPIRECRUMBLE: a back-up vine topping out on a crumbling ledge stood him on it each climb). Every climbable vine's top stands on still
+ground. Bar: a toy RED on a vine topping onto a crumble, GREEN on still ground; run over every shipped stage and 4-9: name any stage it
+finds, and change no stage.
+JOB (4), REALREACH THROUGH A SPIRE DOOR: src/game/realReach.ts has no door or spire move (DIRECT-49: grep 0 lines), so on 4-9
+(REAL_REACH_STAGES=4-9 w4RealReach.test) "seed 1: the shrine is never reached", 62 petals missed, all past door 1's far mouth
+(x 13,387); before the door everything is reached, and pickupCheck's model reaches all. Teach RealReach the spire door as the game plays
+it (the same input a person gives: "slide your thumb up to go through"). Bar: 4-9 both settings, the shrine reached, missed 0, traps
+none; every other stage's realReach base = head (4-1..4-8 at least, both settings).
+
+THE BAR (one final head): the four above; tsc; every test file you touched or that imports what you changed, each in its own process;
+the spire tests (spire*.test); castBots 4-1..4-8 seeds 1-12 both settings base = head; the lock 102/102; drawcheck full gate.
+CHECKPOINTS: (a) 25 min: the merge (conflicts named), job (1)'s cause proven or refuted with numbers, the plan for (2)-(4), and WAIT
+FOR GO; (b) jobs (1) and (2); (c) final.
+BUDGET 2 h 15 from GO, hard stop 3 h from start. If you stop, push, and write the exact next step at the top of your REPORT
+(reference/qa-reports/ENG-SPIRE2/REPORT.md).
