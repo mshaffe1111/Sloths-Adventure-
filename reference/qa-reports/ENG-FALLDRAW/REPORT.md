@@ -1,6 +1,12 @@
 # ENG-FALLDRAW report: a see-through fall over the screen drew too much (4-42 upright over 7.5)
 
-**DONE. Code head 179cb226d; branch head: the commit carrying this report. 4-42 upright 7.99 -> 7.04, sideways 7.22 -> 6.71;
+**STOPPED at 4:05 PM ET on the lead's bar of ZERO changed pixels (the lead's 3:49 message, read late: I did not read my queue after
+checkpoint 1). The cuts change pixels by at most 1/255 where drawn 1:1 and up to 5-8/255 where a cut picture is drawn shrunk (the
+counts under "The look"); the lead chooses: accept, cut only 1:1 draws, or pull the ground cut. The bake cost, measured 4:11 PM:
+median per square base -> head, two passes: 4-42 1.60->1.70 / 1.80->1.80, 4-3 1.90->2.50 / 2.00->2.50, 1-1 3.70->3.30 / 2.10->2.90,
+2-6 2.40->2.50 / 2.30->2.50 ms (a timer round paintTile in scratch worktrees, Chromium, each stage started and walked across; logs/bake-*.txt).**
+
+**Code head 179cb226d; branch head: the commit carrying this report. 4-42 upright 7.99 -> 7.04, sideways 7.22 -> 6.71;
 the 5 toys and 4-2, 4-3 pass in both shapes with every number the same or lower.**
 
 Lane ENG-FALLDRAW, branch t-eng-falldraw from origin/t-eng-47b 50a044d00. Brief: reference/handoffs/briefs-1219/eng-falldraw.txt on
@@ -27,7 +33,7 @@ frame is full-bleed in the sheet: no clear margin); the updraft glow (its faded 
 - `src/game/inkBox.ts` (new) trackInk: watches a bake's draws and keeps the box they can reach, never smaller than what they paint (each
   draw's box under its transform, cut to its clip's box, plus 4 px; a curve by its control points, a stroke by width x miter limit; a
   shadow, a filter, text or a Path2D: the whole clip). No pixel is read back (PERFORMANCE-RULES §2); the transform is read once until it
-  changes.
+  changes. It is NOT free: MEASURED, a square's bake median +0 to +0.8 ms (4-3 +0.5 in both passes; logs/bake-*.txt, below).
 - `src/game/protoArt.ts:2454-2464` paintTile keeps each ground square's ink box; `:2477` squarePart; `:2431` drawGroundChunks draws each
   square over its box alone (an empty one not at all), on the square's own mapping. Every stage's ground goes through it. The earth
   wall's squares (drawWallChunks) are unchanged.

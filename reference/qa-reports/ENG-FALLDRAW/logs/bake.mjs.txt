@@ -1,0 +1,28 @@
+// node bake.mjs <dir> <port> <stages,..>: play each stage, walk him across it, and report the ground squares' bake times (__bake)
+import { createRequire } from 'node:module';
+import { spawn } from 'node:child_process';
+const [dir, port, stages] = process.argv.slice(2);
+const { chromium } = createRequire(dir + '/package.json')('playwright');
+const v = spawn('npx', ['vite', '--port', port, '--host', '127.0.0.1', '--strictPort'], { cwd: dir, stdio: 'ignore', detached: true });
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+await sleep(6000);
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 400, height: 880 }, deviceScaleFactor: 2 });
+await p.goto(`http://127.0.0.1:${port}/?nodemo=1&lessons=off`, { timeout: 300000 });
+await p.waitForFunction(() => typeof window.__play === 'function', null, { timeout: 300000 });
+await sleep(2000);
+for (const st of stages.split(',')) {
+  await p.evaluate((s) => { window.__bake = []; window.__play(s); }, st);
+  await sleep(5000);
+  const W = await p.evaluate(() => { const e = typeof window.__engine === 'function' ? window.__engine() : window.__engine; return e ? e.stage?.config?.levelWidth ?? e.levelWidth ?? 4000 : 0; });
+  for (let i = 0; i < 24; i++) {
+    await p.evaluate(([i, W]) => { const e = typeof window.__engine === 'function' ? window.__engine() : window.__engine; if (e?.player) { e.player.x = 200 + (i / 23) * (W - 400); e.player.vy = 0; } }, [i, W]);
+    await sleep(350);
+  }
+  const t = await p.evaluate(() => window.__bake || []);
+  t.sort((a, b) => a - b);
+  const sum = t.reduce((a, x) => a + x, 0);
+  console.log(`${st}: ${t.length} squares baked, total ${sum.toFixed(1)} ms, mean ${(sum / Math.max(1, t.length)).toFixed(2)} ms, median ${(t[t.length >> 1] ?? 0).toFixed(2)}, p95 ${(t[Math.floor(t.length * 0.95)] ?? 0).toFixed(2)}, max ${(t[t.length - 1] ?? 0).toFixed(2)}`);
+}
+await b.close();
+process.kill(-v.pid);
