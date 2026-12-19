@@ -597,3 +597,44 @@ test('jumping into her blowing wake from standing at its lip, in the air he stee
     assert.ok(out.right && !out.left, `in the air at x 4400 (her column 4440-4620) he steers right, for it: ${JSON.stringify(out)}`);
   }
 });
+
+// A KNOWN LEAF OVER A PLAIN STEP DOWN (ENG-BOTLEAF, REL-45 12-19: on 4-5, once taughtBefore gave the bots 4-2's leaf and the grab, every
+// tier but the kid was rescued at both its walk-off steps, 380 and 400 px down, castBots adult Normal seeds 1-4 0/4). overDeep's hold fired
+// the frame he left the lip; the leaf's press came inside the engine's coyote time, a full jump UP; he glided out past the route's line
+// down the wall, steered back for it and grabbed the ledge he had left, again and again. Walked off onto a floor that carries his way on,
+// he falls onto it as a player does; a gap whose floor is a pit's (not on his route) keeps the leaf. The toy is those two steps' shape (a
+// 300 px floor between them), no stage's layout. Plant: SKILLS.leafStepOff off, he stands on the ledge, "the way on is 143 px down"
+test('in the real engine: told of the leaf and the grab, he walks off two steps (380, 400 px) onto the floors his way goes on along, never jumps back up to the ledge (SKILLS.leafStepOff; RED with it off)', () => {
+  const floor = (id: number, x: number, w: number, y: number): Platform => ({ id, x, y, width: w, height: 2000, type: 'solid' }) as Platform;
+  const down = (x: number, y0: number, y1: number) => Array.from({ length: 16 }, (_, i) => ({ x, y: y0 + ((i + 1) * (y1 - y0)) / 16 }));
+  const along = (x0: number, x1: number, y: number) => {
+    const n = Math.round((x1 - x0) / 24);
+    return Array.from({ length: n }, (_, i) => ({ x: x0 + ((i + 1) * (x1 - x0)) / n, y }));
+  };
+  // (the ledge 0-1000 at y 600; a floor 1000-1300 380 px under it; the floor on from 1300, 400 px under that; the way: along, straight
+  //  down each wall, along)
+  const line = [{ x: 100, y: 600 }, ...along(100, 1000, 600), ...down(1000, 600, 980), ...along(1000, 1300, 980), ...down(1300, 980, 1380), ...along(1300, 3000, 1380)];
+  const play = (on: boolean, who: typeof FT_ADULT) => {
+    const was = SKILLS.leafStepOff;
+    SKILLS.leafStepOff = on;
+    try {
+      const run = new FirstTimerRun('4-5', 1, who, { route: line, cap: 20, rescueAfter: 1000, knows: ['glide', 'grab'] });
+      assert.ok(run.knows('glide'), 'told of the leaf');
+      run.sim.bare([floor(1, 0, 1000, 600), floor(2, 1000, 300, 980), floor(3, 1300, 2700, 1380)]);
+      run.sim.stand(300, 600);
+      run.prog.relocate(run.sim.p);
+      const r = run.play();
+      return { r, x: Math.round(r.sim.p.x), y: Math.round(r.sim.p.y), lip: r.stuck.filter((s) => s.x < 1400) };
+    } finally {
+      SKILLS.leafStepOff = was;
+    }
+  };
+  for (const who of [FT_ADULT, FT_MIDDLE, FT_CHILD_EASY]) {
+    const a = play(true, who);
+    // (well past the second step by the cap; the route ends at x 3000)
+    assert.ok(a.y === 1380 && a.x > 1800, `${who.name}/${who.setting}: down both steps and on along the floor (at ${a.x},${a.y}, stuck ${JSON.stringify(a.r.stuck)})`);
+    assert.deepEqual(a.lip, [], `${who.name}/${who.setting}: never stuck at a lip`);
+  }
+  const b = play(false, FT_ADULT);
+  assert.ok(b.y === 600 && b.lip.length > 0, `RED: with SKILLS.leafStepOff off the leaf's press at the lip jumps him back up to it (at ${b.x},${b.y}, stuck ${JSON.stringify(b.r.stuck)})`);
+});
