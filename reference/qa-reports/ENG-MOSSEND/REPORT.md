@@ -131,7 +131,26 @@ CHECKED on its 4-7 (t-direct-47 d8da67aa9 merged with my 7bde1b1fa in a scratch 
 | … AFTER (367f2437a's realReach) | `normal realReach exit true missed 0 [] traps none dieOnly 0 [] level-check platforms the engine never reaches []`, and the same for easy | logs4/reach47-try2.txt |
 | tsc, generality | exit 0; `26 literals, 26 known` PASS | inline |
 
+### The lead's addition (3:43 PM): (c) reaches every stage with a last lip (edgeExit): 3-8, 3-9 and 4-4
+realReach run on each, both settings, the way DIRECT-47's reach47.ts runs it (`logs6/reachN.ts.txt`: validateStage's reachable ids
+claimed, traps on). Base 7bde1b1fa against head 367f2437a: **the six lines are byte-identical** (`diff` empty; logs6/reachN-base.txt,
+logs6/reachN-head.txt). No line changed, so there is none to name.
+| Stage, setting | exit / missed / traps / dieOnly (base = head) |
+|---|---|
+| 3-8 normal | exit false, missed 35, traps ["p1.0"], dieOnly [] |
+| 3-8 easy | exit false, missed 43, traps ["p1.0","p902344.1"], dieOnly [] |
+| 3-9 normal | exit false, missed 27, traps ["p1.0","r1"], dieOnly [] |
+| 3-9 easy | exit false, missed 31, traps ["p1.0","r1","p1.1","p4.2","p5.3","p6.4","p7.5","p8.6","p2.7"], dieOnly [] |
+| 4-4 normal | exit true, missed 0, traps [], dieOnly [] |
+| 4-4 easy | exit true, missed 0, traps [], dieOnly [] |
+directLevel38 `# tests 12 # pass 12 # fail 0`, directLevel39 `# tests 10 # pass 10 # fail 0`, directLevel44 `# tests 12 # pass 12 # fail 0`
+at 367f2437a (logs6/t-*.txt).
+
 ## Found, not mine
+- realReach run as above (reach47.ts's way) on 3-8 and 3-9 reads the exit as never reached, on the base too (the table above): 3-8 is
+  trapped at its start (p1.0), with 40 level-check platforms it never reaches; 3-9 at p1.0 and its rope r1. Their own directLevel tests
+  pass and do not run realReach. Not looked into: likely a move realReach does not make on those stages (World 3's ropes and trunks),
+  not the moss.
 - None in the code. In my own commits: commit c0e956396's `Claude-Session` trailer names the lead's session, not mine
   (session_01FhBbYL6UAMWNHvkTUtQNwv). It was pushed, so it stays. Later commits carry mine.
 
