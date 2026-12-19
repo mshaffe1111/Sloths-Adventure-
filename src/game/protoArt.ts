@@ -2116,7 +2116,10 @@ function coverBuild(platforms: readonly Platform[]) {
           if (x < p.x + p.width / 2) x0 = Math.max(x0, x);
           else x1 = Math.min(x1, x);
         }
-        if (x1 - x0 > 2 * COVER.edge) { rows.push(x0 + COVER.edge, x1 - COVER.edge, L); coverBanks.push(p); }
+        // (COVER.edge in from a face; a closed side is straight a unit past the end, under the next bank's, which does the same: the two
+        //  soils overlap there by design, no edge between them)
+        const a = x0 === p.x - 1 ? x0 : x0 + COVER.edge, b = x1 === p.x + p.width + 1 ? x1 : x1 - COVER.edge;
+        if (b > a) { rows.push(a, b, L); coverBanks.push(p); }
       }
     }
   }
