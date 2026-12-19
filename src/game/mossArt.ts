@@ -60,16 +60,21 @@ export interface MossSrc { img: CanvasImageSource; w: number; h: number }
 const pics: Partial<Record<MossPic, MossSrc>> = {};
 let started = false;
 
-/** the picture with its soft edges baked in (a canvas the picture's size); the picture as it is where no canvas can be made */
+/**
+ * The picture baked into a canvas its own size (decoded once: drawn turned and scaled every frame straight from the WebP, his slide
+ * sheet cost ~2.4 ms a frame in the canvas's restore on the real page, ENG-47B's profile of 4-95), with its soft edges (MOSS_SOFT) baked
+ * in where it has them; the picture as it is where no canvas can be made
+ */
 function soften(img: HTMLImageElement, k: MossPic): MossSrc {
   const w = img.naturalWidth, h = img.naturalHeight, soft = MOSS_SOFT[k];
-  if (!soft || typeof document === 'undefined') return { img, w, h };
+  if (typeof document === 'undefined') return { img, w, h };
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
   const g = c.getContext('2d');
   if (!g) return { img, w, h };
   g.drawImage(img, 0, 0);
+  if (!soft) return { img: c, w, h };
   g.globalCompositeOperation = 'destination-in';
   const fade = (x0: number, y0: number, x1: number, y1: number, a0: number, a1: number) => {
     const gr = g.createLinearGradient(x0, y0, x1, y1);
