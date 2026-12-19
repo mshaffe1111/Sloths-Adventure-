@@ -1,0 +1,38 @@
+# 4-8-kid-easy-sideways-fresh-w1 on a31f9fea6 clean 5:39 PM
+{"stage":"4-8","bot":"kid","setting":"easy","orient":"sideways","wall":146,"end":"shrine","g":132.4,"x":18285,"exitX":18320,"lost":[],"hits":1,"rescues":0,"taps":8,"cardTaps":8,"pageErrors":0,"consoleErrors":0,"err":"","plats":[24,24],"endText":"×3 Dot +1 Her spire. That's where we're going, isn't it?"}
+  SAID 3s x463: DotRun through petals to pick them up.Tap here when you've read it. I'll wait!
+  SAID 3.6s x611: DotRocks again! Wait under the ledge till they fall.Skip tips
+  SAID 4.1s x748: Dot+1Rocks again! Wait under the ledge till they fall.Skip tips
+  SAID 5.1s x1034: DotRocks again! Wait under the ledge till they fall.Skip tips
+  SAID 10.7s x2572: DotA flag! Fall, and you start again here.
+  SAID 13.2s x3233: DotIt's watching its stair. Knock some fruit down!
+  SAID 13.7s x3232: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 14.7s x3189: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 16.8s x3300: Dot+2It's watching its stair. Knock some fruit down!
+  SAID 18.8s x3639: Dot+3It's watching its stair. Knock some fruit down!
+  SAID 19.8s x3878: DotThat collar. That's his.
+  SAID 20.3s x4016: Dot+2That collar. That's his.
+  SAID 21.9s x4233: Dot+1That collar. That's his.
+  SAID 22.4s x4330: Dot+2That collar. That's his.
+  SAID 23.4s x4356: Dot+3That collar. That's his.
+  SAID 24.9s x4781: DotChimes! Wind's coming.
+  SAID 25.4s x4940: Dot+2Chimes! Wind's coming.
+  SAID 27s x5418: DotOuch! Lift your thumb before the shadow.
+  SAID 28s x5630: Dot+3Ouch! Lift your thumb before the shadow.
+  SAID 29s x5906: Dot+4Ouch! Lift your thumb before the shadow.
+  SAID 30.5s x6330: Dot+3Ouch! Lift your thumb before the shadow.
+  SAID 31.5s x6558: Dot+2Ouch! Lift your thumb before the shadow.
+  SAID 33.1s x6558: DotChimes! Wind's coming.
+  SAID 33.6s x6558: Dot+1Chimes! Wind's coming.
+  SAID 35.1s x6590: DotFlick up to hop up or over.
+  SAID 35.6s x6591: Dot+1Flick up to hop up or over.
+  SAID 37.1s x6566: Dot+2Flick up to hop up or over.
+  SAID 37.6s x6566: DotChimes! Wind's coming.
+  SAID 38.6s x6566: Dot+1Chimes! Wind's coming.
+  SAID 40.2s x6749: DotChimes! Wind's coming.
+  SAID 68.8s x12195: DotSlide down beside the fern to search it.
+  SAID 89.2s x15236: DotBehind falling water, nobody can see you. Wait here.
+  SAID 123.8s x17684: DotReach the shrine to finish the stage.
+  SAID 131.9s x18267: DotHer spire. That's where we're going, isn't it?
+  SAID 132.4s x18285: Dot+1Her spire. That's where we're going, isn't it?
+EXIT 0
