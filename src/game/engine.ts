@@ -9793,18 +9793,22 @@ export class GameEngine {
     // (the stage's own things, drawn round by their own draw code through the projecting context, spire/spireCtx.ts: World 4's pieces
     //  (its chimes, fronds and the rest: w4Play), the gusts' strips, the ropes, the flags, the pickups and the exit, the stage's pieces)
     const view = { x0: this.camera.x, x1: this.camera.x + vw, y0: this.camera.y, y1: this.camera.y + vh };
-    const w = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k });
+    // (first what is in the rock's own face, at the rock: the climbing vines and trunks, the doors' mouths)
+    const cv = { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k };
+    const face = this.spireCtx.begin(ctx, s, cv);
+    glowView(ctx, k);
+    renderWorldObjects(face, worldId, [], this.paintKit && protoArtReady() ? this.swingVines : this.drawnVines, [], this.camera, t, this.platforms);
+    glowView(null);
+    for (const d of s.doors ?? []) { drawDoorMouth(face, d.x, d.y, d.to !== null); if (d.to !== null) drawDoorMouth(face, d.to, d.y, true); }
+    if (s.exitDoor) drawDoorMouth(face, s.exitDoor.x, s.exitDoor.y, true);
+    this.spireCtx.end();
+    // (then what stands on the ledges, at the ledges' front, so a thing's foot meets the ledge's top as it is drawn round: the exit too)
+    const w = this.spireCtx.begin(ctx, s, { ...cv, out: s.depth });
     this.w4?.drawUnder(w, view);
     if (this.pieces.length) { drawPieces(this.pieces, w, 'under', this.pieceHost); drawPieces(this.pieces, w, 'back', this.pieceHost); }
-    // (the climbing vines and trunks: the world's own drawing, with no platforms, the spire draws its ledges itself)
-    glowView(ctx, k);
-    renderWorldObjects(w, worldId, [], this.paintKit && protoArtReady() ? this.swingVines : this.drawnVines, [], this.camera, t, this.platforms);
-    glowView(null);
     this.w4?.drawBack(w, t, view, this.currentStage.zones ?? [], this.platforms);
     drawZoneBases(w, this.currentStage.zones, { x: this.camera.x, y: this.camera.y, w: vw, h: vh }, t);
     if (this.ropes.length) drawRopes(w, this.ropes, t, { load: this.ropeLoad.amt > 0 ? this.ropeLoad : undefined });
-    for (const d of s.doors ?? []) { drawDoorMouth(w, d.x, d.y, d.to !== null); if (d.to !== null) drawDoorMouth(w, d.to, d.y, true); }
-    if (s.exitDoor) drawDoorMouth(w, s.exitDoor.x, s.exitDoor.y, true);
     this.drawWaterAndFlags(w, world);
     this.drawCollectibles(w);
     this.w4?.drawOverShrine(w, t);
@@ -9830,7 +9834,7 @@ export class GameEngine {
     }
     ctx.restore();
     profMark(ctx, 'hero');
-    const wf = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k });
+    const wf = this.spireCtx.begin(ctx, s, { centre: this.camera.x + vw / 2, camX: this.camera.x, camY: this.camera.y, axis: vw / 2, k, out: s.depth });
     if (this.pieces.length) drawPieces(this.pieces, wf, 'front', this.pieceHost);
     this.w4?.drawFront(wf, this.platforms, t);
     // (the zones' own effects over him: a gust's streaks down its lane, zoneArt.ts drawZoneEffects; the lead's send-back 12-19)

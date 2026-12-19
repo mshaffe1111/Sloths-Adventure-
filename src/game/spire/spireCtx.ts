@@ -23,7 +23,10 @@ const TILT_SIN = Math.sin(SPIRE_TILT);
 
 /** where the view is: the spire's flat centre (the camera's middle: him), the camera's top, the axis on the screen (CSS px), the flat
  *  camera's left (for getTransform), and the device px per world px */
-export interface SpireCtxView { centre: number; camX: number; camY: number; axis: number; k: number }
+export interface SpireCtxView { centre: number; camX: number; camY: number; axis: number; k: number;
+  /** how far off the rock the pass's things stand (world px): 0 for what is in the rock's face (a door's mouth, a climbing vine), the
+   *  ledges' depth for what stands on a ledge (a pickup, a flag, the exit), so its foot meets the ledge's top as it is drawn round */
+  out?: number }
 
 type M = [number, number, number, number, number, number];
 const ID: M = [1, 0, 0, 1, 0, 0];
@@ -34,6 +37,8 @@ export class SpireCtx {
   private s!: SpireSpec;
   private v!: SpireCtxView;
   private lim = Math.PI / 2;
+  /** the radius the pass's things are drawn at (the rock's, or a ledge's front) */
+  private rad = 0;
   /** the draw code's local matrix (local px -> flat world px) */
   private m: M = [...ID] as M;
   /** saved matrices */
@@ -47,7 +52,8 @@ export class SpireCtx {
     this.ctx = ctx;
     this.s = s;
     this.v = v;
-    this.lim = Math.min(Math.PI / 2, lipLimit(s, 0));
+    this.lim = Math.min(Math.PI / 2, lipLimit(s, v.out ?? 0));
+    this.rad = s.r + (v.out ?? 0);
     this.m = [...ID] as M;
     this.depth = 0;
     this.behind = 0;
@@ -71,7 +77,7 @@ export class SpireCtx {
       if (!clamp) { this.behind++; return false; }
       a = a > 0 ? this.lim : -this.lim;
     }
-    const cos = Math.cos(a), sx = v.axis + s.r * Math.sin(a), dy = -v.camY - s.r * (1 - cos) * TILT_SIN;
+    const cos = Math.cos(a), sx = v.axis + this.rad * Math.sin(a), dy = -v.camY - this.rad * (1 - cos) * TILT_SIN;
     // (the point's own world x lands on sx: on the face where it is, or held at the edge where it is behind it)
     const e = sx - cos * wx;
     c.setTransform(k * cos * m[0], k * m[1], k * cos * m[2], k * m[3], k * (cos * m[4] + e), k * (m[5] + dy));
