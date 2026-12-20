@@ -1004,9 +1004,10 @@ export class GameEngine {
   private mc: MeecaPlay | null = null;
   private mcCinematic: boolean | null = null;
   private zoneHinted: Record<string, boolean> = {};
-  /** ENG-CARDLIFE job 4 (the lead 12-19 6:54 PM): ONE card per gust. The gust lanes (zone indexes) that have had their card this run: the
-   *  zone's first line, or the kit's tip about that lane (TipOpts.lane, the chimes'). Whichever comes first, the other is not said for it
-   *  (4-4's storm: the zone's line, then no chime tip; the other order, the chime tip, then no gust line for that lane) */
+  /** ENG-CARDLIFE job 4 (the lead 12-19 6:54 PM): ONE card per gust. The gust lanes (zone indexes) whose kit tip about them (TipOpts.lane,
+   *  the chimes') has been sent this run: that lane's first zone line is not said after it (4-9's fourth ring on the page: "Chimes! Wind's
+   *  coming." then "Gusts blow on a beat..."). The other order keeps both, as pinned: the gust line first, then the chime tip names the chimes
+   *  (gustRow.test 4-5, chimeOnce.test 2 and 5); 4-4's storm already says one there (its zone line teaches the chimes, FIRST_OF) */
   private gustCarded = new Set<number>();
   /** true while rising from a mushroom/vine launch (those must not be cut short like a jump) */
   private launched = false;
@@ -2444,7 +2445,6 @@ export class GameEngine {
         // (8-4's whole stage is its dark, taught by its own jar lines: w8Lantern.ts LANTERN_LINES)
         if (zl && !this.lanternRun && !tipHeard(zid, `zone:${zl.kind}`)) {
           markTipHeard(zid, `zone:${zl.kind}`);
-          this.gustCarded.add(zi);
           // (where its thing is: the zone's far end, so a first time about it waits while the zone is ahead and goes once it is behind him,
           //  never dropped by time with the zone still to come; ENG-QUEUE3, dotGuide.ts THING_AHEAD_MS)
           this.guide(zl.text, 3.6, { pastX: z.x1 });
@@ -11090,8 +11090,6 @@ export class GameEngine {
       //  a stage's row naming the same thing or a zone's fallback comes first; it does not wait out Tips' busy cap, ENG-CHIME)
       tip: (key, text, seconds, o) => {
         if (tipHeard(id, key)) return;
-        // (ENG-CARDLIFE job 4: ONE card per gust: a lane that has had its card, the zone's line, says no kit tip about it)
-        if (o?.lane !== undefined && this.gustCarded.has(o.lane)) return;
         // (a kit tip about a thing the stage teaches itself, still to come ahead of him, waits for it, and is not marked sent: one line for one
         //  lesson. 4-4's kit chime tip fired 240 px before the stage's chime row and, on Help, that row was then the same thing again)
         // (`at`: where the thing it is about stands, the ringing chime: only a teach laid at or before it is due for it)

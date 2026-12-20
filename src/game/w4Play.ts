@@ -129,8 +129,8 @@ export interface TipOpts {
   story?: true;
   /** a lesson he needs to get on (a gatekeeper's fruit, a guard's wind, the horn): said on every help setting (GuideOpts.warn) */
   must?: true;
-  /** ENG-CARDLIFE job 4 (the lead 12-19 6:54 PM): ONE card per gust: the gust lane (its zone's index) this tip is about. Once the lane's zone
-   *  line has been said, its tip is not, and once its tip has been said, the lane's zone line is not (engine.ts gustCarded) */
+  /** ENG-CARDLIFE job 4 (the lead 12-19 6:54 PM): ONE card per gust: the gust lane (its zone's index) this tip is about. Once its tip has
+   *  been sent, the lane's first zone line is not said (engine.ts gustCarded) */
   lane?: number;
 }
 
