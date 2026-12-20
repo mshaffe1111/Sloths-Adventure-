@@ -87,5 +87,6 @@ reference/design/v2/w5-directions-rater-<N>.md (round 4). Branch: t-w5-rater-<N>
 CLOCK: write your start (`TZ=America/New_York date`) at the top of your file now, and each round's start and end. Every time you
 write comes from `date`, never typed. Budgets: round 1 30 min; rounds 2 and 3 15 min each; round 4 1 h. Hard stop 2 h 30 in all,
 waits for the lead's go not counted. Keep a wake every 8 minutes while you wait or while subagents run: your container is reclaimed
-after about 20 minutes idle. Commits end with the two trailer lines your session's system reminder gives; no model names anywhere
-else in a commit or file.
+after about 20 minutes idle. EVERY COMMIT MESSAGE CARRIES [skip ci] (added 12-19 9:22 PM: a push to t-* without it starts the full Candidate run, 31 jobs, and
+rounds 1-3 started three that held the live site's publish back). Commits end with the two trailer lines your session's system
+reminder gives; no model names anywhere else in a commit or file.
