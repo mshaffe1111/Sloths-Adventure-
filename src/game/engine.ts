@@ -11109,6 +11109,11 @@ export class GameEngine {
       // (a note Dot reads aloud, the level's own words laid at its place: her story line, on every help setting (dotLines.ts `who`). As a
       // plain line Tips never showed it: the engine said it, the screen did not; ENG-43A's stills)
       say: (text, seconds) => this.guide(text, seconds, { who: 'Dot', laid: true }),
+      // (its moment has passed: the line goes, up or waiting, as a passed stage tip does (DotGuide.tsx passedLine); ENG-SLITCUE)
+      unsay: (text) => {
+        if (this.stageHint?.text === text) this.stageHint = null;
+        this.callbacks.onGuide?.(text, 0, true);
+      },
       // (a find a patience spot carries, kept as Dot reads its words off the leaf: keepFindSilently)
       keep: (fid) => this.keepFindSilently(fid),
       float: (text, x, y, color) => this.addFloatingText(text, x, y, color),

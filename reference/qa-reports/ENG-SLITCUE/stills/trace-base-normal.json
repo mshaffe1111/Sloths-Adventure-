@@ -1,0 +1,31 @@
+[
+ {
+  "label": "base",
+  "setting": "normal",
+  "shape": "upright",
+  "net": 7,
+  "cards": [
+   "Too tight for me! Hang still by the tear and hold it."
+  ],
+  "lineOnCardAfter": null,
+  "lineText": null,
+  "dotOutAtMatt": false,
+  "farKnotFreeAfter": 4.03,
+  "slit": "done"
+ },
+ {
+  "label": "base",
+  "setting": "normal",
+  "shape": "sideways",
+  "net": 7,
+  "cards": [
+   "Run through petals to pick them up.",
+   "Too tight for me! Hang still by the tear and hold it."
+  ],
+  "lineOnCardAfter": null,
+  "lineText": null,
+  "dotOutAtMatt": false,
+  "farKnotFreeAfter": 4.07,
+  "slit": "done"
+ }
+]

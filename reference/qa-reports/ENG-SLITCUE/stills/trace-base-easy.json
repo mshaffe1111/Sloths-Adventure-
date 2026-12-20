@@ -1,0 +1,30 @@
+[
+ {
+  "label": "base",
+  "setting": "easy",
+  "shape": "upright",
+  "net": 7,
+  "cards": [
+   "Too tight for me! Hang still by the tear and hold it."
+  ],
+  "lineOnCardAfter": null,
+  "lineText": null,
+  "dotOutAtMatt": false,
+  "farKnotFreeAfter": 2.67,
+  "slit": "done"
+ },
+ {
+  "label": "base",
+  "setting": "easy",
+  "shape": "sideways",
+  "net": 7,
+  "cards": [
+   "Too tight for me! Hang still by the tear and hold it."
+  ],
+  "lineOnCardAfter": null,
+  "lineText": null,
+  "dotOutAtMatt": false,
+  "farKnotFreeAfter": 2.77,
+  "slit": "done"
+ }
+]
