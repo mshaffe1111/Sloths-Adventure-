@@ -1,0 +1,182 @@
+/**
+ * THE BOTS PLAY LIKE A PERSON (ENG-BOTS1, 12-19): five places where a person passes and the bots (tools/inspect/firsttimer.ts) were
+ * rescued, each as a toy in the real engine on a bare world, so a level is never shaped around a bot. Each test is RED on the bots before
+ * the fix (base f0aef5788) and GREEN after.
+ *   1. a fall into a walled zone (4-9's ring zones): he turns back to the zone's climb, however far behind him, never one past a wall
+ *      (backOutStep, backStretch).
+ *   2-3. a long vine caught in the AIR (4-7's 1,800 px catch vines): his place on the way follows him up it, and at its top he steps on
+ *      to the way, never jumping back off it toward the lip he was thrown from (followVine).
+ *   4. a crumble: he never stands a beat on one (the pad pause, padPause), as on 4-9's crumbling ledge at a vine's top.
+ *   5. a horn lookout's veils (4-8's floor V): in a veil he waits at its far side, and he holds the stick across a dash (hidePlan, rhythm).
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import './headlessDom.ts';
+import { castRun } from '../../tools/inspect/castBots.ts';
+import { withFixtureConfig } from './realPlay.ts';
+import { threadFixtureLevel } from './threadFixtureStage.ts';
+import { DIRECT_LEVELS } from './direct/registry.ts';
+import { HORN_LOOK_TOY, hornLookToyLayout } from './direct/hornLookHarness.ts';
+import type { Setting } from './direct/lay.ts';
+import { FirstTimerRun, FT_ADULT, FT_KID, type FirstTimer } from '../../tools/inspect/firsttimer.ts';
+import type { Platform, Vine } from './types.ts';
+
+const Y = 2000;
+const block = (id: number, x: number, y: number, width: number, height = 46): Platform => ({ id, x, y, width, height, type: 'solid' }) as Platform;
+const trunk = (id: number, x: number, topY: number, bottomY: number): Vine =>
+  ({ id, x, topY, bottomY, swaySpeed: 0, swayPhase: 0, vineType: 'tree_climb' }) as unknown as Vine;
+
+/** a bare-world run along `route`, set down at (x, y), told of the leaf (the back-out is a leaf world's skill) */
+function run(who: FirstTimer, seed: number, platforms: Platform[], vines: Vine[], route: Array<{ x: number; y: number }>, at: { x: number; y: number }, cap: number) {
+  const r = new FirstTimerRun('1-1', seed, who, { route, cap, rescueAfter: 1000 });
+  r.sim.bare(platforms, vines);
+  (r.e as unknown as { skills: Set<string> }).skills.add('glide');
+  (r as unknown as { learned: Set<string> }).learned.add('glide');
+  r.sim.stand(at.x, at.y);
+  r.prog.relocate(r.sim.p);
+  let top = -Infinity;
+  const frame = r.sim.frame.bind(r.sim);
+  r.sim.frame = (pad) => {
+    frame(pad);
+    const p = r.sim.p;
+    if (p.grounded && Math.abs(p.y - (Y - 270)) < 4) top = Math.max(top, p.x);
+  };
+  r.play();
+  return { r, top };
+}
+
+const WHO: Array<[string, FirstTimer]> = [
+  ['the adult (Normal)', FT_ADULT],
+  ['the kid (Easy)', FT_KID],
+];
+
+/**
+ * 4-9's ring zone, as laid (ring 5, kid Easy seed 3): the way on runs along the storey 270 px over the zone's floor; a miss sets him down
+ * on the floor in front of the zone's pillar (a 270 px wall, past a double), with the zone's only vine 1,800 px BEHIND him; past the
+ * pillar, 400 px ahead, another zone's vine he cannot reach. A person turns round, walks back to the vine and climbs it.
+ */
+const ZONE = {
+  platforms: [
+    block(1, 0, Y - 270, 1800), block(2, 1950, Y - 270, 950), block(3, 3070, Y - 270, 3000),
+    block(4, 900, Y, 2100, 600), block(5, 3000, Y - 270, 70, 900), block(6, 3070, Y, 3000, 600), block(7, 0, Y + 300, 900, 300),
+  ],
+  vines: [trunk(11, 3300, Y - 270, Y), trunk(10, 1100, Y - 270, Y)],
+  route: Array.from({ length: 250 }, (_, i) => ({ x: 100 + i * 24, y: Y - 270 })),
+};
+
+for (const [name, who] of WHO) {
+  test(`${name}: set down in a walled zone, he turns back to its climb 1,800 px behind him, never the one past the wall`, () => {
+    for (const seed of [1, 2]) {
+      const { r, top } = run(who, seed, ZONE.platforms, ZONE.vines, ZONE.route, { x: 2900, y: Y }, 60);
+      assert.ok(r.backOuts >= 1, `seed ${seed}: never backed out (x ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)}; stuck ${JSON.stringify(r.stuck)})`);
+      assert.ok(top > 3200, `seed ${seed}: never up on the storey past the pillar (furthest up there x ${Math.round(top)}; now ${Math.round(r.sim.p.x)}, ${Math.round(r.sim.p.y)})`);
+      assert.equal(r.stuck.filter((s) => s.rescued).length, 0, `seed ${seed}: rescued ${JSON.stringify(r.stuck)}`);
+    }
+  });
+}
+
+/**
+ * 4-7's catch vines, as laid (lip D, adult Normal 1): thrown off the lip, he catches the 1,800 px vine in the air; the way runs down into
+ * the pit, along it and up the vine (its points 65 past the lip's: Progress.step follows only 40 on). A person climbs and steps onto the
+ * top floor. Before: the climb counted no progress, and at the top he jumped LEFT, back toward the lip, and fell to the pit floor.
+ */
+const CATCH = (() => {
+  const T = 3000, VX = 1450, TOP = T - 1000, BOT = T + 800;
+  return {
+    T, VX, TOP,
+    platforms: [block(1, 0, T, 1000, 900), block(2, 1000, BOT, 600, 300), block(3, VX + 20, TOP, 2600)],
+    vines: [trunk(10, VX, TOP, BOT)],
+    route: [
+      ...Array.from({ length: 40 }, (_, i) => ({ x: 40 + i * 24, y: T })),
+      ...Array.from({ length: 20 }, (_, i) => ({ x: 1000 + i * 22, y: T + 40 * (i + 1) })),
+      ...Array.from({ length: 75 }, (_, i) => ({ x: VX, y: BOT - i * 24 })),
+      ...Array.from({ length: 100 }, (_, i) => ({ x: VX + 24 + i * 24, y: TOP })),
+    ],
+  };
+})();
+
+for (const [name, who] of WHO) {
+  test(`${name}: a long vine caught in the air: he climbs it and steps on onto the top floor, never back off it`, () => {
+    for (const seed of [1, 2]) {
+      const r = new FirstTimerRun('1-1', seed, who, { route: CATCH.route, cap: 12, rescueAfter: 1000 });
+      r.sim.bare(CATCH.platforms, CATCH.vines);
+      r.sim.stand(900, CATCH.T);
+      r.prog.relocate(r.sim.p);
+      // (caught in the air 100 px over the lip's height, his place still at the lip)
+      r.sim.fly(CATCH.VX, CATCH.T - 100, 0, 0);
+      r.sim.p.climbing = true;
+      let lowest = -Infinity, onTop = -1;
+      const frame = r.sim.frame.bind(r.sim);
+      r.sim.frame = (pad) => {
+        frame(pad);
+        const p = r.sim.p;
+        lowest = Math.max(lowest, p.y);
+        if (onTop < 0 && p.grounded && Math.abs(p.y - CATCH.TOP) < 4 && p.x > CATCH.VX + 20) onTop = r.t;
+      };
+      r.play();
+      assert.ok(lowest <= CATCH.T - 90, `seed ${seed}: fell off the vine (down to y ${Math.round(lowest)}, the catch at ${CATCH.T - 100})`);
+      assert.ok(onTop >= 0 && onTop < 7, `seed ${seed}: not on the top floor within 7 s (${onTop})`);
+    }
+  });
+}
+
+/**
+ * A crumble on the way (4-9's crumbling ledges, a 110 px one): he hops on and goes on. The pad pause (a beat on a small floor before he
+ * flicks on) stood him still on it while it gave: 4-9 kid Normal 1, set on the crumbling ledge by a vine's top-out, stood 0.43 s.
+ */
+for (const [name, who] of WHO) {
+  test(`${name}: on a crumble he never stands a beat`, () => {
+    for (const seed of [1, 2, 3, 4]) {
+      const r = new FirstTimerRun('1-1', seed, who, { route: Array.from({ length: 160 }, (_, i) => ({ x: 100 + i * 24, y: Y })), cap: 8, rescueAfter: 1000 });
+      const crumble = { ...block(2, 1100, Y, 110), type: 'fragile', crumbleAfter: 0.6 } as Platform;
+      r.sim.bare([block(1, 0, Y, 1000), crumble, block(3, 1310, Y, 2600), block(4, 0, Y + 300, 4000, 300)]);
+      r.sim.stand(600, Y);
+      r.prog.relocate(r.sim.p);
+      let still = 0, most = 0;
+      const frame = r.sim.frame.bind(r.sim);
+      r.sim.frame = (pad) => {
+        frame(pad);
+        const p = r.sim.p;
+        still = p.grounded && r.e.standingOnId === 2 && Math.abs(p.vx) < 20 ? still + 1 : 0;
+        most = Math.max(most, still);
+      };
+      r.play();
+      assert.ok(most <= 2, `seed ${seed}: stood still on the crumble ${most} frames`);
+    }
+  });
+}
+
+/**
+ * 4-8's floor V, on the horn lookout's toy row (direct/hornLookHarness.ts, 4-64) with its veils laid as floor V's are spread: 520 px of
+ * open floor veil to veil, the lookout turned away 4 s. From a veil's NEAR edge the dash needs 4.2 s at the bot's 170 px/s (hidePlan's
+ * KEEP_BOT.walk), so he never went (floor V: 17,153 -> 17,762, 3.98 s, kid Easy 39, 37 s to a rescue); from inside its far side, 3.9 s.
+ * A person waits behind the water at the side he goes on from, and holds the stick across. Every bot crosses with no rescue
+ */
+function veilRow(setting: Setting) {
+  const L = hornLookToyLayout(setting) as unknown as { width: number; exit: { x: number; floor: number }; beats: Array<Record<string, unknown>> };
+  const b = L.beats[0], veils = [1000, 1640, 2280], end = 2680, ledge0 = end + 40, top = 420, floor = 700;
+  L.width = ledge0 + 1100;
+  L.exit = { x: ledge0 + 350, floor: top };
+  Object.assign(b, {
+    x1: L.width,
+    floors: [{ x0: 0, x1: ledge0, y: floor, style: 'moss_stone' }, { x0: ledge0, x1: ledge0 + 700, y: top, style: 'moss_stone' }],
+    climbs: [{ x: ledge0 - 20, top, bottom: floor }],
+    veils: veils.map((x) => ({ x, width: 120, top: 200, floor })),
+    monkeys: [{ job: 'horn', x: ledge0 + 550, floor: top, x0: 700, x1: end, ground: floor, fumble: ledge0 + 250 }],
+    notches: [{ x: ledge0 + 60, floor, n: 5 }],
+  });
+  return L as unknown as ReturnType<typeof hornLookToyLayout>;
+}
+
+test('a horn lookout\'s veils spread as 4-8\'s floor V: every bot waits at a veil\'s far side and crosses, no rescue', () => {
+  const id = HORN_LOOK_TOY;
+  DIRECT_LEVELS[id] = { id, layouts: [{ normal: veilRow('normal'), easy: veilRow('easy') }] };
+  try {
+    for (const [bot, setting] of [['kid', 'easy'], ['kid', 'normal'], ['child', 'normal'], ['child', 'easy'], ['adult', 'normal']] as const) for (const seed of [1, 2]) {
+      const r = withFixtureConfig(threadFixtureLevel(id), () => castRun(bot, setting, id, seed));
+      assert.ok(r.pass && r.rescues === 0, `${bot} ${setting} seed ${seed}: ${r.end}, ${r.rescues} rescues, stuck ${JSON.stringify(r.stuck)}`);
+    }
+  } finally {
+    delete DIRECT_LEVELS[id];
+  }
+});
