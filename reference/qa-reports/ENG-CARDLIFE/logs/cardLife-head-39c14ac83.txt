@@ -1,0 +1,48 @@
+# cardLife.test.ts on head 39c14ac83
+TAP version 13
+# Subtest: a laid card he has walked on from leaves once read, and the line waiting shows (not its 3x)
+ok 1 - a laid card he has walked on from leaves once read, and the line waiting shows (not its 3x)
+  ---
+  duration_ms: 6.571975
+  type: 'test'
+  ...
+# Subtest: in danger (in the air) too: the card read and walked past leaves; the line waiting starts once he is out of danger
+ok 2 - in danger (in the air) too: the card read and walked past leaves; the line waiting starts once he is out of danger
+  ---
+  duration_ms: 6.324584
+  type: 'test'
+  ...
+# Subtest: pin: a slow reader standing still keeps the card its 3x (R-165.175)
+ok 3 - pin: a slow reader standing still keeps the card its 3x (R-165.175)
+  ---
+  duration_ms: 8.663572
+  type: 'test'
+  ...
+# Subtest: pin: a card he has walked on from but not yet read is never cut short (no flicker)
+ok 4 - pin: a card he has walked on from but not yet read is never cut short (no flicker)
+  ---
+  duration_ms: 7.455378
+  type: 'test'
+  ...
+# Subtest: pin: a must waits for its tap: walked on from and read, it keeps its 3x
+ok 5 - pin: a must waits for its tap: walked on from and read, it keeps its 3x
+  ---
+  duration_ms: 7.140873
+  type: 'test'
+  ...
+# Subtest: the measure is LATE.px from where it landed
+ok 6 - the measure is LATE.px from where it landed
+  ---
+  duration_ms: 2.023724
+  type: 'test'
+  ...
+1..6
+# tests 6
+# suites 0
+# pass 6
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 275.932693
+EXIT 0

@@ -1027,6 +1027,11 @@ export class GameEngine {
   private mc: MeecaPlay | null = null;
   private mcCinematic: boolean | null = null;
   private zoneHinted: Record<string, boolean> = {};
+  /** ENG-CARDLIFE job 4 (the lead 12-19 6:54 PM): ONE card per gust. The gust lanes (zone indexes) whose kit tip about them (TipOpts.lane,
+   *  the chimes') has been sent this run: that lane's first zone line is not said after it (4-9's fourth ring on the page: "Chimes! Wind's
+   *  coming." then "Gusts blow on a beat..."). The other order keeps both, as pinned: the gust line first, then the chime tip names the chimes
+   *  (gustRow.test 4-5, chimeOnce.test 2 and 5); 4-4's storm already says one there (its zone line teaches the chimes, FIRST_OF) */
+  private gustCarded = new Set<number>();
   /** true while rising from a mushroom/vine launch (those must not be cut short like a jump) */
   private launched = false;
   /** swimming (swim.ts): his dive and the first-swim moment; whether he has swum yet this stage; when Dot says how to get out */
@@ -2457,6 +2462,10 @@ export class GameEngine {
         // (a dark Dot's carried light runs through never says the "stand still" line: the lamp is its light; dotTips zoneLineHushed)
         // (nor in a bead room's dark: the glow-bead he carries is its light, ENG-BEADLINE)
         if (zoneLineHushed(z, this.currentStage.lamp, this.beadRoomBoxes())) continue;
+        // (ENG-CARDLIFE job 4: ONE card per gust: a lane whose card was the kit's tip about it says no zone line; the next lane of its kind
+        //  still may)
+        const zi = zones.indexOf(z);
+        if (this.gustCarded.has(zi)) continue;
         this.zoneHinted[z.kind] = true;
         // (said in Dot's bubble, or Pokey's thought when she is away, once a stage: no words floating in the world, the Dot rework
         // 2026-10-29. Tips says each the first time on a save, dotTips.ts)
@@ -11349,6 +11358,7 @@ export class GameEngine {
         //  (dotTips laidAhead): the kit's line waits behind the level's, and once that has shown the thing is taught)
         if (o?.thing && laidAhead(o.thing, this.proto?.hints ?? [], p.x, this.mode.travel === 'right' ? 1 : this.mode.travel === 'left' ? -1 : 0)) return;
         markTipHeard(id, key);
+        if (o?.lane !== undefined) this.gustCarded.add(o.lane);
         // (a story moment, o.story: its speaker named and held as a story line the stage lays, GuideOpts `laid`: the 60 s wait)
         // (a lesson he cannot get on without, o.must, a gatekeeper's fruit or a guard's wind, is said on every help setting: GuideOpts.warn)
         const g = {

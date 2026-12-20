@@ -1,0 +1,23 @@
+# 4-6-adult-normal-upright-fresh-head on 39c14ac83 clean 6:57 PM
+{"stage":"4-6","bot":"adult","setting":"normal","orient":"upright","wall":149,"end":"shrine","g":134.6,"x":20062,"exitX":20100,"lost":[],"hits":0,"rescues":0,"taps":7,"cardTaps":7,"pageErrors":0,"consoleErrors":0,"err":"","plats":[30,30],"endText":"STAGE CLEARED! Stage 4-6 · Mid-Dive Normal NEW MEDALS Flawless! Every flower gathered, not a scratch. TIME 2:14 SCORE 4,200 BEST New! PETALS 27/27 HITS TAKEN 0 "}
+  SAID 4s x1093: DotA flag! Fall, and you start again here.Tap here when you've read it. I'll wait!
+  SAID 6.6s x1811: DotWhen she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 7.1s x1937: Dot+2When she dives, jump into her wind and hold on!Tap here when you've read it. I'll wait!
+  SAID 13.4s x1937: DotSlide your thumb down to climb down.Skip tips
+  SAID 14.9s x2006: Dot+1Slide your thumb down to climb down.Skip tips
+  SAID 20.2s x3127: DotSee the line in the mist? Get out of it!
+  SAID 21.3s x3422: Dot+1See the line in the mist? Get out of it!
+  SAID 28s x5032: DotA flag! Fall, and you start again here.
+  SAID 66.3s x9885: DotFlick up into the trunk to grab it.
+  SAID 67.9s x10318: Dot+1Flick up into the trunk to grab it.
+  SAID 69.4s x10751: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 71.8s x11403: Pokey+1Dot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 74.4s x11687: DotChimes! Wind's coming.
+  SAID 75.5s x11687: Dot+2Chimes! Wind's coming.
+  SAID 79.7s x12507: DotGusts blow on a beat. Watch the leaves.
+  SAID 80.2s x12654: Dot+1Gusts blow on a beat. Watch the leaves.
+  SAID 93.6s x14210: PokeyDot's flying low. I pretend I haven't noticed. She pretends I haven't.
+  SAID 103.8s x16374: DotLet go early to drop out of her next dive.
+  SAID 130.5s x18994: DotShe's gone. Okay. I can breathe again.
+  SAID 133.6s x19841: Dot+1She's gone. Okay. I can breathe again.
+EXIT 0
