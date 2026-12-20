@@ -1,4 +1,4 @@
-// ENG-47FIX COPY (adds: PB.vic, the onVictory call's own numbers: timeSec, game time, cheerAt, exitHeld, reach time; the poll's
+// ENG-47FIX COPY (adds: PB_TAIL=1, the bubble (and its opacity) every 100 ms for 4 s after the shrine; PB.vic, the onVictory call's own numbers: timeSec, game time, cheerAt, exitHeld, reach time; the poll's
 // cheerAt/exitHeld; a 'clear-final' still 4 s after the card opens, its count done) of the DIRECT-47B copy of
 // DIRECT-47 COPY of reference/qa-reports/DIRECT-46/trace/pagebot.mjs (harness only, 4-7's), with three additions, each off unless asked:
 //   PB_SHOTS="name:x0:x1,..."  a still (2x) the first poll he is inside x0..x1 (the beat stills); PB_POLL ms between polls (default 500)
@@ -149,6 +149,7 @@ while (Date.now() - t0 < 1800 * 1000) {
   //  the fence door), up to 80)
   if (process.env.PB_WATCH && st.x !== undefined) { const [wx0, wx1, wy0, wy1] = process.env.PB_WATCH.split(',').map(Number); if (st.x >= wx0 && st.x <= wx1 && st.y >= wy0 && st.y <= wy1 && (globalThis.__w = (globalThis.__w ?? 0) + 1) <= 80) await page.screenshot({ path: `${out}/w-${String(st.g).padStart(6, '0')}-x${st.x}-y${st.y}.png` }).catch(() => {}); }
   if (log.length % 4 === 0) fs.writeFileSync(`${out}/live.json`, JSON.stringify(st));
+  if (st.done && process.env.PB_TAIL) { for (let k = 0; k < 40; k++) { const tq = await page.evaluate(() => ({ g: +(window.__E?.gameTime ?? 0).toFixed(2), bub: [...document.querySelectorAll('.dg-bub')].map((q) => q.textContent.trim() + (getComputedStyle(q).opacity !== '1' ? ` [opacity ${getComputedStyle(q).opacity}]` : '')).join(' | '), reachG: window.__PB.reachG })).catch(() => ({})); console.log('  TAIL', JSON.stringify(tq)); await sleep(100); } }
   if (st.done) { if (cdp) heaps.shrine = await heap(); if (shots.length) { for (const [n, ms] of [['shrine', 0], ['sail', 1000], ['into-white', 1500], ['clear', 2500]]) { await sleep(ms); await page.screenshot({ path: `${out}/${stage}-${setting}-${n}-${orient}.jpg`, type: 'jpeg', quality: 80 }).catch(() => {}); console.log('  SHOT', n, 'after the shrine'); } } else await sleep(4000); break; }
 }
 { let vic = null; for (let k = 0; k < 60 && !vic; k++) { vic = await page.evaluate(() => window.__PB.vic ?? null).catch(() => null); if (!vic) await sleep(500); }
